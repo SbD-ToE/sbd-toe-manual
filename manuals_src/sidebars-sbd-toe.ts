@@ -15,6 +15,15 @@ const sidebars: SidebarsConfig = {
         { type: 'doc', id: 'sbd-manual/index', label: 'Índice' },
         {
           type: 'category',
+          label: '0-Fundamentos do Manual',
+          link: { type: 'doc', id: 'sbd-manual/fundamentos/intro' },
+          items: [
+            'sbd-manual/fundamentos/roles-responsabilidades',
+            'sbd-manual/fundamentos/obrigacoes-minimas',
+          ],
+        },
+        {
+          type: 'category',
           label: '1-Classificaçao das Aplicações',
           link: { type: 'doc', id: 'sbd-manual/classificacao-aplicacoes/intro' },
           items: [

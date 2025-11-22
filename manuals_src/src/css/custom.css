@@ -243,3 +243,92 @@ html[data-theme='dark'] {
 .admonition--userstory input[type="checkbox"] {
   accent-color: var(--sl-us-fg);
 }
+/* =========================
+   Matriz do ToE
+   ========================= */
+
+.toe-matrix {
+  display: grid;
+  grid-template-areas:
+    ". top ."
+    "left center right"
+    ". bottom .";
+  /* centro mais largo para o diagrama respirar */
+  grid-template-columns: minmax(0, 1fr) minmax(360px, 520px) minmax(0, 1fr);
+  /* gaps pequenos para as bolas quase encostarem às caixas */
+  gap: 0.25rem 1rem;
+  justify-items: center;
+  align-items: center;
+  margin: 1.75rem auto 2.25rem;
+  max-width: 960px;
+}
+
+.toe-matrix-cell {
+  background: var(--ifm-background-surface-color);
+  border-radius: 0.75rem;
+  padding: 1.1rem 1.3rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.03);
+}
+
+.toe-matrix-top {
+  grid-area: top;
+  max-width: 380px;
+}
+
+.toe-matrix-bottom {
+  grid-area: bottom;
+  max-width: 380px;
+}
+
+.toe-matrix-left {
+  grid-area: left;
+  max-width: 300px;
+}
+
+.toe-matrix-right {
+  grid-area: right;
+  max-width: 300px;
+}
+
+/* centro: sem “cartão” e diagrama maior */
+.toe-matrix-center {
+  grid-area: center;
+  background: transparent;
+  box-shadow: none;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.toe-matrix-diagram {
+  display: block;
+  width: 100%;
+  max-width: 520px; /* aumenta aqui se quiseres ainda maior */
+  height: auto;
+}
+
+/* responsivo */
+@media (max-width: 768px) {
+  .toe-matrix {
+    grid-template-areas:
+      "top"
+      "center"
+      "left"
+      "right"
+      "bottom";
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+
+  .toe-matrix-top,
+  .toe-matrix-bottom,
+  .toe-matrix-left,
+  .toe-matrix-right {
+    max-width: 100%;
+  }
+
+  .toe-matrix-diagram {
+    max-width: 100%;
+  }
+}

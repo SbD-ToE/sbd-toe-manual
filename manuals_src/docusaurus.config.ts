@@ -124,6 +124,11 @@ const config: Config = {
           label: 'Sobre',
           position: 'right',
         },
+        {
+          to: '/faq',
+          label: 'FAQ',
+          position: 'right',
+        },
         { 
           to: '/licenciamento', 
           label: 'Licença', 

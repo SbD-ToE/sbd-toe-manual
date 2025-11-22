@@ -5,17 +5,19 @@ import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import Layout from '@theme/Layout';
 import styles from './index.module.css';
 
+// URL central para o Capítulo 00 / Theory of Everything
+// (se mudares o slug para 'theory-of-everything', atualizas aqui apenas)
+const toeIntroUrl = 'sbd-toe/teory-of-everything/intro';
+
 /* ===================== HERO ===================== */
 
 function HomepageHeader() {
-  const toeIntroUrl = 'sbd-toe/teory-of-everything/intro';
-
   return (
     <header className={clsx('hero', 'hero--primary', styles.slHero)}>
       <div className="container">
         <div className="text--center">
           <h1 className={styles.heroTitle}>
-            Security by Design – Theory of Everything
+            Security by Design - Theory of Everything
           </h1>
           <p
             className={styles.heroTagline}
@@ -37,14 +39,6 @@ function HomepageHeader() {
             prescritivo, reutilizável e proporcional ao risco.
           </p>
 
-          <div className={styles.ctaWrap}>
-            <Link
-              className="button button--lg button--secondary"
-              to={toeIntroUrl}
-            >
-              Ler o Capítulo 00 – Theory of Everything →
-            </Link>
-          </div>
         </div>
       </div>
     </header>
@@ -58,7 +52,10 @@ function ToeDiagramSection() {
     <section className={styles.features}>
       <div className="container">
         <div className="text--center">
-          <ToeDiagram />
+          {/* Diagrama clicável para o Capítulo 00 / ToE */}
+          <Link to={toeIntroUrl} className={styles.diagramLink}>
+            <ToeDiagram />
+          </Link>
         </div>
       </div>
     </section>
@@ -75,11 +72,15 @@ function ToeDiagram() {
       }}
     >
       <svg
-        width="100%"
-        height="260"
         viewBox="0 0 600 260"
         role="img"
         aria-label="Diagrama conceptual da Theory of Everything"
+        style={{
+          maxWidth: '720px', // ligeiramente maior
+          width: '100%',
+          height: 'auto',
+        }}
+        preserveAspectRatio="xMidYMid meet"
       >
         <defs>
           <radialGradient id="toeGlow" cx="50%" cy="50%" r="50%">
@@ -324,21 +325,13 @@ function ToeDiagram() {
   );
 }
 
-/* ===================== 3 CARDS PRINCIPAIS ===================== */
+/* ===================== 2 CARDS PRINCIPAIS ===================== */
 
 function SectionCards() {
-  const howToUrl = 'sbd-toe/how-to-manual/como-usar-este-manual';
   const manualUrl = 'sbd-toe/sbd-manual/';
   const crossCheckUrl = 'sbd-toe/cross-check-normativo/intro';
 
   const cards = [
-    {
-      title: 'Como usar este manual',
-      description:
-        'Guia de leitura e aplicação do SbD–ToE: estrutura dos capítulos, símbolos, taxonomias e forma recomendada de adopção.',
-      to: howToUrl,
-      icon: '📚',
-    },
     {
       title: 'Manual SbD–ToE',
       description:
@@ -355,12 +348,14 @@ function SectionCards() {
     },
   ];
 
+  const colSizeClass = cards.length === 2 ? 'col col--6' : 'col col--4';
+
   return (
     <section className={styles.cardsSection}>
       <div className="container">
         <div className={clsx('row', styles.cardsGrid)}>
           {cards.map((c, idx) => (
-            <div key={idx} className="col col--4 margin-bottom--md">
+            <div key={idx} className={clsx(colSizeClass, 'margin-bottom--md')}>
               <div className={clsx('card', styles.card)}>
                 <div className="card__header">
                   <h3>
@@ -391,7 +386,7 @@ export default function Home(): JSX.Element {
   return (
     <Layout
       title={`Início - ${siteConfig.title}`}
-      description="Security by Design – Theory of Everything. Manual prático, aberto e prescritivo para aplicar segurança por desenho em organizações modernas."
+      description="Security by Design - Theory of Everything. Manual prático, aberto e prescritivo para aplicar segurança por desenho em organizações modernas."
     >
       <HomepageHeader />
       <main>

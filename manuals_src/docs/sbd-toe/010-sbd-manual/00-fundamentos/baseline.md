@@ -1,10 +1,10 @@
 ---
-id: sbd-manual-obrigacoes-minimas
+id: baseline
 title: Obrigações Mínimas Transversais
 sidebar_label: 🛡️ Baseline Obrigatório
 description: O núcleo duro de práticas que todas as aplicações devem cumprir, independentemente do nível de risco
 tags: [obrigacoes, baseline, minimo, must, nis2, dora, gdpr]
-sidebar_position: 2
+sidebar_position: 4
 ---
 
 # Obrigações Mínimas Transversais
@@ -267,7 +267,7 @@ Com as 8 obrigações implementadas:
 ---
 
 **Leitura Relacionada**:
-- [Papéis e Responsabilidades](./roles-responsabilidades.md) — Quem implementa cada obrigação
+- [Papéis e Responsabilidades](./roles-responsabilidades/intro) — Quem implementa cada obrigação
 - [Cap. 01 — Classificação](../01-classificacao-aplicacoes/intro.md) — Como classificar aplicações
 - [Cap. 02 — Requisitos](../02-requisitos-seguranca/intro.md) — Como definir requisitos
 

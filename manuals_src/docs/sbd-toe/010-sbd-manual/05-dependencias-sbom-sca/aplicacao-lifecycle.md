@@ -120,7 +120,7 @@ Como **DevOps / SRE**, quero **gerar SBOM em cada build**, para **rastreabilidad
 | Nível | Obrigatório? | Ajustes |
 |---|---|---|
 | L1 | Sim | SBOM básico |
-| L2 | Sim | SBOM completo, incluído na release |
+| L2 | Sim | SBOM completo, assinado (Política 11 §5.1), incluído na release |
 | L3 | Sim | SBOM assinado + verificação de integridade
 
 **Integração no SDLC.**
@@ -151,7 +151,7 @@ Como **AppSec Engineer**, quero **executar SCA automático nos pipelines**, para
 **Checklist.**
 - [ ] Scanner SCA integrado (ex.: Dependency‑Check/Trivy/Grype)  
 - [ ] Findings documentados e triados  
-- [ ] Bloqueio automático de CVEs Critical (L1), High/Critical (L2) e Medium+ (L3)
+- [ ] Bloqueio automático de CVEs High/Critical (L1 e L2) e Medium+ (L3)
 
 :::
 
@@ -162,7 +162,7 @@ Como **AppSec Engineer**, quero **executar SCA automático nos pipelines**, para
 **Proporcionalidade por risco.**
 | Nível | Política |
 |---|---|
-| L1 | Bloqueio Critical |
+| L1 | Bloqueio High/Critical |
 | L2 | Bloqueio High/Critical |
 | L3 | Bloqueio Medium+
 
@@ -390,8 +390,8 @@ Como **DevOps/Developer**, quero **bots de atualização com avaliação de impa
 - [ ] Etiquetas (`no-impact`, `requires-human`) e *routing* para revisores  
 - [ ] *Canary/rollout* definido (L3)
 - [ ] Em L2/L3: owner nominal do bot declarado, o Tech Lead que mantém a sua configuração (Política 13 §10)
-- [ ] Em L2/L3: âmbito de permissões do bot declarado (repositórios e operações permitidas)
-- [ ] Em L2/L3: revogação do acesso do bot testada, com registo do teste
+- [ ] Em L2/L3 (recomendado): âmbito de permissões do bot declarado (repositórios e operações permitidas)
+- [ ] Em L2/L3 (recomendado): revogação do acesso do bot testada, com registo do teste
 
 :::
 
@@ -924,14 +924,14 @@ Ums dos aspetos fundamentais no  **Cap. 12 - Monitorização & Operação Segura
 
 | Prática | L1 | L2 | L3 |
 |---------|----|----|----|
-| SBOM | Básico por build | Completo por release | Assinado + integridade + proveniência |
+| SBOM | Básico por build | Completo por release, assinado (Política 11 §5.1) | Assinado + integridade + proveniência |
 | Inventário runtime | Recomendado | Obrigatório | Contínuo + deteção de *drift* |
-| SCA | Bloqueio Critical | Bloqueio High/Critical | Bloqueio Medium+ + feed CVE ativo |
+| SCA | Bloqueio High/Critical | Bloqueio High/Critical | Bloqueio Medium+ + feed CVE ativo |
 | Alertas CVE implantadas | Manual, com triagem dentro do SLA por severidade | Automático por ambiente | Automático + correlação e escalonamento |
 | Pinning de versões | Obrigatório (*lockfile* + hash) | Obrigatório | Obrigatório + validação de proveniência |
 | Exceções / VEX | Formais (justificação, compensação, aprovador e prazo) | Formais + revisão periódica | Formais + revalidação automática |
 | Repositório interno | Recomendado | Obrigatório | Obrigatório + assinatura e *provenance attestation* |
-| Bibliotecas copiadas | Proibidas (política) | Auditoria periódica | Enforcement CI/CD + bloqueio |
+| Bibliotecas copiadas | Proibidas (política) | Auditoria periódica + bloqueio CI/CD | Enforcement CI/CD + bloqueio |
 | Auditoria de libs copiadas | Política documentada; mensal | Scanner automático; quinzenal + bloqueio CI/CD | Scanner automático; semanal + bloqueio CI/CD |
 | Validação de licenças | Manual, ad hoc | Automática com alerta | Automática com bloqueio (exceto exceções formais) |
 | Bots / automação de patching | Opcional | Ativos + *auto-merge* só de *patch*/segurança com *gates* verdes, registo rastreável e declarado na política; *minor/major* com revisão humana | Ativos + *impact analysis*, *canary* e rollback |

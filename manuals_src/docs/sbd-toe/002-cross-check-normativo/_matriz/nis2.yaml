@@ -84,7 +84,7 @@ itens:
       en: it is submitted for formal approval by senior management, with version, date and approver recorded before it comes into force
   - tipo: requisito
     alvo: GOV-011
-    niveis: [L2, L3]
+    niveis: [L1, L2, L3]
     ficheiro: 010-sbd-manual/14-governanca-contratacao/addon/00-catalogo-requisitos.md
     ancora: catálogo-gov---governação-e-contratação
     citacao:
@@ -564,7 +564,7 @@ itens:
       en: MTTD and MTTR measured, reported and compared with previous cycles
   - tipo: requisito
     alvo: GOV-011
-    niveis: [L2, L3]
+    niveis: [L1, L2, L3]
     ficheiro: 010-sbd-manual/14-governanca-contratacao/addon/00-catalogo-requisitos.md
     ancora: catálogo-gov---governação-e-contratação
     citacao:
@@ -617,7 +617,7 @@ itens:
       en: completes security onboarding before operating autonomously
   - tipo: requisito
     alvo: TRN-007
-    niveis: [L1, L2, L3]
+    niveis: [L2, L3]
     ficheiro: 010-sbd-manual/13-formacao-onboarding/addon/00-catalogo-requisitos.md
     ancora: catálogo-trn---formação-e-onboarding
     citacao:
@@ -2365,7 +2365,7 @@ itens:
       en: Contracts with suppliers, outsourcing and contractors include security clauses proportional to the risk level
   - tipo: requisito
     alvo: TRN-007
-    niveis: [L1, L2, L3]
+    niveis: [L2, L3]
     ficheiro: 010-sbd-manual/13-formacao-onboarding/addon/00-catalogo-requisitos.md
     ancora: catálogo-trn---formação-e-onboarding
     citacao:
@@ -2530,7 +2530,7 @@ itens:
       en: Each application has a criticality classification formalised according to the axes of exposure, data sensitivity and incident impact
   - tipo: requisito
     alvo: CLA-007
-    niveis: [L2, L3]
+    niveis: [L1, L2, L3]
     ficheiro: 010-sbd-manual/01-classificacao-aplicacoes/addon/00-catalogo-requisitos.md
     ancora: catálogo-cla---classificação-de-aplicações
     citacao:
@@ -2741,7 +2741,7 @@ itens:
       en: Action plan for identified deviations (owner, deadline, priority)
   - tipo: requisito
     alvo: GOV-011
-    niveis: [L2, L3]
+    niveis: [L1, L2, L3]
     ficheiro: 010-sbd-manual/14-governanca-contratacao/addon/00-catalogo-requisitos.md
     ancora: catálogo-gov---governação-e-contratação
     citacao:
@@ -2786,7 +2786,7 @@ itens:
       en: Report for CISO / Executive Management
   - tipo: requisito
     alvo: GOV-011
-    niveis: [L2, L3]
+    niveis: [L1, L2, L3]
     ficheiro: 010-sbd-manual/14-governanca-contratacao/addon/00-catalogo-requisitos.md
     ancora: catálogo-gov---governação-e-contratação
     citacao:
@@ -6220,7 +6220,7 @@ itens:
       en: MTTD and MTTR measured, reported and compared with previous cycles
   - tipo: requisito
     alvo: GOV-011
-    niveis: [L2, L3]
+    niveis: [L1, L2, L3]
     ficheiro: 010-sbd-manual/14-governanca-contratacao/addon/00-catalogo-requisitos.md
     ancora: catálogo-gov---governação-e-contratação
     citacao:
@@ -6330,7 +6330,7 @@ itens:
       en: This policy applies to all staff with technical functions
   - tipo: requisito
     alvo: TRN-007
-    niveis: [L1, L2, L3]
+    niveis: [L2, L3]
     ficheiro: 010-sbd-manual/13-formacao-onboarding/addon/00-catalogo-requisitos.md
     ancora: catálogo-trn---formação-e-onboarding
     citacao:
@@ -6815,7 +6815,7 @@ itens:
       en: Individual statement of responsibility and confidentiality
   - tipo: requisito
     alvo: TRN-007
-    niveis: [L1, L2, L3]
+    niveis: [L2, L3]
     ficheiro: 010-sbd-manual/13-formacao-onboarding/addon/00-catalogo-requisitos.md
     ancora: catálogo-trn---formação-e-onboarding
     citacao:

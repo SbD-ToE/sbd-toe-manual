@@ -936,7 +936,7 @@ itens:
   resposta:
   - tipo: requisito
     alvo: CLA-007
-    niveis: [L2, L3]
+    niveis: [L1, L2, L3]
     ficheiro: 010-sbd-manual/01-classificacao-aplicacoes/addon/00-catalogo-requisitos.md
     ancora: catálogo-cla---classificação-de-aplicações
     citacao:
@@ -1409,7 +1409,7 @@ itens:
       en: AI BOM generated per *build* in a standardised format
   - tipo: requisito
     alvo: DEP-013
-    niveis: [L2, L3]
+    niveis: [L1, L2, L3]
     ficheiro: 010-sbd-manual/05-dependencias-sbom-sca/addon/00-catalogo-requisitos.md
     ancora: catálogo-dep---dependências-sbom-e-sca
     citacao:
@@ -1621,7 +1621,7 @@ itens:
       en: Significant changes trigger a new review
   - tipo: requisito
     alvo: DEP-013
-    niveis: [L2, L3]
+    niveis: [L1, L2, L3]
     ficheiro: 010-sbd-manual/05-dependencias-sbom-sca/addon/00-catalogo-requisitos.md
     ancora: catálogo-dep---dependências-sbom-e-sca
     citacao:
@@ -2060,7 +2060,7 @@ itens:
   resposta:
   - tipo: requisito
     alvo: DEP-013
-    niveis: [L2, L3]
+    niveis: [L1, L2, L3]
     ficheiro: 010-sbd-manual/05-dependencias-sbom-sca/addon/00-catalogo-requisitos.md
     ancora: catálogo-dep---dependências-sbom-e-sca
     citacao:
@@ -2113,7 +2113,7 @@ itens:
   resposta:
   - tipo: requisito
     alvo: DEP-013
-    niveis: [L2, L3]
+    niveis: [L1, L2, L3]
     ficheiro: 010-sbd-manual/05-dependencias-sbom-sca/addon/00-catalogo-requisitos.md
     ancora: catálogo-dep---dependências-sbom-e-sca
     citacao:
@@ -2187,7 +2187,7 @@ itens:
   resposta:
   - tipo: requisito
     alvo: DEP-013
-    niveis: [L2, L3]
+    niveis: [L1, L2, L3]
     ficheiro: 010-sbd-manual/05-dependencias-sbom-sca/addon/00-catalogo-requisitos.md
     ancora: catálogo-dep---dependências-sbom-e-sca
     citacao:
@@ -4758,7 +4758,7 @@ itens:
       en: Classification reassessment after a significant change event
   - tipo: requisito
     alvo: DEP-013
-    niveis: [L2, L3]
+    niveis: [L1, L2, L3]
     ficheiro: 010-sbd-manual/05-dependencias-sbom-sca/addon/00-catalogo-requisitos.md
     ancora: catálogo-dep---dependências-sbom-e-sca
     citacao:

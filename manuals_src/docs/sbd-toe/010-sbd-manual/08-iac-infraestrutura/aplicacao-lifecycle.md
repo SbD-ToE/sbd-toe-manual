@@ -268,7 +268,7 @@ Registry de módulos, policy de whitelist, SBOM, registos de aprovação, histó
 **⚖️ Proporcionalidade.**
 | Nível | Obrigatório? | Ajustes |
 |---|---:|---|
-| L1 | Sim | Versionamento + pinning (Política 21 §6.1); whitelist recomendada (IAC-004 a partir de L2) |
+| L1 | Sim | Versionamento + pinning (Política 21 §6.1; IAC-004); whitelist recomendada |
 | L2 | Sim | Whitelist + validação automática + SBOM + digest verificado |
 | L3 | Sim | Whitelist + validação + SBOM + attestation e revisão AppSec; denylist ativa |
 
@@ -683,7 +683,7 @@ Calendário de mudança; registos de aprovação; *logs* de *apply*.
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
 |---|---|---|---|
-| Deploy / Operação | `plan` aprovado para uma alteração em `prod` | GRC / Compliance + AppSec Engineers + Auditores Internos | `apply` só com as aprovações da Política 22 §4.2; em L3, só na janela autorizada |
+| Deploy / Operação | `plan` aprovado para uma alteração em `prod` | Tech Lead + DevOps / SRE (L1); DevOps / SRE + AppSec Engineer (L2/L3), conforme a Política 22 §4.2 | `apply` só com as aprovações da Política 22 §4.2; em L3, só na janela autorizada |
 
 ---
 

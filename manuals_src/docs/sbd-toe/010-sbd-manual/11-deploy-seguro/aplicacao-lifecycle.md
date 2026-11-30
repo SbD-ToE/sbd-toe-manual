@@ -65,7 +65,7 @@ Como **DevOps/SRE**, quero **executar *deploy* apenas de artefactos assinados e 
   **Então** o *deploy* é bloqueado
 
 **Checklist.**  
-- [ ] Assinatura validada (ex.: cosign / in-toto), obrigatória a partir de L2; em L1, *hash* verificado e assinatura recomendada  
+- [ ] Assinatura validada (ex.: cosign / in-toto), obrigatória a partir de L2 (Política 25 §3); em L1, *hash* verificado e assinatura recomendada  
 - [ ] SBOM anexo ao artefacto  
 - [ ] Proveniência verificada  
 :::
@@ -724,7 +724,7 @@ Como **DevOps / SRE**, quero **separar execução automática de ações irrever
 
 **Artefactos & evidências.** Registo de autorização, logs de execução, identidade do decisor.
 
-> **Nota de IA:** O princípio desta história — separar a ação automática da autorização humana registada — vale também para as ações irreversíveis de agentes AI, isto é, para os tool-calls destrutivos ou com efeito externo de um agente A2+. Um agente nestes níveis executa ações com efeito real em sistemas externos, e um prompt injection no canal do agente não deve bastar para aprovar a ação; por isso a ARC-015 exige aprovação humana out-of-band para ações com efeito destrutivo ou em sistemas externos críticos. Num agente, a autorização segue o nível de autonomia do mandate, e não os níveis L1–L3 desta história: por ação destrutiva em A2, pós-facto e dentro do scope acordado em A3, e pelo mandate em A4 (Cap. 02, [níveis de autonomia](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#niveis-autonomia); Política 38 §8). O mesmo princípio está na [07-US-18](/sbd-toe/sbd-manual/cicd-seguro/aplicacao-lifecycle#us-18---não-repúdio-e-ownership-de-promoções-ações-irreversíveis) (owner humano nominal em cada promoção) e na [12-US-18](/sbd-toe/sbd-manual/monitorizacao-operacoes/aplicacao-lifecycle#us-18---governação-de-automação-soar-e-kill-switch-de-alertas) (ações irreversíveis de SOAR nunca automáticas). A 02-US-18, a 04-US-16 e a 07-US-19 remetem para esta história.
+> **Nota de IA:** O princípio desta história — separar a ação automática da autorização humana registada — vale também para as ações irreversíveis de agentes AI, isto é, para os tool-calls destrutivos ou com efeito externo de um agente A2+. Um agente nestes níveis executa ações com efeito real em sistemas externos, e um prompt injection no canal do agente não deve bastar para aprovar a ação; por isso a ARC-015 exige aprovação humana out-of-band para ações com efeito destrutivo ou em sistemas externos críticos. Num agente, a autorização segue o nível de autonomia do mandate, e não os níveis L1–L3 desta história: por ação destrutiva em A2, pós-facto e dentro do scope acordado em A3, e pelo mandate em A4 (Cap. 02, [níveis de autonomia](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#niveis-autonomia)). O mesmo princípio está na [07-US-18](/sbd-toe/sbd-manual/cicd-seguro/aplicacao-lifecycle#us-18---não-repúdio-e-ownership-de-promoções-ações-irreversíveis) (owner humano nominal em cada promoção) e na [12-US-18](/sbd-toe/sbd-manual/monitorizacao-operacoes/aplicacao-lifecycle#us-18---governação-de-automação-soar-e-kill-switch-de-alertas) (ações irreversíveis de SOAR nunca automáticas). A 02-US-18, a 04-US-16 e a 07-US-19 remetem para esta história.
 
 **Proporcionalidade L1–L3.**  
 | L1 | L2 | L3 |
@@ -803,7 +803,7 @@ Como **DevOps / SRE** e **AppSec**, quero que o *release* de sistemas com agente
 - [ ] Procedimento de *rollback* de *system prompt* / *skill file* independente (revert do *commit* dos *skill files* não obriga a redeploy aplicacional se o *runtime* lê dinamicamente do *registry*)
 - [ ] *System prompts* e *skill files* lidos em *runtime* têm versão (commit SHA, Policy 39 §5) e *hash* fixados na *release*
 - [ ] Em L2/L3: estratégia *canary* configurada para promoções de modelo: fracção inicial (tipicamente 5–10%), critérios de promoção (taxa de erro, *off-policy events*, latência, *user satisfaction* quando disponível), critérios de *rollback* automático
-- [ ] Em L3: *gate* automático que desce o `autonomy_level` quando a *eval suite* não confirma o nível pretendido (cross-link [Policy 38](/sbd-toe/assets/policies/policy-mandates-agentes) §5.4)
+- [ ] Em L3: *gate* automático que desce o `autonomy_level` quando a *eval suite* não confirma o nível pretendido (cross-link [Policy 38](/sbd-toe/assets/policies/policy-mandates-agentes))
 - [ ] *Release notes* incluem versão de modelo, versão de *skill files*, *eval suite* version, `mandate_ref`
 
 :::
@@ -824,7 +824,7 @@ Como **DevOps / SRE** e **AppSec**, quero que o *release* de sistemas com agente
 |---|---|---|
 | L1 | Recomendado | *Eval gate* simples; *rollback* de modelo pode partilhar pipeline com aplicação |
 | L2 | Sim para A1+ | *Eval gate* completo; *rollback* de modelo independente documentado e testado ([US-12](#us-12---rollback-estruturado-por-tipo-binário-configuração-bd-infra)); *canary* obrigatório em mudança de versão maior (DPL-011; [US-10](#us-10---deploy-progressivo-com-estratégias-canaryblue-green)) |
-| L3 | Sim para A1+ | *Eval gate* completo + *canary* obrigatório em mudança de versão maior + auditoria do `eval_run_id` |
+| L3 | Sim para A1+ | Igual a L2 + *gate* de demoção automática de autonomia (DPL-011) + auditoria do `eval_run_id` |
 
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
@@ -953,7 +953,7 @@ Estes artefactos constituem a evidência objetiva necessária para auditorias e 
 | `CHANGELOG.md` e *tags* Git | Versionamento + metadata de *release* |
 | Configuração de *rollout* progressivo | Configuração + métricas por etapa |
 | Validações técnicas pré-deploy | Relatórios + decisões de *findings* + evidência |
-| Procedimentos de *rollback* por tipo | Documentos + testes trimestrais |
+| Procedimentos de *rollback* por tipo | Documentos + testes periódicos (anuais em L1, trimestrais em L2/L3) |
 
 ---
 

@@ -304,7 +304,7 @@ Como **Developer**, quero atualizar a baseline arquitetural quando ocorrem alter
 **Proporcionalidade por risco.**
 | Nível | Obrigatório? | Ajustes |
 |---|---|---|
-| L1 | Sim | Apenas alterações estruturais relevantes; diagrama de arquitetura atualizado (ARC-010) |
+| L1 | Sim (só o diagrama) | Obrigatório apenas o diagrama de arquitetura atualizado (ARC-010); o resto é recomendado, nas alterações estruturais relevantes |
 | L2 | Sim | Todas as alterações significativas |
 | L3 | Sim | Todas + revisão independente quando aplicável |
 
@@ -781,7 +781,7 @@ Como **Software Architect** e **AppSec Engineer**, quero validar que a arquitect
 | Subida de nível | Promoção A2→A3 ou A3→A4 | AppSec Engineer (+ GRC / Compliance em A3; + CISO em A4) | Antes da nova activação |
 | Revisão periódica | `review_cadence` do *mandate* | AppSec Engineer | Conforme cadência (anual A2; semestral A3; trimestral A4) |
 
-> **Referência:** Num agente, a autorização de uma ação irreversível segue o nível de autonomia do *mandate*, e não os níveis L1–L3 da [11-US-16](/sbd-toe/sbd-manual/deploy-seguro/aplicacao-lifecycle#us-16---separação-entre-ação-automática-e-autorização-irreversível): por ação destrutiva em A2, pós-facto e dentro do *scope* acordado em A3, e pelo *mandate* em A4 ([níveis A0–A4](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#niveis-autonomia); Política 38 §8). O princípio de separar a ação automática da autorização humana registada é o mesmo da 11-US-16, da [07-US-18](/sbd-toe/sbd-manual/cicd-seguro/aplicacao-lifecycle#us-18---não-repúdio-e-ownership-de-promoções-ações-irreversíveis) e da [12-US-18](/sbd-toe/sbd-manual/monitorizacao-operacoes/aplicacao-lifecycle#us-18---governação-de-automação-soar-e-kill-switch-de-alertas).
+> **Referência:** Num agente, a autorização de uma ação irreversível segue o nível de autonomia do *mandate*, e não os níveis L1–L3 da [11-US-16](/sbd-toe/sbd-manual/deploy-seguro/aplicacao-lifecycle#us-16---separação-entre-ação-automática-e-autorização-irreversível): por ação destrutiva em A2, pós-facto e dentro do *scope* acordado em A3, e pelo *mandate* em A4 ([níveis A0–A4](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#niveis-autonomia)). O princípio de separar a ação automática da autorização humana registada é o mesmo da 11-US-16, da [07-US-18](/sbd-toe/sbd-manual/cicd-seguro/aplicacao-lifecycle#us-18---não-repúdio-e-ownership-de-promoções-ações-irreversíveis) e da [12-US-18](/sbd-toe/sbd-manual/monitorizacao-operacoes/aplicacao-lifecycle#us-18---governação-de-automação-soar-e-kill-switch-de-alertas).
 
 **Ligações úteis.**
 - 🔗 [`ARC-015` — agente como *principal* isolado](./addon/catalogo-requisitos-arquitetura#arc-015)

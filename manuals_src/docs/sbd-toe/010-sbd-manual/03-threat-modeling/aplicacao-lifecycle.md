@@ -719,7 +719,7 @@ Como **AppSec Engineer** e **Arquitetos de Software**, quero reconhecer e tratar
 | Integração em CI/CD              | Não aplicável                            | Gate não-bloqueante com alerta e obrigação de revisão (US-05) | Automação integrada e bloqueante                                 |
 | Risco aceite                     | Registo simplificado, obrigatório quando exista risco aceite | Documentado                                    | Formal, aprovado pela alçada da Política 03 §7 e com sunset definido |
 | Automação / Reutilização         | Não aplicável                            | Recomendado (ferramenta ou script)             | Obrigatório (ferramenta centralizada, integração contínua)       |
-| **Análise LINDDUN (privacidade)**| Obrigatória em forma leve se houver dados pessoais (THR-003) | Obrigatória se houver dados pessoais           | Obrigatória se houver dados pessoais, com revisão por DPO        |
+| **Análise LINDDUN (privacidade)**| Obrigatória em forma leve se houver dados pessoais (THR-003) | Obrigatória se houver dados pessoais           | Sempre obrigatória, com revisão por DPO                          |
 
 ---
 

@@ -126,7 +126,7 @@ Situações de incidente activo em produção podem requerer uma release de corr
 | Tech Lead | Coordenar o processo de release; verificar checklist; aprovar em L1/L2 |
 | AppSec Engineer | Verificar estado dos findings e exceções; aprovar em L2/L3; validar risco residual |
 | Security Officer / CISO | Aprovar releases com risco residual significativo em L3; ser notificado de overrides |
-| Product Manager | Apresentar justificação de negócio quando existe conflito entre prazo e segurança |
+| Product Owner | Definir os critérios de aceitação de segurança da release; apresentar justificação de negócio quando existe conflito entre prazo e segurança |
 | DevOps / SRE | Executar o deploy após aprovação registada; não iniciar deploy sem aprovação |
 | GRC / Compliance | Auditar registos de aprovação; verificar rastreabilidade; relatórios de conformidade |
 

@@ -51,7 +51,7 @@ A **autorização de uso**, a **promoção entre ambientes** e a **concessão de
 - quem decidiu (role e identidade);
 - com base em que sinais (links para logs/relatórios);
 - qual o âmbito (imagem/digest, namespace, workload);
-- em L2/L3, qual a validade (TTL / condição de expiração);
+- qual a validade (TTL / condição de expiração);
 - que medidas compensatórias foram aplicadas (se existir exceção).
 
 Os user stories US-15 a US-17 operacionalizam estes gates.
@@ -442,7 +442,7 @@ Como **DevOps + AppSec**, quero impor allowlist de registries confiáveis e ***e
 | Nível | Obrigatório? | Ajustes |
 |---|---:|---|
 | L1 | Sim | Allowlist de origens aprovadas para imagens base, com rejeição de origem não aprovada; aviso para restantes registries não confiáveis; acesso ao registry autenticado e rastreado (CNT-011) |
-| L2 | Sim | Allowlist com bloqueio por origem; referência por digest obrigatória (Política 23 §3.1) |
+| L2 | Sim | Allowlist com bloqueio por origem; referência por digest obrigatória (Política 23 §3.1 para a imagem base; Política 25 §3 para o artefacto a implantar) |
 | L3 | Sim | Allowlist restritivo + digest-only obrigatório + assinatura verificada |
 
 **Integração no SDLC.**  
@@ -856,7 +856,7 @@ Como **DevOps / SRE + AppSec Engineer**, quero gerir um catálogo de Golden Base
 **Checklist.**  
 - [ ] Catálogo versionado em Git (imagem, digest/tag, owner, data aprovação, revisão, estado: active/deprecated/revoked)
 - [ ] Critérios mínimos de aprovação documentados (SBOM, scan, proveniência quando aplicável, EOL conhecido)
-- [ ] Cadência de revisão definida (L2: trimestral; L3: mensal ou por evento)
+- [ ] Cadência de revisão definida (L2: semestral; L3: mensal ou por evento)
 - [ ] Processo de revogação com gatilhos e comunicação (inclui rollback/patch plan)
 - [ ] Bloqueio automático em L2/L3 para bases revogadas (admission/pipeline gate)
 
@@ -1012,7 +1012,7 @@ Como **DevOps / SRE + AppSec Engineer**, quero que os pesos de modelos *self-hos
   **Então** valida o hash SHA-256 declarado no AI BOM e recusa carregar se divergir (recomendado em L1)  
 - **Dado** pesos a servir em produção numa aplicação L3  
   **Quando** o *inference runtime* os carrega  
-  **Então** verifica a assinatura ou a proveniência dos pesos e recusa carregar se for inválida ou ausente  
+  **Então** recomenda-se que verifique a assinatura ou a proveniência dos pesos e registe o resultado (prática recomendada, não bloqueante)  
 - **Dado** um *download* de pesos do *artifact registry*  
   **Quando** ocorre  
   **Então** é limitado a *service accounts* dos runtimes e operadores autorizados, com registo de quem/quando/ambiente  
@@ -1020,7 +1020,7 @@ Como **DevOps / SRE + AppSec Engineer**, quero que os pesos de modelos *self-hos
 **Checklist.**  
 - [ ] Pesos encriptados *at-rest* com chave no cofre (não em claro no *volume*)  
 - [ ] Em L2/L3: hash SHA-256 declarado no AI BOM (`DEP-012`) e validado no *startup* do runtime (recomendado em L1)  
-- [ ] Em L3: assinatura ou proveniência dos pesos verificada antes de servir  
+- [ ] Em L3 (recomendado): assinatura ou proveniência dos pesos verificada antes de servir  
 - [ ] Acesso ao *artifact registry* de pesos restrito a *service accounts* + operadores (não toda a equipa)  
 - [ ] Auditoria de *download* (quem, quando, que ambiente) — obrigatória em L3 e para modelos sob licença com restrições  
 
@@ -1033,13 +1033,13 @@ Como **DevOps / SRE + AppSec Engineer**, quero que os pesos de modelos *self-hos
 **Proporcionalidade L1–L3.**  
 | L1 | L2 | L3 |
 |----|----|----|
-| Encriptação e hash no *startup* recomendados; acesso restrito básico | Encriptação *at-rest* + hash no *startup* obrigatórios; acesso por *service account* | Tudo de L2 + assinatura ou proveniência dos pesos verificada + auditoria de *download* obrigatória + revogação rápida de acesso |
+| Encriptação e hash no *startup* recomendados; acesso restrito básico | Encriptação *at-rest* + hash no *startup* obrigatórios; acesso por *service account* | Tudo de L2 + auditoria de *download* obrigatória + revogação rápida de acesso; assinatura ou proveniência dos pesos verificada (recomendado) |
 
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
 |------|---------|-------------|-----|
 | Build/Provisionamento | Publicação/atualização de pesos no registry | DevOps / SRE + AppSec Engineer | Antes de servir |
-| Produção | *Startup* do runtime | Runtime (automático) | Em L2/L3: bloqueante se o hash divergir; em L3, também sem assinatura ou proveniência válida |
+| Produção | *Startup* do runtime | Runtime (automático) | Em L2/L3: bloqueante se o hash divergir; em L3, verificação de assinatura ou proveniência recomendada (não bloqueante) |
 
 **Ligações úteis.** [Inferência AI Self-Hosted](/sbd-toe/sbd-manual/containers-imagens/addon/self-hosted-inference)
 

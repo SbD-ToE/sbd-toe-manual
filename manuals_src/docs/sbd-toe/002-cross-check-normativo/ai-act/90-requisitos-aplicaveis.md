@@ -85,7 +85,7 @@ Legenda: ✔ selecção base do nível; ▲ elevado ou acrescentado pelo regime 
 | `CLA-004` | Critérios de reclassificação documentados e monitorizados | ✔ | ✔ | ✔ | — |
 | `CLA-005` | Ciclo periódico de revisão de classificação diferenciado por nível | ✔ | ✔ | ✔ | — |
 | `CLA-006` | Reavaliação de classificação após evento de mudança significativa | ✔ | ✔ | ✔ | — |
-| `CLA-007` | Risco residual com compensação formalizada, owner e TTL | — | ✔ | ✔ | — |
+| `CLA-007` | Risco residual com compensação formalizada, owner e TTL | ✔ | ✔ | ✔ | — |
 | `CLA-008` | Inventário de aplicações actualizado e acessível para auditoria | ✔ | ✔ | ✔ | — |
 | `AUT-001` | MFA obrigatório | — | ✔ | ✔ | — |
 | `AUT-002` | Política de passwords | ✔ | ✔ | ✔ | — |
@@ -252,7 +252,7 @@ Legenda: ✔ selecção base do nível; ▲ elevado ou acrescentado pelo regime 
 | `DEP-010` | Rastreabilidade SBOM → vulnerabilidade → correcção | — | ✔ | ✔ | — |
 | `DEP-011` | Inventário e proveniência de dependências AI/ML | ▲ | ▲ | ▲ | CTX-AIA-RE-P06 |
 | `DEP-012` | AI BOM gerado por build em formato standardizado | ▲ | ▲ | ▲ | CTX-AIA-RE-P07 |
-| `DEP-013` | Versão pinned explícita para modelos AI e providers | — | ✔ | ✔ | — |
+| `DEP-013` | Versão pinned explícita para modelos AI e providers | ✔ | ✔ | ✔ | — |
 | `DEP-014` | Lista de providers AI aprovados com classificação de risco | — | ✔ | ✔ | — |
 | `DEV-001` | Guidelines de código seguro versionadas e aprovadas por stack | ✔ | ✔ | ✔ | — |
 | `DEV-002` | Linters e rulesets de segurança configurados e enforced | ✔ | ✔ | ✔ | — |
@@ -277,7 +277,7 @@ Legenda: ✔ selecção base do nível; ▲ elevado ou acrescentado pelo regime 
 | `IAC-001` | Backend remoto autenticado com locking activo | — | ✔ | ✔ | — |
 | `IAC-002` | Ambientes segregados e versionados | ✔ | ✔ | ✔ | — |
 | `IAC-003` | Validações automáticas obrigatórias em pipeline | ✔ | ✔ | ✔ | — |
-| `IAC-004` | Módulos reutilizados com origem confiável e versão imutável | — | ✔ | ✔ | — |
+| `IAC-004` | Módulos reutilizados com origem confiável e versão imutável | ✔ | ✔ | ✔ | — |
 | `IAC-005` | Histórico completo com versionamento, tags e releases | ✔ | ✔ | ✔ | — |
 | `IAC-006` | Convenções formais de naming, tagging e layout | — | ✔ | ✔ | — |
 | `IAC-007` | Plan rastreável e aprovado antes de qualquer apply | — | ✔ | ✔ | — |
@@ -319,7 +319,7 @@ Legenda: ✔ selecção base do nível; ▲ elevado ou acrescentado pelo regime 
 | `DPL-008` | Monitorização activa durante e após deploy | — | ✔ | ✔ | — |
 | `DPL-009` | Deploy progressivo com contenção de impacto para aplicações críticas | — | — | ✔ | — |
 | `DPL-010` | Release gates para sistemas com agentes AI | — | ✔ | ✔ | — |
-| `DPL-011` | Canary e demoção de autonomia no release de modelos | — | — | ✔ | — |
+| `DPL-011` | Canary e demoção de autonomia no release de modelos | — | ✔ | ✔ | — |
 | `OPS-001` | Logging estruturado e persistente para todos os componentes em produção | ✔ | ✔ | ✔ | — |
 | `OPS-002` | Catálogo de eventos críticos de segurança definido e verificado | ✔ | ✔ | ✔ | — |
 | `OPS-003` | Retenção de logs conforme política e requisitos regulatórios | ▲ | ▲ | ▲ | CTX-AIA-RE-P03 |
@@ -343,12 +343,12 @@ Legenda: ✔ selecção base do nível; ▲ elevado ou acrescentado pelo regime 
 | `TRN-004` | Acesso a ambientes críticos condicionado a onboarding validado | ✔ | ✔ | ✔ | — |
 | `TRN-005` | Formação de segurança contínua para equipas em projectos L2 e L3 | — | ✔ | ✔ | — |
 | `TRN-006` | Conteúdo formativo versionado e actualizado após triggers definidos | — | ✔ | ✔ | — |
-| `TRN-007` | Onboarding de segurança equivalente para terceiros e contratados | ✔ | ✔ | ✔ | — |
+| `TRN-007` | Onboarding de segurança equivalente para terceiros e contratados | — | ✔ | ✔ | — |
 | `TRN-008` | Programa formal de Security Champions em equipas L3 | — | — | ✔ | — |
 | `TRN-009` | KPIs de formação definidos, recolhidos e accionados | — | ✔ | ✔ | — |
 | `GOV-001` | Modelo formal de governação de segurança aprovado | ✔ | ✔ | ✔ | — |
 | `GOV-002` | Ownership de segurança atribuído por aplicação ou projecto | ✔ | ✔ | ✔ | — |
-| `GOV-003` | Alçadas de aprovação definidas e conhecidas por nível de risco | — | ✔ | ✔ | — |
+| `GOV-003` | Alçadas de aprovação definidas e conhecidas por nível de risco | ✔ | ✔ | ✔ | — |
 | `GOV-004` | Processo formal de gestão de excepções activo | ✔ | ✔ | ✔ | — |
 | `GOV-005` | Excepções com validade, monitorização e revalidação obrigatória | — | ✔ | ✔ | — |
 | `GOV-006` | Cláusulas de segurança proporcionais ao risco em contratos com terceiros | ✔ | ✔ | ✔ | — |
@@ -356,7 +356,7 @@ Legenda: ✔ selecção base do nível; ▲ elevado ou acrescentado pelo regime 
 | `GOV-008` | Rastreabilidade organizacional de decisões de segurança por aplicação | — | ✔ | ✔ | — |
 | `GOV-009` | Evidência de decisões rastreável, referenciável e retida | ✔ | ✔ | ✔ | — |
 | `GOV-010` | Ciclo de validação contínua e revisão periódica de conformidade | — | ✔ | ✔ | — |
-| `GOV-011` | KPIs de governação definidos, recolhidos e reportados | — | ✔ | ✔ | — |
+| `GOV-011` | KPIs de governação definidos, recolhidos e reportados | ✔ | ✔ | ✔ | — |
 | `GOV-012` | Modelo de maturidade activo com evolução medida e planeada | — | — | ✔ | — |
 | `GOV-013` | Onboarding técnico e formação obrigatória pré-acesso de terceiros | — | ✔ | ✔ | — |
 | `GOV-014` | Revisão periódica de acesso aos sistemas de suporte (least privilege) | ✔ | ✔ | ✔ | — |
@@ -376,7 +376,7 @@ Legenda: ✔ selecção base do nível; ▲ elevado ou acrescentado pelo regime 
 | `CLA-004` | Critérios de reclassificação documentados e monitorizados | ✔ | ✔ | ✔ | — |
 | `CLA-005` | Ciclo periódico de revisão de classificação diferenciado por nível | ✔ | ✔ | ✔ | — |
 | `CLA-006` | Reavaliação de classificação após evento de mudança significativa | ✔ | ✔ | ✔ | — |
-| `CLA-007` | Risco residual com compensação formalizada, owner e TTL | — | ✔ | ✔ | — |
+| `CLA-007` | Risco residual com compensação formalizada, owner e TTL | ✔ | ✔ | ✔ | — |
 | `CLA-008` | Inventário de aplicações actualizado e acessível para auditoria | ✔ | ✔ | ✔ | — |
 | `AUT-001` | MFA obrigatório | — | ✔ | ✔ | — |
 | `AUT-002` | Política de passwords | ✔ | ✔ | ✔ | — |
@@ -543,7 +543,7 @@ Legenda: ✔ selecção base do nível; ▲ elevado ou acrescentado pelo regime 
 | `DEP-010` | Rastreabilidade SBOM → vulnerabilidade → correcção | — | ✔ | ✔ | — |
 | `DEP-011` | Inventário e proveniência de dependências AI/ML | — | ✔ | ✔ | — |
 | `DEP-012` | AI BOM gerado por build em formato standardizado | — | ✔ | ✔ | — |
-| `DEP-013` | Versão pinned explícita para modelos AI e providers | — | ✔ | ✔ | — |
+| `DEP-013` | Versão pinned explícita para modelos AI e providers | ✔ | ✔ | ✔ | — |
 | `DEP-014` | Lista de providers AI aprovados com classificação de risco | — | ✔ | ✔ | — |
 | `DEV-001` | Guidelines de código seguro versionadas e aprovadas por stack | ✔ | ✔ | ✔ | — |
 | `DEV-002` | Linters e rulesets de segurança configurados e enforced | ✔ | ✔ | ✔ | — |
@@ -568,7 +568,7 @@ Legenda: ✔ selecção base do nível; ▲ elevado ou acrescentado pelo regime 
 | `IAC-001` | Backend remoto autenticado com locking activo | — | ✔ | ✔ | — |
 | `IAC-002` | Ambientes segregados e versionados | ✔ | ✔ | ✔ | — |
 | `IAC-003` | Validações automáticas obrigatórias em pipeline | ✔ | ✔ | ✔ | — |
-| `IAC-004` | Módulos reutilizados com origem confiável e versão imutável | — | ✔ | ✔ | — |
+| `IAC-004` | Módulos reutilizados com origem confiável e versão imutável | ✔ | ✔ | ✔ | — |
 | `IAC-005` | Histórico completo com versionamento, tags e releases | ✔ | ✔ | ✔ | — |
 | `IAC-006` | Convenções formais de naming, tagging e layout | — | ✔ | ✔ | — |
 | `IAC-007` | Plan rastreável e aprovado antes de qualquer apply | — | ✔ | ✔ | — |
@@ -610,7 +610,7 @@ Legenda: ✔ selecção base do nível; ▲ elevado ou acrescentado pelo regime 
 | `DPL-008` | Monitorização activa durante e após deploy | — | ✔ | ✔ | — |
 | `DPL-009` | Deploy progressivo com contenção de impacto para aplicações críticas | — | — | ✔ | — |
 | `DPL-010` | Release gates para sistemas com agentes AI | — | ✔ | ✔ | — |
-| `DPL-011` | Canary e demoção de autonomia no release de modelos | — | — | ✔ | — |
+| `DPL-011` | Canary e demoção de autonomia no release de modelos | — | ✔ | ✔ | — |
 | `OPS-001` | Logging estruturado e persistente para todos os componentes em produção | ✔ | ✔ | ✔ | — |
 | `OPS-002` | Catálogo de eventos críticos de segurança definido e verificado | ✔ | ✔ | ✔ | — |
 | `OPS-003` | Retenção de logs conforme política e requisitos regulatórios | — | ✔ | ✔ | — |
@@ -634,12 +634,12 @@ Legenda: ✔ selecção base do nível; ▲ elevado ou acrescentado pelo regime 
 | `TRN-004` | Acesso a ambientes críticos condicionado a onboarding validado | ✔ | ✔ | ✔ | — |
 | `TRN-005` | Formação de segurança contínua para equipas em projectos L2 e L3 | — | ✔ | ✔ | — |
 | `TRN-006` | Conteúdo formativo versionado e actualizado após triggers definidos | — | ✔ | ✔ | — |
-| `TRN-007` | Onboarding de segurança equivalente para terceiros e contratados | ✔ | ✔ | ✔ | — |
+| `TRN-007` | Onboarding de segurança equivalente para terceiros e contratados | — | ✔ | ✔ | — |
 | `TRN-008` | Programa formal de Security Champions em equipas L3 | — | — | ✔ | — |
 | `TRN-009` | KPIs de formação definidos, recolhidos e accionados | — | ✔ | ✔ | — |
 | `GOV-001` | Modelo formal de governação de segurança aprovado | ✔ | ✔ | ✔ | — |
 | `GOV-002` | Ownership de segurança atribuído por aplicação ou projecto | ✔ | ✔ | ✔ | — |
-| `GOV-003` | Alçadas de aprovação definidas e conhecidas por nível de risco | — | ✔ | ✔ | — |
+| `GOV-003` | Alçadas de aprovação definidas e conhecidas por nível de risco | ✔ | ✔ | ✔ | — |
 | `GOV-004` | Processo formal de gestão de excepções activo | ✔ | ✔ | ✔ | — |
 | `GOV-005` | Excepções com validade, monitorização e revalidação obrigatória | — | ✔ | ✔ | — |
 | `GOV-006` | Cláusulas de segurança proporcionais ao risco em contratos com terceiros | ✔ | ✔ | ✔ | — |
@@ -647,7 +647,7 @@ Legenda: ✔ selecção base do nível; ▲ elevado ou acrescentado pelo regime 
 | `GOV-008` | Rastreabilidade organizacional de decisões de segurança por aplicação | — | ✔ | ✔ | — |
 | `GOV-009` | Evidência de decisões rastreável, referenciável e retida | ✔ | ✔ | ✔ | — |
 | `GOV-010` | Ciclo de validação contínua e revisão periódica de conformidade | — | ✔ | ✔ | — |
-| `GOV-011` | KPIs de governação definidos, recolhidos e reportados | — | ✔ | ✔ | — |
+| `GOV-011` | KPIs de governação definidos, recolhidos e reportados | ✔ | ✔ | ✔ | — |
 | `GOV-012` | Modelo de maturidade activo com evolução medida e planeada | — | — | ✔ | — |
 | `GOV-013` | Onboarding técnico e formação obrigatória pré-acesso de terceiros | — | ✔ | ✔ | — |
 | `GOV-014` | Revisão periódica de acesso aos sistemas de suporte (least privilege) | ✔ | ✔ | ✔ | — |

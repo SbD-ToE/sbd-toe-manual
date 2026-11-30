@@ -53,9 +53,9 @@ Os seguintes gates devem ser configurados no pipeline, com thresholds documentad
 | Gate | L1 | L2 | L3 |
 |---|---|---|---|
 | **Secret detection** (TruffleHog, Gitleaks, detect-secrets) | Alerta | Bloqueia qualquer finding | Bloqueia qualquer finding |
-| **SAST** (Semgrep, CodeQL, SonarQube, Bandit) | Bloqueia Critical | Bloqueia High/Critical | Bloqueia Medium+ |
+| **SAST** (Semgrep, CodeQL, SonarQube, Bandit) | Bloqueia High/Critical | Bloqueia High/Critical | Bloqueia Medium+ |
 | **Linters de segurança** por stack | Recomendado | Obrigatório | Obrigatório |
-| **SCA** (Dependency-Check, Trivy, Grype) | Bloqueia Critical | Bloqueia High/Critical | Bloqueia Medium+ |
+| **SCA** (Dependency-Check, Trivy, Grype) | Bloqueia High/Critical | Bloqueia High/Critical | Bloqueia Medium+ |
 | **Validação de licenças** | Recomendado | Obrigatório | Obrigatório |
 
 ### 4.2 Gates de build e artefactos {#42-gates-de-build-e-artefactos}
@@ -64,8 +64,8 @@ Os seguintes gates devem ser configurados no pipeline, com thresholds documentad
 |---|---|---|---|
 | **Geração de SBOM** por build | Obrigatório (básico) | Obrigatório (completo) | Obrigatório (completo + assinado) |
 | **Assinatura de artefactos** (Cosign ou equivalente) | Recomendado | Obrigatório | Obrigatório |
-| **Verificação de assinatura** antes de promoção | Obrigatório: hash do artefacto verificado (assinatura recomendada) | Obrigatório | Obrigatório |
-| **Scan de vulnerabilidades em imagens container** | Recomendado | Obrigatório | Obrigatório |
+| **Verificação de assinatura** antes de promoção | Obrigatório: hash do artefacto verificado (assinatura recomendada; DPL-002) | Obrigatório | Obrigatório |
+| **Scan de vulnerabilidades em imagens container** | Bloqueia Critical | Obrigatório | Obrigatório |
 
 ### 4.3 Regras gerais de gates {#43-regras-gerais-de-gates}
 

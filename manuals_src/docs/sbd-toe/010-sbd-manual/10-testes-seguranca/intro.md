@@ -98,7 +98,7 @@ A responsabilidade pelos testes é **coletiva**, mas cada papel tem responsabili
 | [Política de SAST em PR](/sbd-toe/assets/policies/policy-estrategia-testes) | Sim | Developer + DevOps / SRE | Execução automática em PRs, thresholds L1–L3 |
 | [Política de DAST e Fuzzing](/sbd-toe/assets/policies/policy-dast-fuzzing) | Recomendado | QA | DAST autenticado, fuzzing em endpoints críticos |
 | [Política de Gates CI/CD](/sbd-toe/assets/policies/policy-cicd-seguro) | Sim | DevOps / SRE + AppSec Engineer | Critérios formais, logs preservados, exceções registadas |
-| [Política de Release Seguro](/sbd-toe/assets/policies/policy-release-seguro) | Sim | Gestão Executiva + AppSec Engineer | Checklist de release e aceitação de risco documentada |
+| [Política de Release Seguro](/sbd-toe/assets/policies/policy-release-seguro) | Sim | Tech Lead + AppSec Engineer (aprovação); Product Owner (critérios) | Checklist de release e aceitação de risco documentada |
 | [Política de PenTesting Ofensivo](/sbd-toe/assets/policies/policy-pentesting) | Recomendado (L2), Obrigatório (L3) | AppSec Engineer | Âmbito por risco, relatórios técnicos e retests |
 
 Na versão impressa, consultar o **Anexo de Políticas Organizacionais do manual**.

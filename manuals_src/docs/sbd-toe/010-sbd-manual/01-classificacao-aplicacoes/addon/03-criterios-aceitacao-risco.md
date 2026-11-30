@@ -48,7 +48,7 @@ A decisão de aceitação de risco deve considerar, no mínimo:
 
 | Nível da aplicação         | Risco Residual Máximo Aceitável | Observações                                     |
 | -------------------------- | ------------------------------- | ----------------------------------------------- |
-| **L1** (baixa criticidade) | ≤ 9 (médio)                     | Aceitação informal possível                     |
+| **L1** (baixa criticidade) | ≤ 9 (médio)                     | Registo simplificado, aprovado pela alçada da Política 03 §7 |
 | **L2** (média criticidade) | ≤ 6 (baixo a médio)             | Requer validação formal e registo               |
 | **L3** (alta criticidade)  | ≤ 4 (baixo)                     | Exceção apenas com aprovação de gestor de risco |
 

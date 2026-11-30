@@ -46,7 +46,7 @@ Todos os alertas devem ser classificados por severidade, que determina o SLA de 
 
 ## 4. Runbooks obrigatórios {#4-runbooks-obrigatórios}
 
-Cada alerta configurado deve ter um **runbook** associado que guia a resposta:
+Cada alerta configurado deve ter um **runbook** associado que guia a resposta (obrigatório em L2/L3; recomendado em L1):
 
 | Conteúdo mínimo do runbook | Descrição |
 |---|---|

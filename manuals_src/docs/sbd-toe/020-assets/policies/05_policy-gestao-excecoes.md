@@ -188,7 +188,7 @@ O pipeline CI/CD e os processos de release devem, sempre que possível, impedir 
 | AppSec Engineer | Avaliar, aprovar e monitorizar exceções; garantir mitigação eficaz |
 | GRC / Compliance | Manter o registo centralizado; emitir relatórios periódicos; alertar sobre TTLs próximos |
 | CISO | Aprovar exceções de alto risco; supervisionar o programa de gestão de exceções |
-| Gestão de Produto | Participar nas decisões com impacto no negócio; assinar exceções que impliquem trade-offs de entrega |
+| Product Owner | Participar nas decisões com impacto no negócio; assinar exceções que impliquem trade-offs de entrega |
 
 ---
 

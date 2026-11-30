@@ -206,7 +206,7 @@ Como **DevOps / SRE**, quero **integrar gates automáticos no pipeline (SAST/SCA
 **Proporcionalidade por risco.**  
 | Nível | Política |
 |---|---|
-| L1 | Bloqueio de Critical (SAST, SCA e imagens) |
+| L1 | Bloqueio de Critical; High/Critical em SAST e SCA |
 | L2 | Bloqueio High/Critical |
 | L3 | Bloqueio Medium+ |
 
@@ -501,7 +501,7 @@ Como **AppSec Engineer + DevOps / SRE**, quero **centralizar todos os findings d
 - [ ] SLA definidos por severidade e Lx (Política 19 §4.3; p. ex. Crítico: 30 / 7 / 3 dias, Alto: 90 / 30 / 15 dias em L1 / L2 / L3)  
 - [ ] Dashboard públicos com KPIs (findings abertos, taxa de resolução, tempo médio)  
 - [ ] Integração com backlog (Jira/Azure Boards) para atribuição automática  
-- [ ] Exceções aprovadas pela alçada da Política 05 §6 (processo na 14-US-01); auditoria de exceções com dupla aprovação para L2/L3 (mais restritivo do que a política)  
+- [ ] Exceções aprovadas pela alçada da Política 05 §6 (processo na 14-US-01); auditoria de exceções em L2/L3  
 
 :::
 
@@ -512,7 +512,7 @@ Como **AppSec Engineer + DevOps / SRE**, quero **centralizar todos os findings d
 |---|---|---|
 | L1 | Centralização simples | Triagem manual, SLA por severidade obrigatório (Política 19 §4.3) |
 | L2 | Centralização com SLA | Estados formais, alertas por exceção |
-| L3 | Centralização + auditoria | SLA rigoroso, dupla aprovação, relatório mensal |
+| L3 | Centralização + auditoria | SLA rigoroso, exceções pela alçada da Política 05 §6, relatório mensal |
 
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
@@ -843,7 +843,7 @@ Como **DevOps / SRE**, quero **separar formalmente o sinal automático (resultad
 | Nível | Exigência |
 |---|---|
 | L1 | Override com registo de justificação, compensação, decisor e prazo |
-| L2 | Igual a L1 + *retest* planeado antes da expiração |
+| L2 | Igual a L1; *retest* planeado antes da expiração recomendado |
 | L3 | Igual a L2 + *retest* obrigatório; override de Critical não é possível |
 
 **Integração no SDLC.**  
@@ -1134,7 +1134,7 @@ Como **SecOps (SOC) + AppSec Engineer**, quero confirmar, depois de cada DAST, f
 
 **Checklist.**
 - [ ] Teste automático em CI que confirma a emissão dos eventos de segurança esperados (`OPS-002`)
-- [ ] Relatório de deteção do SecOps anexado à release depois de DAST, fuzzing ou pentest
+- [ ] Relatório de deteção do SecOps anexado à release depois de DAST, fuzzing ou pentest (recomendado)
 - [ ] Relatório de deteção separado do relatório de pentest
 - [ ] Pentest executado sem dependência do SecOps (INC-07)
 - [ ] Lacunas de deteção encaminhadas para a afinação das regras de alerta
@@ -1148,13 +1148,15 @@ Como **SecOps (SOC) + AppSec Engineer**, quero confirmar, depois de cada DAST, f
 **Proporcionalidade L1–L3.**
 | L1 | L2 | L3 |
 |----|----|----|
-| Recomendado, para os eventos P1 | Obrigatório em cada DAST | Igual a L2 + relatório de deteção em cada pentest, avaliado com os resultados do pentest |
+| Recomendado, para os eventos P1 | Recomendado em cada DAST | Igual a L2 + relatório de deteção recomendado em cada pentest, avaliado com os resultados do pentest |
+
+A evidência de emissão dos eventos críticos é obrigatória em todos os níveis pelo `OPS-002`; esta tabela gradua a confirmação da deteção e o relatório de deteção, que não têm requisito próprio no catálogo deste capítulo.
 
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
 |------|---------|-------------|-----|
 | CI | Execução do pipeline | SecOps + AppSec Engineer | Em cada build (teste de emissão de eventos) |
-| Release | DAST, fuzzing ou pentest concluído | SecOps (SOC) + AppSec Engineer | Relatório de deteção anexado antes da release |
+| Release | DAST, fuzzing ou pentest concluído | SecOps (SOC) + AppSec Engineer | Relatório de deteção anexado antes da release (recomendado) |
 
 **Ligações úteis.** [US-08 - PenTesting ofensivo baseado em risco](#us-08---pentesting-ofensivo-baseado-em-risco); [Política de PenTesting](/sbd-toe/assets/policies/policy-pentesting)
 
@@ -1188,7 +1190,7 @@ O objetivo é calibrar testes de acordo com a criticidade da aplicação:
 
 | Prática | L1 | L2 | L3 |
 |---------|----|----|----|
-| SAST | Bloqueio Critical | Bloqueio High/Critical | Bloqueio Medium+ |
+| SAST | Bloqueio High/Critical | Bloqueio High/Critical | Bloqueio Medium+ |
 | DAST | Manual, não obrigatório | Automático autenticado | Automático + cobertura ampliada |
 | **IAST** | **N/A** | **Recomendado (críticos)** | **Obrigatório (cobertura total)** |
 | Fuzzing | Opcional | Endpoints prioritários | Endpoints críticos |
@@ -1196,7 +1198,7 @@ O objetivo é calibrar testes de acordo com a criticidade da aplicação:
 | PenTesting | N/A | Anual + após alteração de arquitectura significativa | Anual + pré-produção obrigatório |
 | **Gestão findings** | **Backlog simples com SLA por severidade** | **Centralizado com SLA** | **Centralizado + auditoria** |
 | Release | Checklist simples + bloqueio Critical | Bloqueio High/Critical | Nenhum Critical; sem exceção (Políticas 03 §7 e 05 §6) |
-| Confirmação da deteção | Recomendado (eventos P1) | Em cada DAST | Em cada DAST + em cada pentest |
+| Confirmação da deteção | Recomendado (eventos P1) | Recomendado em cada DAST | Recomendado em cada DAST e em cada pentest |
 | Cobertura real e limitações | Recomendado | Obrigatório (TST-007) | Obrigatório + threshold de cobertura DAST bloqueante (Política 19 §3) |
 
 ---

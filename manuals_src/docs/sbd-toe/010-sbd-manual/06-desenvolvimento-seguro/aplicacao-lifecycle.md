@@ -224,7 +224,7 @@ Como **DevOps / SRE**, quero integrar linters e SAST no pipeline, para detetar f
 - [ ] Jobs configurados no pipeline  
 - [ ] Limiares (*thresholds*) de severidade definidos  
 - [ ] Relatórios arquivados de forma imutável  
-- [ ] Build falha em findings Critical (L1), High/Critical (L2) e Medium+ (L3), conforme a Política 17 §4.1  
+- [ ] Build falha em findings High/Critical (L1 e L2) e Medium+ (L3), conforme a Política 17 §4.1  
 - [ ] O PR só progride para “validado” quando G2 é satisfeito (evidência CI/CD)
 :::
 
@@ -235,7 +235,7 @@ Como **DevOps / SRE**, quero integrar linters e SAST no pipeline, para detetar f
 **Proporcionalidade por risco.**
 | Nível | Obrigatório? | Ajustes |
 |-------|--------------|---------|
-| L1    | Sim          | Linters de segurança + SAST com bloqueio de findings Critical |
+| L1    | Sim          | Linters de segurança + SAST com bloqueio de findings High/Critical |
 | L2    | Sim          | SAST completo + *gating* de severidade (bloqueio High/Critical) |
 | L3    | Sim          | SAST + validações adicionais (IaC/DAST) |
 
@@ -534,7 +534,7 @@ Como **Quality Assurance (QA)** e **DevOps / SRE**, quero **arquivar centralment
 - [ ] Repositório de evidências definido (preferencialmente WORM)  
 - [ ] Export automático por *build/release*  
 - [ ] Índice de evidências por aplicação e *commit*  
-- [ ] Política de retenção definida segundo a Política 06 §10: pacote de evidências de validação por *release* (índice + export assinado) 1 ano em L1, 2 anos em L2 e 3 anos em L3; relatórios de segurança por execução (SAST/DAST/SCA, fuzzing, scan de imagem, IaC) 30 dias, 90 dias e 1 ano; em produtos no âmbito do CRA, o pacote de evidências fica pelo menos 10 anos após a colocação no mercado ou o período de apoio, consoante o que for mais longo  
+- [ ] Política de retenção definida (1 ano em L1, 2 anos em L2, 3 anos em L3; em produtos no âmbito do CRA, pelo menos 10 anos após a colocação no mercado ou o período de apoio, consoante o que for mais longo)  
 - [ ] Acesso auditado e controlado
 :::
 
@@ -773,7 +773,7 @@ Como **AppSec Engineer**, quero que a proveniência de todo o código incorporad
 **Proporcionalidade L1–L3.**  
 | L1 | L2 | L3 |
 |----|----|----|
-| Proveniência sinalizada; SAST com baseline aprovada por AppSec e bloqueio Critical | Proveniência identificada + revisão humana para origem não interna; baseline aprovada por AppSec + thresholds por perfil | + *policy-as-code* do gate, auditoria periódica da baseline e dos perfis, retenção auditável dos desvios |
+| Proveniência sinalizada; SAST com baseline aprovada por AppSec e bloqueio High/Critical | Proveniência identificada + revisão humana para origem não interna; baseline aprovada por AppSec + thresholds por perfil | + *policy-as-code* do gate, auditoria periódica da baseline e dos perfis, retenção auditável dos desvios |
 
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
@@ -815,9 +815,9 @@ Como **Scrum Master / Team Lead**, quero **que a Definition of Done da equipa in
 **Proporcionalidade por risco.**
 | Nível | Obrigatório? | Ajustes |
 |-------|--------------|---------|
-| L1    | Sim          | Requisitos mínimos do nível (Cap. 02) |
-| L2    | Sim          | Requisitos mínimos do nível (Cap. 02) |
-| L3    | Sim          | Requisitos mínimos do nível (Cap. 02) |
+| L1    | Recomendado  | Requisitos mínimos do nível (Cap. 02) |
+| L2    | Recomendado  | Requisitos mínimos do nível (Cap. 02) |
+| L3    | Recomendado  | Requisitos mínimos do nível (Cap. 02) |
 
 **Integração no SDLC.**
 | Fase        | Trigger                                   | Responsável                                         | SLA |
@@ -859,7 +859,7 @@ Como **Scrum Master / Team Lead**, quero **que a Definition of Done da equipa in
 | Guidelines | Regras upstream | Curadas por stack | Auditadas e *policy-as-code* |
 | Revisão de código | Checklist básica | Dupla revisão | Revisão dedicada (inclui AppSec quando aplicável) |
 | Dependências | Validação simples | Validação formal | SBOM rastreável |
-| CI/CD | Linters de segurança + SAST (bloqueio Critical) | SAST obrigatório (bloqueio High/Critical) | SAST + IaC/DAST + políticas |
+| CI/CD | Linters de segurança + SAST (bloqueio High/Critical) | SAST obrigatório (bloqueio High/Critical) | SAST + IaC/DAST + políticas |
 | Exceções | Registo simples | Revalidação por sprint | Dupla aprovação |
 | GenIA | Revisão humana + gates SAST/SCA; registo opcional | + registo, licenças e constrangimentos obrigatórios | Revisão formal com AppSec, licenças e evidência reforçada |
 | Governação | Curadoria anual | Trimestral | Contínua e automatizada |
@@ -868,7 +868,7 @@ Como **Scrum Master / Team Lead**, quero **que a Definition of Done da equipa in
 | Validações Locais (US-12) | Obrigatório (linter de segurança local) | Obrigatório | Obrigatório + SAST leve |
 | Padrões Perigosos (US-13) | Críticos + High | Críticos + High | Completo + educação |
 | Métricas & Conformidade (US-14) | Recomendado | Com alertas | Contínuo + SLA |
-| Definition of Done (US-17) | Requisitos mínimos do nível (Cap. 02) | Requisitos mínimos do nível (Cap. 02) | Requisitos mínimos do nível (Cap. 02) |
+| Definition of Done (US-17) | Recomendado: requisitos mínimos do nível (Cap. 02) | Recomendado: requisitos mínimos do nível (Cap. 02) | Recomendado: requisitos mínimos do nível (Cap. 02) |
 
 ---
 

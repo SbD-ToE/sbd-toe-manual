@@ -45,7 +45,7 @@ Cada regra de alerta deve conter:
 * **Fonte de dados**: ficheiro de log ou índice no SIEM (ex: `auth.log`);
 * **Severidade**: Alta, Média, Baixa - de acordo com o impacto e urgência;
 * **Canal de notificação**: e-mail, Slack, webhook, PagerDuty, etc.;
-* **Runbook (obrigatório, Política 31 §4)**: link para resposta padronizada.
+* **Runbook (obrigatório em L2/L3; recomendado em L1; Política 31 §4)**: link para resposta padronizada.
 
 ### Exemplo (YAML genérico): {#exemplo-yaml-genérico}
 

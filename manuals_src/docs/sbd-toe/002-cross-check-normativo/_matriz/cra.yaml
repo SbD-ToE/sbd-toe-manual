@@ -5213,7 +5213,7 @@ itens:
       en: Security training tracks exist, defined by staff profile
   - tipo: requisito
     alvo: GOV-011
-    niveis: [L2, L3]
+    niveis: [L1, L2, L3]
     ficheiro: 010-sbd-manual/14-governanca-contratacao/addon/00-catalogo-requisitos.md
     ancora: catálogo-gov---governação-e-contratação
     citacao:

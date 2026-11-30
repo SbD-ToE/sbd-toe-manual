@@ -116,7 +116,7 @@ Como **Jurídico + Procurement**, quero **incluir cláusulas SbD-ToE em contrato
 - [ ] Monitorização de conformidade  
 - [ ] Cláusulas revistas em cada renovação de contrato (GOV-006)  
 - [ ] Registo das cláusulas aplicadas por contrato ativo, proporcionais ao nível (GOV-006)  
-- [ ] Em L2 e L3, fornecedores de SaaS e de API com cláusula de notificação prévia de alterações materiais e de descontinuação (Política 33 §4.2)  
+- [ ] Recomendado em L2 e L3: fornecedores de SaaS e de API com cláusula de notificação prévia de alterações materiais e de descontinuação (Política 33 §4.2)  
 
 :::
 
@@ -125,7 +125,7 @@ Como **Jurídico + Procurement**, quero **incluir cláusulas SbD-ToE em contrato
 **Proporcionalidade.**  
 | L1 | L2 | L3 |
 |----|----|----|
-| Obrigatório (cláusulas mínimas) | Obrigatório + notificação prévia de alterações (SaaS e API) | Obrigatório + auditorias + notificação prévia de alterações (SaaS e API) |
+| Obrigatório (cláusulas mínimas) | Obrigatório; notificação prévia de alterações recomendada (SaaS e API) | Obrigatório + auditorias; notificação prévia de alterações recomendada (SaaS e API) |
 
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
@@ -1142,7 +1142,7 @@ Como **AppSec Engineer**, com o **GRC / Compliance**, quero publicar um canal de
 | Prática | L1 | L2 | L3 |
 |---------|----|----|----|
 | Exceções formais com alçadas | Obrigatório (registo formal; alçada da Política 05 §6) | Obrigatório | Obrigatório |
-| Cláusulas contratuais | Obrigatório (cláusulas mínimas) | Obrigatório + notificação prévia de alterações (SaaS e API) | Obrigatório + auditorias + notificação prévia de alterações (SaaS e API) |
+| Cláusulas contratuais | Obrigatório (cláusulas mínimas) | Obrigatório; notificação prévia de alterações recomendada (SaaS e API) | Obrigatório + auditorias; notificação prévia de alterações recomendada (SaaS e API) |
 | Validação contínua de fornecedores | Opcional | Obrigatório (anual) | Obrigatório |
 | Rastreabilidade organizacional | Básico | Obrigatório | Obrigatório |
 | KPIs de governação | Básico | Obrigatório | Obrigatório |
@@ -1156,7 +1156,7 @@ Como **AppSec Engineer**, com o **GRC / Compliance**, quero publicar um canal de
 | Checklist centralizado por capítulo | Básico | Obrigatório | Obrigatório |
 | Reavaliação de fornecedores pós-onboarding | Anual | Anual / evento crítico | Semestral / evento crítico |
 | **Preparação técnica de contractors** | Básico | Obrigatório | Obrigatório + quiz validado |
-| **Trilho de formação pré-acesso** | Básico | Obrigatório + 80% score | Obrigatório + 80% score |
+| **Trilho de formação pré-acesso** | Recomendado (proporcional ao perfil de acesso) + termo de responsabilidade e confidencialidade obrigatório | Obrigatório + 80% score | Obrigatório + 80% score |
 | **Offboarding seguro** | Básico | Obrigatório | Obrigatório + audit trail |
 | **Monitorização contínua de fornecedores** | Não | Recomendado | Obrigatório |
 | **Revisão periódica de acesso (contractors, internas, privilegiadas)** | Contractors semestral; internas anual; privilegiadas trimestral | Contractors e privilegiadas trimestral; internas semestral | Trimestral |

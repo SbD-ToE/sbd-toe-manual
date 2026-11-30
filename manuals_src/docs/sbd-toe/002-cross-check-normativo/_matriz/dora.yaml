@@ -240,7 +240,7 @@ itens:
       en: Security ownership assigned per application or project
   - tipo: requisito
     alvo: GOV-003
-    niveis: [L2, L3]
+    niveis: [L1, L2, L3]
     ficheiro: 010-sbd-manual/14-governanca-contratacao/addon/00-catalogo-requisitos.md
     ancora: catálogo-gov---governação-e-contratação
     citacao:
@@ -828,7 +828,7 @@ itens:
   resposta:
   - tipo: requisito
     alvo: GOV-011
-    niveis: [L2, L3]
+    niveis: [L1, L2, L3]
     ficheiro: 010-sbd-manual/14-governanca-contratacao/addon/00-catalogo-requisitos.md
     ancora: catálogo-gov---governação-e-contratação
     citacao:
@@ -2932,7 +2932,7 @@ itens:
   resposta:
   - tipo: requisito
     alvo: GOV-011
-    niveis: [L2, L3]
+    niveis: [L1, L2, L3]
     ficheiro: 010-sbd-manual/14-governanca-contratacao/addon/00-catalogo-requisitos.md
     ancora: catálogo-gov---governação-e-contratação
     citacao:
@@ -8127,7 +8127,7 @@ itens:
       en: every non-application of a control is recorded with justification, compensation, approver and deadline
   - tipo: requisito
     alvo: GOV-011
-    niveis: [L2, L3]
+    niveis: [L1, L2, L3]
     ficheiro: 010-sbd-manual/14-governanca-contratacao/addon/00-catalogo-requisitos.md
     ancora: catálogo-gov---governação-e-contratação
     citacao:
@@ -8538,7 +8538,7 @@ itens:
   resposta:
   - tipo: requisito
     alvo: CLA-007
-    niveis: [L2, L3]
+    niveis: [L1, L2, L3]
     ficheiro: 010-sbd-manual/01-classificacao-aplicacoes/addon/00-catalogo-requisitos.md
     ancora: catálogo-cla---classificação-de-aplicações
     citacao:
@@ -12232,7 +12232,7 @@ itens:
       en: Remediation SLA defined by severity
   - tipo: requisito
     alvo: GOV-011
-    niveis: [L2, L3]
+    niveis: [L1, L2, L3]
     ficheiro: 010-sbd-manual/14-governanca-contratacao/addon/00-catalogo-requisitos.md
     ancora: catálogo-gov---governação-e-contratação
     citacao:
@@ -12930,7 +12930,7 @@ itens:
       en: Mandatory security onboarding before autonomous work
   - tipo: requisito
     alvo: TRN-007
-    niveis: [L1, L2, L3]
+    niveis: [L2, L3]
     ficheiro: 010-sbd-manual/13-formacao-onboarding/addon/00-catalogo-requisitos.md
     ancora: catálogo-trn---formação-e-onboarding
     citacao:
@@ -14549,7 +14549,7 @@ itens:
       en: Security ownership assigned per application or project
   - tipo: requisito
     alvo: GOV-003
-    niveis: [L2, L3]
+    niveis: [L1, L2, L3]
     ficheiro: 010-sbd-manual/14-governanca-contratacao/addon/00-catalogo-requisitos.md
     ancora: catálogo-gov---governação-e-contratação
     citacao:

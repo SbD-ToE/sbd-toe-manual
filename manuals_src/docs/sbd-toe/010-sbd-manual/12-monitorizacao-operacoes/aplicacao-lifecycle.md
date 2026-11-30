@@ -101,14 +101,14 @@ Como **AppSec Engineer**, quero **definir eventos e métricas críticas de segur
 **Critérios de aceitação (BDD).**  
 - **Dado** uma ficha de solução ou um threat model aprovado  
   **Quando** defino, com SecOps e DevOps / SRE, os eventos e métricas críticas  
-  **Então** o catálogo de eventos críticos é aprovado antes da implementação, e dashboards e alertas refletem riscos reais  
-- **Dado** uma release  
+  **Então** o catálogo de eventos críticos é aprovado (recomendado: antes da implementação), e dashboards e alertas refletem riscos reais  
+- **Dado** uma release significativa  
   **Quando** o catálogo é revisto  
   **Então** os eventos novos ou alterados ficam no catálogo, com evidência de que são gerados e retidos (OPS-002)  
 
 **Checklist.**  
-- [ ] Catálogo de eventos críticos aprovado pelo AppSec Engineer antes da implementação (Política 30 §3)  
-- [ ] Catálogo revisto em cada release  
+- [ ] Catálogo de eventos críticos aprovado pelo AppSec Engineer (Política 30 §3); recomendado: antes da implementação  
+- [ ] Catálogo revisto em cada release significativa (OPS-002)  
 - [ ] Dashboards configurados  
 - [ ] Alertas testados  
 
@@ -124,8 +124,8 @@ Como **AppSec Engineer**, quero **definir eventos e métricas críticas de segur
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
 |------|---------|-------------|-----|
-| Design | Ficha de solução ou threat model aprovado, antes da implementação | AppSec Engineer (aprova) + SecOps + DevOps / SRE | Antes da implementação |
-| Operação | Release | AppSec Engineer | Por release (L1 e L2); por release e trimestral (L3) |
+| Design | Ficha de solução ou threat model aprovado, antes da implementação | AppSec Engineer (aprova) + SecOps + DevOps / SRE | Antes da implementação (recomendado) |
+| Operação | Release significativa | AppSec Engineer | Por release significativa (L1 e L2); por release significativa e trimestral (L3) |
 
 **Ligações úteis.** [Monitorização & Operações](/sbd-toe/sbd-manual/monitorizacao-operacoes/intro)
 
@@ -149,8 +149,8 @@ Como **Ops**, quero **configurar alertas críticos com SLAs definidos**, para **
 
 **Checklist.**  
 - [ ] SLAs documentados  
-- [ ] Alertas críticos configurados antes do go-live  
-- [ ] Escalonamento testado antes do go-live  
+- [ ] Alertas configurados  
+- [ ] Escalonamento testado  
 
 :::
 
@@ -188,7 +188,7 @@ Como **Ops**, quero **integrar alertas com playbooks de resposta a incidentes**,
   **Então** playbook associado é executado  
 
 **Checklist.**  
-- [ ] Runbook ligado a cada alerta antes da ativação, em todos os níveis (Política 31 §4)  
+- [ ] Runbook ligado a cada alerta antes da ativação: obrigatório em L2/L3, recomendado em L1 (Política 31 §4)  
 - [ ] Playbooks definidos  
 - [ ] Integração com SIEM/SOAR  
 - [ ] Execução validada  
@@ -205,7 +205,7 @@ Como **Ops**, quero **integrar alertas com playbooks de resposta a incidentes**,
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
 |------|---------|-------------|-----|
-| Release | Pré go-live: alerta novo | SecOps | Runbook ligado antes de ativar o alerta (todos os níveis, Política 31 §4) |
+| Release | Pré go-live: alerta novo | SecOps | Runbook ligado antes de ativar o alerta (obrigatório em L2/L3; recomendado em L1; Política 31 §4) |
 | Operação | Alerta confirmado | Operações (Ops) | Por severidade, conforme as Políticas 31 e 32 (P1: primeira resposta ≤ 5 min, triagem ≤ 15 min) |
 
 **Ligações úteis.** [Formação & Onboarding](/sbd-toe/sbd-manual/formacao-onboarding/intro)
@@ -462,13 +462,13 @@ Como **AppSec/IR**, quero **validar e afinar alertas** (teste de *trigger*, simu
 **Proporcionalidade L1–L3.**  
 | L1 | L2 | L3 |
 |----|----|----|
-| Manual ocasional | Unit test da regra e simulação em staging antes da ativação + validação periódica | Unit test e simulação automáticos + validação contínua |
+| Manual ocasional | Validação periódica; recomendado: unit test da regra e simulação em staging antes da ativação | Validação contínua + automação; recomendado: unit test e simulação automáticos |
 
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
 |------|---------|-------------|-----|
-| CI | PR com regra de alerta nova ou alterada | SecOps + DevOps / SRE + AppSec Engineer | Unit test da regra no PR, antes do merge, a partir de L2 (L1: manual ocasional) |
-| Release | Regra pronta a ativar em produção | SecOps + AppSec Engineer | Simulação em staging antes da ativação, a partir de L2 (L1: manual ocasional) |
+| CI | PR com regra de alerta nova ou alterada | SecOps + DevOps / SRE + AppSec Engineer | Recomendado a partir de L2: unit test da regra no PR, antes do merge (L1: manual ocasional) |
+| Release | Regra pronta a ativar em produção | SecOps + AppSec Engineer | Recomendado a partir de L2: simulação em staging antes da ativação (L1: manual ocasional) |
 | Operação | Criação/revisão de alerta | AppSec + Operações (Ops) | Antes de ativação em produção |
 
 **Ligações úteis.** [Alertas e Eventos Críticos](/sbd-toe/sbd-manual/monitorizacao-operacoes/addon/alertas-eventos-criticos)
@@ -582,7 +582,7 @@ Como **Ops / AppSec**, quero recolher telemetria dedicada de operação de agent
 - **Dado** que o *token spend* do agente atinge o threshold de aviso definido no *mandate*
   **Quando** o sistema observa
   **Então** alerta vai ao *owner* humano; no threshold máximo a sessão pausa ou *kill-switch* é accionado conforme nível de autonomia (cross-link [`OPS-013`](/sbd-toe/sbd-manual/monitorizacao-operacoes/addon/catalogo-requisitos-operacoes#ops-013))
-- **Dado** que, numa aplicação L3, existe divergência material entre `intent_event` declarado e *tool invocation audit event* real
+- **Dado** que, numa aplicação L2 ou L3, existe divergência material entre `intent_event` declarado e *tool invocation audit event* real
   **Quando** o detector funciona
   **Então** o sinal é tratado como incidente IR (Cap. 12 US-04) com escalation imediata ao *owner* (cross-link [`OPS-014`](/sbd-toe/sbd-manual/monitorizacao-operacoes/addon/catalogo-requisitos-operacoes#ops-014))
 - **Dado** que, numa aplicação L3, se detecta padrão de *jailbreak* ou *off-policy action*
@@ -592,7 +592,7 @@ Como **Ops / AppSec**, quero recolher telemetria dedicada de operação de agent
 **Checklist.**
 - [ ] *Tool invocation audit events* a fluir para o SIEM (OPS-004) com schema mínimo de OPS-012
 - [ ] *Budget* de *token spend* declarado por *mandate*, com thresholds de aviso e máximo
-- [ ] Em L3: detector de divergência `intent` ↔ acção configurado para todos os agentes A2+ (recomendado em L2; Política 30 §9.4)
+- [ ] Em L2/L3: detector de divergência `intent` ↔ acção configurado para todos os agentes A2+ (OPS-012)
 - [ ] Em L3: corpus de detecção de *jailbreak* (LLM01-2025) actualizado conforme cadência do *mandate* (recomendado em L2; Política 30 §9.4)
 - [ ] Sinais OPS-012/013/014 ligados a *runbooks* IR (US-04 deste capítulo)
 - [ ] *Drift detection* da *eval suite* (Cap. 10 §C5) realimentada por incidentes detectados em produção
@@ -831,13 +831,13 @@ Como **IR/AppSec**, quero **governar a automação SOAR com guardrails explícit
 - [ ] Guardrails de SOAR documentados (ação, limite, razão) com aprovação humana para ações irreversíveis  
 - [ ] Kill-switch com limite temporal, notificação automática e RCA obrigatório antes de reativar  
 - [ ] Distinção determinístico/não-determinístico aplicada na decisão de automatizar  
-- [ ] Em L2/L3: cada automação SOAR tem owner nominal  
-- [ ] Em L2/L3: âmbito de permissões de cada automação SOAR declarado (ações e sistemas sobre que atua)  
-- [ ] Em L2/L3: revogação das credenciais e permissões de cada automação SOAR testada  
+- [ ] Recomendado em L2/L3: cada automação SOAR tem owner nominal  
+- [ ] Recomendado em L2/L3: âmbito de permissões de cada automação SOAR declarado (ações e sistemas sobre que atua)  
+- [ ] Recomendado em L2/L3: revogação das credenciais e permissões de cada automação SOAR testada  
 
 :::
 
-**Artefactos & evidências.** Tabela de guardrails SOAR versionada, registos de aprovação de ações de alto impacto, registos de kill-switch com RCA associado; em L2/L3, owner e âmbito de permissões por automação e registo do teste de revogação.  
+**Artefactos & evidências.** Tabela de guardrails SOAR versionada, registos de aprovação de ações de alto impacto, registos de kill-switch com RCA associado; em L2/L3, quando adotados (recomendado), owner e âmbito de permissões por automação e registo do teste de revogação.  
 
 **Proporcionalidade L1–L3.**  
 | L1 | L2 | L3 |
@@ -936,7 +936,7 @@ Como **GRC / Compliance**, quero gerir o post-mortem de cada incidente até 5 di
 - [ ] Participação de todas as funções envolvidas
 - [ ] Análise de causa raiz (5 Whys ou equivalente)
 - [ ] Plano de ações corretivas com owner e prazo
-- [ ] Disposição registada por artefacto afetado, incluindo o threat model (Política 08 §4.1), o catálogo de requisitos (Política 07 §5) e a análise de risco e classificação (Política 04 §7)
+- [ ] Disposição registada por artefacto afetado, incluindo o threat model (Política 08 §4.1), o catálogo de requisitos (Política 07 §5) e a análise de risco e classificação (Política 04 §4.1)
 - [ ] Documento arquivado e lições aprendidas partilhadas internamente
 
 :::
@@ -1053,7 +1053,7 @@ A matriz seguinte traduz os controlos em níveis proporcionais (L1–L3), equili
 | Segurança de logs | Persistidos fora da instância + proteção contra alteração | WORM + acesso controlado | WORM + assinatura + isolamento de função |
 | Integração SIEM | Opcional | Forwarder configurado | SIEM + parsing + dashboards |
 | Correlação comportamental | Não aplicável | Opcional | Obrigatório |
-| Validação de alertas | Manual ocasional | Unit test + simulação em staging antes da ativação; periódica | Unit test + simulação automáticos; contínua |
+| Validação de alertas | Manual ocasional | Periódica; recomendado: unit test + simulação em staging antes da ativação | Contínua + automação; recomendado: unit test + simulação automáticos |
 | Proporcionalidade por domínio | Logging estruturado fora da instância + catálogo de eventos críticos + mapeamento básico | Matriz aplicada; SIEM e alertas implementados | Matriz aplicada + revisão contínua com métricas |
 | Rastreabilidade regulatória | Mapeamento básico | Mapeamento + evidência documentada | Mapeamento + evidência + métricas + auditoria contínua |
 | Cópias de segurança e recuperação | Cópias fora do sistema de origem; restauro anual | Cópia isolada ou imutável; RTO/RPO e procedimento; restauro semestral | Domínio de falha separado; restauro trimestral; recuperação exercitada anualmente |

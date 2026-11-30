@@ -138,7 +138,7 @@ Como **Champion**, quero **mentorar e evangelizar a equipa**, para **assegurar a
   **Então** champion apoia e orienta equipa  
 - **Dado** o planeamento de uma iteração (Sprint Planning, em Scrum) numa equipa com Champion designado  
   **Quando** se fecha o planeamento  
-  **Então** o Champion confirma que as histórias de segurança do backlog foram consideradas  
+  **Então** o Champion confirma que as histórias de segurança do backlog foram consideradas (recomendado)  
 
 **Checklist.**  
 - [ ] Champion nomeado por equipa  
@@ -161,7 +161,7 @@ Como **Champion**, quero **mentorar e evangelizar a equipa**, para **assegurar a
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
 |------|---------|-------------|-----|
-| Planeamento | Planeamento de cada iteração (Sprint Planning, em Scrum), quando há Champion designado | Security Champion | Histórias de segurança do backlog consideradas antes de fechar o planeamento |
+| Planeamento | Planeamento de cada iteração (Sprint Planning, em Scrum), quando há Champion designado | Security Champion | Recomendado: histórias de segurança do backlog consideradas antes de fechar o planeamento |
 | Ciclo contínuo | Mensal | Security Champion + AppSec Engineer | Reunião mensal confirmada |
 
 **Ligações úteis.**  

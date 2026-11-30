@@ -1268,6 +1268,7 @@ lista_ids:
         - {id: CLA-004, origem: base, cap: '01'}
         - {id: CLA-005, origem: base, cap: '01'}
         - {id: CLA-006, origem: base, cap: '01'}
+        - {id: CLA-007, origem: base, cap: '01'}
         - {id: CLA-008, origem: base, cap: '01'}
         - {id: AUT-002, origem: base}
         - {id: AUT-003, origem: base}
@@ -1352,6 +1353,7 @@ lista_ids:
         - {id: DEP-003, origem: base, cap: '05'}
         - {id: DEP-004, origem: base, cap: '05'}
         - {id: DEP-007, origem: base, cap: '05'}
+        - {id: DEP-013, origem: base, cap: '05'}
         - {id: DEV-001, origem: base, cap: '06'}
         - {id: DEV-002, origem: base, cap: '06'}
         - {id: DEV-003, origem: base, cap: '06'}
@@ -1363,6 +1365,7 @@ lista_ids:
         - {id: CIC-005, origem: base, cap: '07'}
         - {id: IAC-002, origem: base, cap: '08'}
         - {id: IAC-003, origem: base, cap: '08'}
+        - {id: IAC-004, origem: base, cap: '08'}
         - {id: IAC-005, origem: base, cap: '08'}
         - {id: IAC-011, origem: base, cap: '08'}
         - {id: CNT-001, origem: base, cap: '09'}
@@ -1388,13 +1391,14 @@ lista_ids:
         - {id: TRN-002, origem: base, cap: '13'}
         - {id: TRN-003, origem: base, cap: '13'}
         - {id: TRN-004, origem: base, cap: '13'}
-        - {id: TRN-007, origem: base, cap: '13'}
         - {id: GOV-001, origem: base, cap: '14'}
         - {id: GOV-002, origem: base, cap: '14'}
+        - {id: GOV-003, origem: base, cap: '14'}
         - {id: GOV-004, origem: base, cap: '14'}
         - {id: GOV-006, origem: base, cap: '14'}
         - {id: GOV-007, origem: base, cap: '14'}
         - {id: GOV-009, origem: base, cap: '14'}
+        - {id: GOV-011, origem: base, cap: '14'}
         - {id: GOV-014, origem: base, cap: '14'}
         - {id: GOV-015, origem: elevado, cap: '14', pisos: [CTX-NIS2-P14], obrigacoes: [NIS2-21-2-e]}
         - {id: GOV-016, origem: base, cap: '14'}
@@ -1623,6 +1627,7 @@ lista_ids:
         - {id: DPL-007, origem: base, cap: '11'}
         - {id: DPL-008, origem: base, cap: '11'}
         - {id: DPL-010, origem: base, cap: '11'}
+        - {id: DPL-011, origem: base, cap: '11'}
         - {id: OPS-001, origem: base, cap: '12'}
         - {id: OPS-002, origem: base, cap: '12'}
         - {id: OPS-003, origem: base, cap: '12'}
@@ -1955,6 +1960,7 @@ lista_ids:
         - {id: CLA-004, origem: base, cap: '01'}
         - {id: CLA-005, origem: base, cap: '01'}
         - {id: CLA-006, origem: base, cap: '01'}
+        - {id: CLA-007, origem: base, cap: '01'}
         - {id: CLA-008, origem: base, cap: '01'}
         - {id: AUT-002, origem: base}
         - {id: AUT-003, origem: base}
@@ -2039,6 +2045,7 @@ lista_ids:
         - {id: DEP-003, origem: base, cap: '05'}
         - {id: DEP-004, origem: base, cap: '05'}
         - {id: DEP-007, origem: base, cap: '05'}
+        - {id: DEP-013, origem: base, cap: '05'}
         - {id: DEV-001, origem: base, cap: '06'}
         - {id: DEV-002, origem: base, cap: '06'}
         - {id: DEV-003, origem: base, cap: '06'}
@@ -2050,6 +2057,7 @@ lista_ids:
         - {id: CIC-005, origem: base, cap: '07'}
         - {id: IAC-002, origem: base, cap: '08'}
         - {id: IAC-003, origem: base, cap: '08'}
+        - {id: IAC-004, origem: base, cap: '08'}
         - {id: IAC-005, origem: base, cap: '08'}
         - {id: IAC-011, origem: base, cap: '08'}
         - {id: CNT-001, origem: base, cap: '09'}
@@ -2075,13 +2083,14 @@ lista_ids:
         - {id: TRN-002, origem: base, cap: '13'}
         - {id: TRN-003, origem: base, cap: '13'}
         - {id: TRN-004, origem: base, cap: '13'}
-        - {id: TRN-007, origem: base, cap: '13'}
         - {id: GOV-001, origem: base, cap: '14'}
         - {id: GOV-002, origem: base, cap: '14'}
+        - {id: GOV-003, origem: base, cap: '14'}
         - {id: GOV-004, origem: base, cap: '14'}
         - {id: GOV-006, origem: elevado, cap: '14', grau: PERTINENTE, pisos: [CTX-NIS2-P08], obrigacoes: [NIS2-IR2690-5.1.1]}
         - {id: GOV-007, origem: elevado, cap: '14', grau: PERTINENTE, pisos: [CTX-NIS2-P09], obrigacoes: [NIS2-IR2690-5.1.1]}
         - {id: GOV-009, origem: base, cap: '14'}
+        - {id: GOV-011, origem: base, cap: '14'}
         - {id: GOV-014, origem: elevado, cap: '14', grau: PERTINENTE, pisos: [CTX-NIS2-P18], obrigacoes: [NIS2-IR2690-11.2.3, NIS2-IR2690-11.3.3, NIS2-IR2690-11.5.4]}
         - {id: GOV-015, origem: elevado, cap: '14', grau: PERTINENTE, pisos: [CTX-NIS2-P14, CTX-NIS2-P15], obrigacoes: [NIS2-21-2-e, NIS2-IR2690-6.10.2]}
         - {id: GOV-016, origem: elevado, cap: '14', grau: PERTINENTE, pisos: [CTX-NIS2-P13], obrigacoes: [NIS2-IR2690-11.3.1, NIS2-IR2690-11.3.2, NIS2-IR2690-11.4.1]}
@@ -2320,6 +2329,7 @@ lista_ids:
         - {id: DPL-007, origem: elevado, cap: '11', grau: PERTINENTE, pisos: [CTX-NIS2-P10], obrigacoes: [NIS2-IR2690-6.4.2]}
         - {id: DPL-008, origem: base, cap: '11'}
         - {id: DPL-010, origem: base, cap: '11'}
+        - {id: DPL-011, origem: base, cap: '11'}
         - {id: OPS-001, origem: base, cap: '12'}
         - {id: OPS-002, origem: base, cap: '12'}
         - {id: OPS-003, origem: base, cap: '12'}
@@ -2657,6 +2667,7 @@ lista_ids:
         - {id: CLA-004, origem: base, cap: '01'}
         - {id: CLA-005, origem: base, cap: '01'}
         - {id: CLA-006, origem: base, cap: '01'}
+        - {id: CLA-007, origem: base, cap: '01'}
         - {id: CLA-008, origem: base, cap: '01'}
         - {id: AUT-002, origem: base}
         - {id: AUT-003, origem: base}
@@ -2741,6 +2752,7 @@ lista_ids:
         - {id: DEP-003, origem: base, cap: '05'}
         - {id: DEP-004, origem: base, cap: '05'}
         - {id: DEP-007, origem: base, cap: '05'}
+        - {id: DEP-013, origem: base, cap: '05'}
         - {id: DEV-001, origem: base, cap: '06'}
         - {id: DEV-002, origem: base, cap: '06'}
         - {id: DEV-003, origem: base, cap: '06'}
@@ -2752,6 +2764,7 @@ lista_ids:
         - {id: CIC-005, origem: base, cap: '07'}
         - {id: IAC-002, origem: base, cap: '08'}
         - {id: IAC-003, origem: base, cap: '08'}
+        - {id: IAC-004, origem: base, cap: '08'}
         - {id: IAC-005, origem: base, cap: '08'}
         - {id: IAC-011, origem: base, cap: '08'}
         - {id: CNT-001, origem: base, cap: '09'}
@@ -2777,13 +2790,14 @@ lista_ids:
         - {id: TRN-002, origem: base, cap: '13'}
         - {id: TRN-003, origem: base, cap: '13'}
         - {id: TRN-004, origem: base, cap: '13'}
-        - {id: TRN-007, origem: base, cap: '13'}
         - {id: GOV-001, origem: base, cap: '14'}
         - {id: GOV-002, origem: base, cap: '14'}
+        - {id: GOV-003, origem: base, cap: '14'}
         - {id: GOV-004, origem: base, cap: '14'}
         - {id: GOV-006, origem: base, cap: '14'}
         - {id: GOV-007, origem: base, cap: '14'}
         - {id: GOV-009, origem: base, cap: '14'}
+        - {id: GOV-011, origem: base, cap: '14'}
         - {id: GOV-014, origem: base, cap: '14'}
         - {id: GOV-015, origem: elevado, cap: '14', pisos: [CTX-DORA-P10], obrigacoes: [DORA-RTS1774-10-2-e]}
         - {id: GOV-016, origem: elevado, cap: '14', pisos: [CTX-DORA-P13], obrigacoes: [DORA-RTS1774-21-e, DORA-RTS1774-21-e-ii, DORA-RTS1774-21-f-ii, DORA-RTS1774-33-c, DORA-RTS1774-33-d]}
@@ -3019,6 +3033,7 @@ lista_ids:
         - {id: DPL-007, origem: base, cap: '11'}
         - {id: DPL-008, origem: base, cap: '11'}
         - {id: DPL-010, origem: base, cap: '11'}
+        - {id: DPL-011, origem: base, cap: '11'}
         - {id: OPS-001, origem: base, cap: '12'}
         - {id: OPS-002, origem: base, cap: '12'}
         - {id: OPS-003, origem: base, cap: '12'}
@@ -3355,6 +3370,7 @@ lista_ids:
         - {id: CLA-004, origem: base, cap: '01'}
         - {id: CLA-005, origem: base, cap: '01'}
         - {id: CLA-006, origem: base, cap: '01'}
+        - {id: CLA-007, origem: base, cap: '01'}
         - {id: CLA-008, origem: base, cap: '01'}
         - {id: AUT-002, origem: base}
         - {id: AUT-003, origem: base}
@@ -3439,6 +3455,7 @@ lista_ids:
         - {id: DEP-003, origem: base, cap: '05'}
         - {id: DEP-004, origem: base, cap: '05'}
         - {id: DEP-007, origem: base, cap: '05'}
+        - {id: DEP-013, origem: base, cap: '05'}
         - {id: DEV-001, origem: base, cap: '06'}
         - {id: DEV-002, origem: base, cap: '06'}
         - {id: DEV-003, origem: base, cap: '06'}
@@ -3450,6 +3467,7 @@ lista_ids:
         - {id: CIC-005, origem: base, cap: '07'}
         - {id: IAC-002, origem: base, cap: '08'}
         - {id: IAC-003, origem: base, cap: '08'}
+        - {id: IAC-004, origem: base, cap: '08'}
         - {id: IAC-005, origem: base, cap: '08'}
         - {id: IAC-011, origem: base, cap: '08'}
         - {id: CNT-001, origem: base, cap: '09'}
@@ -3475,13 +3493,14 @@ lista_ids:
         - {id: TRN-002, origem: base, cap: '13'}
         - {id: TRN-003, origem: base, cap: '13'}
         - {id: TRN-004, origem: base, cap: '13'}
-        - {id: TRN-007, origem: base, cap: '13'}
         - {id: GOV-001, origem: base, cap: '14'}
         - {id: GOV-002, origem: base, cap: '14'}
+        - {id: GOV-003, origem: base, cap: '14'}
         - {id: GOV-004, origem: base, cap: '14'}
         - {id: GOV-006, origem: base, cap: '14'}
         - {id: GOV-007, origem: base, cap: '14'}
         - {id: GOV-009, origem: base, cap: '14'}
+        - {id: GOV-011, origem: base, cap: '14'}
         - {id: GOV-014, origem: base, cap: '14'}
         - {id: GOV-015, origem: elevado, cap: '14', pisos: [CTX-DORA-P10], obrigacoes: [DORA-RTS1774-10-2-e]}
         - {id: GOV-016, origem: elevado, cap: '14', pisos: [CTX-DORA-P13], obrigacoes: [DORA-RTS1774-21-e, DORA-RTS1774-21-e-ii, DORA-RTS1774-21-f-ii, DORA-RTS1774-33-c, DORA-RTS1774-33-d]}
@@ -3719,6 +3738,7 @@ lista_ids:
         - {id: DPL-007, origem: base, cap: '11'}
         - {id: DPL-008, origem: base, cap: '11'}
         - {id: DPL-010, origem: base, cap: '11'}
+        - {id: DPL-011, origem: base, cap: '11'}
         - {id: OPS-001, origem: base, cap: '12'}
         - {id: OPS-002, origem: base, cap: '12'}
         - {id: OPS-003, origem: base, cap: '12'}
@@ -4056,6 +4076,7 @@ lista_ids:
         - {id: CLA-004, origem: base, cap: '01'}
         - {id: CLA-005, origem: base, cap: '01'}
         - {id: CLA-006, origem: base, cap: '01'}
+        - {id: CLA-007, origem: base, cap: '01'}
         - {id: CLA-008, origem: base, cap: '01'}
         - {id: AUT-002, origem: base}
         - {id: AUT-003, origem: base}
@@ -4140,6 +4161,7 @@ lista_ids:
         - {id: DEP-003, origem: base, cap: '05'}
         - {id: DEP-004, origem: base, cap: '05'}
         - {id: DEP-007, origem: base, cap: '05'}
+        - {id: DEP-013, origem: base, cap: '05'}
         - {id: DEV-001, origem: base, cap: '06'}
         - {id: DEV-002, origem: base, cap: '06'}
         - {id: DEV-003, origem: base, cap: '06'}
@@ -4151,6 +4173,7 @@ lista_ids:
         - {id: CIC-005, origem: base, cap: '07'}
         - {id: IAC-002, origem: base, cap: '08'}
         - {id: IAC-003, origem: base, cap: '08'}
+        - {id: IAC-004, origem: base, cap: '08'}
         - {id: IAC-005, origem: base, cap: '08'}
         - {id: IAC-011, origem: base, cap: '08'}
         - {id: CNT-001, origem: base, cap: '09'}
@@ -4176,13 +4199,14 @@ lista_ids:
         - {id: TRN-002, origem: base, cap: '13'}
         - {id: TRN-003, origem: base, cap: '13'}
         - {id: TRN-004, origem: base, cap: '13'}
-        - {id: TRN-007, origem: base, cap: '13'}
         - {id: GOV-001, origem: base, cap: '14'}
         - {id: GOV-002, origem: base, cap: '14'}
+        - {id: GOV-003, origem: base, cap: '14'}
         - {id: GOV-004, origem: base, cap: '14'}
         - {id: GOV-006, origem: base, cap: '14'}
         - {id: GOV-007, origem: base, cap: '14'}
         - {id: GOV-009, origem: base, cap: '14'}
+        - {id: GOV-011, origem: base, cap: '14'}
         - {id: GOV-014, origem: base, cap: '14'}
         - {id: GOV-015, origem: elevado, cap: '14', pisos: [CTX-CRA-P04], obrigacoes: [CRA-13-17, CRA-AnxI-P2-5, CRA-AnxI-P2-6, CRA-AnxII-2]}
         - {id: GOV-016, origem: base, cap: '14'}
@@ -4415,6 +4439,7 @@ lista_ids:
         - {id: DPL-007, origem: base, cap: '11'}
         - {id: DPL-008, origem: base, cap: '11'}
         - {id: DPL-010, origem: base, cap: '11'}
+        - {id: DPL-011, origem: base, cap: '11'}
         - {id: OPS-001, origem: base, cap: '12'}
         - {id: OPS-002, origem: base, cap: '12'}
         - {id: OPS-003, origem: base, cap: '12'}
@@ -4756,6 +4781,7 @@ lista_ids:
         - {id: CLA-004, origem: base, cap: '01'}
         - {id: CLA-005, origem: base, cap: '01'}
         - {id: CLA-006, origem: base, cap: '01'}
+        - {id: CLA-007, origem: base, cap: '01'}
         - {id: CLA-008, origem: base, cap: '01'}
         - {id: AUT-002, origem: base}
         - {id: AUT-003, origem: base}
@@ -4840,6 +4866,7 @@ lista_ids:
         - {id: DEP-003, origem: base, cap: '05'}
         - {id: DEP-004, origem: base, cap: '05'}
         - {id: DEP-007, origem: base, cap: '05'}
+        - {id: DEP-013, origem: base, cap: '05'}
         - {id: DEV-001, origem: base, cap: '06'}
         - {id: DEV-002, origem: base, cap: '06'}
         - {id: DEV-003, origem: base, cap: '06'}
@@ -4851,6 +4878,7 @@ lista_ids:
         - {id: CIC-005, origem: base, cap: '07'}
         - {id: IAC-002, origem: base, cap: '08'}
         - {id: IAC-003, origem: base, cap: '08'}
+        - {id: IAC-004, origem: base, cap: '08'}
         - {id: IAC-005, origem: base, cap: '08'}
         - {id: IAC-011, origem: base, cap: '08'}
         - {id: CNT-001, origem: base, cap: '09'}
@@ -4876,13 +4904,14 @@ lista_ids:
         - {id: TRN-002, origem: base, cap: '13'}
         - {id: TRN-003, origem: base, cap: '13'}
         - {id: TRN-004, origem: base, cap: '13'}
-        - {id: TRN-007, origem: base, cap: '13'}
         - {id: GOV-001, origem: base, cap: '14'}
         - {id: GOV-002, origem: base, cap: '14'}
+        - {id: GOV-003, origem: base, cap: '14'}
         - {id: GOV-004, origem: base, cap: '14'}
         - {id: GOV-006, origem: base, cap: '14'}
         - {id: GOV-007, origem: base, cap: '14'}
         - {id: GOV-009, origem: base, cap: '14'}
+        - {id: GOV-011, origem: base, cap: '14'}
         - {id: GOV-014, origem: base, cap: '14'}
         - {id: GOV-015, origem: base, cap: '14'}
         - {id: GOV-016, origem: base, cap: '14'}
@@ -5119,6 +5148,7 @@ lista_ids:
         - {id: DPL-007, origem: base, cap: '11'}
         - {id: DPL-008, origem: base, cap: '11'}
         - {id: DPL-010, origem: base, cap: '11'}
+        - {id: DPL-011, origem: base, cap: '11'}
         - {id: OPS-001, origem: base, cap: '12'}
         - {id: OPS-002, origem: base, cap: '12'}
         - {id: OPS-003, origem: elevado, cap: '12', pisos: [CTX-AIA-RE-P03], obrigacoes: [AIA-19-1, AIA-26-6]}
@@ -5453,6 +5483,7 @@ lista_ids:
         - {id: CLA-004, origem: base, cap: '01'}
         - {id: CLA-005, origem: base, cap: '01'}
         - {id: CLA-006, origem: base, cap: '01'}
+        - {id: CLA-007, origem: base, cap: '01'}
         - {id: CLA-008, origem: base, cap: '01'}
         - {id: AUT-002, origem: base}
         - {id: AUT-003, origem: base}
@@ -5537,6 +5568,7 @@ lista_ids:
         - {id: DEP-003, origem: base, cap: '05'}
         - {id: DEP-004, origem: base, cap: '05'}
         - {id: DEP-007, origem: base, cap: '05'}
+        - {id: DEP-013, origem: base, cap: '05'}
         - {id: DEV-001, origem: base, cap: '06'}
         - {id: DEV-002, origem: base, cap: '06'}
         - {id: DEV-003, origem: base, cap: '06'}
@@ -5548,6 +5580,7 @@ lista_ids:
         - {id: CIC-005, origem: base, cap: '07'}
         - {id: IAC-002, origem: base, cap: '08'}
         - {id: IAC-003, origem: base, cap: '08'}
+        - {id: IAC-004, origem: base, cap: '08'}
         - {id: IAC-005, origem: base, cap: '08'}
         - {id: IAC-011, origem: base, cap: '08'}
         - {id: CNT-001, origem: base, cap: '09'}
@@ -5573,13 +5606,14 @@ lista_ids:
         - {id: TRN-002, origem: base, cap: '13'}
         - {id: TRN-003, origem: base, cap: '13'}
         - {id: TRN-004, origem: base, cap: '13'}
-        - {id: TRN-007, origem: base, cap: '13'}
         - {id: GOV-001, origem: base, cap: '14'}
         - {id: GOV-002, origem: base, cap: '14'}
+        - {id: GOV-003, origem: base, cap: '14'}
         - {id: GOV-004, origem: base, cap: '14'}
         - {id: GOV-006, origem: base, cap: '14'}
         - {id: GOV-007, origem: base, cap: '14'}
         - {id: GOV-009, origem: base, cap: '14'}
+        - {id: GOV-011, origem: base, cap: '14'}
         - {id: GOV-014, origem: base, cap: '14'}
         - {id: GOV-015, origem: base, cap: '14'}
         - {id: GOV-016, origem: base, cap: '14'}
@@ -5810,6 +5844,7 @@ lista_ids:
         - {id: DPL-007, origem: base, cap: '11'}
         - {id: DPL-008, origem: base, cap: '11'}
         - {id: DPL-010, origem: base, cap: '11'}
+        - {id: DPL-011, origem: base, cap: '11'}
         - {id: OPS-001, origem: base, cap: '12'}
         - {id: OPS-002, origem: base, cap: '12'}
         - {id: OPS-003, origem: base, cap: '12'}
@@ -6145,6 +6180,7 @@ lista_ids:
         - {id: CLA-004, origem: base, cap: '01'}
         - {id: CLA-005, origem: base, cap: '01'}
         - {id: CLA-006, origem: base, cap: '01'}
+        - {id: CLA-007, origem: base, cap: '01'}
         - {id: CLA-008, origem: base, cap: '01'}
         - {id: AUT-002, origem: base}
         - {id: AUT-003, origem: base}
@@ -6229,6 +6265,7 @@ lista_ids:
         - {id: DEP-003, origem: base, cap: '05'}
         - {id: DEP-004, origem: base, cap: '05'}
         - {id: DEP-007, origem: base, cap: '05'}
+        - {id: DEP-013, origem: base, cap: '05'}
         - {id: DEV-001, origem: base, cap: '06'}
         - {id: DEV-002, origem: base, cap: '06'}
         - {id: DEV-003, origem: base, cap: '06'}
@@ -6240,6 +6277,7 @@ lista_ids:
         - {id: CIC-005, origem: base, cap: '07'}
         - {id: IAC-002, origem: base, cap: '08'}
         - {id: IAC-003, origem: base, cap: '08'}
+        - {id: IAC-004, origem: base, cap: '08'}
         - {id: IAC-005, origem: base, cap: '08'}
         - {id: IAC-011, origem: base, cap: '08'}
         - {id: CNT-001, origem: base, cap: '09'}
@@ -6265,13 +6303,14 @@ lista_ids:
         - {id: TRN-002, origem: base, cap: '13'}
         - {id: TRN-003, origem: base, cap: '13'}
         - {id: TRN-004, origem: base, cap: '13'}
-        - {id: TRN-007, origem: base, cap: '13'}
         - {id: GOV-001, origem: base, cap: '14'}
         - {id: GOV-002, origem: base, cap: '14'}
+        - {id: GOV-003, origem: base, cap: '14'}
         - {id: GOV-004, origem: base, cap: '14'}
         - {id: GOV-006, origem: base, cap: '14'}
         - {id: GOV-007, origem: base, cap: '14'}
         - {id: GOV-009, origem: base, cap: '14'}
+        - {id: GOV-011, origem: base, cap: '14'}
         - {id: GOV-014, origem: base, cap: '14'}
         - {id: GOV-015, origem: base, cap: '14'}
         - {id: GOV-016, origem: base, cap: '14'}
@@ -6506,6 +6545,7 @@ lista_ids:
         - {id: DPL-007, origem: base, cap: '11'}
         - {id: DPL-008, origem: base, cap: '11'}
         - {id: DPL-010, origem: base, cap: '11'}
+        - {id: DPL-011, origem: base, cap: '11'}
         - {id: OPS-001, origem: base, cap: '12'}
         - {id: OPS-002, origem: base, cap: '12'}
         - {id: OPS-003, origem: base, cap: '12'}

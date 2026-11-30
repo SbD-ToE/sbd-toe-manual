@@ -27,9 +27,9 @@ derived_from:
 translation:
   source_locale: pt
   source_path: 002-cross-check-normativo/ai-act/90-requisitos-aplicaveis.md
-  source_sha256: c492d8eaca9baebbdad27c840105f2fdcea66a8c5130d8a9039632530979cf5c
+  source_sha256: 134739db605c6d9d1a6de5a4789bc70e86c88c5d4ff3bf826029536a3f912e9f
   source_commit: null
-  target_sha256: 51d4b7e5cbf31b4249cdb5db69e9da640c82c669a29561bdf359153810159e1e
+  target_sha256: 8ef975301c7990b82e2ba5f076383ed2ebed7c0b326339bf6d22d252bfbd881f
   engine: gen_reg_views
   prompt_sha256: null
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
@@ -99,7 +99,7 @@ Key: ✔ base selection for the level; ▲ elevated or added by the regime (appl
 | `CLA-004` | Reclassification criteria documented and monitored | ✔ | ✔ | ✔ | — |
 | `CLA-005` | Periodic classification review cycle differentiated by level | ✔ | ✔ | ✔ | — |
 | `CLA-006` | Classification reassessment after a significant change event | ✔ | ✔ | ✔ | — |
-| `CLA-007` | Residual risk with formalised compensation, owner and TTL | — | ✔ | ✔ | — |
+| `CLA-007` | Residual risk with formalised compensation, owner and TTL | ✔ | ✔ | ✔ | — |
 | `CLA-008` | Application inventory kept up to date and accessible for audit | ✔ | ✔ | ✔ | — |
 | `AUT-001` | Mandatory MFA | — | ✔ | ✔ | — |
 | `AUT-002` | Password policy | ✔ | ✔ | ✔ | — |
@@ -266,7 +266,7 @@ Key: ✔ base selection for the level; ▲ elevated or added by the regime (appl
 | `DEP-010` | SBOM → vulnerability → fix traceability | — | ✔ | ✔ | — |
 | `DEP-011` | Inventory and provenance of AI/ML dependencies | ▲ | ▲ | ▲ | CTX-AIA-RE-P06 |
 | `DEP-012` | AI BOM generated per build in a standardised format | ▲ | ▲ | ▲ | CTX-AIA-RE-P07 |
-| `DEP-013` | Explicit pinned version for AI models and providers | — | ✔ | ✔ | — |
+| `DEP-013` | Explicit pinned version for AI models and providers | ✔ | ✔ | ✔ | — |
 | `DEP-014` | List of approved AI providers with risk classification | — | ✔ | ✔ | — |
 | `DEV-001` | Secure code guidelines versioned and approved per stack | ✔ | ✔ | ✔ | — |
 | `DEV-002` | Security linters and rulesets configured and enforced | ✔ | ✔ | ✔ | — |
@@ -291,7 +291,7 @@ Key: ✔ base selection for the level; ▲ elevated or added by the regime (appl
 | `IAC-001` | Authenticated remote backend with active locking | — | ✔ | ✔ | — |
 | `IAC-002` | Segregated and versioned environments | ✔ | ✔ | ✔ | — |
 | `IAC-003` | Mandatory automated validations in the pipeline | ✔ | ✔ | ✔ | — |
-| `IAC-004` | Reused modules with a trusted origin and an immutable version | — | ✔ | ✔ | — |
+| `IAC-004` | Reused modules with a trusted origin and an immutable version | ✔ | ✔ | ✔ | — |
 | `IAC-005` | Complete history with versioning, tags and releases | ✔ | ✔ | ✔ | — |
 | `IAC-006` | Formal naming, tagging and layout conventions | — | ✔ | ✔ | — |
 | `IAC-007` | Traceable and approved plan before any apply | — | ✔ | ✔ | — |
@@ -333,7 +333,7 @@ Key: ✔ base selection for the level; ▲ elevated or added by the regime (appl
 | `DPL-008` | Active monitoring during and after deployment | — | ✔ | ✔ | — |
 | `DPL-009` | Progressive deployment with impact containment for critical applications | — | — | ✔ | — |
 | `DPL-010` | Release gates for systems with AI agents | — | ✔ | ✔ | — |
-| `DPL-011` | Canary and autonomy demotion in model releases | — | — | ✔ | — |
+| `DPL-011` | Canary and autonomy demotion in model releases | — | ✔ | ✔ | — |
 | `OPS-001` | Structured and persistent logging for all components in production | ✔ | ✔ | ✔ | — |
 | `OPS-002` | Catalogue of critical security events defined and verified | ✔ | ✔ | ✔ | — |
 | `OPS-003` | Log retention in accordance with policy and regulatory requirements | ▲ | ▲ | ▲ | CTX-AIA-RE-P03 |
@@ -357,12 +357,12 @@ Key: ✔ base selection for the level; ▲ elevated or added by the regime (appl
 | `TRN-004` | Access to critical environments conditional on validated onboarding | ✔ | ✔ | ✔ | — |
 | `TRN-005` | Continuous security training for teams on L2 and L3 projects | — | ✔ | ✔ | — |
 | `TRN-006` | Training content versioned and updated after defined triggers | — | ✔ | ✔ | — |
-| `TRN-007` | Equivalent security onboarding for third parties and contractors | ✔ | ✔ | ✔ | — |
+| `TRN-007` | Equivalent security onboarding for third parties and contractors | — | ✔ | ✔ | — |
 | `TRN-008` | Formal Security Champions programme in L3 teams | — | — | ✔ | — |
 | `TRN-009` | Training KPIs defined, collected and acted upon | — | ✔ | ✔ | — |
 | `GOV-001` | Formal security governance model approved | ✔ | ✔ | ✔ | — |
 | `GOV-002` | Security ownership assigned per application or project | ✔ | ✔ | ✔ | — |
-| `GOV-003` | Approval authorities defined and known per risk level | — | ✔ | ✔ | — |
+| `GOV-003` | Approval authorities defined and known per risk level | ✔ | ✔ | ✔ | — |
 | `GOV-004` | Formal exception management process active | ✔ | ✔ | ✔ | — |
 | `GOV-005` | Exceptions with validity, monitoring and mandatory revalidation | — | ✔ | ✔ | — |
 | `GOV-006` | Security clauses proportional to risk in contracts with third parties | ✔ | ✔ | ✔ | — |
@@ -370,7 +370,7 @@ Key: ✔ base selection for the level; ▲ elevated or added by the regime (appl
 | `GOV-008` | Organisational traceability of security decisions per application | — | ✔ | ✔ | — |
 | `GOV-009` | Evidence of decisions traceable, referenceable and retained | ✔ | ✔ | ✔ | — |
 | `GOV-010` | Continuous validation cycle and periodic compliance review | — | ✔ | ✔ | — |
-| `GOV-011` | Governance KPIs defined, collected and reported | — | ✔ | ✔ | — |
+| `GOV-011` | Governance KPIs defined, collected and reported | ✔ | ✔ | ✔ | — |
 | `GOV-012` | Active maturity model with measured and planned evolution | — | — | ✔ | — |
 | `GOV-013` | Technical onboarding and mandatory pre-access training of third parties | — | ✔ | ✔ | — |
 | `GOV-014` | Periodic review of access to supporting systems (least privilege) | ✔ | ✔ | ✔ | — |
@@ -390,7 +390,7 @@ Key: ✔ base selection for the level; ▲ elevated or added by the regime (appl
 | `CLA-004` | Reclassification criteria documented and monitored | ✔ | ✔ | ✔ | — |
 | `CLA-005` | Periodic classification review cycle differentiated by level | ✔ | ✔ | ✔ | — |
 | `CLA-006` | Classification reassessment after a significant change event | ✔ | ✔ | ✔ | — |
-| `CLA-007` | Residual risk with formalised compensation, owner and TTL | — | ✔ | ✔ | — |
+| `CLA-007` | Residual risk with formalised compensation, owner and TTL | ✔ | ✔ | ✔ | — |
 | `CLA-008` | Application inventory kept up to date and accessible for audit | ✔ | ✔ | ✔ | — |
 | `AUT-001` | Mandatory MFA | — | ✔ | ✔ | — |
 | `AUT-002` | Password policy | ✔ | ✔ | ✔ | — |
@@ -557,7 +557,7 @@ Key: ✔ base selection for the level; ▲ elevated or added by the regime (appl
 | `DEP-010` | SBOM → vulnerability → fix traceability | — | ✔ | ✔ | — |
 | `DEP-011` | Inventory and provenance of AI/ML dependencies | — | ✔ | ✔ | — |
 | `DEP-012` | AI BOM generated per build in a standardised format | — | ✔ | ✔ | — |
-| `DEP-013` | Explicit pinned version for AI models and providers | — | ✔ | ✔ | — |
+| `DEP-013` | Explicit pinned version for AI models and providers | ✔ | ✔ | ✔ | — |
 | `DEP-014` | List of approved AI providers with risk classification | — | ✔ | ✔ | — |
 | `DEV-001` | Secure code guidelines versioned and approved per stack | ✔ | ✔ | ✔ | — |
 | `DEV-002` | Security linters and rulesets configured and enforced | ✔ | ✔ | ✔ | — |
@@ -582,7 +582,7 @@ Key: ✔ base selection for the level; ▲ elevated or added by the regime (appl
 | `IAC-001` | Authenticated remote backend with active locking | — | ✔ | ✔ | — |
 | `IAC-002` | Segregated and versioned environments | ✔ | ✔ | ✔ | — |
 | `IAC-003` | Mandatory automated validations in the pipeline | ✔ | ✔ | ✔ | — |
-| `IAC-004` | Reused modules with a trusted origin and an immutable version | — | ✔ | ✔ | — |
+| `IAC-004` | Reused modules with a trusted origin and an immutable version | ✔ | ✔ | ✔ | — |
 | `IAC-005` | Complete history with versioning, tags and releases | ✔ | ✔ | ✔ | — |
 | `IAC-006` | Formal naming, tagging and layout conventions | — | ✔ | ✔ | — |
 | `IAC-007` | Traceable and approved plan before any apply | — | ✔ | ✔ | — |
@@ -624,7 +624,7 @@ Key: ✔ base selection for the level; ▲ elevated or added by the regime (appl
 | `DPL-008` | Active monitoring during and after deployment | — | ✔ | ✔ | — |
 | `DPL-009` | Progressive deployment with impact containment for critical applications | — | — | ✔ | — |
 | `DPL-010` | Release gates for systems with AI agents | — | ✔ | ✔ | — |
-| `DPL-011` | Canary and autonomy demotion in model releases | — | — | ✔ | — |
+| `DPL-011` | Canary and autonomy demotion in model releases | — | ✔ | ✔ | — |
 | `OPS-001` | Structured and persistent logging for all components in production | ✔ | ✔ | ✔ | — |
 | `OPS-002` | Catalogue of critical security events defined and verified | ✔ | ✔ | ✔ | — |
 | `OPS-003` | Log retention in accordance with policy and regulatory requirements | — | ✔ | ✔ | — |
@@ -648,12 +648,12 @@ Key: ✔ base selection for the level; ▲ elevated or added by the regime (appl
 | `TRN-004` | Access to critical environments conditional on validated onboarding | ✔ | ✔ | ✔ | — |
 | `TRN-005` | Continuous security training for teams on L2 and L3 projects | — | ✔ | ✔ | — |
 | `TRN-006` | Training content versioned and updated after defined triggers | — | ✔ | ✔ | — |
-| `TRN-007` | Equivalent security onboarding for third parties and contractors | ✔ | ✔ | ✔ | — |
+| `TRN-007` | Equivalent security onboarding for third parties and contractors | — | ✔ | ✔ | — |
 | `TRN-008` | Formal Security Champions programme in L3 teams | — | — | ✔ | — |
 | `TRN-009` | Training KPIs defined, collected and acted upon | — | ✔ | ✔ | — |
 | `GOV-001` | Formal security governance model approved | ✔ | ✔ | ✔ | — |
 | `GOV-002` | Security ownership assigned per application or project | ✔ | ✔ | ✔ | — |
-| `GOV-003` | Approval authorities defined and known per risk level | — | ✔ | ✔ | — |
+| `GOV-003` | Approval authorities defined and known per risk level | ✔ | ✔ | ✔ | — |
 | `GOV-004` | Formal exception management process active | ✔ | ✔ | ✔ | — |
 | `GOV-005` | Exceptions with validity, monitoring and mandatory revalidation | — | ✔ | ✔ | — |
 | `GOV-006` | Security clauses proportional to risk in contracts with third parties | ✔ | ✔ | ✔ | — |
@@ -661,7 +661,7 @@ Key: ✔ base selection for the level; ▲ elevated or added by the regime (appl
 | `GOV-008` | Organisational traceability of security decisions per application | — | ✔ | ✔ | — |
 | `GOV-009` | Evidence of decisions traceable, referenceable and retained | ✔ | ✔ | ✔ | — |
 | `GOV-010` | Continuous validation cycle and periodic compliance review | — | ✔ | ✔ | — |
-| `GOV-011` | Governance KPIs defined, collected and reported | — | ✔ | ✔ | — |
+| `GOV-011` | Governance KPIs defined, collected and reported | ✔ | ✔ | ✔ | — |
 | `GOV-012` | Active maturity model with measured and planned evolution | — | — | ✔ | — |
 | `GOV-013` | Technical onboarding and mandatory pre-access training of third parties | — | ✔ | ✔ | — |
 | `GOV-014` | Periodic review of access to supporting systems (least privilege) | ✔ | ✔ | ✔ | — |

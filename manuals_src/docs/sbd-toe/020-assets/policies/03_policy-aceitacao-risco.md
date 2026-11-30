@@ -109,7 +109,7 @@ Findings de severidade **Critical** não podem ser aceites como risco residual e
 |---|---|---|---|
 | Low | Tech Lead | AppSec Engineer | AppSec Engineer |
 | Medium | AppSec Engineer | AppSec Engineer | AppSec Engineer + GRC |
-| High | AppSec Engineer | AppSec Engineer + Gestão | CISO |
+| High | AppSec Engineer | AppSec Engineer + Product Owner | CISO |
 | Critical | Não recomendado - plano de remediação obrigatório | Não aceitável sem CISO | Não aceitável |
 
 ---

@@ -553,7 +553,7 @@ diretório `evidencias/`, `evidencias-index.json`, registos de acesso
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
 |---|---|---|---|
-| CI/CD | Conclusão da execução de validações no pipeline | **Quality Assurance (QA)** + **DevOps / SRE** | Export por *build*/*release*; pacote de evidências por *release* retido 1 ano (L1), 2 anos (L2), 3 anos (L3), ≥ 10 anos em produtos no âmbito do CRA (Política 06 §10) |
+| CI/CD | Conclusão da execução de validações no pipeline | **Quality Assurance (QA)** + **DevOps / SRE** | Export por *build*/*release*; pacote de evidências por *release* retido 1 ano (L1), 2 anos (L2), 3 anos (L3), ≥ 10 anos (ou o período de apoio, se mais longo) em produtos no âmbito do CRA (Política 06 §10) |
 
 ---
 

@@ -99,7 +99,7 @@ Um alerta não confirmado não activa o IRP formalmente - activa a fase de triag
 - [ ] Análise de causa raiz (5 Whys ou equivalente)
 - [ ] Plano de acções correctivas com owner e prazo
 - [ ] Documento arquivado e lições aprendidas partilhadas internamente
-- [ ] Revisão dos artefactos afectados, com disposição registada por artefacto (revisto ou sem alteração, com a razão): análise de risco e classificação, threat model, modelo de acessos, configurações, arquitectura, contratos de fornecedores, KPIs e o próprio IRP
+- [ ] Revisão dos artefactos afectados, com disposição registada por artefacto (revisto ou sem alteração, com a razão): análise de risco e classificação, threat model, catálogo de requisitos, modelo de acessos, configurações, arquitectura, contratos de fornecedores, KPIs e o próprio IRP
 
 ### 4.7 Análise de recorrência {#47-análise-de-recorrência}
 

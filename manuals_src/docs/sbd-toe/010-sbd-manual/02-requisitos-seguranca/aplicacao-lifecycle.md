@@ -969,7 +969,7 @@ Como **Tech Lead**, com o **AppSec Engineer**, quero **que a equipa use só IDEs
   **Então** as permissões são revistas, só as necessárias são concedidas e a execução é *sandboxed*  
 
 **Critérios de aceitação (DoD).**  
-- [ ] Lista de ferramentas e IDEs aprovadas publicada e mantida pela organização, com a aprovação de cada uma registada (IDE-001); a lista é definida pelo AppSec Engineer (Política 16 §10)  
+- [ ] Lista de ferramentas e IDEs aprovadas publicada e mantida pela organização, com a aprovação de cada uma registada (IDE-001); a lista das ferramentas de apoio ao desenvolvimento é definida pelo AppSec Engineer (Política 16 §10)  
 - [ ] IDEs e ferramentas em uso atualizadas, com histórico de atualizações disponível (IDE-002)  
 - [ ] Só extensões e plugins de fontes reconhecidas e verificadas, com logs de instalação (IDE-004)  
 - [ ] Em L1, os itens das ferramentas aprovadas e das extensões não abrangem os assistentes de IA generativa: usar só os aprovados é recomendado em L1 e obrigatório em L2/L3 (Política 16 §4)  

@@ -27,9 +27,9 @@ derived_from:
 translation:
   source_locale: pt
   source_path: 002-cross-check-normativo/nis2/90-requisitos-aplicaveis.md
-  source_sha256: e17cede7d2ed0dd80022ae286c88f472693be4e6b29c13e6df01bc6c43eb5748
+  source_sha256: aa741999144248d62fe78c12d2237bc9a630977ce128d14a1ad5a06b4ebfaf57
   source_commit: null
-  target_sha256: 6ccbd7dc9c1febb675bcbe4c271dd63950d178bc1b63c9fc69080e03af0c146d
+  target_sha256: 1dd5f9b0221daa3fe6ad2d4a7d499f54cfb60a57a1b309a7bfe8cc0757c59f72
   engine: gen_reg_views
   prompt_sha256: null
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
@@ -224,7 +224,7 @@ Key: ✔ base selection for the level; ▲ elevated or added by the regime (appl
 | `DST-001` | Authenticated and auditable repositories | ✔ | ✔ | ✔ | — |
 | `DST-002` | Approval for public publication | — | ✔ | ✔ | — |
 | `DST-003` | Digital signature or checksum | — | ✔ | ✔ | — |
-| `DST-004` | Inclusion of an SBOM in the artefacts | — | ✔ | ✔ | — |
+| `DST-004` | Inclusion of an SBOM in the artefacts | ✔ | ✔ | ✔ | — |
 | `DST-005` | Access segregated by role and environment | — | ✔ | ✔ | — |
 | `DST-006` | Deploy only via a validated pipeline | — | ✔ | ✔ | — |
 | `DST-007` | Revocation and clean-up of compromised artefacts | ✔ | ✔ | ✔ | — |
@@ -301,7 +301,7 @@ Key: ✔ base selection for the level; ▲ elevated or added by the regime (appl
 | `IAC-004` | Reused modules with a trusted origin and an immutable version | ✔ | ✔ | ✔ | — |
 | `IAC-005` | Complete history with versioning, tags and releases | ✔ | ✔ | ✔ | — |
 | `IAC-006` | Formal naming, tagging and layout conventions | — | ✔ | ✔ | — |
-| `IAC-007` | Traceable and approved plan before any apply | — | ✔ | ✔ | — |
+| `IAC-007` | Traceable and approved plan before any apply | ✔ | ✔ | ✔ | — |
 | `IAC-008` | Traceability file → resource → environment | — | ✔ | ✔ | — |
 | `IAC-009` | Automated enforcement of policies in the pipeline | — | — | ✔ | — |
 | `IAC-010` | Plan artefacts and manifests versioned and hashed | — | ✔ | ✔ | — |
@@ -514,7 +514,7 @@ Key: ✔ base selection for the level; ▲ elevated or added by the regime (appl
 | `DST-001` | Authenticated and auditable repositories | ✔ | ✔ | ✔ | — |
 | `DST-002` | Approval for public publication | — | ✔ | ✔ | — |
 | `DST-003` | Digital signature or checksum | — | ✔ | ✔ | — |
-| `DST-004` | Inclusion of an SBOM in the artefacts | — | ✔ | ✔ | — |
+| `DST-004` | Inclusion of an SBOM in the artefacts | ✔ | ✔ | ✔ | — |
 | `DST-005` | Access segregated by role and environment | — | ✔ | ✔ | — |
 | `DST-006` | Deploy only via a validated pipeline | — | ✔ | ✔ | — |
 | `DST-007` | Revocation and clean-up of compromised artefacts | ✔ | ✔ | ✔ | — |
@@ -862,7 +862,7 @@ Strength “partial” or “gap”: the Manual does not cover, or covers only i
 | NIS2-IR2690-6.2.3 | Implementing Regulation (EU) 2024/2690, Annex, point 6.2.3 (Article 21(2), point (e), of Directive (EU) 2022/2555) | Partial | [Policy 33 §2](/sbd-toe/assets/policies/policy-contratacao-segura#2-âmbito-e-obrigatoriedade); [Policy 33 §3.2](/sbd-toe/assets/policies/policy-contratacao-segura#32-resultado-da-due-diligence) | Outsourced development falls within the scope of Policy 33, but it inherits the acquisition gaps (6.1). |
 | NIS2-IR2690-6.3.2 | Implementing Regulation (EU) 2024/2690, Annex, point 6.3.2 (Article 21(2), point (e), of Directive (EU) 2022/2555) | Partial | `IAC-003`; [Policy 21 §3](/sbd-toe/assets/policies/policy-iac-seguro#3-princípios-de-iac-seguro); `IAC-012`; `CFG-007` | Secure configurations enforced on new systems via the pipeline; on systems in operation, drift detection is mandatory only at L2/L3 (IaC) and L3 (application). |
 | NIS2-IR2690-6.3.3 | Implementing Regulation (EU) 2024/2690, Annex, point 6.3.3 (Article 21(2), point (e), of Directive (EU) 2022/2555) | Partial | [Policy 32 §4.6](/sbd-toe/assets/policies/policy-irp#46-post-mortem); `IAC-013`; `CNT-010` | Review of configurations after a significant incident prescribed; the formal review of modules remains L3 only. |
-| NIS2-IR2690-6.4.2 | Implementing Regulation (EU) 2024/2690, Annex, point 6.4.2 (Article 21(2), point (e), of Directive (EU) 2022/2555) | Partial | `DPL-001`; `DPL-003`; `DPL-007`; `IAC-007`; [Policy 26 §2](/sbd-toe/assets/policies/policy-aprovacao-release#2-âmbito-e-obrigatoriedade) | Approval and gates before production at all levels (DPL-001/003); validation in staging and approved plan only at L2/L3; impact assessment not explicit. |
+| NIS2-IR2690-6.4.2 | Implementing Regulation (EU) 2024/2690, Annex, point 6.4.2 (Article 21(2), point (e), of Directive (EU) 2022/2555) | Partial | `DPL-001`; `DPL-003`; `DPL-007`; `IAC-007`; [Policy 26 §2](/sbd-toe/assets/policies/policy-aprovacao-release#2-âmbito-e-obrigatoriedade) | Approval and gates before production at all levels (DPL-001/003); validation in staging only at L2/L3 and approved plan at L1 only in production; impact assessment not explicit. |
 | NIS2-IR2690-6.6.1 | Implementing Regulation (EU) 2024/2690, Annex, point 6.6.1 (Article 21(2), point (e), of Directive (EU) 2022/2555) | Partial | `DEP-007`; `DEP-003`; `DEP-005`; `CNT-010`; [Policy 12 §4](/sbd-toe/assets/policies/policy-excecoes-cve#4-tipos-de-exceção); [Policy 24 §6](/sbd-toe/assets/policies/policy-golden-base-images#6-sla-de-patching) | Patching of dependencies and images with SLA, verified integrity and compensating controls is prescribed; patch management of the entity's operating systems and equipment is out of scope of the Manual (entity-wide security). |
 | NIS2-IR2690-6.7.2 | Implementing Regulation (EU) 2024/2690, Annex, point 6.7.2 (Article 21(2), point (e), of Directive (EU) 2022/2555) | Partial | `ARC-001`; `ARC-002`; `ARC-006`; `ARC-008`; `INT-004`; `INT-006` | Zones, exposure, isolation and secure protocols covered; missing: only authorised devices on the network, provider connections authorised and time-limited, restriction of security management systems, transition plans for next-generation protocols, email security standards, and DNS and routing good practices. |
 | NIS2-IR2690-6.8.2 | Implementing Regulation (EU) 2024/2690, Annex, point 6.8.2 (Article 21(2), point (e), of Directive (EU) 2022/2555) | Partial | `ARC-006`; `CFG-002`; `IAC-002`; `ARC-011`; `CNT-012`; [📝 Description](/sbd-toe/sbd-manual/arquitetura-segura/addon/diagramas-referencia#-descrição-2) | Separation of production/development and domain isolation exist; DMZ only in an L3 reference diagram; network segregation between environments only at L3 (ARC-011); separating the administration network and channels from operational traffic, and production backups, is missing. |

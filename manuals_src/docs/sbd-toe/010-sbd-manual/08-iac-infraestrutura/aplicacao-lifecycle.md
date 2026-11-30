@@ -268,7 +268,7 @@ Registry de módulos, policy de whitelist, SBOM, registos de aprovação, histó
 **⚖️ Proporcionalidade.**
 | Nível | Obrigatório? | Ajustes |
 |---|---:|---|
-| L1 | Sim | Versionamento + pinning (Política 21 §6.1; IAC-004); whitelist recomendada |
+| L1 | Sim | Versionamento + pinning + origem documentada (Política 21 §6.1; IAC-004); whitelist e repositório central recomendados |
 | L2 | Sim | Whitelist + validação automática + SBOM + digest verificado |
 | L3 | Sim | Whitelist + validação + SBOM + attestation e revisão AppSec; denylist ativa |
 
@@ -363,7 +363,7 @@ PR com plan anexado, comentários de aprovação, logs de gate em pipeline, tril
 **⚖️ Proporcionalidade.**
 | Nível | Obrigatório? | Ajustes |
 |---|---:|---|
-| L1 | Recomendado | Plan anexado em PR; aprovação por Tech Lead (staging) ou Tech Lead + DevOps / SRE (produção) |
+| L1 | Sim (produção) | Plan anexado em PR; aprovação obrigatória em produção (Tech Lead + DevOps / SRE) e recomendada em staging (Tech Lead) |
 | L2 | Sim | Plan + aprovação por DevOps / SRE (staging) ou DevOps / SRE + AppSec Engineer (produção) |
 | L3 | Sim | Plan + dupla aprovação (DevOps / SRE + AppSec Engineer) + janela de mudança em produção (Política 22 §4.2 e §7) |
 
@@ -534,14 +534,14 @@ Como **DevOps / SRE** e **AppSec Engineers**, quero **emitir credenciais tempor�
   **Então** deteta segredos em código, no histórico Git e em variáveis de pipeline (Política 21 §4.2; IAC-011) e, em L2/L3, um finding bloqueia o merge (Política 18 §3).  
 - **Dado** um *pipeline* de IaC de uma aplicação L2/L3  
   **Quando** necessita aceder ao *provider*  
-  **Então** obtém **token efémero** via OIDC, com *scope* mínimo e **TTL ≤ 1h**.  
+  **Então** obtém **token efémero** via OIDC, com *scope* mínimo e **TTL ≤ 1h**; em L2, onde a plataforma não suporta OIDC/workload identity, usa segredo de vida curta com rotação.  
 - **Dado** um *runner* comprometido numa aplicação L2/L3  
   **Quando** o token expira  
   **Então** **não** é possível reutilização ou escalada.
 
 **Checklist.**
 - [ ] Scan automatizado de segredos no pipeline (código, histórico Git e variáveis de pipeline)  
-- [ ] Em L2/L3: OIDC/workload identity configurado  
+- [ ] OIDC/workload identity configurado: recomendado em L1; obrigatório em L2 onde a plataforma o suporta (caso contrário, segredo de vida curta com rotação); obrigatório em L3  
 - [ ] *Scopes* mínimos e *boundaries* por ambiente  
 - [ ] Proibição de chaves estáticas no repositório  
 :::
@@ -552,15 +552,15 @@ Política de segredos; configuração OIDC; *logs* de emissão/expiração.
 **⚖️ Proporcionalidade.**
 | Nível | Obrigatório? | Ajustes |
 |---|---:|---|
-| L1 | Sim | Sem *hardcoding*; segredos cifrados e rotacionados; scan de segredos no pipeline |
-| L2 | Sim | OIDC obrigatório com TTL curto |
-| L3 | Sim | OIDC + *Just-In-Time* + *break-glass* auditado |
+| L1 | Sim | Sem *hardcoding*; segredos cifrados e rotacionados; scan de segredos no pipeline; OIDC/workload identity recomendado |
+| L2 | Sim | OIDC/workload identity obrigatório onde a plataforma o suporta (caso contrário, segredo de vida curta com rotação); TTL curto |
+| L3 | Sim | OIDC/workload identity obrigatório + *Just-In-Time* + *break-glass* auditado |
 
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
 |---|---|---|---|
 | CI/CD | Commit ou execução de pipeline de IaC | DevOps / SRE + AppSec Engineers | Scan de segredos a cada execução; em L2/L3, finding bloqueia o merge |
-| CI/CD | Pipeline de IaC que necessita aceder ao provider | DevOps / SRE + AppSec Engineers | Em L2/L3: token efémero via OIDC com scope mínimo e TTL ≤ 1h |
+| CI/CD | Pipeline de IaC que necessita aceder ao provider | DevOps / SRE + AppSec Engineers | Em L2/L3: token efémero via OIDC com scope mínimo e TTL ≤ 1h (em L2, onde a plataforma não suporta OIDC/workload identity, segredo de vida curta com rotação) |
 | Operação | Expiração do token | DevOps / SRE + AppSec Engineers | Em L2/L3: sem reutilização nem escalada após a expiração |
 
 ---
@@ -676,7 +676,7 @@ Calendário de mudança; registos de aprovação; *logs* de *apply*.
 **⚖️ Proporcionalidade.**
 | Nível | Obrigatório? | Ajustes |
 |---|---:|---|
-| L1 | Opcional | Aprov. Tech Lead + DevOps / SRE |
+| L1 | Sim (produção) | Aprov. Tech Lead + DevOps / SRE |
 | L2 | Sim | Aprov. DevOps / SRE + AppSec Engineer |
 | L3 | Sim | Dupla aprov. DevOps / SRE + AppSec Engineer + janela de mudança (Política 22 §4.2 e §7) |
 
@@ -821,11 +821,11 @@ A proporcionalidade permite equilibrar custo, risco e controlo.
 | Governança de módulos | Pinning (whitelist recomendada) | Whitelist + validação automática | Whitelist + validação + SBOM + revisão reforçada |
 | Segregação ambientes + tagging | **Obrigatório (mínimo)** | Obrigatório + tagging completo | Obrigatório + tags + validação OPA |
 | Rastreabilidade e naming | Obrigatório (histórico Git + tags semânticas + notas de versão) | Obrigatório + convenções formais | Obrigatório + pre-commit + CHANGELOG |
-| Revisão formal de plan | Recomendado | Obrigatório | Obrigatório + dupla aprovação + janela de mudança |
+| Revisão formal de plan | Obrigatório em produção; recomendado nos restantes ambientes | Obrigatório | Obrigatório + dupla aprovação + janela de mudança |
 | Rastreabilidade ficheiro→recurso | Recomendado | Obrigatório + documentação | Obrigatório + dashboard automático |
 | Enforcement de políticas | Recomendado | OPA/Rego obrigatório | OPA + exceções formais + métricas |
-| Origem confiável de módulos | Pinagem obrigatória (Política 21 §6.1); restante recomendado | Obrigatório + pinagem | Obrigatório + proveniência formal |
-| Gestão de segredos IaC | Obrigatório (sem *hardcoding*; cofre + scan de segredos) | Obrigatório (OIDC/TTL curto) | Obrigatório + JIT + auditoria |
+| Origem confiável de módulos | Pinagem e origem documentada obrigatórias (IAC-004; Política 21 §6.1); allowlist e repositório central recomendados | Obrigatório + pinagem | Obrigatório + proveniência formal |
+| Gestão de segredos IaC | Obrigatório (sem *hardcoding*; cofre + scan de segredos); OIDC/workload identity recomendado | Obrigatório (OIDC/workload identity onde a plataforma o suporta; caso contrário, segredo de vida curta com rotação) | Obrigatório (OIDC/workload identity) + JIT + auditoria |
 | Drift detection | Recomendado | Obrigatório (quinzenal) | Obrigatório (semanal) + alertas |
 | Rollback e guardrails | Obrigatório (*rollback* manual documentado e testado) | Obrigatório (snapshots) | Obrigatório + rollback automatizado |
 | Assinatura + proveniência | Recomendado | Obrigatório (gate críticos) | Obrigatório + rejeição automática |

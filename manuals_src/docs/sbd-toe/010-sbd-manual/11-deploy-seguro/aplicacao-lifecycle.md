@@ -170,7 +170,7 @@ Como **AppSec Engineer**, quero **definir *gates* automáticos e *thresholds* no
 **Proporcionalidade L1–L3.**  
 | L1 | L2 | L3 |
 |----|----|----|
-| Bloqueio Critical | Bloqueio High/Critical | Bloqueio Medium+ |
+| Bloqueio High/Critical | Bloqueio High/Critical | Bloqueio Medium+ |
 | Aprovação antes da promoção: Tech Lead (*go* e *deploy*) | *Go*: Tech Lead + AppSec Engineer; *deploy*: Tech Lead + DevOps / SRE | *Go*: Tech Lead + AppSec Engineer + Security Officer (ou CISO delegado); *deploy*: Tech Lead + DevOps / SRE + AppSec Engineer |
 
 **Integração no SDLC.**  
@@ -200,7 +200,7 @@ Como **DevOps/SRE**, quero **ter *rollback* rápido e testado periodicamente**, 
 **Checklist.**  
 - [ ] Em L2/L3: *rollback* automatizado configurado; em L1, *rollback* manual documentado  
 - [ ] Testes de *rollback* anuais em L1 e trimestrais em L2/L3 (Política 27 §7)  
-- [ ] Data do último teste de *rollback* registada, com o tempo de *rollback* medido; em L2/L3, comparado com o RTO da Política 27 §6  
+- [ ] Data do último teste de *rollback* registada, com o tempo de *rollback* medido; comparado com o RTO da Política 27 §6 (em L1, com o tempo máximo definido pela equipa)  
 - [ ] Evidência documentada
 :::
 
@@ -214,7 +214,7 @@ Como **DevOps/SRE**, quero **ter *rollback* rápido e testado periodicamente**, 
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
 |------|---------|-------------|-----|
-| Produção | Incidente ou falha | DevOps/SRE | RTO de rollback conforme a Política 27 §6 (≤ 30 min em L2, ≤ 15 min em L3; em L1 sem objetivo, regista-se o tempo medido no teste anual) |
+| Produção | Incidente ou falha | DevOps/SRE | RTO de rollback conforme a Política 27 §6 (≤ 30 min em L2, ≤ 15 min em L3; em L1, tempo máximo definido pela equipa e verificado no teste anual) |
 
 **Ligações úteis.** [Monitorização & Operações](/sbd-toe/sbd-manual/monitorizacao-operacoes/intro)
 
@@ -475,12 +475,12 @@ Como **DevOps / SRE / Gestão Executiva**, quero **implementar *deploy* progress
 
 **Artefactos & evidências.** Configuração de *rollout*, métricas baseline vs *canary*, logs de eventos, *dashboard* com estado.
 
-> **Nota de IA:** Esta história aplica-se também à mudança de versão maior de um modelo AI: mudança de provider, novo fine-tune ou novo system prompt com impacto material. Uma mudança destas altera o comportamento do sistema sem que o binário aplicacional mude. A prática é o mesmo deploy progressivo: fração controlada de tráfego para a nova versão, durante uma janela observável, com critérios objetivos de promoção ou de rollback; em L2, automatizado com métricas, como nas outras releases. A [US-18](#us-18) acrescenta os critérios próprios da IA, como os off-policy events, e remete para esta história.
+> **Nota de IA:** Esta história aplica-se também à mudança de versão maior de um modelo AI: mudança de provider, novo fine-tune ou novo system prompt com impacto material. Uma mudança destas altera o comportamento do sistema sem que o binário aplicacional mude. A prática é o mesmo deploy progressivo: fração controlada de tráfego para a nova versão, durante uma janela observável, com critérios objetivos de promoção ou de rollback; em L2, o canary de modelo é obrigatório (DPL-011), ainda que as outras releases só exijam rollout gradual com health checks. A [US-18](#us-18) acrescenta os critérios próprios da IA, como os off-policy events, e remete para esta história.
 
 **Proporcionalidade L1–L3.**  
 | L1 | L2 | L3 |
 |----|----|----|
-| Recomendado (manual por etapas) | Automatizado com métricas | Automatizado + *rollback* por *threshold* |
+| Recomendado (manual por etapas) | *Rollout* gradual com *health checks* obrigatório (*rolling update* serve); *canary*/*blue-green* recomendado | Progressivo automatizado com métricas (*canary*/*blue-green*) + *rollback* por *threshold* |
 
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
@@ -526,7 +526,7 @@ Como **AppSec/QA**, quero **executar validações técnicas (SAST, DAST, SBOM, a
 **Proporcionalidade L1–L3.**  
 | L1 | L2 | L3 |
 |----|----|----|
-| SAST + bloqueio Critical | SAST + DAST + bloqueio High/Critical | SAST + DAST + bloqueio Medium+ |
+| SAST + bloqueio High/Critical | SAST + DAST + bloqueio High/Critical | SAST + DAST + bloqueio Medium+ |
 
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
@@ -564,7 +564,7 @@ Como **DevOps/SRE**, quero **documentar e testar *rollback* para cada tipo de al
 - [ ] *Rollback* de infra: Terraform/Helm com estado conhecido e procedimento seguro  
 - [ ] *Rollback* de modelo e de *prompt*/*skill*, quando o sistema tem um modelo AI *load-bearing* ou agentes AI: versão anterior *pinned* identificada e testada, na cadência dos outros tipos (L2–L3, DPL-010)  
 - [ ] Testes de *rollback* executados anualmente em L1 e trimestralmente em L2/L3 (evidência; Política 27 §7)  
-- [ ] Data do último teste de *rollback* registada, com o tempo de *rollback* medido; em L2/L3, comparado com o RTO da Política 27 §6  
+- [ ] Data do último teste de *rollback* registada, com o tempo de *rollback* medido; comparado com o RTO da Política 27 §6 (em L1, com o tempo máximo definido pela equipa)  
 - [ ] SLA por tipo definido e comunicado  
 - [ ] Processo de aprovação e auditoria de *rollback*
 :::
@@ -581,7 +581,7 @@ Como **DevOps/SRE**, quero **documentar e testar *rollback* para cada tipo de al
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
 |------|---------|-------------|-----|
-| Incidente | Falha em produção | DevOps/SRE | RTO de rollback conforme a Política 27 §6 (≤ 30 min em L2, ≤ 15 min em L3; em L1 sem objetivo, regista-se o tempo medido no teste anual) |
+| Incidente | Falha em produção | DevOps/SRE | RTO de rollback conforme a Política 27 §6 (≤ 30 min em L2, ≤ 15 min em L3; em L1, tempo máximo definido pela equipa e verificado no teste anual) |
 
 **Ligações úteis.** [Monitorização & Operações](/sbd-toe/sbd-manual/monitorizacao-operacoes/intro)
 
@@ -724,7 +724,7 @@ Como **DevOps / SRE**, quero **separar execução automática de ações irrever
 
 **Artefactos & evidências.** Registo de autorização, logs de execução, identidade do decisor.
 
-> **Nota de IA:** O princípio desta história — separar a ação automática da autorização humana registada — vale também para as ações irreversíveis de agentes AI, isto é, para os tool-calls destrutivos ou com efeito externo de um agente A2+. Um agente nestes níveis executa ações com efeito real em sistemas externos, e um prompt injection no canal do agente não deve bastar para aprovar a ação; por isso a ARC-015 exige aprovação humana out-of-band para ações com efeito destrutivo ou em sistemas externos críticos. Num agente, a autorização segue o nível de autonomia do mandate, e não os níveis L1–L3 desta história: por ação destrutiva em A2, pós-facto e dentro do scope acordado em A3, e pelo mandate em A4 (Cap. 02, [níveis de autonomia](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#niveis-autonomia)). O mesmo princípio está na [07-US-18](/sbd-toe/sbd-manual/cicd-seguro/aplicacao-lifecycle#us-18---não-repúdio-e-ownership-de-promoções-ações-irreversíveis) (owner humano nominal em cada promoção) e na [12-US-18](/sbd-toe/sbd-manual/monitorizacao-operacoes/aplicacao-lifecycle#us-18---governação-de-automação-soar-e-kill-switch-de-alertas) (ações irreversíveis de SOAR nunca automáticas). A 02-US-18, a 04-US-16 e a 07-US-19 remetem para esta história.
+> **Nota de IA:** O princípio desta história — separar a ação automática da autorização humana registada — vale também para as ações irreversíveis de agentes AI, isto é, para os tool-calls destrutivos ou com efeito externo de um agente A2+. Um agente nestes níveis executa ações com efeito real em sistemas externos, e um prompt injection no canal do agente não deve bastar para aprovar a ação; por isso a ARC-015 exige aprovação humana out-of-band para ações com efeito destrutivo ou em sistemas externos críticos. Num agente, a autorização segue o nível de autonomia do mandate, e não os níveis L1–L3 desta história: por ação destrutiva em A2, pós-facto e dentro do scope acordado em A3, e pelo mandate em A4 (Cap. 02, [níveis de autonomia](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#niveis-autonomia)). O mesmo princípio está na [07-US-18](/sbd-toe/sbd-manual/cicd-seguro/aplicacao-lifecycle#us-18---não-repúdio-e-ownership-de-promoções-ações-irreversíveis) (owner humano nominal em cada promoção) e na [12-US-18](/sbd-toe/sbd-manual/monitorizacao-operacoes/aplicacao-lifecycle#us-18---governação-de-automação-soar-e-kill-switch-de-alertas) (ações irreversíveis de SOAR nunca automáticas). A 02-US-18, a 04-US-16 e a 07-US-19 remetem para esta história. O nível de autonomia rege as ações do agente dentro do *mandate*; não substitui as aprovações de release e de deploy em produção das Políticas 26 §4.1 e 25 §4: um agente não aprova o *go* nem o *deploy* em produção.
 
 **Proporcionalidade L1–L3.**  
 | L1 | L2 | L3 |
@@ -966,15 +966,15 @@ A proporcionalidade permite adaptar rigor sem comprometer segurança:
 |---------|----|----|----|
 | Deploy de artefactos assinados | *Hash* verificado obrigatório (assinatura recomendada) + rejeição automática | Assinatura obrigatória + rejeição automática | Assinatura obrigatória + rejeição automática |
 | Validação em *staging* | Opcional | Obrigatório | Obrigatório |
-| *Gates* de aprovação | Bloqueio Critical | Bloqueio High/Critical | Bloqueio Medium+ |
+| *Gates* de aprovação | Bloqueio High/Critical | Bloqueio High/Critical | Bloqueio Medium+ |
 | *Rollback* | Manual + testado anualmente | Automatizado + testado trimestralmente | Automatizado + testado trimestralmente |
 | Rastreabilidade | Completa | Completa | Completa + auditoria |
 | Monitorização | Básica | Crítica | Completa + resposta automática |
 | Feature flags e toggles | Opcional | Recomendado | Obrigatório |
 | Gestão de segredos (OIDC/Workload Identity) | Obrigatório (sem segredos embebidos; OIDC recomendado) | Obrigatório | Obrigatório + rotação automática |
 | Versionamento semântico e changelog | Básico | Completo + segurança | Completo + segurança + compatibilidade |
-| Deploy progressivo (Canary/Blue-Green) | Recomendado (manual) | Automatizado com métricas | Automatizado + threshold-triggered rollback |
-| Validações técnicas pré-deploy | SAST + bloqueio Critical | SAST + DAST + bloqueio High/Critical | SAST + DAST + bloqueio Medium+ |
+| Deploy progressivo (Canary/Blue-Green) | Recomendado (manual) | *Rollout* gradual com *health checks* obrigatório (*rolling update* serve); *canary*/*blue-green* recomendado | Progressivo automatizado com métricas + threshold-triggered rollback |
+| Validações técnicas pré-deploy | SAST + bloqueio High/Critical | SAST + DAST + bloqueio High/Critical | SAST + DAST + bloqueio Medium+ |
 | Rollback por tipo (binário, config, BD, infra; modelo e *prompt*/*skill* com IA) | Manual documentado + testado anualmente | Automatizado (binário + config) + testado trimestralmente; modelo e *prompt*/*skill* testados (DPL-010) | Automatizado todos os tipos + testado trimestralmente |
 | Validação humana pós-deploy | Amostral (recomendada) | Obrigatória antes de fechar a release | Obrigatória + aprovação dupla |
 | Drift operacional | Alerta | Validação obrigatória | Bloqueio até validação |

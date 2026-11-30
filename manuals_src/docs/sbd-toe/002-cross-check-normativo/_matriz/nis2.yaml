@@ -5215,7 +5215,7 @@ itens:
       en: Deployment to production requires explicit approval by an authorised role
   - tipo: requisito
     alvo: IAC-007
-    niveis: [L2, L3]
+    niveis: [L1, L2, L3]
     ficheiro: 010-sbd-manual/08-iac-infraestrutura/addon/08-matriz-requisitos-iac.md
     ancora: catálogo-iac---infraestrutura-como-código
     citacao:
@@ -5276,7 +5276,7 @@ itens:
       en: Staging environment with functional and security validation before promotion
   - tipo: requisito
     alvo: IAC-007
-    niveis: [L2, L3]
+    niveis: [L1, L2, L3]
     ficheiro: 010-sbd-manual/08-iac-infraestrutura/addon/08-matriz-requisitos-iac.md
     ancora: catálogo-iac---infraestrutura-como-código
     citacao:
@@ -5292,13 +5292,13 @@ itens:
       pt: Obrigatório; aprovação explícita do Tech Lead, registada com data e identidade do aprovador
       en: Mandatory; explicit approval by the Tech Lead, recorded with the approver's date and identity
   falta:
-    pt: Aprovação e gates antes da produção em todos os níveis (DPL-001/003); validação em staging e plan aprovado só L2/L3; avaliação de impacto não explícita.
-    en: Approval and gates before production at all levels (DPL-001/003); validation in staging and approved plan only at L2/L3; impact assessment not explicit.
+    pt: Aprovação e gates antes da produção em todos os níveis (DPL-001/003); validação em staging só L2/L3 e plan aprovado em L1 só em produção; avaliação de impacto não explícita.
+    en: Approval and gates before production at all levels (DPL-001/003); validation in staging only at L2/L3 and approved plan at L1 only in production; impact assessment not explicit.
   razao_fora_de_ambito: null
   conflito: true
   explicacao_conflito:
-    pt: O ponto 6.4.2 exige que todas as alterações sejam documentadas e testadas/avaliadas antes da aplicação; a validação em staging (DPL-007) e o plan aprovado (IAC-007) só são obrigatórios em L2/L3. Resolvido para entidades pertinentes pelos pisos CTX-NIS2-P10 e P11.
-    en: Point 6.4.2 requires all changes to be documented and tested/assessed before being applied; validation in staging (DPL-007) and the approved plan (IAC-007) are mandatory only at L2/L3. Resolved for relevant entities by floors CTX-NIS2-P10 and P11.
+    pt: O ponto 6.4.2 exige que todas as alterações sejam documentadas e testadas/avaliadas antes da aplicação; a validação em staging (DPL-007) só é obrigatória em L2/L3 e o plan aprovado (IAC-007) é obrigatório em L1 apenas em produção. Resolvido para entidades pertinentes pelos pisos CTX-NIS2-P10 e P11.
+    en: Point 6.4.2 requires all changes to be documented and tested/assessed before being applied; validation in staging (DPL-007) is mandatory only at L2/L3 and the approved plan (IAC-007) is mandatory at L1 only in production. Resolved for relevant entities by floors CTX-NIS2-P10 and P11.
   confianca: media
   aplicavel_desde: '7.11.2024 (entrada em vigor: 20.º dia após publicação no JO, art. 16.º; sem data de aplicação diferida)'
   substitui: [EXT-NIS2-OBL-21]

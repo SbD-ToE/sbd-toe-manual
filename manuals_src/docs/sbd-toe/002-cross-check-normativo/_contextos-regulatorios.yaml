@@ -1336,6 +1336,7 @@ lista_ids:
         - {id: REQ-003, origem: base}
         - {id: REQ-004, origem: base}
         - {id: DST-001, origem: base}
+        - {id: DST-004, origem: base}
         - {id: DST-007, origem: base}
         - {id: IDE-001, origem: base}
         - {id: IDE-002, origem: base}
@@ -1367,6 +1368,7 @@ lista_ids:
         - {id: IAC-003, origem: base, cap: '08'}
         - {id: IAC-004, origem: base, cap: '08'}
         - {id: IAC-005, origem: base, cap: '08'}
+        - {id: IAC-007, origem: base, cap: '08'}
         - {id: IAC-011, origem: base, cap: '08'}
         - {id: CNT-001, origem: base, cap: '09'}
         - {id: CNT-002, origem: base, cap: '09'}
@@ -2028,6 +2030,7 @@ lista_ids:
         - {id: REQ-003, origem: base}
         - {id: REQ-004, origem: base}
         - {id: DST-001, origem: base}
+        - {id: DST-004, origem: base}
         - {id: DST-007, origem: base}
         - {id: IDE-001, origem: base}
         - {id: IDE-002, origem: base}
@@ -2059,6 +2062,7 @@ lista_ids:
         - {id: IAC-003, origem: base, cap: '08'}
         - {id: IAC-004, origem: base, cap: '08'}
         - {id: IAC-005, origem: base, cap: '08'}
+        - {id: IAC-007, origem: elevado, cap: '08', grau: PERTINENTE, pisos: [CTX-NIS2-P11], obrigacoes: [NIS2-IR2690-6.4.2]}
         - {id: IAC-011, origem: base, cap: '08'}
         - {id: CNT-001, origem: base, cap: '09'}
         - {id: CNT-002, origem: base, cap: '09'}
@@ -2099,7 +2103,6 @@ lista_ids:
         - {id: LOG-007, origem: elevado, grau: PERTINENTE, pisos: [CTX-NIS2-P04], obrigacoes: [NIS2-IR2690-3.2.4]}
         - {id: ENC-003, origem: elevado, grau: PERTINENTE, pisos: [CTX-NIS2-P21], obrigacoes: [NIS2-IR2690-9.2, NIS2-IR2690-9.3]}
         - {id: ENC-007, origem: elevado, grau: PERTINENTE, pisos: [CTX-NIS2-P20], obrigacoes: [NIS2-IR2690-9.2]}
-        - {id: IAC-007, origem: elevado, cap: '08', grau: PERTINENTE, pisos: [CTX-NIS2-P11], obrigacoes: [NIS2-IR2690-6.4.2]}
         - {id: DPL-007, origem: elevado, cap: '11', grau: PERTINENTE, pisos: [CTX-NIS2-P10], obrigacoes: [NIS2-IR2690-6.4.2]}
         - {id: OPS-005, origem: elevado, cap: '12', grau: PERTINENTE, pisos: [CTX-NIS2-P05], obrigacoes: [NIS2-IR2690-3.2.4]}
         - {id: OPS-007, origem: elevado, cap: '12', pisos: [CTX-NIS2-P02], obrigacoes: [NIS2-21-2-b, NIS2-IR2690-3.1.1]}
@@ -2735,6 +2738,7 @@ lista_ids:
         - {id: REQ-003, origem: base}
         - {id: REQ-004, origem: base}
         - {id: DST-001, origem: base}
+        - {id: DST-004, origem: base}
         - {id: DST-007, origem: base}
         - {id: IDE-001, origem: base}
         - {id: IDE-002, origem: base}
@@ -2766,6 +2770,7 @@ lista_ids:
         - {id: IAC-003, origem: base, cap: '08'}
         - {id: IAC-004, origem: base, cap: '08'}
         - {id: IAC-005, origem: base, cap: '08'}
+        - {id: IAC-007, origem: base, cap: '08'}
         - {id: IAC-011, origem: base, cap: '08'}
         - {id: CNT-001, origem: base, cap: '09'}
         - {id: CNT-002, origem: base, cap: '09'}
@@ -3438,6 +3443,7 @@ lista_ids:
         - {id: REQ-003, origem: base}
         - {id: REQ-004, origem: base}
         - {id: DST-001, origem: base}
+        - {id: DST-004, origem: base}
         - {id: DST-007, origem: base}
         - {id: IDE-001, origem: base}
         - {id: IDE-002, origem: base}
@@ -3469,6 +3475,7 @@ lista_ids:
         - {id: IAC-003, origem: base, cap: '08'}
         - {id: IAC-004, origem: base, cap: '08'}
         - {id: IAC-005, origem: base, cap: '08'}
+        - {id: IAC-007, origem: base, cap: '08'}
         - {id: IAC-011, origem: base, cap: '08'}
         - {id: CNT-001, origem: base, cap: '09'}
         - {id: CNT-002, origem: base, cap: '09'}
@@ -4144,6 +4151,7 @@ lista_ids:
         - {id: REQ-003, origem: base}
         - {id: REQ-004, origem: base}
         - {id: DST-001, origem: base}
+        - {id: DST-004, origem: base}
         - {id: DST-007, origem: base}
         - {id: IDE-001, origem: base}
         - {id: IDE-002, origem: base}
@@ -4175,6 +4183,7 @@ lista_ids:
         - {id: IAC-003, origem: base, cap: '08'}
         - {id: IAC-004, origem: base, cap: '08'}
         - {id: IAC-005, origem: base, cap: '08'}
+        - {id: IAC-007, origem: base, cap: '08'}
         - {id: IAC-011, origem: base, cap: '08'}
         - {id: CNT-001, origem: base, cap: '09'}
         - {id: CNT-002, origem: base, cap: '09'}
@@ -4849,6 +4858,7 @@ lista_ids:
         - {id: REQ-003, origem: base}
         - {id: REQ-004, origem: base}
         - {id: DST-001, origem: base}
+        - {id: DST-004, origem: base}
         - {id: DST-007, origem: base}
         - {id: IDE-001, origem: base}
         - {id: IDE-002, origem: base}
@@ -4880,6 +4890,7 @@ lista_ids:
         - {id: IAC-003, origem: base, cap: '08'}
         - {id: IAC-004, origem: base, cap: '08'}
         - {id: IAC-005, origem: base, cap: '08'}
+        - {id: IAC-007, origem: base, cap: '08'}
         - {id: IAC-011, origem: base, cap: '08'}
         - {id: CNT-001, origem: base, cap: '09'}
         - {id: CNT-002, origem: base, cap: '09'}
@@ -5551,6 +5562,7 @@ lista_ids:
         - {id: REQ-003, origem: base}
         - {id: REQ-004, origem: base}
         - {id: DST-001, origem: base}
+        - {id: DST-004, origem: base}
         - {id: DST-007, origem: base}
         - {id: IDE-001, origem: base}
         - {id: IDE-002, origem: base}
@@ -5582,6 +5594,7 @@ lista_ids:
         - {id: IAC-003, origem: base, cap: '08'}
         - {id: IAC-004, origem: base, cap: '08'}
         - {id: IAC-005, origem: base, cap: '08'}
+        - {id: IAC-007, origem: base, cap: '08'}
         - {id: IAC-011, origem: base, cap: '08'}
         - {id: CNT-001, origem: base, cap: '09'}
         - {id: CNT-002, origem: base, cap: '09'}
@@ -6248,6 +6261,7 @@ lista_ids:
         - {id: REQ-003, origem: base}
         - {id: REQ-004, origem: base}
         - {id: DST-001, origem: base}
+        - {id: DST-004, origem: base}
         - {id: DST-007, origem: base}
         - {id: IDE-001, origem: base}
         - {id: IDE-002, origem: base}
@@ -6279,6 +6293,7 @@ lista_ids:
         - {id: IAC-003, origem: base, cap: '08'}
         - {id: IAC-004, origem: base, cap: '08'}
         - {id: IAC-005, origem: base, cap: '08'}
+        - {id: IAC-007, origem: base, cap: '08'}
         - {id: IAC-011, origem: base, cap: '08'}
         - {id: CNT-001, origem: base, cap: '09'}
         - {id: CNT-002, origem: base, cap: '09'}

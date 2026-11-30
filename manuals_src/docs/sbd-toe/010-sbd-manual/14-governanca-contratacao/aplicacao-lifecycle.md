@@ -665,7 +665,7 @@ Como **Security Champion + RH / PeopleOps**, quero **executar processo estrutura
 **Proporcionalidade.**  
 | L1 | L2 | L3 |
 |----|----|----|
-| Básico | Obrigatório | Obrigatório + quiz validado |
+| Básico | Obrigatório + quiz validado | Obrigatório + quiz validado |
 
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
@@ -1155,7 +1155,7 @@ Como **AppSec Engineer**, com o **GRC / Compliance**, quero publicar um canal de
 | Modelo formal de governação | Obrigatório (modelo aprovado pela direção, com as alçadas das Políticas 05 §6 e 03 §7) | Obrigatório | Obrigatório |
 | Checklist centralizado por capítulo | Básico | Obrigatório | Obrigatório |
 | Reavaliação de fornecedores pós-onboarding | Anual | Anual / evento crítico | Semestral / evento crítico |
-| **Preparação técnica de contractors** | Básico | Obrigatório | Obrigatório + quiz validado |
+| **Preparação técnica de contractors** | Básico | Obrigatório + quiz validado | Obrigatório + quiz validado |
 | **Trilho de formação pré-acesso** | Recomendado (proporcional ao perfil de acesso) + termo de responsabilidade e confidencialidade obrigatório | Obrigatório + 80% score | Obrigatório + 80% score |
 | **Offboarding seguro** | Básico | Obrigatório | Obrigatório + audit trail |
 | **Monitorização contínua de fornecedores** | Não | Recomendado | Obrigatório |

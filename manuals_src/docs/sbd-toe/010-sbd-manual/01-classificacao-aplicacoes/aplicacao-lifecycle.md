@@ -573,7 +573,7 @@ Como **GRC/Compliance**, quero consolidar **KPIs mensais/trimestrais** sobre a c
 | L2 | Sim | Conjunto de KPIs definido; relatório mensal para Tech Lead/AppSec e semestral para a Gestão Executiva/CISO; dashboard recomendado (Política 35 §2 e §5) |
 | L3 | Sim | KPIs completos; dashboard contínuo e alertas automáticos; relatório trimestral para a Gestão Executiva/CISO e semestral para a Auditoria (Política 35 §2 e §5) |
 
-**Reporte por audiência.** Nenhum relatório pode ser menos frequente do que a cadência do nível da aplicação, na tabela anterior.
+**Reporte por audiência.**
 | Audiência | Frequência | KPIs mínimos | Formato |
 |---|---|---|---|
 | **Operações/AppSec** | Semanal (opcional) | % classified, exceções próximas de expirar, atrasos revisão | Dashboard interno |
@@ -719,7 +719,7 @@ Como **GRC/Compliance**, quero **bloquear qualquer aceitação de risco que reca
 **Proporcionalidade L1–L3.**  
 | L1 | L2 | L3 |
 |----|----|----|
-| Aplicar interdições; aceitação informal só fora das condições interditas | Interdições obrigatórias; aceitação com validação formal e registo | Interdições obrigatórias; recusa automática se dependente de mecanismo não-determinístico ou sem revisão humana |
+| Aplicar interdições; aceitação com registo simplificado só fora das condições interditas | Interdições obrigatórias; aceitação com validação formal e registo | Interdições obrigatórias; recusa automática se dependente de mecanismo não-determinístico ou sem revisão humana |
 
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |

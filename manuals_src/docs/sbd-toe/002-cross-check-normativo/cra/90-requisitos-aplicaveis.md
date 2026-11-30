@@ -191,7 +191,7 @@ Legenda: ✔ selecção base do nível; ▲ elevado ou acrescentado pelo regime 
 | `DST-001` | Repositórios autenticados e auditáveis | ✔ | ✔ | ✔ | — |
 | `DST-002` | Aprovação para publicação pública | — | ✔ | ✔ | — |
 | `DST-003` | Assinatura digital ou checksum | — | ✔ | ✔ | — |
-| `DST-004` | Inclusão de SBOM nos artefactos | — | ✔ | ✔ | — |
+| `DST-004` | Inclusão de SBOM nos artefactos | ✔ | ✔ | ✔ | — |
 | `DST-005` | Acesso segregado por role e ambiente | — | ✔ | ✔ | — |
 | `DST-006` | Deploy apenas via pipeline validado | — | ✔ | ✔ | — |
 | `DST-007` | Revogação e limpeza de artefactos comprometidos | ✔ | ✔ | ✔ | — |
@@ -268,7 +268,7 @@ Legenda: ✔ selecção base do nível; ▲ elevado ou acrescentado pelo regime 
 | `IAC-004` | Módulos reutilizados com origem confiável e versão imutável | ✔ | ✔ | ✔ | — |
 | `IAC-005` | Histórico completo com versionamento, tags e releases | ✔ | ✔ | ✔ | — |
 | `IAC-006` | Convenções formais de naming, tagging e layout | — | ✔ | ✔ | — |
-| `IAC-007` | Plan rastreável e aprovado antes de qualquer apply | — | ✔ | ✔ | — |
+| `IAC-007` | Plan rastreável e aprovado antes de qualquer apply | ✔ | ✔ | ✔ | — |
 | `IAC-008` | Rastreabilidade ficheiro → recurso → ambiente | — | ✔ | ✔ | — |
 | `IAC-009` | Enforcement automático de políticas em pipeline | — | — | ✔ | — |
 | `IAC-010` | Artefactos de plan e manifests versionados e com hash | — | ✔ | ✔ | — |
@@ -496,7 +496,7 @@ Força «parcial» ou «lacuna»: o Manual não cobre, ou cobre só em parte, e 
 | CRA-AnxII-8a | Anexo II, ponto 8, alínea a) | Lacuna | — | Não prescreve guia de colocação em funcionamento e utilização segura para o utilizador (hardening guide); o critério «Documentação de segurança atualizada» da Política 20 §4.1 não define conteúdo. |
 | CRA-AnxII-8b | Anexo II, ponto 8, alínea b) | Lacuna | — | Não há instrução ao utilizador sobre como alterações do produto afetam a segurança dos dados. |
 | CRA-AnxII-8d | Anexo II, ponto 8, alínea d) | Lacuna | — | Não há instruções de desativação segura e remoção de dados pelo utilizador (capacidade também em falta, CRA-AnxI-P1-2m). |
-| CRA-AnxII-9 | Anexo II, ponto 9 | Parcial | `DST-004` | A SBOM é anexada a cada release (L2/L3), mas não se prescreve indicar ao utilizador onde lhe aceder quando o fabricante opta por a disponibilizar. |
+| CRA-AnxII-9 | Anexo II, ponto 9 | Parcial | `DST-004` | A SBOM é anexada a cada release, mas não se prescreve indicar ao utilizador onde lhe aceder quando o fabricante opta por a disponibilizar. |
 
 ### Fora de âmbito (97) {#fora-de-ambito}
 

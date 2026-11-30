@@ -4452,7 +4452,7 @@ itens:
   resposta:
   - tipo: requisito
     alvo: DST-004
-    niveis: [L2, L3]
+    niveis: [L1, L2, L3]
     ficheiro: 010-sbd-manual/02-requisitos-seguranca/addon/02-lista-requisitos-base.md
     ancora: dst
     citacao:
@@ -4487,15 +4487,15 @@ itens:
   resposta:
   - tipo: requisito
     alvo: DST-004
-    niveis: [L2, L3]
+    niveis: [L1, L2, L3]
     ficheiro: 010-sbd-manual/02-requisitos-seguranca/addon/02-lista-requisitos-base.md
     ancora: dst
     citacao:
       pt: SBOM gerado e anexado a cada release
       en: SBOM generated and attached to each release
   falta:
-    pt: A SBOM é anexada a cada release (L2/L3), mas não se prescreve indicar ao utilizador onde lhe aceder quando o fabricante opta por a disponibilizar.
-    en: The SBOM is attached to each release (L2/L3), but indicating to the user where to access it, when the manufacturer chooses to make it available, is not prescribed.
+    pt: A SBOM é anexada a cada release, mas não se prescreve indicar ao utilizador onde lhe aceder quando o fabricante opta por a disponibilizar.
+    en: The SBOM is attached to each release, but indicating to the user where to access it, when the manufacturer chooses to make it available, is not prescribed.
   razao_fora_de_ambito: null
   conflito: false
   explicacao_conflito: null

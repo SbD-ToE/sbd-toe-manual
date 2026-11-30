@@ -57,7 +57,7 @@ Os SBOMs devem ser produzidos em formato JSON ou XML. Formatos proprietários n�
 ### 3.3 Conteúdo adicional obrigatório em L3 {#33-conteúdo-adicional-obrigatório-em-l3}
 
 - [ ] Proveniência completa: quem construiu, quando, a partir de que commit, em que pipeline
-- [ ] Assinatura criptográfica do SBOM (ver secção 5)
+- [ ] Assinatura criptográfica do SBOM (obrigatória já em L2; ver secção 5)
 - [ ] Attestation do pipeline (SLSA-like) associada ao SBOM
 
 ---
@@ -66,7 +66,7 @@ Os SBOMs devem ser produzidos em formato JSON ou XML. Formatos proprietários n�
 
 | Requisito | L1 | L2 | L3 |
 |---|---|---|---|
-| SBOM gerado em cada build | Obrigatório (básico) | Obrigatório (completo) | Obrigatório (completo + assinado) |
+| SBOM gerado em cada build | Obrigatório (básico) | Obrigatório (completo + assinado) | Obrigatório (completo + assinado) |
 | SBOM inclui dependências transitivas | Obrigatório | Obrigatório | Obrigatório |
 | SBOM associado ao artefacto de release | Obrigatório | Obrigatório | Obrigatório |
 | SBOM para imagens de container | Recomendado | Obrigatório | Obrigatório |

@@ -210,7 +210,7 @@ Legenda: ✔ selecção base do nível; ▲ elevado ou acrescentado pelo regime 
 | `DST-001` | Repositórios autenticados e auditáveis | ✔ | ✔ | ✔ | — |
 | `DST-002` | Aprovação para publicação pública | — | ✔ | ✔ | — |
 | `DST-003` | Assinatura digital ou checksum | — | ✔ | ✔ | — |
-| `DST-004` | Inclusão de SBOM nos artefactos | — | ✔ | ✔ | — |
+| `DST-004` | Inclusão de SBOM nos artefactos | ✔ | ✔ | ✔ | — |
 | `DST-005` | Acesso segregado por role e ambiente | — | ✔ | ✔ | — |
 | `DST-006` | Deploy apenas via pipeline validado | — | ✔ | ✔ | — |
 | `DST-007` | Revogação e limpeza de artefactos comprometidos | ✔ | ✔ | ✔ | — |
@@ -287,7 +287,7 @@ Legenda: ✔ selecção base do nível; ▲ elevado ou acrescentado pelo regime 
 | `IAC-004` | Módulos reutilizados com origem confiável e versão imutável | ✔ | ✔ | ✔ | — |
 | `IAC-005` | Histórico completo com versionamento, tags e releases | ✔ | ✔ | ✔ | — |
 | `IAC-006` | Convenções formais de naming, tagging e layout | — | ✔ | ✔ | — |
-| `IAC-007` | Plan rastreável e aprovado antes de qualquer apply | — | ✔ | ✔ | — |
+| `IAC-007` | Plan rastreável e aprovado antes de qualquer apply | ✔ | ✔ | ✔ | — |
 | `IAC-008` | Rastreabilidade ficheiro → recurso → ambiente | — | ✔ | ✔ | — |
 | `IAC-009` | Enforcement automático de políticas em pipeline | — | — | ✔ | — |
 | `IAC-010` | Artefactos de plan e manifests versionados e com hash | — | ✔ | ✔ | — |
@@ -500,7 +500,7 @@ Legenda: ✔ selecção base do nível; ▲ elevado ou acrescentado pelo regime 
 | `DST-001` | Repositórios autenticados e auditáveis | ✔ | ✔ | ✔ | — |
 | `DST-002` | Aprovação para publicação pública | — | ✔ | ✔ | — |
 | `DST-003` | Assinatura digital ou checksum | — | ✔ | ✔ | — |
-| `DST-004` | Inclusão de SBOM nos artefactos | — | ✔ | ✔ | — |
+| `DST-004` | Inclusão de SBOM nos artefactos | ✔ | ✔ | ✔ | — |
 | `DST-005` | Acesso segregado por role e ambiente | — | ✔ | ✔ | — |
 | `DST-006` | Deploy apenas via pipeline validado | — | ✔ | ✔ | — |
 | `DST-007` | Revogação e limpeza de artefactos comprometidos | ✔ | ✔ | ✔ | — |
@@ -848,7 +848,7 @@ Força «parcial» ou «lacuna»: o Manual não cobre, ou cobre só em parte, e 
 | NIS2-IR2690-6.2.3 | Reg. Exec. (UE) 2024/2690, anexo, ponto 6.2.3 (artigo 21.o, n.o 2, alínea e), da Diretiva (UE) 2022/2555) | Parcial | [Política 33 §2](/sbd-toe/assets/policies/policy-contratacao-segura#2-âmbito-e-obrigatoriedade); [Política 33 §3.2](/sbd-toe/assets/policies/policy-contratacao-segura#32-resultado-da-due-diligence) | O desenvolvimento externalizado cai no âmbito da Política 33, mas herda as lacunas de aquisição (6.1). |
 | NIS2-IR2690-6.3.2 | Reg. Exec. (UE) 2024/2690, anexo, ponto 6.3.2 (artigo 21.o, n.o 2, alínea e), da Diretiva (UE) 2022/2555) | Parcial | `IAC-003`; [Política 21 §3](/sbd-toe/assets/policies/policy-iac-seguro#3-princípios-de-iac-seguro); `IAC-012`; `CFG-007` | Configurações seguras impostas em sistemas novos via pipeline; em sistemas em funcionamento a deteção de drift só é obrigatória em L2/L3 (IaC) e L3 (aplicação). |
 | NIS2-IR2690-6.3.3 | Reg. Exec. (UE) 2024/2690, anexo, ponto 6.3.3 (artigo 21.o, n.o 2, alínea e), da Diretiva (UE) 2022/2555) | Parcial | [Política 32 §4.6](/sbd-toe/assets/policies/policy-irp#46-post-mortem); `IAC-013`; `CNT-010` | Revisão das configurações após incidente significativo prescrita; a revisão formal de módulos continua só em L3. |
-| NIS2-IR2690-6.4.2 | Reg. Exec. (UE) 2024/2690, anexo, ponto 6.4.2 (artigo 21.o, n.o 2, alínea e), da Diretiva (UE) 2022/2555) | Parcial | `DPL-001`; `DPL-003`; `DPL-007`; `IAC-007`; [Política 26 §2](/sbd-toe/assets/policies/policy-aprovacao-release#2-âmbito-e-obrigatoriedade) | Aprovação e gates antes da produção em todos os níveis (DPL-001/003); validação em staging e plan aprovado só L2/L3; avaliação de impacto não explícita. |
+| NIS2-IR2690-6.4.2 | Reg. Exec. (UE) 2024/2690, anexo, ponto 6.4.2 (artigo 21.o, n.o 2, alínea e), da Diretiva (UE) 2022/2555) | Parcial | `DPL-001`; `DPL-003`; `DPL-007`; `IAC-007`; [Política 26 §2](/sbd-toe/assets/policies/policy-aprovacao-release#2-âmbito-e-obrigatoriedade) | Aprovação e gates antes da produção em todos os níveis (DPL-001/003); validação em staging só L2/L3 e plan aprovado em L1 só em produção; avaliação de impacto não explícita. |
 | NIS2-IR2690-6.6.1 | Reg. Exec. (UE) 2024/2690, anexo, ponto 6.6.1 (artigo 21.o, n.o 2, alínea e), da Diretiva (UE) 2022/2555) | Parcial | `DEP-007`; `DEP-003`; `DEP-005`; `CNT-010`; [Política 12 §4](/sbd-toe/assets/policies/policy-excecoes-cve#4-tipos-de-exceção); [Política 24 §6](/sbd-toe/assets/policies/policy-golden-base-images#6-sla-de-patching) | Correcções de dependências e imagens com SLA, integridade verificada e controlos compensatórios estão prescritas; a gestão de correcções de sistemas operativos e equipamentos da entidade fica fora de âmbito do Manual (segurança da entidade). |
 | NIS2-IR2690-6.7.2 | Reg. Exec. (UE) 2024/2690, anexo, ponto 6.7.2 (artigo 21.o, n.o 2, alínea e), da Diretiva (UE) 2022/2555) | Parcial | `ARC-001`; `ARC-002`; `ARC-006`; `ARC-008`; `INT-004`; `INT-006` | Zonas, exposição, isolamento e protocolos seguros cobertos; faltam: só dispositivos autorizados na rede, ligações de prestadores autorizadas e limitadas no tempo, restrição dos sistemas de gestão de segurança, planos de transição para protocolos de nova geração, normas de segurança do correio eletrónico e boas práticas de DNS e encaminhamento. |
 | NIS2-IR2690-6.8.2 | Reg. Exec. (UE) 2024/2690, anexo, ponto 6.8.2 (artigo 21.o, n.o 2, alínea e), da Diretiva (UE) 2022/2555) | Parcial | `ARC-006`; `CFG-002`; `IAC-002`; `ARC-011`; `CNT-012`; [📝 Descrição](/sbd-toe/sbd-manual/arquitetura-segura/addon/diagramas-referencia#-descrição-2) | Separação produção/desenvolvimento e isolamento de domínios existem; DMZ só num diagrama de referência L3; segregação de rede entre ambientes só L3 (ARC-011); falta separar a rede e os canais de administração do tráfego operacional e as cópias de segurança de produção. |

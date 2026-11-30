@@ -254,7 +254,7 @@ Para cada requisito do catálogo canónico são indicados: a tag operacional de 
 | DST-001 | SEC-Lx-DST-REPO | L1+ | Testar acesso a repositório sem autenticação. Confirmar rejeição e logs activos. | Rejeição de acesso anónimo. Logs de acesso. |
 | DST-002 | SEC-Lx-DST-PUB | L2+ | Verificar processo de aprovação para publicação pública. Confirmar documentação. | Registo de aprovação. Documentação do processo. |
 | DST-003 | SEC-Lx-DST-SIGN | L2+ | Verificar assinatura ou checksum dos artefactos. Confirmar verificação automatizada. | Artefactos assinados. Script ou pipeline de verificação. |
-| DST-004 | SEC-Lx-DST-SBOM | L2+ | Confirmar geração e anexação de SBOM por release. | SBOM disponível e rastreável por versão. |
+| DST-004 | SEC-Lx-DST-SBOM | L1+ | Confirmar geração e anexação de SBOM por release (em L1, SBOM básico por build). | SBOM disponível e rastreável por versão. |
 | DST-005 | SEC-Lx-DST-ACCESS | L2+ | Verificar que apenas utilizadores e automações autorizados acedem a artefactos de produção. | Políticas de acesso. Auditoria de permissões. |
 | DST-006 | SEC-Lx-DST-PIPE | L2+ | Tentar deploy manual em produção. Confirmar bloqueio. | Evidência de pipeline como único caminho de deploy. |
 | DST-007 | SEC-Lx-DST-REVOKE | L1+ | Verificar processo de remoção e notificação para artefactos comprometidos. | Registo de revogação. Evidência de notificação. |

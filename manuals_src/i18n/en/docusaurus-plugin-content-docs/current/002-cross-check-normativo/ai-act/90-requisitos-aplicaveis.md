@@ -27,9 +27,9 @@ derived_from:
 translation:
   source_locale: pt
   source_path: 002-cross-check-normativo/ai-act/90-requisitos-aplicaveis.md
-  source_sha256: 134739db605c6d9d1a6de5a4789bc70e86c88c5d4ff3bf826029536a3f912e9f
+  source_sha256: 46bc6ba5aa7b5297d3239819261c4a00fa4782edd65df2cedd9da4e34f12c8a8
   source_commit: null
-  target_sha256: 8ef975301c7990b82e2ba5f076383ed2ebed7c0b326339bf6d22d252bfbd881f
+  target_sha256: c5b2a3bfaaa6d3e76690aed1ad3a00b58e6bf0c51e564b7eb94ea99f9a228c90
   engine: gen_reg_views
   prompt_sha256: null
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
@@ -217,7 +217,7 @@ Key: ✔ base selection for the level; ▲ elevated or added by the regime (appl
 | `DST-001` | Authenticated and auditable repositories | ✔ | ✔ | ✔ | — |
 | `DST-002` | Approval for public publication | — | ✔ | ✔ | — |
 | `DST-003` | Digital signature or checksum | — | ✔ | ✔ | — |
-| `DST-004` | Inclusion of an SBOM in the artefacts | — | ✔ | ✔ | — |
+| `DST-004` | Inclusion of an SBOM in the artefacts | ✔ | ✔ | ✔ | — |
 | `DST-005` | Access segregated by role and environment | — | ✔ | ✔ | — |
 | `DST-006` | Deploy only via a validated pipeline | — | ✔ | ✔ | — |
 | `DST-007` | Revocation and clean-up of compromised artefacts | ✔ | ✔ | ✔ | — |
@@ -294,7 +294,7 @@ Key: ✔ base selection for the level; ▲ elevated or added by the regime (appl
 | `IAC-004` | Reused modules with a trusted origin and an immutable version | ✔ | ✔ | ✔ | — |
 | `IAC-005` | Complete history with versioning, tags and releases | ✔ | ✔ | ✔ | — |
 | `IAC-006` | Formal naming, tagging and layout conventions | — | ✔ | ✔ | — |
-| `IAC-007` | Traceable and approved plan before any apply | — | ✔ | ✔ | — |
+| `IAC-007` | Traceable and approved plan before any apply | ✔ | ✔ | ✔ | — |
 | `IAC-008` | Traceability file → resource → environment | — | ✔ | ✔ | — |
 | `IAC-009` | Automated enforcement of policies in the pipeline | — | — | ✔ | — |
 | `IAC-010` | Plan artefacts and manifests versioned and hashed | — | ✔ | ✔ | — |
@@ -508,7 +508,7 @@ Key: ✔ base selection for the level; ▲ elevated or added by the regime (appl
 | `DST-001` | Authenticated and auditable repositories | ✔ | ✔ | ✔ | — |
 | `DST-002` | Approval for public publication | — | ✔ | ✔ | — |
 | `DST-003` | Digital signature or checksum | — | ✔ | ✔ | — |
-| `DST-004` | Inclusion of an SBOM in the artefacts | — | ✔ | ✔ | — |
+| `DST-004` | Inclusion of an SBOM in the artefacts | ✔ | ✔ | ✔ | — |
 | `DST-005` | Access segregated by role and environment | — | ✔ | ✔ | — |
 | `DST-006` | Deploy only via a validated pipeline | — | ✔ | ✔ | — |
 | `DST-007` | Revocation and clean-up of compromised artefacts | ✔ | ✔ | ✔ | — |
@@ -585,7 +585,7 @@ Key: ✔ base selection for the level; ▲ elevated or added by the regime (appl
 | `IAC-004` | Reused modules with a trusted origin and an immutable version | ✔ | ✔ | ✔ | — |
 | `IAC-005` | Complete history with versioning, tags and releases | ✔ | ✔ | ✔ | — |
 | `IAC-006` | Formal naming, tagging and layout conventions | — | ✔ | ✔ | — |
-| `IAC-007` | Traceable and approved plan before any apply | — | ✔ | ✔ | — |
+| `IAC-007` | Traceable and approved plan before any apply | ✔ | ✔ | ✔ | — |
 | `IAC-008` | Traceability file → resource → environment | — | ✔ | ✔ | — |
 | `IAC-009` | Automated enforcement of policies in the pipeline | — | — | ✔ | — |
 | `IAC-010` | Plan artefacts and manifests versioned and hashed | — | ✔ | ✔ | — |

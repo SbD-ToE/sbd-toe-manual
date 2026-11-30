@@ -856,7 +856,7 @@ Como **DevOps / SRE + AppSec Engineer**, quero gerir um catálogo de Golden Base
 **Checklist.**  
 - [ ] Catálogo versionado em Git (imagem, digest/tag, owner, data aprovação, revisão, estado: active/deprecated/revoked)
 - [ ] Critérios mínimos de aprovação documentados (SBOM, scan, proveniência quando aplicável, EOL conhecido)
-- [ ] Cadência de revisão definida (L2: semestral; L3: mensal ou por evento)
+- [ ] Cadência de revisão definida (L2: trimestral; L3: mensal ou por evento)
 - [ ] Processo de revogação com gatilhos e comunicação (inclui rollback/patch plan)
 - [ ] Bloqueio automático em L2/L3 para bases revogadas (admission/pipeline gate)
 
@@ -895,7 +895,7 @@ Como **Release Manager/DevOps + AppSec**, quero que a promoção de uma imagem e
 - **Dado** uma imagem candidata a promoção  
   **Quando** promove para PROD (todos os níveis) ou de DEV para QA (L2/L3)  
   **Então** existe aprovação explícita registada, referenciando digest, sinais e justificativa
-- **Dado** o ambiente destino (QA/PROD) de uma aplicação L2/L3  
+- **Dado** o ambiente destino (QA/PROD)  
   **Quando** a promoção é pedida  
   **Então** a pipeline reexecuta validações mínimas (policy compliance, assinatura/proveniência quando aplicável, thresholds de CVE definidos)
 - **Dado** uma promoção aprovada  
@@ -905,7 +905,7 @@ Como **Release Manager/DevOps + AppSec**, quero que a promoção de uma imagem e
 **Checklist.**  
 - [ ] Gate de aprovação (manual step) antes de produção em todos os níveis, e entre ambientes não produtivos em L2/L3, com identidade do aprovador e comentário obrigatório
 - [ ] Promoção sempre por digest (imutável) e não por tag flutuante
-- [ ] Em L2/L3: revalidação por ambiente: policies, allowlist, thresholds, proveniência quando aplicável
+- [ ] Revalidação por ambiente: policies, allowlist, thresholds, proveniência quando aplicável
 - [ ] Evidência consolidada (links para logs, reports, entradas de policy/admission)
 - [ ] TTL da aprovação (ex.: 30 dias) e necessidade de reaprovação após alterações relevantes
 

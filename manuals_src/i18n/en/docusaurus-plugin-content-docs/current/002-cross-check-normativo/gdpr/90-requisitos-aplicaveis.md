@@ -27,9 +27,9 @@ derived_from:
 translation:
   source_locale: pt
   source_path: 002-cross-check-normativo/gdpr/90-requisitos-aplicaveis.md
-  source_sha256: 26f745d5ba38da095d8cfb05bee157f78c6dcec182220e701e4d338758f33692
+  source_sha256: 075c160be2093e8e9d2b67ebeeb224bd8ca52be66a000b7c79c7d22ed36f4efb
   source_commit: null
-  target_sha256: d556dce798a5804d1bf1113c58c60e7211df34c901daa984cf9f55eaf67a40ea
+  target_sha256: d6128e9585997a1c150983b0d2f6ccd8af5d2be1f1cc64e864c95f007e64234c
   engine: gen_reg_views
   prompt_sha256: null
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
@@ -207,7 +207,7 @@ Key: ✔ base selection for the level; ▲ elevated or added by the regime (appl
 | `DST-001` | Authenticated and auditable repositories | ✔ | ✔ | ✔ | — |
 | `DST-002` | Approval for public publication | — | ✔ | ✔ | — |
 | `DST-003` | Digital signature or checksum | — | ✔ | ✔ | — |
-| `DST-004` | Inclusion of an SBOM in the artefacts | — | ✔ | ✔ | — |
+| `DST-004` | Inclusion of an SBOM in the artefacts | ✔ | ✔ | ✔ | — |
 | `DST-005` | Access segregated by role and environment | — | ✔ | ✔ | — |
 | `DST-006` | Deploy only via a validated pipeline | — | ✔ | ✔ | — |
 | `DST-007` | Revocation and clean-up of compromised artefacts | ✔ | ✔ | ✔ | — |
@@ -284,7 +284,7 @@ Key: ✔ base selection for the level; ▲ elevated or added by the regime (appl
 | `IAC-004` | Reused modules with a trusted origin and an immutable version | ✔ | ✔ | ✔ | — |
 | `IAC-005` | Complete history with versioning, tags and releases | ✔ | ✔ | ✔ | — |
 | `IAC-006` | Formal naming, tagging and layout conventions | — | ✔ | ✔ | — |
-| `IAC-007` | Traceable and approved plan before any apply | — | ✔ | ✔ | — |
+| `IAC-007` | Traceable and approved plan before any apply | ✔ | ✔ | ✔ | — |
 | `IAC-008` | Traceability file → resource → environment | — | ✔ | ✔ | — |
 | `IAC-009` | Automated enforcement of policies in the pipeline | — | — | ✔ | — |
 | `IAC-010` | Plan artefacts and manifests versioned and hashed | — | ✔ | ✔ | — |

@@ -115,7 +115,7 @@ Cada requisito de IaC transforma-se numa **user story própria**, porque isso:
 | Domínio | L1 (baixo) | L2 (médio) | L3 (crítico) |
 |---------|------------|------------|--------------|
 | Validações automáticas | Bloqueio (falha bloqueia o `apply`) | Bloqueio High/Critical | Bloqueio Medium+ |
-| Aprovação de `plan` | Recomendado | Obrigatório | Obrigatório + dupla aprovação |
+| Aprovação de `plan` | Obrigatório em produção; recomendado nos restantes ambientes | Obrigatório | Obrigatório + dupla aprovação |
 | Backend remoto/estado | Recomendado | Remoto com locking | Remoto + monitorização e break-glass |
 | Origem de módulos | Pinagem obrigatória (Política 21 §6.1) | Pinagem obrigatória | Allowlist + revisão formal + SBOM |
 | Assinatura/proveniência | Recomendado | Obrigatório | Obrigatório + rejeição automática |

@@ -193,7 +193,7 @@ Legenda: ✔ selecção base do nível; ▲ elevado ou acrescentado pelo regime 
 | `DST-001` | Repositórios autenticados e auditáveis | ✔ | ✔ | ✔ | — |
 | `DST-002` | Aprovação para publicação pública | — | ✔ | ✔ | — |
 | `DST-003` | Assinatura digital ou checksum | — | ✔ | ✔ | — |
-| `DST-004` | Inclusão de SBOM nos artefactos | — | ✔ | ✔ | — |
+| `DST-004` | Inclusão de SBOM nos artefactos | ✔ | ✔ | ✔ | — |
 | `DST-005` | Acesso segregado por role e ambiente | — | ✔ | ✔ | — |
 | `DST-006` | Deploy apenas via pipeline validado | — | ✔ | ✔ | — |
 | `DST-007` | Revogação e limpeza de artefactos comprometidos | ✔ | ✔ | ✔ | — |
@@ -270,7 +270,7 @@ Legenda: ✔ selecção base do nível; ▲ elevado ou acrescentado pelo regime 
 | `IAC-004` | Módulos reutilizados com origem confiável e versão imutável | ✔ | ✔ | ✔ | — |
 | `IAC-005` | Histórico completo com versionamento, tags e releases | ✔ | ✔ | ✔ | — |
 | `IAC-006` | Convenções formais de naming, tagging e layout | — | ✔ | ✔ | — |
-| `IAC-007` | Plan rastreável e aprovado antes de qualquer apply | — | ✔ | ✔ | — |
+| `IAC-007` | Plan rastreável e aprovado antes de qualquer apply | ✔ | ✔ | ✔ | — |
 | `IAC-008` | Rastreabilidade ficheiro → recurso → ambiente | — | ✔ | ✔ | — |
 | `IAC-009` | Enforcement automático de políticas em pipeline | — | — | ✔ | — |
 | `IAC-010` | Artefactos de plan e manifests versionados e com hash | — | ✔ | ✔ | — |

@@ -44,7 +44,7 @@ O tipo mais frequente e geralmente o mais simples - reverter para a versão ante
 |---|---|---|---|
 | Versão anterior disponível no registo (sem expiry imediato) | Obrigatório | Obrigatório | Obrigatório |
 | Rollback via pipeline (não manual) | Recomendado | Obrigatório | Obrigatório |
-| RTO | Sem definição | ≤ 30 minutos | ≤ 15 minutos |
+| RTO | Tempo máximo definido pela equipa (§6) | ≤ 30 minutos | ≤ 15 minutos |
 
 ### 3.2 Rollback de configuração {#32-rollback-de-configuração}
 
@@ -126,7 +126,7 @@ Quando o rollback é iniciado por decisão humana (fora da janela automática ou
 
 | Nível | RTO alvo (rollback de binário) | RTO alvo (rollback de BD simples) |
 |---|---|---|
-| L1 | Sem definição formal | Sem definição formal |
+| L1 | Tempo máximo definido pela equipa; verificado no teste anual (§7) | Tempo máximo definido pela equipa |
 | L2 | ≤ 30 minutos | ≤ 60 minutos |
 | L3 | ≤ 15 minutos | ≤ 30 minutos |
 

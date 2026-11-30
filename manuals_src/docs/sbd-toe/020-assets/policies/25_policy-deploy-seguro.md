@@ -73,20 +73,20 @@ A aprovação deve referenciar:
 Ferramentas de automação podem executar deploys, mas não podem autorizar acções irreversíveis sem aprovação humana prévia registada:
 
 - O pipeline executa mecanicamente o que foi aprovado - não decide
-- A aprovação deve preceder a execução em ambientes de staging e produção
-- Deploys automáticos sem aprovação humana são permitidos apenas em ambientes de desenvolvimento
+- A aprovação deve preceder sempre a execução em produção; em staging, só é dispensada nas condições do ponto seguinte
+- Deploys automáticos sem aprovação humana são permitidos em ambientes de desenvolvimento e, quando os gates passam e o staging não tem dados de produção, também em staging
 
 ---
 
 ## 5. Estratégias de rollout progressivo (L2/L3) {#5-estratégias-de-rollout-progressivo-l2l3}
 
-Em L2/L3, o deploy em produção deve usar uma estratégia de rollout progressivo para limitar o raio de impacto de regressões não detetadas em testes:
+Em L2/L3, o deploy em produção deve ser gradual, para limitar o raio de impacto de regressões não detetadas em testes. Em L2, é obrigatório o rollout gradual com health checks em cada etapa (o rolling update cumpre o requisito); canary e blue-green são recomendados. Em L3, é obrigatório o rollout progressivo automatizado com métricas (canary ou blue-green):
 
 | Estratégia | Descrição | Aplicação |
 |---|---|---|
-| **Canary** | Percentagem crescente de tráfego (ex: 1% → 5% → 20% → 100%) com análise de métricas entre etapas | L2/L3 |
-| **Blue-Green** | Dois ambientes equivalentes; mudança de routing após validação | L2/L3 |
-| **Rolling update** | Substituição gradual de instâncias/pods, com health checks em cada etapa | L1/L2/L3 |
+| **Canary** | Percentagem crescente de tráfego (ex: 1% → 5% → 20% → 100%) com análise de métricas entre etapas | L2 (recomendado); L3 (obrigatório: canary ou blue-green) |
+| **Blue-Green** | Dois ambientes equivalentes; mudança de routing após validação | L2 (recomendado); L3 (obrigatório: canary ou blue-green) |
+| **Rolling update** | Substituição gradual de instâncias/pods, com health checks em cada etapa | L1 (recomendado); L2 (mínimo obrigatório); L3 (não substitui canary ou blue-green) |
 
 ### 5.1 Critérios de promoção entre etapas {#51-critérios-de-promoção-entre-etapas}
 

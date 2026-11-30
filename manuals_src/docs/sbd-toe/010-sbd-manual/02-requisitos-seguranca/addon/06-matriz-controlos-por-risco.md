@@ -28,7 +28,7 @@ Esta matriz resume, por **tema técnico de segurança**, quais os domínios onde
 | 🧼 10. Sanitização e Output Seguro                | ✔ | ✔ | ✔ |
 | 🛡️ 11. Segurança do Código e Ciclo de Build       | ✔ | ✔ | ✔ |
 | 🪪 12. Segurança de Terceiros e Bibliotecas       | ✔ | ✔ | ✔ |
-| 📦 13. Gestão de Dependências (SBOM, SCA)         |    | ✔ | ✔ |
+| 📦 13. Gestão de Dependências (SBOM, SCA)         | ✔ | ✔ | ✔ |
 | 🐳 14. *containers* e Ambientes Isolados           |    | ✔ | ✔ |
 | ⚙️ 15. Configuração Segura                        | ✔ | ✔ | ✔ |
 | 🏁 16. Deploy, Release e Runtime Controls         |    | ✔ | ✔ |

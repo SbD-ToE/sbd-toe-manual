@@ -186,7 +186,7 @@ Sinais accionáveis alimentam IR (secção 4 desta política + Cap. 12 US-04) e 
 | Nível de risco | Sinais 9.1 | Sinais 9.2 | Sinais 9.3 |
 |---|:--:|:--:|:--:|
 | L1 | Recomendado para A1+ | Recomendado | — |
-| L2 | Obrigatório para A1+ | Obrigatório | Recomendado |
+| L2 | Obrigatório para A1+ | Obrigatório | Recomendado; obrigatório o detector de divergência `intent` ↔ acção para agentes A2+ ([`OPS-012`](/sbd-toe/sbd-manual/monitorizacao-operacoes/addon/catalogo-requisitos-operacoes#ops-012)) |
 | L3 | Obrigatório para A1+ | Obrigatório | Obrigatório (corpus actualizado conforme cadência do *mandate*) |
 
 ### 9.5 Anti-padrões {#95-anti-padrões}

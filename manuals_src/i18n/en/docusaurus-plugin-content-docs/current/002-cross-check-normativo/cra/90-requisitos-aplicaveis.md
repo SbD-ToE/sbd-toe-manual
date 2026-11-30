@@ -27,9 +27,9 @@ derived_from:
 translation:
   source_locale: pt
   source_path: 002-cross-check-normativo/cra/90-requisitos-aplicaveis.md
-  source_sha256: 9c63f6cde7c4d2d1de8113dd6848929824a95f02141c93a8324aafadc30cb788
+  source_sha256: 478f1e2578d741d1bc20d3b771378bc0bfdddfeb241a45f715697104e383720a
   source_commit: null
-  target_sha256: d1ca6e171226d3678e48c47cc879f1b960ccba675f6a2578425a5e755d78b0f0
+  target_sha256: 04a21fb1fa4e5f738e5f3d6a5f10452f4d91d7776a33b5953e45ccee011c9578
   engine: gen_reg_views
   prompt_sha256: null
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
@@ -205,7 +205,7 @@ Key: ✔ base selection for the level; ▲ elevated or added by the regime (appl
 | `DST-001` | Authenticated and auditable repositories | ✔ | ✔ | ✔ | — |
 | `DST-002` | Approval for public publication | — | ✔ | ✔ | — |
 | `DST-003` | Digital signature or checksum | — | ✔ | ✔ | — |
-| `DST-004` | Inclusion of an SBOM in the artefacts | — | ✔ | ✔ | — |
+| `DST-004` | Inclusion of an SBOM in the artefacts | ✔ | ✔ | ✔ | — |
 | `DST-005` | Access segregated by role and environment | — | ✔ | ✔ | — |
 | `DST-006` | Deploy only via a validated pipeline | — | ✔ | ✔ | — |
 | `DST-007` | Revocation and clean-up of compromised artefacts | ✔ | ✔ | ✔ | — |
@@ -282,7 +282,7 @@ Key: ✔ base selection for the level; ▲ elevated or added by the regime (appl
 | `IAC-004` | Reused modules with a trusted origin and an immutable version | ✔ | ✔ | ✔ | — |
 | `IAC-005` | Complete history with versioning, tags and releases | ✔ | ✔ | ✔ | — |
 | `IAC-006` | Formal naming, tagging and layout conventions | — | ✔ | ✔ | — |
-| `IAC-007` | Traceable and approved plan before any apply | — | ✔ | ✔ | — |
+| `IAC-007` | Traceable and approved plan before any apply | ✔ | ✔ | ✔ | — |
 | `IAC-008` | Traceability file → resource → environment | — | ✔ | ✔ | — |
 | `IAC-009` | Automated enforcement of policies in the pipeline | — | — | ✔ | — |
 | `IAC-010` | Plan artefacts and manifests versioned and hashed | — | ✔ | ✔ | — |
@@ -510,7 +510,7 @@ Strength “partial” or “gap”: the Manual does not cover, or covers only i
 | CRA-AnxII-8a | Annex II, point 8(a) | Gap | — | Does not prescribe a guide for commissioning and secure use for the user (hardening guide); the criterion “Security documentation updated” of Policy 20 §4.1 does not define content. |
 | CRA-AnxII-8b | Annex II, point 8(b) | Gap | — | There is no instruction to the user on how changes to the product affect the security of data. |
 | CRA-AnxII-8d | Annex II, point 8(d) | Gap | — | There are no instructions for secure decommissioning and removal of data by the user (capability also missing, CRA-AnxI-P1-2m). |
-| CRA-AnxII-9 | Annex II, point 9 | Partial | `DST-004` | The SBOM is attached to each release (L2/L3), but indicating to the user where to access it, when the manufacturer chooses to make it available, is not prescribed. |
+| CRA-AnxII-9 | Annex II, point 9 | Partial | `DST-004` | The SBOM is attached to each release, but indicating to the user where to access it, when the manufacturer chooses to make it available, is not prescribed. |
 
 ### Out of scope (97) {#fora-de-ambito}
 

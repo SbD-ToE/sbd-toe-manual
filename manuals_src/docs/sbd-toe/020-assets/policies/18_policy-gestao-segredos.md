@@ -19,7 +19,7 @@ O objetivo desta política é garantir que:
 
 - Nenhum segredo é armazenado em repositórios de código, logs, imagens ou artefactos de build
 - Segredos são geridos centralmente em cofres de segredos com acesso controlado e auditado
-- Segredos em pipelines são injetados de forma efémera, preferencialmente via OIDC/workload identity
+- Segredos em pipelines são injetados de forma efémera, preferencialmente via OIDC/workload identity (obrigatoriedade por nível na secção 5.2)
 - A rotação é automatizada ou agendada com TTL definidos por tipo e nível de criticidade
 - A revogação em caso de exposição é imediata e verificável
 
@@ -89,7 +89,7 @@ Segredos devem ser injetados nas aplicações e pipelines exclusivamente em temp
 
 - [ ] Segredos referenciados via mecanismo nativo do sistema de CI (`secrets.*`, `CI/CD Variables masked`, `Variable Groups`)
 - [ ] Output de comandos que acedam a segredos mascarado nos logs
-- [ ] Credenciais de cloud via OIDC/workload identity (token efémero, TTL ≤ 1h) - elimina chaves estáticas de longa duração
+- [ ] Credenciais de cloud via OIDC/workload identity (token efémero, TTL ≤ 1h) - elimina chaves estáticas de longa duração. L1: recomendado; L2: obrigatório onde a plataforma o suporta (caso contrário, segredo de vida curta com rotação); L3: obrigatório
 
 ### 5.3 Containers {#53-containers}
 

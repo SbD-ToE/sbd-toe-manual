@@ -853,8 +853,8 @@ itens:
   aplicavel_desde: '2025-01-17'
   substitui: [EXT-DORA-OBL-6]
   nota:
-    pt: KPIs de governação (GOV-011, L2+) e oito KRI executivos.
-    en: Governance KPIs (GOV-011, L2+) and eight executive KRIs.
+    pt: KPIs de governação (GOV-011) e oito KRI executivos.
+    en: Governance KPIs (GOV-011) and eight executive KRIs.
 - id: DORA-6-8-d
   acto_fonte: 32022R2554
   referencia:
@@ -1633,7 +1633,7 @@ itens:
       en: External configuration with controlled permissions
   - tipo: requisito
     alvo: IAC-007
-    niveis: [L2, L3]
+    niveis: [L1, L2, L3]
     ficheiro: 010-sbd-manual/08-iac-infraestrutura/addon/08-matriz-requisitos-iac.md
     ancora: catálogo-iac---infraestrutura-como-código
     citacao:
@@ -1875,7 +1875,7 @@ itens:
       en: Mandatory security gates before promotion between environments
   - tipo: requisito
     alvo: IAC-007
-    niveis: [L2, L3]
+    niveis: [L1, L2, L3]
     ficheiro: 010-sbd-manual/08-iac-infraestrutura/addon/08-matriz-requisitos-iac.md
     ancora: catálogo-iac---infraestrutura-como-código
     citacao:
@@ -12659,7 +12659,7 @@ itens:
       en: who approved, what was deployed (artefact + commit SHA), when, to which environment
   - tipo: requisito
     alvo: IAC-007
-    niveis: [L2, L3]
+    niveis: [L1, L2, L3]
     ficheiro: 010-sbd-manual/08-iac-infraestrutura/addon/08-matriz-requisitos-iac.md
     ancora: catálogo-iac---infraestrutura-como-código
     citacao:

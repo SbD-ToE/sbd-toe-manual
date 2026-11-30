@@ -62,7 +62,7 @@ Os seguintes gates devem ser configurados no pipeline, com thresholds documentad
 
 | Gate | L1 | L2 | L3 |
 |---|---|---|---|
-| **Geração de SBOM** por build | Obrigatório (básico) | Obrigatório (completo) | Obrigatório (completo + assinado) |
+| **Geração de SBOM** por build | Obrigatório (básico) | Obrigatório (completo + assinado) | Obrigatório (completo + assinado) |
 | **Assinatura de artefactos** (Cosign ou equivalente) | Recomendado | Obrigatório | Obrigatório |
 | **Verificação de assinatura** antes de promoção | Obrigatório: hash do artefacto verificado (assinatura recomendada; DPL-002) | Obrigatório | Obrigatório |
 | **Scan de vulnerabilidades em imagens container** | Bloqueia Critical | Obrigatório | Obrigatório |
@@ -99,7 +99,7 @@ O pipeline deve implementar separação física ou lógica entre ambientes (dese
 |---|---|---|---|
 | Ambientes separados com credenciais distintas | Recomendado | Obrigatório | Obrigatório |
 | Promoção a staging requer CI verde + gates OK | Recomendado | Obrigatório | Obrigatório |
-| Promoção a produção requer aprovação humana | Recomendado | Obrigatório | Obrigatório (dupla aprovação) |
+| Promoção a produção requer aprovação humana | Obrigatório | Obrigatório | Obrigatório (dupla aprovação) |
 | Promoção a produção usa artefacto imutável do build (não rebuild) | Recomendado | Obrigatório | Obrigatório |
 | Rollback automático disponível em caso de falha de health check | Recomendado | Obrigatório | Obrigatório |
 

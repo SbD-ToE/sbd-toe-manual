@@ -225,7 +225,7 @@ Como **DevOps / SRE**, quero segredos injetados por OIDC com TTL curto e outputs
   **Então** é gerado token temporário novo sem reutilização.  
 
 **Checklist.**
-- [ ] OIDC configurado  
+- [ ] OIDC/workload identity configurado: recomendado em L1; obrigatório em L2 onde a plataforma o suporta (caso contrário, segredo de vida curta com rotação); obrigatório em L3  
 - [ ] TTL curto  
 - [ ] Variáveis mascaradas  
 - [ ] Logging revisto para não expor contexto sensível
@@ -239,9 +239,9 @@ Políticas de segredos; logs de acesso; configuração OIDC; evidência de TTL/r
 **⚖️ Proporcionalidade.**
 | Nível | Obrigatório? | Ajustes |
 |---|---|---|
-| L1 | Sim | Segredos em cofre ou variáveis protegidas da plataforma + masking |
-| L2 | Sim | OIDC implementado com TTL controlado |
-| L3 | Sim | Tokens efémeros automáticos e rotação frequente |
+| L1 | Sim | Segredos em cofre ou variáveis protegidas da plataforma + masking; OIDC/workload identity recomendado |
+| L2 | Sim | OIDC/workload identity obrigatório onde a plataforma o suporta (caso contrário, segredo de vida curta com rotação); TTL controlado |
+| L3 | Sim | OIDC/workload identity obrigatório; tokens efémeros automáticos e rotação frequente |
 
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
@@ -371,7 +371,7 @@ Políticas de gates; logs de bloqueio; registos de alteração de thresholds; ev
 | Nível | Obrigatório? | Ajustes |
 |---|---|---|
 | L1 | Sim | Bloqueio High/Critical |
-| L2 | Sim | Bloqueio High/Critical + aprovação AppSec para exceções |
+| L2 | Sim | Bloqueio High/Critical + exceções pela alçada da Política 05 §6 |
 | L3 | Sim | Bloqueio automático + governança reforçada (exceções pela alçada da Política 05 §6) |
 
 **Integração no SDLC.**
@@ -723,7 +723,7 @@ Como **AppSec Engineers**, quero que qualquer recomendação/score/flag seja for
 - [ ] Promoção exige aprovação nominal  
 - [ ] Registo inclui evidência referenciada  
 - [ ] Bloqueio automático a promoções “sem owner”
-- [ ] Em L2/L3: promoção automática só entre ambientes não produtivos e onde a Política 25 §4.1 admite deploy sem aprovação humana prévia; a promoção a produção exige sempre decisão humana nominal (Política 26 §3)
+- [ ] Em L2/L3: promoção automática só para desenvolvimento e, quando os gates passam e o staging não tem dados de produção, para staging (Política 25 §4.1); a promoção a produção exige sempre decisão humana nominal (Política 26 §3)
 - [ ] Em L2/L3: critérios de promoção automática determinísticos, versionados e pré-aprovados por pessoa identificada; a saída de um modelo probabilístico não é critério; quando um agente executa a promoção, o nível de autonomia está declarado (CIC-011)
 :::
 
@@ -926,7 +926,7 @@ Como **DevOps / SRE** e **AppSec**, quero que os agentes AI que operam o pipelin
 | Operação | Cada *tool invocation* | Agente (com audit automático) | *Real-time* |
 | Revisão periódica | `review_cadence` do *mandate* | AppSec Engineer | Conforme cadência |
 
-> **Referência:** Num agente, a autorização de uma ação irreversível segue o nível de autonomia do *mandate*, e não os níveis L1–L3 da [11-US-16](/sbd-toe/sbd-manual/deploy-seguro/aplicacao-lifecycle#us-16---separação-entre-ação-automática-e-autorização-irreversível): por ação destrutiva em A2, pós-facto e dentro do *scope* acordado em A3, e pelo *mandate* em A4 ([níveis A0–A4](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#niveis-autonomia)). O princípio de separar a ação automática da autorização humana registada é o mesmo da 11-US-16, da [07-US-18](/sbd-toe/sbd-manual/cicd-seguro/aplicacao-lifecycle#us-18---não-repúdio-e-ownership-de-promoções-ações-irreversíveis) e da [12-US-18](/sbd-toe/sbd-manual/monitorizacao-operacoes/aplicacao-lifecycle#us-18---governação-de-automação-soar-e-kill-switch-de-alertas).
+> **Referência:** Num agente, a autorização de uma ação irreversível segue o nível de autonomia do *mandate*, e não os níveis L1–L3 da [11-US-16](/sbd-toe/sbd-manual/deploy-seguro/aplicacao-lifecycle#us-16---separação-entre-ação-automática-e-autorização-irreversível): por ação destrutiva em A2, pós-facto e dentro do *scope* acordado em A3, e pelo *mandate* em A4 ([níveis A0–A4](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#niveis-autonomia)). O princípio de separar a ação automática da autorização humana registada é o mesmo da 11-US-16, da [07-US-18](/sbd-toe/sbd-manual/cicd-seguro/aplicacao-lifecycle#us-18---não-repúdio-e-ownership-de-promoções-ações-irreversíveis) e da [12-US-18](/sbd-toe/sbd-manual/monitorizacao-operacoes/aplicacao-lifecycle#us-18---governação-de-automação-soar-e-kill-switch-de-alertas). O nível de autonomia rege as ações do agente dentro do *mandate*; não substitui as aprovações de release e de deploy em produção das Políticas 26 §4.1 e 25 §4: um agente não aprova o *go* nem o *deploy* em produção.
 
 **Ligações úteis.**
 - 🔗 [Catálogo `REQ-AGN-*` (Cap. 02)](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#req-agn)
@@ -1172,7 +1172,7 @@ A matriz assegura que o esforço é proporcional ao risco **sem nunca compromete
 | Sinal vs decisão    | Aprovação nominal para produção    | Aprovação nominal + separação de funções    | Aprovação nominal + controlo reforçado + auditoria |
 | Evidência empírica  | Logs básicos + artefactos chave    | Logs + *exit codes* + retenção reforçada    | Evidência completa + export imutável (quando exigido) |
 | Scanners            | SAST + SCA + secrets + SBOM (+ imagens, se existirem) | + IaC                                        | + cobertura alargada |
-| Segredos            | Masking + armazenamento seguro     | OIDC preferido + TTL controlado             | OIDC obrigatório + TTL curto + rotação frequente |
+| Segredos            | Masking + armazenamento seguro; OIDC/workload identity recomendado | OIDC/workload identity obrigatório onde a plataforma o suporta (caso contrário, segredo de vida curta com rotação) + TTL controlado | OIDC/workload identity obrigatório + TTL curto + rotação frequente |
 | Runners             | Partilhados com hardening          | Segregados por projeto                       | Efémeros + segmentação de rede + destruição automática |
 | Artefactos          | Hash verificado antes da promoção + rejeição em falha; assinatura recomendada | Assinatura + verificação obrigatória        | Bloqueio automático em falha + proveniência reforçada |
 | Exceções            | Registo simples, pela alçada da Política 05 §6 | Alçada e TTL da Política 05 (§6–§7)           | Alçada e TTL da Política 05 (§6–§7) + revisão frequente + auditoria |

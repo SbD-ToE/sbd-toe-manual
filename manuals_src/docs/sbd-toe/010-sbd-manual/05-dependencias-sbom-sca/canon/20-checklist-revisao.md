@@ -26,7 +26,7 @@ Serve como instrumento de verificação binária e auditável da **adoção prá
 | Item                                                                                               | Verificado? |
 | -------------------------------------------------------------------------------------------------- | ----------- |
 | Existe SBOM gerado automaticamente por build (CycloneDX ou SPDX), incluindo dependências transitivas, versionado e ligado ao artefacto? (`DEP-001`) | ☐           |
-| O SBOM é arquivado e acessível para auditoria, e assinado com integridade verificada (L3)? (`DEP-001`) | ☐           |
+| O SBOM é arquivado e acessível para auditoria, assinado (L2 e L3) e com integridade verificada (L3)? (`DEP-001`) | ☐           |
 | Existe scanner SCA integrado no pipeline CI/CD? (`DEP-002`)                                         | ☐           |
 | Existe política de severidade documentada que distingue findings que bloqueiam dos que apenas alertam? (`DEP-002`) | ☐           |
 | O pipeline bloqueia a promoção perante findings críticos/elevados não justificados, conforme o limiar do nível? (`DEP-002`) | ☐           |

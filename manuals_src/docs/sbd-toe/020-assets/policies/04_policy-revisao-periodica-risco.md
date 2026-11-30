@@ -153,7 +153,7 @@ Cada revisão (periódica ou event-based) deve produzir um registo com:
 | AppSec Engineer | Conduzir e aprovar revisões; monitorizar calendário de revisões por aplicação |
 | Tech Lead / Developer | Identificar e reportar eventos técnicos que possam constituir triggers |
 | GRC / Compliance | Monitorizar o cumprimento das cadências; emitir alertas de revisões em atraso |
-| Gestão de Produto | Comunicar alterações de negócio com impacto potencial na classificação |
+| Product Owner | Comunicar alterações de negócio com impacto potencial na classificação |
 | CISO | Supervisionar o programa de revisão; garantir cobertura organizacional |
 
 ---

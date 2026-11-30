@@ -68,7 +68,7 @@ Estabelecer **critérios de aceitação de segurança por release** e processo d
 Decidir sobre **riscos elevados em produção**, garantir rastreabilidade commit → build → release → deploy.
 
 **User Stories:**
-- [US-05: Rastreabilidade end-to-end](/sbd-toe/sbd-manual/deploy-seguro/aplicacao-lifecycle#us-05---rastreabilidade-end-to-end) - Auditar decisões de risco
+- [US-05: Rastreabilidade end-to-end](/sbd-toe/sbd-manual/deploy-seguro/aplicacao-lifecycle#us-05---rastreabilidade-end-to-end) - Auditar decisões de risco (Product Owner responsável)
 
 ### Cap. 13 - Formação e Onboarding {#cap-13---formação-e-onboarding}
 Executar **simulações de incidentes** (war room) regularmente, definir KPIs de capacitação, garantir formação mínima para terceiros, definir trilho obrigatório por perfil de contractor.

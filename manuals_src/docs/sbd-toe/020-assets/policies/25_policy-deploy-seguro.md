@@ -29,7 +29,7 @@ O objetivo desta política é garantir que:
 
 | Nível | Obrigatoriedade |
 |---|---|
-| L1 | Recomendado; deploy via pipeline; rollback disponível |
+| L1 | Obrigatório: aprovação registada do deploy em produção (§4) e rollback definido e testado (Política 27); deploy via pipeline recomendado |
 | L2 | Obrigatório; artefacto assinado; aprovação formal; rastreabilidade completa |
 | L3 | Obrigatório; dupla aprovação; rollout progressivo; monitorização activa pós-deploy |
 
@@ -41,11 +41,11 @@ Antes de iniciar qualquer deploy em staging ou produção, o pipeline deve verif
 
 | Verificação | L1 | L2 | L3 |
 |---|---|---|---|
-| Artefacto identificado por digest SHA256 (não por tag flutuante) | Recomendado | Obrigatório | Obrigatório |
+| Artefacto identificado por digest SHA256 (não por tag flutuante) | Obrigatório | Obrigatório | Obrigatório |
 | Assinatura do artefacto válida (Cosign ou equivalente) | Obrigatório: hash do artefacto verificado (assinatura recomendada) | Obrigatório | Obrigatório + bloqueio automático |
-| SBOM associado ao artefacto presente e acessível | Recomendado | Obrigatório | Obrigatório |
-| Artefacto é o mesmo que passou pelos gates de segurança (sem rebuild) | Recomendado | Obrigatório | Obrigatório |
-| Gate de segurança pré-release com resultado APROVADO | Recomendado | Obrigatório | Obrigatório |
+| SBOM associado ao artefacto presente e acessível | Obrigatório (básico) | Obrigatório | Obrigatório |
+| Artefacto é o mesmo que passou pelos gates de segurança (sem rebuild) | Obrigatório | Obrigatório | Obrigatório |
+| Gate de segurança pré-release com resultado APROVADO | Obrigatório | Obrigatório | Obrigatório |
 
 :::warning
 Um artefacto reconstruído a partir do mesmo código não é equivalente ao artefacto que passou pelos testes - dependências podem ter mudado, variáveis de ambiente de build podem diferir. O deploy deve sempre usar o artefacto original testado, identificado pelo seu digest.

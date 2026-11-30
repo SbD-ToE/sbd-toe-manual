@@ -128,7 +128,7 @@ Submeter **exceções de segurança** em fluxo formal com roteamento automático
 
 **User Stories:**
 - [US-01: Processo formal de exceções com alçadas por nível de risco](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-01---processo-formal-de-exceções-com-alçadas-por-nível-de-risco) - Gestão formal de exceções
-- [US-08: Repositório de conformidade por aplicação (controlo sistemático)](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-08---repositório-de-conformidade-por-aplicação-controlo-sistemático) - Centralizar evidências e documentação
+- [US-08: Repositório de conformidade por aplicação (controlo sistemático)](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-08---repositório-de-conformidade-por-aplicação-controlo-sistemático) - Contribuir com evidências
 
 ---
 

@@ -38,7 +38,7 @@ Nem todas as aplicações requerem o mesmo nível de segurança, mas **todas dev
 
 3. **Gates de segurança automáticos e bloqueantes**  
    - Verificações automatizadas devem impedir o avanço do pipeline se controlos não forem cumpridos;
-   - Devem ser obrigatórios para níveis L2 e L3 (ex: SAST, coverage, SBOM, análise de findings).
+   - SAST, SCA e SBOM por build são obrigatórios em todos os níveis; em L2 e L3, também os restantes (ex: coverage, análise de findings).
 
 4. **Gestão formal de exceções e bypass**  
    - Exceções devem ser registadas, justificadas e aprovadas formalmente (ex: via `change request`);
@@ -54,8 +54,8 @@ Nem todas as aplicações requerem o mesmo nível de segurança, mas **todas dev
 
 | Nível | Requisitos de política                                     | Critérios de bloqueio                                   |
 |-------|-------------------------------------------------------------|----------------------------------------------------------|
-| **L1** | Regras básicas (ex: build clean, SAST leve)                 | Build falha com erro crítico                             |
-| **L2** | Findings validados; cobertura mínima; segredos verificados | Findings de severidade alta impedem promoção             |
+| **L1** | Regras básicas: build clean, SAST e SCA, SBOM básico por build, scan de imagens quando existam containers | Findings High/Critical de SAST e SCA bloqueiam; scan de imagens bloqueia Critical |
+| **L2** | Findings validados; cobertura mínima; segredos verificados; SBOM completo e assinado | Findings de severidade alta impedem promoção             |
 | **L3** | Gates completos: SAST, DAST, IaC, SBOM, proveniência        | Só avança com aprovação formal de segurança              |
 
 ---

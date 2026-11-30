@@ -185,7 +185,7 @@ Por cada agente AI em nível A1+ no projecto:
 | AppSec Engineer | Definir e calibrar thresholds; gerir plataforma centralizada de findings; aprovar supressões de FP High/Critical; definir estratégia de DAST |
 | DevOps / SRE | Integrar ferramentas no pipeline; configurar jobs de DAST em staging; arquivar relatórios |
 | Tech Lead | Garantir resolução de findings dentro de SLA; escalar conflitos entre timeline e gates |
-| Product Manager | Aprovar aceitação de risco em findings que não podem ser resolvidos antes da release |
+| Product Owner | Participar na aceitação de risco em findings que não podem ser resolvidos antes da release, pela alçada da Política 03 §7 |
 
 ---
 

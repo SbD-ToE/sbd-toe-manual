@@ -182,7 +182,7 @@ Uma classificação incorreta ou desatualizada invalida a proporcionalidade de t
 | Developer | Notificar alterações técnicas com impacto potencial nos eixos E, D ou I |
 | GRC / Compliance | Garantir que todas as aplicações têm classificação registada e atualizada |
 | CISO | Aprovação de classificações L3; supervisão do programa de classificação |
-| Gestão de Produto | Informar sobre alterações de negócio com impacto nos eixos |
+| Product Owner | Informar sobre alterações de negócio com impacto nos eixos |
 
 ---
 

@@ -58,7 +58,7 @@ A organização fixa as **cláusulas contratuais de segurança**, valida o forne
 - [US-17: Offboarding Seguro de Contractors e Rescisão de Fornecedores](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-17---offboarding-seguro-de-contractors-e-rescisão-de-fornecedores) - Security Champion + RH / PeopleOps + DevOps / SRE executam offboarding
 - [US-14: Reavaliação contínua e rotação de fornecedores pós-onboarding](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-14---reavaliação-contínua-e-rotação-de-fornecedores-pós-onboarding) - Submeter-se a reavaliação
 - [US-18: Monitorização Contínua de Conformidade de Fornecedores (Alertas e Escalação)](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-18---monitorização-contínua-de-conformidade-de-fornecedores-alertas-e-escalação) - Permitir monitorização (AppSec Engineer / Operações (Ops) executam)
-- [US-16: Trilho de Formação Obrigatória pré-Acesso (Contractors)](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-16---trilho-de-formação-obrigatória-pré-acesso-contractors) - SLA antes de acesso técnico (CISO / Training Manager responsável por executar)
+- [US-16: Trilho de Formação Obrigatória pré-Acesso (Contractors)](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-16---trilho-de-formação-obrigatória-pré-acesso-contractors) - Cumprir a formação antes do acesso (CISO / Training Manager responsável por executar)
 
 ---
 

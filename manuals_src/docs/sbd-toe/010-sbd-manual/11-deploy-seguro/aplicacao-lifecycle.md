@@ -879,7 +879,7 @@ Como **DevOps/SRE**, quero **que cada aplicação use credenciais de *deploy* pr
 **Proporcionalidade L1–L3.**  
 | L1 | L2 | L3 |
 |----|----|----|
-| Âmbito e duração mínimos documentados; sem partilha entre apps; logs de uso disponíveis | OIDC/*workload identity* (tokens efémeros); isolamento por app | OIDC obrigatório + auditoria periódica de âmbito e logs de uso |
+| Âmbito e duração mínimos documentados; sem partilha entre apps; logs de uso disponíveis | OIDC/*workload identity* obrigatório onde a plataforma o suporta (caso contrário, segredo de vida curta com rotação); isolamento por app | OIDC obrigatório + auditoria periódica de âmbito e logs de uso |
 
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |

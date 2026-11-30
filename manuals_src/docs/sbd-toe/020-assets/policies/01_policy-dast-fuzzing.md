@@ -232,7 +232,7 @@ Exceções a findings de severidade Critical têm prazo máximo de **7 dias** e 
 | QA / Testes | Execução de DAST e fuzzing, definição e manutenção de targets e corpora |
 | DevOps / SRE | Integração no pipeline, manutenção do ambiente de staging isolado |
 | Developer | Correção de findings, participação na triagem e análise de contexto |
-| Gestão de Produto | Aprovação de release, aceitação formal de risco residual |
+| Product Owner | Critérios de aceitação da release (o *go* é aprovado conforme a Política 26 §4.1); participação na aceitação de risco residual pela alçada da Política 03 §7 |
 
 ---
 

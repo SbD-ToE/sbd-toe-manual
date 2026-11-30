@@ -440,7 +440,7 @@ Como **GRC/Compliance**, quero que cada aceitação de risco residual respeite o
 
 **Critérios de aceitação (DoD).**
 - [ ] Owner da aceitação designado e contactível  
-- [ ] Valor residual e limiar do nível registados lado a lado  
+- [ ] Valor residual e limiar do nível registados lado a lado (limiares em [Critérios para Aceitação de Risco](/sbd-toe/sbd-manual/classificacao-aplicacoes/addon/criterios-aceitacao-risco))  
 - [ ] Alçada e expiração conforme a [Política 03](/sbd-toe/assets/policies/policy-aceitacao-risco) §7–§8; TTL e alerta conforme a Política 05 §7 (processo na 14-US-01)  
 - [ ] Reclassificação da aplicação dispara a reavaliação de todas as aceitações ativas  
 - [ ] Critérios de encerramento claros (ex: "após implementação mitigação X" ou "até data Y")  

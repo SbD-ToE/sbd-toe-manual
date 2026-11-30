@@ -119,7 +119,7 @@ Como **AppSec Engineer**, quero **definir eventos e métricas críticas de segur
 **Proporcionalidade L1–L3.**  
 | L1 | L2 | L3 |
 |----|----|----|
-| Catálogo de eventos críticos definido, verificado e revisto por release | Catálogo definido e verificado, revisto por release | Definição completa + revisão trimestral |
+| Catálogo de eventos críticos definido, verificado e revisto por release significativa | Catálogo definido e verificado, revisto por release significativa | Definição completa + revisão trimestral |
 
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
@@ -164,7 +164,7 @@ Como **Ops**, quero **configurar alertas críticos com SLAs definidos**, para **
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
 |------|---------|-------------|-----|
-| Release | Pré go-live: alertas críticos configurados e escalonamento testado | SecOps + DevOps / SRE | Antes do go-live (obrigatório em L2 e L3; recomendado em L1) |
+| Release | Pré go-live: alertas críticos configurados e escalonamento testado | SecOps + DevOps / SRE | Antes do go-live (obrigatório em L2 e L3; recomendado em L1; Política 28 §2 e §5) |
 | Produção | Incidente crítico | Ops + AppSec | Conforme SLA |
 
 **Ligações úteis.** [Formação & Onboarding](/sbd-toe/sbd-manual/formacao-onboarding/intro)

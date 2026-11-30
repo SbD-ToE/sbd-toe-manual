@@ -63,8 +63,8 @@ Estas validações devem ser proporcionais ao nível de risco da aplicação, ma
 
 | Nível | Validações obrigatórias             | Validações reforçadas                                |
 |-------|--------------------------------------|------------------------------------------------------|
-| **L1** | SAST + secrets detection + SBOM básico por build | -                                                    |
-| **L2** | IaC scanning, SBOM completo, análise CVEs | Container scanning                                   |
+| **L1** | SAST e SCA (bloqueio High/Critical) + secrets detection + SBOM básico por build; scan de imagens quando existam containers (bloqueio Critical) | -                                                    |
+| **L2** | IaC scanning, SBOM completo e assinado, análise CVEs | Container scanning                                   |
 | **L3** | DAST, enforcement de findings, políticas automatizadas | Fuzzing, análise semântica, revisão manual assistida |
 
 ---

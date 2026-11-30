@@ -92,7 +92,7 @@ A promoção a produção é automaticamente bloqueada se:
 - O gate automático pré-release retornar estado REJEITADO
 - Existir finding Critical ou High em aberto sem exceção formal válida
 - O artefacto candidato não tiver assinatura válida (L2/L3)
-- O SBOM não estiver gerado para esta versão (L2/L3)
+- O SBOM não estiver gerado para esta versão
 - O DAST não tiver sido executado em staging para esta release candidata (L2/L3)
 
 ### 5.2 Aprovação humana {#52-aprovação-humana}
@@ -172,7 +172,7 @@ Para cada release, deve ser mantido um registo em `releases.md` (ou sistema equi
 | Tech Lead | Coordenar o processo de release; verificar checklist; aprovar em L1/L2 |
 | AppSec Engineer | Verificar relatórios de segurança; aprovar em L2/L3; validar exceções ativas |
 | DevOps / SRE | Configurar gate automático; garantir imutabilidade do artefacto; executar deploy com artefacto aprovado |
-| Product Manager | Decidir aceitação de risco residual quando existe conflito entre prazo e segurança |
+| Product Owner | Participar na aceitação de risco residual quando existe conflito entre prazo e segurança, pela alçada da Política 03 §7 |
 | GRC / Compliance | Auditar registos de release; verificar rastreabilidade; validar retenção de evidências |
 
 ---

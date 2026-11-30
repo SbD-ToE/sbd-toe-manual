@@ -52,7 +52,7 @@ Os seguintes gates devem ser configurados no pipeline, com thresholds documentad
 
 | Gate | L1 | L2 | L3 |
 |---|---|---|---|
-| **Secret detection** (TruffleHog, Gitleaks, detect-secrets) | Alerta | Bloqueia qualquer finding | Bloqueia qualquer finding |
+| **Secret detection** (TruffleHog, Gitleaks, detect-secrets) | Bloqueia qualquer finding | Bloqueia qualquer finding | Bloqueia qualquer finding |
 | **SAST** (Semgrep, CodeQL, SonarQube, Bandit) | Bloqueia High/Critical | Bloqueia High/Critical | Bloqueia Medium+ |
 | **Linters de segurança** por stack | Recomendado | Obrigatório | Obrigatório |
 | **SCA** (Dependency-Check, Trivy, Grype) | Bloqueia High/Critical | Bloqueia High/Critical | Bloqueia Medium+ |
@@ -65,7 +65,7 @@ Os seguintes gates devem ser configurados no pipeline, com thresholds documentad
 | **Geração de SBOM** por build | Obrigatório (básico) | Obrigatório (completo + assinado) | Obrigatório (completo + assinado) |
 | **Assinatura de artefactos** (Cosign ou equivalente) | Recomendado | Obrigatório | Obrigatório |
 | **Verificação de assinatura** antes de promoção | Obrigatório: hash do artefacto verificado (assinatura recomendada; DPL-002) | Obrigatório | Obrigatório |
-| **Scan de vulnerabilidades em imagens container** | Bloqueia Critical | Obrigatório | Obrigatório |
+| **Scan de vulnerabilidades em imagens container** | Bloqueia Critical | Bloqueia High/Critical | Bloqueia Medium+ |
 
 ### 4.3 Regras gerais de gates {#43-regras-gerais-de-gates}
 
@@ -100,7 +100,7 @@ O pipeline deve implementar separação física ou lógica entre ambientes (dese
 | Ambientes separados com credenciais distintas | Recomendado | Obrigatório | Obrigatório |
 | Promoção a staging requer CI verde + gates OK | Recomendado | Obrigatório | Obrigatório |
 | Promoção a produção requer aprovação humana | Obrigatório | Obrigatório | Obrigatório (dupla aprovação) |
-| Promoção a produção usa artefacto imutável do build (não rebuild) | Recomendado | Obrigatório | Obrigatório |
+| Promoção a produção usa artefacto imutável do build (não rebuild) | Obrigatório | Obrigatório | Obrigatório |
 | Rollback automático disponível em caso de falha de health check | Recomendado | Obrigatório | Obrigatório |
 
 A identidade que executa o deploy em produção deve ter permissões mínimas - o pipeline nunca deve ter acesso de escrita em infraestrutura de desenvolvimento e produção simultaneamente.

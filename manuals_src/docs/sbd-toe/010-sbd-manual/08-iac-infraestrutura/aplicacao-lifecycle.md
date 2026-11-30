@@ -883,7 +883,7 @@ Políticas de environment protection, logs de aprovações, registos de execuç�
 **⚖️ Proporcionalidade.**
 | Nível | Obrigatório? | Ajustes |
 |---|---:|---|
-| L1 | Recomendado | Aprovação simples |
+| L1 | Recomendado | Separação de funções recomendada; a aprovação em produção é obrigatória pela US-06 |
 | L2 | Sim | Aprovação 2nd reviewer + RBAC |
 | L3 | Sim | SoD + dupla aprovação + janela de mudança + auditoria reforçada |
 

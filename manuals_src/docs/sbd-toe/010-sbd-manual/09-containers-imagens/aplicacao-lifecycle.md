@@ -497,7 +497,7 @@ Como **DevOps / SRE**, quero proibir credenciais estáticas em imagens e usar id
 | Nível | Obrigatório? | Ajustes |
 |---|---:|---|
 | L1 | Sim | Secret scanning ativo no pipeline; credenciais não embebidas na imagem nem em env vars |
-| L2 | Sim | Secret scanning obrigatório, OIDC com TTL curto |
+| L2 | Sim | Secret scanning obrigatório; OIDC/workload identity obrigatório onde a plataforma o suporta (caso contrário, segredo de vida curta com rotação); TTL curto |
 | L3 | Sim | Secret scanning + OIDC + rotação automática + auditoria contínua |
 
 **Integração no SDLC.**  

@@ -71,8 +71,8 @@ steps:
 
 | Risco da aplicação | Prática CI/CD obrigatória                                |
 |---------------------|-------------------------------------------------------------|
-| L1 (baixo)          | Geração de SBOM + SCA leve (ex: `npm audit`)              |
-| L2 (médio)          | SCA formal + bloqueio de findings críticos                 |
+| L1 (baixo)          | Geração de SBOM + SCA leve (ex: `npm audit`), com bloqueio de findings High/Critical |
+| L2 (médio)          | SCA formal + bloqueio de findings High/Critical            |
 | L3 (elevado)        | SBOM completo, SCA automatizado, registo e aprovação de exceções |
 
 ---

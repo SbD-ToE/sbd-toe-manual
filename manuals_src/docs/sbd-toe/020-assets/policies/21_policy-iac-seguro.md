@@ -58,7 +58,7 @@ Executado em cada PR com alterações IaC, antes de qualquer plan ou apply:
 
 | Gate | L1 | L2 | L3 |
 |---|---|---|---|
-| Scanner de configurações IaC (tfsec, checkov, kics, terrascan) | Alerta | Bloqueia High/Critical | Bloqueia Medium+ |
+| Scanner de configurações IaC (tfsec, checkov, kics, terrascan) | Bloqueia High/Critical | Bloqueia High/Critical | Bloqueia Medium+ |
 | Policy-as-code (OPA/Rego, Sentinel, Conftest) | Recomendado | Obrigatório | Obrigatório |
 | Validação de permissões IAM mínimas | Recomendado | Obrigatório | Obrigatório |
 | Deteção de segredos hardcoded | Obrigatório | Obrigatório | Obrigatório |
@@ -116,7 +116,7 @@ Antes de qualquer apply em ambientes de staging ou produção:
 
 | Requisito | L1 | L2 | L3 |
 |---|---|---|---|
-| Plan gerado no pipeline (não localmente) | Recomendado | Obrigatório | Obrigatório |
+| Plan gerado no pipeline (não localmente) | Obrigatório em produção; recomendado em staging | Obrigatório | Obrigatório |
 | Output do plan legível anexado ao PR | Obrigatório em produção; recomendado em staging | Obrigatório | Obrigatório |
 | Plan revisto por DevOps/SRE antes de apply | Obrigatório em produção; recomendado em staging | Obrigatório | Obrigatório |
 | Plan revisto por AppSec Engineer (impacto de segurança) | Não aplicável | Recomendado | Obrigatório |

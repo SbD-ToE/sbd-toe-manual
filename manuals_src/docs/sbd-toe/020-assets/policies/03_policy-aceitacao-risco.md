@@ -156,7 +156,7 @@ Registos expirados sem reavaliação documentada são tratados como **risco não
 | AppSec Engineer | Avaliar, validar e aprovar aceitações; monitorizar registos ativos |
 | GRC / Compliance | Garantir rastreabilidade e conformidade do registo; emitir relatórios periódicos |
 | CISO | Aprovar aceitações de alto risco; supervisionar o programa de gestão de risco residual |
-| Gestão de Produto | Participar nas decisões de aceitação com impacto no negócio |
+| Product Owner | Participar nas decisões de aceitação com impacto no negócio |
 
 ---
 

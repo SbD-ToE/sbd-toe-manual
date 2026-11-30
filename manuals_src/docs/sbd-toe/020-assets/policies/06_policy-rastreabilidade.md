@@ -108,7 +108,7 @@ commit SHA → execução de pipeline → artefacto produzido → release tag �
 
 | Elemento | L1 | L2 | L3 |
 |---|---|---|---|
-| SBOM gerado por build | Recomendado | Obrigatório | Obrigatório |
+| SBOM gerado por build | Obrigatório (básico) | Obrigatório | Obrigatório |
 | Assinatura de artefacto | Não aplicável | Obrigatório | Obrigatório |
 | Proveniência registada (who/when/how) | Não aplicável | Obrigatório | Obrigatório |
 | Verificação de assinatura no deploy | Não aplicável | Obrigatório | Obrigatório |

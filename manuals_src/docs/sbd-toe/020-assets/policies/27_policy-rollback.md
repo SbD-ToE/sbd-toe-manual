@@ -28,7 +28,7 @@ O objetivo desta política é garantir que:
 
 | Nível | Obrigatoriedade |
 |---|---|
-| L1 | Recomendado; rollback manual documentado; versão anterior disponível |
+| L1 | Obrigatório: procedimento de rollback documentado (pode ser manual), versão anterior disponível, tempo máximo definido pela equipa (§6) e teste anual (§7); rollback via pipeline recomendado |
 | L2 | Obrigatório; rollback automatizado para binários e configuração; testado trimestralmente |
 | L3 | Obrigatório; rollback automatizado para todos os tipos; testado trimestralmente; RTO ≤ 15 minutos |
 

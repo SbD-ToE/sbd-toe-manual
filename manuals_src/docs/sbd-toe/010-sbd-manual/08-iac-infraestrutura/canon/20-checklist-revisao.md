@@ -27,7 +27,7 @@ Este checklist aplica-se a todos os projetos de **Infraestrutura como Código (I
 | O backend remoto está configurado com autenticação e locking, com logs de lock disponíveis? (`IAC-001`) | ☐           |
 | Os ambientes dev/staging/prod estão segregados e versionados em diretórios ou workspaces distintos? (`IAC-002`) | ☐           |
 | O pipeline executa validações bloqueantes (lint/sintaxe, scanner de segurança e policy) cujo insucesso impede o `apply`? (`IAC-003`) | ☐           |
-| Os módulos usam versão fixa ou hash (sem `latest`/`main`), de fontes em allowlist, com proveniência/integridade verificada? (`IAC-004`) | ☐           |
+| Os módulos usam versão fixa ou hash (sem `latest`/`main`), de fontes em allowlist (L2–L3; recomendada em L1), com proveniência/integridade verificada? (`IAC-004`) | ☐           |
 | Existe histórico versionado com tags semânticas e notas por release? (`IAC-005`) | ☐           |
 | As convenções de naming/tagging/layout são validadas automaticamente e os recursos sem tags obrigatórias são rejeitados? (`IAC-006`) | ☐           |
 | Cada `apply` ocorre apenas após aprovação humana registada sobre o `plan` anexado ao PR, sem `apply` manual fora do pipeline? (`IAC-007`) | ☐           |

@@ -37,7 +37,8 @@ O quadro seguinte clarifica esta divisão:
 | **QA** | Validar *staging*, critérios de aceitação |
 | **AppSec Engineer** | Aprovar *gates* e gerir exceções |
 | **DevOps / SRE** | Executar pipelines, *rollback* e monitorização |
-| **Product Owner** | Decidir *go/no-go*, aceitar risco residual |
+| **Tech Lead** | Aprovar o *go* da release e o *deploy* em produção, com os outros aprovadores do nível (US-03) |
+| **Product Owner** | Definir os critérios de aceitação da release; o risco residual é aceite pela alçada da Política 03 §7 |
 
 ---
 
@@ -60,11 +61,11 @@ Como **DevOps/SRE**, quero **executar *deploy* apenas de artefactos assinados e 
 
 **Critérios de aceitação (BDD).**  
 - **Dado** um pipeline de *deploy*  
-  **Quando** um artefacto não está assinado  
+  **Quando** um artefacto não está assinado (a partir de L2) ou, em L1, não tem *hash* verificado  
   **Então** o *deploy* é bloqueado
 
 **Checklist.**  
-- [ ] Assinatura validada (ex.: cosign / in-toto)  
+- [ ] Assinatura validada (ex.: cosign / in-toto), obrigatória a partir de L2; em L1, *hash* verificado e assinatura recomendada  
 - [ ] SBOM anexo ao artefacto  
 - [ ] Proveniência verificada  
 :::
@@ -74,7 +75,7 @@ Como **DevOps/SRE**, quero **executar *deploy* apenas de artefactos assinados e 
 **Proporcionalidade L1–L3.**  
 | L1 | L2 | L3 |
 |----|----|----|
-| Obrigatório (assinatura ou *hash* verificado) + rejeição automática | Obrigatório + rejeição automática | Obrigatório + rejeição automática |
+| Obrigatório (*hash* verificado; assinatura recomendada) + rejeição automática | Obrigatório (assinatura) + rejeição automática | Obrigatório (assinatura) + rejeição automática |
 
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
@@ -101,7 +102,7 @@ Como **QA**, quero **validar *releases* em *staging* com ambiente segregado, dad
 **Critérios de aceitação (BDD).**  
 - **Dado** um ambiente de *staging* equivalente a produção (mesmas versões e configuração)  
   **Quando** executo validações (funcionais + DAST + verificação de SBOM)  
-  **Então** apenas *releases* aprovadas por QA e AppSec seguem para produção
+  **Então** apenas *releases* validadas por QA e AppSec seguem para a aprovação de promoção da US-03
 
 - **Dado** que *staging* é usado para validar *releases*  
   **Quando** preparo o ambiente e os dados  
@@ -119,7 +120,7 @@ Como **QA**, quero **validar *releases* em *staging* com ambiente segregado, dad
 - [ ] SBOM validado (sem dependências maliciosas / não conformes)  
 - [ ] Acesso segregado (MFA, permissões por papel)  
 - [ ] Relatório de validação anexado à *release*  
-- [ ] Aprovação formal registada (QA + AppSec)
+- [ ] Validação formal registada (QA + AppSec); a promoção para produção é aprovada conforme a US-03
 :::
 
 **Artefactos & evidências.** Relatórios de *staging*.
@@ -151,12 +152,17 @@ Como **AppSec Engineer**, quero **definir *gates* automáticos e *thresholds* no
 **Critérios de aceitação (BDD).**  
 - **Dado** uma *release* candidata  
   **Quando** existem *findings* críticos não resolvidos  
-  **Então** o *deploy* é bloqueado até decisão formal (correção ou exceção aprovada)
+  **Então** o *deploy* é bloqueado até decisão formal: correção, ou exceção aprovada pela Política 05. Em L3 não há exceção para Critical.
+
+- **Dado** uma *release* que passou os *gates*  
+  **Quando** é pedida a promoção para produção  
+  **Então** a promoção só ocorre depois de aprovação humana explícita, registada com identidade, *timestamp* e digest: o *go* da release pelos aprovadores da Política 26 §4.1 e o *deploy* pelos da Política 25 §4, em todos os níveis
 
 **Checklist.**  
 - [ ] *Gates* automáticos configurados  
 - [ ] *Thresholds* documentados  
 - [ ] Exceções registadas e aprovadas
+- [ ] Aprovação humana do *go* e do *deploy* registada antes da promoção, desde L1 (DPL-001)
 :::
 
 **Artefactos & evidências.** Configuração de pipeline + registo de exceções.
@@ -165,13 +171,14 @@ Como **AppSec Engineer**, quero **definir *gates* automáticos e *thresholds* no
 | L1 | L2 | L3 |
 |----|----|----|
 | Bloqueio Critical | Bloqueio High/Critical | Bloqueio Medium+ |
+| Aprovação antes da promoção: Tech Lead (*go* e *deploy*) | *Go*: Tech Lead + AppSec Engineer; *deploy*: Tech Lead + DevOps / SRE | *Go*: Tech Lead + AppSec Engineer + Security Officer (ou CISO delegado); *deploy*: Tech Lead + DevOps / SRE + AppSec Engineer |
 
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
 |------|---------|-------------|-----|
-| Release | Promoção a produção | AppSec + DevOps | Cada release |
+| Release | Pedido de promoção a produção | Tech Lead + aprovadores do nível (Políticas 26 §4.1 e 25 §4) | Antes do *deploy* |
 
-**Ligações úteis.** [CI/CD Seguro](/sbd-toe/sbd-manual/cicd-seguro/intro) ; [Testes de Segurança](/sbd-toe/sbd-manual/testes-seguranca/intro)
+**Ligações úteis.** [CI/CD Seguro](/sbd-toe/sbd-manual/cicd-seguro/intro) ; [Testes de Segurança](/sbd-toe/sbd-manual/testes-seguranca/intro) ; [Exceções em deploy](/sbd-toe/sbd-manual/deploy-seguro/addon/excecoes-deploy)
 
 ---
 
@@ -191,8 +198,9 @@ Como **DevOps/SRE**, quero **ter *rollback* rápido e testado periodicamente**, 
   **Então** a versão anterior é restaurada de forma controlada e com evidência registada
 
 **Checklist.**  
-- [ ] *Rollback* automatizado configurado  
-- [ ] Testes de *rollback* trimestrais  
+- [ ] Em L2/L3: *rollback* automatizado configurado; em L1, *rollback* manual documentado  
+- [ ] Testes de *rollback* anuais em L1 e trimestrais em L2/L3 (Política 27 §7)  
+- [ ] Data do último teste de *rollback* registada, com o tempo de *rollback* medido; em L2/L3, comparado com o RTO da Política 27 §6  
 - [ ] Evidência documentada
 :::
 
@@ -206,7 +214,7 @@ Como **DevOps/SRE**, quero **ter *rollback* rápido e testado periodicamente**, 
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
 |------|---------|-------------|-----|
-| Produção | Incidente ou falha | DevOps/SRE | RTO de rollback conforme a Política 27 §6 (≤ 30 min em L2, ≤ 15 min em L3) |
+| Produção | Incidente ou falha | DevOps/SRE | RTO de rollback conforme a Política 27 §6 (≤ 30 min em L2, ≤ 15 min em L3; em L1 sem objetivo, regista-se o tempo medido no teste anual) |
 
 **Ligações úteis.** [Monitorização & Operações](/sbd-toe/sbd-manual/monitorizacao-operacoes/intro)
 
@@ -264,10 +272,16 @@ Como **DevOps/SRE**, quero **ativar monitorização pós-deploy**, para **deteta
   **Quando** ocorre uma anomalia relevante (erros, latência, integridade)  
   **Então** são gerados alertas automáticos com encaminhamento para resposta
 
+- **Dado** que, em L2/L3, uma nova versão está na janela de observação pós-deploy (30 min em L2; 60 min em L3, ou até ao primeiro ciclo de *rollout* completo em deploy progressivo; Política 28 §3)  
+  **Quando** ocorre uma anomalia nessa janela  
+  **Então** é iniciado *rollback* automático, ou gerado alerta urgente para o on-call com o SLA de resposta da Política 28 §5 (Critical ≤ 5 min, High ≤ 15 min, Medium ≤ 60 min)
+
 **Checklist.**  
 - [ ] *Dashboards* atualizados  
 - [ ] Alertas configurados  
 - [ ] Processo de resposta definido
+- [ ] Em L2/L3: janela de observação pós-deploy definida por nível (Política 28 §3)  
+- [ ] Em L2/L3: anomalia na janela de observação dispara *rollback* automático ou alerta urgente com SLA de resposta por severidade (Política 28 §5 e §6)
 :::
 
 **Artefactos & evidências.** Logs + métricas de saúde.
@@ -461,6 +475,8 @@ Como **DevOps / SRE / Gestão Executiva**, quero **implementar *deploy* progress
 
 **Artefactos & evidências.** Configuração de *rollout*, métricas baseline vs *canary*, logs de eventos, *dashboard* com estado.
 
+> **Nota de IA:** Esta história aplica-se também à mudança de versão maior de um modelo AI: mudança de provider, novo fine-tune ou novo system prompt com impacto material. Uma mudança destas altera o comportamento do sistema sem que o binário aplicacional mude. A prática é o mesmo deploy progressivo: fração controlada de tráfego para a nova versão, durante uma janela observável, com critérios objetivos de promoção ou de rollback; em L2, automatizado com métricas, como nas outras releases. A [US-18](#us-18) acrescenta os critérios próprios da IA, como os off-policy events, e remete para esta história.
+
 **Proporcionalidade L1–L3.**  
 | L1 | L2 | L3 |
 |----|----|----|
@@ -546,12 +562,16 @@ Como **DevOps/SRE**, quero **documentar e testar *rollback* para cada tipo de al
 - [ ] *Rollback* de configuração: *feature flags* / variáveis revertíveis  
 - [ ] *Rollback* de BD: migração reversa ou *snapshot* testado  
 - [ ] *Rollback* de infra: Terraform/Helm com estado conhecido e procedimento seguro  
-- [ ] Testes de *rollback* executados trimestralmente (evidência)  
+- [ ] *Rollback* de modelo e de *prompt*/*skill*, quando o sistema tem um modelo AI *load-bearing* ou agentes AI: versão anterior *pinned* identificada e testada, na cadência dos outros tipos (L2–L3, DPL-010)  
+- [ ] Testes de *rollback* executados anualmente em L1 e trimestralmente em L2/L3 (evidência; Política 27 §7)  
+- [ ] Data do último teste de *rollback* registada, com o tempo de *rollback* medido; em L2/L3, comparado com o RTO da Política 27 §6  
 - [ ] SLA por tipo definido e comunicado  
 - [ ] Processo de aprovação e auditoria de *rollback*
 :::
 
-**Artefactos & evidências.** Procedimentos (1 por tipo), logs de testes trimestrais, evidência de reversão de BD, configuração IaC com reversão, auditoria de *rollbacks* executados.
+**Artefactos & evidências.** Procedimentos (1 por tipo), logs de testes (anuais em L1, trimestrais em L2/L3), evidência de reversão de BD, configuração IaC com reversão, auditoria de *rollbacks* executados.
+
+> **Nota de IA:** Esta história aplica-se também a sistemas com um modelo AI como dependência load-bearing ou com agentes AI. Nesses sistemas, a versão do modelo e os skill files / system prompts podem mudar o comportamento sem que o binário aplicacional mude, e uma versão de modelo degradada em produção (OPS-011, OPS-013, OPS-014) tem de poder ser revertida. O rollback de modelo e de prompt/skill é mais um tipo de rollback: versão anterior pinned identificada e, em L2 e L3, testada com a mesma cadência trimestral dos outros tipos (DPL-010). A [US-18](#us-18) acrescenta que este rollback é independente do aplicacional e remete para esta história.
 
 **Proporcionalidade L1–L3.**  
 | L1 | L2 | L3 |
@@ -561,7 +581,7 @@ Como **DevOps/SRE**, quero **documentar e testar *rollback* para cada tipo de al
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
 |------|---------|-------------|-----|
-| Incidente | Falha em produção | DevOps/SRE | RTO de rollback conforme a Política 27 §6 (≤ 30 min em L2, ≤ 15 min em L3) |
+| Incidente | Falha em produção | DevOps/SRE | RTO de rollback conforme a Política 27 §6 (≤ 30 min em L2, ≤ 15 min em L3; em L1 sem objetivo, regista-se o tempo medido no teste anual) |
 
 **Ligações úteis.** [Monitorização & Operações](/sbd-toe/sbd-manual/monitorizacao-operacoes/intro)
 
@@ -570,33 +590,42 @@ Como **DevOps/SRE**, quero **documentar e testar *rollback* para cada tipo de al
 ### US-13 - Validação humana obrigatória após deploy automatizado {#us-13---validação-humana-obrigatória-após-deploy-automatizado}
 
 Um deploy automático bem-sucedido não é sinónimo de operação segura.
-Esta US garante que qualquer promoção automática para produção é validada por um responsável humano.
+Esta US complementa o gate prévio da US-03: depois de um deploy aprovado e executado por automação, um responsável humano valida o estado de segurança antes de fechar a release.
 
 :::userstory
 **História.**  
-Como **Ops/AppSec**, quero **validar explicitamente o estado de segurança após deploy automático**, para **assegurar que não existem impactos inesperados antes de considerar a release concluída**.
+Como **DevOps / SRE** e **AppSec Engineer**, quero **validar explicitamente o estado de segurança após deploy automático**, para **assegurar que não existem impactos inesperados antes de considerar a release concluída**.
 
 **Critérios de aceitação (BDD).**  
-- **Dado** que um deploy automático para produção é concluído  
+- **Dado** que um deploy para produção, aprovado na US-03 e executado por automação, é concluído  
   **Quando** o sistema entra em estado operacional  
-  **Então** existe validação humana documentada antes de fechar a release
+  **Então** existe validação humana documentada antes de fechar a release, obrigatória em L2/L3 e amostral em L1
 
 - **Dado** que métricas ou alertas indicam comportamento anómalo  
   **Quando** a validação ocorre  
   **Então** o deploy é marcado como pendente ou revertido até análise concluída
+
+**Checklist.**  
+- [ ] Em L2/L3: validação humana do estado de segurança documentada (identidade, *timestamp*, estado observado) antes de fechar a release (Política 28 §7); em L1, validação amostral  
+- [ ] Métricas e alertas observados registados com a validação  
+- [ ] Comportamento anómalo marca o deploy como pendente ou revertido até a análise estar concluída  
+- [ ] Decisão final registada  
+- [ ] Em L3: validação com aprovação dupla  
 :::
 
 **Artefactos & evidências.** Registo de validação pós-deploy, métricas observadas, decisão final.
 
-**Proporcionalidade.**  
-L1: validação amostral  
-L2: validação obrigatória  
-L3: validação + aprovação dupla
+> **Referência:** A promoção para produção exige aprovação humana antes do deploy, em todos os níveis (US-03, DPL-001, Política 25 §4). Esta validação pós-deploy não a substitui.
+
+**Proporcionalidade L1–L3.**  
+| L1 | L2 | L3 |
+|----|----|----|
+| Validação amostral (recomendada) | Validação obrigatória antes de fechar a release | Validação obrigatória + aprovação dupla |
 
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
 |---|---|---|---|
-| Produção | Pós-deploy | Ops/AppSec | `<`24h |
+| Produção | Pós-deploy | DevOps / SRE + AppSec Engineer | `<`24h |
 
 ---
 
@@ -606,25 +635,33 @@ Automação contínua introduz risco de drift silencioso entre estado desejado e
 
 :::userstory
 **História.**  
-Como **Ops**, quero **detetar e validar drift operacional**, para **garantir que alterações automáticas ou manuais não introduzem desvios inseguros**.
+Como **DevOps / SRE**, quero **detetar e validar drift operacional**, para **garantir que alterações automáticas ou manuais não introduzem desvios inseguros**.
 
 **Critérios de aceitação (BDD).**  
 - **Dado** um estado desejado definido  
   **Quando** ocorre drift em produção  
   **Então** o desvio é registado, analisado e validado antes de correção automática
+
+**Checklist.**  
+- [ ] Estado desejado definido  
+- [ ] Drift em produção gera alerta  
+- [ ] Desvio registado em relatório de drift  
+- [ ] Em L2/L3: desvio analisado e validado, com decisão humana registada, antes da correção automática  
+- [ ] Em L3: bloqueio até à validação do desvio  
+- [ ] Histórico de correções mantido  
 :::
 
 **Artefactos & evidências.** Relatórios de drift, decisão humana, histórico de correções.
 
-**Proporcionalidade.**  
-L1: alerta  
-L2: validação obrigatória  
-L3: bloqueio até validação
+**Proporcionalidade L1–L3.**  
+| L1 | L2 | L3 |
+|----|----|----|
+| Alerta | Validação obrigatória | Bloqueio até validação |
 
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
 |---|---|---|---|
-| Operação contínua | Deteção de drift | Ops | `<48h` |
+| Operação contínua | Deteção de drift | DevOps / SRE + SecOps (consultado quando o drift tem impacto de segurança) | `<48h` |
 
 ---
 
@@ -640,40 +677,27 @@ Como **Ops/AppSec**, quero **garantir que incidentes em produção são reprodut
 - **Dado** um incidente operacional  
   **Quando** é analisado  
   **Então** existe contexto suficiente para reproduzir o comportamento observado
+
+**Checklist.**  
+- [ ] Logs com os atributos mínimos do LOG-002 (quem, quando, o quê, onde), em todos os níveis  
+- [ ] Em L2/L3: `trace.id` nos logs, para correlação entre sistemas (Política 29 §3.2); recomendado em L1  
+- [ ] Atributos mínimos nos logs de cada novo fluxo crítico antes do *merge*, e IDs de correlação em L2/L3 (Política 29 §3.2 e §9)  
+- [ ] Logs versionados e *snapshots* de configuração preservados  
+- [ ] Relatório de RCA com o contexto usado para reproduzir o comportamento observado  
 :::
 
 **Artefactos & evidências.** Logs versionados, snapshots de configuração, relatório de RCA.
 
-**Proporcionalidade.**  
-L1: reprodutibilidade básica  
-L2: reprodutibilidade documentada  
-L3: reprodutibilidade completa e auditável
+**Proporcionalidade L1–L3.**  
+| L1 | L2 | L3 |
+|----|----|----|
+| Reprodutibilidade básica (atributos LOG-002; `trace.id` recomendado) | Reprodutibilidade documentada (`trace.id` obrigatório) | Reprodutibilidade completa e auditável |
 
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
 |---|---|---|---|
+| Desenvolvimento | Novo fluxo crítico | Developer + DevOps / SRE | Atributos mínimos nos logs antes do *merge*; IDs de correlação em L2/L3 |
 | Produção | Incidente | Ops/AppSec | SLA definido |
-
----
-## 📦 Artefactos esperados {#-artefactos-esperados}
-
-Cada prática deve deixar um rasto verificável.  
-Estes artefactos constituem a evidência objetiva necessária para auditorias e conformidade:
-
-| Artefacto | Evidência |
-|-----------|-----------|
-| Artefacto assinado + SBOM | Proveniência validada |
-| Relatórios de *staging* | Testes funcionais + DAST + segregação de dados |
-| Configuração de *gates* | Pipeline versionado |
-| Logs de *rollback* | Evidência de reversão |
-| Rastreabilidade *end-to-end* | *Commit* → *release* → *deploy* |
-| Monitorização pós-deploy | *Dashboards* + alertas |
-| Configuração de *feature flags* | Versionada (YAML/JSON) + logs de auditoria |
-| Logs de *secret scanning* | Bloqueios em CI + artefactos limpos |
-| `CHANGELOG.md` e *tags* Git | Versionamento + metadata de *release* |
-| Configuração de *rollout* progressivo | Configuração + métricas por etapa |
-| Validações técnicas pré-deploy | Relatórios + decisões de *findings* + evidência |
-| Procedimentos de *rollback* por tipo | Documentos + testes trimestrais |
 
 ---
 
@@ -689,14 +713,23 @@ Como **DevOps / SRE**, quero **separar execução automática de ações irrever
 - **Dado** que uma ação irreversível é proposta automaticamente  
   **Quando** é executada  
   **Então** existe autorização humana registada previamente
+
+**Checklist.**  
+- [ ] Nenhuma ação irreversível proposta pela automação é executada sem autorização humana registada previamente  
+- [ ] Autorização registada com a identidade do decisor  
+- [ ] Logs de execução ligados à autorização  
+- [ ] Em L2/L3: autorização formal  
+- [ ] Em L3: dupla aprovação  
 :::
 
 **Artefactos & evidências.** Registo de autorização, logs de execução, identidade do decisor.
 
-**Proporcionalidade.**  
-L1: autorização humana explícita registada  
-L2: autorização formal  
-L3: dupla aprovação
+> **Nota de IA:** O princípio desta história — separar a ação automática da autorização humana registada — vale também para as ações irreversíveis de agentes AI, isto é, para os tool-calls destrutivos ou com efeito externo de um agente A2+. Um agente nestes níveis executa ações com efeito real em sistemas externos, e um prompt injection no canal do agente não deve bastar para aprovar a ação; por isso a ARC-015 exige aprovação humana out-of-band para ações com efeito destrutivo ou em sistemas externos críticos. Num agente, a autorização segue o nível de autonomia do mandate, e não os níveis L1–L3 desta história: por ação destrutiva em A2, pós-facto e dentro do scope acordado em A3, e pelo mandate em A4 (Cap. 02, [níveis de autonomia](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#niveis-autonomia); Política 38 §8). O mesmo princípio está na [07-US-18](/sbd-toe/sbd-manual/cicd-seguro/aplicacao-lifecycle#us-18---não-repúdio-e-ownership-de-promoções-ações-irreversíveis) (owner humano nominal em cada promoção) e na [12-US-18](/sbd-toe/sbd-manual/monitorizacao-operacoes/aplicacao-lifecycle#us-18---governação-de-automação-soar-e-kill-switch-de-alertas) (ações irreversíveis de SOAR nunca automáticas). A 02-US-18, a 04-US-16 e a 07-US-19 remetem para esta história.
+
+**Proporcionalidade L1–L3.**  
+| L1 | L2 | L3 |
+|----|----|----|
+| Autorização humana explícita registada | Autorização formal | Dupla aprovação |
 
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
@@ -717,14 +750,21 @@ Como **GRC/AppSec**, quero **tratar evidência operacional como artefacto audit�
 - **Dado** um evento relevante (deploy, rollback, incidente)  
   **Quando** ocorre  
   **Então** a evidência é preservada, versionada e acessível para auditoria
+
+**Checklist.**  
+- [ ] Evidência de cada deploy, rollback e incidente preservada e versionada  
+- [ ] Evidência acessível para auditoria, com trilho de auditoria  
+- [ ] Logs de evidência protegidos de modificação (Política 29 §8)  
+- [ ] Retenção definida; em L1, pelo menos a retenção mínima da Política 29 §7  
+- [ ] Em L3: retenção revista periodicamente  
 :::
 
 **Artefactos & evidências.** Logs imutáveis, retenção definida, trilhos de auditoria.
 
-**Proporcionalidade.**  
-L1: retenção mínima definida em política  
-L2: retenção definida  
-L3: retenção + revisão periódica
+**Proporcionalidade L1–L3.**  
+| L1 | L2 | L3 |
+|----|----|----|
+| Retenção mínima definida em política | Retenção definida | Retenção + revisão periódica |
 
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
@@ -749,11 +789,11 @@ Como **DevOps / SRE** e **AppSec**, quero que o *release* de sistemas com agente
 - **Dado** que uma versão de modelo em produção apresenta degradação ([`OPS-011`](/sbd-toe/sbd-manual/monitorizacao-operacoes/addon/catalogo-requisitos-operacoes) *drift*, [`OPS-014`](/sbd-toe/sbd-manual/monitorizacao-operacoes/addon/catalogo-requisitos-operacoes#ops-014) *off-policy actions* aumentaram, [`OPS-013`](/sbd-toe/sbd-manual/monitorizacao-operacoes/addon/catalogo-requisitos-operacoes#ops-013) *budget overrun*)
   **Quando** se decide reverter
   **Então** existe procedimento de *rollback* da versão do modelo **sem** reverter o binário aplicacional (e vice-versa)
-- **Dado** uma mudança de versão maior do modelo (provider muda, novo *fine-tune*, ou novo *system prompt* com impacto material)
+- **Dado** uma mudança de versão maior do modelo (provider muda, novo *fine-tune*, ou novo *system prompt* com impacto material), em L2/L3
   **Quando** se promove para produção
   **Então** a estratégia é *canary* — fracção controlada de tráfego direccionada à nova versão durante janela observável, com critérios objectivos de promoção ou rollback
-- **Dado** um *mandate* de agente (Policy 38) com `autonomy_level` declarado
-  **Quando** a *eval suite* falha ou o `m_recall` da cobertura desce abaixo do limiar
+- **Dado** um *mandate* de agente (Policy 38) com `autonomy_level` declarado, em L3
+  **Quando** a *eval suite* falha ou não confirma o nível pretendido
   **Então** o agente desce automaticamente para o nível inferior (e.g. A3 → A2) até resolução; não opera no nível pedido
 
 **Critérios de aceitação (DoD).**
@@ -761,8 +801,9 @@ Como **DevOps / SRE** e **AppSec**, quero que o *release* de sistemas com agente
 - [ ] `eval_run_id` ligado ao *release* e arquivado como evidência
 - [ ] Procedimento de *rollback* de modelo independente documentado (revogar *deployment* do modelo no *artifact registry* / *model registry*, sem tocar no binário aplicacional)
 - [ ] Procedimento de *rollback* de *system prompt* / *skill file* independente (revert do *commit* dos *skill files* não obriga a redeploy aplicacional se o *runtime* lê dinamicamente do *registry*)
-- [ ] Estratégia *canary* configurada para promoções de modelo: fracção inicial (tipicamente 5–10%), critérios de promoção (taxa de erro, *off-policy events*, latência, *user satisfaction* quando disponível), critérios de *rollback* automático
-- [ ] *Gate* automático que desce o `autonomy_level` quando a *eval suite* não confirma o nível pretendido (cross-link [Policy 38](/sbd-toe/assets/policies/policy-mandates-agentes) §5.4)
+- [ ] *System prompts* e *skill files* lidos em *runtime* têm versão (commit SHA, Policy 39 §5) e *hash* fixados na *release*
+- [ ] Em L2/L3: estratégia *canary* configurada para promoções de modelo: fracção inicial (tipicamente 5–10%), critérios de promoção (taxa de erro, *off-policy events*, latência, *user satisfaction* quando disponível), critérios de *rollback* automático
+- [ ] Em L3: *gate* automático que desce o `autonomy_level` quando a *eval suite* não confirma o nível pretendido (cross-link [Policy 38](/sbd-toe/assets/policies/policy-mandates-agentes) §5.4)
 - [ ] *Release notes* incluem versão de modelo, versão de *skill files*, *eval suite* version, `mandate_ref`
 
 :::
@@ -776,11 +817,13 @@ Como **DevOps / SRE** e **AppSec**, quero que o *release* de sistemas com agente
 - *Logs* de *autonomy demotion* automático quando *eval* falha
 - *Release notes* alargadas com versões agentic
 
+> **Referência:** O teste do *rollback* de modelo e de *prompt*/*skill* é o da [US-12](#us-12---rollback-estruturado-por-tipo-binário-configuração-bd-infra), onde é mais um tipo de *rollback*, com a mesma cadência de teste; o *canary* de modelo é o deploy progressivo da [US-10](#us-10---deploy-progressivo-com-estratégias-canaryblue-green). Esta história acrescenta a independência em relação ao *rollback* aplicacional e os critérios próprios da IA, como os *off-policy events*.
+
 **⚖️ Proporcionalidade.**
 | Nível | Obrigatório? | Ajustes |
 |---|---|---|
 | L1 | Recomendado | *Eval gate* simples; *rollback* de modelo pode partilhar pipeline com aplicação |
-| L2 | Sim para A1+ | *Eval gate* completo; *rollback* de modelo independente documentado; *canary* recomendado |
+| L2 | Sim para A1+ | *Eval gate* completo; *rollback* de modelo independente documentado e testado ([US-12](#us-12---rollback-estruturado-por-tipo-binário-configuração-bd-infra)); *canary* obrigatório em mudança de versão maior (DPL-011; [US-10](#us-10---deploy-progressivo-com-estratégias-canaryblue-green)) |
 | L3 | Sim para A1+ | *Eval gate* completo + *canary* obrigatório em mudança de versão maior + auditoria do `eval_run_id` |
 
 **Integração no SDLC.**
@@ -892,6 +935,28 @@ Como **Dev/AppSec**, quero **que toggles que controlam lógica sensível sejam a
 
 ---
 
+## 📦 Artefactos esperados {#-artefactos-esperados}
+
+Cada prática deve deixar um rasto verificável.  
+Estes artefactos constituem a evidência objetiva necessária para auditorias e conformidade:
+
+| Artefacto | Evidência |
+|-----------|-----------|
+| Artefacto assinado + SBOM | Proveniência validada |
+| Relatórios de *staging* | Testes funcionais + DAST + segregação de dados |
+| Configuração de *gates* | Pipeline versionado |
+| Logs de *rollback* | Evidência de reversão |
+| Rastreabilidade *end-to-end* | *Commit* → *release* → *deploy* |
+| Monitorização pós-deploy | *Dashboards* + alertas |
+| Configuração de *feature flags* | Versionada (YAML/JSON) + logs de auditoria |
+| Logs de *secret scanning* | Bloqueios em CI + artefactos limpos |
+| `CHANGELOG.md` e *tags* Git | Versionamento + metadata de *release* |
+| Configuração de *rollout* progressivo | Configuração + métricas por etapa |
+| Validações técnicas pré-deploy | Relatórios + decisões de *findings* + evidência |
+| Procedimentos de *rollback* por tipo | Documentos + testes trimestrais |
+
+---
+
 ## ⚖️ Matriz de proporcionalidade L1–L3 {#️-matriz-de-proporcionalidade-l1l3}
 
 Nem todas as aplicações exigem o mesmo nível de controlo.  
@@ -899,7 +964,7 @@ A proporcionalidade permite adaptar rigor sem comprometer segurança:
 
 | Prática | L1 | L2 | L3 |
 |---------|----|----|----|
-| Deploy de artefactos assinados | Obrigatório + rejeição automática | Obrigatório + rejeição automática | Obrigatório + rejeição automática |
+| Deploy de artefactos assinados | *Hash* verificado obrigatório (assinatura recomendada) + rejeição automática | Assinatura obrigatória + rejeição automática | Assinatura obrigatória + rejeição automática |
 | Validação em *staging* | Opcional | Obrigatório | Obrigatório |
 | *Gates* de aprovação | Bloqueio Critical | Bloqueio High/Critical | Bloqueio Medium+ |
 | *Rollback* | Manual + testado anualmente | Automatizado + testado trimestralmente | Automatizado + testado trimestralmente |
@@ -910,13 +975,18 @@ A proporcionalidade permite adaptar rigor sem comprometer segurança:
 | Versionamento semântico e changelog | Básico | Completo + segurança | Completo + segurança + compatibilidade |
 | Deploy progressivo (Canary/Blue-Green) | Recomendado (manual) | Automatizado com métricas | Automatizado + threshold-triggered rollback |
 | Validações técnicas pré-deploy | SAST + bloqueio Critical | SAST + DAST + bloqueio High/Critical | SAST + DAST + bloqueio Medium+ |
-| Rollback por tipo (binário, config, BD, infra) | Manual documentado + testado anualmente | Automatizado (binário + config) + testado trimestralmente | Automatizado todos os tipos + testado trimestralmente |
+| Rollback por tipo (binário, config, BD, infra; modelo e *prompt*/*skill* com IA) | Manual documentado + testado anualmente | Automatizado (binário + config) + testado trimestralmente; modelo e *prompt*/*skill* testados (DPL-010) | Automatizado todos os tipos + testado trimestralmente |
+| Validação humana pós-deploy | Amostral (recomendada) | Obrigatória antes de fechar a release | Obrigatória + aprovação dupla |
+| Drift operacional | Alerta | Validação obrigatória | Bloqueio até validação |
+| Reprodutibilidade de incidentes | Básica (atributos LOG-002; `trace.id` recomendado) | Documentada (`trace.id` obrigatório) | Completa e auditável |
+| Autorização de ações irreversíveis | Autorização humana explícita registada | Autorização formal | Dupla aprovação |
+| Evidência operacional | Retenção mínima definida em política | Retenção definida | Retenção + revisão periódica |
 
 ---
 
 ## 🏁 Recomendações finais {#-recomendações-finais}
 
-- **Nunca promover diretamente** para produção sem staging.  
+- **Em L2/L3, nunca promover diretamente** para produção sem validação em staging (DPL-007, US-02); em L1, essa validação é opcional.  
 - **Automatizar deploys, rastrear e reverter** sempre que necessário.  
 - **Rollback testado regularmente** assegura resiliência.  
 - **Monitorização pós-deploy** deve estar integrada com resposta a incidentes (Cap. 12).  

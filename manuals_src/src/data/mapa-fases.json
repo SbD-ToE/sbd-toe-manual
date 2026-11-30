@@ -459,6 +459,9 @@
       "revisão periódica": [
         "transversal"
       ],
+      "revisão por alteração": [
+        "transversal"
+      ],
       "revogação": [
         "operacao"
       ],
@@ -553,6 +556,9 @@
       ],
       "change of tools": [
         "design"
+      ],
+      "change-driven review": [
+        "transversal"
       ],
       "ci": [
         "build-ci"

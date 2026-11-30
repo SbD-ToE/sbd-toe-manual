@@ -52,13 +52,13 @@ qualifiers: [equivalente, ou equivalente, se necessário, quando aplicável, del
 # coluna Responsável), mas NÃO como menção solta numa linha de texto (léxico de envolvimentos de decisão).
 label_only_forms: [Segurança, Sec, Gestão, Management, Produto, Desenvolvimento, Testes, Test, Operations, Compliance,
                    Arquitetura, Arquitectura, Plataforma, Infraestrutura, Infrastructure, Infra, Cloud, Training, Direção,
-                   Direcção, Lead, Negócio, BA, Terceiros, Auditoria]
+                   Direcção, Lead, Negócio, BA, Terceiros, Auditoria, Testing, Architecture]
 
 roles:
   - id: appsec-engineer
     name: {pt: AppSec Engineer, en: AppSec Engineer}
     aliases: [AppSec, AppSec Engineers, AppSec Lead, AppSec Manager, AppSec Team, Equipa AppSec, Equipa de Segurança,
-              Segurança, Sec, Responsável de segurança]
+              Segurança, Sec, Responsável de segurança, Security Team]
     specialisations:
       - id: pentest
         name: {pt: AppSec Engineer (Pentest), en: AppSec Engineer (Penetration Testing)}
@@ -69,11 +69,12 @@ roles:
     name: {pt: Arquitetos de Software, en: Software Architects}
     aliases: [Arquiteto de Software, Arquitecto de Software, Arquitectos de Software, Arquiteto, Arquitecto, Arquitetos,
               Arquitectos, Arquitetura, Arquitectura, Arquitecto técnico, Arquiteto técnico, Software Architect,
-              Software Architects, Architect, Equipa de arquitetura, Equipa de arquitectura]
+              Software Architects, Architect, Architects, Architecture, Equipa de arquitetura, Equipa de arquitectura]
 
   - id: auditores
     name: {pt: Auditores, en: Auditors}
-    aliases: [Auditor, Auditoria, Auditores Internos, Auditoria Interna, Internal Auditor, Auditores internos e externos]
+    aliases: [Auditor, Auditoria, Auditores Internos, Auditoria Interna, Internal Auditor, Internal Auditors, Internal Audit,
+              Auditores internos e externos]
 
   - id: developer
     name: {pt: Developer, en: Developer}
@@ -142,7 +143,7 @@ roles:
 
   - id: qa
     name: {pt: QA, en: QA}
-    aliases: [Testes, Tester, Testers, Test Engineer, QA Test Engineer, Quality Assurance, Quality Assurance (QA), Test]
+    aliases: [Testes, Tester, Testers, Test Engineer, QA Test Engineer, Quality Assurance, Quality Assurance (QA), Test, Testing]
 
   - id: scrum-master
     name: {pt: Scrum Master / Team Lead, en: Scrum Master / Team Lead}
@@ -215,9 +216,10 @@ non_roles:
     note: N4 — TI corporativa e DBA são actores externos, como Facilities
   - kind: automated_actor
     forms: [Pipeline, Pipeline CI/CD, CI/CD, CI, CD, Runner, Runtime, Admission Controller, Agente, Agent,
-            Automático, Automatic, Scanner SCA, Bot, Automatizado]
+            Automático, Automatic, Scanner SCA, Bot, Automatizado, CD pipeline]
   - kind: placeholder
-    forms: [Owner, Owner técnico, Owner do agente, Security Owner, GRC Owner, Responsável técnico, Revisores definidos]
+    forms: [Owner, Owner técnico, Owner do agente, Security Owner, GRC Owner, Responsável técnico, Revisores definidos,
+            agent owner, designated reviewers]
   - kind: subject
     forms: [Contractor, Contratado, Contractors, atacante, Atacante]
     note: «atacante» é a persona dos abuse cases (cap. 03), não um responsável

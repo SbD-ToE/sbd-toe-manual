@@ -257,6 +257,20 @@ export default function cicloDeVida(context, options = {}) {
     async contentLoaded({content, actions}) {
       // uma string, para o JSON não ir indentado; um ficheiro por idioma
       const indice = await actions.createData(`indice-${content.idioma}.json`, JSON.stringify(content));
+      // o número de histórias do idioma do build, para a faixa de factos do TL;DR (n62), e, por papel, quantas histórias
+      // de cada capítulo o têm num momento (a mesma conta do Mapa com ?papel=…&cap=…), para a tira das páginas de
+      // papel (n63); o índice não muda
+      const porPapel = {};
+      for (const h of content.historias)
+        for (const p of new Set(h.momentos.flatMap((m) => m.papeis))) {
+          porPapel[p] ??= {};
+          porPapel[p][h.cap] = (porPapel[p][h.cap] ?? 0) + 1;
+        }
+      actions.setGlobalData({
+        historias: content.historias.length,
+        capitulos: content.capitulos.map((c) => c.id),
+        porPapel,
+      });
       actions.addRoute({
         path: normalizeUrl([baseUrl, 'ciclo-de-vida']), // '/ciclo-de-vida' ou '/en/ciclo-de-vida'
         component: '@site/src/pages/_ciclo-de-vida.tsx',

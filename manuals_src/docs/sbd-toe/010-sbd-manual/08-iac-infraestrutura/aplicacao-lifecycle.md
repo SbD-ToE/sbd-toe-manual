@@ -93,18 +93,18 @@ Como **DevOps / SRE**, quero **armazenar o estado em backend remoto com locking 
 **Critérios de aceitação (BDD).**
 - **Dado** um projeto IaC novo  
   **Quando** é inicializado  
-  **Então** usa **backend remoto** (S3+DynamoDB, Azure Blob, GCS) com **locking** ativo e **encriptação KMS**.  
+  **Então** usa **backend remoto** (S3+DynamoDB, Azure Blob, GCS) com **locking** ativo e **encriptação KMS**, obrigatórios a partir de L2 e recomendados em L1 (Política 21 §5).  
 - **Dado** um `terraform apply` em execução  
   **Quando** outro operador tenta executar  
-  **Então** é bloqueado até **release do lock**.  
+  **Então** é bloqueado até **release do lock** (locking obrigatório a partir de L2 e recomendado em L1).  
 - **Dado** um plano de execução  
   **Quando** é gerado  
   **Então** é armazenado versionado com **metadados** (timestamp, autor, PR/MR ID).
 
 **Checklist.**
-- [ ] Backend remoto configurado e auditado  
-- [ ] Locking ativo (DynamoDB, Consul, ou equivalente)  
-- [ ] Encriptação em trânsito e em repouso  
+- [ ] Backend remoto configurado e auditado; obrigatório a partir de L2, recomendado em L1  
+- [ ] Locking ativo (DynamoDB, Consul, ou equivalente); obrigatório a partir de L2, recomendado em L1  
+- [ ] Encriptação em trânsito e em repouso; obrigatória a partir de L2, recomendada em L1  
 - [ ] Histórico de planos versionado  
 :::
 
@@ -114,14 +114,14 @@ Como **DevOps / SRE**, quero **armazenar o estado em backend remoto com locking 
 **⚖️ Proporcionalidade.**
 | Nível | Obrigatório? | Ajustes |
 |---|---:|---|
-| L1 | Sim | Backend remoto + locking básico |
+| L1 | Recomendado | Backend remoto + locking básico (Política 21 §5; IAC-001 a partir de L2) |
 | L2 | Sim | Backend + locking + encriptação KMS |
 | L3 | Sim | Backend + locking + encriptação + MFA + auditoria |
 
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
 |---|---|---|---|
-| Início de projeto | Inicialização de um projeto IaC novo | DevOps / SRE | Backend remoto, locking e encriptação KMS na inicialização |
+| Início | Inicialização de um projeto IaC novo | DevOps / SRE | Backend remoto, locking e encriptação KMS na inicialização; obrigatórios a partir de L2, recomendados em L1 |
 | Operação | Tentativa de execução concorrente durante um `apply` | DevOps / SRE | Bloqueio até release do lock |
 | Desenvolvimento / Revisão | Geração de um plano de execução | DevOps / SRE | Plano versionado com metadados (timestamp, autor, PR/MR ID) |
 
@@ -167,7 +167,7 @@ Estrutura de repositório (`envs/`), código de módulo com `tags` obrigatórias
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
 |---|---|---|---|
-| Início de projeto | Inicialização de um projeto IaC novo | DevOps / SRE + Arquitetos de Software | Diretórios de ambiente segregados e `variable "environment"` obrigatória |
+| Início | Inicialização de um projeto IaC novo | DevOps / SRE + Arquitetos de Software | Diretórios de ambiente segregados e `variable "environment"` obrigatória |
 | Provisionamento | Provisionamento de um recurso | DevOps / SRE + Arquitetos de Software | Tags obrigatórias: Environment, Owner, Application, Criticality, ManagedBy |
 | Desenvolvimento / Revisão | Criação de uma role ou permissão | DevOps / SRE + Arquitetos de Software | Scope mínimo na criação |
 
@@ -233,33 +233,33 @@ Como **AppSec Engineers**, **Arquitetos de Software** e **DevOps / SRE**, quero 
 **Fase 1: Governança & Aprovação**
 - **Dado** um módulo externo novo  
   **Quando** é referenciado no projeto  
-  **Então** deve constar de **allowlist** e estar **pinned a versão exata** (sem `main`, `latest`).  
+  **Então** deve estar **pinned a versão exata** (sem `main`, `latest`) e, em L2/L3, constar de **allowlist** (Política 21 §6.1).  
 - **Dado** um módulo interno  
   **Quando** é publicado  
-  **Então** passou por **testes automatizados**, **linting** e **revisão explícita**.  
+  **Então** passou por **testes automatizados** e **linting** e, em L2/L3, por **revisão explícita** (Política 21 §6.2).  
 - **Dado** uma atualização de módulo  
   **Quando** tem vulnerabilidade reportada  
   **Então** é marcada e revisão de uso é **obrigatória**.
 
 **Fase 2: Origem Confiável & Verificação**
-- **Dado** um módulo novo  
+- **Dado** um módulo novo numa aplicação L2/L3  
   **Quando** é referenciado no repositório  
   **Então** deve constar da **allowlist** e estar **versionado** (sem *ranges*) com **digest** verificado.  
-- **Dado** atualização de módulo  
+- **Dado** atualização de módulo numa aplicação L3  
   **Quando** o *pipeline* corre  
   **Então** valida **attestation** e recusa se a origem não cumprir a política.  
-- **Dado** um módulo *private*  
+- **Dado** um módulo *private* numa aplicação L3  
   **Quando** é consumido  
   **Então** é exigida **assinatura** do produtor interno e revisão por **AppSec**.
 
 **Checklist.**
-- [ ] Repositório central de módulos internos versionado  
-- [ ] **Whitelist/allowlist** de fontes externas publicada  
+- [ ] Em L2/L3: Repositório central de módulos internos versionado  
+- [ ] Em L2/L3: **Whitelist/allowlist** de fontes externas publicada (recomendada em L1)  
 - [ ] **Pinning de versão** verificado em pipeline  
-- [ ] **SBOM** de módulos em cada deploy  
-- [ ] Política de **allowlist/denylist** publicada  
-- [ ] **Digest/SHA256** verificado em *pipeline*  
-- [ ] **Attestation** exigida para fontes externas  
+- [ ] Em L2/L3: **SBOM** de módulos em cada deploy  
+- [ ] Em L3: Política de **allowlist/denylist** publicada  
+- [ ] Em L2/L3: **Digest/SHA256** verificado em *pipeline*  
+- [ ] Em L3: **Attestation** exigida para fontes externas  
 :::
 
 **🧾 Artefactos & evidências.**  
@@ -268,19 +268,19 @@ Registry de módulos, policy de whitelist, SBOM, registos de aprovação, histó
 **⚖️ Proporcionalidade.**
 | Nível | Obrigatório? | Ajustes |
 |---|---:|---|
-| L1 | Sim | Whitelist simples + versionamento + pinning |
+| L1 | Sim | Versionamento + pinning (Política 21 §6.1); whitelist recomendada (IAC-004 a partir de L2) |
 | L2 | Sim | Whitelist + validação automática + SBOM + digest verificado |
 | L3 | Sim | Whitelist + validação + SBOM + attestation e revisão AppSec; denylist ativa |
 
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
 |---|---|---|---|
-| Governação | Referência a módulo externo novo | AppSec Engineers + Arquitetos de Software + DevOps / SRE | Em allowlist e pinned a versão exata, sem `main` nem `latest` |
-| Governação | Publicação de módulo interno | AppSec Engineers + Arquitetos de Software + DevOps / SRE | Testes automatizados, linting e revisão explícita antes da publicação |
+| Governação | Referência a módulo externo novo | AppSec Engineers + Arquitetos de Software + DevOps / SRE | Pinned a versão exata, sem `main` nem `latest`; em L2/L3, também em allowlist |
+| Governação | Publicação de módulo interno | AppSec Engineers + Arquitetos de Software + DevOps / SRE | Testes automatizados e linting antes da publicação; em L2/L3, também revisão explícita |
 | Governação | Vulnerabilidade reportada numa atualização de módulo | AppSec Engineers + Arquitetos de Software + DevOps / SRE | Marcação e revisão de uso obrigatória |
-| CI/CD | Referência a módulo novo no repositório | AppSec Engineers + Arquitetos de Software + DevOps / SRE | Em allowlist, versionado sem ranges e com digest verificado |
-| CI/CD | Execução do pipeline sobre atualização de módulo | AppSec Engineers + Arquitetos de Software + DevOps / SRE | Validação de attestation; recusa se a origem não cumprir a política |
-| CI/CD | Consumo de módulo private | AppSec Engineers + Arquitetos de Software + DevOps / SRE | Assinatura do produtor interno e revisão por AppSec |
+| CI/CD | Referência a módulo novo no repositório | AppSec Engineers + Arquitetos de Software + DevOps / SRE | Em L2/L3: em allowlist, versionado sem ranges e com digest verificado |
+| CI/CD | Execução do pipeline sobre atualização de módulo | AppSec Engineers + Arquitetos de Software + DevOps / SRE | Em L3: validação de attestation; recusa se a origem não cumprir a política |
+| CI/CD | Consumo de módulo private | AppSec Engineers + Arquitetos de Software + DevOps / SRE | Em L3: assinatura do produtor interno e revisão por AppSec |
 
 ---
 
@@ -345,15 +345,15 @@ Como **DevOps / SRE** e **AppSec Engineers**, quero **aprovação formal de `ter
   **Então** o pipeline executa `terraform plan` e anexa output legível no comentário do PR.  
 - **Dado** o plan é revisto  
   **Quando** não há alterações inesperadas  
-  **Então** recebe aprovação explicit (co-sign de no mínimo 2 roles: DevOps + AppSec).  
-- **Dado** um `apply` agendado  
+  **Então** recebe aprovação explícita dos reviewers da Política 22 §4.2 para o ambiente e o nível (em produção: Tech Lead + DevOps / SRE em L1; DevOps / SRE + AppSec Engineer em L2 e L3), sem self-approval.  
+- **Dado** um `apply` agendado numa aplicação L3  
   **Quando** corresponde a ambiente crítico (staging/prod)  
-  **Então** requer **dupla aprovação** e **janela de mudança**.
+  **Então** requer **dupla aprovação** (DevOps / SRE + AppSec Engineer) e, em produção, **janela de mudança** (Política 22 §4.2 e §7).
 
 **Checklist.**
 - [ ] Pipeline executa `terraform plan` em PR  
 - [ ] Plan output anexado legível  
-- [ ] Aprovação requerida (no mínimo 2 roles)  
+- [ ] Aprovação pelos reviewers da Política 22 §4.2 para o ambiente e o nível, sem self-approval  
 - [ ] Auditoria de aprovação registada  
 :::
 
@@ -363,16 +363,16 @@ PR com plan anexado, comentários de aprovação, logs de gate em pipeline, tril
 **⚖️ Proporcionalidade.**
 | Nível | Obrigatório? | Ajustes |
 |---|---:|---|
-| L1 | Recomendado | Plan anexado em PR |
-| L2 | Sim | Plan + aprovação simples |
-| L3 | Sim | Plan + dupla aprovação + janela de mudança |
+| L1 | Recomendado | Plan anexado em PR; aprovação por Tech Lead (staging) ou Tech Lead + DevOps / SRE (produção) |
+| L2 | Sim | Plan + aprovação por DevOps / SRE (staging) ou DevOps / SRE + AppSec Engineer (produção) |
+| L3 | Sim | Plan + dupla aprovação (DevOps / SRE + AppSec Engineer) + janela de mudança em produção (Política 22 §4.2 e §7) |
 
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
 |---|---|---|---|
 | PR/MR | Submissão de PR com mudança de IaC | DevOps / SRE + AppSec Engineers | `terraform plan` executado e anexado ao PR na submissão |
-| Desenvolvimento / Revisão | `plan` revisto sem alterações inesperadas | DevOps / SRE + AppSec Engineers | Aprovação explícita com co-sign de pelo menos dois papéis |
-| Deploy / Operação | `apply` agendado para ambiente crítico (staging/prod) | DevOps / SRE + AppSec Engineers | Dupla aprovação e janela de mudança antes do `apply` |
+| Desenvolvimento / Revisão | `plan` revisto sem alterações inesperadas | DevOps / SRE + AppSec Engineers | Aprovação explícita pelos reviewers da Política 22 §4.2 para o ambiente e o nível |
+| Deploy / Operação | `apply` agendado para ambiente crítico (staging/prod) | DevOps / SRE + AppSec Engineers | Em L3: dupla aprovação e, em produção, janela de mudança antes do `apply` |
 
 ---
 
@@ -484,11 +484,16 @@ Como **DevOps / SRE** e **AppSec Engineers**, quero **assinar *plans* e registar
 - **Dado** uma promoção para `prod`  
   **Quando** o *gate* valida artefactos  
   **Então** rejeita *plan/apply* **sem assinatura válida** ou **attestation**.
+- **Dado** um `plan` gerado, com hash ou assinatura, para o ambiente X de uma aplicação L2/L3  
+  **Quando** se tenta aplicá-lo noutro ambiente  
+  **Então** o *gate* rejeita o `apply` (IAC-010).
 
 **Checklist.**
 - [ ] Assinatura de `plan` e *apply logs*  
 - [ ] **Attestation** (SLSA-like) do *pipeline*  
 - [ ] Gate de verificação antes de `prod`  
+- [ ] Em L2/L3: integridade do `plan` (hash ou assinatura) confirmada antes de qualquer `apply`, em todos os ambientes (IAC-010)  
+- [ ] Em L2/L3: `plan` não reutilizável entre ambientes distintos (IAC-010)  
 :::
 
 **🧾 Artefactos & evidências.**  
@@ -498,7 +503,7 @@ Ficheiros de assinatura; `attestation.json`; *logs* de *gate*; trilha de aprova�
 | Nível | Obrigatório? | Ajustes |
 |---|---:|---|
 | L1 | Recomendado | Assinatura de `plan` |
-| L2 | Sim | Assinatura + verificação automática |
+| L2 | Sim | Assinatura + verificação automática antes de qualquer `apply`; `plan` não reutilizável entre ambientes |
 | L3 | Sim | Assinatura + **attestation** e *gate* bloqueante |
 
 **Integração no SDLC.**
@@ -506,6 +511,7 @@ Ficheiros de assinatura; `attestation.json`; *logs* de *gate*; trilha de aprova�
 |---|---|---|---|
 | Desenvolvimento / Revisão | Submissão de `terraform plan` a revisão | DevOps / SRE + AppSec Engineers | `plan` assinado e com attestation do pipeline |
 | Deploy / Operação | Promoção para `prod` avaliada pelo gate | DevOps / SRE + AppSec Engineers | Rejeição de `plan`/`apply` sem assinatura válida ou attestation, antes da promoção |
+| Deploy / Operação | `apply` de um `plan` gerado para outro ambiente, ou sem integridade confirmada | DevOps / SRE + AppSec Engineers | Em L2/L3: rejeição pelo gate antes do `apply` |
 
 > **Padrão Comum:** Assinatura e verificação de proveniência ocorrem em **múltiplos contextos** (CI/CD, IaC, imagens, deploy).
 > Este US foca o contexto de **módulos e *plans* de IaC**; ver também **Cap 07-US-06** (CI/CD),
@@ -523,15 +529,19 @@ Chaves estáticas em *providers* ou *runners* representam risco elevado. Preferi
 Como **DevOps / SRE** e **AppSec Engineers**, quero **emitir credenciais temporárias via OIDC/workload identity** com **permissões mínimas**, para eliminar chaves long-lived e reduzir abuso.
 
 **Critérios de aceitação (BDD).**
-- **Dado** um *pipeline* de IaC  
+- **Dado** um *commit* ou *pipeline* de IaC  
+  **Quando** o scan automatizado de segredos corre  
+  **Então** deteta segredos em código, no histórico Git e em variáveis de pipeline (Política 21 §4.2; IAC-011) e, em L2/L3, um finding bloqueia o merge (Política 18 §3).  
+- **Dado** um *pipeline* de IaC de uma aplicação L2/L3  
   **Quando** necessita aceder ao *provider*  
   **Então** obtém **token efémero** via OIDC, com *scope* mínimo e **TTL ≤ 1h**.  
-- **Dado** um *runner* comprometido  
+- **Dado** um *runner* comprometido numa aplicação L2/L3  
   **Quando** o token expira  
   **Então** **não** é possível reutilização ou escalada.
 
 **Checklist.**
-- [ ] OIDC/workload identity configurado  
+- [ ] Scan automatizado de segredos no pipeline (código, histórico Git e variáveis de pipeline)  
+- [ ] Em L2/L3: OIDC/workload identity configurado  
 - [ ] *Scopes* mínimos e *boundaries* por ambiente  
 - [ ] Proibição de chaves estáticas no repositório  
 :::
@@ -542,15 +552,16 @@ Política de segredos; configuração OIDC; *logs* de emissão/expiração.
 **⚖️ Proporcionalidade.**
 | Nível | Obrigatório? | Ajustes |
 |---|---:|---|
-| L1 | Sim | Segredos cifrados e rotacionados |
+| L1 | Sim | Sem *hardcoding*; segredos cifrados e rotacionados; scan de segredos no pipeline |
 | L2 | Sim | OIDC obrigatório com TTL curto |
 | L3 | Sim | OIDC + *Just-In-Time* + *break-glass* auditado |
 
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
 |---|---|---|---|
-| CI/CD | Pipeline de IaC que necessita aceder ao provider | DevOps / SRE + AppSec Engineers | Token efémero via OIDC com scope mínimo e TTL ≤ 1h |
-| Operação | Expiração do token | DevOps / SRE + AppSec Engineers | Sem reutilização nem escalada após a expiração |
+| CI/CD | Commit ou execução de pipeline de IaC | DevOps / SRE + AppSec Engineers | Scan de segredos a cada execução; em L2/L3, finding bloqueia o merge |
+| CI/CD | Pipeline de IaC que necessita aceder ao provider | DevOps / SRE + AppSec Engineers | Em L2/L3: token efémero via OIDC com scope mínimo e TTL ≤ 1h |
+| Operação | Expiração do token | DevOps / SRE + AppSec Engineers | Em L2/L3: sem reutilização nem escalada após a expiração |
 
 ---
 
@@ -564,7 +575,7 @@ Mudanças manuais no *runtime* criam **desalinhamento** (*drift*) com o IaC. É 
 Como **AppSec Engineers** e **DevOps / SRE**, quero **auditorias periódicas de *drift*** e **correção controlada**, para manter coerência entre IaC e infraestrutura.
 
 **Critérios de aceitação (BDD).**
-- **Dado** um ciclo quinzenal  
+- **Dado** o ciclo agendado (mensal em L1, quinzenal em L2, semanal em L3; Política 21 §8)  
   **Quando** corre `terraform plan -refresh-only`  
   **Então** são gerados **relatórios de *drift*** por ambiente.  
 - **Dado** *drift* crítico em `prod`  
@@ -583,14 +594,14 @@ Relatórios de *drift*; PRs de correção; aprovações.
 **⚖️ Proporcionalidade.**
 | Nível | Obrigatório? | Ajustes |
 |---|---:|---|
-| L1 | Sim | Auditoria mensal |
+| L1 | Recomendado | Auditoria mensal (Política 21 §8; IAC-012 a partir de L2) |
 | L2 | Sim | Quinzenal + alertas |
 | L3 | Sim | Semanal + *gate* para *drift* crítico |
 
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
 |---|---|---|---|
-| Governação | Ciclo agendado de `terraform plan -refresh-only` | AppSec Engineers + DevOps / SRE | Mensal (L1), quinzenal (L2), semanal (L3) |
+| Governação | Ciclo agendado de `terraform plan -refresh-only` | AppSec Engineers + DevOps / SRE | Mensal (L1, recomendado), quinzenal (L2), semanal (L3) |
 | Operação | Drift crítico confirmado em `prod` | AppSec Engineers + DevOps / SRE | Tarefa de correção com aprovação antes do `apply` |
 
 ---
@@ -648,11 +659,14 @@ Como **GRC / Compliance**, **AppSec Engineers** e **Auditores Internos**, quero 
 **Critérios de aceitação (BDD).**
 - **Dado** uma alteração a `prod`  
   **Quando** o *plan* é aprovado  
-  **Então** o *apply* ocorre **apenas** na janela autorizada e com aprovações **PO/AppSec/GRC**.
+  **Então** o *apply* ocorre só com as aprovações da Política 22 §4.2 (Tech Lead + DevOps / SRE em L1; DevOps / SRE + AppSec Engineer em L2; os mesmos, em dupla aprovação, em L3).  
+- **Dado** um *apply* aprovado para `prod` numa aplicação L3  
+  **Quando** é agendado  
+  **Então** ocorre **apenas** na janela de mudança autorizada, comunicada e registada antes da execução (Política 22 §7).
 
 **Checklist.**
-- [ ] Janelas de mudança publicadas  
-- [ ] Fluxo de aprovação multinível  
+- [ ] Em L3: Janelas de mudança publicadas  
+- [ ] Fluxo de aprovação com os reviewers da Política 22 §4.2 por nível  
 - [ ] Trilha de auditoria completa  
 :::
 
@@ -662,14 +676,14 @@ Calendário de mudança; registos de aprovação; *logs* de *apply*.
 **⚖️ Proporcionalidade.**
 | Nível | Obrigatório? | Ajustes |
 |---|---:|---|
-| L1 | Opcional | Aprovação simples |
-| L2 | Sim | Aprov. PO + AppSec |
-| L3 | Sim | Aprov. PO + AppSec + GRC |
+| L1 | Opcional | Aprov. Tech Lead + DevOps / SRE |
+| L2 | Sim | Aprov. DevOps / SRE + AppSec Engineer |
+| L3 | Sim | Dupla aprov. DevOps / SRE + AppSec Engineer + janela de mudança (Política 22 §4.2 e §7) |
 
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
 |---|---|---|---|
-| Deploy / Operação | `plan` aprovado para uma alteração em `prod` | GRC / Compliance + AppSec Engineers + Auditores Internos | `apply` só na janela autorizada, com aprovações PO/AppSec/GRC |
+| Deploy / Operação | `plan` aprovado para uma alteração em `prod` | GRC / Compliance + AppSec Engineers + Auditores Internos | `apply` só com as aprovações da Política 22 §4.2; em L3, só na janela autorizada |
 
 ---
 
@@ -696,14 +710,24 @@ Como **GRC / Compliance** e **AppSec Engineers**, quero **exceções registadas*
 **🧾 Artefactos & evidências.**  
 `excecoes-iac.json`; decisões; *logs* de revisão e expiração.
 
-> **Referência:** Este US implementa o processo formal de exceções (governação) no contexto de Infrastructure-as-Code. Aprovação, TTL e compensações devem seguir a política organizacional aplicável.
+**Exceção neste domínio.**
+| Campo | Neste domínio |
+|---|---|
+| Gatilho | Regra de policy-as-code (OPA, Sentinel, Rego) violada por um módulo, recurso ou pipeline (`IAC-001`…`IAC-013`) |
+| Mecanismo técnico | Ficheiro YAML/JSON em `exceptions/` lido pelo policy engine como contexto de avaliação, mais comentário `# iac-exception: <ID>` no recurso; a expiração bloqueia o pipeline |
+| Mitigação compensatória típica | `tfsec`/`checkov` manual pós-deploy, revisão AppSec, restrição do ambiente (staging) |
+| Evidência | `excecoes-iac.json`, decisão, logs de revisão e de expiração |
+| Regras | Alçada (§6), TTL e alerta (§7) e reavaliação (§8) da [Política 05](/sbd-toe/assets/policies/policy-gestao-excecoes); processo em [14-US-01](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-01---processo-formal-de-exceções-com-alçadas-por-nível-de-risco). Critical não é aceitável em L3. |
+| Mais restritivo neste domínio | Aprovação dupla (AppSec + Product Owner) também no L2 Low/Medium; em L3, AppSec + GRC também no Low; *review* por sprint em L3; expiração bloqueia o pipeline |
+
+Especificidades: [Exceções em IaC](/sbd-toe/sbd-manual/iac-infraestrutura/addon/gestao-excecoes).
 
 **⚖️ Proporcionalidade.**
 | Nível | Obrigatório? | Ajustes |
 |---|---:|---|
-| L1 | Sim | Aprovação única |
-| L2 | Sim | Aprovação dupla (AppSec+PO) |
-| L3 | Sim | Aprovação AppSec+GRC e *review* por sprint |
+| L1 | Sim | Exceção por regra e por recurso, nunca desativando a regra |
+| L2 | Sim | Igual a L1 + aprovação dupla (AppSec + Product Owner) de Low a High |
+| L3 | Sim | Igual a L1 + aprovação de AppSec + GRC no mínimo (em High, CISO) + *review* por sprint |
 
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
@@ -770,7 +794,7 @@ Sem evidência, não há conformidade. A tabela abaixo resume os outputs esperad
 | Histórico Git com padrão de commits + CHANGELOG | US-05 | Change control e auditoria |
 | Tags git semânticas e releases | US-05 | Ex.: `iac-prod-v2025.07.10` |
 | PR com `terraform plan` anexado | US-06 | Revisão humana antes de `apply` |
-| Trilha de aprovações (roles) | US-06 | DevOps + AppSec (mínimo) |
+| Trilha de aprovações (roles) | US-06 | Reviewers da Política 22 §4.2, por ambiente e nível |
 | Dashboard/script de rastreabilidade | US-07 | Mapas ficheiro → recurso → ambiente |
 | Metadata em `locals` e tags por equipa/aplicação | US-07 | Suporte a rastreabilidade automática |
 | Regras OPA/Rego/Sentinel versionadas | US-08 | Enforcement policy-as-code |
@@ -792,15 +816,15 @@ A proporcionalidade permite equilibrar custo, risco e controlo.
 
 | Prática | L1 (baixo) | L2 (médio) | L3 (alto/crítico) |
 |---|---|---|---|
-| Backend remoto + locking | **Obrigatório** | Obrigatório | Obrigatório + auditoria reforçada |
+| Backend remoto + locking | Recomendado | Obrigatório | Obrigatório + auditoria reforçada |
 | Validações automáticas | Bloqueio (lint, scanners e política) | Bloqueio (lint, scanners e política) | Bloqueio total + cobertura completa |
-| Governança de módulos | Whitelist simples | Whitelist + validação automática | Whitelist + validação + SBOM + revisão reforçada |
+| Governança de módulos | Pinning (whitelist recomendada) | Whitelist + validação automática | Whitelist + validação + SBOM + revisão reforçada |
 | Segregação ambientes + tagging | **Obrigatório (mínimo)** | Obrigatório + tagging completo | Obrigatório + tags + validação OPA |
 | Rastreabilidade e naming | Obrigatório (histórico Git + tags semânticas + notas de versão) | Obrigatório + convenções formais | Obrigatório + pre-commit + CHANGELOG |
 | Revisão formal de plan | Recomendado | Obrigatório | Obrigatório + dupla aprovação + janela de mudança |
 | Rastreabilidade ficheiro→recurso | Recomendado | Obrigatório + documentação | Obrigatório + dashboard automático |
 | Enforcement de políticas | Recomendado | OPA/Rego obrigatório | OPA + exceções formais + métricas |
-| Origem confiável de módulos | Recomendado | Obrigatório + pinagem | Obrigatório + proveniência formal |
+| Origem confiável de módulos | Pinagem obrigatória (Política 21 §6.1); restante recomendado | Obrigatório + pinagem | Obrigatório + proveniência formal |
 | Gestão de segredos IaC | Obrigatório (sem *hardcoding*; cofre + scan de segredos) | Obrigatório (OIDC/TTL curto) | Obrigatório + JIT + auditoria |
 | Drift detection | Recomendado | Obrigatório (quinzenal) | Obrigatório (semanal) + alertas |
 | Rollback e guardrails | Obrigatório (*rollback* manual documentado e testado) | Obrigatório (snapshots) | Obrigatório + rollback automatizado |
@@ -1036,6 +1060,8 @@ Como **AppSec Engineers** e **DevOps / SRE**, quero **tratar a alteração de m�
 - [ ] Gate que exige revisão de hardening registada antes do `apply` nesses eventos  
 - [ ] *Owner* atribuído e decisão de revisão registada (incl. drift confirmado)  
 - [ ] Rastreabilidade módulo/template → `plan` → evidência de validação → exceções  
+- [ ] Em L3: ciclo de revisão periódica de módulos e templates definido, com registo de data, responsável e findings (IAC-013)  
+- [ ] Em L3: módulos obsoletos ou com vulnerabilidades conhecidas retirados de serviço, com registo (IAC-013)  
 
 :::
 
@@ -1044,7 +1070,7 @@ Como **AppSec Engineers** e **DevOps / SRE**, quero **tratar a alteração de m�
 **Proporcionalidade L1–L3.**  
 | L1 | L2 | L3 |
 |----|----|----|
-| Revisão manual registada quando módulo/policy/template muda | Gate no pipeline marca eventos de baseline + revisão obrigatória antes de `apply` | Revisão formal com owner + revisão periódica de templates/módulos + drift confirmado como falha de segurança bloqueante |
+| Revisão manual registada quando módulo/policy/template muda | Gate no pipeline marca eventos de baseline + revisão obrigatória antes de `apply` | Revisão formal com owner + revisão periódica de templates/módulos + retirada de módulos obsoletos ou vulneráveis + drift confirmado como falha de segurança bloqueante |
 
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
@@ -1052,5 +1078,6 @@ Como **AppSec Engineers** e **DevOps / SRE**, quero **tratar a alteração de m�
 | Desenvolvimento / Revisão | PR altera módulo/provider/policy/template | AppSec Engineers | Revisão antes do merge/`apply` |
 | Operação | Drift confirmado | DevOps / SRE | Abertura de revisão e correção via PR |
 | Governação | Revisão periódica de baseline | GRC / Compliance | Cadência L3 (semanal/trimestral conforme criticidade) |
+| Governação | Módulo obsoleto ou com vulnerabilidade conhecida identificado na revisão | AppSec Engineers | Em L3: retirada de serviço, com registo |
 
 **Ligações úteis.** [Princípios SbD para IaC — Integridade do baseline](/sbd-toe/sbd-manual/iac-infraestrutura/addon/principios-sbd-iac) · [Catálogo IAC-013](/sbd-toe/sbd-manual/iac-infraestrutura/addon/catalogo-requisitos-iac)

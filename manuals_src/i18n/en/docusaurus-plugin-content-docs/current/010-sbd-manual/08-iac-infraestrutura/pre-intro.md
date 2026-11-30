@@ -7,16 +7,16 @@ sidebar_position: -1
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/08-iac-infraestrutura/pre-intro.md
-  source_sha256: d0680d4e979bb6fad8467f9495603a426728e4dfd6f290dc078eb7cdb75bfc5f
-  source_commit: 8c37aface9444e69cebb46642452fce7912a8fce
-  target_sha256: 1b9179d99519d9b9a3178fc2859c74bf28a22240087704dfb37c55a619a0db5d
-  engine: claude-fable-5-1
+  source_sha256: 9f153c55ad208786bdf5e3e20630ba38800a447ba2b07767964a48d3a40993c3
+  source_commit: fc90e11a52561393c651772b93b36a59f1e95579
+  target_sha256: 8a51e3a1dfdf1a033d7c4f3fd6b8b8ef5d6eba593c8b7a0cc6920c90d6e96218
+  engine: claude-opus-5-5
   prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, chapter_role, cycle_iteration, discipline, lifecycle_phase, mapping, prescriptive, provenance, requirement_runtime, sbdtoe_sbd, traceability, transversal]
   glossary_sha256: 11a94fa7f1d14a393f9ce2490f2e10b5b49eba07cf5d4f53291071d7e847de1a
-  translated_at: 2026-09-27T15:08:25Z
-  stamped_at: 2026-09-27T15:08:25Z
+  translated_at: 2026-11-27T19:37:01Z
+  stamped_at: 2026-11-27T19:37:01Z
   reviewed_by: null
 ---
 
@@ -131,7 +131,7 @@ Each IaC requirement becomes its **own user story**, because this:
 | Automatic validations | Block (failure blocks the `apply`) | Block High/Critical | Block Medium+ |
 | `plan` approval | Recommended | Mandatory | Mandatory + dual approval |
 | Remote backend/state | Recommended | Remote with locking | Remote + monitoring and break-glass |
-| Module origin | Pinning recommended | Pinning mandatory | Allowlist + formal review + SBOM |
+| Module origin | Pinning mandatory (Policy 21 §6.1) | Pinning mandatory | Allowlist + formal review + SBOM |
 | Signing/provenance | Recommended | Mandatory | Mandatory + automatic rejection |
 
 ---

@@ -8,16 +8,16 @@ sidebar_position: 13
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/00-fundamentos/roles-responsabilidades/fornecedores-terceiros.md
-  source_sha256: df42e2de7fe621af6199fd4e0b8edd706362bdab8c758d5511f004e61389a6af
-  source_commit: 112711064196b71c545672fe3fb3ae412b36575e
-  target_sha256: f4a06c26b78f2d617e03a9f1fe6ca5d54a4990891d2a9797412f18d7e416c724
-  engine: claude-fable-5-1
+  source_sha256: 7a828ede943c988ae9176118ec1b9f451eb74b5cdaf0083f0e6107649ec6771c
+  source_commit: ab0e9e052026b460346119034c613ffca94c4259
+  target_sha256: dfc7155676649b070796e481c9ee1d4108f24896c0205aed1a3ba751ab1e3814
+  engine: claude-opus-5-5
   prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
-  glossary_keys: [avaliacao, chapter_role, practitioner_manual, role_rh_peopleops, sbdtoe_sbd, traceability, trilho_formativo, validation_evaluation]
-  glossary_sha256: 37ed2c0bcb61dd80caa774e0f37496c0a853c4bb2d8f8e2760abbf42a49791fe
-  translated_at: 2026-09-26T17:23:38Z
-  stamped_at: 2026-09-26T18:32:33Z
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
+  glossary_keys: [avaliacao, chapter_role, practitioner_manual, role_rh_peopleops, sbdtoe_sbd, traceability, validation_evaluation]
+  glossary_sha256: cce649bf48194189ace57f6dd8b3c2913977fd9a2833a2525a6df3c0f00050ad
+  translated_at: 2026-11-27T19:36:45Z
+  stamped_at: 2026-11-27T19:36:45Z
   reviewed_by: null
 ---
 
@@ -61,18 +61,18 @@ The organisation requires **vulnerability validation and digital signature** on 
 The organisation requires and records the **mandatory minimum training** before granting access to systems or data (NIS2/DORA compliance).
 
 **Associated requirements:**
-- [US-12: Minimum training for third parties](/sbd-toe/sbd-manual/formacao-onboarding/aplicacao-lifecycle#us-12---validação-de-conhecimento-via-quizzes-estruturados) - Receive mandatory training (GRC / Compliance / Executive Management responsible for ensuring it)
-- [US-13: Training track for contractors](/sbd-toe/sbd-manual/formacao-onboarding/aplicacao-lifecycle#us-13---operacionalização-de-formação-de-terceiros) - SLA before technical access (CISO / Training Manager responsible for executing it)
+- [US-13: Operationalising Third-Party Training](/sbd-toe/sbd-manual/formacao-onboarding/aplicacao-lifecycle#us-13---operacionalização-de-formação-de-terceiros) - Receive mandatory training (GRC / Compliance / Executive Management responsible for ensuring it)
 
 ### Ch. 14 - Governance and Contracting {#cap-14---governança-e-contratação}
 The organisation sets the **contractual security clauses**, validates the supplier before onboarding, monitors compliance throughout the contract and carries out formal offboarding at the end.
 
 **Associated requirements:**
 - [US-03: Continuous validation of suppliers](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-03---validação-contínua-de-fornecedores) - GRC validates compliance
-- [US-15: Technical preparation of contractors](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-15---preparação-técnica-e-validação-de-contractors-pré-acesso) - Security Champion + HR / People Operations carry out the preparation
-- [US-17: Secure offboarding](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-17---offboarding-seguro-de-contractors-e-rescisão-de-fornecedores) - Security Champion + HR / People Operations + DevOps / SRE carry out the offboarding
-- [US-14: Periodic reassessment of suppliers](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-14---reavaliação-contínua-e-rotação-de-fornecedores-pós-onboarding) - Submit to reassessment
-- [US-18: Continuous monitoring of suppliers](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-18---monitorização-contínua-de-conformidade-de-fornecedores-alertas-e-escalação) - Allow monitoring (AppSec Engineer / Operations (Ops) carry it out)
+- [US-15: Technical Preparation and Validation of Contractors Before Access](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-15---preparação-técnica-e-validação-de-contractors-pré-acesso) - Security Champion + HR / People Operations carry out the preparation
+- [US-17: Secure Offboarding of Contractors and Supplier Termination](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-17---offboarding-seguro-de-contractors-e-rescisão-de-fornecedores) - Security Champion + HR / People Operations + DevOps / SRE carry out the offboarding
+- [US-14: Continuous reassessment and rotation of suppliers post-onboarding](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-14---reavaliação-contínua-e-rotação-de-fornecedores-pós-onboarding) - Undergo reassessment
+- [US-18: Continuous Monitoring of Supplier Compliance (Alerts and Escalation)](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-18---monitorização-contínua-de-conformidade-de-fornecedores-alertas-e-escalação) - Allow monitoring (AppSec Engineer / Operations (Ops) carry it out)
+- [US-16: Mandatory Training Track Before Access (Contractors)](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-16---trilho-de-formação-obrigatória-pré-acesso-contractors) - SLA before technical access (CISO / Training Manager responsible for executing it)
 
 ---
 

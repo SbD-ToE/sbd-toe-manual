@@ -8,16 +8,16 @@ sidebar_position: 9.5
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/00-fundamentos/roles-responsabilidades/tech-lead.md
-  source_sha256: ee22f5d7b110b6846054a72f550a8274467dda16ddc7c8b223dbbe7285c0ef23
-  source_commit: 5caf1bb9d128df1f7fb0b1e5b2a5603db3e6127f
-  target_sha256: 5cbf40703e2f3c84bc4d1c3b110c0d9fa47e58eba516615391f5fdfc7512da85
+  source_sha256: bb09a2cce82260319ee2b77e4b8a39c8f207f897917eef4c9b6ca2d6a218b736
+  source_commit: 75f772e7aac56be4d81b24dfcaf13dae7a253c49
+  target_sha256: affb08d516e09c172a5785c999c0db419ee74d8e8b8e81d385a2928cc9e7e28b
   engine: claude-opus-5-5
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: 740bf440657434f2680e8b3e2e5b7f069a9b07bceba4d9fc3fab698ab88c4a2f
-  glossary_keys: [audit_trail, chapter_role, eu_ai_high_risk_system, eu_ai_human_oversight, eu_ai_system, practitioner_manual, risk_level, role_tech_lead, sbdtoe_sbd, slug_threat_modeling]
-  glossary_sha256: 866e57a6df412c5145bbc374b8fc17b082dd2ebf901674c5499b1d01b341b396
-  translated_at: 2026-09-27T08:34:22Z
-  stamped_at: 2026-09-27T08:34:22Z
+  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
+  glossary_keys: [audit_trail, chapter_role, eu_ai_high_risk_system, eu_ai_human_oversight, eu_ai_system, practitioner_manual, risk_level, role_tech_lead, sbdtoe_sbd, slug_threat_modeling, validation_evaluation]
+  glossary_sha256: fc77abda3d9d86a9a686f62fa3a5dfda02f550a366030af49b8a260ad27bd97f
+  translated_at: 2026-11-28T11:32:57Z
+  stamped_at: 2026-11-28T11:32:57Z
   reviewed_by: null
 ---
 
@@ -57,16 +57,23 @@ Review requirements on critical changes, answer for code generated with assistan
 
 **User Stories:**
 - [US-02: Review on relevant change](/sbd-toe/sbd-manual/requisitos-seguranca/aplicacao-lifecycle#us-02---revisão-por-alteração-relevante) - Requirements updated on critical changes (with Software Architects and Scrum Master / Team Lead)
-- [US-14: Controlled use of automated assistants](/sbd-toe/sbd-manual/requisitos-seguranca/aplicacao-lifecycle#us-14---uso-controlado-de-assistentes-automatizados-incluindo-ia-no-desenvolvimento) - Generated code identified and reviewed (with Developer and AppSec Engineer)
-- [US-15: Classification and recording of the AI agent *mandate*](/sbd-toe/sbd-manual/requisitos-seguranca/aplicacao-lifecycle#us-15) - Approver for A1; co-approver for A2 and A3 (with AppSec Engineer)
-- [US-18: Intent declaration per destructive tool-call](/sbd-toe/sbd-manual/requisitos-seguranca/aplicacao-lifecycle#us-18---intent-declaration-por-tool-call-destrutivo-de-agente-ai) - Risky actions preceded by recorded intent (with AppSec Engineer)
+- [US-14: Controlled use of automated assistants (including AI) in development](/sbd-toe/sbd-manual/requisitos-seguranca/aplicacao-lifecycle#us-14---uso-controlado-de-assistentes-automatizados-incluindo-ia-no-desenvolvimento) - Generated code identified and reviewed (with Developer and AppSec Engineer)
+- [US-15: Classification and recording of the AI agent mandate](/sbd-toe/sbd-manual/requisitos-seguranca/aplicacao-lifecycle#us-15) - Approver for A1; co-approver for A2 and A3 (with AppSec Engineer)
+- [US-18: Intent declaration per destructive tool-call of an AI agent](/sbd-toe/sbd-manual/requisitos-seguranca/aplicacao-lifecycle#us-18---intent-declaration-por-tool-call-destrutivo-de-agente-ai) - Risky actions preceded by recorded intent (with AppSec Engineer)
+- [US-21: Governed development environment](/sbd-toe/sbd-manual/requisitos-seguranca/aplicacao-lifecycle#us-21---ambiente-de-desenvolvimento-governado) - Approved and up-to-date IDEs, tools and extensions (with AppSec Engineer)
 
 ### Ch. 03 - Threat Modelling {#cap-03---threat-modeling}
 Take the **final decision on the model** in the team's context and formally approve the baseline and the revisions.
 
 **User Stories:**
-- [US-09: Formal approval of the Threat Model](/sbd-toe/sbd-manual/threat-modeling/aplicacao-lifecycle#us-09---aprovação-formal-do-threat-model-baseline-e-revisões) - Explicit and auditable decision (with AppSec Engineer)
+- [US-09: Formal approval of the Threat Model (baseline and revisions)](/sbd-toe/sbd-manual/threat-modeling/aplicacao-lifecycle#us-09---aprovação-formal-do-threat-model-baseline-e-revisões) - Explicit and auditable decision (with AppSec Engineer)
 - [US-14: Independent review at L2 and PASTA at high risk](/sbd-toe/sbd-manual/threat-modeling/aplicacao-lifecycle#us-14---revisão-independente-em-l2-e-pasta-em-alto-risco) - Review by someone outside the delivery team (with AppSec Engineer)
+
+### Ch. 05 - Dependencies and SBOM {#cap-05---dependências-e-sbom}
+Validate **dependency findings and exceptions before go-live** and document the go/no-go decision, approved in accordance with Policy 26 §4.1.
+
+**User Stories:**
+- [US-05: Release validation (go/no-go)](/sbd-toe/sbd-manual/dependencias-sbom-sca/aplicacao-lifecycle#us-05---validação-de-release-gono-go) - Documented go/no-go decision (with the approvers of Policy 26 §4.1)
 
 ### Ch. 10 - Security Testing {#cap-10---testes-de-segurança}
 Receive escalations of triage conflicts and **co-approve overrides at L3** (dual approval with AppSec Engineer).
@@ -81,8 +88,8 @@ Give the completion sign-off for contractor technical onboarding, which conditio
 Validate the need for each contractor access and give post-project feedback.
 
 **User Stories:**
-- [US-19: Quarterly review of contractor access](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-19---revisão-trimestral-de-acesso-de-contractors-least-privilege) - Least privilege maintained (with Security Champion and DevOps / SRE)
-- [US-20: Post-project feedback and contractor rating](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-20---feedback-pós-projeto-e-rating-de-contractors) - Informed re-hire decisions (with Security Champion)
+- [US-19: Periodic Access Review: Contractors, Internal Identities and Privileged Accounts (Least Privilege)](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-19---revisão-trimestral-de-acesso-de-contractors-least-privilege) - Least privilege maintained (with Security Champion and DevOps / SRE)
+- [US-20: Post-Project Feedback and Contractor Rating](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-20---feedback-pós-projeto-e-rating-de-contractors) - Informed re-hire decisions (with Security Champion)
 
 ---
 
@@ -93,6 +100,7 @@ For full context and framing:
 - [Ch. 01 - Application Classification](/sbd-toe/sbd-manual/classificacao-aplicacoes/intro)
 - [Ch. 02 - Security Requirements](/sbd-toe/sbd-manual/requisitos-seguranca/intro)
 - [Ch. 03 - Threat Modelling](/sbd-toe/sbd-manual/threat-modeling/intro)
+- [Ch. 05 - Dependencies and SBOM](/sbd-toe/sbd-manual/dependencias-sbom-sca/intro)
 - [Ch. 10 - Security Testing](/sbd-toe/sbd-manual/testes-seguranca/intro)
 - [Ch. 11 - Secure Deployment](/sbd-toe/sbd-manual/deploy-seguro/intro)
 - [Ch. 13 - Training and Onboarding](/sbd-toe/sbd-manual/formacao-onboarding/intro)

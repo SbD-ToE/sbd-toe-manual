@@ -8,16 +8,16 @@ sidebar_position: 6
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/00-fundamentos/roles-responsabilidades/arquitetos-software.md
-  source_sha256: d1491d53700aa25f3f7dd650fa88b58d1bc0c1743f07f0651775658ce9cbba62
-  source_commit: 5caf1bb9d128df1f7fb0b1e5b2a5603db3e6127f
-  target_sha256: 73b6a262fc1403ad398ee060192f48ce44258acfa9830739cb1b3d3d3883d8ba
-  engine: claude-fable-5-1
+  source_sha256: 9b5badd7e8c42ba7494ac10cbdabe8c980da1d2ba5e93d0b9706f68ca461a4e4
+  source_commit: ab0e9e052026b460346119034c613ffca94c4259
+  target_sha256: 876518f48df5a3cb58e7e1575aa8e4d6f4d078a67cd11ddfcf15c01e5016450f
+  engine: claude-opus-5-5
   prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: 740bf440657434f2680e8b3e2e5b7f069a9b07bceba4d9fc3fab698ab88c4a2f
-  glossary_keys: [chapter_role, eu_ai_high_risk_system, eu_ai_system, sbdtoe_sbd, slug_threat_modeling, threat, traceability, validation_evaluation]
-  glossary_sha256: f4239912434bff902f06a6cf636144893b38d254bc2237fcfd833320e1b3ab7a
-  translated_at: 2026-09-27T08:34:21Z
-  stamped_at: 2026-09-27T08:34:21Z
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
+  glossary_keys: [chapter_role, discipline, eu_ai_high_risk_system, eu_ai_system, sbdtoe_sbd, slug_threat_modeling, threat, traceability, validation_evaluation]
+  glossary_sha256: 7a6a71b71b8d62582fa3b07e6c5bc4903832f4bd16144210edfec8c8af6a09be
+  translated_at: 2026-11-27T19:36:43Z
+  stamped_at: 2026-11-27T19:36:43Z
   reviewed_by: null
 ---
 
@@ -52,37 +52,37 @@ They give effect to:
 Review **classification and requirements** whenever a critical integration or relevant structural change occurs.
 
 **User Stories:**
-- [US-02: Review on critical changes](/sbd-toe/sbd-manual/requisitos-seguranca/aplicacao-lifecycle#us-02---revisão-por-alteração-relevante) - Update controls and traceability
+- [US-02: Review upon relevant change](/sbd-toe/sbd-manual/requisitos-seguranca/aplicacao-lifecycle#us-02---revisão-por-alteração-relevante) - Update controls and traceability
 
 ### Ch. 03 - Threat Modelling {#cap-03---threat-modeling}
 Create the **initial threat model** with DFDs and STRIDE/LINDDUN, validate the architecture by identifying critical threats before design, update the model on significant changes, apply LINDDUN when personal data is processed.
 
 **User Stories:**
-- [US-01: Initial threat model](/sbd-toe/sbd-manual/threat-modeling/aplicacao-lifecycle#us-01---criação-do-modelo-de-ameaça) - Risks visible from the outset
-- [US-02: Architecture validation via threat modelling](/sbd-toe/sbd-manual/threat-modeling/aplicacao-lifecycle#us-02---validação-de-arquitetura-com-threat-modeling) - Identify threats before design
-- [US-03: Update on significant changes](/sbd-toe/sbd-manual/threat-modeling/aplicacao-lifecycle#us-03---atualização-do-modelo-após-alteração-técnica) - Keep the model valid
-- [US-06: Applying LINDDUN for privacy](/sbd-toe/sbd-manual/threat-modeling/aplicacao-lifecycle#us-06---validação-de-impacto-no-negócio) - Coverage of GDPR threats
+- [US-01: Creating the threat model](/sbd-toe/sbd-manual/threat-modeling/aplicacao-lifecycle#us-01---criação-do-modelo-de-ameaça) - Risks visible from the outset
+- [US-02: Architecture validation with threat modelling](/sbd-toe/sbd-manual/threat-modeling/aplicacao-lifecycle#us-02---validação-de-arquitetura-com-threat-modeling) - Identify threats before design
+- [US-03: Updating the model after a technical change](/sbd-toe/sbd-manual/threat-modeling/aplicacao-lifecycle#us-03---atualização-do-modelo-após-alteração-técnica) - Keep the model valid
+- [US-08: Applying LINDDUN when personal data is processed (new)](/sbd-toe/sbd-manual/threat-modeling/aplicacao-lifecycle#us-08---aplicação-linddun-quando-existir-tratamento-de-dados-pessoais--novo) - Coverage of GDPR threats
 
 ### Ch. 04 - Secure Architecture {#cap-04---arquitetura-segura}
 Define **secure architecture principles**, produce the architecture sheet with controls, record decisions (ADR) with their security rationale, review trust boundaries and integrations, synchronise the threat model with decisions, maintain review triggers and the catalogue of secure patterns, specify isolation controls, run threat modelling in the initial design for L2-L3.
 
 **User Stories:**
-- [US-01: Secure architecture principles](/sbd-toe/sbd-manual/arquitetura-segura/aplicacao-lifecycle#us-01---definição-de-princípios-e-baseline-de-arquitetura-segura) - Guide technical decisions
-- [US-02: Architecture sheet with controls](/sbd-toe/sbd-manual/arquitetura-segura/aplicacao-lifecycle#us-02---ficha-de-solução-com-controlos-e-rastreabilidade-arquitetural) - Secure and scalable solution
-- [US-07: Decision records (ADR)](/sbd-toe/sbd-manual/arquitetura-segura/aplicacao-lifecycle#us-07---validação-arquitetural-automatizável-no-cicd-quando-aplicável) - Traceability and consistency
-- [US-08: Review of trust boundaries](/sbd-toe/sbd-manual/arquitetura-segura/aplicacao-lifecycle#us-08---avaliação-de-impacto-no-negócio-e-priorização-de-trade-offs) - Validate authentication, authorisation, isolation
-- [US-09: Threat model ↔ architecture synchronisation](/sbd-toe/sbd-manual/arquitetura-segura/aplicacao-lifecycle#us-09---sincronização-threat-modeling--arquitetura) - Controls cover threats
-- [US-10: Architecture review triggers](/sbd-toe/sbd-manual/arquitetura-segura/aplicacao-lifecycle#us-10---gestão-de-exceções-arquiteturais-com-controlos-compensatórios) - Up-to-date documentation
-- [US-11: Catalogue of secure patterns](/sbd-toe/sbd-manual/arquitetura-segura/aplicacao-lifecycle#us-11---triggers-de-arquitetura-viva-e-disciplina-de-revisão) - Reuse of validated designs
-- [US-12: Technical isolation controls](/sbd-toe/sbd-manual/arquitetura-segura/aplicacao-lifecycle#us-12---gate-arquitetural-antes-do-go-live) - Resilience to overload and failures
-- [US-15: Identification and governance of non-deterministic components](/sbd-toe/sbd-manual/arquitetura-segura/aplicacao-lifecycle#us-15---identifica%C3%A7%C3%A3o-e-governa%C3%A7%C3%A3o-de-componentes-n%C3%A3o-determin%C3%ADsticos) - Specify proportionate controls
+- [US-01: Defining secure architecture principles and baseline](/sbd-toe/sbd-manual/arquitetura-segura/aplicacao-lifecycle#us-01---definição-de-princípios-e-baseline-de-arquitetura-segura) - Guide technical decisions
+- [US-02: Solution sheet with controls and architectural traceability](/sbd-toe/sbd-manual/arquitetura-segura/aplicacao-lifecycle#us-02---ficha-de-solução-com-controlos-e-rastreabilidade-arquitetural) - Secure and scalable solution
+- [US-04: Managing architectural decisions (ADR)](/sbd-toe/sbd-manual/arquitetura-segura/aplicacao-lifecycle#us-04---gestão-de-decisões-arquiteturais-adr) - Traceability and consistency
+- [US-05: Reviewing trust boundaries and integrations](/sbd-toe/sbd-manual/arquitetura-segura/aplicacao-lifecycle#us-05---revisão-de-fronteiras-de-confiança-e-integrações) - Validate authentication, authorisation, isolation
+- [US-09: Threat Modelling ↔ Architecture synchronisation](/sbd-toe/sbd-manual/arquitetura-segura/aplicacao-lifecycle#us-09---sincronização-threat-modeling--arquitetura) - Controls cover threats
+- [US-11: “Living architecture” triggers and review discipline](/sbd-toe/sbd-manual/arquitetura-segura/aplicacao-lifecycle#us-11---triggers-de-arquitetura-viva-e-disciplina-de-revisão) - Up-to-date documentation
+- [US-13: Secure architecture pattern catalogue (governed reuse)](/sbd-toe/sbd-manual/arquitetura-segura/aplicacao-lifecycle#us-13---catálogo-de-padrões-de-arquitetura-segura-reutilização-governada) - Reuse of validated designs
+- [US-02: Solution sheet with controls and architectural traceability](/sbd-toe/sbd-manual/arquitetura-segura/aplicacao-lifecycle#us-02---ficha-de-solução-com-controlos-e-rastreabilidade-arquitetural) - Resilience to overload and failures
+- [US-15: Identifying and governing non-deterministic components](/sbd-toe/sbd-manual/arquitetura-segura/aplicacao-lifecycle#us-15---identificação-e-governação-de-componentes-não-determinísticos) - Specify proportionate controls
 
 ### Ch. 08 - IaC and Infrastructure {#cap-08---iac-e-infraestrutura}
 Collaborate on **environment segregation** with tagging and least-privilege permissions, govern IaC modules from trusted origins.
 
 **User Stories:**
-- [US-02: Environment segregation with tagging](/sbd-toe/sbd-manual/iac-infraestrutura/aplicacao-lifecycle#us-02---segregação-de-ambientes-tagging-e-permissões-mínimas) - Isolation and traceability
-- [US-04: Governance of IaC modules](/sbd-toe/sbd-manual/iac-infraestrutura/aplicacao-lifecycle#us-04---governança-e-origem-confiável-de-módulos) - Prevent the spread of bad practices
+- [US-02: Environment segregation, tagging and minimum permissions](/sbd-toe/sbd-manual/iac-infraestrutura/aplicacao-lifecycle#us-02---segregação-de-ambientes-tagging-e-permissões-mínimas) - Isolation and traceability
+- [US-04: Governance and trusted origin of modules](/sbd-toe/sbd-manual/iac-infraestrutura/aplicacao-lifecycle#us-04---governança-e-origem-confiável-de-módulos) - Prevent the spread of bad practices
 
 ### Ch. 11-12 - Deployment and Operations {#cap-11-12---deploy-e-operações}
 Support the **resilient design of production environments** with availability and recovery patterns.

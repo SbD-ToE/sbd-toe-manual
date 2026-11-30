@@ -8,7 +8,7 @@ tags: [exceções, operacoes, monitorizacao, alertas, retencao, DORA, NIS2, SIEM
 
 # Excepções em Monitorização e Operações
 
-> Processo base, alçadas, campos obrigatórios, cadeia de autoridade e lifecycle estão definidos em **Cap. 14 - `addon/12-processo-excecoes.md`**. Este ficheiro define apenas as especificidades deste domínio.
+> Processo base, campos obrigatórios, cadeia de autoridade e lifecycle estão definidos em **Cap. 14 - `addon/12-processo-excecoes.md`**; as alçadas e os prazos são os da [Política 05](/sbd-toe/assets/policies/policy-gestao-excecoes) (§6 e §7). Este ficheiro define apenas as especificidades deste domínio.
 
 ---
 

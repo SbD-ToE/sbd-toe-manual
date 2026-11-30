@@ -10,7 +10,7 @@ tags: [excecoes, governanca, risco, aprovacao, rastreabilidade, lifecycle]
 
 Este documento define o processo canónico de gestão de excepções no SbD-ToE.
 
-É o documento de referência para todos os capítulos do manual. Cada capítulo de domínio especifica os seus triggers próprios, campos adicionais e integração com ferramentas - mas o processo, as alçadas e o lifecycle são invariantes e definidos aqui.
+É o documento de referência para todos os capítulos do manual. Cada capítulo de domínio especifica os seus triggers próprios, campos adicionais e integração com ferramentas - mas o processo e o lifecycle são invariantes e definidos aqui; as alçadas e os prazos são os da Política 05.
 
 Uma excepção é uma decisão de risco formal: reconhece que um controlo não está aplicado, documenta porquê, define o que compensa e estabelece quando é revista. O que não está neste modelo não é uma excepção - é uma falha silenciosa.
 
@@ -123,13 +123,9 @@ O meio não é prescrito - ticket, comentário num PR, nota num sistema GRC, reg
 
 ## Alçadas de aprovação {#alçadas-de-aprovação}
 
-| Nível | Aprovação mínima |
-|---|---|
-| **L1** | Responsável técnico (Tech Lead ou equivalente) |
-| **L2** | AppSec + responsável técnico |
-| **L3** | AppSec + GRC/CISO; medida compensatória obrigatória |
+A alçada é a da [Política 05 §6](/sbd-toe/assets/policies/policy-gestao-excecoes#6-alçadas-de-aprovação-por-nível-e-severidade), por nível e por severidade. Excepções sem aprovação pela alçada são não conformes independentemente do conteúdo do registo.
 
-Excepções L3 sem aprovação de AppSec e GRC/CISO são não conformes independentemente do conteúdo do registo.
+A aceitação de risco residual segue a alçada da [Política 03 §7](/sbd-toe/assets/policies/policy-aceitacao-risco#7-alçadas-de-aprovação) e as excepções a CVE a da [Política 12 §5.2](/sbd-toe/assets/policies/policy-excecoes-cve#52-alçadas-de-aprovação).
 
 ---
 
@@ -163,14 +159,7 @@ Ver `kpis-governanca.md` para os indicadores organizacionais associados.
 
 Cada capítulo de domínio define num ficheiro próprio os triggers característicos, campos adicionais, templates e integração com ferramentas. O processo desta secção aplica-se sempre, sem substituição.
 
-| Capítulo | Ficheiro de especificidades |
-|---|---|
-| Cap. 02 - Requisitos aplicacionais | `addon/08-gestao-excecoes.md` |
-| Cap. 04 - Arquitectura Segura | `addon/03-excecoes.md` |
-| Cap. 05 - Dependências e SBOM | `addon/09-excecoes-e-aceitacao-risco.md` |
-| Cap. 06 - Desenvolvimento Seguro | `addon/05-excecoes-e-justificacoes.md` |
-| Cap. 07 - CI/CD Seguro | `addon/09-controle-excecoes-visibilidade.md` |
-| Cap. 08 - IaC | `addon/09-gestao-excecoes.md` |
+Ver a tabela «Exceções por domínio» na [14-US-01](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-01---processo-formal-de-exceções-com-alçadas-por-nível-de-risco).
 
 ---
 

@@ -7,16 +7,16 @@ genia: us-format-normalization
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/14-governanca-contratacao/aplicacao-lifecycle.md
-  source_sha256: db3c2d55083342888036f5452d54b27816384319b269f1ac24d67a1d6257bfbe
-  source_commit: a516e3d115d1fa2cd512e36541105c7a3b83afb2
-  target_sha256: d2c49546f487918e990f1d7b2a59f219d2fdb4764bb0ec1a94b500ed7d5c2519
+  source_sha256: 0e030cf5a395233033cb6eb93ebcc2690dead611461065f60be3871c86da4dde
+  source_commit: 95ad1f532d50ca70b17860a33611d9fe5e698d54
+  target_sha256: ddf79a02ca4b40fef36eb9c11f82766fde91fcc69daedd0e0ad62632ecce43c9
   engine: claude-opus-5-5
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
+  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
-  glossary_keys: [alcada, audit_trail, avaliacao, chapter_role, como_fazer, cycle_iteration, eu_startups, lifecycle_phase, maturity, mcp_reading_programa, nis2_significant_incident, papel_suporte, programme_line, provenance, risk_level, role_juridico, role_procurement, role_rh_peopleops, role_tech_lead, sbdtoe_sbd, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
-  glossary_sha256: 17ea8f20dee371f9538e7253b0d310b1692a0e8b2ee9981a9721f918ac97cb29
-  translated_at: 2026-09-27T15:08:17Z
-  stamped_at: 2026-09-27T15:08:17Z
+  glossary_keys: [alcada, audit_trail, avaliacao, chapter_role, como_fazer, cra_actively_exploited_vulnerability, cycle_iteration, eu_startups, lifecycle_phase, maturity, mcp_reading_programa, nis2_significant_incident, papel_suporte, practitioner_manual, programme_line, provenance, requirement_runtime, risk_level, role_juridico, role_procurement, role_rh_peopleops, role_tech_lead, sbdtoe_sbd, slug_threat_modeling, threat, traceability, transversal, validation_evaluation, verificacao_check, verification_taxonomy]
+  glossary_sha256: 6317d1df5c40b0020380a44b5a2cb68b4b00fa65cc30421084885be2baa483df
+  translated_at: 2026-11-27T22:28:09Z
+  stamped_at: 2026-11-27T22:28:09Z
   reviewed_by: null
 ---
 
@@ -27,7 +27,7 @@ translation:
 | Phase / Event | Expected action | Evidence |
 |---------------|--------------|-----------|
 | Planning | Define contractual clauses and metrics | Approved documents |
-| Execution | Record exceptions, apply clauses to suppliers | GRC record |
+| Governance | Record exceptions, apply clauses to suppliers | GRC record |
 | Validation | Supplier audits, exception reviews | Audit reports |
 | Operations | Continuous KPI reporting | Dashboards |
 | Audit | Organisational review | Consolidated report |
@@ -54,21 +54,25 @@ translation:
 
 :::userstory
 **Story.**   
-As **Developer + AppSec Engineer**, I want **to submit security exceptions through a formal flow with automatic routing by risk level (L1→app manager, L2→AppSec+manager, L3→CISO+AppSec+senior management)**, so that **transparency, risk-proportionate approval and periodic revalidation are ensured**.  
+As a **Developer** (proposer), I want to submit security exceptions through a formal flow that routes them to the approval authority of Policy 05 §6, by the application's level and by severity, so that risk-proportionate approval, deadlines and reassessment are ensured.  
 
 **Acceptance criteria (BDD).**  
 - **Given** that a control cannot be met in an application classified as L1, L2 or L3  
   **When** I submit an exception with technical justification and compensation  
   **Then** it is routed to the appropriate approval authority, assessed, and approved or rejected  
 - And revalidation is automatically scheduled for the expiry date, within the TTL of Policy 05 §7  
+- **Given** an exception of Critical severity in an L3 application  
+  **When** it is submitted  
+  **Then** it is refused without routing: Critical is not acceptable at L3  
 
 **Acceptance criteria (DoD).**  
 - [ ] Exception recorded in a GRC tool with mandatory fields: application, risk (L1–L3), missing control, justification, compensation, owner  
-- [ ] Approval authority determined automatically by risk level  
+- [ ] Approval authority determined automatically by level and by severity, in line with Policy 05 §6; whoever requests does not approve  
 - [ ] Formal approval received (digital signature or timestamp record)  
 - [ ] Revalidation schedule created and owner notified (15 days before expiry, or at the midpoint of the TTL if it is shorter than 30 days)  
 - [ ] Mitigation issue created in the security backlog for the next release  
 - [ ] Automatic notification sent to the owner if the exception is approaching expiry  
+- [ ] Explicit compensation recorded and evidence of the decision retained for the period of the applicable policy  
 
 :::
 
@@ -77,12 +81,34 @@ As **Developer + AppSec Engineer**, I want **to submit security exceptions throu
 **Proportionality.**  
 | L1 | L2 | L3 |
 |----|----|----|
-| Mandatory (formal record; approval by the application manager) | Mandatory | Mandatory |
+| Mandatory (formal record) | Mandatory | Mandatory |
 
 **Integration into the SDLC.**
 | Phase | Trigger | Responsible | SLA |
 |---|---|---|---|
-| Execution | Whenever there is a deviation | Developer (submission) + AppSec Engineer (validation) + Executive Management / CISO (approval according to level) | Approval within 5 days (L1–L2), 3 days (L3); Revalidation notification 30 days before expiry |
+| Governance | Whenever there is a deviation | Developer (submission) + AppSec Engineer (assessment) + approver of the approval authority of Policy 05 §6 | Approval within 5 days (L1–L2), 3 days (L3); revalidation alert 15 days before expiry, or at the midpoint of the TTL if it is shorter than 30 days |
+| Sprint review | End-of-iteration review (Sprint Review, in Scrum), at L3: status of the application's active exceptions | AppSec Engineer + Product Owner | Status reviewed in each iteration (Policy 05 §9); periodic reassessment is that of [US-07](#us-07---ciclo-contínuo-de-revisão-e-reavaliação-de-exceções) |
+
+**Exceptions by domain.**
+
+Exceptions to controls follow Policy 05; acceptance of residual risk (Chs. 01 and 03) follows Policy 03, and CVE exceptions (Ch. 05) follow Policy 12.
+
+| Chapter | Domain trigger | Story | Specifics |
+|---|---|---|---|
+| 01 Classification | Acceptance of residual risk linked to the application's classification | [01-US-08](/sbd-toe/sbd-manual/classificacao-aplicacoes/aplicacao-lifecycle#us-08---aceitação-de-risco-com-ttl-e-revalidação-obrigatória); prohibitions in [01-US-13](/sbd-toe/sbd-manual/classificacao-aplicacoes/aplicacao-lifecycle#us-13---interdições-de-aceitação-de-risco-em-automação-e-apoio-à-decisão) | [Risk acceptance criteria](/sbd-toe/sbd-manual/classificacao-aplicacoes/addon/criterios-aceitacao-risco) |
+| 02 Requirements | Requirement mandatory for the level that does not apply | [02-US-03](/sbd-toe/sbd-manual/requisitos-seguranca/aplicacao-lifecycle#us-03---gestão-de-exceções-com-ttl-e-revalidação-obrigatória) | [Exception management](/sbd-toe/sbd-manual/requisitos-seguranca/addon/gestao-excecoes) |
+| 03 Threat modelling | Identified threat that remains without mitigation (accepted risk) | [03-US-04](/sbd-toe/sbd-manual/threat-modeling/aplicacao-lifecycle#us-04---justificação-formal-de-risco-aceite) | — (follows 01-US-08) |
+| 04 Architecture | ARC control that the architecture does not meet (ADR) | [04-US-10](/sbd-toe/sbd-manual/arquitetura-segura/aplicacao-lifecycle#us-10---gestão-de-exceções-arquiteturais-com-controlos-compensatórios) | [Architecture exceptions](/sbd-toe/sbd-manual/arquitetura-segura/addon/excecoes) |
+| 05 Dependencies | CVE in a dependency without a viable fix | [05-US-04](/sbd-toe/sbd-manual/dependencias-sbom-sca/aplicacao-lifecycle#us-04---exceções-a-cves-formais-e-temporárias) | [Exceptions and risk acceptance](/sbd-toe/sbd-manual/dependencias-sbom-sca/addon/excecoes-e-aceitacao-risco) |
+| 06 Development | SAST, linter or code review finding that remains in the code | [06-US-05](/sbd-toe/sbd-manual/desenvolvimento-seguro/aplicacao-lifecycle#us-05---gestão-de-exceções-técnicas) | [Exceptions and justifications](/sbd-toe/sbd-manual/desenvolvimento-seguro/addon/excecoes-e-justificacoes) |
+| 07 CI/CD | Bypass of a gate or of a pipeline policy | [07-US-10](/sbd-toe/sbd-manual/cicd-seguro/aplicacao-lifecycle#us-10---gestão-de-exceções-bypass-controlado) | [Exceptions and visibility](/sbd-toe/sbd-manual/cicd-seguro/addon/controle-excecoes-visibilidade) |
+| 08 IaC | Policy-as-code rule violated by a module or resource | [08-US-14](/sbd-toe/sbd-manual/iac-infraestrutura/aplicacao-lifecycle#us-14---exceções-formais-em-iac) | [Exceptions in IaC](/sbd-toe/sbd-manual/iac-infraestrutura/addon/gestao-excecoes) |
+| 09 Containers | Finding or admission policy that blocks an image | [09-US-17](/sbd-toe/sbd-manual/containers-imagens/aplicacao-lifecycle#us-17---exceções-temporárias-a-findingspolicies-com-ttl-compensações-e-revalidação) | [Exceptions in containers](/sbd-toe/sbd-manual/containers-imagens/addon/excecoes-containers) |
+| 10 Testing | Test finding that proceeds to release; override of a gate | [10-US-07](/sbd-toe/sbd-manual/testes-seguranca/aplicacao-lifecycle#us-07---critérios-de-release-e-aceitação-de-risco) (release); decision rule in [10-US-16](/sbd-toe/sbd-manual/testes-seguranca/aplicacao-lifecycle#us-16---separação-formal-entre-sinal-automático-e-decisão-de-bloqueiooverride) | — |
+| 11 Deploy | Deploy gate not met; emergency deploy (*break glass*) | [11-US-03](/sbd-toe/sbd-manual/deploy-seguro/aplicacao-lifecycle#us-03---gates-de-aprovação-no-deploy) | [Exceptions in deploy](/sbd-toe/sbd-manual/deploy-seguro/addon/excecoes-deploy) |
+| 12 Operations | Alert suppression; log retention below the minimum | [12-US-14](/sbd-toe/sbd-manual/monitorizacao-operacoes/aplicacao-lifecycle#us-14---não-logging-de-secrets-e-gestão-de-exceções-operacionais) | [Exceptions in operations](/sbd-toe/sbd-manual/monitorizacao-operacoes/addon/excecoes-operacoes) |
+| 13 Training | Access before completing the mandatory onboarding | — (the 13-US-01 checklist already requires exceptions documented with AppSec/Management approval) | — |
+| 14 Governance | Cross-cutting process and reassessment cycle | 14-US-01 (this one) and [14-US-07](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-07---ciclo-contínuo-de-revisão-e-reavaliação-de-exceções) | [Canonical process](/sbd-toe/sbd-manual/governanca-contratacao/addon/processo-excecoes) |
 
 ---
 
@@ -94,14 +120,17 @@ As **Developer + AppSec Engineer**, I want **to submit security exceptions throu
 As **Legal + Procurement**, I want **to include SbD-ToE clauses in contracts**, so that **supplier compliance is guaranteed**.  
 
 **Acceptance criteria (BDD).**  
-- **Given** a new contract  
-  **When** clauses are applied  
+- **Given** a new contract or a contract renewal  
+  **When** clauses are applied or reviewed  
   **Then** the supplier commits to complying with security practices  
 
 **Acceptance criteria (DoD).**  
 - [ ] Clauses published in a contract template  
 - [ ] Contracts legally validated  
 - [ ] Compliance monitoring  
+- [ ] Clauses reviewed at each contract renewal (GOV-006)  
+- [ ] Record of the clauses applied per active contract, proportional to the level (GOV-006)  
+- [ ] At L2 and L3, SaaS and API suppliers with a clause for prior notification of material changes and of discontinuation (Policy 33 §4.2)  
 
 :::
 
@@ -110,12 +139,13 @@ As **Legal + Procurement**, I want **to include SbD-ToE clauses in contracts**, 
 **Proportionality.**  
 | L1 | L2 | L3 |
 |----|----|----|
-| Mandatory (minimum clauses) | Mandatory | Mandatory + audits |
+| Mandatory (minimum clauses) | Mandatory + prior notification of changes (SaaS and API) | Mandatory + audits + prior notification of changes (SaaS and API) |
 
 **Integration into the SDLC.**
 | Phase | Trigger | Responsible | SLA |
 |---|---|---|---|
 | Planning | New contract | Legal + Procurement | According to the US cycle |
+| Planning | Contract renewal | Legal + Procurement | Clauses reviewed before renewal |
 
 ---
 
@@ -132,7 +162,7 @@ As **GRC / Compliance**, I want **to validate suppliers continuously**, so that 
   **Then** the report documents compliance  
 
 **Acceptance criteria (DoD).**  
-- [ ] Annual audit  
+- [ ] Annual (L2), half-yearly (L3) and critical-event audit (GOV-010)  
 - [ ] Report published  
 - [ ] Findings recorded  
 
@@ -148,7 +178,7 @@ As **GRC / Compliance**, I want **to validate suppliers continuously**, so that 
 **Integration into the SDLC.**
 | Phase | Trigger | Responsible | SLA |
 |---|---|---|---|
-| Validation | Audit of an active supplier | GRC / Compliance | Annual audit |
+| Validation | Audit of an active supplier | GRC / Compliance | Annual (L2), half-yearly (L3) and critical-event audit |
 
 ---
 
@@ -181,7 +211,7 @@ As an **AppSec Engineer**, I want **to aggregate security practices by project i
 **Integration into the SDLC.**
 | Phase | Trigger | Responsible | SLA |
 |---|---|---|---|
-| Operation | Collection of metrics from active projects | AppSec Engineer + GRC / Compliance | According to the US cycle |
+| Operations | Collection of metrics from active projects | AppSec Engineer + GRC / Compliance | According to the US cycle |
 
 ---
 
@@ -203,7 +233,7 @@ The following table consolidates the traceability practices applied in each chap
 - Each chapter has **a traceability focal point** that is integrated into the organisational matrix
 - **Ch. 14 - US-04** aggregates data from all chapters for executive visibility
 - All artefacts must be **versioned** and **auditable** according to level L1–L3
-- **Minimum SLA:** Monthly (L1), fortnightly (L2), continuous (L3) reports
+- **Minimum SLA:** that of [Policy 35 §5](/sbd-toe/assets/policies/policy-kpis-governacao#5-cadência-de-recolha-e-reporte): report to the CISO / Executive Management annually (L1), half-yearly (L2) and quarterly (L3); dashboard monthly (L2) and continuous (L3)
 
 ---
 
@@ -215,7 +245,7 @@ The following table consolidates the traceability practices applied in each chap
 As **Executive Management**, I want **to define and monitor governance KPIs**, so that **the effectiveness of the SbD-ToE programme is assessed**.  
 
 **Acceptance criteria (BDD).**  
-- **Given** a quarterly cycle  
+- **Given** the reporting cycle of Policy 35 §5: annual (L1), half-yearly (L2), quarterly (L3)  
   **When** KPIs are measured  
   **Then** a report is shared with senior management  
 
@@ -236,7 +266,7 @@ As **Executive Management**, I want **to define and monitor governance KPIs**, s
 **Integration into the SDLC.**
 | Phase | Trigger | Responsible | SLA |
 |---|---|---|---|
-| Audit | Quarterly KPI measurement cycle | Executive Management + GRC / Compliance | According to the US cycle |
+| Audit | KPI reporting cycle | Executive Management + GRC / Compliance | In line with Policy 35 §5: annual (L1), half-yearly (L2), quarterly (L3) |
 
 ---
 
@@ -257,6 +287,7 @@ As a **Procurement Officer**, I want **to execute the formal supplier validation
 - [ ] Technical analysis by the AppSec Engineer documented  
 - [ ] Formalised decision (Approval / Rejection / Exception) recorded in GRC  
 - [ ] Supplier Owner designated and notified  
+- [ ] At L3: approval conditional on an SBOM (developed software), an incident notification SLA and a formal right-to-audit clause (GOV-007; Policy 33 §3.1 and §4.2)  
 
 :::
 
@@ -265,7 +296,7 @@ As a **Procurement Officer**, I want **to execute the formal supplier validation
 **Proportionality.**  
 | L1 | L2 | L3 |
 |----|----|----|
-| Mandatory (questionnaire or checklist) | Mandatory | Mandatory |
+| Mandatory (questionnaire or checklist) | Mandatory | Mandatory + SBOM, incident notification SLA and formal right to audit |
 
 **Integration into the SDLC.**
 | Phase | Trigger | Responsible | SLA |
@@ -283,18 +314,23 @@ As a **Procurement Officer**, I want **to execute the formal supplier validation
 
 :::userstory
 **Story.**   
-As an **AppSec Engineer**, I want **to review and reassess exceptions and compensations periodically**, so that **residual risk is guaranteed to remain mitigated and compensations remain effective**.  
+As an **AppSec Engineer**, I want to reassess exceptions when an event changes their premise and to review periodically the set of active exceptions of each application, so that no exception outlives the context that justified it.  
 
 **Acceptance criteria (BDD).**  
-- **Given** an active exception or compensation with a review deadline  
-  **When** the scheduled review date arrives (or a critical event occurs)  
-  **Then** it is reassessed, revalidated, extended or closed  
+- **Given** an active exception  
+  **When** an incident linked to the control, an architecture or classification change, or the go-live release occurs  
+  **Then** it is reassessed before the deadline and maintained, closed or escalated  
+- **Given** the schedule of Policy 05 §8 (L2 half-yearly, L3 quarterly)  
+  **When** the date arrives  
+  **Then** the set of the application's active exceptions is reviewed and the report goes to the security owner  
 
 **Acceptance criteria (DoD).**  
 - [ ] Review schedule defined by criticality (L3 quarterly, L2 half-yearly)  
 - [ ] Exception register updated with the new review date  
 - [ ] Reassessment documented (maintained, extended, closed)  
 - [ ] Security Owner notified and decision approved  
+- [ ] Expired exception without reassessment recorded as active non-compliance and escalated to AppSec (Policy 05 §8)  
+- [ ] At L3, status of exceptions reviewed in the sprint review (Policy 05 §9)  
 
 :::
 
@@ -308,7 +344,7 @@ As an **AppSec Engineer**, I want **to review and reassess exceptions and compen
 **Integration into the SDLC.**
 | Phase | Trigger | Responsible | SLA |
 |---|---|---|---|
-| Operation | Schedule (quarterly/half-yearly), Critical incident, Architecture change | AppSec Engineer + GRC / Compliance | Reassessment within 5 working days |
+| Operations | Schedule (quarterly/half-yearly), Critical incident, Architecture change | AppSec Engineer + GRC / Compliance | Reassessment within 5 working days |
 | Validation | Schedule (quarterly/half-yearly), Critical incident, Architecture change | AppSec Engineer + GRC / Compliance | Reassessment within 5 working days |
 
 **Useful links.**  
@@ -333,7 +369,9 @@ As **AppSec Engineer + Scrum Master / Team Lead**, I want **to maintain a struct
 - [ ] Checklist per chapter (02–13) included with binary status (Yes/No/Exception)  
 - [ ] Validation evidence linked (links to reports, tests, scans, audits)  
 - [ ] Change history maintained and auditable  
-- [ ] Updated per relevant release or critical event  
+- [ ] Application classification (level and date of the last classification) and responsible Tech Lead recorded ([Policy 34 §3.1](/sbd-toe/assets/policies/policy-rastreabilidade-organizacional#31-formato-e-conteúdo-mínimo))  
+- [ ] At L2/L3: link to the security owner ([US-09](#us-09---designação-formal-de-owners-de-segurança-por-aplicação)), to the active exceptions ([US-01](#us-01---processo-formal-de-exceções-com-alçadas-por-nível-de-risco)) and to the validated suppliers ([US-06](#us-06---execução-de-fluxo-formal-de-validação-de-fornecedores)) (GOV-008; Policy 34 §3.1)  
+- [ ] Updated per relevant release, critical event or risk change (change of criticality level, architecture or owner; Policy 34 §3.2)  
 
 :::
 
@@ -347,9 +385,9 @@ As **AppSec Engineer + Scrum Master / Team Lead**, I want **to maintain a struct
 **Integration into the SDLC.**
 | Phase | Trigger | Responsible | SLA |
 |---|---|---|---|
-| Planning | Creation or update of the repository; relevant release or critical event | AppSec Engineer + Scrum Master / Team Lead + GRC / Compliance | Update per release or 5 days after a critical event |
-| Execution | Creation or update of the repository; relevant release or critical event | AppSec Engineer + Scrum Master / Team Lead + GRC / Compliance | Update per release or 5 days after a critical event |
-| Validation | Creation or update of the repository; relevant release or critical event | AppSec Engineer + Scrum Master / Team Lead + GRC / Compliance | Update per release or 5 days after a critical event |
+| Planning | Creation or update of the repository; relevant release, critical event or risk change | AppSec Engineer + Scrum Master / Team Lead + GRC / Compliance | Update per release or 5 days after a critical event |
+| Governance | Creation or update of the repository; relevant release, critical event or risk change | AppSec Engineer + Scrum Master / Team Lead + GRC / Compliance | Update per release or 5 days after a critical event |
+| Validation | Creation or update of the repository; relevant release, critical event or risk change | AppSec Engineer + Scrum Master / Team Lead + GRC / Compliance | Update per release or 5 days after a critical event |
 
 **Useful links.**  
 - [Systematic Control of SbD-ToE Practices](./addon/controlos-praticas-sbd)
@@ -450,16 +488,18 @@ As **CISO + Executive Management**, I want **to consolidate and report governanc
   **Then** KPIs are calculated, visualised and reported to senior management  
 
 **Acceptance criteria (DoD).**  
-- [ ] KPIs defined (e.g. % applications with traceability, % exceptions resolved, % suppliers audited, SAMM/SSDF maturity level)  
+- [ ] KPIs defined (e.g. % applications with traceability, % exceptions resolved, % suppliers audited, SAMM/SSDF maturity level), including at least: active exceptions by domain, % applications with an assigned owner, % contracts with security clauses (GOV-011)  
+- [ ] KPI targets approved by the CISO / Executive Management ([Policy 35 §9](/sbd-toe/assets/policies/policy-kpis-governacao#9-responsabilidades)); deviations from the thresholds trigger corrective action, immediately at the intervention thresholds of Policy 35 §6 (GOV-011)  
 - [ ] Dashboard configured with metrics per chapter and per application  
 - [ ] Data aggregated from all projects, teams and suppliers  
 - [ ] Consolidated report delivered to Executive Management, CISO and GRC  
 - [ ] Trends identified and recommendations included  
 - [ ] History maintained for trend analysis  
+- [ ] At L3: maturity assessment (OWASP SAMM, NIST SSDF or equivalent) at least annually, documented and compared with the previous one, with an evolution plan with targets, owners and deadlines, presented to Executive Management (GOV-012; [Policy 35 §7](/sbd-toe/assets/policies/policy-kpis-governacao#7-avaliação-de-maturidade))  
 
 :::
 
-**Artefacts & evidence.** KPI dashboard, Quarterly/half-yearly consolidated report, Trend history, Executive analysis  
+**Artefacts & evidence.** KPI dashboard, Quarterly/half-yearly consolidated report, Trend history, Executive analysis, Record of corrective actions per deviation, Annual maturity assessment and evolution plan (L3)  
 
 **Proportionality.**  
 | L1 | L2 | L3 |
@@ -470,7 +510,8 @@ As **CISO + Executive Management**, I want **to consolidate and report governanc
 | Phase | Trigger | Responsible | SLA |
 |---|---|---|---|
 | Audit | In line with Policy 35: annual (L1), half-yearly (L2), quarterly (L3) | GRC / Compliance + AppSec Engineer + CISO | Report published 5 days after the end of the period |
-| Operation | In line with Policy 35: annual (L1), half-yearly (L2), quarterly (L3) | GRC / Compliance + AppSec Engineer + CISO | Report published 5 days after the end of the period |
+| Operations | In line with Policy 35: annual (L1), half-yearly (L2), quarterly (L3) | GRC / Compliance + AppSec Engineer + CISO | Report published 5 days after the end of the period |
+| Audit | Maturity assessment, at L3 | GRC / Compliance + AppSec Engineer + CISO | At least annually; result in the annual report to Executive Management (Policy 35 §7) |
 
 **Useful links.**  
 - [Governance and Maturity](./addon/governancao-maturidade)
@@ -492,7 +533,7 @@ As **CISO + AppSec Engineer**, I want **to formalise and document the governance
 
 **Acceptance criteria (DoD).**  
 - [ ] Formal "SbD-ToE Security Governance Policy" document approved by senior management  
-- [ ] Approval authority levels explicitly defined: L1 (Application Manager), L2 (AppSec + Manager), L3 (CISO + AppSec + Senior Management)  
+- [ ] Approval authority levels defined by level (L1–L3) and by severity, in line with [Policy 05 §6](/sbd-toe/assets/policies/policy-gestao-excecoes#6-alçadas-de-aprovação-por-nível-e-severidade) (exceptions) and [Policy 03 §7](/sbd-toe/assets/policies/policy-aceitacao-risco#7-alçadas-de-aprovação) (risk acceptance)  
 - [ ] Roles and responsibilities mapped by function (Dev, AppSec, Management, Legal, GRC, CISO)  
 - [ ] Decision record template created (Jira / SharePoint / Git) with mandatory fields  
 - [ ] Escalation flow documented with SLAs per level  
@@ -506,13 +547,13 @@ As **CISO + AppSec Engineer**, I want **to formalise and document the governance
 **Proportionality.**  
 | L1 | L2 | L3 |
 |----|----|----|
-| Mandatory (model approved by senior management) | Mandatory (+ approval authorities per level) | Mandatory |
+| Mandatory (model approved by senior management, with the approval authorities of Policies 05 §6 and 03 §7) | Mandatory | Mandatory |
 
 **Integration into the SDLC.**
 | Phase | Trigger | Responsible | SLA |
 |---|---|---|---|
 | Planning | SbD-ToE kick-off, annual review, organisational change | CISO + AppSec Engineer + GRC / Compliance + Legal | Publication within 2 weeks |
-| Execution | SbD-ToE kick-off, annual review, organisational change | CISO + AppSec Engineer + GRC / Compliance + Legal | Publication within 2 weeks |
+| Governance | SbD-ToE kick-off, annual review, organisational change | CISO + AppSec Engineer + GRC / Compliance + Legal | Publication within 2 weeks |
 
 **Useful links.**  
 - [Governance Model](./addon/modelo-governancao)
@@ -555,7 +596,7 @@ As **AppSec Engineer + Scrum Master / Team Lead**, I want **to maintain a centra
 | Phase | Trigger | Responsible | SLA |
 |---|---|---|---|
 | Planning | Relevant release, critical event, scheduled cycle (quarterly/half-yearly/annual) | AppSec Engineer (validation) + Scrum Master / Team Lead (completion) + GRC / Compliance (consolidation) | Update within 5 working days of the trigger |
-| Execution | Relevant release, critical event, scheduled cycle (quarterly/half-yearly/annual) | AppSec Engineer (validation) + Scrum Master / Team Lead (completion) + GRC / Compliance (consolidation) | Update within 5 working days of the trigger |
+| Governance | Relevant release, critical event, scheduled cycle (quarterly/half-yearly/annual) | AppSec Engineer (validation) + Scrum Master / Team Lead (completion) + GRC / Compliance (consolidation) | Update within 5 working days of the trigger |
 | Validation | Relevant release, critical event, scheduled cycle (quarterly/half-yearly/annual) | AppSec Engineer (validation) + Scrum Master / Team Lead (completion) + GRC / Compliance (consolidation) | Update within 5 working days of the trigger |
 | Audit | Relevant release, critical event, scheduled cycle (quarterly/half-yearly/annual) | AppSec Engineer (validation) + Scrum Master / Team Lead (completion) + GRC / Compliance (consolidation) | Update within 5 working days of the trigger |
 
@@ -600,7 +641,7 @@ As **Procurement Officer + AppSec Engineer**, I want to **reassess and re-approv
 | Phase | Trigger | Responsible | SLA |
 |---|---|---|---|
 | Validation | Scheduled calendar (annual/half-yearly), Critical incident, Unmitigated critical CVE, Change of contract/ownership/SLA | AppSec Engineer (technical analysis) + Procurement Officer (coordination) + GRC / Compliance (decision and record) | Reassessment completed within 2 weeks of the trigger |
-| Operation | Scheduled calendar (annual/half-yearly), Critical incident, Unmitigated critical CVE, Change of contract/ownership/SLA | AppSec Engineer (technical analysis) + Procurement Officer (coordination) + GRC / Compliance (decision and record) | Reassessment completed within 2 weeks of the trigger |
+| Operations | Scheduled calendar (annual/half-yearly), Critical incident, Unmitigated critical CVE, Change of contract/ownership/SLA | AppSec Engineer (technical analysis) + Procurement Officer (coordination) + GRC / Compliance (decision and record) | Reassessment completed within 2 weeks of the trigger |
 
 **Useful links.**  
 - [Supplier Validation Model](./addon/modelo-validacao-fornecedores)
@@ -664,7 +705,7 @@ As **CISO + Training Manager**, I want **to define and execute a mandatory train
 **Acceptance criteria (BDD).**  
 - **Given** a newly hired contractor  
   **When** a training track is assigned in the LMS  
-  **Then** they must complete mandatory courses, pass a quiz, and have a consolidated record before real access  
+  **Then** they must complete the mandatory courses for the level, pass the quiz (minimum score 80%, at L2/L3) and have a consolidated record before real access  
 
 **Acceptance criteria (DoD).**  
 - [ ] Training track defined per profile (Developer, DevOps, QA, Architecture, etc.) with estimated duration  
@@ -675,27 +716,30 @@ As **CISO + Training Manager**, I want **to define and execute a mandatory train
     - **[O4] CI/CD Security & Artefacts** (1h) → Ch. 07 (if DevOps)  
     - **[O5] Incident Response Basics** (1h) → Ch. 12  
     - **[O6] Supply Chain & Dependencies** (1h) → Ch. 05 (if involved with builds)  
-- [ ] Assessment quiz per course (minimum score 80%) completed  
+- [ ] At L2/L3: assessment quiz per course (minimum score 80%) completed ([Policy 33 §5.1](/sbd-toe/assets/policies/policy-contratacao-segura#51-processo-de-onboarding))  
 - [ ] Centralised register updated (LMS or Confluence) with dates, scores, validator  
-- [ ] Completion SLA communicated to the contractor: Maximum **5 working days before the start date**  
+- [ ] Statement of responsibility and confidentiality signed before access, at all levels ([Policy 33 §5.1](/sbd-toe/assets/policies/policy-contratacao-segura#51-processo-de-onboarding))  
+- [ ] Completion SLA communicated to the contractor: the sign-off deadline of [US-15](#us-15---preparação-técnica-e-validação-de-contractors-pré-acesso)  
 - [ ] Automatic notification sent if the SLA is at risk (e.g. 2 days before the deadline)  
-- [ ] "Training complete" sign-off provided to the AppSec Engineer (releases technical access)  
+- [ ] At L2/L3: "training complete" sign-off provided to the AppSec Engineer (releases technical access); at L1, technical access depends on the signed statement ([Policy 33 §5.2](/sbd-toe/assets/policies/policy-contratacao-segura#52-bloqueio-de-acesso))  
 - [ ] History kept in line with [Policy 33](/sbd-toe/assets/policies/policy-contratacao-segura#8-registo-e-rastreabilidade) (duration of the contract + 1 year at L1 and L2; duration of the contract + 3 years at L3)  
 
 :::
 
 **Artefacts & evidence.** Training track defined per profile, LMS enrolment, Quiz completion records, Completion sign-off, SLA compliance checklist, Notifications sent
 
+> **Reference:** The levels of the training track, the quiz and the statement follow [Policy 33 §5.1](/sbd-toe/assets/policies/policy-contratacao-segura#51-processo-de-onboarding): track recommended at L1, 80% quiz mandatory at L2 and L3, statement at all levels. [`GOV-013`](./addon/catalogo-requisitos-governanca) sets the *sign-off* before access and the traceable record.
+
 **Proportionality.**  
 | L1 | L2 | L3 |
 |----|----|----|
-| Mandatory (onboarding equivalent to that of employees, completed before access) | Mandatory | Mandatory + 80% score required |
+| Recommended (proportional to the access profile) + mandatory statement of responsibility and confidentiality | Mandatory + 80% score required | Mandatory + 80% score required |
 
 **Integration into the SDLC.**
 | Phase | Trigger | Responsible | SLA |
 |---|---|---|---|
-| Planning | Contractor approved (end of US-06/US-15) | AppSec Engineer (completion validation) + Training Manager (track coordination; HR traceability) | Training completed before real access; Notification: weekly if at risk, daily if `<`3 days |
-| Execution | Contractor approved (end of US-06/US-15) | AppSec Engineer (completion validation) + Training Manager (track coordination; HR traceability) | Training completed before real access; Notification: weekly if at risk, daily if `<`3 days |
+| Planning | Contractor approved (end of US-06/US-15) | AppSec Engineer (completion validation) + Training Manager (track coordination; HR traceability) | At L2/L3, training completed before real access; at L1, signed statement before access; Notification: weekly if at risk, daily if `<`3 days |
+| Governance | Contractor approved (end of US-06/US-15) | AppSec Engineer (completion validation) + Training Manager (track coordination; HR traceability) | At L2/L3, training completed before real access; at L1, signed statement before access; Notification: weekly if at risk, daily if `<`3 days |
 
 **Useful links.**  
 - [Ch. 13 - Training and Onboarding](/sbd-toe/sbd-manual/formacao-onboarding/aplicacao-lifecycle)  
@@ -733,6 +777,7 @@ As **Security Champion + HR / People Operations + DevOps / SRE**, I want **to ex
     - Secrets (API keys, passwords) rotated  
 - [ ] Last backup of the contractor's work performed (e.g. clone of private repos)  
 - [ ] Formal "offboarding complete" sign-off recorded in GRC with timestamp  
+- [ ] Removal of access also for internal team members who leave the organisation, within the deadlines of [Policy 33 §7.2](/sbd-toe/assets/policies/policy-contratacao-segura#72-prazos-de-offboarding) (GOV-017)  
 - [ ] Legal reminder sent to the contractor: Confidentiality obligations continue after termination (duration, consequences)  
 - [ ] Offboarding report archived for 5 years ([Policy 33](/sbd-toe/assets/policies/policy-contratacao-segura#8-registo-e-rastreabilidade))  
 
@@ -748,7 +793,7 @@ As **Security Champion + HR / People Operations + DevOps / SRE**, I want **to ex
 **Integration into the SDLC.**
 | Phase | Trigger | Responsible | SLA |
 |---|---|---|---|
-| Operation | Known end date (scheduled), Immediate termination (unscheduled) | DevOps / SRE (technical access) + AppSec Engineer (validation) + HR / People Operations (timeline coordination; checkpoints) | Offboarding completed within **`<`24h** of the end date; Notification: HR sends notice 2 weeks in advance |
+| Operations | Known end date (scheduled), Immediate termination (unscheduled) | DevOps / SRE (technical access) + AppSec Engineer (validation) + HR / People Operations (timeline coordination; checkpoints) | Offboarding completed within **`<`24h** of the end date; Notification: HR sends notice 2 weeks in advance |
 | Validation | Known end date (scheduled), Immediate termination (unscheduled) | DevOps / SRE (technical access) + AppSec Engineer (validation) + HR / People Operations (timeline coordination; checkpoints) | Offboarding completed within **`<`24h** of the end date; Notification: HR sends notice 2 weeks in advance |
 
 **Useful links.**  
@@ -799,7 +844,7 @@ As **AppSec Engineer + Operations (Ops)**, I want **to continuously monitor the 
 **Integration into the SDLC.**
 | Phase | Trigger | Responsible | SLA |
 |---|---|---|---|
-| Operation | Incident, critical CVE, SLA breach, contractual change | AppSec Engineer (initial setup) + Operations (Ops) (24x7 operation) | Triage ≤ 15 min after the alert; escalation by severity (P1 immediate; P2 ≤ 1h); GRC/Compliance + DPO ≤ 1h if there is a regulatory track |
+| Operations | Incident, critical CVE, SLA breach, contractual change | AppSec Engineer (initial setup) + Operations (Ops) (24x7 operation) | Triage ≤ 15 min after the alert; escalation by severity (P1 immediate; P2 ≤ 1h); GRC/Compliance + DPO ≤ 1h if there is a regulatory track |
 
 **Useful links.**  
 - [Supplier Reassessment - US-14](#us-14---reavaliação-contínua-e-rotação-de-fornecedores-pós-onboarding)  
@@ -808,51 +853,61 @@ As **AppSec Engineer + Operations (Ops)**, I want **to continuously monitor the 
 
 ---
 
-### US-19 - Quarterly Review of Contractor Access (Least Privilege) {#us-19---revisão-trimestral-de-acesso-de-contractors-least-privilege}
-**Context.** Contractors gain initial access, but permissions accumulate over time ("access creep"). Without periodic review, the principle of least privilege is violated.
+### US-19 - Periodic Access Review: Contractors, Internal Identities and Privileged Accounts (Least Privilege) {#us-19---revisão-trimestral-de-acesso-de-contractors-least-privilege}
+**Context.** Contractors and staff gain initial access, but permissions accumulate over time ("access creep"). A compromised administration account is worth more than many user accounts. Without periodic review by identity type, the principle of least privilege is violated.
 
 :::userstory
 **Story.**   
-As **Security Champion + DevOps / SRE + Tech Lead**, I want **to review the access of active contractors quarterly, validating that they only have the access needed for the project**, so that **the principle of least privilege is maintained, the risk of excessive access is reduced, and obsolete access is removed**.
+As **Security Champion + DevOps / SRE + Tech Lead**, I want **to review periodically, at the cadence of each identity type, the access of active contractors, of internal identities and of the privileged and administration accounts of the supporting systems, validating that they only have the access needed for the project**, so that **the principle of least privilege is maintained, the risk of excessive access is reduced, and obsolete access is removed**.
 
 **Acceptance criteria (BDD).**  
-- **Given** active contractors with access to systems (repos, CI/CD, databases, cloud)  
-  **When** the quarterly review cycle arrives  
+- **Given** active identities with access to systems (repos, CI/CD, databases, cloud IAM, VPN): contractors, internal identities and privileged and administration accounts  
+  **When** the review cycle for the identity type arrives (contractors: half-yearly at L1, quarterly at L2/L3; internal identities: annual at L1, half-yearly at L2, quarterly at L3; privileged and administration accounts: quarterly at all levels)  
   **Then** access is validated with the Tech Lead, and excessive access is removed on the same day  
+- **Given** a privileged or administration account of the supporting systems (production, cloud, CI/CD, databases, administration consoles)  
+  **When** it is reviewed  
+  **Then** it is confirmed to be dedicated and individual, separate from the everyday-use account, with multi-factor authentication and logging of actions  
 
 **Acceptance criteria (DoD).**  
-- [ ] List of active contractors extracted from systems (Git orgs, Jira, VPN, Cloud IAM, databases)  
-- [ ] For each contractor:  
+- [ ] List of active identities extracted from systems (Git orgs, Jira, VPN, Cloud IAM, databases), by type: contractors, internal identities, privileged and administration accounts  
+- [ ] Schedule by identity type: contractors half-yearly (L1) and quarterly (L2/L3); internal identities annual (L1), half-yearly (L2) and quarterly (L3); privileged and administration accounts quarterly at all levels (GOV-014)  
+- [ ] For each identity:  
     - Access listed in detail (repositories, CI/CD pipelines, databases, cloud resources, etc.)  
     - Tech Lead validates each access: **Needed for the current project?** (Yes/No/Modify)  
     - If **Not needed:** access removed on the same day  
     - If **Modify:** new scope configured, old one revoked  
     - If **Yes:** maintained with dated confirmation  
+- [ ] Privileged and administration accounts of the supporting systems dedicated and individual, separate from everyday-use accounts, with multi-factor authentication and logging of actions (GOV-016)  
+- [ ] At L2/L3: privileged access granted on a need basis and time-limited (*just-in-time*); emergency access (*break-glass*) logged and reviewed; administration consoles restricted to those who administer (GOV-016)  
+- [ ] At L3: automated privileged access management (PAM) and logging of privileged sessions (GOV-016)  
+- [ ] Service provider connections authorised and time-limited (GOV-016)  
 - [ ] Review checklist completed and digitally signed by the Tech Lead + Security Champion  
-- [ ] Notification sent to each contractor informing them of the review outcome  
+- [ ] Notification sent to each holder informing them of the review outcome  
 - [ ] If access is removed: clear notification indicating the reason and completion date  
 - [ ] Record of changes documented in the audit trail (Git logs, IAM change log, etc.)  
 - [ ] Consolidated report (% of access maintained, % removed) delivered to the AppSec Engineer  
 
 :::
 
-**Artefacts & evidence.** List of contractors and access, Signed checklist, Notifications sent, Git/IAM change logs, Consolidated report, Sign-off
+**Artefacts & evidence.** List of identities and access by type, Signed checklist, Notifications sent, Git/IAM change logs, Record of privileged and *break-glass* access, Consolidated report, Sign-off
+
+> **Reference:** `GOV-016` covers the privileged and administration accounts of the systems that support the application; what the application itself imposes on its administrators belongs to [Ch. 02](/sbd-toe/sbd-manual/requisitos-seguranca/aplicacao-lifecycle) (`ACC-004`, `AUT-001`). The cadences for internal identities and privileged accounts are a choice of the Manual (`GOV-014`).
 
 **Proportionality.**  
 | L1 | L2 | L3 |
 |----|----|----|
-| Half-yearly | Quarterly | Quarterly |
+| Contractors half-yearly; internal annual; privileged quarterly (dedicated accounts, MFA, logging of actions) | Contractors and privileged quarterly; internal half-yearly; + *just-in-time* and *break-glass* logged | All quarterly; + PAM and logging of privileged sessions |
 
 **Integration into the SDLC.**
 | Phase | Trigger | Responsible | SLA |
 |---|---|---|---|
-| Validation | Schedule (quarterly), Project change, Incident | Security Champion (coordination) + Tech Lead (validation of need) + DevOps / SRE (technical changes) | Review started and completed within **1 week** |
+| Validation | Schedule by identity type (contractors: half-yearly L1, quarterly L2/L3; internal: annual L1, half-yearly L2, quarterly L3; privileged: quarterly), Project change, Incident | Security Champion (coordination) + Tech Lead (validation of need) + DevOps / SRE (technical changes) | Review started and completed within **1 week** |
 
 **Useful links.**  
 - [Technical Preparation - US-15](#us-15---preparação-técnica-e-validação-de-contractors-pré-acesso)  
 - [Offboarding - US-17](#us-17---offboarding-seguro-de-contractors-e-rescisão-de-fornecedores)  
 - [Authentication and Access Requirements - Ch. 02](/sbd-toe/sbd-manual/requisitos-seguranca/aplicacao-lifecycle)  
-- Canonical grounding: [`GOV-014`](./addon/catalogo-requisitos-governanca)  
+- Canonical grounding: [`GOV-014`, `GOV-016`](./addon/catalogo-requisitos-governanca)  
 
 ---
 
@@ -893,7 +948,7 @@ As **Security Champion + Tech Lead**, I want **to collect structured post-projec
 **Integration into the SDLC.**
 | Phase | Trigger | Responsible | SLA |
 |---|---|---|---|
-| Operation | Offboarding initiated (US-17) | Security Champion (coordination) + Tech Lead + AppSec Engineer (completion) | Feedback completed within **3 working days** after the end of the contract |
+| Operations | Offboarding initiated (US-17) | Security Champion (coordination) + Tech Lead + AppSec Engineer (completion) | Feedback completed within **3 working days** after the end of the contract |
 
 **Useful links.**  
 - [Offboarding - US-17](#us-17---offboarding-seguro-de-contractors-e-rescisão-de-fornecedores)  
@@ -923,6 +978,7 @@ As **GRC / Compliance + Procurement** with support from **Legal**, I want each c
   **Then** a review runs (`appsec` + `grc`) before the *cutover*; without adequate notification, a proactive review is triggered
 
 **Checklist.**
+- [ ] Universal clauses of [US-02](#us-02---cláusulas-contratuais-de-segurança) (Policy 33 §4.1) applied at all levels: the model provider is a supplier
 - [ ] *Data retention*: declared (preference for zero retention for sensitive data); compatible with the classification of the data the system sends
 - [ ] *Training opt-out*: contracted when applicable; declared when "opt-out by default"
 - [ ] **Processing location**: documented; compliant with GDPR Art. 44–49 when there is personal data; clauses for *international transfers* when applicable
@@ -945,7 +1001,7 @@ As **GRC / Compliance + Procurement** with support from **Legal**, I want each c
 **⚖️ Proportionality.**
 | Level | Mandatory? | Adjustments |
 |---|---|---|
-| L1 | Recommended | Minimum clauses: location + zero retention for sensitive data |
+| L1 | Recommended (AI-specific clauses; Policy 33 §10.7, Policy 39 §8, DEP-014) | Location + zero retention for sensitive data; the universal clauses of [US-02](#us-02---cláusulas-contratuais-de-segurança) (Policy 33 §4.1) are already mandatory |
 | L2 | Yes | Detailed clauses: retention, opt-out, location, SLA, basic audit rights |
 | L3 | Yes | Detailed clauses + operational audit rights + AI Act Article 53 (and Article 55, if the model has systemic risk) when GPAI; Legal review mandatory |
 
@@ -953,8 +1009,8 @@ As **GRC / Compliance + Procurement** with support from **Legal**, I want each c
 | Phase | Trigger | Responsible | SLA |
 |---|---|---|---|
 | Pre-onboarding | Adoption of a new AI provider | GRC / Compliance + Procurement + Legal | Before operational use |
-| Operation | Change notification by the provider | AppSec Engineer + GRC / Compliance | According to the contractual SLA; pre-*cutover* |
-| Periodic review | Cadence by risk level | GRC / Compliance | L1 annual / L2 half-yearly / L3 quarterly |
+| Operations | Change notification by the provider | AppSec Engineer + GRC / Compliance | According to the contractual SLA; pre-*cutover* |
+| Periodic review | Cadence by risk level | GRC / Compliance | L1 annual / L2 half-yearly / L3 quarterly; this is the review of the provider's clauses, distinct from the general reassessment of suppliers (Policy 33 §10.7) |
 | Discontinuation | Provider removed from the list | GRC / Compliance + DevOps / SRE | Migration plan before operational removal |
 
 **Useful links.**
@@ -1016,6 +1072,63 @@ As **GRC / Compliance** with the support of **CISO + Executive Management**, I w
 
 ---
 
+### US-23 - Coordinated vulnerability disclosure {#us-23---divulgação-coordenada-de-vulnerabilidades}
+
+Vulnerabilities that arrive from outside do not pass through the internal scanners: without a known channel and response deadlines, they are lost or become public before the fix.
+
+**Context.** `GOV-015` (mandatory from L1) requires a published coordinated vulnerability disclosure policy, with the scope of the systems covered and a channel for receiving external reports (e.g. `security.txt` according to RFC 9116, or a dedicated address); receipt is acknowledged and the initial assessment is carried out within defined deadlines (a choice of the Manual: acknowledgement within 5 working days, initial assessment within 15 days). Confirmed reports are handled as findings, affected users are informed of the fix or mitigation and disclosure is coordinated with the author of the report. The policy does not require rewards (*bug bounty*).
+
+:::userstory
+**Story.**
+As an **AppSec Engineer**, with **GRC / Compliance**, I want to publish a vulnerability reporting channel and handle each external report within defined deadlines, so that no report is lost or becomes public before the fix, and affected users are informed of the fix or mitigation.
+
+**Acceptance criteria (BDD).**
+- **Given** an application on its way to go-live
+  **When** the release is prepared
+  **Then** the coordinated disclosure policy and the reporting channel are published, with the scope of the systems covered
+- **Given** an external report received
+  **When** the defined deadlines run
+  **Then** receipt is acknowledged within 5 working days and the initial assessment is carried out within 15 days
+- **Given** a confirmed report
+  **When** it is recorded
+  **Then** it is handled as a finding, with the SLAs of Policy 19 §4.3, and disclosure is coordinated with the author of the report
+- **Given** a reported vulnerability that is being actively exploited
+  **When** it is confirmed
+  **Then** GRC / Compliance decides on the regulatory notification track of Policy 32 §6
+
+**Checklist.**
+- [ ] Coordinated disclosure policy published, with the scope of the systems covered
+- [ ] Reporting channel published (`security.txt` according to RFC 9116, or a dedicated address)
+- [ ] Receipt acknowledged within 5 working days and initial assessment within 15 days
+- [ ] Confirmed reports handled as findings, with the SLAs of Policy 19 §4.3
+- [ ] Affected users informed of the fix or mitigation
+- [ ] Disclosure coordinated with the author of the report
+- [ ] Actively exploited vulnerability routed to GRC / Compliance for the track of Policy 32 §6
+
+:::
+
+**Artefacts & evidence.** Published coordinated disclosure policy; `security.txt` or dedicated address; register of reports with dates of receipt, acknowledgement and initial assessment; findings linked to confirmed reports; communication to affected users; GRC / Compliance decision on regulatory notification, where applicable.
+
+> **Reference:** The acknowledgement and initial assessment deadlines are a choice of the Manual (`GOV-015`); an applicable regime may set others. The management of findings follows Ch. 10 (`TST-003`) and regulatory notification follows [Policy 32 §6](/sbd-toe/assets/policies/policy-irp#6-notificação-regulatória).
+
+**Proportionality L1–L3.**
+| L1 | L2 | L3 |
+|----|----|----|
+| Mandatory | Mandatory | Mandatory |
+
+**Integration into the SDLC.**
+| Phase | Trigger | Responsible | SLA |
+|------|---------|-------------|-----|
+| Release | Preparation of the go-live | AppSec Engineer + GRC / Compliance | Channel and policy published before go-live |
+| Operations | External report received | AppSec Engineer | Acknowledgement within 5 working days; initial assessment within 15 days; fix within the SLAs of Policy 19 §4.3 |
+| Operations | Reported vulnerability actively exploited | GRC / Compliance | In line with Policy 32 §6 |
+
+**Useful links.**
+- [Governance Requirements Catalogue (GOV-015)](/sbd-toe/sbd-manual/governanca-contratacao/addon/catalogo-requisitos-governanca)
+- [Testing Strategy Policy (§4.3)](/sbd-toe/assets/policies/policy-estrategia-testes#43-slas-de-triagem-e-resolução)
+
+---
+
 ## 📦 Expected artefacts {#-artefactos-esperados}
 
 | Artefact | Evidence |
@@ -1034,6 +1147,7 @@ As **GRC / Compliance** with the support of **CISO + Executive Management**, I w
 | SbD-ToE Governance Policy | Approved document, Approval authority levels, Decision template |
 | Centralised compliance checklist | Versioned file per app (YAML/MD), Git history |
 | Supplier reassessment schedule | Quarterly/half-yearly/annual planning, Automatic notifications |
+| Coordinated disclosure policy and reporting channel | `security.txt` or dedicated address, register of reports with deadlines |
 
 ---
 
@@ -1041,26 +1155,27 @@ As **GRC / Compliance** with the support of **CISO + Executive Management**, I w
 
 | Practice | L1 | L2 | L3 |
 |---------|----|----|----|
-| Formal exceptions with approval authorities | Mandatory (formal record; approval by the application manager) | Mandatory | Mandatory |
-| Contractual clauses | Mandatory (minimum clauses) | Mandatory | Mandatory + audits |
+| Formal exceptions with approval authorities | Mandatory (formal record; approval authority of Policy 05 §6) | Mandatory | Mandatory |
+| Contractual clauses | Mandatory (minimum clauses) | Mandatory + prior notification of changes (SaaS and API) | Mandatory + audits + prior notification of changes (SaaS and API) |
 | Continuous supplier validation | Optional | Mandatory (annual) | Mandatory |
 | Organisational traceability | Basic | Mandatory | Mandatory |
 | Governance KPIs | Basic | Mandatory | Mandatory |
-| Formal supplier validation flow | Mandatory (questionnaire or checklist) | Mandatory | Mandatory |
+| Formal supplier validation flow | Mandatory (questionnaire or checklist) | Mandatory | Mandatory + SBOM, incident notification SLA and formal right to audit |
 | Continuous review of exceptions | Basic | Mandatory | Mandatory |
 | Compliance repository per app | Basic | Mandatory | Mandatory |
 | Formal designation of security owners | Mandatory | Mandatory | Mandatory |
 | Periodic compliance validation | Annual | Half-yearly | Quarterly |
 | Maturity KPIs and executive reporting | Basic | Mandatory | Mandatory |
-| Formal governance model | Mandatory (model approved by senior management) | Mandatory (+ approval authorities per level) | Mandatory |
+| Formal governance model | Mandatory (model approved by senior management, with the approval authorities of Policies 05 §6 and 03 §7) | Mandatory | Mandatory |
 | Centralised checklist per chapter | Basic | Mandatory | Mandatory |
 | Post-onboarding supplier reassessment | Annual | Annual / critical event | Half-yearly / critical event |
 | **Technical preparation of contractors** | Basic | Mandatory | Mandatory + validated quiz |
-| **Pre-access training track** | Basic | Mandatory | Mandatory + 80% score |
+| **Pre-access training track** | Basic | Mandatory + 80% score | Mandatory + 80% score |
 | **Secure offboarding** | Basic | Mandatory | Mandatory + audit trail |
 | **Continuous supplier monitoring** | No | Recommended | Mandatory |
-| **Quarterly access review (contractors)** | Half-yearly | Quarterly | Quarterly |
+| **Periodic access review (contractors, internal, privileged)** | Contractors half-yearly; internal annual; privileged quarterly | Contractors and privileged quarterly; internal half-yearly | Quarterly |
 | **Post-project feedback** | Optional | Recommended | Mandatory |
+| **Coordinated vulnerability disclosure** | Mandatory | Mandatory | Mandatory |
 
 ---
 

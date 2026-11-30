@@ -32,16 +32,16 @@ sbdtoe_sources:
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/02-requisitos-seguranca/addon/02-lista-requisitos-base.md
-  source_sha256: 0eddbc83d11db2c4a82498272df924e7800dad4537520f79f34983fb9f50af9f
-  source_commit: 337f35907d0d875da1c2e319bcc2b25824af3410
-  target_sha256: 4089f0281eabad287205b5666714a2b1e0904ae1ef6ca543d9ffab2d3a52682e
+  source_sha256: d1c54c8d45d91dc9999c216fe14824e692cf8dee6aa447814ef28392ad9832e6
+  source_commit: fc4134671710302ac64d4de95439a7cfd336f0f1
+  target_sha256: e00c7d9a4c913b5cabb50a5853727a97224d726342321eaedbb96c8c1955e3cf
   engine: claude-opus-5-5
   prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, avaliacao, capacitacao, chapter_role, cycle_iteration, esquema_regime, framework_source_corpus, lifecycle_phase, mapping, maturity, mcp_reading_programa, normative_empirical, practitioner_manual, programme_line, requirement_runtime, risk_level, role_tech_lead, sbdtoe_sbd, schema, threat, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: b5b719bdacb01d3e004a1446e0d542ec14541a3d0bda952c9470360d990c028a
-  translated_at: 2026-09-28T10:46:23Z
-  stamped_at: 2026-09-28T10:46:23Z
+  translated_at: 2026-11-27T19:36:52Z
+  stamped_at: 2026-11-27T19:36:52Z
   reviewed_by: null
 ---
 
@@ -94,6 +94,8 @@ For instantiation in a project and the operational traceability naming (`SEC-Lx-
 | - | Not applicable or not mandatory at this level |
 
 Levels are cumulative: L3 includes all L1 and L2 requirements; L2 includes all L1 requirements.
+
+The L1/L2/L3 columns of this catalogue, and those of the catalogues of the other chapters, set the minimum for each level. A user story may require more than the catalogue, provided that the theme's policy and the chapter's proportionality tables say the same as the story.
 
 ---
 

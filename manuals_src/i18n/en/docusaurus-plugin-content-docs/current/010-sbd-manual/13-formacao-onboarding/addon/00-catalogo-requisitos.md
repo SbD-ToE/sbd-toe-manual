@@ -8,16 +8,16 @@ sidebar_position: 0
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/13-formacao-onboarding/addon/00-catalogo-requisitos.md
-  source_sha256: aade3ceaa9c6d496d4d38dbaf5137ee82bddf8ddeb53b6a8a762b9144f4cc18d
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
-  target_sha256: 5ae51320c0d54984a2a3024cb414ce4164722181b754b63bf2ce6352c83f36fb
-  engine: claude-fable-5-1
+  source_sha256: c3b78ba04eae09f3ae9d45e5e46fc25dcc201cf5005761464a5a024cee9a40cb
+  source_commit: 2508c65ecac8dee1ff3a084eedb9d7715b868a90
+  target_sha256: 37bb0eab1e98d7c28a00eab507aa19e71d89c60dd3bca3e6e401faa1b2e7ba51
+  engine: claude-opus-5-5
   prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [avaliacao, capacitacao, chapter_role, cycle_iteration, lifecycle_phase, mapping, mcp_reading_programa, papel_suporte, programme_line, requirement_runtime, risk_level, role_tech_lead, sbdtoe_sbd, traceability, trilho_formativo, validation_evaluation]
   glossary_sha256: e0a2c35ef2ba38a7e24fa5a77ca5b923d3765b684717dcde3ea7cbec8c622e60
-  translated_at: 2026-09-26T11:44:15Z
-  stamped_at: 2026-09-26T18:35:51Z
+  translated_at: 2026-11-27T19:37:09Z
+  stamped_at: 2026-11-27T19:37:09Z
   reviewed_by: null
 ---
 
@@ -64,7 +64,7 @@ Requirements ensuring that the security competence of the teams is proportional 
 | TRN-004 | Access to critical environments conditional on validated onboarding | ✔ | ✔ | ✔ | Access to repositories, production pipelines or environments classified as L2+ is conditional on evidence of valid security onboarding; the condition is verifiable — the onboarding record is checked in the access onboarding process; access without valid onboarding is blocked or escalated to the security owner. |
 | TRN-005 | Continuous security training for teams on L2 and L3 projects | - | ✔ | ✔ | Staff on L2+ projects receive continuous security training — at least one relevant session or module per half-year (L2) or quarter (L3); continuous training covers the evolution of threats, new attack techniques relevant to the context and policy updates; participation is recorded and traceable. |
 | TRN-006 | Training content versioned and updated after defined triggers | - | ✔ | ✔ | Training and onboarding content has explicit version control; it is reviewed and updated after relevant security incidents, policy changes or the identification of new classes of vulnerabilities in the project context; the version of the content administered is traceable to each member of staff's training record. |
-| TRN-007 | Equivalent security onboarding for third parties and contractors | ✔ | ✔ | ✔ | Third parties, contractors and partners with access to code, pipelines or sensitive data complete security onboarding equivalent to that of internal staff, proportional to their access profile; the validation and recording process is the same; the absence of valid onboarding blocks access. |
+| TRN-007 | Equivalent security onboarding for third parties and contractors | rec. | ✔ | ✔ | Third parties, contractors and partners with access to code, pipelines or sensitive data complete security onboarding equivalent to that of internal staff, proportional to their access profile; the validation and recording process is the same; the absence of the mandatory steps for the level blocks access. At L1 the training track is recommended; at L2/L3 it is mandatory. The statement of responsibility and confidentiality is mandatory at all levels (Policy 33 §5.1). |
 | TRN-008 | Formal Security Champions programme in L3 teams | - | - | ✔ | Teams on L3 projects have one or more formally designated Security Champions — with a documented role, defined responsibilities, access to AppSec resources and participation in a community of practice or equivalent; the Champion does not replace centralised AppSec, but amplifies security competence within the team; the designation is traceable and kept up to date. |
 | TRN-009 | Training KPIs defined, collected and acted upon | - | ✔ | ✔ | Training effectiveness KPIs are defined, collected periodically and analysed — including at least: % onboarding coverage per team, pass rate in objective validations, average onboarding time and content update rate; deviations from defined thresholds generate corrective action with an owner and a deadline. |
 

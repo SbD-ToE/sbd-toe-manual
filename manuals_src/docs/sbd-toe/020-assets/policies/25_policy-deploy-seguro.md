@@ -42,7 +42,7 @@ Antes de iniciar qualquer deploy em staging ou produção, o pipeline deve verif
 | Verificação | L1 | L2 | L3 |
 |---|---|---|---|
 | Artefacto identificado por digest SHA256 (não por tag flutuante) | Recomendado | Obrigatório | Obrigatório |
-| Assinatura do artefacto válida (Cosign ou equivalente) | Recomendado | Obrigatório | Obrigatório + bloqueio automático |
+| Assinatura do artefacto válida (Cosign ou equivalente) | Obrigatório: hash do artefacto verificado (assinatura recomendada) | Obrigatório | Obrigatório + bloqueio automático |
 | SBOM associado ao artefacto presente e acessível | Recomendado | Obrigatório | Obrigatório |
 | Artefacto é o mesmo que passou pelos gates de segurança (sem rebuild) | Recomendado | Obrigatório | Obrigatório |
 | Gate de segurança pré-release com resultado APROVADO | Recomendado | Obrigatório | Obrigatório |

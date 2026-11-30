@@ -8,16 +8,16 @@ sidebar_position: 25
 translation:
   source_locale: pt
   source_path: 020-assets/policies/25_policy-deploy-seguro.md
-  source_sha256: c019be1545d119976344dba223d1ba54aba8533d2edaef5587ce9998346585e5
-  source_commit: 50f5914ebc90e4135e6678b2278709d5082dd237
-  target_sha256: a6665a449061e53d6a2b65a60a15c02ab15605f6d4e1fa0bc8930df1e297a1a5
+  source_sha256: ba7e4f0ab7fe5eb7504e481d4b741bcdee984bf47af8472071fbd1b8ba7e4e20
+  source_commit: f946f20f605cd7661d64b0cff2ba99366d94a274
+  target_sha256: 5f7db3c6d2c854f2c23672979ddb0e924a304625906d60f8da3e21f6c0b959aa
   engine: claude-opus-5-5
   prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [framework_source_corpus, practitioner_manual, provenance, role_tech_lead, sbdtoe_sbd, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 4a2a7b0692910162a880f92df27cb308ba85deaadfe00adee7f96599f0985bdd
-  translated_at: 2026-09-27T07:06:18Z
-  stamped_at: 2026-09-27T07:06:18Z
+  translated_at: 2026-11-27T19:37:15Z
+  stamped_at: 2026-11-27T19:37:15Z
   reviewed_by: null
 ---
 
@@ -56,7 +56,7 @@ Before starting any deploy to staging or production, the pipeline must verify:
 | Verification | L1 | L2 | L3 |
 |---|---|---|---|
 | Artefact identified by SHA256 digest (not by floating tag) | Recommended | Mandatory | Mandatory |
-| Valid artefact signature (Cosign or equivalent) | Recommended | Mandatory | Mandatory + automatic blocking |
+| Valid artefact signature (Cosign or equivalent) | Mandatory: verified artefact hash (signing recommended) | Mandatory | Mandatory + automatic blocking |
 | SBOM associated with the artefact present and accessible | Recommended | Mandatory | Mandatory |
 | Artefact is the same one that passed the security gates (no rebuild) | Recommended | Mandatory | Mandatory |
 | Pre-release security gate with an APPROVED result | Recommended | Mandatory | Mandatory |

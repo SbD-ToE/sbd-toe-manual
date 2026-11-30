@@ -39,17 +39,17 @@ Ajudar **Developers e QA** no dia-a-dia, garantir que **checklists de segurança
 **Mentorar e evangelizar** a equipa em práticas de segurança. Liderar sessões de threat modeling por feature, épico ou refactor.
 
 **User Stories:**
-- [US-06: Threat modeling por feature/épico/refactor](/sbd-toe/sbd-manual/formacao-onboarding/aplicacao-lifecycle#us-06---code-clinics-estruturadas-e-recorrentes) - Security Champion lidera análise de ameaças (referenciada como Developer no lifecycle)
+- [US-07: Threat Modeling Peer-led e Rotativo](/sbd-toe/sbd-manual/formacao-onboarding/aplicacao-lifecycle#us-07---threat-modeling-peer-led-e-rotativo) - Security Champion lidera análise de ameaças (referenciada como Developer no lifecycle)
 
 ### Cap. 14 - Governança e Contratação {#cap-14---governança-e-contratação}
 Ser **owner de segurança designado** para aplicações críticas. Executar processo estruturado de preparação de contractors, executar offboarding seguro, rever periodicamente o acesso (semestral em L1, trimestral em L2/L3), recolher feedback pós-projeto.
 
 **User Stories:**
-- [US-05: Designação formal de Security Champion](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-05---kpis-de-governação) - Responsabilização clara (com Gestão Executiva)
-- [US-11: Preparação técnica de contractors](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-11---consolidação-de-kpis-de-governação-e-maturidade) - Garantir preparação antes de acesso (com RH / PeopleOps)
-- [US-12: Offboarding seguro](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-12---formaliza%C3%A7%C3%A3o-de-modelo-de-governa%C3%A7%C3%A3o-por-n%C3%ADvel-de-risco) - Revogar acesso completamente (com RH / PeopleOps / DevOps / SRE)
-- [US-15: Revisão trimestral de acesso](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-15---preparação-técnica-e-validação-de-contractors-pré-acesso) - Manter least privilege (com Tech Lead)
-- [US-16: Feedback pós-projeto](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-16---trilho-de-formação-obrigatória-pré-acesso-contractors) - Informar re-hire (com Tech Lead)
+- [US-09: Designação formal de owners de segurança por aplicação](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-09---designação-formal-de-owners-de-segurança-por-aplicação) - Responsabilização clara (com Gestão Executiva)
+- [US-15: Preparação Técnica e Validação de Contractors pré-Acesso](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-15---preparação-técnica-e-validação-de-contractors-pré-acesso) - Garantir preparação antes de acesso (com RH / PeopleOps)
+- [US-17: Offboarding Seguro de Contractors e Rescisão de Fornecedores](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-17---offboarding-seguro-de-contractors-e-rescisão-de-fornecedores) - Revogar acesso completamente (com RH / PeopleOps / DevOps / SRE)
+- [US-19: Revisão Periódica de Acesso: Contractors, Identidades Internas e Contas Privilegiadas (Least Privilege)](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-19---revisão-trimestral-de-acesso-de-contractors-least-privilege) - Manter least privilege (com Tech Lead)
+- [US-20: Feedback Pós-Projeto e Rating de Contractors](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-20---feedback-pós-projeto-e-rating-de-contractors) - Informar re-hire (com Tech Lead)
 
 ---
 

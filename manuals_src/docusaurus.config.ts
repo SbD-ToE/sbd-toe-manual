@@ -1,5 +1,8 @@
 import type {Config} from '@docusaurus/types';
 import {themes as prismThemes} from 'prism-react-renderer';
+import rehypeSeccoes from './src/plugins/seccoes/index.js';
+import rehypePaineis from './src/plugins/paineis/index.js';
+import rehypeCobertura from './src/plugins/cobertura/rehype.js';
 
 const sidebarPath = './sidebars-sbd-toe.ts';
 
@@ -64,7 +67,15 @@ const config: Config = {
 
   // Mapa do ciclo de vida: índice das user stories e rota /ciclo-de-vida (SHI-152 §4).
   // Um nome de fase que não esteja em src/data/mapa-fases.json faz falhar o build ('warn' põe-no em Transversal).
-  plugins: [['./src/plugins/ciclo-de-vida', {onUnknownPhase: 'throw'}]],
+  // Cobertura normativa (n62): conta as obrigações por força em _matriz/*.yaml para o painel da entrada do cross-check
+  // e as fichas das introduções; o build falha se o esquema das matrizes mudar. Factos: números da faixa do TL;DR.
+  // Políticas (n63): os capítulos que citam cada política (páginas policies-relevantes), para a ficha e o índice.
+  plugins: [
+    ['./src/plugins/ciclo-de-vida', {onUnknownPhase: 'throw'}],
+    './src/plugins/cobertura',
+    './src/plugins/factos',
+    './src/plugins/politicas',
+  ],
 
   presets: [
     [
@@ -81,9 +92,19 @@ const config: Config = {
             keywords: ['userstory'],
             extendDefaults: true,
           },
+          // Cada H2 de topo e o que se segue numa <section class="sl-sec"> (n61, padrões em custom.css §1b e §14).
+          // `versao` sobe a cada mudança em src/plugins/seccoes: a cache do webpack (node_modules/.cache) só se
+          // invalida quando este ficheiro muda, e sem isso o build reaproveitava o MDX compilado pelo plugin antigo.
+          // Depois das secções, os painéis (n62) põem os componentes de src/components/Paineis nas páginas que os usam
+          // (TL;DR, entrada do cross-check e introduções dos regulamentos; no n63, papéis, checklists e políticas);
+          // `versao` como acima, para src/plugins/paineis.
+          // Por fim, a secção #cobertura dos «Requisitos aplicáveis» (n75): <CoberturaRegulamento> no lugar das três
+          // listas; `versao` como acima, para src/plugins/cobertura/rehype.js e dados.js.
+          rehypePlugins: [[rehypeSeccoes, {versao: 3}], [rehypePaineis, {versao: 5}], [rehypeCobertura, {versao: 1}]],
         },
         pages: {
           path: 'src/pages',
+          rehypePlugins: [[rehypeSeccoes, {versao: 3}], [rehypePaineis, {versao: 5}]],
         },
         blog: false,
         theme: {

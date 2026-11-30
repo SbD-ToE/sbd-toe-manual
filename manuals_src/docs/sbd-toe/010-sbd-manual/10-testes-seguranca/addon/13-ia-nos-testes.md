@@ -195,6 +195,8 @@ Qualquer patch gerado com IA:
 
 Os controlos C1–C4 cobrem o caso em que **a IA assiste** quem testa. Quando o sistema **inclui um agente AI em produção** (ou quando o agente é parte do processo de teste, e.g. um auditor de PR automatizado), precisamos de testar **o agente em si** — o mesmo princípio que aplica-se a qualquer outro componente crítico. A esta classe de testes chama-se *eval suites*; não substituem SAST/DAST/SCA, complementam-nos para a fatia agentic.
 
+O mesmo vale para um **componente AI/ML em produção sem nível de autonomia** (ex.: RAG, chatbot): o seu comportamento muda com o modelo, o dataset ou o *prompt* sem mudar o código. Nesse caso, os princípios seguintes aplicam-se e a proporcionalidade é a do nível de criticidade da aplicação, conforme a [Política 39 §8](/sbd-toe/assets/policies/policy-ai-bom-supply-chain#8-proporcionalidade-por-nível-de-criticidade): a *eval suite* é recomendada em L1 e obrigatória em L2 e L3, como *gate* em cada mudança de versão maior do modelo, do dataset ou do *prompt* (Política 39 §5). A tabela «Composição mínima por nível», por nível de autonomia (A1–A4), aplica-se a agentes.
+
 #### Princípios das *eval suites* {#princípios-das-eval-suites}
 
 1. **Regressão de prompt como regressão de funcionalidade.** Cada mudança ao *system prompt*, *skill file*, *agent file* ou versão do modelo é tratada como mudança que pode degradar o comportamento; corre-se a *eval suite* antes do *merge* — exactamente como corremos testes de regressão antes de mudanças de código.

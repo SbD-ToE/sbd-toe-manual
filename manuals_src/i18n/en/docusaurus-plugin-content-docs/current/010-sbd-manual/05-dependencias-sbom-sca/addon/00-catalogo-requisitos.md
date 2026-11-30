@@ -8,16 +8,16 @@ sidebar_position: 0
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/05-dependencias-sbom-sca/addon/00-catalogo-requisitos.md
-  source_sha256: 88f230ccf8f5e642879fe0f2103f925416318ab0c9d10e0e4f0f6f14d6b6d8b8
-  source_commit: a7cc396e338fab4654022c3d9077a3472e358da2
-  target_sha256: 1238462c75645b12e31e907c4a2b93892e0c11f3c98921859fe01e427e3cfcd3
+  source_sha256: 6823451e5b8d5393f1b834ebbb90771200e3a33101c9848be693b414090fff72
+  source_commit: a9d834edc23a9a562f98dd5781fe9afcfcfef81a
+  target_sha256: 05c953a7a9c7749ac660dc0d5a452aef3fc16226d2c47d8420eaff83525a01aa
   engine: claude-opus-5-5
   prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, cycle_iteration, esquema_regime, framework_source_corpus, lifecycle_phase, mapping, mcp, plain_rag, practitioner_manual, provenance, requirement_runtime, risk_level, sbdtoe_sbd, traceability, verificacao_check, verification_taxonomy]
   glossary_sha256: e7ba97c1aa6ad5aceda3c6fc13a15a3a4be183c2b0fc6b9a8929cf71d8b88c14
-  translated_at: 2026-09-27T15:08:30Z
-  stamped_at: 2026-09-27T15:08:30Z
+  translated_at: 2026-11-27T19:36:55Z
+  stamped_at: 2026-11-27T19:36:55Z
   reviewed_by: null
 ---
 
@@ -44,6 +44,7 @@ For project instantiation and the operational nomenclature (`SEC-Lx-DEP-CODIGO`)
 | Symbol | Meaning |
 |---------|-------------|
 | ✔ | Mandatory requirement at this level |
+| rec. | Recommended for this level, not mandatory |
 | - | Not applicable or not mandatory at this level |
 
 The levels are cumulative: L3 includes all L1 and L2 requirements; L2 includes all L1 requirements.
@@ -66,9 +67,9 @@ Requirements that guarantee that all third-party dependencies are known, analyse
 | DEP-008 | Automated updates with impact analysis | - | ✔ | ✔ | Update bot active (e.g. Dependabot, Renovate); PRs generated automatically with semver impact information, changelogs and tests; human intervention mandatory for breaking changes; automatic integration (*auto-merge*) allowed only for *patch* or security updates, with all mandatory gates green, a traceable record and declared in the update policy; *minor* and *major* updates require human review. |
 | DEP-009 | Detection of unintended or emergent dependencies | - | - | ✔ | Defined process to detect dependencies introduced via tooling, code generation, pipelines or runtime loading; inventory boundaries documented; deviations detected and handled. |
 | DEP-010 | SBOM → vulnerability → fix traceability | - | ✔ | ✔ | Traceable evidence from the component identified in the SBOM to the associated CVE and to the action taken (fix PR, version update or formalised exception with justification and review date); sources of vulnerability information defined (public databases, supplier advisories, CSIRTs) and reviewed at planned intervals. |
-| DEP-011 | Inventory and provenance of AI/ML dependencies | - | ✔ | ✔ | Systems with AI/ML components have a dedicated inventory of AI dependencies: (1) base models with version, artefact hash and source (model registry, fine-tuning provenance); (2) training and fine-tuning datasets with version, source and curation process; (3) MCP servers and tools exposed to agents with identifier, version and scope (`AML.T0110` AI Agent Tool Poisoning); (4) embedded prompts relevant to behaviour (system prompts, RAG templates) with version and owner. The inventory is generated per build and integrated into the main SBOM (DEP-001); upstream incidents in models, datasets or MCP servers (LLM03-2025 Supply Chain, `AML.T0010` AI Supply Chain Compromise) trigger the same triage process as DEP-002/DEP-007. |
-| DEP-012 | AI BOM generated per *build* in a standardised format | - | ✔ | ✔ | The AI/ML inventory (DEP-011) is materialised as an **AI BOM** in a standardised format per *build* — CycloneDX 1.6 with the `ml-bom` extension (published in 2024) is preferred, or a recognised equivalent (`ML-BOM`, `AIBOM`). The AI BOM is a *build* artefact (not a separate analysis), versioned, and linked to the main SBOM. It includes models, datasets, MCP servers/tools and embedded prompts with *pinned* version, hash, *provider* and licence. |
-| DEP-013 | Explicit *pinned* version for AI models and providers | - | ✔ | ✔ | AI models used in production or in a pipeline have an **explicit fixed version** — e.g. `claude-opus-4-7@sha:…` instead of `claude-latest`. Semver ranges, dynamic *aliases* (`latest`, `stable`) and unversioned references are **prohibited** in any environment that is not exploratory. A major version change by the provider requires a new *eval suite* (Ch. 10 §C5) and a review of the *threat model* (Ch. 03 US-11). Mitigates *AI Supply Chain Rug Pull* (`AML.T0109`). |
+| DEP-011 | Inventory and provenance of AI/ML dependencies | rec. | ✔ | ✔ | Systems with AI/ML components have a dedicated inventory of AI dependencies: (1) base models with version, artefact hash and source (model registry, fine-tuning provenance); (2) training and fine-tuning datasets with version, source and curation process; (3) MCP servers and tools exposed to agents with identifier, version and scope (`AML.T0110` AI Agent Tool Poisoning); (4) embedded prompts relevant to behaviour (system prompts, RAG templates) with version and owner. The inventory is generated per build and integrated into the main SBOM (DEP-001); upstream incidents in models, datasets or MCP servers (LLM03-2025 Supply Chain, `AML.T0010` AI Supply Chain Compromise) trigger the same triage process as DEP-002/DEP-007. |
+| DEP-012 | AI BOM generated per *build* in a standardised format | rec. | ✔ | ✔ | The AI/ML inventory (DEP-011) is materialised as an **AI BOM** in a standardised format per *build* — CycloneDX 1.6 with the `ml-bom` extension (published in 2024) is preferred, or a recognised equivalent (`ML-BOM`, `AIBOM`). The AI BOM is a *build* artefact (not a separate analysis), versioned, and linked to the main SBOM. It includes models, datasets, MCP servers/tools and embedded prompts with *pinned* version, hash, *provider* and licence. |
+| DEP-013 | Explicit *pinned* version for AI models and providers | ✔ | ✔ | ✔ | AI models used in production or in a pipeline have an **explicit fixed version** — e.g. `claude-opus-4-7@sha:…` instead of `claude-latest`. Semver ranges, dynamic *aliases* (`latest`, `stable`) and unversioned references are **prohibited** in any environment that is not exploratory. A major version change by the provider requires a new *eval suite* (Ch. 10 §C5) and a review of the *threat model* (Ch. 03 US-11). Mitigates *AI Supply Chain Rug Pull* (`AML.T0109`). |
 | DEP-014 | List of approved AI *providers* with risk classification | - | ✔ | ✔ | Providers of AI models (Anthropic, OpenAI, HuggingFace, the organisation's own self-hosted providers) used by the organisation are on an **approved list** with a risk classification and applicable contractual clauses (cross-link Ch. 14 — contracting of AI providers). Minimum approval criteria: zero retention for sensitive data where applicable; processing location compliant with GDPR Art. 44–49; contractually agreed audit; SLA for prior notification of version changes; declared compliance with AI Act Article 53 (and Article 55, if the model has systemic risk) if it supplies GPAI. The list is reviewed periodically according to the level of criticality. |
 
 ---

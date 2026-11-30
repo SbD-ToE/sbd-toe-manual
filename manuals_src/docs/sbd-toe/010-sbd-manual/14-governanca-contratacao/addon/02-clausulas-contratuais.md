@@ -89,8 +89,8 @@ O fornecedor permanece integralmente responsável pela conformidade, evidência 
 | Nível de Risco | Cláusulas adicionais recomendadas                                                                      |
 |----------------|--------------------------------------------------------------------------------------------------------|
 | **L1 (baixo)** | Compromisso genérico com boas práticas; política de notificação de incidentes                         |
-| **L2 (médio)** | Aplicação do Catálogo SbD-ToE; fornecimento de evidência técnica sob solicitação                      |
-| **L3 (elevado)** | Testes de segurança obrigatórios; SBOM entregue; SLA para correções críticas; direito formal de auditoria |
+| **L2 (médio)** | Aplicação do Catálogo SbD-ToE; fornecimento de evidência técnica sob solicitação; notificação prévia de alterações materiais e de descontinuação (fornecedores de SaaS e de API) |
+| **L3 (elevado)** | Testes de segurança obrigatórios; SBOM entregue; SLA para correções críticas; direito formal de auditoria; notificação prévia de alterações materiais e de descontinuação (fornecedores de SaaS e de API) |
 
 > 📘 Usar a matriz de aplicação de requisitos (Cap. 1 - Anexo 06) como base para decidir o nível contratual exigido.
 

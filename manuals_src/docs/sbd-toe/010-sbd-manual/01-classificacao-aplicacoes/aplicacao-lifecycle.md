@@ -58,11 +58,11 @@ Como **Developer / Scrum Master / Team Lead**, quero **classificar a aplicação
 **Critérios de aceitação (BDD).**
 - **Dado** uma aplicação nova ou em início de projeto  
   **Quando** aplico o modelo de classificação E+D+I  
-  **Então** obtenho uma pontuação por eixo e um nível global **L1–L3 definido, validado por AppSec Engineer e documentado**
+  **Então** obtenho uma pontuação por eixo e um nível global **L1–L3 definido, validado pela alçada da Política 02 §6.2 e documentado**
 
 **Critérios de aceitação (DoD).**
 - [ ] Modelo de classificação E+D+I aplicado à aplicação  
-- [ ] Nível de criticidade (L1–L3) definido e **validado por AppSec Engineer**  
+- [ ] Nível de criticidade (L1–L3) definido e **validado pela alçada da Política 02 §6.2** (em L1, Tech Lead ou AppSec Engineer)  
 - [ ] Documento de classificação registado e versionado em repositório Git  
 - [ ] Ferramentas de automação/assistência (incl. IA) identificadas e refletidas nos eixos E/D/I  
 - [ ] Controlos mínimos extraídos da matriz de risco e associados à aplicação  
@@ -85,7 +85,7 @@ Como **Developer / Scrum Master / Team Lead**, quero **classificar a aplicação
 **Proporcionalidade por risco.**
 | Nível | Obrigatório? | Ajustes |
 |---|---|---|
-| L1 | Sim | Classificação simplificada, apenas eixos principais |
+| L1 | Sim | Classificação simplificada, apenas eixos principais; validação por Tech Lead ou AppSec Engineer (Política 02 §6.2) |
 | L2 | Sim | Classificação completa com **validação formal por AppSec Engineer** |
 | L3 | Sim | Classificação formal, **validada por AppSec Engineer + GRC/Compliance e aprovada pelo CISO ou equivalente** |
 
@@ -164,6 +164,7 @@ Como **AppSec Engineer**, quero **rever a classificação de criticidade sempre 
   **Então** documento se o nível foi mantido ou alterado, com justificação técnica clara
 
 **Critérios de aceitação (DoD).**
+- [ ] Lista de critérios de reclassificação publicada e versionada, cada critério com o seu trigger: os triggers obrigatórios da Política 04 §4.1 (incluindo incidente de segurança relevante e alteração regulatória) e a mudança de modelo de ameaça (CLA-004)  
 - [ ] Trigger de revisão identificado e documentado  
 - [ ] Documento de classificação atualizado ou revalidado  
 - [ ] Justificação técnica registada (ex: "E aumentou de 1→2 por exposição a API pública")  
@@ -177,6 +178,7 @@ Como **AppSec Engineer**, quero **rever a classificação de criticidade sempre 
   - [ ] Impacto em E/D/I explicado
   - [ ] Se nível alterou: trilho de escalação documentado
   - [ ] Referência: [addon-11: Validação Assistida por Ferramentas](/sbd-toe/sbd-manual/classificacao-aplicacoes/addon/validacao-assistida-ferramentas)
+- [ ] Em L3, verificação de triggers registada em cada planeamento de iteração  
 
 :::
 
@@ -190,12 +192,13 @@ Como **AppSec Engineer**, quero **rever a classificação de criticidade sempre 
 |---|---|
 | L1 | Sim (por alteração relevante) |
 | L2 | Sim |
-| L3 | Sim |
+| L3 | Sim + verificação no planeamento de cada iteração (Política 04 §7) |
 
 **Integração no SDLC.**
 | Fase | Trigger | Responsáveis | SLA |
 |---|---|---|---|
 | Contínuo | Mudança arquitetura, dados ou exposição | **AppSec Engineer + Developer + GRC/Compliance + Product Owner** | Início ≤ 5 dias úteis após o trigger; conclusão ≤ 30 dias (Política 04) |
+| Planeamento | Planeamento de cada iteração (Sprint Planning, em Scrum), em L3: confirmar se ocorreu algum trigger na iteração anterior | **Developer + AppSec Engineer** | Antes de fechar o planeamento; trigger encontrado abre a revisão (Política 04 §7) |
 
 **Ligações úteis.**
 - [Ciclo de Vida do Risco](/sbd-toe/sbd-manual/classificacao-aplicacoes/addon/ciclo-vida-risco)  
@@ -215,14 +218,15 @@ Como **GRC/Compliance**, quero **registar o risco residual após aplicar os cont
 **Critérios de aceitação (BDD).**
 - **Dado** que alguns controlos não são aplicáveis ou foram excecionados  
   **Quando** documento as justificações técnicas e avalio risco residual  
-  **Então** registo a análise de forma auditável com **aprovação de AppSec Engineer e Gestão**
+  **Então** registo a análise de forma auditável, com **aprovação pela alçada da Política 03 §7**
 
 **Critérios de aceitação (DoD).**
 - [ ] Controlos não aplicados identificados explicitamente  
 - [ ] Justificação técnica detalhada registada (ex: "Requisito X não aplicável porque Y")  
 - [ ] **Risco residual avaliado contra limiares L1–L3** (ex: L2 máximo = risco médio)  
-- [ ] **Aprovação formal por AppSec Engineer documentada**  
-- [ ] **Em L3: aprovação adicional por Gestão Executiva/CISO**  
+- [ ] **Controlo compensatório definido e verificável** para o risco residual  
+- [ ] **Aprovação formal pela alçada da Política 03 §7** (por nível e severidade) documentada  
+- [ ] **Em L3: aprovação adicional por Gestão Executiva/CISO** (mais restritivo do que a política)  
 - [ ] Entrada em ferramenta GRC com audit trail  
 
 :::
@@ -232,13 +236,12 @@ Como **GRC/Compliance**, quero **registar o risco residual após aplicar os cont
 - Conteúdo: `id | controlo_não_aplicado | justificação | risco_residual | aprovadores | data`  
 - Evidência: assinatura digital, email de aprovação, ou registo versionado
 
-> **Referência:** Este US implementa [Cap 14-US-01: Processo formal de exceções]
-> no contexto de análise de risco residual. A aprovação formal e o TTL das exceções devem seguir a política master definida em Cap 14.
+> **Referência:** A aceitação de risco residual segue a alçada e a expiração da [Política 03](/sbd-toe/assets/policies/policy-aceitacao-risco) (§7–§8), com o TTL e o alerta da Política 05 §7; processo em [14-US-01](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-01---processo-formal-de-exceções-com-alçadas-por-nível-de-risco). As exceções a controlos seguem a [Política 05](/sbd-toe/assets/policies/policy-gestao-excecoes).
 
 **Proporcionalidade por risco.**
 | L1 | L2 | L3 |
 |----|----|----|
-| Opcional (se crítico) | Obrigatório | Obrigatório |
+| Obrigatório, com registo simplificado, sempre que haja controlo não aplicado ou risco residual a aceitar | Obrigatório | Obrigatório |
 
 **Integração no SDLC.**
 | Fase | Trigger | Responsáveis | SLA |
@@ -289,7 +292,7 @@ Como **QA**, quero **validar que os requisitos aplicáveis por nível de risco e
 **Integração no SDLC.**
 | Fase | Trigger | Responsáveis | SLA |
 |---|---|---|---|
-| Pré-Release | Aplicação pronta para go-live | **QA + AppSec Engineer + Gestão Executiva (L3)** | 2 dias úteis antes de deploy |
+| Pré-release | Aplicação pronta para go-live | **QA + AppSec Engineer + Gestão Executiva (L3)** | 2 dias úteis antes de deploy |
 
 **Ligações úteis.**
 - [Matriz de Controlos por Risco](/sbd-toe/sbd-manual/classificacao-aplicacoes/addon/matriz-controlos-por-risco)  
@@ -393,7 +396,9 @@ Como **AppSec Engineer**, quero **rever a classificação com cadência fixa (L1
 |---|---|---|
 | L1 | 12 meses | Obrigatório |
 | L2 | 6 meses | Obrigatório |
-| L3 | 3 meses (ou por sprint) | Obrigatório |
+| L3 | 3 meses | Obrigatório |
+
+> A verificação por iteração em L3 está na [US-03](#us-03---revisão-por-alteração-relevante-event-based) (Política 04 §7).
 
 **Integração no SDLC.**
 | Fase | Trigger | Responsáveis | SLA |
@@ -407,7 +412,7 @@ Como **AppSec Engineer**, quero **rever a classificação com cadência fixa (L1
 
 ---
 
-### **US-08 - Aceitação de Risco com TTL e Revalidação Obrigatória** {#us-08---aceitação-de-risco-com-ttl-e-revalidação-obrigatória}
+### **US-08 - Aceitação de risco residual proporcional à classificação** {#us-08---aceitação-de-risco-com-ttl-e-revalidação-obrigatória}
 
 **Contexto.**  
 Quando o nível de risco residual é aceitável mas com **Time-To-Live (TTL) limitado**, o risco pode expirar. Sem revalidação automática, excepções "dormem" indefinidamente.
@@ -423,22 +428,26 @@ O TTL é obrigatório em todos os níveis, com os prazos da Política 05 §7 (a 
 
 :::userstory
 **História.**  
-Como **GRC/Compliance**, quero registar aceitações com **TTL explícito e alerta de re-aprovação**, para garantir que excepções não se tornam permanentes por esquecimento.
+Como **GRC/Compliance**, quero que cada aceitação de risco residual respeite o limiar do nível da aplicação e caduque quando o TTL termina ou a classificação muda, para que nenhuma aceitação sobreviva à classificação que a justificou.
 
 **Critérios de aceitação (BDD).**
-- **Dado** que existe uma decisão de aceitar risco residual  
-  **Quando** defino o TTL da aceitação conforme a política master de exceções e aceitação de risco ([Processo Canónico de Gestão de Exceções](/sbd-toe/sbd-manual/governanca-contratacao/addon/processo-excecoes), Cap. 14)  
-  **Então** configuro alerta de **revalidação 15 dias antes da expiração**  
-- E documento que **sem re-aprovação explícita, a excepção expira automaticamente**
+- **Dado** um risco residual avaliado na US-04  
+  **Quando** o valor residual excede o limiar do nível da aplicação (≤ 9 em L1, ≤ 6 em L2, ≤ 4 em L3)  
+  **Então** a aceitação é recusada e o risco volta a mitigação, ou segue como exceção a controlo pela 14-US-01
+- **Dado** uma aceitação de risco ativa  
+  **Quando** a aplicação é reclassificada (US-03, US-07) ou o TTL termina  
+  **Então** a aceitação é reavaliada e, sem re-aprovação explícita, deixa de valer
 
 **Critérios de aceitação (DoD).**
-- [ ] Owner da excepção designado e contactível  
-- [ ] TTL definido conforme a política master de exceções e aceitação de risco ([Processo Canónico de Gestão de Exceções](/sbd-toe/sbd-manual/governanca-contratacao/addon/processo-excecoes), Cap. 14): prazo máximo por defeito, extensão só com reavaliação  
+- [ ] Owner da aceitação designado e contactível  
+- [ ] Valor residual e limiar do nível registados lado a lado  
+- [ ] Alçada e expiração conforme a [Política 03](/sbd-toe/assets/policies/policy-aceitacao-risco) §7–§8; TTL e alerta conforme a Política 05 §7 (processo na 14-US-01)  
+- [ ] Reclassificação da aplicação dispara a reavaliação de todas as aceitações ativas  
 - [ ] Critérios de encerramento claros (ex: "após implementação mitigação X" ou "até data Y")  
-- [ ] **Alertas configurados 15 dias antes da expiração** (email ou issue automática)  
 - [ ] Registo rastreável em ferramenta GRC ou repositório (com data e decisor)  
 - [ ] **Re-aprovação explícita exigida para prorrogação** (mesmo critério de aprovação original)  
-- [ ] **Em L3: aprovação adicional por Gestão Executiva/CISO antes de renovação**  
+- [ ] Aceitação expirada sem reavaliação documentada registada como risco não gerido e escalada para AppSec (Política 03 §8)  
+- [ ] **Em L3: aprovação adicional por Gestão Executiva/CISO antes de renovação** (mais restritivo do que a política)  
 - [ ] **Se biz impact relevante: Product Owner notificado e de acordo**  
 
 :::
@@ -448,17 +457,18 @@ Como **GRC/Compliance**, quero registar aceitações com **TTL explícito e aler
 - Tabela: `excepção_id | L1/L2/L3 | data_aceitação | TTL | data_expiração | owner | critério_encerramento | status`  
 - Evidência: aprovação datada, alerta de expiração, re-aprovação documentada ou registo de encerramento
 
-**Proporcionalidade (TTL por nível).**
-| Nível | TTL | Revalidação | Obrigatório? |
+**Proporcionalidade (limiar residual por nível).**
+| Nível | Limiar residual | Revalidação | Obrigatório? |
 |---|---|---|---|
-| L1 | Política 05 §7 (90 dias; Critical 7 dias com plano) | Na expiração | Obrigatório (registo simplificado) |
-| L2 | Política 05 §7 (60 dias; High 30 dias) | Na expiração | Obrigatório |
-| L3 | Política 05 §7 (30 dias; High 14 dias) | Na expiração | **Obrigatório + Gestão Executiva** |
+| L1 | ≤ 9 | Na expiração ou na reclassificação | Obrigatório (registo simplificado) |
+| L2 | ≤ 6 | Na expiração ou na reclassificação | Obrigatório |
+| L3 | ≤ 4 | Na expiração ou na reclassificação | **Obrigatório + Gestão Executiva** |
 
 **Integração no SDLC.**
 | Fase | Trigger | Responsáveis | SLA |
 |---|---|---|---|
 | Governação + Segurança | Decisão de aceitar risco; alerta 15d antes expiração | **GRC/Compliance (cria, registra) + AppSec Engineer (revalida, aprova) + Gestão Executiva/CISO (aprova L3) + Product Owner (notificado se impacto negócio)** | Criação: 2 dias úteis; Re-aprovação: 5 dias úteis antes da expiração |
+| Sprint review | Revisão de fim de iteração (Sprint Review, em Scrum) com riscos aceites ativos que tenham findings associados | **AppSec Engineer + Product Owner** | Estado revisto em cada iteração, em todos os níveis (Política 03 §9) |
 
 **Ligações úteis.**
 - [Critérios Aceitação Risco](/sbd-toe/sbd-manual/classificacao-aplicacoes/addon/criterios-aceitacao-risco)  
@@ -556,7 +566,14 @@ Como **GRC/Compliance**, quero consolidar **KPIs mensais/trimestrais** sobre a c
 - Tabela: `data | KPI | valor | meta | % conformidade | tendência | alertas`  
 - Evidência: reporte PDF/markdown datado, distribuição de email, apresentação a Gestão Executiva, registo de auditoria
 
-**Proporcionalidade (reporte por nível de detalhe).**
+**Proporcionalidade por risco.**
+| Nível | Obrigatório? | Ajustes |
+|---|---|---|
+| L1 | Sim (básico) | KPIs mínimos de conformidade; relatório anual para a Gestão Executiva/CISO e para a Auditoria (Política 35 §2 e §5) |
+| L2 | Sim | Conjunto de KPIs definido; relatório mensal para Tech Lead/AppSec e semestral para a Gestão Executiva/CISO; dashboard recomendado (Política 35 §2 e §5) |
+| L3 | Sim | KPIs completos; dashboard contínuo e alertas automáticos; relatório trimestral para a Gestão Executiva/CISO e semestral para a Auditoria (Política 35 §2 e §5) |
+
+**Reporte por audiência.** Nenhum relatório pode ser menos frequente do que a cadência do nível da aplicação, na tabela anterior.
 | Audiência | Frequência | KPIs mínimos | Formato |
 |---|---|---|---|
 | **Operações/AppSec** | Semanal (opcional) | % classified, exceções próximas de expirar, atrasos revisão | Dashboard interno |
@@ -621,7 +638,7 @@ Como **Gestão Executiva/CISO**, quero que existam **4 políticas organizacionai
 **Integração no SDLC.**
 | Fase | Trigger | Responsáveis | SLA |
 |---|---|---|---|
-| Governação + Conformidade | Kick-off (criação políticas), anualmente (revisão) | **Gestão Executiva/CISO (assina, aprova) + GRC/Compliance (redige, distribui, treina) + AppSec Engineer (input técnico) + Auditores Internos (valida conformidade) + Todos os equipas (treino + attestation)** | Redação: 30 dias; Assinatura: 5 dias; Distribuição: 1 dia; Treinamento inicial: 10 dias; Revisão anual: 15 dias |
+| Governação + Conformidade | Kick-off (criação políticas), anualmente (revisão) | **Gestão Executiva/CISO (assina, aprova) + GRC/Compliance (redige, distribui, treina) + AppSec Engineer (input técnico) + Auditores Internos (valida conformidade) + Todas as equipas (treino + attestation)** | Redação: 30 dias; Assinatura: 5 dias; Distribuição: 1 dia; Treinamento inicial: 10 dias; Revisão anual: 15 dias |
 
 **Ligações úteis.**
 - [Intro Cap. 01 - Modelo E+D+I e Ciclos](/sbd-toe/sbd-manual/classificacao-aplicacoes/intro)  
@@ -691,10 +708,13 @@ Como **GRC/Compliance**, quero **bloquear qualquer aceitação de risco que reca
 - [ ] Aceitação recusada (e registada como recusada) quando qualquer condição interdita se verifica  
 - [ ] Evidência do funcionamento correto dos controlos exigida antes de qualquer aceitação válida  
 - [ ] Em L3: confirmado que a decisão não depende exclusivamente de confiança implícita em automação/tooling não-determinístico  
+- [ ] As interdições aplicam-se antes da alçada (Política 03 §7, ou Política 05 §6 numa exceção a controlo): uma aceitação interdita não se aprova a nenhum nível  
 
 :::
 
 **Artefactos & evidências.** Registo da decisão de aceitação/recusa com a checklist de interdições preenchida; entrada em ferramenta GRC com racional e aprovadores.  
+
+> **Nota de IA:** Esta história aplica-se também a decisões e ações apoiadas em IA. O uso de IA não invalida por si só a aceitação de risco, mas condiciona-a quando reduz a detetabilidade de erros, diminui a evidenciabilidade das decisões, introduz não determinismo relevante ou executa ações com impacto real sem validação humana obrigatória. A prática é a mesma interdição desta história, com os mesmos níveis.
 
 **Proporcionalidade L1–L3.**  
 | L1 | L2 | L3 |
@@ -763,11 +783,11 @@ Como **GRC/Compliance**, quero **manter um inventário central (ou GRC) atualiza
 **Critérios de aceitação (BDD).**  
 - **Dado** que uma aplicação é classificada, reclassificada ou muda de responsável  
   **Quando** atualizo o inventário central  
-  **Então** cada aplicação consta com nível atual, data de última revisão, owner, estado de conformidade e autoridade aprovadora (L1 tech lead, L2 AppSec, L3 CISO), acessível para auditoria sem preparação manual  
+  **Então** cada aplicação consta com nível atual, data de última revisão, owner, estado de conformidade e autoridade aprovadora (L1 Tech Lead ou AppSec Engineer, L2 AppSec Engineer, L3 AppSec Engineer + CISO ou equivalente; Política 02 §6.2), acessível para auditoria sem preparação manual  
 
 **Checklist.**  
 - [ ] Inventário central ou GRC existe e regista todas as aplicações com nível, data de revisão, owner e estado de conformidade  
-- [ ] Aprovação registada pela autoridade proporcional ao nível: L1 Tech Lead, L2 AppSec Engineer, L3 CISO — datada e atribuída ao responsável  
+- [ ] Aprovação registada pela autoridade proporcional ao nível (Política 02 §6.2): L1 Tech Lead ou AppSec Engineer, L2 AppSec Engineer, L3 AppSec Engineer + CISO ou equivalente — datada e atribuída ao responsável  
 - [ ] Inventário atualizado após cada alteração de classificação ou transferência de responsabilidade  
 - [ ] Inventário acessível para auditoria sem preparação manual  
 
@@ -778,12 +798,12 @@ Como **GRC/Compliance**, quero **manter um inventário central (ou GRC) atualiza
 **Proporcionalidade L1–L3.**  
 | L1 | L2 | L3 |
 |----|----|----|
-| Entrada no inventário; aprovação por Tech Lead | Inventário com audit trail; aprovação por AppSec Engineer | Inventário com rastreamento granular; aprovação por CISO/equivalente |
+| Entrada no inventário; aprovação por Tech Lead ou AppSec Engineer | Inventário com audit trail; aprovação por AppSec Engineer | Inventário com rastreamento granular; aprovação por AppSec Engineer + CISO ou equivalente |
 
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
 |------|---------|-------------|-----|
-| Governação | Classificação inicial, reclassificação ou transferência de responsabilidade | GRC/Compliance (mantém) + autoridade de aprovação por nível | Atualização ≤ 5 dias úteis após o evento |
+| Governação | Classificação inicial, reclassificação ou transferência de responsabilidade | GRC/Compliance (mantém) + Tech Lead ou AppSec Engineer (aprova em L1) + AppSec Engineer (aprova em L2 e L3) + Gestão Executiva / CISO (aprova em L3; Política 02 §6.2) | Atualização ≤ 5 dias úteis após o evento |
 
 **Ligações úteis.** [Catálogo de Requisitos de Classificação](/sbd-toe/sbd-manual/classificacao-aplicacoes/addon/catalogo-requisitos-classificacao) · [Checklist de Revisão](/sbd-toe/sbd-manual/classificacao-aplicacoes/canon/checklist-revisao)
 
@@ -847,15 +867,15 @@ flowchart TB
 |-------------------------------------------------|----|----|----|-------------|
 | US-01 - Classificação inicial                    | ✔  | ✔  | ✔  | Validação AppSec obrigatória em L2/L3 |
 | US-02 - Aplicação da matriz (c/ requisitos do Cap. 02)        | ✔  | ✔  | ✔  | Rastreabilidade REQ para Cap. 02 |
-| US-03 - Revisão por alteração relevante          | ✔  | ✔  | ✔  | Event-based, cascata a US-02/US-06 |
+| US-03 - Revisão por alteração relevante          | ✔  | ✔  | ✔  | Event-based, cascata a US-02/US-06; em L3, verificação de triggers no planeamento de cada iteração (Política 04 §7) |
 | **US-07 - Revisão periódica time-based**        | ✔  | ✔  | ✔  | Cadência: 12m / 6m / 3m (obrigatória em todos os níveis) |
-| US-04 - Risco residual                           | (opcional) | ✔ | ✔  | Aprovações formais em L3 |
-| **US-08 - Aceitação com TTL**                    | (Rec.) | ✔ | ✔  | TTL conforme política master (Cap. 14); re-aprovação obrigatória em L2/L3 |
+| US-04 - Risco residual                           | ✔ (registo simplificado) | ✔ | ✔  | Alçada da Política 03 §7; Gestão Executiva/CISO também em L3 |
+| **US-08 - Aceitação com TTL**                    | ✔ (registo simplificado) | ✔ | ✔  | Alçada e expiração da Política 03 §7–§8; TTL da Política 05 §7; re-aprovação obrigatória |
 | US-05 - Validação go-live                        | ✔ | ✔ | ✔  | Aprovação AppSec + Gestão em L3 |
 | US-06 - Mapeamento de ameaças                    | (opcional) | ✔ | ✔  | Validação Arquitetos; escala de risco crítico |
 | US-09 - Classificação de artefactos técnicos    | ✔ | ✔ | ✔  | Aplica controlos Cap. 07/08/09; Arquitetos valida |
 | **US-11 - Políticas Organizacionais Formais**   | ✔ (simplificado) | ✔ | ✔  | 4 políticas obrigatórias (simplificadas em L1); treinamento + auditoria |
-| **US-10 - KPIs e Reporting**                    | (Rec.) | ✔ | ✔  | Mensal (ops), trimestral (gestão), anual (auditores) |
+| **US-10 - KPIs e Reporting**                    | ✔ (básico) | ✔ | ✔  | Cadência por nível da Política 35 §5 (gestão: anual, semestral, trimestral) |
 
 ---
 

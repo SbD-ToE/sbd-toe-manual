@@ -7,16 +7,16 @@ genia: us-format-normalization
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/02-requisitos-seguranca/aplicacao-lifecycle.md
-  source_sha256: 1fbacc9c4e3e18599491cd9ad938d1a9c544531c03faf4fb3ea05f904c1b9270
-  source_commit: 777d9e091c59c017d479b1ec53ba153c809a6d1f
-  target_sha256: 649b7215b959a68f76a5c91fe34d7daceb76c63757cb9be11e895951c0b1d7f6
+  source_sha256: 165ec4c95f0eca75155e716b51d0cd96901fcf2b4ed756b450489f8ab90e4ef4
+  source_commit: e4cfbae0c33dd9cec2357ddf40dd5d416194267a
+  target_sha256: 5aebb05648b8722b85d1902f907c846cbb9672873f576e9905444680a6e48ddc
   engine: claude-opus-5-5
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
+  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
-  glossary_keys: [alcada, audit_trail, avaliacao, chapter_role, como_fazer, cycle_iteration, discipline, esquema_regime, eu_startups, framework_source_corpus, lifecycle_phase, mapping, maturity, papel_suporte, provenance, requirement_runtime, risk_level, role_tech_lead, schema, threat, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
-  glossary_sha256: 26ca4e34ce8107ab6729c663f3e5ed0ff3e78402fec5f5f940207031eb92d25c
-  translated_at: 2026-09-27T15:08:19Z
-  stamped_at: 2026-09-27T15:08:19Z
+  glossary_keys: [alcada, audit_trail, avaliacao, chapter_role, como_fazer, cycle_iteration, discipline, esquema_regime, eu_startups, framework_source_corpus, layer, lifecycle_phase, mapping, maturity, papel_suporte, provenance, requirement_runtime, risk_level, role_tech_lead, schema, slug_threat_modeling, threat, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
+  glossary_sha256: ddd3171eddc8fe4f32074d42f73a51607e62bb6a39f4aa37bc7ed2667e40328f
+  translated_at: 2026-11-27T22:27:55Z
+  stamped_at: 2026-11-27T22:27:55Z
   reviewed_by: null
 ---
 
@@ -143,7 +143,7 @@ As **Software Architects / Tech Lead** and **Scrum Master / Team Lead**, I want 
 - [ ] If the change affects risk: Threat Modelling trigger recorded
 - [ ] Backlog cards marked with `SEC-Lx-*` and owner defined
 - [ ] Evidence: PR/issue with the relevant links (e.g. requirement ↔ change ↔ risk)
-- [ ] Notification to AppSec for validation (L2/L3 or critical changes)
+- [ ] At L2/L3: notification to AppSec for validation (at L1, only for critical changes)
 
 :::
 
@@ -151,7 +151,7 @@ As **Software Architects / Tech Lead** and **Scrum Master / Team Lead**, I want 
 - `matriz-controlos-por-risco.md` updated; PR/issue; wiki/architecture diagram; decision record and notification
 
 **Proportionality.**
-- L1: ad-hoc review; L2: mandatory review; L3: mandatory review + AppSec validation
+- L1: ad-hoc review (on request); L2: mandatory review + AppSec validation; L3: mandatory review + AppSec validation (Policy 07 §10 and §12)
 
 **Integration into the SDLC.**
 | Phase | Trigger | Responsible | SLA |
@@ -164,23 +164,26 @@ As **Software Architects / Tech Lead** and **Scrum Master / Team Lead**, I want 
 
 ---
 
-### US-03 - Exception Management with TTL and Mandatory Revalidation {#us-03---gestão-de-exceções-com-ttl-e-revalidação-obrigatória}
+### US-03 - Exception to a requirement, traced in the requirements matrix {#us-03---gestão-de-exceções-com-ttl-e-revalidação-obrigatória}
 
 **Context.**  
 Not all requirements are applicable. Exceptions must be documented, justified, approved and subject to revalidation, avoiding permanent exceptions.
 
 :::userstory
 **Story.**  
-As a **Developer** (proposer) and **GRC/Compliance** (recorder), I want to record exceptions with a TTL and an approval flow by **AppSec** (technical) and **Executive Management/CISO** (where applicable), so that all exceptions are time-bound, traceable and revalidated.
+As a **Developer** (proposer), I want to record each requirement that I cannot apply as an exception linked to its ID in the traceability matrix, so that the matrix always shows what is met, what is under exception and until when.
 
 **Acceptance criteria (BDD).**
-- **Given** that a requirement cannot be applied
-  **When** the team records an exception (unique ID) with justification and TTL
-  **Then** the exception has a defined owner, an alert configured before expiry and re-approval required for renewal
+- **Given** a requirement that is mandatory for the level and cannot be applied
+  **When** I record the exception
+  **Then** the traceability matrix shows the requirement with the status «Exception», with the exception ID and the expiry date
+- **Given** an expired exception without re-approval
+  **When** the matrix is generated
+  **Then** the requirement appears as «Not met», and not as «Exception»
 
 **Acceptance criteria (DoD).**
 - [ ] Exception with ID and link to the requirement (`SEC-Lx-...` and/or requirement ID) recorded
-- [ ] TTL defined in accordance with the master exceptions policy ([Canonical Exception Management Process](/sbd-toe/sbd-manual/governanca-contratacao/addon/processo-excecoes), Ch. 14): default maximum period, extension only with reassessment
+- [ ] TTL and alert in accordance with Policy 05 §7, with the process of 14-US-01: default maximum period, extension only with reassessment
 - [ ] Owner designated and alert recipients defined
 - [ ] Technical approval by AppSec documented; executive approval where applicable at L3
 - [ ] Automatic alerts configured (e.g. 15 days before expiry)
@@ -191,7 +194,17 @@ As a **Developer** (proposer) and **GRC/Compliance** (recorder), I want to recor
 **Artefacts & evidence.**
 - `excecoes/EXC-YYYY-N.md` (or GRC ticket); alert logs; history of decisions and approvers
 
-> **Reference:** This user story specialises the organisational exception process (Ch. 14) for the requirements context. TTL, approval authorities and revalidation must follow the master policy defined in that chapter.
+**Exception in this domain.**
+| Field | In this domain |
+|---|---|
+| Trigger | Application catalogue requirement (`AUT`, `ACC`, `LOG`, `SES`, `VAL`, `ERR`, `CFG`, `ENC`, `API`, `INT`) that the level requires and that is not applied |
+| Technical mechanism | «Exception» status in the traceability matrix, with the exception ID and the requirement's `SEC-Lx-…` tag |
+| Typical compensating mitigation | Equivalent control in another layer (e.g. MFA at the IdP instead of the application; validation at the gateway) |
+| Evidence | `excecoes/EXC-YYYY-N.md` or GRC ticket, linked from the matrix |
+| Rules | Approval authority (§6), TTL and alert (§7) and reassessment (§8) of [Policy 05](/sbd-toe/assets/policies/policy-gestao-excecoes); process in [14-US-01](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-01---processo-formal-de-exceções-com-alçadas-por-nível-de-risco). Critical is not acceptable at L3. |
+| More restrictive in this domain | Technical approval by AppSec at all levels, including L1 Low |
+
+Specifics: [Exception management](./addon/gestao-excecoes).
 
 **Proportionality.**
 - L1: simplified process, with mandatory formal record (justification, compensation, approver and deadline); L2: mandatory formalisation; L3: formal + mitigation required
@@ -213,7 +226,7 @@ All applied requirements must be traceable in the backlog and auditable.
 
 :::userstory
 **Story.**  
-As a **QA role**, I want to ensure that all applied requirements have traceability in the backlog, so that auditing and verification are supported.
+As **QA**, I want to ensure that all applied requirements have traceability in the backlog, so that auditing and verification are supported.
 
 **Acceptance criteria (BDD).**
 - **Given** that the applicable requirements have been selected  
@@ -223,6 +236,7 @@ As a **QA role**, I want to ensure that all applied requirements have traceabili
 **Checklist.**
 - [ ] All relevant cards have a `SEC-Lx-Tyy-ZZZ` tag (or as per the taxonomy)
 - [ ] Cross-reference with the catalogue of applicable requirements
+- [ ] At L2/L3: each threat-derived requirement references the threat ID (`THREAT-*`) and the test that validates it (REQ-006)
 - [ ] Exportable reports (audit)
 - [ ] Traceability evidence archived
 
@@ -246,6 +260,7 @@ As a **QA role**, I want to ensure that all applied requirements have traceabili
 
 **Useful links.**
 - 🔗 [Traceability taxonomy](./addon/rastreabilidade-controlo)
+- 🔗 [Threat Modelling (Ch. 03)](/sbd-toe/sbd-manual/threat-modeling/intro)
 
 ---
 
@@ -256,7 +271,7 @@ Each selected requirement must have explicit and verifiable acceptance/validatio
 
 :::userstory
 **Story.**  
-As a **Product Owner/QA role**, I want to ensure that each requirement selected in the backlog contains clear security acceptance criteria, so that they can be validated and tested consistently.
+As **Product Owner/QA**, I want to ensure that each requirement selected in the backlog contains clear security acceptance criteria, so that they can be validated and tested consistently.
 
 **Acceptance criteria (BDD).**
 - **Given** that a requirement is selected  
@@ -266,6 +281,8 @@ As a **Product Owner/QA role**, I want to ensure that each requirement selected 
 **Checklist.**
 - [ ] Criteria defined on the card  
 - [ ] Alignment with the applicable catalogue
+- [ ] LOG-* requirements with a verifiable criterion (event, minimum attributes, destination)
+- [ ] At L2/L3: criteria of the LOG-* requirements validated by SecOps (recommended at L1)
 - [ ] Validation planned in tests and/or reviews
 - [ ] Evidence recorded and traceable
 
@@ -278,14 +295,14 @@ As a **Product Owner/QA role**, I want to ensure that each requirement selected 
 **Proportionality by risk.**
 | Level | Mandatory? | Adjustments |
 |---|---|---|
-| L1 | Recommended | For critical requirements |
-| L2 | Yes | For all selected requirements |
-| L3 | Yes | For all + reinforced validation |
+| L1 | Yes | For all selected requirements (Policy 07 §7 and §10); validation of the LOG-* criteria by SecOps recommended |
+| L2 | Yes | For all selected requirements; LOG-* criteria validated by SecOps |
+| L3 | Yes | For all + reinforced validation; LOG-* criteria validated by SecOps |
 
 **Integration into the SDLC.**
 | Phase | Trigger | Responsible | SLA |
 |---|---|---|---|
-| Planning | Creation of cards | Product Owner + QA | Before the sprint |
+| Planning | Creation of cards | Product Owner + QA + SecOps (L2/L3, LOG-* requirements) | Before the sprint |
 
 **Useful links.**
 - 🔗 [Requirements validation](./addon/validacao-requisitos)
@@ -299,7 +316,7 @@ Requirements must have associated validation to prevent regressions and ensure e
 
 :::userstory
 **Story.**  
-As a **QA role**, I want to ensure that the applicable requirements have associated validation, so that absence of control is prevented and auditable evidence is supported.
+As **QA**, I want to ensure that the applicable requirements have associated validation, so that absence of control is prevented and auditable evidence is supported.
 
 **Acceptance criteria (BDD).**
 - **Given** that requirements have been applied  
@@ -485,7 +502,7 @@ As a **DevOps/SRE** and **Developer**, I want the CI/CD pipeline to run security
 - [ ] SCA run; vulnerabilities above the threshold cause a failure or a blocking issue
 - [ ] DAST in staging where applicable (L2/L3 and exposure changes)
 - [ ] SBOM generation (CycloneDX or SPDX) attached to the artefact
-- [ ] Artefact signing and storage of signature/provenance
+- [ ] At L2/L3: artefact signing and storage of signature/provenance (DST-003; at L1, signing recommended, Policy 17 §4.2)
 - [ ] `policy-check` validates `SEC-Lx-*` tags and links to the requirement in the PR
 - [ ] Gate summary linked to the PR/issue
 
@@ -497,8 +514,8 @@ As a **DevOps/SRE** and **Developer**, I want the CI/CD pipeline to run security
 **Proportionality by risk.**
 | Level | Mandatory? | Adjustments |
 |---|---|---|
-| L1 | Yes | SAST and SCA blocking Critical/High findings |
-| L2 | Yes | SAST + SCA mandatory; thresholds configured |
+| L1 | Yes | SAST and SCA blocking Critical/High findings; basic SBOM per build |
+| L2 | Yes | SAST + SCA mandatory; thresholds configured; SBOM and signature (or hash) mandatory (DST-003, DST-004) |
 | L3 | Yes | SAST + SCA + DAST; strict gates; SBOM + signing mandatory |
 
 **Integration into the SDLC.**
@@ -531,6 +548,7 @@ As a **Developer** and **DevOps/SRE**, I want the pipeline to generate an SBOM a
 - [ ] Artefact signed and signature stored in the registry
 - [ ] Provenance metadata (who/when/how) recorded
 - [ ] Signature verification job available for deploy
+- [ ] At L2/L3: updates distributed to users or customers carry a published signature or hash, which the product or the installer verifies before installation (DST-003)
 - [ ] Key procedures and rotation documented in an internal policy
 
 :::
@@ -538,7 +556,14 @@ As a **Developer** and **DevOps/SRE**, I want the pipeline to generate an SBOM a
 **Artefacts & evidence.**
 - `sbom.cyclonedx.json`, `artifact.sig`, attestations, build metadata
 
-> **Reference:** Specialises the SBOM and provenance process described in Ch. 05 for the requirements context.
+> **Reference:** Specialises the SBOM and provenance process described in Ch. 05 for the requirements context. The remaining artefact distribution requirements apply in the stories of the technical chapters: authenticated and audited repositories (`DST-001`) in [US-07 of Ch. 09](/sbd-toe/sbd-manual/containers-imagens/aplicacao-lifecycle#us-07---governação-de-registries-com-allowlist-e-digest-only), for images, and in [US-23 of Ch. 07](/sbd-toe/sbd-manual/cicd-seguro/aplicacao-lifecycle#us-23), for artefact custody; approval of publication to a public *registry* (`DST-002`) in US-07 of Ch. 09; access segregated by role and environment (`DST-005`) in US-23 of Ch. 07 and, for *deploy* credentials, in [US-19 of Ch. 11](/sbd-toe/sbd-manual/deploy-seguro/aplicacao-lifecycle#us-19---credenciais-de-deploy-isoladas-por-aplicação-e-efémeras); *deploy* only through the validated pipeline (`DST-006`) in [US-01 of Ch. 11](/sbd-toe/sbd-manual/deploy-seguro/aplicacao-lifecycle#us-01---deploy-apenas-de-artefactos-assinados) and in [US-03 of Ch. 11](/sbd-toe/sbd-manual/deploy-seguro/aplicacao-lifecycle#us-03---gates-de-aprovação-no-deploy). The revocation of a compromised artefact (`DST-007`) is in [US-20](#us-20---revogação-de-artefacto-comprometido).
+
+**Proportionality by risk.**
+| Level | Mandatory? | Adjustments |
+|---|---|---|
+| L1 | Yes | Basic SBOM generated per build; artefact signing recommended (Policy 17 §4.2) |
+| L2 | Yes | Full SBOM; artefact and SBOM signed (Policies 17 §4.2 and 11 §5.1); signature verified before promotion |
+| L3 | Yes | Full, signed SBOM; artefact signed; signature verified before promotion |
 
 **Integration into the SDLC.**
 | Phase | Trigger | Responsible | SLA |
@@ -554,7 +579,7 @@ Tags and references must be present to ensure traceability.
 
 :::userstory
 **Story.**  
-As a **Developer** and **QA role**, I want the pipeline to validate the presence and conformity of `SEC-Lx-*` tags and references to the catalogue requirement, so that traceability and the correct triggering of automatic checks are ensured.
+As a **Developer** and **QA**, I want the pipeline to validate the presence and conformity of `SEC-Lx-*` tags and references to the catalogue requirement, so that traceability and the correct triggering of automatic checks are ensured.
 
 **Acceptance criteria (BDD).**
 - **Given** a PR with a functional change
@@ -571,6 +596,13 @@ As a **Developer** and **QA role**, I want the pipeline to validate the presence
 
 **Artefacts & evidence.**
 - `tag-check` logs, PR templates, examples of conformant PRs
+
+**Proportionality by risk.**
+| Level | Mandatory? | Adjustments |
+|---|---|---|
+| L1 | No | Automatic validation not applicable (Policy 07 §10); the `SEC-Lx-*` tags in the backlog remain mandatory (US-04) |
+| L2 | Yes | `tag-check` job configured in the pipeline (Policy 07 §6) |
+| L3 | Yes | `tag-check` job configured in the pipeline (Policy 07 §6 and §10) |
 
 **Integration into the SDLC.**
 | Phase | Trigger | Responsible | SLA |
@@ -605,6 +637,13 @@ As **Executive Management/CISO** and **GRC/Compliance**, I want to publish the r
 **Artefacts & evidence.**
 - Published policy; training materials; records; compliance checklist
 
+**Proportionality by risk.**
+| Level | Mandatory? | Adjustments |
+|---|---|---|
+| L1 | Yes (basic) | Policy published; basic onboarding and awareness training; access to training resources (Policy 37 §2) |
+| L2 | Yes | Profile-based training and structured onboarding; annual review of the content (Policy 37 §2) |
+| L3 | Yes | Complete training tracks with practical exercises; effectiveness KPIs tracked (Policy 37 §2) |
+
 **Integration into the SDLC.**
 | Phase | Trigger | Responsible | SLA |
 |---|---|---|---|
@@ -615,24 +654,21 @@ As **Executive Management/CISO** and **GRC/Compliance**, I want to publish the r
 ### US-14 - Controlled use of automated assistants (including AI) in development {#us-14---uso-controlado-de-assistentes-automatizados-incluindo-ia-no-desenvolvimento}
 
 **Context.**  
-The use of automated assistants and AI-based tools can speed up development, but **neither changes nor replaces** the application security requirements. All generated output must be treated as third-party code and subject to explicit governance, validation and traceability.
+The use of automated assistants and AI-based tools can speed up development, but **neither changes nor replaces** the application security requirements. All generated output must be treated as third-party code and subject to explicit governance, validation and traceability. Human review, the SAST/SCA gates, the recording of use and licence verification are in 06-US-06 (Ch. 06); this story deals with the link to the requirements.
 
 :::userstory
 **Story.**  
-As a **Developer**, **Tech Lead** and **AppSec Engineer**, I want to ensure that any code, configuration or test generated with the help of automated assistants (including AI) is explicitly reviewed, validated and traceable, so that fulfilment of the security requirements is verifiable and responsibility remains human.
+As a **Developer** and **Tech Lead**, I want any code, configuration or test generated with the help of automated assistants (including AI) to be linked in the PR to the applicable catalogue requirements, so that fulfilment of the security requirements is verifiable.
 
 **Acceptance criteria (BDD).**
 - **Given** that an automated assistant is used to generate code, configuration or tests  
   **When** the output is integrated into the repository  
-  **Then** the artefact is subject to human review, automatic validation in CI/CD and linked to the applicable catalogue requirements
+  **Then** the PR references the catalogue requirements and the applicable `SEC-Lx-*` tags, and follows the review and gates of 06-US-06
 
 **Acceptance criteria (DoD).**
-- [ ] Generated code/configuration identified in the PR/MR (note or PR template)
-- [ ] Human review carried out and approved (formal code review)
-- [ ] Security gates in CI/CD run (SAST, SCA and others as applicable)
 - [ ] Catalogue requirements and `SEC-Lx-*` tags referenced in the PR/MR
+- [ ] Human review and SAST/SCA gates in accordance with 06-US-06 (Ch. 06)
 - [ ] Validation evidence archived (pipeline logs, reports, approvals)
-- [ ] No secret, credential or sensitive data included in prompts or generated artefacts
 
 :::
 
@@ -642,12 +678,14 @@ As a **Developer**, **Tech Lead** and **AppSec Engineer**, I want to ensure that
 - Code review approval
 - Security gates report
 
+> **Reference:** Human review, the SAST/SCA gates, the recording of AI use and licence verification are in [US-06 of Ch. 06](/sbd-toe/sbd-manual/desenvolvimento-seguro/aplicacao-lifecycle#us-06---uso-validado-de-genia), which this story follows.
+
 **Proportionality by risk.**
 | Level | Mandatory? | Adjustments |
 |---|---|---|
-| L1 | Yes | Human review and SAST/SCA gates |
-| L2 | Yes | Review + SAST/SCA mandatory |
-| L3 | Yes | Review + SAST/SCA + reinforced validations and AppSec review |
+| L1 | Yes | Requirements and `SEC-Lx-*` tags referenced in the PR; review and gates as per 06-US-06 |
+| L2 | Yes | Same as L1 |
+| L3 | Yes | Same as L1 + final security gate by AppSec Engineer before go-live |
 
 **Integration into the SDLC.**
 | Phase | Trigger | Responsible | SLA |
@@ -665,7 +703,7 @@ As a **Developer**, **Tech Lead** and **AppSec Engineer**, I want to ensure that
 ### US-15 - Classification and recording of the AI agent *mandate* {#us-15}
 
 **Context.**
-When moving from **assistants that suggest** to **agents that execute** (creating PRs, reading secrets, *deploy*, writing to external systems), it is no longer enough to know *"was it reviewed?"* — it is necessary to know *"was it authorised to do this, in this context, with this reach?"*. That authorisation is operationalised through the five-level autonomy model (A0–A4) and the *mandate* — a versioned document in VCS that records who decided, with what authority, for how long, and with what *kill-switch*.
+When moving from **assistants that suggest** to **agents that execute** (creating PRs, reading secrets, *deploy*, writing to external systems), it is no longer enough to know *"was it reviewed?"* — it is necessary to know *"was it authorised to do this, in this context, with this reach?"*. This story operationalises that authorisation through the five-level autonomy model (A0–A4) and the *mandate* — a versioned document in VCS that records who decided, with what authority, for how long, and with what *kill-switch*.
 
 :::userstory
 **Story.**
@@ -697,18 +735,21 @@ As an **AppSec Engineer** and **Tech Lead**, I want to classify the autonomy lev
 - Organisational inventory of active *mandates*
 - Audit *trail* with `mandate_ref` on each *tool invocation*
 
+> **Reference:** The quarterly L3 review is that of the organisational register of *mandates* ([Policy 38 §6](/sbd-toe/assets/policies/policy-mandates-agentes)), which reviews the set of active *mandates*. The review of each *mandate* follows the `review_cadence` that it declares (Policy 38 §5.6), according to the autonomy level, and is in [US-16 of Ch. 04](/sbd-toe/sbd-manual/arquitetura-segura/aplicacao-lifecycle#us-16).
+
 **Proportionality by risk.**
 | Level | Mandatory? | Adjustments |
 |---|---|---|
 | L1 | A1+ | Simple *mandate*; approval by Tech Lead; A2+ allowed only outside production |
 | L2 | A1+ | Full *mandate*; *kill-switch* exercised quarterly at A3 |
-| L3 | A1+ | Full *mandate* + quarterly organisational review; A4 requires formal sign-off by the `CISO` |
+| L3 | A1+ | Full *mandate* + quarterly review of the organisational register of *mandates* (Policy 38 §6); A4 requires formal sign-off by the `CISO` |
 
 **Integration into the SDLC.**
 | Phase | Trigger | Responsible | SLA |
 |---|---|---|---|
 | Activation | Request to operate an agent at A1+ | *Owner* + AppSec Engineer | Before the first *tool call* |
-| Review | `review_cadence` or material change | *Owner* + AppSec Engineer | As per the declared cadence |
+| Periodic review | `review_cadence` of the *mandate* | *Owner* + AppSec Engineer | As per the declared cadence |
+| Change-driven review | Material change to the *mandate* (*scope*, *tools_allowlist* or *autonomy_level*) | *Owner* + AppSec Engineer | Before the change takes effect, with a new Proposal → Approval cycle (Policy 38 §5.5) |
 | Revocation | *Off-policy action*, *credential exposure*, *kill-switch* failure | *Owner* + AppSec Engineer | Immediate via *kill-switch* |
 
 **Useful links.**
@@ -738,6 +779,7 @@ As **Software Architects / DevOps / SRE**, I want to classify each control in th
 - [ ] `Tipo de Controlo` column present and filled in on all rows of the matrix  
 - [ ] Value restricted to the vocabulary `Preventivo`/`Detetivo`/`Corretivo`  
 - [ ] Defensive balance review recorded (absence of detection/correction flagged)  
+- [ ] At L3: detective controls with a signal (event or alert) and a response owner identified  
 
 :::
 
@@ -746,12 +788,14 @@ As **Software Architects / DevOps / SRE**, I want to classify each control in th
 **Proportionality L1–L3.**  
 | L1 | L2 | L3 |
 |----|----|----|
-| Type declared for critical controls | Type declared for all selected requirements | Type declared + formal review of the Prev/Det/Corr balance per release |
+| Type declared for critical controls | Type declared for all selected requirements; SecOps takes part in classifying the detective controls | Type declared + formal review of the Prev/Det/Corr balance per release; each detective control with a signal and a response owner |
 
 **Integration into the SDLC.**  
 | Phase | Trigger | Responsible | SLA |
 |------|---------|-------------|-----|
-| Design/Grooming | Recording of the control in the matrix | Software Architects / DevOps / SRE | Before validation of the requirement |
+| Design/Grooming | Recording of the control in the matrix | Software Architects / DevOps / SRE + SecOps (L2/L3) | Before validation of the requirement |
+
+> **Reference:** The signal of a detective control is an event from the critical events catalogue or an alert from Ch. 12 ([12-US-02](/sbd-toe/sbd-manual/monitorizacao-operacoes/aplicacao-lifecycle#us-02---definição-de-eventos-e-métricas-críticas), [12-US-03](/sbd-toe/sbd-manual/monitorizacao-operacoes/aplicacao-lifecycle#us-03---alertas-com-slas-definidos)); each alert has a runbook with escalation (Policy 31 §4), and the responder is SecOps (Policy 30 §10).
 
 **Useful links.** [Traceability model between risks, requirements and controls](./addon/rastreabilidade-controlo)
 
@@ -829,6 +873,8 @@ As an **AppSec Engineer** and **Tech Lead**, I want each A2+ AI agent to declare
 |------|---------|-------------|-----|
 | Runtime | Destructive *tool-call* of an A2+ agent | Owner + AppSec Engineer | Before each execution; reconciliation after the fact |
 
+> **Reference:** For an agent, the authorisation of an irreversible action follows the autonomy level of the *mandate*, and not the L1–L3 levels of [11-US-16](/sbd-toe/sbd-manual/deploy-seguro/aplicacao-lifecycle#us-16---separação-entre-ação-automática-e-autorização-irreversível): per destructive action at A2, after the fact and within the agreed *scope* at A3, and by the *mandate* at A4 ([levels A0–A4](./addon/governanca-automatismos#niveis-autonomia); Policy 38 §8). The principle of separating the automatic action from the recorded human authorisation is the same as in 11-US-16, [07-US-18](/sbd-toe/sbd-manual/cicd-seguro/aplicacao-lifecycle#us-18---não-repúdio-e-ownership-de-promoções-ações-irreversíveis) and [12-US-18](/sbd-toe/sbd-manual/monitorizacao-operacoes/aplicacao-lifecycle#us-18---governação-de-automação-soar-e-kill-switch-de-alertas).
+
 **Useful links.** [`REQ-AGN-*` catalogue (REQ-AGN-004)](./addon/governanca-automatismos#req-agn)
 
 ---
@@ -871,6 +917,100 @@ As **GRC/Compliance** and **AppSec**, I want to collect the RQS indicators and c
 
 ---
 
+### US-20 - Revocation of a compromised artefact {#us-20---revogação-de-artefacto-comprometido}
+
+A compromised version that remains available continues to be installed.  
+
+**Context.** `DST-007` is mandatory from L1: compromised versions of an artefact are removed promptly, and users and dependants are notified. The signature and the SBOM (US-11) say where an artefact comes from; they do not withdraw it from circulation when it is found to be compromised. Without a procedure, the version remains in the repository, those who consume it do not know, and the removal goes unrecorded.  
+
+:::userstory
+**Story.**   
+As a **DevOps / SRE** and **AppSec Engineer**, I want to **promptly remove the compromised version of an artefact and notify users and dependants**, so that it is no longer installed and those who use it know that they must replace it.  
+
+**Acceptance criteria (BDD).**  
+- **Given** a published artefact version that is confirmed to be compromised  
+  **When** the revocation is carried out  
+  **Then** the version is removed from the repository, or made inaccessible, and the removal is recorded  
+- **Given** a revoked version  
+  **When** the users and dependants consuming it are identified  
+  **Then** they are notified, and the notification is recorded  
+
+**Acceptance criteria (DoD).**  
+- [ ] Revocation procedure defined: who confirms the compromise, who removes and who notifies  
+- [ ] Compromised version removed from the artefact repository, or made inaccessible, immediately after confirmation (DST-007)  
+- [ ] Users and dependants of the version identified and notified  
+- [ ] Record of the revocation (version, reason, date, owner) and evidence of the notification archived  
+
+:::
+
+**Artefacts & evidence.** Revocation record; evidence of the notification to users and dependants; artefact repository history showing the removal.  
+
+> **Reference:** For base images, the revocation of a *Golden Base Image* follows [Policy 24 §8](/sbd-toe/assets/policies/policy-golden-base-images) and [US-15 of Ch. 09](/sbd-toe/sbd-manual/containers-imagens/aplicacao-lifecycle#us-15---aprovação-depreciação-e-revogação-de-golden-base-images-catálogo-organizacional). When the compromise results from an incident, the response follows Ch. 12.
+
+**Proportionality L1–L3.**  
+| L1 | L2 | L3 |
+|----|----|----|
+| Mandatory (DST-007) | Mandatory (DST-007) | Mandatory (DST-007) |
+
+**Integration into the SDLC.**  
+| Phase | Trigger | Responsible | SLA |
+|------|---------|-------------|-----|
+| Incident | Published artefact version confirmed as compromised | DevOps / SRE + AppSec Engineer | Removal immediately after confirmation; notification following the removal |
+
+**Useful links.** [Base requirements list — distribution (`DST-*`)](./addon/lista-requisitos-base) · [Requirements validation](./addon/validacao-requisitos)
+
+---
+
+### US-21 - Governed development environment {#us-21---ambiente-de-desenvolvimento-governado}
+
+The environment where the code is written is also part of the supply chain.  
+
+**Context.** The `IDE-*` requirements cover the development environment: approved tools and IDEs (`IDE-001`), kept up to date (`IDE-002`), extensions from trusted sources (`IDE-004`) and, from L2, controlled extension permissions (`IDE-005`) and local environments under control (`IDE-006`). The review of tool-generated code (`IDE-003`) is that of US-14. An extension of unknown origin or an outdated IDE runs with the developer's access to the code and credentials.  
+
+:::userstory
+**Story.**   
+As a **Tech Lead**, with the **AppSec Engineer**, I want **the team to use only approved, up-to-date IDEs, tools and extensions from verified sources**, so that the development environment is not a gateway into the project's code and credentials.  
+
+**Acceptance criteria (BDD).**  
+- **Given** a new team member or a new project  
+  **When** the development environment is configured  
+  **Then** it uses only IDEs, tools and extensions from the approved list, from verified sources and up to date  
+- **Given** a request to use a tool, IDE or extension not on the list  
+  **When** it is assessed  
+  **Then** it only comes into use after being approved and recorded on the list  
+- **Given** an extension to be installed, at L2/L3  
+  **When** it is assessed  
+  **Then** the permissions are reviewed, only the necessary ones are granted and execution is *sandboxed*  
+
+**Acceptance criteria (DoD).**  
+- [ ] List of approved tools and IDEs published and maintained by the organisation, with the approval of each one recorded (IDE-001); the list is defined by the AppSec Engineer (Policy 16 §10)  
+- [ ] IDEs and tools in use kept up to date, with update history available (IDE-002)  
+- [ ] Only extensions and plugins from recognised and verified sources, with installation logs (IDE-004)  
+- [ ] At L1, the approved-tools and extensions items do not cover generative AI assistants: using only the approved ones is recommended at L1 and mandatory at L2/L3 (Policy 16 §4)  
+- [ ] At L2/L3: extension permissions reviewed, only the necessary ones granted, with *sandboxed* execution (IDE-005)  
+- [ ] At L2/L3: use of local environments controlled, with network or *proxy* logs where applicable (IDE-006)  
+
+:::
+
+**Artefacts & evidence.** List of approved tools, IDEs and extensions, with the approval record; update history; extension installation logs; at L2/L3, review of extension permissions and the policy for the use of local environments, with the network or *proxy* logs.  
+
+> **Reference:** For generative AI assistants, the approval of a new tool follows the assessment in [Policy 16 §5](/sbd-toe/assets/policies/policy-uso-ferramentas-apoio), and the review of the output is that of [US-14](#us-14---uso-controlado-de-assistentes-automatizados-incluindo-ia-no-desenvolvimento).
+
+**Proportionality L1–L3.**  
+| L1 | L2 | L3 |
+|----|----|----|
+| Mandatory: IDE-001, IDE-002 and IDE-004; approved generative AI assistants recommended (Policy 16 §4) | Mandatory: IDE-001, IDE-002, IDE-004, IDE-005 and IDE-006, including generative AI assistants | Mandatory: IDE-001, IDE-002, IDE-004, IDE-005 and IDE-006, including generative AI assistants |
+
+**Integration into the SDLC.**  
+| Phase | Trigger | Responsible | SLA |
+|------|---------|-------------|-----|
+| Planning | Project start or a member joining the team | Tech Lead + AppSec Engineer | Before development starts |
+| Development | Request for a tool, IDE or extension not on the list | AppSec Engineer | Before first use in the project |
+
+**Useful links.** [Base requirements list — development environment (`IDE-*`)](./addon/lista-requisitos-base) · [Policy 16 — Use of Support Tools](/sbd-toe/assets/policies/policy-uso-ferramentas-apoio)
+
+---
+
 ## ⚖️ Proportional application by risk level (L1–L2–L3) {#️-aplicação-proporcional-por-nível-de-risco-l1l2l3}
 
 | Practice                    | L1 (low risk)               | L2 (medium risk)                          | L3 (high risk)                                      |
@@ -880,6 +1020,11 @@ As **GRC/Compliance** and **AppSec**, I want to collect the RQS indicators and c
 | Exceptions                   | Simplified, with formal record | Documented and approved                  | Formalised with a short TTL and mitigation                |
 | Requirements validation    | Basic review/validation        | Associated tests and evidence             | Tests + evidence + independent review             |
 | Reassessment upon changes | On request                        | On every critical change                   | Whenever there is a change of exposure/architecture/control |
+| SBOM and artefact signing (US-11) | Basic SBOM; signing recommended | Full SBOM; artefact and SBOM signed | Full, signed SBOM; artefact signed |
+| Automatic tag validation (US-12) | Not applicable | Mandatory | Mandatory |
+| Policy and training (US-13) | Basic onboarding and awareness training | Profile-based training and structured onboarding | Complete training tracks with practical exercises |
+| Revocation of a compromised artefact (US-20) | Mandatory | Mandatory | Mandatory |
+| Governed development environment (US-21) | Approved, up-to-date tools and extensions from verified sources; approved generative AI assistants recommended | L1 + controlled extension permissions and local environments; approved generative AI assistants | As L2 |
 
 ---
 

@@ -9,16 +9,16 @@ sidebar_position: 0
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/09-containers-imagens/intro.md
-  source_sha256: f858d32630ac43798d22070cc21fb99bd0537f6cd12643f1e95367c190a1e197
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
-  target_sha256: bd747d1f37c095a16c8938692819306701bcc07c94a60678e90687b44bc15868
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
+  source_sha256: 1e79b93a0e6dec6f51649fb73f9f06e765829cdbe3eb7804322989bcf421a6db
+  source_commit: eb96c5afb22001665300aff0364c650dd1ce1e65
+  target_sha256: 9bc058c59e25a35b8935de7f8f4047152791c690e36053928cd250982bdd30fa
+  engine: claude-opus-5-5
+  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, basilar, chapter_role, cycle_iteration, discipline, papel_suporte, provenance, sbdtoe_sbd, traceability, transversal, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 855fad3feb18e4ab4c0f258285e9e08ece188014987b04a5acfcebaf47904d37
-  translated_at: 2026-09-26T09:58:24Z
-  stamped_at: 2026-09-26T18:35:00Z
+  translated_at: 2026-11-27T22:28:02Z
+  stamped_at: 2026-11-27T22:28:02Z
   reviewed_by: null
 ---
 
@@ -169,9 +169,9 @@ Proportionality makes it possible to balance cost, risk and complexity:
 
 | Practice                  | L1 (low) | L2 (medium) | L3 (high/crit.) |
 |---------------------------|------------|------------|-----------------|
-| Image scanner        | Warning      | Blocking High/Critical | Blocking Medium+ |
+| Image scanner        | Blocking Critical | Blocking High/Critical | Blocking Medium+ |
 | Signing + SLSA         | Recommended| Recommended| Mandatory |
-| Digest-only / allowlist   | Warning      | Blocking by origin | Blocking + digest-only |
+| Digest-only / allowlist   | Warning      | Blocking by origin + mandatory digest | Blocking + digest-only |
 | Secrets outside the image   | Recommended| Mandatory| Mandatory + automatic rotation |
 | Dedicated RBAC/SA         | Recommended| Mandatory| Mandatory + periodic review |
 | NetworkPolicy egress      | Basic ingress | Ingress + critical egress | Ingress + full egress + audit |

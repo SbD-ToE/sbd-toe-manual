@@ -8,16 +8,16 @@ sidebar_position: 14
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/00-fundamentos/roles-responsabilidades/auditores.md
-  source_sha256: beeea94ae0b3139e65a5867b0e8bf3830175e90d9a2bd392f3e2de1ef70ed5ab
-  source_commit: 112711064196b71c545672fe3fb3ae412b36575e
-  target_sha256: 7cab2d5b5bd496cc1b4f98037692159e52532094284514708d83ae51e6ba3f78
-  engine: claude-fable-5-1
+  source_sha256: 5b69f7ac86f6608d09df3ab7cef5bace231d95c81d813025f08c1af57d57e5e4
+  source_commit: ab0e9e052026b460346119034c613ffca94c4259
+  target_sha256: b7472132eda3934ba9316bc0ea5c46df38201f48127906bb50ecb7490b84d70e
+  engine: claude-opus-5-5
   prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
-  glossary_keys: [chapter_role, framework_source_corpus, sbdtoe_sbd, slug_threat_modeling, traceability, transversal]
-  glossary_sha256: 9a89ce24be88a3ca1827eb59a2bfeac7217b8fd32f67175d602366bec12ec4c0
-  translated_at: 2026-09-26T17:23:38Z
-  stamped_at: 2026-09-26T18:32:30Z
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
+  glossary_keys: [chapter_role, cycle_iteration, framework_source_corpus, papel_suporte, sbdtoe_sbd, slug_threat_modeling, traceability, transversal, validation_evaluation]
+  glossary_sha256: 649602109eacbf6444eeb295a5ab4f2a0e33156323faa4ee57819449ff1b7bc5
+  translated_at: 2026-11-27T19:36:43Z
+  stamped_at: 2026-11-27T19:36:43Z
   reviewed_by: null
 ---
 
@@ -54,7 +54,7 @@ They are formal instruments for demonstrating compliance to the authorities:
 Validate **evidence of practice application**, verify **traceability of decisions** (ADR, exceptions, risk acceptances), confirm **alignment with regulatory requirements** (NIS2, DORA, GDPR, SSDF, ISO 27001).
 
 **Associated requirements:**
-- [US-12: Regulatory compliance documentation](/sbd-toe/sbd-manual/monitorizacao-operacoes/aplicacao-lifecycle#us-12---rastreabilidade-e-conformidade-com-regulações-ssdf-nis2-iso-27001) - GRC / Compliance documents, Auditors validate
+- [US-12: Traceability and Compliance with Regulations (SSDF, NIS2, ISO 27001)](/sbd-toe/sbd-manual/monitorizacao-operacoes/aplicacao-lifecycle#us-12---rastreabilidade-e-conformidade-com-regulações-ssdf-nis2-iso-27001) - GRC / Compliance documents, Auditors validate
 
 ### Ch. 01 - Application Classification {#cap-01---classificação-de-aplicações}
 Verify **risk classifications** and their adequacy to the technical and business context. Validate governance KPIs.
@@ -70,24 +70,24 @@ Validate the **implementation of requirements per level** (L1/L2/L3), verify tra
 Validate **commit → pipeline → release traceability**, verify exception management.
 
 **Associated requirements:**
-- [US-09: End-to-end traceability](/sbd-toe/sbd-manual/cicd-seguro/aplicacao-lifecycle#us-09---rastreabilidade-ponta-a-ponta-commitpipelinerelease) - GRC / Compliance traces, Auditors validate
-- [US-10: Exception management](/sbd-toe/sbd-manual/cicd-seguro/aplicacao-lifecycle#us-10---gestão-de-exceções-bypass-controlado) - GRC / Compliance manages, Auditors validate
+- [US-09: End-to-end traceability (commit→pipeline→release)](/sbd-toe/sbd-manual/cicd-seguro/aplicacao-lifecycle#us-09---rastreabilidade-ponta-a-ponta-commitpipelinerelease) - GRC / Compliance traces, Auditors validate
+- [US-10: Exception management (controlled bypass)](/sbd-toe/sbd-manual/cicd-seguro/aplicacao-lifecycle#us-10---gestão-de-exceções-bypass-controlado) - GRC / Compliance manages, Auditors validate
 
 ### Ch. 08 - IaC and Infrastructure {#cap-08---iac-e-infraestrutura}
 Validate **file → resource → environment traceability**, verify change windows and approvals, validate formal exceptions.
 
 **Associated requirements:**
 - [US-07: File → resource → environment traceability](/sbd-toe/sbd-manual/iac-infraestrutura/aplicacao-lifecycle#us-07---rastreabilidade-ficheiro--recurso--ambiente) - GRC / Compliance documents, Auditors validate
-- [US-13: Change window and approvals](/sbd-toe/sbd-manual/iac-infraestrutura/aplicacao-lifecycle#us-13---janela-de-mudança-e-aprovações-por-papel) - GRC / Compliance defines, Auditors validate
+- [US-13: Change window and approvals by role](/sbd-toe/sbd-manual/iac-infraestrutura/aplicacao-lifecycle#us-13---janela-de-mudança-e-aprovações-por-papel) - GRC / Compliance defines, Auditors validate
 - [US-14: Formal exceptions in IaC](/sbd-toe/sbd-manual/iac-infraestrutura/aplicacao-lifecycle#us-14---exceções-formais-em-iac) - GRC / Compliance / AppSec Engineer manage, Auditors validate
 
 ### Ch. 14 - Governance and Contracting {#cap-14---governança-e-contratação}
 Audit **exception documentation**, verify **formal approvals**, validate **contractual compliance with suppliers**, verify complete traceability.
 
 **Associated requirements:**
-- [US-06: Compliance repository](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-06---execução-de-fluxo-formal-de-validação-de-fornecedores) - AppSec Engineer / Scrum Master / Team Lead maintain, Auditors validate
-- [US-07: Periodic compliance validation](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-07---ciclo-contínuo-de-revisão-e-reavaliação-de-exceções) - AppSec Engineer / GRC / Compliance carry it out, Auditors validate
-- [US-10: Centralised compliance checklist](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-10---valida%C3%A7%C3%A3o-peri%C3%B3dica-de-aplica%C3%A7%C3%B5es-ciclo-de-conformidade) - AppSec Engineer / Scrum Master / Team Lead maintain, Auditors use
+- [US-08: Compliance repository per application (systematic control)](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-08---repositório-de-conformidade-por-aplicação-controlo-sistemático) - AppSec Engineer / Scrum Master / Team Lead maintain, Auditors validate
+- [US-10: Periodic validation of applications (compliance cycle)](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-10---validação-periódica-de-aplicações-ciclo-de-conformidade) - AppSec Engineer / GRC / Compliance carry out, Auditors validate
+- [US-13: Systematic and periodic control per SbD-ToE chapter](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-13---controlo-sistemático-e-periódico-por-capítulo-sbd-toe) - AppSec Engineer / Scrum Master / Team Lead maintain, Auditors use
 
 ---
 

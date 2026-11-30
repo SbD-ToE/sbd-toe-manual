@@ -87,8 +87,8 @@ Todos os contratos que impliquem acesso técnico devem incluir cláusulas de seg
 | Nível | Cláusulas adicionais |
 |---|---|
 | **L1** | Compromisso genérico com boas práticas; política de notificação de incidentes |
-| **L2** | Aplicação do Catálogo SbD-ToE; fornecimento de evidência técnica sob solicitação; SLA para resolução de vulnerabilidades críticas |
-| **L3** | Testes de segurança periódicos obrigatórios (com relatório entregue); SBOM entregue por release; SLA para correções críticas (≤ 72 horas); direito formal de auditoria técnica pela organização; requisitos de formação de segurança para pessoal com acesso |
+| **L2** | Aplicação do Catálogo SbD-ToE; fornecimento de evidência técnica sob solicitação; SLA para resolução de vulnerabilidades críticas; notificação prévia de alterações materiais e de descontinuação (fornecedores de SaaS e de API) |
+| **L3** | Testes de segurança periódicos obrigatórios (com relatório entregue); SBOM entregue por release; SLA para correções críticas (≤ 72 horas); direito formal de auditoria técnica pela organização; requisitos de formação de segurança para pessoal com acesso; notificação prévia de alterações materiais e de descontinuação (fornecedores de SaaS e de API) |
 
 ### 4.3 Modelo contratual de referência {#43-modelo-contratual-de-referência}
 

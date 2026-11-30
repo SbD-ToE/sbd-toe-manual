@@ -141,6 +141,7 @@ Como **Scrum Master / Team Lead**, quero garantir que cada PR é revisto com che
 - [ ] `checklist-pr.md` incluído no **template de PR**  
 - [ ] Itens críticos validados (autenticação, entradas, dependências)  
 - [ ] Comentários de segurança registados quando aplicável  
+- [ ] Eventos de segurança do fluxo alterado registados conforme o catálogo de eventos críticos (Cap. 12, OPS-002), com os campos mínimos da Política 29 §4  
 - [ ] **PR rejeitado automaticamente se checklist não estiver completa**  
 - [ ] O PR só progride quando existe aprovação humana registada (estado “revisto”)
 :::
@@ -158,7 +159,7 @@ Como **Scrum Master / Team Lead**, quero garantir que cada PR é revisto com che
 **Integração no SDLC.**
 | Fase              | Trigger  | Responsável                                                     | SLA          |
 |-------------------|----------|------------------------------------------------------------------|--------------|
-| Revisão de Código | PR aberto | **Developer** / **Quality Assurance (QA)** + **Scrum Master / Team Lead** | Antes do merge |
+| Revisão de código | PR aberto | **Developer** / **Quality Assurance (QA)** + **Scrum Master / Team Lead** | Antes do merge |
 
 ---
 
@@ -169,38 +170,39 @@ Cada dependência externa adicionada ao projeto é uma potencial porta de entrad
 
 :::userstory
 **História.**   
-Como **AppSec Engineer**, quero validar e justificar dependências externas, para reduzir riscos de supply chain e garantir compliance.
+Como **Developer**, quero justificar no PR cada dependência externa que introduzo, para que a sua entrada no código seja decidida com base na necessidade, na licença, na manutenção e nos CVEs conhecidos.
 
 **Critérios de aceitação (BDD).**
-- **Dado** que foi proposta uma nova dependência  
-  **Quando** avalio licença, manutenção e CVEs associados  
-  **Então** aprovo ou recuso com decisão registada
+- **Dado** que um PR introduz uma nova dependência  
+  **Quando** é submetido para revisão  
+  **Então** inclui a justificação da dependência e segue para aprovação conforme a [05-US-01](/sbd-toe/sbd-manual/dependencias-sbom-sca/aplicacao-lifecycle#us-01---gestão-de-dependências-seguras)
 
 **Checklist.**
+- [ ] Justificação da dependência no PR (necessidade, licença, manutenção e CVEs conhecidos)  
 - [ ] Dependência listada em `sbom-deps.json`  
-- [ ] Licença compatível com política da organização  
 - [ ] Sem CVEs críticos (ou exceção formal aprovada)  
-- [ ] Decisão documentada em ticket
+- [ ] Aprovação conforme a [05-US-01](/sbd-toe/sbd-manual/dependencias-sbom-sca/aplicacao-lifecycle#us-01---gestão-de-dependências-seguras) (formal e registada a partir de L2)  
+- [ ] *Lock file* versionado conforme a [05-US-15](/sbd-toe/sbd-manual/dependencias-sbom-sca/aplicacao-lifecycle#us-15---pinning-de-versões-e-integridade-por-hash)
 :::
 
 **Artefactos & evidências.**
 - Artefacto: `sbom-deps.json`  
-- Evidência: ticket de aprovação com justificação
+- Evidência: justificação no PR; a partir de L2, registo em `dependencies-approval.md`
 
 **Proporcionalidade por risco.**
 | Nível | Obrigatório? | Ajustes |
 |-------|--------------|---------|
-| L1    | Sim          | Aprovação simplificada |
-| L2    | Sim          | Aprovação formal + proveniência registada |
-| L3    | Sim          | Política de pinning/lockfile obrigatório |
+| L1    | Sim          | Justificação no PR; a aprovação formal é recomendada e o registo em `dependencies-approval.md` é opcional (Política 10 §3.3) |
+| L2    | Sim          | Aprovação formal e registo em `dependencies-approval.md` (Política 10 §3.3) + proveniência registada |
+| L3    | Sim          | Aprovação pelo **AppSec Engineer** (Política 10 §11) |
 
 **Integração no SDLC.**
 | Fase            | Trigger              | Responsável                         | SLA            |
 |-----------------|----------------------|-------------------------------------|----------------|
-| Desenvolvimento | Inclusão dependência | **Developer** + **AppSec Engineer** | Antes do merge |
+| Desenvolvimento | Inclusão dependência | **Developer** + **Tech Lead** / **AppSec Engineer** (L3) | Antes do merge |
 
 **Nota - cruza com outras práticas**  
-Esta user story cruza com práticas como [Dependências, SBOM e SCA](/sbd-toe/sbd-manual/dependencias-sbom-sca/intro) e, de certa forma, permite a monitorização de *drift* como indicado em [Monitorização & Operações](/sbd-toe/sbd-manual/monitorizacao-operacoes/intro).
+A aprovação da dependência segue a [05-US-01](/sbd-toe/sbd-manual/dependencias-sbom-sca/aplicacao-lifecycle#us-01---gestão-de-dependências-seguras) e o *pinning* segue a [05-US-15](/sbd-toe/sbd-manual/dependencias-sbom-sca/aplicacao-lifecycle#us-15---pinning-de-versões-e-integridade-por-hash), com os níveis do Cap. 05; esta história fica com a justificação no PR, que o capítulo pede em L1 («dependências justificadas»). Cruza também com [Dependências, SBOM e SCA](/sbd-toe/sbd-manual/dependencias-sbom-sca/intro) e, de certa forma, permite a monitorização de *drift* como indicado em [Monitorização & Operações](/sbd-toe/sbd-manual/monitorizacao-operacoes/intro).
 
 ---
 
@@ -222,7 +224,7 @@ Como **DevOps / SRE**, quero integrar linters e SAST no pipeline, para detetar f
 - [ ] Jobs configurados no pipeline  
 - [ ] Limiares (*thresholds*) de severidade definidos  
 - [ ] Relatórios arquivados de forma imutável  
-- [ ] Build falha em findings críticos  
+- [ ] Build falha em findings Critical (L1), High/Critical (L2) e Medium+ (L3), conforme a Política 17 §4.1  
 - [ ] O PR só progride para “validado” quando G2 é satisfeito (evidência CI/CD)
 :::
 
@@ -233,8 +235,8 @@ Como **DevOps / SRE**, quero integrar linters e SAST no pipeline, para detetar f
 **Proporcionalidade por risco.**
 | Nível | Obrigatório? | Ajustes |
 |-------|--------------|---------|
-| L1    | Sim          | Linters de segurança + SAST com bloqueio de findings High/Critical |
-| L2    | Sim          | SAST completo + *gating* de severidade |
+| L1    | Sim          | Linters de segurança + SAST com bloqueio de findings Critical |
+| L2    | Sim          | SAST completo + *gating* de severidade (bloqueio High/Critical) |
 | L3    | Sim          | SAST + validações adicionais (IaC/DAST) |
 
 **Integração no SDLC.**
@@ -272,8 +274,17 @@ Como **AppSec Engineer**, quero registar e aprovar exceções técnicas, para ga
 - Artefacto: `excecoes-seguranca.md`  
 - Evidência: aprovação formal em issue/PR
 
-> **Referência:** Este US implementa [Cap 14-US-01: Processo formal de exceções]  
-> no contexto de desenvolvimento seguro. Todas as exceções técnicas devem ser geridas conforme a política master de exceções em Cap 14, incluindo TTL e revalidação periódica.
+**Exceção neste domínio.**
+| Campo | Neste domínio |
+|---|---|
+| Gatilho | Finding SAST, de linter ou de revisão de código que fica no código (falso positivo demonstrável, constraint de framework, retrocompatibilidade) |
+| Mecanismo técnico | Marcação na ferramenta (`mute`, `waive`) mais anotação inline `@sec:justificado: <ID-exceção>` e entrada em `excecoes-aprovadas.yml`; a marcação na ferramenta não substitui a aprovação |
+| Mitigação compensatória típica | Validação a montante, teste dirigido ao caminho afetado, revisão de código obrigatória no ficheiro |
+| Evidência | `excecoes-seguranca.md` ou `excecoes-aprovadas.yml`, aprovação no PR |
+| Regras | Alçada (§6), TTL e alerta (§7) e reavaliação (§8) da [Política 05](/sbd-toe/assets/policies/policy-gestao-excecoes); processo em [14-US-01](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-01---processo-formal-de-exceções-com-alçadas-por-nível-de-risco). Critical não é aceitável em L3. |
+| Mais restritivo neste domínio | Revalidação por sprint em L2; aprovação executiva e plano compensatório em L3 |
+
+Especificidades: [Exceções e justificações](/sbd-toe/sbd-manual/desenvolvimento-seguro/addon/excecoes-e-justificacoes).
 
 **Proporcionalidade por risco.**
 | Nível | Obrigatório? | Ajustes |
@@ -296,23 +307,29 @@ Como **AppSec Engineer**, quero registar e aprovar exceções técnicas, para ga
 
 **Contexto.**  
 Ferramentas de IA generativa (GenIA) aceleram a escrita de código, mas podem introduzir **vulnerabilidades, violações de licença e desalinhamento com regras técnicas obrigatórias**.  
-O seu uso deve ser rastreável, validado e sempre sujeito a revisão técnica humana.
+O seu uso deve ser rastreável, validado e sempre sujeito a revisão técnica humana.  
+A revisão é do Tech Lead, a quem a Política 16 §10 dá a revisão dos PRs com output GenAI. A 02-US-14 (Cap. 02) remete para aqui.
 
 :::userstory
 **História.**   
-Como **Developer**, quero usar IA generativa com revisão obrigatória e constrangimentos técnicos explícitos, para acelerar produtividade sem comprometer segurança.
+Como **Developer**, com revisão do **Tech Lead**, quero usar IA generativa com revisão humana obrigatória, gates de SAST/SCA e constrangimentos técnicos explícitos, para acelerar produtividade sem comprometer segurança.
 
 **Critérios de aceitação (BDD).**
+- **Dado** que gero código, configuração ou testes com um assistente automatizado (incluindo GenIA)  
+  **Quando** submeto o PR  
+  **Então** só é aceite depois de revisão humana registada e dos gates de SAST/SCA, desde L1
 - **Dado** que gero código com GenIA  
-  **Quando** registo o uso e submeto a revisão  
+  **Quando** submeto a revisão  
   **Então** só é aceite se cumprir guidelines, constrangimentos técnicos do projeto e licenciamento
 - E o PR não progride sem evidência de revisão humana (G1) e validação (G2)
 
 **Checklist.**
-- [ ] Uso registado em `uso-genia.md`  
-- [ ] Constrangimentos técnicos versionados e aplicáveis ao projeto (`constrangimentos-dev.md`)  
-- [ ] Revisão técnica aplicada (por **Developer** / **Quality Assurance (QA)**, com escalonamento a **AppSec Engineer** quando aplicável)  
-- [ ] Conformidade de licença verificada  
+- [ ] Revisão técnica humana aplicada e aprovada antes do merge (por **Developer**, com revisão do **Tech Lead** e escalonamento a **AppSec Engineer** quando aplicável), desde L1  
+- [ ] Gates de SAST/SCA executados, conforme a Política 17 §4.1, desde L1  
+- [ ] Uso registado em `uso-genia.md` ou no PR (opcional em L1; obrigatório desde L2)  
+- [ ] Constrangimentos técnicos versionados e aplicáveis ao projeto (`constrangimentos-dev.md`) (recomendados em L1; obrigatórios desde L2)  
+- [ ] Conformidade de licença verificada (recomendada em L1; obrigatória desde L2)  
+- [ ] Nenhum segredo, credencial ou dado sensível incluído em prompts ou artefactos gerados  
 - [ ] Evidência anexada ao PR (inclui ligações a validações e ao constrangimento relevante)
 :::
 
@@ -320,17 +337,19 @@ Como **Developer**, quero usar IA generativa com revisão obrigatória e constra
 - Artefactos: `uso-genia.md`, `constrangimentos-dev.md`  
 - Evidência: comentários de revisão + validações no PR
 
+> **Nota de IA:** Esta história aplica-se a todo o código, configuração ou teste gerado com assistentes automatizados, incluindo IA generativa. Esse output pode introduzir vulnerabilidades, violações de licença e desalinhamento com os constrangimentos técnicos do projeto, e por isso é tratado como código de terceiros. A prática é a revisão de código da 06-US-02 com os gates de SAST/SCA, obrigatória desde L1; a IA acrescenta o registo do uso de IA no PR e a verificação de licença, obrigatórios a partir de L2 (Política 16 §4), e a responsabilidade pela aprovação continua humana. A 02-US-14 remete para esta história.
+
 **Proporcionalidade por risco.**
 | Nível | Obrigatório? | Ajustes |
 |-------|--------------|---------|
-| L1    | Opcional     | Registo simples |
-| L2    | Sim          | Registo + revisão técnica + constrangimentos obrigatórios |
-| L3    | Sim          | Revisão formal + validações adicionais + evidência reforçada |
+| L1    | Sim          | Revisão humana + gates de SAST/SCA; registo do uso opcional; licença e constrangimentos recomendados |
+| L2    | Sim          | Igual a L1 + registo do uso, verificação de licença e constrangimentos obrigatórios |
+| L3    | Sim          | Igual a L2 + revisão formal com AppSec Engineer + validações adicionais + evidência reforçada |
 
 **Integração no SDLC.**
 | Fase            | Trigger   | Responsável                         | SLA           |
 |-----------------|-----------|--------------------------------------|---------------|
-| Desenvolvimento | Uso GenIA  | **Developer** + **Quality Assurance (QA)** | Antes do merge |
+| Desenvolvimento | Uso GenIA  | **Developer** + **Tech Lead** | Antes do merge |
 
 **Ligações úteis.**  
 [Desenvolvimento Seguro](/sbd-toe/sbd-manual/desenvolvimento-seguro/intro)
@@ -345,7 +364,7 @@ A publicação formal e a revisão periódica são mecanismos de controlo e conf
 
 :::userstory
 **História.**  
-Como **AppSec Engineer**, quero rever e publicar guidelines curadas trimestralmente, para garantir atualização contínua e governação formal das práticas de desenvolvimento seguro.
+Como **AppSec Engineer**, quero rever e publicar guidelines curadas com a cadência do nível de risco, para garantir atualização contínua e governação formal das práticas de desenvolvimento seguro.
 
 **Critérios de aceitação (BDD).**
 - **Dado** que decorre o ciclo de revisão ou surge nova *stack*  
@@ -357,7 +376,7 @@ Como **AppSec Engineer**, quero rever e publicar guidelines curadas trimestralme
 - [ ] *Tailoring* validado  
 - [ ] Configurações versionadas e publicadas  
 - [ ] Changelog incluído na release  
-- [ ] Revisão periódica registada  
+- [ ] Revisão periódica registada, com a cadência do nível (Política 14 §6)  
 - [ ] Mapeamento atualizado para ASVS/CWE
 :::
 
@@ -368,9 +387,9 @@ Como **AppSec Engineer**, quero rever e publicar guidelines curadas trimestralme
 **Proporcionalidade por risco.**
 | Nível | Obrigatório? | Ajustes |
 |-------|--------------|---------|
-| L1    | Sim          | Regras upstream *default*, aprovadas e revistas dentro do período de validade |
-| L2    | Sim          | Curadoria organizacional obrigatória |
-| L3    | Sim          | *Policy-as-code* + distribuição controlada |
+| L1    | Sim          | Regras upstream *default*, aprovadas e revistas dentro do período de validade; revisão anual ou por alteração major de stack (Política 14 §6) |
+| L2    | Sim          | Curadoria organizacional obrigatória; revisão trimestral ou por alteração major de stack |
+| L3    | Sim          | *Policy-as-code* + distribuição controlada; revisão contínua, com revisão formal trimestral e alertas automáticos para novas regras upstream |
 
 **Integração no SDLC.**
 | Fase       | Trigger               | Responsável                                                     | SLA       |
@@ -438,7 +457,7 @@ Como **DevOps / SRE**, quero executar um **gate de segurança pré-release** que
 - [ ] Relatório agregado anexado à *tag/release*  
 - [ ] Ligações a SAST, SBOM, exceções e checklist de PR  
 - [ ] Bloqueio automático em caso de falha  
-- [ ] Aprovação final por **AppSec Engineer** (e, em L3 quando aplicável, por **Gestão Executiva**)
+- [ ] Aprovação final pela alçada da Política 26 §4.1: **Tech Lead** em L1; **Tech Lead** + **AppSec Engineer** em L2; em L3, dupla aprovação com **Tech Lead**, **AppSec Engineer** e **Gestão Executiva / CISO** (Security Officer ou CISO delegado)
 :::
 
 **Artefactos & evidências.** `gate-relatorio.md`, anexos CI/CD, *tag/release* assinada
@@ -515,12 +534,14 @@ Como **Quality Assurance (QA)** e **DevOps / SRE**, quero **arquivar centralment
 - [ ] Repositório de evidências definido (preferencialmente WORM)  
 - [ ] Export automático por *build/release*  
 - [ ] Índice de evidências por aplicação e *commit*  
-- [ ] Política de retenção definida (1 ano em L1, 2 anos em L2, 3 anos em L3; em produtos no âmbito do CRA, pelo menos 10 anos após a colocação no mercado ou o período de apoio, consoante o que for mais longo)  
+- [ ] Política de retenção definida segundo a Política 06 §10: pacote de evidências de validação por *release* (índice + export assinado) 1 ano em L1, 2 anos em L2 e 3 anos em L3; relatórios de segurança por execução (SAST/DAST/SCA, fuzzing, scan de imagem, IaC) 30 dias, 90 dias e 1 ano; em produtos no âmbito do CRA, o pacote de evidências fica pelo menos 10 anos após a colocação no mercado ou o período de apoio, consoante o que for mais longo  
 - [ ] Acesso auditado e controlado
 :::
 
 **Artefactos & evidências.**  
 diretório `evidencias/`, `evidencias-index.json`, registos de acesso
+
+> **Referência:** Os prazos de 1, 2 e 3 anos são os do pacote de evidências de validação por *release* ([Política 06 §10](/sbd-toe/assets/policies/policy-rastreabilidade#10-prazos-de-retenção-mínimos)). Os logs operacionais do pipeline têm prazo próprio, mais curto (30 dias, 90 dias, 1 ano, na mesma tabela), e estão na [US-09 do Cap. 07](/sbd-toe/sbd-manual/cicd-seguro/aplicacao-lifecycle#us-09---rastreabilidade-ponta-a-ponta-commitpipelinerelease).
 
 **Proporcionalidade.**
 | Nível | Obrigatório? | Ajustes |
@@ -532,7 +553,7 @@ diretório `evidencias/`, `evidencias-index.json`, registos de acesso
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
 |---|---|---|---|
-| CI/CD | Conclusão da execução de validações no pipeline | **Quality Assurance (QA)** + **DevOps / SRE** | Export por *build*/*release*; retenção de 1 ano (L1), 2 anos (L2), 3 anos (L3); ≥ 10 anos em produtos no âmbito do CRA |
+| CI/CD | Conclusão da execução de validações no pipeline | **Quality Assurance (QA)** + **DevOps / SRE** | Export por *build*/*release*; pacote de evidências por *release* retido 1 ano (L1), 2 anos (L2), 3 anos (L3), ≥ 10 anos em produtos no âmbito do CRA (Política 06 §10) |
 
 ---
 
@@ -715,7 +736,7 @@ Como **AppSec Engineer**, quero que os *prompts*, *skill files*, *agent files* e
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
 |------|---------|-------------|-----|
-| Revisão de Código | Alteração de *prompt*/*skill*/*agent*/*rules* ou consumo de output de modelo | **AppSec Engineer** + **Developer** | Antes do merge |
+| Revisão de código | Alteração de *prompt*/*skill*/*agent*/*rules* ou consumo de output de modelo | **AppSec Engineer** + **Developer** | Antes do merge |
 
 **Ligações úteis.** [Prompts e skill files como código](/sbd-toe/sbd-manual/desenvolvimento-seguro/addon/genia-e-seguranca#prompts-como-codigo) · [Structured outputs](/sbd-toe/sbd-manual/desenvolvimento-seguro/addon/genia-e-seguranca#structured-outputs)
 
@@ -752,7 +773,7 @@ Como **AppSec Engineer**, quero que a proveniência de todo o código incorporad
 **Proporcionalidade L1–L3.**  
 | L1 | L2 | L3 |
 |----|----|----|
-| Proveniência sinalizada; SAST com baseline aprovada por AppSec e bloqueio High/Critical | Proveniência identificada + revisão humana para origem não interna; baseline aprovada por AppSec + thresholds por perfil | + *policy-as-code* do gate, auditoria periódica da baseline e dos perfis, retenção auditável dos desvios |
+| Proveniência sinalizada; SAST com baseline aprovada por AppSec e bloqueio Critical | Proveniência identificada + revisão humana para origem não interna; baseline aprovada por AppSec + thresholds por perfil | + *policy-as-code* do gate, auditoria periódica da baseline e dos perfis, retenção auditável dos desvios |
 
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
@@ -760,6 +781,51 @@ Como **AppSec Engineer**, quero que a proveniência de todo o código incorporad
 | CI/CD | Incorporação de código de origem não interna / execução do SAST | **Developer** + **AppSec Engineer** | Antes do merge |
 
 **Ligações úteis.** [Proveniência do Código](/sbd-toe/sbd-manual/desenvolvimento-seguro/addon/proveniencia-codigo) · [Catálogo de Requisitos (DEV-003/006/008)](/sbd-toe/sbd-manual/desenvolvimento-seguro/addon/catalogo-requisitos-desenvolvimento)
+
+---
+
+### US-17 - Critérios de segurança na Definition of Done da equipa {#us-17---critérios-de-segurança-na-definition-of-done-da-equipa}
+
+**Contexto.**
+Os critérios de aceitação de segurança de cada cartão ([Cap. 02, US-05](/sbd-toe/sbd-manual/requisitos-seguranca/aplicacao-lifecycle#us-05---definição-de-critérios-de-validação)) e os gates de release não chegam para garantir que todo o trabalho da equipa cumpre o mínimo de segurança. Esse mínimo pertence à Definition of Done (ou aos critérios de conclusão equivalentes do método da equipa), que se aplica a todos os itens.
+
+:::userstory
+**História.**
+Como **Scrum Master / Team Lead**, quero **que a Definition of Done da equipa inclua critérios de segurança validáveis**, para que nenhum item seja dado como concluído sem os requisitos mínimos do seu nível de risco.
+
+**Critérios de aceitação (BDD).**
+- **Dado** que a equipa define ou revê a sua Definition of Done
+  **Quando** a aplicação tem nível L1, L2 ou L3
+  **Então** a Definition of Done inclui os requisitos mínimos do nível (Cap. 02), cada um com a forma de o validar
+- **Dado** o planeamento de uma iteração (Sprint Planning, em Scrum)
+  **Quando** a equipa escolhe os itens
+  **Então** os critérios de segurança da Definition of Done contam para o que a equipa se compromete a entregar
+
+**Checklist.**
+- [ ] Definition of Done versionada e acessível à equipa
+- [ ] Critérios de segurança mínimos do nível incluídos, com referência ao catálogo do Cap. 02
+- [ ] Cada critério com forma de validação (teste, revisão, gate ou evidência)
+- [ ] Revisão da Definition of Done quando o nível da aplicação muda ([Cap. 01, US-03](/sbd-toe/sbd-manual/classificacao-aplicacoes/aplicacao-lifecycle#us-03---revisão-por-alteração-relevante-event-based))
+:::
+
+**Artefactos & evidências.**
+- Artefacto: `definition-of-done.md` (ou equivalente) com os critérios de segurança
+- Evidência: histórico de versões e itens concluídos com a validação registada
+
+**Proporcionalidade por risco.**
+| Nível | Obrigatório? | Ajustes |
+|-------|--------------|---------|
+| L1    | Sim          | Requisitos mínimos do nível (Cap. 02) |
+| L2    | Sim          | Requisitos mínimos do nível (Cap. 02) |
+| L3    | Sim          | Requisitos mínimos do nível (Cap. 02) |
+
+**Integração no SDLC.**
+| Fase        | Trigger                                   | Responsável                                         | SLA |
+|-------------|-------------------------------------------|-----------------------------------------------------|-----|
+| Planeamento | Início do projeto ou alteração do nível de risco | **Scrum Master / Team Lead** + **AppSec Engineer** | Antes da primeira iteração |
+| Planeamento | Planeamento de cada iteração              | **Scrum Master / Team Lead** + **Developer**        | Critérios de segurança aplicados aos itens escolhidos |
+
+**Ligações úteis.** [Catálogo de requisitos (Cap. 02)](/sbd-toe/sbd-manual/requisitos-seguranca/addon/catalogo-requisitos) · [Scrum Master / Team Lead](/sbd-toe/sbd-manual/fundamentos/roles-responsabilidades/scrum-master)
 
 ---
 
@@ -782,6 +848,7 @@ Como **AppSec Engineer**, quero que a proveniência de todo o código incorporad
 | `evidencias/`             | Arquivo centralizado e indexado de evidências            |
 | `dashboard-metrics.json`  | Config de dashboard de conformidade (US-14)              |
 | `compliance-report.md`    | Relatório mensal/trimestral de métricas (US-14)          |
+| `definition-of-done.md`  | Definition of Done com os critérios de segurança do nível (US-17) |
 
 ---
 
@@ -792,15 +859,16 @@ Como **AppSec Engineer**, quero que a proveniência de todo o código incorporad
 | Guidelines | Regras upstream | Curadas por stack | Auditadas e *policy-as-code* |
 | Revisão de código | Checklist básica | Dupla revisão | Revisão dedicada (inclui AppSec quando aplicável) |
 | Dependências | Validação simples | Validação formal | SBOM rastreável |
-| CI/CD | Linters de segurança + SAST (bloqueio High/Critical) | SAST obrigatório | SAST + IaC/DAST + políticas |
+| CI/CD | Linters de segurança + SAST (bloqueio Critical) | SAST obrigatório (bloqueio High/Critical) | SAST + IaC/DAST + políticas |
 | Exceções | Registo simples | Revalidação por sprint | Dupla aprovação |
-| GenIA | Registo opcional | Revisão + constrangimentos obrigatórios | Revisão formal, licenças e evidência reforçada |
+| GenIA | Revisão humana + gates SAST/SCA; registo opcional | + registo, licenças e constrangimentos obrigatórios | Revisão formal com AppSec, licenças e evidência reforçada |
 | Governação | Curadoria anual | Trimestral | Contínua e automatizada |
 | Evidências | Export manual | Export automático | Arquivo imutável e auditado |
 | Security Gate | Básico | Completo | Reforçado e automatizado |
 | Validações Locais (US-12) | Obrigatório (linter de segurança local) | Obrigatório | Obrigatório + SAST leve |
 | Padrões Perigosos (US-13) | Críticos + High | Críticos + High | Completo + educação |
 | Métricas & Conformidade (US-14) | Recomendado | Com alertas | Contínuo + SLA |
+| Definition of Done (US-17) | Requisitos mínimos do nível (Cap. 02) | Requisitos mínimos do nível (Cap. 02) | Requisitos mínimos do nível (Cap. 02) |
 
 ---
 

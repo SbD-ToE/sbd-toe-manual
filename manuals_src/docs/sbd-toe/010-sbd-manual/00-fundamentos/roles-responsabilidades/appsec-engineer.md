@@ -38,27 +38,27 @@ Essencial para:
 Rever **classificação de criticidade** sempre que houver alterações técnicas relevantes ou com cadência fixa (L1 anual, L2 semestral, L3 trimestral). Verificar se ameaças esperadas estão cobertas por controlos aplicados.
 
 **User Stories:**
-- [US-02: Revisão de criticidade em alterações relevantes](/sbd-toe/sbd-manual/classificacao-aplicacoes/aplicacao-lifecycle#us-02---aplicação-da-matriz-de-controlo) - Manter classificação atualizada
-- [US-03: Revisão periódica de criticidade](/sbd-toe/sbd-manual/classificacao-aplicacoes/aplicacao-lifecycle#us-03---revisão-por-alteração-relevante-event-based) - Cadência fixa por nível
-- [US-06: Verificação de cobertura de ameaças](/sbd-toe/sbd-manual/classificacao-aplicacoes/aplicacao-lifecycle#us-06---mapeamento-de-ameaças-por-nível-de-risco) - Validar adequação de controlos
+- [US-03: Revisão por alteração relevante (event-based)](/sbd-toe/sbd-manual/classificacao-aplicacoes/aplicacao-lifecycle#us-03---revisão-por-alteração-relevante-event-based) - Manter classificação atualizada
+- [US-07: Revisão Periódica Time-Based da Classificação (Cadência Obrigatória)](/sbd-toe/sbd-manual/classificacao-aplicacoes/aplicacao-lifecycle#us-07---revisão-periódica-time-based-da-classificação-cadência-obrigatória) - Cadência fixa por nível
+- [US-06: Mapeamento de ameaças por nível de risco](/sbd-toe/sbd-manual/classificacao-aplicacoes/aplicacao-lifecycle#us-06---mapeamento-de-ameaças-por-nível-de-risco) - Validar adequação de controlos
 
 ### Cap. 02 - Requisitos de Segurança {#cap-02---requisitos-de-segurança}
 Estabelecer e manter **catálogo de requisitos de segurança** versionado e auditável ao longo do SDLC.
 
 **User Stories:**
-- [US-04: Catálogo de Requisitos de Segurança](/sbd-toe/sbd-manual/requisitos-seguranca/aplicacao-lifecycle#us-04---rastreabilidade-de-requisitos) - Aplicação consistente e rastreável
+- [US-08: Catálogo de requisitos do projeto (criação e manutenção)](/sbd-toe/sbd-manual/requisitos-seguranca/aplicacao-lifecycle#us-08---catálogo-de-requisitos-do-projeto-criação-e-manutenção) - Aplicação consistente e rastreável
 
 ### Cap. 03 - Threat Modeling {#cap-03---threat-modeling}
 Documentar e **aprovar formalmente riscos residuais** identificados no threat modeling, garantindo decisões transparentes e auditáveis.
 
 **User Stories:**
-- [US-04: Documentação e aprovação de riscos residuais](/sbd-toe/sbd-manual/threat-modeling/aplicacao-lifecycle#us-04---justificação-formal-de-risco-aceite) - Decisões transparentes
+- [US-04: Justificação formal de risco aceite](/sbd-toe/sbd-manual/threat-modeling/aplicacao-lifecycle#us-04---justificação-formal-de-risco-aceite) - Decisões transparentes
 
 ### Cap. 04 - Arquitetura Segura {#cap-04---arquitetura-segura}
 Rever **designs de arquitetura** para garantir conformidade com padrões de segurança estabelecidos.
 
 **User Stories:**
-- [US-03: Revisão de designs de arquitetura](/sbd-toe/sbd-manual/arquitetura-segura/aplicacao-lifecycle#us-03---revisão-formal-do-design-arquitetural) - Validar conformidade técnica
+- [US-03: Revisão formal do design arquitetural](/sbd-toe/sbd-manual/arquitetura-segura/aplicacao-lifecycle#us-03---revisão-formal-do-design-arquitetural) - Validar conformidade técnica
 
 ### Cap. 05 - Dependências e SBOM {#cap-05---dependências-e-sbom}
 Executar **SCA automático em pipelines** e formalizar exceções a CVEs com governação explícita. Auditar bibliotecas copiadas manualmente.
@@ -66,87 +66,89 @@ Executar **SCA automático em pipelines** e formalizar exceções a CVEs com gov
 **User Stories:**
 - [US-03: SCA automático com gates](/sbd-toe/sbd-manual/dependencias-sbom-sca/aplicacao-lifecycle#us-03---sca-automático-com-gates) - Detetar CVEs antes de produção
 - [US-04: Exceções a CVEs formais e temporárias](/sbd-toe/sbd-manual/dependencias-sbom-sca/aplicacao-lifecycle#us-04---exceções-a-cves-formais-e-temporárias) - Governação de risco residual
-- [US-09: Auditoria de bibliotecas copiadas manualmente](/sbd-toe/sbd-manual/dependencias-sbom-sca/aplicacao-lifecycle#us-09---auditoria-periódica-de-bibliotecas-copiadas-manualmente) - Bloqueio em CI/CD
+- [US-09: Auditoria Periódica de Bibliotecas Copiadas Manualmente](/sbd-toe/sbd-manual/dependencias-sbom-sca/aplicacao-lifecycle#us-09---auditoria-periódica-de-bibliotecas-copiadas-manualmente) - Bloqueio em CI/CD
 
 ### Cap. 06 - Desenvolvimento Seguro {#cap-06---desenvolvimento-seguro}
 Validar dependências externas, registar exceções técnicas, **rever guidelines** trimestralmente, definir perfis de validação L1-L3, detetar padrões perigosos automaticamente.
 
 **User Stories:**
-- [US-02: Validação de dependências externas](/sbd-toe/sbd-manual/desenvolvimento-seguro/aplicacao-lifecycle#us-02---revisão-de-código-segura) - Reduzir supply chain risk
-- [US-03: Registro e aprovação de exceções técnicas](/sbd-toe/sbd-manual/desenvolvimento-seguro/aplicacao-lifecycle#us-03---gestão-de-dependências-no-código) - Rastreabilidade e revisão
-- [US-04: Revisão trimestral de guidelines](/sbd-toe/sbd-manual/desenvolvimento-seguro/aplicacao-lifecycle#us-04---automatização-em-cicd-linters--sast) - Governação formal
-- [US-05: Perfis de validação L1-L3](/sbd-toe/sbd-manual/desenvolvimento-seguro/aplicacao-lifecycle#us-05---gestão-de-exceções-técnicas) - Adequação ao risco
-- [US-06: Deteção automática de padrões perigosos](/sbd-toe/sbd-manual/desenvolvimento-seguro/aplicacao-lifecycle#us-06---uso-validado-de-genia) - Bloqueio com feedback educativo
+- [US-03: Gestão de Dependências no Código](/sbd-toe/sbd-manual/desenvolvimento-seguro/aplicacao-lifecycle#us-03---gestão-de-dependências-no-código) - Reduzir supply chain risk
+- [US-05: Gestão de Exceções Técnicas](/sbd-toe/sbd-manual/desenvolvimento-seguro/aplicacao-lifecycle#us-05---gestão-de-exceções-técnicas) - Rastreabilidade e revisão
+- [US-07: Governação e Curadoria de Guidelines](/sbd-toe/sbd-manual/desenvolvimento-seguro/aplicacao-lifecycle#us-07---governação-e-curadoria-de-guidelines) - Governação formal
+- [US-10: Perfis de Validação por Nível de Risco (L1–L3)](/sbd-toe/sbd-manual/desenvolvimento-seguro/aplicacao-lifecycle#us-10---perfis-de-validação-por-nível-de-risco-l1l3) - Adequação ao risco
+- [US-13: Validação de Padrões Perigosos e Anti-patterns](/sbd-toe/sbd-manual/desenvolvimento-seguro/aplicacao-lifecycle#us-13---validação-de-padrões-perigosos-e-anti-patterns) - Bloqueio com feedback educativo
 
 ### Cap. 07 - CI/CD Seguro {#cap-07---cicd-seguro}
 Aplicar **gates distintos por L1-L3** e garantir scanners de containers/SBOM em pipelines. Executar DAST em staging.
 
 **User Stories:**
-- [US-07: Gates por risco](/sbd-toe/sbd-manual/cicd-seguro/aplicacao-lifecycle#us-07---gates-por-risco-separação-sinaldecisão) - Segurança proporcional
-- [US-08: Cobertura ampliada](/sbd-toe/sbd-manual/cicd-seguro/aplicacao-lifecycle#us-08---cobertura-ampliada-containers-e-sbom) - Containers e SBOM
-- [US-11: DAST em staging](/sbd-toe/sbd-manual/cicd-seguro/aplicacao-lifecycle#us-11---testes-de-segurança-dinâmicos-dast) - Validação comportamental
+- [US-07: Gates por risco (separação sinal/decisão)](/sbd-toe/sbd-manual/cicd-seguro/aplicacao-lifecycle#us-07---gates-por-risco-separação-sinaldecisão) - Segurança proporcional
+- [US-08: Cobertura ampliada (containers e SBOM)](/sbd-toe/sbd-manual/cicd-seguro/aplicacao-lifecycle#us-08---cobertura-ampliada-containers-e-sbom) - Containers e SBOM
+- [US-11: Testes de segurança dinâmicos (DAST)](/sbd-toe/sbd-manual/cicd-seguro/aplicacao-lifecycle#us-11---testes-de-segurança-dinâmicos-dast) - Validação comportamental
 
 ### Cap. 08 - IaC e Infraestrutura {#cap-08---iac-e-infraestrutura}
 Governar **módulos IaC com origem confiável**, aplicar enforcement automático de políticas, auditar drift periodicamente.
 
 **User Stories:**
-- [US-04: Governança de módulos IaC](/sbd-toe/sbd-manual/iac-infraestrutura/aplicacao-lifecycle#us-04---governança-e-origem-confiável-de-módulos) - Reduzir supply chain risk
+- [US-04: Governança e origem confiável de módulos](/sbd-toe/sbd-manual/iac-infraestrutura/aplicacao-lifecycle#us-04---governança-e-origem-confiável-de-módulos) - Reduzir supply chain risk
 - [US-08: Enforcement automático de políticas](/sbd-toe/sbd-manual/iac-infraestrutura/aplicacao-lifecycle#us-08---enforcement-automático-de-políticas) - Conformidade sistemática
-- [US-11: Auditoria periódica de drift](/sbd-toe/sbd-manual/iac-infraestrutura/aplicacao-lifecycle#us-11---deteção-e-correção-de-drift) - Coerência IaC vs infraestrutura
+- [US-11: Deteção e correção de drift](/sbd-toe/sbd-manual/iac-infraestrutura/aplicacao-lifecycle#us-11---deteção-e-correção-de-drift) - Coerência IaC vs infraestrutura
 
 ### Cap. 09 - Containers e Imagens {#cap-09---containers-e-imagens}
 Assinar **todas as imagens digitalmente** com proveniência verificável. Monitorizar comportamento de containers em runtime.
 
 **User Stories:**
-- [US-03: Assinatura digital de imagens](/sbd-toe/sbd-manual/containers-imagens/aplicacao-lifecycle#us-03---assinatura-e-verificação-de-proveniência-de-imagens-com-cosign-e-rekor) - Integridade e origem
-- [US-05: Monitorização de comportamento em runtime](/sbd-toe/sbd-manual/containers-imagens/aplicacao-lifecycle#us-05---monitorização-e-resposta-a-incidentes-em-runtime) - Deteção de eventos suspeitos
+- [US-03: Assinatura e verificação de proveniência de imagens com Cosign e Rekor](/sbd-toe/sbd-manual/containers-imagens/aplicacao-lifecycle#us-03---assinatura-e-verificação-de-proveniência-de-imagens-com-cosign-e-rekor) - Integridade e origem
+- [US-05: Monitorização e Resposta a Incidentes em Runtime](/sbd-toe/sbd-manual/containers-imagens/aplicacao-lifecycle#us-05---monitorização-e-resposta-a-incidentes-em-runtime) - Deteção de eventos suspeitos
 
 ### Cap. 10 - Testes de Segurança {#cap-10---testes-de-segurança}
 Definir **estratégia de testes por aplicação** proporcional ao risco. Centralizar findings numa plataforma unificada e automatizar delivery às equipas.
 
 **User Stories:**
-- [US-01: Estratégia de testes de segurança](/sbd-toe/sbd-manual/testes-seguranca/aplicacao-lifecycle#us-01---estratégia-formal-de-testes-por-aplicação) - Cobertura proporcional ao risco
-- [US-10: Gestão centralizada de findings](/sbd-toe/sbd-manual/testes-seguranca/aplicacao-lifecycle#us-10---gestão-centralizada-de-findings-com-triagem-e-sla) - Plataforma unificada
-- [US-11: Feedback automático de findings](/sbd-toe/sbd-manual/testes-seguranca/aplicacao-lifecycle#us-11---feedback-automático-de-findings-às-equipas) - Delivery contextualizado
+- [US-01: Estratégia formal de testes por aplicação](/sbd-toe/sbd-manual/testes-seguranca/aplicacao-lifecycle#us-01---estratégia-formal-de-testes-por-aplicação) - Cobertura proporcional ao risco
+- [US-10: Gestão Centralizada de Findings com Triagem e SLA](/sbd-toe/sbd-manual/testes-seguranca/aplicacao-lifecycle#us-10---gestão-centralizada-de-findings-com-triagem-e-sla) - Plataforma unificada
+- [US-11: Feedback Automático de Findings às Equipas](/sbd-toe/sbd-manual/testes-seguranca/aplicacao-lifecycle#us-11---feedback-automático-de-findings-às-equipas) - Delivery contextualizado
+- [US-23: Confirmar a deteção durante os testes de segurança](/sbd-toe/sbd-manual/testes-seguranca/aplicacao-lifecycle#us-23---confirmar-a-deteção-durante-os-testes-de-segurança) - Relatório de deteção com o SecOps
 
 ### Cap. 11 - Deploy Seguro {#cap-11---deploy-seguro}
 Definir **gates automáticos e thresholds** no deploy. Executar validações técnicas com gates condicionais por risco.
 
 **User Stories:**
-- [US-01: Gates automáticos no deploy](/sbd-toe/sbd-manual/deploy-seguro/aplicacao-lifecycle#us-01---deploy-apenas-de-artefactos-assinados) - Bloquear releases inseguras
-- [US-04: Gates condicionais por risco](/sbd-toe/sbd-manual/deploy-seguro/aplicacao-lifecycle#us-04---rollback-r%C3%A1pido-e-testado) - Validações técnicas proporcionais
+- [US-03: Gates de aprovação no deploy](/sbd-toe/sbd-manual/deploy-seguro/aplicacao-lifecycle#us-03---gates-de-aprovação-no-deploy) - Bloquear releases inseguras
+- [US-11: Validações técnicas pré-deploy com gates condicionais](/sbd-toe/sbd-manual/deploy-seguro/aplicacao-lifecycle#us-11---validações-técnicas-pré-deploy-com-gates-condicionais) - Validações técnicas proporcionais
 
 ### Cap. 12 - Monitorização e Operações {#cap-12---monitorização-e-operações}
 Definir **eventos e métricas críticas** de segurança. Classificar domínios de monitorização, correlacionar eventos multi-fonte, afinar alertas, aplicar controlos proporcionais ao risco.
 
 **User Stories:**
-- [US-02: Definição de eventos críticos](/sbd-toe/sbd-manual/monitorizacao-operacoes/aplicacao-lifecycle#us-02---definição-de-eventos-e-métricas-críticas) - Cobertura de riscos relevantes
-- [US-04: Classificação de domínios de monitorização](/sbd-toe/sbd-manual/monitorizacao-operacoes/aplicacao-lifecycle#us-04---integração-com-processos-de-resposta-a-incidentes) - Cobertura proporcional
-- [US-05: Correlação de eventos multi-fonte](/sbd-toe/sbd-manual/monitorizacao-operacoes/aplicacao-lifecycle#us-05---métricas-de-eficácia-mttdmttr) - Deteção de padrões suspeitos
-- [US-06: Validação e afinação de alertas](/sbd-toe/sbd-manual/monitorizacao-operacoes/aplicacao-lifecycle#us-06---classificação-e-cobertura-de-domínios-de-monitorização) - Reduzir falsos positivos
-- [US-09: Controlos proporcionais ao risco](/sbd-toe/sbd-manual/monitorizacao-operacoes/aplicacao-lifecycle#us-09---correlação-de-eventos-e-deteção-comportamental) - Equilibrar custo e cobertura
+- [US-02: Definição de eventos e métricas críticas](/sbd-toe/sbd-manual/monitorizacao-operacoes/aplicacao-lifecycle#us-02---definição-de-eventos-e-métricas-críticas) - Cobertura de riscos relevantes
+- [US-06: Classificação e Cobertura de Domínios de Monitorização](/sbd-toe/sbd-manual/monitorizacao-operacoes/aplicacao-lifecycle#us-06---classificação-e-cobertura-de-domínios-de-monitorização) - Cobertura proporcional
+- [US-09: Correlação de Eventos e Deteção Comportamental](/sbd-toe/sbd-manual/monitorizacao-operacoes/aplicacao-lifecycle#us-09---correlação-de-eventos-e-deteção-comportamental) - Deteção de padrões suspeitos
+- [US-10: Validação e Tuning de Alertas](/sbd-toe/sbd-manual/monitorizacao-operacoes/aplicacao-lifecycle#us-10---validação-e-tuning-de-alertas) - Reduzir falsos positivos
+- [US-11: Proporcionalidade de Controlos por Risco (L1–L3) e Domínios](/sbd-toe/sbd-manual/monitorizacao-operacoes/aplicacao-lifecycle#us-11---proporcionalidade-de-controlos-por-risco-l1l3-e-domínios) - Equilibrar custo e cobertura
 
 ### Cap. 13 - Formação e Onboarding {#cap-13---formação-e-onboarding}
 Fornecer **formação contínua por perfil**, executar code clinics, manter trilhos formativos atualizados, aplicar formação proporcional ao risco, implementar quizzes de validação, definir DoD por formato.
 
 **User Stories:**
 - [US-02: Formação contínua por perfil](/sbd-toe/sbd-manual/formacao-onboarding/aplicacao-lifecycle#us-02---formação-contínua-por-perfil) - Atualização com práticas recentes
-- [US-03: Code clinics estruturadas](/sbd-toe/sbd-manual/formacao-onboarding/aplicacao-lifecycle#us-03---programa-de-security-champions) - Aprendizagem contínua
-- [US-07: Manutenção de trilhos formativos](/sbd-toe/sbd-manual/formacao-onboarding/aplicacao-lifecycle#us-07---threat-modeling-peer-led-e-rotativo) - Refletir práticas atuais
-- [US-08: Trilhos proporcionais ao risco](/sbd-toe/sbd-manual/formacao-onboarding/aplicacao-lifecycle#us-08---war-room-e-simulações-de-incidentes) - Adequação ao contexto
-- [US-09: Quizzes de validação](/sbd-toe/sbd-manual/formacao-onboarding/aplicacao-lifecycle#us-09---manutenção-e-atualização-de-trilhos-formativos) - Registro auditável de competência
-- [US-10: Definição de DoD por formato](/sbd-toe/sbd-manual/formacao-onboarding/aplicacao-lifecycle#us-10---trilhos-formativos-proporcionais-por-risco-l1l3) - Consistência e qualidade
+- [US-06: Code Clinics Estruturadas e Recorrentes](/sbd-toe/sbd-manual/formacao-onboarding/aplicacao-lifecycle#us-06---code-clinics-estruturadas-e-recorrentes) - Aprendizagem contínua
+- [US-09: Manutenção e Atualização de Trilhos Formativos](/sbd-toe/sbd-manual/formacao-onboarding/aplicacao-lifecycle#us-09---manutenção-e-atualização-de-trilhos-formativos) - Refletir práticas atuais
+- [US-10: Trilhos Formativos Proporcionais por Risco (L1–L3)](/sbd-toe/sbd-manual/formacao-onboarding/aplicacao-lifecycle#us-10---trilhos-formativos-proporcionais-por-risco-l1l3) - Adequação ao contexto
+- [US-12: Validação de Conhecimento via Quizzes Estruturados](/sbd-toe/sbd-manual/formacao-onboarding/aplicacao-lifecycle#us-12---validação-de-conhecimento-via-quizzes-estruturados) - Registro auditável de competência
+- [US-15: Formatos de Entrega e DoD por Formato](/sbd-toe/sbd-manual/formacao-onboarding/aplicacao-lifecycle#us-15---formatos-de-entrega-e-dod-por-formato) - Consistência e qualidade
 
 ### Cap. 14 - Governança e Contratação {#cap-14---governança-e-contratação}
 Agregar práticas em **dashboard organizacional**, revisar exceções periodicamente, manter repositório de conformidade, executar validações periódicas, formalizar governação com alçadas, manter checklist centralizado, monitorizar fornecedores.
 
 **User Stories:**
-- [US-02: Dashboard organizacional](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-02---cláusulas-contratuais-de-segurança) - Visibilidade e medição
-- [US-04: Revisão periódica de exceções](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-04---rastreabilidade-organizacional) - Validar mitigações
-- [US-06: Repositório de conformidade](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-06---execução-de-fluxo-formal-de-validação-de-fornecedores) - Facilitar auditorias
-- [US-07: Validações periódicas de conformidade](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-07---ciclo-contínuo-de-revisão-e-reavaliação-de-exceções) - Detetar desvios
-- [US-10: Checklist centralizado de conformidade](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-10---valida%C3%A7%C3%A3o-peri%C3%B3dica-de-aplica%C3%A7%C3%B5es-ciclo-de-conformidade) - Estado real de todas as práticas
-- [US-14: Monitorização contínua de fornecedores](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-14---reavaliação-contínua-e-rotação-de-fornecedores-pós-onboarding) - Deteção de eventos em tempo real
+- [US-04: Rastreabilidade organizacional](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-04---rastreabilidade-organizacional) - Visibilidade e medição
+- [US-07: Ciclo contínuo de revisão e reavaliação de exceções](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-07---ciclo-contínuo-de-revisão-e-reavaliação-de-exceções) - Validar mitigações
+- [US-08: Repositório de conformidade por aplicação (controlo sistemático)](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-08---repositório-de-conformidade-por-aplicação-controlo-sistemático) - Facilitar auditorias
+- [US-10: Validação periódica de aplicações (ciclo de conformidade)](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-10---validação-periódica-de-aplicações-ciclo-de-conformidade) - Detetar desvios
+- [US-13: Controlo sistemático e periódico por capítulo SbD-ToE](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-13---controlo-sistemático-e-periódico-por-capítulo-sbd-toe) - Estado real de todas as práticas
+- [US-18: Monitorização Contínua de Conformidade de Fornecedores (Alertas e Escalação)](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-18---monitorização-contínua-de-conformidade-de-fornecedores-alertas-e-escalação) - Deteção de eventos em tempo real
+- [US-23: Divulgação coordenada de vulnerabilidades](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-23---divulgação-coordenada-de-vulnerabilidades) - Canal publicado e relatos externos com prazos
 
 ---
 

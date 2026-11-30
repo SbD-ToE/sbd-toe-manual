@@ -195,7 +195,7 @@ Aplica-se à **aplicação** L2+ (os requisitos `THR-*` e a maior parte dos `TST
 ### Papéis {#papéis-1}
 
 - **Dono do processo:** AppSec Engineer — facilita *threat modeling* e revisão de arquitetura, aprova formalmente riscos residuais, define a *baseline* de falsos positivos (`TST-002`).
-- **Participantes:** Arquitetos de Software (ADR, sincronização, *threat modeling* no desenho inicial L2–L3); Developer (implementação e anotações rastreáveis, `DEV-009` em L3); Quality Assurance (QA) (critérios de validação, validação por requisito); Product Owner (critérios de aceitação de segurança, decisão *go/no-go*); Scrum Master / Team Lead (aprovação do *threat model*, Threat Modeling, US-09); Gestão Executiva / CISO (aprovação de arquitetura para L3 — `ARC-012`); DevOps / SRE (*gate* de consistência no CI/CD, Threat Modeling, US-05).
+- **Participantes:** Arquitetos de Software (ADR, sincronização, *threat modeling* no desenho inicial L2–L3); Developer (implementação e anotações rastreáveis, `DEV-009` em L3); Quality Assurance (QA) (critérios de validação, validação por requisito); Product Owner (critérios de aceitação de segurança, que informam o *go/no-go* aprovado pelos papéis da Política 26 §4.1); Scrum Master / Team Lead (aprovação do *threat model*, Threat Modeling, US-09); Gestão Executiva / CISO (aprovação de arquitetura para L3 — `ARC-012`); DevOps / SRE (*gate* de consistência no CI/CD, Threat Modeling, US-05).
 
 ### Pontos de controlo {#pontos-de-controlo-1}
 
@@ -346,7 +346,7 @@ O *mandate* que define o que o agente pode fazer é matéria de MP4; MP3 garante
 
 ### Proporcionalidade L1–L3 {#proporcionalidade-l1l3-2}
 
-Em L1 são obrigatórios SBOM, SCA com bloqueio, versões fixas, *gates* de *pipeline*, aprovação formal de *deploy*, *rollback* testado e *logging* estruturado (colunas L1 dos catálogos). Em L2 acrescem assinatura e proveniência de artefactos e imagens (`CIC-007`, `CNT-007`), *runners* isolados (`CIC-006`), validação em *staging* (`DPL-007`), SIEM (`OPS-004`) e os requisitos AI (`DEP-011..014`, `DPL-010`, `OPS-011..013`). Em L3 acrescem proteção contra execução não autorizada em *runners* (`CIC-010`), *policy-as-code* em IaC (`IAC-009`), políticas de rede por *namespace* (`CNT-012`), *deploy* progressivo (`DPL-009`), *canary* de modelo (`DPL-011`), correlação e deteção comportamental (`OPS-008`, `OPS-009`) e deteção de *jailbreak* (`OPS-014`).
+Em L1 são obrigatórios SBOM, SCA com bloqueio, versões fixas, *gates* de *pipeline*, aprovação formal de *deploy*, *rollback* testado e *logging* estruturado (colunas L1 dos catálogos). Em L2 acrescem assinatura e proveniência de artefactos e imagens (`CIC-007`, `CNT-007`), *runners* isolados (`CIC-006`), validação em *staging* (`DPL-007`), SIEM (`OPS-004`), os requisitos AI (`DEP-011..014`, `DPL-010`, `OPS-011..013`) e o *canary* de modelo (`DPL-011`). Em L3 acrescem proteção contra execução não autorizada em *runners* (`CIC-010`), *policy-as-code* em IaC (`IAC-009`), políticas de rede por *namespace* (`CNT-012`), *deploy* progressivo (`DPL-009`), demoção automática de autonomia (`DPL-011`), correlação e deteção comportamental (`OPS-008`, `OPS-009`) e deteção de *jailbreak* (`OPS-014`).
 
 ### Referências cruzadas {#referências-cruzadas-2}
 

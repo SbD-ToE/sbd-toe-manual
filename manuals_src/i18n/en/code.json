@@ -878,5 +878,361 @@
   },
   "homepage.start.lifecycle": {
     "message": "Lifecycle map"
+  },
+  "paineis.factos.capitulos": {
+    "message": "chapters",
+    "description": "Faixa de factos do TL;DR: «15 capítulos»"
+  },
+  "paineis.factos.historias": {
+    "message": "user stories",
+    "description": "Faixa de factos do TL;DR: «273 user stories»"
+  },
+  "paineis.factos.politicas": {
+    "message": "policies",
+    "description": "Faixa de factos do TL;DR: «39 políticas»"
+  },
+  "paineis.factos.regulamentos": {
+    "message": "regulations",
+    "description": "Faixa de factos do TL;DR: «6 regulamentos»"
+  },
+  "paineis.factos.proporcional": {
+    "message": "proportional",
+    "description": "Faixa de factos do TL;DR: «L1–L3 proporcional»"
+  },
+  "paineis.factos.ariaLabel": {
+    "message": "SbD-ToE in numbers"
+  },
+  "paineis.cobertura.barra.ariaLabel": {
+    "message": "{nome}, {total} obligations. {resumo}"
+  },
+  "paineis.cobertura.total": {
+    "message": "{n} obligations",
+    "description": "Número de obrigações de um regulamento no painel de cobertura"
+  },
+  "paineis.cobertura.titulo": {
+    "message": "Coverage by regulation"
+  },
+  "paineis.cobertura.lead": {
+    "message": "{total} obligations across {n} regulations, counted at build time from the coverage matrices."
+  },
+  "paineis.cobertura.legenda": {
+    "message": "Key"
+  },
+  "paineis.ficha.paginas": {
+    "message": "Pages for this regulation"
+  },
+  "paineis.ficha.aplicaSe": {
+    "message": "Applies to"
+  },
+  "paineis.ficha.aplicacao": {
+    "message": "Application",
+    "description": "Primeira e última data de aplicação das obrigações da matriz"
+  },
+  "paineis.ficha.obrigacoes": {
+    "message": "Obligations"
+  },
+  "paineis.ficha.pisos": {
+    "message": "Floors"
+  },
+  "paineis.ficha.acrescentos": {
+    "message": "Added requirements"
+  },
+  "paineis.ficha.contexto": {
+    "message": "Context"
+  },
+  "paineis.ficha.introducao": {
+    "message": "Introduction",
+    "description": "Ficha do regulamento: a página «Introdução» do regulamento"
+  },
+  "praticante.papel.tira.titulo": {
+    "message": "Stories per chapter in which the role appears (Lifecycle map)"
+  },
+  "praticante.papel.tira.capitulo": {
+    "message": "Ch. {cap}, {titulo}: {n}",
+    "description": "Célula da tira de capítulos na página de papel: número do capítulo, título e número de histórias"
+  },
+  "praticante.papel.mapa": {
+    "message": "See my stories on the Lifecycle map →"
+  },
+  "praticante.papel.semHistorias": {
+    "message": "No story on the Lifecycle map has this role."
+  },
+  "praticante.papel.atividades": {
+    "message": "Activities by chapter"
+  },
+  "praticante.checklist.itens": {
+    "message": "{n} items"
+  },
+  "praticante.checklist.niveis": {
+    "message": "{n} with the level in the text",
+    "description": "Itens da checklist cujo texto já diz o nível, «(L3)»"
+  },
+  "praticante.checklist.requisitos": {
+    "message": "{n} with a requirement",
+    "description": "Itens da checklist cujo texto já cita um requisito, «(`DEP-001`)»"
+  },
+  "praticante.checklist.imprimir": {
+    "message": "Print version"
+  },
+  "praticante.indiceSeccoes": {
+    "message": "Sections on this page"
+  },
+  "praticante.politica.numero": {
+    "message": "Policy {n}"
+  },
+  "praticante.politica.citadaEm": {
+    "message": "Cited in",
+    "description": "Ficha da política: capítulos cujas páginas «Políticas» a citam"
+  },
+  "praticante.politica.semCapitulos": {
+    "message": "Not cited on any chapter’s Policies page."
+  },
+  "praticante.indicePoliticas.filtro": {
+    "message": "Filter by chapter"
+  },
+  "praticante.indicePoliticas.todas": {
+    "message": "All"
+  },
+  "praticante.indicePoliticas.estadoCapitulo": {
+    "message": "One policy cited in Chapter {cap}, {titulo}|{n} policies cited in Chapter {cap}, {titulo}",
+    "description": "Índice das políticas filtrado por capítulo (formas do plural separadas por «|»)"
+  },
+  "praticante.indicePoliticas.estado": {
+    "message": "{n} policies"
+  },
+  "leitura.mp.continuidade": {
+    "message": "Continuity",
+    "description": "Ficha do macro-processo: a continuidade que preserva (tabela-resumo da página)"
+  },
+  "leitura.mp.percurso": {
+    "message": "Chapter traversal",
+    "description": "Ficha do macro-processo: os capítulos por onde passa"
+  },
+  "leitura.requisitos.todos": {
+    "message": "All",
+    "description": "Filtro dos requisitos aplicáveis: todos os níveis"
+  },
+  "leitura.requisitos.todas": {
+    "message": "All",
+    "description": "Filtro dos requisitos aplicáveis: todas as marcas"
+  },
+  "leitura.requisitos.base": {
+    "message": "base selection for the level"
+  },
+  "leitura.requisitos.regime": {
+    "message": "elevated or added by the regime"
+  },
+  "leitura.requisitos.nao": {
+    "message": "not selected"
+  },
+  "leitura.requisitos.nivel": {
+    "message": "Level"
+  },
+  "leitura.requisitos.marca": {
+    "message": "Mark",
+    "description": "Filtro dos requisitos aplicáveis: a marca da célula (✔, ▲, —)"
+  },
+  "leitura.requisitos.estado": {
+    "message": "{v} of one requirement|{v} of {n} requirements",
+    "description": "Requisitos visíveis com o filtro (formas do plural separadas por «|», pelo total)"
+  },
+  "leitura.licenca.textoLegal": {
+    "message": "Full legal text"
+  },
+  "leitura.licenca.registo": {
+    "message": "IGAC registration"
+  },
+  "leitura.licenca.titular": {
+    "message": "Registration holder"
+  },
+  "leitura.licenca.derivadas": {
+    "message": "Derivative works"
+  },
+  "leitura.licenca.mesmaLicenca": {
+    "message": "Same licence (CC BY-SA 4.0)"
+  },
+  "leitura.licenca.pode": {
+    "message": "You may"
+  },
+  "leitura.licenca.temDe": {
+    "message": "You must"
+  },
+  "cobertura.eurlex": {
+    "message": "Read the act in EUR-Lex"
+  },
+  "cobertura.texto.oficial": {
+    "message": "Official text (EUR-Lex, EN)",
+    "description": "Rótulo do texto oficial da norma, na língua da página"
+  },
+  "cobertura.texto.soLigacao": {
+    "message": "The English text of this obligation cannot be delimited in the act; read it in EUR-Lex."
+  },
+  "cobertura.texto.unidade": {
+    "message": "The English text cannot be cut down to this obligation alone; the smallest whole unit that contains it is shown."
+  },
+  "cobertura.texto.completo": {
+    "message": "Show the full text ({n} chars)"
+  },
+  "cobertura.capitulo": {
+    "message": "Ch. {n}"
+  },
+  "cobertura.citacao.espelho": {
+    "message": "the quoted passage is not in the English version of this page yet: open the section"
+  },
+  "cobertura.citacao.acrescento": {
+    "message": "no quotation: the answer is a requirement added by the regime (see “Requirements added by the regime”)"
+  },
+  "cobertura.norma": {
+    "message": "What the law requires"
+  },
+  "cobertura.condicoes": {
+    "message": "Conditions"
+  },
+  "cobertura.prazos": {
+    "message": "Deadlines"
+  },
+  "cobertura.fora": {
+    "message": "Why it is out of scope"
+  },
+  "cobertura.manual": {
+    "message": "How the Manual answers"
+  },
+  "cobertura.toca": {
+    "message": "Where the Manual touches it"
+  },
+  "cobertura.semResposta": {
+    "message": "The Manual does not answer this obligation."
+  },
+  "cobertura.falta": {
+    "message": "What is missing"
+  },
+  "cobertura.nota": {
+    "message": "Matrix note"
+  },
+  "cobertura.chip.semResposta": {
+    "message": "no answer"
+  },
+  "cobertura.erro": {
+    "message": "The detail of this obligation could not be loaded. Reload the page to try again."
+  },
+  "cobertura.aCarregar": {
+    "message": "Loading…"
+  },
+  "cobertura.grupo.obrigacoes": {
+    "message": "{n} obligation|{n} obligations",
+    "description": "Número de obrigações de um grupo (formas do plural separadas por «|»); {n} pode ser «2 / 18» com filtro"
+  },
+  "cobertura.intro": {
+    "message": "Every obligation of the regime in the Manual's coverage matrix, one per row and grouped by article. Each row gives the coverage strength and the form of the answer; open it to see the obligation on the left and the Manual's answer on the right."
+  },
+  "cobertura.excluidas": {
+    "message": "The obligation addressed to the authorities creates no duty for the organisation and is not listed here.|The {n} obligations addressed to the authorities create no duty for the organisation and are not listed here.",
+    "description": "Obrigações da matriz dirigidas às autoridades (formas do plural separadas por «|»)"
+  },
+  "cobertura.barra.rotulo": {
+    "message": "Obligations by coverage strength · {n} obligations"
+  },
+  "cobertura.barra.ariaLabel": {
+    "message": "Filter by coverage strength"
+  },
+  "cobertura.legenda": {
+    "message": "What each strength means"
+  },
+  "cobertura.estado": {
+    "message": "Showing {v} of {n} obligation|Showing {v} of {n} obligations",
+    "description": "Contador da secção #cobertura (formas do plural separadas por «|», pelo total)"
+  },
+  "cobertura.abrirTodos": {
+    "message": "Expand all"
+  },
+  "cobertura.fecharTodos": {
+    "message": "Collapse all"
+  },
+  "cobertura.limpar": {
+    "message": "Clear filters"
+  },
+  "cobertura.nenhuma": {
+    "message": "No obligation matches these filters."
+  },
+  "cobertura.gerado": {
+    "message": "Counted at build time from {matriz} and {obrigacoes}."
+  },
+  "cobertura.quem": {
+    "message": "Who"
+  },
+  "cobertura.quem.us": {
+    "message": "from the user story"
+  },
+  "cobertura.quem.catalogo": {
+    "message": "from the requirement catalogue"
+  },
+  "cobertura.porCapitulo.sem": {
+    "message": "No chapter: the answer lives only on this page"
+  },
+  "cobertura.porCapitulo.contagem": {
+    "message": "{d} direct · {p} via a policy|{d} direct · {p} via a policy",
+    "description": "Contagem de um capítulo na vista por capítulo (formas do plural separadas por «|», pelas diretas); {d} e {p} podem ser «2 / 18» com filtro"
+  },
+  "cobertura.porCapitulo.semNota": {
+    "message": "In scope, the gaps with no answer and the obligations covered only by requirements added by the regime; out of scope, those with no answer in any chapter."
+  },
+  "cobertura.porCapitulo.via": {
+    "message": "Also via a policy ({n})"
+  },
+  "cobertura.porCapitulo.viaNota": {
+    "message": "Obligations this chapter does not cite directly, but which the Manual answers with a policy the chapter lists on its “Policies” page."
+  },
+  "cobertura.vista.ariaLabel": {
+    "message": "View"
+  },
+  "cobertura.vista.artigo": {
+    "message": "By article"
+  },
+  "cobertura.vista.capitulo": {
+    "message": "By Manual chapter"
+  },
+  "cobertura.filtro.capitulo": {
+    "message": "Chapter"
+  },
+  "cobertura.filtro.capituloTodos": {
+    "message": "All chapters"
+  },
+  "cobertura.filtro.papel": {
+    "message": "I am…"
+  },
+  "cobertura.filtro.papelTodos": {
+    "message": "Any role"
+  },
+  "cobertura.filtro.nota": {
+    "message": "The menus count only what is in scope; under Chapter, the direct obligations + those that only reach it through a policy, which are shown with a dashed border. The role is that of the user story that puts the obligation into practice or, if there is none, the “Typical owner” in the requirement’s catalogue (Ch. 02); the path through policies does not count."
+  },
+  "cobertura.indice.erro": {
+    "message": "The index of chapters and roles could not be loaded. Reload the page to try again."
+  },
+  "cobertura.porCapitulo.nota": {
+    "message": "Each obligation sits in the chapter of every requirement, user story or page in its answer, and an obligation can sit in several chapters; the counter counts it once. A requirement’s chapter is that of the catalogue it belongs to: this is why Ch. 02 receives the application requirements."
+  },
+  "paineis.capitulo.vazio": {
+    "message": "No in-scope obligation in the cross-check matrices cites this chapter."
+  },
+  "paineis.capitulo.lead": {
+    "message": "In-scope obligations in the cross-check matrices that cite a requirement, user story or page of this chapter ({diretas}), and those that only reach this chapter through a policy listed under “Relevant policies” ({via}). Each name opens the regulation page already filtered by this chapter.",
+    "description": "Intro de capítulo, bloco das obrigações regulatórias: o parágrafo de abertura, com os totais"
+  },
+  "paineis.capitulo.regulamento": {
+    "message": "Regulation"
+  },
+  "paineis.capitulo.porForca": {
+    "message": "By strength (direct)"
+  },
+  "paineis.capitulo.diretas": {
+    "message": "Direct"
+  },
+  "paineis.capitulo.via": {
+    "message": "Via a policy"
+  },
+  "paineis.capitulo.nota": {
+    "message": "An obligation can sit in several chapters. “Supports evidence” never counts as coverage. Out of scope is not included.",
+    "description": "Intro de capítulo, bloco das obrigações regulatórias: a nota por baixo da tabela"
   }
 }

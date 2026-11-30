@@ -7,15 +7,15 @@ translation:
   source_locale: pt
   source_path: 010-sbd-manual/13-formacao-onboarding/addon/21-plano-formacao-terceiros.md
   source_sha256: 670a81202914f6fe0f1ab355f3761b58acfde1dcb50d6cff288e1b2ff63def42
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
+  source_commit: 65bb783247c59e94e1de252635107af24b46b352
   target_sha256: 95e37012beaa4c95fd1e6c127063f2c842f746eb28c27085a5aaedbcd51e4cd8
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
+  engine: claude-opus-5-5
+  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [capacitacao, esquema_regime, schema, traceability, validation_evaluation]
   glossary_sha256: e41eed8e6ee05202a8fd6eb413154d69d57f6cb48d4da3c854767a615f2d448e
-  translated_at: 2026-09-26T11:44:25Z
-  stamped_at: 2026-09-26T18:36:02Z
+  translated_at: 2026-11-27T22:28:08Z
+  stamped_at: 2026-11-27T22:28:08Z
   reviewed_by: null
 ---
 

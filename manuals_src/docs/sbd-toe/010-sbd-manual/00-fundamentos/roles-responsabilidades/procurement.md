@@ -41,7 +41,7 @@ Executar a **validação de fornecedores** antes do onboarding, incluir cláusul
 **User Stories:**
 - [US-02: Cláusulas contratuais de segurança](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-02---cláusulas-contratuais-de-segurança) - Conformidade de fornecedores (com Jurídico)
 - [US-06: Execução de fluxo formal de validação de fornecedores](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-06---execução-de-fluxo-formal-de-validação-de-fornecedores) - Requisitos mínimos antes do onboarding
-- [US-14: Reavaliação contínua de fornecedores](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-14---reavaliação-contínua-e-rotação-de-fornecedores-pós-onboarding) - Reaprovação periódica (com AppSec Engineer)
+- [US-14: Reavaliação contínua e rotação de fornecedores pós-onboarding](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-14---reavaliação-contínua-e-rotação-de-fornecedores-pós-onboarding) - Reaprovação periódica (com AppSec Engineer)
 - [US-21: Contratação de provedores de modelos AI](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-21) - Cláusulas mínimas para provedores AI (com GRC / Compliance e Jurídico)
 
 ---

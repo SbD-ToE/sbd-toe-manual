@@ -67,7 +67,7 @@ these instructions is a new version of this file.
 ## User stories
 
 - The story formula keeps its first person: «Como [papel], quero … para …» → «As a [role], I want … so that …»
-  (for collective roles without an article: «As Executive Management/CISO, …»; for acronym roles: «As a QA role, …»).
+  (for collective roles without an article: «As Executive Management/CISO, …»; for acronym roles: «As **QA**, …»).
 - **Given / When / Then steps keep the first person of the story's actor**, exactly as the source does
   («Quando aplico o modelo» → «When I apply the model»; «Então obtenho» → «Then I obtain»). This is quoted content,
   the actor's voice — not the Manual addressing the reader. Do not rewrite these steps in the passive.

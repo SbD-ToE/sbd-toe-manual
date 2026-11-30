@@ -7,16 +7,16 @@ genia: us-format-normalization
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/13-formacao-onboarding/aplicacao-lifecycle.md
-  source_sha256: b1051b75705bcd8b99b1a3ba514d6eea9ca35637b7642268cff99ab4e53bf5e7
-  source_commit: a516e3d115d1fa2cd512e36541105c7a3b83afb2
-  target_sha256: e04b94fe5b90477127e01277eb623257de563736c812aec1f8c65b3af1360cc2
+  source_sha256: fee68be7d5db3bf81cf34d4d27ee680cfb1fe392b5721d10716eac58f7a58cb1
+  source_commit: 3b5fd490020641ff855e5b8f37822a8a98c6c279
+  target_sha256: 370d73f64b38dddd016524240afe7df65f867e179c082ffca4ba84fc52a4ae9a
   engine: claude-opus-5-5
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
+  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, avaliacao, capacitacao, chapter_role, como_fazer, cycle_iteration, eu_startups, lifecycle_phase, mapping, mcp_reading_programa, papel_suporte, practitioner_manual, programme_line, risk_level, role_rh_peopleops, role_tech_lead, slug_threat_modeling, threat, traceability, transversal, trilho_formativo, v1_entity_tmr_peer_review, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: b6d3ed1cc1f06e90f86d867bd8af73244af390928f29d67318e1f3603503f9cb
-  translated_at: 2026-09-27T15:08:18Z
-  stamped_at: 2026-09-27T15:08:18Z
+  translated_at: 2026-11-28T11:35:33Z
+  stamped_at: 2026-11-28T11:35:33Z
   reviewed_by: null
 ---
 
@@ -67,8 +67,11 @@ As **HR / People Operations**, I want **to ensure mandatory onboarding training 
 
 **Checklist.**  
 - [ ] Course completed in the LMS  
+- [ ] Minimum onboarding content, at all levels: security policies applicable to the function, secure management of credentials and secrets, reporting of incidents and anomalies ([Policy 37 §3.1](/sbd-toe/assets/policies/policy-formacao-seguranca#31-conteúdos-mínimos-de-onboarding))  
+- [ ] At L2/L3: secure development or secure operations practices (baseline) relevant to the function (Policy 37 §3.1)  
 - [ ] Certification issued  
 - [ ] Record archived  
+- [ ] At L2/L3: completion record with the version of the content administered (TRN-006)  
 - [ ] Technical access blocked until completion  
 - [ ] Automatic block in Git/Azure DevOps/CI/CD pipelines  
 - [ ] Exceptions documented with AppSec/Management approval  
@@ -102,14 +105,14 @@ As **HR / People Operations**, I want **to ensure mandatory onboarding training 
 As an **AppSec Engineer**, I want **to provide continuous training by profile (Dev, QA, DevOps, Management)**, so that **staying up to date with the latest practices is ensured**.  
 
 **Acceptance criteria (BDD).**  
-- **Given** a quarterly (L3), half-yearly (L2) or annual (L1) cycle  
+- **Given** a quarterly (L3) or half-yearly (L2) cycle, and annual recommended at L1 (TRN-005)  
   **When** the LMS makes courses available  
   **Then** each profile completes its specific track  
 
 **Checklist.**  
 - [ ] Courses defined by profile  
 - [ ] Record in the LMS  
-- [ ] Cycle defined: quarterly for L3, half-yearly for L2, annual for L1 (TRN-005)  
+- [ ] Cycle defined: quarterly for L3, half-yearly for L2 (TRN-005); annual recommended at L1  
 - [ ] Additional triggers: new technical chapter, new risk, incident  
 - [ ] Communication to teams (announcement, deadline, completion criterion)  
 - [ ] Integration into individual OKRs or performance assessments  
@@ -127,7 +130,7 @@ As an **AppSec Engineer**, I want **to provide continuous training by profile (D
 **Integration into the SDLC.**  
 | Phase | Trigger | Responsible | SLA |
 |------|---------|-------------|-----|
-| Continuous cycle | Quarterly (L3) / Half-yearly (L2) / Annual (L1) | AppSec Engineer + HR / People Operations | Deadline communicated 2 weeks in advance |
+| Continuous cycle | Quarterly (L3) / Half-yearly (L2) / Annual, recommended (L1) | AppSec Engineer + HR / People Operations | Deadline communicated 2 weeks in advance |
 
 **Useful links.**  
 [Training Catalogue by Technical Profile](./addon/catalogo-formativo)  
@@ -147,6 +150,9 @@ As a **Champion**, I want **to mentor and evangelise the team**, so that **the c
 - **Given** a sprint in progress  
   **When** questions arise  
   **Then** the champion supports and guides the team  
+- **Given** the planning of an iteration (Sprint Planning, in Scrum) in a team with a designated Champion  
+  **When** the planning is closed  
+  **Then** the Champion confirms that the security stories in the backlog have been considered  
 
 **Checklist.**  
 - [ ] Champion appointed per team  
@@ -169,6 +175,7 @@ As a **Champion**, I want **to mentor and evangelise the team**, so that **the c
 **Integration into the SDLC.**  
 | Phase | Trigger | Responsible | SLA |
 |------|---------|-------------|-----|
+| Planning | Planning of each iteration (Sprint Planning, in Scrum), when there is a designated Champion | Security Champion | Security stories in the backlog considered before the planning is closed |
 | Continuous cycle | Monthly | Security Champion + AppSec Engineer | Monthly meeting confirmed |
 
 **Useful links.**  
@@ -182,7 +189,7 @@ As a **Champion**, I want **to mentor and evangelise the team**, so that **the c
 
 :::userstory
 **Story.**   
-As a **QA** role, I want **to carry out practical exercises (labs, CTFs, simulations)**, so that **it is ensured that the knowledge is applicable**.  
+As **QA**, I want **to carry out practical exercises (labs, CTFs, simulations)**, so that **it is ensured that the knowledge is applicable**.  
 
 **Acceptance criteria (BDD).**  
 - **Given** a training plan  
@@ -225,7 +232,7 @@ As **GRC / Compliance**, I want **to measure upskilling KPIs (completion rate, e
 **Acceptance criteria (DoD).**  
 - [ ] KPIs defined  
 - [ ] Metrics collected  
-- [ ] Quarterly reports  
+- [ ] At L2/L3: quarterly reports to GRC (Policy 37 §8)  
 
 :::
 
@@ -234,12 +241,12 @@ As **GRC / Compliance**, I want **to measure upskilling KPIs (completion rate, e
 **Proportionality.**  
 | L1 | L2 | L3 |
 |----|----|----|
-| Basic | Annual KPIs | Quarterly KPIs with targets |
+| Basic | Quarterly KPIs | Quarterly KPIs with targets |
 
 **Integration into the SDLC.**
 | Phase | Trigger | Responsible | SLA |
 |---|---|---|---|
-| Audit | Collection of metrics in the training cycle | GRC / Compliance | Annual KPIs (L2); quarterly KPIs with targets (L3) |
+| Audit | Collection of metrics in the training cycle | GRC / Compliance | Quarterly KPIs (L2); quarterly KPIs with targets (L3); Policy 37 §8 |
 
 ---
 
@@ -373,7 +380,7 @@ As **Executive Management / GRC**, I want **to run incident simulations (war roo
 **Integration into the SDLC.**  
 | Phase | Trigger | Responsible | SLA |
 |------|---------|-------------|-----|
-| Operations/Audit | Quarterly or post-incident | Executive Management + GRC | Planned annually |
+| Operations/Audit | Quarterly or post-incident | Executive Management / CISO + GRC / Compliance + SecOps (Incident Commander) | Planned annually |
 
 **Useful links.**  
 [Advanced Training Techniques](./addon/tecnicas-formativas)  
@@ -390,7 +397,7 @@ As **Executive Management / GRC**, I want **to run incident simulations (war roo
 As an **AppSec Engineer / GRC**, I want **to maintain and update training tracks by profile and risk** (annually or on a trigger), so that **it is ensured that training reflects current practices and lessons learned**.
 
 **Acceptance criteria (BDD).**  
-- **Given** that a year has passed or a new risk is identified  
+- **Given** that a year has passed or a new risk is identified (at L2/L3, also a policy change or a new class of vulnerabilities in the project context)  
   **When** the review of tracks is scheduled  
   **Then** content is reassessed against incidents, technology updates and feedback from Security Champions  
 - And tracks are updated or new content is added  
@@ -401,6 +408,7 @@ As an **AppSec Engineer / GRC**, I want **to maintain and update training tracks
 - [ ] Feedback from Security Champions collected (survey or meeting)  
 - [ ] Lessons learned from incidents integrated  
 - [ ] New technical chapters or practices mapped  
+- [ ] At L2/L3: review on a trigger also after a policy change and the identification of a new class of vulnerabilities in the project context (TRN-006)  
 - [ ] Tracks updated (document and matrix)  
 - [ ] Communication to stakeholders (HR, teams, Executive Management)  
 
@@ -420,7 +428,7 @@ As an **AppSec Engineer / GRC**, I want **to maintain and update training tracks
 **Integration into the SDLC.**  
 | Phase | Trigger | Responsible | SLA |
 |------|---------|-------------|-----|
-| Governance/Audit | Annual (Q1) or new risk | AppSec Engineer + GRC / Compliance + HR / People Operations | Before the new training cycle |
+| Governance/Audit | Annual (Q1) or new risk; at L2/L3, also a policy change or a new class of vulnerabilities | AppSec Engineer + GRC / Compliance + HR / People Operations | Before the new training cycle |
 
 **Useful links.**  
 [Training Catalogue by Technical Profile](./addon/catalogo-formativo)  
@@ -580,18 +588,18 @@ As an **AppSec Engineer / HR**, I want **to implement and run validation quizzes
 ---
 
 ### US-13 - Operationalising Third-Party Training {#us-13---operacionalização-de-formação-de-terceiros}
-**Context.** Suppliers and third parties with technical access need mandatory minimum training to reduce the risk of security failures.
+**Context.** Suppliers and third parties with technical access need minimum training to reduce the risk of security failures. The training track is mandatory at L2/L3 and recommended at L1, proportional to the access profile; the statement of responsibility and confidentiality is mandatory at all levels ([Policy 33 §5.1](/sbd-toe/assets/policies/policy-contratacao-segura#51-processo-de-onboarding)).
 
 :::userstory
 **Story.**  
-As **GRC / Executive Management**, I want **to ensure that suppliers and third parties with access receive mandatory minimum training**, so that **the risk of security failures through lack of knowledge is reduced and regulatory obligations (NIS2, DORA) are met**.
+As **GRC / Executive Management**, I want **to ensure that suppliers and third parties with access receive the minimum training for their level**, so that **the risk of security failures through lack of knowledge is reduced and regulatory obligations (NIS2, DORA) are met**.
 
 **Acceptance criteria (BDD).**  
 - **Given** that a supplier with technical access is onboarded  
   **When** access is established  
-  **Then** they complete a mandatory training track (e.g. the organisation's policy, support channels, minimum requirements)  
+  **Then** they complete the training track for their level (e.g. the organisation's policy, support channels, minimum requirements) and sign the statement of responsibility and confidentiality  
 - And the certification is recorded contractually  
-- And access is blocked until completion  
+- And access is blocked until the mandatory steps for the level are completed  
 
 **Checklist.**  
 - [ ] Categorisation of third parties (access level, data sensitivity)  
@@ -599,7 +607,8 @@ As **GRC / Executive Management**, I want **to ensure that suppliers and third p
 - [ ] Quiz or practical validation with a result ≥ 80%  
 - [ ] Certificate issued and archived  
 - [ ] Compliance record in GRC  
-- [ ] Access conditional on completion  
+- [ ] Statement of responsibility and confidentiality signed, at all levels  
+- [ ] Access conditional on completion of the mandatory steps for the level ([Policy 33 §5.2](/sbd-toe/assets/policies/policy-contratacao-segura#52-bloqueio-de-acesso))  
 - [ ] Quarterly or annual refresher  
 
 :::
@@ -613,7 +622,7 @@ As **GRC / Executive Management**, I want **to ensure that suppliers and third p
 **Proportionality L1–L3.**  
 | L1 | L2 | L3 |
 |----|----|----|
-| Mandatory (minimum track) | Mandatory | Mandatory + annual |
+| Recommended (minimum track, proportional to the access profile) + mandatory statement of responsibility | Mandatory | Mandatory + annual |
 
 **Integration into the SDLC.**  
 | Phase | Trigger | Responsible | SLA |
@@ -637,12 +646,12 @@ As **GRC / Executive Management**, I want **to define and collect upskilling KPI
 **Acceptance criteria (BDD).**
 - **Given** a defined training cycle
   **When** the metrics are collected
-  **Then** the KPIs are reported to the dashboard and sent quarterly to Executive Management
+  **Then** the KPIs are reported to the dashboard and sent to Executive Management at the cadence of the level (annual at L1; quarterly at L2/L3, Policy 37 §8)
 
 **Checklist.**
 - [ ] List of KPIs defined (e.g. completion rate, pass rate ≥80%, % of failed topics, average time to complete labs)
 - [ ] Owner defined (GRC owner)
-- [ ] Collection and reporting cadence defined (monthly/quarterly)
+- [ ] Collection and reporting cadence defined (annual at L1; quarterly at L2/L3, Policy 37 §8)
 - [ ] Automated dashboard or report configured (e.g. PowerBI/Looker/Grafana)
 - [ ] Evidence archived for audit (CSV/PDF report)
 
@@ -658,7 +667,7 @@ As **GRC / Executive Management**, I want **to define and collect upskilling KPI
 **Integration into the SDLC.**
 | Phase | Trigger | Responsible | SLA |
 |------|---------|-------------|-----|
-| Audit/Training | Monthly/Quarterly | GRC / Compliance + AppSec Engineer | Quarterly report |
+| Audit/Training | Monthly/Quarterly | GRC / Compliance + AppSec Engineer | Annual report (L1); quarterly (L2/L3, Policy 37 §8) |
 
 ---
 
@@ -674,7 +683,12 @@ As an **AppSec Engineer / HR**, I want **to define the delivery formats and the 
   **When** the session is planned
   **Then** there is a minimum DoD (infra + scenario + scoring + record) and associated artefacts
 
-**Checklist / DoD per format.**
+**Checklist.**
+- [ ] Session format chosen and its minimum DoD defined at planning
+- [ ] Format artefacts prepared before the session (template, scenario or reference material)
+- [ ] Results recorded with date, participants, type and performance metrics, where applicable (Policy 37 §6)
+
+**DoD per format.**
 - Labs: provisioned infra + vulnerable app (or VM) + exercise guide + automatic/manual scoring + logs and report
 - Code clinics: selected PRs + checklist applied + recording/summary + lessons-learned package
 - Microlearning: micro-modules ≤15min + quiz of 3–5 questions + reference material
@@ -904,7 +918,7 @@ As a **DevOps / AppSec Engineer**, I want **to provision and operate an isolated
 **Integration into the SDLC.**  
 | Phase | Trigger | Responsible | SLA |
 |------|---------|-------------|-----|
-| Onboarding | Technical onboarding of a contractor | DevOps / SRE + AppSec Engineer + Training Manager | Provisioning T-5 days; sign-off before real access (T+7) |
+| Onboarding | Technical onboarding of a contractor | DevOps / SRE + AppSec Engineer + Training Manager | Provisioning T-5 days; sign-off before real access, within the deadline of [US-15 of Ch. 14](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-15---preparação-técnica-e-validação-de-contractors-pré-acesso) |
 
 **Useful links.** [Sandbox Preparation Guide for Contractors](./addon/guia-preparacao-sandbox)  
 [Model for the Inclusion of Third Parties](./addon/inclusao-terceiros)  
@@ -937,10 +951,10 @@ As a **DevOps / AppSec Engineer**, I want **to provision and operate an isolated
 | Practice | L1 | L2 | L3 |
 |---------|----|----|----|
 | Secure onboarding | Mandatory (basic content) | Mandatory | Mandatory + practical assessment |
-| Continuous training | Annual | Half-yearly | Quarterly |
+| Continuous training | Recommended annually | Half-yearly | Quarterly |
 | Champions | Optional | Recommended | Mandatory |
 | Practical exercises | Optional | Recommended | Mandatory |
-| Effectiveness metrics | Basic | Annual | Quarterly with targets |
+| Effectiveness metrics | Basic | Quarterly | Quarterly with targets |
 | **Code Clinics** | **Occasional** | **Recurring (fortnightly)** | **Recurring + rotating (weekly)** |
 | **Threat Modelling** | **Optional** | **Mandatory for architectural changes (peer-led recommended per epic)** | **Mandatory before design** |
 | **Incident simulations** | **Annual (minimum)** | **Half-yearly (minimum)** | **Half-yearly (minimum) + rotating** |
@@ -948,7 +962,7 @@ As a **DevOps / AppSec Engineer**, I want **to provision and operate an isolated
 | **Tracks proportional to risk** | **Basic track** | **Intermediate track + labs** | **Advanced track + simulations + audit** |
 | **Onboarding validation (checklist)** | **Basic** | **Structured (role + risk)** | **Structured + periodic audit** |
 | **Knowledge validation (quizzes)** | **One-off** | **Periodic (annual)** | **Periodic + adaptive** |
-| **Third-party training** | **Mandatory (minimum track)** | **Mandatory** | **Mandatory + annual** |
+| **Third-party training** | **Recommended (minimum track) + mandatory statement of responsibility** | **Mandatory** | **Mandatory + annual** |
 
 ---
 

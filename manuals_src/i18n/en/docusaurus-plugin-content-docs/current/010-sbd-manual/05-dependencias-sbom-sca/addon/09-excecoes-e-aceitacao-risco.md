@@ -6,21 +6,23 @@ tags: [dependencias, sbom, sca, exceptions, cve]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/05-dependencias-sbom-sca/addon/09-excecoes-e-aceitacao-risco.md
-  source_sha256: b4449a510d89391a1b2001b3b0bc42f02d9dc75126479826607bfcab09288cf4
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
-  target_sha256: 4173375fbdf3248ca49424168cf09e0b701181b107955eba0550d11827db0256
-  engine: claude-fable-5-1
+  source_sha256: 5667783049b6382daada457583b210d05562ed7d4a816d3046e1398bc8f59f16
+  source_commit: b48b6504c7507bfe74f97c783cfe9af39315b828
+  target_sha256: d3a31ed94ca07a569a6d56f961902f568c677c163f95c531d9a04aa1e049f94b
+  engine: claude-opus-5-5
   prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: 0594036caa5df5f000ba40e62fe5e20f348d76f6f2035281e833391c2c9abd3a
-  glossary_keys: [alcada, verification_taxonomy]
-  glossary_sha256: ca57fbded2cb330dec602db86ba3c90758836012e798bdeea36a2461df38dae5
-  translated_at: 2026-09-26T08:45:26Z
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
+  glossary_keys: [alcada, verificacao_check, verification_taxonomy]
+  glossary_sha256: 28cd2e960d5f6da7fa653c83b87e274b2fd9220dce47c3421c49e90ed6b566c1
+  translated_at: 2026-11-27T19:36:56Z
+  stamped_at: 2026-11-27T19:36:56Z
   reviewed_by: null
 ---
 
 # Exceptions and Risk Acceptance for Dependency Vulnerabilities
 
 > The base process, approval authorities, mandatory fields, chain of authority and lifecycle are defined in **Ch. 14 - `addon/12-processo-excecoes.md`**. This file defines only the specifics of this domain.
+> The approval authorities and deadlines for CVE exceptions are those of [Policy 12](/sbd-toe/assets/policies/policy-excecoes-cve) (§5.2 and §6.1), with the ceilings of Policy 05 §7.
 
 ---
 

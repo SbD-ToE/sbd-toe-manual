@@ -33,6 +33,8 @@ Cada terceiro (indivíduo ou organização) deve cumprir os seguintes pontos **a
 | Registo de formação num repositório validado (projeto, LMS, GitHub, etc.)                   | ✔️           |
 | Sessão de integração com elemento interno (ex: AppSec, PO, Champion)                        | ✔️           |
 
+Em L1, a atribuição e a conclusão do trilho formativo são recomendadas, proporcionais ao perfil de acesso, e o termo de responsabilidade e confidencialidade é obrigatório ([Política 33 §5.1](/sbd-toe/assets/policies/policy-contratacao-segura#51-processo-de-onboarding)).
+
 ---
 
 ## 🧩 Modalidades práticas por tipo de terceiro {#-modalidades-práticas-por-tipo-de-terceiro}

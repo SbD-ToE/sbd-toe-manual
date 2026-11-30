@@ -7,16 +7,16 @@ genia: us-format-normalization
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/07-cicd-seguro/aplicacao-lifecycle.md
-  source_sha256: 5023737507c52572f27e4ae34ec5f8039a3e37b452199a1b6fc60bd55af4ae81
-  source_commit: a7cc396e338fab4654022c3d9077a3472e358da2
-  target_sha256: bd1ba42b6119c94ce0f82a8f23405f75cc5d263935062835ada4b93d718b7a8d
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
+  source_sha256: 0a974e7502793800a30845f338abd546028613fef9ae9e5c6371d885958b90c1
+  source_commit: e4cfbae0c33dd9cec2357ddf40dd5d416194267a
+  target_sha256: 0e107de96c05b0cf37ce97ca6ec10bba374069cf0b2bc616c578a2beba1e061e
+  engine: claude-opus-5-5
+  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
-  glossary_keys: [audit_trail, avaliacao, como_fazer, cycle_iteration, deterministic, eu_startups, framework_source_corpus, lifecycle_phase, practitioner_manual, provenance, requirement_runtime, risk_level, segregacao_de_funcoes, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
-  glossary_sha256: 8e0a9e412a45cb18d7c66722a093bf4faba95364df8e5c65e23bbbf2434d4a47
-  translated_at: 2026-09-27T15:09:26Z
-  stamped_at: 2026-09-27T15:09:26Z
+  glossary_keys: [alcada, audit_trail, avaliacao, como_fazer, cycle_iteration, deterministic, eu_startups, framework_source_corpus, lifecycle_phase, practitioner_manual, provenance, requirement_runtime, risk_level, segregacao_de_funcoes, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
+  glossary_sha256: c0d53d398b68de4364bfded685ae5bd266620b5607771d4eaa0e3319911d71de
+  translated_at: 2026-11-27T22:27:59Z
+  stamped_at: 2026-11-27T22:27:59Z
   reviewed_by: null
 ---
 
@@ -66,7 +66,7 @@ A secure pipeline results from the sum of efforts: from the developer who submit
 | Secure secrets injection (OIDC, short TTL, masked logs)                         | DevOps / SRE                | AppSec Engineers                       | Secrets policies, access logs, evidence of rotation/TTL |
 | Sign artefacts and generate provenance                                           | DevOps / SRE                | AppSec Engineers                       | Signatures, provenance, verification logs before promotion |
 | Approve promotion/deploy (irreversible actions) with an explicit owner                 | DevOps / SRE                | AppSec Engineers (L2/L3), GRC (L3)     | Named approval record, context and associated evidence |
-| Record and approve exceptions (with deadline and compensations)                            | GRC / Compliance, Internal Auditors | AppSec Engineers                   | Formal record of exceptions and approvals, TTL, compensating plan |
+| Record exceptions and route them to the approval authority of Policy 05 §6 (with deadline and compensations) | GRC / Compliance | AppSec Engineers                   | Formal record of exceptions and approvals, TTL, compensating plan |
 | Ensure commit→pipeline→release traceability                                  | DevOps / SRE                | GRC / Compliance, Internal Auditors   | Correlated logs, IDs, immutable export (when applicable) |
 | Ensure log/output hygiene (minimisation of sensitive context)               | DevOps / SRE                | AppSec Engineers                       | Logging policy, evidence of masking/redaction, periodic review |
 
@@ -119,7 +119,7 @@ Branch protection policies; review logs; Git history; merge audit.
 | Phase | Trigger | Responsible | SLA |
 |---|---|---|---|
 | PR/MR | PR submission to `main` | Developers | Before the *merge* |
-| Review | Conflict or relevant change to the attack surface in a *merge* | Developers | Before the *merge* |
+| Change-driven review | Conflict or relevant change to the attack surface in a *merge* | Developers | Before the *merge* |
 
 ---
 
@@ -142,11 +142,15 @@ As **DevOps / SRE**, I want pipelines that are versioned and approved via PR, wi
 - **Given** that there is a change to tools, stages or execution rules  
   **When** the pipeline is modified  
   **Then** a new traceable and auditable version is created (commit/hash + changelog in the PR).  
+- **Given** a PR coming from an external fork  
+  **When** the pipeline would be triggered  
+  **Then** it does not run, or runs only after a recorded manual approval.  
 
 **Checklist.**
 - [ ] `ci-pipeline.yml` versioned  
 - [ ] Mandatory PR  
 - [ ] Explicit triggers  
+- [ ] Runs originating from external forks disabled or mediated by a recorded manual approval (CIC-002)  
 - [ ] Effective configuration recorded (without secrets)  
 - [ ] Version history maintained
 :::
@@ -165,8 +169,8 @@ Commit history; `ci-pipeline.yml` file; PR approval; review logs; record of effe
 | Phase | Trigger | Responsible | SLA |
 |---|---|---|---|
 | Creation/refactoring | Change to the pipeline definition submitted in a PR | DevOps / SRE | In the PR |
-| Execution | Pipeline execution with configuration or parameters | DevOps / SRE | On every execution (effective configuration recorded) |
-| Review | Change to tools, stages or execution rules | DevOps / SRE | In the PR (commit/hash + *changelog*) |
+| CI/CD | Pipeline execution with configuration or parameters | DevOps / SRE | On every execution (effective configuration recorded) |
+| Change-driven review | Change to tools, stages or execution rules | DevOps / SRE | In the PR (commit/hash + *changelog*) |
 
 ---
 
@@ -213,7 +217,7 @@ Scanner reports; CI/CD logs; *exit codes*; blocking records; vulnerability dashb
 |---|---|---|---|
 | CI/CD | Code submission and pipeline execution | Developers | On every pipeline execution |
 | Pre-promotion | Assessment of results with critical failures | Developers | Blocking of the *merge*/promotion at the *gate* |
-| Review | New type of artefact not covered by current validation | AppSec | On approval of the additional versioned rule |
+| Change-driven review | New type of artefact not covered by current validation | AppSec | On approval of the additional versioned rule |
 
 ---
 
@@ -239,6 +243,8 @@ As **DevOps / SRE**, I want secrets injected via OIDC with a short TTL and maske
 - [ ] Short TTL  
 - [ ] Masked variables  
 - [ ] Logging reviewed so as not to expose sensitive context
+- [ ] No credentials shared between pipelines of different applications (Policy 18 §3)
+- [ ] At L2/L3: defined and evidenced rotation for credentials that are not OIDC, within the TTLs of Policy 18 §6.1 (CIC-009)
 :::
 
 **🧾 Artefacts & evidence.**  
@@ -255,7 +261,7 @@ Secrets policies; access logs; OIDC configuration; evidence of TTL/rotation.
 | Phase | Trigger | Responsible | SLA |
 |---|---|---|---|
 | CI/CD | Pipeline start requiring credentials | DevOps / SRE | *Just-in-time*, at *job* start |
-| Operation | Token expiry and need for new access | DevOps / SRE | On expiry, without reuse |
+| Operations | Token expiry and need for new access | DevOps / SRE | On expiry, without reuse |
 
 ---
 
@@ -269,7 +275,7 @@ Insecure runners compromise the entire ecosystem.
 As **DevOps / SRE**, I want ephemeral, segregated runners, so that post-compromise persistence is reduced and the blast radius is limited.
 
 **Acceptance criteria (BDD).**
-- **Given** that a job finishes  
+- **Given** that a job finishes on an L3 application  
   **When** the runner shuts down  
   **Then** it is destroyed without retaining state.  
 - **Given** that there are parallel pipelines  
@@ -277,7 +283,7 @@ As **DevOps / SRE**, I want ephemeral, segregated runners, so that post-compromi
   **Then** they are isolated by permissions, namespace and network segmentation.  
 
 **Checklist.**
-- [ ] Ephemeral runners  
+- [ ] At L3: ephemeral runners  
 - [ ] No excessive privileges  
 - [ ] Network segmentation  
 - [ ] No persistent state between jobs
@@ -297,7 +303,7 @@ Runner configuration; execution logs; isolation records; provisioning scripts.
 | Phase | Trigger | Responsible | SLA |
 |---|---|---|---|
 | Provisioning | Execution of parallel *pipelines* | DevOps / SRE | On every execution |
-| Operation | End of the *job* and shutdown of the *runner* | DevOps / SRE | At *job* shutdown |
+| Operations | End of the *job* and shutdown of the *runner* | DevOps / SRE | At *job* shutdown |
 
 ---
 
@@ -308,18 +314,18 @@ Unsigned artefacts lose legitimacy - and artefacts without provenance weaken aud
 
 :::userstory
 **Story.**  
-As **DevOps / SRE**, I want all artefacts to be signed and to have validated provenance, so that trust is ensured and independent verification is possible.
+As **DevOps / SRE**, I want all artefacts to be signed (from L2; at L1, with a verified hash) and to have validated provenance, so that trust is ensured and independent verification is possible.
 
 **Acceptance criteria (BDD).**
 - **Given** that an artefact is produced  
   **When** it is promoted  
-  **Then** signature and provenance are verified before promotion.  
+  **Then** the signature (from L2) or the hash (at L1) and the provenance are verified before promotion.  
 - **Given** that verification fails  
-  **When** the signature/provenance is not valid  
+  **When** the signature, the hash or the provenance is not valid  
   **Then** the artefact is rejected and an alert is issued.
 
 **Checklist.**
-- [ ] Automatic signing  
+- [ ] Automatic signing (mandatory from L2; at L1, verifiable hash generated at build and signing recommended)  
 - [ ] Provenance generated  
 - [ ] Verification before release  
 - [ ] Automatic rejection on failure (L1–L3)
@@ -409,7 +415,7 @@ As **AppSec Engineers**, I want validation of containers and SBOM in pipelines, 
   **Then** a mitigation task is opened and the risk is traceable to the affected release.
 
 **Checklist.**
-- [ ] Container scanning active  
+- [ ] Container scanning active, with blocking of Critical findings from L1 (Policy 23 §4)  
 - [ ] SBOM generated  
 - [ ] Base images validated  
 - [ ] Execution evidence retained
@@ -429,7 +435,7 @@ Scanning reports; SBOM; image audit; build logs.
 | Phase | Trigger | Responsible | SLA |
 |---|---|---|---|
 | Build | Image build | AppSec Engineers | On every *build*, with the SBOM attached to the artefact |
-| Operation | Vulnerability detected in a base image in use | AppSec Engineers | On detection, with tracing to the affected *release* |
+| Operations | Vulnerability detected in a base image in use | AppSec Engineers + SecOps (patch triggering) + DevOps / SRE (execution) | On detection, with tracing to the affected *release* |
 
 ---
 
@@ -452,13 +458,15 @@ As **GRC / Compliance**, I want to trace commit→pipeline→release, so that au
 
 **Checklist.**
 - [ ] Correlation IDs  
-- [ ] Logs retained  
+- [ ] Pipeline logs retained for the period of the level (Policy 06 §10)  
 - [ ] Immutable export (when applicable)  
 - [ ] Explicit link between artefacts and execution
 :::
 
 **🧾 Artefacts & evidence.**  
 Pipeline logs; dashboards; audit records; exports (immutable when required).
+
+> **Reference:** The periods in this story (30 days, 90 days, ≥ 1 year) are those for CI/CD pipeline logs and for per-run security reports in [Policy 06 §10](/sbd-toe/assets/policies/policy-rastreabilidade#10-prazos-de-retenção-mínimos). The validation evidence package of each *release* has its own period (1, 2 and 3 years, in the same table) and is archived under [US-11 of Ch. 06](/sbd-toe/sbd-manual/desenvolvimento-seguro/aplicacao-lifecycle#us-11---arquivo-central-de-evidências-de-validação).
 
 **⚖️ Proportionality.**
 | Level | Mandatory? | Adjustments |
@@ -495,7 +503,7 @@ As **GRC / Compliance**, I want exceptions to be recorded, approved and temporar
 **Checklist.**
 - [ ] Owner recorded  
 - [ ] Deadline defined  
-- [ ] Dual approval (AppSec + GRC) at L2/L3  
+- [ ] Approval according to the approval authority of Policy 05 §6 (at L3 High, CISO)  
 - [ ] Record of compensations  
 - [ ] Automatic reversal at the end of the deadline
 :::
@@ -503,17 +511,29 @@ As **GRC / Compliance**, I want exceptions to be recorded, approved and temporar
 **🧾 Artefacts & evidence.**  
 Exception register; approval logs; review reports; automatic deadlines in the GRC system.
 
+**Exception in this domain.**
+| Field | In this domain |
+|---|---|
+| Trigger | Security gate bypass, validation tool unavailable, unsupported legacy application, pipeline migration window |
+| Technical mechanism | Explicit signal in the pipeline, linked to the exception ID: label `bypass-security-gate` (GitHub Actions), `exception.yaml` in the MR (GitLab CI), override linked to a Work Item (Azure DevOps); automatic reversion on expiry |
+| Typical compensating mitigation | Manual post-merge execution of the tool, AppSec review of the diff, alternative gate |
+| Evidence | Exception register, approval and execution logs showing the active exception |
+| Rules | Approval authority (§6), TTL and alert (§7) and reassessment (§8) of [Policy 05](/sbd-toe/assets/policies/policy-gestao-excecoes); process in [14-US-01](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-01---processo-formal-de-exceções-com-alçadas-por-nível-de-risco). Critical is not acceptable at L3. |
+| More restrictive in this domain | Automatic reversion at the end of the period; an exception that is invisible in the pipeline counts as an uncontrolled bypass |
+
+Specifics: [Exceptions and visibility](/sbd-toe/sbd-manual/cicd-seguro/addon/controle-excecoes-visibilidade).
+
 **⚖️ Proportionality.**
 | Level | Mandatory? | Adjustments |
 |---|---|---|
-| L1 | Yes | Simple record with single approval |
-| L2 | Yes | Dual approval and maximum deadline (e.g. 60 days) |
-| L3 | Yes | Frequent review + mandatory audit |
+| L1 | Yes | Exception flagged in the pipeline (label or file) |
+| L2 | Yes | Exception flagged in the pipeline + automatic reversion on expiry |
+| L3 | Yes | Same as L2 + frequent review + mandatory audit |
 
 **Integration into the SDLC.**
 | Phase | Trigger | Responsible | SLA |
 |---|---|---|---|
-| Exception | Exception request submitted for analysis | GRC / Compliance | Approval only with deadline, *owner* and compensations; maximum deadline defined at L2 (e.g. 60 days) |
+| Exception | Exception request submitted for analysis | GRC / Compliance | Approval only with deadline, *owner* and compensations, by the approval authority and within the TTL of Policy 05 |
 | Exception | Deadline expiry without formal renewal | GRC / Compliance | Automatic reversal at the end of the deadline |
 
 ---
@@ -531,7 +551,7 @@ As **AppSec Engineers**, I want to run DAST in staging after deployment, so that
 - **Given** that a build is promoted to staging  
   **When** the DAST pipeline starts  
   **Then** relevant analyses are executed and the results are traceable to the commit/release.  
-- **Given** that DAST finds a High failure  
+- **Given** that, on an L2/L3 application, DAST finds a High or Critical failure  
   **When** the result is made available  
   **Then** it blocks promotion to production until a validated fix.
 
@@ -539,7 +559,7 @@ As **AppSec Engineers**, I want to run DAST in staging after deployment, so that
 - [ ] DAST integrated into the pipeline  
 - [ ] Segregated test credentials  
 - [ ] Report correlated with the commit  
-- [ ] Automatic blocking on High/Critical (L2/L3)
+- [ ] At L2/L3: automatic blocking of promotion to production on High/Critical (Policy 19 §3)
 :::
 
 **🧾 Artefacts & evidence.**  
@@ -549,14 +569,14 @@ DAST reports; execution logs; evidence of fixes; traceability.
 | Level | Mandatory? | Adjustments |
 |---|---|---|
 | L1 | Optional | Periodic manual DAST |
-| L2 | Yes | DAST in pre-release staging |
+| L2 | Yes | DAST in pre-release staging; High/Critical block promotion to production (Policy 19 §3) |
 | L3 | Yes | Continuous DAST + automatic blocking + post-fix revalidation |
 
 **Integration into the SDLC.**
 | Phase | Trigger | Responsible | SLA |
 |---|---|---|---|
 | Staging | Promotion of a *build* to *staging* | AppSec Engineers | On every promotion to *staging* |
-| Pre-promotion | High failure reported by DAST | AppSec Engineers | Blocking of promotion to production until a validated fix |
+| Pre-promotion | High/Critical failure reported by DAST (L2/L3) | AppSec Engineers | Blocking of promotion to production until a validated fix |
 
 ---
 
@@ -597,7 +617,7 @@ Dashboard; centralised logs; reports; alerts; evidence of retention.
 **Integration into the SDLC.**
 | Phase | Trigger | Responsible | SLA |
 |---|---|---|---|
-| Operation | Event in the pipeline (*merge*, block, exception, promotion) | Executive Management / CISO | Record with *timestamp*, context and actors at the time of the event |
+| Operations | Event in the pipeline (*merge*, block, exception, promotion) | Executive Management / CISO | Record with *timestamp*, context and actors at the time of the event |
 | Audit | Query of the *dashboard* by project, period or risk | Executive Management / CISO | Daily update (L2); near real time (L3) |
 
 ---
@@ -640,7 +660,7 @@ Records of hashes/signatures; validation logs; drift reports; mitigation actions
 | Phase | Trigger | Responsible | SLA |
 |---|---|---|---|
 | CI/CD | Pipeline start with a base image | DevOps / SRE | Validation on *pull*, before the *build* |
-| Operation | Relevant vulnerability affecting images in use | DevOps / SRE | Alert and mitigation action on detection |
+| Operations | Relevant vulnerability affecting images in use | AppSec Engineer (triage) + SecOps (patch triggering) + DevOps / SRE (execution) | Alert and mitigation action on detection |
 
 ---
 
@@ -687,8 +707,8 @@ Traceable execution (logs + effective config); link to commit; divergence record
 **Integration into the SDLC.**
 | Phase | Trigger | Responsible | SLA |
 |---|---|---|---|
-| Execution | Re-execution of the same pipeline on the same *commit* | DevOps / SRE | Equivalent result, or justified and recorded divergence |
-| Execution | Execution with parameters or configuration | DevOps / SRE | Effective configuration recorded on every execution |
+| CI/CD | Re-execution of the same pipeline on the same *commit* | DevOps / SRE | Equivalent result, or justified and recorded divergence |
+| CI/CD | Execution with parameters or configuration | DevOps / SRE | Effective configuration recorded on every execution |
 
 ---
 
@@ -708,12 +728,17 @@ As **AppSec Engineers**, I want any recommendation/score/flag to be formally cla
 - **Given** that someone attempts to promote without a formal decision  
   **When** the pipeline assesses the action  
   **Then** it blocks and requires a named approval record.
+- **Given** an L2/L3 application whose pipeline promotes automatically between non-production environments  
+  **When** the promotion is executed  
+  **Then** it follows deterministic, versioned criteria pre-approved by an identified person, and the record identifies that person, the criterion applied and the evidence assessed.
 
 **Checklist.**
 - [ ] “Signal” vs “decision” distinction documented  
 - [ ] Promotion requires named approval  
 - [ ] Record includes referenced evidence  
 - [ ] Automatic blocking of “ownerless” promotions
+- [ ] At L2/L3: automatic promotion only between non-production environments and where Policy 25 §4.1 allows deploy without prior human approval; promotion to production always requires a named human decision (Policy 26 §3)
+- [ ] At L2/L3: automatic promotion criteria deterministic, versioned and pre-approved by an identified person; the output of a probabilistic model is not a criterion; when an agent executes the promotion, the autonomy level is declared (CIC-011)
 :::
 
 **🧾 Artefacts & evidence.**  
@@ -814,7 +839,7 @@ Logging configuration; evidence of masking; records of debug activation/deactiva
 | Phase | Trigger | Responsible | SLA |
 |---|---|---|---|
 | CI/CD | Log generation by the pipeline | DevOps / SRE | *Masking*/redaction by default, on every execution |
-| Operation | Temporary activation of *debug* | DevOps / SRE | Prior approval, time-limited window and evidence of deactivation |
+| Operations | Temporary activation of *debug* | DevOps / SRE | Prior approval, time-limited window and evidence of deactivation |
 
 ---
 
@@ -906,14 +931,16 @@ As **DevOps / SRE** and **AppSec**, I want the AI agents that operate the pipeli
 |---|---|---|
 | L1 | Yes for A1+ | OIDC mandatory; A2+ typically outside production |
 | L2 | Yes for A1+ | OIDC + full audit + *intent events* at A2+; *kill-switch* exercised quarterly at A3 |
-| L3 | Yes for A1+ | OIDC + full audit + *intent events* at A2+ + *kill-switch* exercised monthly at A4; independent `appsec` review |
+| L3 | Yes for A1+ | OIDC + full audit + *intent events* at A2+ + *kill-switch* exercised monthly at A4; independent review by the AppSec Engineer |
 
 **Integration into the SDLC.**
 | Phase | Trigger | Responsible | SLA |
 |---|---|---|---|
-| Agent onboarding | Activation of the *mandate* (Policy 38) | `devops` + `appsec` | Before the first *tool call* |
-| Operation | Each *tool invocation* | Agent (with automatic audit) | *Real-time* |
-| Review | `review_cadence` of the *mandate* | `appsec` | According to cadence |
+| Agent onboarding | Activation of the *mandate* (Policy 38) | DevOps / SRE + AppSec Engineer | Before the first *tool call* |
+| Operations | Each *tool invocation* | Agent (with automatic audit) | *Real-time* |
+| Periodic review | `review_cadence` of the *mandate* | AppSec Engineer | According to cadence |
+
+> **Reference:** In an agent, the authorisation of an irreversible action follows the autonomy level of the *mandate*, and not levels L1–L3 of [11-US-16](/sbd-toe/sbd-manual/deploy-seguro/aplicacao-lifecycle#us-16---separação-entre-ação-automática-e-autorização-irreversível): per destructive action at A2, after the fact and within the agreed *scope* at A3, and by the *mandate* at A4 ([levels A0–A4](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#niveis-autonomia); Policy 38 §8). The principle of separating automatic action from recorded human authorisation is the same as in 11-US-16, [07-US-18](/sbd-toe/sbd-manual/cicd-seguro/aplicacao-lifecycle#us-18---não-repúdio-e-ownership-de-promoções-ações-irreversíveis) and [12-US-18](/sbd-toe/sbd-manual/monitorizacao-operacoes/aplicacao-lifecycle#us-18---governação-de-automação-soar-e-kill-switch-de-alertas).
 
 **Useful links.**
 - 🔗 [`REQ-AGN-*` catalogue (Ch. 02)](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#req-agn)
@@ -941,7 +968,7 @@ As **DevOps / SRE** and **AppSec Engineers**, I want write access to the SCM to 
 - **Given** that an application is L3  
   **When** a *commit* or *tag* enters the promotion flow  
   **Then** the signature is verified and, on failure, the *trigger* is refused and recorded.  
-- **Given** that a *trigger* is fired by a *tag*  
+- **Given** that, on an L3 application, a *trigger* is fired by a *tag*  
   **When** the *tag* is not signed by an authorised identity  
   **Then** the execution is blocked as an untrusted source.  
 
@@ -949,7 +976,7 @@ As **DevOps / SRE** and **AppSec Engineers**, I want write access to the SCM to 
 - [ ] Granular write access per *branch*/project via SSO/RBAC  
 - [ ] No shared accounts or *long-lived* personal *tokens* for writing  
 - [ ] Signing of *commits*/*tags* verified at L3  
-- [ ] Signature failure refuses the *trigger* and generates a record  
+- [ ] At L3: signature failure refuses the *trigger* and generates a record  
 
 :::
 
@@ -963,9 +990,9 @@ As **DevOps / SRE** and **AppSec Engineers**, I want write access to the SCM to 
 **Integration into the SDLC.**  
 | Phase | Trigger | Responsible | SLA |
 |------|---------|-------------|-----|
-| Onboarding/offboarding | Granting or revocation of SCM access | `devops` + `appsec` | On access change |
+| Onboarding/offboarding | Granting or revocation of SCM access | DevOps / SRE + AppSec Engineer | On access change |
 | Promotion | Each *trigger* by *commit*/*tag* | Pipeline (automatic verification) | *Real-time* |
-| Review | Periodic access audit | `grc` | Half-yearly |
+| Periodic review | Periodic access audit | GRC / Compliance | Half-yearly |
 
 **Useful links.**  
 - 🔗 [`CIC-001`/`CIC-002` catalogue (Ch. 07)](/sbd-toe/sbd-manual/cicd-seguro/addon/catalogo-requisitos-cicd)  
@@ -1013,9 +1040,9 @@ As **DevOps / SRE**, I want pipelines with CI and CD separated by function, *bui
 **Integration into the SDLC.**  
 | Phase | Trigger | Responsible | SLA |
 |------|---------|-------------|-----|
-| Creation/refactoring | Change to the pipeline structure | `devops` | In the PR |
-| Review | Change to *templates* or *stage* credentials | `appsec` + `devops` | In the PR |
-| Audit | Periodic review of permissions per *stage* | `grc` | Half-yearly |
+| Creation/refactoring | Change to the pipeline structure | DevOps / SRE | In the PR |
+| Change-driven review | Change to *templates* or *stage* credentials | AppSec Engineer + DevOps / SRE | In the PR |
+| Audit | Periodic review of permissions per *stage* | GRC / Compliance | Half-yearly |
 
 **Useful links.**  
 - 🔗 [`CIC-008` catalogue (Ch. 07)](/sbd-toe/sbd-manual/cicd-seguro/addon/catalogo-requisitos-cicd)  
@@ -1063,9 +1090,9 @@ As **DevOps / SRE**, I want *runners* not to expose the Docker socket to non-pri
 **Integration into the SDLC.**  
 | Phase | Trigger | Responsible | SLA |
 |------|---------|-------------|-----|
-| Provisioning | Creation/change of *runners* | `devops` | In the infra PR |
-| Operation | Privileged access attempt | *Runner* (automatic detection) | *Real-time* |
-| Review | *Runner* configuration audit | `appsec` | Half-yearly |
+| Provisioning | Creation/change of *runners* | DevOps / SRE | In the infra PR |
+| Operations | Privileged access attempt | *Runner* (automatic detection) | *Real-time* |
+| Periodic review | *Runner* configuration audit | AppSec Engineer | Half-yearly |
 
 **Useful links.**  
 - 🔗 [`CIC-006`/`CIC-010` catalogue (Ch. 07)](/sbd-toe/sbd-manual/cicd-seguro/addon/catalogo-requisitos-cicd)  
@@ -1113,9 +1140,9 @@ As **DevOps / SRE** and **AppSec Engineers**, I want artefacts stored and transp
 **Integration into the SDLC.**  
 | Phase | Trigger | Responsible | SLA |
 |------|---------|-------------|-----|
-| Build/Promotion | Production and consumption of artefacts | `devops` | On every promotion |
-| Operation | Recording/application of an exception to a *gate* | `appsec` + `grc` | On the exception request |
-| Integration | Addition/change of an external service | `devops` + `appsec` | In the integration PR |
+| Build/Promotion | Production and consumption of artefacts | DevOps / SRE | On every promotion |
+| Operations | Recording/application of an exception to a *gate* | AppSec Engineer + GRC / Compliance | On the exception request |
+| Integration | Addition/change of an external service | DevOps / SRE + AppSec Engineer | In the integration PR |
 
 **Useful links.**  
 - 🔗 [`CIC-007` catalogue (Ch. 07)](/sbd-toe/sbd-manual/cicd-seguro/addon/catalogo-requisitos-cicd)  
@@ -1159,12 +1186,12 @@ The matrix ensures that effort is proportional to risk **without ever compromisi
 | Signal vs decision    | Named approval for production    | Named approval + segregation of duties    | Named approval + reinforced control + audit |
 | Empirical evidence  | Basic logs + key artefacts    | Logs + *exit codes* + reinforced retention    | Full evidence + immutable export (when required) |
 | Scanners            | SAST + SCA + secrets + SBOM (+ images, if any) | + IaC                                        | + extended coverage |
-| Secrets            | Masking + secure storage     | OIDC preferred + controlled TTL             | OIDC mandatory + short TTL + frequent rotation |
+| Secrets            | Masking + secure storage     | OIDC mandatory + controlled TTL           | OIDC mandatory + short TTL + frequent rotation |
 | Runners             | Shared with hardening          | Segregated per project                       | Ephemeral + network segmentation + automatic destruction |
 | Artefacts          | Hash verified before promotion + rejection on failure; signing recommended | Signing + mandatory verification        | Automatic blocking on failure + reinforced provenance |
 | Exceptions            | Simple record                    | Dual approval + TTL                         | Dual approval + frequent review + audit |
 | Traceability     | Logs 30 days                       | Logs 90 days + commit-build correlation        | ≥1 year + immutable export + dashboards |
-| DAST                | Periodic manual                   | In pre-release staging                       | Continuous + automatic blocking |
+| DAST                | Periodic manual                   | In pre-release staging + High/Critical blocking | Continuous + automatic blocking |
 | Metrics            | Manual reports                 | Daily dashboard                              | Near real time + alerts |
 
 ---

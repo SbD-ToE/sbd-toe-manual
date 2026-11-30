@@ -110,7 +110,7 @@ Ligação a outros capítulos:
 | **AppSec Engineer**           | Políticas, *tuning*, *gates*, exceções e revisão de risco |
 | **DevOps / CI/CD**   | SBOM, SCA, repositórios internos, bots de atualização |
 | **QA** | Evidências, testes de regressão, validação de PRs de bots |
-| **Product Owner**    | Decisão *go/no-go* perante findings/risco residual |
+| **Product Owner**    | Critérios de aceitação da release perante findings/risco residual; o *go/no-go* é aprovado conforme a Política 26 §4.1 |
 | **GRC / Gestão**     | Auditoria, conformidade, retenção de evidências |
 
 ---
@@ -130,7 +130,7 @@ Ligação a outros capítulos:
 | Prática                       | L1 (baixo)                 | L2 (médio)                                 | L3 (alto/crit.)                                  |
 |-------------------------------|----------------------------|--------------------------------------------|--------------------------------------------------|
 | SBOM                          | Básico por build           | Completo por release                        | Assinado + verificação de integridade            |
-| SCA                           | Aviso                      | Bloqueio High/Critical                      | Bloqueio Medium+                                 |
+| SCA                           | Bloqueio Critical          | Bloqueio High/Critical                      | Bloqueio Medium+                                 |
 | Pinning                       | Recomendado                | Obrigatório                                 | Obrigatório + proveniência verificada            |
 | Exceções                      | Simples                    | Formais + revisão periódica                 | Formais + validação executiva                    |
 | Repositório interno           | Recomendado                | Obrigatório                                 | Obrigatório + assinatura/verificação              |

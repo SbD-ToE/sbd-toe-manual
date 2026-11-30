@@ -8,16 +8,16 @@ sidebar_position: 11.3
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/00-fundamentos/roles-responsabilidades/rh-peopleops.md
-  source_sha256: e631ed8b163539e9fb62414e953d01563c7f72c49112f87e9302d8e3610d130b
-  source_commit: 036d74010f423f247be988e4a417375c74edb9d9
-  target_sha256: 680932581f66e02d49b79c505bb81cec1ddf2d3d70a2b496edabde91a9855a5f
+  source_sha256: 91a6203258ac86665251388434c7553aacb64b034aee693f2e4fd2422df8c8ad
+  source_commit: ab0e9e052026b460346119034c613ffca94c4259
+  target_sha256: 99c60ee0a7c11a4ed3aa449295c753a5d55a66e5d32e7c4740d1745d905f78f8
   engine: claude-opus-5-5
   prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: 740bf440657434f2680e8b3e2e5b7f069a9b07bceba4d9fc3fab698ab88c4a2f
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, chapter_role, dora_ict_risk, practitioner_manual, role_rh_formacao, role_rh_peopleops, role_rh_recrutamento, sbdtoe_sbd, trilho_formativo, validation_evaluation]
   glossary_sha256: 37dda1941f888484dfcb369739cc1248517800399d9240af881449a5ab0dfb63
-  translated_at: 2026-09-27T07:53:34Z
-  stamped_at: 2026-09-27T07:53:34Z
+  translated_at: 2026-11-27T19:36:49Z
+  stamped_at: 2026-11-27T19:36:49Z
   reviewed_by: null
 ---
 
@@ -54,19 +54,19 @@ Ensure **mandatory onboarding training** before technical access, continuous tra
 
 **User Stories:**
 - [US-01: Mandatory secure onboarding](/sbd-toe/sbd-manual/formacao-onboarding/aplicacao-lifecycle#us-01---onboarding-seguro-obrigatório) - Everyone starts out aligned with the practices
-- [US-11: Formal onboarding validation via checklist](/sbd-toe/sbd-manual/formacao-onboarding/aplicacao-lifecycle#us-11---validação-formal-de-onboarding-via-checklist) - Onboarding completed before access (with GRC / Compliance)
-- [US-12: Knowledge validation via quizzes](/sbd-toe/sbd-manual/formacao-onboarding/aplicacao-lifecycle#us-12---validação-de-conhecimento-via-quizzes-estruturados) - Auditable record of competence (with AppSec Engineer)
-- [US-15: Delivery formats and DoD per format](/sbd-toe/sbd-manual/formacao-onboarding/aplicacao-lifecycle#us-15---formatos-de-entrega-e-dod-por-formato) - Verifiable completion in each format (with AppSec Engineer)
-- [US-16: Remediation path below the threshold](/sbd-toe/sbd-manual/formacao-onboarding/aplicacao-lifecycle#us-16---caminho-de-remediação-abaixo-do-limiar) - Remediation before any access (with AppSec Engineer)
-- [US-19: Training in safe use of AI and tooling](/sbd-toe/sbd-manual/formacao-onboarding/aplicacao-lifecycle#us-19---formação-em-uso-seguro-de-ia-e-tooling) - Training before autonomous use of AI (with AppSec Engineer)
+- [US-11: Formal Onboarding Validation via Checklist](/sbd-toe/sbd-manual/formacao-onboarding/aplicacao-lifecycle#us-11---validação-formal-de-onboarding-via-checklist) - Onboarding completed before access (with GRC / Compliance)
+- [US-12: Knowledge Validation via Structured Quizzes](/sbd-toe/sbd-manual/formacao-onboarding/aplicacao-lifecycle#us-12---validação-de-conhecimento-via-quizzes-estruturados) - Auditable record of competence (with AppSec Engineer)
+- [US-15: Delivery Formats and DoD per Format](/sbd-toe/sbd-manual/formacao-onboarding/aplicacao-lifecycle#us-15---formatos-de-entrega-e-dod-por-formato) - Verifiable completion in each format (with AppSec Engineer)
+- [US-16: Remediation Path Below the Threshold](/sbd-toe/sbd-manual/formacao-onboarding/aplicacao-lifecycle#us-16---caminho-de-remediação-abaixo-do-limiar) - Remediation before any access (with AppSec Engineer)
+- [US-19: Training in the Secure Use of AI and Tooling](/sbd-toe/sbd-manual/formacao-onboarding/aplicacao-lifecycle#us-19---formação-em-uso-seguro-de-ia-e-tooling) - Training before autonomous use of AI (with AppSec Engineer)
 
 ### Ch. 14 - Governance and Contracting {#cap-14---governança-e-contratação}
 Coordinate the **preparation of contractors** before access, the mandatory training track and **secure offboarding** when the contract ends.
 
 **User Stories:**
-- [US-15: Technical preparation and validation of contractors before access](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-15---preparação-técnica-e-validação-de-contractors-pré-acesso) - Contractors prepared before access (with Security Champion)
-- [US-16: Mandatory pre-access training track](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-16---trilho-de-formação-obrigatória-pré-acesso-contractors) - Training Manager coordinates the track (with CISO)
-- [US-17: Secure offboarding of contractors](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-17---offboarding-seguro-de-contractors-e-rescisão-de-fornecedores) - Access revoked on the same day, ≤ 2 h for unplanned departures (with Security Champion and DevOps / SRE)
+- [US-15: Technical Preparation and Validation of Contractors Before Access](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-15---preparação-técnica-e-validação-de-contractors-pré-acesso) - Contractors prepared before access (with Security Champion)
+- [US-16: Mandatory Training Track Before Access (Contractors)](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-16---trilho-de-formação-obrigatória-pré-acesso-contractors) - Training Manager coordinates the track (with CISO)
+- [US-17: Secure Offboarding of Contractors and Supplier Termination](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-17---offboarding-seguro-de-contractors-e-rescisão-de-fornecedores) - Access revoked on the same day, ≤ 2 h for unplanned departures (with Security Champion and DevOps / SRE)
 
 ---
 

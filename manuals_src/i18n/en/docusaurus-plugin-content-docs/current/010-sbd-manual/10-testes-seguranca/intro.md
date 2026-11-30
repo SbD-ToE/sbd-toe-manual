@@ -7,16 +7,16 @@ sidebar_position: 0
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/10-testes-seguranca/intro.md
-  source_sha256: 3c70246f642f4892c5b19e50e8ebb72f685a18009438225d38956564cfa3adc8
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
-  target_sha256: a3297ac8839e3d130000215f24025f2eb74c8ad9827fbed7dcfac416695e574f
-  engine: claude-fable-5-1
+  source_sha256: f9b71b1e2f1dabb5103f20df5c1db912b62e4b29f9f0fa1a18163a239a157250
+  source_commit: 0a238f6034256a598c3c72d9591da45b830bf205
+  target_sha256: c6f9de67f8da9bc33761f62e9259e4742a9f9cdb71060965f8d4f323d10cf1e1
+  engine: claude-opus-5-5
   prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
-  glossary_keys: [audit_trail, basilar, chapter_role, como_fazer, cycle_iteration, lifecycle_phase, mapping, oracle, papel_suporte, practitioner_manual, sbdtoe_sbd, transversal, validation_evaluation, verificacao_check, verification_taxonomy]
-  glossary_sha256: 0524e8cdb6fa332dcbc8ea0acf69743cde60ec5a7f71cb59cc22f0c9bc19c09d
-  translated_at: 2026-09-26T10:31:39Z
-  stamped_at: 2026-09-26T18:35:19Z
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
+  glossary_keys: [alcada, audit_trail, basilar, chapter_role, como_fazer, cycle_iteration, eu_startups, lifecycle_phase, mapping, oracle, papel_suporte, practitioner_manual, sbdtoe_sbd, transversal, validation_evaluation, verificacao_check, verification_taxonomy]
+  glossary_sha256: e5de839aea5ce6f8e8d4d18d62765b46056c902b48f38a4bbf399e900936a29a
+  translated_at: 2026-11-27T19:37:05Z
+  stamped_at: 2026-11-27T19:37:05Z
   reviewed_by: null
 ---
 
@@ -97,7 +97,7 @@ Responsibility for testing is **collective**, but each role has explicit respons
 - **QA** → runs DAST, fuzzing and validates acceptance criteria.  
 - **AppSec Engineer** → defines the strategy, tunes rules and manages exceptions and evidence.  
 - **DevOps / SRE** → integrates scanners, *gates* and artefact preservation in the CI/CD.  
-- **Product Owner** → decides *go/no-go* and approves documented residual risk.  
+- **Product Owner** → defines the release acceptance criteria; the *go/no-go* is approved by the roles of Policy 26 §4.1 and the residual risk by the approval authority of Policy 03 §7.  
 - **AppSec Engineer** → conducts offensive validations and provides independent technical evidence.
 
 👉 These responsibilities are operationalised through user stories in `aplicacao-lifecycle.md`.

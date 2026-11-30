@@ -72,7 +72,7 @@ Quando critérios são **objetivos, reprodutíveis e isentos de contexto**, a au
 Quando decisões envolvem **contexto, trade-offs ou heurísticas**, exigem validação humana e rastreabilidade:
 
 - **Exceções a findings**: CVE não-aplicável → AppSec aprova + justificativa + validade temporal
-- **Aprovação de go/no-go**: Risco residual aceite → Product Owner aprova + evidência
+- **Aprovação de go/no-go**: Risco residual aceite → aprovadores da Política 26 §4.1 (Tech Lead; + AppSec Engineer em L2; + Security Officer em L3), com os critérios do Product Owner + evidência
 - **Rollback de BD**: Migração reversível mas com perda de dados → SRE + Gestão decidem
 
 **Princípio**: Toda decisão não-determinística exige:
@@ -113,10 +113,7 @@ Exceções a gates automáticos (ex: CVE não-aplicável, falso positivo SAST) s
    evidence: "link/to/code-review-PR-123"
    ```
 
-2. **Aprovador por severidade**:
-   - CRITICAL: AppSec Engineer + Gestão Executiva
-   - HIGH: AppSec Engineer
-   - MEDIUM: Tech Lead
+2. **Aprovador por severidade**: a alçada da [Política 05 §6](/sbd-toe/assets/policies/policy-gestao-excecoes#6-alçadas-de-aprovação-por-nível-e-severidade), por nível e por severidade (em L3, Critical não é aceitável como exceção).
 
 3. **Validade temporal**: Exceções expiram automaticamente (tectos da Política 05 §7: L1 90 dias; L2 60 dias (Low/Medium) e 30 dias (High); L3 30 dias (Low/Medium) e 14 dias (High); Critical 7 dias com plano de remediação, não aceitável em L3)
 
@@ -150,7 +147,8 @@ Nenhum *deploy* seguro é responsabilidade de um só perfil. A prática exige co
 - **QA/Testes** → executa validações funcionais e de segurança em *staging*.  
 - **AppSec** → define *gates*, critérios e processo de exceções com rastreabilidade e validade temporal.  
 - **DevOps/SRE** → executa pipelines, prepara *rollback* e assegura rastreabilidade técnica e evidência.  
-- **Product Owner** → toma a decisão final de *go/no-go* e documenta aceitação de risco residual.
+- **Tech Lead** → aprova o *go/no-go* e o *deploy* em produção, com os outros aprovadores do nível (Políticas 26 §4.1 e 25 §4).  
+- **Product Owner** → define os critérios de aceitação da release; o risco residual é aceite pela alçada da Política 03 §7.
 
 Esta matriz não é opcional: é o que garante que cada *deploy* é simultaneamente **técnico e governado**, capaz de resistir a falhas operacionais e a escrutínio regulatório.
 
@@ -161,7 +159,7 @@ Esta matriz não é opcional: é o que garante que cada *deploy* é simultaneame
 | Política | Obrigatória? | Aplicação | Conteúdo mínimo |
 |----------|--------------|-----------|-----------------|
 | [Política de Deploy Seguro](/sbd-toe/assets/policies/policy-deploy-seguro) | Sim | DevOps/SRE + AppSec | Promoção apenas de artefactos assinados e rastreáveis; validações mínimas; evidência |
-| [Política de Aprovação de Release](/sbd-toe/assets/policies/policy-aprovacao-release) | Sim | Product Owner + AppSec | *Gates* formais; critérios por criticidade; exceções registadas e temporais |
+| [Política de Aprovação de Release](/sbd-toe/assets/policies/policy-aprovacao-release) | Sim | Tech Lead + AppSec (aprovação); Product Owner (critérios) | *Gates* formais; critérios por criticidade; exceções registadas e temporais |
 | [Política de Rollback](/sbd-toe/assets/policies/policy-rollback) | Sim | DevOps/SRE | *Rollback* definido por tipo, testado periodicamente, com evidência |
 | [Política de Deploy Seguro — Validação em Staging](/sbd-toe/assets/policies/policy-deploy-seguro) | Recomendado | QA/Testes | Validação funcional + segurança antes de promoção; dados controlados |
 | [Política de Monitorização Pós-Deploy](/sbd-toe/assets/policies/policy-monitorizacao-pos-deploy) | Sim | DevOps/SRE | Métricas/alertas; correlação com eventos de *deploy*; processo de resposta |

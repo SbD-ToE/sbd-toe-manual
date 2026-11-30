@@ -47,11 +47,11 @@ Cada papel contribui com uma parte da cadeia de confiança, e apenas a colabora�
 Neste capítulo, os mecanismos automáticos (scanners, linters, policies, assinaturas, SBOM) produzem **sinais técnicos**.  
 A **autorização de uso**, a **promoção entre ambientes** e a **concessão de exceções** são sempre decisões humanas explícitas, rastreáveis e limitadas no tempo.
 
-**Regra canónica:** nenhuma imagem deve chegar a produção (L2/L3) sem existir evidência auditável de:
+**Regra canónica:** nenhuma imagem deve chegar a produção, em qualquer nível, sem existir evidência auditável de:
 - quem decidiu (role e identidade);
 - com base em que sinais (links para logs/relatórios);
 - qual o âmbito (imagem/digest, namespace, workload);
-- qual a validade (TTL / condição de expiração);
+- em L2/L3, qual a validade (TTL / condição de expiração);
 - que medidas compensatórias foram aplicadas (se existir exceção).
 
 Os user stories US-15 a US-17 operacionalizam estes gates.
@@ -229,9 +229,15 @@ Um container sem restrições de execução expande a superfície de ataque expo
 Como **DevOps / SRE**, quero que todas as execuções de containers em Kubernetes sejam validadas por políticas formais (OPA/Kyverno), para garantir que apenas workloads conformes com baseline de segurança são permitidos.
 
 **Critérios de aceitação (BDD).**  
-- **Dado** que um pod é criado no cluster  
+- **Dado** que um pod é criado no cluster de uma aplicação L1  
+  **Quando** a política de admissão valida  
+  **Então** rejeita o pod que corra como root (`runAsNonRoot: true`) e regista em modo `audit` as restantes violações
+- **Dado** que um pod é criado no cluster de uma aplicação L2/L3  
   **Quando** a política de admissão valida  
   **Então** rejeita qualquer pod que não cumpra: `runAsNonRoot: true`, `allowPrivilegeEscalation: false`, `readOnlyRootFilesystem: true`, `capabilities: drop: ["ALL"]`
+- **Dado** um pod de uma aplicação L2/L3 que monta `hostPath` ou um volume sensível não autorizado (ex.: socket do runtime)  
+  **Quando** a política de admissão valida  
+  **Então** rejeita o pod e regista a rejeição (CNT-009)
 - **Dado** um pod que viola a política  
   **Quando** tenta ser criado  
   **Então** é bloqueado e o evento é auditado
@@ -245,6 +251,8 @@ Como **DevOps / SRE**, quero que todas as execuções de containers em Kubernete
 - [ ] Modo `audit` primeiro (logging sem bloqueio), depois `enforce` (bloqueio ativo)
 - [ ] Regras específicas por namespace ou label (ex: `tier=production` mais restritivo)
 - [ ] Documentação clara das políticas e exemplos de conformidade
+- [ ] Em L2/L3: volumes graváveis (`emptyDir`/PVC) limitados ao necessário, declarados e justificados no manifesto (CNT-005)
+- [ ] Em L2/L3: política de admissão rejeita `hostPath` e montagens de volumes sensíveis não autorizados, com log de rejeição (CNT-009)
 
 :::
 
@@ -257,7 +265,7 @@ Como **DevOps / SRE**, quero que todas as execuções de containers em Kubernete
 | Nível | Obrigatório? | Ajustes |
 |---|---:|---|
 | L1 | Sim | Non-root com enforcement activo (containers como root rejeitados); restantes policies em modo audit |
-| L2 | Sim | Policies restritivas em modo enforce |
+| L2 | Sim | Policies restritivas em modo enforce; volumes graváveis declarados; `hostPath` e volumes sensíveis não autorizados rejeitados |
 | L3 | Sim | Policies completas + auditoria detalhada + revisão periódica |
 
 **Integração no SDLC.**  
@@ -277,7 +285,7 @@ Ataques de runtime só são detetados com monitorização ativa contínua. Ausê
 
 :::userstory
 **História.**   
-Como **AppSec + GRC**, quero monitorizar comportamento de containers em execução e gerar alertas para eventos suspeitos, para permitir deteção e resposta rápida a incidentes de segurança.
+Como **SecOps (SOC) + AppSec Engineer**, quero monitorizar comportamento de containers em execução e gerar alertas para eventos suspeitos, para permitir deteção e resposta rápida a incidentes de segurança.
 
 **Critérios de aceitação (BDD).**  
 - **Dado** que um container está em execução em produção  
@@ -296,7 +304,8 @@ Como **AppSec + GRC**, quero monitorizar comportamento de containers em execuç�
 - [ ] Alertas para eventos críticos (escalada de privilégios, file modifications, network escape)
 - [ ] Integração com sistema de alertas (SIEM, Prometheus, webhooks)
 - [ ] Playbook de resposta a incidentes documentado e testado
-- [ ] Retenção de logs conforme a Política 29 (logs de segurança: 1 ano em L2, 2 anos em L3)
+- [ ] Retenção de logs conforme a Política 29 (logs de segurança: 1 ano em L2, 2 anos em L3), verificada pelo GRC / Compliance com a conformidade das runtime policies (Política 23 §11)
+- [ ] Escalonamento ao GRC / Compliance quando há indício de trilho regulatório (Política 31 §5)
 - [ ] Dashboard de eventos em tempo real
 
 :::
@@ -318,7 +327,9 @@ Como **AppSec + GRC**, quero monitorizar comportamento de containers em execuç�
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
 |------|---------|-------------|-----|
-| Produção | Execução de containers | AppSec Engineer + GRC / Compliance | Contínuo, resposta em minutos |
+| Produção | Execução de containers | SecOps + AppSec Engineer | Contínuo, resposta em minutos |
+| Operação | Retenção de logs e conformidade das runtime policies | GRC / Compliance | Conforme as Políticas 29 e 23 §11 |
+| Incidente | Indício de trilho regulatório | GRC / Compliance | Escalonamento ≤ 1 h (Política 31 §5); notificação conforme a Política 32 §9 |
 
 **Ligações úteis.**  
 [Monitorização & Operações](/sbd-toe/sbd-manual/monitorizacao-operacoes/intro)
@@ -400,6 +411,12 @@ Como **DevOps + AppSec**, quero impor allowlist de registries confiáveis e ***e
 - **Dado** um tag flutuante (ex: `latest`, `v1`)  
   **Quando** é referenciado em workload  
   **Então** é rejeitado; exigir digest fixo
+- **Dado** um push ou pull sem autenticação no registry  
+  **Quando** é tentado  
+  **Então** é recusado, e o acesso fica registado nos logs do registry
+- **Dado** uma imagem a publicar num registry público  
+  **Quando** não existe aprovação explícita  
+  **Então** a publicação não ocorre
 
 **Checklist.**  
 - [ ] Allowlist de registries confiáveis documentada e publicada
@@ -409,6 +426,9 @@ Como **DevOps + AppSec**, quero impor allowlist de registries confiáveis e ***e
 - [ ] Validação de integridade (ex: verificação de assinatura, SBOM)
 - [ ] Rejeição automática de imagens não assinadas em L2/L3
 - [ ] Relatorios mensais de tentativas bloqueadas
+- [ ] Push e pull no registry com autenticação; credenciais de registry com âmbito mínimo e rotação definida (CNT-011)
+- [ ] Logs de acesso ao registry retidos pelo período definido (CNT-011)
+- [ ] Publicação em registry público só com aprovação explícita (CNT-011)
 
 :::
 
@@ -421,8 +441,8 @@ Como **DevOps + AppSec**, quero impor allowlist de registries confiáveis e ***e
 **⚖️ Proporcionalidade.**  
 | Nível | Obrigatório? | Ajustes |
 |---|---:|---|
-| L1 | Sim | Allowlist de origens aprovadas para imagens base, com rejeição de origem não aprovada; aviso para restantes registries não confiáveis |
-| L2 | Sim | Allowlist com bloqueio por origem, digest recomendado |
+| L1 | Sim | Allowlist de origens aprovadas para imagens base, com rejeição de origem não aprovada; aviso para restantes registries não confiáveis; acesso ao registry autenticado e rastreado (CNT-011) |
+| L2 | Sim | Allowlist com bloqueio por origem; referência por digest obrigatória (Política 23 §3.1) |
 | L3 | Sim | Allowlist restritivo + digest-only obrigatório + assinatura verificada |
 
 **Integração no SDLC.**  
@@ -537,7 +557,7 @@ Como **DevOps + AppSec**, quero ***enforce* uso de ServiceAccounts dedicadas com
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
 |------|---------|-------------|-----|
-| Deploy | Definição de workload | Arquitetos de Software aprovam; DevOps / SRE executa | Antes do go-live |
+| Deploy | Definição de workload | Arquitetos de Software (aprovação) + DevOps / SRE (execução) | Antes do go-live |
 
 **Ligações úteis.**  
 [Kubernetes e Execução](/sbd-toe/sbd-manual/containers-imagens/addon/kubernetes-execucao)
@@ -588,7 +608,7 @@ Como **DevOps / SRE + Arquitetos de Software**, quero aplicar NetworkPolicy com 
 |------|---------|-------------|-----|
 | Design | Levantamento de dependências | Developer | Antes de especificar pods |
 | Deploy | Aplicação de manifesto | DevOps / SRE + Admission Controller | Antes de workload scheduling |
-| Ops | Auditoria de fluxos | DevOps / SRE + AppSec Engineer | Retenção do audit log conforme a Política 29 |
+| Operação | Auditoria de fluxos | DevOps / SRE + AppSec Engineer | Retenção do audit log conforme a Política 29 |
 | GRC | Exceções vs conformidade | GRC / Compliance | Revisão trimestral |
 
 **Ligações úteis.**  
@@ -697,7 +717,7 @@ Como **DevOps/AppSec**, quero que builders e runners sejam mínimos, ephemerais 
 |------|---------|-------------|-----|
 | Definição | Criação de pipeline | Developer | Antes do go-live |
 | Implementação | Configuração de runners | DevOps / SRE | Validação por AppSec |
-| Execução | Cada job do pipeline | Runner (automático) | `<2h` para destruction cleanup |
+| CI/CD | Cada job do pipeline | Runner (automático) | `<2h` para destruction cleanup |
 | Auditoria | Revisão periódica | DevOps / SRE + GRC / Compliance | Trimestral; alertas imediatos para violações |
 
 **Ligações úteis.**  
@@ -836,7 +856,7 @@ Como **DevOps / SRE + AppSec Engineer**, quero gerir um catálogo de Golden Base
 **Checklist.**  
 - [ ] Catálogo versionado em Git (imagem, digest/tag, owner, data aprovação, revisão, estado: active/deprecated/revoked)
 - [ ] Critérios mínimos de aprovação documentados (SBOM, scan, proveniência quando aplicável, EOL conhecido)
-- [ ] Cadência de revisão definida (L2: semestral; L3: mensal ou por evento)
+- [ ] Cadência de revisão definida (L2: trimestral; L3: mensal ou por evento)
 - [ ] Processo de revogação com gatilhos e comunicação (inclui rollback/patch plan)
 - [ ] Bloqueio automático em L2/L3 para bases revogadas (admission/pipeline gate)
 
@@ -857,7 +877,7 @@ Como **DevOps / SRE + AppSec Engineer**, quero gerir um catálogo de Golden Base
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
 |------|---------|-------------|-----|
-| Design/Plataforma | Proposta de nova base | Arquitetos de Software aprovam; DevOps / SRE + AppSec Engineer executam | 5 dias úteis |
+| Design/Plataforma | Proposta de nova base | AppSec Engineer + DevOps / SRE (aprovação, Política 24 §4) + DevOps / SRE (execução) | 5 dias úteis |
 | Operação | CVE/EOL/incidente | DevOps / SRE + AppSec Engineer + GRC / Compliance | conforme severidade |
 
 ---
@@ -865,7 +885,7 @@ Como **DevOps / SRE + AppSec Engineer**, quero gerir um catálogo de Golden Base
 ### US-16 - Promoção por estágios com aprovação explícita e revalidação por ambiente {#us-16---promoção-por-estágios-com-aprovação-explícita-e-revalidação-por-ambiente}
 
 **Contexto.**  
-Promoções automáticas DEV→QA→PROD criam aceitação implícita de risco. Em L2/L3, cada promoção é uma decisão humana suportada por evidência, e a validação deve considerar o **contexto do ambiente**.
+Promoções automáticas DEV→QA→PROD criam aceitação implícita de risco. A promoção para produção é sempre uma decisão humana suportada por evidência; em L2/L3, também a promoção entre ambientes não produtivos, e a validação deve considerar o **contexto do ambiente**.
 
 :::userstory
 **História.**  
@@ -873,9 +893,9 @@ Como **Release Manager/DevOps + AppSec**, quero que a promoção de uma imagem e
 
 **Critérios de aceitação (BDD).**  
 - **Dado** uma imagem candidata a promoção  
-  **Quando** promove de DEV para QA/PROD (L2/L3)  
+  **Quando** promove para PROD (todos os níveis) ou de DEV para QA (L2/L3)  
   **Então** existe aprovação explícita registada, referenciando digest, sinais e justificativa
-- **Dado** o ambiente destino (QA/PROD)  
+- **Dado** o ambiente destino (QA/PROD) de uma aplicação L2/L3  
   **Quando** a promoção é pedida  
   **Então** a pipeline reexecuta validações mínimas (policy compliance, assinatura/proveniência quando aplicável, thresholds de CVE definidos)
 - **Dado** uma promoção aprovada  
@@ -883,9 +903,9 @@ Como **Release Manager/DevOps + AppSec**, quero que a promoção de uma imagem e
   **Então** a execução é bloqueada se o digest divergir do aprovado ou se as policies de destino falharem
 
 **Checklist.**  
-- [ ] Gate de aprovação (manual step) para L2/L3 com identidade do aprovador e comentário obrigatório
+- [ ] Gate de aprovação (manual step) antes de produção em todos os níveis, e entre ambientes não produtivos em L2/L3, com identidade do aprovador e comentário obrigatório
 - [ ] Promoção sempre por digest (imutável) e não por tag flutuante
-- [ ] Revalidação por ambiente: policies, allowlist, thresholds, proveniência quando aplicável
+- [ ] Em L2/L3: revalidação por ambiente: policies, allowlist, thresholds, proveniência quando aplicável
 - [ ] Evidência consolidada (links para logs, reports, entradas de policy/admission)
 - [ ] TTL da aprovação (ex.: 30 dias) e necessidade de reaprovação após alterações relevantes
 
@@ -895,6 +915,8 @@ Como **Release Manager/DevOps + AppSec**, quero que a promoção de uma imagem e
 - Registo de promoção (pipeline run + approval metadata + digest)  
 - Relatórios de validação por ambiente (scan/policy/proveniência)  
 - Manifest de deploy referenciando o digest aprovado
+
+> **Referência:** Quem aprova a promoção para produção em cada nível está na [US-03 do Cap. 11](/sbd-toe/sbd-manual/deploy-seguro/aplicacao-lifecycle#us-03---gates-de-aprovação-no-deploy), conforme as Políticas 25 §4 e 26 §4.1.
 
 **⚖️ Proporcionalidade.**  
 | Nível | Obrigatório? | Ajustes |
@@ -932,7 +954,7 @@ Como **AppSec + GRC**, quero gerir exceções a findings/policies como decisões
 
 **Checklist.**  
 - [ ] Registo de exceção versionado (ticket/PR) com owner e aprovador  
-- [ ] TTL conforme a Política 05 §7 (L3: 30 dias Low/Medium, 14 dias High, Critical não aceitável; L2: 60 / 30 dias)  
+- [ ] TTL conforme a Política 05 §7 (Critical não aceitável em L3)  
 - [ ] Medidas compensatórias documentadas (ex.: restrição de egress, runtime sandbox, monitorização reforçada)  
 - [ ] Revalidação por evento (CVE novo, incidente, alteração de arquitetura/runtime)  
 - [ ] Relatório periódico de exceções ativas (inventário + risco agregado)
@@ -943,6 +965,18 @@ Como **AppSec + GRC**, quero gerir exceções a findings/policies como decisões
 - Registo/ticket de exceção com TTL e assinatura de aprovação  
 - Evidência das compensações aplicadas (policies, alerts, configs)  
 - Plano de remediação e prova de execução (PRs, logs, releases)
+
+**Exceção neste domínio.**
+| Campo | Neste domínio |
+|---|---|
+| Gatilho | CVE numa imagem base sem patch, imagem legacy, assinatura ainda indisponível, workload incompatível com o admission controller (`CNT-001`, `CNT-002`, `CNT-006`, `CNT-007`, `CNT-009`) |
+| Mecanismo técnico | Objeto de exceção no admission controller (`PolicyException` em Kyverno, exclusão em OPA/Gatekeeper), limitado ao digest `sha256:…`; nunca desativar a política |
+| Mitigação compensatória típica | Restrição de egress, runtime sandbox, monitorização reforçada |
+| Evidência | Ticket/PR com TTL e assinatura, objeto de exceção, prova de remediação |
+| Regras | Alçada (§6), TTL e alerta (§7) e reavaliação (§8) da [Política 05](/sbd-toe/assets/policies/policy-gestao-excecoes); processo em [14-US-01](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-01---processo-formal-de-exceções-com-alçadas-por-nível-de-risco). Critical não é aceitável em L3. |
+| Mais restritivo neste domínio | Revisão mensal em L2 e semanal/mensal em L3; invalidação automática por novo CVE, incidente ou mudança de exposição |
+
+Especificidades: [Exceções em containers](/sbd-toe/sbd-manual/containers-imagens/addon/excecoes-containers).
 
 **⚖️ Proporcionalidade.**  
 | Nível | Obrigatório? | Ajustes |
@@ -973,16 +1007,20 @@ Como **DevOps / SRE + AppSec Engineer**, quero que os pesos de modelos *self-hos
 - **Dado** um ficheiro de pesos no *volume* ou *object store*  
   **Quando** é armazenado  
   **Então** está encriptado *at-rest* com chave gerida no cofre da organização  
-- **Dado** o arranque de um *inference runtime*  
+- **Dado** o arranque de um *inference runtime* numa aplicação L2/L3  
   **Quando** carrega os pesos  
-  **Então** valida o hash SHA-256 declarado no AI BOM e recusa carregar se divergir  
+  **Então** valida o hash SHA-256 declarado no AI BOM e recusa carregar se divergir (recomendado em L1)  
+- **Dado** pesos a servir em produção numa aplicação L3  
+  **Quando** o *inference runtime* os carrega  
+  **Então** verifica a assinatura ou a proveniência dos pesos e recusa carregar se for inválida ou ausente  
 - **Dado** um *download* de pesos do *artifact registry*  
   **Quando** ocorre  
   **Então** é limitado a *service accounts* dos runtimes e operadores autorizados, com registo de quem/quando/ambiente  
 
 **Checklist.**  
 - [ ] Pesos encriptados *at-rest* com chave no cofre (não em claro no *volume*)  
-- [ ] Hash SHA-256 declarado no AI BOM (`DEP-012`) e validado no *startup* do runtime  
+- [ ] Em L2/L3: hash SHA-256 declarado no AI BOM (`DEP-012`) e validado no *startup* do runtime (recomendado em L1)  
+- [ ] Em L3: assinatura ou proveniência dos pesos verificada antes de servir  
 - [ ] Acesso ao *artifact registry* de pesos restrito a *service accounts* + operadores (não toda a equipa)  
 - [ ] Auditoria de *download* (quem, quando, que ambiente) — obrigatória em L3 e para modelos sob licença com restrições  
 
@@ -990,16 +1028,18 @@ Como **DevOps / SRE + AppSec Engineer**, quero que os pesos de modelos *self-hos
 
 **Artefactos & evidências.** AI BOM com hash/provider/licença/versão *pinned*; logs de validação de integridade no *startup*; política de acesso do *artifact registry*; trilho de auditoria de *downloads*.  
 
+> **Referência:** Quando os pesos são promovidos a produção como artefacto do pipeline de *deploy*, a verificação no *deploy* segue a [US-01 do Cap. 11](/sbd-toe/sbd-manual/deploy-seguro/aplicacao-lifecycle#us-01---deploy-apenas-de-artefactos-assinados) (em L1, *hash* verificado; assinatura a partir de L2; Política 25 §3). Esta história trata da verificação no *startup* do *runtime*.
+
 **Proporcionalidade L1–L3.**  
 | L1 | L2 | L3 |
 |----|----|----|
-| Encriptação e hash recomendados; acesso restrito básico | Encriptação *at-rest* + hash no *startup* obrigatórios; acesso por *service account* | Tudo de L2 + auditoria de *download* obrigatória + revogação rápida de acesso |
+| Encriptação e hash no *startup* recomendados; acesso restrito básico | Encriptação *at-rest* + hash no *startup* obrigatórios; acesso por *service account* | Tudo de L2 + assinatura ou proveniência dos pesos verificada + auditoria de *download* obrigatória + revogação rápida de acesso |
 
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
 |------|---------|-------------|-----|
 | Build/Provisionamento | Publicação/atualização de pesos no registry | DevOps / SRE + AppSec Engineer | Antes de servir |
-| Produção | *Startup* do runtime | Runtime (automático) | Bloqueante se hash divergir |
+| Produção | *Startup* do runtime | Runtime (automático) | Em L2/L3: bloqueante se o hash divergir; em L3, também sem assinatura ou proveniência válida |
 
 **Ligações úteis.** [Inferência AI Self-Hosted](/sbd-toe/sbd-manual/containers-imagens/addon/self-hosted-inference)
 
@@ -1044,7 +1084,7 @@ Como **DevOps / SRE + AppSec Engineer + Arquitetos de Software**, quero isolar o
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
 |------|---------|-------------|-----|
-| Design/Plataforma | Provisionamento do cluster de inferência | Arquitetos de Software aprovam; DevOps / SRE + AppSec Engineer executam | Antes do go-live |
+| Design/Plataforma | Provisionamento do cluster de inferência | Arquitetos de Software (aprovação) + DevOps / SRE + AppSec Engineer (execução) | Antes do go-live |
 | Produção | Agendamento de pod sensível | DevOps / SRE (automático) | Imediato |
 
 **Ligações úteis.** [Inferência AI Self-Hosted](/sbd-toe/sbd-manual/containers-imagens/addon/self-hosted-inference)
@@ -1140,7 +1180,7 @@ Como **DevOps + AppSec**, quero impor perfis seccomp/AppArmor em todos os worklo
 | Fase | Trigger | Responsável | SLA |
 |------|---------|-------------|-----|
 | Produção | Criação de pod | DevOps / SRE + Admission Controller | Imediato |
-| Ops | Verificação de *drift* | AppSec Engineer + DevOps / SRE | Periódica (L3: contínua) |
+| Operação | Verificação de *drift* | AppSec Engineer + DevOps / SRE | Periódica (L3: contínua) |
 
 **Ligações úteis.** [Hardening de Containers](/sbd-toe/sbd-manual/containers-imagens/addon/hardening-containers), [Policies de Runtime OPA](/sbd-toe/sbd-manual/containers-imagens/addon/policies-runtime-opa)
 
@@ -1185,7 +1225,7 @@ Como **DevOps / SRE**, quero uma política de retenção/limpeza de imagens com 
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
 |------|---------|-------------|-----|
-| Ops | Patch de base / janela de renovação | DevOps / SRE | Per SLA (L1 ≤90d; L2 ≤60d; L3 ≤30d) |
+| Operação | Patch de base / janela de renovação | DevOps / SRE | Per SLA (L1 ≤90d; L2 ≤60d; L3 ≤30d) |
 | GRC | Auditoria de retenção | GRC / Compliance | Periódica |
 
 **Ligações úteis.** [Imagens Base Seguras](/sbd-toe/sbd-manual/containers-imagens/addon/imagens-base), [Inventário e SBOM](/sbd-toe/sbd-manual/containers-imagens/addon/sbom-containers)
@@ -1233,7 +1273,8 @@ A tabela seguinte mostra como escalar cada prática.
 | Políticas de runtime | Non-root com enforcement activo | Restritivas | Completo + auditoria |
 | Monitorização runtime | Básico | Crítico | Total + resposta automática |
 | **SBOM por imagem** | Recomendado | Obrigatório | Obrigatório (+ com proveniência) |
-| **Allowlist de registries/digest-only** | Bloqueio por origem (imagens base) | Bloqueio por origem | Bloqueio + digest-only |
+| **Allowlist de registries/digest-only** | Bloqueio por origem (imagens base) | Bloqueio por origem + digest obrigatório | Bloqueio + digest-only |
+| **Acesso autenticado e rastreado ao registry** | Obrigatório (CNT-011) | Obrigatório | Obrigatório |
 | **Segredos fora da imagem / OIDC** | Obrigatório (secret scanning; sem credenciais na imagem) | Obrigatório | Obrigatório + rotação automática |
 | **RBAC mínimo / SA dedicada** | Obrigatório (SA dedicada, menor privilégio) | Obrigatório | Obrigatório + revisão periódica |
 | **NetworkPolicy (ingress/egress)** | Básico | Ingress+egress crítico | Ingress+egress total + auditoria |

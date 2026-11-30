@@ -43,23 +43,24 @@ Classificar **artefactos técnicos** (Dockerfile, pipeline, IaC, imagens) com a 
 Garantir que **pipeline CI/CD verifica automaticamente** requisitos de segurança (SAST, SCA, DAST, SBOM, assinaturas), bloqueando merges e releases não conformes.
 
 **User Stories:**
-- [US-10: Gates automáticos em CI/CD](/sbd-toe/sbd-manual/requisitos-seguranca/aplicacao-lifecycle#us-10---gates-automáticos-em-cicd-para-requisitos-de-segurança) - Verificação automática de requisitos
-- [US-11: Geração de SBOM e assinatura](/sbd-toe/sbd-manual/requisitos-seguranca/aplicacao-lifecycle#us-11---geração-de-sbom-e-assinatura-de-artefactos-de-build) - SBOM e assinaturas no pipeline
+- [US-10: Gates automáticos em CI/CD para requisitos de segurança](/sbd-toe/sbd-manual/requisitos-seguranca/aplicacao-lifecycle#us-10---gates-automáticos-em-cicd-para-requisitos-de-segurança) - Verificação automática de requisitos
+- [US-11: Geração de SBOM e assinatura de artefactos de build](/sbd-toe/sbd-manual/requisitos-seguranca/aplicacao-lifecycle#us-11---geração-de-sbom-e-assinatura-de-artefactos-de-build) - SBOM e assinaturas no pipeline
+- [US-20: Revogação de artefacto comprometido](/sbd-toe/sbd-manual/requisitos-seguranca/aplicacao-lifecycle#us-20---revogação-de-artefacto-comprometido) - Versão comprometida removida e dependentes notificados (com AppSec Engineer)
 
 ### Cap. 03 - Threat Modeling {#cap-03---threat-modeling}
 Atualizar **modelo de ameaça** em alterações significativas e integrar validações no pipeline para revisão automática.
 
 **User Stories:**
-- [US-03: Atualização do modelo após alteração](/sbd-toe/sbd-manual/threat-modeling/aplicacao-lifecycle#us-03---atualização-do-modelo-após-alteração-técnica) - Manter modelo atualizado
-- [US-05: Integração com CI/CD](/sbd-toe/sbd-manual/threat-modeling/aplicacao-lifecycle#us-05---gate-de-controlo-de-consistência-no-cicd) - Validações automáticas
-- [US-07: Automação e reutilização de modelos](/sbd-toe/sbd-manual/threat-modeling/aplicacao-lifecycle#us-07---reutilização-controlada-e-revisão-de-modelos-anteriores) - Ferramentas para consistência
+- [US-03: Atualização do modelo após alteração técnica](/sbd-toe/sbd-manual/threat-modeling/aplicacao-lifecycle#us-03---atualização-do-modelo-após-alteração-técnica) - Manter modelo atualizado
+- [US-05: Gate de controlo de consistência no CI/CD](/sbd-toe/sbd-manual/threat-modeling/aplicacao-lifecycle#us-05---gate-de-controlo-de-consistência-no-cicd) - Validações automáticas
+- [US-07: Reutilização controlada e revisão de modelos anteriores](/sbd-toe/sbd-manual/threat-modeling/aplicacao-lifecycle#us-07---reutilização-controlada-e-revisão-de-modelos-anteriores) - Ferramentas para consistência
 
 ### Cap. 04 - Arquitetura Segura {#cap-04---arquitetura-segura}
 Validar **controlos de arquitetura no pipeline** (topologia, IaC, policies). Implementar **segregação de ambientes** (dev, QA, stage, prod) com isolamento lógico e físico.
 
 **User Stories:**
-- [US-05: Validação da arquitetura em CI/CD](/sbd-toe/sbd-manual/arquitetura-segura/aplicacao-lifecycle#us-05---revisão-de-fronteiras-de-confiança-e-integrações) - Garantir conformidade automática
-- [US-13: Segregação de ambientes](/sbd-toe/sbd-manual/arquitetura-segura/aplicacao-lifecycle#us-13---catálogo-de-padrões-de-arquitetura-segura-reutilização-governada) - Isolamento com permissões mínimas
+- [US-07: Validação arquitetural automatizável no CI/CD (quando aplicável)](/sbd-toe/sbd-manual/arquitetura-segura/aplicacao-lifecycle#us-07---validação-arquitetural-automatizável-no-cicd-quando-aplicável) - Garantir conformidade automática
+- [US-17: Segmentação de ambientes e validação de topologia como código (L3)](/sbd-toe/sbd-manual/arquitetura-segura/aplicacao-lifecycle#us-17---segmentação-de-ambientes-e-validação-de-topologia-como-código-l3) - Isolamento com permissões mínimas
 
 ### Cap. 05 - Dependências e SBOM {#cap-05---dependências-e-sbom}
 Automatizar **geração e gestão de SBOM**, integrando análise de vulnerabilidades em dependências no pipeline.
@@ -69,21 +70,21 @@ Automatizar **geração e gestão de SBOM**, integrando análise de vulnerabilid
 - [US-06: Repositórios internos como fonte única](/sbd-toe/sbd-manual/dependencias-sbom-sca/aplicacao-lifecycle#us-06---repositórios-internos-como-fonte-única) - Proveniência e consistência
 - [US-08: Automação da atualização com avaliação de impacto](/sbd-toe/sbd-manual/dependencias-sbom-sca/aplicacao-lifecycle#us-08---automação-da-atualização-com-avaliação-de-impacto) - PRs seguros automatizados
 - [US-10: Inventário e SBOM por Build](/sbd-toe/sbd-manual/dependencias-sbom-sca/aplicacao-lifecycle#us-10---inventário-e-sbom-por-build) - SBOM assinado por artefacto
-- [US-11: Alertas sobre vulnerabilidades](/sbd-toe/sbd-manual/dependencias-sbom-sca/aplicacao-lifecycle#us-11---alertas-sobre-vulnerabilidades-em-componentes-usados) - Notificações proativas
+- [US-11: Alertas sobre Vulnerabilidades em Componentes Usados](/sbd-toe/sbd-manual/dependencias-sbom-sca/aplicacao-lifecycle#us-11---alertas-sobre-vulnerabilidades-em-componentes-usados) - Notificações proativas
 
 ### Cap. 06 - Desenvolvimento Seguro {#cap-06---desenvolvimento-seguro}
 Integrar **linters e SAST no pipeline** para detetar falhas precocemente e gerar evidência contínua de conformidade.
 
 **User Stories:**
-- [US-04: Automatização em CI/CD](/sbd-toe/sbd-manual/desenvolvimento-seguro/aplicacao-lifecycle#us-04---automatização-em-cicd-linters--sast) - Linters e SAST automáticos
-- [US-09: Gate de segurança pré-release](/sbd-toe/sbd-manual/desenvolvimento-seguro/aplicacao-lifecycle#us-09---gate-de-segurança-pré-release) - Consolidação de evidências
-- [US-12: Validações locais obrigatórias](/sbd-toe/sbd-manual/desenvolvimento-seguro/aplicacao-lifecycle#us-12---validações-locais-obrigatórias-pre-commit) - Pre-commit hooks
+- [US-04: Automatização em CI/CD (Linters & SAST)](/sbd-toe/sbd-manual/desenvolvimento-seguro/aplicacao-lifecycle#us-04---automatização-em-cicd-linters--sast) - Linters e SAST automáticos
+- [US-09: Gate de Segurança Pré-release](/sbd-toe/sbd-manual/desenvolvimento-seguro/aplicacao-lifecycle#us-09---gate-de-segurança-pré-release) - Consolidação de evidências
+- [US-12: Validações Locais Obrigatórias (Pre-commit)](/sbd-toe/sbd-manual/desenvolvimento-seguro/aplicacao-lifecycle#us-12---validações-locais-obrigatórias-pre-commit) - Pre-commit hooks
 
 ### Cap. 07 - CI/CD Seguro {#cap-07---cicd-seguro}
 Desenhar **pipelines com scanners, gates e assinaturas** de release, garantindo que apenas artefactos validados avançam entre fases.
 
 **User Stories:**
-- [US-02: Design seguro dos pipelines](/sbd-toe/sbd-manual/cicd-seguro/aplicacao-lifecycle#us-02---design-seguro-dos-pipelines-versionamento-determinismo-e-revisão) - Pipelines versionados e auditáveis
+- [US-02: Design seguro dos pipelines (versionamento, determinismo e revisão)](/sbd-toe/sbd-manual/cicd-seguro/aplicacao-lifecycle#us-02---design-seguro-dos-pipelines-versionamento-determinismo-e-revisão) - Pipelines versionados e auditáveis
 - [US-04: Gestão de segredos](/sbd-toe/sbd-manual/cicd-seguro/aplicacao-lifecycle#us-04---gestão-de-segredos) - OIDC com TTL curto
 - [US-05: Isolamento de runners](/sbd-toe/sbd-manual/cicd-seguro/aplicacao-lifecycle#us-05---isolamento-de-runners) - Runners ephemerais e segregados
 - [US-06: Assinatura e proveniência](/sbd-toe/sbd-manual/cicd-seguro/aplicacao-lifecycle#us-06---assinatura-e-proveniência) - Confiança em artefactos
@@ -105,43 +106,44 @@ Aplicar **enforcement de políticas** em IaC com *policy-as-code*, validando con
 Executar scanners de vulnerabilidades em cada build, validar execuções com políticas formais (OPA/Kyverno), gerar SBOM automaticamente, impor allowlist de registries e digest SHA256, proibir credenciais estáticas, aplicar RBAC mínimo e NetworkPolicy, manter catálogo de Golden Images.
 
 **User Stories:**
-- [US-02: Validação automática de vulnerabilidades em imagens](/sbd-toe/sbd-manual/containers-imagens/aplicacao-lifecycle#us-02---validação-automática-de-vulnerabilidades-em-imagens-no-pipeline-cicd) - SCA com bloqueio automático
-- [US-04: Políticas formais de segurança no runtime](/sbd-toe/sbd-manual/containers-imagens/aplicacao-lifecycle#us-04---aplicação-de-políticas-formais-de-segurança-no-runtime-com-opakyverno) - OPA/Kyverno para validação
-- [US-06: Geração e Rastreabilidade de SBOM](/sbd-toe/sbd-manual/containers-imagens/aplicacao-lifecycle#us-06---geração-e-rastreabilidade-de-sbom-em-imagens) - SBOM versionado por build
-- [US-07: Governação de Registries](/sbd-toe/sbd-manual/containers-imagens/aplicacao-lifecycle#us-07---governação-de-registries-com-allowlist-e-digest-only) - Allowlist + digest SHA256
-- [US-08: Gestão de Segredos com OIDC](/sbd-toe/sbd-manual/containers-imagens/aplicacao-lifecycle#us-08---gestão-de-segredos-fora-da-imagem-com-oidc-e-workload-identity) - Identidades efémeras
-- [US-09: RBAC Mínimo e ServiceAccounts](/sbd-toe/sbd-manual/containers-imagens/aplicacao-lifecycle#us-09---rbac-mínimo-e-serviceaccounts-dedicadas) - Isolamento por workload
-- [US-10: Segmentação de Rede](/sbd-toe/sbd-manual/containers-imagens/aplicacao-lifecycle#us-10---segmentação-de-rede-e-networkpolicy) - NetworkPolicy por namespace
-- [US-11: Golden Base Images](/sbd-toe/sbd-manual/containers-imagens/aplicacao-lifecycle#us-11---golden-base-images-com-patching-automático) - Catálogo padronizado com SLA
-- [US-12: Builders e Runners Seguros](/sbd-toe/sbd-manual/containers-imagens/aplicacao-lifecycle#us-12---builders-e-runners-ephemerais-assinados-e-com-auditoria) - Proteção do pipeline CI/CD
+- [US-02: Validação automática de vulnerabilidades em imagens no pipeline CI/CD](/sbd-toe/sbd-manual/containers-imagens/aplicacao-lifecycle#us-02---validação-automática-de-vulnerabilidades-em-imagens-no-pipeline-cicd) - SCA com bloqueio automático
+- [US-04: Aplicação de políticas formais de segurança no runtime com OPA/Kyverno](/sbd-toe/sbd-manual/containers-imagens/aplicacao-lifecycle#us-04---aplicação-de-políticas-formais-de-segurança-no-runtime-com-opakyverno) - OPA/Kyverno para validação
+- [US-06: Geração e Rastreabilidade de SBOM em Imagens](/sbd-toe/sbd-manual/containers-imagens/aplicacao-lifecycle#us-06---geração-e-rastreabilidade-de-sbom-em-imagens) - SBOM versionado por build
+- [US-07: Governação de Registries com Allowlist e Digest-Only](/sbd-toe/sbd-manual/containers-imagens/aplicacao-lifecycle#us-07---governação-de-registries-com-allowlist-e-digest-only) - Allowlist + digest SHA256
+- [US-08: Gestão de Segredos Fora da Imagem com OIDC e Workload Identity](/sbd-toe/sbd-manual/containers-imagens/aplicacao-lifecycle#us-08---gestão-de-segredos-fora-da-imagem-com-oidc-e-workload-identity) - Identidades efémeras
+- [US-09: RBAC Mínimo e ServiceAccounts Dedicadas](/sbd-toe/sbd-manual/containers-imagens/aplicacao-lifecycle#us-09---rbac-mínimo-e-serviceaccounts-dedicadas) - Isolamento por workload
+- [US-10: Segmentação de Rede e NetworkPolicy](/sbd-toe/sbd-manual/containers-imagens/aplicacao-lifecycle#us-10---segmentação-de-rede-e-networkpolicy) - NetworkPolicy por namespace
+- [US-11: Golden Base Images com Patching Automático](/sbd-toe/sbd-manual/containers-imagens/aplicacao-lifecycle#us-11---golden-base-images-com-patching-automático) - Catálogo padronizado com SLA
+- [US-12: Builders e Runners Ephemerais, Assinados e com Auditoria](/sbd-toe/sbd-manual/containers-imagens/aplicacao-lifecycle#us-12---builders-e-runners-ephemerais-assinados-e-com-auditoria) - Proteção do pipeline CI/CD
 
 ### Cap. 10 - Testes de Segurança {#cap-10---testes-de-segurança}
 Integrar **gates automáticos no pipeline** (SAST/SCA/IAST) com thresholds por Lx. Centralizar findings numa plataforma unificada e automatizar delivery às equipas.
 
 **User Stories:**
 - [US-04: Gates de segurança no CI/CD](/sbd-toe/sbd-manual/testes-seguranca/aplicacao-lifecycle#us-04---gates-de-segurança-no-cicd) - Thresholds por nível de criticidade
-- [US-10: Gestão Centralizada de Findings](/sbd-toe/sbd-manual/testes-seguranca/aplicacao-lifecycle#us-10---gestão-centralizada-de-findings-com-triagem-e-sla) - Plataforma unificada
-- [US-11: Feedback Automático de Findings](/sbd-toe/sbd-manual/testes-seguranca/aplicacao-lifecycle#us-11---feedback-automático-de-findings-às-equipas) - Delivery contextualizado
+- [US-10: Gestão Centralizada de Findings com Triagem e SLA](/sbd-toe/sbd-manual/testes-seguranca/aplicacao-lifecycle#us-10---gestão-centralizada-de-findings-com-triagem-e-sla) - Plataforma unificada
+- [US-11: Feedback Automático de Findings às Equipas](/sbd-toe/sbd-manual/testes-seguranca/aplicacao-lifecycle#us-11---feedback-automático-de-findings-às-equipas) - Delivery contextualizado
 
 ### Cap. 11 - Deploy Seguro {#cap-11---deploy-seguro}
 Executar deploy **apenas de artefactos assinados e versionados**. Implementar rollback rápido testado periodicamente, ativar monitorização pós-deploy, implementar feature flags com metadados, garantir que segredos nunca são embebidos, implementar deploy progressivo (canary/blue-green).
 
 **User Stories:**
-- [US-02: Deploy apenas de artefactos assinados](/sbd-toe/sbd-manual/deploy-seguro/aplicacao-lifecycle#us-02---valida%C3%A7%C3%A3o-em-staging-antes-da-promo%C3%A7%C3%A3o) - Integridade criptográfica
-- [US-05: Rollback rápido e testado](/sbd-toe/sbd-manual/deploy-seguro/aplicacao-lifecycle#us-05---rastreabilidade-end-to-end) - Documentado e validado
+- [US-01: Deploy apenas de artefactos assinados](/sbd-toe/sbd-manual/deploy-seguro/aplicacao-lifecycle#us-01---deploy-apenas-de-artefactos-assinados) - Integridade criptográfica
+- [US-04: Rollback rápido e testado](/sbd-toe/sbd-manual/deploy-seguro/aplicacao-lifecycle#us-04---rollback-rápido-e-testado) - Documentado e validado
 - [US-06: Monitorização pós-deploy](/sbd-toe/sbd-manual/deploy-seguro/aplicacao-lifecycle#us-06---monitorização-pós-deploy) - Deteção de anomalias
-- [US-08: Feature Flags com Governança](/sbd-toe/sbd-manual/deploy-seguro/aplicacao-lifecycle#us-08---gestão-segura-de-segredos-no-deploy) - Metadados e expiração
-- [US-09: Gestão Segura de Segredos](/sbd-toe/sbd-manual/deploy-seguro/aplicacao-lifecycle#us-09---versionamento-semântico-e-changelog-técnico) - Zero segredos em artefactos
-- [US-10: Deploy Progressivo](/sbd-toe/sbd-manual/deploy-seguro/aplicacao-lifecycle#us-10---deploy-progressivo-com-estratégias-canaryblue-green) - Canary/Blue-Green
-- [US-11: Rollback documentado por tipo](/sbd-toe/sbd-manual/deploy-seguro/aplicacao-lifecycle#us-11---validações-técnicas-pré-deploy-com-gates-condicionais) - Procedimentos de rollback testados
+- [US-07: Controlo de execução com feature flags](/sbd-toe/sbd-manual/deploy-seguro/aplicacao-lifecycle#us-07---controlo-de-execução-com-feature-flags) - Metadados e expiração
+- [US-08: Gestão segura de segredos no deploy](/sbd-toe/sbd-manual/deploy-seguro/aplicacao-lifecycle#us-08---gestão-segura-de-segredos-no-deploy) - Zero segredos em artefactos
+- [US-10: Deploy progressivo com estratégias canary/blue-green](/sbd-toe/sbd-manual/deploy-seguro/aplicacao-lifecycle#us-10---deploy-progressivo-com-estratégias-canaryblue-green) - Canary/Blue-Green
+- [US-12: Rollback estruturado por tipo (binário, configuração, BD, infra)](/sbd-toe/sbd-manual/deploy-seguro/aplicacao-lifecycle#us-12---rollback-estruturado-por-tipo-binário-configuração-bd-infra) - Procedimentos de rollback testados
 
 ### Cap. 12 - Monitorização e Operações {#cap-12---monitorização-e-operações}
 Configurar ambientes de produção com **monitorização contínua** e coordenar resposta a alertas. Garantir segurança e integridade de logs (retenção WORM), integrar com SIEM.
 
 **User Stories:**
-- [US-06: Domínios de monitorização](/sbd-toe/sbd-manual/monitorizacao-operacoes/aplicacao-lifecycle#us-06---classificação-e-cobertura-de-domínios-de-monitorização) - Cobertura proporcional ao risco
-- [US-07: Segurança e integridade de logs](/sbd-toe/sbd-manual/monitorizacao-operacoes/aplicacao-lifecycle#us-07---segurança-e-integridade-de-logs) - Retenção WORM + acesso restrito
-- [US-08: Integração com SIEM](/sbd-toe/sbd-manual/monitorizacao-operacoes/aplicacao-lifecycle#us-08---integração-com-siem-e-normalização-de-eventos) - Parsing e normalização
+- [US-06: Classificação e Cobertura de Domínios de Monitorização](/sbd-toe/sbd-manual/monitorizacao-operacoes/aplicacao-lifecycle#us-06---classificação-e-cobertura-de-domínios-de-monitorização) - Cobertura proporcional ao risco
+- [US-07: Segurança e Integridade de Logs](/sbd-toe/sbd-manual/monitorizacao-operacoes/aplicacao-lifecycle#us-07---segurança-e-integridade-de-logs) - Retenção WORM + acesso restrito
+- [US-08: Integração com SIEM e Normalização de Eventos](/sbd-toe/sbd-manual/monitorizacao-operacoes/aplicacao-lifecycle#us-08---integração-com-siem-e-normalização-de-eventos) - Parsing e normalização
+- [US-19: Cópias de segurança com restauro testado e objetivos de recuperação](/sbd-toe/sbd-manual/monitorizacao-operacoes/aplicacao-lifecycle#us-19---cópias-de-segurança-com-restauro-testado-e-objetivos-de-recuperação) - Restauro testado face ao RTO e ao RPO
 
 ---
 

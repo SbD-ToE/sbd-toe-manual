@@ -8,16 +8,16 @@ sidebar_position: 10
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/00-fundamentos/roles-responsabilidades/gestao-executiva.md
-  source_sha256: 6534f390202ca4b9533d1c84825480b9ea4492f1f3a0244b89374089dabb2b3e
-  source_commit: 112711064196b71c545672fe3fb3ae412b36575e
-  target_sha256: 10b004396223147fc3b460114d6023197eac9646edef8603b3a98214ca50a62d
-  engine: claude-fable-5-1
+  source_sha256: 78317187f5918318b21542b8365cbac0ac8a55e0329b238c25040f8e5887def6
+  source_commit: ab0e9e052026b460346119034c613ffca94c4259
+  target_sha256: 1ee53b760895a41906a9228177928b7937faa2644793f127f4d64c0d98522bd0
+  engine: claude-opus-5-5
   prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
-  glossary_keys: [alcada, audit_trail, capacitacao, chapter_role, dora_digital_operational_resilience, eu_management_body, maturity, papel_suporte, sbdtoe_sbd, traceability, trilho_formativo]
-  glossary_sha256: 43d7fdf87f66b7cccd9689ae86c68b2d80ac98961c6cb2dee94d925104e2d7e8
-  translated_at: 2026-09-26T17:23:39Z
-  stamped_at: 2026-09-26T18:32:34Z
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
+  glossary_keys: [alcada, audit_trail, capacitacao, chapter_role, dora_digital_operational_resilience, eu_management_body, maturity, papel_suporte, risk_level, sbdtoe_sbd, traceability, trilho_formativo]
+  glossary_sha256: db1e244f99821cdb4634045c11d715d45827833a566f7c77d337e4482bf3c4e0
+  translated_at: 2026-11-27T19:36:46Z
+  stamped_at: 2026-11-27T19:36:46Z
   reviewed_by: null
 ---
 
@@ -55,13 +55,13 @@ Publish **formal organisational policies** (Risk Classification, Risk Acceptance
 Approve **minimum requirement templates** and publish the policy for applying them, with training for technical teams.
 
 **User Stories:**
-- [US-07: Publication of the policy for applying requirements](/sbd-toe/sbd-manual/requisitos-seguranca/aplicacao-lifecycle#us-07---validação-e-aprovação-final) - Clear procedures and SLAs (with GRC / Compliance)
+- [US-13: Policy, Training and Operational Procedures](/sbd-toe/sbd-manual/requisitos-seguranca/aplicacao-lifecycle#us-13---política-formação-e-procedimentos-operacionais) - Clear procedures and SLAs (with GRC / Compliance)
 
 ### Ch. 04 - Secure Architecture {#cap-04---arquitetura-segura}
 Establish a **formal architecture approval process for L3**, with a technical committee or governance review.
 
 **User Stories:**
-- [US-14: Formal architecture review for L3](/sbd-toe/sbd-manual/arquitetura-segura/aplicacao-lifecycle#us-14---revisão-formal-de-arquitetura-para-l3-governação-reforçada) - Mitigate structural risks before go-live (with Software Architects)
+- [US-14: Formal architecture review for L3 (reinforced governance)](/sbd-toe/sbd-manual/arquitetura-segura/aplicacao-lifecycle#us-14---revisão-formal-de-arquitetura-para-l3-governação-reforçada) - Mitigate structural risks before go-live (with Software Architects)
 
 ### Ch. 05-09 - Tooling and Infrastructure {#cap-05-09---tooling-e-infraestrutura}
 Support **investment in tooling** (SCA, SAST, DAST, SBOM, policy engines) and automated processes.
@@ -70,37 +70,37 @@ Support **investment in tooling** (SCA, SAST, DAST, SBOM, policy engines) and au
 View the **CI/CD metrics dashboard** (coverage, exceptions, gate blocks, remediation time) for informed decision-making.
 
 **User Stories:**
-- [US-12: CI/CD metrics dashboard](/sbd-toe/sbd-manual/cicd-seguro/aplicacao-lifecycle#us-12---métricas-e-conformidade-organizacional) - Strategic corrective action
+- [US-12: Organisational metrics and compliance](/sbd-toe/sbd-manual/cicd-seguro/aplicacao-lifecycle#us-12---métricas-e-conformidade-organizacional) - Strategic corrective action
 
 ### Ch. 10 - Security Testing {#cap-10---testes-de-segurança}
 Establish **security acceptance criteria per release** and a residual-risk acceptance process.
 
 **User Stories:**
-- [US-07: Acceptance criteria per release](/sbd-toe/sbd-manual/testes-seguranca/aplicacao-lifecycle#us-07---critérios-de-release-e-aceitação-de-risco) - Informed go/no-go decisions
+- [US-07: Release criteria and risk acceptance](/sbd-toe/sbd-manual/testes-seguranca/aplicacao-lifecycle#us-07---critérios-de-release-e-aceitação-de-risco) - Informed go/no-go decisions
 
 ### Ch. 11 - Deployment and Operations {#cap-11---deploy-e-operações}
 Decide on **high risks in production** and ensure traceability from commit → build → release → deploy.
 
 **User Stories:**
-- [US-07: End-to-end traceability](/sbd-toe/sbd-manual/deploy-seguro/aplicacao-lifecycle#us-07---controlo-de-execu%C3%A7%C3%A3o-com-feature-flags) - Audit risk decisions
+- [US-05: End-to-end traceability](/sbd-toe/sbd-manual/deploy-seguro/aplicacao-lifecycle#us-05---rastreabilidade-end-to-end) - Audit risk decisions
 
 ### Ch. 13 - Training and Onboarding {#cap-13---formação-e-onboarding}
 Run **incident simulations** (war room) regularly, define upskilling KPIs, ensure minimum training for third parties, and define a mandatory training track per contractor profile.
 
 **User Stories:**
-- [US-04: Incident simulations (war room)](/sbd-toe/sbd-manual/formacao-onboarding/aplicacao-lifecycle#us-04---exercícios-práticos-e-simulações) - Validate response processes (with GRC / Compliance)
-- [US-11: Upskilling KPIs](/sbd-toe/sbd-manual/formacao-onboarding/aplicacao-lifecycle#us-11---validação-formal-de-onboarding-via-checklist) - Evaluate real impact (with GRC / Compliance)
-- [US-12: Minimum training for third parties](/sbd-toe/sbd-manual/formacao-onboarding/aplicacao-lifecycle#us-12---validação-de-conhecimento-via-quizzes-estruturados) - Comply with NIS2/DORA (with GRC / Compliance)
-- [US-13: Training track for contractors](/sbd-toe/sbd-manual/formacao-onboarding/aplicacao-lifecycle#us-13---operacionalização-de-formação-de-terceiros) - SLA before technical access (with Training Manager)
+- [US-08: War Room and Incident Simulations](/sbd-toe/sbd-manual/formacao-onboarding/aplicacao-lifecycle#us-08---war-room-e-simulações-de-incidentes) - Validate response processes (with GRC / Compliance)
+- [US-14: Upskilling KPIs and Reporting (GRC)](/sbd-toe/sbd-manual/formacao-onboarding/aplicacao-lifecycle#us-14---kpis-de-capacitação-e-reporte-grc) - Evaluate real impact (with GRC / Compliance)
+- [US-13: Operationalising Third-Party Training](/sbd-toe/sbd-manual/formacao-onboarding/aplicacao-lifecycle#us-13---operacionalização-de-formação-de-terceiros) - Comply with NIS2/DORA (with GRC / Compliance)
 
 ### Ch. 14 - Governance and Contracting {#cap-14---governança-e-contratação}
 Define and monitor **governance KPIs**, appoint a Security Champion per critical application, consolidate and report KPIs, and formalise a governance model with delegated authority levels.
 
 **User Stories:**
-- [US-01: Governance KPIs](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-01---processo-formal-de-exceções-com-alçadas-por-nível-de-risco) - Evaluate SbD-ToE effectiveness
-- [US-05: Security Champion appointment](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-05---kpis-de-governação) - Clear accountability
-- [US-08: KPI consolidation and reporting](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-08---repositório-de-conformidade-por-aplicação-controlo-sistemático) - Evaluate organisational maturity
-- [US-09: Formal governance model](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-09---designação-formal-de-owners-de-segurança-por-aplicação) - Appropriate authority (with AppSec Engineer)
+- [US-05: Governance KPIs](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-05---kpis-de-governação) - Evaluate SbD-ToE effectiveness
+- [US-09: Formal designation of security owners per application](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-09---designação-formal-de-owners-de-segurança-por-aplicação) - Clear accountability
+- [US-11: Consolidation of governance and maturity KPIs](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-11---consolidação-de-kpis-de-governação-e-maturidade) - Evaluate organisational maturity
+- [US-12: Formalisation of a governance model by risk level](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-12---formalização-de-modelo-de-governação-por-nível-de-risco) - Appropriate authority (with AppSec Engineer)
+- [US-16: Mandatory Training Track Before Access (Contractors)](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-16---trilho-de-formação-obrigatória-pré-acesso-contractors) - SLA before technical access (with Training Manager)
 
 ---
 

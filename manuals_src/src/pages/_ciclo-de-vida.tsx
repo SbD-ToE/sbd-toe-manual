@@ -120,13 +120,17 @@ export default function CicloDeVida({indice}: {indice: Indice}): ReactNode {
   // porque a coluna do cartão aberto não existe na outra vista (§4.1). O foco fica no botão carregado.
   const mudarVista = useCallback((vista: Vista) => mudar({vista, abrir: ''}), [mudar]);
 
-  // Foco nos botões dos controlos segmentados (Vista e Nível, [role=group]): o SkipToContent do Docusaurus põe o
+  // Foco nos botões dos controlos segmentados (Vista e Nível, [role=group]) e nos menus: o SkipToContent do Docusaurus põe o
   // foco no topo da página a cada push sem hash (ressalva R1 da SHI-219). Guarda-se o botão carregado (o clique
   // também chega pelo Enter e pelo Espaço) e devolve-se-lhe o foco depois da mudança de URL. O efeito é desta página,
   // que está acima do Layout, e por isso corre depois do do SkipToContent.
   const focoDepois = useRef<HTMLElement | null>(null);
   const guardarFoco = useCallback((ev: React.MouseEvent) => {
     focoDepois.current = (ev.target as HTMLElement).closest<HTMLElement>('[role="group"] > button');
+  }, []);
+  // o mesmo para os menus «Sou…» e «Capítulo» (b16): a mudança de opção também faz push, e o foco volta ao menu.
+  const guardarFocoMenu = useCallback((ev: React.ChangeEvent<HTMLElement>) => {
+    if (ev.target instanceof HTMLSelectElement) focoDepois.current = ev.target;
   }, []);
   useEffect(() => {
     const el = focoDepois.current;
@@ -202,7 +206,8 @@ export default function CicloDeVida({indice}: {indice: Indice}): ReactNode {
         data-historias={indice.historias.length}
         data-momentos={momentos}
         data-cartoes={todos.length}
-        onClickCapture={guardarFoco}>
+        onClickCapture={guardarFoco}
+        onChangeCapture={guardarFocoMenu}>
         <header className={styles.cabecalho}>
           <p className="sl-eyebrow">
             <span>{translate({id: 'doc.eyebrow.manual', message: 'Manual'})}</span>

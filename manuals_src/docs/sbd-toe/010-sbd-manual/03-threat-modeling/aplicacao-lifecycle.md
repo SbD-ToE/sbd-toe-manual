@@ -61,6 +61,7 @@ Como **Arquitetos de Software** e **Scrum Master / Team Lead**, quero criar um m
 **Checklist.**
 - [ ] Sessão de threat modeling realizada  
 - [ ] DFDs criados e documentados  
+- [ ] Em L2/L3: trust boundaries marcadas e justificadas; cada fluxo de dados sensíveis com origem, destino, canal e nível de confiança; DFD alinhado com a arquitetura em produção, sob pena de o modelo deixar de ser válido (THR-002)  
 - [ ] Ameaças catalogadas (STRIDE, LINDDUN, PASTA)  
 - [ ] Ameaças ligadas a requisitos de mitigação  
 - [ ] Evidência arquivada em repositório de arquitetura
@@ -146,8 +147,9 @@ Como **Arquitetos de Software** e **DevOps/SRE**, quero atualizar o modelo de am
 
 **Checklist.**
 - [ ] Alteração significativa identificada  
-- [ ] Modelo de ameaça atualizado  
+- [ ] Modelo de ameaça atualizado; em L2/L3, no prazo máximo de 30 dias após o trigger de mudança (THR-006)  
 - [ ] Ameaças novas registadas  
+- [ ] Versão do threat model referenciada nos artefactos de arquitetura e no processo de go-live (THR-006)  
 - [ ] Evidência arquivada
 
 :::
@@ -166,7 +168,7 @@ Como **Arquitetos de Software** e **DevOps/SRE**, quero atualizar o modelo de am
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
 |---|---|---|---|
-| Refactor / Alteração | Alteração significativa | Arquitetos de Software + Scrum Master / Team Lead | Antes da release |
+| Refactor / Alteração | Alteração significativa, incidente com origem em ameaça não modelada ou nova ameaça com impacto relevante (Política 08 §4.1; THR-006) | Arquitetos de Software + Scrum Master / Team Lead | Antes da promoção a produção (Política 08 §7); em L2/L3, no máximo 30 dias após o trigger (THR-006) |
 
 **Ligações úteis.**
 - 🔗 [SSDF Practices](https://csrc.nist.gov/publications/detail/sp/800-218/final)  
@@ -189,8 +191,8 @@ Como **AppSec Engineer** e **GRC/Compliance**, quero documentar e aprovar formal
 **Checklist.**
 - [ ] Risco residual identificado  
 - [ ] Justificação documentada  
-- [ ] Aprovação formal por AppSec  
-- [ ] Prazo e reavaliação definidos  
+- [ ] Aprovação formal pela alçada da Política 03 §7 (por nível e severidade; em L3 High, CISO)  
+- [ ] Prazo e reavaliação definidos (expiração da Política 03 §8; TTL e alerta da Política 05 §7)  
 - [ ] Evidência anexada ao repositório de riscos
 
 :::
@@ -198,6 +200,8 @@ Como **AppSec Engineer** e **GRC/Compliance**, quero documentar e aprovar formal
 **Artefactos & evidências.**
 - Artefacto: ficheiros `riscos/*.md`  
 - Evidência: issue ou PR com aprovação
+
+> **Referência:** A aceitação de risco residual segue a alçada e a expiração da [Política 03](/sbd-toe/assets/policies/policy-aceitacao-risco) (§7–§8), com o TTL e o alerta da Política 05 §7; processo em [14-US-01](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-01---processo-formal-de-exceções-com-alçadas-por-nível-de-risco). A aceitação ligada à classificação da aplicação está na [US-08 do Cap. 01](/sbd-toe/sbd-manual/classificacao-aplicacoes/aplicacao-lifecycle#us-08---aceitação-de-risco-com-ttl-e-revalidação-obrigatória).
 
 **Proporcionalidade por risco.**
 | Nível | Obrigatório? | Ajustes |
@@ -209,7 +213,7 @@ Como **AppSec Engineer** e **GRC/Compliance**, quero documentar e aprovar formal
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
 |---|---|---|---|
-| Planeamento/Release | Identificação de risco não mitigado | AppSec Engineer | Antes do go-live |
+| Planeamento/Release | Identificação de risco não mitigado | AppSec Engineer + aprovador da alçada da Política 03 §7 | Antes do go-live |
 
 **Ligações úteis.**
 - 🔗 [Gestão de exceções](/sbd-toe/sbd-manual/requisitos-seguranca/addon/gestao-excecoes) e [risco residual](/sbd-toe/sbd-manual/classificacao-aplicacoes/addon/risco-residual)  
@@ -376,7 +380,7 @@ Como **Arquitetos de Software + AppSec Engineer**, quero aplicar **LINDDUN** qua
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
 |:---|:---|:---|:---|
-| Design / Revisão | Presença de dados pessoais | Arquitetos de Software + GRC / Compliance | Antes da aprovação de design |
+| Design / Revisão | Presença de dados pessoais | Arquitetos de Software + GRC / Compliance + Jurídico (DPO) (L3) | Antes da aprovação de design |
 
 **Ligações úteis.**
 - 🔗 [LINDDUN Framework](https://www.linddun.org/)  
@@ -401,7 +405,9 @@ Como **Tech Lead** e **AppSec Engineer**, quero aprovar formalmente o Threat Mod
 **Checklist.**
 - [ ] Âmbito, assunções e limites documentados
 - [ ] Ameaças identificadas com decisão por item (mitigar/aceitar/transferir/rejeitar)
+- [ ] Em L2/L3: cada decisão com justificação, controlo ou compensação associado e owner nomeado; ameaça sem decisão tratada como lacuna de controlo ativa (THR-004)
 - [ ] Ligações a requisitos/mitigações criadas (ex.: `REQ-*`, `THREAT-*`)
+- [ ] Em L2/L3: o teste ou a revisão que valida cada requisito derivado referencia o threat ID de origem (THR-005)
 - [ ] Evidência mínima anexada (diagramas/versionamento/decisão)
 - [ ] Aprovação registada (PR/issue/assinatura conforme processo)
 
@@ -415,13 +421,13 @@ Como **Tech Lead** e **AppSec Engineer**, quero aprovar formalmente o Threat Mod
 | Nível | Obrigatório? | Ajustes |
 |---|---|---|
 | L1 | Opcional | Aprovação leve (registo simples) |
-| L2 | Sim | Aprovação formal por Tech Lead + AppSec Engineer |
+| L2 | Sim | Aprovação formal por Tech Lead + AppSec Engineer, com revisão por AppSec Engineer antes do go-live (THR-007) |
 | L3 | Sim | Aprovação formal + revisão independente (segregação) |
 
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
 |---|---|---|---|
-| Aprovação | Conclusão da revisão de um Threat Model atualizado | Scrum Master / Team Lead + AppSec Engineer | Aprovação leve por registo simples (L1); formal (L2); formal + revisão independente (L3) |
+| Aprovação | Conclusão da revisão de um Threat Model atualizado | Scrum Master / Team Lead + AppSec Engineer | Aprovação leve por registo simples (L1); formal, com revisão por AppSec Engineer antes do go-live (L2); formal + revisão independente (L3) |
 
 ---
 
@@ -506,17 +512,17 @@ Como **Software Architect** e **AppSec Engineer**, quero executar o [playbook ag
 **Proporcionalidade por risco.**
 | Nível | Obrigatório? | Ajustes |
 |---|---|---|
-| L1 | Recomendado para A1; obrigatório para A2+ | DFD simplificado + *threat library* curta (Top 3–5 *threats*) |
+| L1 | Recomendado (Política 08 §11; THR-001 e THR-008 só a partir de L2) | DFD simplificado + *threat library* curta (Top 3–5 *threats*) |
 | L2 | Obrigatório para A1+ | DFD completo + *threat library* completa do playbook + *mitigations* ancoradas |
-| L3 | Obrigatório para A1+ | DFD completo + *threat library* + revisão `appsec` independente + cruzamento com cross-check AI Act quando aplicável |
+| L3 | Obrigatório para A1+ | DFD completo + *threat library* + revisão independente do AppSec Engineer + cruzamento com cross-check AI Act quando aplicável |
 
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
 |---|---|---|---|
 | Design | Introdução do agente no sistema | Arquitetos de Software + AppSec Engineer | Antes da activação do *mandate* |
-| Subida de nível | Promoção A1→A2 ou superior | `appsec` | Antes da nova activação |
-| Alteração de *tools* | Adição/remoção em `tools_allowlist` | `appsec` | Antes de a *tool* entrar em uso |
-| Mudança de modelo | Versão maior do *provider* | `appsec` | Antes do *cutover* |
+| Subida de nível | Promoção A1→A2 ou superior | AppSec Engineer | Antes da nova activação |
+| Alteração de *tools* | Adição/remoção em `tools_allowlist` | AppSec Engineer | Antes de a *tool* entrar em uso |
+| Mudança de modelo | Versão maior do *provider* | AppSec Engineer | Antes do *cutover* |
 
 **Ligações úteis.**
 - 🔗 [Playbook agentic completo (Cap. 03)](./addon/metodologias-e-ferramentas#playbook-agentic)
@@ -549,6 +555,7 @@ Como **Software Architect** e **AppSec Engineer**, quero estender o threat model
 - [ ] Ameaças adversariais catalogadas por ID canónico (ATLAS `AML.T*` / NIST AI 100-2 / OWASP LLM/ML Top 10)  
 - [ ] STRIDE/LINDDUN baseline complementado, não substituído  
 - [ ] Cada ameaça não eliminada ligada a controlo em capítulo do manual  
+- [ ] Em L2/L3, se o sistema gera ou manipula imagem, vídeo ou áudio realistas: utilização indevida razoavelmente previsível do conteúdo gerado modelada, e salvaguardas avaliadas com *red-team* e testes de segurança de conteúdo antes de cada versão (THR-008)  
 
 :::
 
@@ -557,13 +564,13 @@ Como **Software Architect** e **AppSec Engineer**, quero estender o threat model
 **Proporcionalidade L1–L3.**  
 | L1 | L2 | L3 |
 |----|----|----|
-| Recomendado: triagem por OWASP LLM/ML Top 10 | Obrigatório: framing AI/ML completo + boundaries + mitigações ancoradas | Obrigatório: framing completo + adversary capabilities (NIST AI 100-2) + revisão `appsec` independente |
+| Recomendado: triagem por OWASP LLM/ML Top 10 | Obrigatório: framing AI/ML completo + boundaries + mitigações ancoradas | Obrigatório: framing completo + adversary capabilities (NIST AI 100-2) + revisão independente do AppSec Engineer |
 
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
 |------|---------|-------------|-----|
 | Design | Introdução de componente AI/ML sem tool-use | Arquitetos de Software + AppSec Engineer | Antes do go-live |
-| Alteração | Troca de modelo base, dataset ou pipeline RAG | `appsec` | Antes do cutover |
+| Alteração | Troca de modelo base, dataset ou pipeline RAG | AppSec Engineer | Antes do cutover |
 
 **Ligações úteis.** [Metodologias — §AI/ML](./addon/metodologias-e-ferramentas#ai-ml) · [`THR-008`](./addon/catalogo-requisitos-threat-modeling)
 
@@ -581,16 +588,17 @@ Como **AppSec Engineer** e **Product Owner**, quero derivar abuse/misuse cases n
 
 **Critérios de aceitação (BDD).**  
 - **Dado** um fluxo funcional relevante de um sistema L2+  
-  **Quando** se conduz o workshop de abuse cases (produto + dev + segurança + QA)  
+  **Quando** se conduz o workshop de abuse cases (produto + dev + segurança + QA + SecOps)  
   **Então** cada fluxo gera o seu contraponto adversarial ("como atacante, quero ⟨objetivo⟩ explorando ⟨fraqueza⟩"), priorizado por risco (Cap. 01)  
 - **Dado** os abuse cases priorizados  
   **Quando** se fecha o exercício  
   **Então** cada um entra no backlog como requisito com owner, critério de aceitação adversarial e estado, e alimenta threat model e casos de teste (Cap. 10)  
 
 **Checklist.**  
-- [ ] Workshop cross-functional realizado (produto, dev, segurança, QA)  
+- [ ] Workshop cross-functional realizado (produto, dev, segurança, QA, SecOps)  
 - [ ] Abuse cases derivados por fluxo e priorizados por risco  
 - [ ] Cada abuse case priorizado no backlog com owner e critério de aceitação adversarial  
+- [ ] Abuse cases priorizados com o evento que os revela em produção  
 - [ ] Abuse cases ligados a threat model e a casos de teste  
 
 :::
@@ -600,12 +608,14 @@ Como **AppSec Engineer** e **Product Owner**, quero derivar abuse/misuse cases n
 **Proporcionalidade L1–L3.**  
 | L1 | L2 | L3 |
 |----|----|----|
-| Não aplicável | Obrigatório: workshop em fluxos críticos + integração no backlog | Obrigatório: workshop sistemático + cobertura por fluxo + rastreabilidade a testes |
+| Não aplicável | Obrigatório: workshop em fluxos críticos + integração no backlog | Obrigatório: workshop sistemático + cobertura por fluxo + rastreabilidade a testes e a regras de deteção |
 
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
 |------|---------|-------------|-----|
-| Requisitos / Threat Modeling | Início de épico ou fluxo funcional relevante | AppSec Engineer + Product Owner | Antes da derivação de requisitos |
+| Requisitos / Threat Modeling | Início de épico ou fluxo funcional relevante | AppSec Engineer + Product Owner + SecOps | Antes da derivação de requisitos |
+
+> **Referência:** O evento que revela um abuse case em produção entra no catálogo de eventos críticos do Cap. 12 ([12-US-02](/sbd-toe/sbd-manual/monitorizacao-operacoes/aplicacao-lifecycle#us-02---definição-de-eventos-e-métricas-críticas)), que o AppSec Engineer aprova (Política 30 §3).
 
 **Ligações úteis.** [Método de Abuse e Misuse Cases](./addon/abuse-misuse-cases) · [Estratégia de testes (Cap. 10)](/sbd-toe/sbd-manual/testes-seguranca/addon/estrategia-testes)
 
@@ -650,7 +660,7 @@ Como **AppSec Engineer** e **Tech Lead**, quero que o threat model seja revisto 
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
 |------|---------|-------------|-----|
-| Pré go-live | Go-live de aplicação L2+ ou alteração arquitetural material | `appsec` (independente) | Antes do go-live (bloqueante) |
+| Pré go-live | Go-live de aplicação L2+ ou alteração arquitetural material | AppSec Engineer (independente) | Antes do go-live (bloqueante) |
 | Design | Sistema regulado / alto risco | Arquitetos de Software + AppSec Engineer | Na seleção de metodologia |
 
 **Ligações úteis.** [`THR-007`](./addon/catalogo-requisitos-threat-modeling) · [`THR-003`](./addon/catalogo-requisitos-threat-modeling) · [Metodologias — comparação PASTA](./addon/metodologias-e-ferramentas)
@@ -705,11 +715,11 @@ Como **AppSec Engineer** e **Arquitetos de Software**, quero reconhecer e tratar
 | Prática / Atividade              | L1 (baixo risco)                         | L2 (médio risco)                                | L3 (alto risco)                                                  |
 |----------------------------------|------------------------------------------|-------------------------------------------------|------------------------------------------------------------------|
 | Sessões de Threat Modeling       | Básicas (checklist STRIDE simplificada)  | Modelos formais com STRIDE                     | Modelos completos com STRIDE **e LINDDUN** (quando aplicável) + PASTA + automação |
-| Revisão de arquitetura           | Opcional                                 | Inclusão obrigatória                           | Sempre obrigatória com revisão independente                      |
-| Integração em CI/CD              | Não aplicável                            | Revisão periódica                              | Automação integrada e bloqueante                                 |
-| Risco aceite                     | Informal                                 | Documentado                                    | Formal, aprovado por AppSec Engineer e com sunset definido       |
+| Revisão de arquitetura           | Opcional                                 | Inclusão obrigatória + revisão por AppSec Engineer antes do go-live (THR-007) | Sempre obrigatória com revisão independente                      |
+| Integração em CI/CD              | Não aplicável                            | Gate não-bloqueante com alerta e obrigação de revisão (US-05) | Automação integrada e bloqueante                                 |
+| Risco aceite                     | Registo simplificado, obrigatório quando exista risco aceite | Documentado                                    | Formal, aprovado pela alçada da Política 03 §7 e com sunset definido |
 | Automação / Reutilização         | Não aplicável                            | Recomendado (ferramenta ou script)             | Obrigatório (ferramenta centralizada, integração contínua)       |
-| **Análise LINDDUN (privacidade)**| Não aplicável                            | Obrigatória se houver dados pessoais           | Sempre obrigatória, com revisão por DPO                          |
+| **Análise LINDDUN (privacidade)**| Obrigatória em forma leve se houver dados pessoais (THR-003) | Obrigatória se houver dados pessoais           | Obrigatória se houver dados pessoais, com revisão por DPO        |
 
 ---
 

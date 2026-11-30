@@ -7,22 +7,22 @@ tags: [exceções, deploy, emergency, break-glass, gates, aprovacao, rollback]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/11-deploy-seguro/addon/09-excecoes-deploy.md
-  source_sha256: 5b490a47e2ab096739744cba19de0b9afa864823e7eddf6f114490f0e71103d1
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
-  target_sha256: cac52c2a0d852a0a517f1e89722909ff24a4057de5c1895fd934edd04a6d4977
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
+  source_sha256: cff4809c093852f868305d18dad54ef8ffd307b54db61e6b008e39ef58aa2e06
+  source_commit: f764b73b1c264eb2cd608933ab269c4ec81be6a9
+  target_sha256: 8362bbe0fdfaa2889fff41226cce22ad9ac81e3934d8373206eb5d2e518d2fcd
+  engine: claude-opus-5-5
+  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, provenance, validation_evaluation]
   glossary_sha256: eb5d40cea34081fe65eca08010d3048ec0704af947e3e5f070d727bc0061cf5e
-  translated_at: 2026-09-26T11:00:52Z
-  stamped_at: 2026-09-26T18:35:30Z
+  translated_at: 2026-11-27T22:28:04Z
+  stamped_at: 2026-11-27T22:28:04Z
   reviewed_by: null
 ---
 
 # Exceptions in Secure Deployment
 
-> The base process, approval authorities, mandatory fields, chain of authority and lifecycle are defined in **Ch. 14 - `addon/12-processo-excecoes.md`**. This file defines only the specifics of this domain.
+> The base process, mandatory fields, chain of authority and lifecycle are defined in **Ch. 14 - `addon/12-processo-excecoes.md`**; the approval authorities and deadlines are those of [Policy 05](/sbd-toe/assets/policies/policy-gestao-excecoes) (§6 and §7). This file defines only the specifics of this domain.
 
 ---
 

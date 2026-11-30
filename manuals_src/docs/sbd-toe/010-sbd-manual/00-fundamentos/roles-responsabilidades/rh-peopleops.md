@@ -40,19 +40,19 @@ Garantir **formação obrigatória de onboarding** antes do acesso técnico, cic
 
 **User Stories:**
 - [US-01: Onboarding seguro obrigatório](/sbd-toe/sbd-manual/formacao-onboarding/aplicacao-lifecycle#us-01---onboarding-seguro-obrigatório) - Todos iniciam alinhados com as práticas
-- [US-11: Validação formal de onboarding via checklist](/sbd-toe/sbd-manual/formacao-onboarding/aplicacao-lifecycle#us-11---validação-formal-de-onboarding-via-checklist) - Onboarding concluído antes do acesso (com GRC / Compliance)
-- [US-12: Validação de conhecimento via quizzes](/sbd-toe/sbd-manual/formacao-onboarding/aplicacao-lifecycle#us-12---validação-de-conhecimento-via-quizzes-estruturados) - Registo auditável de competência (com AppSec Engineer)
-- [US-15: Formatos de entrega e DoD por formato](/sbd-toe/sbd-manual/formacao-onboarding/aplicacao-lifecycle#us-15---formatos-de-entrega-e-dod-por-formato) - Conclusão verificável em cada formato (com AppSec Engineer)
-- [US-16: Caminho de remediação abaixo do limiar](/sbd-toe/sbd-manual/formacao-onboarding/aplicacao-lifecycle#us-16---caminho-de-remediação-abaixo-do-limiar) - Remediação antes de qualquer acesso (com AppSec Engineer)
-- [US-19: Formação em uso seguro de IA e tooling](/sbd-toe/sbd-manual/formacao-onboarding/aplicacao-lifecycle#us-19---formação-em-uso-seguro-de-ia-e-tooling) - Formação antes do uso autónomo de IA (com AppSec Engineer)
+- [US-11: Validação Formal de Onboarding via Checklist](/sbd-toe/sbd-manual/formacao-onboarding/aplicacao-lifecycle#us-11---validação-formal-de-onboarding-via-checklist) - Onboarding concluído antes do acesso (com GRC / Compliance)
+- [US-12: Validação de Conhecimento via Quizzes Estruturados](/sbd-toe/sbd-manual/formacao-onboarding/aplicacao-lifecycle#us-12---validação-de-conhecimento-via-quizzes-estruturados) - Registo auditável de competência (com AppSec Engineer)
+- [US-15: Formatos de Entrega e DoD por Formato](/sbd-toe/sbd-manual/formacao-onboarding/aplicacao-lifecycle#us-15---formatos-de-entrega-e-dod-por-formato) - Conclusão verificável em cada formato (com AppSec Engineer)
+- [US-16: Caminho de Remediação Abaixo do Limiar](/sbd-toe/sbd-manual/formacao-onboarding/aplicacao-lifecycle#us-16---caminho-de-remediação-abaixo-do-limiar) - Remediação antes de qualquer acesso (com AppSec Engineer)
+- [US-19: Formação em Uso Seguro de IA e Tooling](/sbd-toe/sbd-manual/formacao-onboarding/aplicacao-lifecycle#us-19---formação-em-uso-seguro-de-ia-e-tooling) - Formação antes do uso autónomo de IA (com AppSec Engineer)
 
 ### Cap. 14 - Governança e Contratação {#cap-14---governança-e-contratação}
 Coordenar a **preparação de contractors** antes do acesso, o trilho de formação obrigatória e o **offboarding seguro** quando o contrato termina.
 
 **User Stories:**
-- [US-15: Preparação técnica e validação de contractors pré-acesso](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-15---preparação-técnica-e-validação-de-contractors-pré-acesso) - Contractors preparados antes do acesso (com Security Champion)
-- [US-16: Trilho de formação obrigatória pré-acesso](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-16---trilho-de-formação-obrigatória-pré-acesso-contractors) - Training Manager coordena o trilho (com CISO)
-- [US-17: Offboarding seguro de contractors](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-17---offboarding-seguro-de-contractors-e-rescisão-de-fornecedores) - Acesso revogado no próprio dia, ≤ 2 h em saída não planeada (com Security Champion e DevOps / SRE)
+- [US-15: Preparação Técnica e Validação de Contractors pré-Acesso](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-15---preparação-técnica-e-validação-de-contractors-pré-acesso) - Contractors preparados antes do acesso (com Security Champion)
+- [US-16: Trilho de Formação Obrigatória pré-Acesso (Contractors)](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-16---trilho-de-formação-obrigatória-pré-acesso-contractors) - Training Manager coordena o trilho (com CISO)
+- [US-17: Offboarding Seguro de Contractors e Rescisão de Fornecedores](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-17---offboarding-seguro-de-contractors-e-rescisão-de-fornecedores) - Acesso revogado no próprio dia, ≤ 2 h em saída não planeada (com Security Champion e DevOps / SRE)
 
 ---
 

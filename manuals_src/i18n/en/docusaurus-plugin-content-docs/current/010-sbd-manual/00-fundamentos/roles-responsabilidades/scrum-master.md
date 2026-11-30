@@ -8,15 +8,16 @@ sidebar_position: 9
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/00-fundamentos/roles-responsabilidades/scrum-master.md
-  source_sha256: b67181e2c8f99ee9d27a2aa015c985b836a36ba6d931efe9bbbe2748ba5ed5d8
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
-  target_sha256: 035e878f41eac3c17c4087cded5d41d9468fac4cc10f9267119b45924aac7f62
-  engine: claude-fable-5-1
-  prompt_sha256: 13029ebd6497cb63207d12577bb94bbd3b20a5d9c8d3ebd2e4a450d20a45a251
-  terms_sha256: 5c08c8e5a6891162c9e9f50251c6496da3b47913a0ecfd9a53dfce59ec6cbaf0
-  glossary_keys: [capacitacao, chapter_role, cycle_iteration, discipline, sbdtoe_sbd, threat, traceability]
-  glossary_sha256: af6f2dbd6ff37cab86cca6bc759c57693ab1d4600c386f8c4145fcc793d55c16
-  translated_at: 2026-09-25T20:20:02Z
+  source_sha256: fa3757092553e66db41b22ef4dd492a69a692268501766a1786b7c150e30983a
+  source_commit: f6a978dcd16bb34c7f66fe3899d09a1cdc50c4ed
+  target_sha256: ec35cfea11c404a612a59ee24be8ea5ded5f3d86f9e18c426822428f4bc5e5f8
+  engine: claude-opus-5-5
+  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
+  glossary_keys: [capacitacao, chapter_role, cycle_iteration, discipline, sbdtoe_sbd, slug_threat_modeling, threat, traceability]
+  glossary_sha256: d953f5544fa053a7688bad8ac9fb6b333684204d919ab270f4f261fb43a0bf8a
+  translated_at: 2026-11-27T19:36:50Z
+  stamped_at: 2026-11-27T19:36:50Z
   reviewed_by: null
 ---
 
@@ -50,22 +51,25 @@ Operationalises:
 Facilitate **discussions on criticality and requirements**, ensuring that the whole team understands the risk context. Review the classification on critical integrations or relevant changes.
 
 **User Stories:**
-- [US-02: Review on critical changes](/sbd-toe/sbd-manual/requisitos-seguranca/aplicacao-lifecycle#us-02---revisão-por-alteração-relevante) - Update controls and traceability (with Software Architects)
+- [US-02: Review upon relevant change](/sbd-toe/sbd-manual/requisitos-seguranca/aplicacao-lifecycle#us-02---revisão-por-alteração-relevante) - Update controls and traceability (with Software Architects)
 
 ### Ch. 03 - Threat Modelling {#cap-03---threat-modeling}
 **Moderate threat modelling sessions**, create the initial threat model with DFDs and STRIDE/LINDDUN, and ensure participation of the whole team.
 
 **User Stories:**
-- [US-01: Initial threat model](/sbd-toe/sbd-manual/threat-modeling/aplicacao-lifecycle#us-01---criação-do-modelo-de-ameaça) - Risks visible from the start (with Software Architects)
+- [US-01: Creating the threat model](/sbd-toe/sbd-manual/threat-modeling/aplicacao-lifecycle#us-01---criação-do-modelo-de-ameaça) - Risks visible from the start (with Software Architects)
 
 ### Ch. 06 - Secure Development {#cap-06---desenvolvimento-seguro}
 Ensure that **every PR is reviewed against a mandatory security checklist**, preventing vulnerabilities and keeping a compliance record.
 
 **User Stories:**
-- [US-01: Security checklist in PRs](/sbd-toe/sbd-manual/desenvolvimento-seguro/aplicacao-lifecycle#us-01---guidelines-de-desenvolvimento-seguro) - Prevent vulnerabilities
+- [US-02: Secure Code Review](/sbd-toe/sbd-manual/desenvolvimento-seguro/aplicacao-lifecycle#us-02---revisão-de-código-segura) - Prevent vulnerabilities
 
 ### Ch. 06-07 - Development and CI/CD {#cap-06-07---desenvolvimento-e-cicd}
 Ensure that **secure practices enter sprint planning**, with a DoD that includes security criteria that can be validated.
+
+**User Stories:**
+- [US-17: Security criteria in the team's Definition of Done](/sbd-toe/sbd-manual/desenvolvimento-seguro/aplicacao-lifecycle#us-17---critérios-de-segurança-na-definition-of-done-da-equipa) - No item completed without the level's minimums (with AppSec Engineer and Developer)
 
 ### Ch. 13 - Training and Onboarding {#cap-13---formação-e-onboarding}
 Promote **upskilling and continuous training**, support a security culture, and remove impediments to learning time.

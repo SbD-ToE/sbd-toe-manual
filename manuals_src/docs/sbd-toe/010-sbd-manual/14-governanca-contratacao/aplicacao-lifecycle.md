@@ -13,7 +13,7 @@ genia: us-format-normalization
 | Fase / Evento | Ação esperada | Evidência |
 |---------------|--------------|-----------|
 | Planeamento | Definir cláusulas contratuais e métricas | Documentos aprovados |
-| Execução | Registar exceções, aplicar cláusulas em fornecedores | Registo GRC |
+| Governação | Registar exceções, aplicar cláusulas em fornecedores | Registo GRC |
 | Validação | Auditorias a fornecedores, revisões de exceções | Relatórios de auditoria |
 | Operações | Reporting contínuo de KPIs | Dashboards |
 | Auditoria | Revisão organizacional | Relatório consolidado |
@@ -40,21 +40,25 @@ genia: us-format-normalization
 
 :::userstory
 **História.**   
-Como **Developer + AppSec Engineer**, quero **submeter exceções de segurança em fluxo formal com roteamento automático por nível de risco (L1→gestor app, L2→AppSec+gestor, L3→CISO+AppSec+direção)**, para **assegurar transparência, aprovação proporcional ao risco, e revalidação periódica**.  
+Como **Developer** (proponente), quero submeter exceções de segurança num fluxo formal que as encaminha para a alçada da Política 05 §6, pelo nível da aplicação e pela severidade, para assegurar aprovação proporcional ao risco, prazo e reavaliação.  
 
 **Critérios de aceitação (BDD).**  
 - **Dado** que um controlo não pode ser cumprido numa aplicação classificada como L1, L2 ou L3  
   **Quando** submeto exceção com justificação técnica e compensação  
   **Então** ela é roteada para alçada apropriada, avaliada, e aprovada ou rejeitada  
 - E a revalidação é automaticamente agendada para a data de expiração, dentro do TTL da Política 05 §7  
+- **Dado** uma exceção de severidade Critical numa aplicação L3  
+  **Quando** é submetida  
+  **Então** é recusada sem encaminhamento: o Critical não é aceitável em L3  
 
 **Critérios de aceitação (DoD).**  
 - [ ] Exceção registada em ferramenta GRC com campos obrigatórios: aplicação, risco (L1–L3), controlo em falta, justificação, compensação, owner  
-- [ ] Alçada de aprovação determinada automaticamente por nível de risco  
+- [ ] Alçada determinada automaticamente pelo nível e pela severidade, conforme a Política 05 §6; quem pede não aprova  
 - [ ] Aprovação formal recebida (assinatura digital ou registo de timestamp)  
 - [ ] Calendário de revalidação criado e owner notificado (15 dias antes da expiração, ou a meio do TTL se este for inferior a 30 dias)  
 - [ ] Issue de mitigação criada no backlog de segurança para próxima release  
 - [ ] Notificação automática enviada a owner se exceção se aproxima de vencer  
+- [ ] Compensação explícita registada e evidência da decisão retida pelo período da política aplicável  
 
 :::
 
@@ -63,12 +67,34 @@ Como **Developer + AppSec Engineer**, quero **submeter exceções de segurança 
 **Proporcionalidade.**  
 | L1 | L2 | L3 |
 |----|----|----|
-| Obrigatório (registo formal; aprovação pelo gestor da aplicação) | Obrigatório | Obrigatório |
+| Obrigatório (registo formal) | Obrigatório | Obrigatório |
 
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
 |---|---|---|---|
-| Execução | Sempre que há desvio | Developer (submissão) + AppSec Engineer (validação) + Gestão Executiva / CISO (aprovação conforme nível) | Aprovação em 5 dias (L1–L2), 3 dias (L3); Notificação de revalidação 30 dias antes do vencimento |
+| Governação | Sempre que há desvio | Developer (submissão) + AppSec Engineer (avaliação) + aprovador da alçada da Política 05 §6 | Aprovação em 5 dias (L1–L2), 3 dias (L3); alerta de revalidação 15 dias antes do vencimento, ou a meio do TTL se este for inferior a 30 dias |
+| Sprint review | Revisão de fim de iteração (Sprint Review, em Scrum), em L3: estado das exceções ativas da aplicação | AppSec Engineer + Product Owner | Estado revisto em cada iteração (Política 05 §9); a reavaliação periódica é a da [US-07](#us-07---ciclo-contínuo-de-revisão-e-reavaliação-de-exceções) |
+
+**Exceções por domínio.**
+
+As exceções a controlos seguem a Política 05; a aceitação de risco residual (Caps. 01 e 03) segue a Política 03, e as exceções a CVE (Cap. 05) a Política 12.
+
+| Capítulo | Gatilho do domínio | História | Especificidades |
+|---|---|---|---|
+| 01 Classificação | Aceitação de risco residual ligada à classificação da aplicação | [01-US-08](/sbd-toe/sbd-manual/classificacao-aplicacoes/aplicacao-lifecycle#us-08---aceitação-de-risco-com-ttl-e-revalidação-obrigatória); interdições em [01-US-13](/sbd-toe/sbd-manual/classificacao-aplicacoes/aplicacao-lifecycle#us-13---interdições-de-aceitação-de-risco-em-automação-e-apoio-à-decisão) | [Critérios de aceitação de risco](/sbd-toe/sbd-manual/classificacao-aplicacoes/addon/criterios-aceitacao-risco) |
+| 02 Requisitos | Requisito obrigatório para o nível que não se aplica | [02-US-03](/sbd-toe/sbd-manual/requisitos-seguranca/aplicacao-lifecycle#us-03---gestão-de-exceções-com-ttl-e-revalidação-obrigatória) | [Gestão de exceções](/sbd-toe/sbd-manual/requisitos-seguranca/addon/gestao-excecoes) |
+| 03 Threat modeling | Ameaça identificada que fica sem mitigação (risco aceite) | [03-US-04](/sbd-toe/sbd-manual/threat-modeling/aplicacao-lifecycle#us-04---justificação-formal-de-risco-aceite) | — (segue a 01-US-08) |
+| 04 Arquitetura | Controlo ARC que a arquitetura não cumpre (ADR) | [04-US-10](/sbd-toe/sbd-manual/arquitetura-segura/aplicacao-lifecycle#us-10---gestão-de-exceções-arquiteturais-com-controlos-compensatórios) | [Exceções de arquitetura](/sbd-toe/sbd-manual/arquitetura-segura/addon/excecoes) |
+| 05 Dependências | CVE numa dependência sem correção viável | [05-US-04](/sbd-toe/sbd-manual/dependencias-sbom-sca/aplicacao-lifecycle#us-04---exceções-a-cves-formais-e-temporárias) | [Exceções e aceitação de risco](/sbd-toe/sbd-manual/dependencias-sbom-sca/addon/excecoes-e-aceitacao-risco) |
+| 06 Desenvolvimento | Finding SAST, linter ou revisão de código que fica no código | [06-US-05](/sbd-toe/sbd-manual/desenvolvimento-seguro/aplicacao-lifecycle#us-05---gestão-de-exceções-técnicas) | [Exceções e justificações](/sbd-toe/sbd-manual/desenvolvimento-seguro/addon/excecoes-e-justificacoes) |
+| 07 CI/CD | Bypass de um gate ou de uma política de pipeline | [07-US-10](/sbd-toe/sbd-manual/cicd-seguro/aplicacao-lifecycle#us-10---gestão-de-exceções-bypass-controlado) | [Exceções e visibilidade](/sbd-toe/sbd-manual/cicd-seguro/addon/controle-excecoes-visibilidade) |
+| 08 IaC | Regra de policy-as-code violada por um módulo ou recurso | [08-US-14](/sbd-toe/sbd-manual/iac-infraestrutura/aplicacao-lifecycle#us-14---exceções-formais-em-iac) | [Exceções em IaC](/sbd-toe/sbd-manual/iac-infraestrutura/addon/gestao-excecoes) |
+| 09 Containers | Finding ou política de admission que bloqueia uma imagem | [09-US-17](/sbd-toe/sbd-manual/containers-imagens/aplicacao-lifecycle#us-17---exceções-temporárias-a-findingspolicies-com-ttl-compensações-e-revalidação) | [Exceções em containers](/sbd-toe/sbd-manual/containers-imagens/addon/excecoes-containers) |
+| 10 Testes | Finding de teste que segue para release; override de um gate | [10-US-07](/sbd-toe/sbd-manual/testes-seguranca/aplicacao-lifecycle#us-07---critérios-de-release-e-aceitação-de-risco) (release); regra de decisão em [10-US-16](/sbd-toe/sbd-manual/testes-seguranca/aplicacao-lifecycle#us-16---separação-formal-entre-sinal-automático-e-decisão-de-bloqueiooverride) | — |
+| 11 Deploy | Gate de deploy não cumprido; deploy de emergência (*break glass*) | [11-US-03](/sbd-toe/sbd-manual/deploy-seguro/aplicacao-lifecycle#us-03---gates-de-aprovação-no-deploy) | [Exceções em deploy](/sbd-toe/sbd-manual/deploy-seguro/addon/excecoes-deploy) |
+| 12 Operações | Supressão de alerta; retenção de logs abaixo do mínimo | [12-US-14](/sbd-toe/sbd-manual/monitorizacao-operacoes/aplicacao-lifecycle#us-14---não-logging-de-secrets-e-gestão-de-exceções-operacionais) | [Exceções em operações](/sbd-toe/sbd-manual/monitorizacao-operacoes/addon/excecoes-operacoes) |
+| 13 Formação | Acesso antes de concluir o onboarding obrigatório | — (a checklist da 13-US-01 já pede exceções documentadas com aprovação AppSec/Gestão) | — |
+| 14 Governação | Processo transversal e ciclo de reavaliação | 14-US-01 (esta) e [14-US-07](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-07---ciclo-contínuo-de-revisão-e-reavaliação-de-exceções) | [Processo canónico](/sbd-toe/sbd-manual/governanca-contratacao/addon/processo-excecoes) |
 
 ---
 
@@ -80,14 +106,17 @@ Como **Developer + AppSec Engineer**, quero **submeter exceções de segurança 
 Como **Jurídico + Procurement**, quero **incluir cláusulas SbD-ToE em contratos**, para **garantir conformidade de fornecedores**.  
 
 **Critérios de aceitação (BDD).**  
-- **Dado** contrato novo  
-  **Quando** cláusulas são aplicadas  
+- **Dado** contrato novo ou renovação de contrato  
+  **Quando** cláusulas são aplicadas ou revistas  
   **Então** fornecedor compromete-se a cumprir práticas de segurança  
 
 **Critérios de aceitação (DoD).**  
 - [ ] Cláusulas publicadas em modelo contratual  
 - [ ] Contratos validados juridicamente  
 - [ ] Monitorização de conformidade  
+- [ ] Cláusulas revistas em cada renovação de contrato (GOV-006)  
+- [ ] Registo das cláusulas aplicadas por contrato ativo, proporcionais ao nível (GOV-006)  
+- [ ] Em L2 e L3, fornecedores de SaaS e de API com cláusula de notificação prévia de alterações materiais e de descontinuação (Política 33 §4.2)  
 
 :::
 
@@ -96,12 +125,13 @@ Como **Jurídico + Procurement**, quero **incluir cláusulas SbD-ToE em contrato
 **Proporcionalidade.**  
 | L1 | L2 | L3 |
 |----|----|----|
-| Obrigatório (cláusulas mínimas) | Obrigatório | Obrigatório + auditorias |
+| Obrigatório (cláusulas mínimas) | Obrigatório + notificação prévia de alterações (SaaS e API) | Obrigatório + auditorias + notificação prévia de alterações (SaaS e API) |
 
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
 |---|---|---|---|
 | Planeamento | Contrato novo | Jurídico + Procurement | Conforme ciclo da US |
+| Planeamento | Renovação de contrato | Jurídico + Procurement | Cláusulas revistas antes da renovação |
 
 ---
 
@@ -118,7 +148,7 @@ Como **GRC / Compliance**, quero **validar fornecedores de forma contínua**, pa
   **Então** relatório documenta conformidade  
 
 **Critérios de aceitação (DoD).**  
-- [ ] Auditoria anual  
+- [ ] Auditoria anual (L2), semestral (L3) e por evento crítico (GOV-010)  
 - [ ] Relatório publicado  
 - [ ] Findings registados  
 
@@ -134,7 +164,7 @@ Como **GRC / Compliance**, quero **validar fornecedores de forma contínua**, pa
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
 |---|---|---|---|
-| Validação | Auditoria de fornecedor ativo | GRC / Compliance | Auditoria anual |
+| Validação | Auditoria de fornecedor ativo | GRC / Compliance | Auditoria anual (L2), semestral (L3) e por evento crítico |
 
 ---
 
@@ -189,7 +219,7 @@ A tabela seguinte consolida as práticas de rastreabilidade aplicadas em cada ca
 - Cada capítulo tem **um ponto focal de rastreabilidade** que se integra na matriz organizacional
 - **Cap 14 - US-04** agrega dados de todos os capítulos para visibilidade executiva
 - Todos os artefactos devem ser **versionados** e **auditáveis** conforme nível L1–L3
-- **SLA mínimo:** Relatórios mensais (L1), quinzenais (L2), contínuos (L3)
+- **SLA mínimo:** o da [Política 35 §5](/sbd-toe/assets/policies/policy-kpis-governacao#5-cadência-de-recolha-e-reporte): relatório para CISO / Gestão Executiva anual (L1), semestral (L2) e trimestral (L3); dashboard mensal (L2) e contínuo (L3)
 
 ---
 
@@ -201,7 +231,7 @@ A tabela seguinte consolida as práticas de rastreabilidade aplicadas em cada ca
 Como **Gestão Executiva**, quero **definir e monitorizar KPIs de governação**, para **avaliar eficácia do programa SbD-ToE**.  
 
 **Critérios de aceitação (BDD).**  
-- **Dado** ciclo trimestral  
+- **Dado** o ciclo de reporte da Política 35 §5: anual (L1), semestral (L2), trimestral (L3)  
   **Quando** KPIs são medidos  
   **Então** relatório é partilhado com direção  
 
@@ -222,7 +252,7 @@ Como **Gestão Executiva**, quero **definir e monitorizar KPIs de governação**
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
 |---|---|---|---|
-| Auditoria | Ciclo trimestral de medição de KPIs | Gestão Executiva + GRC / Compliance | Conforme ciclo da US |
+| Auditoria | Ciclo de reporte de KPIs | Gestão Executiva + GRC / Compliance | Conforme a Política 35 §5: anual (L1), semestral (L2), trimestral (L3) |
 
 ---
 
@@ -243,6 +273,7 @@ Como **Procurement Officer**, quero **executar o fluxo formal de validação de 
 - [ ] Análise técnica por AppSec Engineer documentada  
 - [ ] Decisão formalizada (Aprovação / Rejeição / Exceção) registada em GRC  
 - [ ] Owner de Fornecedor designado e notificado  
+- [ ] Em L3: aprovação condicionada a SBOM (software desenvolvido), SLA de notificação de incidentes e cláusula de direito formal de auditoria (GOV-007; Política 33 §3.1 e §4.2)  
 
 :::
 
@@ -251,7 +282,7 @@ Como **Procurement Officer**, quero **executar o fluxo formal de validação de 
 **Proporcionalidade.**  
 | L1 | L2 | L3 |
 |----|----|----|
-| Obrigatório (questionário ou checklist) | Obrigatório | Obrigatório |
+| Obrigatório (questionário ou checklist) | Obrigatório | Obrigatório + SBOM, SLA de notificação de incidentes e direito formal de auditoria |
 
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
@@ -269,18 +300,23 @@ Como **Procurement Officer**, quero **executar o fluxo formal de validação de 
 
 :::userstory
 **História.**   
-Como **AppSec Engineer**, quero **revisar e reavaliar exceções e compensações de forma periódica**, para **garantir que o risco residual continua mitigado e que compensações permanecem eficazes**.  
+Como **AppSec Engineer**, quero reavaliar as exceções quando um evento muda o seu pressuposto e rever periodicamente o conjunto das exceções ativas de cada aplicação, para que nenhuma exceção sobreviva ao contexto que a justificou.  
 
 **Critérios de aceitação (BDD).**  
-- **Dado** uma exceção ou compensação ativa com prazo de revisão  
-  **Quando** chega a data de revisão agendada (ou ocorre evento crítico)  
-  **Então** é reavaliada, revalidada, prorrogada ou encerrada  
+- **Dado** uma exceção ativa  
+  **Quando** ocorre um incidente ligado ao controlo, uma alteração de arquitetura ou de classificação, ou a release de go-live  
+  **Então** é reavaliada antes do prazo e mantida, encerrada ou escalada  
+- **Dado** o calendário da Política 05 §8 (L2 semestral, L3 trimestral)  
+  **Quando** chega a data  
+  **Então** o conjunto das exceções ativas da aplicação é revisto e o relatório vai ao owner de segurança  
 
 **Critérios de aceitação (DoD).**  
 - [ ] Calendário de revisão definido por criticidade (L3 trimestral, L2 semestral)  
 - [ ] Registo de exceção atualizado com nova data de revisão  
 - [ ] Reavaliação documentada (mantém-se, prolonga-se, encerra-se)  
 - [ ] Owner de Segurança notificado e decisão aprovada  
+- [ ] Exceção expirada sem reavaliação registada como incumprimento ativo e escalada para AppSec (Política 05 §8)  
+- [ ] Em L3, estado das exceções revisto na sprint review (Política 05 §9)  
 
 :::
 
@@ -319,7 +355,9 @@ Como **AppSec Engineer + Scrum Master / Team Lead**, quero **manter um repositó
 - [ ] Checklist por capítulo (02–13) incluído com estado binário (Sim/Não/Exceção)  
 - [ ] Evidência de validação ligada (links a relatórios, testes, scans, auditorias)  
 - [ ] Histórico de alterações mantido e auditável  
-- [ ] Atualizado por release relevante ou evento crítico  
+- [ ] Classificação da aplicação (nível e data da última classificação) e Tech Lead responsável registados ([Política 34 §3.1](/sbd-toe/assets/policies/policy-rastreabilidade-organizacional#31-formato-e-conteúdo-mínimo))  
+- [ ] Em L2/L3: ligação ao owner de segurança ([US-09](#us-09---designação-formal-de-owners-de-segurança-por-aplicação)), às exceções ativas ([US-01](#us-01---processo-formal-de-exceções-com-alçadas-por-nível-de-risco)) e aos fornecedores validados ([US-06](#us-06---execução-de-fluxo-formal-de-validação-de-fornecedores)) (GOV-008; Política 34 §3.1)  
+- [ ] Atualizado por release relevante, evento crítico ou mudança de risco (alteração de nível de criticidade, arquitetura ou owner; Política 34 §3.2)  
 
 :::
 
@@ -333,9 +371,9 @@ Como **AppSec Engineer + Scrum Master / Team Lead**, quero **manter um repositó
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
 |---|---|---|---|
-| Planeamento | Criação ou atualização do repositório; release relevante ou evento crítico | AppSec Engineer + Scrum Master / Team Lead + GRC / Compliance | Atualização por release ou 5 dias após evento crítico |
-| Execução | Criação ou atualização do repositório; release relevante ou evento crítico | AppSec Engineer + Scrum Master / Team Lead + GRC / Compliance | Atualização por release ou 5 dias após evento crítico |
-| Validação | Criação ou atualização do repositório; release relevante ou evento crítico | AppSec Engineer + Scrum Master / Team Lead + GRC / Compliance | Atualização por release ou 5 dias após evento crítico |
+| Planeamento | Criação ou atualização do repositório; release relevante, evento crítico ou mudança de risco | AppSec Engineer + Scrum Master / Team Lead + GRC / Compliance | Atualização por release ou 5 dias após evento crítico |
+| Governação | Criação ou atualização do repositório; release relevante, evento crítico ou mudança de risco | AppSec Engineer + Scrum Master / Team Lead + GRC / Compliance | Atualização por release ou 5 dias após evento crítico |
+| Validação | Criação ou atualização do repositório; release relevante, evento crítico ou mudança de risco | AppSec Engineer + Scrum Master / Team Lead + GRC / Compliance | Atualização por release ou 5 dias após evento crítico |
 
 **Ligações úteis.**  
 - [Controlo Sistemático das Práticas SbD-ToE](./addon/controlos-praticas-sbd)
@@ -436,16 +474,18 @@ Como **CISO + Gestão Executiva**, quero **consolidar e reportar KPIs de governa
   **Então** KPIs são calculados, visualizados e reportados à direção  
 
 **Critérios de aceitação (DoD).**  
-- [ ] KPIs definidos (ex: % aplicações com rastreabilidade, % exceções resolvidas, % fornecedores auditados, nível maturidade SAMM/SSDF)  
+- [ ] KPIs definidos (ex: % aplicações com rastreabilidade, % exceções resolvidas, % fornecedores auditados, nível maturidade SAMM/SSDF), incluindo pelo menos: exceções ativas por domínio, % aplicações com owner atribuído, % contratos com cláusulas de segurança (GOV-011)  
+- [ ] Targets dos KPIs aprovados pelo CISO / Gestão Executiva ([Política 35 §9](/sbd-toe/assets/policies/policy-kpis-governacao#9-responsabilidades)); desvios face aos thresholds geram ação corretiva, de imediato nos thresholds de intervenção da Política 35 §6 (GOV-011)  
 - [ ] Dashboard configurado com métricas por capítulo e por aplicação  
 - [ ] Dados agregados de todos os projetos, equipas e fornecedores  
 - [ ] Relatório consolidado entregue à Gestão Executiva, CISO e GRC  
 - [ ] Tendências identificadas e recomendações incluídas  
 - [ ] Histórico mantido para análise evolutiva  
+- [ ] Em L3: avaliação de maturidade (OWASP SAMM, NIST SSDF ou equivalente) pelo menos anual, documentada e comparada com a anterior, com plano de evolução com metas, owners e prazos, apresentada à Gestão Executiva (GOV-012; [Política 35 §7](/sbd-toe/assets/policies/policy-kpis-governacao#7-avaliação-de-maturidade))  
 
 :::
 
-**Artefactos & evidências.** Dashboard de KPIs, Relatório consolidado trimestral/semestral, Histórico de tendências, Análise executiva  
+**Artefactos & evidências.** Dashboard de KPIs, Relatório consolidado trimestral/semestral, Histórico de tendências, Análise executiva, Registo de ações corretivas por desvio, Avaliação anual de maturidade e plano de evolução (L3)  
 
 **Proporcionalidade.**  
 | L1 | L2 | L3 |
@@ -457,6 +497,7 @@ Como **CISO + Gestão Executiva**, quero **consolidar e reportar KPIs de governa
 |---|---|---|---|
 | Auditoria | Conforme a Política 35: anual (L1), semestral (L2), trimestral (L3) | GRC / Compliance + AppSec Engineer + CISO | Relatório publicado 5 dias após fim do período |
 | Operação | Conforme a Política 35: anual (L1), semestral (L2), trimestral (L3) | GRC / Compliance + AppSec Engineer + CISO | Relatório publicado 5 dias após fim do período |
+| Auditoria | Avaliação de maturidade, em L3 | GRC / Compliance + AppSec Engineer + CISO | Pelo menos anual; resultado no relatório anual à Gestão Executiva (Política 35 §7) |
 
 **Ligações úteis.**  
 - [Governação e Maturidade](./addon/governancao-maturidade)
@@ -478,7 +519,7 @@ Como **CISO + AppSec Engineer**, quero **formalizar e documentar o modelo de gov
 
 **Critérios de aceitação (DoD).**  
 - [ ] Documento formal de "Política de Governação de Segurança SbD-ToE" aprovado por direção  
-- [ ] Níveis de alçada definidos explicitamente: L1 (Gestor Aplicação), L2 (AppSec + Gestor), L3 (CISO + AppSec + Direção)  
+- [ ] Níveis de alçada definidos por nível (L1–L3) e por severidade, conforme a [Política 05 §6](/sbd-toe/assets/policies/policy-gestao-excecoes#6-alçadas-de-aprovação-por-nível-e-severidade) (exceções) e a [Política 03 §7](/sbd-toe/assets/policies/policy-aceitacao-risco#7-alçadas-de-aprovação) (aceitação de risco)  
 - [ ] Papéis e responsabilidades mapeados por função (Dev, AppSec, Gestão, Jurídico, GRC, CISO)  
 - [ ] Template de registo de decisão criado (Jira / SharePoint / Git) com campos obrigatórios  
 - [ ] Fluxo de escalação documentado com SLAs por nível  
@@ -492,13 +533,13 @@ Como **CISO + AppSec Engineer**, quero **formalizar e documentar o modelo de gov
 **Proporcionalidade.**  
 | L1 | L2 | L3 |
 |----|----|----|
-| Obrigatório (modelo aprovado pela direção) | Obrigatório (+ alçadas por nível) | Obrigatório |
+| Obrigatório (modelo aprovado pela direção, com as alçadas das Políticas 05 §6 e 03 §7) | Obrigatório | Obrigatório |
 
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
 |---|---|---|---|
 | Planeamento | Arranque SbD-ToE, revisão anual, mudança organizacional | CISO + AppSec Engineer + GRC / Compliance + Jurídico | Publicação em 2 semanas |
-| Execução | Arranque SbD-ToE, revisão anual, mudança organizacional | CISO + AppSec Engineer + GRC / Compliance + Jurídico | Publicação em 2 semanas |
+| Governação | Arranque SbD-ToE, revisão anual, mudança organizacional | CISO + AppSec Engineer + GRC / Compliance + Jurídico | Publicação em 2 semanas |
 
 **Ligações úteis.**  
 - [Modelo de Governação](./addon/modelo-governancao)
@@ -541,7 +582,7 @@ Como **AppSec Engineer + Scrum Master / Team Lead**, quero **manter um checklist
 | Fase | Trigger | Responsável | SLA |
 |---|---|---|---|
 | Planeamento | Release relevante, evento crítico, ciclo programado (trimestral/semestral/anual) | AppSec Engineer (validação) + Scrum Master / Team Lead (preenchimento) + GRC / Compliance (consolidação) | Atualização em 5 dias úteis após trigger |
-| Execução | Release relevante, evento crítico, ciclo programado (trimestral/semestral/anual) | AppSec Engineer (validação) + Scrum Master / Team Lead (preenchimento) + GRC / Compliance (consolidação) | Atualização em 5 dias úteis após trigger |
+| Governação | Release relevante, evento crítico, ciclo programado (trimestral/semestral/anual) | AppSec Engineer (validação) + Scrum Master / Team Lead (preenchimento) + GRC / Compliance (consolidação) | Atualização em 5 dias úteis após trigger |
 | Validação | Release relevante, evento crítico, ciclo programado (trimestral/semestral/anual) | AppSec Engineer (validação) + Scrum Master / Team Lead (preenchimento) + GRC / Compliance (consolidação) | Atualização em 5 dias úteis após trigger |
 | Auditoria | Release relevante, evento crítico, ciclo programado (trimestral/semestral/anual) | AppSec Engineer (validação) + Scrum Master / Team Lead (preenchimento) + GRC / Compliance (consolidação) | Atualização em 5 dias úteis após trigger |
 
@@ -650,7 +691,7 @@ Como **CISO + Training Manager**, quero **definir e executar trilho de formaçã
 **Critérios de aceitação (BDD).**  
 - **Dado** um contractor novo contratado  
   **Quando** trilho de formação é atribuído em LMS  
-  **Então** deve completar cursos obrigatórios, passar quiz, e ter registo consolidado antes de acesso real  
+  **Então** deve completar os cursos obrigatórios do nível, passar o quiz (score mínimo 80%, em L2/L3) e ter registo consolidado antes de acesso real  
 
 **Critérios de aceitação (DoD).**  
 - [ ] Trilho de formação definido por perfil (Developer, DevOps, QA, Arquitetura, etc.) com duração estimada  
@@ -661,27 +702,30 @@ Como **CISO + Training Manager**, quero **definir e executar trilho de formaçã
     - **[O4] CI/CD Security & Artefacts** (1h) → Cap. 07 (se DevOps)  
     - **[O5] Incident Response Basics** (1h) → Cap. 12  
     - **[O6] Supply Chain & Dependências** (1h) → Cap. 05 (se envolvido com builds)  
-- [ ] Quiz de avaliação por curso (score mínimo 80%) completado  
+- [ ] Em L2/L3: quiz de avaliação por curso (score mínimo 80%) completado ([Política 33 §5.1](/sbd-toe/assets/policies/policy-contratacao-segura#51-processo-de-onboarding))  
 - [ ] Registo centralizado atualizado (LMS ou Confluence) com datas, scores, validador  
-- [ ] SLA de conclusão comunicado ao contractor: Máximo **5 dias úteis antes de data de início**  
+- [ ] Termo de responsabilidade e confidencialidade assinado antes do acesso, em todos os níveis ([Política 33 §5.1](/sbd-toe/assets/policies/policy-contratacao-segura#51-processo-de-onboarding))  
+- [ ] SLA de conclusão comunicado ao contractor: o prazo de sign-off da [US-15](#us-15---preparação-técnica-e-validação-de-contractors-pré-acesso)  
 - [ ] Notificação automática enviada se SLA em risco (ex.: 2 dias antes da deadline)  
-- [ ] Sign-off de "formação completa" fornecido ao AppSec Engineer (libera acesso técnico)  
+- [ ] Em L2/L3: sign-off de "formação completa" fornecido ao AppSec Engineer (libera acesso técnico); em L1, o acesso técnico depende do termo assinado ([Política 33 §5.2](/sbd-toe/assets/policies/policy-contratacao-segura#52-bloqueio-de-acesso))  
 - [ ] Histórico mantido conforme a [Política 33](/sbd-toe/assets/policies/policy-contratacao-segura#8-registo-e-rastreabilidade) (duração do contrato + 1 ano em L1 e L2; duração do contrato + 3 anos em L3)  
 
 :::
 
 **Artefactos & evidências.** Trilho de formação definido por perfil, LMS enrollment, Quiz completion records, Sign-off de conclusão, SLA compliance checklist, Notificações enviadas
 
+> **Referência:** Os níveis do trilho, do quiz e do termo seguem a [Política 33 §5.1](/sbd-toe/assets/policies/policy-contratacao-segura#51-processo-de-onboarding): trilho recomendado em L1, quiz de 80% obrigatório em L2 e L3, termo em todos os níveis. O [`GOV-013`](./addon/catalogo-requisitos-governanca) fixa o *sign-off* antes do acesso e o registo rastreável.
+
 **Proporcionalidade.**  
 | L1 | L2 | L3 |
 |----|----|----|
-| Obrigatório (onboarding equivalente ao dos colaboradores, concluído antes do acesso) | Obrigatório | Obrigatório + 80% score requerido |
+| Recomendado (proporcional ao perfil de acesso) + termo de responsabilidade e confidencialidade obrigatório | Obrigatório + 80% score requerido | Obrigatório + 80% score requerido |
 
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
 |---|---|---|---|
-| Planeamento | Contractor aprovado (fim US-06/US-15) | AppSec Engineer (validação de conclusão) + Training Manager (coordenação do trilho; rastreabilidade RH) | Formação completa antes de acesso real; Notificação: Semanais se em risco, daily se `<`3 dias |
-| Execução | Contractor aprovado (fim US-06/US-15) | AppSec Engineer (validação de conclusão) + Training Manager (coordenação do trilho; rastreabilidade RH) | Formação completa antes de acesso real; Notificação: Semanais se em risco, daily se `<`3 dias |
+| Planeamento | Contractor aprovado (fim US-06/US-15) | AppSec Engineer (validação de conclusão) + Training Manager (coordenação do trilho; rastreabilidade RH) | Em L2/L3, formação completa antes de acesso real; em L1, termo assinado antes do acesso; Notificação: Semanais se em risco, daily se `<`3 dias |
+| Governação | Contractor aprovado (fim US-06/US-15) | AppSec Engineer (validação de conclusão) + Training Manager (coordenação do trilho; rastreabilidade RH) | Em L2/L3, formação completa antes de acesso real; em L1, termo assinado antes do acesso; Notificação: Semanais se em risco, daily se `<`3 dias |
 
 **Ligações úteis.**  
 - [Cap. 13 - Formação e Onboarding](/sbd-toe/sbd-manual/formacao-onboarding/aplicacao-lifecycle)  
@@ -719,6 +763,7 @@ Como **Security Champion + RH / PeopleOps + DevOps / SRE**, quero **executar pro
     - Secrets (API keys, passwords) rotacionados  
 - [ ] Last backup de trabalho do contractor realizado (ex.: clone de repos privados)  
 - [ ] Sign-off formal de "offboarding completo" registado em GRC com timestamp  
+- [ ] Retirada de acessos também para membros de equipa internos que saem da organização, nos prazos da [Política 33 §7.2](/sbd-toe/assets/policies/policy-contratacao-segura#72-prazos-de-offboarding) (GOV-017)  
 - [ ] Reminder legal enviado ao contractor: Confidentiality obligations continuam pós-término (duração, consequências)  
 - [ ] Relatório de offboarding arquivado por 5 anos ([Política 33](/sbd-toe/assets/policies/policy-contratacao-segura#8-registo-e-rastreabilidade))  
 
@@ -794,51 +839,61 @@ Como **AppSec Engineer + Operações (Ops)**, quero **monitorizar continuamente 
 
 ---
 
-### US-19 - Revisão Trimestral de Acesso de Contractors (Least Privilege) {#us-19---revisão-trimestral-de-acesso-de-contractors-least-privilege}
-**Contexto.** Contractors ganham acesso inicial, mas permissões acumulam ao longo do tempo ("acesso creep"). Sem revisão periódica, principle of least privilege é violado.
+### US-19 - Revisão Periódica de Acesso: Contractors, Identidades Internas e Contas Privilegiadas (Least Privilege) {#us-19---revisão-trimestral-de-acesso-de-contractors-least-privilege}
+**Contexto.** Contractors e colaboradores ganham acesso inicial, mas permissões acumulam ao longo do tempo ("acesso creep"). Uma conta de administração comprometida vale mais do que muitas contas de utilizador. Sem revisão periódica por tipo de identidade, principle of least privilege é violado.
 
 :::userstory
 **História.**   
-Como **Security Champion + DevOps / SRE + Tech Lead**, quero **revisar trimestralmente acesso de contractors em ativo, validando que têm apenas acesso necessário ao projeto**, para **manter principle of least privilege, reduzir risco de acesso excessivo, e remover acesso obsoleto**.
+Como **Security Champion + DevOps / SRE + Tech Lead**, quero **revisar periodicamente, na cadência de cada tipo de identidade, o acesso de contractors em ativo, das identidades internas e das contas privilegiadas e de administração dos sistemas de suporte, validando que têm apenas acesso necessário ao projeto**, para **manter principle of least privilege, reduzir risco de acesso excessivo, e remover acesso obsoleto**.
 
 **Critérios de aceitação (BDD).**  
-- **Dado** contractors ativos com acesso a sistemas (repos, CI/CD, databases, cloud)  
-  **Quando** ciclo trimestral de revisão chega  
+- **Dado** identidades ativas com acesso a sistemas (repos, CI/CD, databases, cloud IAM, VPN): contractors, identidades internas e contas privilegiadas e de administração  
+  **Quando** chega o ciclo de revisão do tipo de identidade (contractors: semestral em L1, trimestral em L2/L3; identidades internas: anual em L1, semestral em L2, trimestral em L3; contas privilegiadas e de administração: trimestral em todos os níveis)  
   **Então** acesso é validado com Tech Lead, e acesso excessivo é removido no mesmo dia  
+- **Dado** uma conta privilegiada ou de administração dos sistemas de suporte (produção, cloud, CI/CD, bases de dados, consolas de administração)  
+  **Quando** é revista  
+  **Então** confirma-se que é dedicada e individual, separada da conta de uso corrente, com autenticação multifator e registo das ações  
 
 **Critérios de aceitação (DoD).**  
-- [ ] Lista de contractors ativos extraída de sistemas (Git orgs, Jira, VPN, Cloud IAM, databases)  
-- [ ] Por cada contractor:  
+- [ ] Lista de identidades ativas extraída de sistemas (Git orgs, Jira, VPN, Cloud IAM, databases), por tipo: contractors, identidades internas, contas privilegiadas e de administração  
+- [ ] Calendário por tipo de identidade: contractors semestral (L1) e trimestral (L2/L3); identidades internas anual (L1), semestral (L2) e trimestral (L3); contas privilegiadas e de administração trimestral em todos os níveis (GOV-014)  
+- [ ] Por cada identidade:  
     - Acesso listado em detalhe (repositórios, CI/CD pipelines, databases, cloud resources, etc.)  
     - Tech Lead valida cada acesso: **Necessário para projeto atual?** (Sim/Não/Modificar)  
     - Se **Não necessário:** acesso removido no mesmo dia  
     - Se **Modificar:** novo scope configurado, antigo revogado  
     - Se **Sim:** mantém-se com confirmação datada  
+- [ ] Contas privilegiadas e de administração dos sistemas de suporte dedicadas e individuais, separadas das de uso corrente, com autenticação multifator e registo das ações (GOV-016)  
+- [ ] Em L2/L3: acesso privilegiado concedido por necessidade e limitado no tempo (*just-in-time*); acesso de emergência (*break-glass*) registado e revisto; consolas de administração restritas a quem administra (GOV-016)  
+- [ ] Em L3: gestão de acessos privilegiados automatizada (PAM) e registo das sessões privilegiadas (GOV-016)  
+- [ ] Ligações de prestadores autorizadas e limitadas no tempo (GOV-016)  
 - [ ] Checklist de revisão preenchido e assinado digitalmente por Tech Lead + Security Champion  
-- [ ] Notificação enviada a cada contractor informando resultado da revisão  
+- [ ] Notificação enviada a cada titular informando resultado da revisão  
 - [ ] Se acesso removido: notificação clara indicando motivo e data de conclusão  
 - [ ] Registo de mudanças documentado em audit trail (Git logs, IAM change log, etc.)  
 - [ ] Relatório consolidado (% de acesso mantido, % removido) entregue ao AppSec Engineer  
 
 :::
 
-**Artefactos & evidências.** Lista de contractors e acesso, Checklist assinado, Notificações enviadas, Git/IAM logs de mudanças, Relatório consolidado, Sign-off
+**Artefactos & evidências.** Lista de identidades e acesso por tipo, Checklist assinado, Notificações enviadas, Git/IAM logs de mudanças, Registo de acessos privilegiados e de *break-glass*, Relatório consolidado, Sign-off
+
+> **Referência:** O `GOV-016` cobre as contas privilegiadas e de administração dos sistemas que suportam a aplicação; o que a própria aplicação impõe aos seus administradores é do [Cap. 02](/sbd-toe/sbd-manual/requisitos-seguranca/aplicacao-lifecycle) (`ACC-004`, `AUT-001`). As cadências das identidades internas e das contas privilegiadas são escolha do Manual (`GOV-014`).
 
 **Proporcionalidade.**  
 | L1 | L2 | L3 |
 |----|----|----|
-| Semestral | Trimestral | Trimestral |
+| Contractors semestral; internas anual; privilegiadas trimestral (contas dedicadas, MFA, registo das ações) | Contractors e privilegiadas trimestral; internas semestral; + *just-in-time* e *break-glass* registado | Todas trimestral; + PAM e registo das sessões privilegiadas |
 
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
 |---|---|---|---|
-| Validação | Calendário (trimestral), Mudança de projeto, Incidente | Security Champion (coordenação) + Tech Lead (validação de necessidade) + DevOps / SRE (mudanças técnicas) | Revisão iniciada e completada em **1 semana** |
+| Validação | Calendário por tipo de identidade (contractors: semestral L1, trimestral L2/L3; internas: anual L1, semestral L2, trimestral L3; privilegiadas: trimestral), Mudança de projeto, Incidente | Security Champion (coordenação) + Tech Lead (validação de necessidade) + DevOps / SRE (mudanças técnicas) | Revisão iniciada e completada em **1 semana** |
 
 **Ligações úteis.**  
 - [Preparação Técnica - US-15](#us-15---preparação-técnica-e-validação-de-contractors-pré-acesso)  
 - [Offboarding - US-17](#us-17---offboarding-seguro-de-contractors-e-rescisão-de-fornecedores)  
 - [Requisitos de Autenticação e Acesso - Cap. 02](/sbd-toe/sbd-manual/requisitos-seguranca/aplicacao-lifecycle)  
-- Grounding canónico: [`GOV-014`](./addon/catalogo-requisitos-governanca)  
+- Grounding canónico: [`GOV-014`, `GOV-016`](./addon/catalogo-requisitos-governanca)  
 
 ---
 
@@ -909,6 +964,7 @@ Como **GRC / Compliance + Procurement** com apoio de **Jurídico**, quero que ca
   **Então** corre revisão (`appsec` + `grc`) antes do *cutover*; sem notificação adequada, dispara revisão proactiva
 
 **Checklist.**
+- [ ] Cláusulas universais da [US-02](#us-02---cláusulas-contratuais-de-segurança) (Política 33 §4.1) aplicadas em todos os níveis: o provedor de modelos é um fornecedor
 - [ ] *Data retention*: declarada (preferência zero retention para dados sensíveis); compatível com a classificação de dados que o sistema envia
 - [ ] *Training opt-out*: contratualizado quando aplicável; declarado quando "opt-out por defeito"
 - [ ] **Localização de processamento**: documentada; conforme RGPD Art. 44–49 quando há dados pessoais; cláusulas para *international transfers* quando aplicável
@@ -931,7 +987,7 @@ Como **GRC / Compliance + Procurement** com apoio de **Jurídico**, quero que ca
 **⚖️ Proporcionalidade.**
 | Nível | Obrigatório? | Ajustes |
 |---|---|---|
-| L1 | Recomendado | Cláusulas mínimas: localização + zero retention para dados sensíveis |
+| L1 | Recomendado (cláusulas próprias de IA; Política 33 §10.7, Política 39 §8, DEP-014) | Localização + zero retention para dados sensíveis; as cláusulas universais da [US-02](#us-02---cláusulas-contratuais-de-segurança) (Política 33 §4.1) já são obrigatórias |
 | L2 | Sim | Cláusulas detalhadas: retention, opt-out, localização, SLA, audit rights básico |
 | L3 | Sim | Cláusulas detalhadas + audit rights operacionais + AI Act art. 53.º (e art. 55.º, se o modelo tiver risco sistémico) quando GPAI; revisão Legal obrigatória |
 
@@ -940,7 +996,7 @@ Como **GRC / Compliance + Procurement** com apoio de **Jurídico**, quero que ca
 |---|---|---|---|
 | Pré-onboarding | Adopção de novo provedor AI | GRC / Compliance + Procurement + Jurídico | Antes do uso operacional |
 | Operação | Notificação de mudança pelo provedor | AppSec Engineer + GRC / Compliance | Conforme SLA contratual; pré-*cutover* |
-| Revisão periódica | Cadência por nível de risco | GRC / Compliance | L1 anual / L2 semestral / L3 trimestral |
+| Revisão periódica | Cadência por nível de risco | GRC / Compliance | L1 anual / L2 semestral / L3 trimestral; é a revisão das cláusulas do provedor, distinta da reavaliação geral de fornecedores (Política 33 §10.7) |
 | Descontinuação | Provider removido da lista | GRC / Compliance + DevOps / SRE | Plano de migração antes da remoção operacional |
 
 **Ligações úteis.**
@@ -1002,6 +1058,63 @@ Como **GRC / Compliance** com apoio de **CISO + Gestão Executiva**, quero **man
 
 ---
 
+### US-23 - Divulgação coordenada de vulnerabilidades {#us-23---divulgação-coordenada-de-vulnerabilidades}
+
+As vulnerabilidades que chegam de fora não passam pelos scanners internos: sem um canal conhecido e prazos de resposta, perdem-se ou tornam-se públicas antes da correção.
+
+**Contexto.** O `GOV-015` (obrigatório desde L1) exige uma política de divulgação coordenada de vulnerabilidades publicada, com o âmbito dos sistemas abrangidos e um canal de receção de relatos externos (p. ex. `security.txt` segundo o RFC 9116, ou endereço dedicado); a receção é acusada e a avaliação inicial é feita em prazos definidos (escolha do Manual: acusação em 5 dias úteis, avaliação inicial em 15 dias). Os relatos confirmados são tratados como findings, os utilizadores afetados são informados da correção ou da mitigação e a divulgação é coordenada com o autor do relato. A política não obriga a recompensas (*bug bounty*).
+
+:::userstory
+**História.**
+Como **AppSec Engineer**, com o **GRC / Compliance**, quero publicar um canal de receção de vulnerabilidades e tratar cada relato externo com prazos definidos, para que nenhum relato se perca nem se torne público antes da correção, e os utilizadores afetados sejam informados da correção ou da mitigação.
+
+**Critérios de aceitação (BDD).**
+- **Dado** uma aplicação a caminho do go-live
+  **Quando** a release é preparada
+  **Então** a política de divulgação coordenada e o canal de receção estão publicados, com o âmbito dos sistemas abrangidos
+- **Dado** um relato externo recebido
+  **Quando** decorrem os prazos definidos
+  **Então** a receção é acusada em 5 dias úteis e a avaliação inicial é feita em 15 dias
+- **Dado** um relato confirmado
+  **Quando** é registado
+  **Então** é tratado como finding, com os SLA da Política 19 §4.3, e a divulgação é coordenada com o autor do relato
+- **Dado** uma vulnerabilidade relatada que está a ser ativamente explorada
+  **Quando** é confirmada
+  **Então** o GRC / Compliance decide o trilho de notificação regulatória da Política 32 §6
+
+**Checklist.**
+- [ ] Política de divulgação coordenada publicada, com o âmbito dos sistemas abrangidos
+- [ ] Canal de receção publicado (`security.txt` segundo o RFC 9116, ou endereço dedicado)
+- [ ] Receção acusada em 5 dias úteis e avaliação inicial em 15 dias
+- [ ] Relatos confirmados tratados como findings, com os SLA da Política 19 §4.3
+- [ ] Utilizadores afetados informados da correção ou da mitigação
+- [ ] Divulgação coordenada com o autor do relato
+- [ ] Vulnerabilidade ativamente explorada encaminhada ao GRC / Compliance para o trilho da Política 32 §6
+
+:::
+
+**Artefactos & evidências.** Política de divulgação coordenada publicada; `security.txt` ou endereço dedicado; registo de relatos com datas de receção, acusação e avaliação inicial; findings ligados aos relatos confirmados; comunicação aos utilizadores afetados; decisão do GRC / Compliance sobre a notificação regulatória, quando aplicável.
+
+> **Referência:** Os prazos de acusação e de avaliação inicial são escolha do Manual (`GOV-015`); um regime aplicável pode fixar outros. A gestão dos findings segue o Cap. 10 (`TST-003`) e a notificação regulatória a [Política 32 §6](/sbd-toe/assets/policies/policy-irp#6-notificação-regulatória).
+
+**Proporcionalidade L1–L3.**
+| L1 | L2 | L3 |
+|----|----|----|
+| Obrigatório | Obrigatório | Obrigatório |
+
+**Integração no SDLC.**
+| Fase | Trigger | Responsável | SLA |
+|------|---------|-------------|-----|
+| Release | Preparação do go-live | AppSec Engineer + GRC / Compliance | Canal e política publicados antes do go-live |
+| Operação | Relato externo recebido | AppSec Engineer | Acusação em 5 dias úteis; avaliação inicial em 15 dias; correção pelos SLA da Política 19 §4.3 |
+| Operação | Vulnerabilidade relatada ativamente explorada | GRC / Compliance | Conforme a Política 32 §6 |
+
+**Ligações úteis.**
+- [Catálogo de Requisitos de Governação (GOV-015)](/sbd-toe/sbd-manual/governanca-contratacao/addon/catalogo-requisitos-governanca)
+- [Política de Estratégia de Testes (§4.3)](/sbd-toe/assets/policies/policy-estrategia-testes#43-slas-de-triagem-e-resolução)
+
+---
+
 ## 📦 Artefactos esperados {#-artefactos-esperados}
 
 | Artefacto | Evidência |
@@ -1020,6 +1133,7 @@ Como **GRC / Compliance** com apoio de **CISO + Gestão Executiva**, quero **man
 | Política de Governação SbD-ToE | Documento aprovado, Níveis de alçada, Template de decisão |
 | Checklist de conformidade centralizado | Ficheiro versionado por app (YAML/MD), Git history |
 | Calendário de reavaliação de fornecedores | Planeamento trimestral/semestral/anual, Notificações automáticas |
+| Política de divulgação coordenada e canal de receção | `security.txt` ou endereço dedicado, registo de relatos com prazos |
 
 ---
 
@@ -1027,26 +1141,27 @@ Como **GRC / Compliance** com apoio de **CISO + Gestão Executiva**, quero **man
 
 | Prática | L1 | L2 | L3 |
 |---------|----|----|----|
-| Exceções formais com alçadas | Obrigatório (registo formal; aprovação pelo gestor da aplicação) | Obrigatório | Obrigatório |
-| Cláusulas contratuais | Obrigatório (cláusulas mínimas) | Obrigatório | Obrigatório + auditorias |
+| Exceções formais com alçadas | Obrigatório (registo formal; alçada da Política 05 §6) | Obrigatório | Obrigatório |
+| Cláusulas contratuais | Obrigatório (cláusulas mínimas) | Obrigatório + notificação prévia de alterações (SaaS e API) | Obrigatório + auditorias + notificação prévia de alterações (SaaS e API) |
 | Validação contínua de fornecedores | Opcional | Obrigatório (anual) | Obrigatório |
 | Rastreabilidade organizacional | Básico | Obrigatório | Obrigatório |
 | KPIs de governação | Básico | Obrigatório | Obrigatório |
-| Fluxo formal de validação fornecedores | Obrigatório (questionário ou checklist) | Obrigatório | Obrigatório |
+| Fluxo formal de validação fornecedores | Obrigatório (questionário ou checklist) | Obrigatório | Obrigatório + SBOM, SLA de notificação de incidentes e direito formal de auditoria |
 | Revisão contínua de exceções | Básico | Obrigatório | Obrigatório |
 | Repositório de conformidade por app | Básico | Obrigatório | Obrigatório |
 | Designação formal de owners de segurança | Obrigatório | Obrigatório | Obrigatório |
 | Validação periódica de conformidade | Anual | Semestral | Trimestral |
 | KPIs de maturidade e reporta executiva | Básico | Obrigatório | Obrigatório |
-| Modelo formal de governação | Obrigatório (modelo aprovado pela direção) | Obrigatório (+ alçadas por nível) | Obrigatório |
+| Modelo formal de governação | Obrigatório (modelo aprovado pela direção, com as alçadas das Políticas 05 §6 e 03 §7) | Obrigatório | Obrigatório |
 | Checklist centralizado por capítulo | Básico | Obrigatório | Obrigatório |
 | Reavaliação de fornecedores pós-onboarding | Anual | Anual / evento crítico | Semestral / evento crítico |
 | **Preparação técnica de contractors** | Básico | Obrigatório | Obrigatório + quiz validado |
-| **Trilho de formação pré-acesso** | Básico | Obrigatório | Obrigatório + 80% score |
+| **Trilho de formação pré-acesso** | Básico | Obrigatório + 80% score | Obrigatório + 80% score |
 | **Offboarding seguro** | Básico | Obrigatório | Obrigatório + audit trail |
 | **Monitorização contínua de fornecedores** | Não | Recomendado | Obrigatório |
-| **Revisão trimestral de acesso (contractors)** | Semestral | Trimestral | Trimestral |
+| **Revisão periódica de acesso (contractors, internas, privilegiadas)** | Contractors semestral; internas anual; privilegiadas trimestral | Contractors e privilegiadas trimestral; internas semestral | Trimestral |
 | **Feedback pós-projeto** | Opcional | Recomendado | Obrigatório |
+| **Divulgação coordenada de vulnerabilidades** | Obrigatório | Obrigatório | Obrigatório |
 
 ---
 

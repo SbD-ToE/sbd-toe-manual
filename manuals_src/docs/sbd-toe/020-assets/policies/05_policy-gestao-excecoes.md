@@ -95,7 +95,7 @@ Esta política aplica-se a toda a organização e cobre exceções originadas em
 |---|---|---|---|
 | Low | Tech Lead | AppSec Engineer | AppSec Engineer |
 | Medium | AppSec Engineer | AppSec Engineer | AppSec Engineer + GRC |
-| High | AppSec Engineer | AppSec Engineer + Gestão de Produto | CISO |
+| High | AppSec Engineer | AppSec Engineer + Product Owner | CISO |
 | Critical | Não recomendado | CISO | Não aceitável como exceção |
 
 :::warning

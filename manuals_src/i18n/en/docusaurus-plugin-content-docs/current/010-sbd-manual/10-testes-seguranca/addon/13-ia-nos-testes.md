@@ -6,16 +6,16 @@ tags: [genai, ia, testes, seguranca, triagem, regressao, fuzzing, evidencias, go
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/10-testes-seguranca/addon/13-ia-nos-testes.md
-  source_sha256: 37bb6648e760a30a67d8a299d52fc659a611b44323e0d12bb3f5e0b737488b5b
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
-  target_sha256: d1deb28809da0cb0bc7f5a3b1dde1f15509b79a57e9fb7bce98c32d61c5c24ef
-  engine: claude-fable-5-1
+  source_sha256: 134387fbce7313f91bce533462be14b0dc2437c9a20e96a124550385205fe740
+  source_commit: 64320c3afdf0c71981d02b0408c2893115fc4983
+  target_sha256: 20a88786f4f2abd325296bfbb7d6c9f3c0d1429e96b476fdc4f9db3d13bd00d0
+  engine: claude-opus-5-5
   prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
-  glossary_keys: [avaliacao, chapter_role, como_fazer, deterministic, framework_source_corpus, llm, oracle, practitioner_manual, provenance, requirement_runtime, traceability, transversal, validation_evaluation, verificacao_check, verification_taxonomy]
-  glossary_sha256: 009d6d5841417a1684e2755d8ea8dc52691d4084f7a03600c7c62fdc1b6ca2e4
-  translated_at: 2026-09-26T10:31:33Z
-  stamped_at: 2026-09-26T18:35:13Z
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
+  glossary_keys: [avaliacao, chapter_role, como_fazer, deterministic, framework_source_corpus, llm, oracle, plain_rag, practitioner_manual, provenance, requirement_runtime, traceability, transversal, validation_evaluation, verificacao_check, verification_taxonomy]
+  glossary_sha256: c83981e90c460e821c0004addaf4b641e082e51e5d41506cd57ff763194cf332
+  translated_at: 2026-11-27T19:37:03Z
+  stamped_at: 2026-11-27T19:37:03Z
   reviewed_by: null
 ---
 
@@ -208,6 +208,8 @@ Any patch generated with AI:
 ### C5 - Continuous *eval suites* for agents in development and production {#c5-eval-suites}
 
 Controls C1–C4 cover the case in which **AI assists** whoever tests. When the system **includes an AI agent in production** (or when the agent is part of the testing process, e.g. an automated PR auditor), **the agent itself** needs to be tested — the same principle that applies to any other critical component. This class of tests is called *eval suites*; they do not replace SAST/DAST/SCA, they complement them for the agentic slice.
+
+The same applies to an **AI/ML component in production without an autonomy level** (e.g. RAG, chatbot): its behaviour changes with the model, the dataset or the *prompt* without the code changing. In that case, the following principles apply and proportionality is that of the application's criticality level, as set out in [Policy 39 §8](/sbd-toe/assets/policies/policy-ai-bom-supply-chain#8-proporcionalidade-por-nível-de-criticidade): the *eval suite* is recommended at L1 and mandatory at L2 and L3, as a *gate* on each major version change of the model, the dataset or the *prompt* (Policy 39 §5). The "Minimum composition by level" table, by autonomy level (A1–A4), applies to agents.
 
 #### Principles of *eval suites* {#princípios-das-eval-suites}
 

@@ -7,16 +7,16 @@ genia: us-format-normalization
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/03-threat-modeling/aplicacao-lifecycle.md
-  source_sha256: e67701bee73eb6cb6adb944b609328813c3665c0f0ce7df16cb6c5b6afcebb47
-  source_commit: 44d2d3451e163f3ad4ab710e3ee2ec8d02f9e02d
-  target_sha256: b550ee0b448a4195624a106e6352451fb059429dbd0f9d5821498de0952d60ab
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
+  source_sha256: 537fb35700fec7b9ffc7d64459e84169e593bdc79fc29281b60609aed22bef5a
+  source_commit: e4cfbae0c33dd9cec2357ddf40dd5d416194267a
+  target_sha256: c1c50c429b299445a32bc7e2c4930c8cd81c45c2757c88a296d384a3a430ba43
+  engine: claude-opus-5-5
+  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
-  glossary_keys: [audit_trail, avaliacao, chapter_role, como_fazer, cycle_iteration, deterministic, eu_startups, framework_source_corpus, gap_family, lifecycle_phase, llm, mapping, papel_suporte, plain_rag, practitioner_manual, requirement_runtime, risk_level, role_tech_lead, slug_threat_modeling, threat, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
-  glossary_sha256: b9e81e02eb64c52b49420a86d83285b20fc614a9727106cda2975cea0f68b2b7
-  translated_at: 2026-09-27T18:03:18Z
-  stamped_at: 2026-09-27T18:03:18Z
+  glossary_keys: [alcada, audit_trail, avaliacao, chapter_role, como_fazer, cycle_iteration, deterministic, eu_reasonably_foreseeable_misuse, eu_startups, framework_source_corpus, gap_family, lifecycle_phase, llm, mapping, papel_suporte, plain_rag, practitioner_manual, requirement_runtime, risk_level, role_juridico, role_juridico_dpo, role_tech_lead, slug_threat_modeling, threat, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
+  glossary_sha256: 6a1721932f7aa5389a64341743afad74960cbd1b24b02ee090f57ff3d2e5a3e8
+  translated_at: 2026-11-27T22:27:56Z
+  stamped_at: 2026-11-27T22:27:56Z
   reviewed_by: null
 ---
 
@@ -75,6 +75,7 @@ As **Software Architects** and **Scrum Master / Team Lead**, I want to create an
 **Checklist.**
 - [ ] Threat modelling session held  
 - [ ] DFDs created and documented  
+- [ ] At L2/L3: trust boundaries marked and justified; each sensitive data flow with origin, destination, channel and trust level; DFD aligned with the architecture in production, otherwise the model ceases to be valid (THR-002)  
 - [ ] Threats catalogued (STRIDE, LINDDUN, PASTA)  
 - [ ] Threats linked to mitigation requirements  
 - [ ] Evidence archived in the architecture repository
@@ -160,8 +161,9 @@ As **Software Architects** and **DevOps/SRE**, I want to update the threat model
 
 **Checklist.**
 - [ ] Significant change identified  
-- [ ] Threat model updated  
+- [ ] Threat model updated; at L2/L3, within a maximum of 30 days after the change trigger (THR-006)  
 - [ ] New threats recorded  
+- [ ] Threat model version referenced in the architecture artefacts and in the go-live process (THR-006)  
 - [ ] Evidence archived
 
 :::
@@ -180,7 +182,7 @@ As **Software Architects** and **DevOps/SRE**, I want to update the threat model
 **Integration into the SDLC.**
 | Phase | Trigger | Responsible | SLA |
 |---|---|---|---|
-| Refactor / Change | Significant change | Software Architects + Scrum Master / Team Lead | Before the release |
+| Refactor / Change | Significant change, incident originating in an unmodelled threat or new threat with relevant impact (Policy 08 §4.1; THR-006) | Software Architects + Scrum Master / Team Lead | Before promotion to production (Policy 08 §7); at L2/L3, within a maximum of 30 days after the trigger (THR-006) |
 
 **Useful links.**
 - 🔗 [SSDF Practices](https://csrc.nist.gov/publications/detail/sp/800-218/final)  
@@ -203,8 +205,8 @@ As an **AppSec Engineer** and **GRC/Compliance**, I want to document and formall
 **Checklist.**
 - [ ] Residual risk identified  
 - [ ] Justification documented  
-- [ ] Formal approval by AppSec  
-- [ ] Deadline and reassessment defined  
+- [ ] Formal approval by the approval authority of Policy 03 §7 (by level and severity; at L3 High, CISO)  
+- [ ] Deadline and reassessment defined (expiry under Policy 03 §8; TTL and alert under Policy 05 §7)  
 - [ ] Evidence attached to the risk repository
 
 :::
@@ -212,6 +214,8 @@ As an **AppSec Engineer** and **GRC/Compliance**, I want to document and formall
 **Artefacts & evidence.**
 - Artefact: `riscos/*.md` files  
 - Evidence: issue or PR with approval
+
+> **Reference:** The acceptance of residual risk follows the approval authority and the expiry of [Policy 03](/sbd-toe/assets/policies/policy-aceitacao-risco) (§7–§8), with the TTL and alert of Policy 05 §7; process in [14-US-01](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-01---processo-formal-de-exceções-com-alçadas-por-nível-de-risco). Acceptance linked to the classification of the application is in [US-08 of Ch. 01](/sbd-toe/sbd-manual/classificacao-aplicacoes/aplicacao-lifecycle#us-08---aceitação-de-risco-com-ttl-e-revalidação-obrigatória).
 
 **Proportionality by risk.**
 | Level | Mandatory? | Adjustments |
@@ -223,7 +227,7 @@ As an **AppSec Engineer** and **GRC/Compliance**, I want to document and formall
 **Integration into the SDLC.**
 | Phase | Trigger | Responsible | SLA |
 |---|---|---|---|
-| Planning/Release | Identification of an unmitigated risk | AppSec Engineer | Before go-live |
+| Planning/Release | Identification of an unmitigated risk | AppSec Engineer + approver from the approval authority of Policy 03 §7 | Before go-live |
 
 **Useful links.**
 - 🔗 [Exception management](/sbd-toe/sbd-manual/requisitos-seguranca/addon/gestao-excecoes) and [residual risk](/sbd-toe/sbd-manual/classificacao-aplicacoes/addon/risco-residual)  
@@ -390,7 +394,7 @@ As **Software Architects + AppSec Engineer**, I want to apply **LINDDUN** whenev
 **Integration into the SDLC.**
 | Phase | Trigger | Responsible | SLA |
 |:---|:---|:---|:---|
-| Design / Review | Presence of personal data | Software Architects + GRC / Compliance | Before design approval |
+| Design / Review | Presence of personal data | Software Architects + GRC / Compliance + Legal (DPO) (L3) | Before design approval |
 
 **Useful links.**
 - 🔗 [LINDDUN Framework](https://www.linddun.org/)  
@@ -415,7 +419,9 @@ As **Tech Lead** and **AppSec Engineer**, I want to formally approve the Threat 
 **Checklist.**
 - [ ] Scope, assumptions and limits documented
 - [ ] Threats identified with a decision per item (mitigate/accept/transfer/reject)
+- [ ] At L2/L3: each decision with a justification, an associated control or compensation and a named owner; a threat without a decision is treated as an active control gap (THR-004)
 - [ ] Links to requirements/mitigations created (e.g. `REQ-*`, `THREAT-*`)
+- [ ] At L2/L3: the test or review that validates each derived requirement references the originating threat ID (THR-005)
 - [ ] Minimum evidence attached (diagrams/versioning/decision)
 - [ ] Approval recorded (PR/issue/signature according to the process)
 
@@ -429,13 +435,13 @@ As **Tech Lead** and **AppSec Engineer**, I want to formally approve the Threat 
 | Level | Mandatory? | Adjustments |
 |---|---|---|
 | L1 | Optional | Lightweight approval (simple record) |
-| L2 | Yes | Formal approval by Tech Lead + AppSec Engineer |
+| L2 | Yes | Formal approval by Tech Lead + AppSec Engineer, with review by the AppSec Engineer before go-live (THR-007) |
 | L3 | Yes | Formal approval + independent review (segregation) |
 
 **Integration into the SDLC.**
 | Phase | Trigger | Responsible | SLA |
 |---|---|---|---|
-| Approval | Conclusion of the review of an updated Threat Model | Scrum Master / Team Lead + AppSec Engineer | Lightweight approval by simple record (L1); formal (L2); formal + independent review (L3) |
+| Approval | Conclusion of the review of an updated Threat Model | Scrum Master / Team Lead + AppSec Engineer | Lightweight approval by simple record (L1); formal, with review by the AppSec Engineer before go-live (L2); formal + independent review (L3) |
 
 ---
 
@@ -520,17 +526,17 @@ As a **Software Architect** and **AppSec Engineer**, I want to run the [agentic 
 **Proportionality by risk.**
 | Level | Mandatory? | Adjustments |
 |---|---|---|
-| L1 | Recommended for A1; mandatory for A2+ | Simplified DFD + short *threat library* (Top 3–5 *threats*) |
+| L1 | Recommended (Policy 08 §11; THR-001 and THR-008 only from L2) | Simplified DFD + short *threat library* (Top 3–5 *threats*) |
 | L2 | Mandatory for A1+ | Full DFD + the playbook's full *threat library* + anchored *mitigations* |
-| L3 | Mandatory for A1+ | Full DFD + *threat library* + independent `appsec` review + cross-reference with the AI Act cross-check where applicable |
+| L3 | Mandatory for A1+ | Full DFD + *threat library* + independent review by the AppSec Engineer + cross-reference with the AI Act cross-check where applicable |
 
 **Integration into the SDLC.**
 | Phase | Trigger | Responsible | SLA |
 |---|---|---|---|
 | Design | Introduction of the agent into the system | Software Architects + AppSec Engineer | Before activation of the *mandate* |
-| Level rise | Promotion A1→A2 or higher | `appsec` | Before the new activation |
-| Change of *tools* | Addition/removal in `tools_allowlist` | `appsec` | Before the *tool* enters into use |
-| Model change | Major version of the *provider* | `appsec` | Before the *cutover* |
+| Level increase | Promotion A1→A2 or higher | AppSec Engineer | Before the new activation |
+| Change of *tools* | Addition/removal in `tools_allowlist` | AppSec Engineer | Before the *tool* enters into use |
+| Model change | Major version of the *provider* | AppSec Engineer | Before the *cutover* |
 
 **Useful links.**
 - 🔗 [Full agentic playbook (Ch. 03)](./addon/metodologias-e-ferramentas#playbook-agentic)
@@ -563,6 +569,7 @@ As a **Software Architect** and **AppSec Engineer**, I want to extend the threat
 - [ ] Adversarial threats catalogued by canonical ID (ATLAS `AML.T*` / NIST AI 100-2 / OWASP LLM/ML Top 10)  
 - [ ] STRIDE/LINDDUN baseline complemented, not replaced  
 - [ ] Each non-eliminated threat linked to a control in a chapter of the manual  
+- [ ] At L2/L3, if the system generates or manipulates realistic images, video or audio: reasonably foreseeable misuse of the generated content modelled, and safeguards assessed with *red-team* exercises and content safety tests before each version (THR-008)  
 
 :::
 
@@ -571,13 +578,13 @@ As a **Software Architect** and **AppSec Engineer**, I want to extend the threat
 **Proportionality L1–L3.**  
 | L1 | L2 | L3 |
 |----|----|----|
-| Recommended: triage by OWASP LLM/ML Top 10 | Mandatory: full AI/ML framing + boundaries + anchored mitigations | Mandatory: full framing + adversary capabilities (NIST AI 100-2) + independent `appsec` review |
+| Recommended: triage by OWASP LLM/ML Top 10 | Mandatory: full AI/ML framing + boundaries + anchored mitigations | Mandatory: full framing + adversary capabilities (NIST AI 100-2) + independent review by the AppSec Engineer |
 
 **Integration into the SDLC.**  
 | Phase | Trigger | Responsible | SLA |
 |------|---------|-------------|-----|
 | Design | Introduction of an AI/ML component without tool-use | Software Architects + AppSec Engineer | Before go-live |
-| Change | Replacement of the base model, dataset or RAG pipeline | `appsec` | Before cutover |
+| Change | Replacement of the base model, dataset or RAG pipeline | AppSec Engineer | Before cutover |
 
 **Useful links.** [Methodologies — §AI/ML](./addon/metodologias-e-ferramentas#ai-ml) · [`THR-008`](./addon/catalogo-requisitos-threat-modeling)
 
@@ -595,16 +602,17 @@ As an **AppSec Engineer** and **Product Owner**, I want to derive abuse/misuse c
 
 **Acceptance criteria (BDD).**  
 - **Given** a relevant functional flow of an L2+ system  
-  **When** the abuse cases workshop is conducted (product + dev + security + QA)  
+  **When** the abuse cases workshop is conducted (product + dev + security + QA + SecOps)  
   **Then** each flow generates its adversarial counterpart ("as an attacker, I want ⟨goal⟩ by exploiting ⟨weakness⟩"), prioritised by risk (Ch. 01)  
 - **Given** the prioritised abuse cases  
   **When** the exercise is closed  
   **Then** each one enters the backlog as a requirement with an owner, an adversarial acceptance criterion and a status, and feeds the threat model and the test cases (Ch. 10)  
 
 **Checklist.**  
-- [ ] Cross-functional workshop held (product, dev, security, QA)  
+- [ ] Cross-functional workshop held (product, dev, security, QA, SecOps)  
 - [ ] Abuse cases derived per flow and prioritised by risk  
 - [ ] Each prioritised abuse case in the backlog with an owner and an adversarial acceptance criterion  
+- [ ] Prioritised abuse cases with the event that reveals them in production  
 - [ ] Abuse cases linked to the threat model and to test cases  
 
 :::
@@ -614,12 +622,14 @@ As an **AppSec Engineer** and **Product Owner**, I want to derive abuse/misuse c
 **Proportionality L1–L3.**  
 | L1 | L2 | L3 |
 |----|----|----|
-| Not applicable | Mandatory: workshop on critical flows + integration into the backlog | Mandatory: systematic workshop + coverage per flow + traceability to tests |
+| Not applicable | Mandatory: workshop on critical flows + integration into the backlog | Mandatory: systematic workshop + coverage per flow + traceability to tests and to detection rules |
 
 **Integration into the SDLC.**  
 | Phase | Trigger | Responsible | SLA |
 |------|---------|-------------|-----|
-| Requirements / Threat Modelling | Start of an epic or of a relevant functional flow | AppSec Engineer + Product Owner | Before requirements derivation |
+| Requirements / Threat Modelling | Start of an epic or of a relevant functional flow | AppSec Engineer + Product Owner + SecOps | Before requirements derivation |
+
+> **Reference:** The event that reveals an abuse case in production enters the critical events catalogue of Ch. 12 ([12-US-02](/sbd-toe/sbd-manual/monitorizacao-operacoes/aplicacao-lifecycle#us-02---definição-de-eventos-e-métricas-críticas)), which the AppSec Engineer approves (Policy 30 §3).
 
 **Useful links.** [Abuse and Misuse Cases Method](./addon/abuse-misuse-cases) · [Testing strategy (Ch. 10)](/sbd-toe/sbd-manual/testes-seguranca/addon/estrategia-testes)
 
@@ -664,7 +674,7 @@ As an **AppSec Engineer** and **Tech Lead**, I want the threat model to be revie
 **Integration into the SDLC.**  
 | Phase | Trigger | Responsible | SLA |
 |------|---------|-------------|-----|
-| Pre-go-live | Go-live of an L2+ application or material architectural change | `appsec` (independent) | Before go-live (blocking) |
+| Pre-go-live | Go-live of an L2+ application or material architectural change | AppSec Engineer (independent) | Before go-live (blocking) |
 | Design | Regulated / high-risk system | Software Architects + AppSec Engineer | At methodology selection |
 
 **Useful links.** [`THR-007`](./addon/catalogo-requisitos-threat-modeling) · [`THR-003`](./addon/catalogo-requisitos-threat-modeling) · [Methodologies — PASTA comparison](./addon/metodologias-e-ferramentas)
@@ -719,11 +729,11 @@ As an **AppSec Engineer** and **Software Architects**, I want to explicitly ackn
 | Practice / Activity              | L1 (low risk)                         | L2 (medium risk)                                | L3 (high risk)                                                  |
 |----------------------------------|------------------------------------------|-------------------------------------------------|------------------------------------------------------------------|
 | Threat Modelling sessions       | Basic (simplified STRIDE checklist)  | Formal models with STRIDE                     | Full models with STRIDE **and LINDDUN** (where applicable) + PASTA + automation |
-| Architecture review           | Optional                                 | Mandatory inclusion                           | Always mandatory, with independent review                      |
-| Integration into CI/CD              | Not applicable                            | Periodic review                              | Integrated, blocking automation                                 |
-| Accepted risk                     | Informal                                 | Documented                                    | Formal, approved by the AppSec Engineer and with a defined sunset       |
+| Architecture review           | Optional                                 | Mandatory inclusion + review by the AppSec Engineer before go-live (THR-007) | Always mandatory, with independent review                      |
+| Integration into CI/CD              | Not applicable                            | Non-blocking gate with alert and mandatory review (US-05) | Integrated, blocking automation                                 |
+| Accepted risk                     | Simplified record, mandatory when there is accepted risk | Documented                                    | Formal, approved by the approval authority of Policy 03 §7 and with a defined sunset |
 | Automation / Reuse         | Not applicable                            | Recommended (tool or script)             | Mandatory (centralised tool, continuous integration)       |
-| **LINDDUN analysis (privacy)**| Not applicable                            | Mandatory if there is personal data           | Always mandatory, with review by the DPO                          |
+| **LINDDUN analysis (privacy)**| Mandatory in lightweight form if there is personal data (THR-003) | Mandatory if there is personal data           | Mandatory if there is personal data, with review by the DPO        |
 
 ---
 

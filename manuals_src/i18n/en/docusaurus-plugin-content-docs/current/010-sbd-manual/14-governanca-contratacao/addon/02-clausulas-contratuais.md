@@ -7,16 +7,16 @@ tags: [fornecedores, validacao, terceiros, contratacao]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/14-governanca-contratacao/addon/02-clausulas-contratuais.md
-  source_sha256: 332c4fbc7245c00dafe3fcfb2c5c980026ef36d381b7c7ead0b4a97af6eb1eb7
-  source_commit: 232525e0dcc4d471dd8fd05dbda57c4dc55449f2
-  target_sha256: 144168be9cdff80071735ab791542874f3fcfa176dd7f57dd9979b93c6d6fd4f
+  source_sha256: 6893c67c9a70662f4edb32764f3a0ff32877d1211f6c04996c1eb34e9f76ebb8
+  source_commit: 66b5d4588a1dd11e0a4df4f797d1934de06863ed
+  target_sha256: 6297c4885fa4291424604559f1e7f68d2e37ca46fc2e023ae07053ec4fbcd527
   engine: claude-opus-5-5
   prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: 740bf440657434f2680e8b3e2e5b7f069a9b07bceba4d9fc3fab698ab88c4a2f
-  glossary_keys: [chapter_role, cycle_iteration, framework_source_corpus, lifecycle_phase, requirement_runtime, risk_level, role_juridico, role_procurement, sbdtoe_sbd, traceability, validation_evaluation]
-  glossary_sha256: 3fdb95b7a5dbd4270ce24b0264e6fb47c70feee7cc76c4b9e0ed280054e10cf6
-  translated_at: 2026-09-27T07:30:06Z
-  stamped_at: 2026-09-27T07:30:06Z
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
+  glossary_keys: [chapter_role, cycle_iteration, eu_startups, framework_source_corpus, lifecycle_phase, requirement_runtime, risk_level, role_juridico, role_procurement, sbdtoe_sbd, traceability, validation_evaluation]
+  glossary_sha256: c8823534563ff627775a3950fc057f6695c0e4547ab8e81b613713d8f33d102b
+  translated_at: 2026-11-27T19:37:11Z
+  stamped_at: 2026-11-27T19:37:11Z
   reviewed_by: null
 ---
 
@@ -103,8 +103,8 @@ The supplier remains fully responsible for the compliance, evidence and results 
 | Risk Level | Recommended additional clauses                                                                      |
 |----------------|--------------------------------------------------------------------------------------------------------|
 | **L1 (low)** | Generic commitment to good practices; incident notification policy                         |
-| **L2 (medium)** | Application of the SbD-ToE Catalogue; provision of technical evidence on request                      |
-| **L3 (high)** | Mandatory security tests; SBOM delivered; SLA for critical fixes; formal right to audit |
+| **L2 (medium)** | Application of the SbD-ToE Catalogue; provision of technical evidence on request; prior notification of material changes and of discontinuation (SaaS and API suppliers) |
+| **L3 (high)** | Mandatory security tests; SBOM delivered; SLA for critical fixes; formal right to audit; prior notification of material changes and of discontinuation (SaaS and API suppliers) |
 
 > 📘 Use the requirements application matrix (Ch. 1 - Annex 06) as the basis for deciding the contractual level required.
 

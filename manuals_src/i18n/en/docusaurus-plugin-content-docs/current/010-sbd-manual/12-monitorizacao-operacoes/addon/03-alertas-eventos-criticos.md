@@ -7,16 +7,16 @@ tags: [alertas, eventos críticos, deteção, thresholds, severidade]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/12-monitorizacao-operacoes/addon/03-alertas-eventos-criticos.md
-  source_sha256: 59bed96f99d654358062662bb618c7cd661a5c9951f865c35a79f0a6cc1d5a7e
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
-  target_sha256: 0e9ba963a17723b142304c657f9aebe3be1a5b955c83ee97c1047550a674c293
-  engine: claude-fable-5-1
+  source_sha256: 1c61db3f29031148c7e751218d8196fa2137df76e1e67c2a3dee5549c98cbced
+  source_commit: 8c68cf24f50346a34a9f564617ee471bd47c5caa
+  target_sha256: a967f1f105ebf2617305f03fb0e78bf1d9184b6a9748ba4eebeb7139b98ddc31
+  engine: claude-opus-5-5
   prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [framework_source_corpus, maturity, validation_evaluation]
   glossary_sha256: de0bc8b70196d932730125694e6844b1cfe301c5e3aad75e9d1632a9a07826e5
-  translated_at: 2026-09-26T11:17:27Z
-  stamped_at: 2026-09-26T18:35:39Z
+  translated_at: 2026-11-27T19:37:07Z
+  stamped_at: 2026-11-27T19:37:07Z
   reviewed_by: null
 ---
 
@@ -59,7 +59,7 @@ Each alert rule must contain:
 * **Data source**: log file or index in the SIEM (e.g. `auth.log`);
 * **Severity**: High, Medium, Low - according to impact and urgency;
 * **Notification channel**: e-mail, Slack, webhook, PagerDuty, etc.;
-* **Runbook (optional)**: link to a standardised response.
+* **Runbook (mandatory, Policy 31 §4)**: link to a standardised response.
 
 ### Example (generic YAML): {#exemplo-yaml-genérico}
 

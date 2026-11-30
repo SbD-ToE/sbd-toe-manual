@@ -8,16 +8,16 @@ sidebar_position: 5
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/00-fundamentos/macro-processos.md
-  source_sha256: 87c45851af5810a41d08ad190bbea50648855ef62274418ccb494a584f151225
-  source_commit: 036d74010f423f247be988e4a417375c74edb9d9
-  target_sha256: f94f37d4561b00db16e23ff4c3c33a039373a56050fe88180d81c7ecc14d25fa
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: 740bf440657434f2680e8b3e2e5b7f069a9b07bceba4d9fc3fab698ab88c4a2f
+  source_sha256: 2780b262985eca2c3997d4839cecf80e89078980929a44790471e366c20fce52
+  source_commit: d5415cd56ee493c1f250c1d91ad3919b550bd2a1
+  target_sha256: 323ea624c57fda7b7bb693772b83fb6a3da9473f49c2c866f312f02fc86e14b9
+  engine: claude-opus-5-5
+  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, audit_trail, avaliacao, capacitacao, chapter_role, como_fazer, cycle_iteration, deterministic, discipline, esquema_regime, eu_ai_training_data, evidenciabilidade, framework_source_corpus, gap_family, layer, lifecycle_phase, macro_processo, macroprocess_entity, mapping, maturity, mcp, mcp_reading_programa, oracle, papel_suporte, piso_limiar, piso_relacao, practitioner_manual, programme_line, provenance, requirement_runtime, risk_level, role_procurement, sbdtoe_sbd, schema, slug_threat_modeling, threat, traceability, transversal, travessia_relacao, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: f170aa9185d54dbe6f0e30426beaa60241d5132ee314f06b6fe843d414fd03fc
-  translated_at: 2026-09-27T07:53:33Z
-  stamped_at: 2026-09-27T07:53:33Z
+  translated_at: 2026-11-28T11:32:55Z
+  stamped_at: 2026-11-28T11:32:55Z
   reviewed_by: null
 ---
 
@@ -209,7 +209,7 @@ It applies to the L2+ **application** (the `THR-*` requirements and most of the 
 ### Roles {#papéis-1}
 
 - **Process owner:** AppSec Engineer — facilitates *threat modelling* and architecture review, formally approves residual risks, defines the false-positive *baseline* (`TST-002`).
-- **Participants:** Software Architects (ADRs, synchronisation, *threat modelling* in the initial design at L2–L3); Developer (implementation and traceable annotations, `DEV-009` at L3); Quality Assurance (QA) (validation criteria, validation per requirement); Product Owner (security acceptance criteria, *go/no-go* decision); Scrum Master / Team Lead (approval of the *threat model*, Threat Modelling, US-09); Executive Management / CISO (architecture approval for L3 — `ARC-012`); DevOps / SRE (consistency *gate* in the CI/CD, Threat Modelling, US-05).
+- **Participants:** Software Architects (ADRs, synchronisation, *threat modelling* in the initial design at L2–L3); Developer (implementation and traceable annotations, `DEV-009` at L3); Quality Assurance (QA) (validation criteria, validation per requirement); Product Owner (security acceptance criteria, which inform the *go/no-go* approved by the roles of Policy 26 §4.1); Scrum Master / Team Lead (approval of the *threat model*, Threat Modelling, US-09); Executive Management / CISO (architecture approval for L3 — `ARC-012`); DevOps / SRE (consistency *gate* in the CI/CD, Threat Modelling, US-05).
 
 ### Control points {#pontos-de-controlo-1}
 
@@ -360,7 +360,7 @@ The *mandate* that defines what the agent may do is a matter for MP4; MP3 ensure
 
 ### Proportionality L1–L3 {#proporcionalidade-l1l3-2}
 
-At L1, SBOM, SCA with blocking, pinned versions, *pipeline* *gates*, formal *deploy* approval, tested *rollback* and structured *logging* are mandatory (L1 columns of the catalogues). At L2, signature and provenance of artefacts and images (`CIC-007`, `CNT-007`), isolated *runners* (`CIC-006`), validation in *staging* (`DPL-007`), SIEM (`OPS-004`) and the AI requirements (`DEP-011..014`, `DPL-010`, `OPS-011..013`) are added. At L3, protection against unauthorised execution on *runners* (`CIC-010`), *policy-as-code* in IaC (`IAC-009`), network policies per *namespace* (`CNT-012`), progressive *deploy* (`DPL-009`), model *canary* (`DPL-011`), correlation and behavioural detection (`OPS-008`, `OPS-009`) and *jailbreak* detection (`OPS-014`) are added.
+At L1, SBOM, SCA with blocking, pinned versions, *pipeline* *gates*, formal *deploy* approval, tested *rollback* and structured *logging* are mandatory (L1 columns of the catalogues). At L2, signature and provenance of artefacts and images (`CIC-007`, `CNT-007`), isolated *runners* (`CIC-006`), validation in *staging* (`DPL-007`), SIEM (`OPS-004`), the AI requirements (`DEP-011..014`, `DPL-010`, `OPS-011..013`) and the model *canary* (`DPL-011`) are added. At L3, protection against unauthorised execution on *runners* (`CIC-010`), *policy-as-code* in IaC (`IAC-009`), network policies per *namespace* (`CNT-012`), progressive *deploy* (`DPL-009`), automatic autonomy demotion (`DPL-011`), correlation and behavioural detection (`OPS-008`, `OPS-009`) and *jailbreak* detection (`OPS-014`) are added.
 
 ### Cross-references {#referências-cruzadas-2}
 

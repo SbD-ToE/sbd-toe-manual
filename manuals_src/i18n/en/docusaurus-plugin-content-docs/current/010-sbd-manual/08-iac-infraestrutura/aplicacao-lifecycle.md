@@ -7,16 +7,16 @@ genia: us-format-normalization
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/08-iac-infraestrutura/aplicacao-lifecycle.md
-  source_sha256: d840d5cacef449fe9a0e775d5de2d569a1ca2bf879ea3cb4920b4cdf0cf41ed7
-  source_commit: 8c37aface9444e69cebb46642452fce7912a8fce
-  target_sha256: 86c48baf77997e36f2534817685431afb69b7498a7397bb042cf1ecb1b13cccb
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
+  source_sha256: a3d678835f64ddb6d34d87ab0366a1b287ac7a0a2f41879c209f1f61e4a402a0
+  source_commit: 43b4276828a923ee4eb6f51abae6c90bad1e7dde
+  target_sha256: e00cea6892d1e11dc9dc9932cb863092cf8759876f2d68768302c54e6fc37fb3
+  engine: claude-opus-5-5
+  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
-  glossary_keys: [audit_trail, avaliacao, chapter_role, como_fazer, cycle_iteration, deterministic, discipline, eu_startups, lifecycle_phase, mapping, papel_suporte, practitioner_manual, provenance, requirement_runtime, risk_level, segregacao_de_funcoes, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
-  glossary_sha256: b99609928c4b9bc3e42a77c6f7f7d7d61900bdf3c9bcdc9e02c651ca4a747e8f
-  translated_at: 2026-09-27T15:09:25Z
-  stamped_at: 2026-09-27T15:09:25Z
+  glossary_keys: [alcada, audit_trail, avaliacao, chapter_role, como_fazer, cycle_iteration, deterministic, discipline, eu_startups, lifecycle_phase, mapping, papel_suporte, practitioner_manual, provenance, requirement_runtime, risk_level, role_tech_lead, segregacao_de_funcoes, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
+  glossary_sha256: c681314cc21e882175e3ec8e899671d24168b7595d049d2826ba67cab3ff61d6
+  translated_at: 2026-11-28T11:32:58Z
+  stamped_at: 2026-11-28T11:32:58Z
   reviewed_by: null
 ---
 
@@ -107,18 +107,18 @@ As **DevOps / SRE**, I want **to store state in a remote backend with locking an
 **Acceptance criteria (BDD).**
 - **Given** a new IaC project  
   **When** it is initialised  
-  **Then** it uses a **remote backend** (S3+DynamoDB, Azure Blob, GCS) with **locking** active and **KMS encryption**.  
+  **Then** it uses a **remote backend** (S3+DynamoDB, Azure Blob, GCS) with **locking** active and **KMS encryption**, mandatory from L2 and recommended at L1 (Policy 21 §5).  
 - **Given** a `terraform apply` in progress  
   **When** another operator attempts to execute  
-  **Then** they are blocked until the **lock is released**.  
+  **Then** they are blocked until the **lock is released** (locking mandatory from L2 and recommended at L1).  
 - **Given** an execution plan  
   **When** it is generated  
   **Then** it is stored versioned with **metadata** (timestamp, author, PR/MR ID).
 
 **Checklist.**
-- [ ] Remote backend configured and audited  
-- [ ] Locking active (DynamoDB, Consul, or equivalent)  
-- [ ] Encryption in transit and at rest  
+- [ ] Remote backend configured and audited; mandatory from L2, recommended at L1  
+- [ ] Locking active (DynamoDB, Consul, or equivalent); mandatory from L2, recommended at L1  
+- [ ] Encryption in transit and at rest; mandatory from L2, recommended at L1  
 - [ ] Versioned plan history  
 :::
 
@@ -128,14 +128,14 @@ As **DevOps / SRE**, I want **to store state in a remote backend with locking an
 **⚖️ Proportionality.**
 | Level | Mandatory? | Adjustments |
 |---|---:|---|
-| L1 | Yes | Remote backend + basic locking |
+| L1 | Recommended | Remote backend + basic locking (Policy 21 §5; IAC-001 from L2) |
 | L2 | Yes | Backend + locking + KMS encryption |
 | L3 | Yes | Backend + locking + encryption + MFA + audit |
 
 **Integration into the SDLC.**
 | Phase | Trigger | Responsible | SLA |
 |---|---|---|---|
-| Project start | Initialisation of a new IaC project | DevOps / SRE | Remote backend, locking and KMS encryption at initialisation |
+| Start | Initialisation of a new IaC project | DevOps / SRE | Remote backend, locking and KMS encryption at initialisation; mandatory from L2, recommended at L1 |
 | Operations | Concurrent execution attempt during an `apply` | DevOps / SRE | Blocked until the lock is released |
 | Development / Review | Generation of an execution plan | DevOps / SRE | Versioned plan with metadata (timestamp, author, PR/MR ID) |
 
@@ -181,7 +181,7 @@ Repository structure (`envs/`), module code with mandatory `tags`, OPA/Rego poli
 **Integration into the SDLC.**
 | Phase | Trigger | Responsible | SLA |
 |---|---|---|---|
-| Project start | Initialisation of a new IaC project | DevOps / SRE + Software Architects | Segregated environment directories and mandatory `variable "environment"` |
+| Start | Initialisation of a new IaC project | DevOps / SRE + Software Architects | Segregated environment directories and mandatory `variable "environment"` |
 | Provisioning | Provisioning of a resource | DevOps / SRE + Software Architects | Mandatory tags: Environment, Owner, Application, Criticality, ManagedBy |
 | Development / Review | Creation of a role or permission | DevOps / SRE + Software Architects | Minimum scope at creation |
 
@@ -229,7 +229,7 @@ Lint reports, scanner outputs, pipeline logs, compliance badges.
 |---|---|---|---|
 | CI/CD | Push of a commit with IaC | Developers + AppSec Engineers | Linters and security scanners on every push |
 | PR/MR | Critical policy violation detected | Developers + AppSec Engineers | Merge blocked, reported in the PR |
-| Deploy / Operation | `plan` that does not pass minimum validation | Developers + AppSec Engineers | `apply` prevented |
+| Deploy / Operations | `plan` that does not pass minimum validation | Developers + AppSec Engineers | `apply` prevented |
 
 ---
 
@@ -247,33 +247,33 @@ As **AppSec Engineers**, **Software Architects** and **DevOps / SRE**, I want **
 **Phase 1: Governance & Approval**
 - **Given** a new external module  
   **When** it is referenced in the project  
-  **Then** it must be on the **allowlist** and be **pinned to an exact version** (no `main`, `latest`).  
+  **Then** it must be **pinned to an exact version** (no `main`, `latest`) and, at L2/L3, be on the **allowlist** (Policy 21 §6.1).  
 - **Given** an internal module  
   **When** it is published  
-  **Then** it has gone through **automated tests**, **linting** and **explicit review**.  
+  **Then** it has gone through **automated tests** and **linting** and, at L2/L3, through **explicit review** (Policy 21 §6.2).  
 - **Given** a module update  
   **When** it has a reported vulnerability  
   **Then** it is flagged and a review of its use is **mandatory**.
 
 **Phase 2: Trusted Origin & Verification**
-- **Given** a new module  
+- **Given** a new module in an L2/L3 application  
   **When** it is referenced in the repository  
   **Then** it must be on the **allowlist** and be **versioned** (no *ranges*) with a verified **digest**.  
-- **Given** a module update  
+- **Given** a module update in an L3 application  
   **When** the *pipeline* runs  
   **Then** it validates the **attestation** and refuses it if the origin does not comply with the policy.  
-- **Given** a *private* module  
+- **Given** a *private* module in an L3 application  
   **When** it is consumed  
   **Then** a **signature** from the internal producer and review by **AppSec** are required.
 
 **Checklist.**
-- [ ] Versioned central repository of internal modules  
-- [ ] **Whitelist/allowlist** of external sources published  
+- [ ] At L2/L3: Versioned central repository of internal modules  
+- [ ] At L2/L3: **Whitelist/allowlist** of external sources published (recommended at L1)  
 - [ ] **Version pinning** verified in the pipeline  
-- [ ] Module **SBOM** on every deploy  
-- [ ] **Allowlist/denylist** policy published  
-- [ ] **Digest/SHA256** verified in the *pipeline*  
-- [ ] **Attestation** required for external sources  
+- [ ] At L2/L3: Module **SBOM** on every deploy  
+- [ ] At L3: **Allowlist/denylist** policy published  
+- [ ] At L2/L3: **Digest/SHA256** verified in the *pipeline*  
+- [ ] At L3: **Attestation** required for external sources  
 :::
 
 **🧾 Artefacts & evidence.**  
@@ -282,19 +282,19 @@ Module registry, whitelist policy, SBOM, approval records, update history, diges
 **⚖️ Proportionality.**
 | Level | Mandatory? | Adjustments |
 |---|---:|---|
-| L1 | Yes | Simple whitelist + versioning + pinning |
+| L1 | Yes | Versioning + pinning (Policy 21 §6.1); whitelist recommended (IAC-004 from L2) |
 | L2 | Yes | Whitelist + automatic validation + SBOM + verified digest |
 | L3 | Yes | Whitelist + validation + SBOM + attestation and AppSec review; active denylist |
 
 **Integration into the SDLC.**
 | Phase | Trigger | Responsible | SLA |
 |---|---|---|---|
-| Governance | Reference to a new external module | AppSec Engineers + Software Architects + DevOps / SRE | On the allowlist and pinned to an exact version, with neither `main` nor `latest` |
-| Governance | Publication of an internal module | AppSec Engineers + Software Architects + DevOps / SRE | Automated tests, linting and explicit review before publication |
+| Governance | Reference to a new external module | AppSec Engineers + Software Architects + DevOps / SRE | Pinned to an exact version, with neither `main` nor `latest`; at L2/L3, also on the allowlist |
+| Governance | Publication of an internal module | AppSec Engineers + Software Architects + DevOps / SRE | Automated tests and linting before publication; at L2/L3, also explicit review |
 | Governance | Vulnerability reported in a module update | AppSec Engineers + Software Architects + DevOps / SRE | Flagging and mandatory review of use |
-| CI/CD | Reference to a new module in the repository | AppSec Engineers + Software Architects + DevOps / SRE | On the allowlist, versioned without ranges and with a verified digest |
-| CI/CD | Pipeline execution on a module update | AppSec Engineers + Software Architects + DevOps / SRE | Attestation validation; refusal if the origin does not comply with the policy |
-| CI/CD | Consumption of a private module | AppSec Engineers + Software Architects + DevOps / SRE | Signature from the internal producer and review by AppSec |
+| CI/CD | Reference to a new module in the repository | AppSec Engineers + Software Architects + DevOps / SRE | At L2/L3: on the allowlist, versioned without ranges and with a verified digest |
+| CI/CD | Pipeline execution on a module update | AppSec Engineers + Software Architects + DevOps / SRE | At L3: attestation validation; refusal if the origin does not comply with the policy |
+| CI/CD | Consumption of a private module | AppSec Engineers + Software Architects + DevOps / SRE | At L3: signature from the internal producer and review by AppSec |
 
 ---
 
@@ -359,15 +359,15 @@ As **DevOps / SRE** and **AppSec Engineers**, I want **formal approval of the `t
   **Then** the pipeline runs `terraform plan` and attaches readable output in a PR comment.  
 - **Given** the plan is reviewed  
   **When** there are no unexpected changes  
-  **Then** it receives explicit approval (co-sign by at least 2 roles: DevOps + AppSec).  
-- **Given** a scheduled `apply`  
+  **Then** it receives explicit approval from the reviewers of Policy 22 §4.2 for the environment and the level (in production: Tech Lead + DevOps / SRE at L1; DevOps / SRE + AppSec Engineer at L2 and L3), without self-approval.  
+- **Given** a scheduled `apply` in an L3 application  
   **When** it concerns a critical environment (staging/prod)  
-  **Then** it requires **dual approval** and a **change window**.
+  **Then** it requires **dual approval** (DevOps / SRE + AppSec Engineer) and, in production, a **change window** (Policy 22 §4.2 and §7).
 
 **Checklist.**
 - [ ] Pipeline runs `terraform plan` in the PR  
 - [ ] Readable plan output attached  
-- [ ] Approval required (at least 2 roles)  
+- [ ] Approval by the reviewers of Policy 22 §4.2 for the environment and the level, without self-approval  
 - [ ] Approval audit recorded  
 :::
 
@@ -377,16 +377,16 @@ PR with the plan attached, approval comments, gate logs in the pipeline, approva
 **⚖️ Proportionality.**
 | Level | Mandatory? | Adjustments |
 |---|---:|---|
-| L1 | Recommended | Plan attached to the PR |
-| L2 | Yes | Plan + simple approval |
-| L3 | Yes | Plan + dual approval + change window |
+| L1 | Recommended | Plan attached to the PR; approval by Tech Lead (staging) or Tech Lead + DevOps / SRE (production) |
+| L2 | Yes | Plan + approval by DevOps / SRE (staging) or DevOps / SRE + AppSec Engineer (production) |
+| L3 | Yes | Plan + dual approval (DevOps / SRE + AppSec Engineer) + change window in production (Policy 22 §4.2 and §7) |
 
 **Integration into the SDLC.**
 | Phase | Trigger | Responsible | SLA |
 |---|---|---|---|
 | PR/MR | Submission of a PR with an IaC change | DevOps / SRE + AppSec Engineers | `terraform plan` executed and attached to the PR on submission |
-| Development / Review | `plan` reviewed with no unexpected changes | DevOps / SRE + AppSec Engineers | Explicit approval with co-sign by at least two roles |
-| Deploy / Operation | `apply` scheduled for a critical environment (staging/prod) | DevOps / SRE + AppSec Engineers | Dual approval and change window before the `apply` |
+| Development / Review | `plan` reviewed with no unexpected changes | DevOps / SRE + AppSec Engineers | Explicit approval by the reviewers of Policy 22 §4.2 for the environment and the level |
+| Deploy / Operations | `apply` scheduled for a critical environment (staging/prod) | DevOps / SRE + AppSec Engineers | At L3: dual approval and, in production, a change window before the `apply` |
 
 ---
 
@@ -477,7 +477,7 @@ OPA rules in the repository, execution output, block logs, recorded exceptions, 
 | Phase | Trigger | Responsible | SLA |
 |---|---|---|---|
 | CI/CD | Resource with broad permissions validated in OPA or `conftest` | AppSec Engineers + DevOps / SRE | Automatic rejection with a clear message |
-| Deploy / Operation | Execution of a policy in the pipeline | AppSec Engineers + DevOps / SRE | `apply` blocked if the policy is not met |
+| Deploy / Operations | Execution of a policy in the pipeline | AppSec Engineers + DevOps / SRE | `apply` blocked if the policy is not met |
 | Governance | Record of a justified exception | AppSec Engineers + DevOps / SRE | Audited and counted in metrics; quarterly review at L3 |
 
 ---
@@ -498,11 +498,16 @@ As **DevOps / SRE** and **AppSec Engineers**, I want **to sign *plans* and recor
 - **Given** a promotion to `prod`  
   **When** the *gate* validates artefacts  
   **Then** it rejects any *plan/apply* **without a valid signature** or **attestation**.
+- **Given** a `plan` generated, with a hash or signature, for environment X of an L2/L3 application  
+  **When** an attempt is made to apply it in another environment  
+  **Then** the *gate* rejects the `apply` (IAC-010).
 
 **Checklist.**
 - [ ] Signing of the `plan` and *apply logs*  
 - [ ] *Pipeline* **attestation** (SLSA-like)  
 - [ ] Verification gate before `prod`  
+- [ ] At L2/L3: integrity of the `plan` (hash or signature) confirmed before any `apply`, in all environments (IAC-010)  
+- [ ] At L2/L3: `plan` not reusable between different environments (IAC-010)  
 :::
 
 **🧾 Artefacts & evidence.**  
@@ -512,14 +517,15 @@ Signature files; `attestation.json`; *gate* *logs*; approval trail.
 | Level | Mandatory? | Adjustments |
 |---|---:|---|
 | L1 | Recommended | Signing of the `plan` |
-| L2 | Yes | Signing + automatic verification |
+| L2 | Yes | Signature + automatic verification before any `apply`; `plan` not reusable between environments |
 | L3 | Yes | Signing + **attestation** and blocking *gate* |
 
 **Integration into the SDLC.**
 | Phase | Trigger | Responsible | SLA |
 |---|---|---|---|
 | Development / Review | Submission of the `terraform plan` for review | DevOps / SRE + AppSec Engineers | `plan` signed and with a pipeline attestation |
-| Deploy / Operation | Promotion to `prod` assessed by the gate | DevOps / SRE + AppSec Engineers | Rejection of any `plan`/`apply` without a valid signature or attestation, before promotion |
+| Deploy / Operations | Promotion to `prod` assessed by the gate | DevOps / SRE + AppSec Engineers | Rejection of any `plan`/`apply` without a valid signature or attestation, before promotion |
+| Deploy / Operations | `apply` of a `plan` generated for another environment, or without confirmed integrity | DevOps / SRE + AppSec Engineers | At L2/L3: rejection by the gate before the `apply` |
 
 > **Common Pattern:** Signing and provenance verification take place in **multiple contexts** (CI/CD, IaC, images, deploy).
 > This US focuses on the context of **IaC modules and *plans***; see also **Ch. 07-US-06** (CI/CD),
@@ -537,15 +543,19 @@ Static keys in *providers* or *runners* represent a high risk. **OIDC / workload
 As **DevOps / SRE** and **AppSec Engineers**, I want **to issue temporary credentials via OIDC/workload identity** with **minimum permissions**, so that long-lived keys are eliminated and abuse is reduced.
 
 **Acceptance criteria (BDD).**
-- **Given** an IaC *pipeline*  
+- **Given** an IaC *commit* or *pipeline*  
+  **When** the automated secret scan runs  
+  **Then** it detects secrets in code, in the Git history and in pipeline variables (Policy 21 §4.2; IAC-011) and, at L2/L3, a finding blocks the merge (Policy 18 §3).  
+- **Given** an IaC *pipeline* of an L2/L3 application  
   **When** it needs to access the *provider*  
   **Then** it obtains an **ephemeral token** via OIDC, with minimum *scope* and **TTL ≤ 1h**.  
-- **Given** a compromised *runner*  
+- **Given** a compromised *runner* in an L2/L3 application  
   **When** the token expires  
   **Then** reuse or escalation is **not** possible.
 
 **Checklist.**
-- [ ] OIDC/workload identity configured  
+- [ ] Automated secret scanning in the pipeline (code, Git history and pipeline variables)  
+- [ ] At L2/L3: OIDC/workload identity configured  
 - [ ] Minimum *scopes* and *boundaries* per environment  
 - [ ] Prohibition of static keys in the repository  
 :::
@@ -556,15 +566,16 @@ Secrets policy; OIDC configuration; issuance/expiry *logs*.
 **⚖️ Proportionality.**
 | Level | Mandatory? | Adjustments |
 |---|---:|---|
-| L1 | Yes | Secrets encrypted and rotated |
+| L1 | Yes | No *hardcoding*; secrets encrypted and rotated; secret scanning in the pipeline |
 | L2 | Yes | Mandatory OIDC with short TTL |
 | L3 | Yes | OIDC + *Just-In-Time* + audited *break-glass* |
 
 **Integration into the SDLC.**
 | Phase | Trigger | Responsible | SLA |
 |---|---|---|---|
-| CI/CD | IaC pipeline that needs to access the provider | DevOps / SRE + AppSec Engineers | Ephemeral token via OIDC with minimum scope and TTL ≤ 1h |
-| Operations | Token expiry | DevOps / SRE + AppSec Engineers | No reuse or escalation after expiry |
+| CI/CD | Commit or execution of an IaC pipeline | DevOps / SRE + AppSec Engineers | Secret scan on every execution; at L2/L3, a finding blocks the merge |
+| CI/CD | IaC pipeline that needs to access the provider | DevOps / SRE + AppSec Engineers | At L2/L3: ephemeral token via OIDC with minimum scope and TTL ≤ 1h |
+| Operations | Token expiry | DevOps / SRE + AppSec Engineers | At L2/L3: no reuse or escalation after expiry |
 
 ---
 
@@ -578,7 +589,7 @@ Manual changes at *runtime* create **misalignment** (*drift*) with the IaC. It m
 As **AppSec Engineers** and **DevOps / SRE**, I want **periodic *drift* audits** and **controlled correction**, so that coherence between IaC and infrastructure is maintained.
 
 **Acceptance criteria (BDD).**
-- **Given** a fortnightly cycle  
+- **Given** the scheduled cycle (monthly at L1, fortnightly at L2, weekly at L3; Policy 21 §8)  
   **When** `terraform plan -refresh-only` runs  
   **Then** ***drift* reports** are generated per environment.  
 - **Given** critical *drift* in `prod`  
@@ -597,14 +608,14 @@ As **AppSec Engineers** and **DevOps / SRE**, I want **periodic *drift* audits**
 **⚖️ Proportionality.**
 | Level | Mandatory? | Adjustments |
 |---|---:|---|
-| L1 | Yes | Monthly audit |
+| L1 | Recommended | Monthly audit (Policy 21 §8; IAC-012 from L2) |
 | L2 | Yes | Fortnightly + alerts |
 | L3 | Yes | Weekly + *gate* for critical *drift* |
 
 **Integration into the SDLC.**
 | Phase | Trigger | Responsible | SLA |
 |---|---|---|---|
-| Governance | Scheduled `terraform plan -refresh-only` cycle | AppSec Engineers + DevOps / SRE | Monthly (L1), fortnightly (L2), weekly (L3) |
+| Governance | Scheduled `terraform plan -refresh-only` cycle | AppSec Engineers + DevOps / SRE | Monthly (L1, recommended), fortnightly (L2), weekly (L3) |
 | Operations | Critical drift confirmed in `prod` | AppSec Engineers + DevOps / SRE | Correction task with approval before the `apply` |
 
 ---
@@ -646,7 +657,7 @@ As **DevOps / SRE**, I want **restore points**, **explicit confirmations** for *
 | Phase | Trigger | Responsible | SLA |
 |---|---|---|---|
 | Operations | Rollback triggered after a failed `apply` | DevOps / SRE | Critical resources restored to their previous state |
-| Deploy / Operation | `destroy` operation in `prod` | DevOps / SRE | Dual confirmation and change window before execution |
+| Deploy / Operations | `destroy` operation in `prod` | DevOps / SRE | Dual confirmation and change window before execution |
 
 ---
 
@@ -662,11 +673,14 @@ As **GRC / Compliance**, **AppSec Engineers** and **Internal Auditors**, I want 
 **Acceptance criteria (BDD).**
 - **Given** a change to `prod`  
   **When** the *plan* is approved  
-  **Then** the *apply* takes place **only** within the authorised window and with **PO/AppSec/GRC** approvals.
+  **Then** the *apply* takes place only with the approvals of Policy 22 §4.2 (Tech Lead + DevOps / SRE at L1; DevOps / SRE + AppSec Engineer at L2; the same, in dual approval, at L3).  
+- **Given** an *apply* approved for `prod` in an L3 application  
+  **When** it is scheduled  
+  **Then** it takes place **only** within the authorised change window, communicated and recorded before execution (Policy 22 §7).
 
 **Checklist.**
-- [ ] Change windows published  
-- [ ] Multi-level approval flow  
+- [ ] At L3: Change windows published  
+- [ ] Approval flow with the reviewers of Policy 22 §4.2 per level  
 - [ ] Complete audit trail  
 :::
 
@@ -676,14 +690,14 @@ Change calendar; approval records; *apply* *logs*.
 **⚖️ Proportionality.**
 | Level | Mandatory? | Adjustments |
 |---|---:|---|
-| L1 | Optional | Simple approval |
-| L2 | Yes | PO + AppSec approval |
-| L3 | Yes | PO + AppSec + GRC approval |
+| L1 | Optional | Approval by Tech Lead + DevOps / SRE |
+| L2 | Yes | Approval by DevOps / SRE + AppSec Engineer |
+| L3 | Yes | Dual approval by DevOps / SRE + AppSec Engineer + change window (Policy 22 §4.2 and §7) |
 
 **Integration into the SDLC.**
 | Phase | Trigger | Responsible | SLA |
 |---|---|---|---|
-| Deploy / Operation | `plan` approved for a change in `prod` | GRC / Compliance + AppSec Engineers + Internal Auditors | `apply` only within the authorised window, with PO/AppSec/GRC approvals |
+| Deploy / Operations | `plan` approved for a change in `prod` | GRC / Compliance + AppSec Engineers + Internal Auditors | `apply` only with the approvals of Policy 22 §4.2; at L3, only within the authorised window |
 
 ---
 
@@ -710,14 +724,24 @@ As **GRC / Compliance** and **AppSec Engineers**, I want **recorded exceptions**
 **🧾 Artefacts & evidence.**  
 `excecoes-iac.json`; decisions; review and expiry *logs*.
 
-> **Reference:** This US implements the formal exceptions process (governance) in the context of Infrastructure-as-Code. Approval, TTL and compensations must follow the applicable organisational policy.
+**Exception in this domain.**
+| Field | In this domain |
+|---|---|
+| Trigger | Policy-as-code rule (OPA, Sentinel, Rego) violated by a module, resource or pipeline (`IAC-001`…`IAC-013`) |
+| Technical mechanism | YAML/JSON file in `exceptions/` read by the policy engine as assessment context, plus a `# iac-exception: <ID>` comment on the resource; expiry blocks the pipeline |
+| Typical compensating mitigation | Manual post-deploy `tfsec`/`checkov`, AppSec review, restriction of the environment (staging) |
+| Evidence | `excecoes-iac.json`, decision, review and expiry logs |
+| Rules | Approval authority (§6), TTL and alert (§7) and reassessment (§8) of [Policy 05](/sbd-toe/assets/policies/policy-gestao-excecoes); process in [14-US-01](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-01---processo-formal-de-exceções-com-alçadas-por-nível-de-risco). Critical is not acceptable at L3. |
+| More restrictive in this domain | Dual approval (AppSec + Product Owner) also at L2 Low/Medium; at L3, AppSec + GRC also for Low; *review* per sprint at L3; expiry blocks the pipeline |
+
+Specifics: [Exceptions in IaC](/sbd-toe/sbd-manual/iac-infraestrutura/addon/gestao-excecoes).
 
 **⚖️ Proportionality.**
 | Level | Mandatory? | Adjustments |
 |---|---:|---|
-| L1 | Yes | Single approval |
-| L2 | Yes | Dual approval (AppSec+PO) |
-| L3 | Yes | AppSec+GRC approval and *review* per sprint |
+| L1 | Yes | Exception per rule and per resource, never disabling the rule |
+| L2 | Yes | Same as L1 + dual approval (AppSec + Product Owner) from Low to High |
+| L3 | Yes | Same as L1 + approval by AppSec + GRC at minimum (at High, CISO) + *review* per sprint |
 
 **Integration into the SDLC.**
 | Phase | Trigger | Responsible | SLA |
@@ -784,7 +808,7 @@ Without evidence, there is no compliance. The table below summarises the expecte
 | Git history with a commit pattern + CHANGELOG | US-05 | Change control and audit |
 | Semantic git tags and releases | US-05 | E.g.: `iac-prod-v2025.07.10` |
 | PR with the `terraform plan` attached | US-06 | Human review before `apply` |
-| Approval trail (roles) | US-06 | DevOps + AppSec (minimum) |
+| Approval trail (roles) | US-06 | Reviewers of Policy 22 §4.2, per environment and level |
 | Traceability dashboard/script | US-07 | File → resource → environment maps |
 | Metadata in `locals` and tags per team/application | US-07 | Support for automatic traceability |
 | Versioned OPA/Rego/Sentinel rules | US-08 | Policy-as-code enforcement |
@@ -806,15 +830,15 @@ Proportionality makes it possible to balance cost, risk and control.
 
 | Practice | L1 (low) | L2 (medium) | L3 (high/critical) |
 |---|---|---|---|
-| Remote backend + locking | **Mandatory** | Mandatory | Mandatory + reinforced audit |
+| Remote backend + locking | Recommended | Mandatory | Mandatory + reinforced audit |
 | Automatic validations | Blocking (lint, scanners and policy) | Blocking (lint, scanners and policy) | Full blocking + complete coverage |
-| Module governance | Simple whitelist | Whitelist + automatic validation | Whitelist + validation + SBOM + reinforced review |
+| Module governance | Pinning (whitelist recommended) | Whitelist + automatic validation | Whitelist + validation + SBOM + reinforced review |
 | Environment segregation + tagging | **Mandatory (minimum)** | Mandatory + complete tagging | Mandatory + tags + OPA validation |
 | Traceability and naming | Mandatory (Git history + semantic tags + release notes) | Mandatory + formal conventions | Mandatory + pre-commit + CHANGELOG |
 | Formal plan review | Recommended | Mandatory | Mandatory + dual approval + change window |
 | File→resource traceability | Recommended | Mandatory + documentation | Mandatory + automatic dashboard |
 | Policy enforcement | Recommended | Mandatory OPA/Rego | OPA + formal exceptions + metrics |
-| Trusted origin of modules | Recommended | Mandatory + pinning | Mandatory + formal provenance |
+| Trusted origin of modules | Pinning mandatory (Policy 21 §6.1); the rest recommended | Mandatory + pinning | Mandatory + formal provenance |
 | IaC secrets management | Mandatory (no *hardcoding*; vault + secret scanning) | Mandatory (OIDC/short TTL) | Mandatory + JIT + audit |
 | Drift detection | Recommended | Mandatory (fortnightly) | Mandatory (weekly) + alerts |
 | Rollback and guardrails | Mandatory (documented and tested manual *rollback*) | Mandatory (snapshots) | Mandatory + automated rollback |
@@ -880,8 +904,8 @@ Environment protection policies, approval logs, execution records, RBAC audit.
 **Integration into the SDLC.**
 | Phase | Trigger | Responsible | SLA |
 |---|---|---|---|
-| Deploy / Operation | `apply` requested for the `prod` environment | GRC / Compliance + DevOps / SRE | Approval from at least two roles and execution within a change window |
-| Deploy / Operation | `apply` requested for the `staging` environment | GRC / Compliance + DevOps / SRE | Approval from an independent second reviewer |
+| Deploy / Operations | `apply` requested for the `prod` environment | GRC / Compliance + DevOps / SRE | Approval from at least two roles and execution within a change window |
+| Deploy / Operations | `apply` requested for the `staging` environment | GRC / Compliance + DevOps / SRE | Approval from an independent second reviewer |
 | Operations | `apply` attempt by a user without permission | GRC / Compliance + DevOps / SRE | Blocked by the pipeline (RBAC / environment protection) |
 
 ---
@@ -1017,7 +1041,7 @@ As **DevOps / SRE** and **AppSec Engineers**, I want **to ensure that every `app
 **Integration into the SDLC.**  
 | Phase | Trigger | Responsible | SLA |
 |------|---------|-------------|-----|
-| Deploy / Operation | `apply` request | DevOps / SRE | Execution only in the pipeline; immediate blocking outside it |
+| Deploy / Operations | `apply` request | DevOps / SRE | Execution only in the pipeline; immediate blocking outside it |
 | Governance | Periodic audit | GRC / Compliance | Quarterly review of attempts and exceptions |
 
 **Useful links.** [Planning and Control of the Application of IaC](/sbd-toe/sbd-manual/iac-infraestrutura/addon/planeamento-e-controle) · [Catalogue IAC-007](/sbd-toe/sbd-manual/iac-infraestrutura/addon/catalogo-requisitos-iac)
@@ -1050,6 +1074,8 @@ As **AppSec Engineers** and **DevOps / SRE**, I want **to treat changes to modul
 - [ ] Gate that requires a recorded hardening review before the `apply` in these events  
 - [ ] *Owner* assigned and review decision recorded (incl. confirmed drift)  
 - [ ] Module/template → `plan` → validation evidence → exceptions traceability  
+- [ ] At L3: periodic review cycle for modules and templates defined, with a record of date, owner and findings (IAC-013)  
+- [ ] At L3: obsolete modules or modules with known vulnerabilities withdrawn from service, with a record (IAC-013)  
 
 :::
 
@@ -1058,7 +1084,7 @@ As **AppSec Engineers** and **DevOps / SRE**, I want **to treat changes to modul
 **Proportionality L1–L3.**  
 | L1 | L2 | L3 |
 |----|----|----|
-| Manual review recorded when a module/policy/template changes | Pipeline gate flags baseline events + mandatory review before `apply` | Formal review with an owner + periodic review of templates/modules + confirmed drift as a blocking security failure |
+| Manual review recorded when a module/policy/template changes | Pipeline gate flags baseline events + mandatory review before `apply` | Formal review with an owner + periodic review of templates/modules + withdrawal of obsolete or vulnerable modules + confirmed drift as a blocking security failure |
 
 **Integration into the SDLC.**  
 | Phase | Trigger | Responsible | SLA |
@@ -1066,5 +1092,6 @@ As **AppSec Engineers** and **DevOps / SRE**, I want **to treat changes to modul
 | Development / Review | PR changes a module/provider/policy/template | AppSec Engineers | Review before the merge/`apply` |
 | Operations | Confirmed drift | DevOps / SRE | Opening of a review and correction via PR |
 | Governance | Periodic baseline review | GRC / Compliance | L3 cadence (weekly/quarterly according to criticality) |
+| Governance | Obsolete module or module with a known vulnerability identified in the review | AppSec Engineers | At L3: withdrawal from service, with a record |
 
 **Useful links.** [SbD principles for IaC — Baseline integrity](/sbd-toe/sbd-manual/iac-infraestrutura/addon/principios-sbd-iac) · [Catalogue IAC-013](/sbd-toe/sbd-manual/iac-infraestrutura/addon/catalogo-requisitos-iac)

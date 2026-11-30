@@ -10,14 +10,14 @@ translation:
   source_path: 010-sbd-manual/00-fundamentos/roles-responsabilidades/intro.md
   source_sha256: bf017fb90a2e41777197a1e314cbc3f5d7e51adfa4582a8344f825010b3fb10b
   source_commit: ae767ad0c676d5e086f60faac073845c8c77e0f3
-  target_sha256: f56fed52052af8896433df8fe32527a99942fde223b4c72038e5afeb645ea8a4
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
+  target_sha256: 269611f86a7285db2fa5acad0d4d605faf3d6aa7e08cacca99fce91de0061b61
+  engine: claude-opus-5-5
+  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [chapter_role, framework_source_corpus, papel_suporte, practitioner_manual, role_juridico, role_procurement, role_rh_peopleops, role_secops, role_tech_lead, sbdtoe_sbd, traceability, validation_evaluation]
   glossary_sha256: 13bc3be243dfb68bc21123a791bad438f95c8d2f732e0b3998d23e9c237efb20
-  translated_at: 2026-09-26T17:44:45Z
-  stamped_at: 2026-09-26T18:32:35Z
+  translated_at: 2026-11-28T10:28:53Z
+  stamped_at: 2026-11-28T10:28:53Z
   reviewed_by: null
 ---
 
@@ -36,7 +36,7 @@ A role is a set of responsibilities, not a person. One person may hold several r
 The activities prescribed in the SbD-ToE formalise processes that already exist:
 
 - Vulnerability remediation → Developer role
-- Validation of security criteria → QA role
+- Validation of security criteria → role of QA
 - Prioritisation of security requirements → Product Owner role
 - Pipelines with security controls → DevOps role
 

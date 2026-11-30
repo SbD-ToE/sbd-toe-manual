@@ -8,16 +8,16 @@ sidebar_position: 17
 translation:
   source_locale: pt
   source_path: 020-assets/policies/17_policy-cicd-seguro.md
-  source_sha256: 763b4d415ad77071901e76bc3d4eedbac1fd2a2ace2bec09b8a6cb62b84b1268
-  source_commit: 50f5914ebc90e4135e6678b2278709d5082dd237
-  target_sha256: 75b68a510c0e87ffc720127f094f411ae33df8a20e925dbc9f400c1b3e65a28f
+  source_sha256: 53768eea0f375907ec53d45e03ce31abed6608a53cb17bb10ac033f58c4aa854
+  source_commit: 441c83433df96b2cbcb4bc1d74793900461bebd4
+  target_sha256: ce0814198363f12c0ab2434cda22172d705e30f622f36bf2d41ba7afb6986586
   engine: claude-opus-5-5
   prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [framework_source_corpus, practitioner_manual, requirement_runtime, role_tech_lead, sbdtoe_sbd, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 3ab65579479763a74a25d09c08b15d3e952c3cfb3c97e236360972fe1b2e559c
-  translated_at: 2026-09-27T07:06:16Z
-  stamped_at: 2026-09-27T07:06:16Z
+  translated_at: 2026-11-27T19:37:14Z
+  stamped_at: 2026-11-27T19:37:14Z
   reviewed_by: null
 ---
 
@@ -67,9 +67,9 @@ The following gates must be configured in the pipeline, with documented threshol
 | Gate | L1 | L2 | L3 |
 |---|---|---|---|
 | **Secret detection** (TruffleHog, Gitleaks, detect-secrets) | Alert | Blocks any finding | Blocks any finding |
-| **SAST** (Semgrep, CodeQL, SonarQube, Bandit) | Alert | Blocks High/Critical | Blocks Medium+ |
+| **SAST** (Semgrep, CodeQL, SonarQube, Bandit) | Blocks Critical | Blocks High/Critical | Blocks Medium+ |
 | **Security linters** per stack | Recommended | Mandatory | Mandatory |
-| **SCA** (Dependency-Check, Trivy, Grype) | Alert | Blocks High/Critical | Blocks Medium+ |
+| **SCA** (Dependency-Check, Trivy, Grype) | Blocks Critical | Blocks High/Critical | Blocks Medium+ |
 | **Licence validation** | Recommended | Mandatory | Mandatory |
 
 ### 4.2 Build and artefact gates {#42-gates-de-build-e-artefactos}
@@ -78,7 +78,7 @@ The following gates must be configured in the pipeline, with documented threshol
 |---|---|---|---|
 | **SBOM generation** per build | Mandatory (basic) | Mandatory (complete) | Mandatory (complete + signed) |
 | **Artefact signing** (Cosign or equivalent) | Recommended | Mandatory | Mandatory |
-| **Signature verification** before promotion | Not applicable | Mandatory | Mandatory |
+| **Signature verification** before promotion | Mandatory: verified artefact hash (signing recommended) | Mandatory | Mandatory |
 | **Vulnerability scan of container images** | Recommended | Mandatory | Mandatory |
 
 ### 4.3 General gate rules {#43-regras-gerais-de-gates}

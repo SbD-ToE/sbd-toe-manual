@@ -8,6 +8,7 @@ tags: [dependencias, sbom, sca, exceptions, cve]
 # Excepções e Aceitação de Risco em Vulnerabilidades de Dependências
 
 > Processo base, alçadas, campos obrigatórios, cadeia de autoridade e lifecycle estão definidos em **Cap. 14 - `addon/12-processo-excecoes.md`**. Este ficheiro define apenas as especificidades deste domínio.
+> As alçadas e os prazos das exceções a CVE são os da [Política 12](/sbd-toe/assets/policies/policy-excecoes-cve) (§5.2 e §6.1), com os tectos da Política 05 §7.
 
 ---
 

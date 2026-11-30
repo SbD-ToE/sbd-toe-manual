@@ -4,13 +4,14 @@
 // Renderizado pelo wrap de @theme/MDXContent; devolve null fora de /sbd-toe/,
 // porque o MDXContent também envolve as páginas .md de src/pages (ex.: /about).
 // Os segmentos não são ligações: o breadcrumb já liga.
+// `chapters` e `chapterTitle` servem também os blocos de src/components/Praticante (n63).
 import React, {type ReactNode} from 'react';
 import {useLocation} from '@docusaurus/router';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import {translate} from '@docusaurus/Translate';
 
 // slug da rota do capítulo -> número (o título vem de manualIndex.chapter.NN.title)
-const chapters: Record<string, string> = {
+export const chapters: Record<string, string> = {
   'fundamentos': '00',
   'classificacao-aplicacoes': '01',
   'requisitos-seguranca': '02',
@@ -46,7 +47,7 @@ const chapterTitles: Record<string, string> = {
   '14': 'Governança e Contratação',
 };
 
-function chapterTitle(n: string): string {
+export function chapterTitle(n: string): string {
   if (n === '00') {
     return translate({id: 'doc.eyebrow.chapter.00.title', message: 'Fundamentos'});
   }

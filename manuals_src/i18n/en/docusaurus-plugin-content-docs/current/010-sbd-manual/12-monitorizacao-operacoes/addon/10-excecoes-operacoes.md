@@ -7,22 +7,22 @@ tags: [exceções, operacoes, monitorizacao, alertas, retencao, DORA, NIS2, SIEM
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/12-monitorizacao-operacoes/addon/10-excecoes-operacoes.md
-  source_sha256: fb0fd2491f23648ac37d3a2bbf9bdc0b7233f4b4dc679b9acd519e910423882c
-  source_commit: e942cb6d9bc50586a82a25264f7bb2a016652246
-  target_sha256: 738025cfeb2b95963d10dea30375bb25581c45023371d7154a0640873b52792a
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
+  source_sha256: 4390494e8dd813065cccd9ef0f641c388831595235bb7e5e93ee104567f059ac
+  source_commit: f764b73b1c264eb2cd608933ab269c4ec81be6a9
+  target_sha256: 4be0d9fb97d006c86d3bdc171d65c60078d37478d5295cd10a158f87ab5bdc11
+  engine: claude-opus-5-5
+  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, avaliacao, eu_ai_high_risk_system, eu_ai_system, framework_source_corpus, practitioner_manual, requirement_runtime, risk_level, validation_evaluation]
   glossary_sha256: 99e0d8587c7733c5c6dc374a84d95e5ca9b4bffd25c4838cac143ed3a2e2ab05
-  translated_at: 2026-09-27T18:45:46Z
-  stamped_at: 2026-09-27T18:45:46Z
+  translated_at: 2026-11-27T22:28:07Z
+  stamped_at: 2026-11-27T22:28:07Z
   reviewed_by: null
 ---
 
 # Exceptions in Monitoring and Operations
 
-> The base process, approval authorities, mandatory fields, chain of authority and lifecycle are defined in **Ch. 14 - `addon/12-processo-excecoes.md`**. This file defines only the specifics of this domain.
+> The base process, mandatory fields, chain of authority and lifecycle are defined in **Ch. 14 - `addon/12-processo-excecoes.md`**; the approval authorities and deadlines are those of [Policy 05](/sbd-toe/assets/policies/policy-gestao-excecoes) (§6 and §7). This file defines only the specifics of this domain.
 
 ---
 

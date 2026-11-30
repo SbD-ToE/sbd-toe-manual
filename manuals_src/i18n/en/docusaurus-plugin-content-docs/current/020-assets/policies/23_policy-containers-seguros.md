@@ -8,16 +8,16 @@ sidebar_position: 23
 translation:
   source_locale: pt
   source_path: 020-assets/policies/23_policy-containers-seguros.md
-  source_sha256: d70ac76c5bfa08cc5f3eeaf3dabaf9c5faf91ae9ed40c1ad3e8f08e88ecbc88f
-  source_commit: 50f5914ebc90e4135e6678b2278709d5082dd237
-  target_sha256: 0f9c77fe8a70520d4f8e31481fe4a0a0d3fa9e9e3ead060f60cb16d7e34eab45
+  source_sha256: a4776b9a5cb85553d7e93deea19a83d64c577bf4edc9c521c0d04b8262dcb91b
+  source_commit: cbd591230357d219bf448478a75e874a7c0800fb
+  target_sha256: 87dc246189d684fae8bebc3bb9a842050b255800d1b9db5f8efd1407cb967965
   engine: claude-opus-5-5
   prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [cycle_iteration, framework_source_corpus, lifecycle_phase, provenance, requirement_runtime, sbdtoe_sbd, verificacao_check, verification_taxonomy]
   glossary_sha256: f04fb69f8e9c35a5ac329866aae65eafd920a0a3fc072fcb6d13d877d05d3547
-  translated_at: 2026-09-27T07:06:17Z
-  stamped_at: 2026-09-27T07:06:17Z
+  translated_at: 2026-11-27T19:37:14Z
+  stamped_at: 2026-11-27T19:37:14Z
   reviewed_by: null
 ---
 
@@ -83,7 +83,7 @@ The pipeline must include vulnerability scanning of the image produced:
 
 | Gate | L1 | L2 | L3 |
 |---|---|---|---|
-| Image scanner (Trivy, Grype, Clair) | Alert | Blocks High/Critical | Blocks Medium+ |
+| Image scanner (Trivy, Grype, Clair) | Blocks Critical | Blocks High/Critical | Blocks Medium+ |
 | SBOM generated per image | Recommended | Mandatory | Mandatory |
 | Scan of Dockerfile configurations (hadolint) | Recommended | Mandatory | Mandatory |
 | Scan for secrets embedded in layers | Mandatory | Mandatory | Mandatory |

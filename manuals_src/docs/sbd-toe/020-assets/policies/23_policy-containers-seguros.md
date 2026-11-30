@@ -69,7 +69,7 @@ O pipeline deve incluir scanning de vulnerabilidades da imagem produzida:
 
 | Gate | L1 | L2 | L3 |
 |---|---|---|---|
-| Scanner de imagens (Trivy, Grype, Clair) | Alerta | Bloqueia High/Critical | Bloqueia Medium+ |
+| Scanner de imagens (Trivy, Grype, Clair) | Bloqueia Critical | Bloqueia High/Critical | Bloqueia Medium+ |
 | SBOM gerado por imagem | Recomendado | Obrigatório | Obrigatório |
 | Scan de configurações do Dockerfile (hadolint) | Recomendado | Obrigatório | Obrigatório |
 | Scan de segredos embebidos em camadas | Obrigatório | Obrigatório | Obrigatório |

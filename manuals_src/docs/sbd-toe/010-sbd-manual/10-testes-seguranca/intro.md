@@ -83,7 +83,7 @@ A responsabilidade pelos testes é **coletiva**, mas cada papel tem responsabili
 - **QA** → executa DAST, fuzzing e valida critérios de aceitação.  
 - **AppSec Engineer** → define estratégia, afina regras e gere exceções e evidência.  
 - **DevOps / SRE** → integra scanners, *gates* e preservação de artefactos no CI/CD.  
-- **Product Owner** → decide *go/no-go* e aprova risco residual documentado.  
+- **Product Owner** → define os critérios de aceitação da release; o *go/no-go* é aprovado pelos papéis da Política 26 §4.1 e o risco residual pela alçada da Política 03 §7.  
 - **AppSec Engineer** → conduz validações ofensivas e fornece evidência técnica independente.
 
 👉 Estas responsabilidades são operacionalizadas através de histórias de utilizador no `aplicacao-lifecycle.md`.

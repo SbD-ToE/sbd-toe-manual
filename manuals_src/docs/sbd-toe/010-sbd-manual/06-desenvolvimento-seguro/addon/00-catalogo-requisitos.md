@@ -58,7 +58,7 @@ Requisitos que garantem que as práticas e processos de desenvolvimento incorpor
 
 - **DEV-001**: A curadoria de guidelines deve ser tratada como um produto interno - com ownership claro, versionamento semântico e ciclo de revisão definido. Guidelines desactualizadas são mais perigosas do que a ausência delas, pois criam falsa confiança.
 - **DEV-002**: O tailoring de rulesets (desactivação de regras, ajuste de thresholds) deve ser explicitamente documentado e aprovado - evitando que a "personalização" se torne um mecanismo de contorno de controlos.
-- **DEV-003**: A baseline de falsos positivos é crítica para a operacionalização do SAST: sem ela, o ruído de findings irá comprometer a eficácia do gate e criar pressão para o desactivar.
+- **DEV-003**: A baseline de falsos positivos é crítica para a operacionalização do SAST: sem ela, o ruído de findings irá comprometer a eficácia do gate e criar pressão para o desactivar. Para L1, o mínimo aceitável é bloqueio em severidade crítica; para L2/L3, severidade elevada ou superior.
 - **DEV-006 e DEV-007**: A proveniência múltipla do código (humano, reutilizado, gerado por IA) é uma realidade que não pode ser ignorada. O critério relevante não é a origem do código, mas a sua compreensão, validação e responsabilização formais - independentemente de quem ou do quê o produziu.
 - **DEV-009**: As anotações rastreáveis são particularmente valiosas em contextos de auditoria, resposta a incidentes e rotatividade de equipa - permitem reconstituir a intenção de segurança de uma decisão sem acesso ao contexto original da pessoa que a tomou.
 

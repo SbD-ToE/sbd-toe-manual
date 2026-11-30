@@ -6,16 +6,16 @@ tags: [terceiros, onboarding, formacao, rastreabilidade, inclusao]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/13-formacao-onboarding/addon/20-modelo-inclusao-terceiros.md
-  source_sha256: 6325a11b21c221a7b5812aaa85413bba14ca5c57eade055a4d0485a4e9fcdc38
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
-  target_sha256: 8c78a34453c8082a82d6f1d9f9311642a79bb562a45fe3031dc4d372846154b8
-  engine: claude-fable-5-1
+  source_sha256: a2c4a85b0b6282459ad6f2923febae2966a3e051c148557cdacddf42e64507ba
+  source_commit: 2508c65ecac8dee1ff3a084eedb9d7715b868a90
+  target_sha256: 761492fd6840fdd7065c53479fec197a3551d310e8b34a201d8c614ba68c84d6
+  engine: claude-opus-5-5
   prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [chapter_role, requirement_runtime, traceability, trilho_formativo, validation_evaluation]
   glossary_sha256: 1ee88263ad58f33a6b38d765ab48828d1d9ba700c49866afb68ea10160a7e48f
-  translated_at: 2026-09-26T11:44:25Z
-  stamped_at: 2026-09-26T18:36:01Z
+  translated_at: 2026-11-27T19:37:09Z
+  stamped_at: 2026-11-27T19:37:09Z
   reviewed_by: null
 ---
 
@@ -46,6 +46,8 @@ Every third party (individual or organisation) must fulfil the following points 
 | Completion and validation of the training (e.g. quiz, validated PR)                                   | ✔️           |
 | Training record in a validated repository (project, LMS, GitHub, etc.)                   | ✔️           |
 | Integration session with an internal member (e.g. AppSec, PO, Champion)                        | ✔️           |
+
+At L1, the assignment and completion of the training track are recommended, proportional to the access profile, and the statement of responsibility and confidentiality is mandatory ([Policy 33 §5.1](/sbd-toe/assets/policies/policy-contratacao-segura#51-processo-de-onboarding)).
 
 ---
 

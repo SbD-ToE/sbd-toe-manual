@@ -7,16 +7,16 @@ genia: us-format-normalization
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/04-arquitetura-segura/aplicacao-lifecycle.md
-  source_sha256: 1a6d28e22f64cd7590e275653a8ef9b24dc83ffa1a6b723599b7c6eaa987c8d0
-  source_commit: 777d9e091c59c017d479b1ec53ba153c809a6d1f
-  target_sha256: 175c256a1ec4424f09b77d0935600da14c272fd574f736838f038afd45f0cf67
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
+  source_sha256: f605aa1a9db1d55332af72c0e545ede8db94495be338a3f7d1d1fdfc3c26a8e4
+  source_commit: e4cfbae0c33dd9cec2357ddf40dd5d416194267a
+  target_sha256: 157890126e1453ea3ca8159d4df8f7189c2bc2df7eb7875bd7d6c3136ca7dd2a
+  engine: claude-opus-5-5
+  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
-  glossary_keys: [audit_trail, avaliacao, chapter_role, como_fazer, cycle_iteration, deterministic, discipline, eu_startups, layer, lifecycle_phase, llm, papel_suporte, plain_rag, provenance, requirement_runtime, risk_level, segregacao_de_funcoes, slug_threat_modeling, threat, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
-  glossary_sha256: 4e96458f660141c992117bd78ffdbaef750f95288b541f90a8c024f31538ab28
-  translated_at: 2026-09-27T15:08:26Z
-  stamped_at: 2026-09-27T15:08:26Z
+  glossary_keys: [alcada, audit_trail, avaliacao, chapter_role, como_fazer, cycle_iteration, deterministic, discipline, eu_ai_human_oversight, eu_startups, layer, lifecycle_phase, llm, papel_suporte, plain_rag, provenance, requirement_runtime, risk_level, segregacao_de_funcoes, slug_threat_modeling, threat, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
+  glossary_sha256: e49cd7d1eb54ff3fbcce783a833c557661e14a542d4560d8cf25df84a0188d50
+  translated_at: 2026-11-27T22:27:56Z
+  stamped_at: 2026-11-27T22:27:56Z
   reviewed_by: null
 ---
 
@@ -123,11 +123,13 @@ As **Software Architects**, I want to produce an architecture sheet with securit
 
 **Checklist.**
 - [ ] `solution-architecture.md` created with the approved template
-- [ ] Trust boundaries and flows (incl. logs/metrics/telemetry) identified
+- [ ] Trust boundaries and flows (incl. logs/metrics/telemetry) identified; telemetry is defined with the participation of DevOps / SRE (and of SecOps at L2/L3)
+- [ ] Security events emitted by the solution referenced to the critical events catalogue (Ch. 12, US-02)
 - [ ] External exposure minimised and justified
 - [ ] Architectural controls specified (isolation, segmentation, quotas, *timeouts*, *fallbacks*, segregation)
 - [ ] External dependencies identified and treated as architectural decisions
 - [ ] Traceability recorded (architectural requirements ↔ decisions ↔ threats ↔ controls)
+- [ ] Architecture diagram versioned in the repository, with history, accessible to the relevant teams and reviewed at least annually or per significant release (ARC-010)
 - [ ] Approval recorded (AppSec + Architecture)
 :::
 
@@ -135,6 +137,8 @@ As **Software Architects**, I want to produce an architecture sheet with securit
 - `solution-architecture.md`
 - `controlos-arquitetura.md` (optional, if needed for detail)
 - Approval record (PR/issue)
+
+> **Reference:** The critical events catalogue is defined and approved in [US-02 of Ch. 12](/sbd-toe/sbd-manual/monitorizacao-operacoes/aplicacao-lifecycle#us-02---definição-de-eventos-e-métricas-críticas). The solution sheet continues to be produced by the Software Architects and approved by the AppSec Engineer (Policy 09 §13).
 
 **Proportionality by risk.**
 | Level | Mandatory? | Adjustments |
@@ -254,8 +258,10 @@ As **Software Architects + AppSec Engineer**, I want to review trust boundaries 
 
 **Checklist.**
 - [ ] Integration inventory updated
-- [ ] Trust boundaries and flows (incl. logs/metrics/telemetry) documented
+- [ ] Trust boundaries and flows (incl. logs/metrics/telemetry) documented; telemetry is reviewed with the participation of DevOps / SRE (and of SecOps at L2/L3)
 - [ ] Controls per integration defined (AuthN/AuthZ/TLS/segregation/minimisation)
+- [ ] Network filtering rules that protect the application (*security groups*, *network policies*, firewall and WAF rules) defined as code, each one justified, with an owner and approved; creation, change and removal recorded (ARC-006; the organisation's network firewall is out of scope)
+- [ ] Filtering rules reviewed annually at L1 and L2 and half-yearly at L3, with removal of obsolete ones (ARC-006)
 - [ ] Residual risk and exceptions (if any) formalised
 :::
 
@@ -275,6 +281,7 @@ As **Software Architects + AppSec Engineer**, I want to review trust boundaries 
 | Phase | Trigger | Responsible | SLA |
 |---|---|---|---|
 | Design / Change | New integration / change | Software Architects + AppSec Engineer | Before implementation |
+| Continuous | Periodic review of the network filtering rules | DevOps/SRE + Software Architects | Annual (L1, L2); half-yearly (L3) (ARC-006) |
 
 **Useful links.**
 - 🔗 Process risks in architecture (addon): `addon/riscos-processo-arquitetura`
@@ -311,7 +318,7 @@ As a **Developer**, I want to update the architectural baseline when significant
 **Proportionality by risk.**
 | Level | Mandatory? | Adjustments |
 |---|---|---|
-| L1 | Optional | Relevant structural changes only |
+| L1 | Yes | Relevant structural changes only; architecture diagram updated (ARC-010) |
 | L2 | Yes | All significant changes |
 | L3 | Yes | All + independent review where applicable |
 
@@ -439,7 +446,7 @@ As **Software Architects + AppSec Engineer**, I want to synchronise architecture
 **Proportionality by risk.**
 | Level | Mandatory? | Adjustments |
 |---|---|---|
-| L1 | Yes | Simplified model where applicable |
+| L1 | Recommended | Simplified model where applicable (Policies 08 §11 and 09 §2) |
 | L2 | Yes | Full model |
 | L3 | Yes | Detailed model + independent review where applicable |
 
@@ -481,6 +488,17 @@ As **Product Owner + AppSec Engineer**, I want to manage architectural exception
 - Approval record (PR/issue)
 - Evidence of compensations (tests/configs)
 
+**Exception in this domain.**
+| Field | In this domain |
+|---|---|
+| Trigger | Requirement `ARC-001`…`ARC-013` that the architecture does not meet (phased migration, legacy component, business decision) |
+| Technical mechanism | ADR with the decision, the reversal conditions and the exception ID; the exception appears in the architecture traceability matrix |
+| Typical compensating mitigation | Segmentation, controls in another layer, reinforced monitoring of the affected flow |
+| Evidence | `excecao-arquitetura.md`, ADR, tests or configurations that prove the compensation |
+| Rules | Approval authority (§6), TTL and alert (§7) and reassessment (§8) of [Policy 05](/sbd-toe/assets/policies/policy-gestao-excecoes); process in [14-US-01](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-01---processo-formal-de-exceções-com-alçadas-por-nível-de-risco). Critical is not acceptable at L3. |
+
+Specifics: [Architecture exceptions](/sbd-toe/sbd-manual/arquitetura-segura/addon/excecoes).
+
 **Proportionality by risk.**
 | Level | Mandatory? | Adjustments |
 |---|---|---|
@@ -491,10 +509,11 @@ As **Product Owner + AppSec Engineer**, I want to manage architectural exception
 **Integration into the SDLC.**
 | Phase | Trigger | Responsible | SLA |
 |---|---|---|---|
-| Design / Release | Inability to meet a control | Product Owner + AppSec Engineer | Before go-live |
+| Design / Release | Inability to meet a control | Product Owner + AppSec Engineer (request and assessment); approval by the approval authority of Policy 05 §6 | Before go-live |
 
 **Useful links.**
-- 🔗 Ch. 14 - Governance: `/cap14/intro`
+- 🔗 [Architecture exceptions](/sbd-toe/sbd-manual/arquitetura-segura/addon/excecoes)
+- 🔗 [14-US-01](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-01---processo-formal-de-exceções-com-alçadas-por-nível-de-risco)
 
 ---
 
@@ -704,6 +723,8 @@ As **Software Architects + AppSec Engineer**, I want to identify and govern non-
 - Architectural decision/evidence documentation (e.g. `decision-evidence.md`)
 - Threat model update (where applicable)
 
+> **AI note:** This story also applies to AI components: predictive models, RAG and LLMs in an interface. In these components the attack surface is the model itself and its data: direct and indirect prompt injection (LLM01-2025), training data poisoning, model theft and lack of provenance of models and datasets. The practice is the same identification and governance as in this story, with the same levels; 04-US-18 specialises it for non-agentic AI and 04-US-16 for agents that perform actions.
+
 **Proportionality by risk.**
 | Level | Mandatory? | Adjustments |
 |---|---|---|
@@ -765,14 +786,16 @@ As a **Software Architect** and **AppSec Engineer**, I want to validate that the
 |---|---|---|
 | L1 | A2+ typically outside production; simplified review where applicable | Essential [`ARC-015`](/sbd-toe/sbd-manual/arquitetura-segura/addon/catalogo-requisitos-arquitetura#arc-015) checklist; *kill-switch* exercised annually |
 | L2 | Mandatory for A2+ | Full [`ARC-015`](/sbd-toe/sbd-manual/arquitetura-segura/addon/catalogo-requisitos-arquitetura#arc-015) checklist; *kill-switch* exercised quarterly (A3) |
-| L3 | Mandatory for A2+; A3/A4 with independent `appsec` review | Full [`ARC-015`](/sbd-toe/sbd-manual/arquitetura-segura/addon/catalogo-requisitos-arquitetura#arc-015) checklist + independent review; A4 with formal signature of the `CISO` on the *mandate*; *kill-switch* exercised monthly (A4) |
+| L3 | Mandatory for A2+; A3/A4 with independent review by the AppSec Engineer | Full [`ARC-015`](/sbd-toe/sbd-manual/arquitetura-segura/addon/catalogo-requisitos-arquitetura#arc-015) checklist + independent review; A4 with formal signature of the `CISO` on the *mandate*; *kill-switch* exercised monthly (A4) |
 
 **Integration into the SDLC.**
 | Phase | Trigger | Responsible | SLA |
 |---|---|---|---|
 | Design / Review | Activation of an agent at A2+ | Software Architects + AppSec Engineer | Before activation of the *mandate* |
-| Level increase | Promotion A2→A3 or A3→A4 | `appsec` (+ `grc` at A3; + `CISO` at A4) | Before the new activation |
-| Periodic review | `review_cadence` of the *mandate* | `appsec` | According to cadence (annual A2; half-yearly A3; quarterly A4) |
+| Level increase | Promotion A2→A3 or A3→A4 | AppSec Engineer (+ GRC / Compliance at A3; + CISO at A4) | Before the new activation |
+| Periodic review | `review_cadence` of the *mandate* | AppSec Engineer | According to cadence (annual A2; half-yearly A3; quarterly A4) |
+
+> **Reference:** For an agent, the authorisation of an irreversible action follows the autonomy level of the *mandate*, and not the L1–L3 levels of [11-US-16](/sbd-toe/sbd-manual/deploy-seguro/aplicacao-lifecycle#us-16---separação-entre-ação-automática-e-autorização-irreversível): per destructive action at A2, after the fact and within the agreed *scope* at A3, and by the *mandate* at A4 ([levels A0–A4](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#niveis-autonomia); Policy 38 §8). The principle of separating the automatic action from the recorded human authorisation is the same as in 11-US-16, [07-US-18](/sbd-toe/sbd-manual/cicd-seguro/aplicacao-lifecycle#us-18---não-repúdio-e-ownership-de-promoções-ações-irreversíveis) and [12-US-18](/sbd-toe/sbd-manual/monitorizacao-operacoes/aplicacao-lifecycle#us-18---governação-de-automação-soar-e-kill-switch-de-alertas).
 
 **Useful links.**
 - 🔗 [`ARC-015` — agent as an isolated *principal*](./addon/catalogo-requisitos-arquitetura#arc-015)
@@ -851,6 +874,8 @@ As **Software Architects** and **AppSec Engineer**, I want to apply architectura
 - [ ] Anti-prompt-injection controls (input/output) for direct and indirect injection (LLM01-2025, `AML.T0051.001`)  
 - [ ] *Rate limiting* and isolation of the calls to the inference model  
 - [ ] Provenance of models and datasets documented (`AML.T0010`, LLM03-2025); *model theft* (ML05-2023) and *data poisoning* (`AML.T0020`) scenarios considered  
+- [ ] At L2/L3: minimum human oversight, proportional to autonomy: whoever exercises oversight can disregard or override the *output*, stop the component in a safe state or switch to a *fallback* without AI, and receives anomaly signals (degradation, *drift*, unexpected responses) (ARC-014)  
+- [ ] At L2/L3, if the system generates or manipulates realistic images, video or audio: content safety filters and classifiers on input and output, which block the generation of non-consensual intimate images of identifiable people and of child sexual abuse material; detected misuse is blocked, recorded and corrected (ARC-014)  
 
 :::
 

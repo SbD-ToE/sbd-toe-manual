@@ -8,16 +8,16 @@ sidebar_position: 33
 translation:
   source_locale: pt
   source_path: 020-assets/policies/33_policy-contratacao-segura.md
-  source_sha256: cbf478a908597a99165f08515527ce9abafd3aa0c33b53ac842ee5ea018697c6
-  source_commit: 32821387919e916ec1de27205c76122088df0f3e
-  target_sha256: 81c5402025a46164ab149b3f90bddfd501bf87b203a91dfa44bd6aec010af725
+  source_sha256: 43fdf58d1694f6ed329035bead93626fa3aa85dd5dd586fde0ade32b459a3b2b
+  source_commit: 66b5d4588a1dd11e0a4df4f797d1934de06863ed
+  target_sha256: 5a3e5d7fc6f04c5ee5ab82de6d67d8c1f7c53a19baa5367db90874a2ac61be4a
   engine: claude-opus-5-5
   prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [ai_service_vendor, audit_trail, avaliacao, cycle_iteration, discipline, dora_ict_tpp, eu_ai_deployer, eu_ai_gpai_model, lifecycle_phase, practitioner_manual, risk_level, role_juridico, role_procurement, sbdtoe_sbd, traceability, trilho_formativo, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: fea0ad6b475dabee1f63ac359ec777b052598383abcc5ad20898c386125b0da9
-  translated_at: 2026-09-27T23:08:57Z
-  stamped_at: 2026-09-27T23:08:57Z
+  translated_at: 2026-11-27T19:37:16Z
+  stamped_at: 2026-11-27T19:37:16Z
   reviewed_by: null
 ---
 
@@ -101,8 +101,8 @@ All contracts that involve technical access must include security clauses propor
 | Level | Additional clauses |
 |---|---|
 | **L1** | Generic commitment to good practices; incident notification policy |
-| **L2** | Application of the SbD-ToE Catalogue; provision of technical evidence on request; SLA for resolution of critical vulnerabilities |
-| **L3** | Mandatory periodic security testing (with report delivered); SBOM delivered per release; SLA for critical fixes (≤ 72 hours); formal right of technical audit by the organisation; security training requirements for personnel with access |
+| **L2** | Application of the SbD-ToE Catalogue; provision of technical evidence on request; SLA for resolution of critical vulnerabilities; prior notification of material changes and of discontinuation (SaaS and API suppliers) |
+| **L3** | Mandatory periodic security testing (with report delivered); SBOM delivered per release; SLA for critical fixes (≤ 72 hours); formal right of technical audit by the organisation; security training requirements for personnel with access; prior notification of material changes and of discontinuation (SaaS and API suppliers) |
 
 ### 4.3 Reference contract template {#43-modelo-contratual-de-referência}
 

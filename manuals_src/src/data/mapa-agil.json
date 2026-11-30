@@ -482,6 +482,9 @@
       "revisão periódica": [
         "@transversal"
       ],
+      "revisão por alteração": [
+        "@transversal"
+      ],
       "revogação": [
         "operacao"
       ],
@@ -576,6 +579,9 @@
       ],
       "change of tools": [
         "refinamento"
+      ],
+      "change-driven review": [
+        "@transversal"
       ],
       "ci": [
         "sprint"

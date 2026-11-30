@@ -8,16 +8,16 @@ sidebar_position: 5
 translation:
   source_locale: pt
   source_path: 020-assets/policies/05_policy-gestao-excecoes.md
-  source_sha256: b9adf494a568662f0823bb2c74746b9632b92b3279069ace506b28852b1a4a13
-  source_commit: 036d74010f423f247be988e4a417375c74edb9d9
-  target_sha256: 2db99a05272685ac724d0909d44df169ee529c3ff9dda4062e4c263883360f9b
+  source_sha256: f374b428eefa3a65295272577c9fe6adf89f4c69255938ac87cc255bc73475c9
+  source_commit: b48b6504c7507bfe74f97c783cfe9af39315b828
+  target_sha256: fd9e5f87fab53a6a2750e27dbae3dd04b45e9594bdc897176de4e9d8a08df6ba
   engine: claude-opus-5-5
   prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: 740bf440657434f2680e8b3e2e5b7f069a9b07bceba4d9fc3fab698ab88c4a2f
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, avaliacao, cycle_iteration, mcp_reading_programa, practitioner_manual, programme_line, requirement_runtime, risk_level, role_tech_lead, sbdtoe_sbd, transversal, validation_evaluation]
   glossary_sha256: a5302cbd5b98385fac17cd6ac1b703a0b26bf260a6ba51d8206b8655aee9bdad
-  translated_at: 2026-09-27T07:54:09Z
-  stamped_at: 2026-09-27T07:54:09Z
+  translated_at: 2026-11-27T19:37:13Z
+  stamped_at: 2026-11-27T19:37:13Z
   reviewed_by: null
 ---
 
@@ -109,7 +109,7 @@ This policy applies to the whole organisation and covers exceptions arising in a
 |---|---|---|---|
 | Low | Tech Lead | AppSec Engineer | AppSec Engineer |
 | Medium | AppSec Engineer | AppSec Engineer | AppSec Engineer + GRC |
-| High | AppSec Engineer | AppSec Engineer + Product Management | CISO |
+| High | AppSec Engineer | AppSec Engineer + Product Owner | CISO |
 | Critical | Not recommended | CISO | Not acceptable as an exception |
 
 :::warning

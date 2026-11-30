@@ -52,7 +52,7 @@ Um pipeline seguro resulta da soma de esforços: do programador que submete cód
 | Injeção segura de segredos (OIDC, TTL curto, masked logs)                         | DevOps / SRE                | AppSec Engineers                       | Políticas de segredos, logs de acesso, evidência de rotação/TTL |
 | Assinar artefactos e gerar proveniência                                           | DevOps / SRE                | AppSec Engineers                       | Assinaturas, proveniência, logs de verificação antes de promoção |
 | Aprovar promoção/deploy (ações irreversíveis) com owner explícito                 | DevOps / SRE                | AppSec Engineers (L2/L3), GRC (L3)     | Registo nominal de aprovação, contexto e evidência associada |
-| Registar e aprovar exceções (com prazo e compensações)                            | GRC / Compliance, Auditores Internos | AppSec Engineers                   | Registo formal de exceções e aprovações, TTL, plano compensatório |
+| Registar exceções e encaminhá-las para a alçada da Política 05 §6 (com prazo e compensações) | GRC / Compliance | AppSec Engineers                   | Registo formal de exceções e aprovações, TTL, plano compensatório |
 | Garantir rastreabilidade commit→pipeline→release                                  | DevOps / SRE                | GRC / Compliance, Auditores Internos   | Logs correlacionados, IDs, export imutável (quando aplicável) |
 | Garantir higiene de logs/outputs (minimização de contexto sensível)               | DevOps / SRE                | AppSec Engineers                       | Política de logging, evidência de mascaramento/redação, revisão periódica |
 
@@ -105,7 +105,7 @@ Políticas de branch protection; logs de revisão; histórico Git; auditoria de 
 | Fase | Trigger | Responsável | SLA |
 |---|---|---|---|
 | PR/MR | Submissão de PR para `main` | Developers | Antes do *merge* |
-| Revisão | Conflito ou alteração relevante da superfície de ataque num *merge* | Developers | Antes do *merge* |
+| Revisão por alteração | Conflito ou alteração relevante da superfície de ataque num *merge* | Developers | Antes do *merge* |
 
 ---
 
@@ -128,11 +128,15 @@ Como **DevOps / SRE**, quero pipelines versionados e aprovados por PR, com compo
 - **Dado** que há alteração de ferramentas, etapas ou regras de execução  
   **Quando** o pipeline é modificado  
   **Então** é criada nova versão rastreável e auditável (commit/hash + changelog no PR).  
+- **Dado** um PR vindo de um fork externo  
+  **Quando** o pipeline seria desencadeado  
+  **Então** não corre, ou só corre depois de aprovação manual registada.  
 
 **Checklist.**
 - [ ] `ci-pipeline.yml` versionado  
 - [ ] PR obrigatório  
 - [ ] Triggers explícitos  
+- [ ] Execuções originadas em forks externos desativadas ou mediadas por aprovação manual registada (CIC-002)  
 - [ ] Configuração efetiva registada (sem segredos)  
 - [ ] Histórico de versões mantido
 :::
@@ -151,8 +155,8 @@ Histórico de commits; ficheiro `ci-pipeline.yml`; aprovação PR; logs de revis
 | Fase | Trigger | Responsável | SLA |
 |---|---|---|---|
 | Criação/refactor | Alteração da definição do pipeline submetida em PR | DevOps / SRE | No PR |
-| Execução | Execução do pipeline com configuração ou parâmetros | DevOps / SRE | A cada execução (configuração efetiva registada) |
-| Revisão | Alteração de ferramentas, etapas ou regras de execução | DevOps / SRE | No PR (commit/hash + *changelog*) |
+| CI/CD | Execução do pipeline com configuração ou parâmetros | DevOps / SRE | A cada execução (configuração efetiva registada) |
+| Revisão por alteração | Alteração de ferramentas, etapas ou regras de execução | DevOps / SRE | No PR (commit/hash + *changelog*) |
 
 ---
 
@@ -199,7 +203,7 @@ Relatórios de scanners; logs CI/CD; *exit codes*; registos de bloqueio; dashboa
 |---|---|---|---|
 | CI/CD | Submissão de código e execução do pipeline | Developers | A cada execução do pipeline |
 | Pré-promoção | Avaliação de resultados com falhas críticas | Developers | Bloqueio do *merge*/promoção no *gate* |
-| Revisão | Novo tipo de artefacto não coberto pela validação atual | AppSec | Na aprovação da regra adicional versionada |
+| Revisão por alteração | Novo tipo de artefacto não coberto pela validação atual | AppSec | Na aprovação da regra adicional versionada |
 
 ---
 
@@ -225,6 +229,8 @@ Como **DevOps / SRE**, quero segredos injetados por OIDC com TTL curto e outputs
 - [ ] TTL curto  
 - [ ] Variáveis mascaradas  
 - [ ] Logging revisto para não expor contexto sensível
+- [ ] Sem credenciais partilhadas entre pipelines de aplicações distintas (Política 18 §3)
+- [ ] Em L2/L3: rotação definida e evidenciada para as credenciais que não são OIDC, nos TTL da Política 18 §6.1 (CIC-009)
 :::
 
 **🧾 Artefactos & evidências.**  
@@ -255,7 +261,7 @@ Runners inseguros comprometem todo o ecossistema.
 Como **DevOps / SRE**, quero runners ephemerais e segregados, para reduzir persistência pós-compromisso e limitar blast radius.
 
 **Critérios de aceitação (BDD).**
-- **Dado** que um job termina  
+- **Dado** que um job termina numa aplicação em L3  
   **Quando** o runner encerra  
   **Então** é destruído sem manter estado.  
 - **Dado** que há pipelines paralelos  
@@ -263,7 +269,7 @@ Como **DevOps / SRE**, quero runners ephemerais e segregados, para reduzir persi
   **Então** estão isolados por permissões, namespace e segmentação de rede.  
 
 **Checklist.**
-- [ ] Runners efémeros  
+- [ ] Em L3: runners efémeros  
 - [ ] Sem privilégios excessivos  
 - [ ] Segmentação de rede  
 - [ ] Sem estado persistente entre jobs
@@ -294,18 +300,18 @@ Artefactos não assinados perdem legitimidade - e artefactos sem proveniência e
 
 :::userstory
 **História.**  
-Como **DevOps / SRE**, quero que todos os artefactos sejam assinados e tenham proveniência validada, para garantir confiança e permitir verificação independente.
+Como **DevOps / SRE**, quero que todos os artefactos sejam assinados (a partir de L2; em L1, com hash verificado) e tenham proveniência validada, para garantir confiança e permitir verificação independente.
 
 **Critérios de aceitação (BDD).**
 - **Dado** que um artefacto é produzido  
   **Quando** é promovido  
-  **Então** assinatura e proveniência são verificadas antes da promoção.  
+  **Então** a assinatura (a partir de L2) ou o hash (em L1) e a proveniência são verificados antes da promoção.  
 - **Dado** que falha verificação  
-  **Quando** a assinatura/proveniência não é válida  
+  **Quando** a assinatura, o hash ou a proveniência não é válida  
   **Então** o artefacto é rejeitado e é emitido alerta.
 
 **Checklist.**
-- [ ] Assinatura automática  
+- [ ] Assinatura automática (obrigatória a partir de L2; em L1, hash verificável gerado no build e assinatura recomendada)  
 - [ ] Proveniência gerada  
 - [ ] Verificação antes de release  
 - [ ] Rejeição automática em falha (L1–L3)
@@ -395,7 +401,7 @@ Como **AppSec Engineers**, quero validação de containers e SBOM em pipelines, 
   **Então** é aberta tarefa de mitigação e o risco é rastreável ao release afetado.
 
 **Checklist.**
-- [ ] Container scanning ativo  
+- [ ] Container scanning ativo, com bloqueio de findings Critical desde L1 (Política 23 §4)  
 - [ ] SBOM gerado  
 - [ ] Base images validadas  
 - [ ] Evidência de execução guardada
@@ -415,7 +421,7 @@ Relatórios de scanning; SBOM; auditoria de imagens; logs de builds.
 | Fase | Trigger | Responsável | SLA |
 |---|---|---|---|
 | Build | Construção de imagem | AppSec Engineers | A cada *build*, com SBOM anexado ao artefacto |
-| Operação | Vulnerabilidade detetada em imagem base em uso | AppSec Engineers | Na deteção, com rastreio ao *release* afetado |
+| Operação | Vulnerabilidade detetada em imagem base em uso | AppSec Engineers + SecOps (acionamento do patch) + DevOps / SRE (execução) | Na deteção, com rastreio ao *release* afetado |
 
 ---
 
@@ -438,13 +444,15 @@ Como **GRC / Compliance**, quero rastrear commit→pipeline→release, para supo
 
 **Checklist.**
 - [ ] IDs de correlação  
-- [ ] Logs retidos  
+- [ ] Logs de pipeline retidos pelo prazo do nível (Política 06 §10)  
 - [ ] Export imutável (quando aplicável)  
 - [ ] Ligação explícita entre artefactos e execução
 :::
 
 **🧾 Artefactos & evidências.**  
 Logs de pipelines; dashboards; registos de auditoria; exports (imutáveis quando exigido).
+
+> **Referência:** Os prazos desta história (30 dias, 90 dias, ≥ 1 ano) são os dos logs de pipeline CI/CD e dos relatórios de segurança por execução da [Política 06 §10](/sbd-toe/assets/policies/policy-rastreabilidade#10-prazos-de-retenção-mínimos). O pacote de evidências de validação de cada *release* tem prazo próprio (1, 2 e 3 anos, na mesma tabela) e é arquivado na [US-11 do Cap. 06](/sbd-toe/sbd-manual/desenvolvimento-seguro/aplicacao-lifecycle#us-11---arquivo-central-de-evidências-de-validação).
 
 **⚖️ Proporcionalidade.**
 | Nível | Obrigatório? | Ajustes |
@@ -481,7 +489,7 @@ Como **GRC / Compliance**, quero exceções registadas, aprovadas e temporárias
 **Checklist.**
 - [ ] Owner registado  
 - [ ] Prazo definido  
-- [ ] Aprovação dupla (AppSec + GRC) em L2/L3  
+- [ ] Aprovação conforme a alçada da Política 05 §6 (em L3 High, CISO)  
 - [ ] Registo de compensações  
 - [ ] Reversão automática no fim do prazo
 :::
@@ -489,17 +497,29 @@ Como **GRC / Compliance**, quero exceções registadas, aprovadas e temporárias
 **🧾 Artefactos & evidências.**  
 Registo de exceções; logs de aprovação; relatórios de revisão; prazos automáticos no sistema de GRC.
 
+**Exceção neste domínio.**
+| Campo | Neste domínio |
+|---|---|
+| Gatilho | Bypass de gate de segurança, ferramenta de validação indisponível, aplicação legada sem suporte, janela de migração de pipeline |
+| Mecanismo técnico | Sinal explícito no pipeline, ligado ao ID da exceção: label `bypass-security-gate` (GitHub Actions), `exception.yaml` no MR (GitLab CI), override ligado a Work Item (Azure DevOps); reversão automática na expiração |
+| Mitigação compensatória típica | Execução manual da ferramenta pós-merge, revisão AppSec do diff, gate alternativo |
+| Evidência | Registo de exceções, logs de aprovação e de execução que mostram a exceção ativa |
+| Regras | Alçada (§6), TTL e alerta (§7) e reavaliação (§8) da [Política 05](/sbd-toe/assets/policies/policy-gestao-excecoes); processo em [14-US-01](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-01---processo-formal-de-exceções-com-alçadas-por-nível-de-risco). Critical não é aceitável em L3. |
+| Mais restritivo neste domínio | Reversão automática no fim do prazo; uma exceção invisível no pipeline conta como bypass não controlado |
+
+Especificidades: [Exceções e visibilidade](/sbd-toe/sbd-manual/cicd-seguro/addon/controle-excecoes-visibilidade).
+
 **⚖️ Proporcionalidade.**
 | Nível | Obrigatório? | Ajustes |
 |---|---|---|
-| L1 | Sim | Registo simples com aprovação única |
-| L2 | Sim | Aprovação dupla e prazo máximo (ex.: 60 dias) |
-| L3 | Sim | Revisão frequente + auditoria obrigatória |
+| L1 | Sim | Exceção assinalada no pipeline (label ou ficheiro) |
+| L2 | Sim | Exceção assinalada no pipeline + reversão automática na expiração |
+| L3 | Sim | Igual a L2 + revisão frequente + auditoria obrigatória |
 
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
 |---|---|---|---|
-| Exceção | Pedido de exceção submetido a análise | GRC / Compliance | Aprovação só com prazo, *owner* e compensações; prazo máximo definido em L2 (ex.: 60 dias) |
+| Exceção | Pedido de exceção submetido a análise | GRC / Compliance | Aprovação só com prazo, *owner* e compensações, pela alçada e no TTL da Política 05 |
 | Exceção | Expiração do prazo sem renovação formal | GRC / Compliance | Reversão automática no fim do prazo |
 
 ---
@@ -517,7 +537,7 @@ Como **AppSec Engineers**, quero executar DAST em staging após deployment, para
 - **Dado** que uma build é promovida a staging  
   **Quando** inicia pipeline DAST  
   **Então** são executadas análises relevantes e os resultados são rastreáveis ao commit/release.  
-- **Dado** que DAST encontra falha High  
+- **Dado** que, numa aplicação em L2/L3, o DAST encontra falha High ou Critical  
   **Quando** o resultado é disponibilizado  
   **Então** bloqueia promoção a produção até correção validada.
 
@@ -525,7 +545,7 @@ Como **AppSec Engineers**, quero executar DAST em staging após deployment, para
 - [ ] DAST integrado no pipeline  
 - [ ] Credenciais de teste segregadas  
 - [ ] Relatório correlacionado com commit  
-- [ ] Bloqueio automático em High/Critical (L2/L3)
+- [ ] Em L2/L3: bloqueio automático da promoção a produção em High/Critical (Política 19 §3)
 :::
 
 **🧾 Artefactos & evidências.**  
@@ -535,14 +555,14 @@ Relatórios DAST; logs de execução; evidências de correção; rastreabilidade
 | Nível | Obrigatório? | Ajustes |
 |---|---|---|
 | L1 | Opcional | DAST manual periódico |
-| L2 | Sim | DAST em staging pré-release |
+| L2 | Sim | DAST em staging pré-release; High/Critical bloqueiam a promoção a produção (Política 19 §3) |
 | L3 | Sim | DAST contínuo + bloqueio automático + revalidação pós-correção |
 
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
 |---|---|---|---|
 | Staging | Promoção de *build* para *staging* | AppSec Engineers | A cada promoção para *staging* |
-| Pré-promoção | Falha High reportada pelo DAST | AppSec Engineers | Bloqueio da promoção a produção até correção validada |
+| Pré-promoção | Falha High/Critical reportada pelo DAST (L2/L3) | AppSec Engineers | Bloqueio da promoção a produção até correção validada |
 
 ---
 
@@ -626,7 +646,7 @@ Registos de hashes/assinaturas; logs de validação; relatórios de drift; açõ
 | Fase | Trigger | Responsável | SLA |
 |---|---|---|---|
 | CI/CD | Arranque do pipeline com imagem base | DevOps / SRE | Validação no *pull*, antes do *build* |
-| Operação | Vulnerabilidade relevante que afeta imagens em uso | DevOps / SRE | Alerta e ação de mitigação na deteção |
+| Operação | Vulnerabilidade relevante que afeta imagens em uso | AppSec Engineer (triagem) + SecOps (acionamento do patch) + DevOps / SRE (execução) | Alerta e ação de mitigação na deteção |
 
 ---
 
@@ -673,8 +693,8 @@ Execução rastreável (logs + config efetiva); ligação a commit; registos de 
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
 |---|---|---|---|
-| Execução | Reexecução do mesmo pipeline sobre o mesmo *commit* | DevOps / SRE | Resultado equivalente, ou divergência justificada e registada |
-| Execução | Execução com parâmetros ou configuração | DevOps / SRE | Configuração efetiva registada a cada execução |
+| CI/CD | Reexecução do mesmo pipeline sobre o mesmo *commit* | DevOps / SRE | Resultado equivalente, ou divergência justificada e registada |
+| CI/CD | Execução com parâmetros ou configuração | DevOps / SRE | Configuração efetiva registada a cada execução |
 
 ---
 
@@ -694,12 +714,17 @@ Como **AppSec Engineers**, quero que qualquer recomendação/score/flag seja for
 - **Dado** que alguém tenta promover sem decisão formal  
   **Quando** o pipeline avalia a ação  
   **Então** bloqueia e exige registo nominal de aprovação.
+- **Dado** uma aplicação em L2/L3 cuja pipeline promove automaticamente entre ambientes não produtivos  
+  **Quando** a promoção é executada  
+  **Então** segue critérios determinísticos, versionados e pré-aprovados por uma pessoa identificada, e o registo identifica essa pessoa, o critério aplicado e a evidência avaliada.
 
 **Checklist.**
 - [ ] Distinção “sinal” vs “decisão” documentada  
 - [ ] Promoção exige aprovação nominal  
 - [ ] Registo inclui evidência referenciada  
 - [ ] Bloqueio automático a promoções “sem owner”
+- [ ] Em L2/L3: promoção automática só entre ambientes não produtivos e onde a Política 25 §4.1 admite deploy sem aprovação humana prévia; a promoção a produção exige sempre decisão humana nominal (Política 26 §3)
+- [ ] Em L2/L3: critérios de promoção automática determinísticos, versionados e pré-aprovados por pessoa identificada; a saída de um modelo probabilístico não é critério; quando um agente executa a promoção, o nível de autonomia está declarado (CIC-011)
 :::
 
 **🧾 Artefactos & evidências.**  
@@ -892,14 +917,16 @@ Como **DevOps / SRE** e **AppSec**, quero que os agentes AI que operam o pipelin
 |---|---|---|
 | L1 | Sim para A1+ | OIDC obrigatório; A2+ tipicamente fora de produção |
 | L2 | Sim para A1+ | OIDC + audit completo + *intent events* em A2+; *kill-switch* exercitado trimestralmente em A3 |
-| L3 | Sim para A1+ | OIDC + audit completo + *intent events* em A2+ + *kill-switch* exercitado mensalmente em A4; revisão `appsec` independente |
+| L3 | Sim para A1+ | OIDC + audit completo + *intent events* em A2+ + *kill-switch* exercitado mensalmente em A4; revisão independente do AppSec Engineer |
 
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
 |---|---|---|---|
-| Onboarding do agente | Activação do *mandate* (Policy 38) | `devops` + `appsec` | Antes do primeiro *tool call* |
+| Onboarding do agente | Activação do *mandate* (Policy 38) | DevOps / SRE + AppSec Engineer | Antes do primeiro *tool call* |
 | Operação | Cada *tool invocation* | Agente (com audit automático) | *Real-time* |
-| Revisão | `review_cadence` do *mandate* | `appsec` | Conforme cadência |
+| Revisão periódica | `review_cadence` do *mandate* | AppSec Engineer | Conforme cadência |
+
+> **Referência:** Num agente, a autorização de uma ação irreversível segue o nível de autonomia do *mandate*, e não os níveis L1–L3 da [11-US-16](/sbd-toe/sbd-manual/deploy-seguro/aplicacao-lifecycle#us-16---separação-entre-ação-automática-e-autorização-irreversível): por ação destrutiva em A2, pós-facto e dentro do *scope* acordado em A3, e pelo *mandate* em A4 ([níveis A0–A4](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#niveis-autonomia); Política 38 §8). O princípio de separar a ação automática da autorização humana registada é o mesmo da 11-US-16, da [07-US-18](/sbd-toe/sbd-manual/cicd-seguro/aplicacao-lifecycle#us-18---não-repúdio-e-ownership-de-promoções-ações-irreversíveis) e da [12-US-18](/sbd-toe/sbd-manual/monitorizacao-operacoes/aplicacao-lifecycle#us-18---governação-de-automação-soar-e-kill-switch-de-alertas).
 
 **Ligações úteis.**
 - 🔗 [Catálogo `REQ-AGN-*` (Cap. 02)](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#req-agn)
@@ -927,7 +954,7 @@ Como **DevOps / SRE** e **AppSec Engineers**, quero que o acesso de escrita ao S
 - **Dado** que uma aplicação é L3  
   **Quando** um *commit* ou *tag* entra no fluxo de promoção  
   **Então** a assinatura é verificada e, em falha, o *trigger* é recusado e registado.  
-- **Dado** que um *trigger* é desencadeado por uma *tag*  
+- **Dado** que, numa aplicação L3, um *trigger* é desencadeado por uma *tag*  
   **Quando** a *tag* não está assinada por identidade autorizada  
   **Então** a execução é bloqueada como fonte não confiável.  
 
@@ -935,7 +962,7 @@ Como **DevOps / SRE** e **AppSec Engineers**, quero que o acesso de escrita ao S
 - [ ] Acesso de escrita granular por *branch*/projeto via SSO/RBAC  
 - [ ] Sem contas partilhadas nem *tokens* pessoais *long-lived* para escrita  
 - [ ] Assinatura de *commits*/*tags* verificada em L3  
-- [ ] Falha de assinatura recusa o *trigger* e gera registo  
+- [ ] Em L3: falha de assinatura recusa o *trigger* e gera registo  
 
 :::
 
@@ -949,9 +976,9 @@ Como **DevOps / SRE** e **AppSec Engineers**, quero que o acesso de escrita ao S
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
 |------|---------|-------------|-----|
-| Onboarding/offboarding | Concessão ou revogação de acesso ao SCM | `devops` + `appsec` | Na alteração de acesso |
+| Onboarding/offboarding | Concessão ou revogação de acesso ao SCM | DevOps / SRE + AppSec Engineer | Na alteração de acesso |
 | Promoção | Cada *trigger* por *commit*/*tag* | Pipeline (verificação automática) | *Real-time* |
-| Revisão | Auditoria periódica de acessos | `grc` | Semestral |
+| Revisão periódica | Auditoria periódica de acessos | GRC / Compliance | Semestral |
 
 **Ligações úteis.**  
 - 🔗 [Catálogo `CIC-001`/`CIC-002` (Cap. 07)](/sbd-toe/sbd-manual/cicd-seguro/addon/catalogo-requisitos-cicd)  
@@ -999,9 +1026,9 @@ Como **DevOps / SRE**, quero pipelines com CI e CD separados por função, fases
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
 |------|---------|-------------|-----|
-| Criação/refactor | Alteração da estrutura do pipeline | `devops` | No PR |
-| Revisão | Alteração de *templates* ou credenciais de *stage* | `appsec` + `devops` | No PR |
-| Auditoria | Revisão periódica de permissões por *stage* | `grc` | Semestral |
+| Criação/refactor | Alteração da estrutura do pipeline | DevOps / SRE | No PR |
+| Revisão por alteração | Alteração de *templates* ou credenciais de *stage* | AppSec Engineer + DevOps / SRE | No PR |
+| Auditoria | Revisão periódica de permissões por *stage* | GRC / Compliance | Semestral |
 
 **Ligações úteis.**  
 - 🔗 [Catálogo `CIC-008` (Cap. 07)](/sbd-toe/sbd-manual/cicd-seguro/addon/catalogo-requisitos-cicd)  
@@ -1049,9 +1076,9 @@ Como **DevOps / SRE**, quero que os *runners* não exponham o Docker socket a *j
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
 |------|---------|-------------|-----|
-| Provisionamento | Criação/alteração de *runners* | `devops` | No PR de infra |
+| Provisionamento | Criação/alteração de *runners* | DevOps / SRE | No PR de infra |
 | Operação | Tentativa de acesso privilegiado | *Runner* (deteção automática) | *Real-time* |
-| Revisão | Auditoria de configuração de *runners* | `appsec` | Semestral |
+| Revisão periódica | Auditoria de configuração de *runners* | AppSec Engineer | Semestral |
 
 **Ligações úteis.**  
 - 🔗 [Catálogo `CIC-006`/`CIC-010` (Cap. 07)](/sbd-toe/sbd-manual/cicd-seguro/addon/catalogo-requisitos-cicd)  
@@ -1099,9 +1126,9 @@ Como **DevOps / SRE** e **AppSec Engineers**, quero artefactos armazenados e tra
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
 |------|---------|-------------|-----|
-| Build/Promoção | Produção e consumo de artefactos | `devops` | A cada promoção |
-| Operação | Registo/aplicação de exceção a *gate* | `appsec` + `grc` | No pedido de exceção |
-| Integração | Adição/alteração de serviço externo | `devops` + `appsec` | No PR de integração |
+| Build/Promoção | Produção e consumo de artefactos | DevOps / SRE | A cada promoção |
+| Operação | Registo/aplicação de exceção a *gate* | AppSec Engineer + GRC / Compliance | No pedido de exceção |
+| Integração | Adição/alteração de serviço externo | DevOps / SRE + AppSec Engineer | No PR de integração |
 
 **Ligações úteis.**  
 - 🔗 [Catálogo `CIC-007` (Cap. 07)](/sbd-toe/sbd-manual/cicd-seguro/addon/catalogo-requisitos-cicd)  
@@ -1145,12 +1172,12 @@ A matriz assegura que o esforço é proporcional ao risco **sem nunca compromete
 | Sinal vs decisão    | Aprovação nominal para produção    | Aprovação nominal + separação de funções    | Aprovação nominal + controlo reforçado + auditoria |
 | Evidência empírica  | Logs básicos + artefactos chave    | Logs + *exit codes* + retenção reforçada    | Evidência completa + export imutável (quando exigido) |
 | Scanners            | SAST + SCA + secrets + SBOM (+ imagens, se existirem) | + IaC                                        | + cobertura alargada |
-| Segredos            | Masking + armazenamento seguro     | OIDC preferido + TTL controlado             | OIDC obrigatório + TTL curto + rotação frequente |
+| Segredos            | Masking + armazenamento seguro     | OIDC obrigatório + TTL controlado           | OIDC obrigatório + TTL curto + rotação frequente |
 | Runners             | Partilhados com hardening          | Segregados por projeto                       | Efémeros + segmentação de rede + destruição automática |
 | Artefactos          | Hash verificado antes da promoção + rejeição em falha; assinatura recomendada | Assinatura + verificação obrigatória        | Bloqueio automático em falha + proveniência reforçada |
 | Exceções            | Registo simples                    | Aprovação dupla + TTL                         | Aprovação dupla + revisão frequente + auditoria |
 | Rastreabilidade     | Logs 30 dias                       | Logs 90 dias + correlação commit-build        | ≥1 ano + export imutável + dashboards |
-| DAST                | Manual periódico                   | Em staging pré-release                       | Contínuo + bloqueio automático |
+| DAST                | Manual periódico                   | Em staging pré-release + bloqueio High/Critical | Contínuo + bloqueio automático |
 | Métricas            | Relatórios manuais                 | Dashboard diário                              | Quase tempo real + alertas |
 
 ---

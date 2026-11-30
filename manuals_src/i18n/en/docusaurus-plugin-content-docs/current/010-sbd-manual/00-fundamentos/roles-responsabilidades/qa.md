@@ -8,16 +8,16 @@ sidebar_position: 3
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/00-fundamentos/roles-responsabilidades/qa.md
-  source_sha256: 615dbac3e0e85553424ec60d1a33acfe86f4b3ba2e4d5ad91132aa0de1478b32
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
-  target_sha256: 644d81983756a47493f531eff1c34d2d4278b0670f89d36065c4e544555ee00b
-  engine: claude-fable-5-1
+  source_sha256: 97c6625139b1585e53d2467160a6b5214c548e0efd8ddd75b4bfe344a105404b
+  source_commit: ab0e9e052026b460346119034c613ffca94c4259
+  target_sha256: 125a977d5f98c8bb8b8a2def97411ea8d2c4c6c69316095f9103a691cbc86207
+  engine: claude-opus-5-5
   prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [chapter_role, requirement_runtime, risk_level, sbdtoe_sbd, slug_threat_modeling, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 9b63c3ff1edb0c51613c103b7715233e0a9589bc82028edecbc3bcaa45e2371b
-  translated_at: 2026-09-25T20:22:03Z
-  stamped_at: 2026-09-26T18:32:39Z
+  translated_at: 2026-11-27T19:36:49Z
+  stamped_at: 2026-11-27T19:36:49Z
   reviewed_by: null
 ---
 
@@ -59,8 +59,8 @@ Ensure that all **requirements have traceability in the backlog** and an associa
 **User Stories:**
 - [US-04: Requirements traceability](/sbd-toe/sbd-manual/requisitos-seguranca/aplicacao-lifecycle#us-04---rastreabilidade-de-requisitos) - Audit and tracking verification
 - [US-05: Definition of validation criteria](/sbd-toe/sbd-manual/requisitos-seguranca/aplicacao-lifecycle#us-05---definição-de-critérios-de-validação) - All requirements with clear validation
-- [US-09: Validation per requirement/domain](/sbd-toe/sbd-manual/requisitos-seguranca/aplicacao-lifecycle#us-09---validação-por-requisitodomínio-req-xxx--evidência) - Objective, traceable evidence of fulfilment
-- [US-12: Validation of SEC-Lx-* tags in the pipeline](/sbd-toe/sbd-manual/requisitos-seguranca/aplicacao-lifecycle#us-12---validação-de-tags-sec-lx--e-requisitos-no-pipeline) - Automatic traceability
+- [US-09: Validation per requirement/domain (REQ-XXX → evidence)](/sbd-toe/sbd-manual/requisitos-seguranca/aplicacao-lifecycle#us-09---validação-por-requisitodomínio-req-xxx--evidência) - Objective, traceable evidence of fulfilment
+- [US-12: Validation of `SEC-Lx-*` tags and requirements in the pipeline](/sbd-toe/sbd-manual/requisitos-seguranca/aplicacao-lifecycle#us-12---validação-de-tags-sec-lx--e-requisitos-no-pipeline) - Automatic traceability
 
 ### Ch. 03 - Threat Modelling {#cap-03---threat-modeling}
 Translate **threat modelling scenarios into objective tests**, ensuring that identified threats have a counterpart in practical validations.
@@ -69,7 +69,7 @@ Translate **threat modelling scenarios into objective tests**, ensuring that ide
 Validate the **architecture before go-live**, ensuring that all defined controls are in place and exceptions are documented.
 
 **User Stories:**
-- [US-08: Architecture validation before go-live](/sbd-toe/sbd-manual/arquitetura-segura/aplicacao-lifecycle#us-08---avaliação-de-impacto-no-negócio-e-priorização-de-trade-offs) - Verify controls and documented exceptions
+- [US-12: Architectural gate before Go-live](/sbd-toe/sbd-manual/arquitetura-segura/aplicacao-lifecycle#us-12---gate-arquitetural-antes-do-go-live) - Verify controls and documented exceptions
 
 ### Ch. 06 - Secure Development {#cap-06---desenvolvimento-seguro}
 Conduct **static and dynamic testing** in collaboration with AppSec, validating that the code meets security standards.
@@ -92,8 +92,8 @@ Run authenticated dynamic tests, fuzzing on critical endpoints and IAST instrume
 Validate releases in **staging with a segregated environment**, controlled data and functional + security tests. Run technical validations with risk-conditional gates.
 
 **User Stories:**
-- [US-03: Validation in pre-production staging](/sbd-toe/sbd-manual/deploy-seguro/aplicacao-lifecycle#us-03---gates-de-aprovação-no-deploy) - Segregated environment with full tests
-- [US-04: Risk-conditional deploy gates](/sbd-toe/sbd-manual/deploy-seguro/aplicacao-lifecycle#us-04---rollback-r%C3%A1pido-e-testado) - Proportional technical validations
+- [US-02: Validation in staging before promotion](/sbd-toe/sbd-manual/deploy-seguro/aplicacao-lifecycle#us-02---validação-em-staging-antes-da-promoção) - Segregated environment with full tests
+- [US-11: Pre-deployment technical validations with conditional gates](/sbd-toe/sbd-manual/deploy-seguro/aplicacao-lifecycle#us-11---validações-técnicas-pré-deploy-com-gates-condicionais) - Proportional technical validations
 
 ### Ch. 12 - Monitoring {#cap-12---monitorização}
 Validate that **runtime alerts and metrics** are correctly configured, confirming that critical events are detected.
@@ -102,7 +102,7 @@ Validate that **runtime alerts and metrics** are correctly configured, confirmin
 Take part in **structured hands-on exercises** (labs, CTFs, simulations) to ensure knowledge that is applicable in a real context.
 
 **User Stories:**
-- [US-05: Structured hands-on exercises](/sbd-toe/sbd-manual/formacao-onboarding/aplicacao-lifecycle#us-05---medição-de-eficácia-da-formação) - Consolidate knowledge through practice
+- [US-04: Practical exercises and simulations](/sbd-toe/sbd-manual/formacao-onboarding/aplicacao-lifecycle#us-04---exercícios-práticos-e-simulações) - Consolidate knowledge through practice
 
 ---
 

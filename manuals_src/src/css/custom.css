@@ -299,6 +299,24 @@ html[data-theme='dark'] {
   --sl-kind-organizacional-bg: #1d1428; --sl-kind-organizacional-fg: #d3a6f5; --sl-kind-organizacional-br: #5e3a80;
 }
 
+/* ---------- 1b. Secções do plugin rehype (src/plugins/seccoes, n61) ---------- */
+/* O plugin embrulha cada H2 de topo e o que se segue numa <section class="sl-sec">. A secção não tem caixa
+   (sem margem, padding nem linha), por isso as margens dos filhos colapsam através dela como antes; só as
+   regras de filho direto («.markdown > h2», «> :last-child», «header + *») deixavam de chegar aos filhos.
+   Repetem-se aqui as da Infima e do tema, com a mesma especificidade (:where), e as deste ficheiro levam o
+   par «> :where(.sl-sec) >» junto ao original. Sem um padrão ligado (secção 14), a página fica como era. */
+.markdown > :where(.sl-sec) > :is(h2, h3, h4, h5, h6) { margin-bottom: calc(var(--ifm-heading-vertical-rhythm-bottom) * var(--ifm-leading)); }
+.markdown > :where(.sl-sec) > h2 { --ifm-h2-font-size: 2rem; margin-top: calc(var(--ifm-h2-vertical-rhythm-top) * var(--ifm-leading)); }
+.markdown > :where(.sl-sec) > h3 { --ifm-h3-font-size: 1.5rem; margin-top: calc(var(--ifm-h3-vertical-rhythm-top) * var(--ifm-leading)); }
+.markdown > :where(.sl-sec) > :is(h4, h5, h6) { margin-top: calc(var(--ifm-heading-vertical-rhythm-top) * var(--ifm-leading)); }
+.markdown > :where(.sl-sec) > :is(p, pre, ul) { margin-bottom: var(--ifm-leading); }
+.markdown > :where(.sl-sec:last-child) > :last-child { margin-bottom: 0 !important; }
+.theme-doc-markdown > header + :where(.sl-sec) > :first-child { margin-top: 0; }   /* «.docItemContainer header + *» do tema */
+@media (max-width: 576px) {
+  .markdown > :where(.sl-sec) > h2 { --ifm-h2-font-size: 1.5rem; }
+  .markdown > :where(.sl-sec) > h3 { --ifm-h3-font-size: 1.25rem; }
+}
+
 /* ---------- 2. Corpo e largura de linha ---------- */
 .theme-doc-markdown {
   font-size: var(--sl-fs-body);
@@ -307,7 +325,9 @@ html[data-theme='dark'] {
 }
 /* Texto corrido limitado a ~70–75 caracteres; tabelas, código, grelhas e imagens usam a coluna toda */
 .theme-doc-markdown > :is(p, ul, ol, dl, blockquote, header, h2, h3, h4, h5, h6,
-  details, .theme-admonition, .sl-userstory, .sl-eyebrow) {
+  details, .theme-admonition, .sl-userstory, .sl-eyebrow),
+.theme-doc-markdown > :where(.sl-sec) > :is(p, ul, ol, dl, blockquote, h2, h3, h4, h5, h6,
+  details, .theme-admonition, .sl-userstory) {
   max-width: var(--sl-measure);
 }
 .theme-doc-markdown li + li { margin-top: var(--sl-space-1); }
@@ -327,19 +347,22 @@ html[data-theme='dark'] {
   letter-spacing: -.02em;
   margin-bottom: var(--sl-space-6);
 }
-.theme-doc-markdown > h2 {
+.theme-doc-markdown > h2,
+.theme-doc-markdown > :where(.sl-sec) > h2 {
   --ifm-h2-font-size: var(--sl-fs-h2);
   line-height: var(--sl-lh-tight);
   letter-spacing: -.01em;
   padding-top: var(--sl-space-5);
   border-top: 1px solid var(--sl-rule);   /* separador de secção (S-05 adaptado) */
 }
-.theme-doc-markdown > header + h2 { border-top: 0; padding-top: 0; margin-top: 0; }
+.theme-doc-markdown > header + h2,
+.theme-doc-markdown > header + :where(.sl-sec) > h2:where(:first-child) { border-top: 0; padding-top: 0; margin-top: 0; }
 /* Quando o cânone já separa a secção com um <hr> («---»), o H2 não leva a sua linha (hr-h2-dupla-linha):
    o <hr> faz de separador, com o texto do H2 a 24 px por baixo, como a linha própria do H2. */
-.theme-doc-markdown > hr + h2 { border-top: 0; padding-top: 0; margin-top: var(--sl-space-5); }
-.theme-doc-markdown > h3 { --ifm-h3-font-size: var(--sl-fs-h3); }
-.theme-doc-markdown > h4 { --ifm-h4-font-size: var(--sl-fs-h4); }
+.theme-doc-markdown > hr + h2,
+.theme-doc-markdown > :where(.sl-sec) > hr + h2 { border-top: 0; padding-top: 0; margin-top: var(--sl-space-5); }
+.theme-doc-markdown > h3, .theme-doc-markdown > :where(.sl-sec) > h3 { --ifm-h3-font-size: var(--sl-fs-h3); }
+.theme-doc-markdown > h4, .theme-doc-markdown > :where(.sl-sec) > h4 { --ifm-h4-font-size: var(--sl-fs-h4); }
 
 /* ---------- 4. Rótulo de secção acima do H1 (DocEyebrow) ---------- */
 .sl-eyebrow {
@@ -581,8 +604,9 @@ html[data-theme='dark'] .sl-usecase-card:hover { background: #1b1e28; }
   .theme-doc-markdown { font-size: var(--sl-fs-body-mobile); line-height: 1.6; }
   .theme-doc-markdown header h1,
   .theme-doc-markdown h1:first-child { --ifm-h1-font-size: 2rem; margin-bottom: var(--sl-space-5); }
-  .theme-doc-markdown > h2 { --ifm-h2-font-size: 1.5rem; padding-top: var(--sl-space-4); }
-  .theme-doc-markdown > h3 { --ifm-h3-font-size: 1.1875rem; }
+  .theme-doc-markdown > h2,
+  .theme-doc-markdown > :where(.sl-sec) > h2 { --ifm-h2-font-size: 1.5rem; padding-top: var(--sl-space-4); }
+  .theme-doc-markdown > h3, .theme-doc-markdown > :where(.sl-sec) > h3 { --ifm-h3-font-size: 1.1875rem; }
   .theme-doc-markdown { --ifm-h2-vertical-rhythm-top: 1.8; --ifm-h3-vertical-rhythm-top: 1.4; }
   .theme-doc-markdown table { font-size: var(--sl-fs-small); }
   .theme-admonition, .sl-userstory { padding: var(--sl-space-3) var(--sl-space-4); }
@@ -733,3 +757,1405 @@ html[data-theme='light'] .theme-doc-sidebar-container { --ifm-menu-color-active:
 @media (max-width: 996px) {
   .sl-home-start .sl-eyebrow { flex-basis: 100%; }
 }
+
+/* =====================================================================
+   14. Padrões partilhados das zonas de texto corrido (n56 «Pimpup», proposta §3; fatia n61)
+   Disponíveis, mas desligados: cada padrão só se aplica dentro de um antepassado com a sua classe
+   (.sl-p-…), que os blocos 2 a 4 põem nas páginas onde o ligarem (por exemplo no <html> com <Head>,
+   ou num invólucro do tema). Também há classes diretas (.sl-pull, .sl-cite, .sl-fichas, .sl-acordeao,
+   .sl-tabela) para componentes do tema. O contentor das secções do plugin é o elemento que as tem como
+   filhas (:has(> .sl-sec)): o .theme-doc-markdown nos documentos, o <article> nas páginas de src/pages.
+   Só tokens atuais: --sl-rule, --sl-surface, --sl-radius-sm, --sl-text-muted/-faint e o primário.
+   ===================================================================== */
+
+/* P-01 · Rótulo com traço: é o .sl-eyebrow (secção 4), que serve também fora do DocEyebrow. */
+
+/* P-03 · Secções em cartões: as <section class="sl-sec"> ficam numa grelha com linhas partilhadas (1 px,
+   sem sombra) e o número «§NN» no acento; o que não é secção ocupa a linha toda. As colunas têm no mínimo
+   15rem: 3 na coluna larga das páginas sem sidebar, 2 nos documentos a 1280 px, 1 no telemóvel.
+   Modificador no mesmo antepassado: .sl-p-cartoes--sem-numero. */
+.sl-p-cartoes :has(> .sl-sec) {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  align-items: stretch;
+  counter-reset: sl-sec;
+}
+.sl-p-cartoes :has(> .sl-sec) > :not(.sl-sec) { grid-column: 1 / -1; }
+.sl-p-cartoes :has(> .sl-sec) > .sl-sec {
+  counter-increment: sl-sec;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sl-space-2);
+  min-width: 0;
+  margin: 0 -1px -1px 0;                 /* linhas partilhadas: cada cartão sobrepõe 1 px ao vizinho */
+  padding: var(--sl-space-4) var(--sl-space-5);
+  border: 1px solid var(--sl-rule);
+  background: var(--sl-surface);
+  font-size: .9375rem;
+  line-height: 1.5;
+  color: var(--sl-text-muted);
+}
+.sl-p-cartoes :has(> .sl-sec) > .sl-sec::before {
+  content: "§" counter(sl-sec, decimal-leading-zero);
+  font-family: var(--ifm-font-family-monospace);
+  font-size: .875rem;
+  font-weight: 600;
+  color: var(--ifm-link-color);          /* acento com AA em texto: #d8003a em claro, #ff3a6e em escuro */
+}
+.sl-p-cartoes--sem-numero :has(> .sl-sec) > .sl-sec::before { content: none; }
+.sl-p-cartoes .sl-sec > hr { display: none; }   /* o separador do cânone é a própria linha do cartão */
+.sl-p-cartoes .sl-sec > * { max-width: none; margin: 0; }
+.sl-p-cartoes .sl-sec > h2 {
+  --ifm-h2-font-size: 1.125rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  line-height: var(--sl-lh-snug);
+  letter-spacing: 0;
+  color: var(--ifm-font-color-base);
+}
+.sl-p-cartoes .sl-sec > :is(ul, ol) { padding-left: 1.1rem; }
+@media (max-width: 996px) {
+  .sl-p-cartoes :has(> .sl-sec) > .sl-sec { padding: var(--sl-space-4); }
+}
+
+/* P-05 · Pull-quote: as teses em blockquote («> *Sem Threat Modeling…*») com filete no acento. */
+.sl-pull,
+.sl-p-pullquote :is(.theme-doc-markdown, .sl-sec, article) > blockquote {
+  margin: var(--sl-space-5) 0;
+  padding: var(--sl-space-1) 0 var(--sl-space-1) var(--sl-space-5);
+  border-left: 3px solid var(--ifm-color-primary);
+  max-width: 46rem;
+  font-size: 1.3125rem;
+  line-height: 1.4;
+  color: var(--ifm-font-color-base);
+}
+.sl-pull :is(em, i),
+.sl-p-pullquote :is(.theme-doc-markdown, .sl-sec, article) > blockquote :is(em, i) { font-style: normal; }
+.sl-pull > :last-child,
+.sl-p-pullquote :is(.theme-doc-markdown, .sl-sec, article) > blockquote > :last-child { margin-bottom: 0; }
+@media (max-width: 996px) {
+  .sl-pull,
+  .sl-p-pullquote :is(.theme-doc-markdown, .sl-sec, article) > blockquote { font-size: 1.125rem; padding-left: var(--sl-space-4); }
+}
+
+/* P-06 · Cartão de citação: norma citada em cartão, com a fonte (footer ou cite) e a «lacuna» em rodapé. */
+.sl-cite,
+.sl-p-citacao :is(.theme-doc-markdown, .sl-sec, article) > blockquote {
+  margin: 0 0 var(--sl-space-4);
+  padding: var(--sl-space-4) var(--sl-space-5);
+  border: 1px solid var(--sl-rule);
+  border-radius: var(--sl-radius-sm);
+  background: var(--sl-surface);
+  color: var(--ifm-font-color-base);
+  font-size: 1rem;
+}
+.sl-cite > p,
+.sl-p-citacao :is(.theme-doc-markdown, .sl-sec, article) > blockquote > p { margin: 0 0 var(--sl-space-2); }
+.sl-cite > p:first-child,
+.sl-p-citacao :is(.theme-doc-markdown, .sl-sec, article) > blockquote > p:first-child { font-style: italic; }
+.sl-cite :is(footer, cite),
+.sl-p-citacao blockquote :is(footer, cite) { display: block; font-size: .8125rem; font-style: normal; color: var(--sl-text-faint); }
+.sl-cite__lacuna {
+  display: block;
+  margin-top: var(--sl-space-3);
+  padding-top: var(--sl-space-2);
+  border-top: 1px dashed var(--sl-rule);
+  font-size: .875rem;
+  font-style: normal;
+  color: var(--sl-text-muted);
+}
+.sl-cite > :last-child,
+.sl-p-citacao :is(.theme-doc-markdown, .sl-sec, article) > blockquote > :last-child { margin-bottom: 0; }
+.sl-citacoes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sl-space-4); margin: 0 0 var(--sl-space-5); }
+.sl-citacoes > .sl-cite { margin: 0; }
+@media (max-width: 996px) { .sl-citacoes { grid-template-columns: minmax(0, 1fr); } }
+
+/* P-10 · Índice de secção em fichas («1 Objetivo · 2 Âmbito …») no topo das páginas longas.
+   Marcação: <nav class="sl-fichas" aria-label="…"><a href="#…"><span>1</span> Objetivo</a>…</nav>.
+   Cada ficha tem 44 px de altura de alvo em telemóvel (WCAG 2.5.5) e 32 px em desktop. */
+.sl-fichas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sl-space-2);
+  margin: var(--sl-space-4) 0 var(--sl-space-5);
+  padding: 0;
+  list-style: none;
+  font-size: .875rem;
+  line-height: 1.3;
+}
+.sl-fichas a {
+  display: inline-block;               /* em linha: o número e o nome ficam na mesma linha de base */
+  min-height: 32px;
+  padding: .3rem .65rem;               /* 14 px × 1,3 + 2 × 4,8 + 2 de linha ≈ 30 px; min-height fixa os 32 */
+  border: 1px solid var(--sl-rule);
+  border-radius: var(--sl-radius-sm);
+  color: var(--ifm-font-color-base);
+  text-decoration: none;
+}
+.sl-fichas a > span:first-child { font-family: var(--ifm-font-family-monospace); font-size: .8125rem; color: var(--ifm-link-color); }
+.sl-fichas a:hover { border-color: var(--ifm-color-primary); background: var(--sl-surface); text-decoration: none; }
+@media (max-width: 996px) { .sl-fichas a { min-height: 44px; padding-block: .75rem; } }
+
+/* P-11 · Acordeão: <details> com etiqueta de tema opcional (.sl-acordeao__tag) e alvo de 44 px.
+   Serve ao <details> do Markdown (componente Details do Docusaurus) e a <details class="sl-acordeao">. */
+.sl-acordeao,
+.sl-p-acordeao details {
+  --docusaurus-details-decoration-color: var(--sl-rule);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid var(--sl-rule);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: inherit;
+  max-width: var(--sl-measure);
+}
+.sl-acordeao:first-of-type,
+.sl-p-acordeao details:first-of-type { border-top: 1px solid var(--sl-rule); }
+/* o Details do Docusaurus é um .alert, que troca a cor das ligações pela do alerta; repõe-se a do site */
+.sl-p-acordeao details { --ifm-link-color: var(--ifm-color-primary-dark); }
+/* a classe do padrão pode estar no próprio <html> (páginas de papel, n63): sem o «html.sl-p-acordeao» a regra de escuro
+   não chegava e as ligações ficavam no -dark do escuro (#e82e60, 4,52:1) em vez de #ff3a6e */
+html[data-theme='dark'].sl-p-acordeao details,
+html[data-theme='dark'] .sl-p-acordeao details { --ifm-link-color: var(--ifm-color-primary); }
+/* um «---» do cânone entre dois acordeões dava linha dupla (como em d41): a linha do acordeão chega */
+.sl-p-acordeao details + hr:has(+ details) { display: none; }
+.sl-acordeao > summary,
+.sl-p-acordeao details > summary {
+  display: flex;
+  align-items: center;
+  gap: var(--sl-space-3);
+  min-height: 44px;
+  padding: var(--sl-space-2) 0;
+  cursor: pointer;
+  list-style: none;
+  font-weight: 600;
+  color: var(--ifm-font-color-base);
+}
+.sl-acordeao > summary::-webkit-details-marker,
+.sl-p-acordeao details > summary::-webkit-details-marker { display: none; }
+.sl-acordeao > summary::before,
+.sl-p-acordeao details > summary::before { content: none; display: none; }   /* o triângulo do Details */
+.sl-acordeao > summary::after,
+.sl-p-acordeao details > summary::after {
+  content: "+";
+  margin-left: auto;
+  padding-left: var(--sl-space-3);
+  font-family: var(--ifm-font-family-monospace);
+  font-weight: 400;
+  color: var(--ifm-link-color);
+}
+.sl-acordeao[open] > summary::after,
+.sl-p-acordeao details:is([open], [data-collapsed='false']) > summary::after { content: "\2212"; }
+.sl-acordeao > summary:hover,
+.sl-p-acordeao details > summary:hover { color: var(--ifm-link-color); }
+.sl-acordeao__tag {
+  flex: 0 0 7rem;
+  font-family: var(--ifm-font-family-monospace);
+  font-size: .75rem;
+  font-weight: 400;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--sl-text-faint);
+}
+.sl-p-acordeao details [class*='collapsibleContent'] { margin: 0; padding: 0 0 var(--sl-space-4); border: 0; }
+.sl-acordeao > :not(summary) { margin: 0 0 var(--sl-space-4); }
+@media (max-width: 996px) { .sl-acordeao__tag { flex-basis: auto; } .sl-acordeao > summary { flex-wrap: wrap; gap: 0 var(--sl-space-3); } }
+
+/* P-13 · Tabela de leitura: cabeçalho fixo e primeira coluna fixa, numa caixa da largura da coluna de texto
+   com altura máxima (o ecrã menos a navbar), onde a tabela desliza nos dois sentidos. Uma tabela com
+   display: table e cabeçalho preso à página passava por cima do índice lateral quando era mais larga que a
+   coluna (requisitos aplicáveis, 7 colunas): a caixa evita-o. Largura total da página (sem o índice) e o
+   filtro (por nível, por ✔/▲/—) são do bloco que ligar o padrão. */
+.sl-tabela,
+.sl-p-tabela .theme-doc-markdown table {
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  max-height: calc(100vh - var(--ifm-navbar-height) - 2rem);
+  overflow: auto;
+  font-size: var(--sl-fs-table);
+  border: 1px solid var(--sl-rule);
+  border-radius: var(--sl-radius-sm);
+}
+.sl-tabela th,
+.sl-p-tabela .theme-doc-markdown th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--sl-surface);
+  font-size: .75rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--sl-text-faint);
+}
+.sl-tabela :is(th, td):first-child,
+.sl-p-tabela .theme-doc-markdown :is(th, td):first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: var(--sl-page-bg);
+  box-shadow: inset -1px 0 0 var(--sl-rule);
+}
+.sl-tabela th:first-child,
+.sl-p-tabela .theme-doc-markdown th:first-child { z-index: 2; background: var(--sl-surface); }
+@media (max-width: 996px) {
+  .sl-tabela,
+  .sl-p-tabela .theme-doc-markdown table { max-height: 80vh; font-size: var(--sl-fs-small); }
+}
+
+/* =====================================================================
+   15. Portas de entrada: TL;DR, Filosofia ToE e cross-check (n56 «Pimpup», maquetes M1 a M3; fatia n62)
+   A classe da página (sl-pg-tldr, sl-pg-toe, sl-pg-crosscheck) vem do wrap de @theme/MDXContent; os blocos de
+   src/components/Paineis entram pelo plugin rehype src/plugins/paineis, que também marca as listas do TL;DR
+   (.sl-tldr-passos, .sl-tldr-pilares, .sl-tldr-maturidade) pelas âncoras do cânone, iguais em PT e EN e nas duas
+   cópias. O texto do cânone não muda. Só tokens atuais; as cores da barra de cobertura são as da maquete M3.
+   ===================================================================== */
+
+/* Cores das cinco forças da cobertura (P-09), objetos gráficos com ≥ 3:1 contra o fundo nos dois temas. O par cobre/parcial fica perto para quem não distingue verde e
+   vermelho (ΔE 4,2 protan): o parcial leva também tracejado, e as contagens estão sempre escritas ao lado. */
+:root {
+  --sl-cob-cobre: #2e8540;
+  --sl-cob-parcial: #b07d00;
+  --sl-cob-apoia_evidencia: #1f6fb2;
+  --sl-cob-lacuna: #d8003a;
+  --sl-cob-fora_de_ambito: #858c96;   /* o #9aa1ab da maquete dava 2,61:1 no branco; com este, 3,39:1 (3,19:1 na superfície) */
+}
+html[data-theme='dark'] {
+  --sl-cob-cobre: #4fbf68;
+  --sl-cob-parcial: #e0a83a;
+  --sl-cob-apoia_evidencia: #5aa7e6;
+  --sl-cob-lacuna: #ff5c87;
+  --sl-cob-fora_de_ambito: #5d6470;
+}
+.sl-cob--cobre { background: var(--sl-cob-cobre); }
+.sl-cob--parcial {
+  background: repeating-linear-gradient(135deg, var(--sl-cob-parcial) 0 3px,
+    color-mix(in srgb, var(--sl-cob-parcial) 45%, var(--sl-page-bg)) 3px 5px);
+}
+.sl-cob--apoia_evidencia { background: var(--sl-cob-apoia_evidencia); }
+.sl-cob--lacuna { background: var(--sl-cob-lacuna); }
+.sl-cob--fora_de_ambito { background: var(--sl-cob-fora_de_ambito); }
+
+/* ---------- 15a. TL;DR — painel executivo (M1) ---------- */
+/* P-02 · Faixa de factos: logo a seguir à introdução, números em mono, separados por linhas de 1 px; numa linha a
+   partir de ~700 px de coluna. */
+.sl-factos {
+  display: flex;
+  flex-wrap: wrap;
+  margin: var(--sl-space-5) 0 var(--sl-space-6);
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--sl-rule);
+  border-bottom: 1px solid var(--sl-rule);
+  font-family: var(--ifm-font-family-monospace);
+  font-size: .6875rem;
+  line-height: 1.4;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--sl-text-muted);
+}
+.theme-doc-markdown .sl-factos { max-width: none; }
+.sl-factos > li { margin: 0; padding: .6rem .8rem; border-right: 1px solid var(--sl-rule); }
+.theme-doc-markdown .sl-factos > li + li { margin-top: 0; }
+.sl-factos > li:first-child { padding-left: 0; }
+.sl-factos > li:last-child { border-right: 0; }
+.sl-factos b { margin-right: .3rem; font-size: 1rem; letter-spacing: 0; color: var(--ifm-font-color-base); }
+@media (max-width: 996px) {
+  .sl-factos { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .sl-factos > li { padding: .6rem .75rem; border-bottom: 1px solid var(--sl-rule); }
+  .sl-factos > li:first-child { padding-left: .75rem; }
+  .sl-factos > li:nth-child(2n) { border-right: 0; }
+  .sl-factos > li:last-child { grid-column: 1 / -1; border-bottom: 0; }
+}
+
+/* P-04 · Trilho dos 7 passos («2. Como usar»): a lista numerada do cânone, horizontal quando a coluna chega
+   (7 colunas a partir de 50rem de coluna, 4 entre 30 e 50rem) e vertical abaixo. Número «01» no acento. */
+.sl-pg-tldr :is(.theme-doc-markdown, article) { container: sl-tldr / inline-size; }
+.sl-pg-tldr .sl-tldr-passos {
+  counter-reset: sl-passo;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  max-width: none;
+  margin: var(--sl-space-4) 0 var(--sl-space-6);
+  padding: 0;
+  list-style: none;
+  overflow: hidden;
+  border: 1px solid var(--sl-rule);
+  border-radius: var(--sl-radius-sm);
+  font-size: .875rem;
+  line-height: 1.4;
+  color: var(--sl-text-muted);
+}
+.sl-pg-tldr .sl-tldr-passos > li,
+.sl-pg-tldr .theme-doc-markdown .sl-tldr-passos > li + li {
+  counter-increment: sl-passo;
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr);
+  margin: 0;
+  padding: .75rem 1rem;
+  box-shadow: 1px 0 0 var(--sl-rule), 0 1px 0 var(--sl-rule);   /* linhas partilhadas; as do contorno ficam cortadas */
+}
+.sl-pg-tldr .sl-tldr-passos > li::before {
+  content: counter(sl-passo, decimal-leading-zero);
+  font-family: var(--ifm-font-family-monospace);
+  font-weight: 600;
+  color: var(--ifm-link-color);
+}
+.sl-pg-tldr .sl-tldr-passos > li > p { margin: 0; }
+.sl-pg-tldr .sl-tldr-passos strong { display: block; margin-bottom: .25rem; color: var(--ifm-font-color-base); }
+.sl-pg-tldr .sl-tldr-passos br { display: none; }
+@container sl-tldr (min-width: 30rem) {
+  .sl-pg-tldr .sl-tldr-passos { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .sl-pg-tldr .sl-tldr-passos > li,
+  .sl-pg-tldr .theme-doc-markdown .sl-tldr-passos > li + li { display: block; padding: .8rem .75rem; hyphens: auto; }
+  .sl-pg-tldr .sl-tldr-passos > li::before { display: block; margin-bottom: .3rem; }
+}
+@container sl-tldr (min-width: 50rem) {
+  .sl-pg-tldr .sl-tldr-passos { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+}
+
+/* Pilares em fichas («3. Pilares»). */
+.sl-pg-tldr .sl-tldr-pilares {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  max-width: none;
+  margin: var(--sl-space-4) 0 var(--sl-space-6);
+  padding: 0;
+  list-style: none;
+}
+.sl-pg-tldr .sl-tldr-pilares > li,
+.sl-pg-tldr .theme-doc-markdown .sl-tldr-pilares > li + li {
+  margin: 0;
+  padding: .15rem .75rem;
+  border: 1px solid var(--sl-rule);
+  border-radius: var(--sl-radius-pill);
+  background: var(--sl-surface);
+  font-size: .875rem;
+  line-height: 1.5;
+  color: var(--sl-text-muted);
+}
+
+/* Capítulos em grelha de cartões («4. TL;DR por capítulo»): o contentor .sl-tldr-capitulos do plugin paineis
+   com o P-03 ligado (sl-p-cartoes); cada cartão tem «§NN», o tipo, o título, os pontos, a evidência e as ligações. */
+.sl-tldr-capitulos { margin: var(--sl-space-5) 0 var(--sl-space-6); }
+.sl-tldr-capitulos > .sl-sec::before { order: -2; }
+.sl-tldr-tipo {
+  order: -1;
+  font-family: var(--ifm-font-family-monospace);
+  font-size: .6875rem;
+  line-height: 1.4;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--sl-text-faint);
+}
+.sl-tldr-capitulos .sl-sec > ul > li + li { margin-top: var(--sl-space-1); }
+/* a última linha de cada capítulo é a «Evidências: …» */
+.sl-tldr-capitulos .sl-sec > ul > li:last-child:not(:first-child) {
+  margin: var(--sl-space-2) 0 0 -1.1rem;
+  list-style: none;
+  font-size: .8125rem;
+  color: var(--sl-text-faint);
+}
+/* as ligações «🔗 Introdução do capítulo» em baixo, como o «Ler o capítulo →» da maquete */
+.sl-tldr-capitulos .sl-sec > p:last-of-type:not(.sl-tldr-tipo) {
+  margin-top: auto;
+  padding-top: var(--sl-space-2);
+  font-family: var(--ifm-font-family-monospace);
+  font-size: .75rem;
+  line-height: 2.1;                     /* 25 px por linha: as duas ligações ficam a mais de 24 px uma da outra (WCAG 2.5.8) */
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+/* Maturidade numa tabela de 4 linhas («6. Maturidade»): o modelo à esquerda, a correspondência à direita. */
+.sl-pg-tldr .sl-tldr-maturidade {
+  margin: var(--sl-space-4) 0 var(--sl-space-5);
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--sl-rule);
+  font-size: .9375rem;
+  color: var(--sl-text-muted);
+}
+.sl-pg-tldr .sl-tldr-maturidade > li,
+.sl-pg-tldr .theme-doc-markdown .sl-tldr-maturidade > li + li {
+  display: grid;
+  grid-template-columns: 6rem minmax(0, 1fr);
+  gap: 0 var(--sl-space-3);
+  margin: 0;
+  padding: .55rem .6rem;
+  border-bottom: 1px solid var(--sl-rule);
+}
+.sl-pg-tldr .sl-tldr-maturidade > li > strong {
+  font-family: var(--ifm-font-family-monospace);
+  font-size: .875rem;
+  color: var(--ifm-font-color-base);
+}
+
+/* ---------- 15b. Filosofia ToE no nível A (M2) ---------- */
+/* As teses em blockquote de topo são o P-05 (sl-p-pullquote no <html>). A tabela dos macro-processos fica com o
+   «MP1» em mono no acento, o nome por baixo, a continuidade como rótulo e a pergunta em texto secundário. */
+.sl-pg-toe .theme-doc-markdown .sl-sec > table {
+  display: table;
+  width: 100%;
+  border-top: 1px solid var(--sl-rule);
+}
+.sl-pg-toe .theme-doc-markdown .sl-sec > table tr:nth-child(2n) { background-color: transparent; }
+.sl-pg-toe .theme-doc-markdown .sl-sec > table th {
+  font-family: var(--ifm-font-family-monospace);
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--sl-text-faint);
+  border-bottom: 1px solid var(--sl-rule);
+}
+.sl-pg-toe .theme-doc-markdown .sl-sec > table td:first-child {
+  min-width: 11rem;
+  font-family: var(--ifm-font-family-monospace);
+  font-size: .8125rem;
+  font-weight: 600;
+  color: var(--ifm-link-color);
+}
+.sl-pg-toe .theme-doc-markdown .sl-sec > table td:first-child strong {
+  display: block;
+  margin-top: .15rem;
+  font-family: var(--ifm-font-family-base);
+  font-size: .9375rem;
+  color: var(--ifm-font-color-base);
+}
+.sl-pg-toe .theme-doc-markdown .sl-sec > table td:nth-child(2) {
+  font-family: var(--ifm-font-family-monospace);
+  font-size: .75rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--sl-text-faint);
+}
+.sl-pg-toe .theme-doc-markdown .sl-sec > table td:last-child { color: var(--sl-text-muted); }
+@media (max-width: 996px) {
+  .sl-pg-toe .theme-doc-markdown .sl-sec > table { display: block; }
+}
+/* Citações das normas em cartão (P-06): o item da lista é o cartão; a norma em cima, a citação, e a leitura do
+   SbD-ToE em rodapé tracejado, como a «lacuna» da maquete. */
+.sl-pg-toe .theme-doc-markdown .sl-sec > ul:has(> li > blockquote) { padding: 0; list-style: none; }
+.sl-pg-toe .theme-doc-markdown .sl-sec > ul > li:has(> blockquote) {
+  margin: 0 0 var(--sl-space-4);
+  padding: var(--sl-space-4) var(--sl-space-5);
+  border: 1px solid var(--sl-rule);
+  border-radius: var(--sl-radius-sm);
+  background: var(--sl-surface);
+}
+.sl-pg-toe .sl-sec > ul > li:has(> blockquote) > p:first-child { margin: 0 0 var(--sl-space-2); color: var(--ifm-font-color-base); }
+.sl-pg-toe .sl-sec > ul > li > blockquote {
+  margin: 0 0 var(--sl-space-3);
+  padding: 0 0 0 var(--sl-space-4);
+  border-left: 3px solid var(--ifm-color-primary);
+  font-size: .9375rem;
+  color: var(--ifm-font-color-base);
+  overflow-wrap: anywhere;
+}
+.sl-pg-toe .sl-sec > ul > li > blockquote em { color: var(--sl-text-faint); }
+.sl-pg-toe .sl-sec > ul > li:has(> blockquote) > blockquote + p {
+  margin: 0;
+  padding-top: var(--sl-space-2);
+  border-top: 1px dashed var(--sl-rule);
+  font-size: .9375rem;
+  color: var(--sl-text-muted);
+}
+@media (max-width: 996px) {
+  .sl-pg-toe .theme-doc-markdown .sl-sec > ul > li:has(> blockquote) { padding: var(--sl-space-4); }
+}
+
+/* ---------- 15c. Cross-check — painel de cobertura (M3, P-09) e ficha do regulamento (P-08) ---------- */
+.sl-cobertura {
+  margin: var(--sl-space-5) 0 var(--sl-space-6);
+  padding: var(--sl-space-5);
+  border: 1px solid var(--sl-rule);
+  border-radius: var(--sl-radius-sm);
+}
+.sl-cob-lead { margin: 0 0 var(--sl-space-3); font-size: .9375rem; color: var(--sl-text-muted); }
+.sl-cob-legenda,
+.sl-cob-linhas { margin: 0; padding: 0; list-style: none; }
+.sl-cob-legenda { display: flex; flex-wrap: wrap; gap: .25rem 1rem; margin-bottom: var(--sl-space-3); font-size: .875rem; color: var(--sl-text-muted); }
+.sl-cob-legenda > li,
+.theme-doc-markdown .sl-cob-legenda > li + li { display: inline-flex; align-items: center; gap: .4rem; margin: 0; }
+.sl-cob-sw { display: inline-block; flex: none; width: 12px; height: 12px; border-radius: 2px; }
+.sl-cob-linhas { border-top: 1px solid var(--sl-rule); }
+.sl-cob-linha,
+.theme-doc-markdown .sl-cob-linhas > li + li {
+  display: grid;
+  grid-template-columns: 8rem minmax(0, 1fr) 8rem;
+  align-items: center;
+  gap: .2rem 1rem;
+  margin: 0;
+  padding: .7rem 0;
+  border-bottom: 1px solid var(--sl-rule);
+}
+.sl-cob-nome { font-weight: 700; }
+.sl-cob-barra { display: flex; gap: 2px; height: 14px; }   /* 2 px de fundo entre segmentos */
+.sl-cob-seg { display: block; min-width: 3px; height: 100%; }
+.sl-cob-seg:first-child { border-radius: 2px 0 0 2px; }
+.sl-cob-seg:last-child { border-radius: 0 2px 2px 0; }
+.sl-cob-total { font-size: .8125rem; color: var(--sl-text-faint); text-align: right; font-variant-numeric: tabular-nums; }
+.sl-cob-nums { grid-column: 2 / 4; margin: 0; font-size: .8125rem; line-height: 1.6; color: var(--sl-text-muted); }
+.sl-cob-num { white-space: nowrap; }
+.sl-cob-nums .sl-cob-sw { width: 8px; height: 8px; margin-right: .3rem; }
+.sl-cob-nums b { color: var(--ifm-font-color-base); font-variant-numeric: tabular-nums; }
+@media (max-width: 996px) {
+  .sl-cobertura { padding: var(--sl-space-4); }
+  .sl-cob-linha,
+  .theme-doc-markdown .sl-cob-linhas > li + li { grid-template-columns: minmax(0, 1fr) auto; }
+  .sl-cob-barra { grid-column: 1 / -1; grid-row: 2; }
+  .sl-cob-nums { grid-column: 1 / -1; }
+}
+
+/* P-08 · Ficha do regulamento no topo da «Introdução»: o ato, a descrição, a cobertura e as páginas à esquerda;
+   a quem se aplica, datas, obrigações, pisos e acrescentos à direita, sobre a superfície; no telemóvel, por baixo. */
+.sl-ficha {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  margin: 0 0 var(--sl-space-6);
+  border: 1px solid var(--sl-rule);
+  border-radius: var(--sl-radius-sm);
+}
+.sl-ficha__principal { padding: var(--sl-space-4) var(--sl-space-5); min-width: 0; }
+.sl-ficha__acto { margin: 0; font-family: var(--ifm-font-family-monospace); font-size: .875rem; font-weight: 600; color: var(--ifm-link-color); }
+.sl-ficha__ref { margin: 0 0 var(--sl-space-2); font-size: 1.1875rem; font-weight: 700; line-height: var(--sl-lh-snug); color: var(--ifm-font-color-base); }
+.sl-ficha__desc { margin: 0 0 var(--sl-space-3); font-size: .9375rem; line-height: 1.5; color: var(--sl-text-muted); }
+.sl-ficha .sl-cob-nums { margin-top: var(--sl-space-2); }
+.sl-ficha .sl-fichas { margin: var(--sl-space-3) 0 0; }
+.sl-fichas a[aria-current='page'] { border-color: var(--ifm-color-primary); }
+.sl-ficha__meta {
+  margin: 0;
+  padding: var(--sl-space-4) var(--sl-space-5);
+  border-left: 1px solid var(--sl-rule);
+  background: var(--sl-surface);
+  font-size: .875rem;
+  line-height: 1.45;
+}
+/* rótulo por cima do valor: a coluna tem ~190 px a 1280 px, e «Added requirements» ao lado do valor partia-o */
+.sl-ficha__meta dt {
+  margin-top: var(--sl-space-2);
+  font-family: var(--ifm-font-family-monospace);
+  font-size: .6875rem;
+  font-weight: 400;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--sl-text-faint);
+}
+.sl-ficha__meta dt:first-child { margin-top: 0; }
+.sl-ficha__meta dd { margin: 0; color: var(--ifm-font-color-base); overflow-wrap: break-word; }
+@media (max-width: 996px) {
+  .sl-ficha { grid-template-columns: minmax(0, 1fr); }
+  .sl-ficha__principal, .sl-ficha__meta { padding: var(--sl-space-4); }
+  .sl-ficha__meta { border-left: 0; border-top: 1px solid var(--sl-rule); }
+}
+
+/* =====================================================================
+   16. Praticante: papéis, checklists e políticas (n56 «Pimpup», maquetes M4, M5 e M7; fatia n63)
+   A classe da página (sl-pg-papel, sl-pg-checklist, sl-pg-politica) vem do wrap de @theme/MDXContent; os blocos de
+   src/components/Praticante e a marcação das listas e das tabelas entram pelo plugin rehype src/plugins/paineis.
+   O índice das políticas vem do wrap de @theme/DocCardList. Só tokens atuais, mais o navy da marca nos níveis.
+   ===================================================================== */
+
+/* Botão de ação (o .btn das maquetes): contorno no primário; o primário cheio para a ação principal.
+   44 px de alvo em todas as larguras. */
+.sl-botao {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: .4rem .9rem;
+  border: 1px solid var(--ifm-link-color);
+  border-radius: var(--sl-radius-sm);
+  background: transparent;
+  color: var(--ifm-link-color);
+  font: inherit;
+  font-size: .9375rem;
+  line-height: 1.3;
+  text-decoration: none;
+  cursor: pointer;
+}
+.sl-botao:hover { background: var(--sl-surface); color: var(--ifm-link-color); text-decoration: none; }
+/* o cheio usa o -dark do primário nos dois temas: o branco dá 5,28:1 (#f00041 dava 4,39:1) */
+.sl-botao--primario,
+.sl-botao--primario:hover { background: var(--ifm-color-primary-dark); border-color: var(--ifm-color-primary-dark); color: #fff; }
+html[data-theme='dark'] .sl-botao--primario,
+html[data-theme='dark'] .sl-botao--primario:hover { background: #d8003a; border-color: #d8003a; }
+.sl-botao--primario:hover { text-decoration: underline; }
+
+/* ---------- 16a. Papéis (M5): tira dos 14 capítulos, ligação ao Mapa e acordeão por capítulo ---------- */
+.sl-papel { margin: 0 0 var(--sl-space-6); }
+.sl-papel__rotulo {
+  margin: 0 0 var(--sl-space-2);
+  font-family: var(--ifm-font-family-monospace);
+  font-size: .75rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--sl-text-faint);
+}
+.sl-papel-tira {
+  display: grid;
+  grid-template-columns: repeat(14, minmax(0, 1fr));
+  gap: 2px;
+  margin: 0 0 var(--sl-space-4);
+  padding: 0;
+  list-style: none;
+}
+.theme-doc-markdown .sl-papel-tira > li + li { margin: 0; }
+.sl-papel-tira > li > * {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: .3rem 0;
+  border-radius: 2px;
+  font-family: var(--ifm-font-family-monospace);
+  font-size: .75rem;
+  line-height: 1.25;
+  color: var(--ifm-font-color-base);
+  text-decoration: none;
+}
+.sl-papel-tira b { font-size: .875rem; }
+/* com o li na regra, para ganharem à de cima (a cor do texto do --3 ficava a do corpo: 3,17:1 em claro) */
+.sl-papel-tira > li.sl-papel-tira--0 > * { border: 1px solid var(--sl-rule); background: var(--sl-surface); color: var(--sl-text-faint); }
+.sl-papel-tira > li.sl-papel-tira--2 > * { background: color-mix(in srgb, var(--ifm-color-primary) 18%, var(--sl-page-bg)); }
+.sl-papel-tira > li.sl-papel-tira--3 > * { background: #d8003a; color: #fff; }   /* 5,28:1 com o branco, nos dois temas */
+.sl-papel-tira a:hover { text-decoration: none; outline: 2px solid var(--ifm-font-color-base); outline-offset: -2px; }
+.sl-papel__acoes { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sl-space-2) var(--sl-space-3); margin: 0; }
+.sl-papel__nenhuma { font-size: .9375rem; color: var(--sl-text-muted); }
+@media (max-width: 996px) {
+  .sl-papel-tira { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+}
+
+/* P-11 nas «Atividades por Capítulo»: o H3 do cânone é o summary; fica do tamanho de um título de acordeão */
+.sl-pg-papel details.sl-papel-cap > summary > h3 {
+  margin: 0;
+  font-size: 1.0625rem;
+  line-height: var(--sl-lh-snug);
+  color: inherit;
+}
+.sl-pg-papel details.sl-papel-cap > summary { padding-block: var(--sl-space-3); }
+
+/* ---------- 16b. Checklists (M7, P-12): lista de referência numerada, etiquetas e impressão limpa ---------- */
+.sl-ckl-resumo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sl-space-2) var(--sl-space-4);
+  margin: 0 0 var(--sl-space-3);
+  font-size: .9375rem;
+  color: var(--sl-text-muted);
+}
+.theme-doc-markdown :is(.sl-ckl, .sl-ckl-resumo) { max-width: none; }
+.sl-ckl {
+  margin: 0 0 var(--sl-space-6);
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--sl-rule);
+}
+.sl-ck,
+.theme-doc-markdown .sl-ckl > li + li {
+  display: grid;
+  grid-template-columns: 2.2rem minmax(0, 1fr) auto;
+  gap: var(--sl-space-3);
+  align-items: start;
+  margin: 0;
+  padding: .65rem .2rem;
+  border-bottom: 1px solid var(--sl-rule);
+}
+.sl-ck__n { padding-top: .15rem; font-family: var(--ifm-font-family-monospace); font-size: .8125rem; color: var(--sl-text-faint); }
+.sl-ck__txt { max-width: var(--sl-measure); }
+.sl-ck__tags { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: var(--sl-space-1) var(--sl-space-2); max-width: 13rem; }
+.sl-ck__nivel,
+.sl-ck__req {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;                      /* alvo mínimo da WCAG 2.5.8 nas etiquetas com ligação */
+  padding: 0 .4rem;
+  border-radius: 2px;
+  font-family: var(--ifm-font-family-monospace);
+  font-size: .8125rem;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.sl-ck__nivel { background: #00283c; color: #fff; font-weight: 700; }
+html[data-theme='dark'] .sl-ck__nivel { background: #2f4f63; }
+.sl-ck__req { border: 1px solid var(--sl-rule); color: var(--sl-text-muted); }
+a.sl-ck__req { color: var(--ifm-link-color); text-decoration: none; }
+a.sl-ck__req:hover { border-color: currentColor; text-decoration: underline; }
+@media (max-width: 600px) {
+  .sl-ck,
+  .theme-doc-markdown .sl-ckl > li + li { grid-template-columns: 1.8rem minmax(0, 1fr); }
+  .sl-ck__tags { grid-column: 2; justify-content: flex-start; max-width: none; }
+}
+
+/* Impressão limpa das checklists: só o título, a introdução, a lista e as notas; sem navegação nem botões.
+   Cada item fica inteiro numa página. */
+@media print {
+  .sl-pg-checklist :is(.navbar, .theme-doc-sidebar-container, .theme-doc-toc-desktop, .theme-doc-toc-mobile,
+    .theme-doc-breadcrumbs, .theme-doc-footer, .pagination-nav, .footer, .sl-eyebrow, .sl-ckl-resumo button,
+    .theme-doc-version-banner, [class*='skipToContent']) { display: none !important; }
+  .sl-pg-checklist main [class*='docItemCol'] { max-width: 100% !important; flex: 1 0 100% !important; }
+  .sl-pg-checklist .sl-ck { break-inside: avoid; }
+  .sl-pg-checklist .sl-ck__nivel { background: none; color: #000; border: 1px solid #000; }
+  .sl-pg-checklist a.sl-ck__req { color: #000; }
+}
+
+/* ---------- 16c. Políticas (M4): faixa L1 · L2 · L3, ficha e índice de secções ---------- */
+/* P-07 · faixa: a tabela «Nível | Obrigatoriedade» da §2 em três colunas, com o nível em etiqueta navy; o
+   cabeçalho fica para os leitores de ecrã (os papéis ARIA de tabela vêm do plugin). No telemóvel, uma por linha. */
+.theme-doc-markdown table.sl-niveis {
+  display: block;
+  width: 100%;
+  max-width: none;
+  margin: var(--sl-space-4) 0 var(--sl-space-5);
+  border: 1px solid var(--sl-rule);
+  border-radius: var(--sl-radius-sm);
+  background: none;
+  font-size: .9375rem;
+}
+.sl-niveis thead {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.sl-niveis tbody { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.theme-doc-markdown .sl-niveis tr,
+.theme-doc-markdown .sl-niveis tr:nth-child(2n) { display: block; padding: var(--sl-space-3) var(--sl-space-4); border-right: 1px solid var(--sl-rule); background: none; }
+.sl-niveis tr:last-child { border-right: 0 !important; }
+.theme-doc-markdown .sl-niveis td { display: block; padding: 0; border: 0; color: var(--sl-text-muted); line-height: 1.5; }
+.theme-doc-markdown .sl-niveis td:first-child {
+  display: inline-block;
+  margin-bottom: var(--sl-space-2);
+  padding: 0 .4rem;
+  border-radius: 2px;
+  background: #00283c;
+  color: #fff;
+  font-family: var(--ifm-font-family-monospace);
+  font-size: .8125rem;
+  font-weight: 700;
+}
+html[data-theme='dark'] .theme-doc-markdown .sl-niveis td:first-child { background: #2f4f63; }
+@media (max-width: 996px) {
+  .sl-niveis tbody { grid-template-columns: minmax(0, 1fr); }
+  .theme-doc-markdown .sl-niveis tr { border-right: 0; border-bottom: 1px solid var(--sl-rule); }
+  .sl-niveis tr:last-child { border-bottom: 0; }
+}
+
+/* Ficha da política (P-08, a mesma da do regulamento) e o índice de secções (P-10) logo a seguir */
+.sl-ficha--politica { margin-bottom: var(--sl-space-4); }
+.sl-ficha--politica .sl-ficha__desc { margin: 0; }
+.sl-pol-caps { margin: 0; padding: 0; list-style: none; }
+.theme-doc-markdown .sl-pol-caps > li + li { margin-top: var(--sl-space-1); }
+.sl-pol-caps a { display: inline-block; padding: .15rem 0; }   /* 24 px de alvo entre linhas */
+.sl-pol-caps a > span { font-family: var(--ifm-font-family-monospace); font-weight: 600; }
+.sl-pg-politica .theme-doc-markdown > .sl-fichas { max-width: none; margin-top: 0; }
+
+/* Índice das políticas: filtro por capítulo e grelha de cartões com linhas partilhadas (P-03) */
+.sl-pol-filtro { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sl-space-2); margin: 0 0 var(--sl-space-3); }
+.sl-pol-filtro__rotulo {
+  margin-right: var(--sl-space-2);
+  font-family: var(--ifm-font-family-monospace);
+  font-size: .75rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--sl-text-faint);
+}
+.sl-pol-filtro button {
+  min-height: 32px;
+  padding: .2rem .6rem;
+  border: 1px solid var(--sl-rule);
+  border-radius: var(--sl-radius-sm);
+  background: transparent;
+  color: var(--ifm-font-color-base);
+  font-family: var(--ifm-font-family-monospace);
+  font-size: .8125rem;
+  cursor: pointer;
+}
+.sl-pol-filtro button > span { color: var(--sl-text-faint); }
+.sl-pol-filtro button:hover { border-color: var(--ifm-link-color); }
+.sl-pol-filtro button[aria-pressed='true'] { border-color: #00283c; background: #00283c; color: #fff; }
+.sl-pol-filtro button[aria-pressed='true'] > span { color: #c9d3da; }   /* 9,9:1 no navy */
+html[data-theme='dark'] .sl-pol-filtro button[aria-pressed='true'] { border-color: #2f4f63; background: #2f4f63; }
+html[data-theme='dark'] .sl-pol-filtro button[aria-pressed='true'] > span { color: #dde5ea; }
+.sl-pol-estado { margin: 0 0 var(--sl-space-3); font-size: .875rem; color: var(--sl-text-muted); }
+.sl-pol-grelha {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sl-pol-cartao { display: flex; min-width: 0; margin: 0 -1px -1px 0; }
+.sl-pol-cartao > a {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--sl-space-1);
+  padding: var(--sl-space-4);
+  border: 1px solid var(--sl-rule);
+  background: var(--sl-surface);
+  color: var(--ifm-font-color-base);
+  text-decoration: none;
+}
+.sl-pol-cartao > a:hover { position: relative; z-index: 1; border-color: var(--ifm-link-color); text-decoration: none; }
+.sl-pol-cartao > a:hover strong { text-decoration: underline; }
+.sl-pol-cartao__n { font-family: var(--ifm-font-family-monospace); font-size: .875rem; font-weight: 600; color: var(--ifm-link-color); }
+.sl-pol-cartao strong { line-height: var(--sl-lh-snug); }
+.sl-pol-cartao__desc {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  font-size: .875rem;
+  line-height: 1.45;
+  color: var(--sl-text-muted);
+}
+.sl-pol-cartao__caps { margin-top: auto; padding-top: var(--sl-space-1); font-family: var(--ifm-font-family-monospace); font-size: .75rem; color: var(--sl-text-faint); }
+@media (max-width: 996px) {
+  .sl-pol-filtro button { min-height: 44px; }
+}
+.sl-pol-grupo { margin: 0 0 var(--sl-space-5); }
+.sl-pol-grupo__titulo {
+  margin: 0 0 var(--sl-space-2);
+  font-size: 1.125rem;
+  line-height: var(--sl-lh-snug);
+}
+.sl-pol-grupo__titulo > span { font-family: var(--ifm-font-family-monospace); font-size: .8125rem; font-weight: 400; color: var(--sl-text-faint); }
+
+/* =====================================================================
+   17. Leitura longa: intros, macro-processos, requisitos aplicáveis, FAQ, Sobre, Licenciamento, Como usar e MCP
+   (n56 «Pimpup», maquetes M6 e M8, proposta §4.3, §4.6 e §4.8 a §4.11; fatia n64)
+   A classe da página (sl-pg-intro, sl-pg-mp, sl-pg-requisitos, sl-pg-playbook, sl-pg-faq, sl-pg-sobre, sl-pg-licenca,
+   sl-pg-comousar, sl-pg-mcp-quick) vem do wrap de @theme/MDXContent, com os padrões de §14 que cada uma liga; os blocos
+   de src/components/Leitura e a marcação das listas entram pelo plugin rehype src/plugins/paineis. O texto não muda.
+   ===================================================================== */
+
+/* O índice das secções (P-10) a seguir ao título, nas intros, nos macro-processos e no exemplo-playbook */
+:is(.sl-pg-intro, .sl-pg-playbook) .theme-doc-markdown > .sl-fichas { max-width: none; margin-top: 0; }
+
+/* ---------- 17a. Intros dos capítulos (M6): ligações a outros capítulos em cartões (P-03) ---------- */
+.sl-ligacoes__cab {
+  margin: var(--sl-space-4) 0 var(--sl-space-2);
+  font-family: var(--ifm-font-family-monospace);
+  font-size: .75rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--sl-text-faint);
+}
+.sl-ligacoes__cab > span + span::before { content: " · "; }
+.sl-ligacoes__cab + .sl-ligacoes { margin-top: 0; }
+.sl-ligacoes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
+  margin: var(--sl-space-4) 0 var(--sl-space-5);
+  padding: 0;
+  list-style: none;
+}
+.theme-doc-markdown > .sl-ligacoes,
+.theme-doc-markdown > .sl-sec > .sl-ligacoes { max-width: none; }
+.sl-ligacao,
+.theme-doc-markdown .sl-ligacoes > li + li { display: flex; min-width: 0; margin: 0 -1px -1px 0; }
+.sl-ligacao > :is(a, span) {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--sl-space-1);
+  padding: var(--sl-space-4);
+  border: 1px solid var(--sl-rule);
+  background: var(--sl-surface);
+  color: var(--ifm-font-color-base);
+  text-decoration: none;
+}
+.sl-ligacao > a:hover { position: relative; z-index: 1; border-color: var(--ifm-link-color); text-decoration: none; }
+.sl-ligacao > a:hover strong { text-decoration: underline; }
+.sl-ligacao__n { font-family: var(--ifm-font-family-monospace); font-size: .875rem; font-weight: 600; color: var(--ifm-link-color); }
+.sl-ligacao strong { line-height: var(--sl-lh-snug); }
+.sl-ligacao strong code { font-size: .8125rem; }
+.sl-ligacao__desc { font-size: .875rem; line-height: 1.45; color: var(--sl-text-muted); }
+
+/* ---------- 17b. Macro-processos (§4.8): cabeçalho-ficha (P-08) e subsecções em acordeão (P-11) ---------- */
+.sl-pg-mp .theme-doc-markdown .sl-sec > .sl-ficha--mp { max-width: none; margin: var(--sl-space-4) 0 var(--sl-space-4); }
+.sl-ficha--mp .sl-ficha__principal > h3 {
+  --ifm-h3-font-size: 1rem;
+  margin: var(--sl-space-1) 0 var(--sl-space-2);
+  line-height: var(--sl-lh-snug);
+}
+.sl-ficha--mp .sl-ficha__principal > p:last-child { margin: 0; color: var(--sl-text-muted); }
+.sl-mp-percurso { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sl-space-1); margin: var(--sl-space-1) 0 0; padding: 0; list-style: none; }
+.sl-mp-percurso > li,
+.theme-doc-markdown .sl-mp-percurso > li + li { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--sl-space-1); margin: 0; }
+.sl-mp-percurso > li + li::before { content: "→"; content: "→" / ""; color: var(--sl-text-faint); }
+.sl-mp-percurso__cap {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 .5rem;
+  border: 1px solid var(--sl-rule);
+  border-radius: var(--sl-radius-sm);
+  background: var(--sl-page-bg);
+  font-family: var(--ifm-font-family-monospace);
+  font-size: .8125rem;
+  color: var(--ifm-link-color);
+  text-decoration: none;
+}
+a.sl-mp-percurso__cap:hover { border-color: var(--ifm-link-color); text-decoration: none; }
+.sl-mp-percurso__nota { font-size: .8125rem; color: var(--sl-text-muted); }
+.sl-pg-mp .theme-doc-markdown .sl-sec > details { max-width: none; }
+.sl-pg-mp .sl-mp-sub > summary h3 { --ifm-h3-font-size: 1.0625rem; margin: 0; }
+@media (max-width: 996px) {
+  .sl-mp-percurso__cap { min-height: 44px; padding: 0 .75rem; }
+}
+
+/* ---------- 17c. Requisitos aplicáveis do cross-check (§4.3): filtro por nível e por ✔/▲/— sobre o P-13 ---------- */
+.sl-req { margin: var(--sl-space-3) 0 var(--sl-space-5); }
+.sl-req-filtro { display: flex; flex-wrap: wrap; gap: 0 var(--sl-space-5); }
+.sl-req-filtro .sl-pol-filtro { margin-bottom: var(--sl-space-2); }
+.sl-req-filtro__desc { font-family: var(--ifm-font-family-base); color: var(--sl-text-muted); }
+.sl-req-filtro button[aria-pressed='true'] .sl-req-filtro__desc { color: #c9d3da; }
+html[data-theme='dark'] .sl-req-filtro button[aria-pressed='true'] .sl-req-filtro__desc { color: #dde5ea; }
+.sl-pg-requisitos .sl-req tbody > tr[hidden] { display: none; }
+/* nas listas de requisitos, as marcas ficam ao centro e os ids em mono, como no catálogo */
+.sl-pg-requisitos .sl-req :is(th, td):nth-child(n + 3):nth-child(-n + 5) { text-align: center; }
+@media (max-width: 996px) {
+  .sl-req-filtro { gap: 0 var(--sl-space-3); }
+  .sl-req-filtro__desc { display: none; }   /* o aria-label e o title levam a descrição */
+}
+
+/* ---------- 17d. FAQ (M8) e Sobre (§4.9): secções em duas colunas, o título à esquerda (S-05) ---------- */
+/* Na FAQ, o tema (o H2) fica à esquerda como etiqueta, e as perguntas (H3) em acordeão (P-11) à direita. */
+:is(.sl-pg-faq, .sl-pg-sobre) article > .sl-sec {
+  display: grid;
+  grid-template-columns: 11rem minmax(0, 1fr);
+  column-gap: var(--sl-space-6);
+  align-items: start;
+  padding-top: var(--sl-space-5);
+  margin-top: var(--sl-space-5);
+  border-top: 1px solid var(--sl-rule);
+}
+.sl-pg-sobre article > .sl-sec { grid-template-columns: 13rem minmax(0, 1fr); }
+:is(.sl-pg-faq, .sl-pg-sobre) article > .sl-sec:first-of-type { margin-top: var(--sl-space-4); }
+:is(.sl-pg-faq, .sl-pg-sobre) article > .sl-sec > * { grid-column: 2; min-width: 0; }
+:is(.sl-pg-faq, .sl-pg-sobre) article > .sl-sec > hr { display: none; }   /* a linha da secção faz de separador (d41) */
+:is(.sl-pg-faq, .sl-pg-sobre) article > .sl-sec > h2 {
+  grid-column: 1;
+  grid-row: 1 / span 60;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.sl-pg-faq article > .sl-sec > h2 {
+  font-family: var(--ifm-font-family-monospace);
+  font-size: .75rem;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--sl-text-faint);
+  padding-top: .85rem;                 /* na linha do 1.º título do acordeão */
+}
+.sl-pg-sobre article > .sl-sec > h2 { font-size: 1.25rem; line-height: var(--sl-lh-snug); }
+.sl-pg-sobre article > .sl-sec > h2 + * { margin-top: 0; }
+.sl-pg-faq article > .sl-sec > details { max-width: none; }
+.sl-pg-faq article > .sl-sec > details:first-of-type { border-top: 0; }
+.sl-pg-faq .sl-faq-q > summary h3 { margin: 0; font-size: 1rem; line-height: var(--sl-lh-snug); }
+.sl-pg-faq article > :last-child { margin-bottom: 0; }
+@media (max-width: 996px) {
+  :is(.sl-pg-faq, .sl-pg-sobre) article > .sl-sec { grid-template-columns: minmax(0, 1fr); }
+  :is(.sl-pg-faq, .sl-pg-sobre) article > .sl-sec > * { grid-column: 1; }
+  :is(.sl-pg-faq, .sl-pg-sobre) article > .sl-sec > h2 { grid-row: auto; margin-bottom: var(--sl-space-2); }
+  .sl-pg-faq article > .sl-sec > h2 { padding-top: 0; }
+}
+
+/* ---------- 17e. Licenciamento (§4.9): ficha da licença (P-08) e «Pode / Tem de» em duas colunas ---------- */
+.sl-ficha--licenca { margin-top: 0; }
+.sl-ficha--licenca .sl-ficha__desc { margin: 0; }
+.sl-licenca-cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: var(--sl-space-3) 0 var(--sl-space-5);
+  border: 1px solid var(--sl-rule);
+  border-radius: var(--sl-radius-sm);
+}
+.sl-licenca-col { min-width: 0; padding: var(--sl-space-4) var(--sl-space-5); }
+.sl-licenca-col + .sl-licenca-col { border-left: 1px solid var(--sl-rule); background: var(--sl-surface); }
+.sl-licenca-col__rotulo {
+  margin: 0 0 var(--sl-space-2);
+  font-family: var(--ifm-font-family-monospace);
+  font-size: .75rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--sl-text-faint);
+}
+.sl-licenca-col > ul { margin: 0; padding-left: 1.1rem; }
+@media (max-width: 996px) {
+  .sl-licenca-cols { grid-template-columns: minmax(0, 1fr); }
+  .sl-licenca-col { padding: var(--sl-space-4); }
+  .sl-licenca-col + .sl-licenca-col { border-left: 0; border-top: 1px solid var(--sl-rule); }
+}
+
+/* ---------- 17f. Como usar (§4.10): os grupos de capítulos em cartões com linhas partilhadas (P-03) e o padrão de cada
+   capítulo em trilho (P-04). Os grupos têm um <style> próprio no cânone (raio de 14 px e sombra): sobrepõe-se aqui. ---------- */
+.sl-pg-comousar .groups { gap: 0; margin: var(--sl-space-4) 0 var(--sl-space-6); }
+.sl-pg-comousar .groupCard {
+  margin: 0 -1px -1px 0;
+  padding: var(--sl-space-4) var(--sl-space-5);
+  border: 1px solid var(--sl-rule);
+  border-radius: 0;
+  background: var(--sl-surface);
+  box-shadow: none;
+}
+.sl-pg-comousar .groupCard h3 { margin: 0 0 var(--sl-space-1); font-size: 1.0625rem; color: var(--ifm-font-color-base); }
+.sl-pg-comousar .groupDesc { font-size: .9375rem; color: var(--sl-text-muted); }
+.sl-pg-comousar .pill { border-color: var(--sl-rule); border-radius: var(--sl-radius-sm); background: var(--sl-page-bg); font-size: .875rem; }
+.sl-pg-comousar .pill small { font-size: .8125rem; color: var(--sl-text-muted); }
+.sl-pg-comousar .legend .pill { opacity: 1; }
+
+/* P-04 · trilho de passos genérico: a lista ganha números «01…» no acento; em coluna estreita, vertical; a partir de
+   30rem de coluna, os passos lado a lado (5 numa coluna de documento a 1280 px). */
+.sl-pg-comousar .theme-doc-markdown { container: sl-leitura / inline-size; }
+.sl-trilho {
+  counter-reset: sl-passo;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin: var(--sl-space-4) 0 var(--sl-space-5);
+  padding: 0;
+  list-style: none;
+  overflow: hidden;
+  border: 1px solid var(--sl-rule);
+  border-radius: var(--sl-radius-sm);
+  font-size: .875rem;
+  line-height: 1.45;
+  color: var(--sl-text-muted);
+}
+.theme-doc-markdown > .sl-trilho,
+.theme-doc-markdown > .sl-sec > .sl-trilho { max-width: none; }
+.sl-trilho > li,
+.theme-doc-markdown .sl-trilho > li + li {
+  counter-increment: sl-passo;
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr);
+  margin: 0;
+  padding: .75rem 1rem;
+  box-shadow: 1px 0 0 var(--sl-rule), 0 1px 0 var(--sl-rule);
+}
+.sl-trilho > li::before {
+  content: counter(sl-passo, decimal-leading-zero);
+  font-family: var(--ifm-font-family-monospace);
+  font-weight: 600;
+  color: var(--ifm-link-color);
+}
+.sl-trilho strong { display: block; margin-bottom: .2rem; color: var(--ifm-font-color-base); }
+/* a coluna estreita (≈ 140 px) partia «Recomendações» a meio: o título dos passos fica em 14 px e só parte entre palavras */
+.sl-trilho strong { font-size: .875rem; overflow-wrap: normal; hyphens: manual; }
+@container sl-leitura (min-width: 30rem) {
+  .sl-trilho { grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); }
+  .sl-trilho > li,
+  .theme-doc-markdown .sl-trilho > li + li { display: block; padding: .8rem .65rem; hyphens: auto; }
+  .sl-trilho > li::before { display: block; margin-bottom: .3rem; }
+}
+
+/* ---------- 17g. Quickstart do MCP (§4.10): as secções como trilho vertical (P-04); as três opções são um passo ---------- */
+.sl-pg-mcp-quick .theme-doc-markdown { counter-reset: sl-passo; }
+.sl-pg-mcp-quick .theme-doc-markdown > :is(.sl-sec, .sl-opcoes) {
+  counter-increment: sl-passo;
+  position: relative;
+  margin-left: 1.25rem;
+  padding: 0 0 var(--sl-space-5) 2.25rem;
+  border-left: 1px solid var(--sl-rule);
+}
+.sl-pg-mcp-quick .theme-doc-markdown > :is(.sl-sec, .sl-opcoes):last-child { border-left-color: transparent; }
+.sl-pg-mcp-quick .theme-doc-markdown > :is(.sl-sec, .sl-opcoes)::before {
+  content: counter(sl-passo, decimal-leading-zero);
+  position: absolute;
+  top: 0;
+  left: -1.25rem;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--sl-rule);
+  border-radius: var(--sl-radius-sm);
+  background: var(--sl-page-bg);
+  font-family: var(--ifm-font-family-monospace);
+  font-size: .875rem;
+  font-weight: 600;
+  color: var(--ifm-link-color);
+}
+.sl-pg-mcp-quick .theme-doc-markdown > .sl-sec > h2,
+.sl-pg-mcp-quick .sl-opcoes > .sl-sec > h2 {
+  --ifm-h2-font-size: 1.25rem;
+  margin: 0 0 var(--sl-space-3);
+  padding: .45rem 0 0;
+  border: 0;
+}
+.sl-pg-mcp-quick .theme-doc-markdown > .sl-sec > hr { display: none; }
+/* as opções: cartões empilhados, cada um com o seu título e o seu bloco de código */
+.sl-pg-mcp-quick .sl-opcoes { display: grid; gap: var(--sl-space-3); }
+.sl-pg-mcp-quick .sl-opcoes > .sl-sec {
+  min-width: 0;
+  padding: var(--sl-space-4) var(--sl-space-5);
+  border: 1px solid var(--sl-rule);
+  border-radius: var(--sl-radius-sm);
+  background: var(--sl-surface);
+}
+.sl-pg-mcp-quick .sl-opcoes > .sl-sec > h2 { --ifm-h2-font-size: 1.0625rem; padding: 0; }
+.sl-pg-mcp-quick .sl-opcoes > .sl-sec > :last-child { margin-bottom: 0; }
+.sl-pg-mcp-quick .sl-opcoes > .sl-sec > :is(p, ul, blockquote) { max-width: var(--sl-measure); }
+@media (max-width: 996px) {
+  .sl-pg-mcp-quick .theme-doc-markdown > :is(.sl-sec, .sl-opcoes) { margin-left: .875rem; padding-left: 1.5rem; }
+  .sl-pg-mcp-quick .theme-doc-markdown > :is(.sl-sec, .sl-opcoes)::before { left: -.875rem; width: 1.75rem; height: 1.75rem; font-size: .75rem; }
+  .sl-pg-mcp-quick .sl-opcoes > .sl-sec { padding: var(--sl-space-3); }
+}
+
+/* Rótulos das setas dos diagramas Mermaid em escuro: o tema dark do Mermaid põe #ccc sobre #585858 (4,43:1); o texto
+   passa a #e3e3e3 (5,54:1). Medido nos macro-processos e no exemplo-playbook (n64); vale para todos os diagramas. O
+   Mermaid injeta as suas regras com o id do SVG, daí o !important. */
+html[data-theme='dark'] .docusaurus-mermaid-container .edgeLabel :is(p, span) { color: #e3e3e3 !important; }
+
+/* =====================================================================
+   18. Cobertura por regulamento: a secção #cobertura dos «Requisitos aplicáveis» (fatia n75; proposta do n74 §2,
+   decisão d69). <CoberturaRegulamento> (src/components/Cobertura) entra pelo passo rehype src/plugins/cobertura/rehype.js.
+   As cores das forças são as de §15 (.sl-cob--<força>); o resto, só tokens atuais. Na fatia n76, a vista por capítulo
+   e os menus Capítulo e «Sou…».
+   ===================================================================== */
+.sl-cb { max-width: none; }
+/* sem ancoragem de scroll nas 6 páginas da secção (n76): ao trocar de vista ou ao chegar o corpo de uma linha, o Chromium
+   repunha a posição de uma linha da vista anterior e tirava do ecrã a linha que a âncora #<id> acabava de abrir; só na
+   própria secção não chega, porque a âncora que ele escolhe fica fora dela */
+html:has(.sl-cb) { overflow-anchor: none; }
+.sl-cb-ancora, .sl-cb-cab, .sl-cb-linha, .sl-cb-grupo { scroll-margin-top: calc(var(--ifm-navbar-height) + var(--sl-space-3)); }
+.sl-cb-cab { margin: var(--sl-space-4) 0; }
+.sl-cb-rot, .sl-cb-corpo h4 {
+  margin: 0 0 var(--sl-space-2);
+  font: 600 .75rem/1.4 var(--ifm-font-family-monospace);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--sl-text-muted);
+}
+.sl-cb :is(button, summary, select):focus-visible { outline: 2px solid var(--ifm-color-primary); outline-offset: 2px; }
+
+/* a barra das forças, que é o filtro: o segmento desligado fica sem fundo, com a cor apagada e o texto riscado */
+.sl-cb-barra { display: flex; gap: 2px; }
+.sl-cb-seg {
+  all: unset;
+  box-sizing: border-box;
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  min-width: 5.5rem;
+  min-height: 44px;
+  overflow: hidden;
+  cursor: pointer;
+  border: 1px solid var(--sl-rule);
+  border-radius: var(--sl-radius-sm);
+  background: var(--sl-surface);
+}
+.sl-cb-seg__cor { display: block; height: .6rem; }
+.sl-cb-seg__txt { padding: .3rem .45rem; font-size: .8125rem; line-height: 1.25; color: var(--ifm-font-color-base); }
+.sl-cb-seg__txt b { display: block; font-family: var(--ifm-font-family-monospace); font-size: 1rem; }
+.sl-cb-seg[aria-pressed='false'] { background: transparent; }
+.sl-cb-seg[aria-pressed='false'] .sl-cb-seg__cor { opacity: .25; }
+.sl-cb-seg[aria-pressed='false'] .sl-cb-seg__txt { color: var(--sl-text-muted); text-decoration: line-through; }
+
+.sl-cb-legenda { margin: var(--sl-space-2) 0 0; font-size: .875rem; }
+.sl-cb-legenda > summary { display: flex; align-items: center; min-height: 44px; cursor: pointer; font-weight: 600; color: var(--ifm-link-color); }
+.sl-cb-legenda dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: var(--sl-space-2) var(--sl-space-4); margin: var(--sl-space-1) 0 0; }
+.sl-cb-legenda dt { display: flex; gap: .4rem; align-items: center; font-weight: 700; }
+.sl-cb-legenda dd { margin: 0; color: var(--sl-text-muted); }
+:is(.sl-cb-legenda dt, .sl-cb-f) i { display: inline-block; flex: none; width: .7rem; height: .7rem; border-radius: 2px; }
+
+.sl-cb-estado {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--sl-space-1) var(--sl-space-4);
+  margin: var(--sl-space-2) 0 0;
+  padding: var(--sl-space-2) var(--sl-space-3);
+  border: 1px solid var(--sl-rule);
+  border-radius: var(--sl-radius-sm);
+  background: var(--sl-surface);
+  font-size: .875rem;
+}
+.sl-cb-estado output { font-weight: 600; }
+.sl-cb-acoes { display: flex; flex-wrap: wrap; gap: 0 var(--sl-space-3); }
+.sl-cb-acoes button { all: unset; min-height: 44px; display: inline-flex; align-items: center; cursor: pointer; font-weight: 600; color: var(--ifm-link-color); }
+.sl-cb-acoes button:hover { text-decoration: underline; }
+
+/* a lista: um grupo por ato e artigo, com a mini-barra e o número de linhas */
+.sl-cb-grupo { border-top: 1px solid var(--sl-rule); }
+.sl-cb-lista > .sl-cb-grupo:last-of-type { border-bottom: 1px solid var(--sl-rule); }
+.sl-cb-grupo > summary {
+  display: grid;
+  grid-template-columns: 8.5rem minmax(0, 1fr) 7rem auto;
+  gap: .2rem .8rem;
+  align-items: center;
+  min-height: 44px;
+  padding: .65rem .25rem;
+  cursor: pointer;
+  list-style: none;
+}
+.sl-cb :is(.sl-cb-grupo, .sl-cb-linha) > summary::-webkit-details-marker { display: none; }
+.sl-cb-g-ato { font: 600 .75rem/1.3 var(--ifm-font-family-monospace); color: var(--sl-text-muted); }
+.sl-cb-g-nome { font-size: .9375rem; line-height: 1.35; }
+.sl-cb-g-n { font-size: .8125rem; color: var(--sl-text-muted); white-space: nowrap; text-align: right; }
+.sl-cb-g-n::after { content: ' ▸'; color: var(--ifm-link-color); }
+.sl-cb-grupo[open] > summary .sl-cb-g-n::after { content: ' ▾'; }
+.sl-cb-subgrupos { padding: 0 0 var(--sl-space-2) var(--sl-space-4); }
+.sl-cb-grupo--sub > summary { grid-template-columns: minmax(0, 1fr) 7rem auto; padding: .5rem .25rem; }
+.sl-cb-grupo--sub .sl-cb-g-nome { font-size: .875rem; }
+.sl-cb-mini { display: flex; gap: 1px; height: .5rem; overflow: hidden; border-radius: 2px; background: var(--sl-rule); }
+.sl-cb-linhas { padding: 0 0 var(--sl-space-2); }
+
+/* a linha fechada: força, ID, referência, título e as etiquetas da resposta (sem ligações) */
+.sl-cb-linha { margin: .35rem 0; border: 1px solid var(--sl-rule); border-radius: var(--sl-radius-sm); background: var(--sl-page-bg); }
+.sl-cb-linha > summary {
+  display: grid;
+  grid-template-columns: 8rem 9rem minmax(0, 1fr);
+  grid-template-areas: 'f id tit' 'f ref forma';
+  gap: .15rem .7rem;
+  min-height: 44px;
+  padding: .5rem .65rem;
+  cursor: pointer;
+  list-style: none;
+}
+.sl-cb-linha[open] > summary { border-bottom: 1px solid var(--sl-rule); background: var(--sl-surface); }
+.sl-cb-f { grid-area: f; display: flex; gap: .35rem; align-items: baseline; font-size: .8125rem; font-weight: 700; }
+.sl-cb-id { grid-area: id; font: 600 .8125rem/1.4 var(--ifm-font-family-monospace); overflow-wrap: anywhere; }
+.sl-cb-ref { grid-area: ref; font-size: .8125rem; color: var(--sl-text-muted); }
+.sl-cb-tit { grid-area: tit; font-size: 1rem; font-weight: 600; line-height: 1.35; }
+.sl-cb-forma { grid-area: forma; display: flex; flex-wrap: wrap; align-items: flex-start; gap: .25rem; }
+.sl-cb-chip { padding: .05rem .4rem; border: 1px solid var(--sl-rule); border-radius: var(--sl-radius-pill); font-size: .75rem; line-height: 1.3; color: var(--sl-text-muted); }
+.sl-cb-chip--id { font-family: var(--ifm-font-family-monospace); }
+.sl-cb-chip--vazio { border-style: dashed; }
+
+/* a linha aberta: a obrigação à esquerda e a resposta do Manual à direita */
+.sl-cb-corpo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem 1.5rem; padding: .8rem .9rem 1rem; font-size: .9375rem; }
+.sl-cb-corpo h5 { margin: .6rem 0 .2rem; font-size: .8125rem; }
+.sl-cb-corpo p { margin: 0 0 .5rem; }
+.sl-cb-dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .15rem .6rem; margin: 0 0 .5rem; font-size: .8125rem; }
+.sl-cb-dl dt { font-weight: 700; }
+.sl-cb-dl dd { margin: 0; color: var(--sl-text-muted); }
+.sl-cb-texto { margin: .4rem 0 0; }
+.sl-cb-texto figcaption { margin-bottom: .2rem; font-size: .75rem; color: var(--sl-text-muted); }
+.sl-cb-texto blockquote { margin: 0; padding: .4rem .7rem; border-left: 3px solid var(--sl-rule); font-size: .875rem; color: var(--sl-text-muted); white-space: pre-line; overflow-wrap: anywhere; }
+.sl-cb-aviso { margin: .3rem 0 0; font-size: .75rem; color: var(--sl-text-muted); }
+.sl-cb-mais summary { cursor: pointer; font-weight: 600; color: var(--ifm-link-color); white-space: normal; }
+.sl-cb-resp { margin: 0; padding: 0; list-style: none; }
+.sl-cb-resp li { margin: 0 0 .5rem; }
+.sl-cb-resp q { display: block; font-size: .875rem; color: var(--sl-text-muted); }
+.sl-cb-mono { font-family: var(--ifm-font-family-monospace); font-weight: 600; }
+.sl-cb-cap { margin-left: .3rem; padding: .1rem .3rem; border: 1px solid var(--sl-rule); border-radius: 3px; background: var(--sl-surface); font: 600 .6875rem/1 var(--ifm-font-family-monospace); }
+.sl-cb-falta { margin: .4rem 0; padding: .1rem 0 .1rem .6rem; border-left: 3px solid var(--sl-cob-parcial); }
+.sl-cb-nota { font-size: .8125rem; color: var(--sl-text-muted); }
+.sl-cb-sem { font-size: .8125rem; font-style: italic; color: var(--sl-text-muted); }
+.sl-cb-carregar { margin: 0; padding: .6rem .9rem; font-size: .875rem; color: var(--sl-text-muted); }
+.sl-cb-vazio { padding: 1rem; text-align: center; color: var(--sl-text-muted); }
+.sl-cb-gerado { margin-top: var(--sl-space-3); font-size: .75rem; color: var(--sl-text-muted); }
+
+/* fatia n76: a vista (Por artigo · Por capítulo do Manual), o menu Capítulo e o filtro «Sou…» */
+.sl-cb-ferr { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--sl-space-2) var(--sl-space-4); margin: var(--sl-space-3) 0 0; }
+.sl-cb-vista { display: inline-flex; border: 1px solid var(--sl-rule); border-radius: var(--sl-radius-sm); overflow: hidden; }
+.sl-cb-vista button {
+  all: unset;
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: .45rem .8rem;
+  cursor: pointer;
+  font-size: .875rem;
+  font-weight: 600;
+  color: var(--ifm-font-color-base);
+  background: var(--sl-page-bg);
+}
+.sl-cb-vista button + button { border-left: 1px solid var(--sl-rule); }
+.sl-cb-vista button[aria-pressed='true'] { background: var(--sl-surface); box-shadow: inset 0 -2px 0 var(--ifm-color-primary); }
+.sl-cb-vista button:disabled { cursor: default; color: var(--sl-text-muted); }
+.sl-cb-ferr label { display: flex; flex-direction: column; gap: .2rem; font-size: .8125rem; font-weight: 600; color: var(--sl-text-muted); }
+.sl-cb-ferr select {
+  min-height: 44px;
+  max-width: 22rem;
+  padding: .35rem .5rem;
+  border: 1px solid var(--sl-rule);
+  border-radius: var(--sl-radius-sm);
+  background: var(--sl-page-bg);
+  color: var(--ifm-font-color-base);
+  font: inherit;
+  font-weight: 400;
+  font-size: .875rem;
+}
+.sl-cb-ferr-nota, .sl-cb-sub-nota { margin: var(--sl-space-1) 0 0; font-size: .8125rem; color: var(--sl-text-muted); }
+.sl-cb-lista > .sl-cb-sub-nota { margin: 0 0 var(--sl-space-2); }
+.sl-cb-linhas > .sl-cb-sub-nota { margin: 0 0 .35rem; }
+.sl-cb-sub { margin: var(--sl-space-3) 0 .35rem; padding-top: var(--sl-space-2); border-top: 1px dashed var(--sl-rule); }
+.sl-cb-sub h5 { margin: 0; font-size: .875rem; }
+/* as que só chegam ao capítulo por uma política: linha tracejada */
+.sl-cb-linha--via { border-style: dashed; }
+.sl-cb-quem { margin-top: .6rem; font-size: .8125rem; }
+
+@media (max-width: 996px) {
+  .sl-cb-ferr { flex-direction: column; align-items: stretch; }
+  .sl-cb-vista { display: flex; }
+  .sl-cb-vista button { flex: 1 1 0; min-width: 0; text-align: center; padding: .45rem .4rem; }
+  .sl-cb-ferr select { max-width: none; width: 100%; min-width: 0; }
+  .sl-cb-barra { flex-wrap: wrap; }
+  .sl-cb-seg { flex: 1 1 30% !important; min-width: 0; }
+  .sl-cb-grupo > summary, .sl-cb-grupo--sub > summary { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'a n' 'nome nome' 'bar bar'; }
+  .sl-cb-g-ato { grid-area: a; }
+  .sl-cb-g-nome { grid-area: nome; }
+  .sl-cb-mini { grid-area: bar; }
+  .sl-cb-g-n { grid-area: n; }
+  /* no subgrupo, posições explícitas: o minificador do CSS renomeia as áreas da grelha e trocava-as aqui */
+  .sl-cb-grupo--sub > summary { grid-template-areas: none; }
+  .sl-cb-grupo--sub .sl-cb-g-nome { grid-area: 1 / 1; }
+  .sl-cb-grupo--sub .sl-cb-g-n { grid-area: 1 / 2; }
+  .sl-cb-grupo--sub .sl-cb-mini { grid-area: 2 / 1 / 3 / 3; }
+  .sl-cb-subgrupos { padding-left: var(--sl-space-2); }
+  .sl-cb-linha > summary { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'id f' 'ref ref' 'tit tit' 'forma forma'; padding: .55rem .6rem; }
+  .sl-cb-f { justify-self: end; }
+  .sl-cb-corpo { grid-template-columns: minmax(0, 1fr); padding: .7rem .7rem .9rem; }
+}
+
+/* =====================================================================
+   19. Cobertura por capítulo (fatia n77; proposta do n74 §3.3, decisão d69: D7 a, D8 b). O bloco «Obrigações
+   regulatórias a que este capítulo responde» das intros (<ObrigacoesCapitulo>, src/components/Paineis), com a
+   mini-barra de §18, e a linha do catálogo a que leva uma etiqueta de requisito (#req-<id>, src/plugins/paineis).
+   Só tokens atuais e as cores das forças de §15.
+   ===================================================================== */
+.sl-capb-tabw { overflow-x: auto; }
+/* table.… e .sl-capb-tabw > …: ganham às regras de .markdown table do tema (display: block, riscas alternadas) */
+.sl-capb-tabw > table.sl-capb-tab { display: table; width: 100%; margin: 0; border-collapse: collapse; font-size: .9375rem; }
+table.sl-capb-tab :is(th, td) { padding: .55rem .6rem; border: 0; border-bottom: 1px solid var(--sl-rule); background: none; text-align: left; vertical-align: middle; }
+.theme-doc-markdown table.sl-capb-tab tr:is(*, :nth-child(2n)) { border: 0; background: none; }
+table.sl-capb-tab thead th { font: 600 .75rem/1.4 var(--ifm-font-family-monospace); letter-spacing: .06em; text-transform: uppercase; color: var(--sl-text-muted); }
+table.sl-capb-tab tbody th { font-weight: 700; white-space: nowrap; }
+table.sl-capb-tab tbody th a { display: inline-flex; align-items: center; min-height: 44px; }
+table.sl-capb-tab .sl-capb-forca { width: 50%; }
+table.sl-capb-tab .sl-capb-n { width: 1%; text-align: right; white-space: nowrap; font-family: var(--ifm-font-family-monospace); }
+.sl-capb-mini { display: flex; min-width: 4rem; margin: 0 0 .3rem; }
+.sl-capb-nums { display: block; font-size: .8125rem; line-height: 1.35; color: var(--sl-text-muted); }
+.sl-capb-nota, .sl-capb-vazio { margin-top: var(--sl-space-2); font-size: .8125rem; color: var(--sl-text-muted); }
+/* no telemóvel, cada linha em grelha: o nome e os dois números em cima, a barra e as contagens por baixo, à largura toda;
+   o cabeçalho «Por força» fica só para leitores de ecrã (a tabela tem os papéis ARIA, que o display: grid tiraria) */
+@media (max-width: 600px) {
+  table.sl-capb-tab tr { display: grid; grid-template-columns: minmax(0, 1fr) 4.5rem 6.5rem; align-items: center; border-bottom: 1px solid var(--sl-rule); }
+  table.sl-capb-tab :is(th, td) { border: 0; padding: .35rem .4rem; }
+  table.sl-capb-tab thead th { letter-spacing: .02em; }
+  table.sl-capb-tab .sl-capb-forca { grid-column: 1 / -1; grid-row: 2; width: auto; padding-top: 0; }
+  table.sl-capb-tab thead .sl-capb-forca { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  table.sl-capb-tab .sl-capb-n { width: auto; }
+}
+
+/* D8 b · a linha do catálogo aberta por #req-<id>: fica abaixo da navbar e marcada com o primário à esquerda */
+tr[id^='req-'] { scroll-margin-top: calc(var(--ifm-navbar-height) + var(--sl-space-3)); }
+/* a frio pelo :target; numa navegação do cliente pela classe sl-req-alvo (src/plugins/cobertura/cliente.js) */
+tr[id^='req-']:is(:target, .sl-req-alvo) > * { background: var(--sl-surface); }
+tr[id^='req-']:is(:target, .sl-req-alvo) > :first-child { box-shadow: inset 3px 0 0 var(--ifm-color-primary); }

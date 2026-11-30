@@ -8,16 +8,16 @@ sidebar_position: 7
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/00-fundamentos/roles-responsabilidades/operacoes.md
-  source_sha256: 6792dac4856de73edefb1a601b300b1a67da7424be52c8129c2a25c521049a73
-  source_commit: 232525e0dcc4d471dd8fd05dbda57c4dc55449f2
-  target_sha256: 1fdc37bbc2a9afc659291ebedea3ca948f8f5aa1f34d4cbad89a3aadfe3e428e
-  engine: claude-fable-5-1
+  source_sha256: b8428fb605696b688cf91a718e99a0f012c767d3cd0c67b535cfc7eb7853820e
+  source_commit: 49b86a62ab5d34265f599d53073ccfd97ffd5d0e
+  target_sha256: 7d7e3b45d12f4f0fe922e32fea0d721372a154677fe5c729243cced63564b5ca
+  engine: claude-opus-5-5
   prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: 740bf440657434f2680e8b3e2e5b7f069a9b07bceba4d9fc3fab698ab88c4a2f
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [chapter_role, framework_source_corpus, nis2_early_warning, nis2_significant_incident, role_secops, sbdtoe_sbd, validation_evaluation]
   glossary_sha256: b6f19b5bb65f51bdb8650163da2e5f7a8e8b7c6ce1535b540aa811a8b4d96299
-  translated_at: 2026-09-27T07:30:01Z
-  stamped_at: 2026-09-27T07:30:01Z
+  translated_at: 2026-11-27T19:36:47Z
+  stamped_at: 2026-11-27T19:36:47Z
   reviewed_by: null
 ---
 
@@ -52,6 +52,12 @@ Front line in:
 ### Ch. 09 - Containers and Images {#cap-09---containers-e-imagens}
 Track **vulnerabilities in running images** and trigger the security patch; maintaining the baseline belongs to DevOps / SRE.
 
+### Ch. 10 - Security Testing {#cap-10---testes-de-segurança}
+Confirm, after DAST, fuzzing or a pentest, that the expected security events were detected, in a detection report separate from the pentest report.
+
+**User Stories:**
+- [US-23: Confirming detection during security testing](/sbd-toe/sbd-manual/testes-seguranca/aplicacao-lifecycle#us-23---confirmar-a-deteção-durante-os-testes-de-segurança) - Detection report attached to the release (with AppSec Engineer)
+
 ### Ch. 11 - Secure Deployment {#cap-11---deploy-seguro}
 Trigger the **rollback when a deploy introduces a security incident**; executing the rollback belongs to DevOps / SRE.
 
@@ -59,10 +65,11 @@ Trigger the **rollback when a deploy introduces a security incident**; executing
 Configure **critical alerts with SLAs**, integrate alerts with incident response playbooks, correlate multi-source events, tune alerts to reduce false positives, coordinate incident response and work with detection and response metrics.
 
 **User Stories:**
-- [US-03: Critical alerts with SLAs](/sbd-toe/sbd-manual/monitorizacao-operacoes/aplicacao-lifecycle#us-03---alertas-com-slas-definidos) - Timely incident response
-- [US-10: Incident response playbooks](/sbd-toe/sbd-manual/monitorizacao-operacoes/aplicacao-lifecycle#us-10---validação-e-tuning-de-alertas) - Fast, coordinated action
-- [US-05: Event correlation](/sbd-toe/sbd-manual/monitorizacao-operacoes/aplicacao-lifecycle#us-05---métricas-de-eficácia-mttdmttr) - Detection of suspicious patterns (with AppSec Engineer)
-- [US-06: Alert validation and tuning](/sbd-toe/sbd-manual/monitorizacao-operacoes/aplicacao-lifecycle#us-06---classificação-e-cobertura-de-domínios-de-monitorização) - Reduce false positives (with AppSec Engineer)
+- [US-03: Alerts with defined SLAs](/sbd-toe/sbd-manual/monitorizacao-operacoes/aplicacao-lifecycle#us-03---alertas-com-slas-definidos) - Timely incident response
+- [US-04: Integration with incident response processes](/sbd-toe/sbd-manual/monitorizacao-operacoes/aplicacao-lifecycle#us-04---integração-com-processos-de-resposta-a-incidentes) - Fast, coordinated action
+- [US-09: Event Correlation and Behavioural Detection](/sbd-toe/sbd-manual/monitorizacao-operacoes/aplicacao-lifecycle#us-09---correlação-de-eventos-e-deteção-comportamental) - Detection of suspicious patterns (with AppSec Engineer)
+- [US-10: Alert Validation and Tuning](/sbd-toe/sbd-manual/monitorizacao-operacoes/aplicacao-lifecycle#us-10---validação-e-tuning-de-alertas) - Reduce false positives (with AppSec Engineer)
+- [US-21: Observability of non-agentic AI/ML components](/sbd-toe/sbd-manual/monitorizacao-operacoes/aplicacao-lifecycle#us-21---observabilidade-de-componentes-aiml-não-agentic) - Inputs, outputs, *drift* and model versions recorded (with AppSec Engineer)
 
 ### Ch. 13 - Training and Onboarding {#cap-13---formação-e-onboarding}
 Take part in **incident simulations** (war room, tabletop exercises) to validate response processes.

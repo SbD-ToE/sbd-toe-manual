@@ -66,6 +66,9 @@ prepare:
 	@# i18n: o site importa ../translation/state/sync-state.json (relativo a manuals_src)
 	@mkdir -p "$(OUT_BASE)/translation/state"
 	@cp "$(REPO_ROOT)/translation/state/sync-state.json" "$(OUT_BASE)/translation/state/"
+	@# cobertura (n75): o plugin src/plugins/cobertura lê ../translation/sources/eurlex (obrigações e textos EUR-Lex)
+	@rm -rf "$(OUT_BASE)/translation/sources/eurlex"; mkdir -p "$(OUT_BASE)/translation/sources"
+	@cp -R "$(REPO_ROOT)/translation/sources/eurlex" "$(OUT_BASE)/translation/sources/"
 
 # ---------------------------------------------------------------
 # Instalar dependências npm
@@ -148,6 +151,7 @@ sync:
 	    "$(SRC_DIR)/" "$(WEB_DIR)/"; \
 	  mkdir -p "$(OUT_BASE)/translation/state"; \
 	  cp "$(REPO_ROOT)/translation/state/sync-state.json" "$(OUT_BASE)/translation/state/"; \
+	  rsync -a --delete "$(REPO_ROOT)/translation/sources/eurlex/" "$(OUT_BASE)/translation/sources/eurlex/"; \
 	  echo ">> Sincronização completa. O Docusaurus dev server deve recarregar automaticamente."; \
 	else \
 	  echo "!! rsync não encontrado"; exit 1; fi

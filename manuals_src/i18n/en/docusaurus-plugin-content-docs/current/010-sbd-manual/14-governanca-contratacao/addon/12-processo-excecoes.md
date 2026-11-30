@@ -7,16 +7,16 @@ tags: [excecoes, governanca, risco, aprovacao, rastreabilidade, lifecycle]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/14-governanca-contratacao/addon/12-processo-excecoes.md
-  source_sha256: b7f1b832ddfb6662411cd7606322da7f3c76a92a2f9dfc24be9b766410392be4
-  source_commit: 036d74010f423f247be988e4a417375c74edb9d9
-  target_sha256: 52d2e9c245eeaf45d141d4c68650a88d5122be9e466dfc11ca7a418cc456ddb8
+  source_sha256: b65e78e73ff6acca1106b620164a938fa720cf2578eed9a95efb258d4d6a5a18
+  source_commit: b48b6504c7507bfe74f97c783cfe9af39315b828
+  target_sha256: 83d7588790f40b4405bb87332875837cdf2d3696e0c8a9057cfb4a5e6e9d93c2
   engine: claude-opus-5-5
   prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: 740bf440657434f2680e8b3e2e5b7f069a9b07bceba4d9fc3fab698ab88c4a2f
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, avaliacao, chapter_role, cycle_iteration, maturity, papel_suporte, practitioner_manual, requirement_runtime, risk_level, role_tech_lead, sbdtoe_sbd, transversal, validation_evaluation]
   glossary_sha256: e369fca5209e396286ce719b0c316a74a1c84e29f1844996e975804c90e4126e
-  translated_at: 2026-09-27T07:54:01Z
-  stamped_at: 2026-09-27T07:54:01Z
+  translated_at: 2026-11-27T19:37:12Z
+  stamped_at: 2026-11-27T19:37:12Z
   reviewed_by: null
 ---
 
@@ -24,7 +24,7 @@ translation:
 
 This document defines the canonical exception management process in SbD-ToE.
 
-It is the reference document for all the chapters of the manual. Each domain chapter specifies its own triggers, additional fields and integration with tools - but the process, the approval authorities and the lifecycle are invariant and are defined here.
+It is the reference document for all the chapters of the manual. Each domain chapter specifies its own triggers, additional fields and integration with tools - but the process and the lifecycle are invariant and are defined here; the approval authorities and the deadlines are those of Policy 05.
 
 An exception is a formal risk decision: it recognises that a control is not applied, documents why, defines what compensates for it and establishes when it is reviewed. What is not in this model is not an exception - it is a silent failure.
 
@@ -137,13 +137,9 @@ The medium is not prescribed - a ticket, a comment on a PR, a note in a GRC syst
 
 ## Approval authorities {#alçadas-de-aprovação}
 
-| Level | Minimum approval |
-|---|---|
-| **L1** | Technical owner (Tech Lead or equivalent) |
-| **L2** | AppSec + technical owner |
-| **L3** | AppSec + GRC/CISO; compensating measure mandatory |
+The approval authority is that of [Policy 05 §6](/sbd-toe/assets/policies/policy-gestao-excecoes#6-alçadas-de-aprovação-por-nível-e-severidade), by level and by severity. Exceptions without approval by the approval authority are non-compliant regardless of the content of the record.
 
-L3 exceptions without the approval of AppSec and GRC/CISO are non-compliant regardless of the content of the record.
+Acceptance of residual risk follows the approval authority of [Policy 03 §7](/sbd-toe/assets/policies/policy-aceitacao-risco#7-alçadas-de-aprovação), and CVE exceptions that of [Policy 12 §5.2](/sbd-toe/assets/policies/policy-excecoes-cve#52-alçadas-de-aprovação).
 
 ---
 
@@ -177,14 +173,7 @@ See `kpis-governanca.md` for the associated organisational indicators.
 
 Each domain chapter defines, in a file of its own, the characteristic triggers, additional fields, templates and integration with tools. The process in this section always applies, without substitution.
 
-| Chapter | Specifics file |
-|---|---|
-| Ch. 02 - Application requirements | `addon/08-gestao-excecoes.md` |
-| Ch. 04 - Secure Architecture | `addon/03-excecoes.md` |
-| Ch. 05 - Dependencies and SBOM | `addon/09-excecoes-e-aceitacao-risco.md` |
-| Ch. 06 - Secure Development | `addon/05-excecoes-e-justificacoes.md` |
-| Ch. 07 - Secure CI/CD | `addon/09-controle-excecoes-visibilidade.md` |
-| Ch. 08 - IaC | `addon/09-gestao-excecoes.md` |
+See the table «Exceptions by domain» in [14-US-01](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-01---processo-formal-de-exceções-com-alçadas-por-nível-de-risco).
 
 ---
 

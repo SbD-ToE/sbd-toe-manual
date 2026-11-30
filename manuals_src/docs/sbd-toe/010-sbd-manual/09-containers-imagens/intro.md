@@ -155,9 +155,9 @@ A proporcionalidade permite balancear custo, risco e complexidade:
 
 | Prática                  | L1 (baixo) | L2 (médio) | L3 (alto/crit.) |
 |---------------------------|------------|------------|-----------------|
-| Scanner de imagens        | Aviso      | Bloqueio High/Critical | Bloqueio Medium+ |
+| Scanner de imagens        | Bloqueio Critical | Bloqueio High/Critical | Bloqueio Medium+ |
 | Assinatura + SLSA         | Recomendado| Recomendado| Obrigatório |
-| Digest-only / allowlist   | Aviso      | Bloqueio por origem | Bloqueio + digest-only |
+| Digest-only / allowlist   | Aviso      | Bloqueio por origem + digest obrigatório | Bloqueio + digest-only |
 | Segredos fora da imagem   | Recomendado| Obrigatório| Obrigatório + rotação automática |
 | RBAC/SA dedicadas         | Recomendado| Obrigatório| Obrigatório + revisão periódica |
 | NetworkPolicy egress      | Ingress básico | Ingress + egress crítico | Ingress + egress total + auditoria |

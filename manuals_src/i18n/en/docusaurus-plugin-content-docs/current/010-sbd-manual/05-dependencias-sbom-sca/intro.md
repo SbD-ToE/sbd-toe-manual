@@ -7,16 +7,16 @@ sidebar_position: 0
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/05-dependencias-sbom-sca/intro.md
-  source_sha256: bc10a8ff8316e7f972652f92e3dc7a14f5666e5045bbfc81c5f40c973185b898
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
-  target_sha256: 14200dcf1e2ab340883ab077728b7e39160443a15b3fe6aa3f6e70b48a281fa0
-  engine: claude-fable-5-1
+  source_sha256: a3068e6b02d4d78866453ba5b2dfbbbfc65a284df16b100c2493ce46e2deb237
+  source_commit: 400de221e13412386b5ac5bd75e8be22bd45805e
+  target_sha256: 183f0ced351331d13ed6fdae945cfa83505f0c252b5d76623ecbff867ec3c43f
+  engine: claude-opus-5-5
   prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, avaliacao, basilar, chapter_role, cycle_iteration, framework_source_corpus, lifecycle_phase, papel_suporte, practitioner_manual, provenance, sbdtoe_sbd, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 749b12cdb247975ac61930961662081bfeff314cfe94bc90dda00fa5f06daf06
-  translated_at: 2026-09-26T08:45:30Z
-  stamped_at: 2026-09-26T18:33:56Z
+  translated_at: 2026-11-27T19:36:57Z
+  stamped_at: 2026-11-27T19:36:57Z
   reviewed_by: null
 ---
 
@@ -124,7 +124,7 @@ Links to other chapters:
 | **AppSec Engineer**           | Policies, *tuning*, *gates*, exceptions and risk review |
 | **DevOps / CI/CD**   | SBOM, SCA, internal repositories, update bots |
 | **QA** | Evidence, regression tests, validation of bot PRs |
-| **Product Owner**    | *Go/no-go* decision in the face of findings/residual risk |
+| **Product Owner**    | Release acceptance criteria in the face of findings/residual risk; the *go/no-go* is approved in accordance with Policy 26 §4.1 |
 | **GRC / Management**     | Audit, compliance, evidence retention |
 
 ---
@@ -144,7 +144,7 @@ Links to other chapters:
 | Practice                       | L1 (low)                 | L2 (medium)                                 | L3 (high/crit.)                                  |
 |-------------------------------|----------------------------|--------------------------------------------|--------------------------------------------------|
 | SBOM                          | Basic per build           | Complete per release                        | Signed + integrity verification            |
-| SCA                           | Warning                      | Blocking High/Critical                      | Blocking Medium+                                 |
+| SCA                           | Blocking Critical          | Blocking High/Critical                      | Blocking Medium+                                 |
 | Pinning                       | Recommended                | Mandatory                                 | Mandatory + verified provenance            |
 | Exceptions                      | Simple                    | Formal + periodic review                 | Formal + executive validation                    |
 | Internal repository           | Recommended                | Mandatory                                 | Mandatory + signature/verification              |

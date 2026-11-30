@@ -53,7 +53,7 @@ Como **Developer** (proponente), quero submeter exceções de segurança num flu
 
 **Critérios de aceitação (DoD).**  
 - [ ] Exceção registada em ferramenta GRC com campos obrigatórios: aplicação, risco (L1–L3), controlo em falta, justificação, compensação, owner  
-- [ ] Alçada determinada automaticamente pelo nível e pela severidade, conforme a Política 05 §6; quem pede não aprova  
+- [ ] Alçada determinada automaticamente pelo nível e pela severidade, conforme a Política 05 §6; quem pede a exceção não a aprova ([incompatibilidade de papéis](/sbd-toe/sbd-manual/fundamentos/roles-responsabilidades/intro))  
 - [ ] Aprovação formal recebida (assinatura digital ou registo de timestamp)  
 - [ ] Calendário de revalidação criado e owner notificado (15 dias antes da expiração, ou a meio do TTL se este for inferior a 30 dias)  
 - [ ] Issue de mitigação criada no backlog de segurança para próxima release  
@@ -273,7 +273,7 @@ Como **Procurement Officer**, quero **executar o fluxo formal de validação de 
 - [ ] Análise técnica por AppSec Engineer documentada  
 - [ ] Decisão formalizada (Aprovação / Rejeição / Exceção) registada em GRC  
 - [ ] Owner de Fornecedor designado e notificado  
-- [ ] Em L3: aprovação condicionada a SBOM (software desenvolvido), SLA de notificação de incidentes e cláusula de direito formal de auditoria (GOV-007; Política 33 §3.1 e §4.2)  
+- [ ] Em L3: aprovação condicionada a SBOM (software desenvolvido), SLA de notificação de incidentes e cláusula de direito formal de auditoria (GOV-007; Política 33 §3.1, §4.1 e §4.2)  
 
 :::
 

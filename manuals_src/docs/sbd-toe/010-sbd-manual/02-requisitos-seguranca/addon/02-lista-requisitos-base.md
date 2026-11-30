@@ -81,8 +81,6 @@ Para a instanciação em projecto e a nomenclatura operacional de rastreabilidad
 
 Os níveis são cumulativos: L3 inclui todos os requisitos de L1 e L2; L2 inclui todos os de L1.
 
-As colunas L1/L2/L3 deste catálogo, e as dos catálogos dos outros capítulos, fixam o mínimo de cada nível. Uma user story pode exigir mais do que o catálogo, desde que a política do tema e as tabelas de proporcionalidade do capítulo digam o mesmo que a história.
-
 ---
 
 ## Índice {#índice}

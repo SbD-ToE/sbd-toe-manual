@@ -68,7 +68,7 @@ Excepções sem compensação identificada são aprovadas apenas em L1 com justi
 
 ### 5. Aprovação formal {#5-aprovação-formal}
 
-A aprovação é explícita, registada e atribuída nominalmente a um papel com autoridade formal, de acordo com as alçadas definidas abaixo. Aprovações tácitas ou implícitas são inválidas.
+A aprovação é explícita, registada e atribuída nominalmente a um papel com autoridade formal, de acordo com as alçadas da Política 05 §6. Aprovações tácitas ou implícitas são inválidas.
 
 ### 6. Registo e activação do ciclo de monitorização {#6-registo-e-activação-do-ciclo-de-monitorização}
 
@@ -89,7 +89,7 @@ Após aprovação, a excepção é registada com todos os campos obrigatórios e
 | Medida compensatória | Sim | Controlo alternativo aplicado ou comprometido |
 | **Quem pediu** | Sim | Autor do pedido - nome, função, equipa |
 | **Quem criou a avaliação de risco** | Sim | Responsável pela análise de impacto e risco residual - nome e função |
-| **Quem aprovou** | Sim | Aprovador formal - nome, função; conforme alçadas abaixo |
+| **Quem aprovou** | Sim | Aprovador formal - nome, função; conforme a alçada da Política 05 §6 |
 | Data de aprovação | Sim | |
 | **Cadeia de autoridade** | Sim | Ver secção abaixo |
 | **Evidências técnicas** | Sim | Artefactos que suportam justificação e compensação - relatórios de scanner, tickets, logs, ADRs, evidência de testes; referência por URL ou caminho rastreável |
@@ -113,7 +113,7 @@ Estrutura mínima obrigatória:
 | Pedido de excepção | Dev / PM / Arquitecto | Descrição do problema, motivo da impossibilidade técnica e contexto | URL / ID |
 | Instrução de escalada | Tech Lead / BAO | Contexto de negócio, indicação de escalada e condições conhecidas | URL / ID |
 | Avaliação de risco | AppSec | Análise de impacto, risco residual e parecer sobre compensações | URL / ID |
-| Aprovação formal | Conforme alçadas (L1/L2/L3) | Decisão explícita com condições e validade | URL / ID |
+| Aprovação formal | Conforme a alçada da Política 05 §6 (nível e severidade) | Decisão explícita com condições e validade | URL / ID |
 
 O meio não é prescrito - ticket, comentário num PR, nota num sistema GRC, registo em wiki, decisão num ADR. O que é prescrito é que **cada passo tem de ter uma acção registada, datada e atribuída a um papel**, com referência rastreável no campo correspondente.
 

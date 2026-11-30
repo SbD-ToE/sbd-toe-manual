@@ -477,7 +477,7 @@ Como **Product Owner + AppSec Engineer**, quero gerir exceções arquiteturais c
 **Exceção neste domínio.**
 | Campo | Neste domínio |
 |---|---|
-| Gatilho | Requisito `ARC-001`…`ARC-013` que a arquitetura não cumpre (migração faseada, componente herdado, decisão de negócio) |
+| Gatilho | Requisito `ARC-001`…`ARC-015` que a arquitetura não cumpre (migração faseada, componente herdado, decisão de negócio) |
 | Mecanismo técnico | ADR com a decisão, as condições de reversão e o ID da exceção; a exceção aparece na matriz de rastreabilidade de arquitetura |
 | Mitigação compensatória típica | Segmentação, controlos noutra camada, monitorização reforçada do fluxo afetado |
 | Evidência | `excecao-arquitetura.md`, ADR, testes ou configurações que provam a compensação |

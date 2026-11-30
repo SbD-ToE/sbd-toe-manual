@@ -8,16 +8,16 @@ sidebar_position: 2
 translation:
   source_locale: pt
   source_path: 020-assets/policies/02_policy-classificacao-risco.md
-  source_sha256: 0f16da8f5b21911712d28e75de766c02afca0e7c659715a42859fe4d9cbbec10
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
-  target_sha256: f605c55d24469afef5a13f853e8a2b38f4f84e4085a9c3959f0442fafa2f1f79
-  engine: claude-opus-5-5
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
+  source_sha256: 17dfba702f758d6332909225f5521a1f4df5851ff7a8425d354e5b2d7a57d8d8
+  source_commit: 16831f2c52c544ae8cdfcb2f95fa54bd315e280d
+  target_sha256: 2a399f559c360e14270596f4671a8c8326a11ef878b69035d804a2d902c4c669
+  engine: claude-fable-5-2
+  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, audit_trail, avaliacao, cycle_iteration, eu_ai_system, eu_critical_infrastructure, gap_family, mcp_reading_programa, programme_line, risk_level, role_tech_lead, sbdtoe_sbd, traceability, validation_evaluation]
   glossary_sha256: 307e7794479c905752d3ec8beba1d57acf2bed6113f258052fceaf3cf751fa78
-  translated_at: 2026-09-26T14:10:42Z
-  stamped_at: 2026-09-26T18:36:44Z
+  translated_at: 2026-11-30T16:05:00Z
+  stamped_at: 2026-11-30T16:05:00Z
   reviewed_by: null
 ---
 
@@ -196,7 +196,7 @@ An incorrect or outdated classification invalidates the proportionality of all t
 | Developer | Notify technical changes with potential impact on the E, D or I axes |
 | GRC / Compliance | Ensure that all applications have a recorded and up-to-date classification |
 | CISO | Approval of L3 classifications; oversight of the classification programme |
-| Product Management | Report business changes with an impact on the axes |
+| Product Owner | Report business changes with an impact on the axes |
 
 ---
 

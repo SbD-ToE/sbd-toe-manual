@@ -8,16 +8,16 @@ sidebar_position: 2
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/00-fundamentos/roles-responsabilidades/developer.md
-  source_sha256: cd3463beaf0033b0b31ea414300a6ecbfab298ab7c7a7a0156695ce09ae0a91a
-  source_commit: ab0e9e052026b460346119034c613ffca94c4259
-  target_sha256: dd9ef6a3934644f9e55c4a833b6d1f28c2cec5887cd214f98478905602e4ab8c
-  engine: claude-opus-5-5
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
+  source_sha256: 999a92e4e57f7b8c722ad1773a6c2cdfb8b4695ac79284b21a4add0efe80f6db
+  source_commit: 16831f2c52c544ae8cdfcb2f95fa54bd315e280d
+  target_sha256: ef5841c9076ad154861e9f25dc211f2252b3ca3437589a0004830c9687beca7a
+  engine: claude-fable-5-2
+  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, audit_trail, avaliacao, capacitacao, chapter_role, eu_ai_system, framework_source_corpus, papel_suporte, practitioner_manual, requirement_runtime, risk_level, sbdtoe_sbd, slug_threat_modeling, threat, traceability, transversal, v1_entity_tmr_peer_review, validation_evaluation]
   glossary_sha256: 23c8945e6197b6e6942058c8795ae67c87ab52737e4c26b5f6a3eb45ee6ed2b3
-  translated_at: 2026-11-27T19:36:44Z
-  stamped_at: 2026-11-27T19:36:44Z
+  translated_at: 2026-11-30T16:05:19Z
+  stamped_at: 2026-11-30T16:05:19Z
   reviewed_by: null
 ---
 
@@ -142,7 +142,7 @@ Submit **security exceptions** through a formal flow with automatic routing by r
 
 **User Stories:**
 - [US-01: Formal exception process with approval authorities by risk level](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-01---processo-formal-de-exceções-com-alçadas-por-nível-de-risco) - Formal exception management
-- [US-08: Compliance repository per application (systematic control)](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-08---repositório-de-conformidade-por-aplicação-controlo-sistemático) - Centralise evidence and documentation
+- [US-08: Compliance repository per application (systematic control)](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-08---repositório-de-conformidade-por-aplicação-controlo-sistemático) - Contribute evidence
 
 ---
 

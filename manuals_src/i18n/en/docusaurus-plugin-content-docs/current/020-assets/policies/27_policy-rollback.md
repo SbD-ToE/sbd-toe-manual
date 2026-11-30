@@ -8,16 +8,16 @@ sidebar_position: 27
 translation:
   source_locale: pt
   source_path: 020-assets/policies/27_policy-rollback.md
-  source_sha256: 278e49b5ff84d437eb86b160943dc646d80efaf7cb08577901eb999d24c73a87
-  source_commit: 47de65cc40f594cc7001975900e1e36853ad3674
-  target_sha256: 814f2bfeb1a9a280bf9e059b217b35229afa9d097285817fa04c168223a338db
+  source_sha256: a67c3281cb8dc39a43bcde66136443e6fe8153e24f06044f5739889747bb34ec
+  source_commit: 16831f2c52c544ae8cdfcb2f95fa54bd315e280d
+  target_sha256: 119b8538a66b3b548251c53860b5820a73d9592cf0bab394dcb6d46e96eb462a
   engine: claude-fable-5-2
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, eu_startups, lifecycle_phase, practitioner_manual, requirement_runtime, role_tech_lead, sbdtoe_sbd, traceability, verificacao_check, verification_taxonomy]
   glossary_sha256: 74a38c24c4790aaa83130fb9f1e479d5ca48c3505635cb5bb0e5e1f95f285f11
-  translated_at: 2026-11-30T15:40:08Z
-  stamped_at: 2026-11-30T15:40:08Z
+  translated_at: 2026-11-30T16:05:05Z
+  stamped_at: 2026-11-30T16:05:05Z
   reviewed_by: null
 ---
 
@@ -42,7 +42,7 @@ The objective of this policy is to ensure that:
 
 | Level | Applicability |
 |---|---|
-| L1 | Recommended; documented manual rollback; previous version available |
+| L1 | Mandatory: documented rollback procedure (may be manual), previous version available, maximum time defined by the team (§6) and annual test (§7); rollback via pipeline recommended |
 | L2 | Mandatory; automated rollback for binaries and configuration; tested quarterly |
 | L3 | Mandatory; automated rollback for all types; tested quarterly; RTO ≤ 15 minutes |
 

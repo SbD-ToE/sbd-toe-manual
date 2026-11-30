@@ -6,16 +6,16 @@ tags: [tipo:aplicacao, ciclo-vida, classificacao, risco, user-stories, genia:us-
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/01-classificacao-aplicacoes/aplicacao-lifecycle.md
-  source_sha256: c4d3b8c9ef9f4248fde456d1ebcc71968ab0eed640c193be13bd2459720ae3a1
-  source_commit: 47de65cc40f594cc7001975900e1e36853ad3674
-  target_sha256: af35f54091771edc00b2cc27fedad12947986cacb0fbfc6b44530bb729743abd
+  source_sha256: c9eacf7b1065243a86561e2036ca65d2804180703085ef9cea48ff3cf11de6ab
+  source_commit: 16831f2c52c544ae8cdfcb2f95fa54bd315e280d
+  target_sha256: 2c0c1c20584922d429bf52e76e1dcd4ea7a7ac62aea78eb47eccd658efe3be82
   engine: claude-fable-5-2
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, audit_trail, avaliacao, chapter_role, como_fazer, cycle_iteration, deterministic, eu_startups, evidenciabilidade, framework_source_corpus, lifecycle_phase, mapping, maturity, normative_empirical, papel_suporte, practitioner_manual, provenance, requirement_runtime, risk_level, role_tech_lead, slug_threat_modeling, threat, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 1032e74773b044fac4877008ce8a2f6c7fec5f9ec44f42086b72780d211a1238
-  translated_at: 2026-11-30T15:40:20Z
-  stamped_at: 2026-11-30T15:40:20Z
+  translated_at: 2026-11-30T16:05:14Z
+  stamped_at: 2026-11-30T16:05:14Z
   reviewed_by: null
 ---
 
@@ -454,7 +454,7 @@ As a **GRC/Compliance** role, I want each residual risk acceptance to respect th
 
 **Acceptance criteria (DoD).**
 - [ ] Acceptance owner designated and contactable  
-- [ ] Residual value and level threshold recorded side by side  
+- [ ] Residual value and level threshold recorded side by side (thresholds in [Risk Acceptance Criteria](/sbd-toe/sbd-manual/classificacao-aplicacoes/addon/criterios-aceitacao-risco))  
 - [ ] Approval authority and expiry in accordance with [Policy 03](/sbd-toe/assets/policies/policy-aceitacao-risco) §7–§8; TTL and alert in accordance with Policy 05 §7 (process in 14-US-01)  
 - [ ] Reclassification of the application triggers the reassessment of all active acceptances  
 - [ ] Clear closure criteria (e.g. "after implementation of mitigation X" or "until date Y")  

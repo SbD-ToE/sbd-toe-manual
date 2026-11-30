@@ -7,16 +7,16 @@ tags: [cicd, validações, sast, segurança, scanner, automação]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/07-cicd-seguro/addon/07-validacoes-seguranca-integradas.md
-  source_sha256: 1a28407547c0dbd783f46c5244c07f59fd93fc6fe217dc6e03c92599cf488b0c
-  source_commit: 47de65cc40f594cc7001975900e1e36853ad3674
-  target_sha256: bd03f1b8aa9a161dd4e3a12828d4bf76c92eea018a825b214185baea6b8eb607
+  source_sha256: 26496de9cbfd95c4544ecd552985d430e2c2078cc175defb25978656ecd1da04
+  source_commit: 16831f2c52c544ae8cdfcb2f95fa54bd315e280d
+  target_sha256: 32fa132b862cafe07a3fd87d1b07c71b40be4e547c7176b27d568c8e3ace7581
   engine: claude-fable-5-2
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [cycle_iteration, framework_source_corpus, practitioner_manual, risk_level, validation_evaluation]
   glossary_sha256: 5469f50c555954f0627bb7d78675549bba3767c922e442cc6ba0dbbe98a4bf02
-  translated_at: 2026-11-30T15:40:26Z
-  stamped_at: 2026-11-30T15:40:26Z
+  translated_at: 2026-11-30T16:05:21Z
+  stamped_at: 2026-11-30T16:05:21Z
   reviewed_by: null
 ---
 
@@ -77,8 +77,8 @@ These validations must be proportional to the risk level of the application, but
 
 | Level | Mandatory validations             | Enhanced validations                                |
 |-------|--------------------------------------|------------------------------------------------------|
-| **L1** | SAST + secrets detection + basic SBOM per build | -                                                    |
-| **L2** | IaC scanning, full SBOM, CVE analysis | Container scanning                                   |
+| **L1** | SAST and SCA (blocking High/Critical) + secrets detection + basic SBOM per build; image scanning where containers exist (blocking Critical) | -                                                    |
+| **L2** | IaC scanning, full and signed SBOM, CVE analysis | Container scanning                                   |
 | **L3** | DAST, enforcement of findings, automated policies | Fuzzing, semantic analysis, assisted manual review |
 
 ---

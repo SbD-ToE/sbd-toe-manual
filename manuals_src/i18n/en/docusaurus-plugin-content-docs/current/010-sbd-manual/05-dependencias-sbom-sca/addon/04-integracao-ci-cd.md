@@ -6,16 +6,16 @@ tags: [dependencias, sbom, sca, supply-chain, ci-cd]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/05-dependencias-sbom-sca/addon/04-integracao-ci-cd.md
-  source_sha256: 9f189906dd7e6d15450525e6c023bd8acca3bf4b499060d6a59ead9aa5712366
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
-  target_sha256: 02ee6bc351a3b2169291fd730a7822bb0f96a86a3663b4c9a2c60cdaf182386c
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
-  glossary_keys: [cycle_iteration, framework_source_corpus, lifecycle_phase, traceability, validation_evaluation]
-  glossary_sha256: 7d055735da51ec2e2c8a2c3b7d4faeee5e2da88e5eac02a0d9f3de3e164db7f7
-  translated_at: 2026-09-26T08:45:24Z
-  stamped_at: 2026-09-26T18:33:48Z
+  source_sha256: caaaa87ca6e00f16949c851c11d3102f5acdfb270295f8a6b0d3e6746db01df0
+  source_commit: 16831f2c52c544ae8cdfcb2f95fa54bd315e280d
+  target_sha256: 49cf444b7d839650fe35264530f140adfc5a59306e5cf202a2c88696473065a0
+  engine: claude-fable-5-2
+  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
+  glossary_keys: [cycle_iteration, eu_startups, framework_source_corpus, lifecycle_phase, traceability, validation_evaluation]
+  glossary_sha256: 2d42f795a94942ba531615260816e9ff3bf8dbe39759b83f021cc05fae914b3f
+  translated_at: 2026-11-30T16:05:16Z
+  stamped_at: 2026-11-30T16:05:16Z
   reviewed_by: null
 ---
 
@@ -85,8 +85,8 @@ steps:
 
 | Application risk | Mandatory CI/CD practice                                |
 |---------------------|-------------------------------------------------------------|
-| L1 (low)          | SBOM generation + lightweight SCA (e.g. `npm audit`)              |
-| L2 (medium)          | Formal SCA + blocking of critical findings                 |
+| L1 (low)          | SBOM generation + lightweight SCA (e.g. `npm audit`), with blocking of High/Critical findings |
+| L2 (medium)          | Formal SCA + blocking of High/Critical findings            |
 | L3 (high)        | Complete SBOM, automated SCA, recording and approval of exceptions |
 
 ---

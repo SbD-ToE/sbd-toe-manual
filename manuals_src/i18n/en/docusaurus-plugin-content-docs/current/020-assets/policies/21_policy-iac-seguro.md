@@ -8,16 +8,16 @@ sidebar_position: 21
 translation:
   source_locale: pt
   source_path: 020-assets/policies/21_policy-iac-seguro.md
-  source_sha256: c6f51a9c36001f0acec39e5fbfb721825024dce96b98cadb4cd7405c3151c7a6
-  source_commit: 47de65cc40f594cc7001975900e1e36853ad3674
-  target_sha256: eeeb861f1aa255798f5e8c442f42de783d438ff10922905960e691d3d2c31f0e
+  source_sha256: c968f362d888655e69613d55eaf0acf70d8ceb4de90df3500b9e612ce5a8331f
+  source_commit: 16831f2c52c544ae8cdfcb2f95fa54bd315e280d
+  target_sha256: 957e20c402e4ad72eefa909a0208f22a6767a7ab773f4ae980d6893f8fa117da
   engine: claude-fable-5-2
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [avaliacao, cycle_iteration, framework_source_corpus, lifecycle_phase, practitioner_manual, requirement_runtime, sbdtoe_sbd, traceability, validation_evaluation]
   glossary_sha256: ecd53498f823c203ba2d1f1bbc6d567b9d66ef95eca0b82734cae6f66172431d
-  translated_at: 2026-11-30T15:40:09Z
-  stamped_at: 2026-11-30T15:40:09Z
+  translated_at: 2026-11-30T16:05:07Z
+  stamped_at: 2026-11-30T16:05:07Z
   reviewed_by: null
 ---
 
@@ -72,7 +72,7 @@ Run on every PR with IaC changes, before any plan or apply:
 
 | Gate | L1 | L2 | L3 |
 |---|---|---|---|
-| IaC configuration scanner (tfsec, checkov, kics, terrascan) | Alert | Blocks High/Critical | Blocks Medium+ |
+| IaC configuration scanner (tfsec, checkov, kics, terrascan) | Blocks High/Critical | Blocks High/Critical | Blocks Medium+ |
 | Policy-as-code (OPA/Rego, Sentinel, Conftest) | Recommended | Mandatory | Mandatory |
 | Validation of minimum IAM permissions | Recommended | Mandatory | Mandatory |
 | Detection of hardcoded secrets | Mandatory | Mandatory | Mandatory |
@@ -130,7 +130,7 @@ Before any apply in staging or production environments:
 
 | Requirement | L1 | L2 | L3 |
 |---|---|---|---|
-| Plan generated in the pipeline (not locally) | Recommended | Mandatory | Mandatory |
+| Plan generated in the pipeline (not locally) | Mandatory in production; recommended in staging | Mandatory | Mandatory |
 | Readable plan output attached to the PR | Mandatory in production; recommended in staging | Mandatory | Mandatory |
 | Plan reviewed by DevOps/SRE before apply | Mandatory in production; recommended in staging | Mandatory | Mandatory |
 | Plan reviewed by an AppSec Engineer (security impact) | Not applicable | Recommended | Mandatory |

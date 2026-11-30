@@ -7,16 +7,16 @@ genia: us-format-normalization
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/11-deploy-seguro/aplicacao-lifecycle.md
-  source_sha256: 80a42d5cfaaa1cc78ae7a5ebfefb3c96a15285833d49f8003ae0f01b4d528db0
-  source_commit: 47de65cc40f594cc7001975900e1e36853ad3674
-  target_sha256: 888af0bdcbee0ffa5e6c85f31755cc7ea197c9dc4161c61a6d2182f22728a999
+  source_sha256: 1ee43a7258f2e51174b2c944eeb5a94536fd61d794782d54327f683ef29bfa38
+  source_commit: 16831f2c52c544ae8cdfcb2f95fa54bd315e280d
+  target_sha256: 8cda1b2b40f81a552dad9d981b2d67345104fc9578b8ef6235d37e524d41b7c2
   engine: claude-fable-5-2
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, audit_trail, avaliacao, chapter_role, como_fazer, cycle_iteration, eu_startups, lifecycle_phase, papel_suporte, practitioner_manual, provenance, role_tech_lead, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: a9c3882af85c38eac7444b27f7ba08cc30e9b41ce5797ba25afb93244b503948
-  translated_at: 2026-11-30T15:40:21Z
-  stamped_at: 2026-11-30T15:40:21Z
+  translated_at: 2026-11-30T16:05:15Z
+  stamped_at: 2026-11-30T16:05:15Z
   reviewed_by: null
 ---
 
@@ -893,7 +893,7 @@ As a **DevOps/SRE**, I want **each application to use its own *deployment* crede
 **Proportionality L1–L3.**  
 | L1 | L2 | L3 |
 |----|----|----|
-| Minimum scope and duration documented; no sharing between apps; usage logs available | OIDC/*workload identity* (ephemeral tokens); isolation per app | OIDC mandatory + periodic audit of scope and usage logs |
+| Minimum scope and duration documented; no sharing between apps; usage logs available | OIDC/*workload identity* mandatory where the platform supports it (otherwise, short-lived secret with rotation); isolation per app | OIDC mandatory + periodic audit of scope and usage logs |
 
 **Integration into the SDLC.**  
 | Phase | Trigger | Responsible | SLA |

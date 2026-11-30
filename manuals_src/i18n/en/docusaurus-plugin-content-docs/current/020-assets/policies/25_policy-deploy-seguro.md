@@ -8,16 +8,16 @@ sidebar_position: 25
 translation:
   source_locale: pt
   source_path: 020-assets/policies/25_policy-deploy-seguro.md
-  source_sha256: cfb6f21a7683d5127525ff55331287b35387938488ab7fc99a9961d6d2453554
-  source_commit: 47de65cc40f594cc7001975900e1e36853ad3674
-  target_sha256: 08b733c8d241e1298d87de539acee65c16c020eb376a32dfa6a4d2fba6d9e35c
+  source_sha256: ba87f36d6aaab6bf13bab102995f523c0125da089721dbe8967e9916b3e59887
+  source_commit: 16831f2c52c544ae8cdfcb2f95fa54bd315e280d
+  target_sha256: f6423c09c5d22d01d35eca99b90f9774a97ef7c320ae35b4ddf99e766d77face
   engine: claude-fable-5-2
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [framework_source_corpus, practitioner_manual, provenance, requirement_runtime, role_tech_lead, sbdtoe_sbd, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: cc6c16c1fc2e8d029e0492c0faeee4892fc31cdf4a17185a21a9c95e0a9a324b
-  translated_at: 2026-11-30T15:40:06Z
-  stamped_at: 2026-11-30T15:40:06Z
+  translated_at: 2026-11-30T16:04:58Z
+  stamped_at: 2026-11-30T16:04:58Z
   reviewed_by: null
 ---
 
@@ -43,7 +43,7 @@ The objective of this policy is to ensure that:
 
 | Level | Applicability |
 |---|---|
-| L1 | Recommended; deploy via pipeline; rollback available |
+| L1 | Mandatory: recorded approval of the deploy to production (§4) and rollback defined and tested (Policy 27); deploy via pipeline recommended |
 | L2 | Mandatory; signed artefact; formal approval; complete traceability |
 | L3 | Mandatory; dual approval; progressive rollout; active post-deploy monitoring |
 
@@ -55,11 +55,11 @@ Before starting any deploy to staging or production, the pipeline must verify:
 
 | Verification | L1 | L2 | L3 |
 |---|---|---|---|
-| Artefact identified by SHA256 digest (not by floating tag) | Recommended | Mandatory | Mandatory |
+| Artefact identified by SHA256 digest (not by floating tag) | Mandatory | Mandatory | Mandatory |
 | Valid artefact signature (Cosign or equivalent) | Mandatory: verified artefact hash (signing recommended) | Mandatory | Mandatory + automatic blocking |
-| SBOM associated with the artefact present and accessible | Recommended | Mandatory | Mandatory |
-| Artefact is the same one that passed the security gates (no rebuild) | Recommended | Mandatory | Mandatory |
-| Pre-release security gate with an APPROVED result | Recommended | Mandatory | Mandatory |
+| SBOM associated with the artefact present and accessible | Mandatory (basic) | Mandatory | Mandatory |
+| Artefact is the same one that passed the security gates (no rebuild) | Mandatory | Mandatory | Mandatory |
+| Pre-release security gate with an APPROVED result | Mandatory | Mandatory | Mandatory |
 
 :::warning
 An artefact rebuilt from the same code is not equivalent to the artefact that passed the tests - dependencies may have changed, build environment variables may differ. The deploy must always use the original tested artefact, identified by its digest.

@@ -8,16 +8,16 @@ sidebar_position: 1
 translation:
   source_locale: pt
   source_path: 020-assets/policies/01_policy-dast-fuzzing.md
-  source_sha256: ec7dd8f65144a95a088f8c7aa81e5b5bf09f1049304339e543a55a8909c421f9
-  source_commit: c4dc5e0ab3a1644a96f34a49ecae3686b35086ed
-  target_sha256: 106e01320b84c3cebb24aa8b1791a0d36889424acc099b277f3686d886162907
-  engine: claude-opus-5-5
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: 740bf440657434f2680e8b3e2e5b7f069a9b07bceba4d9fc3fab698ab88c4a2f
-  glossary_keys: [audit_trail, avaliacao, framework_source_corpus, practitioner_manual, requirement_runtime, risk_level, sbdtoe_sbd, traceability, validation_evaluation]
-  glossary_sha256: 2190616af45c704d0bdde9b6b05175705cda4e10018fb8b2c46ae504cde9f3e4
-  translated_at: 2026-09-27T08:02:37Z
-  stamped_at: 2026-09-27T08:02:37Z
+  source_sha256: 4856007e2f54f289fe8860edb587ed84771e995ec2fc4294688a8dd9eb3662fc
+  source_commit: 16831f2c52c544ae8cdfcb2f95fa54bd315e280d
+  target_sha256: 26fb43c6a91b9de2af7beef1402daafb20762d22761990f1deec4c01a76a9c07
+  engine: claude-fable-5-2
+  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
+  glossary_keys: [alcada, audit_trail, avaliacao, framework_source_corpus, practitioner_manual, requirement_runtime, risk_level, sbdtoe_sbd, traceability, validation_evaluation]
+  glossary_sha256: f587f792c6ac61926fb917a1cc9f8cb32b1d0917ea1ebe7b6f08b31a5803b184
+  translated_at: 2026-11-30T16:05:07Z
+  stamped_at: 2026-11-30T16:05:07Z
   reviewed_by: null
 ---
 
@@ -246,7 +246,7 @@ Exceptions to findings of Critical severity have a maximum period of **7 days** 
 | QA / Testing | Execution of DAST and fuzzing, definition and maintenance of targets and corpora |
 | DevOps / SRE | Pipeline integration, maintenance of the isolated staging environment |
 | Developer | Fixing findings, taking part in triage and context analysis |
-| Product Management | Release approval, formal acceptance of residual risk |
+| Product Owner | Release acceptance criteria (the *go* is approved in accordance with Policy 26 §4.1); participation in the acceptance of residual risk under the approval authority of Policy 03 §7 |
 
 ---
 

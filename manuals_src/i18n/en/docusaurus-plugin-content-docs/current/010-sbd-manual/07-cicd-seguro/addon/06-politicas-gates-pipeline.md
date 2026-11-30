@@ -7,16 +7,16 @@ tags: [cicd, gates, políticas, risco, segurança, validações]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/07-cicd-seguro/addon/06-politicas-gates-pipeline.md
-  source_sha256: 7e96c77baf2cdaa4e22f9d51dd75393b44732c5604bbc5e32dfcad47e5230b3f
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
-  target_sha256: 629b44eef5fe2b4e43e1e4bcd247ed7df3803b6d11612bfc06e01c8a52e17733
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
+  source_sha256: 9cf0c0c3b8700bba9cf6506a83871efb3e5fe1e020a8195b0e3329171736b901
+  source_commit: 16831f2c52c544ae8cdfcb2f95fa54bd315e280d
+  target_sha256: 12e19cdae416886896401c5d273c42ce4d8dcbe150e1ef1742172ecb90dd658f
+  engine: claude-fable-5-2
+  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, provenance, risk_level, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 75429002251f7e051589f83b2f184b39c69e6564fd5732033e10448f2a9d644d
-  translated_at: 2026-09-26T09:09:15Z
-  stamped_at: 2026-09-26T18:34:19Z
+  translated_at: 2026-11-30T16:05:21Z
+  stamped_at: 2026-11-30T16:05:21Z
   reviewed_by: null
 ---
 
@@ -52,7 +52,7 @@ Not all applications require the same level of security, but **all must comply w
 
 3. **Automated, blocking security gates**  
    - Automated checks must prevent the pipeline from advancing if controls are not met;
-   - They must be mandatory for levels L2 and L3 (e.g. SAST, coverage, SBOM, analysis of findings).
+   - SAST, SCA and SBOM per build are mandatory at all levels; at L2 and L3, so are the remaining ones (e.g. coverage, analysis of findings).
 
 4. **Formal management of exceptions and bypass**  
    - Exceptions must be recorded, justified and formally approved (e.g. via `change request`);
@@ -68,8 +68,8 @@ Not all applications require the same level of security, but **all must comply w
 
 | Level | Policy requirements                                     | Blocking criteria                                   |
 |-------|-------------------------------------------------------------|----------------------------------------------------------|
-| **L1** | Basic rules (e.g. clean build, light SAST)                 | Build fails on a critical error                             |
-| **L2** | Validated findings; minimum coverage; secrets checked | High-severity findings prevent promotion             |
+| **L1** | Basic rules: clean build, SAST and SCA, basic SBOM per build, image scanning where containers exist | High/Critical findings from SAST and SCA block; image scanning blocks Critical |
+| **L2** | Validated findings; minimum coverage; secrets checked; full and signed SBOM | High-severity findings prevent promotion             |
 | **L3** | Complete gates: SAST, DAST, IaC, SBOM, provenance        | Advances only with formal security approval              |
 
 ---

@@ -8,16 +8,16 @@ sidebar_position: 6
 translation:
   source_locale: pt
   source_path: 020-assets/policies/06_policy-rastreabilidade.md
-  source_sha256: cf65b2854b1342286a9d2c951c5ebdf741397c1319cbeb0c12633ed00c22b0b6
-  source_commit: 6af34d1649cbda7525cd0bd30968688fab59b228
-  target_sha256: 4a1689fca07af83e91a311842eb3e30f332c451e591d29d152e1dfa47f37ca87
-  engine: claude-opus-5-5
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
+  source_sha256: b9cfa6f730d3decce0a6cebf11fc856462d088e75b9468e089809bc7dff07851
+  source_commit: 16831f2c52c544ae8cdfcb2f95fa54bd315e280d
+  target_sha256: b5335a3b96985dec2641a2c0a24d0569c6daf392be1fa3431c152caaa9a097f5
+  engine: claude-fable-5-2
+  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, avaliacao, cra_support_period, cycle_iteration, eu_ai_high_risk_system, eu_ai_system, eu_placing_on_market, lifecycle_phase, mapping, mcp_reading_programa, practitioner_manual, programme_line, provenance, requirement_runtime, risk_level, role_tech_lead, sbdtoe_sbd, traceability, transversal, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: b183d2d6ee23f991ad14e34618f4436c326893efc7aea162fcb536c9790b6c9c
-  translated_at: 2026-09-27T20:35:22Z
-  stamped_at: 2026-09-27T20:35:22Z
+  translated_at: 2026-11-30T16:04:58Z
+  stamped_at: 2026-11-30T16:04:58Z
   reviewed_by: null
 ---
 
@@ -122,7 +122,7 @@ commit SHA → execução de pipeline → artefacto produzido → release tag �
 
 | Element | L1 | L2 | L3 |
 |---|---|---|---|
-| SBOM generated per build | Recommended | Mandatory | Mandatory |
+| SBOM generated per build | Mandatory (basic) | Mandatory | Mandatory |
 | Artefact signing | Not applicable | Mandatory | Mandatory |
 | Recorded provenance (who/when/how) | Not applicable | Mandatory | Mandatory |
 | Signature verification at deploy | Not applicable | Mandatory | Mandatory |

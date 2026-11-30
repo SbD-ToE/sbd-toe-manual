@@ -8,16 +8,16 @@ sidebar_position: 19
 translation:
   source_locale: pt
   source_path: 020-assets/policies/19_policy-estrategia-testes.md
-  source_sha256: 6337da96c19d0074a0ae607e43e7c4cc3863cbd8232ad5506284938d6723f027
-  source_commit: dd613d67894f2b585927cbcec942859cd49a4dcb
-  target_sha256: 8fcca0605956864a1b54d89da44d8acd90cd9f5eaab109d4fed65595b97abca6
-  engine: claude-opus-5-5
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
+  source_sha256: cd7406fddb3090f12734be8dbc46ad348c08ea909643661badbf018bfeef4018
+  source_commit: 16831f2c52c544ae8cdfcb2f95fa54bd315e280d
+  target_sha256: 2924f3eaaee6fca6f3cba4a5fb2f53d55c151c2e824c4c6890bdb17582d1b736
+  engine: claude-fable-5-2
+  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
-  glossary_keys: [audit_trail, avaliacao, cycle_iteration, eu_startups, framework_source_corpus, lifecycle_phase, llm, practitioner_manual, requirement_runtime, role_tech_lead, sbdtoe_sbd, traceability, validation_evaluation]
-  glossary_sha256: 2380dcdd5294fe256f86f0027cb7514c5c7a0810f6a69b6848672f3874a727b3
-  translated_at: 2026-09-27T13:29:39Z
-  stamped_at: 2026-09-27T13:29:39Z
+  glossary_keys: [alcada, audit_trail, avaliacao, cycle_iteration, eu_startups, framework_source_corpus, lifecycle_phase, llm, practitioner_manual, requirement_runtime, role_tech_lead, sbdtoe_sbd, traceability, validation_evaluation]
+  glossary_sha256: 975e97931120386632d22f097370842e78b27660ed35854118e01c8315fdb260
+  translated_at: 2026-11-30T16:05:01Z
+  stamped_at: 2026-11-30T16:05:01Z
   reviewed_by: null
 ---
 
@@ -199,7 +199,7 @@ For each AI agent at level A1+ in the project:
 | AppSec Engineer | Define and calibrate thresholds; manage the centralised findings platform; approve High/Critical FP suppressions; define the DAST strategy |
 | DevOps / SRE | Integrate tools into the pipeline; configure DAST jobs in staging; archive reports |
 | Tech Lead | Ensure findings are resolved within SLA; escalate conflicts between timeline and gates |
-| Product Manager | Approve risk acceptance for findings that cannot be resolved before the release |
+| Product Owner | Participate in risk acceptance for findings that cannot be resolved before the release, under the approval authority of Policy 03 §7 |
 
 ---
 

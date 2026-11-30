@@ -8,16 +8,16 @@ sidebar_position: 20
 translation:
   source_locale: pt
   source_path: 020-assets/policies/20_policy-release-seguro.md
-  source_sha256: cb962889fec6b8feaf79c74e1375d51a9c7926562f76c8ae42bfec5589158afe
-  source_commit: dd613d67894f2b585927cbcec942859cd49a4dcb
-  target_sha256: d0961a2145074e38afdbd7744ef259f308b04fa48df38938f4ef12b5713cf32a
-  engine: claude-opus-5-5
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
+  source_sha256: 25c57b7ba6b81ef25f320f3432ff208241960ca62480ae1a75a7fb19dc0f1264
+  source_commit: 16831f2c52c544ae8cdfcb2f95fa54bd315e280d
+  target_sha256: 96f34a866d416471e646982d28123b8842345d1fce722ba76bedfef417cb6e7e
+  engine: claude-fable-5-2
+  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
-  glossary_keys: [candidate, cycle_iteration, framework_source_corpus, role_tech_lead, sbdtoe_sbd, traceability]
-  glossary_sha256: ff0aea7d4dc0b904848dd2e4c716156ed9c048b8e7db11901db5c3e4813a7341
-  translated_at: 2026-09-27T13:29:45Z
-  stamped_at: 2026-09-27T13:29:45Z
+  glossary_keys: [alcada, candidate, cycle_iteration, framework_source_corpus, role_tech_lead, sbdtoe_sbd, traceability]
+  glossary_sha256: 437fbfd790231987ea896f0178f3781d61c5ac67883e9803c1d0cb178d3a4f90
+  translated_at: 2026-11-30T16:05:06Z
+  stamped_at: 2026-11-30T16:05:06Z
   reviewed_by: null
 ---
 
@@ -106,7 +106,7 @@ Promotion to production is automatically blocked if:
 - The automated pre-release gate returns the REJECTED status
 - There is an open Critical or High finding without a valid formal exception
 - The candidate artefact does not have a valid signature (L2/L3)
-- The SBOM has not been generated for this version (L2/L3)
+- The SBOM has not been generated for this version
 - DAST has not been run in staging for this release candidate (L2/L3)
 
 ### 5.2 Human approval {#52-aprovação-humana}
@@ -186,7 +186,7 @@ For each release, a record must be kept in `releases.md` (or an equivalent syste
 | Tech Lead | Coordinate the release process; verify the checklist; approve at L1/L2 |
 | AppSec Engineer | Verify security reports; approve at L2/L3; validate active exceptions |
 | DevOps / SRE | Configure the automated gate; ensure artefact immutability; perform the deploy with the approved artefact |
-| Product Manager | Decide on residual risk acceptance when there is a conflict between deadline and security |
+| Product Owner | Participate in residual risk acceptance when there is a conflict between deadline and security, under the approval authority of Policy 03 §7 |
 | GRC / Compliance | Audit release records; verify traceability; validate evidence retention |
 
 ---

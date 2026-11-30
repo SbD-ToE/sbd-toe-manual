@@ -7,16 +7,16 @@ genia: us-format-normalization
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/12-monitorizacao-operacoes/aplicacao-lifecycle.md
-  source_sha256: b2e575534783b875c8a025107564b0f07a2abdb3e2217018aaf737680a383093
-  source_commit: 41e694f743ba76790374bbeb114bd85b8dbf540f
-  target_sha256: f8f1424eb51e5920894c2b71baa133def6799d3df1dab6930d223f4ea0efd038
+  source_sha256: de42714cd3f90145f51cf0fbe7f488dff011f4cc19d372e755349b8c8cf729f1
+  source_commit: 16831f2c52c544ae8cdfcb2f95fa54bd315e280d
+  target_sha256: 52d8ffa92d67bee945925791911d6c9e5dc815bd79b6aa4f45a06fecb8587ab2
   engine: claude-fable-5-2
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, audit_trail, chapter_role, como_fazer, cycle_iteration, deterministic, eu_ai_high_risk_system, eu_ai_system, eu_startups, framework_source_corpus, lifecycle_phase, llm, mapping, mcp_reading_programa, papel_suporte, piso_limiar, piso_relacao, plain_rag, practitioner_manual, programme_line, requirement_runtime, risk_level, role_juridico, threat, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 1765bcdf326ce63ba5b010d045e4564b9d3f20e9457f75b4679b6c59ff7ee355
-  translated_at: 2026-11-30T15:21:34Z
-  stamped_at: 2026-11-30T15:21:34Z
+  translated_at: 2026-11-30T16:05:12Z
+  stamped_at: 2026-11-30T16:05:12Z
   reviewed_by: null
 ---
 
@@ -133,7 +133,7 @@ As an **AppSec Engineer**, I want **to define critical security events and metri
 **Proportionality L1–L3.**  
 | L1 | L2 | L3 |
 |----|----|----|
-| Catalogue of critical events defined, verified and reviewed per release | Catalogue defined and verified, reviewed per release | Full definition + quarterly review |
+| Catalogue of critical events defined, verified and reviewed per significant release | Catalogue defined and verified, reviewed per significant release | Full definition + quarterly review |
 
 **Integration into the SDLC.**  
 | Phase | Trigger | Responsible | SLA |
@@ -178,7 +178,7 @@ As **Ops**, I want **to configure critical alerts with defined SLAs**, so that *
 **Integration into the SDLC.**  
 | Phase | Trigger | Responsible | SLA |
 |------|---------|-------------|-----|
-| Release | Pre-go-live: critical alerts configured and escalation tested | SecOps + DevOps / SRE | Before go-live (mandatory at L2 and L3; recommended at L1) |
+| Release | Pre-go-live: critical alerts configured and escalation tested | SecOps + DevOps / SRE | Before go-live (mandatory at L2 and L3; recommended at L1; Policy 28 §2 and §5) |
 | Production | Critical incident | Ops + AppSec | According to SLA |
 
 **Useful links.** [Training and Onboarding](/sbd-toe/sbd-manual/formacao-onboarding/intro)

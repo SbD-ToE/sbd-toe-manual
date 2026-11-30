@@ -7,16 +7,16 @@ genia: us-format-normalization
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/09-containers-imagens/aplicacao-lifecycle.md
-  source_sha256: 01025e7f1ce2238042e2b1047bd94a62d0dd2095f22f5d08034374fba84b1d61
-  source_commit: 47de65cc40f594cc7001975900e1e36853ad3674
-  target_sha256: 476c89c6945cb9d9a0a282aa2e7cb24e4eb79f66e154398236787cb6ec555c96
+  source_sha256: 925c3efc8f38147a657788d4a95880ba37afe9ce5486cf815192625e0059a127
+  source_commit: 16831f2c52c544ae8cdfcb2f95fa54bd315e280d
+  target_sha256: f2d9ace1711fed9fd5679f3eb750f515968293d4528c34c1d8a7b4314f8c52fb
   engine: claude-fable-5-2
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, audit_trail, chapter_role, como_fazer, cra_support_period, cycle_iteration, discipline, eu_startups, lifecycle_phase, papel_suporte, practitioner_manual, provenance, risk_level, traceability, transversal, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 6f58a5b13b1fa16e30c9585ef5c10997d48d86c180492ada94730efb98e74adb
-  translated_at: 2026-11-30T15:40:15Z
-  stamped_at: 2026-11-30T15:40:15Z
+  translated_at: 2026-11-30T16:05:10Z
+  stamped_at: 2026-11-30T16:05:10Z
   reviewed_by: null
 ---
 
@@ -511,7 +511,7 @@ As **DevOps / SRE**, I want to prohibit static credentials in images and use eph
 | Level | Mandatory? | Adjustments |
 |---|---:|---|
 | L1 | Yes | Secret scanning active in the pipeline; credentials not embedded in the image or in env vars |
-| L2 | Yes | Mandatory secret scanning, OIDC with short TTL |
+| L2 | Yes | Mandatory secret scanning; OIDC/workload identity mandatory where the platform supports it (otherwise, short-lived secret with rotation); short TTL |
 | L3 | Yes | Secret scanning + OIDC + automatic rotation + continuous audit |
 
 **Integration into the SDLC.**  

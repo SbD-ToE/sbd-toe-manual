@@ -7,16 +7,16 @@ genia: us-format-normalization
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/08-iac-infraestrutura/aplicacao-lifecycle.md
-  source_sha256: a4cf23d098fb96d8e80f0274617c239eb3a828fc15c5cbf6aa42601de0b57e18
-  source_commit: 47de65cc40f594cc7001975900e1e36853ad3674
-  target_sha256: 174ae73bf6752ae999b6840082174449bc827b84e0cc6227986e3dabb53b2675
+  source_sha256: 890a31a6c9d8387fc33b6f2370e3e9aa383353b14a069e7426f3039dbc484b4a
+  source_commit: 16831f2c52c544ae8cdfcb2f95fa54bd315e280d
+  target_sha256: b8dd61731d61bb6d6be6417e21c847f7aebb0c77666956f523fd66597571b75a
   engine: claude-fable-5-2
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, audit_trail, avaliacao, chapter_role, como_fazer, cycle_iteration, deterministic, discipline, eu_startups, lifecycle_phase, mapping, papel_suporte, practitioner_manual, provenance, requirement_runtime, risk_level, role_tech_lead, segregacao_de_funcoes, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: c681314cc21e882175e3ec8e899671d24168b7595d049d2826ba67cab3ff61d6
-  translated_at: 2026-11-30T15:40:16Z
-  stamped_at: 2026-11-30T15:40:16Z
+  translated_at: 2026-11-30T16:05:13Z
+  stamped_at: 2026-11-30T16:05:13Z
   reviewed_by: null
 ---
 
@@ -897,7 +897,7 @@ Environment protection policies, approval logs, execution records, RBAC audit.
 **⚖️ Proportionality.**
 | Level | Mandatory? | Adjustments |
 |---|---:|---|
-| L1 | Recommended | Simple approval |
+| L1 | Recommended | Segregation of duties recommended; approval in production is mandatory under US-06 |
 | L2 | Yes | 2nd reviewer approval + RBAC |
 | L3 | Yes | SoD + dual approval + change window + reinforced audit |
 

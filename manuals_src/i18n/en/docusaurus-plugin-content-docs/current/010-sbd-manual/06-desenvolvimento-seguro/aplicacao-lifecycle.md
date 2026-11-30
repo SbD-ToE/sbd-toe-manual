@@ -7,16 +7,16 @@ genia: us-format-normalization
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/06-desenvolvimento-seguro/aplicacao-lifecycle.md
-  source_sha256: 9ba37e5c5b4462f40641c357dc0f36c1a24c51c41a0298ee525c79a1c316d95e
-  source_commit: 41e694f743ba76790374bbeb114bd85b8dbf540f
-  target_sha256: bf2ca1ed375cf99a794b3424ef12c52167916d93b405c6170d827d16085fa71a
+  source_sha256: 7bd7725b174f9b4a5e9f3a6e79ac8212ba4916b71deb1d35d9943269f6a4f8bc
+  source_commit: ac9af6b12ee224a4772bc3c8d8dec48518230869
+  target_sha256: dba888f7f58ea93172880d8ad502079309a84b617da796e94ba695a9f09209ab
   engine: claude-fable-5-2
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, audit_trail, chapter_role, como_fazer, cra_support_period, cycle_iteration, discipline, eu_placing_on_market, eu_startups, framework_source_corpus, lifecycle_phase, mapping, practitioner_manual, provenance, requirement_runtime, risk_level, role_tech_lead, sbdtoe_sbd, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 02780acf6c9375a5023b945133fc0a158f822c2702f3cdbd93b5718e67e49a3a
-  translated_at: 2026-11-30T15:21:26Z
-  stamped_at: 2026-11-30T15:21:26Z
+  translated_at: 2026-11-30T16:05:09Z
+  stamped_at: 2026-11-30T16:05:09Z
   reviewed_by: null
 ---
 
@@ -567,7 +567,7 @@ As **Quality Assurance (QA)** and **DevOps / SRE**, I want to **centrally archiv
 **Integration into the SDLC.**
 | Phase | Trigger | Responsible | SLA |
 |---|---|---|---|
-| CI/CD | Completion of the execution of validations in the pipeline | **Quality Assurance (QA)** + **DevOps / SRE** | Export per *build*/*release*; evidence package per *release* retained for 1 year (L1), 2 years (L2), 3 years (L3), ≥ 10 years for products within the scope of the CRA (Policy 06 §10) |
+| CI/CD | Completion of the execution of validations in the pipeline | **Quality Assurance (QA)** + **DevOps / SRE** | Export per *build*/*release*; evidence package per *release* retained for 1 year (L1), 2 years (L2), 3 years (L3), ≥ 10 years (or the support period, if longer) for products within the scope of the CRA (Policy 06 §10) |
 
 ---
 

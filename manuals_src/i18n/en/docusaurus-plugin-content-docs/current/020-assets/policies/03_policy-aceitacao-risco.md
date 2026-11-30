@@ -8,16 +8,16 @@ sidebar_position: 3
 translation:
   source_locale: pt
   source_path: 020-assets/policies/03_policy-aceitacao-risco.md
-  source_sha256: ddb83335bb7e5a83ba330c91d54239618e62a3e4292609ad0f9bebe50ff4b164
-  source_commit: 41e694f743ba76790374bbeb114bd85b8dbf540f
-  target_sha256: 2d2d5d84b2306636307cc18167fa8b9409b37f2ce1124e1a1167e67d3216dce2
+  source_sha256: 2e34dd7f7264a3bdae82e0eac7897f0351a09f6671e5c6dc19b958bc968d117d
+  source_commit: 16831f2c52c544ae8cdfcb2f95fa54bd315e280d
+  target_sha256: 301921d644ca66d042a81906d58cc1ea65bd9601753490f755dc0f0c27b0eeb0
   engine: claude-fable-5-2
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, cycle_iteration, mcp_reading_programa, programme_line, requirement_runtime, risk_level, role_tech_lead, sbdtoe_sbd, threat, traceability]
   glossary_sha256: 034cc5d6d8d631cc594516f3ebe34bab806bce90df395766cab2e6dbdfddceb2
-  translated_at: 2026-11-30T15:21:14Z
-  stamped_at: 2026-11-30T15:21:14Z
+  translated_at: 2026-11-30T16:04:59Z
+  stamped_at: 2026-11-30T16:04:59Z
   reviewed_by: null
 ---
 
@@ -170,7 +170,7 @@ Expired records without a documented reassessment are treated as **unmanaged ris
 | AppSec Engineer | Assess, validate and approve acceptances; monitor active records |
 | GRC / Compliance | Ensure the traceability and compliance of the register; issue periodic reports |
 | CISO | Approve high-risk acceptances; oversee the residual risk management programme |
-| Product Management | Take part in acceptance decisions with a business impact |
+| Product Owner | Take part in acceptance decisions with a business impact |
 
 ---
 

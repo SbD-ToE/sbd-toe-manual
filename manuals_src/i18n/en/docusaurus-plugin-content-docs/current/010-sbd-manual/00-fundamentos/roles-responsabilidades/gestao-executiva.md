@@ -8,16 +8,16 @@ sidebar_position: 10
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/00-fundamentos/roles-responsabilidades/gestao-executiva.md
-  source_sha256: 78317187f5918318b21542b8365cbac0ac8a55e0329b238c25040f8e5887def6
-  source_commit: ab0e9e052026b460346119034c613ffca94c4259
-  target_sha256: 1ee53b760895a41906a9228177928b7937faa2644793f127f4d64c0d98522bd0
-  engine: claude-opus-5-5
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
+  source_sha256: 15a96377d0f3e6d9f0d68672569dbecb4856540fe0fb8ffc8ad7ff0ddd8915b6
+  source_commit: 16831f2c52c544ae8cdfcb2f95fa54bd315e280d
+  target_sha256: afefedc03bbb69539ca1118490c10ebd8b12155b6558f504c6f2e987dd10ff4b
+  engine: claude-fable-5-2
+  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, audit_trail, capacitacao, chapter_role, dora_digital_operational_resilience, eu_management_body, maturity, papel_suporte, risk_level, sbdtoe_sbd, traceability, trilho_formativo]
   glossary_sha256: db1e244f99821cdb4634045c11d715d45827833a566f7c77d337e4482bf3c4e0
-  translated_at: 2026-11-27T19:36:46Z
-  stamped_at: 2026-11-27T19:36:46Z
+  translated_at: 2026-11-30T16:05:18Z
+  stamped_at: 2026-11-30T16:05:18Z
   reviewed_by: null
 ---
 
@@ -82,7 +82,7 @@ Establish **security acceptance criteria per release** and a residual-risk accep
 Decide on **high risks in production** and ensure traceability from commit → build → release → deploy.
 
 **User Stories:**
-- [US-05: End-to-end traceability](/sbd-toe/sbd-manual/deploy-seguro/aplicacao-lifecycle#us-05---rastreabilidade-end-to-end) - Audit risk decisions
+- [US-05: End-to-end traceability](/sbd-toe/sbd-manual/deploy-seguro/aplicacao-lifecycle#us-05---rastreabilidade-end-to-end) - Audit risk decisions (Product Owner responsible)
 
 ### Ch. 13 - Training and Onboarding {#cap-13---formação-e-onboarding}
 Run **incident simulations** (war room) regularly, define upskilling KPIs, ensure minimum training for third parties, and define a mandatory training track per contractor profile.

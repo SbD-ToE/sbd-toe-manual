@@ -8,16 +8,16 @@ tags: [checklist, validação, revisão, iac, infraestrutura como código, contr
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/08-iac-infraestrutura/canon/20-checklist-revisao.md
-  source_sha256: dcd632fe6158b4301485ce60347ed3a969bdb41f69bd6fec0054c07eece75c6d
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
-  target_sha256: 733d5f242f309f480113facc82728375a8304b16f3f81083359a93a96c77c378
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
+  source_sha256: da7e614c341073430618edf0784e4f7ed0df13a0a6b7a4b6768a97580d75389c
+  source_commit: 16831f2c52c544ae8cdfcb2f95fa54bd315e280d
+  target_sha256: 9ff7bc9a8022a078c678a0414a968db662b96e723cec417070446831b387f41a
+  engine: claude-fable-5-2
+  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, chapter_role, instrument, maturity, practitioner_manual, provenance, sbdtoe_sbd, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: b542f955091e886d540c4d5161aa4c8b83138043b41c25a508b852e6b4a16713
-  translated_at: 2026-09-26T09:25:41Z
-  stamped_at: 2026-09-26T18:34:41Z
+  translated_at: 2026-11-30T16:05:20Z
+  stamped_at: 2026-11-30T16:05:20Z
   reviewed_by: null
 ---
 
@@ -41,7 +41,7 @@ This checklist applies to all **Infrastructure as Code (IaC)** projects develope
 | Is the remote backend configured with authentication and locking, with lock logs available? (`IAC-001`) | ☐           |
 | Are the dev/staging/prod environments segregated and versioned in distinct directories or workspaces? (`IAC-002`) | ☐           |
 | Does the pipeline run blocking validations (lint/syntax, security scanner and policy) whose failure prevents the `apply`? (`IAC-003`) | ☐           |
-| Do modules use a fixed version or hash (no `latest`/`main`), from allowlisted sources, with verified provenance/integrity? (`IAC-004`) | ☐           |
+| Do modules use a fixed version or hash (no `latest`/`main`), from allowlisted sources (L2–L3; recommended at L1), with verified provenance/integrity? (`IAC-004`) | ☐           |
 | Is there a versioned history with semantic tags and notes per release? (`IAC-005`) | ☐           |
 | Are naming/tagging/layout conventions validated automatically, and are resources without mandatory tags rejected? (`IAC-006`) | ☐           |
 | Does each `apply` occur only after recorded human approval of the `plan` attached to the PR, with no manual `apply` outside the pipeline? (`IAC-007`) | ☐           |

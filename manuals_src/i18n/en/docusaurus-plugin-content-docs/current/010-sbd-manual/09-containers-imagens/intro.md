@@ -9,16 +9,16 @@ sidebar_position: 0
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/09-containers-imagens/intro.md
-  source_sha256: 77e7f55b3d106933a8137f42ab35f71f1400bd34ace0f10cf0128f379f80e0c4
-  source_commit: 41e694f743ba76790374bbeb114bd85b8dbf540f
-  target_sha256: 32fc18bb8a6a43076a3f35b03cd4c69c7a49768d1082016a92f54c476d4499cf
+  source_sha256: 00765c2c645701d6f7e0b3de90b646e5bf46aa480665772a6ef55cb7a833293d
+  source_commit: 16831f2c52c544ae8cdfcb2f95fa54bd315e280d
+  target_sha256: 5bd574c5fe1ff9c82926e3e1b2037fa2e961580084e6c93eff911854b13eb256
   engine: claude-fable-5-2
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, basilar, chapter_role, cycle_iteration, discipline, papel_suporte, provenance, sbdtoe_sbd, traceability, transversal, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 855fad3feb18e4ab4c0f258285e9e08ece188014987b04a5acfcebaf47904d37
-  translated_at: 2026-11-30T15:21:33Z
-  stamped_at: 2026-11-30T15:21:33Z
+  translated_at: 2026-11-30T16:05:11Z
+  stamped_at: 2026-11-30T16:05:11Z
   reviewed_by: null
 ---
 
@@ -170,7 +170,7 @@ Proportionality makes it possible to balance cost, risk and complexity:
 | Practice                  | L1 (low) | L2 (medium) | L3 (high/crit.) |
 |---------------------------|------------|------------|-----------------|
 | Image scanner        | Blocking Critical | Blocking High/Critical | Blocking Medium+ |
-| Signing + SLSA         | Recommended| Recommended| Mandatory |
+| Signing + SLSA         | Recommended| Mandatory| Mandatory |
 | Digest-only / allowlist   | Blocking by origin (base images) | Blocking by origin + mandatory digest | Blocking + digest-only |
 | Secrets outside the image   | Recommended| Mandatory| Mandatory + automatic rotation |
 | Dedicated RBAC/SA         | Recommended| Mandatory| Mandatory + periodic review |

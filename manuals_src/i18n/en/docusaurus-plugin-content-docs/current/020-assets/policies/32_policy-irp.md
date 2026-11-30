@@ -8,16 +8,16 @@ sidebar_position: 32
 translation:
   source_locale: pt
   source_path: 020-assets/policies/32_policy-irp.md
-  source_sha256: f3c425d0ab4fa88640d291c540df7f622df4ad3315d8ca4c728e81669358a18c
-  source_commit: 8eb6a0aba53db254727866b9715b6a7e56eb7490
-  target_sha256: b1f61e5c97ac9ca3c4491cc695ce1e96c0226447e20129afa0efb08b5abdf6d3
-  engine: claude-opus-5-5
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
+  source_sha256: 1c290883b86a6a5a2154d77b441e5992ad181ead2531161439b47d707867a9ec
+  source_commit: ac9af6b12ee224a4772bc3c8d8dec48518230869
+  target_sha256: 61edd8e12f1db15be425c5bc38dad684c0a0b83cab382e5b1b56b1f5d31b56a6
+  engine: claude-fable-5-2
+  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, avaliacao, cra_actively_exploited_vulnerability, cra_pde, dora_financial_entity, dora_major_ict_incident, eu_ai_deployer, eu_ai_gpai_model, eu_ai_high_risk_system, eu_ai_system, eu_ai_widespread_infringement, eu_market_surveillance_authority, eu_startups, gdpr_controller, gdpr_personal_data_breach, lifecycle_phase, nis2_early_warning, nis2_essential_entity, nis2_significant_incident, practitioner_manual, role_tech_lead, sbdtoe_sbd, threat, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: a1e4933004116abfb7355f31e91e83977a1887f4ebc300963bf37daa335e55af
-  translated_at: 2026-09-27T19:34:15Z
-  stamped_at: 2026-09-27T19:34:15Z
+  translated_at: 2026-11-30T16:05:02Z
+  stamped_at: 2026-11-30T16:05:02Z
   reviewed_by: null
 ---
 
@@ -113,7 +113,7 @@ An unconfirmed alert does not formally activate the IRP - it activates the triag
 - [ ] Root cause analysis (5 Whys or equivalent)
 - [ ] Corrective action plan with owner and deadline
 - [ ] Document archived and lessons learned shared internally
-- [ ] Review of the affected artefacts, with a disposition recorded per artefact (reviewed or unchanged, with the reason): risk analysis and classification, threat model, access model, configurations, architecture, supplier contracts, KPIs and the IRP itself
+- [ ] Review of the affected artefacts, with a disposition recorded per artefact (reviewed or unchanged, with the reason): risk analysis and classification, threat model, requirements catalogue, access model, configurations, architecture, supplier contracts, KPIs and the IRP itself
 
 ### 4.7 Recurrence analysis {#47-análise-de-recorrência}
 

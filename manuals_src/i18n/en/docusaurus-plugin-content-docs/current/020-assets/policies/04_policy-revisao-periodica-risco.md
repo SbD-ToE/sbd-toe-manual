@@ -8,16 +8,16 @@ sidebar_position: 4
 translation:
   source_locale: pt
   source_path: 020-assets/policies/04_policy-revisao-periodica-risco.md
-  source_sha256: 2bb455aa265fda7ed047cfbf40eb6f95f0311c794b88cfe347802bdc7b6fdd2d
-  source_commit: dd613d67894f2b585927cbcec942859cd49a4dcb
-  target_sha256: f480133276fe3ce1aaacdef67aa20bcee746d444809d0c8201398aeb7e0ef1f6
-  engine: claude-opus-5-5
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
+  source_sha256: 31152eee33b704a2b1187bed3b839f5175e0ef814d62e41c214a2ed971047330
+  source_commit: 16831f2c52c544ae8cdfcb2f95fa54bd315e280d
+  target_sha256: 060377c506cfae0613d58b24ac62248f65320c56c094b7361bf2eac71a032287
+  engine: claude-fable-5-2
+  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, avaliacao, cycle_iteration, lifecycle_phase, mcp_reading_programa, programme_line, risk_level, role_tech_lead, sbdtoe_sbd, verificacao_check, verification_taxonomy]
   glossary_sha256: 24dcf33bc58faa933548c4084bfc00d9a3f08faeabe0993196d4d80717b9def8
-  translated_at: 2026-09-27T13:29:43Z
-  stamped_at: 2026-09-27T13:29:43Z
+  translated_at: 2026-11-30T16:05:03Z
+  stamped_at: 2026-11-30T16:05:03Z
   reviewed_by: null
 ---
 
@@ -167,7 +167,7 @@ Each review (periodic or event-based) must produce a record with:
 | AppSec Engineer | Conduct and approve reviews; monitor the review calendar per application |
 | Tech Lead / Developer | Identify and report technical events that may constitute triggers |
 | GRC / Compliance | Monitor compliance with the cadences; issue alerts for overdue reviews |
-| Product Management | Communicate business changes with a potential impact on the classification |
+| Product Owner | Communicate business changes with a potential impact on the classification |
 | CISO | Oversee the review programme; ensure organisational coverage |
 
 ---

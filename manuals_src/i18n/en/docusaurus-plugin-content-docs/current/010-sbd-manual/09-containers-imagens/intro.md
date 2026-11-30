@@ -9,16 +9,16 @@ sidebar_position: 0
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/09-containers-imagens/intro.md
-  source_sha256: 1e79b93a0e6dec6f51649fb73f9f06e765829cdbe3eb7804322989bcf421a6db
-  source_commit: eb96c5afb22001665300aff0364c650dd1ce1e65
-  target_sha256: 9bc058c59e25a35b8935de7f8f4047152791c690e36053928cd250982bdd30fa
-  engine: claude-opus-5-5
+  source_sha256: 77e7f55b3d106933a8137f42ab35f71f1400bd34ace0f10cf0128f379f80e0c4
+  source_commit: 41e694f743ba76790374bbeb114bd85b8dbf540f
+  target_sha256: 32fc18bb8a6a43076a3f35b03cd4c69c7a49768d1082016a92f54c476d4499cf
+  engine: claude-fable-5-2
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, basilar, chapter_role, cycle_iteration, discipline, papel_suporte, provenance, sbdtoe_sbd, traceability, transversal, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 855fad3feb18e4ab4c0f258285e9e08ece188014987b04a5acfcebaf47904d37
-  translated_at: 2026-11-27T22:28:02Z
-  stamped_at: 2026-11-27T22:28:02Z
+  translated_at: 2026-11-30T15:21:33Z
+  stamped_at: 2026-11-30T15:21:33Z
   reviewed_by: null
 ---
 
@@ -171,7 +171,7 @@ Proportionality makes it possible to balance cost, risk and complexity:
 |---------------------------|------------|------------|-----------------|
 | Image scanner        | Blocking Critical | Blocking High/Critical | Blocking Medium+ |
 | Signing + SLSA         | Recommended| Recommended| Mandatory |
-| Digest-only / allowlist   | Warning      | Blocking by origin + mandatory digest | Blocking + digest-only |
+| Digest-only / allowlist   | Blocking by origin (base images) | Blocking by origin + mandatory digest | Blocking + digest-only |
 | Secrets outside the image   | Recommended| Mandatory| Mandatory + automatic rotation |
 | Dedicated RBAC/SA         | Recommended| Mandatory| Mandatory + periodic review |
 | NetworkPolicy egress      | Basic ingress | Ingress + critical egress | Ingress + full egress + audit |

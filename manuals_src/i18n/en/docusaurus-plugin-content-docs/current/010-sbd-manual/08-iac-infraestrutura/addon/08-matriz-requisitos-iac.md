@@ -8,16 +8,16 @@ sidebar_position: 8
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/08-iac-infraestrutura/addon/08-matriz-requisitos-iac.md
-  source_sha256: 529eb896daf93e5f9079e46d65a6d7d162594b15db76374111c9897d635a824e
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
-  target_sha256: 34262990197d76aa79d6a90d3f43effa2da5c40c481d1005c906748da34bf801
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
+  source_sha256: 4b5086f95b19a118ef654c4a8ea7dc872f8bcc2ee90878cf44ea7c1375332444
+  source_commit: 41e694f743ba76790374bbeb114bd85b8dbf540f
+  target_sha256: 47444aceb08855b914494e71065920c326150a20fa34fc5fae3bbce849828897
+  engine: claude-fable-5-2
+  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, cycle_iteration, mapping, practitioner_manual, provenance, requirement_runtime, risk_level, sbdtoe_sbd, traceability, validation_evaluation]
   glossary_sha256: 5ed6ff523bd7119bea2a46958885b470078487445b3b52b12153f669bd3e7594
-  translated_at: 2026-09-26T09:25:38Z
-  stamped_at: 2026-09-26T18:34:36Z
+  translated_at: 2026-11-30T15:21:41Z
+  stamped_at: 2026-11-30T15:21:41Z
   reviewed_by: null
 ---
 
@@ -61,7 +61,7 @@ Requirements that guarantee that the IaC project is developed, versioned, valida
 | IAC-001 | Authenticated remote backend with active locking | - | ✔ | ✔ | `backend` configured with authentication and locking; an attempted concurrent `apply` results in blocking; lock logs available. |
 | IAC-002 | Segregated and versioned environments | ✔ | ✔ | ✔ | Distinct `dev`, `staging` and `prod` configurations, versioned in separate directories or workspaces; a deploy cannot cross environments without explicit approval. |
 | IAC-003 | Mandatory automated validations in the pipeline | ✔ | ✔ | ✔ | Pipeline with lint, security analysis (e.g. tfsec, checkov) and policy validation stages; failure at any stage blocks the `apply`. |
-| IAC-004 | Reused modules with a trusted origin and an immutable version | - | ✔ | ✔ | Module references with a pinned semantic version or hash; no unversioned references (`latest`, `master`, `HEAD`); origin documented. |
+| IAC-004 | Reused modules with a trusted origin and an immutable version | ✔ | ✔ | ✔ | Module references with a pinned semantic version or hash; no unversioned references (`latest`, `master`, `HEAD`); origin documented. |
 | IAC-005 | Complete history with versioning, tags and releases | ✔ | ✔ | ✔ | Git repository with intact history, semantic tags per release and release notes; no mandatory squash on main branches. |
 | IAC-006 | Formal naming, tagging and layout conventions | - | ✔ | ✔ | Linter or automated policy that validates naming conventions and mandatory tags; resources without mandatory identification tags are rejected. |
 | IAC-007 | Traceable and approved plan before any apply | - | ✔ | ✔ | PR with the `plan` output attached and reviewable; approval recorded before `apply`; evidence that the `apply` took place after approval and on the same `plan`. |

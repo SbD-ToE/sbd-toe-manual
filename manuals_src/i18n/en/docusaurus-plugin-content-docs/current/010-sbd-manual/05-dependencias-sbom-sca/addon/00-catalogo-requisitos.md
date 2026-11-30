@@ -8,16 +8,16 @@ sidebar_position: 0
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/05-dependencias-sbom-sca/addon/00-catalogo-requisitos.md
-  source_sha256: 6823451e5b8d5393f1b834ebbb90771200e3a33101c9848be693b414090fff72
-  source_commit: a9d834edc23a9a562f98dd5781fe9afcfcfef81a
-  target_sha256: 05c953a7a9c7749ac660dc0d5a452aef3fc16226d2c47d8420eaff83525a01aa
-  engine: claude-opus-5-5
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
+  source_sha256: 12c2fc979cf1f0df310db0972d7dd8040a13e52b79879d72c556db4e04ff206c
+  source_commit: 41e694f743ba76790374bbeb114bd85b8dbf540f
+  target_sha256: a7e0ca3793ccee7ffb388e9e13ae81ba7a5e74bfff41e8535287da495ab82767
+  engine: claude-fable-5-2
+  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, cycle_iteration, esquema_regime, framework_source_corpus, lifecycle_phase, mapping, mcp, plain_rag, practitioner_manual, provenance, requirement_runtime, risk_level, sbdtoe_sbd, traceability, verificacao_check, verification_taxonomy]
   glossary_sha256: e7ba97c1aa6ad5aceda3c6fc13a15a3a4be183c2b0fc6b9a8929cf71d8b88c14
-  translated_at: 2026-11-27T19:36:55Z
-  stamped_at: 2026-11-27T19:36:55Z
+  translated_at: 2026-11-30T15:21:45Z
+  stamped_at: 2026-11-30T15:21:45Z
   reviewed_by: null
 ---
 
@@ -70,14 +70,14 @@ Requirements that guarantee that all third-party dependencies are known, analyse
 | DEP-011 | Inventory and provenance of AI/ML dependencies | rec. | ✔ | ✔ | Systems with AI/ML components have a dedicated inventory of AI dependencies: (1) base models with version, artefact hash and source (model registry, fine-tuning provenance); (2) training and fine-tuning datasets with version, source and curation process; (3) MCP servers and tools exposed to agents with identifier, version and scope (`AML.T0110` AI Agent Tool Poisoning); (4) embedded prompts relevant to behaviour (system prompts, RAG templates) with version and owner. The inventory is generated per build and integrated into the main SBOM (DEP-001); upstream incidents in models, datasets or MCP servers (LLM03-2025 Supply Chain, `AML.T0010` AI Supply Chain Compromise) trigger the same triage process as DEP-002/DEP-007. |
 | DEP-012 | AI BOM generated per *build* in a standardised format | rec. | ✔ | ✔ | The AI/ML inventory (DEP-011) is materialised as an **AI BOM** in a standardised format per *build* — CycloneDX 1.6 with the `ml-bom` extension (published in 2024) is preferred, or a recognised equivalent (`ML-BOM`, `AIBOM`). The AI BOM is a *build* artefact (not a separate analysis), versioned, and linked to the main SBOM. It includes models, datasets, MCP servers/tools and embedded prompts with *pinned* version, hash, *provider* and licence. |
 | DEP-013 | Explicit *pinned* version for AI models and providers | ✔ | ✔ | ✔ | AI models used in production or in a pipeline have an **explicit fixed version** — e.g. `claude-opus-4-7@sha:…` instead of `claude-latest`. Semver ranges, dynamic *aliases* (`latest`, `stable`) and unversioned references are **prohibited** in any environment that is not exploratory. A major version change by the provider requires a new *eval suite* (Ch. 10 §C5) and a review of the *threat model* (Ch. 03 US-11). Mitigates *AI Supply Chain Rug Pull* (`AML.T0109`). |
-| DEP-014 | List of approved AI *providers* with risk classification | - | ✔ | ✔ | Providers of AI models (Anthropic, OpenAI, HuggingFace, the organisation's own self-hosted providers) used by the organisation are on an **approved list** with a risk classification and applicable contractual clauses (cross-link Ch. 14 — contracting of AI providers). Minimum approval criteria: zero retention for sensitive data where applicable; processing location compliant with GDPR Art. 44–49; contractually agreed audit; SLA for prior notification of version changes; declared compliance with AI Act Article 53 (and Article 55, if the model has systemic risk) if it supplies GPAI. The list is reviewed periodically according to the level of criticality. |
+| DEP-014 | List of approved AI *providers* with risk classification | rec. | ✔ | ✔ | Providers of AI models (Anthropic, OpenAI, HuggingFace, the organisation's own self-hosted providers) used by the organisation are on an **approved list** with a risk classification and applicable contractual clauses (cross-link Ch. 14 — contracting of AI providers). Minimum approval criteria: zero retention for sensitive data where applicable; processing location compliant with GDPR Art. 44–49; contractually agreed audit; SLA for prior notification of version changes; declared compliance with AI Act Article 53 (and Article 55, if the model has systemic risk) if it supplies GPAI. The list is reviewed periodically according to the level of criticality. |
 
 ---
 
 ## Explanatory notes {#notas-explicativas}
 
 - **DEP-001**: The SBOM must be generated as an artefact of the build process itself, not as a separate analysis. Reference tools: Syft, Trivy, CycloneDX Maven Plugin, OWASP Dependency Track.
-- **DEP-002**: The severity policy must be explicit about what blocks vs. what only alerts. For L1, the minimum acceptable is blocking at critical severity; for L2/L3, high severity or above.
+- **DEP-002**: The severity policy must be explicit about what blocks vs. what only alerts. Blocking at high or critical severity applies at all levels; at L3, medium severity blocks as well.
 - **DEP-004**: This prohibition extends to Git submodules with third-party code, vendor directories without version control, and third-party binaries versioned directly.
 - **DEP-006**: The approval criteria must include verification of the project's last update, the number of active maintainers and presence in databases of supply chain incidents (e.g. OpenSSF Scorecard, Socket.dev).
 - **DEP-008**: Update automation must be configured with caution in high-risk environments. Automatic integration is limited to *patch* or security updates that pass all mandatory gates, is recorded and is declared in the update policy (Policy 13); everything else, including *minor* and *major* updates, requires human review.

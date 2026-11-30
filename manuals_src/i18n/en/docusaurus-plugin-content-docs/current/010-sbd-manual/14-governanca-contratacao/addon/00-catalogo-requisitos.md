@@ -8,16 +8,16 @@ sidebar_position: 0
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/14-governanca-contratacao/addon/00-catalogo-requisitos.md
-  source_sha256: 98e1daf33d502610132723f7732befdb4cd401011ac3b40bf71ef97a6d53dc29
-  source_commit: 3a847e42f3df100b127ae714e2c6f4a05f5395c4
-  target_sha256: bd6c01edf894315f29e181cb88b87b591465a43e1414e104f572d5dcc2c99cf9
-  engine: claude-opus-5-5
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
+  source_sha256: b5f9250805c307002f3fa54e9ddf44ab8d94d91a965daefc0d1d4af703ce0b78
+  source_commit: 41e694f743ba76790374bbeb114bd85b8dbf540f
+  target_sha256: 17edbc393c5580e7da87e29b992a96fcec102062861f49082217d1ff28bfd6df
+  engine: claude-fable-5-2
+  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, audit_trail, avaliacao, cycle_iteration, gap_family, layer, lifecycle_phase, mapping, maturity, practitioner_manual, requirement_runtime, risk_level, role_tech_lead, sbdtoe_sbd, traceability, validation_evaluation]
   glossary_sha256: 5f28ce3541d1479139075edbbb02d0cfffe0ce607541368d7b98aba8dd44cd7e
-  translated_at: 2026-09-27T16:10:53Z
-  stamped_at: 2026-09-27T16:10:53Z
+  translated_at: 2026-11-30T15:21:42Z
+  stamped_at: 2026-11-30T15:21:42Z
   reviewed_by: null
 ---
 
@@ -60,7 +60,7 @@ Requirements ensuring that security is applied with formal authority, complete t
 |----|------|:--:|:--:|:--:|----------------------|
 | GOV-001 | Formal security governance model approved | ✔ | ✔ | ✔ | Model documented and formally approved by senior management, with roles, responsibilities and decision cycle defined; accessible and communicated to the relevant teams; reviewed at least annually or after significant organisational change. |
 | GOV-002 | Security ownership assigned per application or project | ✔ | ✔ | ✔ | Each application or project has a formally designated and registered security owner; the owner has the competence and authority to take security decisions within the scope of the project; the designation is updated on changes of team or responsibility. |
-| GOV-003 | Approval authorities defined and known per risk level | - | ✔ | ✔ | Approval authorities for risk decisions, exceptions and compensations are documented per level (L1/L2/L3); the chain of authority is known to decision-makers; decisions outside the approval authority are escalated in a defined and traceable way. |
+| GOV-003 | Approval authorities defined and known per risk level | ✔ | ✔ | ✔ | Approval authorities for risk decisions, exceptions and compensations are documented per level (L1/L2/L3); the chain of authority is known to decision-makers; decisions outside the approval authority are escalated in a defined and traceable way. |
 | GOV-004 | Formal exception management process active | ✔ | ✔ | ✔ | A formal exception process exists, documented and in use; every non-application of a control is recorded with justification, compensation, approver and deadline; unrecorded exceptions are treated as active non-compliance; the process covers the complete chain of authority. |
 | GOV-005 | Exceptions with validity, monitoring and mandatory revalidation | - | ✔ | ✔ | All active exceptions have a defined expiry date; an alert mechanism exists before expiry; expired exceptions without renewal are treated as non-compliance; the list of active exceptions is reviewed in each audit cycle. |
 | GOV-006 | Security clauses proportional to risk in contracts with third parties | ✔ | ✔ | ✔ | Contracts with suppliers, outsourcing and contractors include security clauses proportional to the risk level; clauses reviewed at renewals; evidence of the clauses applied available per active contract. |
@@ -68,7 +68,7 @@ Requirements ensuring that security is applied with formal authority, complete t
 | GOV-008 | Organisational traceability of security decisions per application | - | ✔ | ✔ | A consolidated record per application exists that links: risk classification → requirements applied → approved exceptions → validated suppliers → security owner; record updated at each relevant release or change of risk; available for audit. |
 | GOV-009 | Evidence of decisions traceable, referenceable and retained | ✔ | ✔ | ✔ | Every risk decision or exception has referenceable evidence artefacts (ticket, note, GRC record, ADR or equivalent); the chain of authority - who requested, who assessed, who approved - is verifiable; evidence retained for the period defined in policy. |
 | GOV-010 | Continuous validation cycle and periodic compliance review | - | ✔ | ✔ | Periodic review cycle defined by asset type (L3 applications: quarterly; L2: half-yearly; suppliers: annual, half-yearly at L3 and upon a critical event); reviews produce traceable evidence; identified deviations generate corrective actions with a defined owner and deadline. |
-| GOV-011 | Governance KPIs defined, collected and reported | - | ✔ | ✔ | Governance KPIs are defined, collected periodically and reported to management; deviations from defined thresholds generate corrective action; KPIs include at least: active exceptions per domain, % of applications with an assigned owner, % of contracts with security clauses. |
+| GOV-011 | Governance KPIs defined, collected and reported | ✔ | ✔ | ✔ | Governance KPIs are defined, collected periodically and reported to management; deviations from defined thresholds generate corrective action; KPIs include at least: active exceptions per domain, % of applications with an assigned owner, % of contracts with security clauses. At L1, basic level: minimum compliance KPIs and annual reporting to management (Policy 35 §2). |
 | GOV-012 | Active maturity model with measured and planned evolution | - | - | ✔ | Active security maturity assessment (SAMM, DSOMM or equivalent); carried out at least annually; results documented with an evolution plan and defined targets; evolution compared with the previous cycle and reported to management. |
 | GOV-013 | Technical onboarding and mandatory pre-access training of third parties | rec. | ✔ | ✔ | Contractors and third parties complete structured technical preparation **before real access** to systems: security training by profile (Dev, DevOps, QA, Architecture), comprehension quiz with a minimum score (typically 80%), sandbox environment for practice and NDA/confidentiality agreement signed; access is granted only after validated completion *sign-off* (Security Champion/AppSec + Tech Lead); the record is traceable (GRC/LMS) with dates, scores and validator, and kept according to the applicable regulatory retention (DORA, NIS2). At L1 it is recommended; at L2/L3 it is mandatory, with a validated quiz at L3. |
 | GOV-014 | Periodic review of access to supporting systems (least privilege) | ✔ | ✔ | ✔ | Access to systems (repositories, CI/CD, databases, cloud IAM, VPN) is reviewed periodically: that of active contractors half-yearly at L1 and quarterly at L2/L3; that of internal identities at least annually at L1, half-yearly at L2 and quarterly at L3; that of privileged and administration accounts quarterly at all levels (cadences for internal and privileged accounts: the Manual's choice). The review validates, per identity, that each access remains necessary for the project; excessive or obsolete access is removed on the same day; the review is signed (Tech Lead + Security Champion), the changes are kept in an *audit trail* and a consolidated report (% kept / % removed) is delivered. Additional triggers: project change, incident. |

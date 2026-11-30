@@ -7,16 +7,16 @@ genia: us-format-normalization
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/10-testes-seguranca/aplicacao-lifecycle.md
-  source_sha256: 6aa54f180839db94cd99a66ac88bfe9d108f5081d030c68b68b2c7182580050b
-  source_commit: e4cfbae0c33dd9cec2357ddf40dd5d416194267a
-  target_sha256: e5062da0bfcd3ebebc3aec530a027b500965f02789daefb27ea5f9493d0a3c8b
-  engine: claude-opus-5-5
+  source_sha256: 30ac3b2f3a186682c5af6424df8a49439ec857595b459f552c4093a7a073234e
+  source_commit: 41e694f743ba76790374bbeb114bd85b8dbf540f
+  target_sha256: 6e83fbb5a8f1203de55e918f1e479b7632cd6efd52b8f77cd887ed6d28386e8d
+  engine: claude-fable-5-2
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
-  glossary_keys: [alcada, audit_trail, avaliacao, candidate, chapter_role, como_fazer, cycle_iteration, deterministic, eu_startups, framework_source_corpus, gap_family, lifecycle_phase, mapping, maturity, mcp_reading_programa, oracle, papel_suporte, plain_rag, practitioner_manual, programme_line, risk_level, role_tech_lead, sbdtoe_sbd, traceability, transversal, validation_evaluation]
-  glossary_sha256: 00a56d4b78ec7e82535db64713e6a8c1c7c9354ec0abdeb04b278278304c6d8d
-  translated_at: 2026-11-28T11:35:31Z
-  stamped_at: 2026-11-28T11:35:31Z
+  glossary_keys: [alcada, audit_trail, avaliacao, candidate, chapter_role, como_fazer, cycle_iteration, deterministic, eu_startups, framework_source_corpus, gap_family, lifecycle_phase, mapping, maturity, mcp_reading_programa, oracle, papel_suporte, plain_rag, practitioner_manual, programme_line, requirement_runtime, risk_level, role_tech_lead, sbdtoe_sbd, traceability, transversal, validation_evaluation]
+  glossary_sha256: 1c1e6b03d78b97279963fb0a47586a44d77b675e8c4126422ea4f0862273511d
+  translated_at: 2026-11-30T15:21:19Z
+  stamped_at: 2026-11-30T15:21:19Z
   reviewed_by: null
 ---
 
@@ -220,7 +220,7 @@ As a **DevOps / SRE**, I want **to integrate automatic gates into the pipeline (
 **Proportionality by risk.**  
 | Level | Policy |
 |---|---|
-| L1 | Block on Critical (SAST, SCA and images) |
+| L1 | Block on Critical; High/Critical in SAST and SCA |
 | L2 | Blocking on High/Critical |
 | L3 | Blocking on Medium+ |
 
@@ -515,7 +515,7 @@ As an **AppSec Engineer + DevOps / SRE**, I want **to centralise all findings fr
 - [ ] SLAs defined by severity and Lx (Policy 19 §4.3; e.g. Critical: 30 / 7 / 3 days, High: 90 / 30 / 15 days at L1 / L2 / L3)  
 - [ ] Public dashboards with KPIs (open findings, resolution rate, mean time)  
 - [ ] Integration with the backlog (Jira/Azure Boards) for automatic assignment  
-- [ ] Exceptions approved by the approval authority of Policy 05 §6 (process in 14-US-01); audit of exceptions with dual approval for L2/L3 (more restrictive than the policy)  
+- [ ] Exceptions approved by the approval authority of Policy 05 §6 (process in 14-US-01); audit of exceptions at L2/L3  
 
 :::
 
@@ -526,7 +526,7 @@ As an **AppSec Engineer + DevOps / SRE**, I want **to centralise all findings fr
 |---|---|---|
 | L1 | Simple centralisation | Manual triage, SLA per severity mandatory (Policy 19 §4.3) |
 | L2 | Centralisation with SLA | Formal states, alerts on exception |
-| L3 | Centralisation + audit | Strict SLA, dual approval, monthly report |
+| L3 | Centralisation + audit | Strict SLA, exceptions by the approval authority of Policy 05 §6, monthly report |
 
 **Integration into the SDLC.**  
 | Phase | Trigger | Responsible | SLA |
@@ -857,7 +857,7 @@ As a **DevOps / SRE**, I want **to formally separate the automatic signal (tool 
 | Level | Requirement |
 |---|---|
 | L1 | Override with a record of justification, compensating control, decision-maker and deadline |
-| L2 | Same as L1 + *retest* planned before expiry |
+| L2 | Same as L1; *retest* planned before expiry recommended |
 | L3 | Same as L2 + mandatory *retest*; override of Critical is not possible |
 
 **Integration into the SDLC.**  
@@ -1148,7 +1148,7 @@ As **SecOps (SOC) + AppSec Engineer**, I want to confirm, after each DAST, fuzzi
 
 **Checklist.**
 - [ ] Automated test in CI that confirms the emission of the expected security events (`OPS-002`)
-- [ ] SecOps detection report attached to the release after DAST, fuzzing or pentest
+- [ ] SecOps detection report attached to the release after DAST, fuzzing or pentest (recommended)
 - [ ] Detection report separate from the pentest report
 - [ ] Pentest executed without dependence on SecOps (INC-07)
 - [ ] Detection gaps forwarded for tuning of the alert rules
@@ -1162,13 +1162,15 @@ As **SecOps (SOC) + AppSec Engineer**, I want to confirm, after each DAST, fuzzi
 **Proportionality L1–L3.**
 | L1 | L2 | L3 |
 |----|----|----|
-| Recommended, for P1 events | Mandatory on every DAST | Same as L2 + detection report on every pentest, assessed together with the pentest results |
+| Recommended, for P1 events | Recommended on every DAST | Same as L2 + detection report recommended on every pentest, assessed together with the pentest results |
+
+Evidence that the critical events are emitted is mandatory at all levels under `OPS-002`; this table grades the confirmation of detection and the detection report, which have no requirement of their own in this chapter's catalogue.
 
 **Integration into the SDLC.**
 | Phase | Trigger | Responsible | SLA |
 |------|---------|-------------|-----|
 | CI | Pipeline run | SecOps + AppSec Engineer | On every build (event-emission test) |
-| Release | DAST, fuzzing or pentest completed | SecOps (SOC) + AppSec Engineer | Detection report attached before the release |
+| Release | DAST, fuzzing or pentest completed | SecOps (SOC) + AppSec Engineer | Detection report attached before the release (recommended) |
 
 **Useful links.** [US-08 - Risk-based offensive PenTesting](#us-08---pentesting-ofensivo-baseado-em-risco); [PenTesting Policy](/sbd-toe/assets/policies/policy-pentesting)
 
@@ -1202,7 +1204,7 @@ The goal is to calibrate testing according to the criticality of the application
 
 | Practice | L1 | L2 | L3 |
 |---------|----|----|----|
-| SAST | Blocking on Critical | Blocking on High/Critical | Blocking on Medium+ |
+| SAST | Blocking on High/Critical | Blocking on High/Critical | Blocking on Medium+ |
 | DAST | Manual, not mandatory | Automated authenticated | Automated + extended coverage |
 | **IAST** | **N/A** | **Recommended (criticals)** | **Mandatory (full coverage)** |
 | Fuzzing | Optional | Priority endpoints | Critical endpoints |
@@ -1210,7 +1212,7 @@ The goal is to calibrate testing according to the criticality of the application
 | PenTesting | N/A | Annual + after significant architecture change | Annual + pre-production mandatory |
 | **Findings management** | **Simple backlog with SLA per severity** | **Centralised with SLA** | **Centralised + audit** |
 | Release | Simple checklist + Critical blocking | Blocking on High/Critical | No Critical; no exception (Policies 03 §7 and 05 §6) |
-| Detection confirmation | Recommended (P1 events) | On every DAST | On every DAST + on every pentest |
+| Detection confirmation | Recommended (P1 events) | Recommended on every DAST | Recommended on every DAST and on every pentest |
 | Real coverage and limitations | Recommended | Mandatory (TST-007) | Mandatory + blocking DAST coverage threshold (Policy 19 §3) |
 
 ---

@@ -6,16 +6,16 @@ tags: [tipo:criterios, aceitacao, excecao, rastreabilidade]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/01-classificacao-aplicacoes/addon/03-criterios-aceitacao-risco.md
-  source_sha256: 77273d8cfae5f340fb6c72e258d2d478d7f8686ed87d1f75fc41a087a6ea943f
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
-  target_sha256: 6f2501aa07c9c6da52476dd474ad881e448f84ac43d6ed0c490352463759a207
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
-  glossary_keys: [avaliacao, deterministic, evidenciabilidade, maturity, sbdtoe_sbd, validation_evaluation]
-  glossary_sha256: 94651bac05151f3c8b48eca533f8a62e9f908158e80885f31ecab73ca560e116
-  translated_at: 2026-09-25T20:18:45Z
-  stamped_at: 2026-09-26T18:32:44Z
+  source_sha256: fb293a5084a28775dbd85c1f6b1ea94d06861a2d6af588a21f05cf19fd15244b
+  source_commit: 41e694f743ba76790374bbeb114bd85b8dbf540f
+  target_sha256: 74558b5664a46dbc02974ff6e8154fab7cb910c1eadfa395fdc67c643102e5f1
+  engine: claude-fable-5-2
+  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
+  glossary_keys: [alcada, avaliacao, deterministic, evidenciabilidade, maturity, sbdtoe_sbd, validation_evaluation]
+  glossary_sha256: 0dffef96a50718ff56c391b29a67b0e865f1560cdd6248315f52d80f829c7ec8
+  translated_at: 2026-11-30T15:21:40Z
+  stamped_at: 2026-11-30T15:21:40Z
   reviewed_by: null
 ---
 
@@ -62,7 +62,7 @@ The risk acceptance decision must consider, at a minimum:
 
 | Application level         | Maximum Acceptable Residual Risk | Notes                                     |
 | -------------------------- | ------------------------------- | ----------------------------------------------- |
-| **L1** (low criticality) | ≤ 9 (medium)                     | Informal acceptance possible                     |
+| **L1** (low criticality) | ≤ 9 (medium)                     | Simplified record, approved by the approval authority of Policy 03 §7 |
 | **L2** (medium criticality) | ≤ 6 (low to medium)             | Requires formal validation and recording               |
 | **L3** (high criticality)  | ≤ 4 (low)                     | Exception only with risk manager approval |
 

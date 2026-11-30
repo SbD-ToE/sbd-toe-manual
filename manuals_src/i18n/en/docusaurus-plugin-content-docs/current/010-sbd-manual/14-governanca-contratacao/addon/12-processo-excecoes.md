@@ -7,16 +7,16 @@ tags: [excecoes, governanca, risco, aprovacao, rastreabilidade, lifecycle]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/14-governanca-contratacao/addon/12-processo-excecoes.md
-  source_sha256: b65e78e73ff6acca1106b620164a938fa720cf2578eed9a95efb258d4d6a5a18
-  source_commit: b48b6504c7507bfe74f97c783cfe9af39315b828
-  target_sha256: 83d7588790f40b4405bb87332875837cdf2d3696e0c8a9057cfb4a5e6e9d93c2
-  engine: claude-opus-5-5
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
+  source_sha256: ab22f27b4c8e903a902d42dfc083c254c386296e2fcbc675f0960482215802b8
+  source_commit: 1a0b4ea3cd22cd14047c2d8c61ff36ee5e1a7d30
+  target_sha256: fcb56fdd2530ea1c2b3c72bc5d078c67d2ff60ad07f2e697b7a33b25a2ad264f
+  engine: claude-fable-5-2
+  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, avaliacao, chapter_role, cycle_iteration, maturity, papel_suporte, practitioner_manual, requirement_runtime, risk_level, role_tech_lead, sbdtoe_sbd, transversal, validation_evaluation]
   glossary_sha256: e369fca5209e396286ce719b0c316a74a1c84e29f1844996e975804c90e4126e
-  translated_at: 2026-11-27T19:37:12Z
-  stamped_at: 2026-11-27T19:37:12Z
+  translated_at: 2026-11-30T15:21:43Z
+  stamped_at: 2026-11-30T15:21:43Z
   reviewed_by: null
 ---
 
@@ -82,7 +82,7 @@ Exceptions without an identified compensation are approved only at L1, with a ju
 
 ### 5. Formal approval {#5-aprovação-formal}
 
-Approval is explicit, recorded and attributed by name to a role with formal authority, in accordance with the approval authorities defined below. Tacit or implicit approvals are invalid.
+Approval is explicit, recorded and attributed by name to a role with formal authority, in accordance with the approval authorities of Policy 05 §6. Tacit or implicit approvals are invalid.
 
 ### 6. Registration and activation of the monitoring cycle {#6-registo-e-activação-do-ciclo-de-monitorização}
 
@@ -103,7 +103,7 @@ After approval, the exception is recorded with all the mandatory fields and inte
 | Compensating measure | Yes | Alternative control applied or committed |
 | **Who requested** | Yes | Author of the request - name, function, team |
 | **Who created the risk assessment** | Yes | Person responsible for the impact and residual risk analysis - name and function |
-| **Who approved** | Yes | Formal approver - name, function; in accordance with the approval authorities below |
+| **Who approved** | Yes | Formal approver - name, function; in accordance with the approval authority of Policy 05 §6 |
 | Approval date | Yes | |
 | **Chain of authority** | Yes | See section below |
 | **Technical evidence** | Yes | Artefacts that support the justification and the compensation - scanner reports, tickets, logs, ADRs, test evidence; reference by URL or traceable path |
@@ -127,7 +127,7 @@ Mandatory minimum structure:
 | Exception request | Dev / PM / Architect | Description of the problem, reason for the technical impossibility and context | URL / ID |
 | Escalation instruction | Tech Lead / BAO | Business context, indication of escalation and known conditions | URL / ID |
 | Risk assessment | AppSec | Impact analysis, residual risk and opinion on the compensations | URL / ID |
-| Formal approval | According to approval authorities (L1/L2/L3) | Explicit decision with conditions and validity | URL / ID |
+| Formal approval | According to the approval authority of Policy 05 §6 (level and severity) | Explicit decision with conditions and validity | URL / ID |
 
 The medium is not prescribed - a ticket, a comment on a PR, a note in a GRC system, a wiki entry, a decision in an ADR. What is prescribed is that **each step must have a recorded, dated action attributed to a role**, with a traceable reference in the corresponding field.
 

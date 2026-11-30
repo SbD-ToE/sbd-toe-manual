@@ -7,16 +7,16 @@ sidebar_position: 0
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/10-testes-seguranca/intro.md
-  source_sha256: f9b71b1e2f1dabb5103f20df5c1db912b62e4b29f9f0fa1a18163a239a157250
-  source_commit: 0a238f6034256a598c3c72d9591da45b830bf205
-  target_sha256: c6f9de67f8da9bc33761f62e9259e4742a9f9cdb71060965f8d4f323d10cf1e1
-  engine: claude-opus-5-5
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
+  source_sha256: 9622cf45d149f0bde18f01249d1700cf75403d82f6b00bfa9ca88c7a26c464eb
+  source_commit: 41e694f743ba76790374bbeb114bd85b8dbf540f
+  target_sha256: 6e672cb4487017ea2123cbb2af390ebfbd8a041178a2bf7933a914db8171b765
+  engine: claude-fable-5-2
+  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
-  glossary_keys: [alcada, audit_trail, basilar, chapter_role, como_fazer, cycle_iteration, eu_startups, lifecycle_phase, mapping, oracle, papel_suporte, practitioner_manual, sbdtoe_sbd, transversal, validation_evaluation, verificacao_check, verification_taxonomy]
-  glossary_sha256: e5de839aea5ce6f8e8d4d18d62765b46056c902b48f38a4bbf399e900936a29a
-  translated_at: 2026-11-27T19:37:05Z
-  stamped_at: 2026-11-27T19:37:05Z
+  glossary_keys: [alcada, audit_trail, basilar, chapter_role, como_fazer, cycle_iteration, eu_startups, lifecycle_phase, mapping, oracle, papel_suporte, practitioner_manual, role_tech_lead, sbdtoe_sbd, transversal, validation_evaluation, verificacao_check, verification_taxonomy]
+  glossary_sha256: 86a2058f42edbbdb3291cc54d53ef84bfe1b057473714731caf8c3e1d1212bcf
+  translated_at: 2026-11-30T15:21:20Z
+  stamped_at: 2026-11-30T15:21:20Z
   reviewed_by: null
 ---
 
@@ -112,7 +112,7 @@ Responsibility for testing is **collective**, but each role has explicit respons
 | [SAST in PR Policy](/sbd-toe/assets/policies/policy-estrategia-testes) | Yes | Developer + DevOps / SRE | Automatic execution in PRs, L1–L3 thresholds |
 | [DAST and Fuzzing Policy](/sbd-toe/assets/policies/policy-dast-fuzzing) | Recommended | QA | Authenticated DAST, fuzzing on critical endpoints |
 | [CI/CD Gates Policy](/sbd-toe/assets/policies/policy-cicd-seguro) | Yes | DevOps / SRE + AppSec Engineer | Formal criteria, preserved logs, recorded exceptions |
-| [Secure Release Policy](/sbd-toe/assets/policies/policy-release-seguro) | Yes | Executive Management + AppSec Engineer | Release checklist and documented risk acceptance |
+| [Secure Release Policy](/sbd-toe/assets/policies/policy-release-seguro) | Yes | Tech Lead + AppSec Engineer (approval); Product Owner (criteria) | Release checklist and documented risk acceptance |
 | [Offensive PenTesting Policy](/sbd-toe/assets/policies/policy-pentesting) | Recommended (L2), Mandatory (L3) | AppSec Engineer | Risk-based scope, technical reports and retests |
 
 In the printed version, consult the **Manual's Organisational Policies Annex**.

@@ -7,16 +7,16 @@ genia: us-format-normalization
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/11-deploy-seguro/aplicacao-lifecycle.md
-  source_sha256: 5630ae26981071e834fbc9e71520487e5f7a7f4a1a6a8570ead00dee62058a6b
-  source_commit: 240cf508859edef1e1873f8e260ef755a4accd7c
-  target_sha256: d18f061e967404fe738274f7b541fb764be0da0fefeb72d507eda73c06de2ec9
-  engine: claude-opus-5-5
+  source_sha256: b73cee60144e86a7564206fa4b186f7703b259c374ee52e031b5ef4949c8f081
+  source_commit: 41e694f743ba76790374bbeb114bd85b8dbf540f
+  target_sha256: 58593148feeb0673d7eea65ed56e5134ccb8685058db0c1957be99707d568dba
+  engine: claude-fable-5-2
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, audit_trail, avaliacao, chapter_role, como_fazer, cycle_iteration, eu_startups, lifecycle_phase, papel_suporte, practitioner_manual, provenance, role_tech_lead, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: a9c3882af85c38eac7444b27f7ba08cc30e9b41ce5797ba25afb93244b503948
-  translated_at: 2026-11-28T11:35:32Z
-  stamped_at: 2026-11-28T11:35:32Z
+  translated_at: 2026-11-30T15:21:18Z
+  stamped_at: 2026-11-30T15:21:18Z
   reviewed_by: null
 ---
 
@@ -79,7 +79,7 @@ As a **DevOps/SRE**, I want **to *deploy* only signed and versioned artefacts**,
   **Then** the *deployment* is blocked
 
 **Checklist.**  
-- [ ] Signature validated (e.g. cosign / in-toto), mandatory from L2 onwards; at L1, *hash* verified and signature recommended  
+- [ ] Signature validated (e.g. cosign / in-toto), mandatory from L2 onwards (Policy 25 §3); at L1, *hash* verified and signature recommended  
 - [ ] SBOM attached to the artefact  
 - [ ] Provenance verified  
 :::
@@ -738,7 +738,7 @@ As **DevOps / SRE**, I want **to separate the automatic execution of irreversibl
 
 **Artefacts & evidence.** Authorisation record, execution logs, identity of the decision-maker.
 
-> **AI note:** The principle of this story — separating automatic action from recorded human authorisation — also holds for the irreversible actions of AI agents, that is, for the destructive tool-calls, or those with external effect, of an A2+ agent. An agent at these levels executes actions with real effect on external systems, and a prompt injection in the agent's channel must not be enough to approve the action; that is why ARC-015 requires out-of-band human approval for actions with a destructive effect or on critical external systems. In an agent, authorisation follows the autonomy level of the mandate, and not the L1–L3 levels of this story: per destructive action at A2, post-facto and within the agreed scope at A3, and by the mandate at A4 (Ch. 02, [autonomy levels](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#niveis-autonomia); Policy 38 §8). The same principle is found in [07-US-18](/sbd-toe/sbd-manual/cicd-seguro/aplicacao-lifecycle#us-18---não-repúdio-e-ownership-de-promoções-ações-irreversíveis) (a named human owner on each promotion) and in [12-US-18](/sbd-toe/sbd-manual/monitorizacao-operacoes/aplicacao-lifecycle#us-18---governação-de-automação-soar-e-kill-switch-de-alertas) (irreversible SOAR actions never automatic). 02-US-18, 04-US-16 and 07-US-19 refer to this story.
+> **AI note:** The principle of this story — separating automatic action from recorded human authorisation — also holds for the irreversible actions of AI agents, that is, for the destructive tool-calls, or those with external effect, of an A2+ agent. An agent at these levels executes actions with real effect on external systems, and a prompt injection in the agent's channel must not be enough to approve the action; that is why ARC-015 requires out-of-band human approval for actions with a destructive effect or on critical external systems. In an agent, authorisation follows the autonomy level of the mandate, and not the L1–L3 levels of this story: per destructive action at A2, post-facto and within the agreed scope at A3, and by the mandate at A4 (Ch. 02, [autonomy levels](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#niveis-autonomia)). The same principle is found in [07-US-18](/sbd-toe/sbd-manual/cicd-seguro/aplicacao-lifecycle#us-18---não-repúdio-e-ownership-de-promoções-ações-irreversíveis) (a named human owner on each promotion) and in [12-US-18](/sbd-toe/sbd-manual/monitorizacao-operacoes/aplicacao-lifecycle#us-18---governação-de-automação-soar-e-kill-switch-de-alertas) (irreversible SOAR actions never automatic). 02-US-18, 04-US-16 and 07-US-19 refer to this story.
 
 **Proportionality L1–L3.**  
 | L1 | L2 | L3 |
@@ -817,7 +817,7 @@ As a **DevOps / SRE** and **AppSec**, I want the *release* of systems with AI ag
 - [ ] Independent *system prompt* / *skill file* *rollback* procedure (reverting the *commit* of the *skill files* does not require an application redeploy if the *runtime* reads dynamically from the *registry*)
 - [ ] *System prompts* and *skill files* read at *runtime* have their version (commit SHA, Policy 39 §5) and *hash* pinned in the *release*
 - [ ] At L2/L3: *canary* strategy configured for model promotions: initial fraction (typically 5–10%), promotion criteria (error rate, *off-policy events*, latency, *user satisfaction* when available), automatic *rollback* criteria
-- [ ] At L3: automatic *gate* that lowers the `autonomy_level` when the *eval suite* does not confirm the intended level (cross-link [Policy 38](/sbd-toe/assets/policies/policy-mandates-agentes) §5.4)
+- [ ] At L3: automatic *gate* that lowers the `autonomy_level` when the *eval suite* does not confirm the intended level (cross-link [Policy 38](/sbd-toe/assets/policies/policy-mandates-agentes))
 - [ ] *Release notes* include model version, *skill files* version, *eval suite* version, `mandate_ref`
 
 :::
@@ -838,7 +838,7 @@ As a **DevOps / SRE** and **AppSec**, I want the *release* of systems with AI ag
 |---|---|---|
 | L1 | Recommended | Simple *eval gate*; model *rollback* may share the pipeline with the application |
 | L2 | Yes for A1+ | Full *eval gate*; independent model *rollback* documented and tested ([US-12](#us-12---rollback-estruturado-por-tipo-binário-configuração-bd-infra)); *canary* mandatory on major version change (DPL-011; [US-10](#us-10---deploy-progressivo-com-estratégias-canaryblue-green)) |
-| L3 | Yes for A1+ | Full *eval gate* + mandatory *canary* on major version change + audit of the `eval_run_id` |
+| L3 | Yes for A1+ | Same as L2 + automatic autonomy demotion *gate* (DPL-011) + audit of the `eval_run_id` |
 
 **Integration into the SDLC.**
 | Phase | Trigger | Responsible | SLA |
@@ -967,7 +967,7 @@ These artefacts constitute the objective evidence required for audits and compli
 | `CHANGELOG.md` and Git *tags* | Versioning + *release* metadata |
 | Progressive *rollout* configuration | Configuration + metrics per stage |
 | Pre-deployment technical validations | Reports + *findings* decisions + evidence |
-| *Rollback* procedures per type | Documents + quarterly tests |
+| *Rollback* procedures per type | Documents + periodic tests (annual at L1, quarterly at L2/L3) |
 
 ---
 

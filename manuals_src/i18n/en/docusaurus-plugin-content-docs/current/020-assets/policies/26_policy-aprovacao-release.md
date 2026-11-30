@@ -8,16 +8,16 @@ sidebar_position: 26
 translation:
   source_locale: pt
   source_path: 020-assets/policies/26_policy-aprovacao-release.md
-  source_sha256: 46bb5d920ea35e16e60c5ec1b0eee7b2317327903a7eb7c008d4d1f4f94a2e0c
-  source_commit: dd613d67894f2b585927cbcec942859cd49a4dcb
-  target_sha256: 682f3dd366826ac94bf1bbdf0e308578d0a06ff6f9251ae2a0aad255b9bbc092
-  engine: claude-opus-5-5
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
+  source_sha256: 0d8594ae6e9b694d93f3dcfb4699e25b83e08e56ac60797e46f0bd8680413338
+  source_commit: 41e694f743ba76790374bbeb114bd85b8dbf540f
+  target_sha256: 6e85d745bdfa33c6745766c37e4d951e87fbec4f24bb30f70fdd5bb655df568e
+  engine: claude-fable-5-2
+  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, audit_trail, avaliacao, framework_source_corpus, risk_level, role_tech_lead, sbdtoe_sbd, traceability]
   glossary_sha256: 6ce9fcad1522a0807988d7b11d9ea74fbf7ed818e7f8c968ae0a033f3d4c7036
-  translated_at: 2026-09-27T13:29:42Z
-  stamped_at: 2026-09-27T13:29:42Z
+  translated_at: 2026-11-30T15:21:15Z
+  stamped_at: 2026-11-30T15:21:15Z
   reviewed_by: null
 ---
 
@@ -140,7 +140,7 @@ Situations of an active incident in production may require an urgent fix release
 | Tech Lead | Coordinate the release process; verify the checklist; approve at L1/L2 |
 | AppSec Engineer | Verify the status of findings and exceptions; approve at L2/L3; validate residual risk |
 | Security Officer / CISO | Approve releases with significant residual risk at L3; be notified of overrides |
-| Product Manager | Present the business justification when there is a conflict between deadline and security |
+| Product Owner | Define the security acceptance criteria of the release; present the business justification when there is a conflict between deadline and security |
 | DevOps / SRE | Execute the deploy after recorded approval; do not start a deploy without approval |
 | GRC / Compliance | Audit approval records; verify traceability; compliance reports |
 

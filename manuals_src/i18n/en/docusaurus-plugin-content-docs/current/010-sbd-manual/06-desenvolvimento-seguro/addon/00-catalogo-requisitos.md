@@ -8,16 +8,16 @@ sidebar_position: 0
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/06-desenvolvimento-seguro/addon/00-catalogo-requisitos.md
-  source_sha256: fb10a799c01e57d2816d78303e8d598345101b3bc28c5330fb6d791bb1635358
-  source_commit: cbd591230357d219bf448478a75e874a7c0800fb
-  target_sha256: 766db6af2e6170b1847752367a6a616eef8ce35f6e55b0aa4ba82b706bb51709
-  engine: claude-opus-5-5
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
+  source_sha256: c0c666092ec60bc9f54fd3127a65e0531feda5020c4089fa8cbacfa263dad893
+  source_commit: 41e694f743ba76790374bbeb114bd85b8dbf540f
+  target_sha256: 5997228563a439ea4bba7f6e7c30692bbca19b51fd77869a7af190cf8a78e8a5
+  engine: claude-fable-5-2
+  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [chapter_role, cycle_iteration, mapping, papel_suporte, provenance, requirement_runtime, risk_level, sbdtoe_sbd, traceability, validation_evaluation]
   glossary_sha256: a2ec1abb55c26ffa97ebbc19c9f72d129c7bd243a78afd4fdd9ca1aaac5627b0
-  translated_at: 2026-11-27T19:36:58Z
-  stamped_at: 2026-11-27T19:36:58Z
+  translated_at: 2026-11-30T15:21:30Z
+  stamped_at: 2026-11-30T15:21:30Z
   reviewed_by: null
 ---
 
@@ -72,7 +72,7 @@ Requirements that guarantee that development practices and processes incorporate
 
 - **DEV-001**: The curation of guidelines must be treated as an internal product - with clear ownership, semantic versioning and a defined review cycle. Outdated guidelines are more dangerous than having none, because they create false confidence.
 - **DEV-002**: The tailoring of rulesets (disabling rules, adjusting thresholds) must be explicitly documented and approved - preventing "customisation" from becoming a mechanism for circumventing controls.
-- **DEV-003**: The baseline of false positives is critical to putting SAST into operation: without it, the noise of findings will undermine the effectiveness of the gate and create pressure to disable it. For L1, the minimum acceptable is blocking on critical severity; for L2/L3, high severity or above.
+- **DEV-003**: The baseline of false positives is critical to putting SAST into operation: without it, the noise of findings will undermine the effectiveness of the gate and create pressure to disable it.
 - **DEV-006 and DEV-007**: The multiple provenance of code (human, reused, AI-generated) is a reality that cannot be ignored. The relevant criterion is not the origin of the code but its formal understanding, validation and accountability - regardless of who or what produced it.
 - **DEV-009**: Traceable annotations are particularly valuable in contexts of audit, incident response and team turnover - they make it possible to reconstruct the security intent of a decision without access to the original context of the person who made it.
 

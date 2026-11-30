@@ -7,16 +7,16 @@ genia: us-format-normalization
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/08-iac-infraestrutura/aplicacao-lifecycle.md
-  source_sha256: a3d678835f64ddb6d34d87ab0366a1b287ac7a0a2f41879c209f1f61e4a402a0
-  source_commit: 43b4276828a923ee4eb6f51abae6c90bad1e7dde
-  target_sha256: e00cea6892d1e11dc9dc9932cb863092cf8759876f2d68768302c54e6fc37fb3
-  engine: claude-opus-5-5
+  source_sha256: ff992aeebc52e2b5a1faaf1abfb6ef120e1313e341dea131059f50fbddb9f9d0
+  source_commit: 41e694f743ba76790374bbeb114bd85b8dbf540f
+  target_sha256: 0a606283bc4221f29bf273d20b76b913ef7d911921c9085d19757aafb0febae3
+  engine: claude-fable-5-2
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, audit_trail, avaliacao, chapter_role, como_fazer, cycle_iteration, deterministic, discipline, eu_startups, lifecycle_phase, mapping, papel_suporte, practitioner_manual, provenance, requirement_runtime, risk_level, role_tech_lead, segregacao_de_funcoes, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: c681314cc21e882175e3ec8e899671d24168b7595d049d2826ba67cab3ff61d6
-  translated_at: 2026-11-28T11:32:58Z
-  stamped_at: 2026-11-28T11:32:58Z
+  translated_at: 2026-11-30T15:21:37Z
+  stamped_at: 2026-11-30T15:21:37Z
   reviewed_by: null
 ---
 
@@ -282,7 +282,7 @@ Module registry, whitelist policy, SBOM, approval records, update history, diges
 **⚖️ Proportionality.**
 | Level | Mandatory? | Adjustments |
 |---|---:|---|
-| L1 | Yes | Versioning + pinning (Policy 21 §6.1); whitelist recommended (IAC-004 from L2) |
+| L1 | Yes | Versioning + pinning (Policy 21 §6.1; IAC-004); whitelist recommended |
 | L2 | Yes | Whitelist + automatic validation + SBOM + verified digest |
 | L3 | Yes | Whitelist + validation + SBOM + attestation and AppSec review; active denylist |
 
@@ -697,7 +697,7 @@ Change calendar; approval records; *apply* *logs*.
 **Integration into the SDLC.**
 | Phase | Trigger | Responsible | SLA |
 |---|---|---|---|
-| Deploy / Operations | `plan` approved for a change in `prod` | GRC / Compliance + AppSec Engineers + Internal Auditors | `apply` only with the approvals of Policy 22 §4.2; at L3, only within the authorised window |
+| Deploy / Operations | `plan` approved for a change in `prod` | Tech Lead + DevOps / SRE (L1); DevOps / SRE + AppSec Engineer (L2/L3), in accordance with Policy 22 §4.2 | `apply` only with the approvals of Policy 22 §4.2; at L3, only within the authorised window |
 
 ---
 

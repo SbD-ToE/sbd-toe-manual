@@ -7,16 +7,16 @@ sidebar_position: 0
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/06-desenvolvimento-seguro/intro.md
-  source_sha256: b2795d16d8adc6d57e34a42e3991239bb78c821801317fe045ff9d07d45b7051
-  source_commit: cbd591230357d219bf448478a75e874a7c0800fb
-  target_sha256: 5da8f5920a860b3ce57b1d08bb2e5e17f473aee671257af2382b23eb57aefac7
-  engine: claude-opus-5-5
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
+  source_sha256: 1f24379c1875491670670b37689aec0e75cecad3c043a3b71a1cc0280d46c1fd
+  source_commit: 41e694f743ba76790374bbeb114bd85b8dbf540f
+  target_sha256: 3c8fa29cfb11ac368f64d0b76abba60f209bdf06f8a6679283cc89451791e8b4
+  engine: claude-fable-5-2
+  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, basilar, chapter_role, cycle_iteration, discipline, eu_startups, lifecycle_phase, maturity, papel_suporte, practitioner_manual, provenance, risk_level, sbdtoe_sbd, traceability, validation_evaluation]
   glossary_sha256: dd5a296f52324ddf49289f0d463f71da2ebfd3c7a5aa8437410a35b83edf3ff1
-  translated_at: 2026-11-27T19:37:20Z
-  stamped_at: 2026-11-27T19:37:20Z
+  translated_at: 2026-11-30T15:21:27Z
+  stamped_at: 2026-11-30T15:21:27Z
   reviewed_by: null
 ---
 
@@ -132,7 +132,7 @@ Ultimately, it is about turning **every line of code** into an opportunity to re
 
 | Risk level | Minimum requirement |
 |----------------|------------------|
-| **L1 (low)** | Approved guidelines per stack, mandatory linters, SAST as a *gate* (blocking critical severity), PR checklist, justified dependencies |
+| **L1 (low)** | Approved guidelines per stack, mandatory linters, SAST as a *gate* (blocking high or critical severity), PR checklist, justified dependencies |
 | **L2 (medium)** | Curated guidelines per stack, mandatory SAST, recorded exceptions |
 | **L3 (high)**  | Formal governance, dedicated reviewer, *policy-as-code* in CI/CD |
 

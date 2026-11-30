@@ -7,16 +7,16 @@ genia: us-format-normalization
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/07-cicd-seguro/aplicacao-lifecycle.md
-  source_sha256: 0a974e7502793800a30845f338abd546028613fef9ae9e5c6371d885958b90c1
-  source_commit: e4cfbae0c33dd9cec2357ddf40dd5d416194267a
-  target_sha256: 0e107de96c05b0cf37ce97ca6ec10bba374069cf0b2bc616c578a2beba1e061e
-  engine: claude-opus-5-5
+  source_sha256: 1538ca398d5463c6f3ff8e9ab6061d9d4e5ee8e13d34c020f967bca8c57772b6
+  source_commit: 41e694f743ba76790374bbeb114bd85b8dbf540f
+  target_sha256: 0ac669c1e52a484ba381350716a347ff44d3f94c6f5c5aebdcd903e90a40b79d
+  engine: claude-fable-5-2
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, audit_trail, avaliacao, como_fazer, cycle_iteration, deterministic, eu_startups, framework_source_corpus, lifecycle_phase, practitioner_manual, provenance, requirement_runtime, risk_level, segregacao_de_funcoes, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: c0d53d398b68de4364bfded685ae5bd266620b5607771d4eaa0e3319911d71de
-  translated_at: 2026-11-27T22:27:59Z
-  stamped_at: 2026-11-27T22:27:59Z
+  translated_at: 2026-11-30T15:21:39Z
+  stamped_at: 2026-11-30T15:21:39Z
   reviewed_by: null
 ---
 
@@ -386,7 +386,7 @@ Gate policies; blocking logs; records of threshold changes; evidence of decision
 |---|---|---|
 | L1 | Yes | Blocking on High/Critical |
 | L2 | Yes | High/Critical blocking + AppSec approval for exceptions |
-| L3 | Yes | Automatic blocking + reinforced governance (incl. GRC on exceptions) |
+| L3 | Yes | Automatic blocking + reinforced governance (exceptions by the approval authority of Policy 05 §6) |
 
 **Integration into the SDLC.**
 | Phase | Trigger | Responsible | SLA |
@@ -940,7 +940,7 @@ As **DevOps / SRE** and **AppSec**, I want the AI agents that operate the pipeli
 | Operations | Each *tool invocation* | Agent (with automatic audit) | *Real-time* |
 | Periodic review | `review_cadence` of the *mandate* | AppSec Engineer | According to cadence |
 
-> **Reference:** In an agent, the authorisation of an irreversible action follows the autonomy level of the *mandate*, and not levels L1–L3 of [11-US-16](/sbd-toe/sbd-manual/deploy-seguro/aplicacao-lifecycle#us-16---separação-entre-ação-automática-e-autorização-irreversível): per destructive action at A2, after the fact and within the agreed *scope* at A3, and by the *mandate* at A4 ([levels A0–A4](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#niveis-autonomia); Policy 38 §8). The principle of separating automatic action from recorded human authorisation is the same as in 11-US-16, [07-US-18](/sbd-toe/sbd-manual/cicd-seguro/aplicacao-lifecycle#us-18---não-repúdio-e-ownership-de-promoções-ações-irreversíveis) and [12-US-18](/sbd-toe/sbd-manual/monitorizacao-operacoes/aplicacao-lifecycle#us-18---governação-de-automação-soar-e-kill-switch-de-alertas).
+> **Reference:** In an agent, the authorisation of an irreversible action follows the autonomy level of the *mandate*, and not levels L1–L3 of [11-US-16](/sbd-toe/sbd-manual/deploy-seguro/aplicacao-lifecycle#us-16---separação-entre-ação-automática-e-autorização-irreversível): per destructive action at A2, after the fact and within the agreed *scope* at A3, and by the *mandate* at A4 ([levels A0–A4](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#niveis-autonomia)). The principle of separating automatic action from recorded human authorisation is the same as in 11-US-16, [07-US-18](/sbd-toe/sbd-manual/cicd-seguro/aplicacao-lifecycle#us-18---não-repúdio-e-ownership-de-promoções-ações-irreversíveis) and [12-US-18](/sbd-toe/sbd-manual/monitorizacao-operacoes/aplicacao-lifecycle#us-18---governação-de-automação-soar-e-kill-switch-de-alertas).
 
 **Useful links.**
 - 🔗 [`REQ-AGN-*` catalogue (Ch. 02)](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#req-agn)
@@ -1186,10 +1186,10 @@ The matrix ensures that effort is proportional to risk **without ever compromisi
 | Signal vs decision    | Named approval for production    | Named approval + segregation of duties    | Named approval + reinforced control + audit |
 | Empirical evidence  | Basic logs + key artefacts    | Logs + *exit codes* + reinforced retention    | Full evidence + immutable export (when required) |
 | Scanners            | SAST + SCA + secrets + SBOM (+ images, if any) | + IaC                                        | + extended coverage |
-| Secrets            | Masking + secure storage     | OIDC mandatory + controlled TTL           | OIDC mandatory + short TTL + frequent rotation |
+| Secrets            | Masking + secure storage     | OIDC preferred + controlled TTL             | OIDC mandatory + short TTL + frequent rotation |
 | Runners             | Shared with hardening          | Segregated per project                       | Ephemeral + network segmentation + automatic destruction |
 | Artefacts          | Hash verified before promotion + rejection on failure; signing recommended | Signing + mandatory verification        | Automatic blocking on failure + reinforced provenance |
-| Exceptions            | Simple record                    | Dual approval + TTL                         | Dual approval + frequent review + audit |
+| Exceptions            | Simple record, by the approval authority of Policy 05 §6 | Approval authority and TTL of Policy 05 (§6–§7)           | Approval authority and TTL of Policy 05 (§6–§7) + frequent review + audit |
 | Traceability     | Logs 30 days                       | Logs 90 days + commit-build correlation        | ≥1 year + immutable export + dashboards |
 | DAST                | Periodic manual                   | In pre-release staging + High/Critical blocking | Continuous + automatic blocking |
 | Metrics            | Manual reports                 | Daily dashboard                              | Near real time + alerts |

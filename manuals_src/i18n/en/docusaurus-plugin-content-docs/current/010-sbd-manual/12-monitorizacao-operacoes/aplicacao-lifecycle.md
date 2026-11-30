@@ -7,16 +7,16 @@ genia: us-format-normalization
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/12-monitorizacao-operacoes/aplicacao-lifecycle.md
-  source_sha256: 47693a9091a67dddb765af1b24821ca03446d7cfa2eb3c60d488dc35dce40216
-  source_commit: 43b4276828a923ee4eb6f51abae6c90bad1e7dde
-  target_sha256: 6c4a2545c03adbd8d562be42f7ebfad732d49d8cf12480379f2b914c12007f6f
-  engine: claude-opus-5-5
+  source_sha256: b2e575534783b875c8a025107564b0f07a2abdb3e2217018aaf737680a383093
+  source_commit: 41e694f743ba76790374bbeb114bd85b8dbf540f
+  target_sha256: f8f1424eb51e5920894c2b71baa133def6799d3df1dab6930d223f4ea0efd038
+  engine: claude-fable-5-2
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, audit_trail, chapter_role, como_fazer, cycle_iteration, deterministic, eu_ai_high_risk_system, eu_ai_system, eu_startups, framework_source_corpus, lifecycle_phase, llm, mapping, mcp_reading_programa, papel_suporte, piso_limiar, piso_relacao, plain_rag, practitioner_manual, programme_line, requirement_runtime, risk_level, role_juridico, threat, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 1765bcdf326ce63ba5b010d045e4564b9d3f20e9457f75b4679b6c59ff7ee355
-  translated_at: 2026-11-28T11:32:59Z
-  stamped_at: 2026-11-28T11:32:59Z
+  translated_at: 2026-11-30T15:21:34Z
+  stamped_at: 2026-11-30T15:21:34Z
   reviewed_by: null
 ---
 
@@ -115,14 +115,14 @@ As an **AppSec Engineer**, I want **to define critical security events and metri
 **Acceptance criteria (BDD).**  
 - **Given** an approved solution sheet or threat model  
   **When** I define, with SecOps and DevOps / SRE, the critical events and metrics  
-  **Then** the catalogue of critical events is approved before implementation, and dashboards and alerts reflect real risks  
-- **Given** a release  
+  **Then** the catalogue of critical events is approved (recommended: before implementation), and dashboards and alerts reflect real risks  
+- **Given** a significant release  
   **When** the catalogue is reviewed  
   **Then** new or changed events are entered in the catalogue, with evidence that they are generated and retained (OPS-002)  
 
 **Checklist.**  
-- [ ] Catalogue of critical events approved by the AppSec Engineer before implementation (Policy 30 §3)  
-- [ ] Catalogue reviewed at every release  
+- [ ] Catalogue of critical events approved by the AppSec Engineer (Policy 30 §3); recommended: before implementation  
+- [ ] Catalogue reviewed at every significant release (OPS-002)  
 - [ ] Dashboards configured  
 - [ ] Alerts tested  
 
@@ -138,8 +138,8 @@ As an **AppSec Engineer**, I want **to define critical security events and metri
 **Integration into the SDLC.**  
 | Phase | Trigger | Responsible | SLA |
 |------|---------|-------------|-----|
-| Design | Approved solution sheet or threat model, before implementation | AppSec Engineer (approves) + SecOps + DevOps / SRE | Before implementation |
-| Operations | Release | AppSec Engineer | Per release (L1 and L2); per release and quarterly (L3) |
+| Design | Approved solution sheet or threat model, before implementation | AppSec Engineer (approves) + SecOps + DevOps / SRE | Before implementation (recommended) |
+| Operations | Significant release | AppSec Engineer | Per significant release (L1 and L2); per significant release and quarterly (L3) |
 
 **Useful links.** [Monitoring and Operations](/sbd-toe/sbd-manual/monitorizacao-operacoes/intro)
 
@@ -163,8 +163,8 @@ As **Ops**, I want **to configure critical alerts with defined SLAs**, so that *
 
 **Checklist.**  
 - [ ] SLAs documented  
-- [ ] Critical alerts configured before go-live  
-- [ ] Escalation tested before go-live  
+- [ ] Alerts configured  
+- [ ] Escalation tested  
 
 :::
 
@@ -202,7 +202,7 @@ As **Ops**, I want **to integrate alerts with incident response playbooks**, so 
   **Then** the associated playbook is executed  
 
 **Checklist.**  
-- [ ] Runbook linked to each alert before activation, at all levels (Policy 31 §4)  
+- [ ] Runbook linked to each alert before activation: mandatory at L2/L3, recommended at L1 (Policy 31 §4)  
 - [ ] Playbooks defined  
 - [ ] Integration with SIEM/SOAR  
 - [ ] Execution validated  
@@ -219,7 +219,7 @@ As **Ops**, I want **to integrate alerts with incident response playbooks**, so 
 **Integration into the SDLC.**  
 | Phase | Trigger | Responsible | SLA |
 |------|---------|-------------|-----|
-| Release | Pre-go-live: new alert | SecOps | Runbook linked before the alert is activated (all levels, Policy 31 §4) |
+| Release | Pre-go-live: new alert | SecOps | Runbook linked before the alert is activated (mandatory at L2/L3; recommended at L1; Policy 31 §4) |
 | Operations | Confirmed alert | Operations (Ops) | By severity, in line with Policies 31 and 32 (P1: first response ≤ 5 min, triage ≤ 15 min) |
 
 **Useful links.** [Training and Onboarding](/sbd-toe/sbd-manual/formacao-onboarding/intro)
@@ -476,13 +476,13 @@ As **AppSec/IR**, I want **to validate and tune alerts** (*trigger* testing, act
 **Proportionality L1–L3.**  
 | L1 | L2 | L3 |
 |----|----|----|
-| Occasional manual | Unit test of the rule and simulation in staging before activation + periodic validation | Automated unit test and simulation + continuous validation |
+| Occasional manual | Periodic validation; recommended: unit test of the rule and simulation in staging before activation | Continuous validation + automation; recommended: automated unit test and simulation |
 
 **Integration into the SDLC.**  
 | Phase | Trigger | Responsible | SLA |
 |------|---------|-------------|-----|
-| CI | PR with a new or changed alert rule | SecOps + DevOps / SRE + AppSec Engineer | Unit test of the rule in the PR, before merge, from L2 (L1: occasional manual) |
-| Release | Rule ready to be activated in production | SecOps + AppSec Engineer | Simulation in staging before activation, from L2 (L1: occasional manual) |
+| CI | PR with a new or changed alert rule | SecOps + DevOps / SRE + AppSec Engineer | Recommended from L2: unit test of the rule in the PR, before merge (L1: occasional manual) |
+| Release | Rule ready to be activated in production | SecOps + AppSec Engineer | Recommended from L2: simulation in staging before activation (L1: occasional manual) |
 | Operations | Alert creation/review | AppSec + Operations (Ops) | Before activation in production |
 
 **Useful links.** [Alerts and Critical Events](/sbd-toe/sbd-manual/monitorizacao-operacoes/addon/alertas-eventos-criticos)
@@ -596,7 +596,7 @@ As **Ops / AppSec**, I want to collect dedicated telemetry on the operation of A
 - **Given** that the agent's *token spend* reaches the warning threshold defined in the *mandate*
   **When** the system observes it
   **Then** an alert goes to the human *owner*; at the maximum threshold the session pauses or the *kill-switch* is triggered according to the autonomy level (cross-link [`OPS-013`](/sbd-toe/sbd-manual/monitorizacao-operacoes/addon/catalogo-requisitos-operacoes#ops-013))
-- **Given** that, in an L3 application, there is a material divergence between the declared `intent_event` and the real *tool invocation audit event*
+- **Given** that, in an L2 or L3 application, there is a material divergence between the declared `intent_event` and the real *tool invocation audit event*
   **When** the detector runs
   **Then** the signal is handled as an IR incident (Ch. 12 US-04) with immediate escalation to the *owner* (cross-link [`OPS-014`](/sbd-toe/sbd-manual/monitorizacao-operacoes/addon/catalogo-requisitos-operacoes#ops-014))
 - **Given** that, in an L3 application, a *jailbreak* or *off-policy action* pattern is detected
@@ -606,7 +606,7 @@ As **Ops / AppSec**, I want to collect dedicated telemetry on the operation of A
 **Checklist.**
 - [ ] *Tool invocation audit events* flowing to the SIEM (OPS-004) with the OPS-012 minimum schema
 - [ ] *Token spend* *budget* declared per *mandate*, with warning and maximum thresholds
-- [ ] At L3: `intent` ↔ action divergence detector configured for all A2+ agents (recommended at L2; Policy 30 §9.4)
+- [ ] At L2/L3: `intent` ↔ action divergence detector configured for all A2+ agents (OPS-012)
 - [ ] At L3: *jailbreak* detection corpus (LLM01-2025) updated according to the *mandate* cadence (recommended at L2; Policy 30 §9.4)
 - [ ] OPS-012/013/014 signals linked to IR *runbooks* (US-04 of this chapter)
 - [ ] *Drift detection* of the *eval suite* (Ch. 10 §C5) fed back by incidents detected in production
@@ -845,13 +845,13 @@ As **IR/AppSec**, I want **to govern SOAR automation with explicit guardrails an
 - [ ] SOAR guardrails documented (action, limit, reason) with human approval for irreversible actions  
 - [ ] Kill-switch with time limit, automatic notification and mandatory RCA before reactivation  
 - [ ] Deterministic/non-deterministic distinction applied in the decision to automate  
-- [ ] At L2/L3: each SOAR automation has a named owner  
-- [ ] At L2/L3: permission scope of each SOAR automation declared (actions and systems it acts on)  
-- [ ] At L2/L3: revocation of the credentials and permissions of each SOAR automation tested  
+- [ ] Recommended at L2/L3: each SOAR automation has a named owner  
+- [ ] Recommended at L2/L3: permission scope of each SOAR automation declared (actions and systems it acts on)  
+- [ ] Recommended at L2/L3: revocation of the credentials and permissions of each SOAR automation tested  
 
 :::
 
-**Artefacts & evidence.** Versioned SOAR guardrails table, approval records for high-impact actions, kill-switch records with associated RCA; at L2/L3, owner and permission scope per automation and record of the revocation test.  
+**Artefacts & evidence.** Versioned SOAR guardrails table, approval records for high-impact actions, kill-switch records with associated RCA; at L2/L3, when adopted (recommended), owner and permission scope per automation and record of the revocation test.  
 
 **Proportionality L1–L3.**  
 | L1 | L2 | L3 |
@@ -950,7 +950,7 @@ As **GRC / Compliance**, I want to manage the post-mortem of each incident withi
 - [ ] Participation of all the functions involved
 - [ ] Root cause analysis (5 Whys or equivalent)
 - [ ] Corrective action plan with owner and deadline
-- [ ] Disposition recorded per affected artefact, including the threat model (Policy 08 §4.1), the requirements catalogue (Policy 07 §5) and the risk analysis and classification (Policy 04 §7)
+- [ ] Disposition recorded per affected artefact, including the threat model (Policy 08 §4.1), the requirements catalogue (Policy 07 §5) and the risk analysis and classification (Policy 04 §4.1)
 - [ ] Document archived and lessons learned shared internally
 
 :::
@@ -1067,7 +1067,7 @@ The following matrix translates the controls into proportional levels (L1–L3),
 | Log security | Persisted outside the instance + protection against tampering | WORM + controlled access | WORM + signature + function isolation |
 | SIEM integration | Optional | Forwarder configured | SIEM + parsing + dashboards |
 | Behavioural correlation | Not applicable | Optional | Mandatory |
-| Alert validation | Occasional manual | Unit test + simulation in staging before activation; periodic | Automated unit test + simulation; continuous |
+| Alert validation | Occasional manual | Periodic; recommended: unit test + simulation in staging before activation | Continuous + automation; recommended: automated unit test + simulation |
 | Proportionality by domain | Structured logging outside the instance + catalogue of critical events + basic mapping | Matrix applied; SIEM and alerts implemented | Matrix applied + continuous review with metrics |
 | Regulatory traceability | Basic mapping | Mapping + documented evidence | Mapping + evidence + metrics + continuous audit |
 | Backups and recovery | Backups outside the source system; annual restore | Isolated or immutable copy; RTO/RPO and procedure; half-yearly restore | Separate failure domain; quarterly restore; recovery exercised annually |

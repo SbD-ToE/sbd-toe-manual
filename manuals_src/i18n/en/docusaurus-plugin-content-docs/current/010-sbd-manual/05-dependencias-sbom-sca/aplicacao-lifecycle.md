@@ -7,16 +7,16 @@ genia: us-format-normalization
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/05-dependencias-sbom-sca/aplicacao-lifecycle.md
-  source_sha256: f50f66ddd032446825ac7481b4745fc7d124d0f53f1d5313e99fc285c9d68666
-  source_commit: a809c27344ecff19eb3c433af86e6e35870c7a3f
-  target_sha256: 18165ecc68bb2356abe1c565672d81b6e9b0798c0465c1af110fe697d4615986
-  engine: claude-opus-5-5
+  source_sha256: bbcaeb8bd4532015d41b7b1d39ebfc64c6b81ab9835dced0be16eb9291f362f0
+  source_commit: 41e694f743ba76790374bbeb114bd85b8dbf540f
+  target_sha256: 61cced1b65aae6d8264ce8c3229b2e3c1ca3ef4b8eeb6de97812d9be1998f796
+  engine: claude-fable-5-2
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, avaliacao, chapter_role, como_fazer, cra_pde, cycle_iteration, eu_startups, framework_source_corpus, lifecycle_phase, mcp, papel_suporte, practitioner_manual, provenance, role_juridico, role_tech_lead, spdx_license_list, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: d5598748aa1cd99854b69ede4512d3a9da39947642fa65e01f378dd818897a77
-  translated_at: 2026-11-28T11:32:58Z
-  stamped_at: 2026-11-28T11:32:58Z
+  translated_at: 2026-11-30T15:21:35Z
+  stamped_at: 2026-11-30T15:21:35Z
   reviewed_by: null
 ---
 
@@ -134,7 +134,7 @@ As **DevOps / SRE**, I want to **generate an SBOM in every build**, so that ther
 | Level | Mandatory? | Adjustments |
 |---|---|---|
 | L1 | Yes | Basic SBOM |
-| L2 | Yes | Complete SBOM, included in the release |
+| L2 | Yes | Complete SBOM, signed (Policy 11 §5.1), included in the release |
 | L3 | Yes | Signed SBOM + integrity verification
 
 **Integration into the SDLC.**
@@ -165,7 +165,7 @@ As an **AppSec Engineer**, I want to **run automatic SCA in the pipelines**, so 
 **Checklist.**
 - [ ] SCA scanner integrated (e.g. Dependency‑Check/Trivy/Grype)  
 - [ ] Findings documented and triaged  
-- [ ] Automatic blocking of Critical CVEs (L1), High/Critical (L2) and Medium+ (L3)
+- [ ] Automatic blocking of High/Critical CVEs (L1 and L2) and Medium+ (L3)
 
 :::
 
@@ -176,7 +176,7 @@ As an **AppSec Engineer**, I want to **run automatic SCA in the pipelines**, so 
 **Proportionality by risk.**
 | Level | Policy |
 |---|---|
-| L1 | Block Critical |
+| L1 | Block High/Critical |
 | L2 | Block High/Critical |
 | L3 | Block Medium+
 
@@ -404,8 +404,8 @@ As **DevOps/Developer**, I want **update bots with impact assessment**, so that 
 - [ ] Labels (`no-impact`, `requires-human`) and *routing* to reviewers  
 - [ ] *Canary/rollout* defined (L3)
 - [ ] At L2/L3: named owner of the bot declared, the Tech Lead who maintains its configuration (Policy 13 §10)
-- [ ] At L2/L3: scope of the bot's permissions declared (repositories and permitted operations)
-- [ ] At L2/L3: revocation of the bot's access tested, with a record of the test
+- [ ] At L2/L3 (recommended): scope of the bot's permissions declared (repositories and permitted operations)
+- [ ] At L2/L3 (recommended): revocation of the bot's access tested, with a record of the test
 
 :::
 
@@ -938,14 +938,14 @@ One of the fundamental aspects in **Ch. 12 - Monitoring and Operations.** is pre
 
 | Practice | L1 | L2 | L3 |
 |---------|----|----|----|
-| SBOM | Basic per build | Complete per release | Signed + integrity + provenance |
+| SBOM | Basic per build | Complete per release, signed (Policy 11 §5.1) | Signed + integrity + provenance |
 | Runtime inventory | Recommended | Mandatory | Continuous + *drift* detection |
-| SCA | Block Critical | Block High/Critical | Block Medium+ + active CVE feed |
+| SCA | Block High/Critical | Block High/Critical | Block Medium+ + active CVE feed |
 | Alerts for deployed CVEs | Manual, with triage within the SLA by severity | Automatic per environment | Automatic + correlation and escalation |
 | Version pinning | Mandatory (*lockfile* + hash) | Mandatory | Mandatory + provenance validation |
 | Exceptions / VEX | Formal (justification, compensating control, approver and deadline) | Formal + periodic review | Formal + automatic revalidation |
 | Internal repository | Recommended | Mandatory | Mandatory + signature and *provenance attestation* |
-| Copied libraries | Prohibited (policy) | Periodic audit | CI/CD enforcement + blocking |
+| Copied libraries | Prohibited (policy) | Periodic audit + CI/CD blocking | CI/CD enforcement + blocking |
 | Audit of copied libs | Documented policy; monthly | Automatic scanner; fortnightly + CI/CD blocking | Automatic scanner; weekly + CI/CD blocking |
 | Licence validation | Manual, ad hoc | Automatic with alert | Automatic with blocking (except formal exceptions) |
 | Bots / patching automation | Optional | Active + *auto-merge* only for *patch*/security with green *gates*, a traceable record and declared in the policy; *minor/major* with human review | Active + *impact analysis*, *canary* and rollback |

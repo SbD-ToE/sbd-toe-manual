@@ -7,16 +7,16 @@ genia: us-format-normalization
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/13-formacao-onboarding/aplicacao-lifecycle.md
-  source_sha256: fee68be7d5db3bf81cf34d4d27ee680cfb1fe392b5721d10716eac58f7a58cb1
-  source_commit: 3b5fd490020641ff855e5b8f37822a8a98c6c279
-  target_sha256: 370d73f64b38dddd016524240afe7df65f867e179c082ffca4ba84fc52a4ae9a
-  engine: claude-opus-5-5
+  source_sha256: df61c3329632f77b532676a035b57e45b19dbbe0d7238852a12d3a0f98b7c940
+  source_commit: 41e694f743ba76790374bbeb114bd85b8dbf540f
+  target_sha256: 1e9dbe99e98c738e2fcd2e09e80fd09f258d653459f05f819c755491cdf7755b
+  engine: claude-fable-5-2
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, avaliacao, capacitacao, chapter_role, como_fazer, cycle_iteration, eu_startups, lifecycle_phase, mapping, mcp_reading_programa, papel_suporte, practitioner_manual, programme_line, risk_level, role_rh_peopleops, role_tech_lead, slug_threat_modeling, threat, traceability, transversal, trilho_formativo, v1_entity_tmr_peer_review, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: b6d3ed1cc1f06e90f86d867bd8af73244af390928f29d67318e1f3603503f9cb
-  translated_at: 2026-11-28T11:35:33Z
-  stamped_at: 2026-11-28T11:35:33Z
+  translated_at: 2026-11-30T15:21:23Z
+  stamped_at: 2026-11-30T15:21:23Z
   reviewed_by: null
 ---
 
@@ -152,7 +152,7 @@ As a **Champion**, I want **to mentor and evangelise the team**, so that **the c
   **Then** the champion supports and guides the team  
 - **Given** the planning of an iteration (Sprint Planning, in Scrum) in a team with a designated Champion  
   **When** the planning is closed  
-  **Then** the Champion confirms that the security stories in the backlog have been considered  
+  **Then** the Champion confirms that the security stories in the backlog have been considered (recommended)  
 
 **Checklist.**  
 - [ ] Champion appointed per team  
@@ -175,7 +175,7 @@ As a **Champion**, I want **to mentor and evangelise the team**, so that **the c
 **Integration into the SDLC.**  
 | Phase | Trigger | Responsible | SLA |
 |------|---------|-------------|-----|
-| Planning | Planning of each iteration (Sprint Planning, in Scrum), when there is a designated Champion | Security Champion | Security stories in the backlog considered before the planning is closed |
+| Planning | Planning of each iteration (Sprint Planning, in Scrum), when there is a designated Champion | Security Champion | Recommended: security stories in the backlog considered before the planning is closed |
 | Continuous cycle | Monthly | Security Champion + AppSec Engineer | Monthly meeting confirmed |
 
 **Useful links.**  

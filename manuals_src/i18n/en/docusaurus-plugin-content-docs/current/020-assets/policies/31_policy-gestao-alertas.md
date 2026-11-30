@@ -8,16 +8,16 @@ sidebar_position: 31
 translation:
   source_locale: pt
   source_path: 020-assets/policies/31_policy-gestao-alertas.md
-  source_sha256: 6d7cd6f1e10a26358a6d9af4c2eb568f952b12a98e97d2380699922bc97d348f
-  source_commit: 232525e0dcc4d471dd8fd05dbda57c4dc55449f2
-  target_sha256: 35bc9cf544f5c538088b02ad346baa33da10708e63868c23229ff3e4f6ae6af2
-  engine: claude-opus-5-5
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: 740bf440657434f2680e8b3e2e5b7f069a9b07bceba4d9fc3fab698ab88c4a2f
+  source_sha256: c3721cea7a150a460b7d0c7110df3729936542ae302d1b349ea8747c9a0bd5d8
+  source_commit: 41e694f743ba76790374bbeb114bd85b8dbf540f
+  target_sha256: c537f1cae3a76f750970daca5c669aa6cc81f7fb0c48c81cdf3566e97cd328f8
+  engine: claude-fable-5-2
+  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [candidate, cycle_iteration, lifecycle_phase, role_tech_lead, sbdtoe_sbd, validation_evaluation]
   glossary_sha256: 2a1aec2b8df0d113d9b78d4d74cfeadd3d3ce4d2e261f34113410568d18bca8e
-  translated_at: 2026-09-27T07:30:12Z
-  stamped_at: 2026-09-27T07:30:12Z
+  translated_at: 2026-11-30T15:21:17Z
+  stamped_at: 2026-11-30T15:21:17Z
   reviewed_by: null
 ---
 
@@ -60,7 +60,7 @@ All alerts must be classified by severity, which determines the response SLA and
 
 ## 4. Mandatory runbooks {#4-runbooks-obrigatórios}
 
-Each configured alert must have an associated **runbook** that guides the response:
+Each configured alert must have an associated **runbook** that guides the response (mandatory at L2/L3; recommended at L1):
 
 | Minimum runbook content | Description |
 |---|---|

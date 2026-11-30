@@ -7,16 +7,16 @@ genia: us-format-normalization
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/04-arquitetura-segura/aplicacao-lifecycle.md
-  source_sha256: f605aa1a9db1d55332af72c0e545ede8db94495be338a3f7d1d1fdfc3c26a8e4
-  source_commit: e4cfbae0c33dd9cec2357ddf40dd5d416194267a
-  target_sha256: 157890126e1453ea3ca8159d4df8f7189c2bc2df7eb7875bd7d6c3136ca7dd2a
-  engine: claude-opus-5-5
+  source_sha256: 185fa4883fe26738233b182d6752dc08b4d7dc3a5053b92ec74a4141a4435b81
+  source_commit: 41e694f743ba76790374bbeb114bd85b8dbf540f
+  target_sha256: 2371ed3c3eb01452a5199e4ca1eeb673d88b2471927552cf88e3afe5ddf1d024
+  engine: claude-fable-5-2
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, audit_trail, avaliacao, chapter_role, como_fazer, cycle_iteration, deterministic, discipline, eu_ai_human_oversight, eu_startups, layer, lifecycle_phase, llm, papel_suporte, plain_rag, provenance, requirement_runtime, risk_level, segregacao_de_funcoes, slug_threat_modeling, threat, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: e49cd7d1eb54ff3fbcce783a833c557661e14a542d4560d8cf25df84a0188d50
-  translated_at: 2026-11-27T22:27:56Z
-  stamped_at: 2026-11-27T22:27:56Z
+  translated_at: 2026-11-30T15:21:38Z
+  stamped_at: 2026-11-30T15:21:38Z
   reviewed_by: null
 ---
 
@@ -318,7 +318,7 @@ As a **Developer**, I want to update the architectural baseline when significant
 **Proportionality by risk.**
 | Level | Mandatory? | Adjustments |
 |---|---|---|
-| L1 | Yes | Relevant structural changes only; architecture diagram updated (ARC-010) |
+| L1 | Yes (the diagram only) | Only the updated architecture diagram (ARC-010) is mandatory; the rest is recommended, on relevant structural changes |
 | L2 | Yes | All significant changes |
 | L3 | Yes | All + independent review where applicable |
 
@@ -491,7 +491,7 @@ As **Product Owner + AppSec Engineer**, I want to manage architectural exception
 **Exception in this domain.**
 | Field | In this domain |
 |---|---|
-| Trigger | Requirement `ARC-001`…`ARC-013` that the architecture does not meet (phased migration, legacy component, business decision) |
+| Trigger | Requirement `ARC-001`…`ARC-015` that the architecture does not meet (phased migration, legacy component, business decision) |
 | Technical mechanism | ADR with the decision, the reversal conditions and the exception ID; the exception appears in the architecture traceability matrix |
 | Typical compensating mitigation | Segmentation, controls in another layer, reinforced monitoring of the affected flow |
 | Evidence | `excecao-arquitetura.md`, ADR, tests or configurations that prove the compensation |
@@ -795,7 +795,7 @@ As a **Software Architect** and **AppSec Engineer**, I want to validate that the
 | Level increase | Promotion A2→A3 or A3→A4 | AppSec Engineer (+ GRC / Compliance at A3; + CISO at A4) | Before the new activation |
 | Periodic review | `review_cadence` of the *mandate* | AppSec Engineer | According to cadence (annual A2; half-yearly A3; quarterly A4) |
 
-> **Reference:** For an agent, the authorisation of an irreversible action follows the autonomy level of the *mandate*, and not the L1–L3 levels of [11-US-16](/sbd-toe/sbd-manual/deploy-seguro/aplicacao-lifecycle#us-16---separação-entre-ação-automática-e-autorização-irreversível): per destructive action at A2, after the fact and within the agreed *scope* at A3, and by the *mandate* at A4 ([levels A0–A4](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#niveis-autonomia); Policy 38 §8). The principle of separating the automatic action from the recorded human authorisation is the same as in 11-US-16, [07-US-18](/sbd-toe/sbd-manual/cicd-seguro/aplicacao-lifecycle#us-18---não-repúdio-e-ownership-de-promoções-ações-irreversíveis) and [12-US-18](/sbd-toe/sbd-manual/monitorizacao-operacoes/aplicacao-lifecycle#us-18---governação-de-automação-soar-e-kill-switch-de-alertas).
+> **Reference:** For an agent, the authorisation of an irreversible action follows the autonomy level of the *mandate*, and not the L1–L3 levels of [11-US-16](/sbd-toe/sbd-manual/deploy-seguro/aplicacao-lifecycle#us-16---separação-entre-ação-automática-e-autorização-irreversível): per destructive action at A2, after the fact and within the agreed *scope* at A3, and by the *mandate* at A4 ([levels A0–A4](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#niveis-autonomia)). The principle of separating the automatic action from the recorded human authorisation is the same as in 11-US-16, [07-US-18](/sbd-toe/sbd-manual/cicd-seguro/aplicacao-lifecycle#us-18---não-repúdio-e-ownership-de-promoções-ações-irreversíveis) and [12-US-18](/sbd-toe/sbd-manual/monitorizacao-operacoes/aplicacao-lifecycle#us-18---governação-de-automação-soar-e-kill-switch-de-alertas).
 
 **Useful links.**
 - 🔗 [`ARC-015` — agent as an isolated *principal*](./addon/catalogo-requisitos-arquitetura#arc-015)

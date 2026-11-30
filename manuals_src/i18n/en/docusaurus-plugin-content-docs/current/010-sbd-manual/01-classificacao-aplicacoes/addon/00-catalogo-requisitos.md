@@ -8,16 +8,16 @@ sidebar_position: 0
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/01-classificacao-aplicacoes/addon/00-catalogo-requisitos.md
-  source_sha256: 11eacf25b9f79bf870d3ad05ea0a1855838c39aab61d72adcd090da67e227613
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
-  target_sha256: 7d599623e43e27e749bc273980c144577568ac802ad1ed155242fb4db9e07af7
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
-  glossary_keys: [avaliacao, cycle_iteration, gap_family, lifecycle_phase, mapping, practitioner_manual, requirement_runtime, risk_level, role_tech_lead, sbdtoe_sbd, threat, traceability]
-  glossary_sha256: 971b5afd2a4c6c7ac1e643632a85e72e577358de49494558bb65f67a7800b232
-  translated_at: 2026-09-25T20:18:43Z
-  stamped_at: 2026-09-26T18:32:42Z
+  source_sha256: 1ddac7183fa1485d69e516768e678566622151656e93f7d3841005757a266b4e
+  source_commit: 41e694f743ba76790374bbeb114bd85b8dbf540f
+  target_sha256: ac3082f7adeb89549bafc3fe0e030357fcd3ec86600cac4127a7b8bc48e5607e
+  engine: claude-fable-5-2
+  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
+  glossary_keys: [alcada, avaliacao, cycle_iteration, gap_family, lifecycle_phase, mapping, practitioner_manual, requirement_runtime, risk_level, role_tech_lead, sbdtoe_sbd, threat, traceability]
+  glossary_sha256: 4bc5334417999ba9f272653d5bc738f8eda74cec757e25776aae82ba933b4934
+  translated_at: 2026-11-30T15:21:40Z
+  stamped_at: 2026-11-30T15:21:40Z
   reviewed_by: null
 ---
 
@@ -64,7 +64,7 @@ Requirements that ensure each application has a formal criticality classificatio
 | CLA-004 | Reclassification criteria documented and monitored | ✔ | ✔ | ✔ | Explicit reclassification criteria are documented: new sensitive data flows, integration with systems of higher criticality, exposure to new regulatory contexts, a relevant security incident or a change in the threat model; each criterion has an associated review trigger. |
 | CLA-005 | Periodic classification review cycle differentiated by level | ✔ | ✔ | ✔ | L1 applications are reviewed annually, L2 every six months, L3 quarterly; each review produces traceable evidence with date, reviewer and conclusion; when the classification is maintained, the justification is documented; an overdue review is treated as an active non-conformity. |
 | CLA-006 | Classification reassessment after a significant change event | ✔ | ✔ | ✔ | After a significant change — new critical integration, change in exposure, security incident or relevant regulatory change — the classification is reassessed within a maximum of 30 days; the reassessment is traceable to the event that triggered it and to the person responsible who conducted it. |
-| CLA-007 | Residual risk with formalised compensation, owner and TTL | - | ✔ | ✔ | When the classification results in partially applied controls (accepted deviation), the residual risk is documented with explicit compensation, exception owner, resolution deadline and expiry date; an expired exception without renewal is treated as an active non-conformity and reported to the security owner. |
+| CLA-007 | Residual risk with formalised compensation, owner and TTL | ✔ | ✔ | ✔ | When the classification results in partially applied controls (accepted deviation), the residual risk is documented with explicit compensation, exception owner, resolution deadline and expiry date; an expired exception without renewal is treated as an active non-conformity and reported to the security owner. At L1, a simplified record is enough, approved by the approval authority of Policy 03 §7. |
 | CLA-008 | Application inventory kept up to date and accessible for audit | ✔ | ✔ | ✔ | A central inventory or GRC exists with a record of each application, including current classification level, date of last review, security owner and compliance status; the inventory is updated after each classification change or transfer of responsibility; accessible for audit without manual preparation. |
 
 ---

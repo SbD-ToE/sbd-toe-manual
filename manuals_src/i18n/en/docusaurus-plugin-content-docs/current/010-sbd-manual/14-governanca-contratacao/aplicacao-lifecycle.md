@@ -7,16 +7,16 @@ genia: us-format-normalization
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/14-governanca-contratacao/aplicacao-lifecycle.md
-  source_sha256: 0e030cf5a395233033cb6eb93ebcc2690dead611461065f60be3871c86da4dde
-  source_commit: 95ad1f532d50ca70b17860a33611d9fe5e698d54
-  target_sha256: ddf79a02ca4b40fef36eb9c11f82766fde91fcc69daedd0e0ad62632ecce43c9
-  engine: claude-opus-5-5
+  source_sha256: 3e6012fd7c34406dfec6edc936943ed4a1c9a7b96afd57ae42db627b0b5d2155
+  source_commit: 41e694f743ba76790374bbeb114bd85b8dbf540f
+  target_sha256: 86b251be2059ff0b391d838025f931d19a0f016dead633031b3572785a7deaae
+  engine: claude-fable-5-2
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, audit_trail, avaliacao, chapter_role, como_fazer, cra_actively_exploited_vulnerability, cycle_iteration, eu_startups, lifecycle_phase, maturity, mcp_reading_programa, nis2_significant_incident, papel_suporte, practitioner_manual, programme_line, provenance, requirement_runtime, risk_level, role_juridico, role_procurement, role_rh_peopleops, role_tech_lead, sbdtoe_sbd, slug_threat_modeling, threat, traceability, transversal, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 6317d1df5c40b0020380a44b5a2cb68b4b00fa65cc30421084885be2baa483df
-  translated_at: 2026-11-27T22:28:09Z
-  stamped_at: 2026-11-27T22:28:09Z
+  translated_at: 2026-11-30T15:21:21Z
+  stamped_at: 2026-11-30T15:21:21Z
   reviewed_by: null
 ---
 
@@ -67,7 +67,7 @@ As a **Developer** (proposer), I want to submit security exceptions through a fo
 
 **Acceptance criteria (DoD).**  
 - [ ] Exception recorded in a GRC tool with mandatory fields: application, risk (L1–L3), missing control, justification, compensation, owner  
-- [ ] Approval authority determined automatically by level and by severity, in line with Policy 05 §6; whoever requests does not approve  
+- [ ] Approval authority determined automatically by level and by severity, in line with Policy 05 §6; whoever requests the exception does not approve it ([role incompatibility](/sbd-toe/sbd-manual/fundamentos/roles-responsabilidades/intro))  
 - [ ] Formal approval received (digital signature or timestamp record)  
 - [ ] Revalidation schedule created and owner notified (15 days before expiry, or at the midpoint of the TTL if it is shorter than 30 days)  
 - [ ] Mitigation issue created in the security backlog for the next release  
@@ -130,7 +130,7 @@ As **Legal + Procurement**, I want **to include SbD-ToE clauses in contracts**, 
 - [ ] Compliance monitoring  
 - [ ] Clauses reviewed at each contract renewal (GOV-006)  
 - [ ] Record of the clauses applied per active contract, proportional to the level (GOV-006)  
-- [ ] At L2 and L3, SaaS and API suppliers with a clause for prior notification of material changes and of discontinuation (Policy 33 §4.2)  
+- [ ] Recommended at L2 and L3: SaaS and API suppliers with a clause for prior notification of material changes and of discontinuation (Policy 33 §4.2)  
 
 :::
 
@@ -139,7 +139,7 @@ As **Legal + Procurement**, I want **to include SbD-ToE clauses in contracts**, 
 **Proportionality.**  
 | L1 | L2 | L3 |
 |----|----|----|
-| Mandatory (minimum clauses) | Mandatory + prior notification of changes (SaaS and API) | Mandatory + audits + prior notification of changes (SaaS and API) |
+| Mandatory (minimum clauses) | Mandatory; prior notification of changes recommended (SaaS and API) | Mandatory + audits; prior notification of changes recommended (SaaS and API) |
 
 **Integration into the SDLC.**
 | Phase | Trigger | Responsible | SLA |
@@ -287,7 +287,7 @@ As a **Procurement Officer**, I want **to execute the formal supplier validation
 - [ ] Technical analysis by the AppSec Engineer documented  
 - [ ] Formalised decision (Approval / Rejection / Exception) recorded in GRC  
 - [ ] Supplier Owner designated and notified  
-- [ ] At L3: approval conditional on an SBOM (developed software), an incident notification SLA and a formal right-to-audit clause (GOV-007; Policy 33 §3.1 and §4.2)  
+- [ ] At L3: approval conditional on an SBOM (developed software), an incident notification SLA and a formal right-to-audit clause (GOV-007; Policy 33 §3.1, §4.1 and §4.2)  
 
 :::
 
@@ -1156,7 +1156,7 @@ As an **AppSec Engineer**, with **GRC / Compliance**, I want to publish a vulner
 | Practice | L1 | L2 | L3 |
 |---------|----|----|----|
 | Formal exceptions with approval authorities | Mandatory (formal record; approval authority of Policy 05 §6) | Mandatory | Mandatory |
-| Contractual clauses | Mandatory (minimum clauses) | Mandatory + prior notification of changes (SaaS and API) | Mandatory + audits + prior notification of changes (SaaS and API) |
+| Contractual clauses | Mandatory (minimum clauses) | Mandatory; prior notification of changes recommended (SaaS and API) | Mandatory + audits; prior notification of changes recommended (SaaS and API) |
 | Continuous supplier validation | Optional | Mandatory (annual) | Mandatory |
 | Organisational traceability | Basic | Mandatory | Mandatory |
 | Governance KPIs | Basic | Mandatory | Mandatory |
@@ -1170,7 +1170,7 @@ As an **AppSec Engineer**, with **GRC / Compliance**, I want to publish a vulner
 | Centralised checklist per chapter | Basic | Mandatory | Mandatory |
 | Post-onboarding supplier reassessment | Annual | Annual / critical event | Half-yearly / critical event |
 | **Technical preparation of contractors** | Basic | Mandatory | Mandatory + validated quiz |
-| **Pre-access training track** | Basic | Mandatory + 80% score | Mandatory + 80% score |
+| **Pre-access training track** | Recommended (proportional to the access profile) + mandatory statement of responsibility and confidentiality | Mandatory + 80% score | Mandatory + 80% score |
 | **Secure offboarding** | Basic | Mandatory | Mandatory + audit trail |
 | **Continuous supplier monitoring** | No | Recommended | Mandatory |
 | **Periodic access review (contractors, internal, privileged)** | Contractors half-yearly; internal annual; privileged quarterly | Contractors and privileged quarterly; internal half-yearly | Quarterly |

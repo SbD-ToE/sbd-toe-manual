@@ -8,16 +8,16 @@ sidebar_position: 3
 translation:
   source_locale: pt
   source_path: 020-assets/policies/03_policy-aceitacao-risco.md
-  source_sha256: c593449fe8f7f21d393a60f2b1f78faa6766b16a6a4d665c31fa29f59ae10af8
-  source_commit: 036d74010f423f247be988e4a417375c74edb9d9
-  target_sha256: 038850aecfd1534fa495d43b3dc40e6bbb6a8d274cdd65ccca678a79d58e27ab
-  engine: claude-opus-5-5
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: 740bf440657434f2680e8b3e2e5b7f069a9b07bceba4d9fc3fab698ab88c4a2f
+  source_sha256: ddb83335bb7e5a83ba330c91d54239618e62a3e4292609ad0f9bebe50ff4b164
+  source_commit: 41e694f743ba76790374bbeb114bd85b8dbf540f
+  target_sha256: 2d2d5d84b2306636307cc18167fa8b9409b37f2ce1124e1a1167e67d3216dce2
+  engine: claude-fable-5-2
+  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, cycle_iteration, mcp_reading_programa, programme_line, requirement_runtime, risk_level, role_tech_lead, sbdtoe_sbd, threat, traceability]
   glossary_sha256: 034cc5d6d8d631cc594516f3ebe34bab806bce90df395766cab2e6dbdfddceb2
-  translated_at: 2026-09-27T07:54:07Z
-  stamped_at: 2026-09-27T07:54:07Z
+  translated_at: 2026-11-30T15:21:14Z
+  stamped_at: 2026-11-30T15:21:14Z
   reviewed_by: null
 ---
 
@@ -123,7 +123,7 @@ Findings of **Critical** severity may not be accepted as residual risk at any le
 |---|---|---|---|
 | Low | Tech Lead | AppSec Engineer | AppSec Engineer |
 | Medium | AppSec Engineer | AppSec Engineer | AppSec Engineer + GRC |
-| High | AppSec Engineer | AppSec Engineer + Management | CISO |
+| High | AppSec Engineer | AppSec Engineer + Product Owner | CISO |
 | Critical | Not recommended - remediation plan mandatory | Not acceptable without CISO | Not acceptable |
 
 ---

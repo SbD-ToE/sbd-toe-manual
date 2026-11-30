@@ -7,16 +7,16 @@ genia: us-format-normalization
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/03-threat-modeling/aplicacao-lifecycle.md
-  source_sha256: 537fb35700fec7b9ffc7d64459e84169e593bdc79fc29281b60609aed22bef5a
-  source_commit: e4cfbae0c33dd9cec2357ddf40dd5d416194267a
-  target_sha256: c1c50c429b299445a32bc7e2c4930c8cd81c45c2757c88a296d384a3a430ba43
-  engine: claude-opus-5-5
+  source_sha256: 0e9e38767947cb373c26de2189f21d89cbe95c15395ce795a7392d729adf3010
+  source_commit: 41e694f743ba76790374bbeb114bd85b8dbf540f
+  target_sha256: 4246e6cfbc9e9b8b572cc42f8ee6c76a8c96ee4e68458ea60b07c4c1a56147d7
+  engine: claude-fable-5-2
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, audit_trail, avaliacao, chapter_role, como_fazer, cycle_iteration, deterministic, eu_reasonably_foreseeable_misuse, eu_startups, framework_source_corpus, gap_family, lifecycle_phase, llm, mapping, papel_suporte, plain_rag, practitioner_manual, requirement_runtime, risk_level, role_juridico, role_juridico_dpo, role_tech_lead, slug_threat_modeling, threat, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 6a1721932f7aa5389a64341743afad74960cbd1b24b02ee090f57ff3d2e5a3e8
-  translated_at: 2026-11-27T22:27:56Z
-  stamped_at: 2026-11-27T22:27:56Z
+  translated_at: 2026-11-30T15:21:31Z
+  stamped_at: 2026-11-30T15:21:31Z
   reviewed_by: null
 ---
 
@@ -733,7 +733,7 @@ As an **AppSec Engineer** and **Software Architects**, I want to explicitly ackn
 | Integration into CI/CD              | Not applicable                            | Non-blocking gate with alert and mandatory review (US-05) | Integrated, blocking automation                                 |
 | Accepted risk                     | Simplified record, mandatory when there is accepted risk | Documented                                    | Formal, approved by the approval authority of Policy 03 §7 and with a defined sunset |
 | Automation / Reuse         | Not applicable                            | Recommended (tool or script)             | Mandatory (centralised tool, continuous integration)       |
-| **LINDDUN analysis (privacy)**| Mandatory in lightweight form if there is personal data (THR-003) | Mandatory if there is personal data           | Mandatory if there is personal data, with review by the DPO        |
+| **LINDDUN analysis (privacy)**| Mandatory in lightweight form if there is personal data (THR-003) | Mandatory if there is personal data           | Always mandatory, with review by the DPO                          |
 
 ---
 

@@ -7,16 +7,16 @@ genia: us-format-normalization
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/09-containers-imagens/aplicacao-lifecycle.md
-  source_sha256: a730c2281f2b7feedef222c024cd816f1489e8d58a83855bd905ea501f88b10f
-  source_commit: e4cfbae0c33dd9cec2357ddf40dd5d416194267a
-  target_sha256: 3e7bf1211c257d52ce1cf2e534c51d10e527a5a934aaed4767d9f61caa631f91
-  engine: claude-opus-5-5
+  source_sha256: d1be739c5fad1c8e788ced75897a96c9e66adc8bfb4c0347579b349f895382de
+  source_commit: 41e694f743ba76790374bbeb114bd85b8dbf540f
+  target_sha256: ab597cc16d5e2a7ada680e80610c9449c33d6a154956722ec220550da1576236
+  engine: claude-fable-5-2
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, audit_trail, chapter_role, como_fazer, cra_support_period, cycle_iteration, discipline, eu_startups, lifecycle_phase, papel_suporte, practitioner_manual, provenance, risk_level, traceability, transversal, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 6f58a5b13b1fa16e30c9585ef5c10997d48d86c180492ada94730efb98e74adb
-  translated_at: 2026-11-27T22:28:01Z
-  stamped_at: 2026-11-27T22:28:01Z
+  translated_at: 2026-11-30T15:21:32Z
+  stamped_at: 2026-11-30T15:21:32Z
   reviewed_by: null
 ---
 
@@ -65,7 +65,7 @@ In this chapter, the automatic mechanisms (scanners, linters, policies, signatur
 - who decided (role and identity);
 - on the basis of which signals (links to logs/reports);
 - what the scope is (image/digest, namespace, workload);
-- at L2/L3, what the validity is (TTL / expiry condition);
+- what the validity is (TTL / expiry condition);
 - which compensating measures were applied (if there is an exception).
 
 User stories US-15 to US-17 operationalise these gates.
@@ -456,7 +456,7 @@ As **DevOps + AppSec**, I want to impose an allowlist of trusted registries and 
 | Level | Mandatory? | Adjustments |
 |---|---:|---|
 | L1 | Yes | Allowlist of approved sources for base images, with rejection of unapproved sources; warning for other untrusted registries; authenticated and traced access to the registry (CNT-011) |
-| L2 | Yes | Allowlist with blocking by origin; reference by digest mandatory (Policy 23 §3.1) |
+| L2 | Yes | Allowlist with blocking by origin; reference by digest mandatory (Policy 23 §3.1 for the base image; Policy 25 §3 for the artefact to be deployed) |
 | L3 | Yes | Restrictive allowlist + mandatory digest-only + verified signature |
 
 **Integration into the SDLC.**  
@@ -870,7 +870,7 @@ As **DevOps / SRE + AppSec Engineer**, I want to manage a catalogue of Golden Ba
 **Checklist.**  
 - [ ] Catalogue versioned in Git (image, digest/tag, owner, approval date, review, state: active/deprecated/revoked)
 - [ ] Minimum approval criteria documented (SBOM, scan, provenance where applicable, known EOL)
-- [ ] Review cadence defined (L2: quarterly; L3: monthly or upon an event)
+- [ ] Review cadence defined (L2: half-yearly; L3: monthly or upon an event)
 - [ ] Revocation process with triggers and communication (includes a rollback/patch plan)
 - [ ] Automatic blocking at L2/L3 for revoked bases (admission/pipeline gate)
 
@@ -1026,7 +1026,7 @@ As **DevOps / SRE + AppSec Engineer**, I want the weights of *self-hosted* model
   **Then** it validates the SHA-256 hash declared in the AI BOM and refuses to load if it diverges (recommended at L1)  
 - **Given** weights to be served in production in an L3 application  
   **When** the *inference runtime* loads them  
-  **Then** it verifies the signature or provenance of the weights and refuses to load if it is invalid or missing  
+  **Then** it is recommended that it verifies the signature or provenance of the weights and records the result (recommended practice, non-blocking)  
 - **Given** a *download* of weights from the *artefact registry*  
   **When** it occurs  
   **Then** it is limited to the runtimes' *service accounts* and authorised operators, with a record of who/when/environment  
@@ -1034,7 +1034,7 @@ As **DevOps / SRE + AppSec Engineer**, I want the weights of *self-hosted* model
 **Checklist.**  
 - [ ] Weights encrypted *at rest* with the key in the vault (not in clear on the *volume*)  
 - [ ] At L2/L3: SHA-256 hash declared in the AI BOM (`DEP-012`) and validated at runtime *startup* (recommended at L1)  
-- [ ] At L3: signature or provenance of the weights verified before serving  
+- [ ] At L3 (recommended): signature or provenance of the weights verified before serving  
 - [ ] Access to the weights *artefact registry* restricted to *service accounts* + operators (not the whole team)  
 - [ ] *Download* audit (who, when, which environment) — mandatory at L3 and for models under a licence with restrictions  
 
@@ -1047,13 +1047,13 @@ As **DevOps / SRE + AppSec Engineer**, I want the weights of *self-hosted* model
 **Proportionality L1–L3.**  
 | L1 | L2 | L3 |
 |----|----|----|
-| Encryption and hash at *startup* recommended; basic restricted access | Encryption *at rest* + hash at *startup* mandatory; access by *service account* | All of L2 + signature or provenance of the weights verified + mandatory *download* audit + rapid access revocation |
+| Encryption and hash at *startup* recommended; basic restricted access | Encryption *at rest* + hash at *startup* mandatory; access by *service account* | All of L2 + mandatory *download* audit + rapid access revocation; signature or provenance of the weights verified (recommended) |
 
 **Integration into the SDLC.**  
 | Phase | Trigger | Responsible | SLA |
 |------|---------|-------------|-----|
 | Build/Provisioning | Publication/update of weights in the registry | DevOps / SRE + AppSec Engineer | Before serving |
-| Production | Runtime *startup* | Runtime (automatic) | At L2/L3: blocking if the hash diverges; at L3, also without a valid signature or provenance |
+| Production | Runtime *startup* | Runtime (automatic) | At L2/L3: blocking if the hash diverges; at L3, verification of signature or provenance recommended (non-blocking) |
 
 **Useful links.** [Self-Hosted AI Inference](/sbd-toe/sbd-manual/containers-imagens/addon/self-hosted-inference)
 

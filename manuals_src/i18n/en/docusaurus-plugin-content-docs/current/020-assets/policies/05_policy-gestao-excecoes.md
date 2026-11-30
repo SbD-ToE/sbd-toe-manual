@@ -8,16 +8,16 @@ sidebar_position: 5
 translation:
   source_locale: pt
   source_path: 020-assets/policies/05_policy-gestao-excecoes.md
-  source_sha256: f374b428eefa3a65295272577c9fe6adf89f4c69255938ac87cc255bc73475c9
-  source_commit: b48b6504c7507bfe74f97c783cfe9af39315b828
-  target_sha256: fd9e5f87fab53a6a2750e27dbae3dd04b45e9594bdc897176de4e9d8a08df6ba
-  engine: claude-opus-5-5
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
+  source_sha256: 57116fc7cbb08f552ecf12b3895f8fbe422c48706bfdffc581f3f0515dead15e
+  source_commit: 41e694f743ba76790374bbeb114bd85b8dbf540f
+  target_sha256: c86330faf6208e3ece4f829b2b0f07bbf0a93831cb6009a21d7bc58c87089d73
+  engine: claude-fable-5-2
+  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, avaliacao, cycle_iteration, mcp_reading_programa, practitioner_manual, programme_line, requirement_runtime, risk_level, role_tech_lead, sbdtoe_sbd, transversal, validation_evaluation]
   glossary_sha256: a5302cbd5b98385fac17cd6ac1b703a0b26bf260a6ba51d8206b8655aee9bdad
-  translated_at: 2026-11-27T19:37:13Z
-  stamped_at: 2026-11-27T19:37:13Z
+  translated_at: 2026-11-30T15:21:13Z
+  stamped_at: 2026-11-30T15:21:13Z
   reviewed_by: null
 ---
 
@@ -202,7 +202,7 @@ The CI/CD pipeline and the release processes must, wherever possible, technicall
 | AppSec Engineer | Assess, approve and monitor exceptions; ensure effective mitigation |
 | GRC / Compliance | Maintain the centralised register; issue periodic reports; alert on upcoming TTLs |
 | CISO | Approve high-risk exceptions; oversee the exception management programme |
-| Product Management | Take part in decisions with a business impact; sign off exceptions that involve delivery trade-offs |
+| Product Owner | Take part in decisions with a business impact; sign off exceptions that involve delivery trade-offs |
 
 ---
 

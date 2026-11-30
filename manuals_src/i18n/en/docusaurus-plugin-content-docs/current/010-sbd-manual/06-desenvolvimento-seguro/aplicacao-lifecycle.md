@@ -7,16 +7,16 @@ genia: us-format-normalization
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/06-desenvolvimento-seguro/aplicacao-lifecycle.md
-  source_sha256: 7c962486672afe02804998013799c29c8699387c853ef86b739e3b083658e39b
-  source_commit: 922a7c7890b3260da7fdb23fd9f7f941465419fb
-  target_sha256: a5f56fd7a1e66b521527b6f0550e13b05f2f154f344a1f0005debb8cdf15edf5
-  engine: claude-opus-5-5
+  source_sha256: 9ba37e5c5b4462f40641c357dc0f36c1a24c51c41a0298ee525c79a1c316d95e
+  source_commit: 41e694f743ba76790374bbeb114bd85b8dbf540f
+  target_sha256: bf2ca1ed375cf99a794b3424ef12c52167916d93b405c6170d827d16085fa71a
+  engine: claude-fable-5-2
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, audit_trail, chapter_role, como_fazer, cra_support_period, cycle_iteration, discipline, eu_placing_on_market, eu_startups, framework_source_corpus, lifecycle_phase, mapping, practitioner_manual, provenance, requirement_runtime, risk_level, role_tech_lead, sbdtoe_sbd, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 02780acf6c9375a5023b945133fc0a158f822c2702f3cdbd93b5718e67e49a3a
-  translated_at: 2026-11-27T22:27:58Z
-  stamped_at: 2026-11-27T22:27:58Z
+  translated_at: 2026-11-30T15:21:26Z
+  stamped_at: 2026-11-30T15:21:26Z
   reviewed_by: null
 ---
 
@@ -238,7 +238,7 @@ As **DevOps / SRE**, I want to integrate linters and SAST into the pipeline, so 
 - [ ] Jobs configured in the pipeline  
 - [ ] Severity limits (*thresholds*) defined  
 - [ ] Reports archived immutably  
-- [ ] Build fails on Critical (L1), High/Critical (L2) and Medium+ (L3) findings, in accordance with Policy 17 §4.1  
+- [ ] Build fails on High/Critical (L1 and L2) and Medium+ (L3) findings, in accordance with Policy 17 §4.1  
 - [ ] The PR only progresses to “validated” when G2 is satisfied (CI/CD evidence)
 :::
 
@@ -249,7 +249,7 @@ As **DevOps / SRE**, I want to integrate linters and SAST into the pipeline, so 
 **Proportionality by risk.**
 | Level | Mandatory? | Adjustments |
 |-------|--------------|---------|
-| L1    | Yes          | Security linters + SAST blocking Critical findings |
+| L1    | Yes          | Security linters + SAST blocking High/Critical findings |
 | L2    | Yes          | Full SAST + severity *gating* (High/Critical blocking) |
 | L3    | Yes          | SAST + additional validations (IaC/DAST) |
 
@@ -548,7 +548,7 @@ As **Quality Assurance (QA)** and **DevOps / SRE**, I want to **centrally archiv
 - [ ] Evidence repository defined (preferably WORM)  
 - [ ] Automatic export per *build/release*  
 - [ ] Evidence index per application and *commit*  
-- [ ] Retention policy defined in accordance with Policy 06 §10: validation evidence package per *release* (index + signed export) 1 year at L1, 2 years at L2 and 3 years at L3; security reports per execution (SAST/DAST/SCA, fuzzing, image scan, IaC) 30 days, 90 days and 1 year; for products within the scope of the CRA, the evidence package is kept for at least 10 years after placing on the market or the support period, whichever is longer  
+- [ ] Retention policy defined (1 year at L1, 2 years at L2, 3 years at L3; for products within the scope of the CRA, at least 10 years after placing on the market or the support period, whichever is longer)  
 - [ ] Audited and controlled access
 :::
 
@@ -787,7 +787,7 @@ As an **AppSec Engineer**, I want the provenance of all incorporated code to be 
 **Proportionality L1–L3.**  
 | L1 | L2 | L3 |
 |----|----|----|
-| Provenance flagged; SAST with an AppSec-approved baseline and Critical blocking | Provenance identified + human review for non-internal origin; baseline approved by AppSec + thresholds per profile | + *policy-as-code* for the gate, periodic audit of the baseline and profiles, auditable retention of deviations |
+| Provenance flagged; SAST with an AppSec-approved baseline and High/Critical blocking | Provenance identified + human review for non-internal origin; baseline approved by AppSec + thresholds per profile | + *policy-as-code* for the gate, periodic audit of the baseline and profiles, auditable retention of deviations |
 
 **Integration into the SDLC.**  
 | Phase | Trigger | Responsible | SLA |
@@ -829,9 +829,9 @@ As a **Scrum Master / Team Lead**, I want **the team's Definition of Done to inc
 **Proportionality by risk.**
 | Level | Mandatory? | Adjustments |
 |-------|--------------|---------|
-| L1    | Yes          | Minimum requirements of the level (Ch. 02) |
-| L2    | Yes          | Minimum requirements of the level (Ch. 02) |
-| L3    | Yes          | Minimum requirements of the level (Ch. 02) |
+| L1    | Recommended  | Minimum requirements of the level (Ch. 02) |
+| L2    | Recommended  | Minimum requirements of the level (Ch. 02) |
+| L3    | Recommended  | Minimum requirements of the level (Ch. 02) |
 
 **Integration into the SDLC.**
 | Phase        | Trigger                                   | Responsible                                         | SLA |
@@ -873,7 +873,7 @@ As a **Scrum Master / Team Lead**, I want **the team's Definition of Done to inc
 | Guidelines | Upstream rules | Curated per stack | Audited and *policy-as-code* |
 | Code review | Basic checklist | Dual review | Dedicated review (includes AppSec when applicable) |
 | Dependencies | Simple validation | Formal validation | Traceable SBOM |
-| CI/CD | Security linters + SAST (Critical blocking) | Mandatory SAST (High/Critical blocking) | SAST + IaC/DAST + policies |
+| CI/CD | Security linters + SAST (High/Critical blocking) | Mandatory SAST (High/Critical blocking) | SAST + IaC/DAST + policies |
 | Exceptions | Simple record | Revalidation per sprint | Dual approval |
 | GenAI | Human review + SAST/SCA gates; optional record | + record, licences and constraints mandatory | Formal review with AppSec, licences and reinforced evidence |
 | Governance | Annual curation | Quarterly | Continuous and automated |
@@ -882,7 +882,7 @@ As a **Scrum Master / Team Lead**, I want **the team's Definition of Done to inc
 | Local Validations (US-12) | Mandatory (local security linter) | Mandatory | Mandatory + light SAST |
 | Dangerous Patterns (US-13) | Critical + High | Critical + High | Complete + education |
 | Metrics & Compliance (US-14) | Recommended | With alerts | Continuous + SLA |
-| Definition of Done (US-17) | Minimum requirements of the level (Ch. 02) | Minimum requirements of the level (Ch. 02) | Minimum requirements of the level (Ch. 02) |
+| Definition of Done (US-17) | Recommended: minimum requirements of the level (Ch. 02) | Recommended: minimum requirements of the level (Ch. 02) | Recommended: minimum requirements of the level (Ch. 02) |
 
 ---
 

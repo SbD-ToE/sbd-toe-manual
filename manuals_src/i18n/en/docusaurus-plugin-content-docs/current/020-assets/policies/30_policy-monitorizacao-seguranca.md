@@ -8,16 +8,16 @@ sidebar_position: 30
 translation:
   source_locale: pt
   source_path: 020-assets/policies/30_policy-monitorizacao-seguranca.md
-  source_sha256: eab02ea71c9952703df92e681a085326d1f92f544b2f44feb9811d013971f4ef
-  source_commit: dd613d67894f2b585927cbcec942859cd49a4dcb
-  target_sha256: 0d8566e6e7e0bad38aedeaee82824a69a116118eac46fc7ebb6c72d84c155bd1
-  engine: claude-opus-5-5
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
+  source_sha256: efb400de80ef40d8735070322d735ee2e41a40eb57449e06f5c9d1c8faecc100
+  source_commit: 47de65cc40f594cc7001975900e1e36853ad3674
+  target_sha256: 9626ef3c1943da63a28ddc7459cc1289527d0e4a0129bb8304f8d5ddb87aafbe
+  engine: claude-fable-5-2
+  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [framework_source_corpus, llm, requirement_runtime, risk_level, sbdtoe_sbd, threat, validation_evaluation]
   glossary_sha256: 36ddfa8729b4f13864bfaf945ad7615e7d3491e54ea8e6f62cd1fc0d7f49f9aa
-  translated_at: 2026-09-27T13:29:38Z
-  stamped_at: 2026-09-27T13:29:38Z
+  translated_at: 2026-11-30T15:40:05Z
+  stamped_at: 2026-11-30T15:40:05Z
   reviewed_by: null
 ---
 
@@ -200,7 +200,7 @@ Actionable signals feed IR (section 4 of this policy + Ch. 12 US-04) and the off
 | Risk level | 9.1 signals | 9.2 signals | 9.3 signals |
 |---|:--:|:--:|:--:|
 | L1 | Recommended for A1+ | Recommended | — |
-| L2 | Mandatory for A1+ | Mandatory | Recommended |
+| L2 | Mandatory for A1+ | Mandatory | Recommended; the `intent` ↔ action divergence detector is mandatory for A2+ agents ([`OPS-012`](/sbd-toe/sbd-manual/monitorizacao-operacoes/addon/catalogo-requisitos-operacoes#ops-012)) |
 | L3 | Mandatory for A1+ | Mandatory | Mandatory (corpus updated according to the *mandate* cadence) |
 
 ### 9.5 Anti-patterns {#95-anti-padrões}

@@ -7,16 +7,16 @@ genia: us-format-normalization
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/09-containers-imagens/aplicacao-lifecycle.md
-  source_sha256: d1be739c5fad1c8e788ced75897a96c9e66adc8bfb4c0347579b349f895382de
-  source_commit: 41e694f743ba76790374bbeb114bd85b8dbf540f
-  target_sha256: ab597cc16d5e2a7ada680e80610c9449c33d6a154956722ec220550da1576236
+  source_sha256: 01025e7f1ce2238042e2b1047bd94a62d0dd2095f22f5d08034374fba84b1d61
+  source_commit: 47de65cc40f594cc7001975900e1e36853ad3674
+  target_sha256: 476c89c6945cb9d9a0a282aa2e7cb24e4eb79f66e154398236787cb6ec555c96
   engine: claude-fable-5-2
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, audit_trail, chapter_role, como_fazer, cra_support_period, cycle_iteration, discipline, eu_startups, lifecycle_phase, papel_suporte, practitioner_manual, provenance, risk_level, traceability, transversal, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 6f58a5b13b1fa16e30c9585ef5c10997d48d86c180492ada94730efb98e74adb
-  translated_at: 2026-11-30T15:21:32Z
-  stamped_at: 2026-11-30T15:21:32Z
+  translated_at: 2026-11-30T15:40:15Z
+  stamped_at: 2026-11-30T15:40:15Z
   reviewed_by: null
 ---
 
@@ -870,7 +870,7 @@ As **DevOps / SRE + AppSec Engineer**, I want to manage a catalogue of Golden Ba
 **Checklist.**  
 - [ ] Catalogue versioned in Git (image, digest/tag, owner, approval date, review, state: active/deprecated/revoked)
 - [ ] Minimum approval criteria documented (SBOM, scan, provenance where applicable, known EOL)
-- [ ] Review cadence defined (L2: half-yearly; L3: monthly or upon an event)
+- [ ] Review cadence defined (L2: quarterly; L3: monthly or upon an event)
 - [ ] Revocation process with triggers and communication (includes a rollback/patch plan)
 - [ ] Automatic blocking at L2/L3 for revoked bases (admission/pipeline gate)
 
@@ -909,7 +909,7 @@ As **Release Manager/DevOps + AppSec**, I want the promotion of an image between
 - **Given** an image that is a candidate for promotion  
   **When** I promote it to PROD (all levels) or from DEV to QA (L2/L3)  
   **Then** there is a recorded explicit approval, referencing the digest, signals and justification
-- **Given** the target environment (QA/PROD) of an L2/L3 application  
+- **Given** the target environment (QA/PROD)  
   **When** the promotion is requested  
   **Then** the pipeline re-runs the minimum validations (policy compliance, signing/provenance where applicable, defined CVE thresholds)
 - **Given** an approved promotion  
@@ -919,7 +919,7 @@ As **Release Manager/DevOps + AppSec**, I want the promotion of an image between
 **Checklist.**  
 - [ ] Approval gate (manual step) before production at all levels, and between non-production environments at L2/L3, with the approver's identity and a mandatory comment
 - [ ] Promotion always by digest (immutable) and never by floating tag
-- [ ] At L2/L3: per-environment revalidation: policies, allowlist, thresholds, provenance where applicable
+- [ ] Per-environment revalidation: policies, allowlist, thresholds, provenance where applicable
 - [ ] Consolidated evidence (links to logs, reports, policy/admission entries)
 - [ ] Approval TTL (e.g. 30 days) and need for re-approval after relevant changes
 

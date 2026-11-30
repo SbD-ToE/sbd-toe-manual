@@ -7,16 +7,16 @@ genia: us-format-normalization
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/02-requisitos-seguranca/aplicacao-lifecycle.md
-  source_sha256: d4e2153019dd23a533be1189f73dc746058c920940fa6cbca15804048f938fcf
-  source_commit: 41e694f743ba76790374bbeb114bd85b8dbf540f
-  target_sha256: 8cd87b93042d3da730ec3e308bc8e6579f6b5dd848e8477cc1cbb55c7aa18434
+  source_sha256: 4fa9f31cd322f94cfbbe10a0c6604c91a3ee9ce77005444802fa04ba9dd7833a
+  source_commit: 47de65cc40f594cc7001975900e1e36853ad3674
+  target_sha256: ea784094743e7c9ae857f515cc9f653a311264cfa44db660c7d12fb0bb053872
   engine: claude-fable-5-2
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, audit_trail, avaliacao, chapter_role, como_fazer, cycle_iteration, discipline, esquema_regime, eu_startups, framework_source_corpus, layer, lifecycle_phase, mapping, maturity, papel_suporte, provenance, requirement_runtime, risk_level, role_tech_lead, schema, slug_threat_modeling, threat, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: ddd3171eddc8fe4f32074d42f73a51607e62bb6a39f4aa37bc7ed2667e40328f
-  translated_at: 2026-11-30T15:21:24Z
-  stamped_at: 2026-11-30T15:21:24Z
+  translated_at: 2026-11-30T15:40:11Z
+  stamped_at: 2026-11-30T15:40:11Z
   reviewed_by: null
 ---
 
@@ -514,7 +514,7 @@ As a **DevOps/SRE** and **Developer**, I want the CI/CD pipeline to run security
 **Proportionality by risk.**
 | Level | Mandatory? | Adjustments |
 |---|---|---|
-| L1 | Yes | SAST and SCA blocking Critical/High findings; basic SBOM per build |
+| L1 | Yes | SAST and SCA blocking Critical/High findings; basic SBOM per build (DST-004) |
 | L2 | Yes | SAST + SCA mandatory; thresholds configured; SBOM and signature (or hash) mandatory (DST-003, DST-004) |
 | L3 | Yes | SAST + SCA + DAST; strict gates; SBOM + signing mandatory |
 
@@ -873,7 +873,7 @@ As an **AppSec Engineer** and **Tech Lead**, I want each A2+ AI agent to declare
 |------|---------|-------------|-----|
 | Runtime | Destructive *tool-call* of an A2+ agent | Owner + AppSec Engineer | Before each execution; reconciliation after the fact |
 
-> **Reference:** For an agent, the authorisation of an irreversible action follows the autonomy level of the *mandate*, and not the L1–L3 levels of [11-US-16](/sbd-toe/sbd-manual/deploy-seguro/aplicacao-lifecycle#us-16---separação-entre-ação-automática-e-autorização-irreversível): per destructive action at A2, after the fact and within the agreed *scope* at A3, and by the *mandate* at A4 ([levels A0–A4](./addon/governanca-automatismos#niveis-autonomia)). The principle of separating the automatic action from the recorded human authorisation is the same as in 11-US-16, [07-US-18](/sbd-toe/sbd-manual/cicd-seguro/aplicacao-lifecycle#us-18---não-repúdio-e-ownership-de-promoções-ações-irreversíveis) and [12-US-18](/sbd-toe/sbd-manual/monitorizacao-operacoes/aplicacao-lifecycle#us-18---governação-de-automação-soar-e-kill-switch-de-alertas).
+> **Reference:** For an agent, the authorisation of an irreversible action follows the autonomy level of the *mandate*, and not the L1–L3 levels of [11-US-16](/sbd-toe/sbd-manual/deploy-seguro/aplicacao-lifecycle#us-16---separação-entre-ação-automática-e-autorização-irreversível): per destructive action at A2, after the fact and within the agreed *scope* at A3, and by the *mandate* at A4 ([levels A0–A4](./addon/governanca-automatismos#niveis-autonomia)). The principle of separating the automatic action from the recorded human authorisation is the same as in 11-US-16, [07-US-18](/sbd-toe/sbd-manual/cicd-seguro/aplicacao-lifecycle#us-18---não-repúdio-e-ownership-de-promoções-ações-irreversíveis) and [12-US-18](/sbd-toe/sbd-manual/monitorizacao-operacoes/aplicacao-lifecycle#us-18---governação-de-automação-soar-e-kill-switch-de-alertas). The autonomy level governs the agent's actions within the *mandate*; it does not replace the release and production deploy approvals of Policies 26 §4.1 and 25 §4: an agent approves neither the *go* nor the *deploy* to production.
 
 **Useful links.** [`REQ-AGN-*` catalogue (REQ-AGN-004)](./addon/governanca-automatismos#req-agn)
 

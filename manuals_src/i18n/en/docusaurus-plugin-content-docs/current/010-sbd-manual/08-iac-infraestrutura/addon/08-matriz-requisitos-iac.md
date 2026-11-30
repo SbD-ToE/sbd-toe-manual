@@ -8,16 +8,16 @@ sidebar_position: 8
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/08-iac-infraestrutura/addon/08-matriz-requisitos-iac.md
-  source_sha256: 4b5086f95b19a118ef654c4a8ea7dc872f8bcc2ee90878cf44ea7c1375332444
-  source_commit: 41e694f743ba76790374bbeb114bd85b8dbf540f
-  target_sha256: 47444aceb08855b914494e71065920c326150a20fa34fc5fae3bbce849828897
+  source_sha256: 09384f01990afed1d262919f68be95b763d22900f31f56451cca8afa4989ae35
+  source_commit: 47de65cc40f594cc7001975900e1e36853ad3674
+  target_sha256: 2ac6afb610eb9c500206d00a457efcb47a252f09746e6a880ce1d13327a9ac98
   engine: claude-fable-5-2
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, cycle_iteration, mapping, practitioner_manual, provenance, requirement_runtime, risk_level, sbdtoe_sbd, traceability, validation_evaluation]
   glossary_sha256: 5ed6ff523bd7119bea2a46958885b470078487445b3b52b12153f669bd3e7594
-  translated_at: 2026-11-30T15:21:41Z
-  stamped_at: 2026-11-30T15:21:41Z
+  translated_at: 2026-11-30T15:40:25Z
+  stamped_at: 2026-11-30T15:40:25Z
   reviewed_by: null
 ---
 
@@ -64,7 +64,7 @@ Requirements that guarantee that the IaC project is developed, versioned, valida
 | IAC-004 | Reused modules with a trusted origin and an immutable version | ✔ | ✔ | ✔ | Module references with a pinned semantic version or hash; no unversioned references (`latest`, `master`, `HEAD`); origin documented. |
 | IAC-005 | Complete history with versioning, tags and releases | ✔ | ✔ | ✔ | Git repository with intact history, semantic tags per release and release notes; no mandatory squash on main branches. |
 | IAC-006 | Formal naming, tagging and layout conventions | - | ✔ | ✔ | Linter or automated policy that validates naming conventions and mandatory tags; resources without mandatory identification tags are rejected. |
-| IAC-007 | Traceable and approved plan before any apply | - | ✔ | ✔ | PR with the `plan` output attached and reviewable; approval recorded before `apply`; evidence that the `apply` took place after approval and on the same `plan`. |
+| IAC-007 | Traceable and approved plan before any apply | ✔ | ✔ | ✔ | PR with the `plan` output attached and reviewable; approval recorded before `apply`; evidence that the `apply` took place after approval and on the same `plan`; at L1, only for production, with the approvers of Policy 22 §4.2. |
 | IAC-008 | Traceability file → resource → environment | - | ✔ | ✔ | Possible to identify, for any provisioned resource, the source IaC file, the environment and the pipeline that created it; evidence available at audit. |
 | IAC-009 | Automated enforcement of policies in the pipeline | - | - | ✔ | Policy rules (e.g. OPA/Rego, Sentinel) active in the pipeline; logs of blocking due to policy violations available; policy versioned with the code. |
 | IAC-010 | Plan artefacts and manifests versioned and hashed | - | ✔ | ✔ | Plans and manifests stored with a verifiable hash; integrity confirmed before the `apply`; artefacts not reusable across distinct environments. |

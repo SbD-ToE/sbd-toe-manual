@@ -6,16 +6,16 @@ tags: [tipo:aplicacao, ciclo-vida, classificacao, risco, user-stories, genia:us-
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/01-classificacao-aplicacoes/aplicacao-lifecycle.md
-  source_sha256: 627b238528b17dda46b0f271d74fdf6d840f93ba89b57d4c7fc4fd54ba1cf73c
-  source_commit: 3bf987173ef73636f7003fc51552dc0ee7411eac
-  target_sha256: 0f281021f0e711827193e9d625aa358c1e3700f4e44df7bc3e9048e3ddbfddcf
-  engine: claude-opus-5-5
+  source_sha256: c4d3b8c9ef9f4248fde456d1ebcc71968ab0eed640c193be13bd2459720ae3a1
+  source_commit: 47de65cc40f594cc7001975900e1e36853ad3674
+  target_sha256: af35f54091771edc00b2cc27fedad12947986cacb0fbfc6b44530bb729743abd
+  engine: claude-fable-5-2
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, audit_trail, avaliacao, chapter_role, como_fazer, cycle_iteration, deterministic, eu_startups, evidenciabilidade, framework_source_corpus, lifecycle_phase, mapping, maturity, normative_empirical, papel_suporte, practitioner_manual, provenance, requirement_runtime, risk_level, role_tech_lead, slug_threat_modeling, threat, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 1032e74773b044fac4877008ce8a2f6c7fec5f9ec44f42086b72780d211a1238
-  translated_at: 2026-11-28T11:35:31Z
-  stamped_at: 2026-11-28T11:35:31Z
+  translated_at: 2026-11-30T15:40:20Z
+  stamped_at: 2026-11-30T15:40:20Z
   reviewed_by: null
 ---
 
@@ -587,7 +587,7 @@ As a **GRC/Compliance** role, I want to consolidate **monthly/quarterly KPIs** o
 | L2 | Yes | Defined set of KPIs; monthly report to Tech Lead/AppSec and half-yearly to Executive Management/CISO; dashboard recommended (Policy 35 §2 and §5) |
 | L3 | Yes | Full KPIs; continuous dashboard and automatic alerts; quarterly report to Executive Management/CISO and half-yearly to the Auditors (Policy 35 §2 and §5) |
 
-**Reporting by audience.** No report may be less frequent than the cadence of the application's level, in the previous table.
+**Reporting by audience.**
 | Audience | Frequency | Minimum KPIs | Format |
 |---|---|---|---|
 | **Operations/AppSec** | Weekly (optional) | % classified, exceptions close to expiry, review delays | Internal dashboard |
@@ -733,7 +733,7 @@ As a **GRC/Compliance** role, I want **to block any risk acceptance that falls u
 **Proportionality L1–L3.**  
 | L1 | L2 | L3 |
 |----|----|----|
-| Apply the prohibitions; informal acceptance only outside the prohibited conditions | Prohibitions mandatory; acceptance with formal validation and record | Prohibitions mandatory; automatic refusal if dependent on a non-deterministic mechanism or without human review |
+| Apply the prohibitions; acceptance with a simplified record only outside the prohibited conditions | Prohibitions mandatory; acceptance with formal validation and record | Prohibitions mandatory; automatic refusal if dependent on a non-deterministic mechanism or without human review |
 
 **Integration into the SDLC.**  
 | Phase | Trigger | Responsible | SLA |

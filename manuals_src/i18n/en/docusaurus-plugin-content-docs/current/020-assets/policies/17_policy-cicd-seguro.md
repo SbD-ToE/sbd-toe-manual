@@ -8,16 +8,16 @@ sidebar_position: 17
 translation:
   source_locale: pt
   source_path: 020-assets/policies/17_policy-cicd-seguro.md
-  source_sha256: 262066b81620d512cc0f2e9890b83686982f3646036131bd7f94de74f1980140
-  source_commit: 41e694f743ba76790374bbeb114bd85b8dbf540f
-  target_sha256: 6f82b8e01ae8acc1b30d5710f5a640210caa075327facba1360f947113ce50c6
+  source_sha256: cd8593f6a99aea5eadd9259c47b7f6136671844a5ea146e2319d20ddac146baa
+  source_commit: 47de65cc40f594cc7001975900e1e36853ad3674
+  target_sha256: 9789c8a761cf1fe7792f851bcdd165bab923b525653cb3bad096906399d79941
   engine: claude-fable-5-2
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [framework_source_corpus, practitioner_manual, requirement_runtime, role_tech_lead, sbdtoe_sbd, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 3ab65579479763a74a25d09c08b15d3e952c3cfb3c97e236360972fe1b2e559c
-  translated_at: 2026-11-30T15:21:16Z
-  stamped_at: 2026-11-30T15:21:16Z
+  translated_at: 2026-11-30T15:40:07Z
+  stamped_at: 2026-11-30T15:40:07Z
   reviewed_by: null
 ---
 
@@ -76,7 +76,7 @@ The following gates must be configured in the pipeline, with documented threshol
 
 | Gate | L1 | L2 | L3 |
 |---|---|---|---|
-| **SBOM generation** per build | Mandatory (basic) | Mandatory (complete) | Mandatory (complete + signed) |
+| **SBOM generation** per build | Mandatory (basic) | Mandatory (complete + signed) | Mandatory (complete + signed) |
 | **Artefact signing** (Cosign or equivalent) | Recommended | Mandatory | Mandatory |
 | **Signature verification** before promotion | Mandatory: verified artefact hash (signing recommended; DPL-002) | Mandatory | Mandatory |
 | **Vulnerability scan of container images** | Blocks Critical | Mandatory | Mandatory |
@@ -113,7 +113,7 @@ The pipeline must implement physical or logical separation between environments 
 |---|---|---|---|
 | Separate environments with distinct credentials | Recommended | Mandatory | Mandatory |
 | Promotion to staging requires green CI + gates OK | Recommended | Mandatory | Mandatory |
-| Promotion to production requires human approval | Recommended | Mandatory | Mandatory (dual approval) |
+| Promotion to production requires human approval | Mandatory | Mandatory | Mandatory (dual approval) |
 | Promotion to production uses the immutable build artefact (no rebuild) | Recommended | Mandatory | Mandatory |
 | Automatic rollback available in the event of a health check failure | Recommended | Mandatory | Mandatory |
 

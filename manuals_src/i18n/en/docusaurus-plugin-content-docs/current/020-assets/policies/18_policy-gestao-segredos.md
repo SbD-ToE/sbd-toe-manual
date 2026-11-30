@@ -8,16 +8,16 @@ sidebar_position: 18
 translation:
   source_locale: pt
   source_path: 020-assets/policies/18_policy-gestao-segredos.md
-  source_sha256: eeb5efcfee0eda7c98a5e2af24bf011352b1075af1778c297474d963a72caf61
-  source_commit: 8eb6a0aba53db254727866b9715b6a7e56eb7490
-  target_sha256: 1f418412ff63ab496cf8b01022f9339f2dea44df18bc84cd5e259753ddcf3b1e
-  engine: claude-opus-5-5
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
+  source_sha256: efcae989ce0d8eac9a81074b3432496c1b6de6daf157e1f7c109cb67c0ff3780
+  source_commit: 47de65cc40f594cc7001975900e1e36853ad3674
+  target_sha256: 7413958c3a4ff650ddccfe5310c4d0febd852198b998691dbbd2196292cdd81d
+  engine: claude-fable-5-2
+  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [ai_service_vendor, audit_trail, chapter_role, cycle_iteration, eu_ai_deployer, eu_ai_high_risk_system, eu_ai_system, eu_startups, framework_source_corpus, gdpr_pseudonymisation, lifecycle_phase, practitioner_manual, requirement_runtime, role_juridico, role_tech_lead, sbdtoe_sbd, traceability]
   glossary_sha256: 308471ac19778dc8617e28966dbfe6ab54e7a6a755758ffd198265e70bf42aa6
-  translated_at: 2026-09-27T19:34:15Z
-  stamped_at: 2026-09-27T19:34:15Z
+  translated_at: 2026-11-30T15:40:04Z
+  stamped_at: 2026-11-30T15:40:04Z
   reviewed_by: null
 ---
 
@@ -33,7 +33,7 @@ The objective of this policy is to ensure that:
 
 - No secret is stored in code repositories, logs, images or build artefacts
 - Secrets are managed centrally in secrets vaults with controlled and audited access
-- Secrets in pipelines are injected ephemerally, preferably via OIDC/workload identity
+- Secrets in pipelines are injected ephemerally, preferably via OIDC/workload identity (mandatory status by level in section 5.2)
 - Rotation is automated or scheduled, with TTLs defined by type and criticality level
 - Revocation in the event of exposure is immediate and verifiable
 
@@ -103,7 +103,7 @@ Secrets must be injected into applications and pipelines exclusively at executio
 
 - [ ] Secrets referenced via the CI system's native mechanism (`secrets.*`, `CI/CD Variables masked`, `Variable Groups`)
 - [ ] Output of commands that access secrets masked in the logs
-- [ ] Cloud credentials via OIDC/workload identity (ephemeral token, TTL ≤ 1h) - eliminates long-lived static keys
+- [ ] Cloud credentials via OIDC/workload identity (ephemeral token, TTL ≤ 1h) - eliminates long-lived static keys. L1: recommended; L2: mandatory where the platform supports it (otherwise, short-lived secret with rotation); L3: mandatory
 
 ### 5.3 Containers {#53-containers}
 

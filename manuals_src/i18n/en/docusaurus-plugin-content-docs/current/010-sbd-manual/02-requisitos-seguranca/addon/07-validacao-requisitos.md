@@ -7,16 +7,16 @@ sidebar_position: 7
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/02-requisitos-seguranca/addon/07-validacao-requisitos.md
-  source_sha256: 799d8f446853032a7f6b0e80fdca005b7184a9a229b9432e9e6fe918243cbfa6
-  source_commit: 2323948c2926b1a6da69a7dc962e4d0d66bc6a88
-  target_sha256: 893fdecbb8f771543a8114fb7ba80904e300d9a47d8afcd6efd82d6eb1a059a3
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
+  source_sha256: a9a1519d4facbbed0fc656de413758428636f6c58a5dae98b2fa91799b487e14
+  source_commit: 47de65cc40f594cc7001975900e1e36853ad3674
+  target_sha256: fa19c78949d63624fd1c3be532a13c075c03470452d7c6bc87e49d6a347f0622
+  engine: claude-fable-5-2
+  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, avaliacao, cycle_iteration, esquema_regime, eu_startups, gap_family, lifecycle_phase, mapping, practitioner_manual, requirement_runtime, risk_level, sbdtoe_sbd, schema, threat, traceability, transversal, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 7beaad0698ebe261bca42ad993794bd334b5bc87f8de82556890e2cf7216aa6e
-  translated_at: 2026-09-27T21:29:56Z
-  stamped_at: 2026-09-27T21:29:56Z
+  translated_at: 2026-11-30T15:40:13Z
+  stamped_at: 2026-11-30T15:40:13Z
   reviewed_by: null
 ---
 
@@ -268,7 +268,7 @@ For each requirement of the canonical catalogue the following are given: the ref
 | DST-001 | SEC-Lx-DST-REPO | L1+ | Test access to the repository without authentication. Confirm rejection and active logs. | Rejection of anonymous access. Access logs. |
 | DST-002 | SEC-Lx-DST-PUB | L2+ | Verify the approval process for public publication. Confirm documentation. | Approval record. Process documentation. |
 | DST-003 | SEC-Lx-DST-SIGN | L2+ | Verify the signature or checksum of the artefacts. Confirm automated verification. | Signed artefacts. Verification script or pipeline. |
-| DST-004 | SEC-Lx-DST-SBOM | L2+ | Confirm generation and attachment of an SBOM per release. | SBOM available and traceable per version. |
+| DST-004 | SEC-Lx-DST-SBOM | L1+ | Confirm generation and attachment of an SBOM per release (at L1, basic SBOM per build). | SBOM available and traceable per version. |
 | DST-005 | SEC-Lx-DST-ACCESS | L2+ | Verify that only authorised users and automation access production artefacts. | Access policies. Permissions audit. |
 | DST-006 | SEC-Lx-DST-PIPE | L2+ | Attempt a manual deploy to production. Confirm the block. | Evidence of the pipeline as the only deploy path. |
 | DST-007 | SEC-Lx-DST-REVOKE | L1+ | Verify the removal and notification process for compromised artefacts. | Revocation record. Evidence of notification. |

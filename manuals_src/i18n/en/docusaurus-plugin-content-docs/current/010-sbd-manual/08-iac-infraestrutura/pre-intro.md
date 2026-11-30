@@ -7,16 +7,16 @@ sidebar_position: -1
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/08-iac-infraestrutura/pre-intro.md
-  source_sha256: 9f153c55ad208786bdf5e3e20630ba38800a447ba2b07767964a48d3a40993c3
-  source_commit: fc90e11a52561393c651772b93b36a59f1e95579
-  target_sha256: 8a51e3a1dfdf1a033d7c4f3fd6b8b8ef5d6eba593c8b7a0cc6920c90d6e96218
-  engine: claude-opus-5-5
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
+  source_sha256: 2b3559a51e40aae6973817f0f495c8b6260ab164e503f1eb7c49649d21fb4393
+  source_commit: 47de65cc40f594cc7001975900e1e36853ad3674
+  target_sha256: 680ec7bb15cd84264d7a811a1eb6739a12873eda35c8dbd3a1eca06b94aabc0e
+  engine: claude-fable-5-2
+  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, chapter_role, cycle_iteration, discipline, lifecycle_phase, mapping, prescriptive, provenance, requirement_runtime, sbdtoe_sbd, traceability, transversal]
   glossary_sha256: 11a94fa7f1d14a393f9ce2490f2e10b5b49eba07cf5d4f53291071d7e847de1a
-  translated_at: 2026-11-27T19:37:01Z
-  stamped_at: 2026-11-27T19:37:01Z
+  translated_at: 2026-11-30T15:40:17Z
+  stamped_at: 2026-11-30T15:40:17Z
   reviewed_by: null
 ---
 
@@ -129,7 +129,7 @@ Each IaC requirement becomes its **own user story**, because this:
 | Domain | L1 (low) | L2 (medium) | L3 (critical) |
 |---------|------------|------------|--------------|
 | Automatic validations | Block (failure blocks the `apply`) | Block High/Critical | Block Medium+ |
-| `plan` approval | Recommended | Mandatory | Mandatory + dual approval |
+| `plan` approval | Mandatory in production; recommended in the other environments | Mandatory | Mandatory + dual approval |
 | Remote backend/state | Recommended | Remote with locking | Remote + monitoring and break-glass |
 | Module origin | Pinning mandatory (Policy 21 §6.1) | Pinning mandatory | Allowlist + formal review + SBOM |
 | Signing/provenance | Recommended | Mandatory | Mandatory + automatic rejection |

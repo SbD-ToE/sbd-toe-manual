@@ -8,16 +8,16 @@ sidebar_position: 25
 translation:
   source_locale: pt
   source_path: 020-assets/policies/25_policy-deploy-seguro.md
-  source_sha256: ba7e4f0ab7fe5eb7504e481d4b741bcdee984bf47af8472071fbd1b8ba7e4e20
-  source_commit: f946f20f605cd7661d64b0cff2ba99366d94a274
-  target_sha256: 5f7db3c6d2c854f2c23672979ddb0e924a304625906d60f8da3e21f6c0b959aa
-  engine: claude-opus-5-5
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
+  source_sha256: cfb6f21a7683d5127525ff55331287b35387938488ab7fc99a9961d6d2453554
+  source_commit: 47de65cc40f594cc7001975900e1e36853ad3674
+  target_sha256: 08b733c8d241e1298d87de539acee65c16c020eb376a32dfa6a4d2fba6d9e35c
+  engine: claude-fable-5-2
+  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
-  glossary_keys: [framework_source_corpus, practitioner_manual, provenance, role_tech_lead, sbdtoe_sbd, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
-  glossary_sha256: 4a2a7b0692910162a880f92df27cb308ba85deaadfe00adee7f96599f0985bdd
-  translated_at: 2026-11-27T19:37:15Z
-  stamped_at: 2026-11-27T19:37:15Z
+  glossary_keys: [framework_source_corpus, practitioner_manual, provenance, requirement_runtime, role_tech_lead, sbdtoe_sbd, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
+  glossary_sha256: cc6c16c1fc2e8d029e0492c0faeee4892fc31cdf4a17185a21a9c95e0a9a324b
+  translated_at: 2026-11-30T15:40:06Z
+  stamped_at: 2026-11-30T15:40:06Z
   reviewed_by: null
 ---
 
@@ -87,20 +87,20 @@ The approval must reference:
 Automation tools may execute deploys, but may not authorise irreversible actions without prior recorded human approval:
 
 - The pipeline mechanically executes what has been approved - it does not decide
-- Approval must precede execution in staging and production environments
-- Automatic deploys without human approval are permitted only in development environments
+- Approval must always precede execution in production; in staging, it is waived only under the conditions of the next point
+- Automatic deploys without human approval are permitted in development environments and, when the gates pass and staging holds no production data, in staging as well
 
 ---
 
 ## 5. Progressive rollout strategies (L2/L3) {#5-estratégias-de-rollout-progressivo-l2l3}
 
-At L2/L3, deploy to production must use a progressive rollout strategy to limit the blast radius of regressions not detected in testing:
+At L2/L3, deploy to production must be gradual, to limit the blast radius of regressions not detected in testing. At L2, gradual rollout with health checks at each stage is mandatory (a rolling update meets the requirement); canary and blue-green are recommended. At L3, automated progressive rollout with metrics (canary or blue-green) is mandatory:
 
 | Strategy | Description | Application |
 |---|---|---|
-| **Canary** | Increasing percentage of traffic (e.g. 1% → 5% → 20% → 100%) with metrics analysis between stages | L2/L3 |
-| **Blue-Green** | Two equivalent environments; routing switch after validation | L2/L3 |
-| **Rolling update** | Gradual replacement of instances/pods, with health checks at each stage | L1/L2/L3 |
+| **Canary** | Increasing percentage of traffic (e.g. 1% → 5% → 20% → 100%) with metrics analysis between stages | L2 (recommended); L3 (mandatory: canary or blue-green) |
+| **Blue-Green** | Two equivalent environments; routing switch after validation | L2 (recommended); L3 (mandatory: canary or blue-green) |
+| **Rolling update** | Gradual replacement of instances/pods, with health checks at each stage | L1 (recommended); L2 (mandatory minimum); L3 (does not replace canary or blue-green) |
 
 ### 5.1 Promotion criteria between stages {#51-critérios-de-promoção-entre-etapas}
 

@@ -7,16 +7,16 @@ genia: us-format-normalization
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/14-governanca-contratacao/aplicacao-lifecycle.md
-  source_sha256: 3e6012fd7c34406dfec6edc936943ed4a1c9a7b96afd57ae42db627b0b5d2155
-  source_commit: 41e694f743ba76790374bbeb114bd85b8dbf540f
-  target_sha256: 86b251be2059ff0b391d838025f931d19a0f016dead633031b3572785a7deaae
+  source_sha256: db0c80cf0a32024bc1662b80d00d3cf77058deb5b977757be14f20147ca398aa
+  source_commit: 47de65cc40f594cc7001975900e1e36853ad3674
+  target_sha256: 14cfc1b922cbb3758dc8f760fd31a6976fbdf7a090ffa2aa4e061db5eb4f4ab3
   engine: claude-fable-5-2
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, audit_trail, avaliacao, chapter_role, como_fazer, cra_actively_exploited_vulnerability, cycle_iteration, eu_startups, lifecycle_phase, maturity, mcp_reading_programa, nis2_significant_incident, papel_suporte, practitioner_manual, programme_line, provenance, requirement_runtime, risk_level, role_juridico, role_procurement, role_rh_peopleops, role_tech_lead, sbdtoe_sbd, slug_threat_modeling, threat, traceability, transversal, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 6317d1df5c40b0020380a44b5a2cb68b4b00fa65cc30421084885be2baa483df
-  translated_at: 2026-11-30T15:21:21Z
-  stamped_at: 2026-11-30T15:21:21Z
+  translated_at: 2026-11-30T15:40:10Z
+  stamped_at: 2026-11-30T15:40:10Z
   reviewed_by: null
 ---
 
@@ -679,7 +679,7 @@ As **Security Champion + HR / People Operations**, I want **to execute a structu
 **Proportionality.**  
 | L1 | L2 | L3 |
 |----|----|----|
-| Basic | Mandatory | Mandatory + validated quiz |
+| Basic | Mandatory + validated quiz | Mandatory + validated quiz |
 
 **Integration into the SDLC.**
 | Phase | Trigger | Responsible | SLA |
@@ -1169,7 +1169,7 @@ As an **AppSec Engineer**, with **GRC / Compliance**, I want to publish a vulner
 | Formal governance model | Mandatory (model approved by senior management, with the approval authorities of Policies 05 §6 and 03 §7) | Mandatory | Mandatory |
 | Centralised checklist per chapter | Basic | Mandatory | Mandatory |
 | Post-onboarding supplier reassessment | Annual | Annual / critical event | Half-yearly / critical event |
-| **Technical preparation of contractors** | Basic | Mandatory | Mandatory + validated quiz |
+| **Technical preparation of contractors** | Basic | Mandatory + validated quiz | Mandatory + validated quiz |
 | **Pre-access training track** | Recommended (proportional to the access profile) + mandatory statement of responsibility and confidentiality | Mandatory + 80% score | Mandatory + 80% score |
 | **Secure offboarding** | Basic | Mandatory | Mandatory + audit trail |
 | **Continuous supplier monitoring** | No | Recommended | Mandatory |

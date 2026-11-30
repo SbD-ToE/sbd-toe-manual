@@ -8,16 +8,16 @@ sidebar_label: Review Checklist
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/05-dependencias-sbom-sca/canon/20-checklist-revisao.md
-  source_sha256: bd271277ee75c31c9012fa549c822f49170ee130ae20060bce2afa3714944799
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
-  target_sha256: 29cb9c37683ee2b9cab2e70df52e665ba5aac5af1768b7c29835284d1447dcf2
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
+  source_sha256: 198e8d22029bb694c4eb2653165d8ba400ea8c93e87f265d15af3eaecc259828
+  source_commit: 47de65cc40f594cc7001975900e1e36853ad3674
+  target_sha256: 3b675936c2216290a536dd1c72d0cc2616a798a90c954c910ebc9c1d34df4913
+  engine: claude-fable-5-2
+  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, chapter_role, cycle_iteration, instrument, lifecycle_phase, maturity, mcp, sbdtoe_sbd, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 1e1c1592af6e9f665439287c1fc5c79a87df1b481e9caa9098e0a46b3fda3929
-  translated_at: 2026-09-26T08:45:28Z
-  stamped_at: 2026-09-26T18:33:53Z
+  translated_at: 2026-11-30T15:40:23Z
+  stamped_at: 2026-11-30T15:40:23Z
   reviewed_by: null
 ---
 
@@ -40,7 +40,7 @@ It serves as a binary, auditable verification instrument of the **practical adop
 | Item                                                                                               | Verified? |
 | -------------------------------------------------------------------------------------------------- | ----------- |
 | Is there an SBOM generated automatically per build (CycloneDX or SPDX), including transitive dependencies, versioned and linked to the artefact? (`DEP-001`) | ☐           |
-| Is the SBOM archived and accessible for audit, and signed with verified integrity (L3)? (`DEP-001`) | ☐           |
+| Is the SBOM archived and accessible for audit, signed (L2 and L3) and with verified integrity (L3)? (`DEP-001`) | ☐           |
 | Is there an SCA scanner integrated into the CI/CD pipeline? (`DEP-002`)                                         | ☐           |
 | Is there a documented severity policy that distinguishes findings that block from those that only alert? (`DEP-002`) | ☐           |
 | Does the pipeline block promotion in the face of unjustified critical/high findings, according to the level's threshold? (`DEP-002`) | ☐           |

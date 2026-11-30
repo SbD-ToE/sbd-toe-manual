@@ -32,16 +32,16 @@ sbdtoe_sources:
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/02-requisitos-seguranca/addon/02-lista-requisitos-base.md
-  source_sha256: 0eddbc83d11db2c4a82498272df924e7800dad4537520f79f34983fb9f50af9f
-  source_commit: 1a0b4ea3cd22cd14047c2d8c61ff36ee5e1a7d30
-  target_sha256: 4089f0281eabad287205b5666714a2b1e0904ae1ef6ca543d9ffab2d3a52682e
+  source_sha256: afa434f6bf940804dcd764ae5ba132d4904725c66f7d42a5e65b7039728a7b1b
+  source_commit: 47de65cc40f594cc7001975900e1e36853ad3674
+  target_sha256: 869169bc75c69a2b210d4a1b4224f8b4ad79a61fb9f226c3c5ea8c9a58d4c7a6
   engine: claude-fable-5-2
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, avaliacao, capacitacao, chapter_role, cycle_iteration, esquema_regime, framework_source_corpus, lifecycle_phase, mapping, maturity, mcp_reading_programa, normative_empirical, practitioner_manual, programme_line, requirement_runtime, risk_level, role_tech_lead, sbdtoe_sbd, schema, threat, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: b5b719bdacb01d3e004a1446e0d542ec14541a3d0bda952c9470360d990c028a
-  translated_at: 2026-11-30T15:21:29Z
-  stamped_at: 2026-11-30T15:21:29Z
+  translated_at: 2026-11-30T15:40:14Z
+  stamped_at: 2026-11-30T15:40:14Z
   reviewed_by: null
 ---
 
@@ -368,7 +368,7 @@ Requirements that guarantee the integrity and traceability of artefacts througho
 | DST-001 | Authenticated and auditable repositories | ✔ | ✔ | ✔ | Mandatory authentication and active logs for access to artefact repositories. |
 | DST-002 | Approval for public publication | - | ✔ | ✔ | Publication in a public registry requires approval and formal documentation of the process. |
 | DST-003 | Digital signature or checksum | - | ✔ | ✔ | Artefacts signed or validated by hash before publication; automated verification; updates distributed to users or customers carry a published signature or hash, which the product or the installer verifies before installation. |
-| DST-004 | Inclusion of an SBOM in the artefacts | - | ✔ | ✔ | SBOM generated and attached to each release; dependency traceability available. |
+| DST-004 | Inclusion of an SBOM in the artefacts | ✔ | ✔ | ✔ | SBOM generated and attached to each release; dependency traceability available; at L1, basic SBOM per build. |
 | DST-005 | Access segregated by role and environment | - | ✔ | ✔ | Only authorised users and automations access production artefacts. |
 | DST-006 | Deploy only via a validated pipeline | - | ✔ | ✔ | Artefacts deployed only by a controlled and audited pipeline; no manual deploy to production. |
 | DST-007 | Revocation and clean-up of compromised artefacts | ✔ | ✔ | ✔ | Compromised versions are removed promptly; users and dependants notified. |

@@ -7,16 +7,16 @@ tags: [cicd, validações, sast, segurança, scanner, automação]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/07-cicd-seguro/addon/07-validacoes-seguranca-integradas.md
-  source_sha256: f4e44ca7c79e946cba1358972eca368e6e18327af7bb3b8083294d4475e480a0
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
-  target_sha256: 6e9b61ee40b33b9727a3b5dde82230a92304299487f99adc08f006379b4ca4d3
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
+  source_sha256: 1a28407547c0dbd783f46c5244c07f59fd93fc6fe217dc6e03c92599cf488b0c
+  source_commit: 47de65cc40f594cc7001975900e1e36853ad3674
+  target_sha256: bd03f1b8aa9a161dd4e3a12828d4bf76c92eea018a825b214185baea6b8eb607
+  engine: claude-fable-5-2
+  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [cycle_iteration, framework_source_corpus, practitioner_manual, risk_level, validation_evaluation]
   glossary_sha256: 5469f50c555954f0627bb7d78675549bba3767c922e442cc6ba0dbbe98a4bf02
-  translated_at: 2026-09-26T09:09:16Z
-  stamped_at: 2026-09-26T18:34:20Z
+  translated_at: 2026-11-30T15:40:26Z
+  stamped_at: 2026-11-30T15:40:26Z
   reviewed_by: null
 ---
 
@@ -77,8 +77,8 @@ These validations must be proportional to the risk level of the application, but
 
 | Level | Mandatory validations             | Enhanced validations                                |
 |-------|--------------------------------------|------------------------------------------------------|
-| **L1** | SAST + secrets detection             | -                                                    |
-| **L2** | IaC scanning, SBOM, CVE analysis     | Container scanning                                   |
+| **L1** | SAST + secrets detection + basic SBOM per build | -                                                    |
+| **L2** | IaC scanning, full SBOM, CVE analysis | Container scanning                                   |
 | **L3** | DAST, enforcement of findings, automated policies | Fuzzing, semantic analysis, assisted manual review |
 
 ---

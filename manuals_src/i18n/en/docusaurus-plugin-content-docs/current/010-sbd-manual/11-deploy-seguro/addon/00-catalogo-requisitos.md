@@ -8,16 +8,16 @@ sidebar_position: 0
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/11-deploy-seguro/addon/00-catalogo-requisitos.md
-  source_sha256: 139eddc03c5269f23accf8bb2ff6433153588864556d57e690e0be46c0d43646
-  source_commit: 41e694f743ba76790374bbeb114bd85b8dbf540f
-  target_sha256: 20050754ace9d16b1964faa109bdf183ee7db5f9469d5c0f97d7a58ba9fae0d5
+  source_sha256: 5a1c71562bae54ff2393cc705389fe73bddf166f9a04979519312b047c53256d
+  source_commit: 47de65cc40f594cc7001975900e1e36853ad3674
+  target_sha256: ad5e8421d21ea79d43cbb181eff9447bce72d9fc2da52d5daaa978c67f4d284a
   engine: claude-fable-5-2
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [chapter_role, cycle_iteration, eu_startups, lifecycle_phase, mapping, papel_suporte, provenance, requirement_runtime, risk_level, sbdtoe_sbd, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: a5fbd12a496ecee8cceb080ee750a7ccabd0dcf0a4da539f52a2bce3dc6223d9
-  translated_at: 2026-11-30T15:21:28Z
-  stamped_at: 2026-11-30T15:21:28Z
+  translated_at: 2026-11-30T15:40:25Z
+  stamped_at: 2026-11-30T15:40:25Z
   reviewed_by: null
 ---
 
@@ -78,7 +78,7 @@ Requirements ensuring that each promotion to production is approved, traceable, 
 - **DPL-006**: The use of OIDC/workload identity federation to eliminate long-lived deployment credentials is the recommended practice for L2/L3 - ephemeral tokens per pipeline execution eliminate the risk of credentials compromised through exfiltration.
 - **DPL-009**: Progressive deployment is simultaneously a security control and an operational resilience control. For L3 applications with regulatory or business continuity impact, the capacity to contain a problematic deployment to a fraction of the traffic is an integral part of operational risk management.
 - **DPL-010**: In an agentic system, the application binary is no longer the only artefact that changes behaviour in production. Model version, *skill files*/*system prompts* and *eval suite* are three dimensions of their own on the critical path of the release — a model change without a code change can materially alter behaviour. Treating the *rollback* of these dimensions as independent of the application *rollback* is what makes the release as reversible as a code change. The runtime counterpart is `OPS-011`/`OPS-014` (observability and detection of *off-policy actions*).
-- **DPL-011**: Automatic autonomy demotion closes the cycle between the evidence (eval suite) and the operation (mandate, Policy 38): an agent only operates at the level that the *eval suite* confirms. The model *canary* is the agentic analogue of DPL-009 — the difference is that the promotion/rollback signal includes *off-policy events* and not only application metrics. The *canary* at L2 goes with the progressive rollout that Policy 25 §5 requires of every production deploy from L2 onwards.
+- **DPL-011**: Automatic autonomy demotion closes the cycle between the evidence (eval suite) and the operation (mandate, Policy 38): an agent only operates at the level that the *eval suite* confirms. The model *canary* is the agentic analogue of DPL-009 — the difference is that the promotion/rollback signal includes *off-policy events* and not only application metrics. The model *canary* is already required at L2 because the behaviour of the model changes without the code changing.
 
 ---
 

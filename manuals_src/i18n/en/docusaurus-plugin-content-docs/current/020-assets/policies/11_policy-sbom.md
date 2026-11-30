@@ -8,16 +8,16 @@ sidebar_position: 11
 translation:
   source_locale: pt
   source_path: 020-assets/policies/11_policy-sbom.md
-  source_sha256: aedb7a9fb9cd1ea83485ce1a97b727027b481fec8130b4a038103494b9eba78f
-  source_commit: dd613d67894f2b585927cbcec942859cd49a4dcb
-  target_sha256: 9fffe36c5dec18dc89ab8584b9dd578c3f5912137a670d09bd0f44f2605d98cb
-  engine: claude-opus-5-5
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
+  source_sha256: bf4c3854c670289d5a57dd6adbaf6b959afdff5aa943871a38632593677b51cb
+  source_commit: 47de65cc40f594cc7001975900e1e36853ad3674
+  target_sha256: 5ddab527022c32804fe81fc9d6483b9729b267a22e846d6d1e40362292805f4e
+  engine: claude-fable-5-2
+  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [ai_service_vendor, cra_pde, cra_support_period, discipline, eu_market_surveillance_authority, eu_placing_on_market, framework_source_corpus, layer, mcp, practitioner_manual, provenance, requirement_runtime, sbdtoe_sbd, traceability, verificacao_check, verification_taxonomy]
   glossary_sha256: 397ec8b9d83c2b41e1051072fcb4652dd075845def344eb9303d068a588f6b38
-  translated_at: 2026-09-27T13:29:41Z
-  stamped_at: 2026-09-27T13:29:41Z
+  translated_at: 2026-11-30T15:40:07Z
+  stamped_at: 2026-11-30T15:40:07Z
   reviewed_by: null
 ---
 
@@ -71,7 +71,7 @@ SBOMs must be produced in JSON or XML format. Proprietary formats are not accept
 ### 3.3 Additional mandatory content at L3 {#33-conteúdo-adicional-obrigatório-em-l3}
 
 - [ ] Complete provenance: who built it, when, from which commit, in which pipeline
-- [ ] Cryptographic signature of the SBOM (see section 5)
+- [ ] Cryptographic signature of the SBOM (mandatory from L2; see section 5)
 - [ ] Pipeline attestation (SLSA-like) associated with the SBOM
 
 ---
@@ -80,7 +80,7 @@ SBOMs must be produced in JSON or XML format. Proprietary formats are not accept
 
 | Requirement | L1 | L2 | L3 |
 |---|---|---|---|
-| SBOM generated in every build | Mandatory (basic) | Mandatory (complete) | Mandatory (complete + signed) |
+| SBOM generated in every build | Mandatory (basic) | Mandatory (complete + signed) | Mandatory (complete + signed) |
 | SBOM includes transitive dependencies | Mandatory | Mandatory | Mandatory |
 | SBOM associated with the release artefact | Mandatory | Mandatory | Mandatory |
 | SBOM for container images | Recommended | Mandatory | Mandatory |

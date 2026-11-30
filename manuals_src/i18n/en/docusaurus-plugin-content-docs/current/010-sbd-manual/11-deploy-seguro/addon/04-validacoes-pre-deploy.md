@@ -6,16 +6,16 @@ tags: [tipo:anexo, grupo:execucao, tema:validacao, pre-deploy, segurança]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/11-deploy-seguro/addon/04-validacoes-pre-deploy.md
-  source_sha256: 904aa9bd9a30705c6459206ee73f93655b944ce3617abf2820c1cce2044dc63f
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
-  target_sha256: 5e3c0e522538b3b2745c5a127b375dc06d3825ea4b78f4343cd4b4859f9ea9df
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
+  source_sha256: e9d30e24f89b2ce99d16e8257dbd873ba02dc74e466c2cfa149279cdb2d76c1d
+  source_commit: 47de65cc40f594cc7001975900e1e36853ad3674
+  target_sha256: c3116833858c980464d440e0b8e21a11e0163ab09523c542a836e064fe388a29
+  engine: claude-fable-5-2
+  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [practitioner_manual, risk_level, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 05aa589a4e1d2704d35700a445818a973c1b7600c43a90183e47eb88d1f476ed
-  translated_at: 2026-09-26T11:00:49Z
-  stamped_at: 2026-09-26T18:35:26Z
+  translated_at: 2026-11-30T15:40:24Z
+  stamped_at: 2026-11-30T15:40:24Z
   reviewed_by: null
 ---
 
@@ -44,7 +44,7 @@ It applies to **QA, staging and production** environments, and must be incorpora
 
 | Risk level | Blocking gate if...                                       |
 |----------------|--------------------------------------------------------------|
-| **L1 (low)** | Open critical findings OR tests fail                    |
+| **L1 (low)** | Open critical or high findings OR tests fail           |
 | **L2 (medium)** | Open findings ≥ high OR no SBOM OR no rollback defined |
 | **L3 (high)**| No AppSec review OR no dynamic tests OR no validated rollback plan |
 

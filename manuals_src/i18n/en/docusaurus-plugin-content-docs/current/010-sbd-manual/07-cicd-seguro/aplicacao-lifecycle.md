@@ -7,16 +7,16 @@ genia: us-format-normalization
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/07-cicd-seguro/aplicacao-lifecycle.md
-  source_sha256: 1538ca398d5463c6f3ff8e9ab6061d9d4e5ee8e13d34c020f967bca8c57772b6
-  source_commit: 41e694f743ba76790374bbeb114bd85b8dbf540f
-  target_sha256: 0ac669c1e52a484ba381350716a347ff44d3f94c6f5c5aebdcd903e90a40b79d
+  source_sha256: 9b57489d8bee145c40acd9d60318e424ddf018592d9c564f9ff432912d55840d
+  source_commit: 47de65cc40f594cc7001975900e1e36853ad3674
+  target_sha256: 8a3273a887a097429c64ae09503db1877a905b27f3d482828ace90d8db9d6899
   engine: claude-fable-5-2
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, audit_trail, avaliacao, como_fazer, cycle_iteration, deterministic, eu_startups, framework_source_corpus, lifecycle_phase, practitioner_manual, provenance, requirement_runtime, risk_level, segregacao_de_funcoes, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: c0d53d398b68de4364bfded685ae5bd266620b5607771d4eaa0e3319911d71de
-  translated_at: 2026-11-30T15:21:39Z
-  stamped_at: 2026-11-30T15:21:39Z
+  translated_at: 2026-11-30T15:40:19Z
+  stamped_at: 2026-11-30T15:40:19Z
   reviewed_by: null
 ---
 
@@ -239,7 +239,7 @@ As **DevOps / SRE**, I want secrets injected via OIDC with a short TTL and maske
   **Then** a new temporary token is generated without reuse.  
 
 **Checklist.**
-- [ ] OIDC configured  
+- [ ] OIDC/workload identity configured: recommended at L1; mandatory at L2 where the platform supports it (otherwise, short-lived secret with rotation); mandatory at L3  
 - [ ] Short TTL  
 - [ ] Masked variables  
 - [ ] Logging reviewed so as not to expose sensitive context
@@ -253,9 +253,9 @@ Secrets policies; access logs; OIDC configuration; evidence of TTL/rotation.
 **⚖️ Proportionality.**
 | Level | Mandatory? | Adjustments |
 |---|---|---|
-| L1 | Yes | Secrets in a vault or protected platform variables + masking |
-| L2 | Yes | OIDC implemented with controlled TTL |
-| L3 | Yes | Automatic ephemeral tokens and frequent rotation |
+| L1 | Yes | Secrets in a vault or protected platform variables + masking; OIDC/workload identity recommended |
+| L2 | Yes | OIDC/workload identity mandatory where the platform supports it (otherwise, short-lived secret with rotation); controlled TTL |
+| L3 | Yes | OIDC/workload identity mandatory; automatic ephemeral tokens and frequent rotation |
 
 **Integration into the SDLC.**
 | Phase | Trigger | Responsible | SLA |
@@ -385,7 +385,7 @@ Gate policies; blocking logs; records of threshold changes; evidence of decision
 | Level | Mandatory? | Adjustments |
 |---|---|---|
 | L1 | Yes | Blocking on High/Critical |
-| L2 | Yes | High/Critical blocking + AppSec approval for exceptions |
+| L2 | Yes | High/Critical blocking + exceptions by the approval authority of Policy 05 §6 |
 | L3 | Yes | Automatic blocking + reinforced governance (exceptions by the approval authority of Policy 05 §6) |
 
 **Integration into the SDLC.**
@@ -737,7 +737,7 @@ As **AppSec Engineers**, I want any recommendation/score/flag to be formally cla
 - [ ] Promotion requires named approval  
 - [ ] Record includes referenced evidence  
 - [ ] Automatic blocking of “ownerless” promotions
-- [ ] At L2/L3: automatic promotion only between non-production environments and where Policy 25 §4.1 allows deploy without prior human approval; promotion to production always requires a named human decision (Policy 26 §3)
+- [ ] At L2/L3: automatic promotion only to development and, when the gates pass and staging holds no production data, to staging (Policy 25 §4.1); promotion to production always requires a named human decision (Policy 26 §3)
 - [ ] At L2/L3: automatic promotion criteria deterministic, versioned and pre-approved by an identified person; the output of a probabilistic model is not a criterion; when an agent executes the promotion, the autonomy level is declared (CIC-011)
 :::
 
@@ -940,7 +940,7 @@ As **DevOps / SRE** and **AppSec**, I want the AI agents that operate the pipeli
 | Operations | Each *tool invocation* | Agent (with automatic audit) | *Real-time* |
 | Periodic review | `review_cadence` of the *mandate* | AppSec Engineer | According to cadence |
 
-> **Reference:** In an agent, the authorisation of an irreversible action follows the autonomy level of the *mandate*, and not levels L1–L3 of [11-US-16](/sbd-toe/sbd-manual/deploy-seguro/aplicacao-lifecycle#us-16---separação-entre-ação-automática-e-autorização-irreversível): per destructive action at A2, after the fact and within the agreed *scope* at A3, and by the *mandate* at A4 ([levels A0–A4](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#niveis-autonomia)). The principle of separating automatic action from recorded human authorisation is the same as in 11-US-16, [07-US-18](/sbd-toe/sbd-manual/cicd-seguro/aplicacao-lifecycle#us-18---não-repúdio-e-ownership-de-promoções-ações-irreversíveis) and [12-US-18](/sbd-toe/sbd-manual/monitorizacao-operacoes/aplicacao-lifecycle#us-18---governação-de-automação-soar-e-kill-switch-de-alertas).
+> **Reference:** In an agent, the authorisation of an irreversible action follows the autonomy level of the *mandate*, and not levels L1–L3 of [11-US-16](/sbd-toe/sbd-manual/deploy-seguro/aplicacao-lifecycle#us-16---separação-entre-ação-automática-e-autorização-irreversível): per destructive action at A2, after the fact and within the agreed *scope* at A3, and by the *mandate* at A4 ([levels A0–A4](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#niveis-autonomia)). The principle of separating automatic action from recorded human authorisation is the same as in 11-US-16, [07-US-18](/sbd-toe/sbd-manual/cicd-seguro/aplicacao-lifecycle#us-18---não-repúdio-e-ownership-de-promoções-ações-irreversíveis) and [12-US-18](/sbd-toe/sbd-manual/monitorizacao-operacoes/aplicacao-lifecycle#us-18---governação-de-automação-soar-e-kill-switch-de-alertas). The autonomy level governs the agent's actions within the *mandate*; it does not replace the release and production deploy approvals of Policies 26 §4.1 and 25 §4: an agent approves neither the *go* nor the *deploy* to production.
 
 **Useful links.**
 - 🔗 [`REQ-AGN-*` catalogue (Ch. 02)](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#req-agn)
@@ -1186,7 +1186,7 @@ The matrix ensures that effort is proportional to risk **without ever compromisi
 | Signal vs decision    | Named approval for production    | Named approval + segregation of duties    | Named approval + reinforced control + audit |
 | Empirical evidence  | Basic logs + key artefacts    | Logs + *exit codes* + reinforced retention    | Full evidence + immutable export (when required) |
 | Scanners            | SAST + SCA + secrets + SBOM (+ images, if any) | + IaC                                        | + extended coverage |
-| Secrets            | Masking + secure storage     | OIDC preferred + controlled TTL             | OIDC mandatory + short TTL + frequent rotation |
+| Secrets            | Masking + secure storage; OIDC/workload identity recommended | OIDC/workload identity mandatory where the platform supports it (otherwise, short-lived secret with rotation) + controlled TTL | OIDC/workload identity mandatory + short TTL + frequent rotation |
 | Runners             | Shared with hardening          | Segregated per project                       | Ephemeral + network segmentation + automatic destruction |
 | Artefacts          | Hash verified before promotion + rejection on failure; signing recommended | Signing + mandatory verification        | Automatic blocking on failure + reinforced provenance |
 | Exceptions            | Simple record, by the approval authority of Policy 05 §6 | Approval authority and TTL of Policy 05 (§6–§7)           | Approval authority and TTL of Policy 05 (§6–§7) + frequent review + audit |

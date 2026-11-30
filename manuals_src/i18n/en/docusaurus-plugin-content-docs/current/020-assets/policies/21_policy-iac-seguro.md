@@ -8,16 +8,16 @@ sidebar_position: 21
 translation:
   source_locale: pt
   source_path: 020-assets/policies/21_policy-iac-seguro.md
-  source_sha256: 49842f1b4c1afe785c0bca522c4d91f5dc8ed1a9d10b704e9e07ef2859dc85ed
-  source_commit: 036d74010f423f247be988e4a417375c74edb9d9
-  target_sha256: 9466c371d3fa20c6e1f57aeb1ffd825b697e3b2fb822a183ceccfb03c87de726
-  engine: claude-opus-5-5
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: 740bf440657434f2680e8b3e2e5b7f069a9b07bceba4d9fc3fab698ab88c4a2f
+  source_sha256: c6f51a9c36001f0acec39e5fbfb721825024dce96b98cadb4cd7405c3151c7a6
+  source_commit: 47de65cc40f594cc7001975900e1e36853ad3674
+  target_sha256: eeeb861f1aa255798f5e8c442f42de783d438ff10922905960e691d3d2c31f0e
+  engine: claude-fable-5-2
+  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [avaliacao, cycle_iteration, framework_source_corpus, lifecycle_phase, practitioner_manual, requirement_runtime, sbdtoe_sbd, traceability, validation_evaluation]
   glossary_sha256: ecd53498f823c203ba2d1f1bbc6d567b9d66ef95eca0b82734cae6f66172431d
-  translated_at: 2026-09-27T07:54:12Z
-  stamped_at: 2026-09-27T07:54:12Z
+  translated_at: 2026-11-30T15:40:09Z
+  stamped_at: 2026-11-30T15:40:09Z
   reviewed_by: null
 ---
 
@@ -131,11 +131,11 @@ Before any apply in staging or production environments:
 | Requirement | L1 | L2 | L3 |
 |---|---|---|---|
 | Plan generated in the pipeline (not locally) | Recommended | Mandatory | Mandatory |
-| Readable plan output attached to the PR | Recommended | Mandatory | Mandatory |
-| Plan reviewed by DevOps/SRE before apply | Recommended | Mandatory | Mandatory |
+| Readable plan output attached to the PR | Mandatory in production; recommended in staging | Mandatory | Mandatory |
+| Plan reviewed by DevOps/SRE before apply | Mandatory in production; recommended in staging | Mandatory | Mandatory |
 | Plan reviewed by an AppSec Engineer (security impact) | Not applicable | Recommended | Mandatory |
 | Plan signed before apply (L3) | Not applicable | Not applicable | Mandatory |
-| Apply blocked without explicit approval in staging/prod | Recommended | Mandatory | Mandatory (dual approval) |
+| Apply blocked without explicit approval in staging/prod | Mandatory in production; recommended in staging (Policy 22 §2) | Mandatory | Mandatory (dual approval) |
 
 The plan review must validate:
 - [ ] No resources being unexpectedly destroyed

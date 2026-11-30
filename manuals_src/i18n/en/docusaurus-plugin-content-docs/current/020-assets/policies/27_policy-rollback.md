@@ -8,16 +8,16 @@ sidebar_position: 27
 translation:
   source_locale: pt
   source_path: 020-assets/policies/27_policy-rollback.md
-  source_sha256: a0107b0864ac9e0a35d1ab17f6e72a83ab013629019bec697d4a3edefe276acc
-  source_commit: 112711064196b71c545672fe3fb3ae412b36575e
-  target_sha256: ab2ec58e56b79b817b2d2b5468c744c932dd8c58e6b18f09a7bc7eb5812487e2
-  engine: claude-opus-5-5
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
-  glossary_keys: [audit_trail, lifecycle_phase, practitioner_manual, requirement_runtime, role_tech_lead, sbdtoe_sbd, traceability, verificacao_check, verification_taxonomy]
-  glossary_sha256: adf87c22875a958547e2de384a529b9190e8b387970a9299746e3c16a9928c09
-  translated_at: 2026-09-26T17:23:56Z
-  stamped_at: 2026-09-26T18:37:00Z
+  source_sha256: 278e49b5ff84d437eb86b160943dc646d80efaf7cb08577901eb999d24c73a87
+  source_commit: 47de65cc40f594cc7001975900e1e36853ad3674
+  target_sha256: 814f2bfeb1a9a280bf9e059b217b35229afa9d097285817fa04c168223a338db
+  engine: claude-fable-5-2
+  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
+  glossary_keys: [audit_trail, eu_startups, lifecycle_phase, practitioner_manual, requirement_runtime, role_tech_lead, sbdtoe_sbd, traceability, verificacao_check, verification_taxonomy]
+  glossary_sha256: 74a38c24c4790aaa83130fb9f1e479d5ca48c3505635cb5bb0e5e1f95f285f11
+  translated_at: 2026-11-30T15:40:08Z
+  stamped_at: 2026-11-30T15:40:08Z
   reviewed_by: null
 ---
 
@@ -58,7 +58,7 @@ The most frequent and generally the simplest type - reverting to the previous ve
 |---|---|---|---|
 | Previous version available in the registry (no immediate expiry) | Mandatory | Mandatory | Mandatory |
 | Rollback via pipeline (not manual) | Recommended | Mandatory | Mandatory |
-| RTO | No definition | ≤ 30 minutes | ≤ 15 minutes |
+| RTO | Maximum time defined by the team (§6) | ≤ 30 minutes | ≤ 15 minutes |
 
 ### 3.2 Configuration rollback {#32-rollback-de-configuração}
 
@@ -140,7 +140,7 @@ When rollback is started by human decision (outside the automatic window or for 
 
 | Level | Target RTO (binary rollback) | Target RTO (simple DB rollback) |
 |---|---|---|
-| L1 | No formal definition | No formal definition |
+| L1 | Maximum time defined by the team; verified in the annual test (§7) | Maximum time defined by the team |
 | L2 | ≤ 30 minutes | ≤ 60 minutes |
 | L3 | ≤ 15 minutes | ≤ 30 minutes |
 

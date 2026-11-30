@@ -7,16 +7,16 @@ genia: us-format-normalization
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/08-iac-infraestrutura/aplicacao-lifecycle.md
-  source_sha256: ff992aeebc52e2b5a1faaf1abfb6ef120e1313e341dea131059f50fbddb9f9d0
-  source_commit: 41e694f743ba76790374bbeb114bd85b8dbf540f
-  target_sha256: 0a606283bc4221f29bf273d20b76b913ef7d911921c9085d19757aafb0febae3
+  source_sha256: a4cf23d098fb96d8e80f0274617c239eb3a828fc15c5cbf6aa42601de0b57e18
+  source_commit: 47de65cc40f594cc7001975900e1e36853ad3674
+  target_sha256: 174ae73bf6752ae999b6840082174449bc827b84e0cc6227986e3dabb53b2675
   engine: claude-fable-5-2
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, audit_trail, avaliacao, chapter_role, como_fazer, cycle_iteration, deterministic, discipline, eu_startups, lifecycle_phase, mapping, papel_suporte, practitioner_manual, provenance, requirement_runtime, risk_level, role_tech_lead, segregacao_de_funcoes, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: c681314cc21e882175e3ec8e899671d24168b7595d049d2826ba67cab3ff61d6
-  translated_at: 2026-11-30T15:21:37Z
-  stamped_at: 2026-11-30T15:21:37Z
+  translated_at: 2026-11-30T15:40:16Z
+  stamped_at: 2026-11-30T15:40:16Z
   reviewed_by: null
 ---
 
@@ -282,7 +282,7 @@ Module registry, whitelist policy, SBOM, approval records, update history, diges
 **⚖️ Proportionality.**
 | Level | Mandatory? | Adjustments |
 |---|---:|---|
-| L1 | Yes | Versioning + pinning (Policy 21 §6.1; IAC-004); whitelist recommended |
+| L1 | Yes | Versioning + pinning + documented origin (Policy 21 §6.1; IAC-004); whitelist and central repository recommended |
 | L2 | Yes | Whitelist + automatic validation + SBOM + verified digest |
 | L3 | Yes | Whitelist + validation + SBOM + attestation and AppSec review; active denylist |
 
@@ -377,7 +377,7 @@ PR with the plan attached, approval comments, gate logs in the pipeline, approva
 **⚖️ Proportionality.**
 | Level | Mandatory? | Adjustments |
 |---|---:|---|
-| L1 | Recommended | Plan attached to the PR; approval by Tech Lead (staging) or Tech Lead + DevOps / SRE (production) |
+| L1 | Yes (production) | Plan attached to the PR; approval mandatory in production (Tech Lead + DevOps / SRE) and recommended in staging (Tech Lead) |
 | L2 | Yes | Plan + approval by DevOps / SRE (staging) or DevOps / SRE + AppSec Engineer (production) |
 | L3 | Yes | Plan + dual approval (DevOps / SRE + AppSec Engineer) + change window in production (Policy 22 §4.2 and §7) |
 
@@ -548,14 +548,14 @@ As **DevOps / SRE** and **AppSec Engineers**, I want **to issue temporary creden
   **Then** it detects secrets in code, in the Git history and in pipeline variables (Policy 21 §4.2; IAC-011) and, at L2/L3, a finding blocks the merge (Policy 18 §3).  
 - **Given** an IaC *pipeline* of an L2/L3 application  
   **When** it needs to access the *provider*  
-  **Then** it obtains an **ephemeral token** via OIDC, with minimum *scope* and **TTL ≤ 1h**.  
+  **Then** it obtains an **ephemeral token** via OIDC, with minimum *scope* and **TTL ≤ 1h**; at L2, where the platform does not support OIDC/workload identity, it uses a short-lived secret with rotation.  
 - **Given** a compromised *runner* in an L2/L3 application  
   **When** the token expires  
   **Then** reuse or escalation is **not** possible.
 
 **Checklist.**
 - [ ] Automated secret scanning in the pipeline (code, Git history and pipeline variables)  
-- [ ] At L2/L3: OIDC/workload identity configured  
+- [ ] OIDC/workload identity configured: recommended at L1; mandatory at L2 where the platform supports it (otherwise, short-lived secret with rotation); mandatory at L3  
 - [ ] Minimum *scopes* and *boundaries* per environment  
 - [ ] Prohibition of static keys in the repository  
 :::
@@ -566,15 +566,15 @@ Secrets policy; OIDC configuration; issuance/expiry *logs*.
 **⚖️ Proportionality.**
 | Level | Mandatory? | Adjustments |
 |---|---:|---|
-| L1 | Yes | No *hardcoding*; secrets encrypted and rotated; secret scanning in the pipeline |
-| L2 | Yes | Mandatory OIDC with short TTL |
-| L3 | Yes | OIDC + *Just-In-Time* + audited *break-glass* |
+| L1 | Yes | No *hardcoding*; secrets encrypted and rotated; secret scanning in the pipeline; OIDC/workload identity recommended |
+| L2 | Yes | OIDC/workload identity mandatory where the platform supports it (otherwise, short-lived secret with rotation); short TTL |
+| L3 | Yes | OIDC/workload identity mandatory + *Just-In-Time* + audited *break-glass* |
 
 **Integration into the SDLC.**
 | Phase | Trigger | Responsible | SLA |
 |---|---|---|---|
 | CI/CD | Commit or execution of an IaC pipeline | DevOps / SRE + AppSec Engineers | Secret scan on every execution; at L2/L3, a finding blocks the merge |
-| CI/CD | IaC pipeline that needs to access the provider | DevOps / SRE + AppSec Engineers | At L2/L3: ephemeral token via OIDC with minimum scope and TTL ≤ 1h |
+| CI/CD | IaC pipeline that needs to access the provider | DevOps / SRE + AppSec Engineers | At L2/L3: ephemeral token via OIDC with minimum scope and TTL ≤ 1h (at L2, where the platform does not support OIDC/workload identity, short-lived secret with rotation) |
 | Operations | Token expiry | DevOps / SRE + AppSec Engineers | At L2/L3: no reuse or escalation after expiry |
 
 ---
@@ -690,7 +690,7 @@ Change calendar; approval records; *apply* *logs*.
 **⚖️ Proportionality.**
 | Level | Mandatory? | Adjustments |
 |---|---:|---|
-| L1 | Optional | Approval by Tech Lead + DevOps / SRE |
+| L1 | Yes (production) | Approval by Tech Lead + DevOps / SRE |
 | L2 | Yes | Approval by DevOps / SRE + AppSec Engineer |
 | L3 | Yes | Dual approval by DevOps / SRE + AppSec Engineer + change window (Policy 22 §4.2 and §7) |
 
@@ -835,11 +835,11 @@ Proportionality makes it possible to balance cost, risk and control.
 | Module governance | Pinning (whitelist recommended) | Whitelist + automatic validation | Whitelist + validation + SBOM + reinforced review |
 | Environment segregation + tagging | **Mandatory (minimum)** | Mandatory + complete tagging | Mandatory + tags + OPA validation |
 | Traceability and naming | Mandatory (Git history + semantic tags + release notes) | Mandatory + formal conventions | Mandatory + pre-commit + CHANGELOG |
-| Formal plan review | Recommended | Mandatory | Mandatory + dual approval + change window |
+| Formal plan review | Mandatory in production; recommended in the other environments | Mandatory | Mandatory + dual approval + change window |
 | File→resource traceability | Recommended | Mandatory + documentation | Mandatory + automatic dashboard |
 | Policy enforcement | Recommended | Mandatory OPA/Rego | OPA + formal exceptions + metrics |
-| Trusted origin of modules | Pinning mandatory (Policy 21 §6.1); the rest recommended | Mandatory + pinning | Mandatory + formal provenance |
-| IaC secrets management | Mandatory (no *hardcoding*; vault + secret scanning) | Mandatory (OIDC/short TTL) | Mandatory + JIT + audit |
+| Trusted origin of modules | Pinning and documented origin mandatory (IAC-004; Policy 21 §6.1); allowlist and central repository recommended | Mandatory + pinning | Mandatory + formal provenance |
+| IaC secrets management | Mandatory (no *hardcoding*; vault + secret scanning); OIDC/workload identity recommended | Mandatory (OIDC/workload identity where the platform supports it; otherwise, short-lived secret with rotation) | Mandatory (OIDC/workload identity) + JIT + audit |
 | Drift detection | Recommended | Mandatory (fortnightly) | Mandatory (weekly) + alerts |
 | Rollback and guardrails | Mandatory (documented and tested manual *rollback*) | Mandatory (snapshots) | Mandatory + automated rollback |
 | Signing + provenance | Recommended | Mandatory (gate for critical environments) | Mandatory + automatic rejection |

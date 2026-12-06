@@ -33,13 +33,13 @@ Uma **função de segurança** é uma destas:
 
 ## A lista {#a-lista}
 
-«A abandonar» quer dizer aceite hoje em sistemas existentes, com plano de substituição; não se escolhe para desenho novo. As primitivas marcadas «vulnerável a computação quântica» estão em «Aprovado»: escolhem-se hoje, também em desenho novo, e a obrigação de as migrar vem do [`ENC-010`](#exposição-temporal-e-horizonte-de-planeamento), quando a condição se verifica, e não desta lista.
+«A abandonar» quer dizer aceite hoje em sistemas existentes, com plano de substituição; não se escolhe para desenho novo, salvo quando a linha diz que a interoperabilidade o exige. As primitivas marcadas «vulnerável a computação quântica» estão em «Aprovado»: escolhem-se hoje, também em desenho novo, e a obrigação de as migrar vem do [`ENC-010`](#exposição-temporal-e-horizonte-de-planeamento), quando a condição se verifica, e não desta lista.
 
 | Função | Aprovado | A abandonar | Proibido |
 |---|---|---|---|
 | Cifra simétrica | AES (128, 192 ou 256 bits) em modo autenticado (GCM, CCM) ou ChaCha20-Poly1305, preferidos; AES em modo CBC ou CTR com autenticação depois de cifrar (*encrypt-then-MAC*); AES-256 quando a confidencialidade tem de durar muitos anos | — | DES, 3DES, RC4, Blowfish; modo ECB; cifra sem autenticação |
 | *Hash* com função de segurança | SHA-256, SHA-384, SHA-512, família SHA-3 | — | MD5, SHA-1 |
-| Código de autenticação de mensagem | HMAC com SHA-256 ou superior; KMAC | HMAC-SHA-1, aceite onde a interoperabilidade o exige (por exemplo, códigos de uso único TOTP, RFC 6238, cujo algoritmo por omissão é HMAC-SHA-1) | MAC sobre MD5 |
+| Código de autenticação de mensagem | HMAC com SHA-256 ou superior; KMAC | HMAC-SHA-1, aceite onde a interoperabilidade o exige, também em desenho novo (por exemplo, códigos de uso único TOTP, RFC 6238, cujo algoritmo por omissão é HMAC-SHA-1 e que as aplicações autenticadoras esperam) | MAC sobre MD5 |
 | Assinatura digital | ML-DSA (FIPS 204), SLH-DSA (FIPS 205); ECDSA (P-256 ou superior), EdDSA (Ed25519, Ed448), RSA com 2048 bits ou mais (3072 em desenho novo) — estas três vulneráveis a computação quântica: ver `ENC-010` | — | RSA com menos de 2048 bits, DSA, assinaturas sobre MD5 ou SHA-1 |
 | Troca e estabelecimento de chaves | ML-KEM (FIPS 203), de preferência combinado com ECDH numa troca híbrida; ECDH (P-256 ou superior, X25519), Diffie-Hellman com 2048 bits ou mais (3072 em desenho novo), transporte de chave por RSA — estas três vulneráveis a computação quântica: ver `ENC-010` | — | Diffie-Hellman ou RSA com menos de 2048 bits; trocas sem sigilo futuro em protocolos novos |
 | Derivação de chaves | HKDF; funções de derivação das recomendações de referência | — | Derivar chaves com um *hash* simples de uma palavra-passe |
@@ -72,6 +72,15 @@ Para que a revisão e o SAST o distingam do erro, o uso fica marcado no código:
 O SAST trata a marca como falso positivo aprovado. Não é preciso excepção formal pela [Política 05](/sbd-toe/assets/policies/policy-gestao-excecoes): a marca é uma declaração verificável na revisão de código.
 
 **Quando o uso muda de natureza.** Um uso marcado como sem função de segurança perde essa condição no momento em que passa a sustentar uma decisão de segurança. O caso típico é um *checksum* MD5 publicado ao lado de um ficheiro para detectar downloads corrompidos. Se o código passar a usar esse *checksum* para decidir se o ficheiro é de confiança antes de o executar, o MD5 está agora a proteger contra um adversário, e cai na proibição. A revisão de código pergunta, em cada uso marcado, se ainda é assim.
+
+## Preparação, agilidade e resiliência {#preparação-agilidade-e-resiliência}
+
+A transição pós-quântica é o caso mais visível, mas não é a única razão para mudar de criptografia. Há três capacidades diferentes, e cada uma responde a uma pergunta:
+- **Preparação pós-quântica.** O que a aplicação faz em relação a uma ameaça conhecida, com calendário público. É a avaliação e o plano do [`ENC-010`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc), descritos na secção seguinte.
+- **Agilidade criptográfica.** Quanto custa trocar um algoritmo ou um parâmetro, seja qual for a razão. É o ponto de troca do [`ENC-003`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc) e do padrão [«Ponto de troca criptográfico»](/sbd-toe/sbd-manual/arquitetura-segura/recomendacoes-avancadas#ponto-de-troca-criptografico).
+- **Resiliência criptográfica.** O que a aplicação faz no dia em que um mecanismo em uso cai sem aviso: um algoritmo partido, uma falha numa biblioteca, um gerador de valores aleatórios fraco. Inclui tratar a exposição que já aconteceu. É o incidente da [Política 32 §5.1](/sbd-toe/assets/policies/policy-irp#51-mecanismo-criptográfico-comprometido).
+
+As três ligam-se. A preparação trata de uma ameaça conhecida, com tempo para planear. A agilidade é o que permite responder depressa quando não há esse tempo: uma aplicação que troca o algoritmo por configuração responde num incidente em horas, e uma que o tem espalhado pelo código precisa de um projecto. Nenhuma das duas desfaz a exposição passada. A criptografia pós-quântica não protege o que já foi capturado, nem protege contra a próxima descoberta. Por isso a resiliência inclui avaliar o que ficou exposto e rever as decisões de confiança tomadas com o mecanismo que caiu.
 
 ## Exposição temporal e horizonte de planeamento {#exposição-temporal-e-horizonte-de-planeamento}
 

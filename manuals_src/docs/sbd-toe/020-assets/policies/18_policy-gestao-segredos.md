@@ -128,6 +128,8 @@ Em caso de suspeita ou confirmação de exposição de um segredo:
 3. Rever os logs de acesso do cofre para avaliar uso indevido do período de exposição
 4. Registar o incidente e notificar conforme Política de Rastreabilidade e processo de IRP
 
+Quando o que falhou não é um segredo mas o próprio mecanismo criptográfico (algoritmo partido, falha da biblioteca, gerador de valores aleatórios fraco), todas as chaves que dele dependem estão afectadas. A resposta é a da [Política 32 §5.1](/sbd-toe/assets/policies/policy-irp#51-mecanismo-criptográfico-comprometido).
+
 ### 6.4 Ciclo de vida das chaves e inventário de certificados {#64-ciclo-de-vida-das-chaves-e-inventário-de-certificados}
 
 As chaves criptográficas da aplicação (cifra de dados, assinatura, TLS) seguem um ciclo de vida definido por tipo de chave (`ENC-007`):

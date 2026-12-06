@@ -1036,6 +1036,9 @@ Como **DevOps/SRE**, com o **Developer**, quero migrar os dados guardados quando
 - **Dado** que a migração termina
   **Quando** já não há dados que dependam da chave antiga
   **Então** a chave antiga é destruída, com registo (Política 18 §6.4)
+- **Dado** que o mecanismo que protege dados guardados é declarado comprometido (incidente pela [Política 32 §5.1](/sbd-toe/assets/policies/policy-irp#51-mecanismo-criptográfico-comprometido))
+  **Quando** a migração de emergência começa
+  **Então** os dados e as assinaturas que ainda têm de valer migram primeiro, por ordem da avaliação da exposição histórica, sem esperar pelo prazo do plano; o que já possa ter sido capturado fica registado nessa avaliação, porque re-cifrar não protege cópias que já saíram
 
 **Checklist.**
 - [ ] Em L2/L3: plano de migração de dados com método, dono e prazo
@@ -1058,6 +1061,7 @@ Como **DevOps/SRE**, com o **Developer**, quero migrar os dados guardados quando
 |------|---------|-------------|-----|
 | Alteração | Mudança de algoritmo de uma chave que protege dados guardados | DevOps/SRE + Developer | Plano antes da mudança |
 | Operação | Execução e conclusão da migração | DevOps/SRE | No prazo do plano |
+| Incidente | Mecanismo em uso declarado comprometido | DevOps/SRE + Developer, sob o Incident Commander | Prioridades e prazos do incidente (Política 32 §5.1) |
 
 **Ligações úteis.** [`ENC-007` e `ENC-002`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc) · [Política 18 §6.4 — Ciclo de vida das chaves](/sbd-toe/assets/policies/policy-gestao-segredos#64-ciclo-de-vida-das-chaves-e-inventário-de-certificados)
 

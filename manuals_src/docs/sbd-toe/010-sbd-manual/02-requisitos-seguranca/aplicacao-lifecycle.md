@@ -931,7 +931,7 @@ Como **DevOps / SRE** e **AppSec Engineer**, quero **remover prontamente a vers�
 
 **Artefactos & evidências.** Registo de revogação; evidência da notificação a utilizadores e dependentes; histórico do repositório de artefactos com a remoção.  
 
-> **Referência:** Para imagens base, a revogação de uma *Golden Base Image* segue a [Política 24 §8](/sbd-toe/assets/policies/policy-golden-base-images) e a [US-15 do Cap. 09](/sbd-toe/sbd-manual/containers-imagens/aplicacao-lifecycle#us-15---aprovação-depreciação-e-revogação-de-golden-base-images-catálogo-organizacional). Quando o comprometimento resulta de um incidente, a resposta segue o Cap. 12.
+> **Referência:** Para imagens base, a revogação de uma *Golden Base Image* segue a [Política 24 §8](/sbd-toe/assets/policies/policy-golden-base-images) e a [US-15 do Cap. 09](/sbd-toe/sbd-manual/containers-imagens/aplicacao-lifecycle#us-15---aprovação-depreciação-e-revogação-de-golden-base-images-catálogo-organizacional). Quando o comprometimento resulta de um incidente, a resposta segue o Cap. 12. Quando é o mecanismo de assinatura que deixa de ser seguro, todas as versões assinadas com ele ficam em causa, e a resposta é a da [Política 32 §5.1](/sbd-toe/assets/policies/policy-irp#51-mecanismo-criptográfico-comprometido).
 
 **Proporcionalidade L1–L3.**  
 | L1 | L2 | L3 |

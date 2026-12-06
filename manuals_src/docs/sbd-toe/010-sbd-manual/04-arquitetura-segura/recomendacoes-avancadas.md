@@ -215,6 +215,8 @@ Quando os padrões multi-agente estabilizarem (provavelmente 2026–2027), será
 
 Os algoritmos criptográficos envelhecem. A criptoanálise enfraquece-os, as normas descontinuam-nos e, no caso da criptografia de chave pública actual, a computação quântica ameaça-os. A arquitectura não escolhe o algoritmo de amanhã, mas decide quanto custará trocá-lo. Esta secção descreve o percurso completo, da identificação do uso à troca, num padrão com nome.
 
+A troca tanto pode ser planeada (uma transição anunciada, como a pós-quântica) como de emergência (um mecanismo que cai sem aviso). O padrão serve as duas; a diferença entre preparação, agilidade e resiliência está explicada na [lista de referência de primitivas](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-referencia-primitivas#preparação-agilidade-e-resiliência), e a resposta de emergência na [Política 32 §5.1](/sbd-toe/assets/policies/policy-irp#51-mecanismo-criptográfico-comprometido).
+
 ### Padrão: Ponto de troca criptográfico {#ponto-de-troca-criptografico}
 
 **Problema.** Quando o algoritmo está escrito em vários sítios do código, nos formatos dos dados e nas mensagens trocadas com outros sistemas, trocá-lo obriga a procurar tudo e a mudar tudo ao mesmo tempo. Os dados já guardados continuam protegidos pelo mecanismo antigo. Uma troca que devia ser uma alteração passa a ser um projecto, e por isso adia-se.
@@ -254,6 +256,12 @@ flowchart LR
 - Os dados guardados, os *tokens* e as mensagens levam o identificador do mecanismo e da chave que os produziram (formato versionado; [`ENC-002`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc) em L3).
 - Durante uma troca, o sistema lê os dois formatos e escreve só o novo. Os dados migram por etapas, sem decifrar tudo de uma vez.
 - O identificador serve para escolher o mecanismo de entre os permitidos. Nunca serve para deixar quem envia os dados escolher o algoritmo.
+
+**Assinaturas que têm de valer muitos anos.** Contratos, registos de auditoria e documentos arquivados têm de continuar verificáveis depois de o algoritmo que os assinou deixar de ser seguro. Uma assinatura antiga só mantém valor se houver prova de que já existia antes de o algoritmo cair. Essa prova faz-se em dois passos:
+- **Carimbo temporal.** Um serviço de carimbo temporal (RFC 3161; no eIDAS, os carimbos temporais qualificados) atesta que a assinatura existia numa data. Depois de o algoritmo cair, quem verifica consegue distinguir uma assinatura de antes, com valor, de uma falsificação recente.
+- **Renovação da prova.** O carimbo também assenta num algoritmo, que também envelhece. Antes de esse algoritmo ficar fraco, o arquivo é carimbado de novo, ou re-assinado pela organização com um mecanismo actual, por cima da prova anterior. O registo de evidência (RFC 4998) faz isto para conjuntos grandes, com uma árvore de *hashes*.
+
+A re-assinatura pela organização não substitui a assinatura original de quem assinou: atesta que o documento estava no arquivo, íntegro, numa data. Quem decide os prazos de renovação é o plano do [`ENC-010`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc), quando se aplica. Se o algoritmo cair sem aviso, as assinaturas ainda sem carimbo ficam sem essa prova, e a avaliação da exposição histórica da [Política 32 §5.1](/sbd-toe/assets/policies/policy-irp#51-mecanismo-criptográfico-comprometido) tem de as tratar.
 
 **Negociar sem *downgrade*.**
 - Quando dois sistemas negoceiam (TLS, troca de chaves), a lista de mecanismos aceites é a do ponto de troca, por ordem de preferência.

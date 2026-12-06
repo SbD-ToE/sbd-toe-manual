@@ -213,17 +213,82 @@ Quando os padrões multi-agente estabilizarem (provavelmente 2026–2027), será
 
 ## 🔐 Agilidade criptográfica {#agilidade-criptografica}
 
-Os algoritmos criptográficos envelhecem: são enfraquecidos pela criptoanálise, descontinuados pelas normas ou, no caso da criptografia de chave pública actual, ameaçados pela computação quântica. A arquitectura não escolhe o algoritmo de amanhã, mas decide quanto custará trocá-lo. O [`ENC-003`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc) pede o ponto de troca identificado em L2 e a troca demonstrada em L3 ([US-19](./aplicacao-lifecycle#us-19)).
+Os algoritmos criptográficos envelhecem. A criptoanálise enfraquece-os, as normas descontinuam-nos e, no caso da criptografia de chave pública actual, a computação quântica ameaça-os. A arquitectura não escolhe o algoritmo de amanhã, mas decide quanto custará trocá-lo. Esta secção descreve o percurso completo, da identificação do uso à troca, num padrão com nome.
 
-**Um ponto de troca por função.** Cada função criptográfica material (cifrar dados, assinar, autenticar um par, estabelecer chaves) passa por um ponto onde o mecanismo se escolhe: a configuração de uma biblioteca, um serviço de gestão de chaves, um módulo único. Não se exige uma camada própria de abstracção: muitas vezes a biblioteca ou a plataforma já a oferecem, e uma camada caseira acrescenta código criptográfico a manter. O que se exige é que a troca não obrigue a procurar o algoritmo por todo o código.
+### Padrão: Ponto de troca criptográfico {#ponto-de-troca-criptografico}
 
-**Não presumir tamanhos.** As chaves, assinaturas e certificados pós-quânticos são maiores do que os actuais, nalguns casos muito maiores. Colunas de base de dados, cabeçalhos, *frames* de protocolo, campos de *token* e limites de mensagem dimensionados para os tamanhos de hoje tornam a troca cara. Os formatos que guardam material criptográfico identificam o mecanismo que o produziu (formato versionado; `ENC-002` em L3).
+**Problema.** Quando o algoritmo está escrito em vários sítios do código, nos formatos dos dados e nas mensagens trocadas com outros sistemas, trocá-lo obriga a procurar tudo e a mudar tudo ao mesmo tempo. Os dados já guardados continuam protegidos pelo mecanismo antigo. Uma troca que devia ser uma alteração passa a ser um projecto, e por isso adia-se.
 
-**Falhar de forma segura.** Quando o mecanismo previsto não está disponível, a aplicação falha com um erro claro; não recua sozinha para um mecanismo mais fraco.
+**Quando se aplica.**
+- A toda a função criptográfica material de uma aplicação L2 ou L3: cifrar dados, assinar, autenticar um par, estabelecer chaves.
+- Com mais urgência quando a aplicação é abrangida pelo [`ENC-010`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc), isto é, quando a informação protegida tem de valer para lá do horizonte de planeamento.
+- Em L1 não é obrigatório. As regras de «não presumir tamanhos» e «falhar de forma segura» custam pouco quando se desenha de raiz, e evitam o custo maior de corrigir depois.
 
-**Dependências externas.** Os serviços de que a criptografia depende (gestão de chaves, HSM, autoridade de certificação, fornecedor de identidade) entram no ADR com a interface e o dono. A aplicação não gere essas infraestruturas, mas a troca de mecanismo depende delas.
+**O percurso.**
+1. **Identificar o uso.** As dependências criptográficas da aplicação, e onde cada algoritmo é usado e para quê, ficam no inventário ([`ENC-003`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc); em L2 e L3, o CBOM da [Política 11 §12](/sbd-toe/assets/policies/policy-sbom#12-cbom-inventário-criptográfico)).
+2. **Escolher um ponto de troca por função** e registá-lo num ADR (`ARC-004`).
+3. **Desenhar dados e protocolos** para que a troca seja possível.
+4. **Demonstrar a troca** num teste (L3).
+5. **Migrar os dados** que o mecanismo antigo protegeu.
 
-**Configuração em *runtime*.** A terminação TLS, a malha de serviços e os *gateways* também escolhem algoritmos. Essa configuração faz parte do inventário criptográfico ([Política 11 §12](/sbd-toe/assets/policies/policy-sbom#12-cbom-inventário-criptográfico)) e conta para a troca tanto como o código.
+**Solução e variantes.** Cada função criptográfica material passa por um ponto onde o mecanismo se escolhe. O ponto pode ter três formas, da mais simples para a mais centralizada:
+
+| Variante | Como é | Quando serve |
+|---|---|---|
+| **Configuração da biblioteca** | O algoritmo e os parâmetros vêm da configuração da biblioteca criptográfica ou da plataforma (por exemplo, o perfil TLS do servidor, o algoritmo de assinatura dos *tokens*) | A maioria das aplicações. Não acrescenta código |
+| **Módulo criptográfico interno** | Um único módulo da aplicação expõe operações com significado («cifrar registo», «assinar documento») e esconde o algoritmo | Quando a aplicação usa a mesma função em muitos sítios ou combina primitivas |
+| **Delegação num serviço** | A operação é feita por um serviço de gestão de chaves, HSM ou serviço criptográfico da organização; a aplicação pede a operação e não escolhe o algoritmo | Quando a organização centraliza chaves e algoritmos; a troca passa a ser do dono do serviço |
+
+**Não se exige uma camada própria.** Muitas vezes a biblioteca ou a plataforma já são o ponto de troca, e uma camada caseira só acrescenta código criptográfico a manter. O que se exige é que trocar o algoritmo não obrigue a procurá-lo por todo o código.
+
+```mermaid
+flowchart LR
+  A[Código da aplicação] -->|"operação: cifrar, assinar, verificar"| B{"Ponto de troca<br/>(configuração, módulo ou serviço)"}
+  B -->|algoritmo e chave actuais| C[Biblioteca ou serviço criptográfico]
+  C --> D[("Dados e mensagens<br/>com id do mecanismo")]
+  D -->|"leitura: o id escolhe o mecanismo"| B
+  E[Configuração / política] --> B
+```
+
+**Identificar o algoritmo e a chave nos dados e nos protocolos.**
+- Os dados guardados, os *tokens* e as mensagens levam o identificador do mecanismo e da chave que os produziram (formato versionado; [`ENC-002`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc) em L3).
+- Durante uma troca, o sistema lê os dois formatos e escreve só o novo. Os dados migram por etapas, sem decifrar tudo de uma vez.
+- O identificador serve para escolher o mecanismo de entre os permitidos. Nunca serve para deixar quem envia os dados escolher o algoritmo.
+
+**Negociar sem *downgrade*.**
+- Quando dois sistemas negoceiam (TLS, troca de chaves), a lista de mecanismos aceites é a do ponto de troca, por ordem de preferência.
+- Um mecanismo retirado sai da lista. Não fica disponível «por compatibilidade».
+- Durante a transição, uma troca de chaves híbrida (clássica e pós-quântica em conjunto) mantém a segurança se uma das duas falhar.
+
+**Falhar de forma segura.** Quando o mecanismo previsto não está disponível, a aplicação falha com um erro claro. Não recua sozinha para um mecanismo mais fraco.
+
+**Não presumir tamanhos.** As chaves, assinaturas e certificados pós-quânticos são maiores do que os actuais, nalguns casos muito maiores. Colunas de base de dados, cabeçalhos, *frames* de protocolo, campos de *token* e limites de mensagem dimensionados para os tamanhos de hoje tornam a troca cara.
+
+**Dependências externas e configuração em *runtime*.**
+- Os serviços de que a criptografia depende entram no ADR com a interface e o dono: gestão de chaves, HSM, autoridade de certificação, fornecedor de identidade. A aplicação não os gere, mas a troca depende deles.
+- A terminação TLS, a malha de serviços e os *gateways* também escolhem algoritmos. Essa configuração faz parte do inventário e conta para a troca tanto como o código.
+
+**Anti-padrões.**
+
+| Anti-padrão | Porque falha |
+|---|---|
+| Algoritmo escrito em constantes espalhadas pelo código | A troca exige procurar e alterar todos os sítios ao mesmo tempo |
+| Algoritmo escolhido pelos dados recebidos (o `alg` de um *token* sem lista permitida) | O atacante escolhe o mecanismo mais fraco |
+| Recuo automático para o mecanismo antigo quando o novo falha | Reabre o *downgrade* que a troca queria fechar |
+| Formatos sem identificador de mecanismo | Os dados antigos e novos não se distinguem; a migração tem de ser de uma só vez |
+| Tamanhos fixos para chaves, assinaturas ou certificados | O mecanismo novo não cabe |
+| Camada de abstracção caseira que implementa primitivas | Acrescenta código criptográfico próprio, que é o que mais se deve evitar |
+| Dependência externa sem dono conhecido | A troca fica à espera de quem ninguém sabe quem é |
+
+**Como se verifica.**
+- **L2:** o ADR identifica o ponto de troca de cada função criptográfica material e as dependências afectadas.
+- **L3:** o teste de troca substitui o algoritmo pelo ponto de troca e confirma que as interfaces e os dados guardados continuam a funcionar, ou que o plano de migração de dados é accionado ([US-19](./aplicacao-lifecycle#us-19)). O resultado fica registado.
+- Em todos os níveis, o SAST e a revisão confirmam que o algoritmo não é escolhido pelos dados e que não há recuo silencioso ([`ENC-003`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc)).
+
+**Requisitos e histórias ligados.**
+- Requisitos: [`ENC-003`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc) (lista de primitivas, ponto de troca, teste de troca), [`ENC-002`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc) (formatos versionados), [`ENC-007`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc) (plano para os dados quando muda o algoritmo), [`ENC-010`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc) (exposição criptográfica), `ARC-004` (ADR).
+- Histórias: [04-US-19 — Troca delimitada](./aplicacao-lifecycle#us-19), [12-US-22 — Migração de dados protegidos](/sbd-toe/sbd-manual/monitorizacao-operacoes/aplicacao-lifecycle#us-22), [05-US-17 — CBOM](/sbd-toe/sbd-manual/dependencias-sbom-sca/aplicacao-lifecycle#us-17).
+- Que algoritmos escolher: [lista de referência de primitivas](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-referencia-primitivas).
 
 ---
 

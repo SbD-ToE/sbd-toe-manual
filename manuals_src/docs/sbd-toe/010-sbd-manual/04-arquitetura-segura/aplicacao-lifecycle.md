@@ -627,6 +627,7 @@ Como **Arquitetos de Software**, quero manter um catálogo versionado de padrõe
 
 **Ligações úteis.**
 - 🔗 Diagramas/modelos: `addon/04-diagramas-referencia`
+- 🔗 Padrão [Ponto de troca criptográfico](./recomendacoes-avancadas#ponto-de-troca-criptografico): candidato natural ao catálogo, com diagrama, requisitos aplicáveis, anti-padrões e verificação
 
 ---
 
@@ -925,7 +926,7 @@ Como **Software Architect**, com o **Developer**, quero que cada função cripto
 | Design / Revisão | Introdução ou alteração de função criptográfica material | Software Architect + AppSec Engineer | Antes da aprovação do design |
 | Validação | Preparação de release com alteração criptográfica, ou revisão anual da lista de primitivas (L3) | Developer + AppSec Engineer | Antes da promoção |
 
-**Ligações úteis.** [`ENC-003`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc) · [Lista de referência de primitivas](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-referencia-primitivas) · [Cap. 02 US-22 — exposição criptográfica](/sbd-toe/sbd-manual/requisitos-seguranca/aplicacao-lifecycle#us-22)
+**Ligações úteis.** [Padrão: Ponto de troca criptográfico](./recomendacoes-avancadas#ponto-de-troca-criptografico) · [`ENC-003`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc) · [Lista de referência de primitivas](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-referencia-primitivas) · [Cap. 02 US-22 — exposição criptográfica](/sbd-toe/sbd-manual/requisitos-seguranca/aplicacao-lifecycle#us-22)
 
 ---
 

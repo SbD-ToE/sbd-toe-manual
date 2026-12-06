@@ -512,7 +512,7 @@ Como **DevOps / SRE**, quero gerar automaticamente um **SBOM por build**, assina
 **Artefactos & evidências.**  
 `sbom-<build>.json`, `attestation-<build>.json`, `proveniencia-<deploy>.json`, relatórios de drift e logs de build.
 
-> **Nota de IA:** Esta história aplica-se também aos componentes do AI BOM: modelos, datasets, MCP servers/tools e prompts embebidos. Estes componentes escapam ao package manager tradicional e podem mudar de comportamento sem mudar de versão visível; um modelo legítimo pode ser substituído por uma variante maliciosa através de um update (`AML.T0109`). A prática é a mesma do SBOM, em L2 e L3 (em L1 é recomendada, como o próprio AI BOM): a deteção de drift compara a versão de modelo registada em produção (OPS-011) com a versão pinned (DEP-013), e um incidente upstream num modelo, dataset ou MCP server segue o mesmo processo de triagem das outras dependências (DEP-007), com os SLA da [US-11](#us-11---alertas-sobre-vulnerabilidades-em-componentes-usados) e as ações mínimas por classe de incidente da Política 39 §7. A [US-14](#us-14) remete para esta história.
+> **Nota de IA:** Esta história aplica-se também aos componentes do AI BOM: modelos, datasets, MCP servers/tools e prompts embebidos. Estes componentes escapam ao package manager tradicional e podem mudar de comportamento sem mudar de versão visível; um modelo legítimo pode ser substituído por uma variante maliciosa através de um update (`AML.T0109`). A prática é a mesma do SBOM, em L2 e L3 (em L1 é recomendada; a lista declarada de L1 já dá a versão a comparar): a deteção de drift compara a versão de modelo registada em produção (OPS-011) com a versão pinned (DEP-013), e um incidente upstream num modelo, dataset ou MCP server segue o mesmo processo de triagem das outras dependências (DEP-007), com os SLA da [US-11](#us-11---alertas-sobre-vulnerabilidades-em-componentes-usados) e as ações mínimas por classe de incidente da Política 39 §7. A [US-14](#us-14) remete para esta história.
 
 **Proporcionalidade.**
 | Nível | Obrigatório? | Cobertura |
@@ -581,7 +581,7 @@ Como **Gestor de Aplicação** e **AppSec**, quero **receber alertas correlacion
 **Artefactos & evidências.**  
 `sbom-<build>.json` assinado; `inventario-runtime-<servico>-<ambiente>.json`; feed de CVEs correlacionadas; tickets/incidentes; decisões VEX.
 
-> **Nota de IA:** Esta história aplica-se também aos componentes do AI BOM: modelos, datasets, MCP servers/tools e prompts embebidos. Estes componentes escapam ao package manager tradicional e podem mudar de comportamento sem mudar de versão visível; um modelo legítimo pode ser substituído por uma variante maliciosa através de um update (`AML.T0109`). A prática é a mesma do SBOM, em L2 e L3 (em L1 é recomendada, como o próprio AI BOM): a deteção de drift compara a versão de modelo registada em produção (OPS-011) com a versão pinned (DEP-013), e um incidente upstream num modelo, dataset ou MCP server segue o mesmo processo de triagem das outras dependências (DEP-007), com os SLA desta história e as ações mínimas por classe de incidente da Política 39 §7. A [US-14](#us-14) remete para esta história.
+> **Nota de IA:** Esta história aplica-se também aos componentes do AI BOM: modelos, datasets, MCP servers/tools e prompts embebidos. Estes componentes escapam ao package manager tradicional e podem mudar de comportamento sem mudar de versão visível; um modelo legítimo pode ser substituído por uma variante maliciosa através de um update (`AML.T0109`). A prática é a mesma do SBOM, em L2 e L3 (em L1 é recomendada; a lista declarada de L1 já dá a versão a comparar): a deteção de drift compara a versão de modelo registada em produção (OPS-011) com a versão pinned (DEP-013), e um incidente upstream num modelo, dataset ou MCP server segue o mesmo processo de triagem das outras dependências (DEP-007), com os SLA desta história e as ações mínimas por classe de incidente da Política 39 §7. A [US-14](#us-14) remete para esta história.
 
 **Proporcionalidade.**
 | Nível | Obrigatório? | SLA triagem | SLA mitigação | Ajustes |
@@ -639,7 +639,7 @@ Como **Developer**, quero **validar automaticamente a compatibilidade de licenç
 - Logs de CI/CD com validação de licenças
 - Issues de remediação (trocar dependência ou requerer exceção formal)
 
-> **Nota de IA:** Esta história aplica-se também aos componentes do AI BOM com licença própria, como modelos e datasets. O AI BOM regista a licença de cada componente (DEP-012), mas o registo não a valida; um modelo ou dataset é uma dependência, e uma licença incompatível traz as mesmas obrigações legais inesperadas que numa biblioteca. A prática é a mesma validação contra a lista branca da organização, com os níveis desta história; em L1, onde o AI BOM é só recomendado (Política 39 §8), a validação aplica-se quando o AI BOM existe. A [US-14](#us-14) remete para esta história.
+> **Nota de IA:** Esta história aplica-se também aos componentes do AI BOM com licença própria, como modelos e datasets. O AI BOM regista a licença de cada componente (DEP-012), mas o registo não a valida; um modelo ou dataset é uma dependência, e uma licença incompatível traz as mesmas obrigações legais inesperadas que numa biblioteca. A prática é a mesma validação contra a lista branca da organização, com os níveis desta história; em L1, a lista declarada (Política 39 §8) não regista licenças, e a validação aplica-se às licenças conhecidas dos modelos e datasets usados. A [US-14](#us-14) remete para esta história.
 
 **Proporcionalidade por risco.**
 | Nível | Obrigatório? | Ajustes |
@@ -718,7 +718,7 @@ A US-10 cobre SBOM clássico — pacotes via *package manager*, dependências di
 Como **AppSec / DevOps**, quero que cada *release* do sistema gere um **AI BOM em formato standardizado** (preferencialmente CycloneDX 1.6 `ml-bom`) com modelos, datasets, MCP servers/tools e prompts embebidos *pinned* a versões específicas, alinhado com a lista de *providers* aprovados, para garantir rastreabilidade equivalente à do SBOM clássico e detecção rápida de incidentes *upstream* em qualquer das classes.
 
 **Critérios de aceitação (BDD).**
-- **Dado** um *build* de sistema com componentes AI
+- **Dado** um *build* de sistema com componentes AI, em L2 ou L3
   **Quando** o pipeline gera o SBOM
   **Então** é também gerado o **AI BOM** em formato `ml-bom` (CycloneDX 1.6) ou equivalente, integrado com o SBOM principal
 - **Dado** um modelo AI em uso operacional
@@ -732,13 +732,14 @@ Como **AppSec / DevOps**, quero que cada *release* do sistema gere um **AI BOM e
   **Então** o *gate* de CI bloqueia (cross-link Cap. 07 US-19) ou exige excepção formal, com a alçada e o TTL da [Política 05](/sbd-toe/assets/policies/policy-gestao-excecoes) (§6–§7)
 
 **Checklist.**
-- [ ] AI BOM gerado por *build* em formato standardizado (preferência: CycloneDX 1.6 `ml-bom`)
-- [ ] Modelos, datasets, MCP servers/tools, prompts com versão *pinned* + hash + *provider*
+- [ ] Em L1: lista declarada e versionada no repositório com os modelos, os *providers* e os MCP servers, cada um com a versão (`DEP-011`)
+- [ ] Em L2/L3: AI BOM gerado por *build* em formato standardizado (preferência: CycloneDX 1.6 `ml-bom`)
+- [ ] Em L2/L3: modelos, datasets, MCP servers/tools, prompts com versão *pinned* + hash + *provider*
 - [ ] Lista de *providers* AI aprovados versionada em VCS, com classificação de risco
 - [ ] Em L2/L3: cada *provider* aprovado cumpre os critérios mínimos do DEP-014: zero retention para dados sensíveis quando aplicável; localização do processamento conforme o RGPD (art. 44.º–49.º); auditoria contratualizada; SLA de notificação prévia de mudanças de versão; conformidade declarada com o AI Act art. 53.º (e art. 55.º, se o modelo tiver risco sistémico) quando fornece GPAI
 - [ ] Lista de *providers* revista com a cadência da Política 39 §8 (anual em L1, semestral em L2, trimestral em L3), com registo da revisão
 - [ ] Cláusulas contratuais aplicáveis registadas por *provider* (cross-link Cap. 14, Policy 33)
-- [ ] *Gate* de CI que falha se: (a) AI BOM não foi gerado, (b) componente usa `latest`/range, (c) *provider* não está na lista aprovada
+- [ ] Em L2/L3: *gate* de CI que falha se: (a) AI BOM não foi gerado, (b) componente usa `latest`/range, (c) *provider* não está na lista aprovada
 - [ ] Processo de triagem `DEP-007` estendido a incidentes em modelos/datasets/MCP/prompts (`AML.T0010`, `AML.T0019`, `AML.T0109`, `AML.T0110`, LLM03-2025)
 - [ ] *Eval suite* + *threat model* corridos em cada mudança de versão maior
 - [ ] Em L2/L3: AI BOM assinado como o SBOM a que está ligado (Política 11 §5.1) e retido pelos prazos do SBOM por build (Política 11 §8.2)
@@ -755,7 +756,7 @@ Como **AppSec / DevOps**, quero que cada *release* do sistema gere um **AI BOM e
 **Proporcionalidade por risco.**
 | Nível | Obrigatório? | Ajustes |
 |---|---|---|
-| L1 | Recomendado; *pinning* obrigatório | AI BOM em formato simples; versão *pinned* explícita para modelos (DEP-013, Política 39 §8); lista de providers conhecida |
+| L1 | Sim, quando há componentes AI | Lista declarada de modelos, *providers* e MCP servers, com versão, em formato livre (`DEP-011`, `DEP-012`); sem prompts embebidos, *hash* nem curadoria de datasets; versão *pinned* explícita para modelos (DEP-013, Política 39 §8) |
 | L2 | Sim | AI BOM em formato standard, assinado e retido como o SBOM; *providers* aprovados; *gate* de CI |
 | L3 | Sim | AI BOM standard, assinado e retido como o SBOM, + revisão GRC dos *providers*; cláusulas contratuais detalhadas (data retention, audit rights, localização); cross-link com cross-check AI Act |
 

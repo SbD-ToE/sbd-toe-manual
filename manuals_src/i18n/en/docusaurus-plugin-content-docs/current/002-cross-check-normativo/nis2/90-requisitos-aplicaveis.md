@@ -27,9 +27,9 @@ derived_from:
 translation:
   source_locale: pt
   source_path: 002-cross-check-normativo/nis2/90-requisitos-aplicaveis.md
-  source_sha256: cb8986463928e1aa2d725d2e2e9f4f7d5c5c11b286cbbcba7e6017adbcaec798
+  source_sha256: 710cb0793066dc0d97041caee0cbe3705fed464f3832dab17eba7bbe99cf120d
   source_commit: null
-  target_sha256: 4b040bcdf7b9ab028622a59014e92f87d98c9e81ca606269e0dc238fbe90ce72
+  target_sha256: 9d950d0efbbb67368136b3cf23215a06ab9a6f8ce5c0e3fe54c38a008dfee401
   engine: gen_reg_views
   prompt_sha256: null
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
@@ -181,13 +181,14 @@ Key: ✔ base selection for the level; ▲ elevated or added by the regime (appl
 | `CFG-007` | Configuration drift monitoring | — | — | ✔ | — |
 | `ENC-001` | Encryption of all communications in transit | ✔ | ✔ | ✔ | — |
 | `ENC-002` | Encryption of sensitive data at rest | — | ✔ | ✔ | — |
-| `ENC-003` | Robust cryptographic algorithms and configurations | — | ✔ | ✔ | — |
+| `ENC-003` | Robust cryptographic algorithms and configurations | ✔ | ✔ | ✔ | — |
 | `ENC-004` | Adaptive password hashing | ✔ | ✔ | ✔ | — |
 | `ENC-005` | Masking of sensitive data in logs, outputs and API responses | ✔ | ✔ | ✔ | — |
 | `ENC-006` | Detection and prevention of secrets exposed in repositories | ✔ | ✔ | ✔ | — |
 | `ENC-007` | Lifecycle of keys, secrets and certificates | — | ✔ | ✔ | — |
 | `ENC-008` | Prevention of client-side caching of sensitive data | — | ✔ | ✔ | — |
 | `ENC-009` | Verifiable integrity of critical data | — | — | ✔ | — |
+| `ENC-010` | None | ✔ | ✔ | ✔ | — |
 | `PRI-001` | Minimisation of the personal data collected | ✔ | ✔ | ✔ | — |
 | `PRI-002` | Retention of personal data with a deadline and effective deletion | ✔ | ✔ | ✔ | — |
 | `PRI-003` | Technical capability for access, rectification, deletion and export on request | ✔ | ✔ | ✔ | — |
@@ -271,8 +272,8 @@ Key: ✔ base selection for the level; ▲ elevated or added by the regime (appl
 | `DEP-008` | Automated updates with impact analysis | — | ✔ | ✔ | — |
 | `DEP-009` | Detection of unintended or emergent dependencies | — | — | ✔ | — |
 | `DEP-010` | SBOM → vulnerability → fix traceability | — | ✔ | ✔ | — |
-| `DEP-011` | Inventory and provenance of AI/ML dependencies | — | ✔ | ✔ | — |
-| `DEP-012` | AI BOM generated per build in a standardised format | — | ✔ | ✔ | — |
+| `DEP-011` | Inventory and provenance of AI/ML dependencies | ✔ | ✔ | ✔ | — |
+| `DEP-012` | AI BOM generated per build in a standardised format | ✔ | ✔ | ✔ | — |
 | `DEP-013` | Explicit pinned version for AI models and providers | ✔ | ✔ | ✔ | — |
 | `DEP-014` | List of approved AI providers with risk classification | — | ✔ | ✔ | — |
 | `DEV-001` | Secure code guidelines versioned and approved per stack | ✔ | ✔ | ✔ | — |
@@ -478,6 +479,7 @@ Key: ✔ base selection for the level; ▲ elevated or added by the regime (appl
 | `ENC-007` | Lifecycle of keys, secrets and certificates | ▲ | ▲ | ▲ | CTX-NIS2-P20 |
 | `ENC-008` | Prevention of client-side caching of sensitive data | — | ✔ | ✔ | — |
 | `ENC-009` | Verifiable integrity of critical data | — | — | ✔ | — |
+| `ENC-010` | None | ✔ | ✔ | ✔ | — |
 | `PRI-001` | Minimisation of the personal data collected | ✔ | ✔ | ✔ | — |
 | `PRI-002` | Retention of personal data with a deadline and effective deletion | ✔ | ✔ | ✔ | — |
 | `PRI-003` | Technical capability for access, rectification, deletion and export on request | ✔ | ✔ | ✔ | — |
@@ -561,8 +563,8 @@ Key: ✔ base selection for the level; ▲ elevated or added by the regime (appl
 | `DEP-008` | Automated updates with impact analysis | — | ✔ | ✔ | — |
 | `DEP-009` | Detection of unintended or emergent dependencies | — | — | ✔ | — |
 | `DEP-010` | SBOM → vulnerability → fix traceability | — | ✔ | ✔ | — |
-| `DEP-011` | Inventory and provenance of AI/ML dependencies | — | ✔ | ✔ | — |
-| `DEP-012` | AI BOM generated per build in a standardised format | — | ✔ | ✔ | — |
+| `DEP-011` | Inventory and provenance of AI/ML dependencies | ✔ | ✔ | ✔ | — |
+| `DEP-012` | AI BOM generated per build in a standardised format | ✔ | ✔ | ✔ | — |
 | `DEP-013` | Explicit pinned version for AI models and providers | ✔ | ✔ | ✔ | — |
 | `DEP-014` | List of approved AI providers with risk classification | — | ✔ | ✔ | — |
 | `DEV-001` | Secure code guidelines versioned and approved per stack | ✔ | ✔ | ✔ | — |

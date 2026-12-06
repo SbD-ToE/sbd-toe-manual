@@ -654,7 +654,7 @@ itens:
       en: All communication between client and server and between internal services uses TLS
   - tipo: requisito
     alvo: ENC-003
-    niveis: [L2, L3]
+    niveis: [L1, L2, L3]
     ficheiro: 010-sbd-manual/02-requisitos-seguranca/addon/02-lista-requisitos-base.md
     ancora: enc
     citacao:
@@ -6637,7 +6637,7 @@ itens:
       en: All communication between client and server and between internal services uses TLS
   - tipo: requisito
     alvo: ENC-003
-    niveis: [L2, L3]
+    niveis: [L1, L2, L3]
     ficheiro: 010-sbd-manual/02-requisitos-seguranca/addon/02-lista-requisitos-base.md
     ancora: enc
     citacao:
@@ -6691,7 +6691,7 @@ itens:
       en: Each cryptographic key has a defined lifecycle
   - tipo: requisito
     alvo: ENC-003
-    niveis: [L2, L3]
+    niveis: [L1, L2, L3]
     ficheiro: 010-sbd-manual/02-requisitos-seguranca/addon/02-lista-requisitos-base.md
     ancora: enc
     citacao:
@@ -6699,7 +6699,7 @@ itens:
       en: the list of primitives is reviewed at least yearly and whenever a cryptanalysis advisory affects it
   - tipo: requisito
     alvo: ENC-003
-    niveis: [L2, L3]
+    niveis: [L1, L2, L3]
     ficheiro: 010-sbd-manual/02-requisitos-seguranca/addon/02-lista-requisitos-base.md
     ancora: enc
     citacao:
@@ -6762,7 +6762,7 @@ itens:
   resposta:
   - tipo: requisito
     alvo: ENC-003
-    niveis: [L2, L3]
+    niveis: [L1, L2, L3]
     ficheiro: 010-sbd-manual/02-requisitos-seguranca/addon/02-lista-requisitos-base.md
     ancora: enc
     citacao:

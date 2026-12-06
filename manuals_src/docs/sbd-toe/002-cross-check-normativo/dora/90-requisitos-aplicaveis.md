@@ -171,6 +171,7 @@ Legenda: ✔ selecção base do nível; ▲ elevado ou acrescentado pelo regime 
 | `ENC-007` | Ciclo de vida de chaves, segredos e certificados | ▲ | ▲ | ▲ | CTX-DORA-P15 |
 | `ENC-008` | Prevenção de caching de dados sensíveis no cliente | — | ✔ | ✔ | — |
 | `ENC-009` | Integridade verificável de dados críticos | — | — | ✔ | — |
+| `ENC-010` | Avaliação da exposição criptográfica e plano de transição | ✔ | ✔ | ✔ | — |
 | `PRI-001` | Minimização dos dados pessoais recolhidos | ✔ | ✔ | ✔ | — |
 | `PRI-002` | Retenção de dados pessoais com prazo e apagamento efectivo | ✔ | ✔ | ✔ | — |
 | `PRI-003` | Capacidade técnica de acesso, rectificação, apagamento e exportação a pedido | ✔ | ✔ | ✔ | — |
@@ -254,8 +255,8 @@ Legenda: ✔ selecção base do nível; ▲ elevado ou acrescentado pelo regime 
 | `DEP-008` | Actualização automatizada com análise de impacto | — | ✔ | ✔ | — |
 | `DEP-009` | Detecção de dependências não-intencionais ou emergentes | — | — | ✔ | — |
 | `DEP-010` | Rastreabilidade SBOM → vulnerabilidade → correcção | — | ✔ | ✔ | — |
-| `DEP-011` | Inventário e proveniência de dependências AI/ML | — | ✔ | ✔ | — |
-| `DEP-012` | AI BOM gerado por build em formato standardizado | — | ✔ | ✔ | — |
+| `DEP-011` | Inventário e proveniência de dependências AI/ML | ✔ | ✔ | ✔ | — |
+| `DEP-012` | AI BOM gerado por build em formato standardizado | ✔ | ✔ | ✔ | — |
 | `DEP-013` | Versão pinned explícita para modelos AI e providers | ✔ | ✔ | ✔ | — |
 | `DEP-014` | Lista de providers AI aprovados com classificação de risco | — | ✔ | ✔ | — |
 | `DEV-001` | Guidelines de código seguro versionadas e aprovadas por stack | ✔ | ✔ | ✔ | — |
@@ -463,6 +464,7 @@ Legenda: ✔ selecção base do nível; ▲ elevado ou acrescentado pelo regime 
 | `ENC-007` | Ciclo de vida de chaves, segredos e certificados | ▲ | ▲ | ▲ | CTX-DORA-P15, CTX-DORA-P16 |
 | `ENC-008` | Prevenção de caching de dados sensíveis no cliente | — | ✔ | ✔ | — |
 | `ENC-009` | Integridade verificável de dados críticos | — | — | ✔ | — |
+| `ENC-010` | Avaliação da exposição criptográfica e plano de transição | ✔ | ✔ | ✔ | — |
 | `PRI-001` | Minimização dos dados pessoais recolhidos | ✔ | ✔ | ✔ | — |
 | `PRI-002` | Retenção de dados pessoais com prazo e apagamento efectivo | ✔ | ✔ | ✔ | — |
 | `PRI-003` | Capacidade técnica de acesso, rectificação, apagamento e exportação a pedido | ✔ | ✔ | ✔ | — |
@@ -546,8 +548,8 @@ Legenda: ✔ selecção base do nível; ▲ elevado ou acrescentado pelo regime 
 | `DEP-008` | Actualização automatizada com análise de impacto | — | ✔ | ✔ | — |
 | `DEP-009` | Detecção de dependências não-intencionais ou emergentes | — | — | ✔ | — |
 | `DEP-010` | Rastreabilidade SBOM → vulnerabilidade → correcção | — | ✔ | ✔ | — |
-| `DEP-011` | Inventário e proveniência de dependências AI/ML | — | ✔ | ✔ | — |
-| `DEP-012` | AI BOM gerado por build em formato standardizado | — | ✔ | ✔ | — |
+| `DEP-011` | Inventário e proveniência de dependências AI/ML | ✔ | ✔ | ✔ | — |
+| `DEP-012` | AI BOM gerado por build em formato standardizado | ✔ | ✔ | ✔ | — |
 | `DEP-013` | Versão pinned explícita para modelos AI e providers | ✔ | ✔ | ✔ | — |
 | `DEP-014` | Lista de providers AI aprovados com classificação de risco | — | ✔ | ✔ | — |
 | `DEV-001` | Guidelines de código seguro versionadas e aprovadas por stack | ✔ | ✔ | ✔ | — |

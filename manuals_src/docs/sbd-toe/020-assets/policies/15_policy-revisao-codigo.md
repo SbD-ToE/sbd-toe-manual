@@ -73,7 +73,8 @@ Cada PR deve ser avaliado com base nos seguintes pontos de controlo. A checklist
 - [ ] Logging sem exposição de dados sensíveis
 
 ### 3.6 Criptografia e comunicações {#36-criptografia-e-comunicações}
-- [ ] Algoritmos criptográficos aprovados pela organização (sem MD5, SHA-1, DES, RC4)
+- [ ] Algoritmos criptográficos aprovados pela organização nas funções de segurança (sem MD5, SHA-1, DES, RC4 para confidencialidade, integridade contra adversário, autenticação ou assinatura); um uso sem função de segurança (*checksum* contra corrupção acidental, *cache*, ETag) está marcado no código e continua sem sustentar nenhuma decisão de segurança ([`ENC-003`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc))
+- [ ] O algoritmo não é escolhido por dados recebidos (por exemplo, o `alg` de um *token*) e não há recuo silencioso para um mecanismo mais fraco
 - [ ] Comunicações externas sobre TLS; sem validação de certificado desativada
 
 ### 3.7 Padrões e anti-patterns {#37-padrões-e-anti-patterns}

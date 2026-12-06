@@ -543,7 +543,7 @@ itens:
       en: each applicable obligation is mapped to a requirement (or a recorded exception) and linked to its normative source
   - tipo: requisito
     alvo: DEP-011
-    niveis: [L2, L3]
+    niveis: [L1, L2, L3]
     ficheiro: 010-sbd-manual/05-dependencias-sbom-sca/addon/00-catalogo-requisitos.md
     ancora: catálogo-dep---dependências-sbom-e-sca
     citacao:
@@ -1093,7 +1093,7 @@ itens:
   resposta:
   - tipo: requisito
     alvo: DEP-011
-    niveis: [L2, L3]
+    niveis: [L1, L2, L3]
     ficheiro: 010-sbd-manual/05-dependencias-sbom-sca/addon/00-catalogo-requisitos.md
     ancora: catálogo-dep---dependências-sbom-e-sca
     citacao:
@@ -1131,7 +1131,7 @@ itens:
   resposta:
   - tipo: requisito
     alvo: DEP-011
-    niveis: [L2, L3]
+    niveis: [L1, L2, L3]
     ficheiro: 010-sbd-manual/05-dependencias-sbom-sca/addon/00-catalogo-requisitos.md
     ancora: catálogo-dep---dependências-sbom-e-sca
     citacao:
@@ -1256,7 +1256,7 @@ itens:
       en: Threat model versioned and updated within the cycle or after a trigger
   - tipo: requisito
     alvo: DEP-012
-    niveis: [L2, L3]
+    niveis: [L1, L2, L3]
     ficheiro: 010-sbd-manual/05-dependencias-sbom-sca/addon/00-catalogo-requisitos.md
     ancora: catálogo-dep---dependências-sbom-e-sca
     citacao:
@@ -1315,7 +1315,7 @@ itens:
       en: Threat model versioned and updated within the cycle or after a trigger
   - tipo: requisito
     alvo: DEP-012
-    niveis: [L2, L3]
+    niveis: [L1, L2, L3]
     ficheiro: 010-sbd-manual/05-dependencias-sbom-sca/addon/00-catalogo-requisitos.md
     ancora: catálogo-dep---dependências-sbom-e-sca
     citacao:
@@ -1393,7 +1393,7 @@ itens:
       en: Architectural patterns specific to systems with AI/ML components
   - tipo: requisito
     alvo: DEP-011
-    niveis: [L2, L3]
+    niveis: [L1, L2, L3]
     ficheiro: 010-sbd-manual/05-dependencias-sbom-sca/addon/00-catalogo-requisitos.md
     ancora: catálogo-dep---dependências-sbom-e-sca
     citacao:
@@ -1401,7 +1401,7 @@ itens:
       en: Inventory and provenance of AI/ML dependencies
   - tipo: requisito
     alvo: DEP-012
-    niveis: [L2, L3]
+    niveis: [L1, L2, L3]
     ficheiro: 010-sbd-manual/05-dependencias-sbom-sca/addon/00-catalogo-requisitos.md
     ancora: catálogo-dep---dependências-sbom-e-sca
     citacao:
@@ -1436,7 +1436,7 @@ itens:
   resposta:
   - tipo: requisito
     alvo: DEP-011
-    niveis: [L2, L3]
+    niveis: [L1, L2, L3]
     ficheiro: 010-sbd-manual/05-dependencias-sbom-sca/addon/00-catalogo-requisitos.md
     ancora: catálogo-dep---dependências-sbom-e-sca
     citacao:
@@ -1444,7 +1444,7 @@ itens:
       en: Inventory and provenance of AI/ML dependencies
   - tipo: requisito
     alvo: DEP-012
-    niveis: [L2, L3]
+    niveis: [L1, L2, L3]
     ficheiro: 010-sbd-manual/05-dependencias-sbom-sca/addon/00-catalogo-requisitos.md
     ancora: catálogo-dep---dependências-sbom-e-sca
     citacao:
@@ -2564,7 +2564,7 @@ itens:
       en: the architecture considers model theft (ML05-2023) and training data poisoning
   - tipo: requisito
     alvo: DEP-011
-    niveis: [L2, L3]
+    niveis: [L1, L2, L3]
     ficheiro: 010-sbd-manual/05-dependencias-sbom-sca/addon/00-catalogo-requisitos.md
     ancora: catálogo-dep---dependências-sbom-e-sca
     citacao:
@@ -3132,7 +3132,7 @@ itens:
   resposta:
   - tipo: requisito
     alvo: DEP-011
-    niveis: [L2, L3]
+    niveis: [L1, L2, L3]
     ficheiro: 010-sbd-manual/05-dependencias-sbom-sca/addon/00-catalogo-requisitos.md
     ancora: catálogo-dep---dependências-sbom-e-sca
     citacao:
@@ -4035,7 +4035,7 @@ itens:
   resposta:
   - tipo: requisito
     alvo: DEP-012
-    niveis: [L2, L3]
+    niveis: [L1, L2, L3]
     ficheiro: 010-sbd-manual/05-dependencias-sbom-sca/addon/00-catalogo-requisitos.md
     ancora: catálogo-dep---dependências-sbom-e-sca
     citacao:
@@ -5122,7 +5122,7 @@ itens:
   resposta:
   - tipo: requisito
     alvo: DEP-011
-    niveis: [L2, L3]
+    niveis: [L1, L2, L3]
     ficheiro: 010-sbd-manual/05-dependencias-sbom-sca/addon/00-catalogo-requisitos.md
     ancora: catálogo-dep---dependências-sbom-e-sca
     citacao:
@@ -5130,7 +5130,7 @@ itens:
       en: training and fine-tuning datasets with version, source and curation process
   - tipo: requisito
     alvo: DEP-012
-    niveis: [L2, L3]
+    niveis: [L1, L2, L3]
     ficheiro: 010-sbd-manual/05-dependencias-sbom-sca/addon/00-catalogo-requisitos.md
     ancora: catálogo-dep---dependências-sbom-e-sca
     citacao:
@@ -5471,7 +5471,7 @@ itens:
   resposta:
   - tipo: requisito
     alvo: DEP-012
-    niveis: [L2, L3]
+    niveis: [L1, L2, L3]
     ficheiro: 010-sbd-manual/05-dependencias-sbom-sca/addon/00-catalogo-requisitos.md
     ancora: catálogo-dep---dependências-sbom-e-sca
     citacao:
@@ -5783,7 +5783,7 @@ itens:
       en: the architecture considers model theft (ML05-2023) and training data poisoning
   - tipo: requisito
     alvo: DEP-011
-    niveis: [L2, L3]
+    niveis: [L1, L2, L3]
     ficheiro: 010-sbd-manual/05-dependencias-sbom-sca/addon/00-catalogo-requisitos.md
     ancora: catálogo-dep---dependências-sbom-e-sca
     citacao:
@@ -5829,7 +5829,7 @@ itens:
   resposta:
   - tipo: requisito
     alvo: DEP-012
-    niveis: [L2, L3]
+    niveis: [L1, L2, L3]
     ficheiro: 010-sbd-manual/05-dependencias-sbom-sca/addon/00-catalogo-requisitos.md
     ancora: catálogo-dep---dependências-sbom-e-sca
     citacao:
@@ -6415,7 +6415,7 @@ itens:
   resposta:
   - tipo: requisito
     alvo: DEP-011
-    niveis: [L2, L3]
+    niveis: [L1, L2, L3]
     ficheiro: 010-sbd-manual/05-dependencias-sbom-sca/addon/00-catalogo-requisitos.md
     ancora: catálogo-dep---dependências-sbom-e-sca
     citacao:

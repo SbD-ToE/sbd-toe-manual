@@ -8,16 +8,16 @@ sidebar_position: 17
 translation:
   source_locale: pt
   source_path: 020-assets/policies/17_policy-cicd-seguro.md
-  source_sha256: 2637b5349b0c97de89db259429addfb6b033bb6957952f4e377730d467c49f45
-  source_commit: 5c1e6ce0b18b152b962eda73d12db974f911df6e
-  target_sha256: 9d5373fc1d91d5a077ffbc8b3b1094749d21d9509d57eaa030cbe519f52404db
+  source_sha256: 76e4e7a3fd4e1852ca67c15b41c82ad812695f8b53103f3bb9f4d79187615d5b
+  source_commit: b395c765b844924c07f9ab3c65eeabdc1172ae75
+  target_sha256: ce54660b395a80da55b9219eacfbfb3bd0e28480e8475885ae7d53dcf39a6f98
   engine: claude-fable-5-2
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [framework_source_corpus, practitioner_manual, requirement_runtime, role_tech_lead, sbdtoe_sbd, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 3ab65579479763a74a25d09c08b15d3e952c3cfb3c97e236360972fe1b2e559c
-  translated_at: 2026-12-06T11:30:53Z
-  stamped_at: 2026-12-06T11:30:53Z
+  translated_at: 2026-12-06T12:45:53Z
+  stamped_at: 2026-12-06T12:45:53Z
   reviewed_by: null
 ---
 
@@ -68,7 +68,7 @@ The following gates must be configured in the pipeline, with documented threshol
 |---|---|---|---|
 | **Secret detection** (TruffleHog, Gitleaks, detect-secrets) | Blocks any finding | Blocks any finding | Blocks any finding |
 | **SAST** (Semgrep, CodeQL, SonarQube, Bandit) | Blocks High/Critical | Blocks High/Critical | Blocks Medium+ |
-| **Security linters** per stack | Recommended | Mandatory | Mandatory |
+| **Security linters** per stack | Mandatory | Mandatory | Mandatory |
 | **SCA** (Dependency-Check, Trivy, Grype) | Blocks High/Critical | Blocks High/Critical | Blocks Medium+ |
 | **Licence validation** | Recommended | Mandatory | Mandatory |
 

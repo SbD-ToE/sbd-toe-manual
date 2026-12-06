@@ -8,16 +8,16 @@ sidebar_position: 5
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/00-fundamentos/roles-responsabilidades/appsec-engineer.md
-  source_sha256: 70b71f0b9fcad1d9490a4a664b6bf516e9750c4545e074880e914ff5279e2f60
-  source_commit: ab0e9e052026b460346119034c613ffca94c4259
-  target_sha256: 1c2186403895d5652c371061f9405a547c51a830f7643db8be611912996f950e
+  source_sha256: 2129e9b2a2882cc1cc76fb5673fa141d1a152cadb52bd0110df23b4c1ce309df
+  source_commit: 8fd561507400432022e064af48db50e98cdef1d8
+  target_sha256: 484e41e134f26db1db324760ae544c5432ddb512fde01a2544ac649eaa2b035c
   engine: claude-opus-5-5
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
+  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
-  glossary_keys: [alcada, audit_trail, chapter_role, cycle_iteration, framework_source_corpus, lifecycle_phase, mapping, provenance, risk_level, sbdtoe_sbd, slug_threat_modeling, traceability, trilho_formativo, validation_evaluation, verificacao_check, verification_taxonomy]
-  glossary_sha256: 5218d5f9f0d055f5ffc62dc9a27eb69b50687d33495858d251cdc22ff7bc81d4
-  translated_at: 2026-11-27T19:36:42Z
-  stamped_at: 2026-11-27T19:36:42Z
+  glossary_keys: [alcada, audit_trail, avaliacao, chapter_role, cycle_iteration, framework_source_corpus, lifecycle_phase, mapping, provenance, risk_level, sbdtoe_sbd, slug_threat_modeling, traceability, trilho_formativo, validation_evaluation, verificacao_check, verification_taxonomy]
+  glossary_sha256: abeb937c29bf97f98717dc68883846b85170bb5a4944c1d028c4af0accb5b180
+  translated_at: 2026-12-06T16:36:19Z
+  stamped_at: 2026-12-06T16:36:19Z
   reviewed_by: null
 ---
 
@@ -61,6 +61,7 @@ Establish and maintain a **security requirements catalogue**, versioned and audi
 
 **User Stories:**
 - [US-08: Project requirements catalogue (creation and maintenance)](/sbd-toe/sbd-manual/requisitos-seguranca/aplicacao-lifecycle#us-08---catálogo-de-requisitos-do-projeto-criação-e-manutenção) - Consistent and traceable application
+- [US-22: Assessment of cryptographic exposure](/sbd-toe/sbd-manual/requisitos-seguranca/aplicacao-lifecycle#us-22) - Record and transition plan when protection must hold beyond the horizon (`ENC-010`)
 
 ### Ch. 03 - Threat Modelling {#cap-03---threat-modeling}
 Document and **formally approve residual risks** identified in threat modelling, ensuring transparent and auditable decisions.
@@ -163,6 +164,7 @@ Aggregate practices in an **organisational dashboard**, review exceptions period
 - [US-13: Systematic and periodic control per SbD-ToE chapter](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-13---controlo-sistemático-e-periódico-por-capítulo-sbd-toe) - Actual status of all practices
 - [US-18: Continuous Monitoring of Supplier Compliance (Alerts and Escalation)](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-18---monitorização-contínua-de-conformidade-de-fornecedores-alertas-e-escalação) - Real-time event detection
 - [US-23: Coordinated vulnerability disclosure](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-23---divulgação-coordenada-de-vulnerabilidades) - Published channel and external reports with deadlines
+- [US-24: Cryptographic dependencies on suppliers and external services](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-24) - Owner and interface of each external dependency; CBOM or cryptographic declaration from the supplier at L3
 
 ---
 

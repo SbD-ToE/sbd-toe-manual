@@ -7,16 +7,16 @@ tags: [checklist, aderencia, auditoria, governacao, L1, L2, L3, conformidade]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/14-governanca-contratacao/checklist-aderencia-sbd-toe.md
-  source_sha256: 9aab3628ab5a4e9a3a21b8908f198383ba38a44c2c97bd51929e9902f7fb67a0
-  source_commit: 669654884169f1058b227d223ba42a39de00e399
-  target_sha256: 929b40b07e7d1a89df8a0fec014709bae5aa10fc14d5022fb419708069b640a2
-  engine: claude-fable-5-2
+  source_sha256: dd9fe4af7e8e823b5d8f3657c57eef372e3a8f98aa0d90ce85d66a45d67c3a5c
+  source_commit: eb8480eaa295ffc913d1585164c9408cdb42e26b
+  target_sha256: 697d9d1fffc0891056fbb7311fc98b97fcef1178242ef4e9a34eac3d7ec8a916
+  engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [avaliacao, eu_ai_widespread_infringement, instrument, mcp_reading_programa, nis2_early_warning, practitioner_manual, programme_line, provenance, requirement_runtime, risk_level, role_tech_lead, sbdtoe_sbd, segregacao_de_funcoes, slug_threat_modeling, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 43f90696a284282a7b1d89684a1d3c5ee4b4cc7324f459439575225913a5c354
-  translated_at: 2026-12-06T12:30:17Z
-  stamped_at: 2026-12-06T12:30:17Z
+  translated_at: 2026-12-06T16:36:42Z
+  stamped_at: 2026-12-06T16:36:42Z
   reviewed_by: null
 ---
 
@@ -247,7 +247,7 @@ The levels are cumulative: L3 includes all L2+ items, which include all L1+ item
 | 9.07 | Suppliers and third parties undergo security due diligence before contract (security policy, vulnerability management, incidents in the last 12 months) | **L1+** | pol-33 |
 | 9.08 | Contracts with suppliers include SbD-ToE clauses (incident notification, prohibition of subcontracting without approval, termination for non-compliance) | **L1+** | pol-33 |
 | 9.09 | Offboarding of suppliers and employees includes revocation of all access on the same day for planned departures, within ≤ 2 hours for unplanned departures and immediately for security reasons | **S** | pol-33 |
-| 9.10 | L3 suppliers deliver SBOM per release and periodic security testing reports | **L3** | pol-33 |
+| 9.10 | L3 suppliers deliver SBOM per release, with CBOM or cryptographic declaration, and periodic security testing reports | **L3** | pol-33 |
 | 9.11 | There is a Security Champion with specific training, with active participation in a champions community (monthly meetings) | **L3** | pol-37 |
 | 9.12 | Practical security exercises are carried out periodically (labs, CTF or incident tabletop) | **L3** | pol-37 |
 

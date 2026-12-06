@@ -8,16 +8,16 @@ sidebar_position: 6
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/00-fundamentos/roles-responsabilidades/arquitetos-software.md
-  source_sha256: 9b5badd7e8c42ba7494ac10cbdabe8c980da1d2ba5e93d0b9706f68ca461a4e4
-  source_commit: ab0e9e052026b460346119034c613ffca94c4259
-  target_sha256: 876518f48df5a3cb58e7e1575aa8e4d6f4d078a67cd11ddfcf15c01e5016450f
+  source_sha256: f5657c1b02cf946c219e81122bbc79ece48f04f44c3f91556048a0763c1a2072
+  source_commit: 8fd561507400432022e064af48db50e98cdef1d8
+  target_sha256: e02ee9711613666ae646dc594ed72c93e1961cca81063177d9f9d076f11aa344
   engine: claude-opus-5-5
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
+  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
-  glossary_keys: [chapter_role, discipline, eu_ai_high_risk_system, eu_ai_system, sbdtoe_sbd, slug_threat_modeling, threat, traceability, validation_evaluation]
-  glossary_sha256: 7a6a71b71b8d62582fa3b07e6c5bc4903832f4bd16144210edfec8c8af6a09be
-  translated_at: 2026-11-27T19:36:43Z
-  stamped_at: 2026-11-27T19:36:43Z
+  glossary_keys: [avaliacao, chapter_role, discipline, eu_ai_high_risk_system, eu_ai_system, sbdtoe_sbd, slug_threat_modeling, threat, traceability, validation_evaluation]
+  glossary_sha256: e2942acbd2b2edf3c869b771d45c241ac7d1bcec155cc8c92f4137310549f312
+  translated_at: 2026-12-06T16:36:20Z
+  stamped_at: 2026-12-06T16:36:20Z
   reviewed_by: null
 ---
 
@@ -53,6 +53,7 @@ Review **classification and requirements** whenever a critical integration or re
 
 **User Stories:**
 - [US-02: Review upon relevant change](/sbd-toe/sbd-manual/requisitos-seguranca/aplicacao-lifecycle#us-02---revisão-por-alteração-relevante) - Update controls and traceability
+- [US-22: Assessment of cryptographic exposure](/sbd-toe/sbd-manual/requisitos-seguranca/aplicacao-lifecycle#us-22) - Record and transition plan when protection must hold beyond the horizon (`ENC-010`)
 
 ### Ch. 03 - Threat Modelling {#cap-03---threat-modeling}
 Create the **initial threat model** with DFDs and STRIDE/LINDDUN, validate the architecture by identifying critical threats before design, update the model on significant changes, apply LINDDUN when personal data is processed.
@@ -76,6 +77,7 @@ Define **secure architecture principles**, produce the architecture sheet with c
 - [US-13: Secure architecture pattern catalogue (governed reuse)](/sbd-toe/sbd-manual/arquitetura-segura/aplicacao-lifecycle#us-13---catálogo-de-padrões-de-arquitetura-segura-reutilização-governada) - Reuse of validated designs
 - [US-02: Solution sheet with controls and architectural traceability](/sbd-toe/sbd-manual/arquitetura-segura/aplicacao-lifecycle#us-02---ficha-de-solução-com-controlos-e-rastreabilidade-arquitetural) - Resilience to overload and failures
 - [US-15: Identifying and governing non-deterministic components](/sbd-toe/sbd-manual/arquitetura-segura/aplicacao-lifecycle#us-15---identificação-e-governação-de-componentes-não-determinísticos) - Specify proportionate controls
+- [US-19: Bounded swap of cryptographic mechanisms](/sbd-toe/sbd-manual/arquitetura-segura/aplicacao-lifecycle#us-19) - Swap point in an ADR (L2) and swap demonstrated by a test (L3)
 
 ### Ch. 08 - IaC and Infrastructure {#cap-08---iac-e-infraestrutura}
 Collaborate on **environment segregation** with tagging and least-privilege permissions, govern IaC modules from trusted origins.

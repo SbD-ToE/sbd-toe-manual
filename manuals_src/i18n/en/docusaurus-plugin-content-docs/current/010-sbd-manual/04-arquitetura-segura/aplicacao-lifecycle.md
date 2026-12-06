@@ -7,16 +7,16 @@ genia: us-format-normalization
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/04-arquitetura-segura/aplicacao-lifecycle.md
-  source_sha256: 01c4fc578a11aa08d90c4c03274293935cc165f7df61764a1a38fd187e52f162
-  source_commit: 47de65cc40f594cc7001975900e1e36853ad3674
-  target_sha256: 6dc92aa6b7156a6d13589e2d0275e64d6ef783131b7615ce359c0bc45b4594a6
-  engine: claude-fable-5-2
+  source_sha256: c9094058a87c1d3e53eb2711d14b1819d33694ed169f0ebfe21e8ce3208df82a
+  source_commit: e4315eb4636c995590f46546bba694f557fef83f
+  target_sha256: efdb458719a4bbd877bed536eb2434d465a873076a0b8d6750b68a8a840d2478
+  engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
-  glossary_keys: [alcada, audit_trail, avaliacao, chapter_role, como_fazer, cycle_iteration, deterministic, discipline, eu_ai_human_oversight, eu_startups, layer, lifecycle_phase, llm, papel_suporte, plain_rag, provenance, requirement_runtime, risk_level, segregacao_de_funcoes, slug_threat_modeling, threat, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
-  glossary_sha256: e49cd7d1eb54ff3fbcce783a833c557661e14a542d4560d8cf25df84a0188d50
-  translated_at: 2026-11-30T15:40:18Z
-  stamped_at: 2026-11-30T15:40:18Z
+  glossary_keys: [alcada, audit_trail, avaliacao, candidate, chapter_role, como_fazer, cycle_iteration, deterministic, discipline, eu_ai_human_oversight, eu_startups, layer, lifecycle_phase, llm, papel_suporte, plain_rag, provenance, requirement_runtime, risk_level, segregacao_de_funcoes, slug_threat_modeling, threat, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
+  glossary_sha256: 17a4622d4883e5f0a25d93eb3473799ef8f643d8031da4ccd3e46e5cbb4dd744
+  translated_at: 2026-12-06T16:36:31Z
+  stamped_at: 2026-12-06T16:36:31Z
   reviewed_by: null
 ---
 
@@ -641,6 +641,7 @@ As **Software Architects**, I want to maintain a versioned catalogue of secure a
 
 **Useful links.**
 - 🔗 Diagrams/models: `addon/04-diagramas-referencia`
+- 🔗 [Cryptographic swap point](./recomendacoes-avancadas#ponto-de-troca-criptografico) pattern: a natural candidate for the catalogue, with diagram, applicable requirements, anti-patterns and verification
 
 ---
 
@@ -893,6 +894,54 @@ As **Software Architects** and **AppSec Engineer**, I want to apply architectura
 
 **Useful links.** [`ARC-014` — AI/ML architectural patterns](./addon/catalogo-requisitos-arquitetura#arc-014) · [Advanced Recommendations — §AI/ML](./recomendacoes-avancadas#ai-ml) · [Ch. 3 - AI/ML Methodologies](/sbd-toe/sbd-manual/threat-modeling/addon/metodologias-e-ferramentas#ai-ml)
 
+
+---
+
+### US-19 - Bounded swap of cryptographic mechanisms {#us-19}
+
+An algorithm that is secure today will one day cease to be so. The architectural question is how much it costs to swap it: a change in one place, or a search through the whole codebase.
+
+**Context.** [`ENC-003`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc) requires, at L2 and L3, the swap point of each material cryptographic function to be identified in an ADR (`ARC-004`) and, at L3, the algorithm swap to be a bounded change, demonstrated by a test. Switching to a post-quantum key exchange or signature is not just a change of name: the sizes of keys, signatures and certificates change, and sometimes the protocol too. A design that assumes fixed sizes (columns, headers, *frames*, *token* fields) is what makes the swap expensive.
+
+:::userstory
+**Story.**
+As a **Software Architect**, together with the **Developer**, I want each material cryptographic function to have an identified swap point and, at L3, the algorithm swap to be demonstrated by a test, including the interfaces and stored data that depend on it, so that swapping a mechanism is a bounded change and not a project.
+
+**Acceptance criteria (BDD).**
+- **Given** an L2 or L3 application
+  **When** a material cryptographic function is designed or changed
+  **Then** the ADR identifies the swap point (configuration or a single point in the code) and the dependencies affected by the swap
+- **Given** an L3 application
+  **When** the swap test is run
+  **Then** the algorithm is replaced through the swap point, the interfaces and stored data keep working (or the data migration plan is triggered) and the result is recorded
+- **Given** a data format, *token* or message that holds cryptographic material
+  **When** it is designed
+  **Then** it does not assume a fixed key, signature or certificate size, and it identifies the mechanism used (versioned format, `ENC-002` at L3)
+
+**Checklist.**
+- [ ] At L2/L3: swap point of each material cryptographic function in an ADR
+- [ ] At L2/L3: swap dependencies identified (interfaces, stored data, external services)
+- [ ] No fixed-size assumptions in new or revised formats, columns and messages
+- [ ] At L3: swap test run and recorded
+- [ ] No silent fallback to a weaker mechanism when the new one fails
+
+:::
+
+**Artefacts & evidence.** ADR with the swap point; swap test result (L3); data formats with a mechanism identifier (L3).
+
+**Proportionality L1–L3.**
+| L1 | L2 | L3 |
+|----|----|----|
+| Recommended: avoid fixed-size assumptions | Swap point identified in an ADR | Swap demonstrated by a test; versioned formats |
+
+**Integration into the SDLC.**
+| Phase | Trigger | Responsible | SLA |
+|------|---------|-------------|-----|
+| Design / Review | Introduction or change of a material cryptographic function | Software Architect + AppSec Engineer | Before design approval |
+| Validation | Release preparation with a cryptographic change, or annual review of the list of primitives (L3) | Developer + AppSec Engineer | Before promotion |
+
+**Useful links.** [Pattern: Cryptographic swap point](./recomendacoes-avancadas#ponto-de-troca-criptografico) · [`ENC-003`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc) · [Reference list of primitives](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-referencia-primitivas) · [Ch. 02 US-22 — cryptographic exposure](/sbd-toe/sbd-manual/requisitos-seguranca/aplicacao-lifecycle#us-22)
+
 ---
 
 ## 📑 Expected artefacts {#-artefactos-esperados}
@@ -921,8 +970,8 @@ As **Software Architects** and **AppSec Engineer**, I want to apply architectura
 | Level | Application of Secure Architecture practices |
 |---|---|
 | L1 | Trust zones, justified external exposure, isolation of sensitive domains and controls at the boundaries (simplified sheet); versioned diagrams; minimum principles; decisions (ADR) for high impact only; simplified gate where applicable; minimum triggers |
-| L2 | Full principles; detailed sheet; formal review; ADRs for significant decisions; formal exceptions; automatable validations where applicable; synchronisation with threat modelling |
-| L3 | Full coverage; segregation of duties; reinforced evidence; formal governance; rigorous gates; independent review where applicable; “living architecture” discipline |
+| L2 | Full principles; detailed sheet; formal review; ADRs for significant decisions; formal exceptions; automatable validations where applicable; synchronisation with threat modelling; swap point of each material cryptographic function in an ADR |
+| L3 | Full coverage; segregation of duties; reinforced evidence; formal governance; rigorous gates; independent review where applicable; “living architecture” discipline; algorithm swap demonstrated by a test |
 
 ---
 

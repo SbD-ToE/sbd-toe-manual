@@ -8,16 +8,16 @@ sidebar_position: 15
 translation:
   source_locale: pt
   source_path: 020-assets/policies/15_policy-revisao-codigo.md
-  source_sha256: ca8a626c244e69dc4f2f8ffe77d6dcf28fb8a497d842799b9ce4fc707df2c3b7
-  source_commit: 669654884169f1058b227d223ba42a39de00e399
-  target_sha256: 6b0398a71711bea2bf13bf6ff435cc8ca1f48d33b2adba71491cbf8728689cab
-  engine: claude-fable-5-2
+  source_sha256: 68289b1234a221e09c22494e269c95b46a2be13c982e7f46e003c3df7e05acac
+  source_commit: eb8480eaa295ffc913d1585164c9408cdb42e26b
+  target_sha256: e9c0f8cbb45aad35690cd8e503bc7c492537f6b0c0c8afd41a32fa10926914d6
+  engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, discipline, provenance, role_tech_lead, sbdtoe_sbd, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 1242300918c450ee45119d249cdb72a718ed02c0fb103efc0f0427408fc75e6a
-  translated_at: 2026-12-06T12:30:19Z
-  stamped_at: 2026-12-06T12:30:19Z
+  translated_at: 2026-12-06T16:36:44Z
+  stamped_at: 2026-12-06T16:36:44Z
   reviewed_by: null
 ---
 
@@ -87,7 +87,8 @@ Each PR must be assessed against the following control points. The checklist mus
 - [ ] Logging without exposure of sensitive data
 
 ### 3.6 Cryptography and communications {#36-criptografia-e-comunicações}
-- [ ] Cryptographic algorithms approved by the organisation (no MD5, SHA-1, DES, RC4)
+- [ ] Cryptographic algorithms approved by the organisation in security functions (no MD5, SHA-1, DES, RC4 for confidentiality, integrity against an adversary, authentication, signing, key exchange and derivation, password *hashing* or generation of unpredictable values); a use with no security function (*checksum* against accidental corruption, *cache*, ETag) is marked in the code and still does not support any security decision ([`ENC-003`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc))
+- [ ] The algorithm is not chosen by received data (for example, the `alg` of a *token*) and there is no silent fallback to a weaker mechanism
 - [ ] External communications over TLS; no disabled certificate validation
 
 ### 3.7 Patterns and anti-patterns {#37-padrões-e-anti-patterns}

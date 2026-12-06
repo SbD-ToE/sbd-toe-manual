@@ -8,16 +8,16 @@ sidebar_position: 33
 translation:
   source_locale: pt
   source_path: 020-assets/policies/33_policy-contratacao-segura.md
-  source_sha256: ff43de3da8262502f65cd0f9a9d4893897166a05e3a024255d9b404c6d325d44
-  source_commit: 41e694f743ba76790374bbeb114bd85b8dbf540f
-  target_sha256: e5fd617978fd6b1b8488ad6bb4c1da51c3f435811e9a8797e343ce6a7b74ad47
-  engine: claude-fable-5-2
+  source_sha256: 08c483816e9fb8671c5901a17b8567adf599a90c268e59f5b834df9042d17305
+  source_commit: d17eefb23a568084f422fdf640733e8892bb0880
+  target_sha256: 046c1fe891f222a503d64945ca4e19d5fce3479ceac9c5217e28a9e2ba1a0d94
+  engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [ai_service_vendor, audit_trail, avaliacao, cycle_iteration, discipline, dora_ict_tpp, eu_ai_deployer, eu_ai_gpai_model, lifecycle_phase, practitioner_manual, risk_level, role_juridico, role_procurement, sbdtoe_sbd, traceability, trilho_formativo, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: fea0ad6b475dabee1f63ac359ec777b052598383abcc5ad20898c386125b0da9
-  translated_at: 2026-11-30T15:21:15Z
-  stamped_at: 2026-11-30T15:21:15Z
+  translated_at: 2026-12-06T16:36:45Z
+  stamped_at: 2026-12-06T16:36:45Z
   reviewed_by: null
 ---
 
@@ -69,6 +69,7 @@ Before establishing any contractual relationship with technical access, a securi
 | Security incidents in the last 12 months | Declaration | Declaration + analysis |
 | Certifications or compliance with standards (ISO 27001, SOC 2, etc.) | Recommended | Mandatory for access to regulated data |
 | Capability to deliver SBOM | Not applicable | Mandatory for developed software |
+| CBOM or cryptographic declaration of what it supplies; migration plan when it supports a function covered by `ENC-010` | Not applicable | Mandatory (`GOV-007`) |
 | Recent security test reports | Recommended | Mandatory |
 | Documented offboarding process | Recommended | Mandatory |
 
@@ -102,7 +103,7 @@ All contracts that involve technical access must include security clauses propor
 |---|---|
 | **L1** | Generic commitment to good practices; incident notification policy |
 | **L2** | Application of the SbD-ToE Catalogue; provision of technical evidence on request; SLA for resolution of critical vulnerabilities; prior notification of material changes and of discontinuation recommended (SaaS and API suppliers) |
-| **L3** | Mandatory periodic security testing (with report delivered); SBOM delivered per release; SLA for critical fixes (≤ 72 hours); formal right of technical audit by the organisation; security training requirements for personnel with access; prior notification of material changes and of discontinuation recommended (SaaS and API suppliers) |
+| **L3** | Mandatory periodic security testing (with report delivered); SBOM delivered per release, with a CBOM or cryptographic declaration; SLA for critical fixes (≤ 72 hours); formal right of technical audit by the organisation; security training requirements for personnel with access; prior notification of material changes and of discontinuation recommended (SaaS and API suppliers) |
 
 ### 4.3 Reference contract template {#43-modelo-contratual-de-referência}
 

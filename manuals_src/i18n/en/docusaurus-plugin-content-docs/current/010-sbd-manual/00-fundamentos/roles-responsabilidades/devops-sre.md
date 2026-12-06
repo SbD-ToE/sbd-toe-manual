@@ -8,16 +8,16 @@ sidebar_position: 4
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/00-fundamentos/roles-responsabilidades/devops-sre.md
-  source_sha256: e6167ede72b9857a1a56716b6b42e1e5de4b7834ae189a1896d66a5d4c313b16
-  source_commit: f246de925fde5782cb30a0844e01c302e7c3c5d0
-  target_sha256: 2ea4e76f71a124818ed9a6ef4f9fa5d70dbe6e7909f7f3688fec9cd9ef9dc025
+  source_sha256: 25cd594f7273dcfc56e453ac9f79a6c10a994d691e32aaa7ed18703bb751f31a
+  source_commit: 8fd561507400432022e064af48db50e98cdef1d8
+  target_sha256: 7089ab10a6d0762f2fc512fbc62ab95c70991991e3b781ed5d846021abfe921c
   engine: claude-opus-5-5
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
+  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [avaliacao, chapter_role, deterministic, dora_digital_operational_resilience, framework_source_corpus, provenance, sbdtoe_sbd, slug_threat_modeling, threat, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 1ce65131643e0be4e56099c48d55ad06c2a0a39e64a8127677af165e69fa281b
-  translated_at: 2026-11-27T19:36:44Z
-  stamped_at: 2026-11-27T19:36:44Z
+  translated_at: 2026-12-06T16:36:21Z
+  stamped_at: 2026-12-06T16:36:21Z
   reviewed_by: null
 ---
 
@@ -85,6 +85,7 @@ Automate **SBOM generation and management**, integrating dependency vulnerabilit
 - [US-08: Update automation with impact assessment](/sbd-toe/sbd-manual/dependencias-sbom-sca/aplicacao-lifecycle#us-08---automação-da-atualização-com-avaliação-de-impacto) - Automated secure PRs
 - [US-10: Inventory and SBOM per Build](/sbd-toe/sbd-manual/dependencias-sbom-sca/aplicacao-lifecycle#us-10---inventário-e-sbom-por-build) - Signed SBOM per artefact
 - [US-11: Alerts on Vulnerabilities in Components in Use](/sbd-toe/sbd-manual/dependencias-sbom-sca/aplicacao-lifecycle#us-11---alertas-sobre-vulnerabilidades-em-componentes-usados) - Proactive notifications
+- [US-17: Cryptographic dependencies identified and CBOM per version](/sbd-toe/sbd-manual/dependencias-sbom-sca/aplicacao-lifecycle#us-17) - Cryptographic libraries and services identified; CBOM linked to the SBOM from L2
 
 ### Ch. 06 - Secure Development {#cap-06---desenvolvimento-seguro}
 Integrate **linters and SAST into the pipeline** to detect failures early and generate continuous evidence of compliance.
@@ -158,6 +159,7 @@ Configure production environments with **continuous monitoring** and coordinate 
 - [US-07: Log Security and Integrity](/sbd-toe/sbd-manual/monitorizacao-operacoes/aplicacao-lifecycle#us-07---segurança-e-integridade-de-logs) - WORM retention + restricted access
 - [US-08: SIEM Integration and Event Normalisation](/sbd-toe/sbd-manual/monitorizacao-operacoes/aplicacao-lifecycle#us-08---integração-com-siem-e-normalização-de-eventos) - Parsing and normalisation
 - [US-19: Backups with tested restore and recovery objectives](/sbd-toe/sbd-manual/monitorizacao-operacoes/aplicacao-lifecycle#us-19---cópias-de-segurança-com-restauro-testado-e-objetivos-de-recuperação) - Restore tested against the RTO and the RPO
+- [US-22: Migration of cryptographically protected data](/sbd-toe/sbd-manual/monitorizacao-operacoes/aplicacao-lifecycle#us-22) - Plan for stored data when the algorithm changes, including backups
 
 ---
 

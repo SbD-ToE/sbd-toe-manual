@@ -7,16 +7,16 @@ sidebar_position: 30
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/06-desenvolvimento-seguro/recomendacoes-avancadas.md
-  source_sha256: edab0e1aeccde5f843640b50780b89039c47191b383fe8bbda506ea76d403b02
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
-  target_sha256: b1f5dc7963c752c8b10928079d6752f00d3c3daef0d4fdc2fc651da168e49171
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
-  glossary_keys: [chapter_role, llm, maturity, plain_rag, traceability, validation_evaluation]
-  glossary_sha256: 607c00ddd67baea88c0e21371d0eecd68d2564acdc02e22d6d9b3e9477e9a809
-  translated_at: 2026-09-26T08:57:18Z
-  stamped_at: 2026-09-26T18:34:12Z
+  source_sha256: afe54226ab2d42d0a572aaa75d38f26a10afc53a5fd84cacefc9364f47533881
+  source_commit: e4315eb4636c995590f46546bba694f557fef83f
+  target_sha256: ce933e0e46280ca2e5fc7d41497e496d14dc4c25ecae364073d37893d837e9b3
+  engine: claude-opus-5-5
+  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
+  glossary_keys: [chapter_role, esquema_regime, llm, maturity, plain_rag, traceability, validation_evaluation]
+  glossary_sha256: 03c7b61a3e74ea0069e874396a01d4c63ff82254a856e72c97ade0a1707d33fc
+  translated_at: 2026-12-06T16:36:35Z
+  stamped_at: 2026-12-06T16:36:35Z
   reviewed_by: null
 ---
 
@@ -160,6 +160,13 @@ Applications that **integrate LLMs** (conversational interfaces, RAG, agents wit
 - Relevant **MITRE ATLAS** techniques: `AML.T0051.001` Indirect Prompt Injection, `AML.T0086` Exfiltration via AI Agent Tool Invocation, `AML.T0069.002` System Prompt extraction.
 
 > These practices complement (and do not replace) the VAL- (input validation) and ENC- (output encoding) requirements of Ch. 02. In particular, **VAL-008** (output encoding at rendering, against XSS) applies to LLM outputs placed on rendered surfaces (HTML, terminal, logs).
+
+## 12. ✅ Cryptography in the code {#12--criptografia-no-código}
+
+- **Do not invent primitives.** Use the approved cryptographic libraries and their high-level APIs; never implement algorithms, modes or signature schemes by hand.
+- **Algorithms in configuration, not in code.** The algorithm is chosen at a swap point ([Ch. 04 — Cryptographic swap point pattern](/sbd-toe/sbd-manual/arquitetura-segura/recomendacoes-avancadas#ponto-de-troca-criptografico)), not in scattered constants.
+- **Never let the data choose the algorithm.** The `alg` field of a *token* or the algorithm identifier in a message is validated against an allowlist.
+- **Mark use without a security function.** An MD5 used as a *cache* key or as a *checksum* against accidental corruption is marked in the code, through the library parameter or a comment, so that SAST and review can tell it apart from a mistake ([`ENC-003`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc); [reference list](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-referencia-primitivas#uso-sem-função-de-segurança)).
 
 ---
 

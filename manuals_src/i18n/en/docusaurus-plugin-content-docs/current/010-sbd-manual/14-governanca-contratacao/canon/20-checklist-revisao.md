@@ -8,16 +8,16 @@ sidebar_label: Review Checklist
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/14-governanca-contratacao/canon/20-checklist-revisao.md
-  source_sha256: ce390860133f42ab3da582fdb1011e9dd630f41f658178e7778592fb7237f59f
-  source_commit: 5c1e6ce0b18b152b962eda73d12db974f911df6e
-  target_sha256: 407d7253d4d19524f05a544effe4ddaaa252d5123f9fae27012612f3cfdcdd1a
-  engine: claude-fable-5-2
+  source_sha256: cf06584a27ed50d23f86a0e4707c0f743e69f7fe57458ef63a8887529d71cfc8
+  source_commit: d17eefb23a568084f422fdf640733e8892bb0880
+  target_sha256: 5bb3e023d8f3090ac56963b5f6d069dfbb41eacf6f402732eda9777138a5e2a4
+  engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, avaliacao, chapter_role, cycle_iteration, maturity, risk_level, sbdtoe_sbd, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 22d2b29f5da2ed7f1c130445c62c7ccb9fcaa0398a5a6a758039b80813d638a1
-  translated_at: 2026-12-06T11:30:50Z
-  stamped_at: 2026-12-06T11:30:50Z
+  translated_at: 2026-12-06T16:36:41Z
+  stamped_at: 2026-12-06T16:36:41Z
   reviewed_by: null
 ---
 
@@ -41,7 +41,7 @@ This checklist applies to **projects, applications or contracts** with a technic
 | Are the risk-proportional minimum requirements identified and applied?                                         | ☐           |
 | Is there a formal exception management process, recording each exception with owner, compensating measure, referenceable evidence, expiry date (TTL of Policy 05 §7) and a revalidation alert 15 days before (or at the midpoint of the TTL, if shorter than 30 days)? (`GOV-004`/`GOV-005`) | ☐           |
 | Do contracts with third parties include risk-proportional security clauses? (`GOV-006`)                         | ☐           |
-| Have suppliers with technical access been validated (questionnaire/checklist; L3: SBOM, incident SLA, right to audit) before onboarding? (`GOV-007`) | ☐           |
+| Have suppliers with technical access been validated (questionnaire/checklist; L3: SBOM, CBOM or cryptographic declaration, incident SLA, right to audit) before onboarding? (`GOV-007`) | ☐           |
 | Is there organisational traceability per application linking risk → requirements → exceptions → suppliers → owner? (`GOV-008`) | ☐           |
 | Is the chain of authority of each risk decision (who requested, assessed, approved) verifiable, with referenceable and retained evidence? (`GOV-009`) | ☐           |
 | Is there a periodic compliance review cycle by asset type (L3 quarterly, L2 half-yearly, L1 annual; suppliers annual, half-yearly at L3), with corrective actions (owner and deadline)? (`GOV-010`) | ☐           |

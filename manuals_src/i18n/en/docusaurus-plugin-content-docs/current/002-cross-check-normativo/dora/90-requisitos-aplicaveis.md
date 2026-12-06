@@ -29,7 +29,7 @@ translation:
   source_path: 002-cross-check-normativo/dora/90-requisitos-aplicaveis.md
   source_sha256: 4c258e75cd3a28d3b0795d1c8bbce85b3bd0c00e571b2f22e56be68fc0143b78
   source_commit: null
-  target_sha256: 7396391aabc43649f540dda3b026f1bc0f9eaa9c8d3a50f1ccf8e4170d5b5178
+  target_sha256: a91f2a00f59e2d5014d199272d5829cf68f7c5650e425c62aa246087f4f057ce
   engine: gen_reg_views
   prompt_sha256: null
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
@@ -185,7 +185,7 @@ Key: ✔ base selection for the level; ▲ elevated or added by the regime (appl
 | `ENC-007` | Lifecycle of keys, secrets and certificates | ▲ | ▲ | ▲ | CTX-DORA-P15 |
 | `ENC-008` | Prevention of client-side caching of sensitive data | — | ✔ | ✔ | — |
 | `ENC-009` | Verifiable integrity of critical data | — | — | ✔ | — |
-| `ENC-010` | None | ✔ | ✔ | ✔ | — |
+| `ENC-010` | Cryptographic exposure assessment and transition plan | ✔ | ✔ | ✔ | — |
 | `PRI-001` | Minimisation of the personal data collected | ✔ | ✔ | ✔ | — |
 | `PRI-002` | Retention of personal data with a deadline and effective deletion | ✔ | ✔ | ✔ | — |
 | `PRI-003` | Technical capability for access, rectification, deletion and export on request | ✔ | ✔ | ✔ | — |
@@ -478,7 +478,7 @@ Key: ✔ base selection for the level; ▲ elevated or added by the regime (appl
 | `ENC-007` | Lifecycle of keys, secrets and certificates | ▲ | ▲ | ▲ | CTX-DORA-P15, CTX-DORA-P16 |
 | `ENC-008` | Prevention of client-side caching of sensitive data | — | ✔ | ✔ | — |
 | `ENC-009` | Verifiable integrity of critical data | — | — | ✔ | — |
-| `ENC-010` | None | ✔ | ✔ | ✔ | — |
+| `ENC-010` | Cryptographic exposure assessment and transition plan | ✔ | ✔ | ✔ | — |
 | `PRI-001` | Minimisation of the personal data collected | ✔ | ✔ | ✔ | — |
 | `PRI-002` | Retention of personal data with a deadline and effective deletion | ✔ | ✔ | ✔ | — |
 | `PRI-003` | Technical capability for access, rectification, deletion and export on request | ✔ | ✔ | ✔ | — |

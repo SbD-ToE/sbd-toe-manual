@@ -6,16 +6,16 @@ sidebar_position: 4
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/04-arquitetura-segura/addon/04-diagramas-referencia.md
-  source_sha256: b9d16cd67f6d40ed8c74f49534716ac7e632db0b1a2aa57ef2f6e811bf36654c
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
-  target_sha256: 95c5903bd6175420d5776f5e1479ee72764ee18376fad193bee6c898696f67d2
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
-  glossary_keys: [chapter_role, risk_level, traceability, validation_evaluation]
-  glossary_sha256: bf1167c6ea7a7473584504ac16943df52d7b2e8a850b0af01b2f398f5d5d0438
-  translated_at: 2026-09-26T08:32:04Z
-  stamped_at: 2026-09-26T18:33:33Z
+  source_sha256: ccc0294f247e4c0bf4dcc4b11218cc60370f08010ad952080dc63efd1aba858f
+  source_commit: e4315eb4636c995590f46546bba694f557fef83f
+  target_sha256: 919713aaf61d116a16302456768ea46c7945b7cfccf12518abb77f0fde6c93f7
+  engine: claude-opus-5-5
+  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
+  glossary_keys: [chapter_role, risk_level, traceability, transversal, validation_evaluation]
+  glossary_sha256: 1f1042115b4f82effdd3d97b80f5e3740b819fc4948c7910c8585cafe467de8c
+  translated_at: 2026-12-06T16:36:30Z
+  stamped_at: 2026-12-06T16:36:30Z
   reviewed_by: null
 ---
 
@@ -120,6 +120,7 @@ Each model is associated with:
 - Make the models available in `.drawio` or `.puml` in the internal repository
 - Assign a technical owner per model
 - Validate annually and associate with real projects as a reference
+- Include in the catalogue the cross-cutting patterns that do not depend on the topology, such as the [Cryptographic swap point](../recomendacoes-avancadas#ponto-de-troca-criptografico) for cryptographic agility
 
 > These models do not replace the specific design of each application, but they constitute **mandatory minimum patterns to be validated** according to the risk level.
 

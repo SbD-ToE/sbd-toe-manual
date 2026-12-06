@@ -29,7 +29,7 @@ translation:
   source_path: 002-cross-check-normativo/nis2/90-requisitos-aplicaveis.md
   source_sha256: 710cb0793066dc0d97041caee0cbe3705fed464f3832dab17eba7bbe99cf120d
   source_commit: null
-  target_sha256: 9d950d0efbbb67368136b3cf23215a06ab9a6f8ce5c0e3fe54c38a008dfee401
+  target_sha256: a54b4a2e8f25cc900877da72f650254e88f0081f7fb50c115b259558c3f96dc1
   engine: gen_reg_views
   prompt_sha256: null
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
@@ -188,7 +188,7 @@ Key: ✔ base selection for the level; ▲ elevated or added by the regime (appl
 | `ENC-007` | Lifecycle of keys, secrets and certificates | — | ✔ | ✔ | — |
 | `ENC-008` | Prevention of client-side caching of sensitive data | — | ✔ | ✔ | — |
 | `ENC-009` | Verifiable integrity of critical data | — | — | ✔ | — |
-| `ENC-010` | None | ✔ | ✔ | ✔ | — |
+| `ENC-010` | Cryptographic exposure assessment and transition plan | ✔ | ✔ | ✔ | — |
 | `PRI-001` | Minimisation of the personal data collected | ✔ | ✔ | ✔ | — |
 | `PRI-002` | Retention of personal data with a deadline and effective deletion | ✔ | ✔ | ✔ | — |
 | `PRI-003` | Technical capability for access, rectification, deletion and export on request | ✔ | ✔ | ✔ | — |
@@ -479,7 +479,7 @@ Key: ✔ base selection for the level; ▲ elevated or added by the regime (appl
 | `ENC-007` | Lifecycle of keys, secrets and certificates | ▲ | ▲ | ▲ | CTX-NIS2-P20 |
 | `ENC-008` | Prevention of client-side caching of sensitive data | — | ✔ | ✔ | — |
 | `ENC-009` | Verifiable integrity of critical data | — | — | ✔ | — |
-| `ENC-010` | None | ✔ | ✔ | ✔ | — |
+| `ENC-010` | Cryptographic exposure assessment and transition plan | ✔ | ✔ | ✔ | — |
 | `PRI-001` | Minimisation of the personal data collected | ✔ | ✔ | ✔ | — |
 | `PRI-002` | Retention of personal data with a deadline and effective deletion | ✔ | ✔ | ✔ | — |
 | `PRI-003` | Technical capability for access, rectification, deletion and export on request | ✔ | ✔ | ✔ | — |

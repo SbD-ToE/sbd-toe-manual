@@ -8,16 +8,16 @@ sidebar_position: 18
 translation:
   source_locale: pt
   source_path: 020-assets/policies/18_policy-gestao-segredos.md
-  source_sha256: 78e2b3dd7ac9e451cf8033f11404d6e61d30647384139bc1110cb13b7b768002
-  source_commit: 5c1e6ce0b18b152b962eda73d12db974f911df6e
-  target_sha256: cbbea50c6a6662c4083a2a87fa97a02738cb55d8713f05d053da9704785d8b59
-  engine: claude-fable-5-2
+  source_sha256: 1b6c51165ac10336897fd1669270988288911f9d6847bba0868f7cf0e2946ed3
+  source_commit: d17eefb23a568084f422fdf640733e8892bb0880
+  target_sha256: 81a9c00b26eb70b49544a53584a4b45e83a1516f85f0beea169500dbe19c6e28
+  engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [ai_service_vendor, audit_trail, chapter_role, cycle_iteration, eu_ai_deployer, eu_ai_high_risk_system, eu_ai_system, eu_startups, framework_source_corpus, gdpr_pseudonymisation, lifecycle_phase, practitioner_manual, requirement_runtime, role_juridico, role_tech_lead, sbdtoe_sbd, traceability]
   glossary_sha256: 308471ac19778dc8617e28966dbfe6ab54e7a6a755758ffd198265e70bf42aa6
-  translated_at: 2026-12-06T11:30:54Z
-  stamped_at: 2026-12-06T11:30:54Z
+  translated_at: 2026-12-06T16:36:44Z
+  stamped_at: 2026-12-06T16:36:44Z
   reviewed_by: null
 ---
 
@@ -154,6 +154,7 @@ The application's cryptographic keys (data encryption, signing, TLS) follow a li
 | Backup and archiving | Encrypted, with restricted access and kept separate from the backups of the data the key protects |
 | Recovery | Documented and tested procedure, recording who recovered the key |
 | Rotation and retirement | Within the periods of §6.1; a retired key is kept only to decrypt existing data |
+| Change of algorithm | When the new key uses a different algorithm, there is a plan for the data that the old key protects, with an owner and a deadline: re-encrypt, re-wrap the data key, or keep the data decryptable until the end of retention (L2 and L3) |
 | Revocation | Immediate in case of exposure (§6.3) |
 | Destruction | When no data depend on the key any longer, with a record |
 

@@ -29,7 +29,7 @@ translation:
   source_path: 002-cross-check-normativo/gdpr/90-requisitos-aplicaveis.md
   source_sha256: b9a404eab9121db92281da2f42816e9134023b75a6632b7263943fe8c28c6e7c
   source_commit: null
-  target_sha256: 3d6130f43cd2c6a058bd683e8d18ba0757d238d6890ace18b936c46691d21dd4
+  target_sha256: 2d78ce049fed3fd67baaab81025d74e59387c2241b69bf1ea223360f13b19a1a
   engine: gen_reg_views
   prompt_sha256: null
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
@@ -171,7 +171,7 @@ Key: ✔ base selection for the level; ▲ elevated or added by the regime (appl
 | `ENC-007` | Lifecycle of keys, secrets and certificates | — | ✔ | ✔ | — |
 | `ENC-008` | Prevention of client-side caching of sensitive data | — | ✔ | ✔ | — |
 | `ENC-009` | Verifiable integrity of critical data | — | — | ✔ | — |
-| `ENC-010` | None | ✔ | ✔ | ✔ | — |
+| `ENC-010` | Cryptographic exposure assessment and transition plan | ✔ | ✔ | ✔ | — |
 | `PRI-001` | Minimisation of the personal data collected | ✔ | ✔ | ✔ | — |
 | `PRI-002` | Retention of personal data with a deadline and effective deletion | ✔ | ✔ | ✔ | — |
 | `PRI-003` | Technical capability for access, rectification, deletion and export on request | ✔ | ✔ | ✔ | — |

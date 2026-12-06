@@ -6,16 +6,16 @@ tags: [proporcionalidade, risco, requisitos, matriz, controlo]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/02-requisitos-seguranca/addon/06-matriz-controlos-por-risco.md
-  source_sha256: ef0b1120711137f6008bef8cb44e2c6cb2da0a9156de3f214e11829002cd53d5
-  source_commit: 47de65cc40f594cc7001975900e1e36853ad3674
-  target_sha256: dcab71f78583741e850506e359ad7197f79d44149ff1aacab376c85ae3ac1393
-  engine: claude-fable-5-2
+  source_sha256: df7f510e93c7ab0a50b7d9d3bfe49f62f19e1b49a2161c787758bf208946eefc
+  source_commit: 69dcc3578b0650f2d999604b2be62f387ef1c78d
+  target_sha256: 2ebf186bf663cf2e3e89defc4863c037682c9439c9ed856cc5cf03886ae7825b
+  engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [cycle_iteration, lifecycle_phase, requirement_runtime, risk_level, traceability, validation_evaluation]
   glossary_sha256: 3bf0892f46087a79e5331028862d6f62ee72b282be677fb56c34b19775f4bb8e
-  translated_at: 2026-11-30T15:40:15Z
-  stamped_at: 2026-11-30T15:40:15Z
+  translated_at: 2026-12-06T16:36:25Z
+  stamped_at: 2026-12-06T16:36:25Z
   reviewed_by: null
 ---
 
@@ -36,7 +36,7 @@ This matrix summarises, by **technical security theme**, the domains where **man
 | 📮 4. Session Management                            | ✔ | ✔ | ✔ |
 | 🧱 5. Input Validation                        | ✔ | ✔ | ✔ |
 | 🪪 6. Sensitive Data Protection                 |    | ✔ | ✔ |
-| 🧮 7. Cryptography and Key Management             |    | ✔ | ✔ |
+| 🧮 7. Cryptography and Key Management             | ✔ | ✔ | ✔ |
 | 🚧 8. Error Handling and Unusual Behaviour | ✔ | ✔ | ✔ |
 | 🧯 9. API and Interface Security                | ✔ | ✔ | ✔ |
 | 🧼 10. Sanitisation and Safe Output                | ✔ | ✔ | ✔ |

@@ -7,16 +7,16 @@ tags: [cicd, validações, sast, segurança, scanner, automação]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/07-cicd-seguro/addon/07-validacoes-seguranca-integradas.md
-  source_sha256: 26496de9cbfd95c4544ecd552985d430e2c2078cc175defb25978656ecd1da04
-  source_commit: 16831f2c52c544ae8cdfcb2f95fa54bd315e280d
-  target_sha256: 32fa132b862cafe07a3fd87d1b07c71b40be4e547c7176b27d568c8e3ace7581
-  engine: claude-fable-5-2
+  source_sha256: 0415e1a47504bbb64a027dd9f38d4cb10008f721184191342700c95237d5eb63
+  source_commit: e91b90635896a30c7ee908329855f5310de4d2cd
+  target_sha256: 42b2c3789b8d4173ca074cd14ddf9dd012f6e290a8c7f511cb77663d92dcccb9
+  engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [cycle_iteration, framework_source_corpus, practitioner_manual, risk_level, validation_evaluation]
   glossary_sha256: 5469f50c555954f0627bb7d78675549bba3767c922e442cc6ba0dbbe98a4bf02
-  translated_at: 2026-11-30T16:05:21Z
-  stamped_at: 2026-11-30T16:05:21Z
+  translated_at: 2026-12-06T16:36:35Z
+  stamped_at: 2026-12-06T16:36:35Z
   reviewed_by: null
 ---
 
@@ -63,7 +63,8 @@ These validations must be proportional to the risk level of the application, but
 
 6. **SBOM + Dependency Analysis**  
    - Generation of SBOMs (Software Bill of Materials);
-   - Validation of vulnerable dependencies based on CVEs/NVD, OSS Index, etc.
+   - Validation of vulnerable dependencies based on CVEs/NVD, OSS Index, etc.;
+   - At L3, generation of the CBOM (cryptographic inventory) and comparison with that of the previous version; only the algorithm prohibited by the `ENC-003` is blocked, and an incomplete inventory is recorded without blocking ([Policy 11 §12](/sbd-toe/assets/policies/policy-sbom#12-cbom-inventário-criptográfico)).
 
 7. **Enforcement of acceptance criteria**  
    - Application of an automated policy based on security findings:  

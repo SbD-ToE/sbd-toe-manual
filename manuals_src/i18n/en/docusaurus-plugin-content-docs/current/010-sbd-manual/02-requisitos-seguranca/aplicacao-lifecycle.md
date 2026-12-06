@@ -7,16 +7,16 @@ genia: us-format-normalization
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/02-requisitos-seguranca/aplicacao-lifecycle.md
-  source_sha256: a83bc342961bac7684827b66e9cab2d0c70050b0921da67b227f2d265ec999ef
-  source_commit: 669654884169f1058b227d223ba42a39de00e399
-  target_sha256: 44a4f8e1ac483bcc091b376926649d3bafeedaee830b20bc0e1cebc4da695184
-  engine: claude-fable-5-2
+  source_sha256: e734e30c54fb51cbdda264b83ff713de191d6de80c46242682655ba939404911
+  source_commit: 8fd561507400432022e064af48db50e98cdef1d8
+  target_sha256: faba799bb784516c55a1b1a3c2f838ae0faccc491bae61e23152e5d9b8a86073
+  engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, audit_trail, avaliacao, chapter_role, como_fazer, cycle_iteration, discipline, esquema_regime, eu_startups, framework_source_corpus, layer, lifecycle_phase, mapping, maturity, papel_suporte, provenance, requirement_runtime, risk_level, role_tech_lead, schema, slug_threat_modeling, threat, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: ddd3171eddc8fe4f32074d42f73a51607e62bb6a39f4aa37bc7ed2667e40328f
-  translated_at: 2026-12-06T12:30:14Z
-  stamped_at: 2026-12-06T12:30:14Z
+  translated_at: 2026-12-06T16:36:27Z
+  stamped_at: 2026-12-06T16:36:27Z
   reviewed_by: null
 ---
 
@@ -1009,6 +1009,57 @@ As a **Tech Lead**, with the **AppSec Engineer**, I want **the team to use only 
 
 **Useful links.** [Base requirements list — development environment (`IDE-*`)](./addon/lista-requisitos-base) · [Policy 16 — Use of Support Tools](/sbd-toe/assets/policies/policy-uso-ferramentas-apoio)
 
+
+---
+
+### US-22 - Cryptographic exposure assessment {#us-22}
+
+Part of what the application encrypts or signs today must remain protected for many years. Whoever intercepts traffic encrypted with classical key exchange now can store it and decrypt it later, when quantum computing makes that possible.
+
+**Context.** [`ENC-010`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc) applies at any level, as a matter of fact: when the application uses quantum-vulnerable key exchange or public-key signatures to protect information that must hold beyond the organisation's planning horizon (by default, the end of 2030). It does not raise the application's level; it requires a recorded assessment and a plan. The period during which the protection must hold is not the retention period: data deleted after a year may remain sensitive for decades in the interceptor's copy ([explanatory model](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-referencia-primitivas#exposição-temporal-e-horizonte-de-planeamento)).
+
+:::userstory
+**Story.**
+As an **AppSec Engineer**, with the **Software Architect**, I want to assess, with the application's own information, whether the cryptography it uses protects information beyond the planning horizon and, if it does, to record the assessment and a transition plan with an owner and a deadline, so that migration starts in time and not by surprise.
+
+**Acceptance criteria (BDD).**
+- **Given** the classification of the application or its review
+  **When** the cryptography is assessed
+  **Then** it is recorded what data or signatures the application protects, for how long they must hold and with which mechanisms, and whether the condition of `ENC-010` holds
+- **Given** that the condition holds
+  **When** the assessment is completed
+  **Then** there is a record with the functions affected, the protection period, the estimated migration time, the external dependencies and their owners, and the decision (migrate, mitigate or accept under Policy 05), and a plan with an owner and a deadline
+- **Given** that the information handled or the cryptography used changes
+  **When** the change is approved
+  **Then** the assessment is repeated
+- **Given** an application that uses RSA or elliptic curves
+  **When** the protected information does not have to hold beyond the horizon
+  **Then** the application's level does not change and `ENC-010` does not apply; only the recorded observation remains
+
+**Checklist.**
+- [ ] Planning horizon known (the organisation's or, if it has not declared one, the end of 2030)
+- [ ] Observation recorded, with the application's information, on whether the condition holds
+- [ ] When it holds: assessment record and transition plan with an owner and a deadline
+- [ ] Plan reviewed together with the review of the list of primitives (`ENC-003`)
+- [ ] External dependencies involved, with their owner identified (see [Ch. 05 US-17](/sbd-toe/sbd-manual/dependencias-sbom-sca/aplicacao-lifecycle#us-17))
+
+:::
+
+**Artefacts & evidence.** Exposure assessment record (or record of the observation that the condition does not hold); transition plan with owner, deadline and date of the last review; link to the cryptographic inventory.
+
+**Proportionality L1–L3.**
+| L1 | L2 | L3 |
+|----|----|----|
+| Mandatory when the condition holds; a simple observation when it does not | Same, with the dependencies from the CBOM | Same, and the plan is linked to the algorithm swap test ([Ch. 04 US-19](/sbd-toe/sbd-manual/arquitetura-segura/aplicacao-lifecycle#us-19)) |
+
+**Integration into the SDLC.**
+| Phase | Trigger | Responsible | SLA |
+|------|---------|-------------|-----|
+| Initial classification | Classification of the application | AppSec Engineer + Software Architect | Before design |
+| Periodic review | Review of the list of primitives, or change in the information handled or in the cryptography | AppSec Engineer | At the review or before the change goes into production |
+
+**Useful links.** [`ENC-010`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc) · [Reference list of primitives](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-referencia-primitivas) · [Policy 05 — Exceptions](/sbd-toe/assets/policies/policy-gestao-excecoes)
+
 ---
 
 ## ⚖️ Proportional application by risk level (L1–L2–L3) {#️-aplicação-proporcional-por-nível-de-risco-l1l2l3}
@@ -1024,6 +1075,7 @@ As a **Tech Lead**, with the **AppSec Engineer**, I want **the team to use only 
 | Automatic tag validation (US-12) | Not applicable | Mandatory | Mandatory |
 | Policy and training (US-13) | Basic onboarding and awareness training | Profile-based training and structured onboarding | Complete training tracks with practical exercises |
 | Revocation of a compromised artefact (US-20) | Mandatory | Mandatory | Mandatory |
+| Cryptographic exposure assessment (US-22) | Mandatory when the condition of `ENC-010` holds | Same | Same, linked to the algorithm swap test |
 | Governed development environment (US-21) | Approved, up-to-date tools and extensions from verified sources; approved generative AI assistants recommended | L1 + controlled extension permissions and local environments; approved generative AI assistants | As L2 |
 
 ---

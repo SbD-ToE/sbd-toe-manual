@@ -7,16 +7,16 @@ genia: us-format-normalization
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/12-monitorizacao-operacoes/aplicacao-lifecycle.md
-  source_sha256: de42714cd3f90145f51cf0fbe7f488dff011f4cc19d372e755349b8c8cf729f1
-  source_commit: 16831f2c52c544ae8cdfcb2f95fa54bd315e280d
-  target_sha256: 52d8ffa92d67bee945925791911d6c9e5dc815bd79b6aa4f45a06fecb8587ab2
-  engine: claude-fable-5-2
+  source_sha256: 4d0b76c99d35748d11e35cda142a73818816457e2c3873e5bbd9d50e0169de2c
+  source_commit: 8fd561507400432022e064af48db50e98cdef1d8
+  target_sha256: 67847ed8b2af1d89a99560d42162964c1760c50ccd6d23c312a10c7bd654430e
+  engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, audit_trail, chapter_role, como_fazer, cycle_iteration, deterministic, eu_ai_high_risk_system, eu_ai_system, eu_startups, framework_source_corpus, lifecycle_phase, llm, mapping, mcp_reading_programa, papel_suporte, piso_limiar, piso_relacao, plain_rag, practitioner_manual, programme_line, requirement_runtime, risk_level, role_juridico, threat, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 1765bcdf326ce63ba5b010d045e4564b9d3f20e9457f75b4679b6c59ff7ee355
-  translated_at: 2026-11-30T16:05:12Z
-  stamped_at: 2026-11-30T16:05:12Z
+  translated_at: 2026-12-06T16:36:37Z
+  stamped_at: 2026-12-06T16:36:37Z
   reviewed_by: null
 ---
 
@@ -1024,6 +1024,57 @@ As **SecOps**, with the **AppSec Engineer**, I want to collect dedicated telemet
 
 **Useful links.** [Requirements catalogue — `OPS-011`](/sbd-toe/sbd-manual/monitorizacao-operacoes/addon/catalogo-requisitos-operacoes) · [Policy 29 — Structured Logging](/sbd-toe/assets/policies/policy-logging-estruturado) · [Policy 30 — Security Monitoring](/sbd-toe/assets/policies/policy-monitorizacao-seguranca)
 
+
+---
+
+### US-22 - Migration of cryptographically protected data {#us-22}
+
+Changing the algorithm of a key is quick; the data that key protected stays where it was. Backups, archives and signed records go on depending on the old mechanism until someone deals with them.
+
+**Context.** The [`ENC-007`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc) requires, at L2 and L3, a plan for stored data whenever the algorithm of a key that protects it changes: re-encrypt it, re-wrap the data key with the new key (where envelope encryption is used), or keep it decryptable until the end of retention. At L3, the `ENC-002` requires formats that identify the mechanism and the key, so that the migration can be carried out in stages. A migration interrupted halfway must not leave data unreadable or unmigrated copies forgotten.
+
+:::userstory
+**Story.**
+As **DevOps/SRE**, with the **Developer**, I want to migrate stored data when the algorithm that protects it changes, with a plan, an owner and a deadline, including backups, so that the change of mechanism leaves no data exposed or unreadable.
+
+**Acceptance criteria (BDD).**
+- **Given** the change of algorithm of a key that protects stored data
+  **When** the change is approved
+  **Then** there is a plan with the chosen method (re-encrypt, re-wrap the data key, or keep decryptable until the end of retention), an owner and a deadline
+- **Given** a migration in progress
+  **When** it is interrupted
+  **Then** it resumes without loss, because each record indicates the mechanism and the key with which it is protected
+- **Given** backups protected with the old mechanism
+  **When** the migration ends
+  **Then** a test restore confirms that those backups remain readable until they expire, or that they have been migrated
+- **Given** that the migration ends
+  **When** no data depends on the old key any longer
+  **Then** the old key is destroyed, with a record (Policy 18 §6.4)
+
+**Checklist.**
+- [ ] At L2/L3: data migration plan with method, owner and deadline
+- [ ] At L3: data format identifies mechanism and key
+- [ ] Migration resumable and with progress recorded
+- [ ] Backups included and test restore carried out (see [US-19](#us-19---cópias-de-segurança-com-restauro-testado-e-objetivos-de-recuperação))
+- [ ] Old key destroyed only when no data depends on it
+
+:::
+
+**Artefacts & evidence.** Migration plan; progress record; test restore result; record of the destruction of the old key.
+
+**Proportionality L1–L3.**
+| L1 | L2 | L3 |
+|----|----|----|
+| Recommended | Plan with method, owner and deadline | Same, with versioned formats and resumable migration |
+
+**Integration into the SDLC.**
+| Phase | Trigger | Responsible | SLA |
+|------|---------|-------------|-----|
+| Change | Change of algorithm of a key that protects stored data | DevOps/SRE + Developer | Plan before the change |
+| Operations | Execution and completion of the migration | DevOps/SRE | Within the plan's deadline |
+
+**Useful links.** [`ENC-007` and `ENC-002`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc) · [Policy 18 §6.4 — Key lifecycle](/sbd-toe/assets/policies/policy-gestao-segredos#64-ciclo-de-vida-das-chaves-e-inventário-de-certificados)
+
 ---
 
 ## 📦 Expected artefacts {#-artefactos-esperados}
@@ -1073,6 +1124,7 @@ The following matrix translates the controls into proportional levels (L1–L3),
 | Backups and recovery | Backups outside the source system; annual restore | Isolated or immutable copy; RTO/RPO and procedure; half-yearly restore | Separate failure domain; quarterly restore; recovery exercised annually |
 | Incident post-mortem | Recommended; under DORA or NIS2, mandatory for incidents that reach the notification threshold | Mandatory (≤ 5 working days) | Mandatory (≤ 5 working days) |
 | Non-agentic AI observability (US-21) | Not mandatory | Mandatory (`OPS-011`); high-risk AI logs retained for 1 year | Mandatory + AI-aware *baselines* (`OPS-009`); high-risk AI logs retained for 2 years |
+| Migration of protected data (US-22) | Recommended | Plan with method, owner and deadline | Same, with versioned formats and resumable migration |
 
 ---
 

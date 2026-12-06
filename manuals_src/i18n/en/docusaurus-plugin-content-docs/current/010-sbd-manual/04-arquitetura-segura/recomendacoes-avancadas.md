@@ -7,16 +7,16 @@ sidebar_position: 30
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/04-arquitetura-segura/recomendacoes-avancadas.md
-  source_sha256: 06653bccc378030261c441cc94979a6809671337923b543ba1d603bbaa22a604
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
-  target_sha256: 545f56afeeace79a0f6373efd11fcce4b9023cc0c9b17c7a033e477dd23f4fb2
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
-  glossary_keys: [chapter_role, framework_source_corpus, layer, llm, maturity, mcp, plain_rag, requirement_runtime, slug_threat_modeling, validation_evaluation]
-  glossary_sha256: 6ce1ffc289f6d57706c2bcbbccf4e930b9f37b9365426dde1d1bbf19bacdbecb
-  translated_at: 2026-09-26T08:32:13Z
-  stamped_at: 2026-09-26T18:33:43Z
+  source_sha256: 1400bd87af721a33d5cbed2b4af4e7ed638d7c634e053d5d85d99d657bd385e9
+  source_commit: e4315eb4636c995590f46546bba694f557fef83f
+  target_sha256: 4822b6aa5af59299edcc3fb79328fe7311650a1845489b6f48d5f32bd623a836
+  engine: claude-opus-5-5
+  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
+  glossary_keys: [chapter_role, framework_source_corpus, layer, llm, maturity, mcp, plain_rag, requirement_runtime, slug_threat_modeling, threat, validation_evaluation]
+  glossary_sha256: 362f72b02afd874b7e2e9c3c8445392afd7406a99b579c32e8b49988da9ac25f
+  translated_at: 2026-12-06T16:36:31Z
+  stamped_at: 2026-12-06T16:36:31Z
   reviewed_by: null
 ---
 
@@ -222,6 +222,87 @@ Multi-agent orchestration *frameworks* (*LangGraph*, *CrewAI*, *AutoGen*, *orche
 - ***Out-of-band approval* at the executing agent**, not at the orchestrator — human approval is required at the point where the destructive action happens, not at the point where it was decided.
 
 When multi-agent patterns stabilise (probably 2026–2027), this will be revisited to extract a dedicated section based on accumulated operational practice.
+
+---
+
+## 🔐 Cryptographic agility {#agilidade-criptografica}
+
+Cryptographic algorithms age. Cryptanalysis weakens them, standards deprecate them and, in the case of current public-key cryptography, quantum computing threatens them. Architecture does not choose tomorrow's algorithm, but it decides how much it will cost to swap it. This section describes the full path, from identifying the use to the swap, as a named pattern.
+
+### Pattern: Cryptographic swap point {#ponto-de-troca-criptografico}
+
+**Problem.** When the algorithm is written in several places in the code, in the data formats and in the messages exchanged with other systems, swapping it requires finding everything and changing everything at once. Data already stored remain protected by the old mechanism. A swap that should be a change becomes a project, and so it is postponed.
+
+**When it applies.**
+- To every material cryptographic function of an L2 or L3 application: encrypting data, signing, authenticating a peer, establishing keys.
+- More urgently when the application falls within the scope of [`ENC-010`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc), that is, when the protected information must remain valid beyond the planning horizon.
+- At L1 it is not mandatory. The rules “do not assume sizes” and “fail securely” cost little when designing from scratch, and avoid the greater cost of fixing things later.
+
+**The path.**
+1. **Identify the use.** The application's cryptographic dependencies, and where each algorithm is used and for what, are recorded in the inventory ([`ENC-003`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc); at L2 and L3, the CBOM of [Policy 11 §12](/sbd-toe/assets/policies/policy-sbom#12-cbom-inventário-criptográfico)).
+2. **Choose a swap point per function** and record it in an ADR (`ARC-004`).
+3. **Design data and protocols** so that the swap is possible.
+4. **Demonstrate the swap** in a test (L3).
+5. **Migrate the data** that the old mechanism protected.
+
+**Solution and variants.** Each material cryptographic function goes through a point where the mechanism is chosen. The point can take three forms, from the simplest to the most centralised:
+
+| Variant | What it is | When it fits |
+|---|---|---|
+| **Library configuration** | The algorithm and parameters come from the configuration of the cryptographic library or the platform (for example, the server's TLS profile, the signing algorithm of the *tokens*) | Most applications. It adds no code |
+| **Internal cryptographic module** | A single module of the application exposes meaningful operations (“encrypt record”, “sign document”) and hides the algorithm | When the application uses the same function in many places or combines primitives |
+| **Delegation to a service** | The operation is performed by a key management service, HSM or cryptographic service of the organisation; the application requests the operation and does not choose the algorithm | When the organisation centralises keys and algorithms; the swap becomes the responsibility of the service owner |
+
+**A dedicated layer is not required.** Often the library or the platform is already the swap point, and a home-grown layer only adds cryptographic code to maintain. What is required is that swapping the algorithm does not mean searching for it throughout the code.
+
+```mermaid
+flowchart LR
+  A[Código da aplicação] -->|"operação: cifrar, assinar, verificar"| B{"Ponto de troca<br/>(configuração, módulo ou serviço)"}
+  B -->|algoritmo e chave actuais| C[Biblioteca ou serviço criptográfico]
+  C --> D[("Dados e mensagens<br/>com id do mecanismo")]
+  D -->|"leitura: o id escolhe o mecanismo"| B
+  E[Configuração / política] --> B
+```
+
+**Identify the algorithm and the key in data and protocols.**
+- Stored data, *tokens* and messages carry the identifier of the mechanism and key that produced them (versioned format; [`ENC-002`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc) at L3).
+- During a swap, the system reads both formats and writes only the new one. Data migrate in stages, without decrypting everything at once.
+- The identifier serves to choose the mechanism from among those permitted. It never serves to let whoever sends the data choose the algorithm.
+
+**Negotiate without *downgrade*.**
+- When two systems negotiate (TLS, key exchange), the list of accepted mechanisms is that of the swap point, in order of preference.
+- A retired mechanism leaves the list. It does not remain available “for compatibility”.
+- During the transition, a hybrid key exchange (classical and post-quantum together) maintains security if either of the two fails.
+
+**Fail securely.** When the intended mechanism is not available, the application fails with a clear error. It does not fall back on its own to a weaker mechanism.
+
+**Do not assume sizes.** Post-quantum keys, signatures and certificates are larger than current ones, in some cases much larger. Database columns, headers, protocol *frames*, *token* fields and message limits sized for today's sizes make the swap expensive.
+
+**External dependencies and *runtime* configuration.**
+- The services on which cryptography depends go into the ADR with their interface and owner: key management, HSM, certificate authority, identity provider. The application does not manage them, but the swap depends on them.
+- TLS termination, the service mesh and the *gateways* also choose algorithms. That configuration is part of the inventory and counts for the swap as much as the code.
+
+**Anti-patterns.**
+
+| Anti-pattern | Why it fails |
+|---|---|
+| Algorithm written in constants scattered across the code | The swap requires finding and changing every place at once |
+| Algorithm chosen by the received data (the `alg` of a *token* without an allowlist) | The attacker chooses the weakest mechanism |
+| Automatic fallback to the old mechanism when the new one fails | Reopens the *downgrade* the swap was meant to close |
+| Formats without a mechanism identifier | Old and new data cannot be told apart; the migration has to happen all at once |
+| Fixed sizes for keys, signatures or certificates | The new mechanism does not fit |
+| Home-grown abstraction layer that implements primitives | Adds in-house cryptographic code, which is precisely what should most be avoided |
+| External dependency without a known owner | The swap waits on someone nobody can identify |
+
+**How it is verified.**
+- **L2:** the ADR identifies the swap point of each material cryptographic function and the dependencies affected.
+- **L3:** the swap test replaces the algorithm through the swap point and confirms that the interfaces and stored data keep working, or that the data migration plan is triggered ([US-19](./aplicacao-lifecycle#us-19)). The result is recorded.
+- At every level, SAST and review confirm that the algorithm is not chosen by the data and that there is no silent fallback ([`ENC-003`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc)).
+
+**Linked requirements and stories.**
+- Requirements: [`ENC-003`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc) (list of primitives, swap point, swap test), [`ENC-002`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc) (versioned formats), [`ENC-007`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc) (plan for the data when the algorithm changes), [`ENC-010`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc) (cryptographic exposure), `ARC-004` (ADR).
+- Stories: [04-US-19 — Bounded swap](./aplicacao-lifecycle#us-19), [12-US-22 — Migration of protected data](/sbd-toe/sbd-manual/monitorizacao-operacoes/aplicacao-lifecycle#us-22), [05-US-17 — CBOM](/sbd-toe/sbd-manual/dependencias-sbom-sca/aplicacao-lifecycle#us-17).
+- Which algorithms to choose: [reference list of primitives](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-referencia-primitivas).
 
 ---
 

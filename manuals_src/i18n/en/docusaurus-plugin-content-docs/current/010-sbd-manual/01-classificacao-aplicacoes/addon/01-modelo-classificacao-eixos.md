@@ -6,16 +6,16 @@ tags: [tipo:modelo, tema:criticidade, eixo, risco]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/01-classificacao-aplicacoes/addon/01-modelo-classificacao-eixos.md
-  source_sha256: 1f8052a4b29caf049dceae3fc8cac362f3cce54a2c45252b193ab3b87b3b9ac7
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
-  target_sha256: 57f7e324a0c856b3ad7af04a1bd947ec88d95b0de17dec057f3732fd3e841050
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
+  source_sha256: a39a83ec57e3f0b190e833a1d320b849e4ffe19b08dfa82391ef12a74a5257a9
+  source_commit: e91b90635896a30c7ee908329855f5310de4d2cd
+  target_sha256: a55ff19db76bb5894027684da1685efe07153b160aa118dedcd4e872194ac7b0
+  engine: claude-opus-5-5
+  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [avaliacao, chapter_role, cycle_iteration, empirico_generico, evidenciabilidade, lifecycle_phase, normative_empirical, prescriptive, risk_level, sbdtoe_sbd, traceability, validation_evaluation]
   glossary_sha256: c07cc0e4301d60903285f449cb18ccb63c2923f51a6cdb75d64b582f9f1fbf58
-  translated_at: 2026-09-25T20:18:44Z
-  stamped_at: 2026-09-26T18:32:43Z
+  translated_at: 2026-12-06T16:36:23Z
+  stamped_at: 2026-12-06T16:36:23Z
   reviewed_by: null
 ---
 <!--template: sbdtoe-core -->
@@ -129,6 +129,10 @@ Keeping the original classification **is only acceptable** when there is:
 - mandatory and effective human validation;
 - explicit control of the automated outputs;
 - sufficient evidence that the attributes of the risk have not changed.
+
+### 🔐 Cryptographic exposure {#-exposição-criptográfica}
+
+For the same reason, the cryptography the application uses is not an axis. Using RSA or elliptic curves, which will one day be vulnerable to quantum computing, does not raise the classification. What counts is whether the protected information must remain protected beyond the organisation's planning horizon. When it must, [`ENC-010`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc) applies at any level: a recorded assessment and a transition plan, without changing E, D or I. The assessment is carried out at the time of classification, with the application's own information ([Ch. 02 US-22](/sbd-toe/sbd-manual/requisitos-seguranca/aplicacao-lifecycle#us-22)).
 
 ### 🔎 Minimum practical guidance {#-orientação-prática-mínima}
 

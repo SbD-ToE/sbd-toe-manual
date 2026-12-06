@@ -8,16 +8,16 @@ sidebar_position: 5
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/00-fundamentos/macro-processos.md
-  source_sha256: 979b66f5dd8d323a979fe2152be0dde4248c2819079f41f8fd0555a814bfe4e2
-  source_commit: 669654884169f1058b227d223ba42a39de00e399
-  target_sha256: f9dcd7d88a487d4b941406e457526ab2089cce274f9e6e0ae4b9073d6bc84159
-  engine: claude-fable-5-2
+  source_sha256: 9f1253a124f073e9a960a8cbe444a0847e0952dd502ce71737df793f3a6954e5
+  source_commit: eb8480eaa295ffc913d1585164c9408cdb42e26b
+  target_sha256: 5fe38d8b9866d3a8222a170a1ccef827a7fa584012c9fbd342e8b3eb92698178
+  engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, audit_trail, avaliacao, capacitacao, chapter_role, como_fazer, cycle_iteration, deterministic, discipline, esquema_regime, eu_ai_training_data, evidenciabilidade, framework_source_corpus, gap_family, layer, lifecycle_phase, macro_processo, macroprocess_entity, mapping, maturity, mcp, mcp_reading_programa, oracle, papel_suporte, piso_limiar, piso_relacao, practitioner_manual, programme_line, provenance, requirement_runtime, risk_level, role_procurement, sbdtoe_sbd, schema, slug_threat_modeling, threat, traceability, transversal, travessia_relacao, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: f170aa9185d54dbe6f0e30426beaa60241d5132ee314f06b6fe843d414fd03fc
-  translated_at: 2026-12-06T12:30:11Z
-  stamped_at: 2026-12-06T12:30:11Z
+  translated_at: 2026-12-06T16:36:17Z
+  stamped_at: 2026-12-06T16:36:17Z
   reviewed_by: null
 ---
 
@@ -135,7 +135,7 @@ It applies to the **application** (the unit of `CLA-001` and of the `CLA-008` in
 Applicability to agents follows the same movement — classify, then select — with an additional context axis: the [autonomy level A0–A4](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#niveis-autonomia), assigned per agent and per context (project × environment × task), re-assessed at every change of context (`REQ-AGN-002`).
 
 - The application classification identifies automation and AI tools and reflects them in the E/D/I axes (Application Classification, US-01); the control matrix applies the step-up rule to automation with real-world impact, with or without AI.
-- The A0–A4 level selects the applicable `REQ-AGN-001..004` requirements (the table by risk level in [Governance of the Use of Automation](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos)) and the AI requirements of the technical chapters: `DEP-013` from L1; `DEP-011`, `DEP-012` and `DEP-014` recommended at L1 and mandatory from L2; the others from L2 (`ARC-014`, `THR-008`, `DPL-010`, `OPS-011..013`) or only at L3 (`OPS-014`).
+- The A0–A4 level selects the applicable `REQ-AGN-001..004` requirements (the table by risk level in [Governance of the Use of Automation](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos)) and the AI requirements of the technical chapters: `DEP-013` from L1; `DEP-011` and `DEP-012` from L1 (at L1, the declared list of models, vendors and MCP servers, with version; the AI BOM per *build* from L2); `DEP-014` recommended at L1 and mandatory from L2; the others from L2 (`ARC-014`, `THR-008`, `DPL-010`, `OPS-011..013`) or only at L3 (`OPS-014`).
 - Training in the safe use of AI and *tooling* is selected by profile and level (Training and Onboarding, US-19).
 
 ### Proportionality L1–L3 {#proporcionalidade-l1l3}
@@ -360,7 +360,7 @@ The *mandate* that defines what the agent may do is a matter for MP4; MP3 ensure
 
 ### Proportionality L1–L3 {#proporcionalidade-l1l3-2}
 
-At L1, SBOM, SCA with blocking, pinned versions, *pipeline* *gates*, formal *deploy* approval, tested *rollback* and structured *logging* are mandatory (L1 columns of the catalogues). At L2, signature and provenance of artefacts and images (`CIC-007`, `CNT-007`), isolated *runners* (`CIC-006`), validation in *staging* (`DPL-007`), SIEM (`OPS-004`), the AI requirements (`DEP-011`, `DEP-012`, `DEP-014`, `DPL-010`, `OPS-011..013`; pinned model versions, `DEP-013`, are already mandatory at L1) and the model *canary* (`DPL-011`) are added. At L3, protection against unauthorised execution on *runners* (`CIC-010`), *policy-as-code* in IaC (`IAC-009`), network policies per *namespace* (`CNT-012`), progressive *deploy* (`DPL-009`), automatic autonomy demotion (`DPL-011`), correlation and behavioural detection (`OPS-008`, `OPS-009`) and *jailbreak* detection (`OPS-014`) are added.
+At L1, SBOM, SCA with blocking, pinned versions, *pipeline* *gates*, formal *deploy* approval, tested *rollback* and structured *logging* are mandatory (L1 columns of the catalogues). At L2, signature and provenance of artefacts and images (`CIC-007`, `CNT-007`), isolated *runners* (`CIC-006`), validation in *staging* (`DPL-007`), SIEM (`OPS-004`), the AI requirements (`DEP-014`, `DPL-010`, `OPS-011..013`; pinned model versions, `DEP-013`, and the declared AI inventory, `DEP-011`/`DEP-012`, are already mandatory at L1, and at L2 the inventory becomes an AI BOM per *build*) and the model *canary* (`DPL-011`) are added. At L3, protection against unauthorised execution on *runners* (`CIC-010`), *policy-as-code* in IaC (`IAC-009`), network policies per *namespace* (`CNT-012`), progressive *deploy* (`DPL-009`), automatic autonomy demotion (`DPL-011`), correlation and behavioural detection (`OPS-008`, `OPS-009`) and *jailbreak* detection (`OPS-014`) are added.
 
 ### Cross-references {#referências-cruzadas-2}
 

@@ -6,16 +6,16 @@ tags: [mapeamento, requisitos, threats, stride, capitulo2, rastreabilidade]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/03-threat-modeling/addon/07-mapeamento-threats-requisitos.md
-  source_sha256: d4844007b1f9b071679e7d930408f1b1bbb1e742a0f2bb8a46e7595400fafb41
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
-  target_sha256: 4d964bc95900e97ed4948d1411a9704d3ffd7ec09dd855410e65f36c97732120
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
-  glossary_keys: [audit_trail, chapter_role, lifecycle_phase, mapping, practitioner_manual, requirement_runtime, sbdtoe_sbd, slug_threat_modeling, threat, validation_evaluation, verificacao_check, verification_taxonomy]
-  glossary_sha256: f3501507fc511bf8a504fc10d2edec54af0a4dcd831f192fdaba299365252a74
-  translated_at: 2026-09-25T20:16:59Z
-  stamped_at: 2026-09-26T18:38:31Z
+  source_sha256: 4be9b1b4eda2a3e08bf84ccbc915826c1ecc46188b2874b1450e9b589e84cebe
+  source_commit: e91b90635896a30c7ee908329855f5310de4d2cd
+  target_sha256: 05fdf92547fe5e9ef8beed162fbb12768b8c9f8556f8c82c47f2990ea4fd58ff
+  engine: claude-opus-5-5
+  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
+  glossary_keys: [audit_trail, chapter_role, eu_startups, lifecycle_phase, mapping, practitioner_manual, requirement_runtime, sbdtoe_sbd, slug_threat_modeling, threat, validation_evaluation, verificacao_check, verification_taxonomy]
+  glossary_sha256: e16a154f10f9e4307e27d37c734e2dd8f5b17c56818bbf3f48e302689061325f
+  translated_at: 2026-12-06T16:36:29Z
+  stamped_at: 2026-12-06T16:36:29Z
   reviewed_by: null
 ---
 
@@ -59,6 +59,21 @@ The mapping must be based on unique identifiers and consistent formats:
 | Protection against DoS             | Abuse of public endpoints (e.g. `/login`)      | EX-DOS-001: Rate limiting + CAPTCHA                               |
 
 *Illustrative identifiers (`EX-…`); they do not correspond to the Ch. 02 Requirements Catalogue.*
+
+---
+
+## 🔐 Cryptographic threats and the requirements that address them {#-ameaças-criptográficas}
+
+Some threats to cryptography do not show up in a data flow diagram, because they depend on time or on decisions taken outside the application. They are worth walking through whenever the model includes encrypted or signed data:
+
+| Threat | What happens | Requirements |
+|---|---|---|
+| Harvest now, decrypt later | Traffic or data encrypted today with classical key exchange are stored by an adversary and decrypted once quantum computing makes it possible | [`ENC-010`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc), `ENC-003` |
+| Future signature forgery | Documents or artefacts signed today cease to be trustworthy once the signature can be forged, if they must remain verifiable for many years | `ENC-010`, `ENC-009` |
+| Cryptographic *downgrade* | An attacker forces the negotiation of a weaker mechanism, or the application falls back on its own when the preferred one fails | `ENC-003`, `ENC-001` |
+| Attacker-chosen algorithm | The algorithm comes in the received data (for example, the `alg` field of a *token*) | `ENC-003` |
+| Failed migration | An interrupted algorithm swap leaves data unreadable, or old copies remain protected by a retired mechanism | `ENC-007`, `ENC-002` ([Ch. 12 US-22](/sbd-toe/sbd-manual/monitorizacao-operacoes/aplicacao-lifecycle#us-22)) |
+| Unowned cryptographic dependency | An external service (key management, certificate authority, identity provider) changes mechanism, or fails to, without the team knowing | `ENC-003`, `GOV-007` ([Ch. 14 US-24](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-24)) |
 
 ---
 

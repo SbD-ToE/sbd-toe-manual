@@ -801,6 +801,9 @@
   "lifecycleMap.view.agile.title": {
     "message": "Agile view, with the Scrum events"
   },
+  "lifecycleMap.agile.provisional": {
+    "message": "Provisional view: the assignment of stories to Scrum events was derived from the lifecycle phases and has not yet been reviewed case by case. Use it as guidance; the phase view is the reference."
+  },
   "lifecycleMap.lead.agile": {
     "message": "Each card is a user story from a chapter, in the Scrum event where it happens and in the lane of the role that does it. Operations and Organisational cadence sit outside the sprint. Choose your role and the application level."
   },
@@ -955,7 +958,7 @@
     "message": "See my stories on the Lifecycle map →"
   },
   "praticante.papel.semHistorias": {
-    "message": "No story on the Lifecycle map has this role."
+    "message": "On the Lifecycle map, no story has this role in its lane. The links written on this page still apply."
   },
   "praticante.papel.atividades": {
     "message": "Activities by chapter"

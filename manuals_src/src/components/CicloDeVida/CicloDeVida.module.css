@@ -60,6 +60,8 @@
 .cabecalho { padding: 1.5rem 0 .75rem; }
 .titulo { font-size: 2rem; line-height: 1.2; letter-spacing: -.01em; margin: 0 0 .5rem; }
 .entrada { margin: 0; max-width: 72ch; color: var(--sl-text-muted); }
+/* aviso de vista provisória (vista Ágil): a atribuição a eventos do Scrum ainda não foi revista caso a caso */
+.provisoria { margin: .6rem 0 0; max-width: 72ch; padding: .5rem .75rem; border-left: 3px solid var(--ifm-color-warning-dark); background: var(--ifm-color-warning-contrast-background); color: var(--ifm-color-warning-contrast-foreground); font-size: .9rem; }
 /* seletor de vista (00-especificacao-agil.md §4.1): no cabeçalho, fora da barra fixa; os botões são os do Nível (.seg) */
 .vista { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-top: .75rem; }
 

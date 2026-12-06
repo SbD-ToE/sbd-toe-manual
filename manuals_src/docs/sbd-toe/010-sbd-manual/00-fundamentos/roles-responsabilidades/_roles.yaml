@@ -230,10 +230,10 @@ incompatibilities:
      anchors: ["020-assets/policies/15_policy-revisao-codigo.md:113", "020-assets/policies/22_policy-aprovacao-plan-iac.md:85"]}
   - {id: INC-02, not_same_person: ["aprovador do plan IaC", "executor do apply em produção"],
      name: {pt: Quem aprova não executa, en: Approver does not execute}, evidence: explícita,
-     anchors: ["020-assets/policies/22_policy-aprovacao-plan-iac.md:85", "010-sbd-manual/08-iac-infraestrutura/aplicacao-lifecycle.md:852"]}
+     anchors: ["020-assets/policies/22_policy-aprovacao-plan-iac.md:85", "010-sbd-manual/08-iac-infraestrutura/aplicacao-lifecycle.md:876"]}
   - {id: INC-03, not_same_person: ["revisor do threat model / da arquitectura", "equipa de entrega do sistema revisto"],
      name: {pt: Revisão independente da equipa de entrega, en: Review independent of the delivery team}, evidence: explícita,
-     anchors: ["010-sbd-manual/03-threat-modeling/addon/00-catalogo-requisitos.md:53", "010-sbd-manual/03-threat-modeling/aplicacao-lifecycle.md:614"]}
+     anchors: ["010-sbd-manual/03-threat-modeling/addon/00-catalogo-requisitos.md:53", "010-sbd-manual/03-threat-modeling/aplicacao-lifecycle.md:624"]}
   - {id: INC-04, not_same_person: ["validador da classificação de risco", "owner da aplicação classificada"],
      name: {pt: Segundo par de olhos na classificação, en: Second pair of eyes on classification}, evidence: explícita,
      anchors: ["010-sbd-manual/00-fundamentos/macro-processos.md:115"]}
@@ -242,7 +242,7 @@ incompatibilities:
      anchors: ["020-assets/policies/07_policy-requisitos-seguranca.md:58"]}
   - {id: INC-06, not_same_person: ["legal:dpo", "quem decide finalidades e meios do tratamento"],
      name: {pt: DPO independente, en: Independent DPO}, evidence: "fraca no Manual; forte na lei (RGPD art. 38.º)",
-     anchors: ["010-sbd-manual/03-threat-modeling/aplicacao-lifecycle.md:374"]}
+     anchors: ["010-sbd-manual/03-threat-modeling/aplicacao-lifecycle.md:378"]}
   - {id: INC-07, not_same_person: ["appsec-engineer:pentest", "equipa que construiu ou defende o sistema"],
      name: {pt: Teste ofensivo independente, en: Independent offensive testing}, evidence: explícita,
      anchors: ["010-sbd-manual/10-testes-seguranca/addon/11-pen-testing.md:132"]}

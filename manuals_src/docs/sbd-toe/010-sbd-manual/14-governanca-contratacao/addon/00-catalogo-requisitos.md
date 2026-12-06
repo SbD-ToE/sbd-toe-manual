@@ -32,6 +32,7 @@ Para instanciação em projecto e nomenclatura operacional (`SEC-Lx-GOV-CODIGO`)
 | Símbolo | Significado |
 |---------|-------------|
 | ✔ | Requisito obrigatório para este nível |
+| rec. | Recomendado para este nível, não obrigatório |
 | - | Não aplicável ou não obrigatório a este nível |
 
 Os níveis são cumulativos: L3 inclui todos os requisitos de L1 e L2; L2 inclui todos os de L1.

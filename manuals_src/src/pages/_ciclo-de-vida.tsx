@@ -226,6 +226,15 @@ export default function CicloDeVida({indice}: {indice: Indice}): ReactNode {
                     'Cada cartão é uma user story de um capítulo, na fase em que acontece e na faixa do papel que a faz. Escolha o seu papel e o nível da aplicação.',
                 })}
           </p>
+          {agil && (
+            <p className={styles.provisoria} role="note">
+              {translate({
+                id: 'lifecycleMap.agile.provisional',
+                message:
+                  'Vista provisória: a atribuição das histórias aos eventos do Scrum foi derivada das fases do ciclo de vida e ainda não foi revista caso a caso. Sirva-se dela como orientação; a referência é a vista por fases.',
+              })}
+            </p>
+          )}
           <SeletorVista vista={estado.vista} onMudar={mudarVista} />
         </header>
         <div ref={barra} className={styles.barraFixa}>

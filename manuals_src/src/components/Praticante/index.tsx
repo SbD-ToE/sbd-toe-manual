@@ -75,7 +75,7 @@ export function FichaPapel({papel}: {papel: string}): ReactNode {
           </Link>
         ) : (
           <span className="sl-papel__nenhuma">
-            {translate({id: 'praticante.papel.semHistorias', message: 'Nenhuma história do Mapa tem este papel.'})}
+            {translate({id: 'praticante.papel.semHistorias', message: 'No Mapa do ciclo de vida, nenhuma história tem este papel na sua faixa. As ligações escritas nesta página mantêm-se.'})}
           </span>
         )}
         <a className="sl-botao" href="#atividades-por-capítulo">

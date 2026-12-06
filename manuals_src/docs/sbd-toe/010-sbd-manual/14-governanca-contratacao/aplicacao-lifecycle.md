@@ -273,7 +273,7 @@ Como **Procurement Officer**, quero **executar o fluxo formal de validação de 
 - [ ] Análise técnica por AppSec Engineer documentada  
 - [ ] Decisão formalizada (Aprovação / Rejeição / Exceção) registada em GRC  
 - [ ] Owner de Fornecedor designado e notificado  
-- [ ] Em L3: aprovação condicionada a SBOM (software desenvolvido), SLA de notificação de incidentes e cláusula de direito formal de auditoria (GOV-007; Política 33 §3.1, §4.1 e §4.2)  
+- [ ] Em L3: aprovação condicionada a SBOM (software desenvolvido), CBOM ou declaração criptográfica do que fornece (e, se sustenta uma função abrangida pelo `ENC-010`, o seu plano de migração), SLA de notificação de incidentes e cláusula de direito formal de auditoria (GOV-007; Política 33 §3.1, §4.1 e §4.2)  
 
 :::
 
@@ -282,7 +282,7 @@ Como **Procurement Officer**, quero **executar o fluxo formal de validação de 
 **Proporcionalidade.**  
 | L1 | L2 | L3 |
 |----|----|----|
-| Obrigatório (questionário ou checklist) | Obrigatório | Obrigatório + SBOM, SLA de notificação de incidentes e direito formal de auditoria |
+| Obrigatório (questionário ou checklist) | Obrigatório | Obrigatório + SBOM, CBOM ou declaração criptográfica, SLA de notificação de incidentes e direito formal de auditoria |
 
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
@@ -1146,7 +1146,7 @@ Como **AppSec Engineer**, com o **GRC / Compliance**, quero publicar um canal de
 | Validação contínua de fornecedores | Opcional | Obrigatório (anual) | Obrigatório |
 | Rastreabilidade organizacional | Básico | Obrigatório | Obrigatório |
 | KPIs de governação | Obrigatório (básico: KPIs mínimos de conformidade e reporte anual, Política 35 §2) | Obrigatório | Obrigatório |
-| Fluxo formal de validação fornecedores | Obrigatório (questionário ou checklist) | Obrigatório | Obrigatório + SBOM, SLA de notificação de incidentes e direito formal de auditoria |
+| Fluxo formal de validação fornecedores | Obrigatório (questionário ou checklist) | Obrigatório | Obrigatório + SBOM, CBOM ou declaração criptográfica, SLA de notificação de incidentes e direito formal de auditoria |
 | Revisão contínua de exceções | Básico | Obrigatório | Obrigatório |
 | Repositório de conformidade por app | Básico | Obrigatório | Obrigatório |
 | Designação formal de owners de segurança | Obrigatório | Obrigatório | Obrigatório |

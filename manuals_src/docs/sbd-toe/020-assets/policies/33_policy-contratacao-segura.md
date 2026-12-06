@@ -55,6 +55,7 @@ Antes de estabelecer qualquer relação contratual com acesso técnico, deve ser
 | Incidentes de segurança nos últimos 12 meses | Declaração | Declaração + análise |
 | Certificações ou conformidade com normas (ISO 27001, SOC 2, etc.) | Recomendado | Obrigatório para acesso a dados regulados |
 | Capacidade de entrega de SBOM | Não aplicável | Obrigatório para software desenvolvido |
+| CBOM ou declaração criptográfica do que fornece; plano de migração quando sustenta uma função abrangida pelo `ENC-010` | Não aplicável | Obrigatório (`GOV-007`) |
 | Relatórios de testes de segurança recentes | Recomendado | Obrigatório |
 | Processo de offboarding documentado | Recomendado | Obrigatório |
 
@@ -88,7 +89,7 @@ Todos os contratos que impliquem acesso técnico devem incluir cláusulas de seg
 |---|---|
 | **L1** | Compromisso genérico com boas práticas; política de notificação de incidentes |
 | **L2** | Aplicação do Catálogo SbD-ToE; fornecimento de evidência técnica sob solicitação; SLA para resolução de vulnerabilidades críticas; notificação prévia de alterações materiais e de descontinuação recomendada (fornecedores de SaaS e de API) |
-| **L3** | Testes de segurança periódicos obrigatórios (com relatório entregue); SBOM entregue por release; SLA para correções críticas (≤ 72 horas); direito formal de auditoria técnica pela organização; requisitos de formação de segurança para pessoal com acesso; notificação prévia de alterações materiais e de descontinuação recomendada (fornecedores de SaaS e de API) |
+| **L3** | Testes de segurança periódicos obrigatórios (com relatório entregue); SBOM entregue por release, com CBOM ou declaração criptográfica; SLA para correções críticas (≤ 72 horas); direito formal de auditoria técnica pela organização; requisitos de formação de segurança para pessoal com acesso; notificação prévia de alterações materiais e de descontinuação recomendada (fornecedores de SaaS e de API) |
 
 ### 4.3 Modelo contratual de referência {#43-modelo-contratual-de-referência}
 

@@ -236,10 +236,10 @@ Resultado: "Gate passa após correção"
 # Caso de falso positivo
 Gate bloqueado: "SAST: Uso de MD5 (inseguro)"
 Análise:
-  - Contexto: Usado para checksum de ficheiro, não criptografia
-  - É falso positivo? ✓
-Ação: "Solicitar exceção formal com justificação"
-Aprovação: "AppSec valida contexto, aprova exceção com validade conforme a Política 05 §7 (p. ex. 60 dias em L2)"
+  - Contexto: checksum contra corrupção acidental de um ficheiro, sem função de segurança
+  - É falso positivo? ✓ (o checksum não decide se o ficheiro é de confiança)
+Ação: "Marcar o uso no código como sem função de segurança, com a razão (ENC-003)"
+Aprovação: "O SAST trata a marca como falso positivo aprovado, sem excepção formal; o revisor confirma na revisão de código que o checksum não sustenta nenhuma decisão de segurança"
 ```
 
 ---

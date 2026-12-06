@@ -140,6 +140,7 @@ As chaves criptográficas da aplicação (cifra de dados, assinatura, TLS) segue
 | Cópia de segurança e arquivo | Cifradas, com acesso restrito e separado das cópias dos dados que a chave protege |
 | Recuperação | Procedimento documentado e testado, com registo de quem recuperou |
 | Rotação e retirada | Nos prazos da §6.1; uma chave retirada guarda-se só para decifrar dados existentes |
+| Mudança de algoritmo | Quando a chave nova usa outro algoritmo, há um plano para os dados que a antiga protege, com dono e prazo: re-cifrar, voltar a embrulhar a chave de dados, ou mantê-los decifráveis até ao fim da retenção (L2 e L3) |
 | Revogação | Imediata em caso de exposição (§6.3) |
 | Destruição | Quando já não há dados que dependam da chave, com registo |
 

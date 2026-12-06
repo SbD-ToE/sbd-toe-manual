@@ -27,7 +27,7 @@ Este checklist aplica-se a **projetos, aplicações ou contratos** com impacto t
 | Os requisitos mínimos proporcionais ao risco estão identificados e aplicados?                                         | ☐           |
 | Existe processo formal de gestão de exceções, registando cada exceção com owner, medida compensatória, evidência referenciável, data de expiração (TTL da Política 05 §7) e alerta de revalidação 15 dias antes (ou a meio do TTL, se inferior a 30 dias)? (`GOV-004`/`GOV-005`) | ☐           |
 | Os contratos com terceiros incluem cláusulas de segurança proporcionais ao risco? (`GOV-006`)                         | ☐           |
-| Os fornecedores com acesso técnico foram validados (questionário/checklist; L3: SBOM, SLA de incidentes, direito de auditoria) antes de onboarding? (`GOV-007`) | ☐           |
+| Os fornecedores com acesso técnico foram validados (questionário/checklist; L3: SBOM, CBOM ou declaração criptográfica, SLA de incidentes, direito de auditoria) antes de onboarding? (`GOV-007`) | ☐           |
 | Existe rastreabilidade organizacional por aplicação ligando risco → requisitos → exceções → fornecedores → owner? (`GOV-008`) | ☐           |
 | A cadeia de autoridade de cada decisão de risco (quem pediu, avaliou, aprovou) é verificável, com evidência referenciável e retida? (`GOV-009`) | ☐           |
 | Existe ciclo de revisão periódica de conformidade por tipo de ativo (L3 trimestral, L2 semestral, L1 anual; fornecedores anual, semestral em L3), com ações corretivas (owner e prazo)? (`GOV-010`) | ☐           |

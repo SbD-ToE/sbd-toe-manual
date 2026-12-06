@@ -6,16 +6,16 @@ tags: [genai, ia, testes, seguranca, triagem, regressao, fuzzing, evidencias, go
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/10-testes-seguranca/addon/13-ia-nos-testes.md
-  source_sha256: 134387fbce7313f91bce533462be14b0dc2437c9a20e96a124550385205fe740
-  source_commit: 64320c3afdf0c71981d02b0408c2893115fc4983
-  target_sha256: 20a88786f4f2abd325296bfbb7d6c9f3c0d1429e96b476fdc4f9db3d13bd00d0
-  engine: claude-opus-5-5
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
+  source_sha256: 345249ed8e64f0948a7c38fdef909f81cc11bb7426f0d00ba6e8999c7c400d0b
+  source_commit: 5c1e6ce0b18b152b962eda73d12db974f911df6e
+  target_sha256: 1f838e77efb6bac767bfbb67a1718430372f3781ccd206a54a941a03cc0dc750
+  engine: claude-fable-5-2
+  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [avaliacao, chapter_role, como_fazer, deterministic, framework_source_corpus, llm, oracle, plain_rag, practitioner_manual, provenance, requirement_runtime, traceability, transversal, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: c83981e90c460e821c0004addaf4b641e082e51e5d41506cd57ff763194cf332
-  translated_at: 2026-11-27T19:37:03Z
-  stamped_at: 2026-11-27T19:37:03Z
+  translated_at: 2026-12-06T11:30:35Z
+  stamped_at: 2026-12-06T11:30:35Z
   reviewed_by: null
 ---
 
@@ -233,7 +233,7 @@ The same applies to an **AI/ML component in production without an autonomy level
 - **The eval suite lives in VCS** alongside the code that operates the agent. Changes to the suite go through the same *code review* as changes to the code.
 - **Runs in CI** before the *merge* of changes to *system prompts*, *skill files*, *agent files*, or after a *bump* of the model version. Failure blocks the *merge* (or lowers the autonomy level until resolved).
 - **Results archived** with `eval_run_id` linked to `mandate_ref` — an audit can reconstruct which version of the suite confirmed which autonomy level.
-- **Coverage proportional to the autonomy level** declared in the *mandate*. Raising the level without a matching *eval suite* is prohibited (cross-link Policy 38 §5.4).
+- **Coverage proportional to the autonomy level** declared in the *mandate*. Raising the level without a matching *eval suite* is prohibited (Policy 19 §7.2).
 
 #### Anti-patterns {#anti-padrões}
 

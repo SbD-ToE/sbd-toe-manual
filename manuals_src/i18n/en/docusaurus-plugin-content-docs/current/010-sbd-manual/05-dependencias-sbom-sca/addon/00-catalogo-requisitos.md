@@ -1,23 +1,23 @@
 ---
 id: catalogo-requisitos-dependencias
 title: Dependencies, SBOM and SCA Requirements Catalogue
-description: Canonical catalogue of security requirements for the management of third-party dependencies (DEP-001 to DEP-010), with applicability by risk level and acceptance criteria for SBOM, SCA, library governance and update policies.
+description: Canonical catalogue of security requirements for the management of third-party dependencies (DEP-001 to DEP-014), with applicability by risk level and acceptance criteria for SBOM, SCA, library governance and update policies.
 requirement_class: dominio
 tags: [tipo:catalogo, classe:dominio, tema:dependencias, DEP, SBOM, SCA, supply-chain, rastreabilidade, L1, L2, L3, auditoria, CycloneDX, SPDX]
 sidebar_position: 0
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/05-dependencias-sbom-sca/addon/00-catalogo-requisitos.md
-  source_sha256: 12c2fc979cf1f0df310db0972d7dd8040a13e52b79879d72c556db4e04ff206c
-  source_commit: 41e694f743ba76790374bbeb114bd85b8dbf540f
-  target_sha256: a7e0ca3793ccee7ffb388e9e13ae81ba7a5e74bfff41e8535287da495ab82767
+  source_sha256: 82bf2382965e6cf8427bada1a300f02f0cab9902ee519e859555f8535574e3f1
+  source_commit: 5c1e6ce0b18b152b962eda73d12db974f911df6e
+  target_sha256: 10bcbda1058df268066836c994e4be4c9488673f0fc62d61e64bc324db8ce784
   engine: claude-fable-5-2
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, cycle_iteration, esquema_regime, framework_source_corpus, lifecycle_phase, mapping, mcp, plain_rag, practitioner_manual, provenance, requirement_runtime, risk_level, sbdtoe_sbd, traceability, verificacao_check, verification_taxonomy]
   glossary_sha256: e7ba97c1aa6ad5aceda3c6fc13a15a3a4be183c2b0fc6b9a8929cf71d8b88c14
-  translated_at: 2026-11-30T15:21:45Z
-  stamped_at: 2026-11-30T15:21:45Z
+  translated_at: 2026-12-06T11:30:28Z
+  stamped_at: 2026-12-06T11:30:28Z
   reviewed_by: null
 ---
 

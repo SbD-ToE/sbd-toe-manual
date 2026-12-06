@@ -8,15 +8,16 @@ sidebar_position: 22
 translation:
   source_locale: pt
   source_path: 020-assets/policies/22_policy-aprovacao-plan-iac.md
-  source_sha256: 2a8bb3d8061f5222123e28b7b5767f5185df51f2afca73efc68e27facfb8d901
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
-  target_sha256: b3095955318a7bf9a58001cf069f85b512476552c08c84a6c585b6b48b9824c7
-  engine: claude-opus-5-5
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bc04ded428e40ee1c214f8535dfb1904655b64166d0aa82b5df521e4230b8cb0
-  glossary_keys: [framework_source_corpus, practitioner_manual, provenance, sbdtoe_sbd, segregacao_de_funcoes, traceability, verification_taxonomy]
-  glossary_sha256: 781b525ac6d0523e0a7712caca53b151073dbf08a0b56a2331da2eed174a72d6
-  translated_at: 2026-09-26T14:10:56Z
+  source_sha256: 9b6ed7f67cedbacddcae4cdb33a8f3420c4df5f2b6fb6a9b48b0589d7326f372
+  source_commit: 5c1e6ce0b18b152b962eda73d12db974f911df6e
+  target_sha256: 26bbbda8170e0939c43ebaf88d00637a5b59f270ec9d4c1547bb803f31f4f4e5
+  engine: claude-fable-5-2
+  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
+  glossary_keys: [framework_source_corpus, practitioner_manual, provenance, role_tech_lead, sbdtoe_sbd, segregacao_de_funcoes, traceability, verificacao_check, verification_taxonomy]
+  glossary_sha256: cc6ad72bcb3cfaf06892a9762e555c67843916806dd1fb24b3c0d6ccfcae4b08
+  translated_at: 2026-12-06T11:30:56Z
+  stamped_at: 2026-12-06T11:30:56Z
   reviewed_by: null
 ---
 
@@ -89,7 +90,7 @@ Before approving a plan, the reviewer must check:
 | Environment | L1 | L2 | L3 |
 |---|---|---|---|
 | Staging | Tech Lead | DevOps/SRE | DevOps/SRE + AppSec Engineer |
-| Production | Tech Lead + DevOps/SRE | DevOps/SRE + AppSec Engineer | DevOps/SRE + AppSec Engineer (dual approval) |
+| Production | Tech Lead or DevOps/SRE (one approver, other than the author) | DevOps/SRE + AppSec Engineer | DevOps/SRE + AppSec Engineer (dual approval) |
 
 Self-approval (the same individual who submitted the PR approves the plan) is prohibited in any environment.
 

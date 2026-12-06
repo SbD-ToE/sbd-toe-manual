@@ -7,16 +7,16 @@ genia: us-format-normalization
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/10-testes-seguranca/aplicacao-lifecycle.md
-  source_sha256: ab96544f7a3532cd985ae9dbb06066f9db511ece43926d0030c23b26665a16f7
-  source_commit: 47de65cc40f594cc7001975900e1e36853ad3674
-  target_sha256: 5dbbcb80783a4f58d37f4883249c43376a0ddb68c57115ef427256a0197369ce
+  source_sha256: 7d3cb02d4a0ab616dd8e61ec65e314ff41daeebe4f0d19d98137ba56acf2005c
+  source_commit: 5c1e6ce0b18b152b962eda73d12db974f911df6e
+  target_sha256: a8e51dbc258a7f26f4f766c569662c0c606b32c8a9739effce0b85db4fab76eb
   engine: claude-fable-5-2
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, audit_trail, avaliacao, candidate, chapter_role, como_fazer, cycle_iteration, deterministic, eu_startups, framework_source_corpus, gap_family, lifecycle_phase, mapping, maturity, mcp_reading_programa, oracle, papel_suporte, plain_rag, practitioner_manual, programme_line, requirement_runtime, risk_level, role_tech_lead, sbdtoe_sbd, traceability, transversal, validation_evaluation]
   glossary_sha256: 1c1e6b03d78b97279963fb0a47586a44d77b675e8c4126422ea4f0862273511d
-  translated_at: 2026-11-30T15:40:22Z
-  stamped_at: 2026-11-30T15:40:22Z
+  translated_at: 2026-12-06T11:30:37Z
+  stamped_at: 2026-12-06T11:30:37Z
   reviewed_by: null
 ---
 
@@ -349,7 +349,7 @@ As a **Product Owner**, I want **to establish security acceptance criteria per r
 **Proportionality by risk.**  
 | Level | Policy |
 |---|---|
-| L1 | Simple checklist + High/Critical blocking |
+| L1 | Simple checklist + blocking by the thresholds of the *gates* it aggregates (High/Critical in SAST, SCA and IaC; Critical in images) |
 | L2 | Blocking on High/Critical |
 | L3 | No Critical in a release; no exception (Policies 03 §7 and 05 §6) |
 
@@ -1211,7 +1211,7 @@ The goal is to calibrate testing according to the criticality of the application
 | Regressions | Critical cases | Per findings | Mandatory |
 | PenTesting | N/A | Annual + after significant architecture change | Annual + pre-production mandatory |
 | **Findings management** | **Simple backlog with SLA per severity** | **Centralised with SLA** | **Centralised + audit** |
-| Release | Simple checklist + High/Critical blocking | Blocking on High/Critical | No Critical; no exception (Policies 03 §7 and 05 §6) |
+| Release | Simple checklist + blocking by the thresholds of the *gates* it aggregates (High/Critical in SAST, SCA and IaC; Critical in images) | Blocking on High/Critical | No Critical; no exception (Policies 03 §7 and 05 §6) |
 | Detection confirmation | Recommended (P1 events) | Recommended on every DAST | Recommended on every DAST and on every pentest |
 | Real coverage and limitations | Recommended | Mandatory (TST-007) | Mandatory + blocking DAST coverage threshold (Policy 19 §3) |
 

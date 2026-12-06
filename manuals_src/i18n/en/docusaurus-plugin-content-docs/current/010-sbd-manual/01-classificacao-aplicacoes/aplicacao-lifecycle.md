@@ -6,16 +6,16 @@ tags: [tipo:aplicacao, ciclo-vida, classificacao, risco, user-stories, genia:us-
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/01-classificacao-aplicacoes/aplicacao-lifecycle.md
-  source_sha256: c9eacf7b1065243a86561e2036ca65d2804180703085ef9cea48ff3cf11de6ab
-  source_commit: 16831f2c52c544ae8cdfcb2f95fa54bd315e280d
-  target_sha256: 2c0c1c20584922d429bf52e76e1dcd4ea7a7ac62aea78eb47eccd658efe3be82
+  source_sha256: 47b34707c6b8934771e038a027c44533cd68229f7e19fd03353ec3bfc7cdfc28
+  source_commit: 5c1e6ce0b18b152b962eda73d12db974f911df6e
+  target_sha256: 0b9be513b2ec03347730d5d60d39e7744b4c948877f75f7c9b6ac978af131240
   engine: claude-fable-5-2
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, audit_trail, avaliacao, chapter_role, como_fazer, cycle_iteration, deterministic, eu_startups, evidenciabilidade, framework_source_corpus, lifecycle_phase, mapping, maturity, normative_empirical, papel_suporte, practitioner_manual, provenance, requirement_runtime, risk_level, role_tech_lead, slug_threat_modeling, threat, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 1032e74773b044fac4877008ce8a2f6c7fec5f9ec44f42086b72780d211a1238
-  translated_at: 2026-11-30T16:05:14Z
-  stamped_at: 2026-11-30T16:05:14Z
+  translated_at: 2026-12-06T11:30:26Z
+  stamped_at: 2026-12-06T11:30:26Z
   reviewed_by: null
 ---
 
@@ -842,7 +842,7 @@ flowchart TB
 |---|---|---|---|
 | Gate 1 · Requirements & Risk (Ch. 01) | QA + AppSec Engineer | ✓ Risk classification assigned (L1/L2/L3)<br/>✓ Matrix of applicable controls extracted<br/>✓ Expected threats mapped (STRIDE, MITRE ATT&CK)<br/>✓ No unapproved residual risk exception pending | Residual risk > approved threshold or pending exceptions |
 | Gate 2 · Security Requirements (Ch. 02) | AppSec Engineer | ✓ Functional + security requirements complete<br/>✓ Exception management: all exceptions have approval + SLA<br/>✓ Requirement ↔ test ↔ evidence tracking complete | Incomplete requirements or exceptions without approval |
-| Gate 3 · Dependencies & SBOM (Ch. 05) | DevOps + AppSec Engineer | ✓ Complete SBOM in CycloneDX/SPDX (all dependencies listed)<br/>✓ Vulnerability scan: no unmitigated critical at L2/L3<br/>✓ CVEs with risk > threshold have documented mitigation/exception<br/>✓ Dependencies verified in reputable repositories | Unmitigated critical CVE or incomplete SBOM |
+| Gate 3 · Dependencies & SBOM (Ch. 05) | DevOps + AppSec Engineer | ✓ Complete SBOM in CycloneDX/SPDX (all dependencies listed)<br/>✓ Vulnerability scan: no finding above the threshold of the level without mitigation or exception (Policy 17 §4.1)<br/>✓ CVEs with risk > threshold have documented mitigation/exception<br/>✓ Dependencies verified in reputable repositories | Unmitigated critical CVE or incomplete SBOM |
 | Gate 4 · CI/CD Artefacts (Ch. 07) | DevOps + AppSec Engineer | ✓ CI/CD pipeline: versioned, audited, secrets in a manager<br/>✓ Signing & provenance of artefacts (in-toto, Cosign)<br/>✓ Integrated security tests (SAST, dependency scanning, SBOM)<br/>✓ Audit logs of every deploy collected and retained | Unaudited pipeline or unsigned artefacts |
 | Gate 5 · Infrastructure & Containers (Ch. 08/09) | DevOps + Architects | ✓ IaC versioned, approved, tested (Terraform, Helm, CloudFormation)<br/>✓ Container images: secure base, SBOM, scanning, signed<br/>✓ Runtime policies (OPA/Kyverno) active and blocking at L2/L3<br/>✓ Network policies and RBAC configured | Unsigned image or inactive policies |
 | Gate 6 · Deployment & Monitoring (Ch. 11/12) | DevOps + AppSec Engineer + SRE | ✓ Only signed artefacts are promoted<br/>✓ Staging environment validated (tests + approvals completed)<br/>✓ Monitoring + alerts activated pre-deploy (logs, metrics, events)<br/>✓ Incident playbook documented and tested<br/>✓ Formal approval recorded (signature, timestamp, audit trail) | Inactive monitoring or undocumented approval |
@@ -851,7 +851,7 @@ flowchart TB
 - **Sequential:** Each gate is a prerequisite for the next (failure at gate N blocks gate N+1)
 - **Distributed:** Each gate is owned by a specific chapter, but overseen by centralised AppSec (Ch. 14)
 - **Auditable:** All decisions and approvals are recorded with timestamp and responsible person
-- **Proportional:** L1 may have lighter gates (audit mode), L2/L3 are blocking (enforce mode)
+- **Proportional:** the thresholds and the formalisation of each gate grow with the level (Policy 17 §4); the L1 gates also block
 - **Traceable:** Gate 6 (Ch. 11/12) feeds the tracking matrix in Ch. 14 for evidence of compliance
 
 ---

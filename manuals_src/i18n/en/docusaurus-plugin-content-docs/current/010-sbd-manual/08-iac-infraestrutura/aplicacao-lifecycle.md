@@ -7,16 +7,16 @@ genia: us-format-normalization
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/08-iac-infraestrutura/aplicacao-lifecycle.md
-  source_sha256: 890a31a6c9d8387fc33b6f2370e3e9aa383353b14a069e7426f3039dbc484b4a
-  source_commit: 16831f2c52c544ae8cdfcb2f95fa54bd315e280d
-  target_sha256: b8dd61731d61bb6d6be6417e21c847f7aebb0c77666956f523fd66597571b75a
+  source_sha256: f4e580be4138318ed83edda1fc06d7a3f8f6a989756808d773079fb0f9f0f901
+  source_commit: 5c1e6ce0b18b152b962eda73d12db974f911df6e
+  target_sha256: 3b2f8624fb44b80246d3fe9faf25bca52584232bf8550b9cb018160c65c2c2e8
   engine: claude-fable-5-2
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, audit_trail, avaliacao, chapter_role, como_fazer, cycle_iteration, deterministic, discipline, eu_startups, lifecycle_phase, mapping, papel_suporte, practitioner_manual, provenance, requirement_runtime, risk_level, role_tech_lead, segregacao_de_funcoes, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: c681314cc21e882175e3ec8e899671d24168b7595d049d2826ba67cab3ff61d6
-  translated_at: 2026-11-30T16:05:13Z
-  stamped_at: 2026-11-30T16:05:13Z
+  translated_at: 2026-12-06T11:30:32Z
+  stamped_at: 2026-12-06T11:30:32Z
   reviewed_by: null
 ---
 
@@ -359,7 +359,7 @@ As **DevOps / SRE** and **AppSec Engineers**, I want **formal approval of the `t
   **Then** the pipeline runs `terraform plan` and attaches readable output in a PR comment.  
 - **Given** the plan is reviewed  
   **When** there are no unexpected changes  
-  **Then** it receives explicit approval from the reviewers of Policy 22 §4.2 for the environment and the level (in production: Tech Lead + DevOps / SRE at L1; DevOps / SRE + AppSec Engineer at L2 and L3), without self-approval.  
+  **Then** it receives explicit approval from the reviewers of Policy 22 §4.2 for the environment and the level (in production: one approver other than the author, Tech Lead or DevOps / SRE, at L1; DevOps / SRE + AppSec Engineer at L2 and L3), without self-approval.  
 - **Given** a scheduled `apply` in an L3 application  
   **When** it concerns a critical environment (staging/prod)  
   **Then** it requires **dual approval** (DevOps / SRE + AppSec Engineer) and, in production, a **change window** (Policy 22 §4.2 and §7).
@@ -377,7 +377,7 @@ PR with the plan attached, approval comments, gate logs in the pipeline, approva
 **⚖️ Proportionality.**
 | Level | Mandatory? | Adjustments |
 |---|---:|---|
-| L1 | Yes (production) | Plan attached to the PR; approval mandatory in production (Tech Lead + DevOps / SRE) and recommended in staging (Tech Lead) |
+| L1 | Yes (production) | Plan attached to the PR; approval mandatory in production (one approver other than the author: Tech Lead or DevOps / SRE) and recommended in staging (Tech Lead) |
 | L2 | Yes | Plan + approval by DevOps / SRE (staging) or DevOps / SRE + AppSec Engineer (production) |
 | L3 | Yes | Plan + dual approval (DevOps / SRE + AppSec Engineer) + change window in production (Policy 22 §4.2 and §7) |
 
@@ -545,7 +545,7 @@ As **DevOps / SRE** and **AppSec Engineers**, I want **to issue temporary creden
 **Acceptance criteria (BDD).**
 - **Given** an IaC *commit* or *pipeline*  
   **When** the automated secret scan runs  
-  **Then** it detects secrets in code, in the Git history and in pipeline variables (Policy 21 §4.2; IAC-011) and, at L2/L3, a finding blocks the merge (Policy 18 §3).  
+  **Then** it detects secrets in code, in the Git history and in pipeline variables (Policy 21 §4.2; IAC-011) and a finding blocks the merge at all levels (Policies 17 §4.1 and 18 §3).  
 - **Given** an IaC *pipeline* of an L2/L3 application  
   **When** it needs to access the *provider*  
   **Then** it obtains an **ephemeral token** via OIDC, with minimum *scope* and **TTL ≤ 1h**; at L2, where the platform does not support OIDC/workload identity, it uses a short-lived secret with rotation.  
@@ -573,7 +573,7 @@ Secrets policy; OIDC configuration; issuance/expiry *logs*.
 **Integration into the SDLC.**
 | Phase | Trigger | Responsible | SLA |
 |---|---|---|---|
-| CI/CD | Commit or execution of an IaC pipeline | DevOps / SRE + AppSec Engineers | Secret scan on every execution; at L2/L3, a finding blocks the merge |
+| CI/CD | Commit or execution of an IaC pipeline | DevOps / SRE + AppSec Engineers | Secret scan on every execution; a finding blocks the merge |
 | CI/CD | IaC pipeline that needs to access the provider | DevOps / SRE + AppSec Engineers | At L2/L3: ephemeral token via OIDC with minimum scope and TTL ≤ 1h (at L2, where the platform does not support OIDC/workload identity, short-lived secret with rotation) |
 | Operations | Token expiry | DevOps / SRE + AppSec Engineers | At L2/L3: no reuse or escalation after expiry |
 
@@ -673,7 +673,7 @@ As **GRC / Compliance**, **AppSec Engineers** and **Internal Auditors**, I want 
 **Acceptance criteria (BDD).**
 - **Given** a change to `prod`  
   **When** the *plan* is approved  
-  **Then** the *apply* takes place only with the approvals of Policy 22 §4.2 (Tech Lead + DevOps / SRE at L1; DevOps / SRE + AppSec Engineer at L2; the same, in dual approval, at L3).  
+  **Then** the *apply* takes place only with the approvals of Policy 22 §4.2 (one approver other than the author, Tech Lead or DevOps / SRE, at L1; DevOps / SRE + AppSec Engineer at L2; the same, in dual approval, at L3).  
 - **Given** an *apply* approved for `prod` in an L3 application  
   **When** it is scheduled  
   **Then** it takes place **only** within the authorised change window, communicated and recorded before execution (Policy 22 §7).
@@ -690,14 +690,14 @@ Change calendar; approval records; *apply* *logs*.
 **⚖️ Proportionality.**
 | Level | Mandatory? | Adjustments |
 |---|---:|---|
-| L1 | Yes (production) | Approval by Tech Lead + DevOps / SRE |
+| L1 | Yes (production) | Approval by Tech Lead or DevOps / SRE (one approver, other than the author) |
 | L2 | Yes | Approval by DevOps / SRE + AppSec Engineer |
 | L3 | Yes | Dual approval by DevOps / SRE + AppSec Engineer + change window (Policy 22 §4.2 and §7) |
 
 **Integration into the SDLC.**
 | Phase | Trigger | Responsible | SLA |
 |---|---|---|---|
-| Deploy / Operations | `plan` approved for a change in `prod` | Tech Lead + DevOps / SRE (L1); DevOps / SRE + AppSec Engineer (L2/L3), in accordance with Policy 22 §4.2 | `apply` only with the approvals of Policy 22 §4.2; at L3, only within the authorised window |
+| Deploy / Operations | `plan` approved for a change in `prod` | Tech Lead or DevOps / SRE (L1); DevOps / SRE + AppSec Engineer (L2/L3), in accordance with Policy 22 §4.2 | `apply` only with the approvals of Policy 22 §4.2; at L3, only within the authorised window |
 
 ---
 

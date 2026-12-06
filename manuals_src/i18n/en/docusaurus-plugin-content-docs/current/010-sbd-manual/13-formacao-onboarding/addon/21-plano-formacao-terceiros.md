@@ -6,16 +6,16 @@ tags: [formacao, terceiros, fornecedores, plano, acesso seguro]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/13-formacao-onboarding/addon/21-plano-formacao-terceiros.md
-  source_sha256: 670a81202914f6fe0f1ab355f3761b58acfde1dcb50d6cff288e1b2ff63def42
-  source_commit: 65bb783247c59e94e1de252635107af24b46b352
-  target_sha256: 95e37012beaa4c95fd1e6c127063f2c842f746eb28c27085a5aaedbcd51e4cd8
-  engine: claude-opus-5-5
+  source_sha256: 592fa55f85407002c9f5d44d833d3c1e372deed00fa69ee6347e538ef7219491
+  source_commit: 5c1e6ce0b18b152b962eda73d12db974f911df6e
+  target_sha256: b4b99bc24f95779ae8ced1d55bb1c78bb5bddf629615e4fabc6797d8c227a059
+  engine: claude-fable-5-2
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
-  glossary_keys: [capacitacao, esquema_regime, schema, traceability, validation_evaluation]
-  glossary_sha256: e41eed8e6ee05202a8fd6eb413154d69d57f6cb48d4da3c854767a615f2d448e
-  translated_at: 2026-11-27T22:28:08Z
-  stamped_at: 2026-11-27T22:28:08Z
+  glossary_keys: [capacitacao, esquema_regime, schema, traceability, trilho_formativo, validation_evaluation]
+  glossary_sha256: d2b99529d8a5b070828bc574c361a7dd646210fdbdad29b4777b2aa83a470687
+  translated_at: 2026-12-06T11:30:42Z
+  stamped_at: 2026-12-06T11:30:42Z
   reviewed_by: null
 ---
 
@@ -60,7 +60,7 @@ This model applies to:
 
 ## ✅ Mandatory validation {#-validação-obrigatória}
 
-All third parties with technical access must:
+At L2 and L3, all third parties with technical access must meet the four points below. At L1, the training track and the quiz are recommended; the statement of responsibility and confidentiality and the record are mandatory at all levels (`TRN-007`).
 
 - ✅ Confirm that they have read and understood the materials
 - ✅ Take a **knowledge validation quiz** with a result of ≥ 80%

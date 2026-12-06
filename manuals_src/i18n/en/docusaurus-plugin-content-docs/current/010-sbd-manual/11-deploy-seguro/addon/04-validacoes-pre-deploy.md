@@ -6,16 +6,16 @@ tags: [tipo:anexo, grupo:execucao, tema:validacao, pre-deploy, segurança]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/11-deploy-seguro/addon/04-validacoes-pre-deploy.md
-  source_sha256: e9d30e24f89b2ce99d16e8257dbd873ba02dc74e466c2cfa149279cdb2d76c1d
-  source_commit: 47de65cc40f594cc7001975900e1e36853ad3674
-  target_sha256: c3116833858c980464d440e0b8e21a11e0163ab09523c542a836e064fe388a29
+  source_sha256: 1bc4914a0379324e1f03eb84eaa80bd0cf9c25f91f8e65d65f04d39e2714f4d5
+  source_commit: 5c1e6ce0b18b152b962eda73d12db974f911df6e
+  target_sha256: 9cf41c50a93372755979ca692a81d3be5429dd0f43631ba8edf8b6213ca1bcc2
   engine: claude-fable-5-2
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [practitioner_manual, risk_level, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 05aa589a4e1d2704d35700a445818a973c1b7600c43a90183e47eb88d1f476ed
-  translated_at: 2026-11-30T15:40:24Z
-  stamped_at: 2026-11-30T15:40:24Z
+  translated_at: 2026-12-06T11:30:38Z
+  stamped_at: 2026-12-06T11:30:38Z
   reviewed_by: null
 ---
 
@@ -44,7 +44,7 @@ It applies to **QA, staging and production** environments, and must be incorpora
 
 | Risk level | Blocking gate if...                                       |
 |----------------|--------------------------------------------------------------|
-| **L1 (low)** | Open critical or high findings OR tests fail           |
+| **L1 (low)** | Findings above the threshold of the gate that detected them (high or critical in SAST, SCA and IaC; critical in images) OR no SBOM OR tests fail |
 | **L2 (medium)** | Open findings ≥ high OR no SBOM OR no rollback defined |
 | **L3 (high)**| No AppSec review OR no dynamic tests OR no validated rollback plan |
 

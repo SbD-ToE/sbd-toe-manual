@@ -8,16 +8,16 @@ tags: [governação, módulos, iac, reutilização, segurança, supply-chain, ra
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/08-iac-infraestrutura/addon/03-governanca-modulos.md
-  source_sha256: 77430f70e86e30c88de5b90370761183989e268340ee31bfddce098128ad4b89
-  source_commit: 8c37aface9444e69cebb46642452fce7912a8fce
-  target_sha256: e6c1112b4790ff8b5a6ca64efaefaf610ac0bbab8bbecca567223abb51098982
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
+  source_sha256: 6bf1a077d167780c0f455177d1c044bde3294d0727de87e2eb6a1f3c2cda616b
+  source_commit: 5c1e6ce0b18b152b962eda73d12db974f911df6e
+  target_sha256: e0e73bed47c8715e15e1efdae0a6feef401d89d8221f8b1e4fa7e47b2a52dfb8
+  engine: claude-fable-5-2
+  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, chapter_role, cycle_iteration, lifecycle_phase, papel_suporte, provenance, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 96f2bac96bf978a0e5c844c3e4aba3a03d6b73d19a0dc2f974f00c3a9890c527
-  translated_at: 2026-09-27T15:08:31Z
-  stamped_at: 2026-09-27T15:08:31Z
+  translated_at: 2026-12-06T11:30:32Z
+  stamped_at: 2026-12-06T11:30:32Z
   reviewed_by: null
 ---
 
@@ -88,7 +88,7 @@ The organisation **must ensure**, at a minimum:
 | **Internal modules**     | Central versioned repository, mandatory CI/CD, immutable releases      |
 | **External modules**     | Reference with a fixed version or digest (`?ref=v1.2.3` or SHA)                |
 | **Trusted sources**    | Explicit allowlist (e.g. `registry.terraform.io/org/`, `github.com/org/`) |
-| **Version control**  | Prohibit `main`, `latest` and open ranges in L2/L3                         |
+| **Version control**  | Prohibit `main`, `latest` and open ranges at all levels (`IAC-004`)    |
 | **Integrity**          | Hash/digest verification where applicable                                |
 | **Approval**            | Explicit association with risk analysis and approval decision             |
 | **Automated validation** | Lint, security and documentation before `publish`                          |

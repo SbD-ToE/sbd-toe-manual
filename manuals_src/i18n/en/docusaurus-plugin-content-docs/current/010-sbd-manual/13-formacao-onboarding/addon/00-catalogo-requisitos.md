@@ -8,16 +8,16 @@ sidebar_position: 0
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/13-formacao-onboarding/addon/00-catalogo-requisitos.md
-  source_sha256: c3b78ba04eae09f3ae9d45e5e46fc25dcc201cf5005761464a5a024cee9a40cb
-  source_commit: 2508c65ecac8dee1ff3a084eedb9d7715b868a90
-  target_sha256: 37bb0eab1e98d7c28a00eab507aa19e71d89c60dd3bca3e6e401faa1b2e7ba51
-  engine: claude-opus-5-5
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
+  source_sha256: 0cc0bcedb157742a3d69e237d00b2b5fc74003012640e8287ebc9d72435cc2ee
+  source_commit: 164fa8f66dbc4e0f4fecd02d1cfa9f37348d7da7
+  target_sha256: d8a463d62879dd6e5ddfadafad4a2b34338f3ca29b88e902bcfd0996728b42ed
+  engine: claude-fable-5-2
+  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [avaliacao, capacitacao, chapter_role, cycle_iteration, lifecycle_phase, mapping, mcp_reading_programa, papel_suporte, programme_line, requirement_runtime, risk_level, role_tech_lead, sbdtoe_sbd, traceability, trilho_formativo, validation_evaluation]
   glossary_sha256: e0a2c35ef2ba38a7e24fa5a77ca5b923d3765b684717dcde3ea7cbec8c622e60
-  translated_at: 2026-11-27T19:37:09Z
-  stamped_at: 2026-11-27T19:37:09Z
+  translated_at: 2026-12-06T11:30:41Z
+  stamped_at: 2026-12-06T11:30:41Z
   reviewed_by: null
 ---
 
@@ -46,6 +46,7 @@ For instantiation in a project and operational naming (`SEC-Lx-TRN-CODIGO`), see
 | Symbol | Meaning |
 |---------|-------------|
 | ✔ | Requirement mandatory at this level |
+| rec. | Recommended for this level, not mandatory |
 | - | Not applicable or not mandatory at this level |
 
 Levels are cumulative: L3 includes all L1 and L2 requirements; L2 includes all L1 requirements.

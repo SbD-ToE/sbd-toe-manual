@@ -8,16 +8,16 @@ sidebar_position: 15
 translation:
   source_locale: pt
   source_path: 020-assets/policies/15_policy-revisao-codigo.md
-  source_sha256: b5c6e5bebc459305813c484389a69933bde0fe5465731680340ba0673a9ffcb7
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
-  target_sha256: c9987075f5743283f244de979412ea57f3b6b2945b2e7d88725ebbfbe8f69bd0
-  engine: claude-opus-5-5
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
+  source_sha256: eeafd63ca033189b5643cb75ff430ef1e0e82a5dbda5c452e1de523a63563651
+  source_commit: 5c1e6ce0b18b152b962eda73d12db974f911df6e
+  target_sha256: fc481534d02a05012e880336b2b555418b092c0fefcc2cecc4c019fc82ae653e
+  engine: claude-fable-5-2
+  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, discipline, provenance, role_tech_lead, sbdtoe_sbd, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 1242300918c450ee45119d249cdb72a718ed02c0fb103efc0f0427408fc75e6a
-  translated_at: 2026-09-26T14:10:51Z
-  stamped_at: 2026-09-26T18:36:52Z
+  translated_at: 2026-12-06T11:30:52Z
+  stamped_at: 2026-12-06T11:30:52Z
   reviewed_by: null
 ---
 
@@ -136,11 +136,11 @@ At L3, reviewer rotation is recommended to avoid systematic blind spots. The sam
 
 Human review complements - it does not replace - automated analysis. The pipeline must run the following automated checks before or during the PR:
 
-| Verification | When it runs | Blocks merge at L2/L3? |
+| Verification | When it runs | Blocks the merge? |
 |---|---|---|
-| Security linters (ESLint Security, Bandit, etc.) | On every push to the PR | Yes, for critical findings |
-| SAST (Semgrep, CodeQL, SonarQube) | On every push to the PR | Yes, for High/Critical findings |
-| Secret detection (TruffleHog, Gitleaks) | On every push to the PR | Yes, for any finding |
+| Security linters (ESLint Security, Bandit, etc.) | On every push to the PR | At L2/L3, yes, for critical findings (at L1 linters are recommended: Policy 17 §4.1) |
+| SAST (Semgrep, CodeQL, SonarQube) | On every push to the PR | Yes, at all levels, for High/Critical findings (Medium or higher at L3) |
+| Secret detection (TruffleHog, Gitleaks) | On every push to the PR | Yes, at all levels, for any finding |
 | SCA (new dependencies) | When the manifest is changed | Yes, in accordance with the Dependency Management Policy |
 
 The results of the automated checks must be visible in the PR (comment or status check) before the reviewer starts the human review.

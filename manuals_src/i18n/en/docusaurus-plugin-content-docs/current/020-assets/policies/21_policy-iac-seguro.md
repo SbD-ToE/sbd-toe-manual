@@ -8,16 +8,16 @@ sidebar_position: 21
 translation:
   source_locale: pt
   source_path: 020-assets/policies/21_policy-iac-seguro.md
-  source_sha256: c968f362d888655e69613d55eaf0acf70d8ceb4de90df3500b9e612ce5a8331f
-  source_commit: 16831f2c52c544ae8cdfcb2f95fa54bd315e280d
-  target_sha256: 957e20c402e4ad72eefa909a0208f22a6767a7ab773f4ae980d6893f8fa117da
+  source_sha256: 47f4efd788cddd38dd3f5d20b8a8b525c0c9e46faa56e8c5aeb6eeee6ffee949
+  source_commit: 5c1e6ce0b18b152b962eda73d12db974f911df6e
+  target_sha256: 15084ed1af4d5560eed090194149207574cbf4ffa26a124436069ea74c833940
   engine: claude-fable-5-2
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [avaliacao, cycle_iteration, framework_source_corpus, lifecycle_phase, practitioner_manual, requirement_runtime, sbdtoe_sbd, traceability, validation_evaluation]
   glossary_sha256: ecd53498f823c203ba2d1f1bbc6d567b9d66ef95eca0b82734cae6f66172431d
-  translated_at: 2026-11-30T16:05:07Z
-  stamped_at: 2026-11-30T16:05:07Z
+  translated_at: 2026-12-06T11:30:55Z
+  stamped_at: 2026-12-06T11:30:55Z
   reviewed_by: null
 ---
 
@@ -132,7 +132,7 @@ Before any apply in staging or production environments:
 |---|---|---|---|
 | Plan generated in the pipeline (not locally) | Mandatory in production; recommended in staging | Mandatory | Mandatory |
 | Readable plan output attached to the PR | Mandatory in production; recommended in staging | Mandatory | Mandatory |
-| Plan reviewed by DevOps/SRE before apply | Mandatory in production; recommended in staging | Mandatory | Mandatory |
+| Plan reviewed before apply by the reviewers of Policy 22 §4.2 | Mandatory in production; recommended in staging | Mandatory | Mandatory |
 | Plan reviewed by an AppSec Engineer (security impact) | Not applicable | Recommended | Mandatory |
 | Plan signed before apply (L3) | Not applicable | Not applicable | Mandatory |
 | Apply blocked without explicit approval in staging/prod | Mandatory in production; recommended in staging (Policy 22 §2) | Mandatory | Mandatory (dual approval) |

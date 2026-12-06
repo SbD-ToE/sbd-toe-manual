@@ -6,16 +6,16 @@ tags: [governanca, automatizacao, ia, sdlc, requisitos, validacao, rastreabilida
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/02-requisitos-seguranca/addon/09-governaca-automatismos.md
-  source_sha256: 2c98ddbab80b7ebba13764b4e2c51e6bd43b90b6e5426ca5db79fcd88ea53e48
-  source_commit: e942cb6d9bc50586a82a25264f7bb2a016652246
-  target_sha256: a58283fa5520e2968785beea3605d5b9f00deb76e31aebd8b33fd1a434b601d3
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
+  source_sha256: aac32a0810aa50e72f3d445a43e004c90e27dfeebb0cd7ec907f3ffdfc800e71
+  source_commit: 164fa8f66dbc4e0f4fecd02d1cfa9f37348d7da7
+  target_sha256: 38b4e29850c86254946ebda981459a56394cf77b11459f28225fc3b6c60e5306
+  engine: claude-fable-5-2
+  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, chapter_role, eu_ai_human_oversight, framework_source_corpus, layer, normative_empirical, practitioner_manual, requirement_runtime, risk_level, sbdtoe_sbd, traceability, transversal, validation_evaluation]
   glossary_sha256: 99bd217c01b2110ac5dc70d87c6809b50319bfca636ef6f08812cac3e128af17
-  translated_at: 2026-09-27T18:45:48Z
-  stamped_at: 2026-09-27T18:45:48Z
+  translated_at: 2026-12-06T11:30:27Z
+  stamped_at: 2026-12-06T11:30:27Z
   reviewed_by: null
 ---
 
@@ -126,7 +126,7 @@ When moving from a "tool that suggests" to an "agent that executes", the questio
 | **A1** | *Proposes changes* | Generates *patches*, opens PRs in *draft* state, writes tests, proposes configurations | Yes, **at merge / apply time**; classic human review of the output | Everyday use of *Copilot* / *Claude Code* in "propose-only" mode |
 | **A2** | *Executes with confirmation per destructive action* | Executes idempotent/lightweight actions without confirmation (running tests, listing resources, reading config); requests explicit confirmation before each destructive or *side-effectful* action (deleting, writing to external systems, rotating secrets, *commit/push*, opening a PR outside *draft*) | Yes, **per** destructive or impactful action | Automated workflows with a human on call (PR auditing, *grounded codegen*, assisted *threat modelling*) |
 | **A3** | *Executes autonomously with automatic revert* | Executes complete chains without intermediate confirmation, within a previously agreed *scope*, with an automatic *revert* mechanism on detected failure (tests, *health checks*, *anomaly detection*) | **Post-facto**: mandatory notification to the responsible human; mandatory periodic review of the session log | Maintenance automation (AI-driven *dependabot*, *autofix* of low-criticality SAST *findings*, generation and merge of regression tests) |
-| **A4** | *Fully autonomous in production* | Operates continuously in production, within a registered mandate, without per-action approval; operational *kill-switch* available 24/7 | Mandatory periodic audit (cadence ≤ quarterly); *kill-switch* exercised at least once per quarter | Assisted *SRE*, alert remediation agents, automated *moderation* — only with a formal *mandate* and multi-layer *guardrails* |
+| **A4** | *Fully autonomous in production* | Operates continuously in production, within a registered mandate, without per-action approval; operational *kill-switch* available 24/7 | Mandatory periodic audit (cadence ≤ quarterly); *kill-switch* exercised monthly (`REQ-AGN-003`) | Assisted *SRE*, alert remediation agents, automated *moderation* — only with a formal *mandate* and multi-layer *guardrails* |
 
 > 🧭 **How to read the table.** Classification is done **per agent and per context** (not per organisation). The same agent may be A1 in an internal L1 project and A2 in a public L2 one; never A4 in any project without a formal *mandate* (see [`REQ-AGN-001`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#req-agn)).
 
@@ -147,12 +147,14 @@ Moving down a level (e.g. A2 → A1) is always legitimate and requires no formal
 
 These requirements are **cross-cutting** across chapters 03 (Threat Modelling), 04 (Architecture), 06 (Development), 07 (CI/CD), 10 (Testing), 12 (Monitoring) and 14 (Governance). They do not replace existing requirements — they add the specific agentic layer.
 
+Conventions: ✔ requirement mandatory for this level; - not applicable or not mandatory at this level.
+
 | ID | Requirement | L1 | L2 | L3 | Description |
 |---|---|:--:|:--:|:--:|---|
 | **REQ-AGN-001** | *Registered and versioned mandate* | ✔ | ✔ | ✔ | Each agent in operational use (A1+) has a *mandate* documented and versioned in VCS containing: identity, autonomy level, scope of permitted *tools*, environments in which it operates, human *owner*, review periodicity. Without a valid *mandate* the agent does not operate beyond A0. Operationalised by [Policy 38 — AI agent mandates](/sbd-toe/assets/policies/policy-mandates-agentes). |
 | **REQ-AGN-002** | *Autonomy level classified by context* | ✔ | ✔ | ✔ | Each use of an agent declares the A0–A4 level applicable to the specific context (project × environment × task). A change of context re-assesses the level. A4 only with a *mandate* signed by the `CISO` and a scheduled audit. |
-| **REQ-AGN-003** | *Documented and tested operational kill-switch* | — | ✔ | ✔ | For A2+ agents, a documented mechanism exists to halt operation immediately (revoke credentials, terminate the session, isolate the runtime). The *kill-switch* is exercised in sandbox/staging at least once per quarter (A3) or per month (A4); the result is recorded. |
-| **REQ-AGN-004** | *Intent declaration before a destructive tool-call* | — | ✔ | ✔ | In A2+ agents, before each *tool call* with a destructive or *side-effectful* effect (deleting, writing externally, rotating secrets, *commit/push*, *deploy*), the agent declares to the infrastructure (structured log, *audit event*) **what it is going to do and why**, before doing it. The gate audits *intent* against *actual action* after the fact. |
+| **REQ-AGN-003** | *Documented and tested operational kill-switch* | - | ✔ | ✔ | For A2+ agents, a documented mechanism exists to halt operation immediately (revoke credentials, terminate the session, isolate the runtime). The *kill-switch* is exercised in sandbox/staging at least once per quarter (A3) or per month (A4); the result is recorded. |
+| **REQ-AGN-004** | *Intent declaration before a destructive tool-call* | - | ✔ | ✔ | In A2+ agents, before each *tool call* with a destructive or *side-effectful* effect (deleting, writing externally, rotating secrets, *commit/push*, *deploy*), the agent declares to the infrastructure (structured log, *audit event*) **what it is going to do and why**, before doing it. The gate audits *intent* against *actual action* after the fact. |
 
 > 💡 **Where these requirements land.** [`REQ-AGN-001`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#req-agn) is instrumented by Policy 38 and referenced in Ch. 14. [`REQ-AGN-002`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#req-agn) is declared in the *mandate* (Policy 38) and validated by *guardrails* in Ch. 04 ([`ARC-015`](/sbd-toe/sbd-manual/arquitetura-segura/addon/catalogo-requisitos-arquitetura#arc-015)). [`REQ-AGN-003`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#req-agn) lands in Ch. 04 (*kill-switch* architecture) and Ch. 12 (the telemetry that triggers it). [`REQ-AGN-004`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#req-agn) lands in Ch. 04 (mechanism) and Ch. 12 (audit signal).
 

@@ -7,16 +7,16 @@ genia: us-format-normalization
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/11-deploy-seguro/aplicacao-lifecycle.md
-  source_sha256: 1ee43a7258f2e51174b2c944eeb5a94536fd61d794782d54327f683ef29bfa38
-  source_commit: 16831f2c52c544ae8cdfcb2f95fa54bd315e280d
-  target_sha256: 8cda1b2b40f81a552dad9d981b2d67345104fc9578b8ef6235d37e524d41b7c2
+  source_sha256: bf116e607f6291645064a496091a46c06d6746b1752e638ca8464ace7b50b651
+  source_commit: 5c1e6ce0b18b152b962eda73d12db974f911df6e
+  target_sha256: cabd3c8bab3982a2e892c6cc15e7b678c75fea052068087f099862ddc615f1fb
   engine: claude-fable-5-2
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, audit_trail, avaliacao, chapter_role, como_fazer, cycle_iteration, eu_startups, lifecycle_phase, papel_suporte, practitioner_manual, provenance, role_tech_lead, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: a9c3882af85c38eac7444b27f7ba08cc30e9b41ce5797ba25afb93244b503948
-  translated_at: 2026-11-30T16:05:15Z
-  stamped_at: 2026-11-30T16:05:15Z
+  translated_at: 2026-12-06T11:30:39Z
+  stamped_at: 2026-12-06T11:30:39Z
   reviewed_by: null
 ---
 
@@ -184,7 +184,7 @@ As an **AppSec Engineer**, I want **to define automatic *gates* and *thresholds*
 **Proportionality L1–L3.**  
 | L1 | L2 | L3 |
 |----|----|----|
-| Blocking on High/Critical | Blocking on High/Critical | Blocking on Medium+ |
+| Blocking by the thresholds of the *gates* it aggregates (High/Critical in SAST, SCA and IaC; Critical in images) | Blocking on High/Critical | Blocking on Medium+ |
 | Approval before promotion: Tech Lead (*go* and *deployment*) | *Go*: Tech Lead + AppSec Engineer; *deployment*: Tech Lead + DevOps / SRE | *Go*: Tech Lead + AppSec Engineer + Security Officer (or delegated CISO); *deployment*: Tech Lead + DevOps / SRE + AppSec Engineer |
 
 **Integration into the SDLC.**  
@@ -980,7 +980,7 @@ Proportionality makes it possible to adapt rigour without compromising security:
 |---------|----|----|----|
 | Deployment of signed artefacts | Verified *hash* mandatory (signature recommended) + automatic rejection | Signature mandatory + automatic rejection | Signature mandatory + automatic rejection |
 | Validation in *staging* | Optional | Mandatory | Mandatory |
-| Approval *gates* | Blocking on High/Critical | Blocking on High/Critical | Blocking on Medium+ |
+| Approval *gates* | Blocking by the thresholds of the *gates* it aggregates (High/Critical in SAST, SCA and IaC; Critical in images) | Blocking on High/Critical | Blocking on Medium+ |
 | *Rollback* | Manual + tested annually | Automated + tested quarterly | Automated + tested quarterly |
 | Traceability | Complete | Complete | Complete + audit |
 | Monitoring | Basic | Critical | Complete + automatic response |

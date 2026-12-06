@@ -8,16 +8,16 @@ sidebar_position: 20
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/13-formacao-onboarding/canon/20-checklist-revisao.md
-  source_sha256: c7545fdc5649bd6f6b62e4794234dc0decc813f19e8857ae61bdb8e55df4249e
-  source_commit: 0866ff96fdef02aa75e70c17c9ea0a919e437310
-  target_sha256: d12a0d9612cc077c38de50beda23b1d90830fc8c56ccfdce57e7aca37bcfb1b9
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
+  source_sha256: 7492bf01eeb89cb98e421e273f45bb08bf57e3ad51ef7e2c87f5f25dc19c0ef2
+  source_commit: 5c1e6ce0b18b152b962eda73d12db974f911df6e
+  target_sha256: 43d516b2098188604f501b0bd218e3daf68505dc20b1406f011bfeca6f090ee8
+  engine: claude-fable-5-2
+  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, capacitacao, chapter_role, cycle_iteration, lifecycle_phase, maturity, mcp_reading_programa, papel_suporte, practitioner_manual, programme_line, sbdtoe_sbd, trilho_formativo, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 657b81e19efa78ef55777cde45760d195230607f7aa353454ab54176214091fa
-  translated_at: 2026-09-26T12:49:03Z
-  stamped_at: 2026-09-26T18:36:05Z
+  translated_at: 2026-12-06T11:30:46Z
+  stamped_at: 2026-12-06T11:30:46Z
   reviewed_by: null
 ---
 
@@ -43,7 +43,7 @@ It enables a **binary, objective and traceable** assessment of the practical ado
 | Is access to L2+ repositories, pipelines or environments conditional on evidence of valid onboarding? (`TRN-004`) | ☐           |
 | Is there continuous training differentiated by level (L2 ≥ half-yearly, L3 ≥ quarterly), with attendance recorded? (`TRN-005`) | ☐           |
 | Is the training content under version control and reviewed after triggers (incidents, policy changes, new vulnerability classes)? (`TRN-006`) | ☐           |
-| Is there an equivalent onboarding process for third parties, with a responsibility statement and a record (name, entity, date, validator)? (`TRN-007`) | ☐           |
+| Is there an equivalent onboarding process for third parties, with a responsibility statement and a record (name, entity, date, validator)? The training track is mandatory at L2/L3 and recommended at L1; the statement, at all levels (`TRN-007`) | ☐           |
 | Is there a formal Security Champions programme in L3 teams (documented role, allocated time, traceable appointment)? (`TRN-008`) | ☐           |
 | Are there training effectiveness KPIs defined and collected, with deviations triggering corrective action (owner and deadline)? (`TRN-009`) | ☐           |
 | Is there an active practical reinforcement mechanism (PR clinics, war rooms, CTFs or labs) and a repository of PR good practices? | ☐           |

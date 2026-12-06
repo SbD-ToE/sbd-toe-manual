@@ -8,16 +8,16 @@ sidebar_position: 18
 translation:
   source_locale: pt
   source_path: 020-assets/policies/18_policy-gestao-segredos.md
-  source_sha256: efcae989ce0d8eac9a81074b3432496c1b6de6daf157e1f7c109cb67c0ff3780
-  source_commit: 47de65cc40f594cc7001975900e1e36853ad3674
-  target_sha256: 7413958c3a4ff650ddccfe5310c4d0febd852198b998691dbbd2196292cdd81d
+  source_sha256: 78e2b3dd7ac9e451cf8033f11404d6e61d30647384139bc1110cb13b7b768002
+  source_commit: 5c1e6ce0b18b152b962eda73d12db974f911df6e
+  target_sha256: cbbea50c6a6662c4083a2a87fa97a02738cb55d8713f05d053da9704785d8b59
   engine: claude-fable-5-2
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [ai_service_vendor, audit_trail, chapter_role, cycle_iteration, eu_ai_deployer, eu_ai_high_risk_system, eu_ai_system, eu_startups, framework_source_corpus, gdpr_pseudonymisation, lifecycle_phase, practitioner_manual, requirement_runtime, role_juridico, role_tech_lead, sbdtoe_sbd, traceability]
   glossary_sha256: 308471ac19778dc8617e28966dbfe6ab54e7a6a755758ffd198265e70bf42aa6
-  translated_at: 2026-11-30T15:40:04Z
-  stamped_at: 2026-11-30T15:40:04Z
+  translated_at: 2026-12-06T11:30:54Z
+  stamped_at: 2026-12-06T11:30:54Z
   reviewed_by: null
 ---
 
@@ -68,7 +68,7 @@ The following practices are **prohibited** regardless of criticality level or co
 | Production secrets accessible in development environments | Unnecessary exposure; risk of leakage through a less controlled environment |
 
 :::warning
-Detection of hardcoded secrets in code or configuration must be automated in the pipeline (secret detection). Any finding blocks the merge at L2/L3, regardless of the severity of the other gates.
+Detection of hardcoded secrets in code or configuration must be automated in the pipeline (secret detection). Any finding blocks the merge at all levels (Policy 17 §4.1), regardless of the severity of the other gates.
 :::
 
 ---

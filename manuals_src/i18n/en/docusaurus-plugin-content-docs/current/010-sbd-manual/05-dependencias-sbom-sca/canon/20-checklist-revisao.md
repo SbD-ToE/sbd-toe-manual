@@ -8,16 +8,16 @@ sidebar_label: Review Checklist
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/05-dependencias-sbom-sca/canon/20-checklist-revisao.md
-  source_sha256: 198e8d22029bb694c4eb2653165d8ba400ea8c93e87f265d15af3eaecc259828
-  source_commit: 47de65cc40f594cc7001975900e1e36853ad3674
-  target_sha256: 3b675936c2216290a536dd1c72d0cc2616a798a90c954c910ebc9c1d34df4913
+  source_sha256: 7d04b5fb7b88f91f9c71cff60206a2bd74749c5273e783fe0dcc02ac701da8f8
+  source_commit: 164fa8f66dbc4e0f4fecd02d1cfa9f37348d7da7
+  target_sha256: 56e45f1a5e1c7550810a0c88adb641ec3db27b7a2b720d352dbb57cd07c957b4
   engine: claude-fable-5-2
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, chapter_role, cycle_iteration, instrument, lifecycle_phase, maturity, mcp, sbdtoe_sbd, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 1e1c1592af6e9f665439287c1fc5c79a87df1b481e9caa9098e0a46b3fda3929
-  translated_at: 2026-11-30T15:40:23Z
-  stamped_at: 2026-11-30T15:40:23Z
+  translated_at: 2026-12-06T11:30:29Z
+  stamped_at: 2026-12-06T11:30:29Z
   reviewed_by: null
 ---
 
@@ -40,7 +40,7 @@ It serves as a binary, auditable verification instrument of the **practical adop
 | Item                                                                                               | Verified? |
 | -------------------------------------------------------------------------------------------------- | ----------- |
 | Is there an SBOM generated automatically per build (CycloneDX or SPDX), including transitive dependencies, versioned and linked to the artefact? (`DEP-001`) | ☐           |
-| Is the SBOM archived and accessible for audit, signed (L2 and L3) and with verified integrity (L3)? (`DEP-001`) | ☐           |
+| Is the SBOM archived and accessible for audit, signed (L2/L3) and with verified integrity (L3)? (`DEP-001`) | ☐           |
 | Is there an SCA scanner integrated into the CI/CD pipeline? (`DEP-002`)                                         | ☐           |
 | Is there a documented severity policy that distinguishes findings that block from those that only alert? (`DEP-002`) | ☐           |
 | Does the pipeline block promotion in the face of unjustified critical/high findings, according to the level's threshold? (`DEP-002`) | ☐           |

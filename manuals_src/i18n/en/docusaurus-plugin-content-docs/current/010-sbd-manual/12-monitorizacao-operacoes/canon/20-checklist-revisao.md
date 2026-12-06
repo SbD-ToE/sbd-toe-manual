@@ -8,16 +8,16 @@ tags: [checklist, controlo, validacao, monitorizacao, deteccao, resposta, health
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/12-monitorizacao-operacoes/canon/20-checklist-revisao.md
-  source_sha256: 932e1f55583713428db7786a470e2e365297b39262209dacc6630d32416043c6
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
-  target_sha256: 6e3439e4479ae58ea48292cdd72bf12b9a9cb24534f6d15703fbe7c0de164297
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
+  source_sha256: 40ea56ea0700af9f39b509617a869f61eaec5254111ca37a0842f6470cceb88c
+  source_commit: 5c1e6ce0b18b152b962eda73d12db974f911df6e
+  target_sha256: 7ee995ccc5bb22cc5f3b606311f2c638fbd0753d34f9825669582f7fb79ccf52
+  engine: claude-fable-5-2
+  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, chapter_role, cycle_iteration, esquema_regime, instrument, lifecycle_phase, maturity, piso_limiar, piso_relacao, risk_level, sbdtoe_sbd, schema, traceability, verificacao_check, verification_taxonomy]
   glossary_sha256: 9d5811f993105fdacfd53865034e49a836d0fc79463955043eb179b21573a017
-  translated_at: 2026-09-26T11:17:35Z
-  stamped_at: 2026-09-26T18:35:47Z
+  translated_at: 2026-12-06T11:30:40Z
+  stamped_at: 2026-12-06T11:30:40Z
   reviewed_by: null
 ---
 
@@ -25,7 +25,7 @@ translation:
 # Review Checklist - Chapter 12: Monitoring and Operations
 
 This checklist applies to all applications that require the capability for **structured logging, automatic alerts, event correlation, operational health signals and incident response**.
-It serves as an instrument of binary and auditable verification of the **practical adoption of the prescriptions of Chapter 12** (`OPS-001` to `OPS-015`), enabling:
+It serves as an instrument of binary and auditable verification of the **practical adoption of the prescriptions of Chapter 12** (`OPS-001` to `OPS-017`), enabling:
 
 - Continuous control of the proportional application of monitoring practices;
 - Systematic verification per project or application;

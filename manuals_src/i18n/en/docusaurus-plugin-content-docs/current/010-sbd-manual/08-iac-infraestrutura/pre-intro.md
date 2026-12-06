@@ -7,16 +7,16 @@ sidebar_position: -1
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/08-iac-infraestrutura/pre-intro.md
-  source_sha256: 2b3559a51e40aae6973817f0f495c8b6260ab164e503f1eb7c49649d21fb4393
-  source_commit: 47de65cc40f594cc7001975900e1e36853ad3674
-  target_sha256: 680ec7bb15cd84264d7a811a1eb6739a12873eda35c8dbd3a1eca06b94aabc0e
+  source_sha256: 34a727a28b134c983045933855f9474f85f1b6a3faa402780124d0cadb3749d7
+  source_commit: 5c1e6ce0b18b152b962eda73d12db974f911df6e
+  target_sha256: 22167bfdce4df49ab7845412b6f1d95570814e14c07a91d5121b2055bfb17ec0
   engine: claude-fable-5-2
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, chapter_role, cycle_iteration, discipline, lifecycle_phase, mapping, prescriptive, provenance, requirement_runtime, sbdtoe_sbd, traceability, transversal]
   glossary_sha256: 11a94fa7f1d14a393f9ce2490f2e10b5b49eba07cf5d4f53291071d7e847de1a
-  translated_at: 2026-11-30T15:40:17Z
-  stamped_at: 2026-11-30T15:40:17Z
+  translated_at: 2026-12-06T11:30:34Z
+  stamped_at: 2026-12-06T11:30:34Z
   reviewed_by: null
 ---
 
@@ -104,7 +104,7 @@ Each organisation must adapt it to its own reality, following a clear methodolog
 1. Inventory the *stacks* and *providers* used  
 2. Classify risks (L1–L3)  
 3. Select applicable requirements  
-4. Define thresholds/gates (High/Critical failures block at L2/L3)  
+4. Define thresholds/gates (High/Critical failures block at L1 and L2; Medium or higher at L3: Policy 21 §4.2)  
 5. Specify expected evidence (logs, `plan`, SBOM, signatures)  
 6. Automate validations (linters, policies, provenance)  
 7. Govern exceptions (register, deadline, compensations, dual approval at L3)  

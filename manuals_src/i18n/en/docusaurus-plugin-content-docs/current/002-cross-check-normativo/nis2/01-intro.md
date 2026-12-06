@@ -7,16 +7,16 @@ sidebar_position: 3
 translation:
   source_locale: pt
   source_path: 002-cross-check-normativo/nis2/01-intro.md
-  source_sha256: 71dadf3eb2b5f498e996aa5670bc08d050a0f9d4c68596666e449660afd0bb6e
-  source_commit: 5bc57a2de453d4a50f78edcfb2b9546615b20690
-  target_sha256: 814b30da96eb1aeecb15aae71a8061ec7151e41137826a7d1413b555abe26e4a
-  engine: claude-opus-5-5
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
+  source_sha256: 28bc40e670e57760eafd976edf74fc57d246da40d87bd2df9b1d3e46b11e2551
+  source_commit: 5c1e6ce0b18b152b962eda73d12db974f911df6e
+  target_sha256: 86a25f857e6c77ba86fcef17a1d7d63adbe539fb9a6868e241e215b29a844269
+  engine: claude-fable-5-2
+  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, avaliacao, chapter_role, cycle_iteration, eu_management_body, gap_family, layer, lifecycle_phase, mapping, mcp_reading_programa, nis2_crm_measures, nis2_early_warning, nis2_essential_entity, nis2_significant_incident, normative_empirical, piso_limiar, piso_relacao, practitioner_manual, programme_line, requirement_runtime, role_juridico, sbdtoe_sbd, verificacao_check, verification_taxonomy]
   glossary_sha256: af3f16e8472060a103f3bc5703e8533f1275a68bcbbd82c43f1eacb7fa5f5d73
-  translated_at: 2026-09-27T23:03:33Z
-  stamped_at: 2026-09-27T23:03:33Z
+  translated_at: 2026-12-06T11:30:23Z
+  stamped_at: 2026-12-06T11:30:23Z
   reviewed_by: null
 ---
 
@@ -99,7 +99,7 @@ In 2024/2025, the Commission and ENISA published technical guidance and practica
 | Supply chain security | Ch. 05, Ch. 14 | SBOM/SCA, dependencies, contractual requirements |
 | Security in development | Ch. 06, Ch. 07, Ch. 08 | Secure development, CI/CD, IaC |
 | Effectiveness assessment | Ch. 10, Ch. 12 | Security testing, continuous monitoring |
-| Cyber hygiene/training | Ch. 13 | Training for technical roles and for third parties with access (TRN-002, TRN-007); cyber hygiene and awareness for all staff and the management body remain a declared gap |
+| Cyber hygiene/training | Ch. 13 | Training for technical roles and for third parties with access (TRN-002, TRN-007; for third parties, recommended at L1); cyber hygiene and awareness for all staff and the management body remain a declared gap |
 | IAM, privileged accounts, cryptography | Ch. 02, Ch. 04, Ch. 14 | MFA (AUT-001); access review (ACC-010, GOV-014); privileged and administration accounts (GOV-016, GOV-017); key lifecycle and certificate inventory (ENC-007); cryptographic agility (ENC-003); for relevant entities, mandatory at any level (CTX-NIS2-P12, P13, P18 to P21) |
 | Asset management and HR security | Ch. 01, Ch. 13 | Inventory of applications and components (CLA-008, DEP-001); the inventory of all assets is entity security, out of scope, and the asset handling policy is a declared gap; HR security stays out of scope (personnel management), except for onboarding and offboarding |
 | Vulnerability handling and disclosure | Ch. 05, Ch. 10, Ch. 14 | Dependencies, SCA, testing; coordinated disclosure and handling of external reports (GOV-015; CTX-NIS2-P14, P15). Patching of operating systems, network equipment and off-the-shelf software is entity security, out of scope of the Manual |

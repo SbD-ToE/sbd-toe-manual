@@ -7,16 +7,16 @@ sidebar_position: 3
 translation:
   source_locale: pt
   source_path: 002-cross-check-normativo/nis2/02-playbook.md
-  source_sha256: 1778d9b11573fd90b52ec54566739d7bb6f7888c551c3214e4d7c02fdac3d667
-  source_commit: f2e7be9ecdd9179e9770d80bc6363f7da7f1d9aa
-  target_sha256: 149287e29ca19a086db229d62c21b6cafc7fe8bef4d8cece74490fd056357bde
-  engine: claude-opus-5-5
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
+  source_sha256: 34bf7dbf21994f3e01bc4241ea40aa26dbb235aeb903e9eb8d6a3d3ee3e7e83f
+  source_commit: 5c1e6ce0b18b152b962eda73d12db974f911df6e
+  target_sha256: 0d277d1b6719fef5f7b6469724dd06764f25cd5481c4ab1818f7e887593095c4
+  engine: claude-fable-5-2
+  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, avaliacao, chapter_role, cycle_iteration, entity_type, eu_management_body, eu_startups, gap_family, lifecycle_phase, maturity, mcp_reading_programa, nis2_early_warning, nis2_significant_incident, piso_limiar, practitioner_manual, programme_line, requirement_runtime, risk_level, role_tech_lead, sbdtoe_sbd, slug_threat_modeling, validation_evaluation]
   glossary_sha256: 423e41a2c5ce34e44ebbfdc6855ce1cb1368a23fbd4f5c7cab8b3c5e45253913
-  translated_at: 2026-09-28T09:11:50Z
-  stamped_at: 2026-09-28T09:11:50Z
+  translated_at: 2026-12-06T11:30:24Z
+  stamped_at: 2026-12-06T11:30:24Z
   reviewed_by: null
 ---
 
@@ -145,7 +145,7 @@ Where necessary, the text explicitly distinguishes:
 - **Reference:** [Ch. 02 - Security Requirements](/sbd-toe/sbd-manual/requisitos-seguranca/intro), [Ch. 04 - Secure Architecture](/sbd-toe/sbd-manual/arquitetura-segura/intro)
 
 #### 3.6 Cyber Hygiene and Training {#36-higiene-cibernética-e-formação}
-- **What:** training for technical roles and for third parties with access (TRN-001, TRN-002, TRN-007)
+- **What:** training for technical roles and for third parties with access (TRN-001, TRN-002, TRN-007; for third parties, recommended at L1)
 - **How:** Continuous training programme, simulations
 - **Declared gap:** scheduled awareness and cyber hygiene practices for all non-technical staff and for the management body.
 - **Trail:** Attendance, materials, assessments

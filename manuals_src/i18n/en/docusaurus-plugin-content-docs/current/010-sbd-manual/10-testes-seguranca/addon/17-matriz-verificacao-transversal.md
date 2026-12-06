@@ -7,16 +7,16 @@ tags: [verificacao, matriz, testes, sca, sast, dast, iac, oraculo, transversal, 
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/10-testes-seguranca/addon/17-matriz-verificacao-transversal.md
-  source_sha256: 2e275f4af08be4cea59133bb2f2fd6d7a0d3aa3438d215557b9d4e69e92bec74
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
-  target_sha256: 170d35e2fb9a6e548075226e64bb9d5b4472a3e71d8f5274f41b910c6057c31d
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
+  source_sha256: f8b76e370d6bb7f105774fe1e1354a4e7dc90f4c45ce53c1bac7c8dec0a20471
+  source_commit: 5c1e6ce0b18b152b962eda73d12db974f911df6e
+  target_sha256: b11dac7d28bc3e0d93b7d4a44a959db1e6fbe5b502a60d1f3047e15974176aed
+  engine: claude-fable-5-2
+  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [chapter_role, cycle_iteration, framework_source_corpus, lifecycle_phase, oracle, provenance, requirement_runtime, risk_level, sbdtoe_sbd, slug_threat_modeling, threat, traceability, transversal, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 839c41df5bd01421cb1345fecef361309031b8b15eca90fb1e28d440d01c6a55
-  translated_at: 2026-09-26T10:31:35Z
-  stamped_at: 2026-09-26T18:35:16Z
+  translated_at: 2026-12-06T11:30:36Z
+  stamped_at: 2026-12-06T11:30:36Z
   reviewed_by: null
 ---
 
@@ -66,21 +66,21 @@ Each row is a verification activity prescribed in a chapter. The L1/L2/L3 column
 | SCA — *vulnerability verdict* with blocking by severity | Analysis (lookup) | CVE database | [Ch. 05](/sbd-toe/sbd-manual/dependencias-sbom-sca/intro) | ✔ | ✔ | ✔ | `DEP-002` |
 | Verification of pinned versions and dependency integrity | Analysis (policy) | Rule (*lockfile*, *hash*) | [Ch. 05](/sbd-toe/sbd-manual/dependencias-sbom-sca/intro) | ✔ | ✔ | ✔ | `DEP-003`, `DEP-004` |
 | Traceability SBOM → CVE → fix | Analysis (lookup) | CVE database | [Ch. 05](/sbd-toe/sbd-manual/dependencias-sbom-sca/intro) | — | ✔ | ✔ | `DEP-010` |
-| Inventory and provenance of AI/ML dependencies (AI BOM) | Analysis (no oracle) | Inventory | [Ch. 05](/sbd-toe/sbd-manual/dependencias-sbom-sca/intro) | — | ✔ | ✔ | `DEP-011`, `DEP-012` |
-| *Pinned* version and approved AI *providers* (anti *rug-pull*) | Analysis (policy) | Policy (pinned version / approved list) | [Ch. 05](/sbd-toe/sbd-manual/dependencias-sbom-sca/intro) | — | ✔ | ✔ | `DEP-013`, `DEP-014` |
+| Inventory and provenance of AI/ML dependencies (AI BOM) | Analysis (no oracle) | Inventory | [Ch. 05](/sbd-toe/sbd-manual/dependencias-sbom-sca/intro) | rec. | ✔ | ✔ | `DEP-011`, `DEP-012` |
+| *Pinned* version and approved AI *providers* (anti *rug-pull*) | Analysis (policy) | Policy (pinned version / approved list) | [Ch. 05](/sbd-toe/sbd-manual/dependencias-sbom-sca/intro) | ✔ `DEP-013`; rec. `DEP-014` | ✔ | ✔ | `DEP-013`, `DEP-014` |
 | Secrets scanning in the code and in the pipeline | Analysis (policy) | Rule (secret patterns) | [Ch. 06](/sbd-toe/sbd-manual/desenvolvimento-seguro/intro) | ✔ | ✔ | ✔ | `IAC-011`, `CIC-003` |
 | Blocking security *gates* before promotion (SAST, SCA, lint, secrets) | Analysis (policy) | Pipeline policy | [Ch. 07](/sbd-toe/sbd-manual/cicd-seguro/intro) | ✔ | ✔ | ✔ | `CIC-004` |
 | Verification of artefact integrity and provenance (signature, *hash*) | Analysis (policy) | Policy (signature / provenance) | [Ch. 07](/sbd-toe/sbd-manual/cicd-seguro/intro) | — | ✔ | ✔ | `CIC-007` |
 | Verification of pipeline *triggers* and authorised sources | Analysis (policy) | Authorised-source rule | [Ch. 07](/sbd-toe/sbd-manual/cicd-seguro/intro) | ✔ | ✔ | ✔ | `CIC-002` |
 | IaC scanning (tfsec, checkov) mandatory in the pipeline | Analysis (policy) | Rule / configuration *baseline* | [Ch. 08](/sbd-toe/sbd-manual/iac-infraestrutura/intro) | ✔ | ✔ | ✔ | `IAC-003` |
 | *Policy-as-code* — automatic policy *enforcement* (OPA/Rego, Sentinel) | Analysis (policy) | Codified policy | [Ch. 08](/sbd-toe/sbd-manual/iac-infraestrutura/intro) | — | — | ✔ | `IAC-009` |
-| Verification of the approved *plan* before *apply* | Analysis (policy) | Approval rule | [Ch. 08](/sbd-toe/sbd-manual/iac-infraestrutura/intro) | — | ✔ | ✔ | `IAC-007` |
+| Verification of the approved *plan* before *apply* | Analysis (policy) | Approval rule | [Ch. 08](/sbd-toe/sbd-manual/iac-infraestrutura/intro) | ✔ | ✔ | ✔ | `IAC-007` |
 | *Drift* detection between IaC and real state | Runtime detection | Signal vs. declared state | [Ch. 08](/sbd-toe/sbd-manual/iac-infraestrutura/intro) | — | ✔ | ✔ | `IAC-012` |
 | Vulnerability scanning of container images | Analysis (lookup) | CVE database | [Ch. 09](/sbd-toe/sbd-manual/containers-imagens/intro) | ✔ | ✔ | ✔ | `CNT-002` |
 | SBOM per published image | Analysis (no oracle) | Inventory | [Ch. 09](/sbd-toe/sbd-manual/containers-imagens/intro) | — | ✔ | ✔ | `CNT-008` |
 | Verification of image signature and provenance (Cosign/Notary) | Analysis (policy) | Signing policy | [Ch. 09](/sbd-toe/sbd-manual/containers-imagens/intro) | — | ✔ | ✔ | `CNT-007` |
 | *Admission control* — *policy-as-code* on containers (OPA/Gatekeeper, Kyverno) | Analysis (policy) | Codified policy | [Ch. 09](/sbd-toe/sbd-manual/containers-imagens/intro) | — | ✔ | ✔ | `CNT-009` |
-| Verification of container *hardening* (non-root, *readonly FS*, *capabilities*) | Analysis (policy) | Rule / configuration *baseline* | [Ch. 09](/sbd-toe/sbd-manual/containers-imagens/intro) | rec. | ✔ | ✔ | `CNT-004`, `CNT-005`, `CNT-006` |
+| Verification of container *hardening* (non-root, *readonly FS*, *capabilities*) | Analysis (policy) | Rule / configuration *baseline* | [Ch. 09](/sbd-toe/sbd-manual/containers-imagens/intro) | ✔ `CNT-004`; — `CNT-005`, `CNT-006` | ✔ | ✔ | `CNT-004`, `CNT-005`, `CNT-006` |
 | DAST in *staging* before promotion | Test | Behavioural (dynamic) | [Ch. 10](/sbd-toe/sbd-manual/testes-seguranca/intro) | — | ✔ | ✔ | `TST-005` |
 | IAST instrumented in *staging* | Test | Behavioural (instrumented runtime) | [Ch. 10](/sbd-toe/sbd-manual/testes-seguranca/intro) | — | — | ✔ | `TST-010` |
 | Fuzzing of complex input-processing components | Test | Behavioural (adversarial input) | [Ch. 10](/sbd-toe/sbd-manual/testes-seguranca/intro) | — | — | ✔ | `TST-009` |

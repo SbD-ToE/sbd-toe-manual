@@ -8,16 +8,16 @@ sidebar_position: 20
 translation:
   source_locale: pt
   source_path: 020-assets/policies/20_policy-release-seguro.md
-  source_sha256: 25c57b7ba6b81ef25f320f3432ff208241960ca62480ae1a75a7fb19dc0f1264
-  source_commit: 16831f2c52c544ae8cdfcb2f95fa54bd315e280d
-  target_sha256: 96f34a866d416471e646982d28123b8842345d1fce722ba76bedfef417cb6e7e
+  source_sha256: 26f98a16277718e827570d2b3332ad069f01a1ad230d66ba107b8000723b264b
+  source_commit: 5c1e6ce0b18b152b962eda73d12db974f911df6e
+  target_sha256: 25b2282fb17f4a9fc65da8b0bd48a78af1d96533226a7124b8e8b2aeee08bc53
   engine: claude-fable-5-2
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, candidate, cycle_iteration, framework_source_corpus, role_tech_lead, sbdtoe_sbd, traceability]
   glossary_sha256: 437fbfd790231987ea896f0178f3781d61c5ac67883e9803c1d0cb178d3a4f90
-  translated_at: 2026-11-30T16:05:06Z
-  stamped_at: 2026-11-30T16:05:06Z
+  translated_at: 2026-12-06T11:30:55Z
+  stamped_at: 2026-12-06T11:30:55Z
   reviewed_by: null
 ---
 
@@ -55,7 +55,7 @@ The pipeline must include a `release-security-gate` job, run before any promotio
 
 - [ ] Aggregates the results of all the security gates of the build cycle (SAST, SCA, DAST, secret detection)
 - [ ] Verifies that no blocking finding is open without an approved formal exception
-- [ ] Verifies that the SBOM is generated and signed (L2/L3)
+- [ ] Verifies that the SBOM is generated (all levels) and signed (L2/L3)
 - [ ] Verifies that the candidate artefact has a valid signature (L2/L3)
 - [ ] Produces a binary result report: **APPROVED** or **REJECTED**
 - [ ] Archives the report as an immutable artefact of the release (linked to the tag/version)
@@ -117,7 +117,7 @@ Even when the automated gate returns APPROVED, promotion to production requires 
 |---|---|---|
 | L1 | Tech Lead | Comment or approved release PR |
 | L2 | Tech Lead + AppSec Engineer | Formal record in the release system or approved deploy PR |
-| L3 | Tech Lead + AppSec Engineer (dual approval) | Formal record with identity, timestamp and reference to the gate report |
+| L3 | Tech Lead + AppSec Engineer + Security Officer (or delegated CISO), in dual approval (Policy 26 §4.1) | Formal record with identity, timestamp and reference to the gate report |
 
 The approval must be recorded with:
 

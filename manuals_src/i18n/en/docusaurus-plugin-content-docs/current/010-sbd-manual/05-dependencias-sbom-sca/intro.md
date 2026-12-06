@@ -7,16 +7,16 @@ sidebar_position: 0
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/05-dependencias-sbom-sca/intro.md
-  source_sha256: 2b23b140e84d69302af9297cff5dd9e765f4c00efb7eec13817913e5ff960191
-  source_commit: 41e694f743ba76790374bbeb114bd85b8dbf540f
-  target_sha256: 9fde76cdf6f629a9e14cefb3299c4f3d2fd771b3014edc6da8cfa812b38f78a8
+  source_sha256: d3e1ea8cd695f83a40bfac94adf1b8e31df2f0c2dad72b3ed42dd83c04c8f994
+  source_commit: 5c1e6ce0b18b152b962eda73d12db974f911df6e
+  target_sha256: f97b71f583436e878fc0e7faa76e439f2aecbdeedf065f5186c4fb0fea6091df
   engine: claude-fable-5-2
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, avaliacao, basilar, chapter_role, cycle_iteration, framework_source_corpus, lifecycle_phase, papel_suporte, practitioner_manual, provenance, sbdtoe_sbd, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 749b12cdb247975ac61930961662081bfeff314cfe94bc90dda00fa5f06daf06
-  translated_at: 2026-11-30T15:21:36Z
-  stamped_at: 2026-11-30T15:21:36Z
+  translated_at: 2026-12-06T11:30:30Z
+  stamped_at: 2026-12-06T11:30:30Z
   reviewed_by: null
 ---
 
@@ -145,7 +145,7 @@ Links to other chapters:
 |-------------------------------|----------------------------|--------------------------------------------|--------------------------------------------------|
 | SBOM                          | Basic per build           | Complete per release, signed (Policy 11 §5.1) | Signed + integrity verification            |
 | SCA                           | Blocking High/Critical     | Blocking High/Critical                      | Blocking Medium+                                 |
-| Pinning                       | Recommended                | Mandatory                                 | Mandatory + verified provenance            |
+| Pinning                       | Mandatory                | Mandatory                                 | Mandatory + verified provenance            |
 | Exceptions                      | Simple                    | Formal + periodic review                 | Formal + executive validation                    |
 | Internal repository           | Recommended                | Mandatory                                 | Mandatory + signature/verification              |
 | Locally copied libraries   | Prohibited (policy)       | Periodic audit                         | Enforcement in CI/CD                              |

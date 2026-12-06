@@ -7,16 +7,16 @@ tags: [cicd, pipeline, scripts, linters, validação, segurança]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/07-cicd-seguro/addon/02-seguranca-codigo-pipeline.md
-  source_sha256: 8a628a60c9556fb4445dfa63e78ffb5d0eda89502581f64c41fd4034e9832ade
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
-  target_sha256: 41880e046bb850e6e00a4b4ff44850516c6650a973c059ba45a53afb60399ccc
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
+  source_sha256: 07c014fcfe4036f33e68a24ada8f3f0c42d4e2d5ee0fa260b58d7b352ddcc7d9
+  source_commit: 5c1e6ce0b18b152b962eda73d12db974f911df6e
+  target_sha256: 9701f9669868b1b5afc9b6066c514bda63f6434c9d045e81f1eed8d11725ef10
+  engine: claude-fable-5-2
+  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [chapter_role, risk_level, traceability, validation_evaluation]
   glossary_sha256: bf1167c6ea7a7473584504ac16943df52d7b2e8a850b0af01b2f398f5d5d0438
-  translated_at: 2026-09-26T09:09:13Z
-  stamped_at: 2026-09-26T18:34:17Z
+  translated_at: 2026-12-06T11:30:31Z
+  stamped_at: 2026-12-06T11:30:31Z
   reviewed_by: null
 ---
 
@@ -46,7 +46,7 @@ The security of continuous delivery depends on the ability to **automatically de
 
 2. **Validation against the requirements defined in Chapter 02**  
    - The pipeline must verify whether the code meets the applicable security requirements;
-   - L2 and L3 applications must have security *gates* defined as formal criteria.
+   - Security *gates* block at all levels (`CIC-004`); at L2 and L3 they are defined as formal criteria.
 
 3. **Automatic rejection of code that violates minimum criteria**  
    - The build must fail if insecure functions, outdated libraries or embedded secrets are detected;
@@ -66,8 +66,8 @@ The security of continuous delivery depends on the ability to **automatically de
 
 | Level | Mandatory requirements                              | Enhanced requirements                                     |
 |-------|--------------------------------------------------------|------------------------------------------------------------|
-| **L1** | Basic SAST and secrets scanning integrated             | -                                                          |
-| **L2** | Build fails if minimum criteria are violated     | IaC linters; analysis of containers and dependencies          |
+| **L1** | SAST, SCA, lint and secrets scanning integrated as blocking *gates* (`CIC-004`) | -                                                          |
+| **L2** | Criteria of the *gates* formalised and documented      | IaC linters; analysis of containers and dependencies          |
 | **L3** | Formal findings policy; traceability per commit| Full coverage; formal validation with security gates   |
 
 ---

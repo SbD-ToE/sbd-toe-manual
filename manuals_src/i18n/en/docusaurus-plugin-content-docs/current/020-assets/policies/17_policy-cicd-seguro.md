@@ -8,16 +8,16 @@ sidebar_position: 17
 translation:
   source_locale: pt
   source_path: 020-assets/policies/17_policy-cicd-seguro.md
-  source_sha256: 700d9c3eb98a3747f8fc41facc91f7c7d6d5985b024f8af676fef0e1e2ecf0fb
-  source_commit: 16831f2c52c544ae8cdfcb2f95fa54bd315e280d
-  target_sha256: a23a7137814c91aabe01e3739e958e5813b762d5364640e4692bf1959f15580f
+  source_sha256: 2637b5349b0c97de89db259429addfb6b033bb6957952f4e377730d467c49f45
+  source_commit: 5c1e6ce0b18b152b962eda73d12db974f911df6e
+  target_sha256: 9d5373fc1d91d5a077ffbc8b3b1094749d21d9509d57eaa030cbe519f52404db
   engine: claude-fable-5-2
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [framework_source_corpus, practitioner_manual, requirement_runtime, role_tech_lead, sbdtoe_sbd, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 3ab65579479763a74a25d09c08b15d3e952c3cfb3c97e236360972fe1b2e559c
-  translated_at: 2026-11-30T16:05:04Z
-  stamped_at: 2026-11-30T16:05:04Z
+  translated_at: 2026-12-06T11:30:53Z
+  stamped_at: 2026-12-06T11:30:53Z
   reviewed_by: null
 ---
 
@@ -88,7 +88,7 @@ The following gates must be configured in the pipeline, with documented threshol
 - A gate that is disabled or whose threshold is temporarily lowered must be recorded as a formal exception
 
 :::warning
-Gates configured in "warn-only" mode (without blocking) at L2/L3 do not comply with this policy, except during a formally approved exception period with a defined expiry date.
+Gates configured in "warn-only" mode (without blocking), at a level where the tables above require blocking, do not comply with this policy, except during a formally approved exception period with a defined expiry date.
 :::
 
 ---
@@ -114,7 +114,7 @@ The pipeline must implement physical or logical separation between environments 
 | Separate environments with distinct credentials | Recommended | Mandatory | Mandatory |
 | Promotion to staging requires green CI + gates OK | Recommended | Mandatory | Mandatory |
 | Promotion to production requires human approval | Mandatory | Mandatory | Mandatory (dual approval) |
-| Promotion to production uses the immutable build artefact (no rebuild) | Mandatory | Mandatory | Mandatory |
+| Promotion to production uses the immutable build artefact (no rebuild) | Recommended (the verified digest is mandatory: Policy 25 §3) | Mandatory | Mandatory |
 | Automatic rollback available in the event of a health check failure | Recommended | Mandatory | Mandatory |
 
 The identity that performs the deploy to production must have minimum permissions - the pipeline must never have write access to development and production infrastructure simultaneously.

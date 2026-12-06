@@ -8,16 +8,16 @@ sidebar_position: 0
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/14-governanca-contratacao/addon/00-catalogo-requisitos.md
-  source_sha256: 3d647120f69ae350146ccc124b173d8ab8109543c05aa9a3deff7075cd7f31f5
-  source_commit: 47de65cc40f594cc7001975900e1e36853ad3674
-  target_sha256: 69fbff88ed59fe50416ccf91941dbcd5227e4bb57bfc533155198ebf38413e4b
+  source_sha256: d12e6bac128e7897389a2baf15fae85fb5af64f89bd52325471acadcf0292c24
+  source_commit: 164fa8f66dbc4e0f4fecd02d1cfa9f37348d7da7
+  target_sha256: 69a52fb280d049578b4da306db52ec4049753add859b3de0b4544251d1bb1447
   engine: claude-fable-5-2
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, audit_trail, avaliacao, cycle_iteration, gap_family, layer, lifecycle_phase, mapping, maturity, practitioner_manual, requirement_runtime, risk_level, role_tech_lead, sbdtoe_sbd, traceability, validation_evaluation]
   glossary_sha256: 5f28ce3541d1479139075edbbb02d0cfffe0ce607541368d7b98aba8dd44cd7e
-  translated_at: 2026-11-30T15:40:12Z
-  stamped_at: 2026-11-30T15:40:12Z
+  translated_at: 2026-12-06T11:30:47Z
+  stamped_at: 2026-12-06T11:30:47Z
   reviewed_by: null
 ---
 
@@ -46,6 +46,7 @@ For instantiation in a project and operational naming (`SEC-Lx-GOV-CODIGO`), see
 | Symbol | Meaning |
 |---------|-------------|
 | ✔ | Requirement mandatory at this level |
+| rec. | Recommended for this level, not mandatory |
 | - | Not applicable or not mandatory at this level |
 
 Levels are cumulative: L3 includes all L1 and L2 requirements; L2 includes all L1 requirements.
@@ -70,7 +71,7 @@ Requirements ensuring that security is applied with formal authority, complete t
 | GOV-010 | Continuous validation cycle and periodic compliance review | - | ✔ | ✔ | Periodic review cycle defined by asset type (L3 applications: quarterly; L2: half-yearly; suppliers: annual, half-yearly at L3 and upon a critical event); reviews produce traceable evidence; identified deviations generate corrective actions with a defined owner and deadline. |
 | GOV-011 | Governance KPIs defined, collected and reported | ✔ | ✔ | ✔ | Governance KPIs are defined, collected periodically and reported to management; deviations from defined thresholds generate corrective action; KPIs include at least: active exceptions per domain, % of applications with an assigned owner, % of contracts with security clauses. At L1, basic level: minimum compliance KPIs and annual reporting to management (Policy 35 §2). |
 | GOV-012 | Active maturity model with measured and planned evolution | - | - | ✔ | Active security maturity assessment (SAMM, DSOMM or equivalent); carried out at least annually; results documented with an evolution plan and defined targets; evolution compared with the previous cycle and reported to management. |
-| GOV-013 | Technical onboarding and mandatory pre-access training of third parties | rec. | ✔ | ✔ | Contractors and third parties complete structured technical preparation **before real access** to systems: security training by profile (Dev, DevOps, QA, Architecture), comprehension quiz with a minimum score (typically 80%), sandbox environment for practice and NDA/confidentiality agreement signed; access is granted only after validated completion *sign-off* (Security Champion/AppSec + Tech Lead); the record is traceable (GRC/LMS) with dates, scores and validator, and kept according to the applicable regulatory retention (DORA, NIS2). At L1 it is recommended; at L2/L3 it is mandatory, with a validated quiz at L2 and L3. |
+| GOV-013 | Technical onboarding and mandatory pre-access training of third parties | rec. | ✔ | ✔ | Contractors and third parties complete structured technical preparation **before real access** to systems: security training by profile (Dev, DevOps, QA, Architecture), comprehension quiz with a minimum score (typically 80%), sandbox environment for practice and NDA/confidentiality agreement signed; access is granted only after validated completion *sign-off* (Security Champion/AppSec + Tech Lead); the record is traceable (GRC/LMS) with dates, scores and validator, and kept according to the applicable regulatory retention (DORA, NIS2). At L1 the technical preparation is recommended; at L2/L3 it is mandatory, with a validated quiz at L2 and L3. The statement of responsibility and confidentiality is mandatory at all levels (`TRN-007`). |
 | GOV-014 | Periodic review of access to supporting systems (least privilege) | ✔ | ✔ | ✔ | Access to systems (repositories, CI/CD, databases, cloud IAM, VPN) is reviewed periodically: that of active contractors half-yearly at L1 and quarterly at L2/L3; that of internal identities at least annually at L1, half-yearly at L2 and quarterly at L3; that of privileged and administration accounts quarterly at all levels (cadences for internal and privileged accounts: the Manual's choice). The review validates, per identity, that each access remains necessary for the project; excessive or obsolete access is removed on the same day; the review is signed (Tech Lead + Security Champion), the changes are kept in an *audit trail* and a consolidated report (% kept / % removed) is delivered. Additional triggers: project change, incident. |
 | GOV-015 | Coordinated vulnerability disclosure with a published reporting channel | ✔ | ✔ | ✔ | Coordinated vulnerability disclosure policy published, with the scope of the systems covered and a channel for receiving external reports (e.g. `security.txt` under RFC 9116, or a dedicated address); receipt acknowledged and initial assessment made within defined time limits (the Manual's choice: acknowledgement within 5 working days, initial assessment within 15 days); confirmed reports handled as findings, with the SLAs of Policy 19 §4.3 (TST-003); affected users informed of the fix or mitigation; disclosure coordinated with the reporter. |
 | GOV-016 | Privileged and administration accounts of supporting systems | ✔ | ✔ | ✔ | Privileged and administrative access to the systems that support the application (production, cloud, CI/CD, databases, administration consoles) made with dedicated, individual accounts, separate from those for everyday use, with privileges restricted to what is necessary: at L1, dedicated accounts, multi-factor authentication and logging of actions; at L2, also access granted by need and limited in time (*just-in-time*), emergency access (*break-glass*) logged and reviewed, and administration consoles restricted to those who administer; at L3, also automated privileged access management (PAM) and logging of privileged sessions. Supplier connections authorised and limited in time. |
@@ -82,7 +83,7 @@ Requirements ensuring that security is applied with formal authority, complete t
 
 - **GOV-001**: Formal approval by senior management is not formalism - it is the mechanism that gives the model its authority. A governance model not approved by senior management has no force to demand compliance or to sustain external audits.
 - **GOV-002**: The security owner is the point of accountability for each application. Without a defined owner, exceptions have no approver, deviations have no recipient, and audits have no counterpart. Team turnover is the main trigger of outdated ownership.
-- **GOV-003**: Approval authorities do not define who decides everything - they define who decides *what*, with what authority, and when to escalate. For L1 a technical owner is sufficient; for L3, the CISO or equivalent must be in the chain. The absence of formal approval authorities generates inconsistency and informal concentration of power.
+- **GOV-003**: Approval authorities do not define who decides everything - they define who decides *what*, with what authority, and when to escalate. The table is that of Policy 05 §6, by level and severity: at L1 the Tech Lead decides exceptions of Low severity and the AppSec Engineer those of Medium and High; at L3, the CISO or equivalent is in the chain. The absence of formal approval authorities generates inconsistency and informal concentration of power.
 - **GOV-004 and GOV-005**: The distinction is intentional. GOV-004 verifies whether the process exists and is used; GOV-005 verifies whether active exceptions are controlled over time. It is possible to have a formal process (GOV-004 met) with chronically expired exceptions (GOV-005 not met).
 - **GOV-006**: Proportionality to risk is decisive: demanding the same level of clauses from an L1 supplier and from an L3 one is inefficient; not demanding adequate clauses from an L3 supplier is a control gap. The reference is the risk classification of the integrated application or service.
 - **GOV-008**: Organisational traceability is not a static spreadsheet - it is a living record that reflects the security state of each application at a given moment. Its value for audit depends directly on how up to date it is.

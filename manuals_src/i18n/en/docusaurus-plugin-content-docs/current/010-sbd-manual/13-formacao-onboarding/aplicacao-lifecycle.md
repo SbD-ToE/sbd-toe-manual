@@ -7,16 +7,16 @@ genia: us-format-normalization
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/13-formacao-onboarding/aplicacao-lifecycle.md
-  source_sha256: df61c3329632f77b532676a035b57e45b19dbbe0d7238852a12d3a0f98b7c940
-  source_commit: 41e694f743ba76790374bbeb114bd85b8dbf540f
-  target_sha256: 1e9dbe99e98c738e2fcd2e09e80fd09f258d653459f05f819c755491cdf7755b
+  source_sha256: 0dfa1e114e7d235720cffbec04fa447b49e0b3381b9abe4bd21965b8cf693579
+  source_commit: 49f27c9f2f4ae3a32e33b97a916239027b56be7b
+  target_sha256: 96dd211974162e7eb3ad4f79d85e6dafe1d5c604fff609e9e7a039f2b061ffa1
   engine: claude-fable-5-2
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, avaliacao, capacitacao, chapter_role, como_fazer, cycle_iteration, eu_startups, lifecycle_phase, mapping, mcp_reading_programa, papel_suporte, practitioner_manual, programme_line, risk_level, role_rh_peopleops, role_tech_lead, slug_threat_modeling, threat, traceability, transversal, trilho_formativo, v1_entity_tmr_peer_review, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: b6d3ed1cc1f06e90f86d867bd8af73244af390928f29d67318e1f3603503f9cb
-  translated_at: 2026-11-30T15:21:23Z
-  stamped_at: 2026-11-30T15:21:23Z
+  translated_at: 2026-12-06T11:30:43Z
+  stamped_at: 2026-12-06T11:30:43Z
   reviewed_by: null
 ---
 
@@ -646,12 +646,12 @@ As **GRC / Executive Management**, I want **to define and collect upskilling KPI
 **Acceptance criteria (BDD).**
 - **Given** a defined training cycle
   **When** the metrics are collected
-  **Then** the KPIs are reported to the dashboard and sent to Executive Management at the cadence of the level (annual at L1; quarterly at L2/L3, Policy 37 §8)
+  **Then** the KPIs are reported to the dashboard and sent to GRC quarterly (Policy 37 §8) and to Executive Management at the cadence of the level (annual at L1, half-yearly at L2, quarterly at L3: Policy 35 §5)
 
 **Checklist.**
 - [ ] List of KPIs defined (e.g. completion rate, pass rate ≥80%, % of failed topics, average time to complete labs)
 - [ ] Owner defined (GRC owner)
-- [ ] Collection and reporting cadence defined (annual at L1; quarterly at L2/L3, Policy 37 §8)
+- [ ] Collection and reporting cadence defined (to GRC, quarterly: Policy 37 §8; to Executive Management, annual at L1, half-yearly at L2 and quarterly at L3: Policy 35 §5)
 - [ ] Automated dashboard or report configured (e.g. PowerBI/Looker/Grafana)
 - [ ] Evidence archived for audit (CSV/PDF report)
 
@@ -667,7 +667,7 @@ As **GRC / Executive Management**, I want **to define and collect upskilling KPI
 **Integration into the SDLC.**
 | Phase | Trigger | Responsible | SLA |
 |------|---------|-------------|-----|
-| Audit/Training | Monthly/Quarterly | GRC / Compliance + AppSec Engineer | Annual report (L1); quarterly (L2/L3, Policy 37 §8) |
+| Audit/Training | Monthly/Quarterly | GRC / Compliance + AppSec Engineer | Quarterly report to GRC (Policy 37 §8); to Executive Management, annual (L1), half-yearly (L2), quarterly (L3) (Policy 35 §5) |
 
 ---
 

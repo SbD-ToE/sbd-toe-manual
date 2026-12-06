@@ -7,16 +7,16 @@ genia: us-format-normalization
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/09-containers-imagens/aplicacao-lifecycle.md
-  source_sha256: 925c3efc8f38147a657788d4a95880ba37afe9ce5486cf815192625e0059a127
-  source_commit: 16831f2c52c544ae8cdfcb2f95fa54bd315e280d
-  target_sha256: f2d9ace1711fed9fd5679f3eb750f515968293d4528c34c1d8a7b4314f8c52fb
+  source_sha256: eff95716ba607831391b9f8169146f5c16a020c578ca79cef6df7d0ec36242f6
+  source_commit: 5c1e6ce0b18b152b962eda73d12db974f911df6e
+  target_sha256: 8dc076a35b3430d6d4a05c3a424bdfabdf18eb9c425f1b6f72c79536a740605e
   engine: claude-fable-5-2
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, audit_trail, chapter_role, como_fazer, cra_support_period, cycle_iteration, discipline, eu_startups, lifecycle_phase, papel_suporte, practitioner_manual, provenance, risk_level, traceability, transversal, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 6f58a5b13b1fa16e30c9585ef5c10997d48d86c180492ada94730efb98e74adb
-  translated_at: 2026-11-30T16:05:10Z
-  stamped_at: 2026-11-30T16:05:10Z
+  translated_at: 2026-12-06T11:30:34Z
+  stamped_at: 2026-12-06T11:30:34Z
   reviewed_by: null
 ---
 
@@ -899,7 +899,7 @@ As **DevOps / SRE + AppSec Engineer**, I want to manage a catalogue of Golden Ba
 ### US-16 - Staged promotion with explicit approval and per-environment revalidation {#us-16---promoção-por-estágios-com-aprovação-explícita-e-revalidação-por-ambiente}
 
 **Context.**  
-Automatic DEV→QA→PROD promotions create implicit acceptance of risk. Promotion to production is always a human decision supported by evidence; at L2/L3, so is promotion between non-production environments, and validation must take the **context of the environment** into account.
+Automatic DEV→QA→PROD promotions create implicit acceptance of risk. Promotion to production is always a human decision supported by evidence; at L2/L3, promotion between non-production environments is attributable to an accountable person (`CIC-011`) and dispenses with approval only when the *gates* pass and the target environment holds no production data (Policy 25 §4.1); validation must take the **context of the environment** into account.
 
 :::userstory
 **Story.**  
@@ -907,19 +907,19 @@ As **Release Manager/DevOps + AppSec**, I want the promotion of an image between
 
 **Acceptance criteria (BDD).**  
 - **Given** an image that is a candidate for promotion  
-  **When** I promote it to PROD (all levels) or from DEV to QA (L2/L3)  
+  **When** I promote it to PROD (all levels) or, at L2/L3, between non-production environments outside the dispensation conditions of Policy 25 §4.1  
   **Then** there is a recorded explicit approval, referencing the digest, signals and justification
 - **Given** the target environment (QA/PROD)  
-  **When** the promotion is requested  
+  **When** the promotion is requested at L2/L3  
   **Then** the pipeline re-runs the minimum validations (policy compliance, signing/provenance where applicable, defined CVE thresholds)
 - **Given** an approved promotion  
   **When** the deploy takes place  
   **Then** execution is blocked if the digest diverges from the approved one or if the target policies fail
 
 **Checklist.**  
-- [ ] Approval gate (manual step) before production at all levels, and between non-production environments at L2/L3, with the approver's identity and a mandatory comment
+- [ ] Approval gate (manual step) before production at all levels, and between non-production environments at L2/L3 when the dispensation conditions of Policy 25 §4.1 are not met, with the approver's identity and a mandatory comment
 - [ ] Promotion always by digest (immutable) and never by floating tag
-- [ ] Per-environment revalidation: policies, allowlist, thresholds, provenance where applicable
+- [ ] Per-environment revalidation (L2/L3): policies, allowlist, thresholds, provenance where applicable
 - [ ] Consolidated evidence (links to logs, reports, policy/admission entries)
 - [ ] Approval TTL (e.g. 30 days) and need for re-approval after relevant changes
 

@@ -8,23 +8,23 @@ sidebar_label: Review Checklist
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/14-governanca-contratacao/canon/20-checklist-revisao.md
-  source_sha256: 594e6d1ab91da6c4da46cb00da5536c1dfbb187ef5ebb0187f9823bab1d029ee
-  source_commit: b8ce768a94df0281215156c8358b55b7d012b568
-  target_sha256: 5899a1576999fc27e1061ad3cfe34f5aa2e22c34296c92d684f75cf18ffb5600
-  engine: claude-opus-5-5
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
+  source_sha256: ce390860133f42ab3da582fdb1011e9dd630f41f658178e7778592fb7237f59f
+  source_commit: 5c1e6ce0b18b152b962eda73d12db974f911df6e
+  target_sha256: 407d7253d4d19524f05a544effe4ddaaa252d5123f9fae27012612f3cfdcdd1a
+  engine: claude-fable-5-2
+  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, avaliacao, chapter_role, cycle_iteration, maturity, risk_level, sbdtoe_sbd, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 22d2b29f5da2ed7f1c130445c62c7ccb9fcaa0398a5a6a758039b80813d638a1
-  translated_at: 2026-09-27T09:05:42Z
-  stamped_at: 2026-09-27T09:05:42Z
+  translated_at: 2026-12-06T11:30:50Z
+  stamped_at: 2026-12-06T11:30:50Z
   reviewed_by: null
 ---
 
 
 # Periodic Review Checklist - Governance and Contracting
 
-This checklist applies to **projects, applications or contracts** with a technical impact and aims to validate the practical application of the practices prescribed in Chapter 14 - Governance and Contracting (`GOV-001` to `GOV-012`).
+This checklist applies to **projects, applications or contracts** with a technical impact and aims to validate the practical application of the practices prescribed in Chapter 14 - Governance and Contracting (`GOV-001` to `GOV-017`).
 
 > 📌 It must be used in formal reviews, internal audits, project milestones or technical revalidation cycles.
 

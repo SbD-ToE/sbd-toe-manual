@@ -2,21 +2,21 @@
 id: checklist-aderencia-sbd-toe
 title: SbD-ToE Model Adherence Checklist
 sidebar_position: 85
-description: Instrument for assessing the adoption of the SbD-ToE model - 96 verification points organised by domain and risk level, derived from the organisational policies. It answers the question "is this team/organisation doing SbD-ToE?" and serves as a tool for self-assessment, internal audit and contractual requirement.
+description: Instrument for assessing the adoption of the SbD-ToE model - 102 verification points organised by domain and risk level, derived from the organisational policies. It answers the question "is this team/organisation doing SbD-ToE?" and serves as a tool for self-assessment, internal audit and contractual requirement.
 tags: [checklist, aderencia, auditoria, governacao, L1, L2, L3, conformidade]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/14-governanca-contratacao/checklist-aderencia-sbd-toe.md
-  source_sha256: 7737cb06a89424d358e816908a4b3cdbb2dede4afb07806a4fb43b50ea566bf4
-  source_commit: 44d2d3451e163f3ad4ab710e3ee2ec8d02f9e02d
-  target_sha256: 98ebdb28c9278c94fd2c40c3ad7fd3b32e59ba788e5154bd2870b2c2c98b0b23
-  engine: claude-opus-5-5
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
+  source_sha256: 0d4cc29a3900bf1c884865d090698b07d75923ea3f94bb793ded9ed7d9219a3f
+  source_commit: 164fa8f66dbc4e0f4fecd02d1cfa9f37348d7da7
+  target_sha256: cac181cfb0dcbd0480fb70d1e58fca804fafa309ad824710bc1898a81cda4760
+  engine: claude-fable-5-2
+  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
-  glossary_keys: [avaliacao, eu_ai_widespread_infringement, instrument, mcp_reading_programa, nis2_early_warning, programme_line, provenance, requirement_runtime, risk_level, role_tech_lead, sbdtoe_sbd, segregacao_de_funcoes, slug_threat_modeling, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
-  glossary_sha256: 81d16b4dfe1a305a205c5a1438619800f1c71565825b41c8680a5c6ce0591216
-  translated_at: 2026-09-27T18:03:19Z
-  stamped_at: 2026-09-27T18:03:19Z
+  glossary_keys: [avaliacao, eu_ai_widespread_infringement, instrument, mcp_reading_programa, nis2_early_warning, practitioner_manual, programme_line, provenance, requirement_runtime, risk_level, role_tech_lead, sbdtoe_sbd, segregacao_de_funcoes, slug_threat_modeling, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
+  glossary_sha256: 43f90696a284282a7b1d89684a1d3c5ee4b4cc7324f459439575225913a5c354
+  translated_at: 2026-12-06T11:30:51Z
+  stamped_at: 2026-12-06T11:30:51Z
   reviewed_by: null
 ---
 
@@ -98,7 +98,7 @@ The levels are cumulative: L3 includes all L2+ items, which include all L1+ item
 | 2.04 | Pipeline logs and SAST/SCA/DAST reports are retained according to the minimum periods (L2: 90 days; L3: 1 year) | **L2+** | pol-06 |
 | 2.05 | Threat modelling has been carried out using STRIDE as the base methodology | **L2+** | pol-08 |
 | 2.06 | Threat modelling is reassessed at the defined triggers: new integration, new data type, change of architecture | **L2+** | pol-08 |
-| 2.07 | Up-to-date security architecture documentation (solution-architecture.md or equivalent) exists | **L2+** | pol-09 |
+| 2.07 | Up-to-date security architecture documentation (solution-architecture.md or equivalent) exists | **L1+** | pol-09 |
 | 2.08 | Architecture decisions with a security impact are documented in ADRs with context, alternatives considered and security impact | **L2+** | pol-09 |
 | 2.09 | Applications that process personal data have a LINDDUN analysis (at L1, in lightweight form) | **L1+** | pol-08 |
 | 2.10 | Threat modelling has an independent review (by an entity not involved in the design) | **L3** | pol-08 |
@@ -114,14 +114,14 @@ The levels are cumulative: L3 includes all L2+ items, which include all L1+ item
 |---|------|:-----:|---------|
 | 3.01 | A lock file is generated and versioned in the repository | **L1+** | pol-10 |
 | 3.02 | SCA is integrated into the pipeline and produces results for every build | **L1+** | pol-17 |
-| 3.03 | Critical and high SCA findings block the pipeline | **L2+** | pol-10, pol-17 |
+| 3.03 | Critical and high SCA findings block the pipeline | **L1+** | pol-10, pol-17 |
 | 3.04 | New dependencies require formal approval with licence validation | **L2+** | pol-10 |
-| 3.05 | SBOM is generated automatically per release, includes transitive dependencies and is associated with the artefact with a reference to the commit SHA | **L2+** | pol-11 |
+| 3.05 | SBOM is generated automatically per release, includes transitive dependencies and is associated with the artefact with a reference to the commit SHA | **L1+** | pol-11 |
 | 3.06 | SBOM is archived for the mandatory minimum period (L2: 1 year; L3: 2 years) | **L2+** | pol-11 |
 | 3.07 | CVE exceptions have an explicit type (not affected / fix not available / fix deferred / risk accepted), a compensating control and a TTL according to level | **S** | pol-12 |
 | 3.08 | The CVE triage SLA is met: Critical ≤ 24h, High ≤ 48h; with an indication of active exploitation ≤ 4h | **S** | pol-12 |
 | 3.09 | An automatic dependency update process (Renovate, Dependabot or equivalent) is active and configured | **L2+** | pol-13 |
-| 3.10 | SBOM is digitally signed, with signature verification at deploy | **L3** | pol-11 |
+| 3.10 | SBOM is digitally signed; at L3, the signature is verified at deploy | **L2+** | pol-11 |
 | 3.11 | Complete provenance is recorded (SLSA attestation or equivalent) | **L3** | pol-11 |
 | 3.12 | Medium SCA findings block the pipeline | **L3** | pol-10 |
 
@@ -138,9 +138,9 @@ The levels are cumulative: L3 includes all L2+ items, which include all L1+ item
 | 4.03 | There are no credentials, tokens, keys or passwords hardcoded in code, configuration files or versioned environment variables | **S** | pol-18 |
 | 4.04 | Self-approval is blocked by repository configuration (no one approves their own code) | **S** | pol-15 |
 | 4.05 | Suppressions of SAST rules (mutes/waives) have formal approval with the finding ID, technical justification, owner and validity period | **S** | pol-14 |
-| 4.06 | There is a set of secure development guidelines derived from recognised sources (OWASP, CWE, NIST) and operationalised in linters or SAST rules | **L2+** | pol-14 |
+| 4.06 | There is a set of secure development guidelines derived from recognised sources (OWASP, CWE, NIST) and operationalised in linters or SAST rules | **L1+** | pol-14 |
 | 4.07 | Code review with an explicit security checklist is mandatory for all code that goes to production | **L2+** | pol-15 |
-| 4.08 | Critical and high SAST findings block the merge | **L2+** | pol-15, pol-17 |
+| 4.08 | Critical and high SAST findings block the merge | **L1+** | pol-15, pol-17 |
 | 4.09 | AppSec review is mandatory for authentication, authorisation, sensitive data and security configuration code | **L2+** | pol-15 |
 | 4.10 | The use of generative AI tools for code production follows an approved policy, with mandatory human review and no sending of confidential data | **L2+** | pol-16 |
 | 4.11 | Guidelines are operationalised as policy-as-code and deviations require AppSec approval | **L3** | pol-14 |
@@ -153,17 +153,17 @@ The levels are cumulative: L3 includes all L2+ items, which include all L1+ item
 
 | # | Item | Level | Policy |
 |---|------|:-----:|---------|
-| 5.01 | The pipeline configuration is versioned as code and subject to code review | **L2+** | pol-17 |
-| 5.02 | The security gates are in blocking mode (not just report / continue-on-error) | **L2+** | pol-17 |
+| 5.01 | The pipeline configuration is versioned as code and subject to code review | **L1+** | pol-17 |
+| 5.02 | The security gates are in blocking mode (not just report / continue-on-error) | **L1+** | pol-17 |
 | 5.03 | The gate thresholds are documented and versioned (e.g. gates-config.yaml) | **S** | pol-17 |
 | 5.04 | The pipeline identity is dedicated, with least privilege - without auto-merge permission | **S** | pol-17 |
 | 5.05 | Security gate bypasses have recorded formal approval: owner, technical justification, reference to a ticket/exception, timestamp | **S** | pol-17 |
 | 5.06 | Artefacts are associated with the commit SHA that produced them and are reproducible | **S** | pol-17 |
 | 5.07 | Pipeline secrets are injected via a centralised vault (Vault, AWS Secrets Manager, Azure Key Vault or equivalent) with access auditing | **L2+** | pol-18 |
 | 5.08 | There is segregation of secrets between production and non-production environments | **L2+** | pol-18 |
-| 5.09 | The pipeline uses OIDC / workload identity with a short TTL (≤ 1h) instead of long-lived credentials | **L3** | pol-18 |
+| 5.09 | The pipeline uses OIDC / workload identity with a short TTL (≤ 1h) instead of long-lived credentials (at L2, where the platform supports it; otherwise, a short-lived secret with rotation) | **L2+** | pol-18 |
 | 5.10 | Automatic rotation of pipeline credentials is configured | **L3** | pol-18 |
-| 5.11 | Artefacts are digitally signed and the signature is verified before deploy | **L3** | pol-17, pol-25 |
+| 5.11 | Artefacts are digitally signed and the signature is verified before deploy | **L2+** | pol-17, pol-25 |
 
 ---
 
@@ -175,15 +175,15 @@ The levels are cumulative: L3 includes all L2+ items, which include all L1+ item
 |---|------|:-----:|---------|
 | 6.01 | IaC is managed as code: versioned, reviewed and applied via pipeline - never manually in production | **S** | pol-21 |
 | 6.02 | The principle of least privilege is applied: no wildcards in IAM policies in production | **S** | pol-21 |
-| 6.03 | IaC linting and scanning are integrated into the pipeline, with critical and high findings blocking the apply | **L2+** | pol-21 |
-| 6.04 | The IaC apply requires formal approval before execution, recorded with identity and timestamp | **L2+** | pol-22 |
+| 6.03 | IaC linting and scanning are integrated into the pipeline, with critical and high findings blocking the apply | **L1+** | pol-21 |
+| 6.04 | The IaC apply requires formal approval before execution, recorded with identity and timestamp (at L1, in production, by one approver other than the author) | **L1+** | pol-22 |
 | 6.05 | Container images use bases of verified origin, referenced by digest (never by a mutable tag such as `latest`) | **L2+** | pol-23, pol-24 |
 | 6.06 | Images are built with a multi-stage build and run as a non-root user | **L2+** | pol-23 |
 | 6.07 | Secrets are not present in ARG or ENV of the Dockerfile, nor in image layers | **S** | pol-23, pol-18 |
 | 6.08 | Image vulnerability scanning is integrated into the pipeline with critical and high findings blocking | **L2+** | pol-23 |
 | 6.09 | There is a catalogue of golden base images with defined patching SLAs and a deprecation process | **L2+** | pol-24 |
 | 6.10 | There is segregation of duties in the IaC apply: author ≠ reviewer ≠ executor | **L3** | pol-22 |
-| 6.11 | The admission controller is active in blocking mode (enforce / Deny) - not just audit or warn | **L3** | pol-23 |
+| 6.11 | The admission controller is active in blocking mode (enforce / Deny) - not just audit or warn | **L2+** | pol-23 |
 | 6.12 | Medium IaC and container findings block the pipeline | **L3** | pol-21, pol-23 |
 
 ---
@@ -195,12 +195,12 @@ The levels are cumulative: L3 includes all L2+ items, which include all L1+ item
 | # | Item | Level | Policy |
 |---|------|:-----:|---------|
 | 7.01 | There is a centralised findings management platform (DefectDojo or equivalent) to consolidate SAST, DAST and SCA | **L2+** | pol-19 |
-| 7.02 | Finding resolution SLAs are defined by severity and findings are tracked against those SLAs | **L2+** | pol-19 |
+| 7.02 | Finding resolution SLAs are defined by severity and findings are tracked against those SLAs | **L1+** | pol-19 |
 | 7.03 | High/Critical severity false positives have technical evidence and AppSec approval before being discarded | **S** | pol-19 |
 | 7.04 | DAST is integrated into the staging environment with coverage of the priority endpoints | **L2+** | pol-01, pol-19 |
-| 7.05 | There is a pre-release gate that aggregates SAST/DAST/SCA/secret detection with an APPROVED/REJECTED result before any deploy to production | **L2+** | pol-20, pol-26 |
-| 7.06 | Open critical or high findings block the release (unless there is an active formal exception) | **L2+** | pol-20 |
-| 7.07 | Release approval is formally recorded: who approved, when, reference to the gate report | **L2+** | pol-26 |
+| 7.05 | There is a pre-release gate that aggregates SAST/DAST/SCA/secret detection with an APPROVED/REJECTED result before any deploy to production | **L1+** | pol-20, pol-26 |
+| 7.06 | Open findings above the threshold of the gate that detected them block the release, unless there is an active formal exception (at L1: high or critical in SAST, SCA and IaC, critical in images; at L2: high or critical) | **L1+** | pol-20 |
+| 7.07 | Release approval is formally recorded: who approved, when, reference to the gate report | **L1+** | pol-26 |
 | 7.08 | L3 applications have a pentest carried out before first going into production | **L3** | pol-36 |
 | 7.09 | L3 applications have an annual pentest with signed formal authorisation (scope, period, rules of engagement) | **L3** | pol-36 |
 | 7.10 | Critical pentest findings block going to production and require a mandatory retest after remediation | **L3** | pol-36 |
@@ -214,13 +214,13 @@ The levels are cumulative: L3 includes all L2+ items, which include all L1+ item
 
 | # | Item | Level | Policy |
 |---|------|:-----:|---------|
-| 8.01 | Deploys use the artefact produced by the pipeline, never rebuilt (immutable digest) | **S** | pol-25 |
+| 8.01 | Deploys use the artefact produced by the pipeline, identified by an immutable digest; from L2 it is never rebuilt (at L1, recommended) | **S** | pol-25 |
 | 8.02 | Production secrets are injected at runtime via a vault (not in static versioned configuration) | **S** | pol-18, pol-25 |
 | 8.03 | Rollback activation criteria are defined (error rate, latency, health check failures, security alert) | **S** | pol-27 |
 | 8.04 | Emergency deploys (outside the normal process) have post-facto approval recorded in less than 24h | **S** | pol-25, pol-26 |
-| 8.05 | There is a rollback strategy that is documented, tested and executable via pipeline (never directly by hand) | **L2+** | pol-27 |
+| 8.05 | There is a rollback strategy that is documented and tested (at L1 it may be manual, with an annual test; from L2, executable via pipeline and never directly by hand) | **L1+** | pol-27 |
 | 8.06 | There is a post-deploy observation period with monitored metrics and formal closure criteria (L2: 30 min; L3: 60 min) | **L2+** | pol-28 |
-| 8.07 | Security event logs are in a structured format (JSON) with a mandatory minimum schema (timestamp UTC, level, event.action, application, trace.id) | **L2+** | pol-29 |
+| 8.07 | Security event logs are in a structured format (JSON) with a mandatory minimum schema (timestamp UTC, level, event.action, application, trace.id) | **L1+** | pol-29 |
 | 8.08 | Logs do not contain passwords, full tokens, card data or unmasked PII | **S** | pol-29 |
 | 8.09 | Security logs are centralised with a minimum retention of 1 year (L2) / 2 years for security and 3 years for audit (L3) | **L2+** | pol-29 |
 | 8.10 | Critical security events have defined alerts with runbooks (diagnosis, immediate actions, escalation) | **L2+** | pol-30, pol-31 |
@@ -238,14 +238,14 @@ The levels are cumulative: L3 includes all L2+ items, which include all L1+ item
 
 | # | Item | Level | Policy |
 |---|------|:-----:|---------|
-| 9.01 | Each application has a formally designated security owner (Security Champion or equivalent) | **L2+** | pol-34 |
+| 9.01 | Each application has a formally designated security owner (Security Champion or equivalent) | **L1+** | pol-34 |
 | 9.02 | There is a compliance record per application with minimum fields: level, owner, chapters verified, active exceptions, date of last validation and date of the next | **L2+** | pol-34 |
 | 9.03 | Deviations identified in the compliance record have corrective action with an owner and a deadline | **S** | pol-35 |
-| 9.04 | There is a security training programme with training tracks defined per profile (developer, QA, DevOps, PO, Tech Lead) | **L2+** | pol-37 |
-| 9.05 | Onboarding of new people includes security training with a minimum assessment score of 80% | **L2+** | pol-37 |
-| 9.06 | There is a set of security KPIs defined with data sources, owners and collection cadence | **L2+** | pol-35 |
-| 9.07 | Suppliers and third parties undergo security due diligence before contract (security policy, vulnerability management, incidents in the last 12 months) | **L2+** | pol-33 |
-| 9.08 | Contracts with suppliers include SbD-ToE clauses (incident notification, prohibition of subcontracting without approval, termination for non-compliance) | **L2+** | pol-33 |
+| 9.04 | There is a security training programme with training tracks defined per profile (developer, QA, DevOps, PO, Tech Lead) | **L1+** | pol-37 |
+| 9.05 | Onboarding of new people includes security training with a minimum assessment score of 80% | **L1+** | pol-37 |
+| 9.06 | There is a set of security KPIs defined with data sources, owners and collection cadence (at L1, minimum compliance KPIs and annual reporting) | **L1+** | pol-35 |
+| 9.07 | Suppliers and third parties undergo security due diligence before contract (security policy, vulnerability management, incidents in the last 12 months) | **L1+** | pol-33 |
+| 9.08 | Contracts with suppliers include SbD-ToE clauses (incident notification, prohibition of subcontracting without approval, termination for non-compliance) | **L1+** | pol-33 |
 | 9.09 | Offboarding of suppliers and employees includes revocation of all access on the same day for planned departures, within ≤ 2 hours for unplanned departures and immediately for security reasons | **S** | pol-33 |
 | 9.10 | L3 suppliers deliver SBOM per release and periodic security testing reports | **L3** | pol-33 |
 | 9.11 | There is a Security Champion with specific training, with active participation in a champions community (monthly meetings) | **L3** | pol-37 |
@@ -260,15 +260,15 @@ This table serves to calculate adherence per domain after completing the checkli
 | Domain | S items | L1+ items | L2+ items | L3 items | Total |
 |---------|:-------:|:---------:|:---------:|:--------:|:-----:|
 | 1 - Classification and Risk | 4 | 2 | 0 | 1 | 7 |
-| 2 - Requirements and Threats | 0 | 0 | 7 | 3 | 11 |
-| 3 - Dependencies and SBOM | 2 | 2 | 5 | 3 | 12 |
-| 4 - Secure Development | 5 | 1 | 4 | 1 | 11 |
-| 5 - CI/CD and Pipeline | 4 | 0 | 4 | 3 | 11 |
-| 6 - IaC and Containers | 3 | 0 | 5 | 3 | 12 |
-| 7 - Security Testing | 1 | 0 | 6 | 4 | 11 |
-| 8 - Deployment and Operations | 4 | 0 | 8 | 3 | 15 |
-| 9 - Governance and Training | 2 | 0 | 7 | 3 | 12 |
-| **Total** | **25** | **5** | **46** | **24** | **96** |
+| 2 - Requirements and Threats | 0 | 3 | 6 | 2 | 11 |
+| 3 - Dependencies and SBOM | 2 | 4 | 4 | 2 | 12 |
+| 4 - Secure Development | 4 | 3 | 3 | 1 | 11 |
+| 5 - CI/CD and Pipeline | 4 | 2 | 4 | 1 | 11 |
+| 6 - IaC and Containers | 3 | 2 | 5 | 2 | 12 |
+| 7 - Security Testing | 1 | 4 | 2 | 4 | 11 |
+| 8 - Deployment and Operations | 6 | 2 | 6 | 1 | 15 |
+| 9 - Governance and Training | 2 | 6 | 1 | 3 | 12 |
+| **Total** | **26** | **28** | **31** | **17** | **102** |
 
 ### Reading the score {#leitura-do-score}
 
@@ -294,5 +294,5 @@ This table serves to calculate adherence per domain after completing the checkli
 |-----------|---------|
 | [`kpis-governanca`](./kpis-governanca) | Domain KPIs for measuring effectiveness (complement to this checklist) |
 | [`kpis-kri-executivo`](./kpis-kri-executivo) | KRIs for CISO/board reporting |
-| `020-assets/policies/` | Full text of the 37 policies on which this checklist is based |
+| `020-assets/policies/` | Full text of the 39 policies on which this checklist is based |
 | [`addon/12-processo-excecoes`](./addon/processo-excecoes) | Canonical exception management process (items 1.06, 1.07, 3.07, 4.05) |

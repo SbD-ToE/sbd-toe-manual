@@ -71,6 +71,7 @@ Automatizar **geração e gestão de SBOM**, integrando análise de vulnerabilid
 - [US-08: Automação da atualização com avaliação de impacto](/sbd-toe/sbd-manual/dependencias-sbom-sca/aplicacao-lifecycle#us-08---automação-da-atualização-com-avaliação-de-impacto) - PRs seguros automatizados
 - [US-10: Inventário e SBOM por Build](/sbd-toe/sbd-manual/dependencias-sbom-sca/aplicacao-lifecycle#us-10---inventário-e-sbom-por-build) - SBOM assinado por artefacto
 - [US-11: Alertas sobre Vulnerabilidades em Componentes Usados](/sbd-toe/sbd-manual/dependencias-sbom-sca/aplicacao-lifecycle#us-11---alertas-sobre-vulnerabilidades-em-componentes-usados) - Notificações proativas
+- [US-17: Dependências criptográficas identificadas e CBOM por versão](/sbd-toe/sbd-manual/dependencias-sbom-sca/aplicacao-lifecycle#us-17) - Bibliotecas e serviços criptográficos identificados; CBOM ligado ao SBOM a partir de L2
 
 ### Cap. 06 - Desenvolvimento Seguro {#cap-06---desenvolvimento-seguro}
 Integrar **linters e SAST no pipeline** para detetar falhas precocemente e gerar evidência contínua de conformidade.
@@ -144,6 +145,7 @@ Configurar ambientes de produção com **monitorização contínua** e coordenar
 - [US-07: Segurança e Integridade de Logs](/sbd-toe/sbd-manual/monitorizacao-operacoes/aplicacao-lifecycle#us-07---segurança-e-integridade-de-logs) - Retenção WORM + acesso restrito
 - [US-08: Integração com SIEM e Normalização de Eventos](/sbd-toe/sbd-manual/monitorizacao-operacoes/aplicacao-lifecycle#us-08---integração-com-siem-e-normalização-de-eventos) - Parsing e normalização
 - [US-19: Cópias de segurança com restauro testado e objetivos de recuperação](/sbd-toe/sbd-manual/monitorizacao-operacoes/aplicacao-lifecycle#us-19---cópias-de-segurança-com-restauro-testado-e-objetivos-de-recuperação) - Restauro testado face ao RTO e ao RPO
+- [US-22: Migração de dados protegidos por criptografia](/sbd-toe/sbd-manual/monitorizacao-operacoes/aplicacao-lifecycle#us-22) - Plano para os dados guardados quando muda o algoritmo, incluindo cópias de segurança
 
 ---
 

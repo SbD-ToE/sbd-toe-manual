@@ -995,6 +995,57 @@ Como **Tech Lead**, com o **AppSec Engineer**, quero **que a equipa use só IDEs
 
 **Ligações úteis.** [Lista de requisitos base — ambiente de desenvolvimento (`IDE-*`)](./addon/lista-requisitos-base) · [Política 16 — Uso de Ferramentas de Apoio](/sbd-toe/assets/policies/policy-uso-ferramentas-apoio)
 
+
+---
+
+### US-22 - Avaliação da exposição criptográfica {#us-22}
+
+Uma parte do que a aplicação cifra ou assina hoje tem de continuar protegida durante muitos anos. Quem interceptar agora tráfego cifrado com troca de chaves clássica pode guardá-lo e decifrá-lo mais tarde, quando a computação quântica o permitir.
+
+**Contexto.** O [`ENC-010`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc) aplica-se em qualquer nível, por condição de facto: quando a aplicação usa troca de chaves ou assinaturas de chave pública vulneráveis a computação quântica para proteger informação que tem de valer para lá do horizonte de planeamento da organização (por omissão, o fim de 2030). Não sobe o nível da aplicação; pede uma avaliação registada e um plano. O tempo durante o qual a protecção tem de valer não é o prazo de retenção: dados apagados ao fim de um ano podem continuar sensíveis durante décadas na cópia de quem os interceptou ([modelo explicativo](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-referencia-primitivas#exposição-temporal-e-horizonte-de-planeamento)).
+
+:::userstory
+**História.**
+Como **AppSec Engineer**, com o **Software Architect**, quero avaliar, com a informação da própria aplicação, se a criptografia que ela usa protege informação para lá do horizonte de planeamento e, se proteger, registar a avaliação e um plano de transição com dono e prazo, para que a migração comece a tempo e não por surpresa.
+
+**Critérios de aceitação (BDD).**
+- **Dado** a classificação da aplicação ou a sua revisão
+  **Quando** se avalia a criptografia
+  **Então** fica registado que dados ou assinaturas a aplicação protege, durante quanto tempo têm de valer e com que mecanismos, e se a condição do `ENC-010` se verifica
+- **Dado** que a condição se verifica
+  **Quando** a avaliação é concluída
+  **Então** há um registo com as funções afectadas, o prazo de protecção, o tempo estimado de migração, as dependências externas e os seus donos, e a decisão (migrar, atenuar ou aceitar pela Política 05), e um plano com dono e prazo
+- **Dado** que muda a informação tratada ou a criptografia usada
+  **Quando** a alteração é aprovada
+  **Então** a avaliação é repetida
+- **Dado** uma aplicação que usa RSA ou curvas elípticas
+  **Quando** a informação protegida não tem de valer para lá do horizonte
+  **Então** o nível da aplicação não muda e o `ENC-010` não se aplica; fica só a constatação
+
+**Checklist.**
+- [ ] Horizonte de planeamento conhecido (o da organização ou, se não o declarou, o fim de 2030)
+- [ ] Constatação registada, com a informação da aplicação, sobre se a condição se verifica
+- [ ] Quando se verifica: registo da avaliação e plano de transição com dono e prazo
+- [ ] Plano revisto com a revisão da lista de primitivas (`ENC-003`)
+- [ ] Dependências externas envolvidas com o seu dono identificado (ver [Cap. 05 US-17](/sbd-toe/sbd-manual/dependencias-sbom-sca/aplicacao-lifecycle#us-17))
+
+:::
+
+**Artefactos & evidências.** Registo da avaliação de exposição (ou da constatação de que a condição não se verifica); plano de transição com dono, prazo e data da última revisão; ligação ao inventário criptográfico.
+
+**Proporcionalidade L1–L3.**
+| L1 | L2 | L3 |
+|----|----|----|
+| Obrigatório quando a condição se verifica; constatação simples quando não se verifica | Idem, com as dependências do CBOM | Idem, e o plano liga-se ao teste de troca de algoritmo ([Cap. 04 US-19](/sbd-toe/sbd-manual/arquitetura-segura/aplicacao-lifecycle#us-19)) |
+
+**Integração no SDLC.**
+| Fase | Trigger | Responsável | SLA |
+|------|---------|-------------|-----|
+| Classificação inicial | Classificação da aplicação | AppSec Engineer + Software Architect | Antes do design |
+| Revisão periódica | Revisão da lista de primitivas ou mudança da informação tratada ou da criptografia | AppSec Engineer | Na revisão ou antes da alteração entrar em produção |
+
+**Ligações úteis.** [`ENC-010`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc) · [Lista de referência de primitivas](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-referencia-primitivas) · [Política 05 — Excepções](/sbd-toe/assets/policies/policy-gestao-excecoes)
+
 ---
 
 ## ⚖️ Aplicação proporcional por nível de risco (L1–L2–L3) {#️-aplicação-proporcional-por-nível-de-risco-l1l2l3}
@@ -1010,6 +1061,7 @@ Como **Tech Lead**, com o **AppSec Engineer**, quero **que a equipa use só IDEs
 | Validação automática de tags (US-12) | Não aplicável | Obrigatória | Obrigatória |
 | Política e formação (US-13) | Formação básica de onboarding e awareness | Formação por perfil e onboarding estruturado | Trilhos completos com exercícios práticos |
 | Revogação de artefacto comprometido (US-20) | Obrigatória | Obrigatória | Obrigatória |
+| Avaliação da exposição criptográfica (US-22) | Obrigatória quando a condição do `ENC-010` se verifica | Idem | Idem, ligada ao teste de troca de algoritmo |
 | Ambiente de desenvolvimento governado (US-21) | Ferramentas aprovadas, atualizadas e extensões de fontes verificadas; assistentes de IA generativa aprovados recomendados | L1 + permissões de extensões e ambientes locais controlados; assistentes de IA generativa aprovados | Como L2 |
 
 ---

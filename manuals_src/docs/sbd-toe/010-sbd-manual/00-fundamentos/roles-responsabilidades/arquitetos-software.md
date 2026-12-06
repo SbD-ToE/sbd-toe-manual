@@ -39,6 +39,7 @@ Rever **classificação e requisitos** sempre que ocorra integração crítica o
 
 **User Stories:**
 - [US-02: Revisão por alteração relevante](/sbd-toe/sbd-manual/requisitos-seguranca/aplicacao-lifecycle#us-02---revisão-por-alteração-relevante) - Atualizar controlos e rastreabilidade
+- [US-22: Avaliação da exposição criptográfica](/sbd-toe/sbd-manual/requisitos-seguranca/aplicacao-lifecycle#us-22) - Registo e plano de transição quando a protecção tem de valer para lá do horizonte (`ENC-010`)
 
 ### Cap. 03 - Threat Modeling {#cap-03---threat-modeling}
 Criar **modelo de ameaça inicial** com DFDs e STRIDE/LINDDUN, validar arquitetura identificando ameaças críticas antes do design, atualizar modelo em alterações significativas, aplicar LINDDUN quando há tratamento de dados pessoais.
@@ -62,6 +63,7 @@ Definir **princípios de arquitetura segura**, produzir ficha de arquitetura com
 - [US-13: Catálogo de padrões de arquitetura segura (reutilização governada)](/sbd-toe/sbd-manual/arquitetura-segura/aplicacao-lifecycle#us-13---catálogo-de-padrões-de-arquitetura-segura-reutilização-governada) - Reutilização de designs validados
 - [US-02: Ficha de solução com controlos e rastreabilidade arquitetural](/sbd-toe/sbd-manual/arquitetura-segura/aplicacao-lifecycle#us-02---ficha-de-solução-com-controlos-e-rastreabilidade-arquitetural) - Resiliência a sobre-carga e falhas
 - [US-15: Identificação e governação de componentes não determinísticos](/sbd-toe/sbd-manual/arquitetura-segura/aplicacao-lifecycle#us-15---identificação-e-governação-de-componentes-não-determinísticos) - Especificar controlos proporcionais
+- [US-19: Troca delimitada de mecanismos criptográficos](/sbd-toe/sbd-manual/arquitetura-segura/aplicacao-lifecycle#us-19) - Ponto de troca em ADR (L2) e troca demonstrada por teste (L3)
 
 ### Cap. 08 - IaC e Infraestrutura {#cap-08---iac-e-infraestrutura}
 Colaborar na **segregação de ambientes** com tagging e permissões mínimas, governar módulos IaC com origem confiável.

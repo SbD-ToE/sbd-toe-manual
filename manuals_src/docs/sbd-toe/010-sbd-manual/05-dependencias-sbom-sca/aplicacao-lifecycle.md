@@ -870,6 +870,57 @@ Como **AppSec Engineer**, quero **manter versionada a política de severidade, a
 
 ---
 
+### US-17 - Dependências criptográficas identificadas e CBOM por versão {#us-17}
+
+Para migrar um algoritmo, a equipa tem primeiro de saber onde ele está. O SBOM diz que a biblioteca criptográfica está presente; não diz que algoritmo a aplicação usa, para quê, nem de que serviços externos depende.
+
+**Contexto.** O [`ENC-003`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc) pede, em L1, as bibliotecas e os serviços criptográficos identificados, com o desconhecido declarado; em L2 e L3, o inventário por componente mantido com o SBOM como CBOM ([Política 11 §12](/sbd-toe/assets/policies/policy-sbom#12-cbom-inventário-criptográfico)). As ferramentas de hoje geram uma boa parte desse inventário em algumas linguagens e quase nada noutras, e não vêem o que só existe em *runtime*. Por isso o CBOM declara a sua fronteira e completa-se à mão onde a ferramenta não chega.
+
+:::userstory
+**História.**
+Como **DevOps/SRE**, com o **Developer**, quero que cada versão da aplicação tenha as suas dependências criptográficas identificadas e, a partir de L2, um CBOM ligado ao SBOM com a fronteira de descoberta declarada, para que a organização saiba onde está cada algoritmo quando tiver de o trocar.
+
+**Critérios de aceitação (BDD).**
+- **Dado** uma aplicação L1
+  **Quando** se prepara uma versão
+  **Então** existe uma lista das bibliotecas criptográficas (as do SBOM) e dos serviços criptográficos externos de que a aplicação depende, com dono, e o que não se sabe está declarado como desconhecido
+- **Dado** uma aplicação L2 ou L3
+  **Quando** a versão é construída
+  **Então** existe um CBOM ligado ao SBOM da mesma versão, com as superfícies cobertas, a técnica usada em cada uma e o que ficou de fora
+- **Dado** uma aplicação L3
+  **Quando** o *pipeline* gera o CBOM
+  **Então** compara-o com o da versão anterior, a diferença é revista, e só bloqueia o que o `ENC-003` proíbe; um inventário incompleto regista-se, não bloqueia
+- **Dado** que muda o código criptográfico, uma dependência, a configuração, um serviço externo ou a lista de primitivas
+  **Quando** se prepara a versão seguinte
+  **Então** o inventário é actualizado
+
+**Checklist.**
+- [ ] Bibliotecas e serviços criptográficos identificados, com dono; desconhecidos declarados (L1+)
+- [ ] Em L2/L3: CBOM ligado ao SBOM e à versão, em CycloneDX 1.6 ou posterior ou equivalente
+- [ ] Em L2/L3: fronteira de descoberta declarada por superfície (código, bibliotecas, configuração, serviços externos, dados guardados, cadeia de fornecimento)
+- [ ] Em L2/L3: estado de cada activo (declarado, observado, inferido, desconhecido) e fonte da evidência
+- [ ] Nenhum segredo no inventário; acesso restrito como o do SBOM
+- [ ] Em L3: CBOM gerado no *pipeline* e diferença revista por versão
+
+:::
+
+**Artefactos & evidências.** Lista de dependências criptográficas (L1); `cbom.cdx.json` ou equivalente por versão, ligado ao SBOM (L2/L3); relatório da diferença entre versões (L3).
+
+**Proporcionalidade L1–L3.**
+| L1 | L2 | L3 |
+|----|----|----|
+| Bibliotecas e serviços criptográficos identificados; CBOM recomendado | CBOM por versão com fronteira declarada | CBOM gerado no *pipeline*, comparado entre versões |
+
+**Integração no SDLC.**
+| Fase | Trigger | Responsável | SLA |
+|------|---------|-------------|-----|
+| Build | Cada versão | DevOps/SRE (gera) + Developer (completa o que a ferramenta não vê) | Por versão |
+| Revisão | Mudança de código criptográfico, dependência, configuração, serviço externo ou lista de primitivas | Developer + AppSec Engineer | Na versão seguinte |
+
+**Ligações úteis.** [Política 11 §12 — CBOM](/sbd-toe/assets/policies/policy-sbom#12-cbom-inventário-criptográfico) · [Lista de referência de primitivas](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-referencia-primitivas) · [US-10 — SBOM](#us-10---inventário-e-sbom-por-build)
+
+---
+
 ## 🧩 Nota complementar - Inventário contínuo de componentes e alertas em produção {#-nota-complementar---inventário-contínuo-de-componentes-e-alertas-em-produção}
 
 A gestão de dependências não termina no build.  
@@ -905,6 +956,7 @@ Ums dos aspetos fundamentais no  **Cap. 12 - Monitorização & Operação Segura
 |-----------|-----------|
 | `dependencies-approval.md` | Lista aprovada de dependências |
 | `sbom.json` / `sbom.xml` | Inventário por build (CycloneDX/SPDX) |
+| `cbom.cdx.json` | Inventário criptográfico por versão, ligado ao SBOM, com fronteira declarada (L2/L3) |
 | `attestation-<build>.json` | Proveniência e assinatura do build |
 | `inventario-runtime-<servico>-<ambiente>.json` | Inventário de componentes efetivamente implantados |
 | `sca-report.html/json` | Vulnerabilidades detetadas e *gates* aplicados |
@@ -927,6 +979,7 @@ Ums dos aspetos fundamentais no  **Cap. 12 - Monitorização & Operação Segura
 |---------|----|----|----|
 | SBOM | Básico por build | Completo por release, assinado (Política 11 §5.1) | Assinado + integridade + proveniência |
 | Inventário runtime | Recomendado | Obrigatório | Contínuo + deteção de *drift* |
+| Inventário criptográfico | Bibliotecas e serviços identificados; CBOM recomendado | CBOM por versão, fronteira declarada | CBOM no *pipeline* + diferença revista |
 | SCA | Bloqueio High/Critical | Bloqueio High/Critical | Bloqueio Medium+ + feed CVE ativo |
 | Alertas CVE implantadas | Manual, com triagem dentro do SLA por severidade | Automático por ambiente | Automático + correlação e escalonamento |
 | Pinning de versões | Obrigatório (*lockfile* + hash) | Obrigatório | Obrigatório + validação de proveniência |

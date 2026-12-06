@@ -1010,6 +1010,57 @@ Como **SecOps**, com o **AppSec Engineer**, quero recolher telemetria dedicada d
 
 **Ligações úteis.** [Catálogo de requisitos — `OPS-011`](/sbd-toe/sbd-manual/monitorizacao-operacoes/addon/catalogo-requisitos-operacoes) · [Política 29 — Logging Estruturado](/sbd-toe/assets/policies/policy-logging-estruturado) · [Política 30 — Monitorização de Segurança](/sbd-toe/assets/policies/policy-monitorizacao-seguranca)
 
+
+---
+
+### US-22 - Migração de dados protegidos por criptografia {#us-22}
+
+Trocar o algoritmo de uma chave é rápido; os dados que essa chave protegeu ficam onde estavam. Cópias de segurança, arquivos e registos assinados continuam a depender do mecanismo antigo até alguém tratar deles.
+
+**Contexto.** O [`ENC-007`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc) pede, em L2 e L3, um plano para os dados guardados sempre que muda o algoritmo de uma chave que os protege: re-cifrar, voltar a embrulhar a chave de dados com a chave nova (quando há cifra de envelope), ou mantê-los decifráveis até ao fim da retenção. Em L3, o `ENC-002` pede formatos que identificam o mecanismo e a chave, para que a migração se faça por etapas. Uma migração interrompida a meio não pode deixar dados ilegíveis nem cópias por migrar esquecidas.
+
+:::userstory
+**História.**
+Como **DevOps/SRE**, com o **Developer**, quero migrar os dados guardados quando muda o algoritmo que os protege, com plano, dono e prazo, incluindo as cópias de segurança, para que a troca de mecanismo não deixe dados expostos nem ilegíveis.
+
+**Critérios de aceitação (BDD).**
+- **Dado** a mudança de algoritmo de uma chave que protege dados guardados
+  **Quando** a mudança é aprovada
+  **Então** existe um plano com o método escolhido (re-cifrar, voltar a embrulhar a chave de dados, ou manter decifrável até ao fim da retenção), dono e prazo
+- **Dado** uma migração em curso
+  **Quando** é interrompida
+  **Então** retoma sem perda, porque cada registo indica o mecanismo e a chave com que está protegido
+- **Dado** cópias de segurança protegidas com o mecanismo antigo
+  **Quando** a migração termina
+  **Então** um restauro de teste confirma que essas cópias continuam legíveis até expirarem, ou que foram migradas
+- **Dado** que a migração termina
+  **Quando** já não há dados que dependam da chave antiga
+  **Então** a chave antiga é destruída, com registo (Política 18 §6.4)
+
+**Checklist.**
+- [ ] Em L2/L3: plano de migração de dados com método, dono e prazo
+- [ ] Em L3: formato dos dados identifica mecanismo e chave
+- [ ] Migração retomável e com progresso registado
+- [ ] Cópias de segurança incluídas e restauro de teste feito (ver [US-19](#us-19---cópias-de-segurança-com-restauro-testado-e-objetivos-de-recuperação))
+- [ ] Chave antiga destruída só quando nenhum dado depende dela
+
+:::
+
+**Artefactos & evidências.** Plano de migração; registo de progresso; resultado do restauro de teste; registo da destruição da chave antiga.
+
+**Proporcionalidade L1–L3.**
+| L1 | L2 | L3 |
+|----|----|----|
+| Recomendado | Plano com método, dono e prazo | Idem, com formatos versionados e migração retomável |
+
+**Integração no SDLC.**
+| Fase | Trigger | Responsável | SLA |
+|------|---------|-------------|-----|
+| Alteração | Mudança de algoritmo de uma chave que protege dados guardados | DevOps/SRE + Developer | Plano antes da mudança |
+| Operação | Execução e conclusão da migração | DevOps/SRE | No prazo do plano |
+
+**Ligações úteis.** [`ENC-007` e `ENC-002`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc) · [Política 18 §6.4 — Ciclo de vida das chaves](/sbd-toe/assets/policies/policy-gestao-segredos#64-ciclo-de-vida-das-chaves-e-inventário-de-certificados)
+
 ---
 
 ## 📦 Artefactos esperados {#-artefactos-esperados}
@@ -1059,6 +1110,7 @@ A matriz seguinte traduz os controlos em níveis proporcionais (L1–L3), equili
 | Cópias de segurança e recuperação | Cópias fora do sistema de origem; restauro anual | Cópia isolada ou imutável; RTO/RPO e procedimento; restauro semestral | Domínio de falha separado; restauro trimestral; recuperação exercitada anualmente |
 | Post-mortem de incidente | Recomendado; sob DORA ou NIS2, obrigatório nos incidentes que atingem o limiar de notificação | Obrigatório (≤ 5 dias úteis) | Obrigatório (≤ 5 dias úteis) |
 | Observabilidade de IA não-agentic (US-21) | Não obrigatória | Obrigatória (`OPS-011`); registos de IA de risco elevado retidos 1 ano | Obrigatória + *baselines* AI-aware (`OPS-009`); registos de IA de risco elevado retidos 2 anos |
+| Migração de dados protegidos (US-22) | Recomendada | Plano com método, dono e prazo | Idem, com formatos versionados e migração retomável |
 
 ---
 

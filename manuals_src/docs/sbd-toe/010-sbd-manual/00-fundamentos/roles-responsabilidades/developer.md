@@ -61,6 +61,7 @@ Garantir que a implementação respeita os **padrões arquiteturais** definidos.
 
 **User Stories:**
 - [US-06: Atualização da baseline após alteração arquitetural significativa](/sbd-toe/sbd-manual/arquitetura-segura/aplicacao-lifecycle#us-06---atualização-da-baseline-após-alteração-arquitetural-significativa) - Atualizar ficha de arquitetura quando surgem mudanças estruturais
+- [US-19: Troca delimitada de mecanismos criptográficos](/sbd-toe/sbd-manual/arquitetura-segura/aplicacao-lifecycle#us-19) - Ponto de troca em ADR (L2) e troca demonstrada por teste (L3)
 
 ### Cap. 05 - Dependências e SBOM {#cap-05---dependências-e-sbom}
 Declarar explicitamente todas as **bibliotecas e dependências** utilizadas, suportando a criação de inventários auditáveis (SBOM) essenciais para gestão de vulnerabilidades.
@@ -69,6 +70,7 @@ Declarar explicitamente todas as **bibliotecas e dependências** utilizadas, sup
 - [US-01: Gestão de dependências seguras](/sbd-toe/sbd-manual/dependencias-sbom-sca/aplicacao-lifecycle#us-01---gestão-de-dependências-seguras) - Usar apenas dependências aprovadas
 - [US-07: Proibir bibliotecas copiadas manualmente](/sbd-toe/sbd-manual/dependencias-sbom-sca/aplicacao-lifecycle#us-07---proibir-bibliotecas-copiadas-manualmente) - Usar package managers, nunca cópias manuais
 - [US-12: Validação Automática de Compatibilidade de Licenças](/sbd-toe/sbd-manual/dependencias-sbom-sca/aplicacao-lifecycle#us-12---validação-automática-de-compatibilidade-de-licenças) - Garantir conformidade legal
+- [US-17: Dependências criptográficas identificadas e CBOM por versão](/sbd-toe/sbd-manual/dependencias-sbom-sca/aplicacao-lifecycle#us-17) - Bibliotecas e serviços criptográficos identificados; CBOM ligado ao SBOM a partir de L2
 
 ### Cap. 06 - Desenvolvimento Seguro {#cap-06---desenvolvimento-seguro}
 Seguir **guidelines de código seguro**, utilizar linters e validações automáticas, corrigir findings de SAST. Prevenir vulnerabilidades triviais através de ferramentas integradas no workflow de desenvolvimento.
@@ -116,6 +118,7 @@ Implementar **logging estruturado e centralizado**, gerando eventos com contexto
 
 **User Stories:**
 - [US-01: Logging estruturado e centralizado](/sbd-toe/sbd-manual/monitorizacao-operacoes/aplicacao-lifecycle#us-01---logging-estruturado-e-centralizado) - Assegurar visibilidade completa em incidentes
+- [US-22: Migração de dados protegidos por criptografia](/sbd-toe/sbd-manual/monitorizacao-operacoes/aplicacao-lifecycle#us-22) - Plano para os dados guardados quando muda o algoritmo, incluindo cópias de segurança
 
 ### Cap. 13 - Formação e Onboarding {#cap-13---formação-e-onboarding}
 Participar em **programas de capacitação contínua** e, como Security Champion, liderar sessões de threat modeling por feature, épico ou refactor.

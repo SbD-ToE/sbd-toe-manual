@@ -879,6 +879,54 @@ Como **Arquitetos de Software** e **AppSec Engineer**, quero aplicar padrões ar
 
 **Ligações úteis.** [`ARC-014` — padrões arquitetónicos AI/ML](./addon/catalogo-requisitos-arquitetura#arc-014) · [Recomendações Avançadas — §AI/ML](./recomendacoes-avancadas#ai-ml) · [Cap. 3 - Metodologias AI/ML](/sbd-toe/sbd-manual/threat-modeling/addon/metodologias-e-ferramentas#ai-ml)
 
+
+---
+
+### US-19 - Troca delimitada de mecanismos criptográficos {#us-19}
+
+Um algoritmo que hoje é seguro vai um dia deixar de o ser. A pergunta de arquitectura é quanto custa trocá-lo: uma alteração num sítio, ou uma procura por todo o código.
+
+**Contexto.** O [`ENC-003`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc) pede, em L2 e L3, o ponto de troca de cada função criptográfica material identificado num ADR (`ARC-004`) e, em L3, a troca de algoritmo como alteração delimitada, demonstrada por teste. Trocar para uma troca de chaves ou uma assinatura pós-quântica não é só mudar um nome: mudam os tamanhos das chaves, das assinaturas e dos certificados, e às vezes o protocolo. O desenho que presume tamanhos fixos (colunas, cabeçalhos, *frames*, campos de *token*) é o que torna a troca cara.
+
+:::userstory
+**História.**
+Como **Software Architect**, com o **Developer**, quero que cada função criptográfica material tenha um ponto de troca identificado e, em L3, que a troca de algoritmo seja demonstrada por teste, incluindo as interfaces e os dados guardados que dependem dele, para que trocar um mecanismo seja uma alteração delimitada e não um projecto.
+
+**Critérios de aceitação (BDD).**
+- **Dado** uma aplicação L2 ou L3
+  **Quando** se desenha ou altera uma função criptográfica material
+  **Então** o ADR identifica o ponto de troca (configuração ou um único ponto do código) e as dependências que a troca afecta
+- **Dado** uma aplicação L3
+  **Quando** se executa o teste de troca
+  **Então** o algoritmo é substituído pelo ponto de troca, as interfaces e os dados guardados continuam a funcionar (ou o plano de migração de dados é accionado) e o resultado fica registado
+- **Dado** um formato de dados, *token* ou mensagem que guarda material criptográfico
+  **Quando** é desenhado
+  **Então** não presume um tamanho fixo de chave, assinatura ou certificado, e identifica o mecanismo usado (formato versionado, `ENC-002` em L3)
+
+**Checklist.**
+- [ ] Em L2/L3: ponto de troca de cada função criptográfica material em ADR
+- [ ] Em L2/L3: dependências da troca identificadas (interfaces, dados guardados, serviços externos)
+- [ ] Sem presunções de tamanho fixo em formatos, colunas e mensagens novos ou revistos
+- [ ] Em L3: teste de troca executado e registado
+- [ ] Sem recuo silencioso para um mecanismo mais fraco quando o novo falha
+
+:::
+
+**Artefactos & evidências.** ADR com o ponto de troca; resultado do teste de troca (L3); formatos de dados com identificador de mecanismo (L3).
+
+**Proporcionalidade L1–L3.**
+| L1 | L2 | L3 |
+|----|----|----|
+| Recomendado: evitar presunções de tamanho fixo | Ponto de troca identificado em ADR | Troca demonstrada por teste; formatos versionados |
+
+**Integração no SDLC.**
+| Fase | Trigger | Responsável | SLA |
+|------|---------|-------------|-----|
+| Design / Revisão | Introdução ou alteração de função criptográfica material | Software Architect + AppSec Engineer | Antes da aprovação do design |
+| Validação | Preparação de release com alteração criptográfica, ou revisão anual da lista de primitivas (L3) | Developer + AppSec Engineer | Antes da promoção |
+
+**Ligações úteis.** [`ENC-003`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc) · [Lista de referência de primitivas](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-referencia-primitivas) · [Cap. 02 US-22 — exposição criptográfica](/sbd-toe/sbd-manual/requisitos-seguranca/aplicacao-lifecycle#us-22)
+
 ---
 
 ## 📑 Artefactos esperados {#-artefactos-esperados}
@@ -907,8 +955,8 @@ Como **Arquitetos de Software** e **AppSec Engineer**, quero aplicar padrões ar
 | Nível | Aplicação de práticas de Arquitetura Segura |
 |---|---|
 | L1 | Zonas de confiança, exposição externa justificada, isolamento de domínios sensíveis e controlos nas fronteiras (ficha simplificada); diagramas versionados; princípios mínimos; decisões (ADR) apenas para alto impacto; gate simplificado quando aplicável; triggers mínimos |
-| L2 | Princípios completos; ficha detalhada; revisão formal; ADR para decisões significativas; exceções formais; validações automatizáveis quando aplicável; sincronização com threat modeling |
-| L3 | Cobertura integral; segregação de funções; evidência reforçada; governação formal; gates rigorosos; revisão independente quando aplicável; disciplina de “arquitetura viva” |
+| L2 | Princípios completos; ficha detalhada; revisão formal; ADR para decisões significativas; exceções formais; validações automatizáveis quando aplicável; sincronização com threat modeling; ponto de troca de cada função criptográfica material em ADR |
+| L3 | Cobertura integral; segregação de funções; evidência reforçada; governação formal; gates rigorosos; revisão independente quando aplicável; disciplina de “arquitetura viva”; troca de algoritmo demonstrada por teste |
 
 ---
 

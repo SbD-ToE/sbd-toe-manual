@@ -40,7 +40,7 @@ Uma **função de segurança** é uma destas:
 | Cifra simétrica | AES (128, 192 ou 256 bits) em modo autenticado (GCM, CCM) ou ChaCha20-Poly1305, preferidos; AES em modo CBC ou CTR com autenticação depois de cifrar (*encrypt-then-MAC*); AES-256 quando a confidencialidade tem de durar muitos anos | — | DES, 3DES, RC4, Blowfish; modo ECB; cifra sem autenticação |
 | *Hash* com função de segurança | SHA-256, SHA-384, SHA-512, família SHA-3 | — | MD5, SHA-1 |
 | Código de autenticação de mensagem | HMAC com SHA-256 ou superior; KMAC | HMAC-SHA-1, aceite onde a interoperabilidade o exige, também em desenho novo (por exemplo, códigos de uso único TOTP, RFC 6238, cujo algoritmo por omissão é HMAC-SHA-1 e que as aplicações autenticadoras esperam) | MAC sobre MD5 |
-| Assinatura digital | ML-DSA (FIPS 204), SLH-DSA (FIPS 205); ECDSA (P-256 ou superior), EdDSA (Ed25519, Ed448), RSA com 2048 bits ou mais (3072 em desenho novo) — estas três vulneráveis a computação quântica: ver `ENC-010` | — | RSA com menos de 2048 bits, DSA, assinaturas sobre MD5 ou SHA-1 |
+| Assinatura digital | ML-DSA (FIPS 204), SLH-DSA (FIPS 205); LMS e XMSS (NIST SP 800-208), para assinatura de *firmware* e casos semelhantes, com assinatura em módulo de hardware; ECDSA (P-256 ou superior), EdDSA (Ed25519, Ed448), RSA com 2048 bits ou mais (3072 em desenho novo) — estas três vulneráveis a computação quântica: ver `ENC-010` | — | RSA com menos de 2048 bits, DSA, assinaturas sobre MD5 ou SHA-1 |
 | Troca e estabelecimento de chaves | ML-KEM (FIPS 203), de preferência combinado com ECDH numa troca híbrida; ECDH (P-256 ou superior, X25519), Diffie-Hellman com 2048 bits ou mais (3072 em desenho novo), transporte de chave por RSA — estas três vulneráveis a computação quântica: ver `ENC-010` | — | Diffie-Hellman ou RSA com menos de 2048 bits; trocas sem sigilo futuro em protocolos novos |
 | Derivação de chaves | HKDF; funções de derivação das recomendações de referência | — | Derivar chaves com um *hash* simples de uma palavra-passe |
 | *Hash* de palavras-passe | Ver [`ENC-004`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc): Argon2id, bcrypt, scrypt, PBKDF2 com custo adequado | — | *Hash* rápido (MD5, SHA-1, SHA-256 simples), com ou sem *salt*; cifra reversível |
@@ -120,6 +120,7 @@ Estes marcos são factos de planeamento, não previsões da ameaça. Usar RSA ou
 | NIST FIPS 203, 204 e 205 (Agosto de 2024) | ML-KEM, ML-DSA e SLH-DSA |
 | NIST IR 8547, *Transition to Post-Quantum Cryptography Standards* (Outubro de 2026) | Calendário de descontinuação dos algoritmos vulneráveis |
 | NIST SP 800-131A | Transição de algoritmos e tamanhos de chave |
+| NIST SP 800-208, *Recommendation for Stateful Hash-Based Signature Schemes* (Outubro de 2020) | LMS e XMSS, assinaturas baseadas em *hash* com estado, para *firmware* de vida longa |
 | BSI TR-02102-1 | Recomendações de algoritmos e tamanhos de chave, incluindo troca de chaves híbrida |
 | NIS Cooperation Group, *A Coordinated Implementation Roadmap for the Transition to Post-Quantum Cryptography* (2025) | Calendário europeu, inventários criptográficos e CBOM |
 | Recomendação da Comissão de 11 de Abril de 2024, C(2024) 2393 | Origem do roteiro coordenado europeu |

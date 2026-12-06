@@ -1136,11 +1136,15 @@ Como **Procurement Officer**, com o **AppSec Engineer**, quero obter dos fornece
 - **Dado** uma declaração do fornecedor
   **Quando** é avaliada
   **Então** distingue-se o que é declarado do que foi verificado, e a decisão fica registada
+- **Dado** a compra de equipamentos ou componentes de vida longa com raiz de confiança em hardware, numa aplicação L3
+  **Quando** o fornecedor é avaliado
+  **Então** declara como se troca o mecanismo da raiz de confiança (por exemplo, raiz dupla ou assinatura de *firmware* baseada em *hash*), e a resposta entra na decisão de compra
 
 **Checklist.**
 - [ ] Serviços criptográficos externos com interface e dono identificados (L1+)
 - [ ] Em L3: CBOM ou declaração criptográfica do fornecedor
 - [ ] Em L3: plano de migração do fornecedor quando sustenta uma função do `ENC-010`
+- [ ] Em L3: declaração de como se troca o mecanismo da raiz de confiança, na compra de equipamentos ou componentes de vida longa
 - [ ] Declarado e verificado distinguidos no registo de validação
 - [ ] Informação entregue ao programa de migração da organização, quando existe
 
@@ -1151,7 +1155,7 @@ Como **Procurement Officer**, com o **AppSec Engineer**, quero obter dos fornece
 **Proporcionalidade L1–L3.**
 | L1 | L2 | L3 |
 |----|----|----|
-| Dependências externas identificadas com dono | Idem, no CBOM | Idem + CBOM ou declaração criptográfica do fornecedor e plano de migração quando aplicável |
+| Dependências externas identificadas com dono | Idem, no CBOM | Idem + CBOM ou declaração criptográfica do fornecedor e plano de migração quando aplicável; troca da raiz de confiança declarada nos equipamentos de vida longa |
 
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
@@ -1192,7 +1196,7 @@ Como **Procurement Officer**, com o **AppSec Engineer**, quero obter dos fornece
 | Exceções formais com alçadas | Obrigatório (registo formal; alçada da Política 05 §6) | Obrigatório | Obrigatório |
 | Cláusulas contratuais | Obrigatório (cláusulas mínimas) | Obrigatório; notificação prévia de alterações recomendada (SaaS e API) | Obrigatório + auditorias; notificação prévia de alterações recomendada (SaaS e API) |
 | Validação contínua de fornecedores | Opcional | Obrigatório (anual) | Obrigatório |
-| Dependências criptográficas de fornecedores (US-24) | Identificadas, com dono | Idem, no CBOM | Idem + CBOM ou declaração criptográfica e plano de migração quando aplicável |
+| Dependências criptográficas de fornecedores (US-24) | Identificadas, com dono | Idem, no CBOM | Idem + CBOM ou declaração criptográfica e plano de migração quando aplicável; troca da raiz de confiança declarada nos equipamentos de vida longa |
 | Rastreabilidade organizacional | Básico | Obrigatório | Obrigatório |
 | KPIs de governação | Obrigatório (básico: KPIs mínimos de conformidade e reporte anual, Política 35 §2) | Obrigatório | Obrigatório |
 | Fluxo formal de validação fornecedores | Obrigatório (questionário ou checklist) | Obrigatório | Obrigatório + SBOM, CBOM ou declaração criptográfica, SLA de notificação de incidentes e direito formal de auditoria |

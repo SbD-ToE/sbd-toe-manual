@@ -276,6 +276,12 @@ A re-assinatura pela organização não substitui a assinatura original de quem 
 - Os serviços de que a criptografia depende entram no ADR com a interface e o dono: gestão de chaves, HSM, autoridade de certificação, fornecedor de identidade. A aplicação não os gere, mas a troca depende deles.
 - A terminação TLS, a malha de serviços e os *gateways* também escolhem algoritmos. Essa configuração faz parte do inventário e conta para a troca tanto como o código.
 
+**Quando o ponto de troca está no hardware.** Num equipamento de campo, a chave ou o mecanismo que verifica o *firmware* estão muitas vezes gravados no hardware: é a raiz de confiança. Não se trocam por configuração nem por uma actualização assinada com o mecanismo que se quer abandonar, porque é esse mecanismo que valida a actualização. A agilidade decide-se no desenho e na compra, não depois. Há duas opções maduras:
+- **Raiz dupla.** O equipamento aceita duas chaves de verificação, de preferência com mecanismos diferentes, e a segunda fica de reserva. Se a primeira cair, uma actualização assinada com a segunda revoga-a.
+- **Assinatura de *firmware* baseada em *hash*.** A segurança destes esquemas depende só da função de *hash*, e por isso resistem à computação quântica. O NIST normalizou duas famílias com estado, LMS e XMSS (SP 800-208), pensadas para este caso: equipamentos com décadas de vida em que o código que verifica as actualizações não se pode mudar depois de instalado. Exigem gerir o estado da chave e assinar em módulo de hardware. O SLH-DSA (FIPS 205) não tem estado, mas as assinaturas são maiores.
+
+Na compra, o fornecedor declara como se troca o mecanismo da raiz de confiança ([`GOV-007`](/sbd-toe/sbd-manual/governanca-contratacao/addon/catalogo-requisitos-governanca#catálogo-gov---governação-e-contratação), em L3). O [caso prático da frota de contadores](/sbd-toe/sbd-manual/arquitetura-segura/recomendacoes-avancadas#caso-pratico-contadores-inteligentes) mostra a decisão.
+
 **Anti-padrões.**
 
 | Anti-padrão | Porque falha |
@@ -287,6 +293,7 @@ A re-assinatura pela organização não substitui a assinatura original de quem 
 | Tamanhos fixos para chaves, assinaturas ou certificados | O mecanismo novo não cabe |
 | Camada de abstracção caseira que implementa primitivas | Acrescenta código criptográfico próprio, que é o que mais se deve evitar |
 | Dependência externa sem dono conhecido | A troca fica à espera de quem ninguém sabe quem é |
+| Uma só raiz de confiança, com mecanismo vulnerável, gravada em equipamento de vida longa | A troca só se faz substituindo o equipamento no terreno |
 
 **Como se verifica.**
 - **L2:** o ADR identifica o ponto de troca de cada função criptográfica material e as dependências afectadas.
@@ -297,6 +304,37 @@ A re-assinatura pela organização não substitui a assinatura original de quem 
 - Requisitos: [`ENC-003`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc) (lista de primitivas, ponto de troca, teste de troca), [`ENC-002`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc) (formatos versionados), [`ENC-007`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc) (plano para os dados quando muda o algoritmo), [`ENC-010`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc) (exposição criptográfica), `ARC-004` (ADR).
 - Histórias: [04-US-19 — Troca delimitada](./aplicacao-lifecycle#us-19), [12-US-22 — Migração de dados protegidos](/sbd-toe/sbd-manual/monitorizacao-operacoes/aplicacao-lifecycle#us-22), [05-US-17 — CBOM](/sbd-toe/sbd-manual/dependencias-sbom-sca/aplicacao-lifecycle#us-17).
 - Que algoritmos escolher: [lista de referência de primitivas](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-referencia-primitivas).
+
+### Caso prático: frota de contadores inteligentes {#caso-pratico-contadores-inteligentes}
+
+Uma empresa de distribuição de energia tem uma frota de contadores inteligentes. Cada contador fica no terreno 15 a 20 anos. O exemplo mostra a avaliação do [`ENC-010`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc) e as três capacidades, preparação, agilidade e resiliência ([explicadas aqui](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-referencia-primitivas#preparação-agilidade-e-resiliência)).
+
+**O que está no âmbito.** As aplicações que gerem os equipamentos: o sistema central de contadores, o servidor de actualização de *firmware* e as aplicações SCADA. O *firmware* assinado também entra, como artefacto de software. A rede OT e a PKI da organização ficam fora do âmbito do Manual. As normas de protocolo do sector, como a IEC 62351 (segurança de protocolos como o IEC 61850 e o DNP3), e o OCPP e a ISO 15118 nos carregadores de veículos eléctricos, dizem como cada protocolo usa a criptografia. O Manual não lhes acrescenta obrigações.
+
+**Preparação: a avaliação do `ENC-010`.** O horizonte de planeamento é o fim de 2030, porque a organização não declarou outro. A equipa regista, por função:
+
+| Função | O que protege | Durante quanto tempo tem de valer | Mecanismo | Conclusão |
+|---|---|---|---|---|
+| Assinatura do *firmware* | Autenticidade: só *firmware* da empresa corre no contador | Enquanto o contador estiver no terreno: um contador instalado em 2027 fica até 2042–2047 | ECDSA, chave de verificação gravada no hardware | Abrangida. Migrar exige substituir o contador |
+| Comandos remotos de corte e religação | Autenticidade: só o sistema central desliga ou religa um cliente | Cada comando vale minutos, mas o contador aceita o mecanismo enquanto estiver no terreno | Assinatura ou MAC com chave estabelecida por ECDH | Abrangida. Um comando forjado no futuro corta um cliente |
+| Dados de consumo e da rede | Confidencialidade: perfis de consumo revelam hábitos das pessoas; dados de carga e topologia da rede são sensíveis durante décadas | Para lá de 2030 | Troca de chaves clássica | Abrangida pelo risco de «recolher agora, decifrar depois» |
+
+A propriedade crítica é a **autenticidade**, não só a confidencialidade. Um atacante que um dia consiga forjar assinaturas não precisa de ter guardado nada: basta-lhe que os contadores ainda aceitem o mecanismo antigo. O tempo de migração é o ciclo de substituição da frota. A soma passa largamente o horizonte, e a decisão é migrar, com plano.
+
+**Agilidade: o que se decide na compra.** A raiz de confiança dos contadores instalados está gravada no hardware. Uma actualização de *firmware* não a troca, porque a própria actualização é verificada por ela. Para os contadores já instalados, o plano combina:
+- medidas que atenuam o risco no sistema central: autenticar os comandos também na rede, e vigiar comandos e actualizações fora do padrão;
+- substituição dos contadores por ordem de exposição.
+
+Para os contadores novos, o caderno de encargos pede raiz dupla ou assinatura de *firmware* baseada em *hash* (LMS ou XMSS, NIST SP 800-208). O fornecedor declara como se troca o mecanismo da raiz de confiança ([`GOV-007`](/sbd-toe/sbd-manual/governanca-contratacao/addon/catalogo-requisitos-governanca#catálogo-gov---governação-e-contratação)). No servidor de actualização, a assinatura passa a ser feita num módulo de hardware que guarda o estado da chave.
+
+**Resiliência: se a assinatura do *firmware* cair com os contadores no terreno.** O caso segue a [Política 32 §5.1](/sbd-toe/assets/policies/policy-irp#51-mecanismo-criptográfico-comprometido):
+1. **Ponto de troca.** Nos contadores com raiz dupla, uma actualização assinada com a chave de reserva revoga a comprometida. Nos outros não há ponto de troca: a contenção é bloquear actualizações e comandos que não venham do sistema central por canais controlados.
+2. **Rotação e revogação.** As chaves de assinatura afectadas são revogadas no servidor de actualização.
+3. **Exposição histórica.** Que versões de *firmware* foram assinadas com o mecanismo? Algum contador aceitou uma imagem que não está no registo de releases? A comparação do *firmware* instalado com o registo de proveniência dá a resposta.
+4. **Re-assinatura.** O *firmware* é re-assinado com o mecanismo novo, para os contadores que o aceitam. Os restantes entram no plano de substituição, com prioridade.
+5. **Comunicação.** As notificações seguem a [Política 32 §6](/sbd-toe/assets/policies/policy-irp#6-notificação-regulatória). A distribuição de electricidade está entre os sectores do anexo I da NIS2.
+
+O exemplo mostra a ligação entre as três capacidades. A preparação deu o plano, e a agilidade comprada com os contadores novos é o que permite responder ao incidente. Nos contadores antigos, sem essa agilidade, a resposta é conter e substituir.
 
 ---
 

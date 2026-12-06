@@ -7,16 +7,16 @@ genia: us-format-normalization
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/02-requisitos-seguranca/aplicacao-lifecycle.md
-  source_sha256: 7bafd6893ff79f45257956149e94fff856570e8a2a33e92168f4bc1203089ff1
-  source_commit: ac9af6b12ee224a4772bc3c8d8dec48518230869
-  target_sha256: 61f1df3ac023ecde85e2951f04fbc095ea76ab7735515b4ebf74dfae48837380
+  source_sha256: a83bc342961bac7684827b66e9cab2d0c70050b0921da67b227f2d265ec999ef
+  source_commit: 669654884169f1058b227d223ba42a39de00e399
+  target_sha256: 44a4f8e1ac483bcc091b376926649d3bafeedaee830b20bc0e1cebc4da695184
   engine: claude-fable-5-2
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, audit_trail, avaliacao, chapter_role, como_fazer, cycle_iteration, discipline, esquema_regime, eu_startups, framework_source_corpus, layer, lifecycle_phase, mapping, maturity, papel_suporte, provenance, requirement_runtime, risk_level, role_tech_lead, schema, slug_threat_modeling, threat, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: ddd3171eddc8fe4f32074d42f73a51607e62bb6a39f4aa37bc7ed2667e40328f
-  translated_at: 2026-11-30T16:05:08Z
-  stamped_at: 2026-11-30T16:05:08Z
+  translated_at: 2026-12-06T12:30:14Z
+  stamped_at: 2026-12-06T12:30:14Z
   reviewed_by: null
 ---
 
@@ -866,7 +866,7 @@ As an **AppSec Engineer** and **Tech Lead**, I want each A2+ AI agent to declare
 **Proportionality L1–L3.**  
 | L1 | L2 | L3 |
 |----|----|----|
-| Not mandatory (A2+ only outside production) | Intent declaration mandatory at A2+ | Intent declaration mandatory + reconciliation audited per release |
+| Recommended (A2+ only outside production) | Intent declaration mandatory at A2+ | Intent declaration mandatory + reconciliation audited per release |
 
 **Integration into the SDLC.**  
 | Phase | Trigger | Responsible | SLA |

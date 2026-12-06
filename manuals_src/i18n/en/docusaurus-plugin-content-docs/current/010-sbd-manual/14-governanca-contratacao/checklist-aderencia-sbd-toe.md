@@ -7,16 +7,16 @@ tags: [checklist, aderencia, auditoria, governacao, L1, L2, L3, conformidade]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/14-governanca-contratacao/checklist-aderencia-sbd-toe.md
-  source_sha256: 0d4cc29a3900bf1c884865d090698b07d75923ea3f94bb793ded9ed7d9219a3f
-  source_commit: 164fa8f66dbc4e0f4fecd02d1cfa9f37348d7da7
-  target_sha256: cac181cfb0dcbd0480fb70d1e58fca804fafa309ad824710bc1898a81cda4760
+  source_sha256: 9aab3628ab5a4e9a3a21b8908f198383ba38a44c2c97bd51929e9902f7fb67a0
+  source_commit: 669654884169f1058b227d223ba42a39de00e399
+  target_sha256: 929b40b07e7d1a89df8a0fec014709bae5aa10fc14d5022fb419708069b640a2
   engine: claude-fable-5-2
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [avaliacao, eu_ai_widespread_infringement, instrument, mcp_reading_programa, nis2_early_warning, practitioner_manual, programme_line, provenance, requirement_runtime, risk_level, role_tech_lead, sbdtoe_sbd, segregacao_de_funcoes, slug_threat_modeling, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 43f90696a284282a7b1d89684a1d3c5ee4b4cc7324f459439575225913a5c354
-  translated_at: 2026-12-06T11:30:51Z
-  stamped_at: 2026-12-06T11:30:51Z
+  translated_at: 2026-12-06T12:30:17Z
+  stamped_at: 2026-12-06T12:30:17Z
   reviewed_by: null
 ---
 
@@ -121,7 +121,7 @@ The levels are cumulative: L3 includes all L2+ items, which include all L1+ item
 | 3.07 | CVE exceptions have an explicit type (not affected / fix not available / fix deferred / risk accepted), a compensating control and a TTL according to level | **S** | pol-12 |
 | 3.08 | The CVE triage SLA is met: Critical ≤ 24h, High ≤ 48h; with an indication of active exploitation ≤ 4h | **S** | pol-12 |
 | 3.09 | An automatic dependency update process (Renovate, Dependabot or equivalent) is active and configured | **L2+** | pol-13 |
-| 3.10 | SBOM is digitally signed; at L3, the signature is verified at deploy | **L2+** | pol-11 |
+| 3.10 | SBOM is digitally signed and the signature is verified before the deploy (blocking the deploy on failure: mandatory at L3, recommended at L2) | **L2+** | pol-11 |
 | 3.11 | Complete provenance is recorded (SLSA attestation or equivalent) | **L3** | pol-11 |
 | 3.12 | Medium SCA findings block the pipeline | **L3** | pol-10 |
 
@@ -198,7 +198,7 @@ The levels are cumulative: L3 includes all L2+ items, which include all L1+ item
 | 7.02 | Finding resolution SLAs are defined by severity and findings are tracked against those SLAs | **L1+** | pol-19 |
 | 7.03 | High/Critical severity false positives have technical evidence and AppSec approval before being discarded | **S** | pol-19 |
 | 7.04 | DAST is integrated into the staging environment with coverage of the priority endpoints | **L2+** | pol-01, pol-19 |
-| 7.05 | There is a pre-release gate that aggregates SAST/DAST/SCA/secret detection with an APPROVED/REJECTED result before any deploy to production | **L1+** | pol-20, pol-26 |
+| 7.05 | There is a pre-release gate that aggregates the security gates of the level (SAST, SCA and secret detection; DAST from L2) with an APPROVED/REJECTED result before any deploy to production | **L1+** | pol-20, pol-26 |
 | 7.06 | Open findings above the threshold of the gate that detected them block the release, unless there is an active formal exception (at L1: high or critical in SAST, SCA and IaC, critical in images; at L2: high or critical) | **L1+** | pol-20 |
 | 7.07 | Release approval is formally recorded: who approved, when, reference to the gate report | **L1+** | pol-26 |
 | 7.08 | L3 applications have a pentest carried out before first going into production | **L3** | pol-36 |

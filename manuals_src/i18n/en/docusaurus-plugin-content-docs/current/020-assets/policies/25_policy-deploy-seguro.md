@@ -8,16 +8,16 @@ sidebar_position: 25
 translation:
   source_locale: pt
   source_path: 020-assets/policies/25_policy-deploy-seguro.md
-  source_sha256: 07c06ea9d2470d4b387d8e63c0737881fe123ee24c753ffaaba241f165b00a30
-  source_commit: 5c1e6ce0b18b152b962eda73d12db974f911df6e
-  target_sha256: 444a4972ced4c1fb319db5e72916c0ce32ce047c98f58823d1dce308fc33eac5
+  source_sha256: 17fc3522caa400b0526f005819e1a2709a316f7cff8b84321bd3aafa7923ff23
+  source_commit: 669654884169f1058b227d223ba42a39de00e399
+  target_sha256: 1118e9db8fc0f54dc76800d07ec6f4154c8e4543d733b148b52577149d7edc4c
   engine: claude-fable-5-2
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [framework_source_corpus, practitioner_manual, provenance, requirement_runtime, role_tech_lead, sbdtoe_sbd, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: cc6c16c1fc2e8d029e0492c0faeee4892fc31cdf4a17185a21a9c95e0a9a324b
-  translated_at: 2026-12-06T11:30:57Z
-  stamped_at: 2026-12-06T11:30:57Z
+  translated_at: 2026-12-06T12:30:20Z
+  stamped_at: 2026-12-06T12:30:20Z
   reviewed_by: null
 ---
 
@@ -62,7 +62,7 @@ Before starting any deploy to staging or production, the pipeline must verify:
 | Pre-release security gate with an APPROVED result | Mandatory | Mandatory | Mandatory |
 
 :::warning
-An artefact rebuilt from the same code is not equivalent to the artefact that passed the tests - dependencies may have changed, build environment variables may differ. The deploy must always use the original tested artefact, identified by its digest.
+An artefact rebuilt from the same code is not equivalent to the artefact that passed the tests - dependencies may have changed, build environment variables may differ. The deploy always identifies the artefact by its digest; at L2 and L3 it must use the original tested artefact, and at L1 this is recommended (table above).
 :::
 
 ---
@@ -177,7 +177,7 @@ At L2/L3, risky functionality may be activated in a controlled manner via featur
 
 | Role | Responsibility |
 |---|---|
-| Developer | Ensure that the artefact is the same one that passed the tests; do not carry out a manual deploy outside the pipeline |
+| Developer | Ensure that the artefact is the same one that passed the tests (mandatory at L2/L3; recommended at L1); do not carry out a manual deploy outside the pipeline |
 | DevOps / SRE | Configure the deploy pipeline; implement the rollout strategy; configure post-deploy monitoring |
 | AppSec Engineer | Verify security gates before approval; define rollout thresholds; review deploy configurations |
 | Tech Lead | Approve the deploy at all levels (§4); coordinate rollback if necessary |

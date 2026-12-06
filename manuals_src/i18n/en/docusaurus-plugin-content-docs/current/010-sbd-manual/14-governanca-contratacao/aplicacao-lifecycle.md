@@ -7,16 +7,16 @@ genia: us-format-normalization
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/14-governanca-contratacao/aplicacao-lifecycle.md
-  source_sha256: db31bc336f26c1df72b63fa84345394b3b6d3f9f88243f47a30b8473d45b0390
-  source_commit: 5c1e6ce0b18b152b962eda73d12db974f911df6e
-  target_sha256: 34f7a6debab5b2393ef7f9e8dc782ffabca442dc2ac50ff05eee02cee37cb7c6
+  source_sha256: 9969adbe7fc8989129bb64c83dfaf857efcd59864d859173618c55d8e64be8a5
+  source_commit: 669654884169f1058b227d223ba42a39de00e399
+  target_sha256: 11fd1c397ea2c08978e52c2edfcc1edcbb89dbcbc9ff239bb3302e8ddb04d341
   engine: claude-fable-5-2
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, audit_trail, avaliacao, chapter_role, como_fazer, cra_actively_exploited_vulnerability, cycle_iteration, eu_startups, lifecycle_phase, maturity, mcp_reading_programa, nis2_significant_incident, papel_suporte, practitioner_manual, programme_line, provenance, requirement_runtime, risk_level, role_juridico, role_procurement, role_rh_peopleops, role_tech_lead, sbdtoe_sbd, slug_threat_modeling, threat, traceability, transversal, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 6317d1df5c40b0020380a44b5a2cb68b4b00fa65cc30421084885be2baa483df
-  translated_at: 2026-12-06T11:30:48Z
-  stamped_at: 2026-12-06T11:30:48Z
+  translated_at: 2026-12-06T12:30:16Z
+  stamped_at: 2026-12-06T12:30:16Z
   reviewed_by: null
 ---
 
@@ -1165,7 +1165,7 @@ As an **AppSec Engineer**, with **GRC / Compliance**, I want to publish a vulner
 | Compliance repository per app | Basic | Mandatory | Mandatory |
 | Formal designation of security owners | Mandatory | Mandatory | Mandatory |
 | Periodic compliance validation | Annual | Half-yearly | Quarterly |
-| Maturity KPIs and executive reporting | Basic | Mandatory | Mandatory |
+| Maturity KPIs and executive reporting | Mandatory (basic: minimum compliance KPIs and annual reporting, Policy 35 §2) | Mandatory | Mandatory |
 | Formal governance model | Mandatory (model approved by senior management, with the approval authorities of Policies 05 §6 and 03 §7) | Mandatory | Mandatory |
 | Centralised checklist per chapter | Basic | Mandatory | Mandatory |
 | Post-onboarding supplier reassessment | Annual | Annual / critical event | Half-yearly / critical event |

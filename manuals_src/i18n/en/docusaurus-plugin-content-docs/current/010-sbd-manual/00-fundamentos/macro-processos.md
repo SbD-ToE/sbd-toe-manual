@@ -8,16 +8,16 @@ sidebar_position: 5
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/00-fundamentos/macro-processos.md
-  source_sha256: 242346630614f39b32f47690ee9fe6b4c0151d60a8da86d6c8b1215fca8f3bd1
-  source_commit: 164fa8f66dbc4e0f4fecd02d1cfa9f37348d7da7
-  target_sha256: 4d9a3c7333f97c21fe11d3ba1b153d8a7972c33186dc5a3d14d80fac35d91b9e
+  source_sha256: 979b66f5dd8d323a979fe2152be0dde4248c2819079f41f8fd0555a814bfe4e2
+  source_commit: 669654884169f1058b227d223ba42a39de00e399
+  target_sha256: f9dcd7d88a487d4b941406e457526ab2089cce274f9e6e0ae4b9073d6bc84159
   engine: claude-fable-5-2
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, audit_trail, avaliacao, capacitacao, chapter_role, como_fazer, cycle_iteration, deterministic, discipline, esquema_regime, eu_ai_training_data, evidenciabilidade, framework_source_corpus, gap_family, layer, lifecycle_phase, macro_processo, macroprocess_entity, mapping, maturity, mcp, mcp_reading_programa, oracle, papel_suporte, piso_limiar, piso_relacao, practitioner_manual, programme_line, provenance, requirement_runtime, risk_level, role_procurement, sbdtoe_sbd, schema, slug_threat_modeling, threat, traceability, transversal, travessia_relacao, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: f170aa9185d54dbe6f0e30426beaa60241d5132ee314f06b6fe843d414fd03fc
-  translated_at: 2026-12-06T11:30:24Z
-  stamped_at: 2026-12-06T11:30:24Z
+  translated_at: 2026-12-06T12:30:11Z
+  stamped_at: 2026-12-06T12:30:11Z
   reviewed_by: null
 ---
 
@@ -428,7 +428,7 @@ It applies to the **person in a role** (staff member, security *owner*, approver
 ### Roles {#papéis-3}
 
 - **Process owner:** GRC / Compliance — ensures that exceptions are recorded, approved and temporary, and that the chain of authority is verifiable; consolidates the organisational register.
-- **Participants:** Executive Management / CISO (final responsibility for governance; approval within the approval authorities of Policy 05 §6; A4 *mandate*); AppSec Engineer (risk assessment in the chain of authority; technical approval; *approver* at A2+); Scrum Master / Team Lead (technical lead at L1; *approver* at A1); Product Owner (risk acceptance; authorises *releases* only when the criteria are met); Security Champion (security *owner* per application; in an HR capacity, preparation of third parties before access); Developer (proposer of the exception); Suppliers and Third Parties (comply with clauses, deliver evidence, submit to validation); Internal and External Auditors (verify the retained chain of authority).
+- **Participants:** Executive Management / CISO (final responsibility for governance; approval within the approval authorities of Policy 05 §6; A4 *mandate*); AppSec Engineer (risk assessment in the chain of authority; technical approval; *approver* at A2+); Scrum Master / Team Lead (technical lead at L1; *approver* at A1); Product Owner (risk acceptance; defines the acceptance criteria of the *release*); Security Champion (security *owner* per application; in an HR capacity, preparation of third parties before access); Developer (proposer of the exception); Suppliers and Third Parties (comply with clauses, deliver evidence, submit to validation); Internal and External Auditors (verify the retained chain of authority).
 
 ### Control points {#pontos-de-controlo-3}
 

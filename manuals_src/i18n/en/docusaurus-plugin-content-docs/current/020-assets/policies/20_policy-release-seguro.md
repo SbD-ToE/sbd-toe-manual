@@ -8,16 +8,16 @@ sidebar_position: 20
 translation:
   source_locale: pt
   source_path: 020-assets/policies/20_policy-release-seguro.md
-  source_sha256: 26f98a16277718e827570d2b3332ad069f01a1ad230d66ba107b8000723b264b
-  source_commit: 5c1e6ce0b18b152b962eda73d12db974f911df6e
-  target_sha256: 25b2282fb17f4a9fc65da8b0bd48a78af1d96533226a7124b8e8b2aeee08bc53
+  source_sha256: e9a6ce33a8f626f574113a8daa02049e9cd21b955598a773ed57880ea3278d3a
+  source_commit: 669654884169f1058b227d223ba42a39de00e399
+  target_sha256: 24948cd6424d198e5e239aec78ba257d8e89372957b6cc5bf89111923cd158da
   engine: claude-fable-5-2
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, candidate, cycle_iteration, framework_source_corpus, role_tech_lead, sbdtoe_sbd, traceability]
   glossary_sha256: 437fbfd790231987ea896f0178f3781d61c5ac67883e9803c1d0cb178d3a4f90
-  translated_at: 2026-12-06T11:30:55Z
-  stamped_at: 2026-12-06T11:30:55Z
+  translated_at: 2026-12-06T12:30:19Z
+  stamped_at: 2026-12-06T12:30:19Z
   reviewed_by: null
 ---
 
@@ -34,7 +34,7 @@ The objective of this policy is to ensure that:
 - Each release has a security checklist that is verified and recorded
 - The pre-release security gate is automated and produces a binary result (Approved/Rejected)
 - The go/no-go decision is taken by a person with appropriate authority and recorded with identity and timestamp
-- The artefact promoted to production is immutable - it is the same one that went through the tests, not a new build
+- The artefact promoted to production is immutable - it is the same one that went through the tests, not a new build (mandatory at L2 and L3; recommended at L1, where the verified digest is mandatory: §6)
 - Commit→pipeline→release traceability is verifiable at any time
 
 ---
@@ -131,9 +131,9 @@ The approval must be recorded with:
 
 ## 6. Artefact immutability {#6-imutabilidade-do-artefacto}
 
-The artefact promoted to production must be exactly the same one that went through all the tests - not a new build of the same code:
+The artefact promoted to production must be exactly the same one that went through all the tests - not a new build of the same code (mandatory at L2 and L3; recommended at L1, where identification by digest is mandatory: Policy 25 §3):
 
-- [ ] Promotion consists of moving the already built and tested artefact to production, not of rebuilding
+- [ ] Promotion consists of moving the already built and tested artefact to production, not of rebuilding (L2/L3; recommended at L1)
 - [ ] The artefact is identified by an immutable digest or hash, not only by a tag
 - [ ] The artefact's signature is verified at the start of the deploy process
 - [ ] Any rebuild means restarting the full testing cycle

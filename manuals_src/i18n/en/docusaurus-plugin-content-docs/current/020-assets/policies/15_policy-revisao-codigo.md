@@ -8,16 +8,16 @@ sidebar_position: 15
 translation:
   source_locale: pt
   source_path: 020-assets/policies/15_policy-revisao-codigo.md
-  source_sha256: eeafd63ca033189b5643cb75ff430ef1e0e82a5dbda5c452e1de523a63563651
-  source_commit: 5c1e6ce0b18b152b962eda73d12db974f911df6e
-  target_sha256: fc481534d02a05012e880336b2b555418b092c0fefcc2cecc4c019fc82ae653e
+  source_sha256: ca8a626c244e69dc4f2f8ffe77d6dcf28fb8a497d842799b9ce4fc707df2c3b7
+  source_commit: 669654884169f1058b227d223ba42a39de00e399
+  target_sha256: 6b0398a71711bea2bf13bf6ff435cc8ca1f48d33b2adba71491cbf8728689cab
   engine: claude-fable-5-2
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, discipline, provenance, role_tech_lead, sbdtoe_sbd, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 1242300918c450ee45119d249cdb72a718ed02c0fb103efc0f0427408fc75e6a
-  translated_at: 2026-12-06T11:30:52Z
-  stamped_at: 2026-12-06T11:30:52Z
+  translated_at: 2026-12-06T12:30:19Z
+  stamped_at: 2026-12-06T12:30:19Z
   reviewed_by: null
 ---
 
@@ -138,7 +138,7 @@ Human review complements - it does not replace - automated analysis. The pipelin
 
 | Verification | When it runs | Blocks the merge? |
 |---|---|---|
-| Security linters (ESLint Security, Bandit, etc.) | On every push to the PR | At L2/L3, yes, for critical findings (at L1 linters are recommended: Policy 17 §4.1) |
+| Security linters (ESLint Security, Bandit, etc.) | On every push to the PR | Yes, at all levels, for violations of critical patterns (`DEV-002`) |
 | SAST (Semgrep, CodeQL, SonarQube) | On every push to the PR | Yes, at all levels, for High/Critical findings (Medium or higher at L3) |
 | Secret detection (TruffleHog, Gitleaks) | On every push to the PR | Yes, at all levels, for any finding |
 | SCA (new dependencies) | When the manifest is changed | Yes, in accordance with the Dependency Management Policy |

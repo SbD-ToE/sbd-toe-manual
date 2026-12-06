@@ -48,6 +48,21 @@ O mapeamento deve ser feito com base em identificadores únicos e formatos consi
 
 ---
 
+## 🔐 Ameaças criptográficas e os requisitos que as tratam {#-ameaças-criptográficas}
+
+Algumas ameaças à criptografia não se vêem num diagrama de fluxo de dados, porque dependem do tempo ou de decisões tomadas fora da aplicação. Vale a pena percorrê-las sempre que o modelo inclui dados cifrados ou assinados:
+
+| Ameaça | O que acontece | Requisitos |
+|---|---|---|
+| Recolher agora, decifrar depois | Tráfego ou dados cifrados hoje com troca de chaves clássica são guardados por um adversário e decifrados quando a computação quântica o permitir | [`ENC-010`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc), `ENC-003` |
+| Forja futura de assinaturas | Documentos ou artefactos assinados hoje deixam de ser fiáveis quando a assinatura puder ser forjada, se tiverem de ser verificáveis durante muitos anos | `ENC-010`, `ENC-009` |
+| *Downgrade* criptográfico | Um atacante força a negociação de um mecanismo mais fraco, ou a aplicação recua sozinha quando o preferido falha | `ENC-003`, `ENC-001` |
+| Algoritmo escolhido pelo atacante | O algoritmo vem nos dados recebidos (por exemplo, o campo `alg` de um *token*) | `ENC-003` |
+| Migração falhada | Uma troca de algoritmo interrompida deixa dados ilegíveis, ou cópias antigas ficam protegidas por um mecanismo retirado | `ENC-007`, `ENC-002` ([Cap. 12 US-22](/sbd-toe/sbd-manual/monitorizacao-operacoes/aplicacao-lifecycle#us-22)) |
+| Dependência criptográfica sem dono | Um serviço externo (gestão de chaves, autoridade de certificação, fornecedor de identidade) muda de mecanismo, ou não muda, sem que a equipa saiba | `ENC-003`, `GOV-007` ([Cap. 14 US-24](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-24)) |
+
+---
+
 ## 🔗 Integração com o processo de validação {#-integração-com-o-processo-de-validação}
 
 Durante a fase de validação de segurança de cada projeto, este mapeamento deve ser usado para:

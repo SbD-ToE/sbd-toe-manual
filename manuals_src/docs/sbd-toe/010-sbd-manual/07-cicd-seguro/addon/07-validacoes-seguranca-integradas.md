@@ -49,7 +49,8 @@ Estas validações devem ser proporcionais ao nível de risco da aplicação, ma
 
 6. **SBOM + Dependency Analysis**  
    - Geração de SBOMs (Software Bill of Materials);
-   - Validação de dependências vulneráveis com base em CVEs/NVD, OSS Index, etc.
+   - Validação de dependências vulneráveis com base em CVEs/NVD, OSS Index, etc.;
+   - Em L3, geração do CBOM (inventário criptográfico) e comparação com o da versão anterior; bloqueia só o algoritmo proibido pelo `ENC-003`, e um inventário incompleto regista-se sem bloquear ([Política 11 §12](/sbd-toe/assets/policies/policy-sbom#12-cbom-inventário-criptográfico)).
 
 7. **Enforcement de critérios de aceitação**  
    - Aplicação de política automatizada com base em findings de segurança:  

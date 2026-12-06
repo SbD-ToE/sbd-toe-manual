@@ -116,6 +116,10 @@ A manutenção da classificação original **só é aceitável** quando exista:
 - controlo explícito dos outputs automatizados;
 - evidência suficiente de que os atributos do risco não foram alterados.
 
+### 🔐 Exposição criptográfica {#-exposição-criptográfica}
+
+Pela mesma razão, a criptografia que a aplicação usa não é um eixo. Usar RSA ou curvas elípticas, que um dia serão vulneráveis a computação quântica, não sobe a classificação. O que conta é se a informação protegida tem de continuar protegida para lá do horizonte de planeamento da organização. Quando tem, aplica-se o [`ENC-010`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc) em qualquer nível: uma avaliação registada e um plano de transição, sem alterar E, D ou I. A avaliação faz-se no momento da classificação, com a informação da própria aplicação ([Cap. 02 US-22](/sbd-toe/sbd-manual/requisitos-seguranca/aplicacao-lifecycle#us-22)).
+
 ### 🔎 Orientação prática mínima {#-orientação-prática-mínima}
 
 | Situação observada                                                                 | Ajuste esperado |

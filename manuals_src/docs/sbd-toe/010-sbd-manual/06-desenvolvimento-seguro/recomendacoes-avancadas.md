@@ -147,6 +147,13 @@ Aplicações que **integram LLMs** (interfaces conversacionais, RAG, agentes com
 
 > Estas práticas complementam (não substituem) os requisitos VAL- (input validation) e ENC- (output encoding) do Cap. 02. Em particular, **VAL-008** (codificação de output em renderização anti-XSS) aplica-se a outputs LLM colocados em superfícies renderizadas (HTML, terminal, logs).
 
+## 12. ✅ Criptografia no código {#12--criptografia-no-código}
+
+- **Não inventar primitivas.** Usar as bibliotecas criptográficas aprovadas e as suas APIs de alto nível; nunca implementar algoritmos, modos ou esquemas de assinatura à mão.
+- **Algoritmos na configuração, não no código.** O algoritmo escolhe-se num ponto de troca ([Cap. 04 — agilidade criptográfica](/sbd-toe/sbd-manual/arquitetura-segura/recomendacoes-avancadas#agilidade-criptografica)), não em constantes espalhadas.
+- **Nunca deixar os dados escolherem o algoritmo.** O campo `alg` de um *token* ou o identificador de algoritmo numa mensagem validam-se contra uma lista permitida.
+- **Marcar o uso sem função de segurança.** Um MD5 usado como chave de *cache* ou *checksum* contra corrupção acidental fica marcado no código, pelo parâmetro da biblioteca ou por comentário, para que o SAST e a revisão o distingam de um erro ([`ENC-003`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc); [lista de referência](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-referencia-primitivas#uso-sem-função-de-segurança)).
+
 ---
 
 > 💡 Muitas das práticas avançadas aqui descritas são suportadas nativamente por ferramentas comerciais consolidadas no mercado.  

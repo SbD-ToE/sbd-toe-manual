@@ -211,6 +211,22 @@ Quando os padrões multi-agente estabilizarem (provavelmente 2026–2027), será
 
 ---
 
+## 🔐 Agilidade criptográfica {#agilidade-criptografica}
+
+Os algoritmos criptográficos envelhecem: são enfraquecidos pela criptoanálise, descontinuados pelas normas ou, no caso da criptografia de chave pública actual, ameaçados pela computação quântica. A arquitectura não escolhe o algoritmo de amanhã, mas decide quanto custará trocá-lo. O [`ENC-003`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc) pede o ponto de troca identificado em L2 e a troca demonstrada em L3 ([US-19](./aplicacao-lifecycle#us-19)).
+
+**Um ponto de troca por função.** Cada função criptográfica material (cifrar dados, assinar, autenticar um par, estabelecer chaves) passa por um ponto onde o mecanismo se escolhe: a configuração de uma biblioteca, um serviço de gestão de chaves, um módulo único. Não se exige uma camada própria de abstracção: muitas vezes a biblioteca ou a plataforma já a oferecem, e uma camada caseira acrescenta código criptográfico a manter. O que se exige é que a troca não obrigue a procurar o algoritmo por todo o código.
+
+**Não presumir tamanhos.** As chaves, assinaturas e certificados pós-quânticos são maiores do que os actuais, nalguns casos muito maiores. Colunas de base de dados, cabeçalhos, *frames* de protocolo, campos de *token* e limites de mensagem dimensionados para os tamanhos de hoje tornam a troca cara. Os formatos que guardam material criptográfico identificam o mecanismo que o produziu (formato versionado; `ENC-002` em L3).
+
+**Falhar de forma segura.** Quando o mecanismo previsto não está disponível, a aplicação falha com um erro claro; não recua sozinha para um mecanismo mais fraco.
+
+**Dependências externas.** Os serviços de que a criptografia depende (gestão de chaves, HSM, autoridade de certificação, fornecedor de identidade) entram no ADR com a interface e o dono. A aplicação não gere essas infraestruturas, mas a troca de mecanismo depende delas.
+
+**Configuração em *runtime*.** A terminação TLS, a malha de serviços e os *gateways* também escolhem algoritmos. Essa configuração faz parte do inventário criptográfico ([Política 11 §12](/sbd-toe/assets/policies/policy-sbom#12-cbom-inventário-criptográfico)) e conta para a troca tanto como o código.
+
+---
+
 ## 📌 Consideração Final {#-consideração-final}
 
 Estas práticas não substituem os requisitos normativos (ARC), mas representam **próximos passos naturais para equipas que já aplicam arquitetura segura de forma estruturada e consistente**.

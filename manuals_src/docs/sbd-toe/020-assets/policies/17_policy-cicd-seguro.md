@@ -54,7 +54,7 @@ Os seguintes gates devem ser configurados no pipeline, com thresholds documentad
 |---|---|---|---|
 | **Secret detection** (TruffleHog, Gitleaks, detect-secrets) | Bloqueia qualquer finding | Bloqueia qualquer finding | Bloqueia qualquer finding |
 | **SAST** (Semgrep, CodeQL, SonarQube, Bandit) | Bloqueia High/Critical | Bloqueia High/Critical | Bloqueia Medium+ |
-| **Linters de segurança** por stack | Recomendado | Obrigatório | Obrigatório |
+| **Linters de segurança** por stack | Obrigatório | Obrigatório | Obrigatório |
 | **SCA** (Dependency-Check, Trivy, Grype) | Bloqueia High/Critical | Bloqueia High/Critical | Bloqueia Medium+ |
 | **Validação de licenças** | Recomendado | Obrigatório | Obrigatório |
 

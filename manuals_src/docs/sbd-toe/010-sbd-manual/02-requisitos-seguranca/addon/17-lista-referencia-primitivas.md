@@ -33,21 +33,28 @@ Uma **função de segurança** é uma destas:
 
 ## A lista {#a-lista}
 
-«A abandonar» quer dizer aceite hoje em sistemas existentes, com plano de substituição; não se escolhe para desenho novo.
+«A abandonar» quer dizer aceite hoje em sistemas existentes, com plano de substituição; não se escolhe para desenho novo. As primitivas marcadas «vulnerável a computação quântica» estão em «Aprovado»: escolhem-se hoje, também em desenho novo, e a obrigação de as migrar vem do [`ENC-010`](#exposição-temporal-e-horizonte-de-planeamento), quando a condição se verifica, e não desta lista.
 
 | Função | Aprovado | A abandonar | Proibido |
 |---|---|---|---|
-| Cifra simétrica | AES (128, 192 ou 256 bits) em modo autenticado (GCM, CCM) ou ChaCha20-Poly1305; AES-256 quando a confidencialidade tem de durar muitos anos | AES em modo CBC ou CTR com MAC separado | DES, 3DES, RC4, Blowfish; modo ECB; cifra sem autenticação |
+| Cifra simétrica | AES (128, 192 ou 256 bits) em modo autenticado (GCM, CCM) ou ChaCha20-Poly1305, preferidos; AES em modo CBC ou CTR com autenticação depois de cifrar (*encrypt-then-MAC*); AES-256 quando a confidencialidade tem de durar muitos anos | — | DES, 3DES, RC4, Blowfish; modo ECB; cifra sem autenticação |
 | *Hash* com função de segurança | SHA-256, SHA-384, SHA-512, família SHA-3 | — | MD5, SHA-1 |
-| Código de autenticação de mensagem | HMAC com SHA-256 ou superior; KMAC | HMAC-SHA-1 | MAC sobre MD5 |
-| Assinatura digital | ML-DSA (FIPS 204), SLH-DSA (FIPS 205) | ECDSA (P-256 ou superior), EdDSA (Ed25519, Ed448), RSA com 2048 bits ou mais (3072 em desenho novo) — vulneráveis a computação quântica | RSA com menos de 2048 bits, DSA, assinaturas sobre MD5 ou SHA-1 |
-| Troca e estabelecimento de chaves | ML-KEM (FIPS 203), de preferência combinado com ECDH numa troca híbrida | ECDH (P-256 ou superior, X25519), Diffie-Hellman com 2048 bits ou mais, transporte de chave por RSA — vulneráveis a computação quântica | Diffie-Hellman ou RSA com menos de 2048 bits; trocas sem sigilo futuro em protocolos novos |
+| Código de autenticação de mensagem | HMAC com SHA-256 ou superior; KMAC | HMAC-SHA-1, aceite onde a interoperabilidade o exige (por exemplo, códigos de uso único TOTP, RFC 6238, cujo algoritmo por omissão é HMAC-SHA-1) | MAC sobre MD5 |
+| Assinatura digital | ML-DSA (FIPS 204), SLH-DSA (FIPS 205); ECDSA (P-256 ou superior), EdDSA (Ed25519, Ed448), RSA com 2048 bits ou mais (3072 em desenho novo) — estas três vulneráveis a computação quântica: ver `ENC-010` | — | RSA com menos de 2048 bits, DSA, assinaturas sobre MD5 ou SHA-1 |
+| Troca e estabelecimento de chaves | ML-KEM (FIPS 203), de preferência combinado com ECDH numa troca híbrida; ECDH (P-256 ou superior, X25519), Diffie-Hellman com 2048 bits ou mais (3072 em desenho novo), transporte de chave por RSA — estas três vulneráveis a computação quântica: ver `ENC-010` | — | Diffie-Hellman ou RSA com menos de 2048 bits; trocas sem sigilo futuro em protocolos novos |
 | Derivação de chaves | HKDF; funções de derivação das recomendações de referência | — | Derivar chaves com um *hash* simples de uma palavra-passe |
 | *Hash* de palavras-passe | Ver [`ENC-004`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc): Argon2id, bcrypt, scrypt, PBKDF2 com custo adequado | — | *Hash* rápido (MD5, SHA-1, SHA-256 simples), com ou sem *salt*; cifra reversível |
 | Valores imprevisíveis | Gerador criptográfico do sistema operativo ou da biblioteca criptográfica | — | Geradores não criptográficos (os `random` de uso geral das linguagens) |
 | Protocolo de transporte | TLS 1.3; TLS 1.2 só com suites AEAD e troca efémera (ECDHE) | TLS 1.2 com outras suites | SSL, TLS 1.0 e 1.1 (ver [`ENC-001`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc)) |
 
-As primitivas marcadas «vulneráveis a computação quântica» são seguras hoje contra computadores clássicos. Ficam «a abandonar» por causa do calendário da transição: o NIST descontinua-as depois de 2030 e proíbe-as nas suas normas depois de 2035 (NIST IR 8547). Quando a informação que protegem tem de valer para lá do horizonte de planeamento, aplica-se o [`ENC-010`](#exposição-temporal-e-horizonte-de-planeamento).
+As primitivas marcadas «vulnerável a computação quântica» são seguras hoje contra computadores clássicos, e as fontes aceitam-nas em desenho novo. O calendário da transição é o das fontes:
+- o NIST descontinua-as depois de 2030 e proíbe-as nas suas normas depois de 2035 (NIST IR 8547);
+- o BSI recomenda as assinaturas clássicas até ao fim de 2035 e a troca de chaves clássica sozinha até ao fim de 2031 (2030 com requisitos de protecção muito elevados), e recomenda a troca híbrida para confidencialidade de longo prazo (TR-02102-1);
+- o roteiro coordenado da UE conclui a transição nos casos de uso de risco elevado até ao fim de 2030 e nos de risco médio até ao fim de 2035.
+
+Por isso a lista não manda trocá-las já. Quando a informação que protegem tem de valer para lá do horizonte de planeamento, aplica-se o [`ENC-010`](#exposição-temporal-e-horizonte-de-planeamento), que pede a avaliação e o plano.
+
+**Onde as fontes divergem.** Para Diffie-Hellman e RSA, o NIST aceita 2048 bits (112 bits de segurança) e o BSI pede pelo menos 3000. A lista segue o NIST como mínimo e pede 3072 bits em desenho novo, o que cumpre também o BSI. Para o SHA-1, a lista é mais estrita do que o NIST: proíbe-o como função de resumo em qualquer função de segurança, como o Manual já fazia. Para o AES em CBC ou CTR, segue o BSI e o NIST, que os aceitam com autenticação.
 
 ## Uso sem função de segurança {#uso-sem-função-de-segurança}
 

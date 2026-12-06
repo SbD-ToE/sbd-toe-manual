@@ -5787,8 +5787,8 @@ itens:
     ficheiro: 010-sbd-manual/05-dependencias-sbom-sca/addon/00-catalogo-requisitos.md
     ancora: catálogo-dep---dependências-sbom-e-sca
     citacao:
-      pt: modelos base com versão, hash do artefacto e fonte (model registry, fine-tuning provenance)
-      en: base models with version, artefact hash and source (model registry, fine-tuning provenance)
+      pt: basta uma lista declarada, versionada no repositório, dos modelos, fornecedores e MCP servers, com versão
+      en: a declared list, versioned in the repository, of the models, vendors and MCP servers, with version, is enough
   falta: null
   razao_fora_de_ambito: null
   conflito: false

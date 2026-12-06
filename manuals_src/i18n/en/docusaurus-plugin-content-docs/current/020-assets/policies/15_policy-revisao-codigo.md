@@ -8,16 +8,16 @@ sidebar_position: 15
 translation:
   source_locale: pt
   source_path: 020-assets/policies/15_policy-revisao-codigo.md
-  source_sha256: 68289b1234a221e09c22494e269c95b46a2be13c982e7f46e003c3df7e05acac
-  source_commit: eb8480eaa295ffc913d1585164c9408cdb42e26b
-  target_sha256: e9c0f8cbb45aad35690cd8e503bc7c492537f6b0c0c8afd41a32fa10926914d6
+  source_sha256: b4ca0ea8cbe77490ca66c00f4c918d50e50a20f5456f63e3f702edc0fec39c6b
+  source_commit: 7fe631372690ed8137978ff56620f3227043d45a
+  target_sha256: 1ae4b4dc905a5ee3b3f96d0605a586118d1ef6c878f55ba2ce426e68bd77a4a0
   engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, discipline, provenance, role_tech_lead, sbdtoe_sbd, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 1242300918c450ee45119d249cdb72a718ed02c0fb103efc0f0427408fc75e6a
-  translated_at: 2026-12-06T16:36:44Z
-  stamped_at: 2026-12-06T16:36:44Z
+  translated_at: 2026-12-06T18:05:04Z
+  stamped_at: 2026-12-06T18:05:04Z
   reviewed_by: null
 ---
 
@@ -87,7 +87,7 @@ Each PR must be assessed against the following control points. The checklist mus
 - [ ] Logging without exposure of sensitive data
 
 ### 3.6 Cryptography and communications {#36-criptografia-e-comunicações}
-- [ ] Cryptographic algorithms approved by the organisation in security functions (no MD5, SHA-1, DES, RC4 for confidentiality, integrity against an adversary, authentication, signing, key exchange and derivation, password *hashing* or generation of unpredictable values); a use with no security function (*checksum* against accidental corruption, *cache*, ETag) is marked in the code and still does not support any security decision ([`ENC-003`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc))
+- [ ] Cryptographic algorithms approved by the organisation in security functions (no MD5, SHA-1 as a digest function, DES, RC4 for confidentiality, integrity against an adversary, authentication, signing, key exchange and derivation, password *hashing* or generation of unpredictable values); a use with no security function (*checksum* against accidental corruption, *cache*, ETag) is marked in the code and still does not support any security decision ([`ENC-003`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc))
 - [ ] The algorithm is not chosen by received data (for example, the `alg` of a *token*) and there is no silent fallback to a weaker mechanism
 - [ ] External communications over TLS; no disabled certificate validation
 

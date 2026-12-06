@@ -7,16 +7,16 @@ tags: [criptografia, ENC-003, ENC-010, primitivas, algoritmos, pós-quântica, a
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/02-requisitos-seguranca/addon/17-lista-referencia-primitivas.md
-  source_sha256: b37f5926da1abf0d994026eed7632b2270794172cbca03df904d18065cb59d85
-  source_commit: 69dcc3578b0650f2d999604b2be62f387ef1c78d
-  target_sha256: a63ec65f3f1eceb416366be9bbd0a7d57fe7729d7be95f678c8e4fa2308519b4
+  source_sha256: 164afc16cfce7689da18cec93558a5a84c69df70ee64f243e5d7e767a9f38f47
+  source_commit: 7fe631372690ed8137978ff56620f3227043d45a
+  target_sha256: faa95568dfe629eef90177746cd19dcc8fb533b6a18fe73dd2f1f599b395940b
   engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
-  glossary_keys: [framework_source_corpus, practitioner_manual, threat]
-  glossary_sha256: c8999686b22e629dc824a6a4464ec349c2e55e67bbf0d258cfcd3737f4ce7e8c
-  translated_at: 2026-12-06T16:36:27Z
-  stamped_at: 2026-12-06T16:36:27Z
+  glossary_keys: [avaliacao, framework_source_corpus, practitioner_manual, threat]
+  glossary_sha256: c733945675c639721793fc7b5bb558606441e3f92459e16c1b6baf6e2bb2e09c
+  translated_at: 2026-12-06T18:05:03Z
+  stamped_at: 2026-12-06T18:05:03Z
   reviewed_by: null
 ---
 
@@ -47,21 +47,28 @@ A **security function** is one of the following:
 
 ## The list {#a-lista}
 
-«Being phased out» means accepted today in existing systems, with a replacement plan; it is not chosen for new design.
+«Being phased out» means accepted today in existing systems, with a replacement plan; it is not chosen for new design. The primitives marked «quantum-vulnerable» are in «Approved»: they are chosen today, in new design as well, and the obligation to migrate them comes from [`ENC-010`](#exposição-temporal-e-horizonte-de-planeamento), when its condition is met, not from this list.
 
 | Function | Approved | Being phased out | Prohibited |
 |---|---|---|---|
-| Symmetric encryption | AES (128, 192 or 256 bits) in an authenticated mode (GCM, CCM) or ChaCha20-Poly1305; AES-256 when confidentiality must last many years | AES in CBC or CTR mode with a separate MAC | DES, 3DES, RC4, Blowfish; ECB mode; encryption without authentication |
+| Symmetric encryption | AES (128, 192 or 256 bits) in an authenticated mode (GCM, CCM) or ChaCha20-Poly1305, preferred; AES in CBC or CTR mode with authentication after encryption (*encrypt-then-MAC*); AES-256 when confidentiality must last many years | — | DES, 3DES, RC4, Blowfish; ECB mode; encryption without authentication |
 | *Hash* with a security function | SHA-256, SHA-384, SHA-512, SHA-3 family | — | MD5, SHA-1 |
-| Message authentication code | HMAC with SHA-256 or stronger; KMAC | HMAC-SHA-1 | MAC over MD5 |
-| Digital signature | ML-DSA (FIPS 204), SLH-DSA (FIPS 205) | ECDSA (P-256 or stronger), EdDSA (Ed25519, Ed448), RSA with 2048 bits or more (3072 in new design) — quantum-vulnerable | RSA with fewer than 2048 bits, DSA, signatures over MD5 or SHA-1 |
-| Key exchange and establishment | ML-KEM (FIPS 203), preferably combined with ECDH in a hybrid exchange | ECDH (P-256 or stronger, X25519), Diffie-Hellman with 2048 bits or more, RSA key transport — quantum-vulnerable | Diffie-Hellman or RSA with fewer than 2048 bits; exchanges without forward secrecy in new protocols |
+| Message authentication code | HMAC with SHA-256 or stronger; KMAC | HMAC-SHA-1, accepted where interoperability requires it (for example, TOTP one-time codes, RFC 6238, whose default algorithm is HMAC-SHA-1) | MAC over MD5 |
+| Digital signature | ML-DSA (FIPS 204), SLH-DSA (FIPS 205); ECDSA (P-256 or stronger), EdDSA (Ed25519, Ed448), RSA with 2048 bits or more (3072 in new design) — these three quantum-vulnerable: see `ENC-010` | — | RSA with fewer than 2048 bits, DSA, signatures over MD5 or SHA-1 |
+| Key exchange and establishment | ML-KEM (FIPS 203), preferably combined with ECDH in a hybrid exchange; ECDH (P-256 or stronger, X25519), Diffie-Hellman with 2048 bits or more (3072 in new design), RSA key transport — these three quantum-vulnerable: see `ENC-010` | — | Diffie-Hellman or RSA with fewer than 2048 bits; exchanges without forward secrecy in new protocols |
 | Key derivation | HKDF; derivation functions from the reference recommendations | — | Deriving keys with a plain *hash* of a password |
 | Password *hashing* | See [`ENC-004`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc): Argon2id, bcrypt, scrypt, PBKDF2 with adequate cost | — | Fast *hash* (MD5, SHA-1, plain SHA-256), with or without *salt*; reversible encryption |
 | Unpredictable values | Cryptographic generator of the operating system or of the cryptographic library | — | Non-cryptographic generators (the general-purpose `random` of programming languages) |
 | Transport protocol | TLS 1.3; TLS 1.2 only with AEAD suites and ephemeral exchange (ECDHE) | TLS 1.2 with other suites | SSL, TLS 1.0 and 1.1 (see [`ENC-001`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc)) |
 
-The primitives marked «quantum-vulnerable» are secure today against classical computers. They are «being phased out» because of the transition timetable: NIST deprecates them after 2030 and disallows them in its standards after 2035 (NIST IR 8547). When the information they protect must hold beyond the planning horizon, [`ENC-010`](#exposição-temporal-e-horizonte-de-planeamento) applies.
+The primitives marked «quantum-vulnerable» are secure today against classical computers, and the sources accept them in new design. The transition timetable is the one the sources set:
+- NIST deprecates them after 2030 and disallows them in its standards after 2035 (NIST IR 8547);
+- the BSI recommends classical signatures until the end of 2035 and classical key exchange on its own until the end of 2031 (2030 with very high protection requirements), and recommends hybrid key exchange for long-term confidentiality (TR-02102-1);
+- the EU coordinated roadmap completes the transition for high-risk use cases by the end of 2030 and for medium-risk ones by the end of 2035.
+
+So the list does not require replacing them now. When the information they protect must stay protected beyond the planning horizon, [`ENC-010`](#exposição-temporal-e-horizonte-de-planeamento) applies, and it asks for the assessment and the plan.
+
+**Where the sources diverge.** For Diffie-Hellman and RSA, NIST accepts 2048 bits (112 bits of security) and the BSI asks for at least 3000. The list follows NIST as the minimum and asks for 3072 bits in new design, which also meets the BSI. For SHA-1, the list is stricter than NIST: it prohibits it as a digest function in any security function, as the Manual already did. For AES in CBC or CTR, it follows the BSI and NIST, which accept them with authentication.
 
 ## Use without a security function {#uso-sem-função-de-segurança}
 

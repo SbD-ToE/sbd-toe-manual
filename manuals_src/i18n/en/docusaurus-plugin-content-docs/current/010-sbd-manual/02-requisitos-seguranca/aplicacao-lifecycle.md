@@ -7,16 +7,16 @@ genia: us-format-normalization
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/02-requisitos-seguranca/aplicacao-lifecycle.md
-  source_sha256: e734e30c54fb51cbdda264b83ff713de191d6de80c46242682655ba939404911
-  source_commit: 8fd561507400432022e064af48db50e98cdef1d8
-  target_sha256: faba799bb784516c55a1b1a3c2f838ae0faccc491bae61e23152e5d9b8a86073
+  source_sha256: b76cf4f36e5be2b733ca2ab615ef903a5b20f451fd2dafc805239bf50c6fb0cd
+  source_commit: 5e70deb97f4166ca1ecdad0754a3e65c264c5704
+  target_sha256: 1570203f8553b4df6be514bf44466c7a40f83369a44e38fd93c752c7577a7cfa
   engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, audit_trail, avaliacao, chapter_role, como_fazer, cycle_iteration, discipline, esquema_regime, eu_startups, framework_source_corpus, layer, lifecycle_phase, mapping, maturity, papel_suporte, provenance, requirement_runtime, risk_level, role_tech_lead, schema, slug_threat_modeling, threat, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: ddd3171eddc8fe4f32074d42f73a51607e62bb6a39f4aa37bc7ed2667e40328f
-  translated_at: 2026-12-06T16:36:27Z
-  stamped_at: 2026-12-06T16:36:27Z
+  translated_at: 2026-12-06T21:07:23Z
+  stamped_at: 2026-12-06T21:07:23Z
   reviewed_by: null
 ---
 
@@ -945,7 +945,7 @@ As a **DevOps / SRE** and **AppSec Engineer**, I want to **promptly remove the c
 
 **Artefacts & evidence.** Revocation record; evidence of the notification to users and dependants; artefact repository history showing the removal.  
 
-> **Reference:** For base images, the revocation of a *Golden Base Image* follows [Policy 24 §8](/sbd-toe/assets/policies/policy-golden-base-images) and [US-15 of Ch. 09](/sbd-toe/sbd-manual/containers-imagens/aplicacao-lifecycle#us-15---aprovação-depreciação-e-revogação-de-golden-base-images-catálogo-organizacional). When the compromise results from an incident, the response follows Ch. 12.
+> **Reference:** For base images, the revocation of a *Golden Base Image* follows [Policy 24 §8](/sbd-toe/assets/policies/policy-golden-base-images) and [US-15 of Ch. 09](/sbd-toe/sbd-manual/containers-imagens/aplicacao-lifecycle#us-15---aprovação-depreciação-e-revogação-de-golden-base-images-catálogo-organizacional). When the compromise results from an incident, the response follows Ch. 12. When it is the signing mechanism that stops being secure, every version signed with it is called into question, and the response is that of [Policy 32 §5.1](/sbd-toe/assets/policies/policy-irp#51-mecanismo-criptográfico-comprometido).
 
 **Proportionality L1–L3.**  
 | L1 | L2 | L3 |

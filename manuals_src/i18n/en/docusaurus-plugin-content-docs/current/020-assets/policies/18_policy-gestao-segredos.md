@@ -8,16 +8,16 @@ sidebar_position: 18
 translation:
   source_locale: pt
   source_path: 020-assets/policies/18_policy-gestao-segredos.md
-  source_sha256: 1b6c51165ac10336897fd1669270988288911f9d6847bba0868f7cf0e2946ed3
-  source_commit: d17eefb23a568084f422fdf640733e8892bb0880
-  target_sha256: 81a9c00b26eb70b49544a53584a4b45e83a1516f85f0beea169500dbe19c6e28
+  source_sha256: 9d2e3d3fa21258a815ec99dcdb97046062f9452cfdcd89eb5ed3e0fc26f3746e
+  source_commit: 5e70deb97f4166ca1ecdad0754a3e65c264c5704
+  target_sha256: 062db2a4f94d386c880ce636996810a2606b94d9ef88c16357bb512e682630ec
   engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [ai_service_vendor, audit_trail, chapter_role, cycle_iteration, eu_ai_deployer, eu_ai_high_risk_system, eu_ai_system, eu_startups, framework_source_corpus, gdpr_pseudonymisation, lifecycle_phase, practitioner_manual, requirement_runtime, role_juridico, role_tech_lead, sbdtoe_sbd, traceability]
   glossary_sha256: 308471ac19778dc8617e28966dbfe6ab54e7a6a755758ffd198265e70bf42aa6
-  translated_at: 2026-12-06T16:36:44Z
-  stamped_at: 2026-12-06T16:36:44Z
+  translated_at: 2026-12-06T21:07:27Z
+  stamped_at: 2026-12-06T21:07:27Z
   reviewed_by: null
 ---
 
@@ -141,6 +141,8 @@ When the exposure of a secret is suspected or confirmed:
 2. Issue a new secret and distribute it to the systems that depend on it
 3. Review the vault access logs to assess misuse during the exposure period
 4. Record the incident and notify in accordance with the Traceability Policy and the IRP process
+
+When what failed is not a secret but the cryptographic mechanism itself (broken algorithm, library flaw, weak random value generator), every key that depends on it is affected. The response is that of [Policy 32 §5.1](/sbd-toe/assets/policies/policy-irp#51-mecanismo-criptográfico-comprometido).
 
 ### 6.4 Key lifecycle and certificate inventory {#64-ciclo-de-vida-das-chaves-e-inventário-de-certificados}
 

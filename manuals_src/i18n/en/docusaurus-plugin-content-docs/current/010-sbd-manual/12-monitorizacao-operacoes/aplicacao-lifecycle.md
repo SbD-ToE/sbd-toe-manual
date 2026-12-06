@@ -7,16 +7,16 @@ genia: us-format-normalization
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/12-monitorizacao-operacoes/aplicacao-lifecycle.md
-  source_sha256: 4d0b76c99d35748d11e35cda142a73818816457e2c3873e5bbd9d50e0169de2c
-  source_commit: 8fd561507400432022e064af48db50e98cdef1d8
-  target_sha256: 67847ed8b2af1d89a99560d42162964c1760c50ccd6d23c312a10c7bd654430e
+  source_sha256: cd91df8fe83ba832024d0aaead4e7074308003fe7b2222943f4e08ea6dda88a7
+  source_commit: 5e70deb97f4166ca1ecdad0754a3e65c264c5704
+  target_sha256: bf5ed5f1d09e9cb072452a0b7bca1d8e6255c3ffebfe31034f3420f37a7a648c
   engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
-  glossary_keys: [alcada, audit_trail, chapter_role, como_fazer, cycle_iteration, deterministic, eu_ai_high_risk_system, eu_ai_system, eu_startups, framework_source_corpus, lifecycle_phase, llm, mapping, mcp_reading_programa, papel_suporte, piso_limiar, piso_relacao, plain_rag, practitioner_manual, programme_line, requirement_runtime, risk_level, role_juridico, threat, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
-  glossary_sha256: 1765bcdf326ce63ba5b010d045e4564b9d3f20e9457f75b4679b6c59ff7ee355
-  translated_at: 2026-12-06T16:36:37Z
-  stamped_at: 2026-12-06T16:36:37Z
+  glossary_keys: [alcada, audit_trail, avaliacao, chapter_role, como_fazer, cycle_iteration, deterministic, eu_ai_high_risk_system, eu_ai_system, eu_startups, framework_source_corpus, lifecycle_phase, llm, mapping, mcp_reading_programa, papel_suporte, piso_limiar, piso_relacao, plain_rag, practitioner_manual, programme_line, requirement_runtime, risk_level, role_juridico, threat, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
+  glossary_sha256: 35d4a81448612de8005b34a3ced0090abbe02771bd97704c011e4f08f34fb095
+  translated_at: 2026-12-06T21:07:25Z
+  stamped_at: 2026-12-06T21:07:25Z
   reviewed_by: null
 ---
 
@@ -1050,6 +1050,9 @@ As **DevOps/SRE**, with the **Developer**, I want to migrate stored data when th
 - **Given** that the migration ends
   **When** no data depends on the old key any longer
   **Then** the old key is destroyed, with a record (Policy 18 §6.4)
+- **Given** that the mechanism protecting stored data is declared compromised (incident under [Policy 32 §5.1](/sbd-toe/assets/policies/policy-irp#51-mecanismo-criptográfico-comprometido))
+  **When** the emergency migration starts
+  **Then** the data and signatures that still must hold migrate first, in the order given by the assessment of historical exposure, without waiting for the plan's deadline; what may already have been captured is recorded in that assessment, because re-encrypting does not protect copies that have already left
 
 **Checklist.**
 - [ ] At L2/L3: data migration plan with method, owner and deadline
@@ -1072,6 +1075,7 @@ As **DevOps/SRE**, with the **Developer**, I want to migrate stored data when th
 |------|---------|-------------|-----|
 | Change | Change of algorithm of a key that protects stored data | DevOps/SRE + Developer | Plan before the change |
 | Operations | Execution and completion of the migration | DevOps/SRE | Within the plan's deadline |
+| Incident | Mechanism in use declared compromised | DevOps/SRE + Developer, under the Incident Commander | Incident priorities and deadlines (Policy 32 §5.1) |
 
 **Useful links.** [`ENC-007` and `ENC-002`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc) · [Policy 18 §6.4 — Key lifecycle](/sbd-toe/assets/policies/policy-gestao-segredos#64-ciclo-de-vida-das-chaves-e-inventário-de-certificados)
 

@@ -7,16 +7,16 @@ genia: us-format-normalization
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/14-governanca-contratacao/aplicacao-lifecycle.md
-  source_sha256: dc36db4fb300d53138d9a7887194c7de3aa477e335efafd6c8ec33e6a60c7732
-  source_commit: eb8480eaa295ffc913d1585164c9408cdb42e26b
-  target_sha256: 99ef723bde8d714d55f1d5fb499a041acfbe68db5a383af6b1152e363552a6f0
+  source_sha256: 4590920d8557e8f2a904544e828d6e5ea4fc021b33396179236bb2d59d8e9c19
+  source_commit: 23039fc3a6de752c4dd4fe83bd1e03261cfe9e58
+  target_sha256: 367d0ab0166d39ee4e8f02fbfb43572442de9d0066b6cf021b033fc11141aa6d
   engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, audit_trail, avaliacao, chapter_role, como_fazer, cra_actively_exploited_vulnerability, cycle_iteration, eu_startups, lifecycle_phase, maturity, mcp_reading_programa, nis2_significant_incident, papel_suporte, practitioner_manual, programme_line, provenance, requirement_runtime, risk_level, role_juridico, role_procurement, role_rh_peopleops, role_tech_lead, sbdtoe_sbd, slug_threat_modeling, threat, traceability, transversal, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 6317d1df5c40b0020380a44b5a2cb68b4b00fa65cc30421084885be2baa483df
-  translated_at: 2026-12-06T16:36:40Z
-  stamped_at: 2026-12-06T16:36:40Z
+  translated_at: 2026-12-06T21:07:26Z
+  stamped_at: 2026-12-06T21:07:26Z
   reviewed_by: null
 ---
 
@@ -1150,11 +1150,15 @@ As **Procurement Officer**, with the **AppSec Engineer**, I want to obtain from 
 - **Given** a supplier declaration
   **When** it is assessed
   **Then** what is declared is distinguished from what has been verified, and the decision is recorded
+- **Given** the purchase of long-lived equipment or components with a hardware root of trust, in an L3 application
+  **When** the supplier is assessed
+  **Then** it declares how the root-of-trust mechanism is swapped (for example, a dual root or *hash*-based *firmware* signing), and the answer feeds into the purchase decision
 
 **Checklist.**
 - [ ] External cryptographic services identified with interface and owner (L1+)
 - [ ] At L3: CBOM or cryptographic declaration from the supplier
 - [ ] At L3: supplier migration plan when it supports a function of the `ENC-010`
+- [ ] At L3: declaration of how the root-of-trust mechanism is swapped, when purchasing long-lived equipment or components
 - [ ] Declared and verified distinguished in the validation record
 - [ ] Information handed over to the organisation's migration programme, where one exists
 
@@ -1165,7 +1169,7 @@ As **Procurement Officer**, with the **AppSec Engineer**, I want to obtain from 
 **Proportionality L1–L3.**
 | L1 | L2 | L3 |
 |----|----|----|
-| External dependencies identified with an owner | Same, in the CBOM | Same + CBOM or cryptographic declaration from the supplier and migration plan where applicable |
+| External dependencies identified with an owner | Same, in the CBOM | Same + CBOM or cryptographic declaration from the supplier and migration plan where applicable; root-of-trust swap declared for long-lived equipment |
 
 **Integration into the SDLC.**
 | Phase | Trigger | Responsible | SLA |
@@ -1206,7 +1210,7 @@ As **Procurement Officer**, with the **AppSec Engineer**, I want to obtain from 
 | Formal exceptions with approval authorities | Mandatory (formal record; approval authority of Policy 05 §6) | Mandatory | Mandatory |
 | Contractual clauses | Mandatory (minimum clauses) | Mandatory; prior notification of changes recommended (SaaS and API) | Mandatory + audits; prior notification of changes recommended (SaaS and API) |
 | Continuous supplier validation | Optional | Mandatory (annual) | Mandatory |
-| Cryptographic dependencies on suppliers (US-24) | Identified, with an owner | Same, in the CBOM | Same + CBOM or cryptographic declaration and migration plan where applicable |
+| Cryptographic dependencies on suppliers (US-24) | Identified, with an owner | Same, in the CBOM | Same + CBOM or cryptographic declaration and migration plan where applicable; root-of-trust swap declared for long-lived equipment |
 | Organisational traceability | Basic | Mandatory | Mandatory |
 | Governance KPIs | Mandatory (basic: minimum compliance KPIs and annual reporting, Policy 35 §2) | Mandatory | Mandatory |
 | Formal supplier validation flow | Mandatory (questionnaire or checklist) | Mandatory | Mandatory + SBOM, CBOM or cryptographic declaration, incident notification SLA and formal right to audit |

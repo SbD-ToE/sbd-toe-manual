@@ -7,16 +7,16 @@ tags: [criptografia, ENC-003, ENC-010, primitivas, algoritmos, pós-quântica, a
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/02-requisitos-seguranca/addon/17-lista-referencia-primitivas.md
-  source_sha256: 164afc16cfce7689da18cec93558a5a84c69df70ee64f243e5d7e767a9f38f47
-  source_commit: 7fe631372690ed8137978ff56620f3227043d45a
-  target_sha256: faa95568dfe629eef90177746cd19dcc8fb533b6a18fe73dd2f1f599b395940b
+  source_sha256: 2c5aa499b762baa916666d6e5528630f5dd5ca87b5256dee4460497ad7ee36b9
+  source_commit: 23039fc3a6de752c4dd4fe83bd1e03261cfe9e58
+  target_sha256: 0060fe636d679809983ca85ad37f2fab01f5f4f9760d4bad08ead558b4e64ba5
   engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [avaliacao, framework_source_corpus, practitioner_manual, threat]
   glossary_sha256: c733945675c639721793fc7b5bb558606441e3f92459e16c1b6baf6e2bb2e09c
-  translated_at: 2026-12-06T18:05:03Z
-  stamped_at: 2026-12-06T18:05:03Z
+  translated_at: 2026-12-06T21:07:22Z
+  stamped_at: 2026-12-06T21:07:22Z
   reviewed_by: null
 ---
 
@@ -47,14 +47,14 @@ A **security function** is one of the following:
 
 ## The list {#a-lista}
 
-«Being phased out» means accepted today in existing systems, with a replacement plan; it is not chosen for new design. The primitives marked «quantum-vulnerable» are in «Approved»: they are chosen today, in new design as well, and the obligation to migrate them comes from [`ENC-010`](#exposição-temporal-e-horizonte-de-planeamento), when its condition is met, not from this list.
+«Being phased out» means accepted today in existing systems, with a replacement plan; it is not chosen for new design, unless the row says that interoperability requires it. The primitives marked «quantum-vulnerable» are in «Approved»: they are chosen today, in new design as well, and the obligation to migrate them comes from [`ENC-010`](#exposição-temporal-e-horizonte-de-planeamento), when its condition is met, not from this list.
 
 | Function | Approved | Being phased out | Prohibited |
 |---|---|---|---|
 | Symmetric encryption | AES (128, 192 or 256 bits) in an authenticated mode (GCM, CCM) or ChaCha20-Poly1305, preferred; AES in CBC or CTR mode with authentication after encryption (*encrypt-then-MAC*); AES-256 when confidentiality must last many years | — | DES, 3DES, RC4, Blowfish; ECB mode; encryption without authentication |
 | *Hash* with a security function | SHA-256, SHA-384, SHA-512, SHA-3 family | — | MD5, SHA-1 |
-| Message authentication code | HMAC with SHA-256 or stronger; KMAC | HMAC-SHA-1, accepted where interoperability requires it (for example, TOTP one-time codes, RFC 6238, whose default algorithm is HMAC-SHA-1) | MAC over MD5 |
-| Digital signature | ML-DSA (FIPS 204), SLH-DSA (FIPS 205); ECDSA (P-256 or stronger), EdDSA (Ed25519, Ed448), RSA with 2048 bits or more (3072 in new design) — these three quantum-vulnerable: see `ENC-010` | — | RSA with fewer than 2048 bits, DSA, signatures over MD5 or SHA-1 |
+| Message authentication code | HMAC with SHA-256 or stronger; KMAC | HMAC-SHA-1, accepted where interoperability requires it, in new design as well (for example, TOTP one-time codes, RFC 6238, whose default algorithm is HMAC-SHA-1 and which authenticator apps expect) | MAC over MD5 |
+| Digital signature | ML-DSA (FIPS 204), SLH-DSA (FIPS 205); LMS and XMSS (NIST SP 800-208), for *firmware* signing and similar cases, with signing in a hardware module; ECDSA (P-256 or stronger), EdDSA (Ed25519, Ed448), RSA with 2048 bits or more (3072 in new design) — these three quantum-vulnerable: see `ENC-010` | — | RSA with fewer than 2048 bits, DSA, signatures over MD5 or SHA-1 |
 | Key exchange and establishment | ML-KEM (FIPS 203), preferably combined with ECDH in a hybrid exchange; ECDH (P-256 or stronger, X25519), Diffie-Hellman with 2048 bits or more (3072 in new design), RSA key transport — these three quantum-vulnerable: see `ENC-010` | — | Diffie-Hellman or RSA with fewer than 2048 bits; exchanges without forward secrecy in new protocols |
 | Key derivation | HKDF; derivation functions from the reference recommendations | — | Deriving keys with a plain *hash* of a password |
 | Password *hashing* | See [`ENC-004`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc): Argon2id, bcrypt, scrypt, PBKDF2 with adequate cost | — | Fast *hash* (MD5, SHA-1, plain SHA-256), with or without *salt*; reversible encryption |
@@ -86,6 +86,15 @@ So that review and SAST can tell it apart from a mistake, the use is marked in t
 SAST treats the mark as an approved false positive. No formal exception under [Policy 05](/sbd-toe/assets/policies/policy-gestao-excecoes) is needed: the mark is a statement that can be verified in code review.
 
 **When the use changes in nature.** A use marked as having no security function loses that status the moment it comes to support a security decision. The typical case is an MD5 *checksum* published alongside a file to detect corrupted downloads. If the code starts using that *checksum* to decide whether the file is trusted before running it, MD5 is now protecting against an adversary, and falls under the prohibition. Code review asks, for each marked use, whether this still holds.
+
+## Readiness, agility and resilience {#preparação-agilidade-e-resiliência}
+
+The post-quantum transition is the most visible case, but it is not the only reason to change cryptography. There are three different capabilities, and each answers a question:
+- **Post-quantum readiness.** What the application does about a known threat, with a public timetable. It is the assessment and the plan of [`ENC-010`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc), described in the next section.
+- **Cryptographic agility.** How much it costs to swap an algorithm or a parameter, whatever the reason. It is the swap point of [`ENC-003`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc) and of the [«Cryptographic swap point»](/sbd-toe/sbd-manual/arquitetura-segura/recomendacoes-avancadas#ponto-de-troca-criptografico) pattern.
+- **Cryptographic resilience.** What the application does on the day a mechanism in use falls without warning: a broken algorithm, a flaw in a library, a weak random value generator. It includes dealing with the exposure that has already happened. It is the incident of [Policy 32 §5.1](/sbd-toe/assets/policies/policy-irp#51-mecanismo-criptográfico-comprometido).
+
+The three are linked. Readiness deals with a known threat, with time to plan. Agility is what makes it possible to respond quickly when there is no such time: an application that swaps the algorithm by configuration responds to an incident in hours, and one that has it scattered through the code needs a project. Neither of the two undoes past exposure. Post-quantum cryptography does not protect what has already been captured, nor does it protect against the next discovery. That is why resilience includes assessing what was exposed and reviewing the trust decisions taken with the mechanism that fell.
 
 ## Temporal exposure and planning horizon {#exposição-temporal-e-horizonte-de-planeamento}
 
@@ -125,6 +134,7 @@ These milestones are planning facts, not predictions of the threat. Using RSA or
 | NIST FIPS 203, 204 and 205 (August 2024) | ML-KEM, ML-DSA and SLH-DSA |
 | NIST IR 8547, *Transition to Post-Quantum Cryptography Standards* (October 2026) | Deprecation timetable for vulnerable algorithms |
 | NIST SP 800-131A | Transition of algorithms and key sizes |
+| NIST SP 800-208, *Recommendation for Stateful Hash-Based Signature Schemes* (October 2020) | LMS and XMSS, stateful *hash*-based signatures, for long-lived *firmware* |
 | BSI TR-02102-1 | Recommendations on algorithms and key sizes, including hybrid key exchange |
 | NIS Cooperation Group, *A Coordinated Implementation Roadmap for the Transition to Post-Quantum Cryptography* (2025) | European timetable, cryptographic inventories and CBOM |
 | Commission Recommendation of 11 April 2024, C(2024) 2393 | Origin of the European coordinated roadmap |

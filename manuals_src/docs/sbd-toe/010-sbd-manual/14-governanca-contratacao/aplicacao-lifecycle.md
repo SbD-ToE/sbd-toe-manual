@@ -603,7 +603,7 @@ Como **Procurement Officer + AppSec Engineer**, quero **reavalia e reaprovar for
 **Critérios de aceitação (BDD).**  
 - **Dado** um fornecedor ativo com contrato vigente  
   **Quando** chega data de revisão agendada (calendário) ou evento crítico ocorre (incidente, CVE crítico, mudança SLA)  
-  **Então** fornecedor é reavaliado com questionário atualizado, evidência técnica validada (SBOM, SLA compliance, mudanças) e decisão é formalizada  
+  **Então** fornecedor é reavaliado com questionário atualizado, evidência técnica validada (SBOM e, em L3, CBOM ou declaração criptográfica; SLA compliance; mudanças) e decisão é formalizada  
 
 **Critérios de aceitação (DoD).**  
 - [ ] Calendário de revisão de fornecedores definido e comunicado (anual para L1 e L2, semestral para L3, ou por evento crítico)  

@@ -233,7 +233,7 @@ Os níveis são cumulativos: L3 inclui todos os itens L2+, que incluem todos os 
 | 9.07 | Fornecedores e terceiros têm due diligence de segurança realizado antes de contrato (política de segurança, gestão de vulnerabilidades, incidentes nos últimos 12 meses) | **L1+** | pol-33 |
 | 9.08 | Contratos com fornecedores incluem cláusulas SbD-ToE (notificação de incidentes, proibição de subcontratação sem aprovação, rescisão por incumprimento) | **L1+** | pol-33 |
 | 9.09 | Offboarding de fornecedores e colaboradores inclui revogação de todos os acessos no próprio dia em saídas planeadas, em ≤ 2 horas em saídas não planeadas e de imediato por causa de segurança | **S** | pol-33 |
-| 9.10 | Fornecedores L3 entregam SBOM por release e relatórios de testes de segurança periódicos | **L3** | pol-33 |
+| 9.10 | Fornecedores L3 entregam SBOM por release, com CBOM ou declaração criptográfica, e relatórios de testes de segurança periódicos | **L3** | pol-33 |
 | 9.11 | Existe Security Champion com formação específica, com participação activa em comunidade de champions (reuniões mensais) | **L3** | pol-37 |
 | 9.12 | Exercícios práticos de segurança são realizados periodicamente (labs, CTF ou tabletop de incidente) | **L3** | pol-37 |
 

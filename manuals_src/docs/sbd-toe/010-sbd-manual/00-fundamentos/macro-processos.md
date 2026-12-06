@@ -414,7 +414,7 @@ Aplica-se à **pessoa num papel** (colaborador, *owner* de segurança, aprovador
 ### Papéis {#papéis-3}
 
 - **Dono do processo:** GRC / Compliance — garante que exceções são registadas, aprovadas e temporárias, e que a cadeia de autoridade é verificável; consolida o registo organizacional.
-- **Participantes:** Gestão Executiva / CISO (responsabilidade final pela governação; aprovação nas alçadas da Política 05 §6; *mandate* A4); AppSec Engineer (avaliação de risco na cadeia de autoridade; aprovação técnica; *approver* A2+); Scrum Master / Team Lead (responsável técnico em L1; *approver* A1); Product Owner (aceitação de risco; autoriza *releases* só com critérios cumpridos); Security Champion (*owner* de segurança por aplicação; em função de RH, preparação de terceiros pré-acesso); Developer (proponente de exceção); Fornecedores / Terceiros (cumprem cláusulas, entregam evidência, submetem-se a validação); Auditores Internos e Externos (verificam a cadeia de autoridade retida).
+- **Participantes:** Gestão Executiva / CISO (responsabilidade final pela governação; aprovação nas alçadas da Política 05 §6; *mandate* A4); AppSec Engineer (avaliação de risco na cadeia de autoridade; aprovação técnica; *approver* A2+); Scrum Master / Team Lead (responsável técnico em L1; *approver* A1); Product Owner (aceitação de risco; define os critérios de aceitação da *release*); Security Champion (*owner* de segurança por aplicação; em função de RH, preparação de terceiros pré-acesso); Developer (proponente de exceção); Fornecedores / Terceiros (cumprem cláusulas, entregam evidência, submetem-se a validação); Auditores Internos e Externos (verificam a cadeia de autoridade retida).
 
 ### Pontos de controlo {#pontos-de-controlo-3}
 

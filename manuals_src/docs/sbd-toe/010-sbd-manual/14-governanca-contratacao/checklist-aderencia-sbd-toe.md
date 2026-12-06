@@ -107,7 +107,7 @@ Os níveis são cumulativos: L3 inclui todos os itens L2+, que incluem todos os 
 | 3.07 | Excepções de CVE têm tipo explícito (not affected / fix not available / fix deferred / risk accepted), controlo compensatório e TTL conforme nível | **S** | pol-12 |
 | 3.08 | O SLA de triagem de CVE é respeitado: Crítico ≤ 24h, Alto ≤ 48h; com indício de exploração ativa ≤ 4h | **S** | pol-12 |
 | 3.09 | Existe processo de actualização automática de dependências (Renovate, Dependabot ou equivalente) activo e configurado | **L2+** | pol-13 |
-| 3.10 | SBOM é assinado digitalmente; em L3, a assinatura é verificada no deploy | **L2+** | pol-11 |
+| 3.10 | SBOM é assinado digitalmente e a assinatura é verificada antes do deploy (bloqueio do deploy em caso de falha: obrigatório em L3, recomendado em L2) | **L2+** | pol-11 |
 | 3.11 | Proveniência completa está registada (SLSA attestation ou equivalente) | **L3** | pol-11 |
 | 3.12 | Findings médios de SCA bloqueiam o pipeline | **L3** | pol-10 |
 
@@ -184,7 +184,7 @@ Os níveis são cumulativos: L3 inclui todos os itens L2+, que incluem todos os 
 | 7.02 | SLAs de resolução de findings estão definidos por severidade e os findings são acompanhados contra esses SLAs | **L1+** | pol-19 |
 | 7.03 | Falsos positivos de severidade Alta/Crítica têm evidência técnica e aprovação de AppSec antes de serem descartados | **S** | pol-19 |
 | 7.04 | DAST está integrado em ambiente de staging com cobertura dos endpoints prioritários | **L2+** | pol-01, pol-19 |
-| 7.05 | Existe gate de pré-release que agrega SAST/DAST/SCA/secret detection com resultado APROVADO/REJEITADO antes de qualquer deploy a produção | **L1+** | pol-20, pol-26 |
+| 7.05 | Existe gate de pré-release que agrega os gates de segurança do nível (SAST, SCA e secret detection; DAST a partir de L2) com resultado APROVADO/REJEITADO antes de qualquer deploy a produção | **L1+** | pol-20, pol-26 |
 | 7.06 | Findings em aberto acima do limiar do gate que os detetou bloqueiam a release, salvo excepção formal activa (em L1: altos ou críticos em SAST, SCA e IaC, críticos em imagens; em L2: altos ou críticos) | **L1+** | pol-20 |
 | 7.07 | A aprovação de release está formalmente registada: quem aprovou, quando, referência ao gate report | **L1+** | pol-26 |
 | 7.08 | Aplicações L3 têm pentest realizado antes da primeira colocação em produção | **L3** | pol-36 |

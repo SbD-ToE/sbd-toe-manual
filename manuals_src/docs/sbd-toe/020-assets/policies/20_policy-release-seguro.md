@@ -20,7 +20,7 @@ O objetivo desta política é garantir que:
 - Cada release tem uma checklist de segurança verificada e registada
 - O gate de segurança pré-release é automático e produz um resultado binário (Aprovado/Rejeitado)
 - A decisão de go/no-go é tomada por pessoa com autoridade adequada e registada com identidade e timestamp
-- O artefacto promovido a produção é imutável - é o mesmo que passou pelos testes, não uma nova build
+- O artefacto promovido a produção é imutável - é o mesmo que passou pelos testes, não uma nova build (obrigatório em L2 e L3; recomendado em L1, onde o digest verificado é obrigatório: §6)
 - A rastreabilidade commit→pipeline→release é verificável em qualquer momento
 
 ---
@@ -117,9 +117,9 @@ A aprovação deve ser registada com:
 
 ## 6. Imutabilidade do artefacto {#6-imutabilidade-do-artefacto}
 
-O artefacto promovido a produção deve ser exatamente o mesmo que passou por todos os testes - não uma nova build do mesmo código:
+O artefacto promovido a produção deve ser exatamente o mesmo que passou por todos os testes - não uma nova build do mesmo código (obrigatório em L2 e L3; recomendado em L1, onde a identificação por digest é obrigatória: Política 25 §3):
 
-- [ ] A promoção consiste em mover o artefacto já construído e testado para produção, não em reconstruir
+- [ ] A promoção consiste em mover o artefacto já construído e testado para produção, não em reconstruir (L2/L3; recomendado em L1)
 - [ ] O artefacto é identificado por digest ou hash imutável, não apenas por tag
 - [ ] A assinatura do artefacto é verificada no início do processo de deploy
 - [ ] Qualquer rebuild implica reiniciar o ciclo completo de testes

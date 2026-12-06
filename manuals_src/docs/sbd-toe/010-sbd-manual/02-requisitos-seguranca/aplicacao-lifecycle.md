@@ -852,7 +852,7 @@ Como **AppSec Engineer** e **Tech Lead**, quero que cada agente AI A2+ declare a
 **Proporcionalidade L1–L3.**  
 | L1 | L2 | L3 |
 |----|----|----|
-| Não obrigatório (A2+ apenas fora de produção) | Intent declaration obrigatória em A2+ | Intent declaration obrigatória + reconciliação auditada por release |
+| Recomendado (A2+ apenas fora de produção) | Intent declaration obrigatória em A2+ | Intent declaration obrigatória + reconciliação auditada por release |
 
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |

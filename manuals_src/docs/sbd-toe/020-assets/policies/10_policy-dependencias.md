@@ -80,7 +80,7 @@ Todas as dependências devem ser fixadas a versões específicas (pinning) de fo
 
 | Nível | Requisito de pinning |
 |---|---|
-| L1 | Recomendado; pelo menos lock file gerado e versionado |
+| L1 | Obrigatório; lock file gerado e versionado, com integridade por hash (`DEP-003`) |
 | L2 | Obrigatório; versão exata no manifesto ou lock file versionado no repositório |
 | L3 | Obrigatório; versão exata e hash de integridade sempre que o ecossistema suportar |
 

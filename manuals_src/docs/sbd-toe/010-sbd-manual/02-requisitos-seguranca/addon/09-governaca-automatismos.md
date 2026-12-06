@@ -133,14 +133,14 @@ Descida de nível (e.g. A2 → A1) é sempre legítima e não exige justificaç�
 
 Estes requisitos são **transversais** aos capítulos 03 (Threat Modeling), 04 (Arquitetura), 06 (Desenvolvimento), 07 (CI/CD), 10 (Testes), 12 (Monitorização) e 14 (Governança). Não substituem requisitos existentes — adicionam a camada agentic específica.
 
-Convenções: ✔ requisito obrigatório para este nível; - não aplicável ou não obrigatório a este nível.
+Convenções: ✔ requisito obrigatório para este nível; rec. recomendado para este nível, não obrigatório; - não aplicável ou não obrigatório a este nível.
 
 | ID | Requisito | L1 | L2 | L3 | Descrição |
 |---|---|:--:|:--:|:--:|---|
 | **REQ-AGN-001** | *Mandate registado e versionado* | ✔ | ✔ | ✔ | Cada agente em uso operacional (A1+) tem *mandate* documentado e versionado em VCS contendo: identidade, nível de autonomia, escopo de *tools* permitidas, ambientes onde opera, *owner* humano, periodicidade de revisão. Sem *mandate* válido o agente não opera além de A0. Operacionalizado por [Policy 38 — Mandates de agentes AI](/sbd-toe/assets/policies/policy-mandates-agentes). |
 | **REQ-AGN-002** | *Nível de autonomia classificado por contexto* | ✔ | ✔ | ✔ | Cada uso de agente declara o nível A0–A4 aplicável ao contexto específico (projecto × ambiente × tarefa). Mudança de contexto re-avalia o nível. A4 só com *mandate* assinado pelo `CISO` e auditoria calendarizada. |
-| **REQ-AGN-003** | *Kill-switch operacional documentado e testado* | - | ✔ | ✔ | Para agentes A2+, existe mecanismo documentado para interromper a operação imediatamente (revogar credenciais, terminar sessão, isolar runtime). O *kill-switch* é exercitado em sandbox/staging pelo menos uma vez por trimestre (A3) ou por mês (A4); resultado registado. |
-| **REQ-AGN-004** | *Intent declaration antes de tool-call destrutivo* | - | ✔ | ✔ | Em agentes A2+, antes de cada *tool call* com efeito destrutivo ou *side-effectful* (apagar, escrever externo, rotacionar segredos, *commit/push*, *deploy*), o agente declara à infraestrutura (log estruturado, *audit event*) **o que vai fazer e porquê**, antes de o fazer. O gate audita *intent* vs *acção real* a posteriori. |
+| **REQ-AGN-003** | *Kill-switch operacional documentado e testado* | rec. | ✔ | ✔ | Para agentes A2+, existe mecanismo documentado para interromper a operação imediatamente (revogar credenciais, terminar sessão, isolar runtime). O *kill-switch* é exercitado em sandbox/staging pelo menos uma vez por trimestre (A3) ou por mês (A4); resultado registado. |
+| **REQ-AGN-004** | *Intent declaration antes de tool-call destrutivo* | rec. | ✔ | ✔ | Em agentes A2+, antes de cada *tool call* com efeito destrutivo ou *side-effectful* (apagar, escrever externo, rotacionar segredos, *commit/push*, *deploy*), o agente declara à infraestrutura (log estruturado, *audit event*) **o que vai fazer e porquê**, antes de o fazer. O gate audita *intent* vs *acção real* a posteriori. |
 
 > 💡 **Onde aterram estes requisitos.** [`REQ-AGN-001`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#req-agn) é instrumentado pela Policy 38 e referenciado em Cap. 14. [`REQ-AGN-002`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#req-agn) é declarado no *mandate* (Policy 38) e validado por *guardrails* em Cap. 04 ([`ARC-015`](/sbd-toe/sbd-manual/arquitetura-segura/addon/catalogo-requisitos-arquitetura#arc-015)). [`REQ-AGN-003`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#req-agn) aterra no Cap. 04 (arquitetura do *kill-switch*) e Cap. 12 (telemetria que o dispara). [`REQ-AGN-004`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#req-agn) aterra no Cap. 04 (mecanismo) e Cap. 12 (sinal audit).
 
@@ -148,7 +148,7 @@ Convenções: ✔ requisito obrigatório para este nível; - não aplicável ou 
 
 | Nível de risco | Requisitos mínimos | Notas operacionais |
 |---|---|---|
-| **L1** | [`REQ-AGN-001`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#req-agn), [`REQ-AGN-002`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#req-agn) | A2+ permitido apenas em ambientes não-produtivos; em produção limitar a A0/A1 |
+| **L1** | [`REQ-AGN-001`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#req-agn), [`REQ-AGN-002`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#req-agn); recomendados: `REQ-AGN-003` e `REQ-AGN-004` | A2+ permitido apenas em ambientes não-produtivos; em produção limitar a A0/A1 |
 | **L2** | [`REQ-AGN-001`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#req-agn), [`REQ-AGN-002`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#req-agn), [`REQ-AGN-003`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#req-agn), [`REQ-AGN-004`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#req-agn) | A3 em produção apenas para tarefas com *revert* demonstrado; A4 fora de scope típico |
 | **L3** | Todos + auditoria trimestral do registo de *mandates* | A4 apenas com *mandate* assinado pelo `CISO` e revisão GRC; preferência por A2 mesmo em automações maduras |
 

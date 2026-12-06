@@ -48,7 +48,7 @@ Antes de iniciar qualquer deploy em staging ou produção, o pipeline deve verif
 | Gate de segurança pré-release com resultado APROVADO | Obrigatório | Obrigatório | Obrigatório |
 
 :::warning
-Um artefacto reconstruído a partir do mesmo código não é equivalente ao artefacto que passou pelos testes - dependências podem ter mudado, variáveis de ambiente de build podem diferir. O deploy deve sempre usar o artefacto original testado, identificado pelo seu digest.
+Um artefacto reconstruído a partir do mesmo código não é equivalente ao artefacto que passou pelos testes - dependências podem ter mudado, variáveis de ambiente de build podem diferir. O deploy identifica sempre o artefacto pelo seu digest; em L2 e L3 usa obrigatoriamente o artefacto original testado, e em L1 isso é recomendado (tabela acima).
 :::
 
 ---
@@ -163,7 +163,7 @@ Em L2/L3, funcionalidades de risco podem ser activadas de forma controlada via f
 
 | Role | Responsabilidade |
 |---|---|
-| Developer | Garantir que o artefacto é o mesmo que passou pelos testes; não fazer deploy manual fora do pipeline |
+| Developer | Garantir que o artefacto é o mesmo que passou pelos testes (obrigatório em L2/L3; recomendado em L1); não fazer deploy manual fora do pipeline |
 | DevOps / SRE | Configurar pipeline de deploy; implementar estratégia de rollout; configurar monitorização pós-deploy |
 | AppSec Engineer | Verificar gates de segurança antes de aprovação; definir thresholds de rollout; rever configurações de deploy |
 | Tech Lead | Aprovar o deploy em todos os níveis (§4); coordenar rollback se necessário |

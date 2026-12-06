@@ -1151,7 +1151,7 @@ Como **AppSec Engineer**, com o **GRC / Compliance**, quero publicar um canal de
 | Repositório de conformidade por app | Básico | Obrigatório | Obrigatório |
 | Designação formal de owners de segurança | Obrigatório | Obrigatório | Obrigatório |
 | Validação periódica de conformidade | Anual | Semestral | Trimestral |
-| KPIs de maturidade e reporta executiva | Básico | Obrigatório | Obrigatório |
+| KPIs de maturidade e reporta executiva | Obrigatório (básico: KPIs mínimos de conformidade e reporte anual, Política 35 §2) | Obrigatório | Obrigatório |
 | Modelo formal de governação | Obrigatório (modelo aprovado pela direção, com as alçadas das Políticas 05 §6 e 03 §7) | Obrigatório | Obrigatório |
 | Checklist centralizado por capítulo | Básico | Obrigatório | Obrigatório |
 | Reavaliação de fornecedores pós-onboarding | Anual | Anual / evento crítico | Semestral / evento crítico |

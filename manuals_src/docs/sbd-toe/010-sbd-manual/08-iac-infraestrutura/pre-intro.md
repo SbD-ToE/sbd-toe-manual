@@ -90,7 +90,7 @@ Cada organização deve adaptá-lo à sua realidade, seguindo uma metodologia cl
 1. Inventariar *stacks* e *providers* usados  
 2. Classificar riscos (L1–L3)  
 3. Selecionar requisitos aplicáveis  
-4. Definir thresholds/gates (falhas High/Critical bloqueiam em L2/L3)  
+4. Definir thresholds/gates (falhas High/Critical bloqueiam em L1 e L2; Medium ou superior em L3: Política 21 §4.2)  
 5. Especificar evidências esperadas (logs, `plan`, SBOM, assinaturas)  
 6. Automatizar validações (linters, policies, proveniência)  
 7. Governar exceções (registo, prazo, compensações, dupla aprovação em L3)  

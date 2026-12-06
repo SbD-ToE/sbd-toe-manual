@@ -10,7 +10,7 @@ sidebar_label: Checklist de Revisão
 
 # Checklist de Revisão Periódica - Governança e Contratação
 
-Este checklist aplica-se a **projetos, aplicações ou contratos** com impacto técnico e visa validar a aplicação prática das práticas prescritas no Capítulo 14 - Governança e Contratação (`GOV-001` a `GOV-012`).
+Este checklist aplica-se a **projetos, aplicações ou contratos** com impacto técnico e visa validar a aplicação prática das práticas prescritas no Capítulo 14 - Governança e Contratação (`GOV-001` a `GOV-017`).
 
 > 📌 Deve ser usado em revisões formais, auditorias internas, milestones de projeto ou ciclos de revalidação técnica.
 

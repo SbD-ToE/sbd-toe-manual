@@ -335,7 +335,7 @@ Como **Product Owner**, quero **estabelecer critérios de aceitação de seguran
 **Proporcionalidade por risco.**  
 | Nível | Política |
 |---|---|
-| L1 | Checklist simples + bloqueio High/Critical |
+| L1 | Checklist simples + bloqueio pelos limiares dos *gates* que agrega (High/Critical em SAST, SCA e IaC; Critical em imagens) |
 | L2 | Bloqueio High/Critical |
 | L3 | Nenhum Critical em release; não há exceção (Políticas 03 §7 e 05 §6) |
 
@@ -1197,7 +1197,7 @@ O objetivo é calibrar testes de acordo com a criticidade da aplicação:
 | Regressões | Casos críticos | Por findings | Obrigatório |
 | PenTesting | N/A | Anual + após alteração de arquitectura significativa | Anual + pré-produção obrigatório |
 | **Gestão findings** | **Backlog simples com SLA por severidade** | **Centralizado com SLA** | **Centralizado + auditoria** |
-| Release | Checklist simples + bloqueio High/Critical | Bloqueio High/Critical | Nenhum Critical; sem exceção (Políticas 03 §7 e 05 §6) |
+| Release | Checklist simples + bloqueio pelos limiares dos *gates* que agrega (High/Critical em SAST, SCA e IaC; Critical em imagens) | Bloqueio High/Critical | Nenhum Critical; sem exceção (Políticas 03 §7 e 05 §6) |
 | Confirmação da deteção | Recomendado (eventos P1) | Recomendado em cada DAST | Recomendado em cada DAST e em cada pentest |
 | Cobertura real e limitações | Recomendado | Obrigatório (TST-007) | Obrigatório + threshold de cobertura DAST bloqueante (Política 19 §3) |
 

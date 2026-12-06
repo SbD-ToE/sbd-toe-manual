@@ -32,7 +32,7 @@ A segurança da entrega contínua depende da capacidade de **detetar automaticam
 
 2. **Validação contra requisitos definidos no Capítulo 02**  
    - O pipeline deve verificar se o código cumpre requisitos de segurança aplicáveis;
-   - Aplicações L2 e L3 devem ter *gates* de segurança definidos como critérios formais.
+   - Os *gates* de segurança bloqueiam em todos os níveis (`CIC-004`); em L2 e L3 são definidos como critérios formais.
 
 3. **Rejeição automática de código que viole critérios mínimos**  
    - A build deve falhar se forem detetadas funções inseguras, bibliotecas desatualizadas ou segredos embebidos;
@@ -52,8 +52,8 @@ A segurança da entrega contínua depende da capacidade de **detetar automaticam
 
 | Nível | Requisitos obrigatórios                              | Requisitos reforçados                                     |
 |-------|--------------------------------------------------------|------------------------------------------------------------|
-| **L1** | SAST e secrets scanning básicos integrados             | -                                                          |
-| **L2** | Falha da build se critérios mínimos forem violados     | Linters IaC; análise de containers e dependências          |
+| **L1** | SAST, SCA, lint e secrets scanning integrados como *gates* bloqueantes (`CIC-004`) | -                                                          |
+| **L2** | Critérios dos *gates* formalizados e documentados      | Linters IaC; análise de containers e dependências          |
 | **L3** | Política formal de findings; rastreabilidade por commit| Cobertura total; validação formal com gates de segurança   |
 
 ---

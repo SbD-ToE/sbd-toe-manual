@@ -122,11 +122,11 @@ Em L3, recomenda-se rotação de reviewers para evitar pontos cegos sistemático
 
 A revisão humana complementa - não substitui - a análise automática. O pipeline deve executar, antes ou durante o PR, as seguintes verificações automáticas:
 
-| Verificação | Quando executa | Bloqueia merge em L2/L3? |
+| Verificação | Quando executa | Bloqueia o merge? |
 |---|---|---|
-| Linters de segurança (ESLint Security, Bandit, etc.) | A cada push no PR | Sim, para findings críticos |
-| SAST (Semgrep, CodeQL, SonarQube) | A cada push no PR | Sim, para findings High/Critical |
-| Secret detection (TruffleHog, Gitleaks) | A cada push no PR | Sim, para qualquer finding |
+| Linters de segurança (ESLint Security, Bandit, etc.) | A cada push no PR | Em L2/L3, sim, para findings críticos (em L1 os linters são recomendados: Política 17 §4.1) |
+| SAST (Semgrep, CodeQL, SonarQube) | A cada push no PR | Sim, em todos os níveis, para findings High/Critical (Medium ou superior em L3) |
+| Secret detection (TruffleHog, Gitleaks) | A cada push no PR | Sim, em todos os níveis, para qualquer finding |
 | SCA (dependências novas) | Quando manifesto é alterado | Sim, conforme Política de Dependências |
 
 Os resultados das verificações automáticas devem ser visíveis no PR (comentário ou status check) antes de o reviewer iniciar a revisão humana.

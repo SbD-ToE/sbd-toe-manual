@@ -131,7 +131,7 @@ Onde necessário, o texto distingue explicitamente:
 - **Referência:** [Cap. 02 - Requisitos de Segurança](/sbd-toe/sbd-manual/requisitos-seguranca/intro), [Cap. 04 - Arquitetura Segura](/sbd-toe/sbd-manual/arquitetura-segura/intro)
 
 #### 3.6 Higiene Cibernética e Formação {#36-higiene-cibernética-e-formação}
-- **O que:** formação de funções técnicas e de terceiros com acesso (TRN-001, TRN-002, TRN-007)
+- **O que:** formação de funções técnicas e de terceiros com acesso (TRN-001, TRN-002, TRN-007; para terceiros, recomendada em L1)
 - **Como:** Programa de formação contínua, simulações
 - **Lacuna declarada:** sensibilização calendarizada e práticas de ciber-higiene para todo o pessoal não técnico e para o órgão de direção.
 - **Trilho:** Presenças, materiais, avaliações

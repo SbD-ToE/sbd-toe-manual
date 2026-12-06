@@ -114,8 +114,8 @@ itens:
     ficheiro: 020-assets/policies/20_policy-release-seguro.md
     ancora: 51-critérios-de-bloqueio-automático-no-go
     citacao:
-      pt: Existir finding Critical ou High em aberto sem exceção formal válida
-      en: There is an open Critical or High finding without a valid formal exception
+      pt: finding em aberto acima do limiar do gate que o detetou
+      en: an open finding above the threshold of the gate that detected it
   - tipo: requisito
     alvo: DEP-001
     niveis: [L1, L2, L3]
@@ -301,8 +301,8 @@ itens:
     ficheiro: 020-assets/policies/20_policy-release-seguro.md
     ancora: 51-critérios-de-bloqueio-automático-no-go
     citacao:
-      pt: Existir finding Critical ou High em aberto sem exceção formal válida
-      en: There is an open Critical or High finding without a valid formal exception
+      pt: finding em aberto acima do limiar do gate que o detetou
+      en: an open finding above the threshold of the gate that detected it
   - tipo: acrescento
     alvo: CTX-CRA-R02
   falta:
@@ -3318,8 +3318,8 @@ itens:
     ficheiro: 020-assets/policies/20_policy-release-seguro.md
     ancora: 51-critérios-de-bloqueio-automático-no-go
     citacao:
-      pt: Existir finding Critical ou High em aberto sem exceção formal válida
-      en: There is an open Critical or High finding without a valid formal exception
+      pt: finding em aberto acima do limiar do gate que o detetou
+      en: an open finding above the threshold of the gate that detected it
   - tipo: requisito
     alvo: TST-005
     niveis: [L2, L3]
@@ -5033,8 +5033,8 @@ itens:
     ficheiro: 020-assets/policies/20_policy-release-seguro.md
     ancora: 51-critérios-de-bloqueio-automático-no-go
     citacao:
-      pt: Existir finding Critical ou High em aberto sem exceção formal válida
-      en: There is an open Critical or High finding without a valid formal exception
+      pt: finding em aberto acima do limiar do gate que o detetou
+      en: an open finding above the threshold of the gate that detected it
   - tipo: politica
     rotulo:
       pt: Política 19 §4.3

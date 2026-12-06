@@ -52,21 +52,21 @@ Cada linha é uma atividade de verificação prescrita num capítulo. As colunas
 | SCA — *vulnerability verdict* com bloqueio por severidade | Análise (lookup) | Base de CVE | [Cap. 05](/sbd-toe/sbd-manual/dependencias-sbom-sca/intro) | ✔ | ✔ | ✔ | `DEP-002` |
 | Verificação de versões fixas e integridade de dependências | Análise (policy) | Regra (*lockfile*, *hash*) | [Cap. 05](/sbd-toe/sbd-manual/dependencias-sbom-sca/intro) | ✔ | ✔ | ✔ | `DEP-003`, `DEP-004` |
 | Rastreabilidade SBOM → CVE → correção | Análise (lookup) | Base de CVE | [Cap. 05](/sbd-toe/sbd-manual/dependencias-sbom-sca/intro) | — | ✔ | ✔ | `DEP-010` |
-| Inventário e proveniência de dependências AI/ML (AI BOM) | Análise (sem oráculo) | Inventário | [Cap. 05](/sbd-toe/sbd-manual/dependencias-sbom-sca/intro) | — | ✔ | ✔ | `DEP-011`, `DEP-012` |
-| Versão *pinned* e *providers* AI aprovados (anti *rug-pull*) | Análise (policy) | Política (versão fixa / lista aprovada) | [Cap. 05](/sbd-toe/sbd-manual/dependencias-sbom-sca/intro) | — | ✔ | ✔ | `DEP-013`, `DEP-014` |
+| Inventário e proveniência de dependências AI/ML (AI BOM) | Análise (sem oráculo) | Inventário | [Cap. 05](/sbd-toe/sbd-manual/dependencias-sbom-sca/intro) | rec. | ✔ | ✔ | `DEP-011`, `DEP-012` |
+| Versão *pinned* e *providers* AI aprovados (anti *rug-pull*) | Análise (policy) | Política (versão fixa / lista aprovada) | [Cap. 05](/sbd-toe/sbd-manual/dependencias-sbom-sca/intro) | ✔ `DEP-013`; rec. `DEP-014` | ✔ | ✔ | `DEP-013`, `DEP-014` |
 | Secrets scanning no código e no pipeline | Análise (policy) | Regra (padrões de segredo) | [Cap. 06](/sbd-toe/sbd-manual/desenvolvimento-seguro/intro) | ✔ | ✔ | ✔ | `IAC-011`, `CIC-003` |
 | *Gates* de segurança bloqueantes antes de promoção (SAST, SCA, lint, secrets) | Análise (policy) | Política de pipeline | [Cap. 07](/sbd-toe/sbd-manual/cicd-seguro/intro) | ✔ | ✔ | ✔ | `CIC-004` |
 | Verificação de integridade e proveniência de artefactos (assinatura, *hash*) | Análise (policy) | Política (assinatura / proveniência) | [Cap. 07](/sbd-toe/sbd-manual/cicd-seguro/intro) | — | ✔ | ✔ | `CIC-007` |
 | Verificação de *triggers* e fontes autorizadas do pipeline | Análise (policy) | Regra de fonte autorizada | [Cap. 07](/sbd-toe/sbd-manual/cicd-seguro/intro) | ✔ | ✔ | ✔ | `CIC-002` |
 | IaC scanning (tfsec, checkov) obrigatório em pipeline | Análise (policy) | Regra / *baseline* de configuração | [Cap. 08](/sbd-toe/sbd-manual/iac-infraestrutura/intro) | ✔ | ✔ | ✔ | `IAC-003` |
 | *Policy-as-code* — *enforcement* automático de políticas (OPA/Rego, Sentinel) | Análise (policy) | Política codificada | [Cap. 08](/sbd-toe/sbd-manual/iac-infraestrutura/intro) | — | — | ✔ | `IAC-009` |
-| Verificação de *plan* aprovado antes de *apply* | Análise (policy) | Regra de aprovação | [Cap. 08](/sbd-toe/sbd-manual/iac-infraestrutura/intro) | — | ✔ | ✔ | `IAC-007` |
+| Verificação de *plan* aprovado antes de *apply* | Análise (policy) | Regra de aprovação | [Cap. 08](/sbd-toe/sbd-manual/iac-infraestrutura/intro) | ✔ | ✔ | ✔ | `IAC-007` |
 | Deteção de *drift* entre IaC e estado real | Deteção em runtime | Sinal vs. estado declarado | [Cap. 08](/sbd-toe/sbd-manual/iac-infraestrutura/intro) | — | ✔ | ✔ | `IAC-012` |
 | Scanning de vulnerabilidades em imagens de container | Análise (lookup) | Base de CVE | [Cap. 09](/sbd-toe/sbd-manual/containers-imagens/intro) | ✔ | ✔ | ✔ | `CNT-002` |
 | SBOM por imagem publicada | Análise (sem oráculo) | Inventário | [Cap. 09](/sbd-toe/sbd-manual/containers-imagens/intro) | — | ✔ | ✔ | `CNT-008` |
 | Verificação de assinatura e proveniência de imagens (Cosign/Notary) | Análise (policy) | Política de assinatura | [Cap. 09](/sbd-toe/sbd-manual/containers-imagens/intro) | — | ✔ | ✔ | `CNT-007` |
 | *Admission control* — *policy-as-code* sobre containers (OPA/Gatekeeper, Kyverno) | Análise (policy) | Política codificada | [Cap. 09](/sbd-toe/sbd-manual/containers-imagens/intro) | — | ✔ | ✔ | `CNT-009` |
-| Verificação de *hardening* de container (não-root, *readonly FS*, *capabilities*) | Análise (policy) | Regra / *baseline* de configuração | [Cap. 09](/sbd-toe/sbd-manual/containers-imagens/intro) | rec. | ✔ | ✔ | `CNT-004`, `CNT-005`, `CNT-006` |
+| Verificação de *hardening* de container (não-root, *readonly FS*, *capabilities*) | Análise (policy) | Regra / *baseline* de configuração | [Cap. 09](/sbd-toe/sbd-manual/containers-imagens/intro) | ✔ `CNT-004`; — `CNT-005`, `CNT-006` | ✔ | ✔ | `CNT-004`, `CNT-005`, `CNT-006` |
 | DAST em *staging* antes de promoção | Teste | Comportamental (dinâmico) | [Cap. 10](/sbd-toe/sbd-manual/testes-seguranca/intro) | — | ✔ | ✔ | `TST-005` |
 | IAST instrumentado em *staging* | Teste | Comportamental (runtime instrumentado) | [Cap. 10](/sbd-toe/sbd-manual/testes-seguranca/intro) | — | — | ✔ | `TST-010` |
 | Fuzzing de componentes de processamento de input complexo | Teste | Comportamental (input adversarial) | [Cap. 10](/sbd-toe/sbd-manual/testes-seguranca/intro) | — | — | ✔ | `TST-009` |

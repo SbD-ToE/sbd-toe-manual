@@ -345,7 +345,7 @@ Como **DevOps / SRE** e **AppSec Engineers**, quero **aprovação formal de `ter
   **Então** o pipeline executa `terraform plan` e anexa output legível no comentário do PR.  
 - **Dado** o plan é revisto  
   **Quando** não há alterações inesperadas  
-  **Então** recebe aprovação explícita dos reviewers da Política 22 §4.2 para o ambiente e o nível (em produção: Tech Lead + DevOps / SRE em L1; DevOps / SRE + AppSec Engineer em L2 e L3), sem self-approval.  
+  **Então** recebe aprovação explícita dos reviewers da Política 22 §4.2 para o ambiente e o nível (em produção: um aprovador distinto do autor, Tech Lead ou DevOps / SRE, em L1; DevOps / SRE + AppSec Engineer em L2 e L3), sem self-approval.  
 - **Dado** um `apply` agendado numa aplicação L3  
   **Quando** corresponde a ambiente crítico (staging/prod)  
   **Então** requer **dupla aprovação** (DevOps / SRE + AppSec Engineer) e, em produção, **janela de mudança** (Política 22 §4.2 e §7).
@@ -363,7 +363,7 @@ PR com plan anexado, comentários de aprovação, logs de gate em pipeline, tril
 **⚖️ Proporcionalidade.**
 | Nível | Obrigatório? | Ajustes |
 |---|---:|---|
-| L1 | Sim (produção) | Plan anexado em PR; aprovação obrigatória em produção (Tech Lead + DevOps / SRE) e recomendada em staging (Tech Lead) |
+| L1 | Sim (produção) | Plan anexado em PR; aprovação obrigatória em produção (um aprovador distinto do autor: Tech Lead ou DevOps / SRE) e recomendada em staging (Tech Lead) |
 | L2 | Sim | Plan + aprovação por DevOps / SRE (staging) ou DevOps / SRE + AppSec Engineer (produção) |
 | L3 | Sim | Plan + dupla aprovação (DevOps / SRE + AppSec Engineer) + janela de mudança em produção (Política 22 §4.2 e §7) |
 
@@ -531,7 +531,7 @@ Como **DevOps / SRE** e **AppSec Engineers**, quero **emitir credenciais tempor�
 **Critérios de aceitação (BDD).**
 - **Dado** um *commit* ou *pipeline* de IaC  
   **Quando** o scan automatizado de segredos corre  
-  **Então** deteta segredos em código, no histórico Git e em variáveis de pipeline (Política 21 §4.2; IAC-011) e, em L2/L3, um finding bloqueia o merge (Política 18 §3).  
+  **Então** deteta segredos em código, no histórico Git e em variáveis de pipeline (Política 21 §4.2; IAC-011) e um finding bloqueia o merge em todos os níveis (Políticas 17 §4.1 e 18 §3).  
 - **Dado** um *pipeline* de IaC de uma aplicação L2/L3  
   **Quando** necessita aceder ao *provider*  
   **Então** obtém **token efémero** via OIDC, com *scope* mínimo e **TTL ≤ 1h**; em L2, onde a plataforma não suporta OIDC/workload identity, usa segredo de vida curta com rotação.  
@@ -559,7 +559,7 @@ Política de segredos; configuração OIDC; *logs* de emissão/expiração.
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
 |---|---|---|---|
-| CI/CD | Commit ou execução de pipeline de IaC | DevOps / SRE + AppSec Engineers | Scan de segredos a cada execução; em L2/L3, finding bloqueia o merge |
+| CI/CD | Commit ou execução de pipeline de IaC | DevOps / SRE + AppSec Engineers | Scan de segredos a cada execução; um finding bloqueia o merge |
 | CI/CD | Pipeline de IaC que necessita aceder ao provider | DevOps / SRE + AppSec Engineers | Em L2/L3: token efémero via OIDC com scope mínimo e TTL ≤ 1h (em L2, onde a plataforma não suporta OIDC/workload identity, segredo de vida curta com rotação) |
 | Operação | Expiração do token | DevOps / SRE + AppSec Engineers | Em L2/L3: sem reutilização nem escalada após a expiração |
 
@@ -659,7 +659,7 @@ Como **GRC / Compliance**, **AppSec Engineers** e **Auditores Internos**, quero 
 **Critérios de aceitação (BDD).**
 - **Dado** uma alteração a `prod`  
   **Quando** o *plan* é aprovado  
-  **Então** o *apply* ocorre só com as aprovações da Política 22 §4.2 (Tech Lead + DevOps / SRE em L1; DevOps / SRE + AppSec Engineer em L2; os mesmos, em dupla aprovação, em L3).  
+  **Então** o *apply* ocorre só com as aprovações da Política 22 §4.2 (um aprovador distinto do autor, Tech Lead ou DevOps / SRE, em L1; DevOps / SRE + AppSec Engineer em L2; os mesmos, em dupla aprovação, em L3).  
 - **Dado** um *apply* aprovado para `prod` numa aplicação L3  
   **Quando** é agendado  
   **Então** ocorre **apenas** na janela de mudança autorizada, comunicada e registada antes da execução (Política 22 §7).
@@ -676,14 +676,14 @@ Calendário de mudança; registos de aprovação; *logs* de *apply*.
 **⚖️ Proporcionalidade.**
 | Nível | Obrigatório? | Ajustes |
 |---|---:|---|
-| L1 | Sim (produção) | Aprov. Tech Lead + DevOps / SRE |
+| L1 | Sim (produção) | Aprov. Tech Lead ou DevOps / SRE (um aprovador, distinto do autor) |
 | L2 | Sim | Aprov. DevOps / SRE + AppSec Engineer |
 | L3 | Sim | Dupla aprov. DevOps / SRE + AppSec Engineer + janela de mudança (Política 22 §4.2 e §7) |
 
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
 |---|---|---|---|
-| Deploy / Operação | `plan` aprovado para uma alteração em `prod` | Tech Lead + DevOps / SRE (L1); DevOps / SRE + AppSec Engineer (L2/L3), conforme a Política 22 §4.2 | `apply` só com as aprovações da Política 22 §4.2; em L3, só na janela autorizada |
+| Deploy / Operação | `plan` aprovado para uma alteração em `prod` | Tech Lead ou DevOps / SRE (L1); DevOps / SRE + AppSec Engineer (L2/L3), conforme a Política 22 §4.2 | `apply` só com as aprovações da Política 22 §4.2; em L3, só na janela autorizada |
 
 ---
 

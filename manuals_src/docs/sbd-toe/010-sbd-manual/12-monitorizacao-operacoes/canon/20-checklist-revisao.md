@@ -11,7 +11,7 @@ tags: [checklist, controlo, validacao, monitorizacao, deteccao, resposta, health
 # Checklist de Revisão - Capítulo 12: Monitorização e Operações
 
 Este checklist aplica-se a todas as aplicações que requeiram capacidade de **logging estruturado, alertas automáticos, correlação de eventos, sinais de saúde operacional e resposta a incidentes**.
-Serve como instrumento de verificação binária e auditável da **adoção prática das prescrições do Capítulo 12** (`OPS-001` a `OPS-015`), permitindo:
+Serve como instrumento de verificação binária e auditável da **adoção prática das prescrições do Capítulo 12** (`OPS-001` a `OPS-017`), permitindo:
 
 - Controlo contínuo da aplicação proporcional das práticas de monitorização;
 - Verificação sistemática por projeto ou aplicação;

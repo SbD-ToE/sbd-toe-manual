@@ -131,7 +131,7 @@ Ligação a outros capítulos:
 |-------------------------------|----------------------------|--------------------------------------------|--------------------------------------------------|
 | SBOM                          | Básico por build           | Completo por release, assinado (Política 11 §5.1) | Assinado + verificação de integridade            |
 | SCA                           | Bloqueio High/Critical     | Bloqueio High/Critical                      | Bloqueio Medium+                                 |
-| Pinning                       | Recomendado                | Obrigatório                                 | Obrigatório + proveniência verificada            |
+| Pinning                       | Obrigatório                | Obrigatório                                 | Obrigatório + proveniência verificada            |
 | Exceções                      | Simples                    | Formais + revisão periódica                 | Formais + validação executiva                    |
 | Repositório interno           | Recomendado                | Obrigatório                                 | Obrigatório + assinatura/verificação              |
 | Bibliotecas copiadas locais   | Proibidas (política)       | Auditoria periódica                         | Enforcement em CI/CD                              |

@@ -54,7 +54,7 @@ As seguintes práticas são **proibidas** independentemente do nível de critici
 | Segredos de produção acessíveis em ambientes de desenvolvimento | Exposição desnecessária; risco de fuga via ambiente menos controlado |
 
 :::warning
-A deteção de segredos hardcoded em código ou configuração deve ser automatizada no pipeline (secret detection). Qualquer finding bloqueia o merge em L2/L3, independentemente da severidade dos restantes gates.
+A deteção de segredos hardcoded em código ou configuração deve ser automatizada no pipeline (secret detection). Qualquer finding bloqueia o merge em todos os níveis (Política 17 §4.1), independentemente da severidade dos restantes gates.
 :::
 
 ---

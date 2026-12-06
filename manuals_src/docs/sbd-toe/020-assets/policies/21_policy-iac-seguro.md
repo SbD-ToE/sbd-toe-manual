@@ -118,7 +118,7 @@ Antes de qualquer apply em ambientes de staging ou produção:
 |---|---|---|---|
 | Plan gerado no pipeline (não localmente) | Obrigatório em produção; recomendado em staging | Obrigatório | Obrigatório |
 | Output do plan legível anexado ao PR | Obrigatório em produção; recomendado em staging | Obrigatório | Obrigatório |
-| Plan revisto por DevOps/SRE antes de apply | Obrigatório em produção; recomendado em staging | Obrigatório | Obrigatório |
+| Plan revisto antes de apply pelos reviewers da Política 22 §4.2 | Obrigatório em produção; recomendado em staging | Obrigatório | Obrigatório |
 | Plan revisto por AppSec Engineer (impacto de segurança) | Não aplicável | Recomendado | Obrigatório |
 | Plan assinado antes de apply (L3) | Não aplicável | Não aplicável | Obrigatório |
 | Apply bloqueado sem aprovação explícita em staging/prod | Obrigatório em produção; recomendado em staging (Política 22 §2) | Obrigatório | Obrigatório (dupla aprovação) |

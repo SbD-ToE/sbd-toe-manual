@@ -41,7 +41,7 @@ O pipeline deve incluir um job `release-security-gate` executado antes de qualqu
 
 - [ ] Agrega os resultados de todos os gates de segurança do ciclo de build (SAST, SCA, DAST, secret detection)
 - [ ] Verifica que nenhum finding bloqueante está em aberto sem exceção formal aprovada
-- [ ] Verifica que o SBOM está gerado e assinado (L2/L3)
+- [ ] Verifica que o SBOM está gerado (todos os níveis) e assinado (L2/L3)
 - [ ] Verifica que o artefacto candidato tem assinatura válida (L2/L3)
 - [ ] Produz um relatório de resultado binário: **APROVADO** ou **REJEITADO**
 - [ ] Arquiva o relatório como artefacto imutável da release (ligado à tag/versão)
@@ -90,7 +90,7 @@ Se a release for aprovada com findings em aberto (com exceção formal), deve ex
 A promoção a produção é automaticamente bloqueada se:
 
 - O gate automático pré-release retornar estado REJEITADO
-- Existir finding Critical ou High em aberto sem exceção formal válida
+- Existir, sem exceção formal válida, finding em aberto acima do limiar do gate que o detetou (Política 17 §4): em L1, High ou Critical em SAST, SCA e scanner IaC e Critical em imagens; em L2, High ou Critical; em L3, Medium ou superior
 - O artefacto candidato não tiver assinatura válida (L2/L3)
 - O SBOM não estiver gerado para esta versão
 - O DAST não tiver sido executado em staging para esta release candidata (L2/L3)
@@ -103,7 +103,7 @@ Mesmo quando o gate automático retorna APROVADO, a promoção a produção requ
 |---|---|---|
 | L1 | Tech Lead | Comentário ou PR de release aprovado |
 | L2 | Tech Lead + AppSec Engineer | Registo formal no sistema de release ou PR de deploy aprovado |
-| L3 | Tech Lead + AppSec Engineer (dupla aprovação) | Registo formal com identidade, timestamp e referência ao gate report |
+| L3 | Tech Lead + AppSec Engineer + Security Officer (ou CISO delegado), em dupla aprovação (Política 26 §4.1) | Registo formal com identidade, timestamp e referência ao gate report |
 
 A aprovação deve ser registada com:
 

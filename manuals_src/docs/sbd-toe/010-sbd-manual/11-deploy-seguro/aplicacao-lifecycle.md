@@ -170,7 +170,7 @@ Como **AppSec Engineer**, quero **definir *gates* automáticos e *thresholds* no
 **Proporcionalidade L1–L3.**  
 | L1 | L2 | L3 |
 |----|----|----|
-| Bloqueio High/Critical | Bloqueio High/Critical | Bloqueio Medium+ |
+| Bloqueio pelos limiares dos *gates* que agrega (High/Critical em SAST, SCA e IaC; Critical em imagens) | Bloqueio High/Critical | Bloqueio Medium+ |
 | Aprovação antes da promoção: Tech Lead (*go* e *deploy*) | *Go*: Tech Lead + AppSec Engineer; *deploy*: Tech Lead + DevOps / SRE | *Go*: Tech Lead + AppSec Engineer + Security Officer (ou CISO delegado); *deploy*: Tech Lead + DevOps / SRE + AppSec Engineer |
 
 **Integração no SDLC.**  
@@ -966,7 +966,7 @@ A proporcionalidade permite adaptar rigor sem comprometer segurança:
 |---------|----|----|----|
 | Deploy de artefactos assinados | *Hash* verificado obrigatório (assinatura recomendada) + rejeição automática | Assinatura obrigatória + rejeição automática | Assinatura obrigatória + rejeição automática |
 | Validação em *staging* | Opcional | Obrigatório | Obrigatório |
-| *Gates* de aprovação | Bloqueio High/Critical | Bloqueio High/Critical | Bloqueio Medium+ |
+| *Gates* de aprovação | Bloqueio pelos limiares dos *gates* que agrega (High/Critical em SAST, SCA e IaC; Critical em imagens) | Bloqueio High/Critical | Bloqueio Medium+ |
 | *Rollback* | Manual + testado anualmente | Automatizado + testado trimestralmente | Automatizado + testado trimestralmente |
 | Rastreabilidade | Completa | Completa | Completa + auditoria |
 | Monitorização | Básica | Crítica | Completa + resposta automática |

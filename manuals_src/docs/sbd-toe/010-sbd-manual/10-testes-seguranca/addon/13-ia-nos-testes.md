@@ -219,7 +219,7 @@ O mesmo vale para um **componente AI/ML em produção sem nível de autonomia** 
 - **Eval suite vive em VCS** ao lado do código que opera o agente. Mudanças à suite seguem o mesmo *code review* que mudanças ao código.
 - **Corre em CI** antes do *merge* de mudanças a *system prompts*, *skill files*, *agent files*, ou após *bump* da versão do modelo. Falha bloqueia o *merge* (ou descida de nível de autonomia até estar resolvido).
 - **Resultados arquivados** com `eval_run_id` ligado a `mandate_ref` — auditoria pode reconstruir que versão da suite confirmou que nível de autonomia.
-- **Cobertura proporcional ao nível de autonomia** declarado no *mandate*. Subir nível sem *eval suite* à medida é proibido (cross-link Policy 38 §5.4).
+- **Cobertura proporcional ao nível de autonomia** declarado no *mandate*. Subir nível sem *eval suite* à medida é proibido (Política 19 §7.2).
 
 #### Anti-padrões {#anti-padrões}
 

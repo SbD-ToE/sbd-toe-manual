@@ -46,7 +46,7 @@ Este modelo aplica-se a:
 
 ## ✅ Validação obrigatória {#-validação-obrigatória}
 
-Todos os terceiros com acesso técnico devem:
+Em L2 e L3, todos os terceiros com acesso técnico devem cumprir os quatro pontos seguintes. Em L1, o trilho formativo e o quiz são recomendados; o termo de responsabilidade e confidencialidade e o registo são obrigatórios em todos os níveis (`TRN-007`).
 
 - ✅ Confirmar leitura e compreensão dos materiais
 - ✅ Realizar **quiz de validação de conhecimento** com resultado ≥ 80%

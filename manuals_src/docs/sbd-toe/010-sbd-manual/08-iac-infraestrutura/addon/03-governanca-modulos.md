@@ -74,7 +74,7 @@ A organização **deve garantir**, no mínimo:
 | **Módulos internos**     | Repositório central versionado, CI/CD obrigatório, releases imutáveis      |
 | **Módulos externos**     | Referência com versão fixa ou digest (`?ref=v1.2.3` ou SHA)                |
 | **Fontes confiáveis**    | Allowlist explícita (ex.: `registry.terraform.io/org/`, `github.com/org/`) |
-| **Controlo de versões**  | Proibir `main`, `latest` e ranges abertos em L2/L3                         |
+| **Controlo de versões**  | Proibir `main`, `latest` e ranges abertos em todos os níveis (`IAC-004`)    |
 | **Integridade**          | Verificação de hash/digest quando aplicável                                |
 | **Aprovação**            | Associação explícita a análise de risco e decisão de aprovação             |
 | **Validação automática** | Lint, segurança e documentação antes de `publish`                          |

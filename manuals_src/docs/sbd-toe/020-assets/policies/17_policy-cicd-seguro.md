@@ -74,7 +74,7 @@ Os seguintes gates devem ser configurados no pipeline, com thresholds documentad
 - Um gate desativado ou com threshold reduzido temporariamente deve ser registado como exceção formal
 
 :::warning
-Gates configurados em modo "warn-only" (sem bloqueio) em L2/L3 não cumprem esta política, exceto durante período de exceção formalmente aprovado com data de expiração definida.
+Gates configurados em modo "warn-only" (sem bloqueio), num nível em que as tabelas acima mandam bloquear, não cumprem esta política, exceto durante período de exceção formalmente aprovado com data de expiração definida.
 :::
 
 ---
@@ -100,7 +100,7 @@ O pipeline deve implementar separação física ou lógica entre ambientes (dese
 | Ambientes separados com credenciais distintas | Recomendado | Obrigatório | Obrigatório |
 | Promoção a staging requer CI verde + gates OK | Recomendado | Obrigatório | Obrigatório |
 | Promoção a produção requer aprovação humana | Obrigatório | Obrigatório | Obrigatório (dupla aprovação) |
-| Promoção a produção usa artefacto imutável do build (não rebuild) | Obrigatório | Obrigatório | Obrigatório |
+| Promoção a produção usa artefacto imutável do build (não rebuild) | Recomendado (o digest verificado é obrigatório: Política 25 §3) | Obrigatório | Obrigatório |
 | Rollback automático disponível em caso de falha de health check | Recomendado | Obrigatório | Obrigatório |
 
 A identidade que executa o deploy em produção deve ter permissões mínimas - o pipeline nunca deve ter acesso de escrita em infraestrutura de desenvolvimento e produção simultaneamente.

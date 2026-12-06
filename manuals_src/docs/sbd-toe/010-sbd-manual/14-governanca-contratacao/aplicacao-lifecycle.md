@@ -247,7 +247,7 @@ Como **Gestão Executiva**, quero **definir e monitorizar KPIs de governação**
 **Proporcionalidade.**  
 | L1 | L2 | L3 |
 |----|----|----|
-| Básico | Obrigatório | Obrigatório |
+| Obrigatório (básico: KPIs mínimos de conformidade e reporte anual, Política 35 §2) | Obrigatório | Obrigatório |
 
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
@@ -490,7 +490,7 @@ Como **CISO + Gestão Executiva**, quero **consolidar e reportar KPIs de governa
 **Proporcionalidade.**  
 | L1 | L2 | L3 |
 |----|----|----|
-| Básico | Obrigatório | Obrigatório |
+| Obrigatório (básico: KPIs mínimos de conformidade e reporte anual, Política 35 §2) | Obrigatório | Obrigatório |
 
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
@@ -1145,7 +1145,7 @@ Como **AppSec Engineer**, com o **GRC / Compliance**, quero publicar um canal de
 | Cláusulas contratuais | Obrigatório (cláusulas mínimas) | Obrigatório; notificação prévia de alterações recomendada (SaaS e API) | Obrigatório + auditorias; notificação prévia de alterações recomendada (SaaS e API) |
 | Validação contínua de fornecedores | Opcional | Obrigatório (anual) | Obrigatório |
 | Rastreabilidade organizacional | Básico | Obrigatório | Obrigatório |
-| KPIs de governação | Básico | Obrigatório | Obrigatório |
+| KPIs de governação | Obrigatório (básico: KPIs mínimos de conformidade e reporte anual, Política 35 §2) | Obrigatório | Obrigatório |
 | Fluxo formal de validação fornecedores | Obrigatório (questionário ou checklist) | Obrigatório | Obrigatório + SBOM, SLA de notificação de incidentes e direito formal de auditoria |
 | Revisão contínua de exceções | Básico | Obrigatório | Obrigatório |
 | Repositório de conformidade por app | Básico | Obrigatório | Obrigatório |

@@ -129,7 +129,7 @@ Cada paragem do fluxo tem **substância normativa** num capítulo do SbD-ToE, e 
 | **Cap. 10 §C5** | [Cap. 10 §C5](/sbd-toe/sbd-manual/testes-seguranca/addon/ia-nos-testes#c5-eval-suites) | Regression de prompt/skill, *abuse corpus*, *drift detection*, *A/B testing*, *test telemetry* |
 | **Policy 19 §7** | [Policy 19 §7](/sbd-toe/assets/policies/policy-estrategia-testes) | Composição mínima por nível A0–A4 |
 
-> 📌 Subir nível de autonomia sem *eval suite* à medida é proibido — Policy 38 §5.4 bloqueia.
+> 📌 Subir nível de autonomia sem *eval suite* à medida é proibido — a Política 19 §7.2 bloqueia.
 
 ---
 

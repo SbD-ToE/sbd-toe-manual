@@ -1,7 +1,7 @@
 ---
 id: catalogo-requisitos-dependencias
 title: Catálogo de Requisitos de Dependências, SBOM e SCA
-description: Catálogo canónico de requisitos de segurança para gestão de dependências de terceiros (DEP-001 a DEP-010), com aplicabilidade por nível de risco e critérios de aceitação para SBOM, SCA, governação de bibliotecas e políticas de actualização.
+description: Catálogo canónico de requisitos de segurança para gestão de dependências de terceiros (DEP-001 a DEP-014), com aplicabilidade por nível de risco e critérios de aceitação para SBOM, SCA, governação de bibliotecas e políticas de actualização.
 requirement_class: dominio
 tags: [tipo:catalogo, classe:dominio, tema:dependencias, DEP, SBOM, SCA, supply-chain, rastreabilidade, L1, L2, L3, auditoria, CycloneDX, SPDX]
 sidebar_position: 0

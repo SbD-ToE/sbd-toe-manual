@@ -76,7 +76,7 @@ Antes de aprovar um plan, o reviewer deve verificar:
 | Ambiente | L1 | L2 | L3 |
 |---|---|---|---|
 | Staging | Tech Lead | DevOps/SRE | DevOps/SRE + AppSec Engineer |
-| Produção | Tech Lead + DevOps/SRE | DevOps/SRE + AppSec Engineer | DevOps/SRE + AppSec Engineer (dupla aprovação) |
+| Produção | Tech Lead ou DevOps/SRE (um aprovador, distinto do autor) | DevOps/SRE + AppSec Engineer | DevOps/SRE + AppSec Engineer (dupla aprovação) |
 
 A self-approval (o mesmo indivíduo que submeteu o PR aprova o plan) é proibida em qualquer ambiente.
 

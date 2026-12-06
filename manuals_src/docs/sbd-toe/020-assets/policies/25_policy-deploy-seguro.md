@@ -44,7 +44,7 @@ Antes de iniciar qualquer deploy em staging ou produção, o pipeline deve verif
 | Artefacto identificado por digest SHA256 (não por tag flutuante) | Obrigatório | Obrigatório | Obrigatório |
 | Assinatura do artefacto válida (Cosign ou equivalente) | Obrigatório: hash do artefacto verificado (assinatura recomendada) | Obrigatório | Obrigatório + bloqueio automático |
 | SBOM associado ao artefacto presente e acessível | Obrigatório (básico) | Obrigatório | Obrigatório |
-| Artefacto é o mesmo que passou pelos gates de segurança (sem rebuild) | Obrigatório | Obrigatório | Obrigatório |
+| Artefacto é o mesmo que passou pelos gates de segurança (sem rebuild) | Recomendado | Obrigatório | Obrigatório |
 | Gate de segurança pré-release com resultado APROVADO | Obrigatório | Obrigatório | Obrigatório |
 
 :::warning
@@ -166,7 +166,7 @@ Em L2/L3, funcionalidades de risco podem ser activadas de forma controlada via f
 | Developer | Garantir que o artefacto é o mesmo que passou pelos testes; não fazer deploy manual fora do pipeline |
 | DevOps / SRE | Configurar pipeline de deploy; implementar estratégia de rollout; configurar monitorização pós-deploy |
 | AppSec Engineer | Verificar gates de segurança antes de aprovação; definir thresholds de rollout; rever configurações de deploy |
-| Tech Lead | Aprovar deploy em L2/L3; coordenar rollback se necessário |
+| Tech Lead | Aprovar o deploy em todos os níveis (§4); coordenar rollback se necessário |
 | GRC / Compliance | Auditar registos de aprovação; verificar rastreabilidade; validar retenção de logs |
 
 ---

@@ -632,12 +632,12 @@ Como **GRC / Gestão Executiva**, quero **definir e recolher KPIs de capacitaç�
 **Critérios de aceitação (BDD).**
 - **Dado** ciclo de formação definido
   **Quando** as métricas são recolhidas
-  **Então** os KPIs são reportados ao dashboard e enviados para Gestão Executiva na cadência do nível (anual em L1; trimestral em L2/L3, Política 37 §8)
+  **Então** os KPIs são reportados ao dashboard e enviados para Gestão Executiva ao GRC trimestralmente (Política 37 §8) e à Gestão Executiva na cadência do nível (anual em L1, semestral em L2, trimestral em L3: Política 35 §5)
 
 **Checklist.**
 - [ ] Lista de KPIs definida (ex: taxa de conclusão, taxa aprovação ≥80%, % tópicos falhados, tempo médio para completar labs)
 - [ ] Responsável definido (GRC owner)
-- [ ] Cadência de recolha e reporte definida (anual em L1; trimestral em L2/L3, Política 37 §8)
+- [ ] Cadência de recolha e reporte definida (ao GRC, trimestral: Política 37 §8; à Gestão Executiva, anual em L1, semestral em L2 e trimestral em L3: Política 35 §5)
 - [ ] Dashboard ou relatório automatizado configurado (ex: PowerBI/Looker/Grafana)
 - [ ] Evidências arquivadas para auditoria (CSV/relatório PDF)
 
@@ -653,7 +653,7 @@ Como **GRC / Gestão Executiva**, quero **definir e recolher KPIs de capacitaç�
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
 |------|---------|-------------|-----|
-| Auditoria/Formação | Monthly/Quarterly | GRC / Compliance + AppSec Engineer | Report anual (L1); trimestral (L2/L3, Política 37 §8) |
+| Auditoria/Formação | Monthly/Quarterly | GRC / Compliance + AppSec Engineer | Reporte trimestral ao GRC (Política 37 §8); à Gestão Executiva, anual (L1), semestral (L2), trimestral (L3) (Política 35 §5) |
 
 ---
 

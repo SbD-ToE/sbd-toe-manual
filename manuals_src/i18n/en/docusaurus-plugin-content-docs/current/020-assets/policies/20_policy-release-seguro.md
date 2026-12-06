@@ -104,7 +104,7 @@ If the release is approved with open findings (with a formal exception), there m
 Promotion to production is automatically blocked if:
 
 - The automated pre-release gate returns the REJECTED status
-- There is an open Critical or High finding without a valid formal exception
+- There is, without a valid formal exception, an open finding above the threshold of the gate that detected it (Policy 17 §4): at L1, High or Critical in SAST, SCA and the IaC scanner, and Critical in images; at L2, High or Critical; at L3, Medium or higher
 - The candidate artefact does not have a valid signature (L2/L3)
 - The SBOM has not been generated for this version
 - DAST has not been run in staging for this release candidate (L2/L3)

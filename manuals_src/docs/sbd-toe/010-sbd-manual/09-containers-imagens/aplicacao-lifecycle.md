@@ -885,7 +885,7 @@ Como **DevOps / SRE + AppSec Engineer**, quero gerir um catálogo de Golden Base
 ### US-16 - Promoção por estágios com aprovação explícita e revalidação por ambiente {#us-16---promoção-por-estágios-com-aprovação-explícita-e-revalidação-por-ambiente}
 
 **Contexto.**  
-Promoções automáticas DEV→QA→PROD criam aceitação implícita de risco. A promoção para produção é sempre uma decisão humana suportada por evidência; em L2/L3, também a promoção entre ambientes não produtivos, e a validação deve considerar o **contexto do ambiente**.
+Promoções automáticas DEV→QA→PROD criam aceitação implícita de risco. A promoção para produção é sempre uma decisão humana suportada por evidência; em L2/L3, a promoção entre ambientes não produtivos é atribuível a um responsável (`CIC-011`) e só dispensa aprovação quando os *gates* passam e o ambiente de destino não tem dados de produção (Política 25 §4.1); a validação deve considerar o **contexto do ambiente**.
 
 :::userstory
 **História.**  
@@ -893,19 +893,19 @@ Como **Release Manager/DevOps + AppSec**, quero que a promoção de uma imagem e
 
 **Critérios de aceitação (BDD).**  
 - **Dado** uma imagem candidata a promoção  
-  **Quando** promove para PROD (todos os níveis) ou de DEV para QA (L2/L3)  
+  **Quando** promove para PROD (todos os níveis) ou, em L2/L3, entre ambientes não produtivos fora das condições de dispensa da Política 25 §4.1  
   **Então** existe aprovação explícita registada, referenciando digest, sinais e justificativa
 - **Dado** o ambiente destino (QA/PROD)  
-  **Quando** a promoção é pedida  
+  **Quando** a promoção é pedida em L2/L3  
   **Então** a pipeline reexecuta validações mínimas (policy compliance, assinatura/proveniência quando aplicável, thresholds de CVE definidos)
 - **Dado** uma promoção aprovada  
   **Quando** ocorre deploy  
   **Então** a execução é bloqueada se o digest divergir do aprovado ou se as policies de destino falharem
 
 **Checklist.**  
-- [ ] Gate de aprovação (manual step) antes de produção em todos os níveis, e entre ambientes não produtivos em L2/L3, com identidade do aprovador e comentário obrigatório
+- [ ] Gate de aprovação (manual step) antes de produção em todos os níveis, e entre ambientes não produtivos em L2/L3 quando não se verificam as condições de dispensa da Política 25 §4.1, com identidade do aprovador e comentário obrigatório
 - [ ] Promoção sempre por digest (imutável) e não por tag flutuante
-- [ ] Revalidação por ambiente: policies, allowlist, thresholds, proveniência quando aplicável
+- [ ] Revalidação por ambiente (L2/L3): policies, allowlist, thresholds, proveniência quando aplicável
 - [ ] Evidência consolidada (links para logs, reports, entradas de policy/admission)
 - [ ] TTL da aprovação (ex.: 30 dias) e necessidade de reaprovação após alterações relevantes
 

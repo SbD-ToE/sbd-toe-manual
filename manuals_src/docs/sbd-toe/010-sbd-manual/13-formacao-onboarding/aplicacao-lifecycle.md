@@ -632,7 +632,7 @@ Como **GRC / Gestão Executiva**, quero **definir e recolher KPIs de capacitaç�
 **Critérios de aceitação (BDD).**
 - **Dado** ciclo de formação definido
   **Quando** as métricas são recolhidas
-  **Então** os KPIs são reportados ao dashboard e enviados para Gestão Executiva ao GRC trimestralmente (Política 37 §8) e à Gestão Executiva na cadência do nível (anual em L1, semestral em L2, trimestral em L3: Política 35 §5)
+  **Então** os KPIs são reportados ao dashboard e enviados ao GRC trimestralmente (Política 37 §8) e à Gestão Executiva na cadência do nível (anual em L1, semestral em L2, trimestral em L3: Política 35 §5)
 
 **Checklist.**
 - [ ] Lista de KPIs definida (ex: taxa de conclusão, taxa aprovação ≥80%, % tópicos falhados, tempo médio para completar labs)

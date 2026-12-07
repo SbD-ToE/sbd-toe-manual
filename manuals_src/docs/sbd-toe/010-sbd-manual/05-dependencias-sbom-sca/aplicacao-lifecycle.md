@@ -716,7 +716,7 @@ Como **Arquitetos de Software + AppSec Engineer**, quero identificar e controlar
 ### US-14 - AI BOM e gestão de *providers* de modelos AI {#us-14}
 
 **Contexto.**
-A US-10 cobre SBOM clássico — pacotes via *package manager*, dependências directas e transitivas. Quando o sistema inclui **componentes AI** (modelos, datasets, MCP servers/tools, prompts embebidos), há uma classe de "dependências" que escapa ao *package manager* tradicional: artefactos opacos com versão própria, *providers* externos (Anthropic, OpenAI, HuggingFace), e mecanismos de actualização que podem mudar comportamento sem mudar versão visível. Esta história operacionaliza os requisitos [`DEP-011`](/sbd-toe/sbd-manual/dependencias-sbom-sca/addon/catalogo-requisitos-dependencias#dep-011), [`DEP-012`](/sbd-toe/sbd-manual/dependencias-sbom-sca/addon/catalogo-requisitos-dependencias#dep-012), [`DEP-013`](/sbd-toe/sbd-manual/dependencias-sbom-sca/addon/catalogo-requisitos-dependencias#dep-013) e [`DEP-014`](/sbd-toe/sbd-manual/dependencias-sbom-sca/addon/catalogo-requisitos-dependencias#dep-014) para que essas dependências fiquem tão auditáveis como o resto do *stack*.
+A US-10 cobre SBOM clássico — pacotes via *package manager*, dependências directas e transitivas. Quando o sistema inclui **componentes AI** (modelos, datasets, MCP servers/tools, prompts embebidos), há uma classe de "dependências" que escapa ao *package manager* tradicional: artefactos opacos com versão própria, *providers* externos (fornecedores comerciais de modelos e repositórios públicos de modelos), e mecanismos de actualização que podem mudar comportamento sem mudar versão visível. Esta história operacionaliza os requisitos [`DEP-011`](/sbd-toe/sbd-manual/dependencias-sbom-sca/addon/catalogo-requisitos-dependencias#dep-011), [`DEP-012`](/sbd-toe/sbd-manual/dependencias-sbom-sca/addon/catalogo-requisitos-dependencias#dep-012), [`DEP-013`](/sbd-toe/sbd-manual/dependencias-sbom-sca/addon/catalogo-requisitos-dependencias#dep-013) e [`DEP-014`](/sbd-toe/sbd-manual/dependencias-sbom-sca/addon/catalogo-requisitos-dependencias#dep-014) para que essas dependências fiquem tão auditáveis como o resto do *stack*.
 
 :::userstory
 **História.**
@@ -728,7 +728,7 @@ Como **AppSec / DevOps**, quero que cada *release* do sistema gere um **AI BOM e
   **Então** é também gerado o **AI BOM** em formato `ml-bom` (CycloneDX 1.6) ou equivalente, integrado com o SBOM principal
 - **Dado** um modelo AI em uso operacional
   **Quando** declarado no AI BOM
-  **Então** vem **com versão fixa explícita** (ex.: `claude-opus-4-7@sha:…`) — sem `latest`, sem ranges, sem aliases dinâmicos
+  **Então** vem **com versão fixa explícita** (ex.: o identificador do modelo com a versão e o *digest*) — sem `latest`, sem ranges, sem aliases dinâmicos
 - **Dado** que um *provider* AI muda versão maior do modelo
   **Quando** o *pinning* é actualizado
   **Então** corre nova *eval suite* (Cap. 10 §C5) e *threat model* é revisto (Cap. 03 US-11) antes do *cutover*

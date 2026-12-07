@@ -217,7 +217,7 @@ Para cada fornecedor e contractor, a organização deve manter um registo actual
 
 ## 10. Anexo — Cláusulas específicas para fornecedores de serviços de IA {#anexo-ai-providers}
 
-Quando o fornecedor é um **fornecedor de serviços de IA** — fornecedor de modelos de IA (Anthropic, OpenAI, Google, Mistral, Cohere, HuggingFace ou *self-hosted* equivalente), o conjunto de cláusulas contratuais previstas na secção 4 é estendido com seis cláusulas específicas. Não substituem nenhuma das anteriores — adicionam disciplina à fatia AI.
+Quando o fornecedor é um **fornecedor de serviços de IA** — fornecedor de modelos de IA (fornecedor comercial de modelos, repositório público de modelos ou o equivalente *self-hosted*), o conjunto de cláusulas contratuais previstas na secção 4 é estendido com seis cláusulas específicas. Não substituem nenhuma das anteriores — adicionam disciplina à fatia AI.
 
 ### 10.1 *Data retention* e *training opt-out* {#101-data-retention-e-training-opt-out}
 

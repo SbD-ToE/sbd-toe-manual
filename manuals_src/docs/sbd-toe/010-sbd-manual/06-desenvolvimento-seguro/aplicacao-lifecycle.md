@@ -707,7 +707,7 @@ Como **Scrum Master / Team Lead** e **AppSec Engineer**, quero **visualizar dash
 
 Os ficheiros que configuram assistentes e os outputs que estes devolvem são tratados como código: versionados, revistos e validados.  
 
-**Contexto.** Os *system prompts*, *skill files* (`.claude/skills/*.md`), *agent files*, `.cursorrules` e `.github/copilot-instructions.md` decidem o que o assistente sabe e que *tools* pode invocar; se mudam sem revisão, mudam o comportamento operacional sem rasto. De forma simétrica, quando o output estruturado de um modelo alimenta uma *tool call*, um registo ou uma decisão automatizada, o seu formato e semântica têm de ser validados lado-servidor antes de serem consumidos. Ambos os artefactos escapam frequentemente à disciplina de *secure development*.  
+**Contexto.** Os *system prompts*, *skill files*, *agent files* e os ficheiros de regras e instruções dos assistentes (por exemplo, `.claude/skills/*.md`, `.cursorrules` ou `.github/copilot-instructions.md`) decidem o que o assistente sabe e que *tools* pode invocar; se mudam sem revisão, mudam o comportamento operacional sem rasto. De forma simétrica, quando o output estruturado de um modelo alimenta uma *tool call*, um registo ou uma decisão automatizada, o seu formato e semântica têm de ser validados lado-servidor antes de serem consumidos. Ambos os artefactos escapam frequentemente à disciplina de *secure development*.  
 
 :::userstory
 **História.**   

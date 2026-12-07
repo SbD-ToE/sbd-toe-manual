@@ -525,6 +525,8 @@ A formação em uso seguro de IA é eficaz quando:
 
 ## 🎓 Integração na Formação por Perfil {#-integração-na-formação-por-perfil}
 
+A cadência por nível é a da [US-19](/sbd-toe/sbd-manual/formacao-onboarding/aplicacao-lifecycle#us-19---formação-em-uso-seguro-de-ia-e-tooling): microlearning de princípios em L1, módulo por perfil com labs e quiz pelo menos semestral em L2, e pelo menos trimestral em L3. Quando a organização tem agentes AI em A1+ no SDLC, acresce o módulo de agentes da [Política 37 §11](/sbd-toe/assets/policies/policy-formacao-seguranca#11-formação-em-agentes-ai-e-tooling-pervasivo-módulo-obrigatório), obrigatório em qualquer nível para os papéis que a política indica.
+
 ### Developer {#developer}
 
 **Módulos obrigatórios**:

@@ -68,9 +68,11 @@ Como **RH / PeopleOps**, quero **garantir formação obrigatória de onboarding 
 **Artefactos & evidências.** Certificados LMS, registos de bloqueio em Git/Azure DevOps, documento de exceções.
 
 **Proporcionalidade L1–L3.**  
-| L1 | L2 | L3 |
-|----|----|----|
-| Obrigatório (conteúdo básico) | Obrigatório | Obrigatório + avaliação prática |
+| Nível | Obrigatório? | Ajustes |
+|-------|--------------|---------|
+| L1    | Sim | Conteúdo básico |
+| L2    | Sim | Conteúdo completo do trilho do perfil |
+| L3    | Sim | Conteúdo completo + avaliação prática |
 
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
@@ -109,9 +111,11 @@ Como **AppSec Engineer**, quero **fornecer formação contínua por perfil (Dev,
 **Artefactos & evidências.** Relatórios LMS, comunicações a equipas, registos de conclusão, OKRs com formação.
 
 **Proporcionalidade L1–L3.**  
-| L1 | L2 | L3 |
-|----|----|----|
-| Recomendado anual | Obrigatório semestral | Obrigatório trimestral |
+| Nível | Obrigatório? | Ajustes |
+|-------|--------------|---------|
+| L1    | Recomendado | Anual |
+| L2    | Sim | Semestral (`TRN-005`) |
+| L3    | Sim | Trimestral (`TRN-005`) |
 
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
@@ -154,9 +158,11 @@ Como **Champion**, quero **mentorar e evangelizar a equipa**, para **assegurar a
 **Artefactos & evidências.** Registos de reuniões, wiki de práticas, canal de comunidade, lista de reconhecimentos.
 
 **Proporcionalidade L1–L3.**  
-| L1 | L2 | L3 |
-|----|----|----|
-| Opcional | Recomendado | Obrigatório |
+| Nível | Obrigatório? | Ajustes |
+|-------|--------------|---------|
+| L1    | Não | Opcional |
+| L2    | Recomendado | Security Champion recomendado por equipa |
+| L3    | Sim | Security Champion designado (`TRN-008`) |
 
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
@@ -179,8 +185,8 @@ Como **QA**, quero **realizar exercícios práticos (labs, CTFs, simulações)**
 
 **Critérios de aceitação (BDD).**  
 - **Dado** plano de formação  
-  **Quando** executo exercício  
-  **Então** registo resultado e métricas de desempenho  
+  **Quando** o exercício é executado  
+  **Então** o resultado e as métricas de desempenho ficam registados  
 
 **Checklist.**  
 - [ ] Labs executados  
@@ -192,9 +198,11 @@ Como **QA**, quero **realizar exercícios práticos (labs, CTFs, simulações)**
 **Artefactos & evidências.** Logs de exercícios  
 
 **Proporcionalidade L1–L3.**  
-| L1 | L2 | L3 |
-|----|----|----|
-| Opcional | Recomendado | Obrigatório |
+| Nível | Obrigatório? | Ajustes |
+|-------|--------------|---------|
+| L1    | Não | Opcional |
+| L2    | Recomendado | Exercícios práticos recomendados |
+| L3    | Sim | Exercícios práticos no trilho (Política 37 §2) |
 
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
@@ -214,7 +222,7 @@ Como **GRC / Compliance**, quero **medir KPIs de capacitação (taxa de conclus�
 
 **Critérios de aceitação (BDD).**  
 - **Dado** ciclo de formação  
-  **Quando** recolho métricas  
+  **Quando** as métricas são recolhidas  
   **Então** KPIs são reportados a gestão  
 
 **Checklist.**  
@@ -227,9 +235,11 @@ Como **GRC / Compliance**, quero **medir KPIs de capacitação (taxa de conclus�
 **Artefactos & evidências.** Relatórios GRC  
 
 **Proporcionalidade L1–L3.**  
-| L1 | L2 | L3 |
-|----|----|----|
-| Recomendado (`TRN-009` aplica-se a partir de L2) | KPIs trimestrais | KPIs trimestrais com metas |
+| Nível | Obrigatório? | Ajustes |
+|-------|--------------|---------|
+| L1    | Recomendado | `TRN-009` aplica-se a partir de L2 |
+| L2    | Sim | KPIs trimestrais (`TRN-009`) |
+| L3    | Sim | KPIs trimestrais com metas |
 
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
@@ -269,9 +279,11 @@ Como **AppSec Engineer**, quero **executar code clinics estruturadas** (revisão
 - Estatísticas de participação  
 
 **Proporcionalidade L1–L3.**  
-| L1 | L2 | L3 |
-|----|----|----|
-| Ocasional (mensal) | Recorrente (quinzenal) | Recorrente + rotativo (semanal) |
+| Nível | Obrigatório? | Ajustes |
+|-------|--------------|---------|
+| L1    | Recomendado | Ocasional (mensal) |
+| L2    | Recomendado | Recorrente (quinzenal) |
+| L3    | Recomendado | Recorrente + rotativo (semanal) |
 
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
@@ -315,9 +327,11 @@ Como **Developer / Security Champion**, quero **liderar sessões de threat model
 - Matriz de riscos com rastreabilidade aos requisitos do Cap. 02  
 
 **Proporcionalidade L1–L3.**  
-| L1 | L2 | L3 |
-|----|----|----|
-| Opcional / ad-hoc | Obrigatório em alterações arquiteturais significativas (peer-led recomendado por épico) | Obrigatório antes de design finalizador |
+| Nível | Obrigatório? | Ajustes |
+|-------|--------------|---------|
+| L1    | Não | Opcional / ad-hoc |
+| L2    | Sim | Em alterações arquiteturais significativas (peer-led recomendado por épico) |
+| L3    | Sim | Antes de o design ser finalizado |
 
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
@@ -363,9 +377,11 @@ Como **Gestão Executiva / GRC**, quero **executar simulações de incidentes (w
 - Playbooks e runbooks atualizados  
 
 **Proporcionalidade L1–L3.**  
-| L1 | L2 | L3 |
-|----|----|----|
-| Anual (recomendado) | Semestral (mínimo) | Semestral (mínimo) + rotativo por ameaça |
+| Nível | Obrigatório? | Ajustes |
+|-------|--------------|---------|
+| L1    | Recomendado | Anual |
+| L2    | Sim | Semestral (mínimo; Política 32 §8) |
+| L3    | Sim | Semestral (mínimo) + rotativo por ameaça |
 
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
@@ -411,9 +427,11 @@ Como **AppSec Engineer / GRC**, quero **manter e atualizar trilhos formativos po
 - Nota de lançamento com mudanças  
 
 **Proporcionalidade L1–L3.**  
-| L1 | L2 | L3 |
-|----|----|----|
-| Ocasional | Anual + por trigger | Anual + contínua por trigger |
+| Nível | Obrigatório? | Ajustes |
+|-------|--------------|---------|
+| L1    | Recomendado | Ocasional |
+| L2    | Sim | Anual + por trigger (`TRN-006`) |
+| L3    | Sim | Anual + contínua por trigger |
 
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
@@ -460,9 +478,11 @@ Como **AppSec Engineer / GRC**, quero **aplicar trilhos formativos de forma expl
 Documento de classificação de risco (cap 01), matriz de trilhos (addon/02) com seleção do trilho aplicado, atribuição em LMS ou documento de plano formativo, rastreabilidade documentada. `catalogo_trilhos.csv` com colunas mínimas: capitulo, topico, trilho_L1, trilho_L2, trilho_L3, formato_sugerido, exemplo_import_lms; um exemplo de importação (CSV pequeno) deve acompanhar o plano de formação.
 
 **Proporcionalidade L1–L3.**  
-| L1 | L2 | L3 |
-|----|----|----|
-| Trilho básico (conteúdos essenciais) | Trilho intermédio (conteúdos obrigatórios + labs) | Trilho avançado (conteúdos completos + simulações + auditoria contínua) |
+| Nível | Obrigatório? | Ajustes |
+|-------|--------------|---------|
+| L1    | Sim | Trilho básico (conteúdos essenciais; `TRN-001`) |
+| L2    | Sim | Trilho intermédio (conteúdos obrigatórios + labs) |
+| L3    | Sim | Trilho avançado (conteúdos completos + simulações + auditoria contínua) |
 
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
@@ -508,9 +528,11 @@ Como **RH / GRC**, quero **validar formalmente o onboarding de cada colaborador*
 - Evidência de conclusão (certificado, PDF, issue fechada)  
 
 **Proporcionalidade L1–L3.**  
-| L1 | L2 | L3 |
-|----|----|----|
-| Básico (função) | Estruturado (função + risco) | Estruturado + auditoria periódica |
+| Nível | Obrigatório? | Ajustes |
+|-------|--------------|---------|
+| L1    | Sim | Básico (função; `TRN-003`) |
+| L2    | Sim | Estruturado (função + risco) |
+| L3    | Sim | Estruturado + auditoria periódica |
 
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
@@ -556,9 +578,11 @@ Como **AppSec Engineer / RH**, quero **implementar e executar quizzes de valida�
 - Análise de tendências (taxa de aprovação, tópicos mais falhados)  
 
 **Proporcionalidade L1–L3.**  
-| L1 | L2 | L3 |
-|----|----|----|
-| Pontual (onboarding) | Periódica (anual) | Periódica + adaptativa (por trigger) |
+| Nível | Obrigatório? | Ajustes |
+|-------|--------------|---------|
+| L1    | Sim | Pontual (onboarding; `TRN-003`) |
+| L2    | Sim | Periódica (anual) |
+| L3    | Sim | Periódica + adaptativa (por trigger) |
 
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
@@ -606,9 +630,11 @@ Como **GRC / Gestão Executiva**, quero **garantir que fornecedores e terceiros 
 - Registo de conformidade contratual  
 
 **Proporcionalidade L1–L3.**  
-| L1 | L2 | L3 |
-|----|----|----|
-| Recomendado (trilho mínimo, proporcional ao perfil de acesso) + termo de responsabilidade obrigatório | Obrigatório | Obrigatório + anual |
+| Nível | Obrigatório? | Ajustes |
+|-------|--------------|---------|
+| L1    | Recomendado | Trilho mínimo, proporcional ao perfil de acesso; o termo de responsabilidade é obrigatório (`TRN-007`) |
+| L2    | Sim | Trilho completo (`TRN-007`) |
+| L3    | Sim | Trilho completo + renovação anual |
 
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
@@ -634,7 +660,7 @@ Como **GRC / Gestão Executiva**, quero **definir e recolher KPIs de capacitaç�
 **Critérios de aceitação (BDD).**
 - **Dado** ciclo de formação definido
   **Quando** as métricas são recolhidas
-  **Então** os KPIs são reportados ao dashboard e enviados para Gestão Executiva na cadência do nível (trimestral em L2/L3; anual, recomendado, em L1)
+  **Então** os KPIs são recolhidos para o GRC na cadência do nível (trimestral em L2/L3; anual, recomendado, em L1) e entram no reporte executivo da Política 35 §5
 
 **Checklist.**
 - [ ] Lista de KPIs definida (ex: taxa de conclusão, taxa aprovação ≥80%, % tópicos falhados, tempo médio para completar labs)
@@ -648,9 +674,11 @@ Como **GRC / Gestão Executiva**, quero **definir e recolher KPIs de capacitaç�
 **Artefactos & evidências.** Documento `KPIs_formacao.md` com definição, owner, cadência; amostra de exportação CSV; link para dashboard.
 
 **Proporcionalidade L1–L3.**
-| L1 | L2 | L3 |
-|----|----|----|
-| Recomendado: KPIs anuais | KPIs trimestrais com metas | KPIs trimestrais + metas por trilho e auditoria prática |
+| Nível | Obrigatório? | Ajustes |
+|-------|--------------|---------|
+| L1    | Recomendado | Recolha anual dos KPIs para o GRC |
+| L2    | Sim | Recolha trimestral para o GRC, com metas |
+| L3    | Sim | Recolha trimestral para o GRC + metas por trilho e auditoria prática |
 
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
@@ -690,9 +718,11 @@ Como **AppSec Engineer / RH**, quero **definir os formatos de entrega e o DoD m�
 **Artefactos & evidências.** Exemplos: `lab_template.md`, `code_clinic_template.md`, `microlearning_manifest.csv`, `simulation_script.yaml`.
 
 **Proporcionalidade L1–L3.**
-| L1 | L2 | L3 |
-|----|----|----|
-| Formatos básicos (microlearning) | Labs e quizzes estruturados | Labs com scoring + simulações + auditoria |
+| Nível | Obrigatório? | Ajustes |
+|-------|--------------|---------|
+| L1    | Sim | Formatos básicos (microlearning) |
+| L2    | Sim | Labs e quizzes estruturados |
+| L3    | Sim | Labs com scoring + simulações + auditoria |
 
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
@@ -730,9 +760,11 @@ Como **AppSec Engineer / RH**, quero **definir e executar um caminho de remedia�
 **Artefactos & evidências.** Registo de resultados (pontuação, data, validador, versão do conteúdo); plano de remediação por tópico falhado; registo de bloqueio de acesso até reaprovação; trilha de tentativas e escalonamentos.  
 
 **Proporcionalidade L1–L3.**  
-| L1 | L2 | L3 |
-|----|----|----|
-| Remediação definida (reformação + nova tentativa) + acesso técnico bloqueado até aprovação | Plano de remediação documentado + bloqueio de acesso | Plano formal + limite de tentativas + escalonamento a AppSec e auditoria |
+| Nível | Obrigatório? | Ajustes |
+|-------|--------------|---------|
+| L1    | Sim | Remediação definida (reformação + nova tentativa) + acesso técnico bloqueado até aprovação (`TRN-004`) |
+| L2    | Sim | Plano de remediação documentado + bloqueio de acesso |
+| L3    | Sim | Plano formal + limite de tentativas + escalonamento a AppSec e auditoria |
 
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
@@ -773,9 +805,11 @@ Como **GRC / Gestão Executiva**, quero **registar um termo de responsabilidade 
 **Artefactos & evidências.** Termo de responsabilidade assinado por terceiro; registo formal com campos mínimos (nome, entidade, data, validador); ligação contratual em GRC; evidência de bloqueio de acesso sem termo.  
 
 **Proporcionalidade L1–L3.**  
-| L1 | L2 | L3 |
-|----|----|----|
-| Termo simples + registo | Termo por perfil + arquivo rastreável | Termo por perfil + vinculação contratual + auditoria periódica |
+| Nível | Obrigatório? | Ajustes |
+|-------|--------------|---------|
+| L1    | Sim | Termo simples + registo |
+| L2    | Sim | Termo por perfil + arquivo rastreável |
+| L3    | Sim | Termo por perfil + vinculação contratual + auditoria periódica |
 
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
@@ -816,9 +850,11 @@ Como **GRC / Gestão Executiva**, quero **acionar uma ação corretiva sempre qu
 **Artefactos & evidências.** Registo de desvios face a thresholds; ações corretivas com owner e prazo; trilha de seguimento até fecho; secção de desvios no relatório trimestral a Gestão Executiva.  
 
 **Proporcionalidade L1–L3.**  
-| L1 | L2 | L3 |
-|----|----|----|
-| Revisão informal de desvios | Ação corretiva com owner e prazo registados | Ação corretiva + seguimento até fecho + reporte e auditoria |
+| Nível | Obrigatório? | Ajustes |
+|-------|--------------|---------|
+| L1    | Recomendado | Revisão informal de desvios |
+| L2    | Sim | Ação corretiva com owner e prazo registados (`TRN-009`) |
+| L3    | Sim | Ação corretiva + seguimento até fecho + reporte e auditoria |
 
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
@@ -853,15 +889,18 @@ Como **AppSec Engineer / RH**, quero **tornar obrigatória e verificável a form
 - [ ] Validação objetiva (quiz ≥ limiar) específica do módulo  
 - [ ] Prompt engineering seguro (requisitos de segurança explícitos) abordado  
 - [ ] Revisão do conteúdo anual ou por trigger de novo risco  
+- [ ] Com agentes AI em A1+ no SDLC, módulo de agentes da Política 37 §11 incluído, em qualquer nível  
 
 :::
 
 **Artefactos & evidências.** Módulos de IA/tooling por perfil; registos de conclusão e validação no LMS; outputs de labs (vulnerabilidades e testes tautológicos identificados); versão do conteúdo formativo.  
 
 **Proporcionalidade L1–L3.**  
-| L1 | L2 | L3 |
-|----|----|----|
-| Microlearning de princípios (assistir vs. decidir) | Módulo por perfil + labs + quiz (≥ semestral) | Módulo por perfil + labs avançados + validação adaptativa (≥ trimestral) |
+| Nível | Obrigatório? | Ajustes |
+|-------|--------------|---------|
+| L1    | Sim | Microlearning de princípios (assistir vs. decidir) para quem usa assistentes ou automação; com agentes A1+ no SDLC, também o módulo de agentes da Política 37 §11 |
+| L2    | Sim | Módulo por perfil + labs + quiz (≥ semestral) |
+| L3    | Sim | Módulo por perfil + labs avançados + validação adaptativa (≥ trimestral) |
 
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
@@ -903,9 +942,11 @@ Como **DevOps / AppSec Engineer**, quero **provisionar e operar um sandbox isola
 **Artefactos & evidências.** Definição de infraestrutura do sandbox (repos, namespace, IaC); registos de logging de atividade; resultados de exercícios e quiz; sign-off de conclusão assinado; evidência de destruição e revogação pós-onboarding.  
 
 **Proporcionalidade L1–L3.**  
-| L1 | L2 | L3 |
-|----|----|----|
-| Sandbox simples opcional | Sandbox isolado por perfil + exercícios + quiz | Sandbox isolado + logging auditado + sign-off formal + destruição rastreável |
+| Nível | Obrigatório? | Ajustes |
+|-------|--------------|---------|
+| L1    | Não | Sandbox simples opcional |
+| L2    | Sim | Sandbox isolado por perfil + exercícios + quiz (pode ser partilhado entre contractors) |
+| L3    | Sim | Sandbox isolado + logging auditado + sign-off formal + destruição rastreável |
 
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
@@ -943,11 +984,11 @@ Como **DevOps / AppSec Engineer**, quero **provisionar e operar um sandbox isola
 | Prática | L1 | L2 | L3 |
 |---------|----|----|----|
 | Onboarding seguro | Obrigatório (conteúdo básico) | Obrigatório | Obrigatório + avaliação prática |
-| Formação contínua | Recomendado anual | Semestral | Trimestral |
+| Formação contínua | Recomendado anual | Semestral (`TRN-005`) | Trimestral (`TRN-005`) |
 | Champions | Opcional | Recomendado | Obrigatório |
 | Exercícios práticos | Opcional | Recomendado | Obrigatório |
 | Métricas de eficácia | Recomendado | Trimestral | Trimestral com metas |
-| Code Clinics | Ocasional | Recorrente (quinzenal) | Recorrente + rotativo (semanal) |
+| Code Clinics | Recomendado: ocasional | Recomendado: quinzenal | Recomendado: semanal, rotativo |
 | Threat Modeling | Opcional | Obrigatório em alterações arquiteturais (peer-led recomendado por épico) | Obrigatório antes de design |
 | Simulações de incidentes | Anual (recomendado) | Semestral (mínimo) | Semestral (mínimo) + rotativo |
 | Manutenção de trilhos | Ocasional | Anual + por trigger | Anual + contínua por trigger |
@@ -955,12 +996,12 @@ Como **DevOps / AppSec Engineer**, quero **provisionar e operar um sandbox isola
 | Validação de onboarding (checklist) | Básico | Estruturado (função + risco) | Estruturado + auditoria periódica |
 | Validação de conhecimento (quizzes) | Pontual | Periódica (anual) | Periódica + adaptativa |
 | Formação de terceiros | Recomendado (trilho mínimo) + termo de responsabilidade obrigatório | Obrigatório | Obrigatório + anual |
-| KPIs de capacitação e reporte (US-14) | Recomendado: KPIs anuais | KPIs trimestrais com metas | KPIs trimestrais + metas por trilho e auditoria prática |
+| KPIs de capacitação e reporte (US-14) | Recomendado: recolha anual para o GRC | KPIs trimestrais com metas | KPIs trimestrais + metas por trilho e auditoria prática |
 | Formatos de entrega e DoD (US-15) | Formatos básicos (microlearning) | Labs e quizzes estruturados | Labs com scoring + simulações + auditoria |
 | Remediação abaixo do limiar (US-16) | Remediação definida + acesso técnico bloqueado até aprovação | Plano de remediação documentado + bloqueio de acesso | Plano formal + limite de tentativas + escalonamento e auditoria |
 | Termo de responsabilidade de terceiros (US-17) | Termo simples + registo | Termo por perfil + arquivo rastreável | Termo por perfil + vinculação contratual + auditoria periódica |
 | Ação corretiva sobre desvios de KPIs (US-18) | Revisão informal de desvios | Ação corretiva com owner e prazo | Ação corretiva + seguimento até fecho + reporte e auditoria |
-| Formação em uso seguro de IA e tooling (US-19) | Microlearning de princípios | Módulo por perfil + labs + quiz (≥ semestral) | Módulo por perfil + labs avançados + validação adaptativa (≥ trimestral) |
+| Formação em uso seguro de IA e tooling (US-19) | Microlearning de princípios; com agentes A1+, módulo da Política 37 §11 | Módulo por perfil + labs + quiz (≥ semestral) | Módulo por perfil + labs avançados + validação adaptativa (≥ trimestral) |
 | Sandbox de prática para contractors (US-20) | Sandbox simples opcional | Sandbox isolado por perfil + exercícios + quiz | Sandbox isolado + logging auditado + sign-off formal + destruição rastreável |
 
 ---

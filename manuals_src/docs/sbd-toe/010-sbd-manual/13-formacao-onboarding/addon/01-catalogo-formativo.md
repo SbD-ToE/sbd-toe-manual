@@ -40,7 +40,7 @@ A matriz define, por capítulo técnico do manual:
 
 | Capítulo | Tópico a ensinar                              | Público-alvo       | Nível mínimo | Formato sugerido                    |
 |----------|-----------------------------------------------|---------------------|--------|-------------------------------------|
-| 1. Classificação da Criticidade Aplicacional | Classificação de aplicações             | PO, Dev, QA         | L2 | Exercício prático + template       |
+| 1. Classificação da Criticidade Aplicacional | Classificação de aplicações             | PO, Dev, QA         | L1 | Exercício prático + template       |
 |                            | Avaliação de risco técnico              | PO, AppSec          | L3 | Workshop + simulação               |
 | 2. Requisitos de Segurança | Especificação segura de user stories   | PO, QA              | L2 | Lab + revisão cruzada              |
 |                            | Uso de catálogo interno de requisitos  | Dev, PO             | L2 | Quiz + aplicação prática           |

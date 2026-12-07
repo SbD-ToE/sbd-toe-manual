@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T11:28:11Z",
+  "generated_at": "2026-12-07T11:45:55Z",
   "source_locale": "pt",
   "target_locale": "en",
   "terms_sha256": "153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99",
@@ -548,10 +548,10 @@
       "state": "synced",
       "source_sha256": "d58c50aa7fa515b8c56e670f7389934fd4f91af2f1b5219741d1918a557c00d8",
       "translated_source_sha256": "d58c50aa7fa515b8c56e670f7389934fd4f91af2f1b5219741d1918a557c00d8",
-      "target_sha256": "27b5927c0426d944328d7094009558acbdddad5c2b4ce52e2ea5170bdad5cd5e",
+      "target_sha256": "ffa839158d366e6d6caf18d7b3fb6d1f3ecad4867751db3e5a9bff89f053e423",
       "terms_sha256_at_translation": "153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99",
       "glossary_sha256_at_translation": "a24c1bab104664bf35e327b08290e9c9f9489df51bf384144501e5b549cf0387",
-      "translated_at": "2026-12-07T11:27:27Z",
+      "translated_at": "2026-12-07T11:45:52Z",
       "pending_blocks": 0
     },
     "010-sbd-manual/01-classificacao-aplicacoes/addon/02-ciclo-vida-risco.md": {
@@ -828,10 +828,10 @@
       "state": "synced",
       "source_sha256": "b8156fb90a73b84c228fe4e3312f55e17b30b428c7ebddd577605e8b0e6929ee",
       "translated_source_sha256": "b8156fb90a73b84c228fe4e3312f55e17b30b428c7ebddd577605e8b0e6929ee",
-      "target_sha256": "f79bf759bd76d39f9168e1374409fc65c3c100208ccef624cbe5bb4ffd2155e2",
+      "target_sha256": "a13075ce8ef14ee71a62adf7c8266a3b0ed4525dfcd530e4b7f9ddf87d7cffa1",
       "terms_sha256_at_translation": "153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99",
       "glossary_sha256_at_translation": "087d208c40d49e9cb3d2695a85c1710c421420baa5c6564905bbe9cc08522208",
-      "translated_at": "2026-12-07T11:27:30Z",
+      "translated_at": "2026-12-07T11:45:53Z",
       "pending_blocks": 0
     },
     "010-sbd-manual/02-requisitos-seguranca/addon/10-validacao-requisitos.md": {

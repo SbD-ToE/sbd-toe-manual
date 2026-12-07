@@ -8,14 +8,14 @@ translation:
   source_path: 010-sbd-manual/01-classificacao-aplicacoes/addon/01-modelo-classificacao-eixos.md
   source_sha256: d58c50aa7fa515b8c56e670f7389934fd4f91af2f1b5219741d1918a557c00d8
   source_commit: 6e087d5f24eb39bcca2c4fc0042c2259a9e51e51
-  target_sha256: 27b5927c0426d944328d7094009558acbdddad5c2b4ce52e2ea5170bdad5cd5e
+  target_sha256: ffa839158d366e6d6caf18d7b3fb6d1f3ecad4867751db3e5a9bff89f053e423
   engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [avaliacao, chapter_role, cycle_iteration, empirico_generico, evidenciabilidade, lifecycle_phase, normative_empirical, papel_suporte, prescriptive, risk_level, sbdtoe_sbd, traceability, validation_evaluation]
   glossary_sha256: a24c1bab104664bf35e327b08290e9c9f9489df51bf384144501e5b549cf0387
-  translated_at: 2026-12-07T11:27:27Z
-  stamped_at: 2026-12-07T11:27:27Z
+  translated_at: 2026-12-07T11:45:52Z
+  stamped_at: 2026-12-07T11:45:52Z
   reviewed_by: null
 ---
 <!--template: sbdtoe-core -->
@@ -145,7 +145,7 @@ For the same reason, the cryptography the application uses is not an axis. Using
 
 > 📌 This guidance is prescriptive as to the need for assessment, not as to the final outcome, which must always be contextual and documented.
 
-> An application that has declared AP2 or AP3 appetite, with the required preparation ([automation annex, «Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite)), does not move up to I = 3 for that reason alone, because the preparation takes the place of the review that automatic execution lacks. The classification still reflects the application's real impact.
+> An application that has declared AP2 or AP3 appetite, with the required preparation ([automation annex, «Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite)), does not move up to I = 3 for that reason alone, because the preparation plays the role of the review that automatic execution lacks. The classification still reflects the application's real impact.
 
 ---
 

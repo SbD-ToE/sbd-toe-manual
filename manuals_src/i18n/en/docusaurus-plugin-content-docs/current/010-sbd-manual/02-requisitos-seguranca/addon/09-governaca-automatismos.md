@@ -8,14 +8,14 @@ translation:
   source_path: 010-sbd-manual/02-requisitos-seguranca/addon/09-governaca-automatismos.md
   source_sha256: b8156fb90a73b84c228fe4e3312f55e17b30b428c7ebddd577605e8b0e6929ee
   source_commit: 1859b923f6fcd88feceb1d91d9e3b07fed66d6e5
-  target_sha256: f79bf759bd76d39f9168e1374409fc65c3c100208ccef624cbe5bb4ffd2155e2
+  target_sha256: a13075ce8ef14ee71a62adf7c8266a3b0ed4525dfcd530e4b7f9ddf87d7cffa1
   engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, avaliacao, chapter_role, cycle_iteration, deterministic, dora_digital_operational_resilience, dora_financial_entity, dora_ict_risk, eu_ai_high_risk_system, eu_ai_human_oversight, eu_ai_system, eu_management_body, framework_source_corpus, instrument, layer, lifecycle_phase, normative_empirical, piso_limiar, practitioner_manual, requirement_runtime, risk_level, sbdtoe_sbd, slug_threat_modeling, traceability, transversal, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 087d208c40d49e9cb3d2695a85c1710c421420baa5c6564905bbe9cc08522208
-  translated_at: 2026-12-07T11:27:30Z
-  stamped_at: 2026-12-07T11:27:30Z
+  translated_at: 2026-12-07T11:45:53Z
+  stamped_at: 2026-12-07T11:45:53Z
   reviewed_by: null
 ---
 
@@ -184,7 +184,7 @@ Conventions: ✔ requirement mandatory for this level; rec. recommended for this
 
 ## ⚖️ Risk appetite: where the human is {#apetite}
 
-AI is now used across the whole software life cycle. It writes code that reaches production, reviews *pull requests*, triages vulnerabilities and executes actions on real systems. The Manual treats it like any other engineering instrument: it requires the choice to suit the task and the result to be verified. A deterministic tool, a language model and an agent with access to tools serve different tasks, and each must be assessed on the task it is used for.
+AI is now used across the whole software lifecycle. It writes code that reaches production, reviews *pull requests*, triages vulnerabilities and executes actions on real systems. The Manual treats it like any other engineering instrument: it requires the choice to suit the task and the result to be verified. A deterministic tool, a language model and an agent with access to tools serve different tasks, and each must be assessed on the task it is used for.
 
 An agent may behave differently when given the same request, may do more than it was asked and decides with the information it has at the time. A significant part of what it produces is correct and another part is not. *Skills* and instructions guide the agent, and *guardrails* limit what it can do, but none of these mechanisms guarantees that the result is right. That is why verification must not depend on a single agent or a single tool, just as an organisation does not depend on a single person to write, review and approve the same work.
 

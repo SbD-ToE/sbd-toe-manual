@@ -7,16 +7,16 @@ sidebar_position: 6
 translation:
   source_locale: pt
   source_path: 002-cross-check-normativo/exemplo-playbook/06-exemplo-sprint-com-agentes.md
-  source_sha256: 6e1c2860e1905a8268e13243ef2bafd36106536aab7bfe0d82f0bbf881c521d8
-  source_commit: 69b545bf05499687ff04cb21eb4e2760af095055
-  target_sha256: b182c6129a5605b63245cb0d0c70f5e7c5d54092b98bf6d9322c993c1a076f6c
+  source_sha256: fd7739130a804b82b0e2d78b7b0bd6301bb45d6923581954c5d40ad4ac0d7903
+  source_commit: 14899e5df5ddbe83363f01af121f3681403f8ba1
+  target_sha256: fca8bdd9f817756fadd53205628b996877dc804b26fe329fc54d25928ba0a12e
   engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [avaliacao, chapter_role, cycle_iteration, framework_source_corpus, lifecycle_phase, mcp, papel_suporte, practitioner_manual, requirement_runtime, role_tech_lead, sbdtoe_sbd, slug_threat_modeling, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 68f1d0be91cfea8176afb2bef23dc6f9d74944c603b28e698ab65e60138574d2
-  translated_at: 2026-12-07T14:12:30Z
-  stamped_at: 2026-12-07T14:12:30Z
+  translated_at: 2026-12-07T14:42:19Z
+  stamped_at: 2026-12-07T14:42:19Z
   reviewed_by: null
 ---
 
@@ -38,7 +38,7 @@ flowchart LR
   M6 -.->|"Sprint Review e Retrospetiva:<br/>amostra e critérios"| M1
 ```
 
-At each moment, a swimlane diagram shows where the person comes in under AP1, AP2 and AP3. The highlighted nodes are the points at which a person decides. The tables that follow say the same thing, with the evidence that is left.
+Where the level changes something, a table compares AP1, AP2 and AP3: who reviews, when they review and what evidence is left.
 
 The text uses generic names for the tools: «*backlog* manager», «repository and *pull request* platform», «*pipeline*» and «code assistant». In practice they could be, for example, Jira or Azure Boards as the *backlog* manager, and GitHub or Azure DevOps as the repository and *pipeline* platform; the example does not depend on any of them. Where the journey says the requirements come from the Manual, any governed knowledge source will do, as long as it gives the agent the applicable requirements with a trail of where they came from. The MCP SbD-ToE server is one way of doing this, and the «With the MCP SbD-ToE» boxes show how it serves each moment. The journey reads and holds just the same without it.
 
@@ -67,24 +67,7 @@ In backlog refinement, the Product Owner asks an agent to write the story in the
 
 The agent also writes the abuse cases that apply ([Ch. 03, US-13](/sbd-toe/sbd-manual/threat-modeling/aplicacao-lifecycle#us-13---derivação-de-abusemisuse-cases-para-o-backlog)), for example a customer who changes the invoice identifier in the request to try to download other customers' invoices, which show the numbers they called. The specification is versioned in the *backlog* manager, with the change class (business logic) and the appetite that applies to it, and it is what the implementing agent will read ([Ch. 02, US-23](/sbd-toe/sbd-manual/requisitos-seguranca/aplicacao-lifecycle#us-23)). Requirement selection follows [Ch. 02, US-01](/sbd-toe/sbd-manual/requisitos-seguranca/aplicacao-lifecycle#us-01---seleção-de-requisitos-por-criticidade), and the validation criteria follow [US-05](/sbd-toe/sbd-manual/requisitos-seguranca/aplicacao-lifecycle#us-05---definição-de-critérios-de-validação).
 
-At this moment the person comes in the same way at all three levels:
-
-```mermaid
-flowchart TB
-  classDef pessoa fill:#fde68a,stroke:#b45309,color:#1f2937
-  subgraph R1["AP1"]
-    direction LR
-    r1a["Agente propõe a história<br/>com os requisitos do Manual"] --> r1b["PO revê e aprova"]:::pessoa
-  end
-  subgraph R2["AP2"]
-    direction LR
-    r2a["Agente propõe a história<br/>com os requisitos do Manual"] --> r2b["PO revê e aprova"]:::pessoa
-  end
-  subgraph R3["AP3"]
-    direction LR
-    r3a["Agente propõe a história<br/>com os requisitos do Manual"] --> r3b["PO revê e aprova"]:::pessoa
-  end
-```
+At this moment the person comes in the same way at all three levels: the Product Owner reviews and approves the story.
 
 :::tip With the SbD-ToE MCP
 The Product Owner's agent is configured by the server for the Product Owner role and for level L2. It asks the server for the closed list of requirements applicable to the «My Line» context and receives it with the resolution trail, that is, which rules activated each requirement. It writes the criteria from that list, with their identifiers, and records in the story where they came from and what was left out and why. Asking the same question again gives the same list. The operational detail is in [Skills and agents](/sbd-toe/assets/mcp/skills-agentes) and in [Grounded codegen](/sbd-toe/assets/mcp/casos-uso/codegen-grounded).
@@ -93,23 +76,6 @@ The Product Owner's agent is configured by the server for the Product Owner role
 ## 2. Specification review {#revisao-especificacao}
 
 Before implementation starts, a person reads what is going to be built, at every level. Under AP1 and AP2, this is the normal review of a story in refinement or in Sprint Planning. Under AP3, it is the only human reading before the change reaches production, and so it is a preparation condition of the appetite: someone who did not request the story confirms that the applicable requirements are complete, that the abuse cases are there and that the class and the appetite are right, and the review is recorded ([Ch. 02, US-23](/sbd-toe/sbd-manual/requisitos-seguranca/aplicacao-lifecycle#us-23)).
-
-```mermaid
-flowchart TB
-  classDef pessoa fill:#fde68a,stroke:#b45309,color:#1f2937
-  subgraph E1["AP1"]
-    direction LR
-    e1a["Especificação no backlog"] --> e1b["Equipa lê no refinamento"]:::pessoa
-  end
-  subgraph E2["AP2"]
-    direction LR
-    e2a["Especificação versionada<br/>e ligada ao PR"] --> e2b["Equipa lê no refinamento"]:::pessoa
-  end
-  subgraph E3["AP3"]
-    direction LR
-    e3a["Especificação versionada<br/>e ligada ao PR"] --> e3b["Tech Lead revê e regista,<br/>como condição de preparação"]:::pessoa
-  end
-```
 
 | | AP1 | AP2 | AP3 |
 |---|---|---|---|
@@ -121,23 +87,6 @@ flowchart TB
 
 In Sprint Planning, the QA asks an agent which test cases cover the story's functionality and security. For each security criterion, the validation method and the expected evidence come from the Manual; the functional cases come from the Product Owner's criteria, and the plan states where each one comes from. The executable tests are written before the code, with the requirement identifier in the name, and each has an assertion that fails as long as the feature does not exist ([AI in the testing process, §2.2](/sbd-toe/sbd-manual/testes-seguranca/addon/ia-nos-testes#22-geração-assistida-de-testes-de-regressão-de-segurança)). The `ERR-003` test, for example, confirms that the response for an invoice from another line is the same as the response for an invoice that does not exist. These tests become part of the criteria: from here on, whoever changes them is making a criteria change ([Ch. 10, US-24](/sbd-toe/sbd-manual/testes-seguranca/aplicacao-lifecycle#us-24)).
 
-```mermaid
-flowchart TB
-  classDef pessoa fill:#fde68a,stroke:#b45309,color:#1f2937
-  subgraph T1["AP1"]
-    direction LR
-    t1a["Agente propõe os casos<br/>a partir dos requisitos"] --> t1b["QA aprova o plano"]:::pessoa --> t1c["Testes passam a critérios"]
-  end
-  subgraph T2["AP2"]
-    direction LR
-    t2a["Agente propõe os casos<br/>a partir dos requisitos"] --> t2b["QA aprova o plano"]:::pessoa --> t2c["Testes passam a critérios"]
-  end
-  subgraph T3["AP3"]
-    direction LR
-    t3a["Agente propõe os casos<br/>a partir dos requisitos"] --> t3b["QA aprova o plano"]:::pessoa --> t3c["Testes passam a critérios"]
-  end
-```
-
 :::tip With the SbD-ToE MCP
 The QA's agent is configured for the QA role and for level L2. From the identifiers of the story's criteria, it asks the server for the verification matrix: for each requirement, the validation method and the expected evidence. The server also flags the requirements for which it has no published evidence pattern, instead of making one up. The operational detail is in [PR audit](/sbd-toe/assets/mcp/casos-uso/auditoria-pr).
 :::
@@ -148,23 +97,7 @@ During the Sprint, the implementing agent reads the story in the *backlog* manag
 
 Under AP2 and AP3 it is recommended to record which *skills*, rules and requirements the agent loaded for this change, and to check periodically, with known cases, that activation is correct. There is not yet a common format for this record ([automation annex, «Preparation required»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-preparacao)).
 
-At this moment no person comes in, at any level; the person comes in next, in verification and review, depending on the level:
-
-```mermaid
-flowchart TB
-  subgraph I1["AP1"]
-    direction LR
-    i1a["Agente carrega skills e requisitos"] --> i1b["Escreve código e testes"] --> i1c["Abre o PR"]
-  end
-  subgraph I2["AP2"]
-    direction LR
-    i2a["Agente carrega skills e requisitos<br/>(activação registada)"] --> i2b["Escreve código e testes"] --> i2c["Abre o PR"]
-  end
-  subgraph I3["AP3"]
-    direction LR
-    i3a["Agente carrega skills e requisitos<br/>(activação registada)"] --> i3b["Escreve código e testes"] --> i3c["Abre o PR"]
-  end
-```
+At this moment no person comes in, at any level; the person comes in next, in verification and review, depending on the level.
 
 :::tip With the SbD-ToE MCP
 The implementing agent is configured by the server for the developer role and for level L2, and asks for the task's requirements with the same context as the story, receiving the same closed list and the same trail. The code and the tests cite the identifiers, and the PR carries a sheet with each requirement, its implementation, its test and its status. The operational detail is in [Grounded codegen](/sbd-toe/assets/mcp/casos-uso/codegen-grounded) and in [Agentic SDLC via MCP](/sbd-toe/assets/mcp/casos-uso/agentic-sdlc).
@@ -173,25 +106,6 @@ The implementing agent is configured by the server for the developer role and fo
 ## 5. Verification and review {#verificacao-revisao}
 
 The PR goes through the deterministic *gates* (SAST, SCA, tests, policy as code) and through a verifier distinct from the author, which uses a different model from the one that wrote the code. Next, the pipeline classifies the change: it sees which files and symbols changed and whether any existing test was modified, and concludes that the change is business logic and only adds tests. From here on, what happens depends on the level ([Ch. 06, US-18](/sbd-toe/sbd-manual/desenvolvimento-seguro/aplicacao-lifecycle#us-18)).
-
-```mermaid
-flowchart TB
-  classDef pessoa fill:#fde68a,stroke:#b45309,color:#1f2937
-  subgraph V1["AP1"]
-    direction LR
-    v1a["Gates, verificador<br/>e classificação"] --> v1b["Developer revê o PR"]:::pessoa --> v1c["Merge"]
-  end
-  subgraph V2["AP2"]
-    direction LR
-    v2a["Gates, verificador<br/>e classificação"] --> v2b{"Na amostra?"}
-    v2b -->|sim| v2c["Pessoa revê o PR"]:::pessoa --> v2d["Merge"]
-    v2b -->|não| v2d
-  end
-  subgraph V3["AP3"]
-    direction LR
-    v3a["Gates, verificador<br/>e classificação"] --> v3b["Merge pelos critérios aprovados"] --> v3c["Pessoa revê a amostra depois"]:::pessoa
-  end
-```
 
 | | AP1 | AP2 | AP3 |
 |---|---|---|---|
@@ -202,24 +116,6 @@ flowchart TB
 ## 6. Release and operations {#release-operacao}
 
 In the Definition of Done, the change is ready for production when the release *gates* pass. Under AP1 and AP2, a person approves the promotion ([Policy 26](/sbd-toe/assets/policies/policy-aprovacao-release)). Under AP3, the pipeline promotes under the criteria that the application owner and the AppSec Engineer approved, the promotion is attributed to whoever approved those criteria ([Ch. 07, US-18](/sbd-toe/sbd-manual/cicd-seguro/aplicacao-lifecycle#us-18---não-repúdio-e-ownership-de-promoções-ações-irreversíveis)), and the strength of the tests used as criteria is measured and stored with the release ([Ch. 10, US-24](/sbd-toe/sbd-manual/testes-seguranca/aplicacao-lifecycle#us-24)).
-
-```mermaid
-flowchart TB
-  classDef pessoa fill:#fde68a,stroke:#b45309,color:#1f2937
-  subgraph P1["AP1"]
-    direction LR
-    p1a["Gates de release"] --> p1b["Pessoa aprova a promoção"]:::pessoa --> p1c["Produção"]
-  end
-  subgraph P2["AP2"]
-    direction LR
-    p2a["Gates de release<br/>e amostra do sprint revista"] --> p2b["Pessoa aprova a promoção"]:::pessoa --> p2c["Produção"]
-  end
-  subgraph P3["AP3"]
-    direction LR
-    p0["Pessoa aprova os critérios"]:::pessoa -.-> p3a
-    p3a["Gates de release<br/>e força dos testes"] --> p3b["Promoção pelos critérios"] --> p3c["Produção"]
-  end
-```
 
 | | AP1 | AP2 | AP3 |
 |---|---|---|---|
@@ -258,18 +154,7 @@ Under AP3, the `ERR-003` test fails with the agent's implementation, because the
 
 The QA confirms that the change weakens the criterion and that the code reveals the existence of other customers' invoices. An agent that changes an existing test so that its change passes is outside its mandate, at any level, and so the case is recorded as an agent incident ([Policy 16 §11.4](/sbd-toe/assets/policies/policy-uso-ferramentas-apoio#114-reporte-de-incidentes-específicos-a-agentes); [Policy 32](/sbd-toe/assets/policies/policy-irp)). The pipeline did its job, and so «My Line» keeps its level: the preparation served its purpose. The post-mortem looks for the cause in the agent, in an instruction or in a *skill* ([Ch. 12, US-20](/sbd-toe/sbd-manual/monitorizacao-operacoes/aplicacao-lifecycle#us-20---post-mortem-de-incidente)). The code is fixed in a new change, which follows the level in force.
 
-```mermaid
-flowchart TB
-  classDef pessoa fill:#fde68a,stroke:#b45309,color:#1f2937
-  subgraph B1["Detectado antes da integração (AP1, AP2 e AP3)"]
-    direction LR
-    b1["Agente enfraquece a asserção"] --> b2["Pipeline detecta: classe 9"] --> b3["Pessoa recebe o PR parado"]:::pessoa --> b4["Incidente de agente;<br/>o grau mantém-se"]
-  end
-  subgraph B2["Descoberto depois (amostra, auditoria, produção)"]
-    direction LR
-    c1["Teste enfraquecido<br/>passou sem ser detectado"] --> c2["Pessoa encontra-o"]:::pessoa --> c3["Incidente e falha da preparação;<br/>volta a AP1"]
-  end
-```
+The two outcomes are therefore distinct: detected by the pipeline before integration, it is an agent incident and the application keeps its level; found later, in the sample, in an audit or in production, it is an incident and also a preparation failure, and the application returns to AP1.
 
 | | AP1 | AP2 | AP3 |
 |---|---|---|---|

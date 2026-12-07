@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T14:31:35Z",
+  "generated_at": "2026-12-07T14:42:29Z",
   "source_locale": "pt",
   "target_locale": "en",
   "terms_sha256": "153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99",
@@ -206,12 +206,12 @@
     },
     "002-cross-check-normativo/exemplo-playbook/06-exemplo-sprint-com-agentes.md": {
       "state": "synced",
-      "source_sha256": "6e1c2860e1905a8268e13243ef2bafd36106536aab7bfe0d82f0bbf881c521d8",
-      "translated_source_sha256": "6e1c2860e1905a8268e13243ef2bafd36106536aab7bfe0d82f0bbf881c521d8",
-      "target_sha256": "b182c6129a5605b63245cb0d0c70f5e7c5d54092b98bf6d9322c993c1a076f6c",
+      "source_sha256": "fd7739130a804b82b0e2d78b7b0bd6301bb45d6923581954c5d40ad4ac0d7903",
+      "translated_source_sha256": "fd7739130a804b82b0e2d78b7b0bd6301bb45d6923581954c5d40ad4ac0d7903",
+      "target_sha256": "fca8bdd9f817756fadd53205628b996877dc804b26fe329fc54d25928ba0a12e",
       "terms_sha256_at_translation": "153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99",
       "glossary_sha256_at_translation": "68f1d0be91cfea8176afb2bef23dc6f9d74944c603b28e698ab65e60138574d2",
-      "translated_at": "2026-12-07T14:12:30Z",
+      "translated_at": "2026-12-07T14:42:19Z",
       "pending_blocks": 0
     },
     "002-cross-check-normativo/exemplo-playbook/README.md": {

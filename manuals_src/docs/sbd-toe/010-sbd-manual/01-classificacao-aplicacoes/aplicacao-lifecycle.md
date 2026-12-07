@@ -5,6 +5,8 @@ description: Aplicação da classificação de criticidade ao longo do ciclo de 
 tags: [tipo:aplicacao, ciclo-vida, classificacao, risco, user-stories, genia:us-format-normalization]
 ---
 
+import Passos from '@site/src/components/Passos';
+
 # Aplicação da Classificação de Criticidade ao Longo do Ciclo de Vida
 
 A correta aplicação da classificação de criticidade (L1–L3) ao longo de todo o ciclo de desenvolvimento é essencial para garantir que os controlos de segurança são sempre proporcionais ao risco real, efetivamente rastreáveis e revistos de acordo com os eventos e alterações relevantes.
@@ -814,16 +816,17 @@ Como **GRC/Compliance**, quero **manter um inventário central (ou GRC) atualiza
 
 A validação antes do go-live é implementada através de uma **cascata de gates sequenciais**, cada um verificando dimensões específicas de segurança em capítulos distintos. A falha em qualquer gate bloqueia promoção a produção.
 
-```mermaid
-flowchart TB
-  R["Aplicação pronta para release<br/>Trigger: pipeline de promoção a staging/produção"] --> G1["Gate 1 · Requisitos & Risco (Cap 01)"]
-  G1 --> G2["Gate 2 · Requisitos de Segurança (Cap 02)"]
-  G2 --> G3["Gate 3 · Dependências & SBOM (Cap 05)"]
-  G3 --> G4["Gate 4 · Artefactos CI/CD (Cap 07)"]
-  G4 --> G5["Gate 5 · Infraestrutura & Containers (Cap 08/09)"]
-  G5 --> G6["Gate 6 · Deploy & Monitorização (Cap 11/12)"]
-  G6 --> OK["✅ Deploy em produção autorizado<br/>Timestamp de aprovação registado em audit trail central (Cap 14)"]
-```
+<Passos>
+
+1. Gate 1 · Requisitos & Risco (Cap 01)
+2. Gate 2 · Requisitos de Segurança (Cap 02)
+3. Gate 3 · Dependências & SBOM (Cap 05)
+4. Gate 4 · Artefactos CI/CD (Cap 07)
+5. Gate 5 · Infraestrutura & Containers (Cap 08/09)
+6. Gate 6 · Deploy & Monitorização (Cap 11/12)
+7. Deploy em produção autorizado, com a aprovação registada no audit trail central (Cap 14)
+
+</Passos>
 
 | Gate | Responsável | Valida | Bloqueia se |
 |---|---|---|---|

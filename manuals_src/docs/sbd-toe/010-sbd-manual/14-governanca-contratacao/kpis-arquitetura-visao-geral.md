@@ -18,22 +18,14 @@ Para definições, thresholds e catálogo completo de indicadores, ver [`kpis-go
 
 ```mermaid
 flowchart LR
-    F["**Fundação**\nF-01 · F-02 · F-03 · F-04\ndenominador comum"]
-    D["**Domínio**\n14 capítulos\nCLA-K → GOV-K"]
-    T["**Transversal**\n6 dimensões\nT-01 → T-06"]
-    E["**Dashboard**\nexecutivo"]
+    F["Fundação\nF-01 · F-02 · F-03 · F-04\ndenominador comum"]
+    D["Domínio\n14 capítulos\nCLA-K → GOV-K"]
+    T["Transversal\n6 dimensões\nT-01 → T-06"]
+    E["Dashboard\nexecutivo"]
 
     F -->|"F-02 =\ndenominador"| D
     D -->|"alimentam"| T
     T -->|"resumem"| E
-
-    classDef layer fill:#dbeafe,stroke:#3b82f6,color:#1e3a5f
-    classDef dash fill:#f3e8ff,stroke:#9333ea,color:#3b0764
-    classDef found fill:#fef9c3,stroke:#ca8a04,color:#713f12
-
-    class F found
-    class D,T layer
-    class E dash
 ```
 
 ---
@@ -65,18 +57,15 @@ flowchart LR
 ## D3 - Funil de adoptabilidade {#d3---funil-de-adoptabilidade}
 
 ```mermaid
-flowchart LR
-    F1["**F-01**\nTotal de aplicações\nno portfólio"]
-    F2["**F-02**\nAplicações classificadas\nL1 / L2 / L3"]
-    F3["**F-03**\nRequisitos mapeados\n(Cap.02 → Cap.12)"]
-    F4["**F-04**\nControlos validados\npor evidência"]
+flowchart TB
+    F1["F-01\nTotal de aplicações\nno portfólio"]
+    F2["F-02\nAplicações classificadas\nL1 / L2 / L3"]
+    F3["F-03\nRequisitos mapeados\n(Cap.02 → Cap.12)"]
+    F4["F-04\nControlos validados\npor evidência"]
 
     F1 -->|"CLA-K01 = 100%"| F2
     F2 -->|"RQS-K01"| F3
     F3 -->|"KPIs de domínio\n≥ threshold"| F4
-
-    classDef funnel fill:#fef9c3,stroke:#ca8a04,color:#713f12
-    class F1,F2,F3,F4 funnel
 ```
 
 | Gap observado | Diagnóstico | Acção prioritária |

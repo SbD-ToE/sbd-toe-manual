@@ -5,6 +5,8 @@ description: Prescrição para o uso controlado de ferramentas de geração auto
 tags: [governanca, automatizacao, ia, sdlc, requisitos, validacao, rastreabilidade, agentic, mandates]
 ---
 
+import FiguraApetiteGraus from '@site/src/components/Figuras/ApetiteGraus';
+
 # Governação do Uso de Automatismos no Desenvolvimento
 
 Este anexo define **princípios, regras e obrigações mínimas** para o uso de **ferramentas de automatização e geração assistida** (incluindo assistentes baseados em IA, low-code/no-code e geração automática de código) no contexto do *Secure Software Development Lifecycle* (SSDLC).
@@ -197,6 +199,8 @@ O apetite não muda o nível da aplicação, nem os controlos que o nível exige
 | **AP3 — humano nos critérios e no mandato** | Aprova e revê periodicamente os critérios de verificação e de promoção, o mandato dos agentes e as classes sensíveis. Trata as excepções e os incidentes. Revê depois uma amostra | A revisão de cada alteração e a aprovação de cada release. A promoção faz-se por critérios determinísticos pré-aprovados, como na nota do `CIC-011` |
 
 O apetite declara-se por aplicação e por classe de alteração. Uma aplicação pode ter AP3 na lógica de negócio e AP1 em tudo o que é classe sensível.
+
+<FiguraApetiteGraus />
 
 ### Classes sensíveis {#apetite-classes-sensiveis}
 

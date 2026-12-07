@@ -43,14 +43,7 @@ flowchart TD
 
 ## 🔗 3. Rastreabilidade organizacional {#-3-rastreabilidade-organizacional}
 
-```mermaid
-flowchart LR
-  R[Risco: L1/L2/L3] --> Q[Requisitos do Catálogo SbD-ToE]
-  Q --> C[Contrato com cláusulas]
-  C --> V[Validação: testes, auditoria, evidência]
-  V --> E[Registo de exceções se aplicável]
-  E --> O[Owner e prazo de revisão]
-```
+A sequência, do risco classificado ao owner e à revalidação, está na página da [rastreabilidade organizacional](./rastreabilidade-organizacional#-sugestão-de-visualização).
 
 ---
 

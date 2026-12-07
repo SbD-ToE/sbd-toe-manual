@@ -5,6 +5,8 @@ description: "Resumo global e sínteses por capítulo do manual Security by Desi
 sidebar_position: 0
 ---
 
+import Passos from '@site/src/components/Passos';
+
 # TL;DR - Resumo Executivo do SbD-ToE {#tldr-sbdtoe}
 
 <!--web-only-->
@@ -216,17 +218,19 @@ O SbD-ToE funciona como:
 
 # 5. Fluxo Operativo (SbD-ToE em 1 página) {#fluxo-operativo}
 
-```mermaid
-flowchart LR
-  A[Classificação L1–L3] --> B[Requisitos Proporcionais]
-  B --> C[Threat Modeling]
-  C --> D[Arquitetura Segura]
-  D --> E[Desenvolvimento Seguro]
-  E --> F[Validações em CI/CD]
-  F --> G[IaC / Containers / Ambientes]
-  G --> H[Operação Segura]
-  H --> I[Monitorizar, Aprender e Melhorar]
-```
+<Passos>
+
+1. Classificação L1–L3
+2. Requisitos proporcionais
+3. Threat modeling
+4. Arquitetura segura
+5. Desenvolvimento seguro
+6. Validações em CI/CD
+7. IaC, containers e ambientes
+8. Operação segura
+9. Monitorizar, aprender e melhorar
+
+</Passos>
 
 ---
 

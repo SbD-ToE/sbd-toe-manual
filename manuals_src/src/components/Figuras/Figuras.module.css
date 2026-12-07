@@ -1,0 +1,42 @@
+/* Figuras de referência (sprint visual, fase B): os três usos da IA, o apetite (onde está a pessoa) e o ponto de troca
+   criptográfico. Só tokens do site, em claro e em escuro; o acento rosa marca o que é central ou onde uma pessoa decide. */
+.figura {
+  margin: var(--sl-space-5, 1.5rem) 0;
+  --fg-ink: var(--ifm-font-color-base);
+  --fg-muted: var(--sl-text-muted);
+  --fg-faint: var(--sl-text-faint);
+  --fg-rule: var(--sl-rule);
+  --fg-surface: var(--sl-surface);
+  --fg-page: var(--sl-page-bg);
+  --fg-accent: var(--ifm-color-primary);
+  --fg-accent-ink: var(--ifm-link-color);
+  --fg-accent-bg: color-mix(in srgb, var(--ifm-color-primary) 9%, var(--sl-page-bg));
+  --fg-line: var(--ifm-color-emphasis-500);
+}
+/* Abaixo de ~760 px a figura não encolhe (o texto ficaria abaixo de 12 px): desliza na horizontal. */
+.rolo { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.svg { display: block; width: 100%; min-width: 720px; height: auto; font-family: var(--ifm-font-family-base); }
+
+.link { cursor: pointer; }
+.link:hover .box, .link:hover .box_accent { stroke: var(--fg-accent); stroke-width: 2.5; }
+.link:focus-visible { outline: 2px solid var(--fg-accent-ink); outline-offset: 2px; }
+
+.box { fill: var(--fg-surface); stroke: var(--fg-rule); stroke-width: 1.5; }
+.box_accent { fill: var(--fg-accent-bg); stroke: var(--fg-accent); stroke-width: 2; }
+.band { fill: var(--fg-surface); stroke: var(--fg-rule); stroke-width: 1.5; }
+.step { fill: var(--fg-page); stroke: var(--fg-rule); stroke-width: 1.5; }
+.step_p { fill: var(--fg-accent-bg); stroke: var(--fg-accent); stroke-width: 2; }
+.sep { stroke: var(--fg-rule); stroke-width: 1; }
+
+.t { fill: var(--fg-ink); font-size: 15px; }
+.ts { fill: var(--fg-ink); font-size: 14px; }
+.tb { fill: var(--fg-ink); font-size: 16px; font-weight: 700; }
+.tm { fill: var(--fg-muted); font-size: 14px; }
+.tf { fill: var(--fg-faint); font-size: 13px; }
+.tchip { fill: var(--fg-accent-ink); font-size: 13px; font-family: var(--ifm-font-family-monospace); }
+.rowlabel { fill: var(--fg-ink); font-size: 16px; font-weight: 700; }
+.rowsub { fill: var(--fg-muted); font-size: 13px; }
+
+.arrow { stroke: var(--fg-line); stroke-width: 1.5; fill: none; }
+.arrow_dash { stroke: var(--fg-line); stroke-width: 1.5; fill: none; stroke-dasharray: 5 5; }
+.arrowhead { fill: var(--fg-line); }

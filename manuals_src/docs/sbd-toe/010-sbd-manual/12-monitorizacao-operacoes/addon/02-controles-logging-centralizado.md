@@ -99,7 +99,7 @@ O logging estruturado serve como **base para os mecanismos de deteção** defini
 |--------------------------------|----------------------------------------------|
 | `03-alertas-eventos-criticos.md` | Geração de alertas a partir de eventos      |
 | `06-correlacao-anomalias.md`    | Correlação entre eventos para deteção       |
-| `08-matriz-controles-por-risco.md` | Requisitos de logging por nível L1–L3     |
+| `00-catalogo-requisitos.md` | Requisitos de logging por nível L1–L3 (`OPS-001`, `OPS-003`, `OPS-004`)     |
 
 ---
 

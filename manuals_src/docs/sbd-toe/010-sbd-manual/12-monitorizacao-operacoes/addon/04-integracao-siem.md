@@ -111,6 +111,6 @@ Trata-se da cadeia de **coleta, transporte, transformação e ingestão** dos ev
 | `02-logging-centralizado.md`       | Define as fontes e formatos dos eventos        |
 | `06-correlacao-anomalias.md`       | Utiliza os eventos para deteção e correlação   |
 | `09-ameacas-mitigadas.md`          | Mostra como a integração suporta resposta      |
-| `08-matriz-controles-por-risco.md` | Determina se integração com SIEM é obrigatória |
+| `00-catalogo-requisitos.md` | Determina se a integração com SIEM é obrigatória (`OPS-004`) |
 
 > 🧠 A qualidade da integração com o SIEM determina diretamente a eficácia da resposta e rastreabilidade dos sistemas.

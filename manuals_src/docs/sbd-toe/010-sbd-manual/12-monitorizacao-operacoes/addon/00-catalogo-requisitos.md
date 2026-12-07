@@ -99,4 +99,4 @@ OPS-015 separa a obrigação contínua de produção do uso pós-deploy desse me
 > Para integração com SIEM, consultar [Integração com SIEM](./integracao-siem).
 > Para correlação e anomalias, consultar [Correlação e Anomalias](./correlacao-anomalias).
 > Para métricas e indicadores, consultar [Métricas e Indicadores](./metricas-indicadores).
-> Para a matriz de controlos por nível de risco, consultar [Matriz de Controlos por Risco](./matriz-controles-por-risco).
+> O nível de cada controlo é o indicado neste catálogo; a [Matriz de Controlos por Risco](./matriz-controles-por-risco) remete para ele.

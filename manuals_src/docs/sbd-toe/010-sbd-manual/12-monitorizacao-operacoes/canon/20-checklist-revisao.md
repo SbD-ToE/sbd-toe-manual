@@ -53,7 +53,7 @@ Serve como instrumento de verificação binária e auditável da **adoção prá
 
 - Este checklist pode ser usado em **auditorias técnicas, gates de release ou revisões de segurança**;
 - Cada resposta afirmativa deve ser suportada por **evidência objetiva**: regras, dashboards, tickets, configs, capturas de teste;
-- A proporcionalidade deve seguir a [matriz de controlo por risco](/sbd-toe/sbd-manual/monitorizacao-operacoes/addon/matriz-controles-por-risco).
+- A proporcionalidade segue o nível de cada requisito no [catálogo de requisitos de operações](/sbd-toe/sbd-manual/monitorizacao-operacoes/addon/catalogo-requisitos-operacoes).
 
 > ⚠️ **Uma resposta negativa a um item que o nível da aplicação exige carece de exceção formal aprovada e justificada.** Os itens que o nível não exige registam-se como não aplicáveis.
 

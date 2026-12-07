@@ -8,45 +8,11 @@ tags: [proporcionalidade, risco, matriz, controles, L1, L2, L3]
 
 # Matriz de Controlos por Nível de Risco - Monitorização e Operações
 
-Esta matriz define os **requisitos mínimos obrigatórios de monitorização** para aplicações, consoante o seu nível de risco (L1 a L3). Serve como base para avaliação de conformidade e planeamento de controlos ao longo do ciclo de vida.
+Os controlos de monitorização e operações que cada aplicação tem de cumprir, consoante o seu nível de risco (L1 a L3, segundo o modelo do [Capítulo 01](/sbd-toe/sbd-manual/classificacao-aplicacoes/intro)), estão nos catálogos de requisitos, que indicam, para cada requisito, se se aplica em L1, L2 e L3 e com que critério de aceitação:
 
-> ⚠️ Esta matriz aplica-se a **aplicações classificadas segundo o modelo de risco do Capítulo 1**.
+- o [Catálogo de Requisitos de Monitorização e Operações](./catalogo-requisitos-operacoes) (`OPS-001` a `OPS-017`);
+- os requisitos de registo e monitorização do catálogo base (`LOG-*`, [Cap. 02](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#log)).
 
----
+O [mapeamento de catálogos do Cap. 02](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#mapeamento-de-catalogos) indica os restantes catálogos por domínio técnico. A forma de aplicar cada controlo, com o que muda de nível para nível, está nas histórias do [Como Fazer](/sbd-toe/sbd-manual/monitorizacao-operacoes/aplicacao-lifecycle) deste capítulo.
 
-## 📊 Matriz de cobertura {#-matriz-de-cobertura}
-
-| Controlo / Requisito                           |  L1 |  L2 |  L3 |
-| ---------------------------------------------- | :-: | :-: | :-: |
-| Logging estruturado e persistente              |  ✔️ |  ✔️ |  ✔️ |
-| Eventos críticos definidos (login, erro, etc.) |  ✔️ |  ✔️ |  ✔️ |
-| Retenção mínima conforme a Política 29 (logs de segurança: 90 dias L1, 1 ano L2, 2 anos L3) |  ✔️ |  ✔️ |  ✔️ |
-| Logs enviados para sistema centralizado (SIEM) |     |  ✔️ |  ✔️ |
-| Alertas automáticos configurados               |     |  ✔️ |  ✔️ |
-| Simulações de trigger testadas                 |     |  ✔️ |  ✔️ |
-| Correlação entre fontes                        |     |     |  ✔️ |
-| Deteção comportamental / perfis adaptativos    |     |     |  ✔️ |
-| Integração com resposta a incidentes (IRP)     |     |  ✔️ |  ✔️ |
-| Métricas de MTTD / MTTR monitorizadas          |     |     |  ✔️ |
-| Sinal contínuo de saúde/prontidão operacional para serviços críticos |     |  ✔️ |  ✔️ |
-
----
-
-## ✅ Interpretação {#-interpretação}
-
-* ✔️ = obrigatório para esse nível
-* **L1**: logging local e básico para rastreabilidade
-* **L2**: centralização de eventos, alertas operacionais fundamentais e sinal contínuo de saúde para serviços críticos
-* **L3**: deteção contextual, correlação, resposta integrada e cobertura completa de sinais de saúde/prontidão operacional
-
-> 🥉 Esta matriz deve ser cruzada com o catálogo de requisitos (Cap. 2) e os critérios de maturidade (`addon/achievable-maturity`).
-
----
-
-## 📌 Recomendações adicionais {#-recomendações-adicionais}
-
-* Aplicações com exposição externa e dados sensíveis devem, mesmo sendo L1, cumprir requisitos de L2 ou L3;
-* Utilizar esta matriz como **base de revisão em arquitetura, design e readiness para produção**;
-* Incluir estes requisitos em definição de "Done" e critérios de aceitação de releases.
-
-> 🔒 A matriz funciona como referencial de controlo mínimo e não como teto de ambição. Projetos maduros devem ir mais longe.
+Uma aplicação L1 com exposição externa ou dados sensíveis não muda de requisitos por isso: o que a faz subir é a sua classificação, revista pelo modelo de eixos do Capítulo 01. Quando um regulamento se aplica, os pisos regulatórios do [cross-check normativo](/sbd-toe/cross-check-normativo/intro) podem subir o mínimo.

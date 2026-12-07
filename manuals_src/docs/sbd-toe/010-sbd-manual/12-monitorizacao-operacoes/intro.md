@@ -234,7 +234,7 @@ Este capítulo é **operacional** porque traduz segurança em capacidade de **de
 |----------|--------------|-----------|-----------------|
 | [Política de Logging Estruturado](/sbd-toe/assets/policies/policy-logging-estruturado) | Sim | Dev + DevOps | Logs normalizados e centralizados |
 | [Política de Monitorização de Segurança](/sbd-toe/assets/policies/policy-monitorizacao-seguranca) | Sim | AppSec + SRE | Métricas críticas, dashboards e thresholds |
-| [Política de Gestão de Alertas](/sbd-toe/assets/policies/policy-gestao-alertas) | Sim | Operações (Ops) + AppSec | Alertas críticos com SLA definido |
+| [Política de Gestão de Alertas](/sbd-toe/assets/policies/policy-gestao-alertas) | Sim | Operações (Ops) + AppSec | Alertas classificados por severidade em todos os níveis; SLAs da §3 e on-call em L2/L3 |
 | [Política de Integração com IRP](/sbd-toe/assets/policies/policy-irp) | Sim em L2/L3; recomendada em L1 | Operações (Ops) + GRC | Playbooks documentados e rastreabilidade |
 | [Política de KPIs de Governação de Segurança](/sbd-toe/assets/policies/policy-kpis-governacao) | Recomendado | GRC | Revisão periódica de MTTD e MTTR |
 

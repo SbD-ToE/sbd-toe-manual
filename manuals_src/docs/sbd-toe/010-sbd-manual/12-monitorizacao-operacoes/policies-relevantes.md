@@ -31,7 +31,7 @@ Estas políticas:
 |--------------------------------------------------|--------------|--------------------------------------------|---------------------------------------------------------------------------------|
 | [Política de Logging Estruturado](/sbd-toe/assets/policies/policy-logging-estruturado) (Política 29) | ✅ Sim | Todos os serviços e aplicações | Eventos de segurança, formato estruturado, persistência fora da instância, centralização, retenção por tipo de log e nível (§7), integridade e acesso aos logs (§8). |
 | [Política de Monitorização de Segurança](/sbd-toe/assets/policies/policy-monitorizacao-seguranca) (Política 30) | ✅ Sim | Sistemas em produção | Eventos críticos, domínios de monitorização, integração com SIEM, correlação, sinais de agentes em produção. |
-| [Política de Gestão de Alertas](/sbd-toe/assets/policies/policy-gestao-alertas) (Política 31) | ✅ Sim | Sistemas críticos e ambientes de produção | Classificação de alertas, runbooks, escalonamento, prevenção de fadiga, revisão do inventário de alertas. |
+| [Política de Gestão de Alertas](/sbd-toe/assets/policies/policy-gestao-alertas) (Política 31) | ✅ Sim | Sistemas críticos e ambientes de produção | Classificação de alertas por severidade (todos os níveis), SLAs e on-call (L2/L3), runbooks, escalonamento, prevenção de fadiga, revisão do inventário de alertas. |
 | [Política de Integração com IRP](/sbd-toe/assets/policies/policy-irp) (Política 32) | ✅ Sim em L2/L3; recomendada em L1 | Todos os domínios com deteção ativa | Critérios de ativação, fases de resposta, playbooks, notificação regulatória (obrigatória sempre que aplicável), testes periódicos. |
 
 ---

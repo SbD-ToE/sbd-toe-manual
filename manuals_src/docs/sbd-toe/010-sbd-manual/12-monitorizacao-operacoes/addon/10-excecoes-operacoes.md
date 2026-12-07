@@ -69,5 +69,5 @@ Abaixo de um prazo mínimo legal aplicável não há excepção a OPS-003: o mí
 |---|---|
 | `00-catalogo-requisitos.md` | Catálogo OPS-001..017 - requisitos que podem ter excepções |
 | `03-alertas-eventos-criticos.md` | Alertas que podem ser objecto de silenciamento com excepção |
-| `08-matriz-controles-por-risco.md` | Matriz de controlos por nível de risco |
+| `00-catalogo-requisitos.md` | Nível de cada controlo (`OPS-*`) |
 | Cap. 14 - `addon/12-processo-excecoes.md` | Processo canónico de gestão de excepções |

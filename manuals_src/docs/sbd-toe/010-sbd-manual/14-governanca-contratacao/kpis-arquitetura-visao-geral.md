@@ -46,19 +46,19 @@ flowchart LR
 | Cap.02 · RQS-K | ✔ | - | - | - | - | ✔ |
 | Cap.03 · THR-K | ✔ | - | - | - | - | ✔ |
 | Cap.04 · ARC-K | ✔ | - | - | ✔ | - | ✔ |
-| Cap.05 · DEP-K | ✔ | - | ✔ | - | ✔ | - |
-| Cap.06 · DEV-K | ✔ | ✔ | ✔ | - | - | - |
-| Cap.07 · CIC-K | ✔ | ✔ | ✔ | - | - | - |
-| Cap.08 · IAC-K | ✔ | ✔ | - | - | - | - |
-| Cap.09 · CNT-K | ✔ | - | ✔ | - | ✔ | - |
-| Cap.10 · TST-K | ✔ | - | ✔ | - | - | - |
-| Cap.11 · DPL-K | ✔ | ✔ | - | - | - | - |
-| Cap.12 · OPS-K | - | - | ✔ | - | - | - |
-| Cap.13 · TRN-K | - | - | - | ✔ | - | - |
-| Cap.14 · GOV-K | - | ✔ | - | ✔ | ✔ | - |
-| **Contribuintes** | **12** | **5** | **7** | **3** | **3** | **4** |
+| Cap.05 · DEP-K | ✔ | - | ✔ | - | ✔ | ✔ |
+| Cap.06 · DEV-K | ✔ | ✔ | ✔ | - | - | ✔ |
+| Cap.07 · CIC-K | ✔ | ✔ | ✔ | - | - | ✔ |
+| Cap.08 · IAC-K | ✔ | ✔ | - | - | - | ✔ |
+| Cap.09 · CNT-K | ✔ | - | ✔ | - | ✔ | ✔ |
+| Cap.10 · TST-K | ✔ | - | ✔ | - | - | ✔ |
+| Cap.11 · DPL-K | ✔ | ✔ | - | - | - | ✔ |
+| Cap.12 · OPS-K | - | - | ✔ | - | - | ✔ |
+| Cap.13 · TRN-K | - | - | - | ✔ | - | ✔ |
+| Cap.14 · GOV-K | - | ✔ | - | ✔ | ✔ | ✔ |
+| **Contribuintes** | **12** | **5** | **7** | **3** | **3** | **14** |
 
-**Leitura:** T-01 (Cobertura) é a dimensão mais transversal - presente em 12 dos 14 capítulos. T-04 (Ownership) e T-05 (Cadeia de fornecimento) têm cobertura concentrada, o que é esperado: apenas os capítulos com responsabilidade directa sobre supply chain e ownership contribuem.
+**Leitura:** T-01 (Cobertura) está presente em 12 dos 14 capítulos, e T-06 (Maturidade) em todos, porque a avaliação de maturidade cobre os 14 domínios. T-04 (Ownership) e T-05 (Cadeia de fornecimento) têm cobertura concentrada, o que é esperado: apenas os capítulos com responsabilidade directa sobre supply chain e ownership contribuem.
 
 ---
 

@@ -44,7 +44,7 @@ Como **Developer** (proponente), quero submeter exceções de segurança num flu
 
 **Critérios de aceitação (BDD).**  
 - **Dado** que um controlo não pode ser cumprido numa aplicação classificada como L1, L2 ou L3  
-  **Quando** submeto exceção com justificação técnica e compensação  
+  **Quando** a exceção é submetida com justificação técnica e compensação  
   **Então** ela é roteada para alçada apropriada, avaliada, e aprovada ou rejeitada  
 - **E** a revalidação é automaticamente agendada para a data de expiração, dentro do TTL da Política 05 §7  
 - **Dado** uma exceção de severidade Critical numa aplicação L3  
@@ -52,7 +52,7 @@ Como **Developer** (proponente), quero submeter exceções de segurança num flu
   **Então** é recusada sem encaminhamento: o Critical não é aceitável em L3  
 
 **Checklist.**  
-- [ ] Exceção registada em ferramenta GRC com campos obrigatórios: aplicação, risco (L1–L3), controlo em falta, justificação, compensação, owner  
+- [ ] Exceção registada em ferramenta GRC com campos obrigatórios: aplicação, risco (L1–L3), controlo em falta, justificação, compensação, owner; em L1 basta a forma simples, numa linha, com o prazo (no máximo 90 dias) e o aprovador da Política 05 §6 (`GOV-005`)  
 - [ ] Alçada determinada automaticamente pelo nível e pela severidade, conforme a Política 05 §6; quem pede a exceção não a aprova ([incompatibilidade de papéis](/sbd-toe/sbd-manual/fundamentos/roles-responsabilidades/intro))  
 - [ ] Aprovação formal recebida (assinatura digital ou registo de timestamp)  
 - [ ] Calendário de revalidação criado e owner notificado (15 dias antes da expiração, ou a meio do TTL se este for inferior a 30 dias)  
@@ -65,9 +65,11 @@ Como **Developer** (proponente), quero submeter exceções de segurança num flu
 **Artefactos & evidências.** Registo exceções versionado, Decisão formalizada com alçada, Calendário de revalidação, Issue no backlog, Notificações automáticas  
 
 **Proporcionalidade L1–L3.**  
-| L1 | L2 | L3 |
-|----|----|----|
-| Obrigatório (registo formal) | Obrigatório | Obrigatório |
+| Nível | Obrigatório? | Ajustes |
+|-------|--------------|---------|
+| L1    | Sim | Registo formal na forma simples: uma linha com dono, prazo ≤ 90 dias e aprovador da Política 05 §6 (`GOV-005`) |
+| L2    | Sim | Registo formal completo |
+| L3    | Sim | Registo formal completo |
 
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
@@ -123,9 +125,11 @@ Como **Jurídico + Procurement**, quero **incluir cláusulas SbD-ToE em contrato
 **Artefactos & evidências.** Contratos, cláusulas  
 
 **Proporcionalidade L1–L3.**  
-| L1 | L2 | L3 |
-|----|----|----|
-| Obrigatório (cláusulas mínimas) | Obrigatório; notificação prévia de alterações recomendada (SaaS e API) | Obrigatório + auditorias; notificação prévia de alterações recomendada (SaaS e API) |
+| Nível | Obrigatório? | Ajustes |
+|-------|--------------|---------|
+| L1    | Sim | Cláusulas mínimas |
+| L2    | Sim | Cláusulas completas; notificação prévia de alterações recomendada (SaaS e API) |
+| L3    | Sim | Cláusulas completas + auditorias; notificação prévia de alterações recomendada (SaaS e API) |
 
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
@@ -148,7 +152,7 @@ Como **GRC / Compliance**, quero **validar fornecedores de forma contínua**, pa
   **Então** relatório documenta conformidade  
 
 **Checklist.**  
-- [ ] Auditoria anual (L2), semestral (L3) e por evento crítico (GOV-010)  
+- [ ] Auditoria anual (L2), semestral (L3) e por evento crítico (GOV-010); em L1, auditoria anual recomendada e reavaliação por evento crítico  
 - [ ] Relatório publicado  
 - [ ] Findings registados  
 
@@ -157,9 +161,11 @@ Como **GRC / Compliance**, quero **validar fornecedores de forma contínua**, pa
 **Artefactos & evidências.** Relatórios de auditoria  
 
 **Proporcionalidade L1–L3.**  
-| L1 | L2 | L3 |
-|----|----|----|
-| Opcional | Obrigatório (anual) | Obrigatório |
+| Nível | Obrigatório? | Ajustes |
+|-------|--------------|---------|
+| L1    | Recomendado | Auditoria anual recomendada; reavaliação por evento crítico |
+| L2    | Sim | Auditoria anual (`GOV-010`) |
+| L3    | Sim | Auditoria semestral (`GOV-010`) |
 
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
@@ -190,9 +196,11 @@ Como **AppSec Engineer**, quero **agregar práticas de segurança por projeto em
 **Artefactos & evidências.** Dashboard, relatórios  
 
 **Proporcionalidade L1–L3.**  
-| L1 | L2 | L3 |
-|----|----|----|
-| Básico | Relatórios obrigatórios; dashboard recomendado (Política 34 §6) | Obrigatório |
+| Nível | Obrigatório? | Ajustes |
+|-------|--------------|---------|
+| L1    | Recomendado | Registo básico (`GOV-008` aplica-se a partir de L2) |
+| L2    | Sim | Relatórios; dashboard recomendado (Política 34 §6) |
+| L3    | Sim | Relatórios e dashboard |
 
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
@@ -223,9 +231,11 @@ Como **Gestão Executiva**, quero **definir e monitorizar KPIs de governação**
 **Artefactos & evidências.** Relatórios KPIs  
 
 **Proporcionalidade L1–L3.**  
-| L1 | L2 | L3 |
-|----|----|----|
-| Obrigatório (básico: KPIs mínimos de conformidade e reporte anual, Política 35 §2) | Obrigatório | Obrigatório |
+| Nível | Obrigatório? | Ajustes |
+|-------|--------------|---------|
+| L1    | Sim | Básico: KPIs mínimos de conformidade e reporte anual (Política 35 §2) |
+| L2    | Sim | KPIs completos |
+| L3    | Sim | KPIs completos |
 
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
@@ -258,9 +268,11 @@ Como **Procurement Officer**, quero **executar o fluxo formal de validação de 
 **Artefactos & evidências.** Formulário de questionário, Relatório de análise AppSec, Registo GRC  
 
 **Proporcionalidade L1–L3.**  
-| L1 | L2 | L3 |
-|----|----|----|
-| Obrigatório (questionário ou checklist) | Obrigatório | Obrigatório + SBOM, CBOM ou declaração criptográfica, SLA de notificação de incidentes e direito formal de auditoria |
+| Nível | Obrigatório? | Ajustes |
+|-------|--------------|---------|
+| L1    | Sim | Questionário ou checklist |
+| L2    | Sim | Questionário ou checklist + análise AppSec |
+| L3    | Sim | Como L2 + SBOM, CBOM ou declaração criptográfica, SLA de notificação de incidentes e direito formal de auditoria |
 
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
@@ -301,9 +313,11 @@ Como **AppSec Engineer**, quero reavaliar as exceções quando um evento muda o 
 **Artefactos & evidências.** Tabela de exceções com prazos, Relatório de reavaliação, Notificação a owner  
 
 **Proporcionalidade L1–L3.**  
-| L1 | L2 | L3 |
-|----|----|----|
-| Básico | Obrigatório | Obrigatório |
+| Nível | Obrigatório? | Ajustes |
+|-------|--------------|---------|
+| L1    | Sim | Reavaliação por evento e na expiração, na forma simples (`GOV-005`) |
+| L2    | Sim | Revisão semestral do conjunto (Política 05 §8) |
+| L3    | Sim | Revisão trimestral do conjunto + estado revisto em cada iteração (Política 05 §9) |
 
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
@@ -342,9 +356,11 @@ Como **AppSec Engineer + Scrum Master / Team Lead**, quero **manter um repositó
 **Artefactos & evidências.** Ficheiro de conformidade (YAML/MD), Links a relatórios de validação, Histórico de versões  
 
 **Proporcionalidade L1–L3.**  
-| L1 | L2 | L3 |
-|----|----|----|
-| Básico | Obrigatório | Obrigatório |
+| Nível | Obrigatório? | Ajustes |
+|-------|--------------|---------|
+| L1    | Recomendado | Registo básico (`GOV-008` aplica-se a partir de L2) |
+| L2    | Sim | Repositório por aplicação |
+| L3    | Sim | Repositório por aplicação |
 
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
@@ -383,9 +399,11 @@ Como **Gestão Executiva**, quero **designar formalmente um owner de segurança 
 **Artefactos & evidências.** Documento de designação, Comprovativo de formação, Registo centralizado de owners  
 
 **Proporcionalidade L1–L3.**  
-| L1 | L2 | L3 |
-|----|----|----|
-| Obrigatório | Obrigatório | Obrigatório |
+| Nível | Obrigatório? | Ajustes |
+|-------|--------------|---------|
+| L1    | Sim | Owner designado (pode ser o Tech Lead) |
+| L2    | Sim | Owner designado |
+| L3    | Sim | Owner designado |
 
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
@@ -406,7 +424,7 @@ Como **Gestão Executiva**, quero **designar formalmente um owner de segurança 
 Como **AppSec Engineer + GRC / Compliance**, quero **executar validações periódicas de conformidade com SbD-ToE em cada aplicação**, para **assegurar que requisitos continuam aplicados e eficazes, detetar desvios cedo, e manter evidência atualizada**.  
 
 **Critérios de aceitação (BDD).**  
-- **Dado** um calendário de revisões definido por criticidade (L3 trimestral, L2 semestral)  
+- **Dado** um calendário de revisões definido por criticidade (L3 trimestral, L2 semestral; em L1, revisão por evento da Política 34 §5.1 e anual recomendada)  
   **Quando** ciclo de revisão chega  
   **Então** aplicação é reavaliada, evidência recolhida, e status atualizado no repositório  
 
@@ -423,9 +441,11 @@ Como **AppSec Engineer + GRC / Compliance**, quero **executar validações peri�
 **Artefactos & evidências.** Relatório de validação por ciclo, Checklist preenchido, Plano de ação para findings, Histórico de ciclos  
 
 **Proporcionalidade L1–L3.**  
-| L1 | L2 | L3 |
-|----|----|----|
-| Anual | Semestral | Trimestral |
+| Nível | Obrigatório? | Ajustes |
+|-------|--------------|---------|
+| L1    | Recomendado | Revisão anual recomendada; por evento, a revisão da Política 34 §5.1 (alteração significativa de arquitectura) |
+| L2    | Sim | Semestral (`GOV-010`) |
+| L3    | Sim | Trimestral (`GOV-010`) |
 
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
@@ -466,9 +486,11 @@ Como **CISO + Gestão Executiva**, quero **consolidar e reportar KPIs de governa
 **Artefactos & evidências.** Dashboard de KPIs, Relatório consolidado trimestral/semestral, Histórico de tendências, Análise executiva, Registo de ações corretivas por desvio, Avaliação anual de maturidade e plano de evolução (L3)  
 
 **Proporcionalidade L1–L3.**  
-| L1 | L2 | L3 |
-|----|----|----|
-| Obrigatório (básico: KPIs mínimos de conformidade e reporte anual, Política 35 §2) | Obrigatório | Obrigatório |
+| Nível | Obrigatório? | Ajustes |
+|-------|--------------|---------|
+| L1    | Sim | Básico: KPIs mínimos de conformidade e reporte anual (Política 35 §2) |
+| L2    | Sim | KPIs consolidados |
+| L3    | Sim | KPIs consolidados + avaliação de maturidade anual (`GOV-012`) |
 
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
@@ -509,9 +531,11 @@ Como **CISO + AppSec Engineer**, quero **formalizar e documentar o modelo de gov
 **Artefactos & evidências.** Documento de Política, Template de Decisão, Repositório de decisões registadas, Comprovativo de formação dos approvers, Email de comunicação  
 
 **Proporcionalidade L1–L3.**  
-| L1 | L2 | L3 |
-|----|----|----|
-| Obrigatório (modelo aprovado pela direção, com as alçadas das Políticas 05 §6 e 03 §7) | Obrigatório | Obrigatório |
+| Nível | Obrigatório? | Ajustes |
+|-------|--------------|---------|
+| L1    | Sim | Modelo aprovado pela direção, com as alçadas das Políticas 05 §6 e 03 §7 |
+| L2    | Sim | Modelo aprovado pela direção |
+| L3    | Sim | Modelo aprovado pela direção |
 
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
@@ -541,7 +565,7 @@ Como **AppSec Engineer + Scrum Master / Team Lead**, quero **manter um checklist
 **Checklist.**  
 - [ ] Ficheiro de checklist versionado criado em repositório (YAML, MD ou dashboard GRC) com estrutura: Capítulo | Prática | Status (Sim/Não/Exceção/N/A) | Evidência (link/referência) | Owner | Data de validação  
 - [ ] Integração com sistema de controlo de versões (Git) ou GRC com histórico auditável  
-- [ ] Triggers definidos e automatizados: release relevante, evento crítico (incidente, CVE), ciclo programado (L3 trimestral, L2 semestral, L1 anual)  
+- [ ] Triggers definidos e automatizados: release relevante, evento crítico (incidente, CVE), ciclo programado (L3 trimestral, L2 semestral; em L1, por evento, com ciclo anual recomendado)  
 - [ ] Histórico mantido com alterações datadas e responsáveis (trilha de auditoria)  
 - [ ] Relatório consolidado gerado por ciclo com % conformidade, achados críticos, e plano de acção  
 - [ ] Artefactos de evidência ligados ou referenciados no checklist (links a testes, scans, relatórios, auditorias)  
@@ -552,9 +576,11 @@ Como **AppSec Engineer + Scrum Master / Team Lead**, quero **manter um checklist
 **Artefactos & evidências.** Ficheiro de checklist versionado (YAML/MD), Git history ou dashboard GRC, Relatórios por ciclo, Links a artefactos de validação, Plano de acção para não-conformidades, Histórico de versões  
 
 **Proporcionalidade L1–L3.**  
-| L1 | L2 | L3 |
-|----|----|----|
-| Básico | Obrigatório | Obrigatório |
+| Nível | Obrigatório? | Ajustes |
+|-------|--------------|---------|
+| L1    | Recomendado | Checklist básico, atualizado por evento (`GOV-010` aplica-se a partir de L2) |
+| L2    | Sim | Checklist completo, semestral |
+| L3    | Sim | Checklist completo, trimestral |
 
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
@@ -576,7 +602,7 @@ Como **AppSec Engineer + Scrum Master / Team Lead**, quero **manter um checklist
 
 :::userstory
 **História.**   
-Como **Procurement Officer + AppSec Engineer**, quero **reavalia e reaprovar fornecedores periodicamente (anual para L1 e L2, semestral para L3, e por evento crítico), com validação técnica atualizada, análise de compliance SLA, e escalonamento para decisão de penalização ou substituição se necessário**, para **assegurar que continuam a cumprir requisitos e SLA, que risco é mitigado, e que decisões de continuidade são baseadas em evidência**.
+Como **Procurement Officer + AppSec Engineer**, quero **reavaliar e reaprovar fornecedores periodicamente (anual em L2, semestral em L3 e por evento crítico; em L1, anual recomendado e por evento crítico), com validação técnica atualizada, análise de compliance SLA, e escalonamento para decisão de penalização ou substituição se necessário**, para **assegurar que continuam a cumprir requisitos e SLA, que risco é mitigado, e que decisões de continuidade são baseadas em evidência**.
 
 **Critérios de aceitação (BDD).**  
 - **Dado** um fornecedor ativo com contrato vigente  
@@ -584,7 +610,7 @@ Como **Procurement Officer + AppSec Engineer**, quero **reavalia e reaprovar for
   **Então** fornecedor é reavaliado com questionário atualizado, evidência técnica validada (SBOM e, em L3, CBOM ou declaração criptográfica; SLA compliance; mudanças) e decisão é formalizada  
 
 **Checklist.**  
-- [ ] Calendário de revisão de fornecedores definido e comunicado (anual para L1 e L2, semestral para L3, ou por evento crítico)  
+- [ ] Calendário de revisão de fornecedores definido e comunicado (anual em L2, semestral em L3, e por evento crítico; em L1, anual recomendado)  
 - [ ] Questionário atualizado com perguntas de segurança e SLA enviado ao fornecedor  
 - [ ] Análise técnica documentada (AppSec): SBOM validado, CVEs analisados, SLA compliance verificado, mudanças organizacionais/técnicas identificadas  
 - [ ] Decisão formalizada e registada em GRC: Aprovado / Exceção criada / Penalização proposta / Rescisão iniciada  
@@ -597,9 +623,11 @@ Como **Procurement Officer + AppSec Engineer**, quero **reavalia e reaprovar for
 **Artefactos & evidências.** Calendário de revisão, Questionário atualizado + respostas, Análise técnica documentada, Decisão registada em GRC, Comunicação formal ao fornecedor, Plano de mitigação se aplicável, Histórico de decisões  
 
 **Proporcionalidade L1–L3.**  
-| L1 | L2 | L3 |
-|----|----|----|
-| Anual | Anual / evento crítico | Semestral / evento crítico |
+| Nível | Obrigatório? | Ajustes |
+|-------|--------------|---------|
+| L1    | Recomendado | Reavaliação anual recomendada; reavaliação por evento crítico |
+| L2    | Sim | Anual + evento crítico (`GOV-010`) |
+| L3    | Sim | Semestral + evento crítico (`GOV-010`) |
 
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
@@ -641,9 +669,11 @@ Como **Security Champion + RH / PeopleOps**, quero **executar processo estrutura
 **Artefactos & evidências.** Checklist de preparação preenchido, LMS enrollment confirmado, Quiz score validado, Sandbox access credentials, Acordos assinados digitalmente, Checklist de onboarding, Registo GRC de "ready for access"
 
 **Proporcionalidade L1–L3.**  
-| L1 | L2 | L3 |
-|----|----|----|
-| Básico | Obrigatório + quiz validado | Obrigatório + quiz validado |
+| Nível | Obrigatório? | Ajustes |
+|-------|--------------|---------|
+| L1    | Recomendado | Preparação básica (`GOV-013` recomendado em L1) |
+| L2    | Sim | Preparação completa + quiz validado |
+| L3    | Sim | Preparação completa + quiz validado |
 
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
@@ -695,9 +725,11 @@ Como **CISO + Training Manager**, quero **definir e executar trilho de formaçã
 > **Referência:** Os níveis do trilho, do quiz e do termo seguem a [Política 33 §5.1](/sbd-toe/assets/policies/policy-contratacao-segura#51-processo-de-onboarding): trilho recomendado em L1, quiz de 80% obrigatório em L2 e L3, termo em todos os níveis. O [`GOV-013`](./addon/catalogo-requisitos-governanca) fixa o *sign-off* antes do acesso e o registo rastreável.
 
 **Proporcionalidade L1–L3.**  
-| L1 | L2 | L3 |
-|----|----|----|
-| Recomendado (proporcional ao perfil de acesso) + termo de responsabilidade e confidencialidade obrigatório | Obrigatório + 80% score requerido | Obrigatório + 80% score requerido |
+| Nível | Obrigatório? | Ajustes |
+|-------|--------------|---------|
+| L1    | Recomendado | Trilho proporcional ao perfil de acesso; o termo de responsabilidade e confidencialidade é obrigatório |
+| L2    | Sim | Trilho completo + score mínimo de 80 % |
+| L3    | Sim | Trilho completo + score mínimo de 80 % |
 
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
@@ -750,9 +782,11 @@ Como **Security Champion + RH / PeopleOps + DevOps / SRE**, quero **executar pro
 **Artefactos & evidências.** Checklist de offboarding preenchido, Confirmação de desativação de acesso, Backup certificate, Ativos recuperados (inventory), Sign-off GRC, Legal notice, Relatório arquivado
 
 **Proporcionalidade L1–L3.**  
-| L1 | L2 | L3 |
-|----|----|----|
-| Básico | Obrigatório | Obrigatório + audit trail |
+| Nível | Obrigatório? | Ajustes |
+|-------|--------------|---------|
+| L1    | Sim | Básico, com os prazos da Política 33 §7.2 |
+| L2    | Sim | Completo |
+| L3    | Sim | Completo + audit trail |
 
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
@@ -801,9 +835,11 @@ Como **AppSec Engineer + Operações (Ops)**, quero **monitorizar continuamente 
 **Artefactos & evidências.** Feed de incidentes configurado, CVE monitoring ativo, Alertas documentados com timestamps, Escalation records, Dashboard, GRC audit trail
 
 **Proporcionalidade L1–L3.**  
-| L1 | L2 | L3 |
-|----|----|----|
-| Não | Recomendado | Obrigatório |
+| Nível | Obrigatório? | Ajustes |
+|-------|--------------|---------|
+| L1    | Não | — |
+| L2    | Recomendado | Monitorização contínua recomendada |
+| L3    | Sim | Monitorização contínua com alertas e escalação |
 
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
@@ -858,9 +894,11 @@ Como **Security Champion + DevOps / SRE + Tech Lead**, quero **revisar periodica
 > **Referência:** O `GOV-016` cobre as contas privilegiadas e de administração dos sistemas que suportam a aplicação; o que a própria aplicação impõe aos seus administradores é do [Cap. 02](/sbd-toe/sbd-manual/requisitos-seguranca/aplicacao-lifecycle) (`ACC-004`, `AUT-001`). As cadências das identidades internas e das contas privilegiadas são escolha do Manual (`GOV-014`).
 
 **Proporcionalidade L1–L3.**  
-| L1 | L2 | L3 |
-|----|----|----|
-| Contractors semestral; internas anual; privilegiadas trimestral (contas dedicadas, MFA, registo das ações) | Contractors e privilegiadas trimestral; internas semestral; + *just-in-time* e *break-glass* registado | Todas trimestral; + PAM e registo das sessões privilegiadas |
+| Nível | Obrigatório? | Ajustes |
+|-------|--------------|---------|
+| L1    | Sim | Contractors semestral; internas anual; privilegiadas trimestral (contas dedicadas, MFA, registo das ações) |
+| L2    | Sim | Contractors e privilegiadas trimestral; internas semestral; + *just-in-time* e *break-glass* registado |
+| L3    | Sim | Todas trimestral; + PAM e registo das sessões privilegiadas |
 
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
@@ -905,9 +943,11 @@ Como **Security Champion + Tech Lead**, quero **recolher feedback estruturado p�
 **Artefactos & evidências.** Feedback form preenchido, Ratings registados (sistema HR/GRC), Agregação por fornecedor, Relatório trimestral, Histórico de avaliações
 
 **Proporcionalidade L1–L3.**  
-| L1 | L2 | L3 |
-|----|----|----|
-| Opcional | Recomendado | Obrigatório |
+| Nível | Obrigatório? | Ajustes |
+|-------|--------------|---------|
+| L1    | Não | Opcional |
+| L2    | Recomendado | Feedback recomendado |
+| L3    | Sim | Feedback e rating registados |
 
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
@@ -1015,9 +1055,11 @@ Como **GRC / Compliance** com apoio de **CISO + Gestão Executiva**, quero **man
 **Artefactos & evidências.** Inventário versionado de políticas com estado e owner; registo de aprovação formal pela direção (versão/data/aprovador); relatório de auditoria de aderência por ciclo; plano de ações corretivas para desvios.  
 
 **Proporcionalidade L1–L3.**  
-| L1 | L2 | L3 |
-|----|----|----|
-| Políticas obrigatórias aprovadas; auditoria informal anual | Conjunto completo aprovado; auditoria formal anual com registo de desvios | Conjunto completo aprovado; auditoria formal ≤ anual + revisão por mudança organizacional; ações corretivas rastreadas até fecho |
+| Nível | Obrigatório? | Ajustes |
+|-------|--------------|---------|
+| L1    | Sim | Políticas obrigatórias aprovadas; auditoria informal anual |
+| L2    | Sim | Conjunto completo aprovado; auditoria formal anual com registo de desvios |
+| L3    | Sim | Conjunto completo aprovado; auditoria formal ≤ anual + revisão por mudança organizacional; ações corretivas rastreadas até fecho |
 
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
@@ -1076,9 +1118,11 @@ Como **AppSec Engineer**, com o **GRC / Compliance**, quero publicar um canal de
 > **Referência:** Os prazos de acusação e de avaliação inicial são escolha do Manual (`GOV-015`); um regime aplicável pode fixar outros. A gestão dos findings segue o Cap. 10 (`TST-003`) e a notificação regulatória a [Política 32 §6](/sbd-toe/assets/policies/policy-irp#6-notificação-regulatória).
 
 **Proporcionalidade L1–L3.**
-| L1 | L2 | L3 |
-|----|----|----|
-| Obrigatório | Obrigatório | Obrigatório |
+| Nível | Obrigatório? | Ajustes |
+|-------|--------------|---------|
+| L1    | Sim | Política publicada e canal de receção (`GOV-015`) |
+| L2    | Sim | Idem |
+| L3    | Sim | Idem |
 
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
@@ -1131,9 +1175,11 @@ Como **Procurement Officer**, com o **AppSec Engineer**, quero obter dos fornece
 **Artefactos & evidências.** Registo das dependências criptográficas externas com dono; CBOM ou declaração criptográfica do fornecedor (L3); plano de migração do fornecedor (L3, quando aplicável).
 
 **Proporcionalidade L1–L3.**
-| L1 | L2 | L3 |
-|----|----|----|
-| Dependências externas identificadas com dono | Idem, no CBOM | Idem + CBOM ou declaração criptográfica do fornecedor e plano de migração quando aplicável; troca da raiz de confiança declarada nos equipamentos de vida longa |
+| Nível | Obrigatório? | Ajustes |
+|-------|--------------|---------|
+| L1    | Sim | Dependências externas identificadas com dono |
+| L2    | Sim | Idem, no CBOM |
+| L3    | Sim | Idem + CBOM ou declaração criptográfica do fornecedor e plano de migração quando aplicável; troca da raiz de confiança declarada nos equipamentos de vida longa |
 
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
@@ -1193,22 +1239,22 @@ A tabela seguinte consolida as práticas de rastreabilidade aplicadas em cada ca
 
 | Prática | L1 | L2 | L3 |
 |---------|----|----|----|
-| Exceções formais com alçadas | Obrigatório (registo formal; alçada da Política 05 §6) | Obrigatório | Obrigatório |
+| Exceções formais com alçadas | Obrigatório (registo formal na forma simples; alçada da Política 05 §6) | Obrigatório | Obrigatório |
 | Cláusulas contratuais | Obrigatório (cláusulas mínimas) | Obrigatório; notificação prévia de alterações recomendada (SaaS e API) | Obrigatório + auditorias; notificação prévia de alterações recomendada (SaaS e API) |
-| Validação contínua de fornecedores | Opcional | Obrigatório (anual) | Obrigatório |
+| Validação contínua de fornecedores | Recomendado (anual); reavaliação por evento crítico | Obrigatório (anual) | Obrigatório (semestral) |
 | Dependências criptográficas de fornecedores (US-24) | Identificadas, com dono | Idem, no CBOM | Idem + CBOM ou declaração criptográfica e plano de migração quando aplicável; troca da raiz de confiança declarada nos equipamentos de vida longa |
-| Rastreabilidade organizacional | Básico | Relatórios obrigatórios; dashboard recomendado | Obrigatório |
+| Rastreabilidade organizacional | Recomendado (registo básico) | Relatórios obrigatórios; dashboard recomendado | Obrigatório |
 | KPIs de governação | Obrigatório (básico: KPIs mínimos de conformidade e reporte anual, Política 35 §2) | Obrigatório | Obrigatório |
 | Fluxo formal de validação fornecedores | Obrigatório (questionário ou checklist) | Obrigatório | Obrigatório + SBOM, CBOM ou declaração criptográfica, SLA de notificação de incidentes e direito formal de auditoria |
-| Revisão contínua de exceções | Básico | Obrigatório | Obrigatório |
-| Repositório de conformidade por app | Básico | Obrigatório | Obrigatório |
+| Revisão contínua de exceções | Obrigatório (por evento e na expiração, na forma simples) | Obrigatório (semestral) | Obrigatório (trimestral) |
+| Repositório de conformidade por app | Recomendado (registo básico) | Obrigatório | Obrigatório |
 | Designação formal de owners de segurança | Obrigatório | Obrigatório | Obrigatório |
-| Validação periódica de conformidade | Anual | Semestral | Trimestral |
+| Validação periódica de conformidade | Recomendado (anual); por evento, a revisão da Política 34 §5.1 | Obrigatório (semestral) | Obrigatório (trimestral) |
 | KPIs de maturidade e reporte executivo | Obrigatório (básico: KPIs mínimos de conformidade e reporte anual, Política 35 §2) | Obrigatório | Obrigatório |
 | Modelo formal de governação | Obrigatório (modelo aprovado pela direção, com as alçadas das Políticas 05 §6 e 03 §7) | Obrigatório | Obrigatório |
-| Checklist centralizado por capítulo | Básico | Obrigatório | Obrigatório |
-| Reavaliação de fornecedores pós-onboarding | Anual | Anual / evento crítico | Semestral / evento crítico |
-| Preparação técnica de contractors | Básico | Obrigatório + quiz validado | Obrigatório + quiz validado |
+| Checklist centralizado por capítulo | Recomendado (básico, atualizado por evento) | Obrigatório | Obrigatório |
+| Reavaliação de fornecedores pós-onboarding | Recomendado (anual); reavaliação por evento crítico | Anual / evento crítico | Semestral / evento crítico |
+| Preparação técnica de contractors | Recomendado (básico) | Obrigatório + quiz validado | Obrigatório + quiz validado |
 | Trilho de formação pré-acesso | Recomendado (proporcional ao perfil de acesso) + termo de responsabilidade e confidencialidade obrigatório | Obrigatório + 80% score | Obrigatório + 80% score |
 | Offboarding seguro | Básico (prazos da Política 33 §7.2 em todos os níveis) | Obrigatório | Obrigatório + audit trail |
 | Monitorização contínua de fornecedores | Não | Recomendado | Obrigatório |

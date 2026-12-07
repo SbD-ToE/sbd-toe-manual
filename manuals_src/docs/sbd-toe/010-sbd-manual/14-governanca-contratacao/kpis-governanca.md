@@ -232,7 +232,7 @@ Os thresholds das dimensões transversais são escolha do Manual; um regime apli
 
 ### T-06 - Maturidade SbD-ToE {#t-06---maturidade-sbd-toe}
 
-**Definição:** nível de maturidade por domínio (escala 1–3, alinhada com L1/L2/L3), derivado de avaliação estruturada anual. A evolução face ao ciclo anterior é componente obrigatória.
+**Definição:** nível de maturidade por domínio (escala 1–3, alinhada com L1/L2/L3), derivado de avaliação estruturada anual. A avaliação é obrigatória para a organização que tem aplicações L3 (`GOV-012`; [Política 35](/sbd-toe/assets/policies/policy-kpis-governacao)) e recomendada nas restantes; quando é feita, a evolução face ao ciclo anterior é componente obrigatória.
 
 **Interpretação:** T-06 responde à pergunta *"o programa está a evoluir?"*. Os níveis de maturidade não são objetivos finais - são estados de um continuum. Um domínio que permanece no mesmo nível durante dois ciclos consecutivos sem plano de evolução activo representa estagnação, não estabilidade.
 
@@ -246,6 +246,9 @@ Os thresholds das dimensões transversais são escolha do Manual; um regime apli
 
 | Domínio | Nível mínimo esperado L1 | Nível mínimo esperado L2 | Nível mínimo esperado L3 |
 |---------|:------------------------:|:------------------------:|:------------------------:|
+| Cap. 01 - Classificação | 1 | 2 | 3 |
+| Cap. 02 - Requisitos | 1 | 2 | 3 |
+| Cap. 03 - Threat Modeling | 1 | 2 | 3 |
 | Cap. 04 - Arquitectura | 1 | 2 | 3 |
 | Cap. 05 - Dependências | 1 | 2 | 3 |
 | Cap. 06 - Desenvolvimento | 1 | 2 | 3 |
@@ -255,9 +258,10 @@ Os thresholds das dimensões transversais são escolha do Manual; um regime apli
 | Cap. 10 - Testes | 1 | 2 | 3 |
 | Cap. 11 - Deploy | 1 | 2 | 3 |
 | Cap. 12 - Operações | 1 | 2 | 3 |
+| Cap. 13 - Formação | 1 | 2 | 3 |
 | Cap. 14 - Governação | 1 | 2 | 3 |
 
-**Frequência de medição:** anual - avaliação estruturada com evidência por domínio; comparação obrigatória com ciclo anterior.
+**Frequência de medição:** anual - avaliação estruturada com evidência por domínio, cobrindo os 14 domínios do Manual; comparação obrigatória com ciclo anterior. A tabela de indicadores abaixo é a mesma lista de contribuintes que o [mapeamento capítulo → dimensão](./kpis-arquitetura-visao-geral#d2---mapeamento-capítulo--dimensão-transversal) usa.
 
 **Indicadores de domínio que alimentam T-06:**
 
@@ -313,7 +317,7 @@ O dashboard executivo é uma vista condensada das seis dimensões, orientada à 
 | T-03 | AppSec | Plataforma de findings (DefectDojo, Vulcan) + pipeline logs |
 | T-04 | GRC | Registo de owners + plataforma de formação |
 | T-05 | AppSec + Procurement | SBOM registry + repositório de contratos |
-| T-06 | CISO / GRC | Avaliação estruturada anual com evidência por domínio |
+| T-06 | CISO / GRC | Avaliação estruturada anual com evidência por domínio (obrigatória com aplicações L3, recomendada nas restantes) |
 
 ---
 
@@ -321,18 +325,18 @@ O dashboard executivo é uma vista condensada das seis dimensões, orientada à 
 
 | Documento | Relação |
 |-----------|---------|
-| `addon/13-kpis-dominio-gov.md` | KPIs de domínio GOV que alimentam T-02, T-04, T-05 |
+| `addon/13-kpis-dominio-gov.md` | KPIs de domínio GOV que alimentam T-02, T-04, T-05, T-06 |
 | Cap. 01 `addon/12-kpis-metricas.md` | Indicadores CLA → T-01, T-06 |
 | Cap. 02 `addon/16-kpis-metricas.md` | Indicadores RQS → T-01, T-06 |
 | Cap. 03 `addon/11-kpis-metricas.md` | Indicadores THR → T-01, T-06 |
 | Cap. 04 `addon/10-kpis-metricas.md` | Indicadores ARC → T-01, T-04, T-06 |
-| Cap. 05 `addon/10-kpis-metricas.md` | Indicadores DEP → T-01, T-03, T-05 |
-| Cap. 06 `addon/11-kpis-metricas.md` | Indicadores DEV → T-01, T-02, T-03 |
-| Cap. 07 `addon/13-kpis-metricas.md` | Indicadores CIC → T-01, T-02, T-03 |
-| Cap. 08 `addon/12-kpis-metricas.md` | Indicadores IAC → T-01, T-02 |
-| Cap. 09 `addon/11-kpis-metricas.md` | Indicadores CNT → T-01, T-03, T-05 |
-| Cap. 10 `addon/15-kpis-metricas.md` | Indicadores TST → T-01, T-03 |
-| Cap. 11 `addon/10-kpis-metricas.md` | Indicadores DPL → T-01, T-02 |
-| Cap. 12 `addon/11-kpis-metricas.md` | Indicadores OPS → T-03 |
-| Cap. 13 `addon/11-kpis-metricas.md` | Indicadores TRN → T-04 |
+| Cap. 05 `addon/10-kpis-metricas.md` | Indicadores DEP → T-01, T-03, T-05, T-06 |
+| Cap. 06 `addon/11-kpis-metricas.md` | Indicadores DEV → T-01, T-02, T-03, T-06 |
+| Cap. 07 `addon/13-kpis-metricas.md` | Indicadores CIC → T-01, T-02, T-03, T-06 |
+| Cap. 08 `addon/12-kpis-metricas.md` | Indicadores IAC → T-01, T-02, T-06 |
+| Cap. 09 `addon/11-kpis-metricas.md` | Indicadores CNT → T-01, T-03, T-05, T-06 |
+| Cap. 10 `addon/15-kpis-metricas.md` | Indicadores TST → T-01, T-03, T-06 |
+| Cap. 11 `addon/10-kpis-metricas.md` | Indicadores DPL → T-01, T-02, T-06 |
+| Cap. 12 `addon/11-kpis-metricas.md` | Indicadores OPS → T-03, T-06 |
+| Cap. 13 `addon/11-kpis-metricas.md` | Indicadores TRN → T-04, T-06 |
 | `addon/00-catalogo-requisitos.md` | Requisitos GOV-011 (KPIs definidos e reportados) |

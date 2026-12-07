@@ -105,6 +105,7 @@ Contrato de licenciamento de software de armazenamento em cloud, utilizado por s
 A ferramenta usada (BuilderX) não suporta autenticação multifator. O risco foi compensado com restrição de IPs e logging contínuo.
 
 **Nível de risco:** L3  
+**Severidade:** High: a falta de autenticação multifator num acesso privilegiado (a ferramenta de gestão de builds dá acesso de administração ao pipeline) classifica-se como High.  
 
 **Requisito em falta:** AUT-001 / GOV-016 (autenticação multifator)
 **Compensação:** Limitação de acesso por VPN + análise diária dos logs  

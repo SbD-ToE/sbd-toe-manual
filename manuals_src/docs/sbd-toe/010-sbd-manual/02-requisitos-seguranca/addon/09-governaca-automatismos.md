@@ -213,6 +213,16 @@ As alterações destas classes ficam **sempre em AP1**, seja qual for o apetite 
 
 Na [Política 15 §2](/sbd-toe/assets/policies/policy-revisao-codigo#2-âmbito-e-obrigatoriedade), entram nas classes sensíveis as linhas da autenticação, autorização e sessões, dos dados (nos termos do ponto 4), da configuração de segurança, da infraestrutura como código com impacto em segurança, da integração externa nova, e as do pipeline, dos prompts e ficheiros de agente, da `tools_allowlist` e dos mandatos (ponto 9). A criptografia não tem linha própria nessa tabela; é classe sensível pelo ponto 2. A linha da lógica de negócio não entra. O `DEV-004` (revisão com checklist formal das alterações a componentes de segurança, autenticação, autorização ou dados sensíveis) aplica-se às classes sensíveis tal como aqui definidas.
 
+**Quem decide que uma alteração é sensível.** A classificação de cada alteração nas classes sensíveis é **determinística e feita pelo pipeline, nunca pela declaração do agente** que a escreveu. Um agente que se engana, ou que é manipulado, não pode pôr uma alteração de autenticação fora do AP1 só por dizer que é lógica de negócio. A regra usa sinais verificáveis, por exemplo:
+- os caminhos e os donos do código (um ficheiro de donos, como *code owners*, ou equivalente);
+- detectores no diff: ficheiros e símbolos de autenticação e autorização, de criptografia, de configuração de segurança, de IAM e rede; manifestos de dependências; módulos de IaC partilhados;
+- a ligação da alteração aos requisitos que afecta.
+
+Três regras completam a classificação:
+- **na dúvida, AP1:** uma alteração que a regra não consegue classificar com segurança vai a uma pessoa;
+- **uma má classificação é falha da preparação:** uma alteração sensível que passou fora de AP1, descoberta na amostra, numa auditoria ou num incidente, devolve a aplicação a AP1 até a regra ser corrigida e revista. Uma manipulação deliberada trata-se como incidente;
+- **a regra de classificação é um critério:** pertence à classe 9, e por isso nenhum agente a altera nem a aprova ([invariante 7](#apetite-invariantes)).
+
 ### Preparação exigida {#apetite-preparacao}
 
 O apetite declarado sem a preparação correspondente **não vale**. As condições são cumulativas: o AP3 exige tudo o que o AP2 exige, e mais.
@@ -226,10 +236,11 @@ O apetite declarado sem a preparação correspondente **não vale**. As condiç�
 | **Escalada escrita.** Gate falhado, saída do mandato, divergência entre intenção e acção, classe sensível: vai a um humano, com prazo | ✔ | ✔ | [Política 16 §11](/sbd-toe/assets/policies/policy-uso-ferramentas-apoio); `REQ-AGN-004` |
 | **Raio de dano limitado.** Reversibilidade e *rollback* automático testado; sem dados de produção fora de produção | *Rollback* testado | Também *deploy* progressivo e descida automática da autonomia | `DPL-009`, `DPL-011`; Política 27 |
 | **Observação contínua.** Registo por acção, declaração de intenção, detecção de desvio | ✔ | ✔ | `OPS-012`, `OPS-013`, `REQ-AGN-004` |
+| **Classificação determinística das alterações** nas classes sensíveis, feita pelo pipeline ([acima](#apetite-classes-sensiveis)), versionada e testada com casos conhecidos de cada classe | ✔ | ✔ | — |
 | ***Kill-switch*** documentado e exercitado | ✔, se algum agente age sem humano no passo | ✔ | `REQ-AGN-003` |
 | **Avaliação dos agentes** (*eval suite*) e revisão periódica dos critérios | Recomendada | ✔ | [10-US-21](/sbd-toe/sbd-manual/testes-seguranca/aplicacao-lifecycle#us-21---governação-do-uso-de-ia-em-testes-e-eval-suites-para-agentes) |
 
-**Regresso automático a AP1.** Quando uma condição falha, a aplicação volta a AP1 até a condição ser reposta. Exemplos: o *kill-switch* não foi exercitado no prazo, a amostragem não correu, um critério expirou. O regresso regista-se e trata-se como excepção ([Política 05](/sbd-toe/assets/policies/policy-gestao-excecoes)).
+**Regresso automático a AP1.** Quando uma condição falha, a aplicação volta a AP1 até a condição ser reposta. Exemplos: o *kill-switch* não foi exercitado no prazo, a amostragem não correu, um critério expirou, uma alteração sensível passou fora de AP1 por má classificação. O regresso regista-se e trata-se como excepção ([Política 05](/sbd-toe/assets/policies/policy-gestao-excecoes)).
 
 ### Quem declara e o registo de apetite {#apetite-registo}
 

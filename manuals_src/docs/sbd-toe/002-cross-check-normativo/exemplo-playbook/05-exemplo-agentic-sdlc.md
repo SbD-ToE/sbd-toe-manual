@@ -203,7 +203,8 @@ O Manual admite-a, com condições. O humano não desaparece: muda de sítio, do
 - **observação contínua:** registo por acção, declaração de intenção, detecção de desvio;
 - ***kill-switch*** exercitado;
 - **avaliação dos agentes** (*eval suite*) e revisão periódica dos critérios;
-- **amostra revista depois** por uma pessoa, com taxa e prazo definidos.
+- **amostra revista depois** por uma pessoa, com taxa e prazo definidos;
+- **classificação determinística das alterações** nas classes sensíveis, feita pelo pipeline e nunca pela declaração do agente; na dúvida, a alteração vai a uma pessoa ([«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis)).
 
 **Execução.**
 - **Quem aprova os critérios, e quando os revê.** O dono da aplicação, com o AppSec Engineer; em L3, o Security Officer ou o CISO. Revêem-nos com o registo de apetite (anual; semestral em L3), em cada incidente causado pela fábrica e sempre que a amostra mostre desvios. Nenhum agente aprova os seus próprios critérios, gates, pipeline, mandato ou *guardrails*: são classe sensível, e as alterações a eles ficam sempre em AP1.

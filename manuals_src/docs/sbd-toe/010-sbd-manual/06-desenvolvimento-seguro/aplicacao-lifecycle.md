@@ -852,7 +852,7 @@ Como **Tech Lead**, quero que cada PR escrito por um agente seja revisto por alg
 - **Dado** uma aplicação com apetite AP2 ou AP3 declarado para a classe de alteração, com a preparação verificada
   **Quando** o PR do agente não toca em nenhuma classe sensível e passa os gates e o verificador independente
   **Então** segue a regra do apetite: entra na amostra para revisão humana (AP2) ou faz *merge* ao abrigo dos critérios aprovados, com a amostra revista depois (AP3)
-- **Dado** um PR do agente que toca numa classe sensível
+- **Dado** um PR do agente que a classificação determinística do pipeline põe numa classe sensível, ou que ela não consegue classificar
   **Quando** é submetido
   **Então** tem revisão humana, seja qual for o apetite declarado
 

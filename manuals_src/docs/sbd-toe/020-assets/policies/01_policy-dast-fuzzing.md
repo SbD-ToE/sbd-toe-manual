@@ -24,11 +24,7 @@ DAST e fuzzing são técnicas complementares:
 
 ## 2. Âmbito e proporcionalidade {#2-âmbito-e-proporcionalidade}
 
-| Técnica | L1 | L2 | L3 |
-|---|---|---|---|
-| DAST | Manual/exploratório (opcional) | Automático autenticado | Automático + cobertura ampliada |
-| Fuzzing | Opcional | Endpoints prioritários | Endpoints críticos obrigatórios |
-| IAST | Não aplicável | Recomendado | Obrigatório |
+A obrigatoriedade de cada técnica por nível é a da matriz da [Política 19 §2.1](/sbd-toe/assets/policies/policy-estrategia-testes#21-matriz-de-obrigatoriedade-por-nível), e esta política define como se executam. Nessa matriz, o DAST é recomendado em L1 e obrigatório em staging em L2 e L3, o fuzzing é opcional em L1, recomendado em L2 nos endpoints prioritários e obrigatório em L3, e o IAST é opcional em L1, recomendado em L2 e obrigatório em staging em L3.
 
 Esta política é **obrigatória para L2 e L3**. Para L1, as práticas aqui descritas são recomendadas mas não obrigatórias.
 
@@ -102,16 +98,16 @@ O pipeline reporta o resultado (sinal automático). A decisão de override ou ex
 
 ### 4.1 Quando executar {#41-quando-executar}
 
-| Evento | Obrigatoriedade (L2) |
-|---|:---:|
-| Por release major | Obrigatório |
-| Periodicidade regular | Obrigatório (trimestral) |
-| Após adição de novo endpoint com parsing de input | Obrigatório |
-| Após alteração de lógica de validação ou deserialização | Recomendado |
+| Evento | L1 | L2 | L3 |
+|---|:---:|:---:|:---:|
+| Por release major | Opcional | Recomendado | Obrigatório |
+| Periodicidade regular | Opcional | Recomendado (trimestral) | Obrigatório (trimestral) |
+| Após adição de novo endpoint com parsing de input | Opcional | Recomendado | Obrigatório |
+| Após alteração de lógica de validação ou deserialização | Opcional | Recomendado | Recomendado |
 
 ### 4.2 Seleção de targets {#42-seleção-de-targets}
 
-**Targets obrigatórios para L2:**
+**Targets prioritários** (obrigatórios em L3; em L2, quando se executa fuzzing, são os primeiros a cobrir):
 
 - Endpoints que recebem input externo não estruturado (formulários, JSON livre, query params)
 - APIs com parsing de formatos de dados (JSON, XML, multipart, CSV, binário)
@@ -148,7 +144,7 @@ O pipeline reporta o resultado (sinal automático). A decisão de override ou ex
 
 | Resultado | Severidade | Ação |
 |---|---|---|
-| Crash da aplicação / Out-of-Memory | Critical | Bloqueia release; escala AppSec |
+| Crash da aplicação / Out-of-Memory | Critical | Em L3, bloqueia a release; em L2, alerta e triagem obrigatória; escala AppSec |
 | Exposição de dados internos ou stack trace | High | Bloqueia release |
 | Comportamento anómalo controlado | Medium | Registo e triagem |
 | Timeout ou degradação de performance | Low | Registo; análise posterior |
@@ -205,7 +201,7 @@ Quando um finding bloqueia o pipeline e a equipa avalia override ou exceção, a
 - [ ] **Aprovação** - AppSec Engineer (obrigatório para High e Critical)
 
 :::warning
-A decisão de suprimir um finding Critical requer aprovação adicional do responsável de segurança (CISO ou equivalente) e prazo máximo de 7 dias.
+Em L1 e L2, a decisão de suprimir um finding Critical requer aprovação adicional do responsável de segurança (CISO ou equivalente) e prazo máximo de 7 dias. Em L3 não é aceitável (Política 05 §6).
 :::
 
 ---
@@ -220,7 +216,7 @@ Toda exceção à presente política requer:
 4. Prazo de validade máximo conforme a Política 05 §7, por nível e severidade (L1 90 dias; L2 60 / 30 dias; L3 30 / 14 dias; Critical 7 dias com plano, não aceitável em L3), renovável com nova aprovação explícita
 5. Registo formal no repositório de exceções do projeto
 
-Exceções a findings de severidade Critical têm prazo máximo de **7 dias** e requerem aprovação adicional do responsável de segurança.
+Em L1 e L2, exceções a findings de severidade Critical têm prazo máximo de 7 dias e requerem aprovação adicional do responsável de segurança; em L3 não são aceitáveis.
 
 ---
 

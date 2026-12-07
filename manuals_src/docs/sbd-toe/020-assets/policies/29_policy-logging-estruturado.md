@@ -98,7 +98,7 @@ Os seguintes dados nunca devem aparecer em logs, independentemente do nível:
 | Segredos, chaves privadas, certificados | Nunca |
 
 :::warning
-O registo de dados sensíveis em logs de debug ou de erro é uma das fontes mais comuns de exposição de PII em sistemas em produção. Os logs de nível DEBUG devem ser desactivados em produção ou filtrados antes da ingestão centralizada.
+O registo de dados sensíveis em logs de debug ou de erro expõe PII em sistemas em produção. Os logs de nível DEBUG devem ser desactivados em produção ou filtrados antes da ingestão centralizada.
 :::
 
 ---
@@ -110,7 +110,7 @@ O registo de dados sensíveis em logs de debug ou de erro é uma das fontes mais
 | Logs centralizados em sistema de logging (ELK, Loki, Splunk, etc.) | Recomendado | Obrigatório | Obrigatório |
 | Pipeline de ingestão com normalização de schema | Recomendado | Obrigatório | Obrigatório |
 | Correlação possível por `trace.id` entre serviços | Recomendado | Obrigatório | Obrigatório |
-| Integração com SIEM | Não aplicável | Recomendado | Obrigatório |
+| Integração com SIEM ou sistema central equivalente (`OPS-004`) | Não aplicável | Obrigatório | Obrigatório |
 | Logs de pipeline CI/CD centralizados | Recomendado | Obrigatório | Obrigatório |
 
 ---
@@ -149,6 +149,7 @@ O Manual não reproduz os prazos dos regimes (b) a (d): a organização mapeia o
 | Hash ou assinatura periódica de logs | Não aplicável | Recomendado | Obrigatório |
 | Acesso a logs restrito e auditado | Obrigatório (acesso restrito); auditoria do acesso recomendada | Obrigatório | Obrigatório |
 | Alertas em caso de tentativa de alteração ou eliminação | Não aplicável | Recomendado | Obrigatório |
+| Alerta em falha de ingestão ou ausência de logs (`LOG-008`) | Não aplicável | Obrigatório | Obrigatório |
 
 ### 8.1 Imutabilidade e apagamento de dados pessoais {#81-imutabilidade-e-apagamento-de-dados-pessoais}
 
@@ -195,4 +196,4 @@ Esta política deve ser **revista anualmente** ou após qualquer um dos seguinte
 | GDPR / RGPD - Art. 5(1)(e) | Limitação de conservação de dados pessoais |
 | DORA (art. 9.º) — Reg. Delegado (UE) 2024/1774, art. 12.º (quadro simplificado: art. 34.º, al. f)) | Requisitos de logging para entidades financeiras |
 | NIST SP 800-92 | Guide to Computer Security Log Management |
-| ISO/IEC 27001 - A.12.4 | Logging and monitoring |
+| ISO/IEC 27001:2022 - A.8.15, A.8.16 | Logging; monitoring activities |

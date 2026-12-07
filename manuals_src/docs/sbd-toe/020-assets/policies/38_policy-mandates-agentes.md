@@ -13,9 +13,9 @@ sidebar_position: 38
 
 Esta política define o **ciclo de vida do *mandate*** de cada agente AI em uso operacional na organização: como se regista, quem é o *owner*, que nível de autonomia (A0–A4) lhe atribuímos, que *tools* pode invocar, em que ambientes opera, e com que cadência revemos.
 
-Operacionaliza directamente o requisito [`REQ-AGN-001`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#niveis-autonomia) do Cap. 02 e suporta o requisito arquitectónico [`ARC-015`](/sbd-toe/sbd-manual/arquitetura-segura/addon/catalogo-requisitos-arquitetura#arc-015) do Cap. 04. A [Policy 16 — Uso de Ferramentas de Apoio ao Desenvolvimento](./policy-uso-ferramentas-apoio) (secção 11) cobre as regras operacionais para agentes A2+; esta Policy 38 cobre o *contrato* sob o qual o agente opera.
+Operacionaliza directamente o requisito [`REQ-AGN-001`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#req-agn) do Cap. 02 e suporta o requisito arquitectónico [`ARC-015`](/sbd-toe/sbd-manual/arquitetura-segura/addon/catalogo-requisitos-arquitetura#arc-015) do Cap. 04. A [Política 16 — Uso de Ferramentas de Apoio ao Desenvolvimento](./policy-uso-ferramentas-apoio) (secção 11) cobre as regras operacionais para agentes A2+; esta Política 38 cobre o *contrato* sob o qual o agente opera.
 
-> 🧭 **Em duas frases:** a Policy 16 diz *o que* o agente pode e não pode fazer; esta Policy 38 diz *quem decidiu*, *com que autoridade*, *durante quanto tempo*, e *quando voltamos a perguntar*.
+> 🧭 **Em duas frases:** a Política 16 diz *o que* o agente pode e não pode fazer; esta Política 38 diz *quem decidiu*, *com que autoridade*, *durante quanto tempo*, e *quando voltamos a perguntar*.
 
 ## 2. Âmbito {#2-âmbito}
 
@@ -29,7 +29,7 @@ Esta política aplica-se a **qualquer agente AI** em uso operacional na organiza
 O âmbito é o do [anexo de automatismos](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#-âmbito-e-enquadramento): agentes que executam acções, no SDLC ou no produto. O mandato de um agente não pode exceder o apetite ao risco declarado para a aplicação em que actua ([«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite)).
 
 Não está no âmbito:
-- Uso A0 (consulta sem execução), que continua coberto pela Policy 16 secções 1–10
+- Uso A0 (consulta sem execução), que continua coberto pela Política 16 secções 1–10
 - Modelos AI que são parte do produto sem capacidade de tool-use externa (caem em Cap. 04 ARC-014 e cross-check AI Act)
 
 ## 3. Princípio fundamental: o mandate é um acto formal de autorização {#3-princípio-fundamental-o-mandate-é-um-acto-formal-de-autorização}
@@ -62,8 +62,6 @@ Cada *mandate* é um documento versionado em VCS (formato Markdown ou YAML, à e
 | `review_cadence` | Quando voltamos a perguntar | A1: anual · A2: anual · A3: semestral · A4: trimestral |
 | `effective_from` / `effective_until` | Janela de validade do mandate | `effective_until` obrigatório; sem mandates "para sempre" |
 | `risk_residual` | O que esta autorização não cobre / aceita | Honesto sobre limites |
-
-> 💡 Templates de exemplo: ver `020-assets/templates/mandate-agente.yaml` quando estiver publicado. Até lá, o esquema acima é suficiente para começar.
 
 ## 5. Ciclo de vida do mandate {#5-ciclo-de-vida-do-mandate}
 
@@ -173,7 +171,7 @@ A revisão organizacional cobre: *mandates* sem *owner* activo (ex: pessoa saiu 
 
 ## 9. Gestão de exceções {#9-gestão-de-exceções}
 
-Excepções a esta política seguem o processo formal definido no Cap. 14 e na [`Policy 05 — Gestão de Excepções`](./policy-gestao-excecoes):
+Excepções a esta política seguem o processo formal definido no Cap. 14 e na [`Política 05 — Gestão de Excepções`](./policy-gestao-excecoes):
 
 - Excepção tem TTL explícito, dentro dos prazos da Política 05 §7 (90 dias é o tecto absoluto).
 - Excepção em A3/A4 exige aprovação adicional do `CISO`.
@@ -186,7 +184,7 @@ Esta política deve ser **revista semestralmente** dada a rápida evolução das
 - Incidente envolvendo *off-policy action*, *intent-action divergence* ou *prompt injection* bem-sucedida em agente A1+
 - Alteração regulatória aplicável (AI Act, NIS2, DORA, RGPD) com impacto em autonomia de agentes
 - Mudança significativa nas capacidades dos *runtimes* AI suportados (e.g. nova classe de tool-use)
-- Revisão da [Policy 16 — Uso de Ferramentas de Apoio ao Desenvolvimento](./policy-uso-ferramentas-apoio) com impacto no perímetro
+- Revisão da [Política 16 — Uso de Ferramentas de Apoio ao Desenvolvimento](./policy-uso-ferramentas-apoio) com impacto no perímetro
 
 ## 11. Referências normativas e técnicas {#11-referências-normativas-e-técnicas}
 
@@ -196,9 +194,9 @@ Esta política deve ser **revista semestralmente** dada a rápida evolução das
 | SbD-ToE Cap. 03 (playbook agentic) | Threat library para agentes com tool-use |
 | SbD-ToE Cap. 04 ([`ARC-015`](/sbd-toe/sbd-manual/arquitetura-segura/addon/catalogo-requisitos-arquitetura#arc-015)) | Padrões arquitectónicos: agente como *principal* isolado |
 | SbD-ToE Cap. 14 — Governança e Contratação | Excepções, contratação, auditoria |
-| [Policy 16 — Uso de Ferramentas de Apoio ao Desenvolvimento](./policy-uso-ferramentas-apoio) | Regras operacionais A2+ |
-| [Policy 05 — Gestão de Excepções](./policy-gestao-excecoes) | Processo formal de excepções |
-| [Policy 18 — Gestão de Segredos](./policy-gestao-segredos) | Identidade efémera (OIDC) — padrão herdado |
+| [Política 16 — Uso de Ferramentas de Apoio ao Desenvolvimento](./policy-uso-ferramentas-apoio) | Regras operacionais A2+ |
+| [Política 05 — Gestão de Excepções](./policy-gestao-excecoes) | Processo formal de excepções |
+| [Política 18 — Gestão de Segredos](./policy-gestao-segredos) | Identidade efémera (OIDC) — padrão herdado |
 | MITRE ATLAS | Catálogo de tactics/techniques adversariais (Threats `AML.T*` referenciadas em Cap. 03 playbook agentic) |
 | OWASP Top 10 for LLM Applications (2025) | LLM06-2025 Excessive Agency, LLM01-2025 Prompt Injection |
 | OWASP MCP Top 10 (2025) | Aplicável quando o agente expõe ou opera um MCP server próprio — *tool poisoning*, *excessive permissions*, autenticação/autorização, monitorização |

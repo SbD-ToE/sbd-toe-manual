@@ -1,7 +1,7 @@
 ---
 id: policy-threat-modeling
 title: Política de Threat Modeling
-description: Política organizacional que define a obrigatoriedade, metodologia, triggers de execução, requisitos de aprovação formal, rastreabilidade e gestão dos artefactos de threat modeling ao longo do ciclo de vida de aplicações classificadas L2 e L3.
+description: Política organizacional que define a obrigatoriedade, metodologia, triggers de execução, requisitos de aprovação formal, rastreabilidade e gestão dos artefactos de threat modeling ao longo do ciclo de vida de aplicações classificadas L2 e L3, e a vertente LINDDUN leve em aplicações L1 que tratam dados pessoais.
 tags: [policy, threat modeling, STRIDE, LINDDUN, PASTA, ameaças, cap03, cap04, L2, L3, governance, arquitetura, rastreabilidade]
 grupo: design-analise
 sidebar_position: 8
@@ -11,7 +11,7 @@ sidebar_position: 8
 
 ## 1. Objetivo {#1-objetivo}
 
-Esta política define os requisitos para a realização de **threat modeling** - modelação sistemática de ameaças - em aplicações classificadas como L2 ou L3.
+Esta política define os requisitos para a realização de **threat modeling** - modelação sistemática de ameaças - em aplicações classificadas como L2 ou L3. Em L1, quando a aplicação trata dados pessoais, aplica-se a vertente LINDDUN em forma leve (§3).
 
 O threat modeling é o elo entre a classificação de risco, os requisitos de segurança e os controlos aplicados. Sem modelação de ameaças, os requisitos de segurança perdem contexto e os controlos aplicados deixam de ter origem justificada: são aplicados por hábito ou convenção, não por análise de risco real.
 
@@ -28,8 +28,8 @@ O objetivo desta política é garantir que:
 
 | Nível | Obrigatoriedade |
 |---|---|
-| L1 | Opcional; recomendado para aplicações com lógica crítica ou exposição externa |
-| L2 | Obrigatório |
+| L1 | Opcional; recomendado para aplicações com lógica crítica ou exposição externa. Com dados pessoais, LINDDUN em forma leve obrigatório (§3) |
+| L2 | Obrigatório; revisão por AppSec independente da equipa antes do go-live |
 | L3 | Obrigatório; com revisão independente e aprovação formal |
 
 ---
@@ -44,7 +44,7 @@ A organização adota as seguintes metodologias, selecionadas proporcionalmente 
 | **LINDDUN** | Ameaças à privacidade | Sistemas com dados pessoais, sujeitos a RGPD ou obrigações de consentimento |
 | **PASTA** | Modelação baseada em risco de negócio | Sistemas regulados, críticos ou em contextos com exigência formal elevada |
 
-STRIDE é a metodologia base em L2 e L3. Sempre que existam dados pessoais, o LINDDUN é obrigatório em todos os níveis: em L1 em forma leve (as sete categorias percorridas sobre os fluxos de dados pessoais), em L2 e L3 como análise formal. PASTA deve ser considerado em contextos regulatórios.
+STRIDE é a metodologia base em L2 e L3. Sempre que existam dados pessoais, o LINDDUN é obrigatório em todos os níveis: em L1 em forma leve (as sete categorias percorridas sobre os fluxos de dados pessoais), em L2 e L3 como análise formal. Em L3 e em sistemas regulados, aplica-se PASTA ou metodologia equivalente baseada em risco.
 
 ---
 
@@ -61,6 +61,8 @@ STRIDE é a metodologia base em L2 e L3. Sempre que existam dados pessoais, o LI
 | Adição de novo perfil de utilizador com privilégios | Obrigatório |
 | Resultado de pentest que evidencie lacuna no modelo | Obrigatório |
 | Pós-incidente com origem em ameaça não modelada | Obrigatório |
+
+O modelo é atualizado no máximo 30 dias após o trigger (`THR-006`) e sempre antes da promoção a produção da alteração que o originou.
 
 ### 4.2 Cadência periódica {#42-cadência-periódica}
 
@@ -92,7 +94,7 @@ Em complemento aos triggers, o modelo de ameaças deve ser revisto com cadência
 - [ ] Diagrama de arquitetura com trust boundaries
 - [ ] Lista de ameaças identificadas por componente/fluxo
 - [ ] Decisão documentada por ameaça (mitigar / aceitar / transferir / rejeitar)
-- [ ] Ligação a requisitos de segurança (`REQ-*`) ou controlos (`CTRL-*`) para ameaças mitigadas
+- [ ] Ligação a requisitos de segurança (IDs canónicos do catálogo ou tags `SEC-Lx-*`) para ameaças mitigadas
 - [ ] Riscos aceites com justificação e referência ao processo de aceitação de risco
 - [ ] Versão, data e responsável pela elaboração
 - [ ] Aprovação formal registada
@@ -105,7 +107,7 @@ O modelo de ameaças só é válido como controlo de segurança quando existe **
 
 | Nível | Aprovação mínima requerida |
 |---|---|
-| L2 | AppSec Engineer + Tech Lead |
+| L2 | AppSec Engineer independente da equipa + Tech Lead, antes do go-live |
 | L3 | AppSec Engineer + Arquiteto de Software + revisão independente |
 
 A aprovação deve incluir:
@@ -117,7 +119,7 @@ A aprovação deve incluir:
 
 ## 7. Atualização por alteração técnica {#7-atualização-por-alteração-técnica}
 
-Sempre que ocorra uma alteração significativa, o modelo de ameaças deve ser atualizado **antes da promoção a produção**:
+Sempre que ocorra uma alteração significativa, o modelo de ameaças deve ser atualizado **antes da promoção a produção** e, no máximo, 30 dias após o trigger (`THR-006`):
 
 - [ ] Alteração significativa identificada e documentada
 - [ ] Ameaças novas ou alteradas registadas
@@ -184,10 +186,10 @@ A reutilização sem revisão explícita é equivalente a não ter threat modeli
 
 | Requisito | L1 | L2 | L3 |
 |---|---|---|---|
-| Threat modeling obrigatório | Não | Sim | Sim |
+| Threat modeling obrigatório | Não aplicável (LINDDUN leve com dados pessoais) | Obrigatório | Obrigatório |
 | STRIDE como metodologia base | Recomendado | Obrigatório | Obrigatório |
 | LINDDUN (dados pessoais) | Obrigatório (forma leve) | Obrigatório | Obrigatório |
-| Aprovação formal | Não aplicável | AppSec + Tech Lead | AppSec + Arquiteto + revisão independente |
+| Aprovação formal | Não aplicável | AppSec independente da equipa + Tech Lead | AppSec + Arquiteto + revisão independente |
 | Gate no pipeline CI/CD | Não aplicável | Recomendado | Obrigatório |
 | Revisão periódica | A pedido | Anual / release major | Semestral / release major |
 | Artefactos com controlo de acesso | Recomendado | Obrigatório | Obrigatório |

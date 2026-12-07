@@ -17,7 +17,7 @@ O deploy é o momento em que o risco acumulado durante o desenvolvimento chega a
 
 O objetivo desta política é garantir que:
 
-- Apenas artefactos assinados e verificados são promovidos a produção
+- Apenas artefactos assinados ou com hash verificado (§3) são promovidos a produção
 - O deploy é um acto deliberado com aprovação registada, não uma promoção automática implícita
 - Estratégias de rollout progressivo reduzem o raio de impacto de regressões não detetadas
 - O rollback é automatizado ou pode ser executado em tempo mínimo
@@ -30,8 +30,8 @@ O objetivo desta política é garantir que:
 | Nível | Obrigatoriedade |
 |---|---|
 | L1 | Obrigatório: aprovação registada do deploy em produção (§4) e rollback definido e testado (Política 27); deploy via pipeline recomendado |
-| L2 | Obrigatório; artefacto assinado; aprovação formal; rastreabilidade completa |
-| L3 | Obrigatório; dupla aprovação; rollout progressivo; monitorização activa pós-deploy |
+| L2 | Obrigatório; artefacto assinado; aprovação formal; rastreabilidade completa; monitorização pós-deploy (Política 28) |
+| L3 | Obrigatório; aprovação por três papéis; rollout progressivo; monitorização activa pós-deploy |
 
 ---
 
@@ -42,7 +42,7 @@ Antes de iniciar qualquer deploy em staging ou produção, o pipeline deve verif
 | Verificação | L1 | L2 | L3 |
 |---|---|---|---|
 | Artefacto identificado por digest SHA256 (não por tag flutuante) | Obrigatório | Obrigatório | Obrigatório |
-| Assinatura do artefacto válida (Cosign ou equivalente) | Obrigatório: hash do artefacto verificado (assinatura recomendada) | Obrigatório | Obrigatório + bloqueio automático |
+| Assinatura do artefacto válida (Cosign ou equivalente) | Obrigatório: hash do artefacto verificado (assinatura recomendada) + rejeição automática | Obrigatório + rejeição automática | Obrigatório + rejeição automática |
 | SBOM associado ao artefacto presente e acessível | Obrigatório (básico) | Obrigatório | Obrigatório |
 | Artefacto é o mesmo que passou pelos gates de segurança (sem rebuild) | Recomendado | Obrigatório | Obrigatório |
 | Gate de segurança pré-release com resultado APROVADO | Obrigatório | Obrigatório | Obrigatório |
@@ -61,12 +61,14 @@ O deploy em produção requer aprovação humana explícita, registada com ident
 |---|---|---|
 | L1 | Tech Lead | Comentário ou aprovação no PR de deploy |
 | L2 | Tech Lead + DevOps/SRE | Aprovação formal no pipeline ou sistema de release |
-| L3 | Tech Lead + DevOps/SRE + AppSec Engineer (dupla aprovação) | Registo formal com identidade, timestamp, digest aprovado |
+| L3 | Tech Lead + DevOps/SRE + AppSec Engineer (aprovação por três papéis) | Registo formal com identidade, timestamp, digest aprovado |
 
 A aprovação deve referenciar:
 - [ ] Versão e digest do artefacto aprovado
 - [ ] Resultado do gate de segurança pré-release
 - [ ] Ambiente destino
+
+A aprovação de deploy desta secção é distinta da aprovação de release (o *go*, [Política 26 §4.1](/sbd-toe/assets/policies/policy-aprovacao-release#41-aprovação-de-go)): a de release decide se a versão pode ir para produção, e a de deploy autoriza a operação num ambiente concreto. Os aprovadores diferem por isso, como na [11-US-03](/sbd-toe/sbd-manual/deploy-seguro/aplicacao-lifecycle#us-03---gates-de-aprovação-no-deploy).
 
 A aprovação por deploy aplica-se no apetite AP1. Em AP2, a aprovação é a da release, num gate de release. Em AP3, declarado com a preparação exigida, a pipeline promove ao abrigo de critérios pré-aprovados, e a aprovação humana registada é a desses critérios, com a versão, o digest e o resultado dos gates no registo de cada promoção ([anexo de automatismos, «Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-regras)). As acções irreversíveis de facto (§4.1) ficam fora: são classe sensível e seguem esta secção.
 
@@ -100,6 +102,8 @@ A promoção de uma etapa de rollout para a seguinte deve ser condicionada a:
 - [ ] Ausência de alertas de segurança activos
 - [ ] Ausência de crash loops ou restarts inesperados
 
+Estes thresholds de promoção são mais apertados do que os de alerta da [Política 28 §4](/sbd-toe/assets/policies/policy-monitorizacao-pos-deploy#4-métricas-de-saúde-mínimas) (por exemplo, 0,1 % de 5xx para promover uma etapa e 1 % para gerar alerta em produção): a promoção pede evidência de saúde antes de alargar o tráfego, e o alerta assinala uma degradação já em curso. Ambos se calibram por serviço.
+
 ### 5.2 Rollback automático por falha de critério {#52-rollback-automático-por-falha-de-critério}
 
 Se um critério de promoção falhar durante o rollout:
@@ -127,7 +131,7 @@ Os segredos necessários em runtime são injectados exclusivamente no momento do
 
 - [ ] Segredos obtidos do cofre centralizado via workload identity (OIDC) ou via Kubernetes Secrets
 - [ ] Nenhum segredo presente no artefacto de deploy (imagem, JAR, wheel)
-- [ ] Secret scanning executado antes do deploy como gate adicional (L2/L3)
+- [ ] Secret scanning executado antes do deploy como gate adicional (todos os níveis)
 
 ---
 
@@ -143,8 +147,8 @@ Artefactos de evidência:
 
 | Artefacto | Descrição | Retenção |
 |---|---|---|
-| Log de execução do deploy | Output completo do pipeline de deploy | 90 dias (L2), 1 ano (L3) |
-| Registo de aprovação | Identidade, timestamp, digest aprovado | 2 anos (L2), 3 anos (L3) |
+| Log de execução do deploy | Output completo do pipeline de deploy | 30 dias (L1), 90 dias (L2), 1 ano (L3) |
+| Registo de aprovação | Identidade, timestamp, digest aprovado | 1 ano (L1), 2 anos (L2), 3 anos (L3) |
 | Configuração de rollout | Estratégia e critérios de promoção | Versão activa |
 | CHANGELOG e tags Git | Versionamento e metadata da release | Histórico |
 | Rastreabilidade end-to-end | Referência cruzada commit→artefacto→deploy | Conforme Política de Rastreabilidade |
@@ -166,7 +170,7 @@ Em L2/L3, funcionalidades de risco podem ser activadas de forma controlada via f
 
 | Role | Responsabilidade |
 |---|---|
-| Developer | Garantir que o artefacto é o mesmo que passou pelos testes (obrigatório em L2/L3; recomendado em L1); não fazer deploy manual fora do pipeline |
+| Developer | Garantir que o artefacto é o mesmo que passou pelos testes (obrigatório em L2/L3; recomendado em L1); não fazer deploy manual fora do pipeline (L2/L3) |
 | DevOps / SRE | Configurar pipeline de deploy; implementar estratégia de rollout; configurar monitorização pós-deploy |
 | AppSec Engineer | Verificar gates de segurança antes de aprovação; definir thresholds de rollout; rever configurações de deploy |
 | Tech Lead | Aprovar o deploy em todos os níveis (§4); coordenar rollback se necessário |

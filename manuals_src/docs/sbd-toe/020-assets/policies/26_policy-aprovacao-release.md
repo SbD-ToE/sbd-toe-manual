@@ -30,7 +30,7 @@ O objetivo desta política é garantir que:
 |---|---|
 | L1 | Obrigatório; aprovação explícita do Tech Lead, registada com data e identidade do aprovador |
 | L2 | Obrigatório; aprovação formal registada; aceitação explícita de risco residual se aplicável |
-| L3 | Obrigatório; dupla aprovação; registo imutável; aceitação de risco residual com alçada CISO |
+| L3 | Obrigatório; aprovação por três papéis; registo imutável; aceitação de risco residual com alçada CISO |
 
 ---
 
@@ -58,7 +58,7 @@ A decisão por release aplica-se nos apetites AP1 e AP2. Em AP3, declarado com a
 |---|---|---|
 | L1 | Tech Lead | Gate automático APROVADO + revisão da checklist |
 | L2 | Tech Lead + AppSec Engineer | Gate automático APROVADO + checklist verificada + risco residual avaliado |
-| L3 | Tech Lead + AppSec Engineer + Security Officer (ou CISO delegado) - dupla aprovação | Gate automático APROVADO + checklist verificada + aceitação formal de risco residual |
+| L3 | Tech Lead + AppSec Engineer + Security Officer (ou CISO delegado), aprovação por três papéis | Gate automático APROVADO + checklist verificada + aceitação formal de risco residual |
 
 ### 4.2 Aprovação de no-go com exceção {#42-aprovação-de-no-go-com-exceção}
 
@@ -114,7 +114,7 @@ Em L3, o registo deve ser imutável (WORM ou equivalente) e retido conforme a Po
 
 Situações de incidente activo em produção podem requerer uma release de correcção urgente fora do processo normal. Nestes casos:
 
-- [ ] Aprovação de emergência obtida antes do deploy (mesmo que em canais informais - deve ser formalizada a posteriori no prazo máximo de 24h)
+- [ ] Aprovação de emergência obtida antes do deploy, que pode ser dada por um só aprovador pelo canal de emergência, mesmo informal (deve ser formalizada a posteriori no prazo máximo de 24h; medido pelo KPI `DPL-K02` do Cap. 11)
 - [ ] Gates de segurança executados mesmo em modo acelerado - sem bypass completo de SAST e secret detection
 - [ ] A release de emergência é marcada como tal no registo com justificação
 - [ ] Post-mortem realizado após a resolução com análise ao processo e medidas preventivas
@@ -125,7 +125,7 @@ Situações de incidente activo em produção podem requerer uma release de corr
 
 | Role | Responsabilidade |
 |---|---|
-| Tech Lead | Coordenar o processo de release; verificar checklist; aprovar em L1/L2 |
+| Tech Lead | Coordenar o processo de release; verificar checklist; aprovar em todos os níveis (§4.1) |
 | AppSec Engineer | Verificar estado dos findings e exceções; aprovar em L2/L3; validar risco residual |
 | Security Officer / CISO | Aprovar releases com risco residual significativo em L3; ser notificado de overrides |
 | Product Owner | Definir os critérios de aceitação de segurança da release; apresentar justificação de negócio quando existe conflito entre prazo e segurança |
@@ -154,5 +154,5 @@ Esta política deve ser **revista anualmente** ou após qualquer um dos seguinte
 | Política de Release Seguro (`20_policy-release-seguro.md`) | Gate pré-release e checklist de segurança |
 | Política de Deploy Seguro (`25_policy-deploy-seguro.md`) | Execução do deploy após aprovação |
 | Política de Gestão de Exceções (`05_policy-gestao-excecoes.md`) | Exceções activas referenciadas na aceitação de risco residual |
-| ISO/IEC 27001 - A.12.5 | Control of operational software |
+| ISO/IEC 27001:2022 - A.8.19 | Installation of software on operational systems |
 | ITIL Release Management | Framework de gestão de releases |

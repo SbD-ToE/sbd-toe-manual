@@ -39,8 +39,8 @@ Esta política aplica-se a todos os containers utilizados em ambientes de desenv
 |---|---|---|---|
 | Imagem base de origem verificada (repositório oficial ou catálogo interno) | Obrigatório | Obrigatório | Obrigatório |
 | Versão fixada por digest SHA256 (não por tag flutuante) | Recomendado | Obrigatório | Obrigatório |
-| Imagem base minimalista (distroless, alpine, slim) | Recomendado | Obrigatório | Obrigatório |
-| Sem ferramentas de debug desnecessárias na imagem final (curl, bash, wget) | Recomendado | Obrigatório | Obrigatório |
+| Imagem base minimalista (distroless, alpine, slim) sempre que possível (`CNT-003`) | Obrigatório | Obrigatório | Obrigatório |
+| Sem ferramentas de debug desnecessárias na imagem final (curl, bash, wget) | Obrigatório | Obrigatório | Obrigatório |
 
 ### 3.2 Dockerfile seguro {#32-dockerfile-seguro}
 
@@ -55,11 +55,14 @@ O Dockerfile deve seguir as seguintes práticas obrigatórias:
 
 ### 3.3 Registos de imagens {#33-registos-de-imagens}
 
+Em todos os níveis:
+
+- [ ] Allowlist de registos externos autorizados (para imagens base), com rejeição em pipeline das imagens de origem não aprovada (`CNT-001`)
+- [ ] Acesso ao registo controlado por autenticação - sem acesso anónimo (`CNT-011`)
+
 Em L2/L3, imagens devem ser produzidas e armazenadas em registos internos controlados:
 
 - [ ] Registo interno como fonte de imagens em produção (não pulls directos de Docker Hub)
-- [ ] Allowlist de registos externos autorizados (para imagens base)
-- [ ] Acesso ao registo controlado por autenticação - sem acesso anónimo
 
 ---
 
@@ -70,7 +73,7 @@ O pipeline deve incluir scanning de vulnerabilidades da imagem produzida:
 | Gate | L1 | L2 | L3 |
 |---|---|---|---|
 | Scanner de imagens (Trivy, Grype, Clair) | Bloqueia Critical | Bloqueia High/Critical | Bloqueia Medium+ |
-| SBOM gerado por imagem | Recomendado | Obrigatório | Obrigatório |
+| SBOM gerado por imagem | Obrigatório (básico) quando o artefacto entregue é a imagem | Obrigatório | Obrigatório |
 | Scan de configurações do Dockerfile (hadolint) | Recomendado | Obrigatório | Obrigatório |
 | Scan de segredos embebidos em camadas | Obrigatório | Obrigatório | Obrigatório |
 
@@ -82,12 +85,12 @@ O relatório de scanning deve ser arquivado como artefacto do pipeline, associad
 
 | Requisito | L1 | L2 | L3 |
 |---|---|---|---|
-| Imagem assinada após build (Cosign ou equivalente) | Opcional | Recomendado | Obrigatório |
-| Assinatura verificada antes de deploy | Opcional | Recomendado | Obrigatório |
+| Imagem assinada após build (Cosign ou equivalente) | Recomendado | Obrigatório | Obrigatório |
+| Assinatura verificada antes de deploy | Recomendado | Obrigatório | Obrigatório |
 | Attestation de proveniência (SLSA-like) | Não aplicável | Recomendado | Obrigatório |
-| Deploy bloqueado se assinatura ausente ou inválida | Não aplicável | Recomendado | Obrigatório |
+| Deploy bloqueado se assinatura ausente ou inválida | Não aplicável | Obrigatório | Obrigatório |
 
-Em L3, apenas imagens assinadas pelo pipeline da organização devem ser admitidas em produção. Imagens não assinadas ou com assinatura de origem desconhecida devem ser rejeitadas pelo admission controller.
+Em L2 e L3, apenas imagens assinadas pelo pipeline da organização devem ser admitidas em produção (`CNT-007`). Imagens não assinadas ou com assinatura de origem desconhecida devem ser rejeitadas pelo admission controller.
 
 ---
 
@@ -114,7 +117,7 @@ Todos os containers em execução devem ter o seguinte `securityContext` configu
 
 ### 6.3 Policies de admissão (Kubernetes) {#63-policies-de-admissão-kubernetes}
 
-Em L2/L3 com Kubernetes, políticas de admissão devem ser impostas por admission controller (OPA/Gatekeeper, Kyverno, ou PSA):
+Em L1, o `runAsNonRoot` é verificado no pipeline ou no admission, e a verificação bloqueia a imagem ou o workload que o viole (`CNT-004`). Em L2/L3 com Kubernetes, políticas de admissão devem ser impostas por admission controller (OPA/Gatekeeper, Kyverno, ou PSA):
 
 - [ ] Políticas que enforcem `securityContext` mínimo em todos os namespaces de produção
 - [ ] Violações bloqueadas e auditadas com timestamp, actor e detalhes do pod
@@ -145,7 +148,7 @@ Segredos não devem ser incluídos em imagens de container em nenhuma circunstâ
 
 | Requisito | L1 | L2 | L3 |
 |---|---|---|---|
-| Logging de eventos de runtime (início, paragem, erros) | Básico | Obrigatório | Obrigatório |
+| Logging de eventos de runtime (início, paragem, erros) | Obrigatório (básico) | Obrigatório | Obrigatório |
 | Deteção de anomalias de runtime (Falco, eBPF-based) | Não aplicável | Recomendado | Obrigatório |
 | Alertas em caso de violação de política de runtime | Não aplicável | Obrigatório | Obrigatório |
 | Resposta automática a anomalias críticas (kill container) | Não aplicável | Recomendado | Recomendado |

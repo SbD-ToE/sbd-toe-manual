@@ -83,7 +83,7 @@ As configurações resultantes devem ser:
 
 | Requisito | L1 | L2 | L3 |
 |---|---|---|---|
-| Guidelines documentadas por stack | Regras upstream *default*, aprovadas e revistas dentro do período de validade | Curadas com tailoring documentado | Curadas + policy-as-code |
+| Guidelines documentadas por stack | Regras upstream *default*, aprovadas e revistas dentro do período de validade; se houver tailoring, documentado (`DEV-002`) | Curadas com tailoring documentado | Curadas + policy-as-code |
 | Operacionalização como configuração de ferramenta | Obrigatório | Obrigatório | Obrigatório |
 | Configuração centralizada e reutilizável | Recomendado | Obrigatório | Obrigatório |
 | Desvios à guideline registados por projeto | Opcional | Obrigatório | Obrigatório |
@@ -112,7 +112,7 @@ Para além da cadência regular, a guideline de uma stack deve ser revista sempr
 Cada nova versão de uma guideline deve seguir o processo:
 
 1. Atualização do documento e configurações de ferramentas pelo curador designado
-2. Revisão por AppSec Engineer (obrigatório L2/L3)
+2. Revisão e aprovação por AppSec Engineer (obrigatório em todos os níveis, `DEV-001`)
 3. Revisão por Arquitetos de Software (obrigatório L2/L3)
 4. Publicação de release/tag versionada no repositório central
 5. Comunicação às equipas com registo de alterações (changelog)

@@ -30,7 +30,7 @@ O objetivo desta política é garantir que:
 | Nível | Obrigatoriedade |
 |---|---|
 | L1 | Obrigatório; logs estruturados e persistidos fora da instância; catálogo de eventos críticos de segurança; monitorização básica de health e erros |
-| L2 | Obrigatório; eventos de segurança definidos; alertas com SLA; integração com SIEM recomendada |
+| L2 | Obrigatório; eventos de segurança definidos; alertas com SLA; integração com SIEM ou sistema central equivalente (`OPS-004`) |
 | L3 | Obrigatório; monitorização completa; SIEM obrigatório; correlação comportamental; revisão trimestral |
 
 ---
@@ -85,7 +85,9 @@ Quando o domínio técnico inclui sinais de saúde, heartbeat, readiness/livenes
 
 ---
 
-## 5. Integração com SIEM {#5-integração-com-siem}
+## 5. Integração com SIEM ou sistema central equivalente {#5-integração-com-siem}
+
+Os requisitos desta secção aplicam-se ao SIEM ou a um sistema central equivalente que receba e normalize os eventos de segurança (`OPS-004`).
 
 | Requisito | L1 | L2 | L3 |
 |---|---|---|---|
@@ -93,7 +95,7 @@ Quando o domínio técnico inclui sinais de saúde, heartbeat, readiness/livenes
 | Canal de envio seguro (TLS 1.2+, autenticação) | Não aplicável | Obrigatório | Obrigatório |
 | Parsing e normalização (ECS ou schema comum) | Não aplicável | Obrigatório | Obrigatório |
 | Enriquecimento com contexto (ambiente, aplicação, classificação) | Não aplicável | Recomendado | Obrigatório |
-| Regras de correlação configuradas | Não aplicável | Básicas | Completas + revisão trimestral |
+| Regras de correlação configuradas | Não aplicável | Recomendado (básicas; `OPS-008` é L3) | Completas + revisão trimestral |
 | Integração com SOAR (automação de resposta) | Não aplicável | Recomendado | Obrigatório |
 
 ---
@@ -147,13 +149,13 @@ A revisão deve cobrir:
 
 ## 9. Sinais agentic em produção {#sinais-agentic}
 
-Quando o sistema inclui agentes AI a operar em nível A1 ou superior (Policy 38), três classes de sinais entram no escopo desta política — para além dos sinais clássicos descritos nas secções 3 e 6. Não substituem os existentes; complementam-nos para a fatia agentic.
+Quando o sistema inclui agentes AI a operar em nível A1 ou superior (Política 38), três classes de sinais entram no escopo desta política — para além dos sinais clássicos descritos nas secções 3 e 6. Não substituem os existentes; complementam-nos para a fatia agentic.
 
 ### 9.1 *Audit events* de *tool invocation* {#91-audit-events-de-tool-invocation}
 
 Cada invocação de *tool* por um agente AI emite *audit event* estruturado com:
 
-- `timestamp` · `agent_id` · `session_id` · `mandate_ref` (Policy 38) · `autonomy_level`
+- `timestamp` · `agent_id` · `session_id` · `mandate_ref` (Política 38) · `autonomy_level`
 - `tool` · `tool_version` · `args` (PII redactada)
 - `intent_event_ref` (obrigatório em A2+; declarado pelo agente antes da acção — [`REQ-AGN-004`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#req-agn))
 - `outcome` (success / failure / timeout / rejected_by_gate)
@@ -179,13 +181,13 @@ Para agentes A2+, mecanismo activo que cruza sinais para detectar comportamento 
 - **Argumentos materialmente diferentes do esperado** na *tool call*
 - **Recusas seguidas de re-tentativa diferente** — sinal de pressão multi-turn
 
-Sinais accionáveis alimentam IR (secção 4 desta política + Cap. 12 US-04) e a *eval suite* offline (Cap. 10 §C5). Cobertura operacional: ver [`OPS-014`](/sbd-toe/sbd-manual/monitorizacao-operacoes/addon/catalogo-requisitos-operacoes#ops-014).
+Sinais accionáveis alimentam IR ([Política 32](/sbd-toe/assets/policies/policy-irp) + Cap. 12 US-04) e a *eval suite* offline (Cap. 10 §C5). Cobertura operacional: ver [`OPS-014`](/sbd-toe/sbd-manual/monitorizacao-operacoes/addon/catalogo-requisitos-operacoes#ops-014).
 
 ### 9.4 Proporcionalidade {#94-proporcionalidade}
 
 | Nível de risco | Sinais 9.1 | Sinais 9.2 | Sinais 9.3 |
 |---|:--:|:--:|:--:|
-| L1 | Recomendado para A1+ | Recomendado | — |
+| L1 | Recomendado para A1+ | Recomendado | Não aplicável |
 | L2 | Obrigatório para A1+ | Obrigatório | Recomendado; obrigatório o detector de divergência `intent` ↔ acção para agentes A2+ ([`OPS-012`](/sbd-toe/sbd-manual/monitorizacao-operacoes/addon/catalogo-requisitos-operacoes#ops-012)) |
 | L3 | Obrigatório para A1+ | Obrigatório | Obrigatório (corpus actualizado conforme cadência do *mandate*) |
 
@@ -230,7 +232,7 @@ Esta política deve ser **revista anualmente** ou após qualquer um dos seguinte
 | SbD-ToE Cap. 04 — Arquitetura Segura ([`ARC-015`](/sbd-toe/sbd-manual/arquitetura-segura/addon/catalogo-requisitos-arquitetura#arc-015)) | Audit completo por *tool invocation* — origem dos sinais agentic |
 | SbD-ToE Cap. 02 — Requisitos ([`REQ-AGN-004`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#req-agn)) | *Intent declaration* — origem do sinal 9.3 |
 | Política de Logging Estruturado (`29_policy-logging-estruturado.md`) | Base de eventos para monitorização |
-| Policy 38 — Mandates de Agentes AI | `mandate_ref` em audit events |
+| Política 38 — Mandates de Agentes AI | `mandate_ref` em audit events |
 | MITRE ATLAS | `AML.M0024` AI Telemetry Logging |
 | OWASP Top 10 for LLM Applications (2025) | LLM01 Prompt Injection — corpus de detecção 9.3 |
 | NIST AI RMF 1.0 — MANAGE-4.x | Revisão e revogação operacional |
@@ -239,5 +241,5 @@ Esta política deve ser **revista anualmente** ou após qualquer um dos seguinte
 | MITRE ATT&CK | Framework de táticas e técnicas para definição de regras de detecção |
 | NIST SP 800-92 | Guide to Computer Security Log Management |
 | NIST SP 800-137 | Information Security Continuous Monitoring |
-| ISO/IEC 27001 - A.12.4 | Logging and monitoring |
+| ISO/IEC 27001:2022 - A.8.15, A.8.16 | Logging; monitoring activities |
 | DORA - Art. 17 | ICT-related incident detection and reporting |

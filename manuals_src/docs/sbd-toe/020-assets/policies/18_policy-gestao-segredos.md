@@ -112,6 +112,8 @@ Segredos devem ser injetados nas aplicações e pipelines exclusivamente em temp
 | Certificados TLS (aplicação) | 1 ano | 90 dias |
 | Chaves de encriptação de dados | 1 ano (com rotação de envelope) | 90 dias |
 
+Os valores da coluna «TTL máximo recomendado» aplicam-se a L1 e L2 como recomendação, e são obrigatórios em L2 para as credenciais usadas pelos pipelines (`CIC-009`); em L3 aplica-se a coluna da direita, obrigatória. Os prazos desta tabela, incluindo o TTL de 1 hora das identidades efémeras, são escolha do Manual.
+
 ### 6.2 Rotação {#62-rotação}
 
 - [ ] Rotação automatizada sempre que o sistema de emissão o suporte (ex: Vault dynamic secrets, AWS IAM roles, OIDC)
@@ -132,7 +134,7 @@ Quando o que falhou não é um segredo mas o próprio mecanismo criptográfico (
 
 ### 6.4 Ciclo de vida das chaves e inventário de certificados {#64-ciclo-de-vida-das-chaves-e-inventário-de-certificados}
 
-As chaves criptográficas da aplicação (cifra de dados, assinatura, TLS) seguem um ciclo de vida definido por tipo de chave (`ENC-007`):
+As chaves criptográficas da aplicação (cifra de dados, assinatura, TLS) seguem um ciclo de vida definido por tipo de chave (`ENC-007`). Esta secção é obrigatória em L2 e L3 e recomendada em L1:
 
 | Fase | O que se exige |
 |---|---|
@@ -146,7 +148,7 @@ As chaves criptográficas da aplicação (cifra de dados, assinatura, TLS) segue
 | Revogação | Imediata em caso de exposição (§6.3) |
 | Destruição | Quando já não há dados que dependam da chave, com registo |
 
-**Inventário de certificados.** A aplicação mantém um inventário de todos os seus certificados (TLS, assinatura, clientes mTLS), com dono, emissor, validade e local de guarda da chave privada (cofre, HSM, dispositivo). Há alerta antes da expiração (pelo menos 30 dias; 90 dias em L3) e renovação automatizada quando o emissor o permite. A infraestrutura de chaves públicas da organização fica fora do âmbito deste Manual.
+**Inventário de certificados.** A aplicação mantém um inventário de todos os seus certificados (TLS, assinatura, clientes mTLS), com dono, emissor, validade e local de guarda da chave privada (cofre, HSM, dispositivo). Há alerta antes da expiração (pelo menos 30 dias; 90 dias em L3; escolha do Manual) e renovação automatizada quando o emissor o permite. A infraestrutura de chaves públicas da organização fica fora do âmbito deste Manual.
 
 ---
 
@@ -181,7 +183,7 @@ O capítulo anterior descreve segredos para identidades CI tradicionais (*runner
 
 - Cada agente AI tem **identidade *workload* efémera** (OIDC) distinta — sem reuso de credenciais humanas, sem reuso entre ambientes (dev / staging / prod) nem entre agentes.
 - TTL ≤ 1h (mesma regra das outras *workload identities*).
-- A identidade está declarada no *mandate* do agente (campo `identity_ref` — ver [Policy 38 — Mandates de Agentes AI](./policy-mandates-agentes)).
+- A identidade está declarada no *mandate* do agente (campo `identity_ref` — ver [Política 38 — Mandates de Agentes AI](./policy-mandates-agentes)).
 
 ### 9.2 *Scoping* per-tool {#92-scoping-per-tool}
 
@@ -191,7 +193,7 @@ A identidade do agente recebe **apenas os *scopes* necessários para as *tools* 
 - Agente que aplica manifests Kubernetes em *staging*: `k8s:deploy:staging:apply`. **Não** `cluster-admin`.
 - Agente que publica pacotes: `npm:publish:scoped-package`. **Não** `npm:publish:*`.
 
-Alterar `tools_allowlist` ou *scopes* é uma alteração estruturalmente equivalente a alterar uma IAM policy — exige novo ciclo de aprovação do *mandate* (ver Policy 38 §5).
+Alterar `tools_allowlist` ou *scopes* é uma alteração estruturalmente equivalente a alterar uma IAM policy — exige novo ciclo de aprovação do *mandate* (ver Política 38 §5).
 
 ### 9.3 *Kill-switch* operacional {#93-kill-switch-operacional}
 
@@ -225,19 +227,19 @@ Os capítulos anteriores cobrem segredos clássicos — *tokens*, chaves, creden
 
 - O *prompt* enviado ao modelo deve conter **apenas os dados pessoais estritamente necessários** para a tarefa. Aplica-se directamente o princípio da minimização do RGPD Art. 5.º, n.º 1, al. c).
 - **Redacção / pseudonimização antes do envio** quando viável — substituir nomes, e-mails, IDs por *placeholders* (`<USER_X>`, `<EMAIL_REDACTED>`) e remapear no output.
-- Quando a redacção não é viável (ex.: tarefas que exigem o conteúdo literal), a decisão é registada e revista com cadência do *mandate* (Policy 38).
+- Quando a redacção não é viável (ex.: tarefas que exigem o conteúdo literal), a decisão é registada e revista com cadência do *mandate* (Política 38).
 
 ### 10.2 Base legal explícita {#102-base-legal-explícita}
 
-Cada uso operacional em que o agente vê PII tem **base legal RGPD declarada** — Art. 6.º (consentimento, contrato, obrigação legal, interesse legítimo, etc.) e, quando categorias especiais (Art. 9.º), base legal reforçada. A base legal é parte do *mandate* do agente (Policy 38 — adicionar campo `legal_basis` quando aplicável) ou da ficha de tratamento do projecto, e é revisitada nas revisões periódicas.
+Cada uso operacional em que o agente vê PII tem **base legal RGPD declarada** — Art. 6.º (consentimento, contrato, obrigação legal, interesse legítimo, etc.) e, quando categorias especiais (Art. 9.º), base legal reforçada. A base legal regista-se na ficha de tratamento do projecto, para a qual o *mandate* do agente remete, e é revisitada nas revisões periódicas.
 
 ### 10.3 Subcontratantes {#103-sub-processadores}
 
-O fornecedor de serviços de IA do modelo é um **subcontratante** quando trata dados pessoais por conta da organização (RGPD, art. 28.º); se a própria organização for subcontratante, o fornecedor de serviços de IA é «outro subcontratante» (art. 28.º, n.os 2 e 4). Aplica-se a cláusula contratual prevista em [Policy 33 §10](./policy-contratacao-segura):
+O fornecedor de serviços de IA do modelo é um **subcontratante** quando trata dados pessoais por conta da organização (RGPD, art. 28.º); se a própria organização for subcontratante, o fornecedor de serviços de IA é «outro subcontratante» (art. 28.º, n.os 2 e 4). Aplica-se a cláusula contratual prevista em [Política 33 §10](./policy-contratacao-segura):
 
 - Contrato com o subcontratante (RGPD, art. 28.º, n.º 3) com cláusulas explícitas (retention, *training opt-out*, audit rights).
 - Localização de processamento documentada; *Standard Contractual Clauses* (SCCs) ou outro mecanismo válido para transferências internacionais (RGPD Art. 44.º–49.º) quando o fornecedor de serviços de IA processa fora do EEA.
-- **Sem PII para fornecedores de serviços de IA fora da lista aprovada** ([`DEP-014`](/sbd-toe/sbd-manual/dependencias-sbom-sca/addon/catalogo-requisitos-dependencias#dep-014)).
+- **Sem PII para fornecedores de serviços de IA fora da lista aprovada** ([`DEP-014`](/sbd-toe/sbd-manual/dependencias-sbom-sca/addon/catalogo-requisitos-dependencias#dep-014)) em L2 e L3; em L1, sem PII para ferramentas fora das aprovadas pelo `IDE-001`.
 
 ### 10.4 *Training opt-out* obrigatório para PII {#104-training-opt-out-obrigatório-para-pii}
 
@@ -299,11 +301,11 @@ Esta política deve ser **revista anualmente** ou após qualquer um dos seguinte
 | SbD-ToE Cap. 11 - Deploy Seguro | Segredos em runtime de deploy |
 | SbD-ToE Cap. 04 — Arquitetura Segura ([`ARC-015`](/sbd-toe/sbd-manual/arquitetura-segura/addon/catalogo-requisitos-arquitetura#arc-015)) | Agente como *principal* isolado; least privilege per-tool |
 | Política de CI/CD Seguro (`17_policy-cicd-seguro.md`) | Secret detection no pipeline; masking de logs |
-| Policy 38 — Mandates de Agentes AI | Operacionaliza [`REQ-AGN-001`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#req-agn): mandate, ownership, kill-switch |
-| Policy 16 — Uso de Ferramentas de Apoio | Regras operacionais A2+ para agentes |
+| Política 38 — Mandates de Agentes AI | Operacionaliza [`REQ-AGN-001`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#req-agn): mandate, ownership, kill-switch |
+| Política 16 — Uso de Ferramentas de Apoio | Regras operacionais A2+ para agentes |
 | NIST SP 800-207 — Zero Trust Architecture | Princípios aplicados a *principals* não-humanos (incluindo agentes AI) |
 | OWASP Secrets Management Cheat Sheet | Referência de boas práticas de gestão de segredos |
 | HashiCorp Vault Documentation | Cofre de referência; dynamic secrets; OIDC |
 | NIST SP 800-57 | Key Management Guidelines |
 | CIS Benchmark - Secrets Management | Controlos de referência |
-| SSDF PO.5.2 | Implement and maintain secure environments for software development |
+| SSDF PO.5 | Implement and maintain secure environments for software development |

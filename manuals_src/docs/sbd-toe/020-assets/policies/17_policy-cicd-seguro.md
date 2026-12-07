@@ -38,7 +38,7 @@ O pipeline deve ser definido como código, versionado no repositório da aplica�
 | Requisito | L1 | L2 | L3 |
 |---|---|---|---|
 | Pipeline definido como código (`ci-pipeline.yml` ou equivalente) | Obrigatório | Obrigatório | Obrigatório |
-| Alterações ao pipeline sujeitas a revisão de código e aprovação | Recomendado | Obrigatório | Obrigatório + AppSec |
+| Alterações ao pipeline sujeitas a revisão de código e aprovação | Obrigatório (PR com 1 reviewer, `CIC-001`) | Obrigatório | Obrigatório + AppSec |
 | Pipeline versionado no mesmo repositório da aplicação (ou monorepo controlado) | Obrigatório | Obrigatório | Obrigatório |
 | Sem edição direta do pipeline em ambiente de execução (sem manual override) | Recomendado | Obrigatório | Obrigatório |
 
@@ -113,7 +113,7 @@ O sistema de CI/CD opera com identidades próprias (service accounts, tokens de 
 
 - [ ] Cada pipeline tem identidade dedicada; sem uso de credenciais pessoais de developers
 - [ ] Permissões do pipeline limitadas ao necessário para cada job (leitura de código, escrita em registo de imagens, deploy em ambiente específico)
-- [ ] Tokens de CI com TTL curto; rotação automatizada
+- [ ] Tokens de CI com TTL curto; rotação automatizada (L2/L3)
 - [ ] Auditoria de acessos do pipeline ativa em L3
 - [ ] Sem permissão de aprovação de PRs pela identidade do pipeline (evita self-merge automatizado)
 
@@ -123,7 +123,7 @@ O sistema de CI/CD opera com identidades próprias (service accounts, tokens de 
 
 Cada execução de pipeline deve ser rastreável:
 
-- [ ] Logs de execução retidos conforme Política de Rastreabilidade (mínimo 90 dias em L2, 1 ano em L3)
+- [ ] Logs de execução retidos conforme Política de Rastreabilidade (mínimo 30 dias em L1, 90 dias em L2, 1 ano em L3; Política 06 §10)
 - [ ] Artefactos de build associados ao commit SHA que os originou
 - [ ] SBOM associado ao artefacto produzido
 - [ ] Resultados de scanners arquivados como artefactos da execução
@@ -135,7 +135,7 @@ Cada execução de pipeline deve ser rastreável:
 
 O próprio pipeline é um vector de ataque - deve ser tratado com o mesmo rigor que o código de aplicação:
 
-- [ ] Dependências do pipeline (actions, plugins, steps externos) fixadas a versões específicas com hash (ex: `uses: actions/checkout@sha256:abc...`)
+- [ ] Dependências do pipeline (actions, plugins, steps externos) fixadas a versões específicas com hash (ex: `uses: actions/checkout@<sha-do-commit>`)
 - [ ] Sem uso de `latest` em steps de pipeline em L2/L3
 - [ ] Actions ou plugins externos avaliados antes de adoção (origem, manutenção, permissões requeridas)
 - [ ] Pipeline não executa código arbitrário a partir de input de PRs externos sem sandbox adequado
@@ -147,10 +147,10 @@ O próprio pipeline é um vector de ataque - deve ser tratado com o mesmo rigor 
 | Artefacto | Descrição | Retenção |
 |---|---|---|
 | `ci-pipeline.yml` | Definição do pipeline versionada | Histórico de versões |
-| Logs de execução | Output completo de cada run | 90 dias (L2), 1 ano (L3) |
-| Relatórios de scanners (SAST, SCA, secrets) | Resultados por run, ligados ao commit | 90 dias (L2), 1 ano (L3) |
+| Logs de execução | Output completo de cada run | 30 dias (L1), 90 dias (L2), 1 ano (L3) |
+| Relatórios de scanners (SAST, SCA, secrets) | Resultados por run, ligados ao commit | 30 dias (L1), 90 dias (L2), 1 ano (L3) |
 | SBOM por build | Ver Política de SBOM | Ver Política de SBOM |
-| Registos de aprovação de promoção | Identidade, timestamp, artefacto aprovado | 2 anos (L2), 3 anos (L3) |
+| Registos de aprovação de promoção | Identidade, timestamp, artefacto aprovado | 1 ano (L1), 2 anos (L2), 3 anos (L3) |
 | Configuração de gates/thresholds | Thresholds documentados e versionados | Histórico de versões |
 
 ---
@@ -189,4 +189,4 @@ Esta política deve ser **revista anualmente** ou após qualquer um dos seguinte
 | SLSA Framework | Níveis de integridade de supply chain do pipeline |
 | OWASP CI/CD Security Top 10 | Riscos de segurança em pipelines CI/CD |
 | CIS Software Supply Chain Security Guide | Controlos de referência para pipelines seguros |
-| NIST SP 800-218 (SSDF) | PO.3, PW.8: infraestrutura segura e proteção de builds |
+| NIST SP 800-218 (SSDF) | PO.3, PO.5, PS.1–PS.2: toolchains e ambientes seguros, proteção do código e integridade das releases |

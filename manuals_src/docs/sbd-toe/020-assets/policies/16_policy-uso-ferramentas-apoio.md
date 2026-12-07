@@ -86,7 +86,7 @@ Um servidor MCP local ou uma *skill* instalada num assistente de código dá ao 
 
 - [ ] Origem conhecida: só se instalam a partir de fontes que a organização aceita, e a versão fica fixada (versão ou *hash*).
 - [ ] Revisão antes de instalar: uma *skill* de terceiros revê-se como código, com os *scripts* e os ficheiros que traz; um servidor MCP revê-se como qualquer dependência que corre localmente.
-- [ ] Permissões mínimas: as ferramentas e os acessos que o servidor ou a *skill* concede ao agente são os necessários à tarefa (`IDE-005`). A declaração das ferramentas permitidas no próprio ficheiro da *skill*, quando existe, ajuda a revisão, mas não substitui as permissões configuradas no assistente.
+- [ ] Permissões mínimas (L2/L3; recomendado em L1): as ferramentas e os acessos que o servidor ou a *skill* concede ao agente são os necessários à tarefa (`IDE-005`). A declaração das ferramentas permitidas no próprio ficheiro da *skill*, quando existe, ajuda a revisão, mas não substitui as permissões configuradas no assistente.
 - [ ] As *skills* e as regras escritas pela organização têm dono, revêem-se como código ([Política 15 §2](./policy-revisao-codigo#2-âmbito-e-obrigatoriedade)) e ficam no inventário por projecto ([Cap. 06, US-15](/sbd-toe/sbd-manual/desenvolvimento-seguro/aplicacao-lifecycle#us-15---prompts-e-outputs-de-genai-sob-disciplina-de-código)).
 - [ ] A memória que o assistente guarda entre sessões contém, muitas vezes, material do projecto, e segue as regras da §9 como qualquer outro envio para a ferramenta.
 
@@ -164,21 +164,21 @@ Em L3, antes de usar qualquer ferramenta GenAI em contexto do projeto, deve ser 
 
 As secções 1–10 cobrem o caso geral: a ferramenta **sugere** e o developer **decide**. Quando o que a ferramenta faz passa a ser **executar acções com efeito real** — abrir PRs, ler segredos, fazer deploys, escrever em sistemas externos — entramos em território de **agentes autónomos**, com graus variáveis de supervisão humana. O modelo de cinco níveis de autonomia (A0–A4) está definido no [Cap. 02 — Modelo de níveis de autonomia](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#niveis-autonomia); aplicam-se aqui sem reformulação.
 
-### 11.1 Onde esta política se aplica vs. Policy 38 {#111-onde-esta-política-se-aplica-vs-policy-38}
+### 11.1 Onde esta política se aplica vs. Política 38 {#111-onde-esta-política-se-aplica-vs-policy-38}
 
 | Cenário | Coberto por |
 |---|---|
 | Uso assistido (A0–A1) — ferramenta sugere, developer decide | Secções 1–10 desta política |
-| Uso autónomo (A2–A4) — agente executa acções reais | **Esta secção 11** (regras operacionais) + [Policy 38 — Mandates de agentes AI](./policy-mandates-agentes) (mandate, ownership, revisão) |
+| Uso autónomo (A2–A4) — agente executa acções reais | **Esta secção 11** (regras operacionais) + [Política 38 — Mandates de agentes AI](./policy-mandates-agentes) (mandate, ownership, revisão) |
 
-> 📌 **A separação importa.** As secções 1–10 são suficientes para um assistente de código em modo *sugere*. A partir do momento em que o agente executa (`gh pr create`, `kubectl apply`, `terraform apply`, `npm publish`, qualquer ação fora do IDE), passa a aplicar-se a Policy 38 *além desta*.
+> 📌 **A separação importa.** As secções 1–10 são suficientes para um assistente de código em modo *sugere*. A partir do momento em que o agente executa (`gh pr create`, `kubectl apply`, `terraform apply`, `npm publish`, qualquer ação fora do IDE), passa a aplicar-se a Política 38 *além desta*.
 
 ### 11.2 Regras operacionais para A2+ {#112-regras-operacionais-para-a2}
 
 | Regra | A2 | A3 | A4 |
 |---|:--:|:--:|:--:|
-| **Mandate registado e versionado em VCS** (Policy 38) | ✔ | ✔ | ✔ |
-| **Identidade dedicada** com workload identity efémera (OIDC, TTL ≤ 1h) — ver [`ARC-015`](/sbd-toe/sbd-manual/arquitetura-segura/addon/catalogo-requisitos-arquitetura#arc-015) | ✔ | ✔ | ✔ |
+| **Mandate registado e versionado em VCS** (Política 38) | ✔ | ✔ | ✔ |
+| **Identidade dedicada** com workload identity efémera (OIDC, TTL ≤ 1h, conforme a [Política 18 §6.1](./policy-gestao-segredos#61-ttl-por-tipo-de-segredo)) — ver [`ARC-015`](/sbd-toe/sbd-manual/arquitetura-segura/addon/catalogo-requisitos-arquitetura#arc-015) | ✔ | ✔ | ✔ |
 | **Scope mínimo por tool** declarado no mandate | ✔ | ✔ | ✔ |
 | **Intent declaration** antes de tool call destrutivo ([`REQ-AGN-004`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#req-agn)) | ✔ | ✔ | ✔ |
 | **Aprovação humana out-of-band** por acção destrutiva | ✔ | (substituída por revert auto + notificação) | (apenas auditoria periódica) |

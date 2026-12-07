@@ -15,7 +15,7 @@ Esta política define o processo formal e transversal para a gestão de **exceç
 
 Uma exceção ocorre sempre que um controlo obrigatório para o nível de criticidade da aplicação **não pode ser aplicado** dentro do prazo esperado, ou quando existe um desvio deliberado e justificado a uma prática ou requisito de segurança.
 
-A existência de exceções é inevitável em qualquer programa de segurança maduro. O problema não é a exceção em si - é a exceção **informal, não registada, sem prazo e sem mitigação**. Exceções não geridas tornam-se dívida de risco permanente e são frequentemente o vetor de incidentes de segurança.
+A existência de exceções é inevitável em qualquer programa de segurança maduro. O problema não é a exceção em si - é a exceção **informal, não registada, sem prazo e sem mitigação**. Exceções não geridas tornam-se dívida de risco permanente, com controlos em falta de que ninguém acompanha o efeito.
 
 Esta política é **transversal** - aplica-se a todos os domínios e capítulos do manual SbD-ToE onde existam controlos com obrigatoriedade formal.
 
@@ -216,4 +216,4 @@ O registo de exceções deve ser disponibilizado integralmente em auditorias int
 | SbD-ToE Cap. 14 - Governança e Contratação | Processo formal de exceções com alçadas por nível |
 | ISO/IEC 27001 - Cláusula 6.1.3 | Tratamento do risco - opção de aceitação |
 | NIST SP 800-53 - CA-7 | Monitorização contínua e gestão de desvios |
-| SSDF PW.4 | Revisão de software para gestão de risco |
+| SSDF RV.2 | Avaliação, priorização e correção de vulnerabilidades, incluindo a resposta ao risco |

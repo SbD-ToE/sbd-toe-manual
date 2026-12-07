@@ -71,9 +71,10 @@ Os thresholds de bloqueio devem ser documentados e versionados em `gates-config.
 | SAST Medium | Não aplicável | Alerta | Bloqueia merge |
 | Secret detection (qualquer finding) | Bloqueia | Bloqueia | Bloqueia |
 | SCA High/Critical CVE sem exceção | Bloqueia promoção | Bloqueia promoção | Bloqueia promoção |
+| SCA Medium CVE sem exceção | Não bloqueia (SLA da §4.3) | Não bloqueia (SLA da §4.3) | Bloqueia promoção |
 | DAST High/Critical em staging | Não aplicável | Bloqueia promoção a produção | Bloqueia promoção a produção |
-| Cobertura DAST abaixo de threshold | Não aplicável | Alerta | Bloqueia (threshold: 80% de endpoints) |
-| Fuzzing com crash confirmado | Não aplicável | Bloqueia release | Bloqueia release |
+| Cobertura DAST abaixo de threshold | Não aplicável | Alerta | Bloqueia (threshold: 80% de endpoints, escolha do Manual) |
+| Fuzzing com crash confirmado | Não aplicável | Alerta (triagem obrigatória) | Bloqueia release |
 
 :::warning
 Um gate configurado em modo apenas-alerta em L2/L3 deve ser registado como exceção formal com data de expiração. Exceções a gates de segurança expiradas sem reavaliação são tratadas como não-conformidade.
@@ -161,9 +162,9 @@ Por cada agente AI em nível A1+ no projecto:
 
 ### 7.2 Operação {#72-operação}
 
-- *Eval suite* versionada em VCS, com `eval_run_id` arquivado em cada release e ligado a `mandate_ref` (Policy 38).
+- *Eval suite* versionada em VCS, com `eval_run_id` arquivado em cada release e ligado a `mandate_ref` (Política 38).
 - Acrescentar casos à *eval suite* é livre. Alterar ou remover casos existentes, ou relaxar a tolerância declarada de um caso, é uma alteração de critérios, que fica em AP1 em qualquer grau de apetite e nunca é aprovada pelo agente avaliado ([anexo de automatismos, classes sensíveis](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis)).
-- Corre em CI antes do *merge* de mudanças a *system prompts* / *skill files* / *agent files*, e após *bump* da versão do modelo (cross-link Cap. 07 US-19 e Cap. 06 §prompts-como-codigo).
+- Corre em CI antes do *merge* de mudanças a *system prompts* / *skill files* / *agent files*, e após *bump* da versão do modelo; o gate antes do *merge* é o da [10-US-21](/sbd-toe/sbd-manual/testes-seguranca/aplicacao-lifecycle#us-21---governação-do-uso-de-ia-em-testes-e-eval-suites-para-agentes) e o gate de release o da [11-US-18](/sbd-toe/sbd-manual/deploy-seguro/aplicacao-lifecycle#us-18), e os prompts tratam-se como código conforme o [Cap. 06](/sbd-toe/sbd-manual/desenvolvimento-seguro/addon/genia-e-seguranca#prompts-como-codigo).
 - *Eval failure* bloqueia *merge* ou força descida de nível de autonomia até estar resolvido.
 - Cobertura tem de ser proporcional ao nível de autonomia declarado — subir nível sem suite à medida é proibido.
 
@@ -209,11 +210,11 @@ Esta política deve ser **revista anualmente** ou após qualquer um dos seguinte
 | SbD-ToE Cap. 02 — Requisitos ([`REQ-AGN-002`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#req-agn)) | Justificação do nível de autonomia evidenciada por eval suite |
 | Política de DAST e Fuzzing (`01_policy-dast-fuzzing.md`) | Requisitos específicos de DAST e Fuzzing |
 | Política de Release Seguro (`20_policy-release-seguro.md`) | Checklist de release e aprovação com base nos testes |
-| Policy 38 — Mandates de Agentes AI | Eval suite ligada a `mandate_ref` |
+| Política 38 — Mandates de Agentes AI | Eval suite ligada a `mandate_ref` |
 | OWASP Testing Guide (v4.2) | Metodologia de referência para testes de segurança |
 | OWASP DAST Guide | Boas práticas de análise dinâmica |
 | OWASP Top 10 for LLM Applications (2025) | LLM01 prompt injection; LLM06 excessive agency — corpus de red-team |
 | NIST SP 800-115 | Technical Guide to Information Security Testing |
 | NIST AI RMF 1.0 (MEASURE-2.x) | Avaliação contínua de sistemas AI em produção |
-| SSDF PW.8.2 | Test, evaluate, and remediate the software |
+| SSDF PW.8 | Test executable code to identify vulnerabilities and verify compliance with security requirements |
 | DefectDojo | Plataforma de referência para gestão centralizada de findings |

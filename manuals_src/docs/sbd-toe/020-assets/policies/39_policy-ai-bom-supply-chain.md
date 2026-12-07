@@ -1,7 +1,7 @@
 ---
 id: policy-ai-bom-supply-chain
 title: Política de AI BOM e Supply Chain de Modelos
-description: Política organizacional que define o tratamento de modelos AI, datasets, MCP servers/tools, prompts embebidos e providers AI como cadeia de fornecimento auditável — geração de AI BOM por build em formato standardizado (CycloneDX 1.6 ml-bom), version pinning, lista de providers aprovados e resposta a incidentes upstream, complementando Policy 10 (dependências) e Policy 11 (SBOM), proporcional ao nível de criticidade (L1, L2, L3).
+description: Política organizacional que define o tratamento de modelos AI, datasets, MCP servers/tools, prompts embebidos e providers AI como cadeia de fornecimento auditável — geração de AI BOM por build em formato standardizado (CycloneDX 1.6 ml-bom), version pinning, lista de providers aprovados e resposta a incidentes upstream, complementando Política 10 (dependências) e Política 11 (SBOM), proporcional ao nível de criticidade (L1, L2, L3).
 tags: [policy, AI, BOM, AI-BOM, supply-chain, CycloneDX, ml-bom, providers, modelos, datasets, MCP, pinning, AML, L1, L2, L3, governance, cap05]
 grupo: supply-chain
 sidebar_position: 39
@@ -13,7 +13,7 @@ sidebar_position: 39
 
 Esta política define como **modelos AI**, **datasets**, **MCP servers/tools** e **prompts embebidos** são tratados como cadeia de fornecimento auditável — com inventário versionado, formato standardizado (preferencialmente CycloneDX 1.6 `ml-bom`), versão fixa por *build*, lista de fornecedores de serviços de IA aprovados, e processo de resposta a incidentes *upstream*.
 
-Operacionaliza os requisitos [`DEP-011`](/sbd-toe/sbd-manual/dependencias-sbom-sca/addon/catalogo-requisitos-dependencias#dep-011), [`DEP-012`](/sbd-toe/sbd-manual/dependencias-sbom-sca/addon/catalogo-requisitos-dependencias#dep-012), [`DEP-013`](/sbd-toe/sbd-manual/dependencias-sbom-sca/addon/catalogo-requisitos-dependencias#dep-013) e [`DEP-014`](/sbd-toe/sbd-manual/dependencias-sbom-sca/addon/catalogo-requisitos-dependencias#dep-014) do Cap. 05 e complementa a [Policy 10 — Dependências](./policy-dependencias) (anexo *Fornecedores de serviços de IA*) e a [Policy 11 — SBOM](./policy-sbom) (anexo *AI BOM*). Existe como política autónoma — em vez de secção de uma das anteriores — porque o ciclo de vida e os riscos são suficientemente distintos para justificar tratamento próprio, à imagem do que o NIST faz separando o AI RMF do CSF.
+Operacionaliza os requisitos [`DEP-011`](/sbd-toe/sbd-manual/dependencias-sbom-sca/addon/catalogo-requisitos-dependencias#dep-011), [`DEP-012`](/sbd-toe/sbd-manual/dependencias-sbom-sca/addon/catalogo-requisitos-dependencias#dep-012), [`DEP-013`](/sbd-toe/sbd-manual/dependencias-sbom-sca/addon/catalogo-requisitos-dependencias#dep-013) e [`DEP-014`](/sbd-toe/sbd-manual/dependencias-sbom-sca/addon/catalogo-requisitos-dependencias#dep-014) do Cap. 05 e complementa a [Política 10 — Dependências](./policy-dependencias) (anexo *Fornecedores de serviços de IA*) e a [Política 11 — SBOM](./policy-sbom) (anexo *AI BOM*). Existe como política autónoma — em vez de secção de uma das anteriores — porque o ciclo de vida e os riscos são suficientemente distintos para justificar tratamento próprio, à imagem do que o NIST faz separando o AI RMF do CSF.
 
 ## 2. Âmbito {#2-âmbito}
 
@@ -25,8 +25,8 @@ Esta política aplica-se a **qualquer sistema** que use componentes AI em desenv
 - *Prompts* embebidos no produto (system prompts, RAG templates, *skill files*)
 
 Não está no âmbito:
-- Modelos AI usados em modo puramente exploratório, fora de qualquer pipeline de release (estes seguem Policy 16)
-- Bibliotecas tradicionais de *machine learning* sem modelo treinado embebido (caem em Policy 10 / Policy 11)
+- Modelos AI usados em modo puramente exploratório, fora de qualquer pipeline de release (estes seguem Política 16)
+- Bibliotecas tradicionais de *machine learning* sem modelo treinado embebido (caem em Política 10 / Política 11)
 
 ## 3. Princípio fundamental: AI é supply chain {#3-princípio-fundamental-ai-é-supply-chain}
 
@@ -45,7 +45,7 @@ Operar em produção com modelo AI referenciado por `latest` (ou range, ou alias
 | `models` | Subconjunto modelos AI | Inclui `model_id` (ex.: `claude-opus-4-7`), `version` (ex.: `@2026-05-20`), `sha256`, `provider`, `capabilities` |
 | `datasets` | Subconjunto datasets | Inclui `dataset_id`, `version`, `source`, `hash`, `curation_process` |
 | `mcp_tools` | Subconjunto MCP servers/tools | Inclui `server_id`, `version`, `scopes`, `source`, `audit_log_sink` |
-| `prompts` | Subconjunto prompts embebidos | Inclui `prompt_id`, `version` (commit SHA), `owner`, `system|rag|skill` |
+| `prompts` | Subconjunto prompts embebidos | Inclui `prompt_id`, `version` (commit SHA), `owner`, tipo (`system`, `rag` ou `skill`) |
 | `providers` | Fornecedores de serviços de IA utilizados | Cada um com `name`, `risk_classification` (L1/L2/L3), `contract_ref` |
 | `build_ref` | Referência ao *build* | Ligação ao SBOM principal e ao *release* |
 
@@ -60,7 +60,7 @@ Em L1, quando o sistema tem componentes AI, basta uma lista declarada e versiona
 
 Mudança de versão maior em qualquer destes obriga a:
 1. Nova *eval suite* (Cap. 10 §C5)
-2. *Threat model* revisto (Cap. 03 US-11)
+2. *Threat model* revisto (Cap. 03 US-11 para agentes com *tool-use*; US-12 para os restantes modelos)
 3. Aprovação por `appsec` (L2) ou `appsec` + `grc` (L3) antes do *cutover*
 
 ## 6. Lista de fornecedores de serviços de IA aprovados {#6-lista-de-providers-ai-aprovados}
@@ -84,19 +84,19 @@ Os mesmos *runbooks* IR que usa-se para CVE em dependências aplicam-se a incide
 |---|---|---|
 | **Modelo comprometido / *rug pull*** (`AML.T0109`) | O fornecedor de serviços de IA distribui versão maliciosa do modelo; *fine-tune* não anunciado degrada segurança | Rollback para versão *pinned* anterior; revisão de outputs do período afectado; comunicação ao *owner* dos sistemas afectados |
 | **Dataset envenenado** (`AML.T0019`) | Dataset público contaminado por *training-time poisoning* | Re-treinar / re-fine-tune sem o dataset afectado; *eval* completa antes de novo *cutover* |
-| **MCP server / tool comprometido** (`AML.T0110`) | Tool legítima injecta contexto malicioso quando invocada | Remover *tool* da `tools_allowlist` dos *mandates* afectados (Policy 38); revisão do *audit trail* de *tool invocations* (Cap. 12 OPS-012) do período suspeito; *kill-switch* dos agentes que a usaram |
-| ***Provider*** *outage / breaking change* | O fornecedor de serviços de IA deprecia versão sem aviso; SLA violado | Activar *fallback* declarado na arquitectura (Cap. 04 §AI/ML); avaliar mudança de fornecedor de serviços de IA via excepção formal (Policy 05) |
+| **MCP server / tool comprometido** (`AML.T0110`) | Tool legítima injecta contexto malicioso quando invocada | Remover *tool* da `tools_allowlist` dos *mandates* afectados (Política 38); revisão do *audit trail* de *tool invocations* (Cap. 12 OPS-012) do período suspeito; *kill-switch* dos agentes que a usaram |
+| ***Provider*** *outage / breaking change* | O fornecedor de serviços de IA deprecia versão sem aviso; SLA violado | Activar *fallback* declarado na arquitectura (Cap. 04 §AI/ML); avaliar mudança de fornecedor de serviços de IA via excepção formal (Política 05) |
 
 ## 8. Proporcionalidade por nível de criticidade {#8-proporcionalidade-por-nível-de-criticidade}
 
 | Requisito | L1 | L2 | L3 |
 |---|---|---|---|
 | Inventário AI declarado: modelos, fornecedores e MCP servers, com versão (DEP-011) | Obrigatório | Obrigatório | Obrigatório |
-| AI BOM gerado por *build* em formato standardizado, com prompts embebidos, *hash* e curadoria de datasets (DEP-012) | — (a lista declarada faz as vezes de AI BOM) | Obrigatório | Obrigatório |
+| AI BOM gerado por *build* em formato standardizado, com prompts embebidos, *hash* e curadoria de datasets (DEP-012) | Obrigatório (lista declarada, DEP-011) | Obrigatório | Obrigatório |
 | Versão *pinned* explícita (DEP-013) | Obrigatório | Obrigatório | Obrigatório |
 | Lista de fornecedores de serviços de IA aprovados (DEP-014) | Recomendado | Obrigatório | Obrigatório + revisão GRC |
 | Cláusulas contratuais detalhadas | Recomendado | Obrigatório | Obrigatório + revisão Legal |
-| *Eval suite* obrigatória em mudança de versão maior | Recomendado | Obrigatório | Obrigatório |
+| *Eval suite* obrigatória em mudança de versão maior | Obrigatório (pode ser pequena; DEP-013) | Obrigatório | Obrigatório |
 | Revisão periódica da lista de fornecedores de serviços de IA | Anual | Semestral | Trimestral |
 
 ## 9. Responsabilidades {#9-responsabilidades}
@@ -120,7 +120,7 @@ Os mesmos *runbooks* IR que usa-se para CVE em dependências aplicam-se a incide
 
 ## 11. Gestão de excepções {#11-gestão-de-excepções}
 
-Excepções a esta política seguem o processo formal do Cap. 14 e da [Policy 05 — Gestão de Excepções](./policy-gestao-excecoes):
+Excepções a esta política seguem o processo formal do Cap. 14 e da [Política 05 — Gestão de Excepções](./policy-gestao-excecoes):
 
 - Uso de versão não-*pinned* num ambiente não-exploratório exige excepção com TTL ≤ 30 dias.
 - Uso de fornecedor de serviços de IA fora da lista aprovada exige excepção com TTL ≤ 14 dias e aprovação `appsec` + `grc`.
@@ -144,10 +144,10 @@ Esta política deve ser **revista semestralmente** dada a rápida evolução do 
 | SbD-ToE Cap. 03 §AI/ML | Threat library aplicável a supply chain AI (`AML.T0010`, `AML.T0019`, `AML.T0109`, `AML.T0110`) |
 | SbD-ToE Cap. 04 ([`ARC-014`](/sbd-toe/sbd-manual/arquitetura-segura/addon/catalogo-requisitos-arquitetura#arc-014)) | Patterns arquitectónicos AI/ML (origem dos componentes inventariados) |
 | SbD-ToE Cap. 14 — Contratação de AI providers | Cláusulas contratuais detalhadas |
-| Policy 10 — Dependências (anexo fornecedores de serviços de IA) | Acoplamento operacional |
-| Policy 11 — SBOM (anexo AI BOM) | Coerência de formato |
-| Policy 33 — Contratação Segura (anexo fornecedores de serviços de IA) | Cláusulas contratuais |
-| Policy 38 — Mandates de Agentes AI | *Tools* AI consumidas pelos agentes |
+| Política 10 — Dependências (anexo fornecedores de serviços de IA) | Acoplamento operacional |
+| Política 11 — SBOM (anexo AI BOM) | Coerência de formato |
+| Política 33 — Contratação Segura (anexo fornecedores de serviços de IA) | Cláusulas contratuais |
+| Política 38 — Mandates de Agentes AI | *Tools* AI consumidas pelos agentes |
 | CycloneDX 1.6 `ml-bom` (OWASP, 2024) | Formato preferido |
 | SPDX 3.0 AI Profile | Formato alternativo |
 | MITRE ATLAS | Catálogo de tactics/techniques adversariais para AI supply chain |

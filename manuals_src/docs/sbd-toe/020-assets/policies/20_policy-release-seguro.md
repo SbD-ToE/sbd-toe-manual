@@ -31,7 +31,7 @@ O objetivo desta política é garantir que:
 |---|---|
 | L1 | Obrigatório; checklist simplificada; gates automáticos de segurança; aprovação explícita do Tech Lead, registada |
 | L2 | Obrigatório; checklist completa; gate automático; aprovação formal |
-| L3 | Obrigatório; checklist completa; gate automático; dupla aprovação; artefacto de decisão imutável |
+| L3 | Obrigatório; checklist completa; gate automático; aprovação por três papéis; artefacto de decisão imutável |
 
 ---
 
@@ -69,7 +69,7 @@ Antes de cada release, a checklist seguinte deve ser preenchida e arquivada:
 | Exceções a CVEs: todas dentro de validade | Obrigatório | Obrigatório |
 | Testes de regressão passados | Obrigatório | Obrigatório |
 | Threat model atualizado (se houve alteração arquitetural) | Obrigatório | Obrigatório |
-| PenTest concluído (se obrigatório para este ciclo) | Não aplicável | Obrigatório (anual ou por release major) |
+| PenTest concluído (se obrigatório para este ciclo) | Obrigatório quando houve gatilho da [Política 36 §9](/sbd-toe/assets/policies/policy-pentesting#9-cadência-de-pentesting) | Obrigatório (anual ou por release major) |
 | Documentação de segurança atualizada | Recomendado | Obrigatório |
 
 ### 4.2 Aceitação de risco residual {#42-aceitação-de-risco-residual}
@@ -87,10 +87,10 @@ Se a release for aprovada com findings em aberto (com exceção formal), deve ex
 
 ### 5.1 Critérios de bloqueio automático (no-go) {#51-critérios-de-bloqueio-automático-no-go}
 
-A promoção a produção é automaticamente bloqueada se:
+A promoção a produção é automaticamente bloqueada, salvo override pela alçada da [Política 26 §4.2](/sbd-toe/assets/policies/policy-aprovacao-release#42-aprovação-de-no-go-com-exceção), se:
 
 - O gate automático pré-release retornar estado REJEITADO
-- Existir, sem exceção formal válida, finding em aberto acima do limiar do gate que o detetou (Política 17 §4): em L1, High ou Critical em SAST, SCA e scanner IaC e Critical em imagens; em L2, High ou Critical; em L3, Medium ou superior
+- Existir, sem exceção formal válida, finding em aberto acima do limiar do gate que o detetou (Política 17 §4; para o scanner IaC, Política 21): em L1, High ou Critical em SAST, SCA e scanner IaC e Critical em imagens; em L2, High ou Critical; em L3, Medium ou superior
 - O artefacto candidato não tiver assinatura válida (L2/L3)
 - O SBOM não estiver gerado para esta versão
 - O DAST não tiver sido executado em staging para esta release candidata (L2/L3)
@@ -103,7 +103,9 @@ Mesmo quando o gate automático retorna APROVADO, a promoção a produção requ
 |---|---|---|
 | L1 | Tech Lead | Comentário ou PR de release aprovado |
 | L2 | Tech Lead + AppSec Engineer | Registo formal no sistema de release ou PR de deploy aprovado |
-| L3 | Tech Lead + AppSec Engineer + Security Officer (ou CISO delegado), em dupla aprovação (Política 26 §4.1) | Registo formal com identidade, timestamp e referência ao gate report |
+| L3 | Tech Lead + AppSec Engineer + Security Officer (ou CISO delegado), em aprovação por três papéis (Política 26 §4.1) | Registo formal com identidade, timestamp e referência ao gate report |
+
+Esta é a aprovação de release (o *go*). A aprovação de deploy, que autoriza a operação num ambiente concreto, é a da [Política 25 §4](/sbd-toe/assets/policies/policy-deploy-seguro#4-aprovação-formal-de-deploy), com aprovadores próprios.
 
 A aprovação deve ser registada com:
 
@@ -169,7 +171,7 @@ Para cada release, deve ser mantido um registo em `releases.md` (ou sistema equi
 | Role | Responsabilidade |
 |---|---|
 | Developer | Garantir que todos os findings bloqueantes estão resolvidos antes de solicitar release |
-| Tech Lead | Coordenar o processo de release; verificar checklist; aprovar em L1/L2 |
+| Tech Lead | Coordenar o processo de release; verificar checklist; aprovar em todos os níveis |
 | AppSec Engineer | Verificar relatórios de segurança; aprovar em L2/L3; validar exceções ativas |
 | DevOps / SRE | Configurar gate automático; garantir imutabilidade do artefacto; executar deploy com artefacto aprovado |
 | Product Owner | Participar na aceitação de risco residual quando existe conflito entre prazo e segurança, pela alçada da Política 03 §7 |
@@ -198,5 +200,5 @@ Esta política deve ser **revista anualmente** ou após qualquer um dos seguinte
 | Política de SBOM (`11_policy-sbom.md`) | SBOM como evidência de release |
 | Política de Aprovação de Release (`26_policy-aprovacao-release.md`) | Processo detalhado de aprovação em L3 |
 | SLSA Framework | Integridade de build e promoção de artefactos |
-| NIST SP 800-218 (SSDF) PW.8 | Archive and protect each software release |
-| ISO/IEC 27001 - A.12.1 | Operational procedures and responsibilities |
+| NIST SP 800-218 (SSDF) PS.3 | Archive and protect each software release |
+| ISO/IEC 27001:2022 - A.5.37, A.8.32 | Documented operating procedures; change management |

@@ -78,9 +78,9 @@ Em L2/L3, as políticas de segurança de infraestrutura devem ser codificadas em
 
 | Requisito | L1 | L2 | L3 |
 |---|---|---|---|
-| Ambientes em diretórios/workspaces separados | Recomendado | Obrigatório | Obrigatório |
-| Estado remoto separado por ambiente (sem state partilhado dev/prod) | Recomendado | Obrigatório | Obrigatório |
-| Credenciais distintas por ambiente | Recomendado | Obrigatório | Obrigatório |
+| Ambientes em diretórios/workspaces separados | Obrigatório (`IAC-002`) | Obrigatório | Obrigatório |
+| Estado remoto separado por ambiente (sem state partilhado dev/prod) | Obrigatório para produção; recomendado nos restantes | Obrigatório | Obrigatório |
+| Credenciais distintas por ambiente | Obrigatório para produção (Política 25 §6); recomendado nos restantes | Obrigatório | Obrigatório |
 | Sem referências cruzadas entre backends de diferentes ambientes | Recomendado | Obrigatório | Obrigatório |
 | Estado encriptado em repouso | Recomendado | Obrigatório | Obrigatório |
 | Locking de estado para operações concorrentes | Recomendado | Obrigatório | Obrigatório |
@@ -107,6 +107,7 @@ Em L2/L3, a organização deve manter um catálogo de módulos IaC internos apro
 - [ ] Aprovação formal antes de publicação (AppSec Engineer + DevOps/SRE); a publicação de uma versão de um módulo partilhado é classe sensível e fica sempre em apetite AP1 ([«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis))
 - [ ] Módulos novos ou alterados sujeitos a revisão e scanning antes de publicação
 - [ ] Projetos referenciam módulos do catálogo interno - não cópias locais
+- [ ] Em L3, revisão periódica formal dos módulos e templates, com data, responsável e findings, e retirada dos módulos obsoletos ou vulneráveis (`IAC-013`)
 
 ---
 
@@ -119,8 +120,8 @@ Antes de qualquer apply em ambientes de staging ou produção:
 | Plan gerado no pipeline (não localmente) | Obrigatório em produção; recomendado em staging | Obrigatório | Obrigatório |
 | Output do plan legível anexado ao PR | Obrigatório em produção; recomendado em staging | Obrigatório | Obrigatório |
 | Plan revisto antes de apply pelos reviewers da Política 22 §4.2 | Obrigatório em produção; recomendado em staging | Obrigatório | Obrigatório |
-| Plan revisto por AppSec Engineer (impacto de segurança) | Não aplicável | Recomendado | Obrigatório |
-| Plan assinado antes de apply (L3) | Não aplicável | Não aplicável | Obrigatório |
+| Plan revisto por AppSec Engineer (impacto de segurança) | Não aplicável | Obrigatório em produção; recomendado em staging (Política 22 §4.2) | Obrigatório |
+| Integridade do plan verificada antes do apply e plan não reutilizável entre ambientes (`IAC-010`) | Não aplicável | Obrigatório (hash) | Obrigatório (plan assinado) |
 | Apply bloqueado sem aprovação explícita em staging/prod | Obrigatório em produção; recomendado em staging (Política 22 §2) | Obrigatório | Obrigatório (dupla aprovação) |
 
 A revisão do plan deve validar:
@@ -136,7 +137,7 @@ Alterações manuais à infraestrutura real criam divergência (drift) face ao e
 
 | Requisito | L1 | L2 | L3 |
 |---|---|---|---|
-| Job agendado de deteção de drift | Recomendado (mensal) | Obrigatório (quinzenal) | Obrigatório (semanal; drift resolvido em ≤ 7 dias) |
+| Job agendado de deteção de drift | Recomendado (mensal) | Obrigatório (quinzenal) | Obrigatório (semanal; drift resolvido em ≤ 7 dias, KPI `IAC-K02`) |
 | Relatório de drift por ambiente gerado e arquivado | Recomendado | Obrigatório | Obrigatório |
 | Drift crítico em produção gera alerta imediato | Recomendado | Obrigatório | Obrigatório |
 | Correção de drift via PR com aprovação (nunca manual) | Recomendado | Obrigatório | Obrigatório |
@@ -161,6 +162,8 @@ Todos os recursos criados por IaC devem ter tags obrigatórias que permitam rast
 
 A conformidade de tagging deve ser verificada automaticamente por policy-as-code em L2/L3.
 
+Em L2 e L3, para qualquer recurso provisionado deve ser possível identificar o ficheiro IaC de origem, o ambiente e o pipeline que o criou, com evidência disponível em auditoria (`IAC-008`).
+
 ---
 
 ## 10. Artefactos esperados {#10-artefactos-esperados}
@@ -168,10 +171,10 @@ A conformidade de tagging deve ser verificada automaticamente por policy-as-code
 | Artefacto | Descrição | Retenção |
 |---|---|---|
 | `backend.tf` + logs de locking | Configuração de estado remoto e evidência de locking | Enquanto activo |
-| Relatórios de lint e scanning | Output de tfsec, checkov, etc., por PR | 90 dias (L2), 1 ano (L3) |
-| Relatórios de policy-as-code | Conformidade de políticas por ambiente | 90 dias (L2), 1 ano (L3) |
-| Histórico de plan com metadados | Timestamp, autor, PR/MR ID | 1 ano (L2/L3) |
-| Relatórios de drift | Por ambiente, por ciclo de auditoria | 1 ano (L2/L3) |
+| Relatórios de lint e scanning | Output de tfsec, checkov, etc., por PR | 30 dias (L1), 90 dias (L2), 1 ano (L3) (Política 06 §10) |
+| Relatórios de policy-as-code | Conformidade de políticas por ambiente | 30 dias (L1), 90 dias (L2), 1 ano (L3) (Política 06 §10) |
+| Histórico de plan com metadados | Timestamp, autor, PR/MR ID | 1 ano (L2/L3; escolha do Manual) |
+| Relatórios de drift | Por ambiente, por ciclo de auditoria | 1 ano (L2/L3; escolha do Manual) |
 | Catálogo de módulos aprovados | Versão activa + changelog | Histórico |
 
 ---

@@ -34,10 +34,10 @@ O objetivo desta política é garantir que:
 | Configuração de segurança (CORS, headers, TLS) | Obrigatório | Obrigatório + AppSec | Obrigatório + AppSec |
 | IaC com impacto em segurança | Recomendado | Obrigatório + DevOps | Obrigatório + DevOps + AppSec |
 | Integração externa nova | Recomendado | Obrigatório | Obrigatório + AppSec |
-| Alteração de pipeline CI/CD | Recomendado | Obrigatório | Obrigatório + AppSec |
+| Alteração de pipeline CI/CD | Obrigatório (PR com 1 reviewer, `CIC-001`) | Obrigatório | Obrigatório + AppSec |
 | **Prompts, *skill files*, *agent files* e *rules*** (os ficheiros de instruções, *skills* e agentes dos assistentes; por exemplo, `.claude/skills/*`, `.claude/agents/*`, `.cursorrules`, `.github/copilot-instructions.md`, `AGENTS.md`) | Recomendado | Obrigatório | Obrigatório + AppSec |
 | **Alteração de `tools_allowlist` ou *scopes* de agente AI** | Obrigatório + AppSec | Obrigatório + AppSec | Obrigatório + AppSec + GRC |
-| **Mandate de agente AI** (Policy 38) | Aprovação Tech Lead | Aprovação Tech Lead + AppSec | Aprovação Tech Lead + AppSec + GRC; A4 com `CISO` |
+| **Mandate de agente AI** (Política 38) | Aprovação Tech Lead | Aprovação Tech Lead + AppSec | Aprovação Tech Lead + AppSec + GRC; A4 com `CISO` |
 
 Esta tabela e as secções seguintes descrevem o apetite AP1, o grau por omissão, em que cada alteração é revista pelos reviewers da tabela. As classes sensíveis ficam sempre nesta regra e estão definidas num só sítio, o [anexo de automatismos](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis). Desta tabela, entram nelas:
 - autenticação, autorização e sessões;
@@ -49,7 +49,7 @@ Esta tabela e as secções seguintes descrevem o apetite AP1, o grau por omissã
 
 A lógica de negócio não entra. Quando a aplicação declarou apetite AP2 ou AP3 para ela, com a preparação exigida, a revisão de cada PR faz-se como o anexo diz: um humano revê a amostra e as excepções (AP2), ou a verificação independente decide com critérios aprovados e um humano revê depois a amostra (AP3). A proibição da self-review (§5.2) mantém-se: quem escreve nunca verifica, seja pessoa ou agente.
 
-> 📌 **Sobre prompts e *skill files* como código.** Estes artefactos decidem o que o assistente sabe, que *tools* pode invocar e como interage com a organização. Tratamo-los com a mesma disciplina de revisão que aplica-se a código — incluindo *secret scanning* e atenção redobrada a mudanças em `tools_allowlist`/*scopes*. Ver detalhe operacional em [Cap. 06 — Prompts como código](/sbd-toe/sbd-manual/desenvolvimento-seguro/addon/genia-e-seguranca#prompts-como-codigo) e em [Policy 38 — Mandates de Agentes AI](./policy-mandates-agentes).
+> 📌 **Sobre prompts e *skill files* como código.** Estes artefactos decidem o que o assistente sabe, que *tools* pode invocar e como interage com a organização. Tratamo-los com a mesma disciplina de revisão que aplica-se a código — incluindo *secret scanning* e atenção redobrada a mudanças em `tools_allowlist`/*scopes*. Ver detalhe operacional em [Cap. 06 — Prompts como código](/sbd-toe/sbd-manual/desenvolvimento-seguro/addon/genia-e-seguranca#prompts-como-codigo) e em [Política 38 — Mandates de Agentes AI](./policy-mandates-agentes).
 
 ---
 
@@ -198,5 +198,5 @@ Esta política deve ser **revista anualmente** ou após qualquer um dos seguinte
 | Política de CI/CD Seguro (`17_policy-cicd-seguro.md`) | Integração de SAST/linters no pipeline de PR |
 | OWASP Code Review Guide | Referência de boas práticas de revisão de código segura |
 | CWE Top 25 | Fraquezas de implementação a verificar em revisão |
-| NIST SP 800-218 (SSDF) PW.2 | Review the software design to address security requirements |
+| NIST SP 800-218 (SSDF) PW.7 | Review and/or analyze human-readable code to identify vulnerabilities and verify compliance with security requirements |
 | SAFECode Fundamental Practices | Peer code review como prática de segurança fundamental |

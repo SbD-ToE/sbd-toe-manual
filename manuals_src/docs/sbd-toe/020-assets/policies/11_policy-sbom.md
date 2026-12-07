@@ -13,7 +13,7 @@ sidebar_position: 11
 
 Esta política define os requisitos para a **geração, assinatura, arquivamento e retenção de Software Bills of Materials (SBOM)** em todos os builds de software produzidos ou operados pela organização.
 
-Um SBOM é o inventário completo e verificável dos componentes que compõem um artefacto de software - dependências diretas, transitivas, versões, licenças e hashes. Sem SBOM, a resposta a um CVE requer pesquisa manual, a auditoria de supply chain é especulativa e a demonstração de conformidade regulatória torna-se impossível.
+Um SBOM é o inventário completo e verificável dos componentes que compõem um artefacto de software - dependências diretas, transitivas, versões, licenças e hashes. Sem SBOM, a resposta a um CVE requer pesquisa manual, a auditoria de supply chain é especulativa e a demonstração de conformidade regulatória fica sem evidência.
 
 O objetivo desta política é garantir que:
 
@@ -69,7 +69,7 @@ Os SBOMs devem ser produzidos em formato JSON ou XML. Formatos proprietários n�
 | SBOM gerado em cada build | Obrigatório (básico) | Obrigatório (completo + assinado) | Obrigatório (completo + assinado) |
 | SBOM inclui dependências transitivas | Obrigatório | Obrigatório | Obrigatório |
 | SBOM associado ao artefacto de release | Obrigatório | Obrigatório | Obrigatório |
-| SBOM para imagens de container | Recomendado | Obrigatório | Obrigatório |
+| SBOM para imagens de container | Obrigatório (básico) quando o artefacto entregue é a imagem | Obrigatório | Obrigatório |
 | SBOM arquivado como artefacto do pipeline | Obrigatório | Obrigatório | Obrigatório |
 
 A geração do SBOM deve ser automatizada no pipeline - não é aceitável geração manual ou ad-hoc como substituto do SBOM de build.
@@ -92,7 +92,7 @@ Em L2 e L3, o SBOM deve ser assinado com uma chave gerida centralmente:
 Em L2 e L3, o pipeline de deploy deve verificar a assinatura do SBOM e do artefacto antes de proceder à promoção:
 
 - [ ] Job de verificação de assinatura executado antes do deploy
-- [ ] Deploy bloqueado se assinatura ausente ou inválida (L3: obrigatório; L2: recomendado)
+- [ ] Deploy bloqueado se assinatura ausente ou inválida (L2 e L3)
 - [ ] Resultado da verificação registado no log do pipeline
 
 ---
@@ -138,6 +138,8 @@ Os SBOMs devem ser arquivados como artefactos do pipeline CI/CD ou em repositór
 | SBOM por build | Por release | 1 ano | 2 anos |
 | SBOM da versão em produção (ativo) | Enquanto em produção | Enquanto em produção | Enquanto em produção |
 | Attestation de proveniência | Por release | 1 ano | 2 anos |
+
+Em L1, «por release» quer dizer que o SBOM e a attestation de cada release se retêm enquanto essa release estiver em produção ou em suporte (escolha do Manual).
 
 :::note
 Os prazos desta tabela são o mínimo recomendado pelo Manual (escolha do Manual); prevalece o regime aplicável mais exigente — ver a [cláusula de precedência da Política 29 §7](/sbd-toe/assets/policies/policy-logging-estruturado#7-retenção-de-logs). Em produtos com elementos digitais no âmbito do CRA, a SBOM faz parte da documentação técnica (anexo VII), que o fabricante mantém à disposição das autoridades de fiscalização do mercado «por, pelo menos, 10 anos após a data de colocação no mercado do produto com elementos digitais ou pelo período de apoio, consoante o que for mais longo» (CRA, art. 13.º, n.º 13); esse prazo prevalece sobre o nível. Quando os registos contêm dados pessoais, a conservação não excede o necessário para a finalidade (RGPD, art. 5.º, n.º 1, al. e)).
@@ -199,7 +201,7 @@ Para além dos campos comuns a todos os componentes:
 
 ### 11.4 Operação detalhada {#114-operação-detalhada}
 
-A operação completa do AI BOM — geração, *pinning*, lista de fornecedores de serviços de IA aprovados, resposta a incidentes *upstream* — vive em [Policy 39 — AI BOM e Supply Chain](./policy-ai-bom-supply-chain). Esta política mantém-se como referência da disciplina SBOM em geral; Policy 39 especializa-se na fatia AI.
+A operação completa do AI BOM — geração, *pinning*, lista de fornecedores de serviços de IA aprovados, resposta a incidentes *upstream* — vive em [Política 39 — AI BOM e Supply Chain](./policy-ai-bom-supply-chain). Esta política mantém-se como referência da disciplina SBOM em geral; a Política 39 especializa-se na fatia AI.
 
 > 📌 Em curto: SBOM cobre o que vem do *package manager*; AI BOM cobre o que vem de *model registries*, *dataset hubs* e MCP servers. Disciplina equivalente, formato compatível, processo coerente.
 
@@ -288,4 +290,4 @@ Esta política deve ser **revista anualmente** ou após qualquer um dos seguinte
 | SLSA Framework | Proveniência e integridade de build |
 | NIST SP 800-161 | Supply Chain Risk Management |
 | EU Cyber Resilience Act | Requisitos de SBOM para produtos com elementos digitais |
-| SSDF PW.8 | Archive and protect each software release |
+| SSDF PS.3 | Archive and protect each software release |

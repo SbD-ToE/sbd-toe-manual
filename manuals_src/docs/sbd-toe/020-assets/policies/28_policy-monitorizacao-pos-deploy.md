@@ -15,7 +15,7 @@ Esta política define os requisitos de **monitorização activa após cada deplo
 
 Esta política usa, durante a janela pós-deploy, os sinais contínuos de saúde/prontidão/disponibilidade definidos em [`OPS-015`](/sbd-toe/sbd-manual/monitorizacao-operacoes/addon/catalogo-requisitos-operacoes#ops-015); não substitui a obrigação de monitorização contínua em produção fora da janela de deploy.
 
-Um deploy não termina com a promoção bem-sucedida do artefacto - termina quando a versão está estável em produção e o seu comportamento foi verificado. Sem monitorização activa pós-deploy, anomalias podem desenvolver-se silenciosamente durante horas antes de serem detectadas por utilizadores ou por sistemas externos. A janela pós-deploy é o período de maior risco de uma release: é quando comportamentos inesperados sob carga real de produção se manifestam.
+Um deploy não termina com a promoção bem-sucedida do artefacto - termina quando a versão está estável em produção e o seu comportamento foi verificado. Sem monitorização activa pós-deploy, anomalias podem desenvolver-se silenciosamente durante horas antes de serem detectadas por utilizadores ou por sistemas externos. A janela pós-deploy é um dos períodos de maior risco de uma release, porque é quando comportamentos inesperados sob carga real de produção se manifestam.
 
 O objetivo desta política é garantir que:
 
@@ -42,7 +42,7 @@ Após cada deploy em produção, deve existir uma janela de observação activa 
 
 | Nível | Janela mínima de observação | Actividade durante a janela |
 |---|---|---|
-| L1 | 15 minutos | Verificação manual de health checks |
+| L1 (se adoptado) | 15 minutos | Verificação manual de health checks |
 | L2 | 30 minutos | Monitorização de dashboards; alertas configurados; on-call disponível |
 | L3 | 60 minutos (ou até primeiro ciclo de rollout completo em deploys progressivos) | Monitorização activa; critérios de rollback automático activos; on-call disponível |
 
@@ -69,7 +69,7 @@ Os thresholds específicos devem ser calibrados por serviço com base no comport
 
 ## 5. Alertas e encaminhamento {#5-alertas-e-encaminhamento}
 
-Os alertas de pós-deploy devem estar configurados antes de qualquer deploy em produção - não configurados após deteção de problema:
+Em L2/L3, os alertas de pós-deploy devem estar configurados antes de qualquer deploy em produção - não configurados após deteção de problema:
 
 - [ ] Alertas associados ao deployment para o período de janela de observação
 - [ ] Alertas encaminhados para canal de on-call activo (não apenas email)
@@ -89,8 +89,8 @@ Os critérios de rollback automático devem estar pré-definidos e configurados 
 |---|---|
 | Taxa de erros 5xx > threshold durante janela definida | Rollback automático (L2/L3) ou alerta para decisão humana (L1) |
 | Latência P99 > 2x baseline durante janela definida | Alerta imediato; rollback se persistir após 10 minutos |
-| Health check com falha persistente | Rollback automático |
-| Crash loop em instâncias/pods | Rollback automático |
+| Health check com falha persistente | Rollback automático (L2/L3); alerta para decisão humana (L1) |
+| Crash loop em instâncias/pods | Rollback automático (L2/L3); alerta para decisão humana (L1) |
 | Alerta de segurança activo (anomalia de runtime) | Alerta imediato; decisão humana de rollback |
 
 O rollback automático deve ser acompanhado de notificação imediata ao on-call e registo da decisão automatizada.

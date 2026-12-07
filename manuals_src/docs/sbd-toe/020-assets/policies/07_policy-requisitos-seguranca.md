@@ -54,7 +54,7 @@ A seleção de requisitos deve ser **proporcional ao nível de risco** da aplica
 |---|---|---|---|
 | Subconjunto essencial do catálogo | Obrigatório | - | - |
 | Catálogo completo aplicável ao nível | - | Obrigatório | Obrigatório |
-| Requisitos de domínio específico (auth, logging, API, etc.) | Recomendado | Obrigatório | Obrigatório |
+| Requisitos de domínio específico (auth, logging, API, etc.) | Obrigatório para os requisitos ✔ L1 do catálogo | Obrigatório | Obrigatório |
 | Revisão independente da seleção | Não aplicável | Recomendado | Obrigatório |
 | Rastreabilidade bidirecional requisito → código | Recomendado | Obrigatório | Obrigatório |
 
@@ -81,13 +81,15 @@ Os requisitos de segurança devem ser aplicados nos seguintes momentos do SDLC:
 Os requisitos de segurança no backlog devem ser identificados com uma taxonomia rastreável. O formato de referência é:
 
 ```
-SEC-Lx-Tyy-ZZZ
+SEC-Lx-DOMINIO-CODIGO
 ```
 
 Onde:
 - `Lx` - nível de criticidade (L1, L2, L3)
-- `Tyy` - categoria do domínio (ex: AUT, LOG, VAL, API, CFG, ENC, INT...)
-- `ZZZ` - número sequencial do requisito
+- `DOMINIO` - prefixo do domínio no catálogo (AUT, ACC, LOG, SES, VAL, FIL, ERR, CFG, ENC, PRI, API, INT, REQ, DST, IDE)
+- `CODIGO` - código semântico abreviado do requisito (ex: `SEC-L2-AUT-MFA`)
+
+Cada requisito canónico tem um só código, e a correspondência entre o ID do catálogo e a tag é a da [taxonomia de rastreabilidade do Cap. 02](/sbd-toe/sbd-manual/requisitos-seguranca/addon/taxonomia-rastreabilidade).
 
 A validação automática da presença de tags `SEC-Lx-*` nos PRs relevantes deve ser configurada no pipeline CI/CD em L2 e L3.
 
@@ -108,7 +110,7 @@ Requisitos sem critérios de validação definidos não devem ser considerados c
 
 ## 8. Revisão por alteração relevante {#8-revisão-por-alteração-relevante}
 
-Os requisitos aplicáveis devem ser revistos sempre que ocorra uma das seguintes alterações:
+Em L2 e L3, os requisitos aplicáveis devem ser revistos sempre que ocorra uma das seguintes alterações; em L1, a revisão faz-se a pedido (ver §10):
 
 | Trigger | Ação |
 |---|---|

@@ -11,7 +11,7 @@ sidebar_position: 9
 
 ## 1. Objetivo {#1-objetivo}
 
-Esta política define os requisitos para a aplicação sistemática de **arquitetura segura** ao longo do ciclo de vida de aplicações classificadas como L2 ou L3.
+Esta política define os requisitos para a aplicação sistemática de **arquitetura segura** ao longo do ciclo de vida de aplicações classificadas como L2 ou L3, e a baseline simplificada que se exige em L1 (§2).
 
 Arquitetura segura não é um documento - é um conjunto de decisões técnicas deliberadas, documentadas, aprovadas e mantidas atualizadas. Sem uma baseline arquitetural explícita, os controlos aplicados carecem de fundamento estrutural, os riscos de design passam despercebidos, e a rastreabilidade entre ameaças, requisitos e implementação torna-se impossível.
 
@@ -29,7 +29,7 @@ O objetivo desta política é garantir que:
 
 | Nível | Obrigatoriedade |
 |---|---|
-| L1 | Opcional; recomendado para sistemas com exposição externa ou lógica crítica |
+| L1 | Obrigatório na forma simplificada: zonas de confiança, exposição, fronteiras e diagrama, numa ficha de solução simplificada; o resto da política é recomendado para sistemas com exposição externa ou lógica crítica |
 | L2 | Obrigatório; baseline, ADRs e revisão de trust boundaries |
 | L3 | Obrigatório; com revisão independente, aprovação formal e gate no pipeline |
 
@@ -56,21 +56,21 @@ A baseline organizacional de arquitetura segura deve incorporar os seguintes pri
 
 ### 4.1 Arranque de projeto ou épico significativo {#41-arranque-de-projeto-ou-épico-significativo}
 
-No arranque de cada projeto L2/L3 (ou de um épico estrutural relevante), deve ser produzido e aprovado o seguinte conjunto mínimo de artefactos:
+No arranque de cada projeto (ou de um épico estrutural relevante), deve ser produzido e aprovado o seguinte conjunto mínimo de artefactos; em L1, na forma simplificada do §2:
 
 | Artefacto | Conteúdo mínimo | Obrigatoriedade |
 |---|---|---|
 | `principios-arquitetura.md` | Princípios aplicáveis, desvios justificados, versão e aprovação | L2/L3 |
-| `solution-architecture.md` | Trust boundaries, fluxos de dados, exposição externa, controlos arquiteturais, ligação a requisitos e ameaças | L2/L3 |
-| `trust-boundaries.md` | Inventário de trust boundaries, fluxos entre zonas, controlos por fronteira | L2/L3 |
+| `solution-architecture.md` | Trust boundaries, fluxos de dados, exposição externa, controlos arquiteturais, ligação a requisitos e ameaças | L1 (ficha simplificada), L2/L3 |
+| `trust-boundaries.md` | Inventário de trust boundaries, fluxos entre zonas, controlos por fronteira | L1, L2/L3 |
 
 ### 4.2 Conteúdo mínimo da ficha de solução {#42-conteúdo-mínimo-da-ficha-de-solução}
 
 - [ ] Trust boundaries e fluxos de dados (incluindo telemetria, logs e métricas) identificados
 - [ ] Exposição externa justificada e minimizada
 - [ ] Controlos arquiteturais explícitos por componente ou zona
-- [ ] Ligação a requisitos de segurança aplicáveis (`REQ-*`)
-- [ ] Ligação ao modelo de ameaças (`threat-model-*`) quando disponível
+- [ ] Ligação a requisitos de segurança aplicáveis (IDs canónicos do catálogo ou tags `SEC-Lx-*`)
+- [ ] Ligação ao modelo de ameaças (versão referenciada) quando disponível
 - [ ] Versão, data e responsável pela elaboração
 - [ ] Aprovação formal registada
 
@@ -212,7 +212,7 @@ A configuração do gate deve ser feita pelo DevOps/SRE, em coordenação com Ap
 | Requisito | L1 | L2 | L3 |
 |---|---|---|---|
 | Baseline de arquitetura documentada | Obrigatório | Obrigatório | Obrigatório |
-| `solution-architecture.md` aprovado | Recomendado | Obrigatório | Obrigatório |
+| `solution-architecture.md` aprovado | Obrigatório (ficha simplificada) | Obrigatório | Obrigatório |
 | ADR para decisões com impacto de segurança | Opcional | Obrigatório | Obrigatório |
 | Inventário de trust boundaries | Obrigatório | Obrigatório | Obrigatório |
 | `integration-review.md` por nova integração | Recomendado | Obrigatório | Obrigatório |
@@ -250,7 +250,7 @@ Esta política deve ser **revista anualmente** ou após qualquer um dos seguinte
 |---|---|
 | SbD-ToE Cap. 04 - Arquitetura Segura | Princípios, user stories, artefactos, aplicação no ciclo de vida |
 | SbD-ToE Cap. 03 - Threat Modeling | Sincronização DFD ↔ trust boundaries ↔ modelo de ameaças |
-| SbD-ToE Cap. 02 - Requisitos de Segurança | Ligação ADR e solução → requisitos (`REQ-*`) |
+| SbD-ToE Cap. 02 - Requisitos de Segurança | Ligação ADR e solução → requisitos (IDs canónicos ou tags `SEC-Lx-*`) |
 | SbD-ToE Cap. 07 - CI/CD Seguro | Gate de consistência arquitetural no pipeline |
 | NIST SP 800-160 | Systems Security Engineering - integração de segurança no design |
 | NIST SP 800-207 | Zero Trust Architecture |

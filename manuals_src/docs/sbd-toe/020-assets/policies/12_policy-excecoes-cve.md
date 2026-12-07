@@ -85,8 +85,8 @@ Cada tipo tem requisitos distintos de aprovação e prazo máximo (ver secções
 | L1 | High / Critical | Tech Lead + AppSec Engineer |
 | L2 | Low / Medium | AppSec Engineer |
 | L2 | High | AppSec Engineer + gestor de aplicação |
-| L2 | Critical | AppSec Engineer + gestor de aplicação + Security Officer |
-| L3 | Qualquer | AppSec Engineer + Security Officer + CISO (ou delegado) |
+| L2 | Critical | AppSec Engineer + gestor de aplicação + CISO |
+| L3 | Low a High (Critical não é aceitável, §6.1) | AppSec Engineer + Security Officer + CISO (ou delegado) |
 
 ### 5.3 Conteúdo mínimo do registo de exceção {#53-conteúdo-mínimo-do-registo-de-exceção}
 
@@ -159,6 +159,7 @@ O pipeline CI/CD deve verificar o estado das exceções ativas em cada build:
 | Gate | L1 | L2 | L3 |
 |---|---|---|---|
 | Bloquear build se CVE Critical/High sem exceção aprovada | Sim | Sim | Sim |
+| Bloquear build se CVE Medium sem exceção aprovada | Não | Não | Sim |
 | Bloquear build se exceção expirada sem reavaliação | Não | Sim | Sim |
 | Alertar 15 dias antes da expiração (ou a meio do TTL, se inferior a 30 dias — Política 05 §7) | Obrigatório | Obrigatório | Obrigatório |
 | Gerar relatório de exceções ativas por build | Recomendado | Obrigatório | Obrigatório |
@@ -170,8 +171,8 @@ O pipeline CI/CD deve verificar o estado das exceções ativas em cada build:
 | Artefacto | Descrição | Retenção |
 |---|---|---|
 | `excecoes.yaml` / `vex.yaml` | Registo de exceções ativas com aprovações e prazos | Enquanto a exceção estiver ativa + 1 ano (L1), 2 anos (L2), 3 anos (L3) |
-| `sca-report.*` | Relatório SCA com findings e estado de exceções | 90 dias (L2), 1 ano (L3) |
-| Histórico de reavaliações | Registos de reavaliações anteriores com decisões | 2 anos (L2), 3 anos (L3) após encerramento da exceção |
+| `sca-report.*` | Relatório SCA com findings e estado de exceções | 30 dias (L1), 90 dias (L2), 1 ano (L3) |
+| Histórico de reavaliações | Registos de reavaliações anteriores com decisões | 1 ano (L1), 2 anos (L2), 3 anos (L3) após encerramento da exceção |
 
 ---
 
@@ -182,7 +183,7 @@ O pipeline CI/CD deve verificar o estado das exceções ativas em cada build:
 | Developer | Identificar e comunicar CVEs sem fix imediato; propor justificação e tipo de exceção |
 | AppSec Engineer | Analisar impacto e exploitabilidade; validar controlos compensatórios; aprovar/rejeitar exceções; gerir calendário de reavaliação |
 | Tech Lead | Definir plano de atualização para "Fix deferred"; garantir reavaliação dentro do prazo |
-| Security Officer / CISO | Aprovar exceções Critical em L2/L3; ser notificado de exceções expiradas sem resolução |
+| Security Officer / CISO | Aprovar exceções Critical em L2 (em L3 não são aceitáveis); ser notificado de exceções expiradas sem resolução |
 | DevOps / SRE | Configurar gate de exceções no pipeline; integrar alertas de expiração |
 | GRC / Compliance | Auditar registo de exceções; verificar conformidade com prazos; reportar exceções persistentes |
 
@@ -212,4 +213,4 @@ Esta política deve ser **revista anualmente** ou após qualquer um dos seguinte
 | EPSS (Exploit Prediction Scoring System) | Complemento ao CVSS para avaliação de probabilidade de exploração |
 | NIST NVD | Base de dados de referência para CVEs |
 | OSV (Open Source Vulnerabilities) | Base de dados alternativa para vulnerabilidades em OSS |
-| SSDF PW.4.2 | Review software for vulnerabilities and remediate |
+| SSDF RV.2 | Assess, prioritize, and remediate vulnerabilities |

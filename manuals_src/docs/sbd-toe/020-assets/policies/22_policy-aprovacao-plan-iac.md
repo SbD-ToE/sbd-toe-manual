@@ -20,7 +20,7 @@ O objetivo desta política é garantir que:
 - Nenhum apply é executado em staging/produção sem que o plan tenha sido revisto e aprovado
 - O plan é gerado no pipeline (não localmente), garantindo reprodutibilidade e rastreabilidade
 - A separação de funções impede que o mesmo indivíduo escreva, reveja e execute o apply
-- Em L3, os plans são assinados para garantir que o apply usa exactamente o plan aprovado
+- Em L2, a integridade do plan é verificada por hash antes do apply, e em L3 os plans são assinados, para garantir que o apply usa exactamente o plan aprovado
 
 ---
 
@@ -30,7 +30,7 @@ O objetivo desta política é garantir que:
 |---|---|---|---|
 | Desenvolvimento | Recomendado | Recomendado | Obrigatório (registo mínimo) |
 | Staging | Recomendado | Obrigatório | Obrigatório + dupla aprovação |
-| Produção | Obrigatório | Obrigatório + aprovação formal | Obrigatório + dupla aprovação + assinatura |
+| Produção | Obrigatório | Obrigatório + aprovação formal + integridade do plan por hash | Obrigatório + dupla aprovação + assinatura |
 
 A aprovação humana de cada plan aplica-se no apetite AP1, o grau por omissão. Em AP2 e AP3, declarados com a preparação exigida ([anexo de automatismos, «Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-regras)), um plan que só toca recursos fora das classes sensíveis, segundo a classificação determinística feita pelo pipeline (e não pela declaração de quem o escreveu), e passa a política como código aplica-se sem aprovação por plan. A política como código (como no `IAC-009`) passa então a ser condição de preparação em qualquer nível, e a aprovação humana registada é a dessas regras. Como no código, uma pessoa revê uma amostra dos plans aplicados, com taxa e prazo definidos: antes do `apply` em AP2, depois em AP3. Em L3, as regras são aprovadas pelas mesmas duas pessoas que aprovariam o plan (dupla aprovação). Ficam sempre em AP1 os plans que tocam identidades e permissões (IAM) ou rede, os que destroem recursos (`destroy`) e a publicação de versões de módulos partilhados (Política 21).
 
@@ -100,9 +100,9 @@ Em apetite AP2 ou AP3, a separação mantém-se: quem aprova as regras de polít
 
 ---
 
-## 6. Assinatura do plan (L3) {#6-assinatura-do-plan-l3}
+## 6. Integridade (L2) e assinatura (L3) do plan {#6-assinatura-do-plan-l3}
 
-Em L3, o plan aprovado deve ser assinado antes de ser utilizado pelo job de apply:
+Em L2, o plan aprovado é guardado com hash, a integridade é verificada antes do apply e o plan não é reutilizado noutro ambiente (`IAC-010`). Em L3, o plan aprovado deve, além disso, ser assinado antes de ser utilizado pelo job de apply:
 
 - [ ] Plan serializado e assinado com chave gerida pelo pipeline (ex: Cosign, GPG)
 - [ ] Attestation do pipeline associada ao plan (proveniência: quem gerou, quando, a partir de que commit)
@@ -143,7 +143,7 @@ Em situações de incidente com impacto em produção, pode ser necessário exec
 - [ ] Post-mortem realizado após resolução, com análise do desvio ao processo e medidas correctivas
 
 :::warning
-O apply manual directo ao provider (fora do pipeline) em produção é proibido em L2/L3, incluindo em situações de emergência. A excepção deve ser documentada e reportada ao responsável de segurança.
+O apply manual directo ao provider (fora do pipeline) em produção é proibido em todos os níveis (`IAC-007`, 08-US-18), incluindo em situações de emergência. A excepção deve ser documentada e reportada ao responsável de segurança.
 :::
 
 ---
@@ -173,7 +173,7 @@ Esta política deve ser **revista anualmente** ou após qualquer um dos seguinte
 
 | Referência | Relevância |
 |---|---|
-| SbD-ToE Cap. 08 - IaC e Infraestrutura | US-06 (revisão formal de plan), US-09 (assinatura), US-15 (SoD) |
+| SbD-ToE Cap. 08 - IaC e Infraestrutura | US-06 (revisão formal de plan), US-09 (integridade e assinatura do plan), US-13 (aprovações por papel e janela de mudança), US-15 (SoD), US-18 (apply só via pipeline) |
 | Política de IaC Seguro (`21_policy-iac-seguro.md`) | Requisitos gerais de IaC seguro |
 | Política de Gestão de Segredos (`18_policy-gestao-segredos.md`) | Credenciais de pipeline para apply |
 | Política de Rastreabilidade (`06_policy-rastreabilidade.md`) | Arquivo de logs de apply |

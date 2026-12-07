@@ -197,7 +197,7 @@ O registo do incidente (secção 4.3) recolhe os dados de impacto; o critério d
 
 | Nível | Cadência | Tipo de teste |
 |---|---|---|
-| L1 | Anual | Revisão tabletop (discussão de cenário) |
+| L1 | Anual (recomendado; `OPS-007` aplica-se a partir de L2) | Revisão tabletop (discussão de cenário) |
 | L2 | Semestral | Tabletop + simulação de playbook |
 | L3 | Semestral | War room com simulação activa; validação de escalonamento e notificação |
 

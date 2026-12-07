@@ -90,10 +90,10 @@ Quando a análise de impacto determina que a atualização não é elegível par
 
 O PR não deve ficar aberto sem resposta por mais de:
 
-| Severidade | L2 | L3 |
-|---|---|---|
-| Security patch (CVE) | 48 horas | 24 horas |
-| Minor / Major | 14 dias | 7 dias |
+| Severidade | L1 (se o bot existir) | L2 | L3 |
+|---|---|---|---|
+| Security patch (CVE) | 48 horas | 48 horas | 24 horas |
+| Minor / Major | 14 dias | 14 dias | 7 dias |
 
 PRs de atualização sem resposta dentro do prazo devem gerar alerta para o Tech Lead e AppSec Engineer.
 
@@ -107,7 +107,7 @@ A configuração do bot (ex: `renovate.json`, `.github/dependabot.yml`) deve inc
 
 - [ ] Agrupamento de dependências relacionadas em PRs únicos (ex: todas as dependências `@types/*` agrupadas)
 - [ ] Janela de atualização definida (ex: segunda a sexta, fora de períodos de freeze)
-- [ ] Número máximo de PRs simultâneos abertos (recomendado: ≤ 5 por repositório)
+- [ ] Número máximo de PRs simultâneos abertos (recomendado: ≤ 5 por repositório, escolha do Manual)
 - [ ] Labels automáticos por tipo de atualização (`patch`, `minor`, `major`, `security`)
 - [ ] Regras de auto-merge explícitas no ficheiro de configuração (não assumidas por defeito)
 - [ ] Exclusão de dependências marcadas como geridas manualmente

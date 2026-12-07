@@ -29,7 +29,7 @@ O objetivo desta política é garantir que:
 
 | Nível | Obrigatoriedade |
 |---|---|
-| L1 | Recomendado; uso de imagens base de fontes oficiais com versão fixada |
+| L1 | Obrigatório na forma simples: lista mantida de imagens base de origem aprovada, com decisão de seleção documentada (`CNT-001`), e política de renovação periódica definida e cumprida (`CNT-010`); o catálogo formal de GBIs e o bloqueio de builds com bases fora do catálogo são recomendados |
 | L2 | Obrigatório; catálogo de GBIs mantido; builds com bases fora do catálogo bloqueadas |
 | L3 | Obrigatório; catálogo com aprovação formal, changelog, SLA de patching e revogação imediata |
 
@@ -58,6 +58,7 @@ As GBIs são armazenadas no registo interno de imagens da organização (Artifac
 - [ ] Acesso controlado por autenticação - sem pull anónimo
 - [ ] Imutabilidade dos digests (uma vez publicado, o digest não pode ser alterado)
 - [ ] Tags semânticas associadas a digests imutáveis (sem redefinição de tags existentes)
+- [ ] Em L2 e L3, GBIs assinadas na publicação, com a assinatura verificada no pull pelos pipelines de build (`CNT-007`)
 
 ---
 
@@ -70,7 +71,7 @@ Antes de uma nova imagem base ser adicionada ao catálogo, deve ser realizada um
 | Origem e manutenção | Imagem de repositório oficial ou provedor confiável com histórico de respostas a CVEs |
 | Minimalismo | Contém apenas o necessário para o caso de uso; sem ferramentas de diagnóstico desnecessárias |
 | CVEs activos | Sem CVEs Critical ou High activos na versão candidata |
-| EOL da upstream | Data de EOL conhecida e não iminente (mínimo 12 meses de suporte restante) |
+| EOL da upstream | Data de EOL conhecida e não iminente (mínimo 12 meses de suporte restante, escolha do Manual) |
 | Licença | Licença compatível com a política da organização |
 | Compatibilidade | Testada com as stacks e frameworks utilizadas pela organização |
 
@@ -98,12 +99,12 @@ As GBIs devem seguir versionamento semântico (`MAJOR.MINOR.PATCH`):
 
 Quando é publicado um CVE que afecta uma GBI activa, o prazo para publicar uma nova versão corrigida é:
 
-| Severidade CVE | L2 | L3 |
-|---|---|---|
-| Critical (CVSS ≥ 9.0) | 7 dias | 3 dias |
-| High (CVSS 7.0–8.9) | 30 dias | 15 dias |
-| Medium (CVSS 4.0–6.9) | 90 dias | 45 dias |
-| Low | 180 dias | 90 dias |
+| Severidade CVE | L1 | L2 | L3 |
+|---|---|---|---|
+| Critical (CVSS ≥ 9.0) | Conforme a política de renovação definida (`CNT-010`) | 7 dias | 3 dias |
+| High (CVSS 7.0–8.9) | Conforme a política de renovação definida | 30 dias | 15 dias |
+| Medium (CVSS 4.0–6.9) | Conforme a política de renovação definida | 90 dias | 45 dias |
+| Low | Conforme a política de renovação definida | 180 dias | 90 dias |
 
 O patching consiste em:
 

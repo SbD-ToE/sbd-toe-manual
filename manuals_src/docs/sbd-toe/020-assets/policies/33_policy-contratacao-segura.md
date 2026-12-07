@@ -48,6 +48,8 @@ Antes de estabelecer qualquer relação contratual com acesso técnico, deve ser
 
 ### 3.1 Critérios de avaliação {#31-critérios-de-avaliação}
 
+Em L1, a validação faz-se com questionário ou checklist antes do onboarding (`GOV-007`), com registo retido; os critérios da tabela aplicam-se a L2 e L3.
+
 | Critério | L2 | L3 |
 |---|---|---|
 | Política de segurança da informação documentada | Verificação | Obrigatório + evidência |
@@ -89,8 +91,8 @@ Todos os contratos que impliquem acesso técnico devem incluir cláusulas de seg
 | Nível | Cláusulas adicionais |
 |---|---|
 | **L1** | Compromisso genérico com boas práticas; política de notificação de incidentes |
-| **L2** | Aplicação do Catálogo SbD-ToE; fornecimento de evidência técnica sob solicitação; SLA para resolução de vulnerabilidades críticas; notificação prévia de alterações materiais e de descontinuação recomendada (fornecedores de SaaS e de API) |
-| **L3** | Testes de segurança periódicos obrigatórios (com relatório entregue); SBOM entregue por release, com CBOM ou declaração criptográfica; para equipamentos ou componentes de vida longa, declaração de como se troca o mecanismo da raiz de confiança; SLA para correções críticas (≤ 72 horas); direito formal de auditoria técnica pela organização; requisitos de formação de segurança para pessoal com acesso; notificação prévia de alterações materiais e de descontinuação recomendada (fornecedores de SaaS e de API) |
+| **L2** | Aplicação do Catálogo SbD-ToE; fornecimento de evidência técnica sob solicitação; SLA para resolução de vulnerabilidades críticas; (recomendado) notificação prévia de alterações materiais e de descontinuação (fornecedores de SaaS e de API) |
+| **L3** | Testes de segurança periódicos obrigatórios (com relatório entregue); SBOM entregue por release, com CBOM ou declaração criptográfica; para equipamentos ou componentes de vida longa, declaração de como se troca o mecanismo da raiz de confiança; SLA para correções críticas (≤ 72 horas); direito formal de auditoria técnica pela organização; requisitos de formação de segurança para pessoal com acesso; (recomendado) notificação prévia de alterações materiais e de descontinuação (fornecedores de SaaS e de API) |
 
 ### 4.3 Modelo contratual de referência {#43-modelo-contratual-de-referência}
 
@@ -121,9 +123,9 @@ Contractors que acedam a sistemas ou repositórios da organização devem comple
 | Etapa | Descrição | Obrigatoriedade |
 |---|---|---|
 | Trilho formativo mínimo | Formação sobre políticas de segurança, gestão de credenciais, acesso a dados, reporte de incidentes | L2/L3 obrigatório; L1 recomendado |
-| Validação de compreensão | Quiz ou teste com nota mínima de 80% | L2/L3 obrigatório |
+| Validação de compreensão | Quiz ou teste com nota mínima de 80% (escolha do Manual) | L2/L3 obrigatório |
 | Assinatura de termos específicos | Termo de responsabilidade e confidencialidade individual | Todos os níveis |
-| Ambiente sandbox | Acesso inicial a ambiente de desenvolvimento isolado antes de produção | L3 obrigatório |
+| Ambiente sandbox | Acesso inicial a ambiente de prática isolado de produção antes do acesso real; pode ser um ambiente partilhado entre contractors (`GOV-013`) | L2/L3 obrigatório; L1 recomendado |
 | Atribuição de permissões mínimas | Acesso com princípio do menor privilégio; sem acesso a produção sem aprovação explícita | L2/L3 obrigatório |
 
 ### 5.2 Bloqueio de acesso {#52-bloqueio-de-acesso}
@@ -183,7 +185,7 @@ O offboarding de um contractor ou a rescisão de um contrato com fornecedor deve
 | Rescisão por causa de segurança | Imediato - revogação prioritária antes de qualquer outro procedimento |
 
 :::warning
-A manutenção de acessos activos após o términus do contrato é uma das causas mais comuns de acessos residuais não autorizados. O processo de offboarding deve ser automatizado ao máximo para evitar dependência de acção manual sob pressão ou com lacunas de informação.
+A manutenção de acessos activos após o termo do contrato deixa acessos residuais não autorizados. O processo de offboarding deve ser automatizado ao máximo para evitar dependência de acção manual sob pressão ou com lacunas de informação.
 :::
 
 ---
@@ -199,6 +201,8 @@ Para cada fornecedor e contractor, a organização deve manter um registo actual
 | Registo de onboarding | Trilho formativo, quiz, permissões iniciais | Duração do contrato + 1 ano |
 | Registos de reavaliação | Resultados de cada ciclo de avaliação periódica | Duração do contrato + 3 anos |
 | Registo de offboarding | Checklist concluído, timestamp, responsável | 5 anos |
+
+Estes prazos de retenção são escolha do Manual; prevalece o regime aplicável mais exigente — ver a [cláusula de precedência da Política 29 §7](/sbd-toe/assets/policies/policy-logging-estruturado#7-retenção-de-logs).
 
 ---
 
@@ -239,7 +243,7 @@ Quando o fornecedor é um **fornecedor de serviços de IA** — fornecedor de mo
 ### 10.4 SLA de notificação prévia {#104-sla-de-notificação-prévia}
 
 - Notificação **antes** de mudanças que alterem comportamento: versão maior do modelo, política de dados, descontinuação, mudança de localização.
-- SLA mínimo expectável: ≥ 30 dias para mudanças não-emergência; o que for tecnicamente possível para emergências.
+- SLA mínimo expectável (escolha do Manual): ≥ 30 dias para mudanças não-emergência; o que for tecnicamente possível para emergências.
 - Sem notificação adequada → dispara revisão proactiva e potencial accionamento do *fallback* arquitectónico (Cap. 04 §AI/ML).
 
 ### 10.5 SLA de disponibilidade e *fallback* {#105-sla-de-disponibilidade-e-fallback}
@@ -258,7 +262,7 @@ Quando o fornecedor é um **fornecedor de serviços de IA** — fornecedor de mo
 
 - O fornecedor de serviços de IA entra na **lista aprovada [`DEP-014`](/sbd-toe/sbd-manual/dependencias-sbom-sca/addon/catalogo-requisitos-dependencias#dep-014)** apenas após validação das cláusulas 10.1 a 10.6 (proporcional ao nível de risco).
 - Cláusulas críticas registadas na ficha do fornecedor de serviços de IA; revisão calendarizada das cláusulas do fornecedor de serviços de IA — objecto distinto da reavaliação geral de fornecedores (secção 6) — conforme o nível de risco (L1 anual; L2 semestral; L3 trimestral).
-- Detalhe operacional completo em [Policy 39 — AI BOM e Supply Chain](./policy-ai-bom-supply-chain) e no Cap. 14 US "Contratação de provedores AI".
+- Detalhe operacional completo em [Política 39 — AI BOM e Supply Chain](./policy-ai-bom-supply-chain) e no Cap. 14 US "Contratação de provedores AI".
 
 | Cláusula | L1 | L2 | L3 |
 |---|:--:|:--:|:--:|
@@ -290,7 +294,7 @@ Esta política deve ser **revista anualmente** ou após qualquer um dos seguinte
 | Política de Gestão de Segredos (`18_policy-gestao-segredos.md`) | Credenciais de contractors e revogação |
 | Política de AI BOM (`39_policy-ai-bom-supply-chain.md`) | Operacionalização do ciclo de vida de fornecedores de serviços de IA |
 | Política de Mandates de Agentes AI (`38_policy-mandates-agentes.md`) | Quando o fornecedor de serviços de IA fornece agentes / runtimes |
-| ISO/IEC 27001 - A.15 | Supplier relationships |
+| ISO/IEC 27001:2022 - A.5.19–A.5.23 | Information security in supplier relationships |
 | ISO/IEC 27036 | Information security for supplier relationships |
 | ISO/IEC 42001:2023 | AI Management System — relações com fornecedores AI |
 | NIST SP 800-161 | Cybersecurity Supply Chain Risk Management |

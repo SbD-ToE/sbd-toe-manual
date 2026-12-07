@@ -206,7 +206,7 @@ As alterações destas classes ficam **sempre em AP1**, seja qual for o apetite 
 4. dados pessoais, **quando a alteração muda o tratamento**: finalidade nova, categoria ou campo novo de dados pessoais, destinatário ou partilha nova, prazo de conservação, transferência. Uma alteração que só lê ou usa dados já tratados, nos termos já definidos, não entra nesta classe;
 5. infraestrutura como código com impacto em segurança: identidades e permissões (IAM), rede, e a destruição de recursos (`destroy`);
 6. integração externa nova ou fronteira de confiança nova, e cada nova versão da arquitectura;
-7. dependência nova, nunca antes aprovada. As actualizações de dependências já aprovadas não entram aqui; seguem a [Política 13](/sbd-toe/assets/policies/policy-atualizacao-automatica). A razão é concreta: os agentes propõem pacotes que não existem, e há quem os registe com código malicioso;
+7. dependência nova, nunca antes aprovada, e actualização *major* de uma dependência. As actualizações *patch* e *minor* de dependências já aprovadas não entram aqui; seguem o apetite e a [Política 13](/sbd-toe/assets/policies/policy-atualizacao-automatica). A razão é concreta: os agentes propõem pacotes que não existem, e há quem os registe com código malicioso;
 8. publicação de uma versão de um módulo de infraestrutura como código partilhado;
 9. os próprios critérios, gates e pipeline, e o mandato e os *guardrails* dos agentes;
 10. acções irreversíveis de facto: purga ou destruição de dados, publicação pública, destruição de recursos sem cópia. Uma acção que o *rollback* automático testado desfaz não é irreversível para este efeito.
@@ -244,7 +244,7 @@ O apetite declarado sem a preparação correspondente **não vale**. As condiç�
 
 ### Quem declara e o registo de apetite {#apetite-registo}
 
-O dono da aplicação declara o apetite com o AppSec Engineer. Em L3, a aprovação é do Security Officer ou do CISO, como no A4. A declaração fica num **registo de apetite**, junto da classificação da aplicação, com:
+O dono da aplicação declara o apetite com o AppSec Engineer. Em L3, a aprovação é do CISO, como no A4. A declaração fica num **registo de apetite**, junto da classificação da aplicação, com:
 - o grau por classe de alteração;
 - a evidência de cada condição de preparação;
 - a versão dos critérios em vigor;
@@ -263,7 +263,7 @@ Nenhum grau de apetite altera o seguinte:
 2. **Os pisos regulatórios limitam o apetite.** Onde um regime exige um humano, o apetite não o retira. A supervisão humana do AI Act (art. 14.º) aplica-se aos sistemas de IA de risco elevado em utilização, isto é, ao produto; os agentes do produto continuam sujeitos a ela, em qualquer grau de apetite.
 3. **Há *kill-switch* sempre que um agente age sem humano no passo.** Obrigatório em AP2 e AP3, em qualquer nível, sempre que um agente age em produção ou promove sem humano. Em L1, recomendado só quando o agente corre fora de produção.
 4. **Aceitar risco, aprovar excepções e decidir incidentes são decisões humanas.** A automação nunca aceita risco por si.
-5. **Nas entidades sujeitas ao DORA, AP2 por omissão** (secção seguinte).
+5. **Nas entidades sujeitas ao DORA, o apetite máximo sem avaliação de conformidade documentada é AP2** (secção seguinte).
 6. **Uma saída probabilística nunca é critério de promoção nem de aceitação.** Um modelo pode verificar; quem decide a promoção em AP3 é um critério determinístico.
 7. **Um agente nunca aprova alterações aos seus próprios critérios, gates, pipeline, mandato ou *guardrails*.** São classe sensível.
 
@@ -271,30 +271,32 @@ Nenhum grau de apetite altera o seguinte:
 
 No DORA, o órgão de administração «assume a responsabilidade global pela definição e aprovação da estratégia de resiliência operacional digital a que se refere o artigo 6.º, n.º 8, incluindo a determinação do nível adequado de tolerância ao risco associado às TIC da entidade financeira, a que se refere o artigo 6.º, n.º 8, alínea b)» (art. 5.º, n.º 2, al. d)). O apetite de cada aplicação tem de caber nessa tolerância. Na gestão de alterações, o Regulamento Delegado (UE) 2024/1774 pede «mecanismos para assegurar a independência das funções que aprovam as alterações e das funções responsáveis pelo pedido e pela aplicação dessas alterações» (art. 17.º, n.º 1, al. b)).
 
-Por isso, em todas as aplicações de entidades sujeitas ao DORA:
-- **o apetite por omissão é AP2**: o humano continua a aprovar a release;
+Por isso, em todas as aplicações de entidades sujeitas ao DORA, o grau por omissão é AP1, como para todos, e:
+- **o apetite máximo sem avaliação de conformidade documentada é AP2**: o humano continua a aprovar a release;
 - **o AP3 exige uma avaliação de conformidade documentada**, aprovada dentro da tolerância ao risco definida pelo órgão de administração. A avaliação mostra:
   - que quem aprova os critérios é independente de quem pede e de quem aplica a alteração, isto é, do agente e do seu *owner* (art. 17.º, n.º 1, al. b));
   - que os critérios pré-aprovados cumprem o teste e a aprovação dos sistemas antes da utilização e depois de manutenção (art. 16.º, n.º 2, do mesmo regulamento) e, no quadro simplificado, antes da primeira utilização e antes da introdução de alterações no ambiente de produção (art. 37.º, al. b)).
+
+Nas entidades do quadro simplificado (art. 16.º, n.º 1, do DORA), o art. 5.º do DORA e o art. 17.º do Regulamento Delegado (UE) 2024/1774 não se aplicam. O Manual aplica-lhes a mesma exigência **por escolha própria**, com base no art. 38.º, n.º 2, do mesmo regulamento, e a avaliação mostra então que os critérios cumprem o art. 37.º, al. b).
 
 É apetite, não proibição, e a responsabilidade fica onde o DORA a põe.
 
 ### Como as regras do Manual se lêem com o apetite {#apetite-regras}
 
-Uma regra que põe um humano em cada acto descreve o AP1. Em AP2 e AP3 lê-se como diz este quadro. As classes sensíveis ficam sempre na regra de AP1.
+Uma regra que põe um humano em cada acto descreve o AP1. Em AP2 e AP3 lê-se como diz este quadro. As classes sensíveis ficam sempre na regra de AP1. Em L3, onde a regra de AP1 pede dupla aprovação do acto, a aprovação dos critérios que o substituem em AP2 ou AP3 exige as mesmas duas pessoas.
 
 | Regra | Em AP2 | Em AP3 |
 |---|---|---|
 | Revisão humana do código gerado (§3 acima), revisão de cada PR ([Política 15](/sbd-toe/assets/policies/policy-revisao-codigo)), evidência de revisão humana por PR (`DEV-006`, `DEV-007`) | Revisão humana da amostra e das excepções; o resto, pela verificação independente | Verificação independente com critérios aprovados; amostra revista depois |
-| *Merge* de actualizações de dependências ([Política 13](/sbd-toe/assets/policies/policy-atualizacao-automatica), `DEP-008`) | Patch, *security patch* e minor automáticos, com testes e verificação independente; o *major* vai a um humano | Também o *major*, com os critérios aprovados e testes de regressão |
+| *Merge* de actualizações de dependências ([Política 13](/sbd-toe/assets/policies/policy-atualizacao-automatica), `DEP-008`) | Patch, *security patch* e minor automáticos, com testes e verificação independente, e amostra revista por uma pessoa; o *major* é classe sensível (AP1) | Patch, *security patch* e minor ao abrigo dos critérios aprovados, com amostra revista depois; o *major* continua em AP1 |
 | Decisão go/no-go e promoção a produção ([Política 26](/sbd-toe/assets/policies/policy-aprovacao-release), `DPL-001`, `CIC-004`, [Política 25](/sbd-toe/assets/policies/policy-deploy-seguro)) | Humano aprova a release (gate de release) | Humano aprova os critérios ao abrigo dos quais a pipeline promove |
 | Validação humana depois do *deploy* ([Política 28](/sbd-toe/assets/policies/policy-monitorizacao-pos-deploy)) | Critérios de saúde observados; humano decide quando um falha | Igual, com *rollback* automático |
-| Aprovação de cada `apply` de infraestrutura como código (`IAC-007`, [Política 22](/sbd-toe/assets/policies/policy-aprovacao-plan-iac)) | Plano fora das classes sensíveis e aprovado pela política como código (`IAC-009`) aplica-se sem aprovação por plano | Igual |
+| Aprovação de cada `apply` de infraestrutura como código (`IAC-007`, [Política 22](/sbd-toe/assets/policies/policy-aprovacao-plan-iac)) | Plano fora das classes sensíveis e aprovado pela política como código (`IAC-009`) aplica-se sem aprovação por plano; uma pessoa revê uma amostra dos planos, com taxa e prazo, como no código | Igual, com a amostra revista depois |
 | Decisão de *pass/fail* dos testes de segurança ([10-US-14](/sbd-toe/sbd-manual/testes-seguranca/aplicacao-lifecycle#us-14---validação-humana-da-interpretação-final-dos-resultados)) | O resultado de um gate determinístico é um critério pré-aprovado; um gate que falha vai a um humano, que faz a triagem dos *findings* acima do limiar | Igual |
 | Aprovação *out-of-band* de acções destrutivas de agentes (`ARC-015`) | Pelo grau A do agente ([Política 16 §11](/sbd-toe/assets/policies/policy-uso-ferramentas-apoio)) | Igual |
-| Acções irreversíveis e de impacto lateral crítico (11-US-16, 12-US-18) | Irreversível de facto e classes sensíveis: AP1. O resto: como a promoção | Igual |
+| Acções irreversíveis e acções que tocam classes sensíveis, como identidades e permissões, rede ou configuração de segurança (11-US-16, 12-US-18) | Irreversível de facto e classes sensíveis: AP1. O resto: como a promoção | Igual |
 
-Ficam fora do apetite, porque são decisões sobre critérios e desenho e não actos de alteração: aceitação de risco e excepções, aprovação de desenho e de go-live (`THR-007`, `ARC-012`, [Política 08](/sbd-toe/assets/policies/policy-threat-modeling)).
+Ficam fora do apetite, porque são decisões sobre critérios e desenho e não actos de alteração: aceitação de risco e excepções, aprovação de desenho e de go-live, e em L3 a das releases que mudam a arquitectura (`THR-007`, `ARC-012`, [Política 08](/sbd-toe/assets/policies/policy-threat-modeling)).
 
 ---
 

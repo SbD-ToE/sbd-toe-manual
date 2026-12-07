@@ -63,10 +63,10 @@ Atualizações minor e major requerem sempre revisão humana, em qualquer nível
 :::
 
 **Com apetite declarado.** A revisão humana desta secção e da 4.1 é a regra do apetite AP1, o grau por omissão. Quando a aplicação declarou apetite AP2 ou AP3 para as actualizações de dependências, com a preparação exigida ([anexo de automatismos, «Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-regras)), lê-se assim, em qualquer nível:
-- **AP2:** patch, *security patch* e minor entram por auto-merge, com os critérios da tabela acima e verificação independente; o major vai a um humano, como excepção;
-- **AP3:** também o major, ao abrigo dos critérios aprovados, com testes de regressão; um humano revê depois uma amostra.
+- **AP2:** patch, *security patch* e minor entram por auto-merge, com os critérios da tabela acima e verificação independente; uma pessoa revê uma amostra;
+- **AP3:** patch, *security patch* e minor entram ao abrigo dos critérios aprovados; uma pessoa revê depois uma amostra.
 
-Uma dependência nova, nunca antes aprovada, não é actualização: é classe sensível e fica sempre em AP1 (`DEP-006`).
+O major é classe sensível e fica sempre em AP1, com a revisão desta secção e da 4.1, seja qual for o apetite. Uma dependência nova, nunca antes aprovada, também é classe sensível e fica sempre em AP1 (`DEP-006`).
 
 ### 4.1 Proporcionalidade do auto-merge {#41-proporcionalidade-do-auto-merge}
 

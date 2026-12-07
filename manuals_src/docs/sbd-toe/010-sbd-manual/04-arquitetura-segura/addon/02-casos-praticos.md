@@ -23,7 +23,7 @@ Estes exemplos demonstram como aplicar os requisitos de arquitetura segura em co
 | ARC-001   | Zonas de confiança definidas (frontend público, backend, base de dados) |
 | ARC-005   | Threat modeling STRIDE aplicado nos fluxos entre componentes (fluxos críticos cobertos e mitigações registadas) |
 | ARC-011   | Segmentação entre ambientes dev/stage/prod com permissões e identidade isoladas |
-| ARC-012   | Checklist formal de aprovação preenchido por AppSec antes do deploy em produção |
+| ARC-012   | Checklist formal de aprovação preenchido por AppSec antes do *go-live* e das releases que mudam a arquitectura |
 | ARC-013   | Validação automática da topologia via `Cartography` em CI/CD |
 
 ---

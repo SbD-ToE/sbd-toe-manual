@@ -369,8 +369,10 @@ Como **Developer**, quero **usar apenas *package managers*/repositórios interno
 **Contexto.**  
 Dependências degradam com o tempo; é necessário atualizar **com segurança e rapidez**.  
 Ferramentas modernas avaliam **impacto** (semver, *release notes*, *diffs*, cobertura de testes) e:
-- **abrem PRs automáticos** com *auto‑merge* quando a alteração é segura (*patch/minor* sem impacto, testes verdes, *gates* OK);
-- **marcam como requires‑human** quando há impacto (API quebrada, *major*), anexando *guidelines* de *refactor*.
+- **abrem PRs automáticos** com *auto‑merge* quando a alteração é segura e a política o admite para o nível e o apetite (*patch* ou de segurança sem impacto, testes verdes, *gates* OK; *minor* só com apetite AP2 ou AP3);
+- **marcam como requires‑human** quando há impacto (API quebrada) e sempre num *major*, anexando *guidelines* de *refactor*.
+
+Em apetite AP1, o *auto‑merge* segue a [Política 13 §4](/sbd-toe/assets/policies/policy-atualizacao-automatica#4-critérios-de-auto-merge). Em AP2 e AP3, *patch* e *minor* seguem o apetite. O *major* é classe sensível e fica sempre em AP1 ([«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis)).
 
 :::userstory
 **História.**   
@@ -380,7 +382,8 @@ Como **DevOps/Developer**, quero **bots de atualização com avaliação de impa
 - **Dado** que é publicada nova versão
   **Quando** o bot executa **impact analysis**
 - Então:
-  - Se **no‑impact** ⇒ PR com **auto‑merge** condicionado a CI verde e *gates* ok  
+  - Se **no‑impact** e a Política 13 §4 o admite para o nível e o apetite ⇒ PR com **auto‑merge** condicionado a CI verde e *gates* ok  
+  - Se **major** ⇒ PR **requires‑human**, seja qual for o apetite  
   - Se **impact** ⇒ PR **requires‑human** com *diff*, *breaking notes*, *refactor hints*, ou mesmo *GenAI com a alteração* adequada.
 
 **Checklist.**
@@ -402,11 +405,11 @@ Como **DevOps/Developer**, quero **bots de atualização com avaliação de impa
 **Proporcionalidade por risco.**
 | Nível | Política |
 |---|---|
-| L1 | Bots opcionais; *auto‑PR* para *patch/minor* |
+| L1 | Bots opcionais; *auto‑PR* para *patch/minor*, sem *auto‑merge* (Política 13 §2) |
 | L2 | Bots obrigatórios; *auto‑merge* apenas para actualizações *patch* ou de segurança, com todos os *gates* obrigatórios verdes, registo rastreável e declarado na política; *minor/major* requer revisão humana |
 | L3 | Bots obrigatórios; *impact analysis* + *canary*; sem *auto‑merge*: *patch* e actualizações de segurança com revisão humana (acelerada para CVE, Política 13 §4.1); *minor/major* requer aprovação humana e promoção por estágios |
 
-Com apetite AP2 ou AP3 declarado para as actualizações de dependências, a revisão humana desta tabela lê-se pela [Política 13 §4](/sbd-toe/assets/policies/policy-atualizacao-automatica#4-critérios-de-auto-merge), em qualquer nível. Uma dependência nova é sempre classe sensível.
+Esta tabela é a regra do apetite AP1. Com apetite AP2 ou AP3 declarado para as actualizações de dependências, a revisão humana de *patch* e *minor* lê-se pela [Política 13 §4](/sbd-toe/assets/policies/policy-atualizacao-automatica#4-critérios-de-auto-merge), em qualquer nível. O *major* e uma dependência nova são sempre classe sensível, com revisão humana.
 
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |

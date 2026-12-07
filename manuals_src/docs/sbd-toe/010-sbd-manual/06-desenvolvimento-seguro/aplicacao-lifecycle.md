@@ -845,7 +845,7 @@ Como **Tech Lead**, quero que cada PR escrito por um agente seja revisto por alg
 **Critérios de aceitação (BDD).**
 - **Dado** um PR aberto por um agente
   **Quando** é submetido para *merge*
-  **Então** está marcado como escrito por agente (identidade do agente e mandato), e a aprovação vem de uma pessoa que não é o agente nem quem lhe pediu o trabalho
+  **Então** está marcado como escrito por agente (identidade do agente e mandato), e a aprovação vem de uma pessoa que não é o agente; em L2 e L3, também não é quem lhe pediu o trabalho
 - **Dado** a identidade de um agente
   **Quando** tenta aprovar ou fazer *merge* de um PR no ramo protegido
   **Então** a plataforma recusa, porque a identidade do agente não tem essa permissão

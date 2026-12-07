@@ -707,7 +707,7 @@ Como **Ops/AppSec**, quero **garantir que incidentes em produção são reprodut
 
 Ferramentas podem agir, mas não decidir impactos irreversíveis.
 
-> **Apetite.** Esta história trata do irreversível de facto (purga, destruição, publicação pública) e das acções de impacto lateral crítico, que são classe sensível e ficam sempre em AP1, em qualquer grau de apetite. Uma promoção ou um *deploy* que o *rollback* automático testado desfaz não é irreversível para este efeito ([«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis)).
+> **Apetite.** Esta história trata do irreversível de facto (purga, destruição, publicação pública) e das acções que tocam classes sensíveis (identidades e permissões, rede, configuração de segurança), que ficam sempre em AP1, em qualquer grau de apetite. Uma promoção ou um *deploy* que o *rollback* automático testado desfaz não é irreversível para este efeito ([«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis)).
 
 :::userstory
 **História.**  
@@ -980,7 +980,7 @@ A proporcionalidade permite adaptar rigor sem comprometer segurança:
 | Deploy progressivo (Canary/Blue-Green) | Recomendado (manual) | *Rollout* gradual com *health checks* obrigatório (*rolling update* serve); *canary*/*blue-green* recomendado | Progressivo automatizado com métricas + threshold-triggered rollback |
 | Validações técnicas pré-deploy | SAST + bloqueio High/Critical | SAST + DAST + bloqueio High/Critical | SAST + DAST + bloqueio Medium+ |
 | Rollback por tipo (binário, config, BD, infra; modelo e *prompt*/*skill* com IA) | Manual documentado + testado anualmente | Automatizado (binário + config) + testado trimestralmente; modelo e *prompt*/*skill* testados (DPL-010) | Automatizado todos os tipos + testado trimestralmente |
-| Validação humana pós-deploy (regra do apetite AP1; em AP2/AP3, critérios de saúde pré-aprovados, Política 28 §7) | Amostral (recomendada) | Obrigatória antes de fechar a release | Obrigatória + aprovação dupla |
+| Validação humana pós-deploy (regra do apetite AP1; em AP2/AP3, critérios de saúde pré-aprovados, Política 28 §7, em L3 por dupla aprovação) | Amostral (recomendada) | Obrigatória antes de fechar a release | Obrigatória + aprovação dupla |
 | Drift operacional | Alerta | Validação obrigatória | Bloqueio até validação |
 | Reprodutibilidade de incidentes | Básica (atributos LOG-002; `trace.id` recomendado) | Documentada (`trace.id` obrigatório) | Completa e auditável |
 | Autorização de ações irreversíveis | Autorização humana explícita registada | Autorização formal | Dupla aprovação |

@@ -207,7 +207,7 @@ O Manual admite-a, com condições. O humano não desaparece: muda de sítio, do
 - **classificação determinística das alterações** nas classes sensíveis, feita pelo pipeline e nunca pela declaração do agente; na dúvida, a alteração vai a uma pessoa ([«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis)).
 
 **Execução.**
-- **Quem aprova os critérios, e quando os revê.** O dono da aplicação, com o AppSec Engineer; em L3, o Security Officer ou o CISO. Revêem-nos com o registo de apetite (anual; semestral em L3), em cada incidente causado pela fábrica e sempre que a amostra mostre desvios. Nenhum agente aprova os seus próprios critérios, gates, pipeline, mandato ou *guardrails*: são classe sensível, e as alterações a eles ficam sempre em AP1.
+- **Quem aprova os critérios, e quando os revê.** O dono da aplicação, com o AppSec Engineer; em L3, o CISO. Revêem-nos com o registo de apetite (anual; semestral em L3), em cada incidente causado pela fábrica e sempre que a amostra mostre desvios. Nenhum agente aprova os seus próprios critérios, gates, pipeline, mandato ou *guardrails*: são classe sensível, e as alterações a eles ficam sempre em AP1.
 - **Quando um gate falha ou um agente sai do mandato.** A alteração pára e vai a uma pessoa, com prazo (escalada). Uma saída do mandato, uma divergência entre a intenção declarada e a acção, ou um *kill-switch* que falha são incidentes ([Política 16 §11.4](/sbd-toe/assets/policies/policy-uso-ferramentas-apoio#114-reporte-de-incidentes-específicos-a-agentes)).
 - **Quando a fábrica causa um incidente.** Trata-se pela [Política 32](/sbd-toe/assets/policies/policy-irp), como qualquer outro. O post-mortem revê os critérios que deixaram passar a alteração, e o registo de apetite é revisto. Se uma condição de preparação falhou, a aplicação volta a AP1 até ser reposta.
 - **Que evidência fica para auditoria:** o registo de apetite com a sua evidência; as versões dos critérios e quem as aprovou; para cada promoção, o critério aplicado, a evidência avaliada e a pessoa a quem a promoção se imputa (`CIC-011`); o registo das acções dos agentes e das declarações de intenção; a amostra revista e as decisões sobre ela; os exercícios do *kill-switch*.
@@ -215,7 +215,7 @@ O Manual admite-a, com condições. O humano não desaparece: muda de sítio, do
 **Fronteira.** Mesmo em AP3, fica sempre com uma pessoa:
 - tudo o que é [classe sensível](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis): autenticação e autorização, criptografia, configuração de segurança, dados pessoais quando muda o tratamento, IAM e rede, integrações e fronteiras de confiança novas, dependências novas, módulos partilhados, os próprios critérios e *guardrails*, e o irreversível de facto;
 - aceitar risco, aprovar excepções e decidir incidentes;
-- nas entidades sujeitas ao DORA, a aprovação da release, salvo com uma avaliação de conformidade documentada dentro da tolerância ao risco aprovada pelo órgão de administração;
+- nas entidades sujeitas ao DORA, a aprovação da release: o apetite máximo sem avaliação de conformidade documentada, aprovada dentro da tolerância ao risco definida pelo órgão de administração, é AP2;
 - nos agentes de um sistema de IA de risco elevado, a supervisão humana que o AI Act exige.
 
 ### Vários agentes: orquestração {#orquestracao-varios-agentes}

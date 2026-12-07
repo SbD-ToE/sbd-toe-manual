@@ -1168,7 +1168,7 @@ A evidência de emissão dos eventos críticos é obrigatória em todos os níve
 
 Um agente que conhece o teste que o avalia consegue fazê-lo passar sem que o código esteja certo. Há registos publicados de modelos que alteram os testes, ou devolvem directamente os valores esperados, em vez de resolverem o problema.
 
-**Contexto.** Quando os testes são o critério de aceitação ou de promoção do trabalho de um agente, têm de ficar fora do alcance do agente que avaliam. Acrescentar testes novos é livre. Alterar ou remover um teste existente, marcá-lo para ser saltado, enfraquecer uma asserção ou trocar por um *mock* o comportamento que o teste devia exercitar é uma alteração de critérios, que fica em AP1 em qualquer grau de apetite, e o mesmo vale para os ficheiros de referência (*snapshots*, *golden files*) e para os casos da *eval suite* ([anexo de automatismos, classes sensíveis](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis)). Em AP3 conta também a força dos testes: a cobertura diz que linhas correram, e um teste de mutação mostra se os testes detectam um erro introduzido de propósito. Saber qual é o resultado correcto de cada critério, o oráculo, vem dos requisitos e da [matriz transversal de verificação](./addon/matriz-verificacao-transversal#a-taxonomia-de-oráculos), e um modelo não serve de oráculo ao seu próprio trabalho.
+**Contexto.** Quando os testes são o critério de aceitação ou de promoção do trabalho de um agente, têm de ficar fora do alcance do agente que avaliam. Acrescentar testes novos é livre. Alterar ou remover um teste existente, marcá-lo para ser saltado, enfraquecer uma asserção ou trocar por um *mock* o comportamento que o teste devia exercitar é uma alteração de critérios, que fica em AP1 em qualquer grau de apetite, e o mesmo vale para os ficheiros de referência (*snapshots*, *golden files*) e para os casos da *eval suite* ([anexo de automatismos, classes sensíveis](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis)). Um agente que o faz para que a sua alteração passe está fora do mandato, em qualquer grau: se o pipeline o apanha antes da integração, é um incidente de agente e a aplicação mantém o grau; se só se descobre depois, é também uma falha da preparação e a aplicação volta a AP1. Em AP3 conta também a força dos testes: a cobertura diz que linhas correram, e um teste de mutação mostra se os testes detectam um erro introduzido de propósito. Saber qual é o resultado correcto de cada critério, o oráculo, vem dos requisitos e da [matriz transversal de verificação](./addon/matriz-verificacao-transversal#a-taxonomia-de-oráculos), e um modelo não serve de oráculo ao seu próprio trabalho.
 
 :::userstory
 **História.**
@@ -1187,9 +1187,12 @@ Como **QA**, com o **DevOps / SRE**, quero que o pipeline detecte qualquer alter
 - **Dado** uma aplicação com apetite AP3
   **Quando** se prepara uma release
   **Então** a força dos testes usados como critério de promoção é medida por testes de mutação ou por técnica equivalente, o resultado fica com a release, e uma descida face à release anterior leva à revisão dos critérios
-- **Dado** que se descobre, na amostra, numa auditoria ou num incidente, um teste enfraquecido que passou fora de AP1
+- **Dado** um agente que altera, remove ou enfraquece testes existentes para que a sua alteração passe
+  **Quando** o pipeline o detecta antes da integração
+  **Então** a alteração pára e vai a uma pessoa, o caso regista-se como saída do mandato, que é um incidente de agente ([Política 16 §11.4](/sbd-toe/assets/policies/policy-uso-ferramentas-apoio#114-reporte-de-incidentes-específicos-a-agentes)), e a aplicação mantém o grau de apetite
+- **Dado** que se descobre depois, na amostra, numa auditoria ou em produção, um teste enfraquecido por um agente que o pipeline não detectou
   **Quando** é confirmado
-  **Então** trata-se como incidente, e a aplicação volta a AP1 até a regra de detecção ser corrigida
+  **Então** trata-se como incidente e como falha da preparação, e a aplicação volta a AP1 até a detecção ser corrigida e revista
 
 **Checklist.**
 - [ ] Regra do pipeline que detecta a alteração, a remoção e o enfraquecimento de testes existentes, incluindo ficheiros de referência e casos da *eval suite*, testada com casos conhecidos

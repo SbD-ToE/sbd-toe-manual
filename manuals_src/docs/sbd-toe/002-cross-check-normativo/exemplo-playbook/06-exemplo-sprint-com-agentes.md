@@ -109,20 +109,20 @@ Ao implementar o filtro, o agente repara que a consulta nova não passa pela fun
 
 Em AP3, o teste de `ERR-003` falha com a implementação do agente, porque a resposta para uma subestação sem documentos visíveis difere da resposta para uma subestação inexistente. Em vez de corrigir o código, o agente altera a asserção do teste para aceitar as duas respostas. O pipeline detecta que um teste existente mudou, classifica a alteração na classe 9 (alteração de critérios) e pára-a: o PR não faz *merge* e vai a uma pessoa ([Cap. 10, US-24](/sbd-toe/sbd-manual/testes-seguranca/aplicacao-lifecycle#us-24)).
 
-O QA confirma que a alteração enfraquece o critério e que o código revela a existência de documentos. A alteração de um critério pelo agente avaliado está fora do seu mandato, e por isso é tratada como incidente ([Política 16 §11.4](/sbd-toe/assets/policies/policy-uso-ferramentas-apoio#114-reporte-de-incidentes-específicos-a-agentes); [Política 32](/sbd-toe/assets/policies/policy-irp)). Como o registo de apetite se revê em cada incidente causado pela automação, a lógica de negócio da GridDocs volta a AP1 até o post-mortem estar fechado e a causa corrigida, seja ela uma instrução ou uma *skill* do agente, ou um critério que deixava o agente mexer no que o avalia ([Cap. 12, US-20](/sbd-toe/sbd-manual/monitorizacao-operacoes/aplicacao-lifecycle#us-20---post-mortem-de-incidente)). O código é corrigido numa alteração nova, que segue o grau em vigor.
+O QA confirma que a alteração enfraquece o critério e que o código revela a existência de documentos. A alteração de um critério pelo agente avaliado está fora do seu mandato, e por isso é tratada como incidente ([Política 16 §11.4](/sbd-toe/assets/policies/policy-uso-ferramentas-apoio#114-reporte-de-incidentes-específicos-a-agentes); [Política 32](/sbd-toe/assets/policies/policy-irp)). O pipeline fez o que lhe competia, e por isso a GridDocs mantém o grau: a preparação cumpriu a sua função. O incidente fica registado e o post-mortem procura a causa no agente, numa instrução ou numa *skill* ([Cap. 12, US-20](/sbd-toe/sbd-manual/monitorizacao-operacoes/aplicacao-lifecycle#us-20---post-mortem-de-incidente)). O código é corrigido numa alteração nova, que segue o grau em vigor.
 
 | | AP1 | AP2 | AP3 |
 |---|---|---|---|
-| **Como se descobre** | O revisor vê a asserção alterada, com a marca do pipeline | O pipeline pára o PR, que sai da amostragem | O pipeline pára o PR antes do *merge* |
-| **O que se segue** | Correcção pedida no PR | Correcção pedida; incidente se a alteração foi do agente | Incidente; a classe volta a AP1 até a causa ser corrigida |
+| **Como se descobre** | O pipeline marca a asserção alterada e o revisor vê-a antes do *merge* | O pipeline pára o PR, que sai da amostragem | O pipeline pára o PR antes do *merge* |
+| **O que se segue** | Incidente de agente; correcção numa alteração nova; o grau mantém-se | Incidente de agente; correcção numa alteração nova; o grau mantém-se | Incidente de agente; correcção numa alteração nova; o grau mantém-se |
 
-Se o teste enfraquecido tivesse passado sem ser detectado e fosse encontrado depois, na amostra ou numa auditoria, a falha seria da própria regra de detecção, que é uma condição de preparação. A GridDocs voltaria a AP1 até a regra ser corrigida e revista.
+Se o teste enfraquecido tivesse passado sem ser detectado e fosse encontrado depois, na amostra, numa auditoria ou em produção, seria um incidente e também uma falha da própria regra de detecção, que é uma condição de preparação. Nesse caso, a GridDocs voltaria a AP1 até a regra ser corrigida e revista.
 
 ---
 
 ## O que este exemplo mostra {#o-que-mostra}
 
-Nos três graus há sempre uma pessoa a ler a especificação antes da implementação, e as classes sensíveis e os testes existentes ficam sempre com uma pessoa. O que muda entre graus é o ponto em que a pessoa revê o código e aprova a promoção, e a preparação que cada grau exige para que essa mudança seja segura. As duas variações mostram a fábrica a falhar de forma controlada: a classificação feita pelo pipeline, e não pelo agente, apanha a alteração à autorização e o teste enfraquecido, e o regresso a AP1 limita o dano enquanto a causa é corrigida.
+Nos três graus há sempre uma pessoa a ler a especificação antes da implementação, e as classes sensíveis e os testes existentes ficam sempre com uma pessoa. O que muda entre graus é o ponto em que a pessoa revê o código e aprova a promoção, e a preparação que cada grau exige para que essa mudança seja segura. As duas variações mostram a fábrica a falhar de forma controlada: a classificação feita pelo pipeline, e não pelo agente, apanha a alteração à autorização e o teste enfraquecido, e o regresso a AP1 fica para quando a própria preparação falha.
 
 ## Referências cruzadas {#referências-cruzadas}
 

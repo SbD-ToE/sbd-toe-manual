@@ -50,7 +50,7 @@ Independentemente do nível de risco, **todas as aplicações** devem implementa
 ### 3️⃣ **Gestão Explícita de Dependências** (Cap. 05) {#3️⃣-gestão-explícita-de-dependências-cap-05}
 **O what**: Manter um inventário atualizado de todas as dependências críticas (frameworks, bibliotecas, sistemas). Incluir versões e alertas de vulnerabilidades.
 
-**Por quê**: A maioria das vulnerabilidades exploradas vêm de dependências não geridas ou desatualizadas. Um inventário é fundamental para incident response.
+**Por quê**: Dependências não geridas ou desatualizadas trazem vulnerabilidades conhecidas por corrigir, uma das falhas básicas que os relatórios de incidentes descrevem de forma recorrente (ver [Estudos de Incidentes Reais](#estudos-de-incidentes-reais)). Um inventário é fundamental para incident response.
 
 **Responsável**: DevOps, Developers, AppSec
 
@@ -61,7 +61,7 @@ Independentemente do nível de risco, **todas as aplicações** devem implementa
 ### 4️⃣ **Coding Guidelines Básicas e Validação Automática** (Cap. 06) {#4️⃣-coding-guidelines-básicas-e-validação-automática-cap-06}
 **O que**: Aplicar um conjunto mínimo de guidelines de código seguro (ex.: evitar injection, validar inputs, usar hashing seguro). Configurar SAST (Static Application Security Testing) automático em todas as builds.
 
-**Por quê**: Guidelines e SAST combinados eliminam a maioria das vulnerabilidades triviais com custo marginal quase nulo.
+**Por quê**: Guidelines e SAST combinados detetam cedo uma parte das vulnerabilidades triviais; o custo operacional e os limites da deteção estão descritos em [Pragmatismo e Aplicação Universal](#-pragmatismo-e-aplicação-universal).
 
 **Responsável**: Developers, AppSec, DevOps
 
@@ -72,7 +72,7 @@ Independentemente do nível de risco, **todas as aplicações** devem implementa
 ### 5️⃣ **Pipelines CI/CD com Verificações Mínimas** (Cap. 07) {#5️⃣-pipelines-cicd-com-verificações-mínimas-cap-07}
 **O what**: Executar pipelines CI/CD com gates mínimos de segurança (SAST, dependency scanning, secret scanning). Nunca fazer deploy sem validações.
 
-**Por quê**: Pipelines automáticos garantem que nenhum código vulnerável chega a produção por lapso humano. Estas verificações podem ser totalmente automatizadas, desde que os critérios de execução e bloqueio sejam objetivos, determinísticos e auditáveis. A validação automática substitui a aprovação humana quando o dono dessa aprovação a aceitou como suficiente e determinística; o que dela se desvia volta a ele como exceção.
+**Por quê**: Pipelines automáticos aplicam as mesmas verificações a cada alteração, sem depender de um passo manual que pode ser esquecido. Estas verificações podem ser totalmente automatizadas, desde que os critérios de execução e bloqueio sejam objetivos, determinísticos e auditáveis. A validação automática substitui a aprovação humana quando o dono dessa aprovação a aceitou como suficiente e determinística; o que dela se desvia volta a ele como exceção.
 
 **Responsável**: DevOps, AppSec
 
@@ -94,7 +94,7 @@ Independentemente do nível de risco, **todas as aplicações** devem implementa
 ### 7️⃣ **Formação Inicial em Segurança** (Cap. 13) {#7️⃣-formação-inicial-em-segurança-cap-13}
 **O que**: Garantir que todos os membros da equipa (Developers, QA, DevOps, etc.) recebem formação inicial obrigatória em segurança de software, alinhada aos papéis.
 
-**Por quê**: Equipas conscientes de riscos evitam erros. Formação é o investimento com maior ROI em segurança.
+**Por quê**: Os controlos dos outros capítulos pressupõem pessoas que os conheçam e os saibam aplicar, e a formação inicial dá esse ponto de partida a cada papel.
 
 **Responsável**: CISO, Security Champion, Gestão
 
@@ -105,7 +105,7 @@ Independentemente do nível de risco, **todas as aplicações** devem implementa
 ### 8️⃣ **Cláusulas Mínimas de Segurança em Fornecedores** (Cap. 14) {#8️⃣-cláusulas-mínimas-de-segurança-em-fornecedores-cap-14}
 **O que**: Incluir em contratos com fornecedores/terceiros cláusulas mínimas de segurança (compromisso com responsabilidade de dados, direito de auditoria, notificação de incidentes).
 
-**Por quê**: A cadeia de fornecimento é uma das maiores fontes de risco. Sem cláusulas contractuais, não há forma de exigir compliance.
+**Por quê**: Fornecedores e terceiros com acesso a dados, código ou sistemas trazem risco que a organização não controla diretamente. Sem cláusulas contratuais, não há forma de exigir compliance.
 
 **Responsável**: GRC, CISO, Jurídico
 
@@ -117,7 +117,7 @@ Independentemente do nível de risco, **todas as aplicações** devem implementa
 
 | Obrigação | Capítulo | Responsável | Validação |
 |-----------|----------|-------------|-----------|
-| 1. Classificação | 01 | Product Owner / Arquiteto | CISO / GRC |
+| 1. Classificação | 01 | Product Owner / Arquiteto | Aprovador por nível (`CLA-002`) |
 | 2. Requisitos | 02 | AppSec / Product Owner | QA / GRC |
 | 3. Dependências | 05 | DevOps / Developers | SCA Tools / AppSec |
 | 4. Coding Guidelines | 06 | Developers | SAST Tools / Code Review |

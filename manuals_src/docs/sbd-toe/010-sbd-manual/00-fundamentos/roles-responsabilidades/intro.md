@@ -34,8 +34,7 @@ A atribuição de papéis varia por organização. Múltiplos papéis podem conc
 
 ---
 
-## Os 17 Roles {#os-13-roles}
-## 📋 Roles Cobertos {#-roles-cobertos}
+## 📋 Os 17 Roles {#os-17-roles}
 
 Cada role tem o seu próprio documento detalhado com:
 - Descrição do papel e responsabilidades gerais
@@ -76,7 +75,6 @@ Cada role tem o seu próprio documento detalhado com:
 - Enquadramento regulatório (NIS2, DORA, GDPR, ISO, NIST)
 - User Stories por capítulo
 - Links aos capítulos técnicos
-- Métricas de cobertura
 
 ---
 

@@ -46,7 +46,7 @@ Fornecer informação técnica sobre **dependências, integrações e impacto op
 Implementar **requisitos mínimos de segurança** derivados da classificação, integrando-os no *definition of done* e garantindo conformidade em cada entrega.
 
 **User Stories:**
-- [US-03: Exceção a requisito, rastreada na matriz de requisitos](/sbd-toe/sbd-manual/requisitos-seguranca/aplicacao-lifecycle#us-03---gestão-de-exceções-com-ttl-e-revalidação-obrigatória) - Registar exceções formais com TTL e aprovação por AppSec
+- [US-03: Exceção a requisito, rastreada na matriz de requisitos](/sbd-toe/sbd-manual/requisitos-seguranca/aplicacao-lifecycle#us-03---gestão-de-exceções-com-ttl-e-revalidação-obrigatória) - Registar exceções formais com TTL e aprovação pela alçada da [Política 05 §6](/sbd-toe/assets/policies/policy-gestao-excecoes#6-alçadas-de-aprovação-por-nível-e-severidade)
 - [US-11: Geração de SBOM e assinatura de artefactos de build](/sbd-toe/sbd-manual/requisitos-seguranca/aplicacao-lifecycle#us-11---geração-de-sbom-e-assinatura-de-artefactos-de-build) - SBOM automático e assinatura de artefactos
 - [US-12: Validação de tags `SEC-Lx-*` e requisitos no pipeline](/sbd-toe/sbd-manual/requisitos-seguranca/aplicacao-lifecycle#us-12---validação-de-tags-sec-lx--e-requisitos-no-pipeline) - Rastreabilidade automática de requisitos
 

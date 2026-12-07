@@ -1,29 +1,14 @@
 ---
 id: como-usar
 title: Como Usar Este Manual
+description: Estrutura dos capítulos, símbolos, proporcionalidade L1–L3 e formas de leitura do Manual
+tags: [como-usar, navegacao, proporcionalidade, leitura]
+sidebar_position: 1
 hide_title: false
 hide_table_of_contents: false
 ---
 
 import Link from '@docusaurus/Link';
-
-export const CH = {
-  cap00: '/sbd-toe/sbd-manual/theory-of-everything/intro',
-  cap01: '/sbd-toe/sbd-manual/classificacao-aplicacoes/intro',
-  cap02: '/sbd-toe/sbd-manual/requisitos-seguranca/intro',
-  cap03: '/sbd-toe/sbd-manual/threat-modeling/intro',
-  cap04: '/sbd-toe/sbd-manual/arquitetura-segura/intro',
-  cap05: '/sbd-toe/sbd-manual/dependencias-sbom-sca/intro',
-  cap06: '/sbd-toe/sbd-manual/desenvolvimento-seguro/intro',
-  cap07: '/sbd-toe/sbd-manual/cicd-seguro/intro',
-  cap08: '/sbd-toe/sbd-manual/iac-infraestrutura/intro',
-  cap09: '/sbd-toe/sbd-manual/containers-imagens/intro',
-  cap10: '/sbd-toe/sbd-manual/testes-seguranca/intro',
-  cap11: '/sbd-toe/sbd-manual/deploy-seguro/intro',
-  cap12: '/sbd-toe/sbd-manual/monitorizacao-operacao/intro',
-  cap13: '/sbd-toe/sbd-manual/formacao-onboarding/intro',
-  cap14: '/sbd-toe/sbd-manual/governanca-contratacao/intro',
-};
 
 # Como Usar Este Manual
 
@@ -99,9 +84,9 @@ O manual está dividido em 14 capítulos, com aplicação independente, mas que 
     <p className="groupDesc">Do requisito ao desenho testável.</p>
     <div className="pills">
       <span className="pill">⭐ <strong>Cap. 02</strong> <small>Requisitos de Segurança</small></span>
-      <span className="pill">⭐ <strong>Cap. 03</strong> <small>Threat Modeling</small></span>
+      <span className="pill">⚙️ <strong>Cap. 03</strong> <small>Threat Modeling</small></span>
       <span className="pill">⭐ <strong>Cap. 04</strong> <small>Arquitetura Segura</small></span>
-      <span className="pill">⚙️ <strong>Cap. 05</strong> <small>Dependências · SBOM · SCA</small></span>
+      <span className="pill">⭐ <strong>Cap. 05</strong> <small>Dependências · SBOM · SCA</small></span>
     </div>
   </div>
 
@@ -144,7 +129,7 @@ Leitura por processo: os [cinco macro-processos](/sbd-toe/sbd-manual/fundamentos
 ### 🏷️ Símbolos e Ícones {#️-símbolos-e-ícones}
 
 - **⭐** — Basilar (obrigatório em todos os níveis)
-- **⚙️** — Operacional (dependes do nível e contexto)
+- **⚙️** — Operacional (depende do nível e do contexto)
 - **🏛️** — Organizacional (governance e compliance)
 - **📚** — Complemento Técnico (aprofundamento opcional)
 - **US** — User Story (activity para um role específico)
@@ -154,7 +139,7 @@ Leitura por processo: os [cinco macro-processos](/sbd-toe/sbd-manual/fundamentos
 O SbD-ToE adapta-se ao risco:
 
 - **L1** — Baixo risco (protótipos, sistemas internos)
-- **L2** — Risco moderado (maioria das aplicações em produção)
+- **L2** — Risco moderado
 - **L3** — Crítico (dados sensíveis, infraestrutura crítica)
 
 Cada capítulo considera para cada nivel o que prescreve, assegurando a porpocionalidade da prescrição ao "risco" da aplicação.
@@ -188,8 +173,8 @@ Permite leitura capítulo a capítulo, com aplicação independente.
 
 - Os conteúdos estão alinhados com frameworks reconhecidas:
   - **OWASP SAMM** - Domínios de Design, Implementation, Verification
-  - **NIST SSDF** - PO.x, RV.x e PP.x
-  - **SLSA** - Níveis 2 a 3 de segurança na cadeia de fornecimento
+  - **NIST SSDF** - práticas dos grupos PO, PS, PW e RV
+  - **SLSA** - proveniência e integridade de artefactos na cadeia de fornecimento (CI/CD Seguro e Containers e Imagens)
 
 - Indexam a resolução de ameaças comuns (ASVS, CAPEC, OSC&R, et al)
 - Respondem, no contexto do desenvolvimento aplicaional, aos requisitos emergente de:

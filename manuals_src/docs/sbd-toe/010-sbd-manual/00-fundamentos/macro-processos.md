@@ -89,7 +89,7 @@ Aplica-se à **aplicação** (unidade de `CLA-001` e do inventário `CLA-008`), 
 ### Papéis {#papéis}
 
 - **Dono do processo:** AppSec Engineer — valida o modelo aplicado, ajusta o nível e aplica a matriz (Classificação, "Quem está envolvido").
-- **Participantes:** Developer e Scrum Master / Team Lead (propõem a classificação; aprovação L1); Arquitetos de Software (revêem exposição e fluxos); Product Owner (seleciona requisitos no *backlog*; aprova aceitação de risco); Gestão Executiva / CISO (aprovação L3); GRC / Compliance (inventário e rastreabilidade — Classificação, US-15); Quality Assurance (QA) (valida cumprimento por nível antes do *go-live* — Classificação, US-05).
+- **Participantes:** Developer e Tech Lead (propõem a classificação; o Tech Lead aprova em L1, `CLA-002`); Arquitetos de Software (revêem exposição e fluxos); Product Owner (seleciona requisitos no *backlog*; aprova aceitação de risco); Gestão Executiva / CISO (aprovação L3); GRC / Compliance (inventário e rastreabilidade — Classificação, US-15); Quality Assurance (QA) (valida cumprimento por nível antes do *go-live* — Classificação, US-05).
 
 ### Pontos de controlo {#pontos-de-controlo}
 
@@ -157,7 +157,7 @@ O requisito `ARC-015` (agente AI como *principal* isolado com *mandate*) pertenc
 
 ### Âmbito {#âmbito-1}
 
-Aplica-se à **aplicação** L2+ (os requisitos `THR-*` e a maior parte dos `TST-*` são L2+), à **alteração arquitetural significativa** (`THR-006`; Arquitetura Segura, US-06, US-11) e ao **componente AI/ML** (`THR-008`, `ARC-014`).
+Aplica-se à **aplicação** L2+ (os requisitos `THR-*` e a maior parte dos `TST-*` são L2+; a exceção é o `THR-003`, que em L1 pede LINDDUN em forma leve quando a aplicação trata dados pessoais), à **alteração arquitetural significativa** (`THR-006`; Arquitetura Segura, US-06, US-11) e ao **componente AI/ML** (`THR-008`, `ARC-014`).
 
 ### Gatilhos {#gatilhos-1}
 
@@ -203,7 +203,7 @@ Aplica-se à **aplicação** L2+ (os requisitos `THR-*` e a maior parte dos `TST
 - ***Gate* de consistência no CI/CD**: alteração relevante sem referência a *threat model* atualizado ou justificação aprovada — não bloqueante com alerta em L2, bloqueante em L3 (Threat Modeling, US-05).
 - **Revisão independente por AppSec antes do *go-live*** em L2+ (`THR-007`).
 - ***Gate* arquitetural antes do *go-live*** — conformidade ou bloqueio com desvios rastreáveis (Arquitetura Segura, US-12; checklist formal assinada em L3, `ARC-012`).
-- **Critérios de *release***: L2 bloqueia *High/Critical*; L3 nenhum crítico sem exceção formal (Testes de Segurança, US-07).
+- **Critérios de *release***: L2 bloqueia *High/Critical*; em L3, nenhum *Critical* em *release*, sem exceção (Testes de Segurança, US-07).
 
 ### Evidência esperada {#evidência-esperada-1}
 
@@ -230,7 +230,7 @@ Componentes AI/ML entram no mesmo laço com um *threat model* estendido (`THR-00
 
 ### Proporcionalidade L1–L3 {#proporcionalidade-l1l3-1}
 
-Em L1 aplicam-se as zonas de confiança (`ARC-001`), o SAST como *gate* (`DEV-003`) e a validação funcional de requisitos (`REQ-001`); o *threat modeling* formal e a rastreabilidade requisito → ameaça → teste começam em L2. Em L2 o *threat model* é obrigatório, revisto por AppSec antes do *go-live*, sincronizado com ADR, e o DAST corre em *staging*. Em L3 acrescem a revisão independente e PASTA em alto risco (Threat Modeling, US-14), a aprovação formal de arquitetura (`ARC-012`), a validação automática de topologia (`ARC-013`), IAST e *fuzzing* (`TST-009`, `TST-010`) e anotações rastreáveis no código (`DEV-009`).
+Em L1 aplicam-se as zonas de confiança (`ARC-001`), o SAST como *gate* (`DEV-003`) e a validação funcional de requisitos (`REQ-001`); o *threat modeling* formal e a rastreabilidade requisito → ameaça → teste começam em L2, com uma exceção: havendo dados pessoais, o LINDDUN em forma leve aplica-se já em L1 (`THR-003`). Em L2 o *threat model* é obrigatório, revisto por AppSec independente da equipa antes do *go-live* (`THR-007`), sincronizado com ADR, e o DAST corre em *staging*. Em L3 acresce PASTA ou equivalente em alto risco (Threat Modeling, US-14), a aprovação formal de arquitetura (`ARC-012`), a validação automática de topologia (`ARC-013`), IAST e *fuzzing* (`TST-009`, `TST-010`) e anotações rastreáveis no código (`DEV-009`).
 
 ### Referências cruzadas {#referências-cruzadas-1}
 
@@ -400,7 +400,7 @@ Aplica-se à **pessoa num papel** (colaborador, *owner* de segurança, aprovador
 3. **Exercer a autoridade dentro das alçadas**: os aprovadores são os da Política 05 §6, por nível e severidade; em L3 a medida compensatória é obrigatória — Governança e Contratação, `GOV-003`; processo canónico, "Alçadas de aprovação". Decisões fora de alçada escalam de forma definida e rastreável.
 4. **Excecionar pelo processo canónico** em seis passos — identificação, justificação técnica, avaliação de impacto, medidas compensatórias, aprovação formal, registo e ativação da monitorização — com os campos obrigatórios, a cadeia de autoridade (quem pediu, quem avaliou, quem aprovou) e prazo máximo de 90 dias; aprovações tácitas são inválidas; exceção expirada sem renovação é não conformidade — Governança e Contratação, `GOV-004`, `GOV-005`, processo canónico; Requisitos de Segurança, US-03. Quem pede a exceção não a aprova: requerente e aprovador são pessoas distintas, e a cadeia de autoridade regista as duas.
 5. **Aplicar as especificidades por domínio**, sem substituir o processo: identificação pelo ID canónico do catálogo ([Requisitos de Segurança](/sbd-toe/sbd-manual/requisitos-seguranca/addon/gestao-excecoes)); ADR com aceitação de risco e registo na matriz de rastreabilidade ([Arquitetura Segura](/sbd-toe/sbd-manual/arquitetura-segura/addon/excecoes)); registo YAML com aprovador e validade verificado no *pipeline* ([Dependências (SBOM, SCA) (05)](/sbd-toe/sbd-manual/dependencias-sbom-sca/addon/excecoes-e-aceitacao-risco)); marcações SAST não substituem a aprovação formal ([Desenvolvimento Seguro (06)](/sbd-toe/sbd-manual/desenvolvimento-seguro/addon/excecoes-e-justificacoes)); exceção ativa visível nos logs e metadados do *pipeline* ([CI/CD Seguro (07)](/sbd-toe/sbd-manual/cicd-seguro/addon/controle-excecoes-visibilidade)); exceção expirada bloqueia automaticamente o *pipeline* ([Infraestrutura como Código (08)](/sbd-toe/sbd-manual/iac-infraestrutura/addon/gestao-excecoes)); desativação global de uma *policy* é sempre não conforme ([Containers e Imagens (09)](/sbd-toe/sbd-manual/containers-imagens/addon/excecoes-containers)); *break-glass* com aprovação *post-facto* em 24h ([Deploy Seguro (11)](/sbd-toe/sbd-manual/deploy-seguro/addon/excecoes-deploy)); silenciamento com data de fim obrigatória e retenção de logs com prazo ditado pelo risco regulatório ([Monitorização e Operações (12)](/sbd-toe/sbd-manual/monitorizacao-operacoes/addon/excecoes-operacoes)).
-6. **Mandatar automatismos e agentes**: *mandate* em VCS com identidade, nível, *scope*, *tools*, ambientes, *owner*, *approver*, *kill-switch* e janela de validade; aprovação por nível — A1 Scrum Master / Team Lead; A2 + AppSec Engineer; A3 + GRC / Compliance; A4 Gestão Executiva / CISO em assinatura formal; *kill-switch* exercitado antes da ativação e periodicamente; mudança de nível reabre o ciclo — Requisitos de Segurança, `REQ-AGN-001..004`, US-15; Arquitetura Segura, `ARC-015`. Revisão humana e validação técnica independente não são desativáveis por "confiança na ferramenta" (Requisitos de Segurança, regras mínimas de governação).
+6. **Mandatar automatismos e agentes**: *mandate* em VCS com identidade, nível, *scope*, *tools*, ambientes, *owner*, *approver*, *kill-switch* e janela de validade; aprovação por nível — A1 Tech Lead; A2 + AppSec Engineer; A3 + GRC / Compliance; A4 Gestão Executiva / CISO em assinatura formal; *kill-switch* exercitado antes da ativação e periodicamente; mudança de nível reabre o ciclo — Requisitos de Segurança, `REQ-AGN-001..004`, US-15; Arquitetura Segura, `ARC-015`. Revisão humana e validação técnica independente não são desativáveis por "confiança na ferramenta" (Requisitos de Segurança, regras mínimas de governação).
 7. **Governar terceiros**: validação e cláusulas proporcionais antes do *onboarding*; preparação técnica e formação pré-acesso com acesso real concedido só depois; revisão periódica de acesso com remoção no próprio dia do que não é necessário; *offboarding* — Governança e Contratação, `GOV-006`, `GOV-007`, `GOV-013`, `GOV-014`, US-15, US-16, US-19, US-17.
 8. **Reter a evidência da decisão**: artefactos referenciáveis e cadeia de autoridade verificável (`GOV-009`); registo consolidado por aplicação que liga risco → requisitos → exceções → fornecedores → *owner* (`GOV-008`) — Governança e Contratação.
 
@@ -414,7 +414,7 @@ Aplica-se à **pessoa num papel** (colaborador, *owner* de segurança, aprovador
 ### Papéis {#papéis-3}
 
 - **Dono do processo:** GRC / Compliance — garante que exceções são registadas, aprovadas e temporárias, e que a cadeia de autoridade é verificável; consolida o registo organizacional.
-- **Participantes:** Gestão Executiva / CISO (responsabilidade final pela governação; aprovação nas alçadas da Política 05 §6; *mandate* A4); AppSec Engineer (avaliação de risco na cadeia de autoridade; aprovação técnica; *approver* A2+); Scrum Master / Team Lead (responsável técnico em L1; *approver* A1); Product Owner (aceitação de risco; define os critérios de aceitação da *release*); Security Champion (*owner* de segurança por aplicação; em função de RH, preparação de terceiros pré-acesso); Developer (proponente de exceção); Fornecedores / Terceiros (cumprem cláusulas, entregam evidência, submetem-se a validação); Auditores Internos e Externos (verificam a cadeia de autoridade retida).
+- **Participantes:** Gestão Executiva / CISO (responsabilidade final pela governação; aprovação nas alçadas da Política 05 §6; *mandate* A4); AppSec Engineer (avaliação de risco na cadeia de autoridade; aprovação técnica; *approver* A2+); Tech Lead (responsável técnico em L1; *approver* A1); Product Owner (aceitação de risco; define os critérios de aceitação da *release*); Security Champion (*owner* de segurança por aplicação; em função de RH, preparação de terceiros pré-acesso); Developer (proponente de exceção); Fornecedores / Terceiros (cumprem cláusulas, entregam evidência, submetem-se a validação); Auditores Internos e Externos (verificam a cadeia de autoridade retida).
 
 ### Pontos de controlo {#pontos-de-controlo-3}
 

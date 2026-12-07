@@ -44,15 +44,15 @@ A organização exige **SBOM atualizado** dos componentes entregues e verifica-o
 A organização exige **validação de vulnerabilidades e assinatura digital** nos módulos IaC e imagens fornecidos, e verifica-as antes da promoção.
 
 ### Cap. 13 - Formação e Onboarding {#cap-13---formação-e-onboarding}
-A organização exige e regista a **formação mínima obrigatória** antes de conceder acesso a sistemas ou dados (NIS2/DORA compliance).
+A organização exige e regista a **formação mínima** antes de conceder acesso a sistemas ou dados (NIS2/DORA compliance): obrigatória a partir de L2; em L1 recomendada, com termo de responsabilidade obrigatório.
 
-**Requisitos associados:**
+**User Stories:**
 - [US-13: Operacionalização de Formação de Terceiros](/sbd-toe/sbd-manual/formacao-onboarding/aplicacao-lifecycle#us-13---operacionalização-de-formação-de-terceiros) - Receber formação obrigatória (GRC / Compliance / Gestão Executiva responsável por garantir)
 
 ### Cap. 14 - Governança e Contratação {#cap-14---governança-e-contratação}
 A organização fixa as **cláusulas contratuais de segurança**, valida o fornecedor antes do onboarding, monitoriza a conformidade ao longo do contrato e executa o offboarding formal no fim.
 
-**Requisitos associados:**
+**User Stories:**
 - [US-03: Validação contínua de fornecedores](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-03---validação-contínua-de-fornecedores) - GRC valida conformidade
 - [US-15: Preparação Técnica e Validação de Contractors pré-Acesso](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-15---preparação-técnica-e-validação-de-contractors-pré-acesso) - Security Champion + RH / PeopleOps executam preparação
 - [US-17: Offboarding Seguro de Contractors e Rescisão de Fornecedores](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-17---offboarding-seguro-de-contractors-e-rescisão-de-fornecedores) - Security Champion + RH / PeopleOps + DevOps / SRE executam offboarding

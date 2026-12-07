@@ -154,6 +154,27 @@ Um modelo recebe no contexto, além do pedido do utilizador e do *system prompt*
 
 Esta secção complementa as [trust zones em arquitecturas AI/ML](#ai-ml) e os [boundary controls para prompt injection](#boundary-controls-para-prompt-injection).
 
+O diagrama mostra a fronteira única: o pedido e as instruções entram no contexto pelo seu canal, e tudo o que vem das fontes de conhecimento passa pela mesma fronteira, com proveniência, integridade e autorização na recuperação, e entra como conteúdo não confiável. O próprio agente escreve na memória e recebe as respostas das ferramentas que invoca, e é por isso que essas fontes também passam pela fronteira.
+
+```mermaid
+flowchart LR
+  subgraph F["Fontes de conhecimento"]
+    direction TB
+    f1["Índice vectorial (RAG)"]
+    f2["Grafo de conhecimento"]
+    f3["Memória entre sessões"]
+    f4["Skills e ficheiros de instruções"]
+    f5["Respostas de ferramentas"]
+  end
+  F --> B{{"Fronteira única:<br/>proveniência, integridade,<br/>autorização na recuperação"}}
+  B --> C["Contexto do modelo:<br/>conteúdo não confiável,<br/>separado das instruções"]
+  U["Pedido do utilizador"] --> C
+  S["System prompt e instruções"] --> C
+  C --> A["Agente"]
+  A -->|"escreve"| f3
+  A -->|"invoca ferramentas"| f5
+```
+
 #### Os controlos comuns a todas as fontes {#fontes-conhecimento-controlos}
 
 - **Conteúdo não confiável por desenho.** O que vem de uma fonte de conhecimento entra no contexto separado das instruções (`system` / `user` / `retrieved_context`), nunca concatenado com elas, e não pode alargar o que o agente está autorizado a fazer.
@@ -327,9 +348,9 @@ Na compra, o fornecedor declara como se troca o mecanismo da raiz de confiança 
 - Histórias: [04-US-19 — Troca delimitada](./aplicacao-lifecycle#us-19), [12-US-22 — Migração de dados protegidos](/sbd-toe/sbd-manual/monitorizacao-operacoes/aplicacao-lifecycle#us-22), [05-US-17 — CBOM](/sbd-toe/sbd-manual/dependencias-sbom-sca/aplicacao-lifecycle#us-17).
 - Que algoritmos escolher: [lista de referência de primitivas](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-referencia-primitivas).
 
-### Caso prático: frota de contadores inteligentes {#caso-pratico-contadores-inteligentes}
+### Um exemplo: frota de contadores inteligentes {#caso-pratico-contadores-inteligentes}
 
-Uma empresa de distribuição de energia tem uma frota de contadores inteligentes, e cada contador fica no terreno 15 a 20 anos. O exemplo mostra a avaliação do [`ENC-010`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc) e as três capacidades, preparação, agilidade e resiliência ([explicadas aqui](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-referencia-primitivas#preparação-agilidade-e-resiliência)).
+O problema deste exemplo repete-se em muitos sectores, e as [outras situações](#outras-situacoes-mesmo-problema) vêm logo a seguir. Uma empresa de distribuição de energia tem uma frota de contadores inteligentes, e cada contador fica no terreno 15 a 20 anos. O exemplo mostra a avaliação do [`ENC-010`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc) e as três capacidades, preparação, agilidade e resiliência ([explicadas aqui](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-referencia-primitivas#preparação-agilidade-e-resiliência)).
 
 Ficam no âmbito as aplicações que gerem os equipamentos (o sistema central de contadores, o servidor de actualização de *firmware* e as aplicações SCADA) e o *firmware* assinado, como artefacto de software. A rede OT e a PKI da organização ficam fora do âmbito do Manual. As normas de protocolo do sector, como a IEC 62351 (segurança de protocolos como o IEC 61850 e o DNP3), e o OCPP e a ISO 15118 nos carregadores de veículos eléctricos, dizem como cada protocolo usa a criptografia, e o Manual não lhes acrescenta obrigações.
 
@@ -357,6 +378,18 @@ Para os contadores novos, o caderno de encargos pede raiz dupla ou assinatura de
 5. Comunicação: as notificações seguem a [Política 32 §6](/sbd-toe/assets/policies/policy-irp#6-notificação-regulatória). A distribuição de electricidade está entre os sectores do anexo I da NIS2.
 
 Neste caso as três capacidades ligam-se: a preparação deu o plano, a agilidade comprada com os contadores novos é o que permite responder ao incidente e, nos contadores antigos, que não a têm, a resposta é conter e substituir.
+
+### Outras situações com o mesmo problema {#outras-situacoes-mesmo-problema}
+
+Os contadores são um exemplo entre vários. O problema é o mesmo sempre que um equipamento ou um dado tem de continuar a valer muitos anos depois de o algoritmo envelhecer, e o que muda de caso para caso é o tempo que demora a trocar o mecanismo e quem o pode trocar:
+- **Equipamentos médicos ligados:** ficam em uso muitos anos, e uma actualização de *firmware* passa por validação e, muitas vezes, por nova avaliação do dispositivo, o que torna lenta a troca de algoritmo.
+- **Terminais de pagamento:** as chaves e os certificados seguem as regras dos esquemas de pagamento, a troca é coordenada com o banco adquirente e com o fabricante, e os terminais estão espalhados pelo comércio.
+- **Veículos e componentes automóveis:** o *firmware* assinado e as comunicações entre unidades de controlo têm de valer durante a vida do veículo, e as actualizações dependem do fabricante, da oficina ou da actualização à distância, quando o veículo a suporta.
+- **Sinalização ferroviária e controladores industriais:** são equipamentos certificados para segurança funcional, com janelas de manutenção raras, e qualquer alteração ao *firmware* obriga a voltar a verificar o equipamento.
+- **Cartões e documentos de identificação:** o *chip* é emitido com algoritmos fixos, que só mudam quando o documento é reemitido.
+- **Arquivos e assinaturas de longa duração:** contratos, registos e documentos assinados têm de ser verificáveis durante décadas, o que obriga a renovar as assinaturas ou os carimbos temporais antes de o algoritmo deixar de ser seguro.
+
+Em todas, a avaliação do [`ENC-010`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc) e as três capacidades lêem-se como no exemplo dos contadores.
 
 ---
 

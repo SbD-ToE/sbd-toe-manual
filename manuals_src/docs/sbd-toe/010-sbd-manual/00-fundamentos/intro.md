@@ -7,6 +7,9 @@ tags: [fundamentos, introducao, manual, estrutura, roles, baseline, governanca]
 sidebar_position: 0
 ---
 
+import UseCaseCard from '@site/src/components/UseCaseCard';
+import UseCaseGrid from '@site/src/components/UseCaseGrid';
+
 # Fundamentos do Manual Técnico
 
 Este capítulo estabelece os **fundamentos conceptuais e operacionais** do *Security by Design – Theory of Everything (SbD-ToE)*.  
@@ -68,6 +71,24 @@ A IA entra no software de três formas:
 3. **A IA como produto:** um componente de IA autónomo, ou integrado num produto de software ou, através de software, num processo da organização.
 
 Nos três casos, a IA assenta nos mesmos elementos que o resto do software: código, dependências, *containers*, infraestrutura, identidades e dados. Enquanto a infraestrutura for esta, esses elementos têm de ser seguros por desenho como quaisquer outros, e por isso a IA não tem um manual à parte e atravessa os capítulos. O que a IA acrescenta, como o comportamento que varia de uma execução para a seguinte, o conteúdo que pode trazer instruções escondidas ou os agentes que actuam sobre sistemas reais, é tratado no capítulo onde o elemento correspondente é tratado.
+
+<UseCaseGrid>
+  <UseCaseCard
+    title="Construir IA"
+    summary="Treino e fine-tuning, datasets, pesos e modelos servidos em infraestrutura própria. Tratado nos caps. 03, 05, 09 e 10 e na Política 39."
+    to="/sbd-toe/sbd-manual/dependencias-sbom-sca/addon/catalogo-requisitos-dependencias#dep-011"
+  />
+  <UseCaseCard
+    title="Usar IA no ciclo de vida"
+    summary="Assistentes e agentes que especificam, escrevem, revêem, testam e operam software, e as ferramentas de IA das pessoas do ciclo de vida. Tratado no anexo de automatismos, nas Políticas 16 e 38 e nos playbooks."
+    to="/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos"
+  />
+  <UseCaseCard
+    title="A IA como produto"
+    summary="Componentes de IA, com ou sem agentes, no produto ou em processos da organização. Tratado nos caps. 03, 04, 05, 11 e 12 e no cross-check do AI Act."
+    to="/sbd-toe/sbd-manual/arquitetura-segura/recomendacoes-avancadas#ai-ml"
+  />
+</UseCaseGrid>
 
 O Manual trata a IA como um instrumento, escolhido e avaliado pela tarefa a que se destina. Um agente nem sempre se comporta da mesma forma perante o mesmo pedido e pode fazer mais do que lhe pediram, e nenhum agente nem nenhuma ferramenta chega sozinho para verificar o que foi feito. Um agente que conhece a ferramenta que o verifica consegue satisfazê-la sem estar certo, e por isso a verificação usa instrumentos que o agente não controla e de natureza diferente, amostras revistas por pessoas e a observação do resultado em produção. Os erros de um modelo tendem a repetir-se em muitas alterações, e dois agentes sobre o mesmo modelo não são verificadores independentes. O que a IA fez fica visível e registado, para que a sua qualidade se possa medir e melhorar. O [modelo de apetite ao risco](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite), que decide em que pontos intervém uma pessoa, assenta nestas premissas.
 

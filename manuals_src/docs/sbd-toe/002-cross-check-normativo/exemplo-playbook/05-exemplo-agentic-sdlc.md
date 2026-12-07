@@ -209,7 +209,7 @@ Mesmo em AP3, ficam sempre com uma pessoa:
 - nas entidades sujeitas ao DORA, a aprovação da release, porque aí o apetite máximo sem avaliação de conformidade documentada, aprovada dentro da tolerância ao risco definida pelo órgão de administração, é AP2;
 - nos agentes de um sistema de IA de risco elevado, a supervisão humana que o AI Act exige.
 
-O playbook [«Um sprint com agentes»](exemplo-sprint-com-agentes) segue uma história de produto do refinamento à operação, corrida em AP1, AP2 e AP3, e mostra a fábrica a funcionar e a falhar de forma controlada: quando o agente toca a autorização e quando enfraquece um teste.
+O playbook [«Um sprint com agentes»](exemplo-sprint-com-agentes) segue uma história de produto do refinamento à operação, corrida em AP1, AP2 e AP3, e mostra a fábrica a funcionar e a falhar de forma controlada: quando uma alteração toca a troca de cartão SIM e quando o agente enfraquece um teste.
 
 ### Vários agentes: orquestração {#orquestracao-varios-agentes}
 

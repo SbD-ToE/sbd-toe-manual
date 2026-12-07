@@ -135,7 +135,7 @@ Visão geral, estrutura e instruções de uso
 ---
 
 ### 7. **[Um sprint com agentes](exemplo-sprint-com-agentes)** {#7-um-sprint-com-agentes}
-**O que aborda:** Uma história de produto seguida ao longo de um sprint, do refinamento à operação, com a IA em cada momento, corrida em AP1, AP2 e AP3; o que acontece quando o agente toca a autorização e quando enfraquece um teste
+**O que aborda:** Uma história de produto seguida ao longo de um sprint, do refinamento à operação, com a IA em cada momento, corrida em AP1, AP2 e AP3; o que acontece quando uma alteração toca a troca de cartão SIM e quando o agente enfraquece um teste; cenário fictício de um operador de telecomunicações
 
 **Relacionado com (SbD-ToE):**
 - [Cap. 02 - Apetite ao risco e especificação para implementação por agente](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite)

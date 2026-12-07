@@ -90,6 +90,7 @@ Desenhar **pipelines com scanners, gates e assinaturas** de release, garantindo 
 - [US-05: Isolamento de runners](/sbd-toe/sbd-manual/cicd-seguro/aplicacao-lifecycle#us-05---isolamento-de-runners) - Runners ephemerais e segregados
 - [US-06: Assinatura e proveniência](/sbd-toe/sbd-manual/cicd-seguro/aplicacao-lifecycle#us-06---assinatura-e-proveniência) - Confiança em artefactos
 - [US-13: Validação de integridade de imagens base](/sbd-toe/sbd-manual/cicd-seguro/aplicacao-lifecycle#us-13---validação-de-integridade-de-imagens-base) - Proteção contra supply chain
+- [US-24: Agente que altera o pipeline ou os próprios *guardrails*](/sbd-toe/sbd-manual/cicd-seguro/aplicacao-lifecycle#us-24) - Classe sensível: revisão humana; agente sem escrita directa
 
 ### Cap. 08 - IaC {#cap-08---iac}
 Aplicar **enforcement de políticas** em IaC com *policy-as-code*, validando conformidade antes do deployment.
@@ -102,6 +103,7 @@ Aplicar **enforcement de políticas** em IaC com *policy-as-code*, validando con
 - [US-09: Assinatura e Proveniência de artefactos IaC](/sbd-toe/sbd-manual/iac-infraestrutura/aplicacao-lifecycle#us-09---assinatura-e-proveniência-de-artefactos-iac) - Integridade ponta-a-ponta
 - [US-10: Gestão de segredos e identidades para IaC](/sbd-toe/sbd-manual/iac-infraestrutura/aplicacao-lifecycle#us-10---gestão-de-segredos-e-identidades-para-iac) - OIDC com permissões mínimas
 - [US-12: Rollback e salvaguarda de destroy](/sbd-toe/sbd-manual/iac-infraestrutura/aplicacao-lifecycle#us-12---rollback-e-salvaguarda-de-destroy) - Pontos de restauração
+- [US-20: Agente que aplica IaC](/sbd-toe/sbd-manual/iac-infraestrutura/aplicacao-lifecycle#us-20) - `apply` só pelo pipeline; IAM, rede e `destroy` sempre com aprovação humana
 
 ### Cap. 09 - Containers e Imagens {#cap-09---containers-e-imagens}
 Executar scanners de vulnerabilidades em cada build, validar execuções com políticas formais (OPA/Kyverno), gerar SBOM automaticamente, impor allowlist de registries e digest SHA256, proibir credenciais estáticas, aplicar RBAC mínimo e NetworkPolicy, manter catálogo de Golden Images.

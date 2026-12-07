@@ -26,7 +26,7 @@ Esta política aplica-se a **qualquer agente AI** em uso operacional na organiza
 - Agentes de operação (remediação de alertas, *moderation*, manutenção automatizada)
 - Agentes de produto que actuam em sistemas internos por instrução de utilizador final
 
-O âmbito é o do [anexo de automatismos](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#-âmbito-e-enquadramento): agentes que executam acções, no SDLC ou no produto. O mandato de um agente não pode exceder o apetite ao risco declarado para a aplicação em que actua ([«Apetite»]({AP})).
+O âmbito é o do [anexo de automatismos](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#-âmbito-e-enquadramento): agentes que executam acções, no SDLC ou no produto. O mandato de um agente não pode exceder o apetite ao risco declarado para a aplicação em que actua ([«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite)).
 
 Não está no âmbito:
 - Uso A0 (consulta sem execução), que continua coberto pela Policy 16 secções 1–10

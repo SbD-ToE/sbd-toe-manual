@@ -201,13 +201,13 @@ Para sistemas A2+ que invocam *tools* a partir de contexto RAG, esta camada da *
 
 ### Nota sobre sistemas multi-agente {#nota-sobre-sistemas-multi-agente}
 
-*Frameworks* de orquestração multi-agente (*LangGraph*, *CrewAI*, *AutoGen*, *orchestrator → executor → reviewer* construídos sobre SDKs próprios) tornaram-se comuns durante 2024–2025 e continuam em evolução rápida. Não se escreve uma secção dedicada porque o espaço de soluções **ainda não estabilizou** — convenções de *agent-to-agent communication*, *trust delegation* entre agentes e supervisão hierárquica variam significativamente entre *frameworks*. O princípio operacional é, no entanto, estável:
+Um sistema multi-agente reparte o trabalho entre um orquestrador, agentes executores e verificadores, que delegam tarefas uns nos outros. A comunicação entre agentes, a delegação de confiança e a supervisão hierárquica ainda não têm um padrão estável, e por isso o Manual não fixa um. Os princípios operacionais são, no entanto, estáveis:
 
 - **Cada agente no sistema é um *principal* distinto** ([`ARC-015`](./addon/catalogo-requisitos-arquitetura#arc-015)) com identidade, *mandate* (Policy 38) e nível A0–A4 próprios. Um orquestrador não "empresta" as suas credenciais a um sub-agente.
 - ***Trust delegation* explícita** — quando um agente invoca outro, a chamada é tratada como *tool call* (auditada por [`OPS-012`](../monitorizacao-operacoes/addon/catalogo-requisitos-operacoes#ops-012)), com `intent` declarado quando destrutiva.
 - ***Out-of-band approval* no agente que executa**, não no orquestrador — a aprovação humana é exigida no ponto onde a acção destrutiva acontece, não no ponto onde foi decidida.
 
-Quando os padrões multi-agente estabilizarem (provavelmente 2026–2027), será revisitado para extrair uma secção dedicada com base na prática operacional acumulada.
+A orientação completa, com a confiança entre agentes, a independência do verificador e o lugar do humano em cada grau de agentificação, está no [exemplo de playbook *Agentic SDLC*](/sbd-toe/cross-check-normativo/exemplo-playbook/exemplo-agentic-sdlc#orquestracao-varios-agentes).
 
 ---
 

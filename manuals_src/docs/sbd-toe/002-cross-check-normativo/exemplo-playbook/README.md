@@ -116,7 +116,25 @@ Visão geral, estrutura e instruções de uso
 
 ---
 
-### 6. **05-exemplo-rto-rpo.md** *(próximo a criar)* {#6-05-exemplo-rto-rpomd-próximo-a-criar}
+### 6. **[Agentic SDLC ponta-a-ponta](exemplo-agentic-sdlc)** {#6-agentic-sdlc-ponta-a-ponta}
+**O que aborda:** O processo de desenvolvimento seguro quando agentes de IA executam acções, do mandato ao *kill-switch*; os graus de agentificação do SDLC; o apetite ao risco (onde está o humano) e a fábrica sem intervenção humana por alteração
+
+**Relacionado com (SbD-ToE):**
+- [Cap. 02 - Governação de automatismos, níveis A0–A4 e apetite ao risco](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos)
+- [Política 38 - Mandatos de agentes](/sbd-toe/assets/policies/policy-mandates-agentes)
+
+**Abstenção deliberada coberta:**
+- ❌ O manual NÃO prescreve ferramentas, *frameworks* de orquestração nem um grau de apetite
+- ✓ Exemplo: Paragens por capítulo para um agente de auditoria de PR (A2)
+- ✓ Exemplo: Que regras se aplicam em cada grau de agentificação, e que preparação pede cada grau de apetite
+
+**Quando usar:**
+- Adoptando um agente no SDLC ou no produto
+- Decidindo quanto do processo entregar a agentes
+
+---
+
+### 7. **06-exemplo-rto-rpo.md** *(próximo a criar)* {#7-06-exemplo-rto-rpomd-próximo-a-criar}
 **O que aborda:** Definição de RTO/RPO por app
 
 **Relacionado com (SbD-ToE):**
@@ -134,7 +152,7 @@ Visão geral, estrutura e instruções de uso
 
 ---
 
-### 7. **06-exemplo-roadmap-adaptado.md** *(próximo a criar)* {#7-06-exemplo-roadmap-adaptadomd-próximo-a-criar}
+### 8. **07-exemplo-roadmap-adaptado.md** *(próximo a criar)* {#8-07-exemplo-roadmap-adaptadomd-próximo-a-criar}
 **O que aborda:** Roadmaps adaptados a diferentes cenários
 
 **Relacionado com (SbD-ToE):**

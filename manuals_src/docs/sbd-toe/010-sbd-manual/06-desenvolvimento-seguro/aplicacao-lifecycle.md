@@ -832,6 +832,56 @@ Como **Scrum Master / Team Lead**, quero **que a Definition of Done da equipa in
 
 ---
 
+### US-18 - Revisão independente de PR escrito por agente {#us-18}
+
+Um agente escreve depressa, e um PR escrito por agente parece sempre bem escrito. O risco está em ninguém ser, de facto, independente de quem o escreveu.
+
+**Contexto.** Quando um agente abre PRs (grau A1 ou A2), as regras da revisão de código continuam a valer: a self-review é proibida ([Política 15 §5.2](/sbd-toe/assets/policies/policy-revisao-codigo#52-self-review)) e quem escreve não aprova (incompatibilidade INC-01 dos [papéis](/sbd-toe/sbd-manual/fundamentos/roles-responsabilidades/intro)). Com agentes, isto tem três consequências práticas. Primeira: o agente que escreveu não aprova nem faz *merge* do seu PR, e a sua identidade não tem essa permissão no ramo protegido. Segunda: o *owner* do agente não é revisor independente dos PRs do seu agente quando é ele quem pede o trabalho. Terceira: um segundo agente pode verificar, mas não substitui a revisão humana do apetite AP1. O volume de PRs que os agentes geram cansa os revisores; a resposta não é rever menos sem regra, é declarar apetite AP2 ou AP3 com a preparação que o sustenta ([anexo de automatismos, «Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite)).
+
+:::userstory
+**História.**
+Como **Tech Lead**, quero que cada PR escrito por um agente seja revisto por alguém independente do autor, com o ramo protegido contra a aprovação e o *merge* pelo próprio agente, para que a revisão continue a ser um controlo e não um carimbo.
+
+**Critérios de aceitação (BDD).**
+- **Dado** um PR aberto por um agente
+  **Quando** é submetido para *merge*
+  **Então** está marcado como escrito por agente (identidade do agente e mandato), e a aprovação vem de uma pessoa que não é o agente nem quem lhe pediu o trabalho
+- **Dado** a identidade de um agente
+  **Quando** tenta aprovar ou fazer *merge* de um PR no ramo protegido
+  **Então** a plataforma recusa, porque a identidade do agente não tem essa permissão
+- **Dado** uma aplicação com apetite AP2 ou AP3 declarado para a classe de alteração, com a preparação verificada
+  **Quando** o PR do agente não toca em nenhuma classe sensível e passa os gates e o verificador independente
+  **Então** segue a regra do apetite: entra na amostra para revisão humana (AP2) ou faz *merge* ao abrigo dos critérios aprovados, com a amostra revista depois (AP3)
+- **Dado** um PR do agente que toca numa classe sensível
+  **Quando** é submetido
+  **Então** tem revisão humana, seja qual for o apetite declarado
+
+**Checklist.**
+- [ ] PRs de agentes identificados (identidade do agente, referência ao mandato)
+- [ ] Protecção do ramo: a identidade do agente não aprova nem faz *merge*
+- [ ] Revisor independente do agente e de quem pediu o trabalho
+- [ ] Verificador automático distinto do agente autor, quando usado
+- [ ] Classes sensíveis sempre com revisão humana
+- [ ] Em AP2/AP3: amostragem definida e registo da amostra revista
+
+:::
+
+**Artefactos & evidências.** Configuração da protecção do ramo e das permissões da identidade do agente; PRs com a marca de autoria do agente; registo de revisão com o revisor; em AP2/AP3, registo da amostra.
+
+**Proporcionalidade L1–L3.**
+| L1 | L2 | L3 |
+|----|----|----|
+| Obrigatório quando há agentes a abrir PRs: protecção do ramo e revisor distinto do agente | Idem + revisor independente de quem pediu o trabalho; verificador distinto do autor | Idem + revisão com AppSec nas classes sensíveis (Política 15 §2) |
+
+**Integração no SDLC.**
+| Fase | Trigger | Responsável | SLA |
+|------|---------|-------------|-----|
+| Desenvolvimento | Agente abre um PR | Tech Lead | Antes do *merge* |
+
+**Ligações úteis.** [Política 15 — Revisão de código](/sbd-toe/assets/policies/policy-revisao-codigo) · [`DEV-004`, `DEV-006`](/sbd-toe/sbd-manual/desenvolvimento-seguro/addon/catalogo-requisitos-desenvolvimento#catálogo-dev---desenvolvimento-seguro) · [Graus de agentificação (playbook)](/sbd-toe/cross-check-normativo/exemplo-playbook/exemplo-agentic-sdlc#graus-de-agentificacao)
+
+---
+
 ## 📦 Artefactos Esperados {#-artefactos-esperados}
 
 | Artefacto                  | Evidência auditável                                      |
@@ -872,6 +922,7 @@ Como **Scrum Master / Team Lead**, quero **que a Definition of Done da equipa in
 | Padrões Perigosos (US-13) | Críticos + High | Críticos + High | Completo + educação |
 | Métricas & Conformidade (US-14) | Recomendado | Com alertas | Contínuo + SLA |
 | Definition of Done (US-17) | Recomendado: requisitos mínimos do nível (Cap. 02) | Recomendado: requisitos mínimos do nível (Cap. 02) | Recomendado: requisitos mínimos do nível (Cap. 02) |
+| PR escrito por agente (US-18) | Protecção do ramo; revisor distinto do agente | + revisor independente de quem pediu; verificador distinto | + AppSec nas classes sensíveis |
 
 ---
 

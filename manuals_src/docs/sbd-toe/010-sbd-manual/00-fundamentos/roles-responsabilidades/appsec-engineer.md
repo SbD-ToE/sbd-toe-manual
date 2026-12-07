@@ -86,6 +86,7 @@ Aplicar **gates distintos por L1-L3** e garantir scanners de containers/SBOM em 
 - [US-07: Gates por risco (separação sinal/decisão)](/sbd-toe/sbd-manual/cicd-seguro/aplicacao-lifecycle#us-07---gates-por-risco-separação-sinaldecisão) - Segurança proporcional
 - [US-08: Cobertura ampliada (containers e SBOM)](/sbd-toe/sbd-manual/cicd-seguro/aplicacao-lifecycle#us-08---cobertura-ampliada-containers-e-sbom) - Containers e SBOM
 - [US-11: Testes de segurança dinâmicos (DAST)](/sbd-toe/sbd-manual/cicd-seguro/aplicacao-lifecycle#us-11---testes-de-segurança-dinâmicos-dast) - Validação comportamental
+- [US-24: Agente que altera o pipeline ou os próprios *guardrails*](/sbd-toe/sbd-manual/cicd-seguro/aplicacao-lifecycle#us-24) - Classe sensível: revisão humana; agente sem escrita directa
 
 ### Cap. 08 - IaC e Infraestrutura {#cap-08---iac-e-infraestrutura}
 Governar **módulos IaC com origem confiável**, aplicar enforcement automático de políticas, auditar drift periodicamente.

@@ -8,16 +8,16 @@ sidebar_position: 3
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/00-fundamentos/roles-responsabilidades/qa.md
-  source_sha256: 97c6625139b1585e53d2467160a6b5214c548e0efd8ddd75b4bfe344a105404b
-  source_commit: ab0e9e052026b460346119034c613ffca94c4259
-  target_sha256: 125a977d5f98c8bb8b8a2def97411ea8d2c4c6c69316095f9103a691cbc86207
+  source_sha256: 017638207a7a6d0e44403f98dca1ef957f98e5d5c8bb8b926a0b66e3f6149098
+  source_commit: 4f2546416206eca7f725f6aa11413bd5cbd8e8b8
+  target_sha256: b6937a5f9561ca41ca841686129fc32038aed07008c9056c59eca9793850ab85
   engine: claude-opus-5-5
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
+  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [chapter_role, requirement_runtime, risk_level, sbdtoe_sbd, slug_threat_modeling, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 9b63c3ff1edb0c51613c103b7715233e0a9589bc82028edecbc3bcaa45e2371b
-  translated_at: 2026-11-27T19:36:49Z
-  stamped_at: 2026-11-27T19:36:49Z
+  translated_at: 2026-12-07T13:20:29Z
+  stamped_at: 2026-12-07T13:20:29Z
   reviewed_by: null
 ---
 
@@ -87,6 +87,7 @@ Run authenticated dynamic tests, fuzzing on critical endpoints and IAST instrume
 - [US-03: Authenticated DAST in Staging](/sbd-toe/sbd-manual/testes-seguranca/aplicacao-lifecycle#us-03---dast-autenticado-em-staging) - Detect vulnerabilities exploitable at runtime
 - [US-06: Fuzzing targeted at critical APIs](/sbd-toe/sbd-manual/testes-seguranca/aplicacao-lifecycle#us-06---fuzzing-dirigido-a-apis-críticas) - Detect flaws invisible to conventional tests
 - [US-09: IAST with Instrumentation in Staging](/sbd-toe/sbd-manual/testes-seguranca/aplicacao-lifecycle#us-09---iast-com-instrumentação-em-staging) - Observe insecure calls at runtime
+- [US-24: Criteria an agent cannot get around](/sbd-toe/sbd-manual/testes-seguranca/aplicacao-lifecycle#us-24) - Protected existing tests and test strength measured under AP3 (with DevOps / SRE)
 
 ### Ch. 11 - Secure Deployment {#cap-11---deploy-seguro}
 Validate releases in **staging with a segregated environment**, controlled data and functional + security tests. Run technical validations with risk-conditional gates.

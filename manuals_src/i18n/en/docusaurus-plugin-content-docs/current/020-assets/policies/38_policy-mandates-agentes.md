@@ -8,16 +8,16 @@ sidebar_position: 38
 translation:
   source_locale: pt
   source_path: 020-assets/policies/38_policy-mandates-agentes.md
-  source_sha256: 3d02418b4cb64e261c5ab715eaa0d7574f904a6350d8393ff799e5089e90a19b
-  source_commit: 7684f5b2b21f033cd7595572e2ecc00cab926d6d
-  target_sha256: 0e9f3962efd4314b098117a7af5d65a1ed56bf687f5ce2dd3ae7da4cf81e1d4a
+  source_sha256: 0fec41e69024b5d8f5ca367cd9de19a7bbeb095ee943ced9c5a1cd868d6bfcdd
+  source_commit: 81ac233344eb044723fc8f3b84dd0c47b4b3028e
+  target_sha256: 93991c81de334c9f53a59d93ca4c67f1ba54745aba96573314d4a1c1e7389aec
   engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [ai_service_vendor, avaliacao, cycle_iteration, esquema_regime, eu_ai_deployer, eu_ai_high_risk_system, eu_ai_system, framework_source_corpus, lifecycle_phase, llm, mcp, requirement_runtime, risk_level, role_tech_lead, sbdtoe_sbd, schema]
   glossary_sha256: d97e883ef6d84f02314edd476b91df971c2176fad6b6a558febc4e5234329223
-  translated_at: 2026-12-07T09:37:54Z
-  stamped_at: 2026-12-07T09:37:54Z
+  translated_at: 2026-12-07T13:20:49Z
+  stamped_at: 2026-12-07T13:20:49Z
   reviewed_by: null
 ---
 
@@ -35,7 +35,7 @@ It directly operationalises requirement [`REQ-AGN-001`](/sbd-toe/sbd-manual/requ
 
 This policy applies to **any AI agent** in operational use in the organisation that operates at **level A1 or above**, including (non-exhaustively):
 
-- AI clients with tool-use capability that act on the organisation's resources (Claude Code, Cursor agent mode, Copilot Workspace, Devin, agents built on the Anthropic SDK or the OpenAI Assistants API)
+- AI clients with tool-use capability that act on the organisation's resources (for example, code assistants in agent mode, autonomous development agents and agents built on model providers' SDKs or agent APIs)
 - Agents integrated into CI/CD (auto-fix of SAST findings, generation and merge of PRs, assisted dependency updates)
 - Operations agents (alert remediation, *moderation*, automated maintenance)
 - Product agents that act on internal systems at the instruction of an end user
@@ -63,7 +63,7 @@ Each *mandate* is a versioned document in VCS (Markdown or YAML format, at the o
 | Field | Content | Notes |
 |---|---|---|
 | `agent_id` | Unique identifier of the agent | Distinct per agent and per environment (e.g. `sbd-toe-pr-auditor@staging`) |
-| `agent_runtime` | AI client and version; underlying model and pinned version | E.g. *Claude Code 1.x + claude-opus-4-7*; `latest` prohibited |
+| `agent_runtime` | AI client and version; underlying model and pinned version | For example, the code assistant with its version and the model with a pinned version; `latest` prohibited |
 | `autonomy_level` | A0 / A1 / A2 / A3 / A4 | As per [Ch. 02](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#niveis-autonomia) |
 | `scope` | Repositories, *namespaces*, systems and data on which it operates | Positive list; no unnecessary wildcards |
 | `tools_allowlist` | Permitted tools with maximum arguments and *destructiveness* | Each *tool* labelled as `read` / `write` / `destructive` / `external` |

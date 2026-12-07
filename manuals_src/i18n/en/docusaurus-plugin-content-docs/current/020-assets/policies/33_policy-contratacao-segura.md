@@ -8,16 +8,16 @@ sidebar_position: 33
 translation:
   source_locale: pt
   source_path: 020-assets/policies/33_policy-contratacao-segura.md
-  source_sha256: 34f2fdd6af54936c101b45cdbc87deb60c16a4cac0cac7eb223bbe1410d61037
-  source_commit: 23039fc3a6de752c4dd4fe83bd1e03261cfe9e58
-  target_sha256: eb5328028088a115aa2f283f4775dc2a194be56bbb7041786fd6fa9173d2ba00
+  source_sha256: 11ce83a2cc19488356d06d3e841640dbdd77fa4ec3ed3f97adc735f78b8fd1b4
+  source_commit: 81ac233344eb044723fc8f3b84dd0c47b4b3028e
+  target_sha256: 409ee8a89483ed614097758d4517a6fd61dda5604ec2f8b607aa7cb4f8812876
   engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [ai_service_vendor, audit_trail, avaliacao, cycle_iteration, discipline, dora_ict_tpp, eu_ai_deployer, eu_ai_gpai_model, lifecycle_phase, practitioner_manual, risk_level, role_juridico, role_procurement, sbdtoe_sbd, traceability, trilho_formativo, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: fea0ad6b475dabee1f63ac359ec777b052598383abcc5ad20898c386125b0da9
-  translated_at: 2026-12-06T21:07:29Z
-  stamped_at: 2026-12-06T21:07:29Z
+  translated_at: 2026-12-07T13:20:48Z
+  stamped_at: 2026-12-07T13:20:48Z
   reviewed_by: null
 ---
 
@@ -231,7 +231,7 @@ For each supplier and contractor, the organisation must maintain an up-to-date r
 
 ## 10. Annex — Specific clauses for AI service vendors {#anexo-ai-providers}
 
-When the supplier is an **AI service vendor** (Anthropic, OpenAI, Google, Mistral, Cohere, HuggingFace or an equivalent *self-hosted* option), the set of contractual clauses provided for in section 4 is extended with six specific clauses. They do not replace any of the preceding ones — they add discipline to the AI slice.
+When the supplier is an **AI service vendor** (a commercial model provider, a public model repository or the equivalent *self-hosted* option), the set of contractual clauses provided for in section 4 is extended with six specific clauses. They do not replace any of the preceding ones — they add discipline to the AI slice.
 
 ### 10.1 *Data retention* and *training opt-out* {#101-data-retention-e-training-opt-out}
 

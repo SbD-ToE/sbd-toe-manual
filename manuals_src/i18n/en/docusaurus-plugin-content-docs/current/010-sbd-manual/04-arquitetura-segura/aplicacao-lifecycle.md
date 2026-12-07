@@ -7,16 +7,16 @@ genia: us-format-normalization
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/04-arquitetura-segura/aplicacao-lifecycle.md
-  source_sha256: 446c4eaf86c3d3d4d433bc57c97b86becc318f99ae5244bafae44da94a66eb3b
-  source_commit: 6e087d5f24eb39bcca2c4fc0042c2259a9e51e51
-  target_sha256: d716c46d88e9c66ca08542cc14c38b49e8ae0ce070a57ec4819c72d52978b745
+  source_sha256: 55a32bb13fb696fe464836f02207a675d3cc8833e80bfa25d279b9543e4d286d
+  source_commit: 4f2546416206eca7f725f6aa11413bd5cbd8e8b8
+  target_sha256: b4593d79ddfda63b92626382aa69f5fc43b306371c746852c9eb7dec736cbb94
   engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
-  glossary_keys: [alcada, audit_trail, avaliacao, candidate, chapter_role, como_fazer, cycle_iteration, deterministic, discipline, eu_ai_human_oversight, eu_startups, layer, lifecycle_phase, llm, papel_suporte, plain_rag, provenance, requirement_runtime, risk_level, segregacao_de_funcoes, slug_threat_modeling, threat, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
-  glossary_sha256: 17a4622d4883e5f0a25d93eb3473799ef8f643d8031da4ccd3e46e5cbb4dd744
-  translated_at: 2026-12-07T11:27:35Z
-  stamped_at: 2026-12-07T11:27:35Z
+  glossary_keys: [alcada, audit_trail, avaliacao, candidate, chapter_role, como_fazer, cycle_iteration, deterministic, discipline, eu_ai_human_oversight, eu_startups, framework_source_corpus, layer, lifecycle_phase, llm, papel_suporte, plain_rag, practitioner_manual, provenance, requirement_runtime, risk_level, segregacao_de_funcoes, slug_threat_modeling, threat, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
+  glossary_sha256: fa9518a9ee1c0b51173cd85bb8961da9adf64c7eaf2c1dbaf07b988ed87b5ebe
+  translated_at: 2026-12-07T13:20:36Z
+  stamped_at: 2026-12-07T13:20:36Z
   reviewed_by: null
 ---
 
@@ -944,6 +944,56 @@ As a **Software Architect**, together with the **Developer**, I want each materi
 
 ---
 
+### US-20 - Knowledge sources and memory of an agent {#us-20}
+
+Everything that enters a model's context can change what it does, whether it comes from the user, from a retrieved document or from the memory the agent itself stored the week before.
+
+**Context.** An AI component of the product receives, besides the request, content from vector indexes, from knowledge graphs, from the memory it keeps across sessions, from *skills* and from the responses of the tools it invokes. The Manual treats all these sources with a single trust boundary and the same controls ([agent knowledge sources](./recomendacoes-avancadas#rag-patterns)). Memory across sessions has a particularity: it is written by the agent itself, often from untrusted content, and it re-enters the context in other sessions and sometimes for other users. So, when it exists, it is treated as a data store of the system (`ARC-014`), and its poisoning enters the *threat model* (`AML.T0080`; [Ch. 03, US-11](/sbd-toe/sbd-manual/threat-modeling/aplicacao-lifecycle#us-11)).
+
+:::userstory
+**Story.**
+As **Software Architect**, with the **AppSec Engineer**, I want all the knowledge sources of an agent or of an AI component to enter the context through the same trust boundary, and memory across sessions to be governed as a data store, so that no source gives third-party content the authority of an instruction.
+
+**Acceptance criteria (BDD).**
+- **Given** a system with an AI component that retrieves content or invokes tools
+  **When** the architecture is reviewed
+  **Then** each knowledge source is identified, with its origin, who writes to it and who reads it, and its content enters the context separate from the instructions and treated as untrusted
+- **Given** an agent that keeps memory across sessions
+  **When** the architecture is reviewed
+  **Then** it is defined who can write to the memory and what, each entry keeps its origin, access is isolated per user, per task and per customer, and retention and deletion are defined, with personal data handled as in the rest of the application
+- **Given** a system that serves several customers
+  **When** the agent retrieves content or reads the memory
+  **Then** it only obtains what belongs to whoever made the request
+- **Given** a new knowledge source, for example a knowledge graph or the memory
+  **When** it comes into use
+  **Then** the *threat model* is reviewed and the *eval suite* gains cases with poisoned content for that type of source
+
+**Checklist.**
+- [ ] Knowledge sources identified, with origin, writing and reading
+- [ ] Content from the sources separated from the instructions in the context
+- [ ] Authorisation applied at the retrieval point
+- [ ] Memory across sessions, when it exists: controlled writing with origin, isolation, retention and deletion (`ARC-014`)
+- [ ] Poisoned cases per source type in the *eval suite*
+
+:::
+
+**Artefacts & evidence.** Diagram or solution sheet with the knowledge sources and the trust boundary; memory writing, isolation and retention rules; *eval suite* cases per source type; revised *threat model*.
+
+**Proportionality L1–L3.**
+| L1 | L2 | L3 |
+|----|----|----|
+| Recommended | Mandatory when the system has AI components that retrieve content or keep memory across sessions (`ARC-014`) | Same |
+
+**Integration into the SDLC.**
+| Phase | Trigger | Responsible | SLA |
+|------|---------|-------------|-----|
+| Design | New AI component, or new knowledge source | Software Architect | Before implementation |
+| Change | Change to a knowledge source or to the agent's memory | AppSec Engineer | Before going into production |
+
+**Useful links.** [Agent knowledge sources](./recomendacoes-avancadas#rag-patterns) · [`ARC-014`](./addon/catalogo-requisitos-arquitetura#arc-014) · [Ch. 10, *eval suites*](/sbd-toe/sbd-manual/testes-seguranca/addon/ia-nos-testes#c5-eval-suites)
+
+---
+
 ## 📑 Expected artefacts {#-artefactos-esperados}
 
 | Artefact | Origin / US | Associated evidence |
@@ -969,9 +1019,9 @@ As a **Software Architect**, together with the **Developer**, I want each materi
 
 | Level | Application of Secure Architecture practices |
 |---|---|
-| L1 | Trust zones, justified external exposure, isolation of sensitive domains and controls at the boundaries (simplified sheet); versioned diagrams; minimum principles; decisions (ADR) for high impact only; simplified gate where applicable; minimum triggers |
-| L2 | Full principles; detailed sheet; formal review; ADRs for significant decisions; formal exceptions; automatable validations where applicable; synchronisation with threat modelling; swap point of each material cryptographic function in an ADR |
-| L3 | Full coverage; segregation of duties; reinforced evidence; formal governance; rigorous gates; independent review where applicable; “living architecture” discipline; algorithm swap demonstrated by a test |
+| L1 | Trust zones, justified external exposure, isolation of sensitive domains and controls at the boundaries (simplified sheet); versioned diagrams; minimum principles; decisions (ADR) for high impact only; simplified gate where applicable; minimum triggers; agent knowledge sources and memory recommended (US-20) |
+| L2 | Full principles; detailed sheet; formal review; ADRs for significant decisions; formal exceptions; automatable validations where applicable; synchronisation with threat modelling; swap point of each material cryptographic function in an ADR; agent knowledge sources behind a single trust boundary, and memory across sessions governed as a data store (US-20) |
+| L3 | Full coverage; segregation of duties; reinforced evidence; formal governance; rigorous gates; independent review where applicable; “living architecture” discipline; algorithm swap demonstrated by a test; agent knowledge sources and memory as at L2 (US-20) |
 
 ---
 

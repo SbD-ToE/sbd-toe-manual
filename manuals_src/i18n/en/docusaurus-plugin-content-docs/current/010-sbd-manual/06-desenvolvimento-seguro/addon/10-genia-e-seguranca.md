@@ -7,23 +7,23 @@ tags: [genia, ai, código gerado, validação, segurança, revisão]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/06-desenvolvimento-seguro/addon/10-genia-e-seguranca.md
-  source_sha256: 11f4df7a2a0324c0bcacbbd1d7ce71a63f394da192e41a5d977970f7fc2aae48
-  source_commit: f37ed776ef1021f6640a8d28490caa27af3da492
-  target_sha256: 53ab255462a184fe8a6cafdaff382f02150f3c9e4a22cf958de0d69d720966f5
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
-  glossary_keys: [audit_trail, chapter_role, cycle_iteration, discipline, esquema_regime, framework_source_corpus, lifecycle_phase, maturity, mcp, papel_suporte, practitioner_manual, sbdtoe_sbd, schema, threat, transversal, validation_evaluation, verificacao_check, verification_taxonomy]
-  glossary_sha256: 5a60647df02ba752e719774581d3574db8ebbf57f9734c4d0f59c4c421bdf908
-  translated_at: 2026-09-26T09:18:09Z
-  stamped_at: 2026-09-26T18:37:50Z
+  source_sha256: 043ee47a9d4b5efd1aa975c8411c8f20f1b7f41c901176cd547cb5786be04042
+  source_commit: 81ac233344eb044723fc8f3b84dd0c47b4b3028e
+  target_sha256: bbc99d3c7309f21aaa9ba0e8bb59cddc736ab9168119c0056684e491e552e50d
+  engine: claude-opus-5-5
+  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
+  glossary_keys: [audit_trail, chapter_role, cycle_iteration, discipline, esquema_regime, eu_startups, framework_source_corpus, lifecycle_phase, maturity, mcp, papel_suporte, practitioner_manual, sbdtoe_sbd, schema, threat, transversal, validation_evaluation, verificacao_check, verification_taxonomy]
+  glossary_sha256: c5c8ed45e2f27c3143ccda864a4e6948568c8619b12bbecc2a9d8dcbe9f7edec
+  translated_at: 2026-12-07T13:20:39Z
+  stamped_at: 2026-12-07T13:20:39Z
   reviewed_by: null
 ---
 
 
 # Use of GenAI in Secure Development
 
-The integration of generative artificial intelligence (GenAI) tools such as **GitHub Copilot**, **ChatGPT**, **Claude**, **CodeWhisperer**, among others, has become an everyday reality in development - regardless of whether formal policies exist.
+The integration of generative artificial intelligence (GenAI) tools such as code assistants integrated into the IDE and chat assistants, among others, has become an everyday reality in development - regardless of whether formal policies exist.
 
 These tools have come to act as **continuous assistants**, not only for productivity but also for quality and security. Even without explicit instructions, their presence **influences the way code is written, structured and commented**.
 
@@ -102,7 +102,7 @@ The topic “AI applied to Security by Design” will be explored in a more stru
 
 ## ✍️ Prompts and *skill files* as code {#prompts-como-codigo}
 
-There is a class of artefacts that tends to escape the discipline of *secure development*: the files that *configure* the behaviour of assistants and agents — *system prompts*, *skill files* (`.claude/skills/*.md`), *agent files* (`.claude/agents/*.md`), `.cursorrules`, `.github/copilot-instructions.md`, `AGENTS.md`. These files are treated as **code**, with the same guarantees.
+There is a class of artefacts that tends to escape the discipline of *secure development*: the files that *configure* the behaviour of assistants and agents — *system prompts*, *skill files*, *agent files* and rules and instructions files (for example, `.claude/skills/*.md`, `.claude/agents/*.md`, `.cursorrules`, `.github/copilot-instructions.md`, `AGENTS.md`). These files are treated as **code**, with the same guarantees.
 
 The practical reason is simple: these files decide **what the assistant knows**, **which tools it may invoke**, **how it should interact with the user and with the organisation's resources**. If they change silently — through a *commit* without review, through outdated automatic generation, through a suggestion accepted without being read — they change operational behaviour without a trace. That is exactly the kind of change the *code review* process was designed to prevent in other contexts; the same discipline applies here.
 
@@ -119,7 +119,7 @@ The practical reason is simple: these files decide **what the assistant knows**,
 | Control | What it checks | Where it runs |
 |---|---|---|
 | **Mandatory code review** | *Diff* read by a human reviewer, with attention to privilege escalation and the *tool surface* | PR/MR before the merge |
-| Extended **secret scanning** | Patterns of internal URLs, *tokens*, *connection strings*, client IDs — over `.claude/`, `.cursorrules`, `.github/copilot-instructions.md`, `AGENTS.md` | CI/CD; see [Ch. 07 — Gates](/sbd-toe/sbd-manual/cicd-seguro/addon/politicas-gates-pipeline) |
+| Extended **secret scanning** | Patterns of internal URLs, *tokens*, *connection strings*, client IDs — over the assistants' configuration files (for example, `.claude/`, `.cursorrules`, `.github/copilot-instructions.md`, `AGENTS.md`) | CI/CD; see [Ch. 07 — Gates](/sbd-toe/sbd-manual/cicd-seguro/addon/politicas-gates-pipeline) |
 | **Specific diff review** | Changes to `tools_allowlist`, *scopes* and *system prompts* treated as seriously as changes to IAM policies | PR/MR before the merge |
 | **Drift detection** | Generated skills vs the current version of the canonical source; alert when the divergence exceeds N days or after a *bump* of the source | Periodic job in CI |
 | **Versioned inventory** | List of active *skill files* + *agent files* + *rules* per project, with an *owner* and a re-review cadence | Governance repository |
@@ -145,12 +145,12 @@ The practical reason is simple: these files decide **what the assistant knows**,
 
 ## 🧱 *Structured outputs* — validation of what the model returns {#structured-outputs}
 
-When the model's output feeds application logic — a *tool call* with arguments, a record in a DB, an automated decision — its *format* matters as much as its *content*. In 2026 the main *providers* expose native mechanisms to force the model to return output that adheres to a declared *schema* (Anthropic *tool use* + *structured outputs*, OpenAI *Structured Outputs* / *function calling*, Google *constrained generation*). These mechanisms are adopted wherever feasible and, in any case, **the output is validated on the server before it is consumed**.
+When the model's output feeds application logic — a *tool call* with arguments, a record in a DB, an automated decision — its *format* matters as much as its *content*. Many model providers offer native mechanisms to force the model to return output that adheres to a declared *schema* (for example, tool invocation with a *schema*, *structured outputs* or constrained generation). These mechanisms are adopted wherever feasible and, in any case, **the output is validated on the server before it is consumed**.
 
 ### 🧭 Principles {#-princípios-1}
 
 1. **Schema declared server-side.** The model is not trusted to "remember" the format; the *schema* (JSON Schema, *Pydantic*, *Zod*, or equivalent) is declared on the server that makes the call. The *schema* is part of the reviewed code — versioned, tested, *type-checked*.
-2. **The *provider's* native mechanisms where they exist.** Anthropic *tool use* + *structured outputs* and OpenAI *Structured Outputs* guarantee (with restrictions) syntactic adherence to the declared *schema*. This is preferred to permissive *parsing* of the raw text.
+2. **The *provider's* native mechanisms where they exist.** *Structured outputs* mechanisms and tool invocation with a *schema* guarantee, with restrictions, syntactic adherence to the declared *schema*. This is preferred to permissive *parsing* of the raw text.
 3. **Double validation — syntactic and semantic.** Adhering to the *schema* is not enough. Correct types, *ranges* within what is expected, IDs that exist in the database, *side effects* within the *scope* of the *mandate* (Policy 38). The model may obey the *schema* and still return `{"action": "delete_database"}` in a context where that is prohibited.
 4. **Fail closed, with a declared *fallback*.** When the output does not validate, the system **does not consume the output** and follows the declared *fallback* (ask the user, escalate to a human, return a handled error). Never *"try to parse anyway"*.
 

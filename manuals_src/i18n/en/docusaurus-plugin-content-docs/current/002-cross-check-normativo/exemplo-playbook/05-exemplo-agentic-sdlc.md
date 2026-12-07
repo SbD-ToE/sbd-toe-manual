@@ -7,16 +7,16 @@ sidebar_position: 5
 translation:
   source_locale: pt
   source_path: 002-cross-check-normativo/exemplo-playbook/05-exemplo-agentic-sdlc.md
-  source_sha256: a0323e9e869f98416113fe4841d40be90d8846a4200eb1c563acd50845694f85
-  source_commit: 1859b923f6fcd88feceb1d91d9e3b07fed66d6e5
-  target_sha256: 121897dd3be0d0ee15a70bcb3baf9ce656e00a83fac577a3392f165ef4f05303
+  source_sha256: e3bb26d2bcd60eb5562e84e39b35abc7924bc7b77bb8741ae7e8d568684d96b2
+  source_commit: 4f2546416206eca7f725f6aa11413bd5cbd8e8b8
+  target_sha256: a2705e7f0e95b9708e3b53340dc4d74da20aeced1be5b0d86046b468612ee186
   engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [avaliacao, chapter_role, cycle_iteration, eu_ai_deployer, eu_ai_high_risk_system, eu_ai_human_oversight, eu_ai_post_market_monitoring, eu_ai_system, eu_management_body, eu_startups, framework_source_corpus, layer, lifecycle_phase, llm, mapping, mcp, mcp_reading_programa, plain_rag, practitioner_manual, programme_line, requirement_runtime, sbdtoe_sbd, slug_threat_modeling, transversal, trilho_formativo, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 3fc8c968827f01fa7d1bdcb0d9c4a3460ed01d910268154f9ac48ea27d2a2e2c
-  translated_at: 2026-12-07T11:27:26Z
-  stamped_at: 2026-12-07T11:27:26Z
+  translated_at: 2026-12-07T13:20:23Z
+  stamped_at: 2026-12-07T13:20:23Z
   reviewed_by: null
 ---
 
@@ -209,7 +209,7 @@ Up to degree (iv), appetite AP1 is enough, with a person in every change. Degree
 
 The Manual admits it under the conditions of this section: the responsible person approves and reviews the criteria and the mandate, instead of each change, and answers for them.
 
-To admit it, everything that [AP3 asks for](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-preparacao) must be in place. Whoever writes never verifies: there are deterministic gates (SAST, SCA, tests, policy as code) and a verifier distinct from the author, which may be another agent or another model. The verification and promotion criteria are deterministic, versioned and pre-approved, and a named person answers for them, for the mandates and for the appetite register. The blast radius is limited by tested automatic *rollback*, progressive *deploy*, no production data outside production and automatic lowering of autonomy when something fails. There is continuous observation (a record per action, intent declaration, drift detection), an exercised *kill-switch*, agent evaluation by *eval suite* with periodic review of the criteria, and a sample reviewed afterwards by a person, with a defined rate and deadline. The classification of changes into the sensitive classes is deterministic and done by the pipeline, never by the agent's own declaration, and when in doubt the change goes to a person ([«Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis)).
+To admit it, everything that [AP3 asks for](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-preparacao) must be in place. Whoever writes never verifies: there are deterministic gates (SAST, SCA, tests, policy as code) and a verifier distinct from the author, which may be a different model from the one that wrote or a tool of another kind; two agents on the same model do not count as independent verifiers. The verification and promotion criteria are deterministic, versioned and pre-approved, and a named person answers for them, for the mandates and for the appetite register. The blast radius is limited by tested automatic *rollback*, progressive *deploy*, no production data outside production and automatic lowering of autonomy when something fails. There is continuous observation (a record per action, intent declaration, drift detection), an exercised *kill-switch*, agent evaluation by *eval suite* with periodic review of the criteria, and a sample reviewed afterwards by a person, with a defined rate and deadline. The classification of changes into the sensitive classes is deterministic and done by the pipeline, never by the agent's own declaration, and when in doubt the change goes to a person ([«Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis)).
 
 The criteria are approved by the application owner, with the AppSec Engineer, and at L3 by the CISO. They are reviewed with the appetite register (annually, or half-yearly at L3), at each incident caused by the factory and whenever the sample shows deviations. No agent approves its own criteria, gates, pipeline, mandate or *guardrails*, because they are a sensitive class and changes to them always stay at AP1.
 
@@ -222,6 +222,8 @@ Even at AP3, this always stays with a person:
 - accepting risk, approving exceptions and deciding on incidents;
 - in entities subject to DORA, release approval, because there the maximum appetite without a documented compliance assessment, approved within the ICT risk tolerance set by the management body, is AP2;
 - for the agents of a high-risk AI system, the human oversight that the AI Act requires.
+
+The playbook [“A sprint with agents”](exemplo-sprint-com-agentes) follows a product story from refinement to operation, run under AP1, AP2 and AP3, and shows the factory working and failing in a controlled way: when the agent touches authorisation and when it weakens a test.
 
 ### Several agents: orchestration {#orquestracao-varios-agentes}
 
@@ -271,13 +273,13 @@ Illustrative scenario, based on a realistic operational case — implementable w
 
 | Step | Action | Where it lands |
 |---|---|---|
-| 1 | The team decides to adopt `Claude Code` in A2 mode for automatic auditing of PRs in the `payments-service` repo (L2). | Ch. 02 §A0–A4 |
+| 1 | The team decides to adopt a code assistant in A2 mode for automatic auditing of PRs in the `payments-service` repository (L2). | Ch. 02 §A0–A4 |
 | 2 | `appsec` runs the threat modelling *agentic playbook* and identifies *prompt injection via repo content* as the primary *threat*. | Ch. 03 US-11 |
-| 3 | Architecture confirms `ARC-015`: identity `claude-code-pr-auditor@payments-prod` via OIDC; *scopes* `gh:pr:read`, `gh:pr:write:comment` (not `merge`). | Ch. 04 US-16 |
+| 3 | Architecture confirms `ARC-015`: the auditor agent's own identity via OIDC, with *scopes* for reading PRs and writing comments, without *merge* permission. | Ch. 04 US-16 |
 | 4 | *Mandate* approved by `tech lead` + `appsec`: `autonomy_level: A2`, *tools_allowlist*, documented *kill-switch* (OIDC revocation ≤ 15 s). | Policy 38 + Ch. 02 US-15 |
 | 5 | The pipeline configures the agent as an OIDC *principal*; `intent_audit_sink` configured to the SIEM. | Ch. 07 US-19 |
-| 6 | *Skill file* `.claude/skills/pr-auditor.md` versioned in `audit-tooling/`, code-reviewed, secret scanning active. | Ch. 06 + Policy 15 |
-| 7 | The *AI BOM* declares `claude-opus-4-7@sha:...` as a *pinned* dependency; `DEP-014` confirms Anthropic is on the approved list. | Ch. 05 US-14 + Policy 39 |
+| 6 | The auditor's *skill* file versioned in `audit-tooling/`, code-reviewed, secret scanning active. | Ch. 06 + Policy 15 |
+| 7 | The *AI BOM* declares the model pinned by version (identifier with version and *digest*) as a *pinned* dependency; `DEP-014` confirms the vendor is on the approved list. | Ch. 05 US-14 + Policy 39 |
 | 8 | The *eval suite* runs 200 PR cases (good-faith + adversarial) before the *cutover*. | Ch. 10 §C5 |
 | 9 | Release through the normal pipeline, with `eval_run_id` archived and `mandate_ref` in the audit *trail*. | Ch. 11 US-18 |
 | 10 | Production: `OPS-012` records each *tool invocation* (commenting on the PR); `OPS-013` applies a monthly token *budget*; `OPS-014` detects a *prompt injection* attempt via the PR description. | Ch. 12 US-13 |

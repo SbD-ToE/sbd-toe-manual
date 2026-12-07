@@ -6,16 +6,16 @@ tags: [playbook, exemplos, dora, nis2, iso27001, cra, gdpr, templates]
 translation:
   source_locale: pt
   source_path: 002-cross-check-normativo/exemplo-playbook/README.md
-  source_sha256: ed540e5f872a3bceac55a380b385b23a825ac34b0c217d7681583460c498ea9b
-  source_commit: 7684f5b2b21f033cd7595572e2ecc00cab926d6d
-  target_sha256: 6d327e1205c36063b66a4ade0f3743bdf86a9d525f4a8a99225d31a4f722b4da
+  source_sha256: c6bd55e128354d979cce9ab18efd4f14cdcc28747ef8b06cc39ae42eac4a5dcc
+  source_commit: 4f2546416206eca7f725f6aa11413bd5cbd8e8b8
+  target_sha256: bb1fd0a909846d8e652a9d0588b95f396457680a4d3de983d6454c20ee7dd400
   engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, chapter_role, eu_startups, framework_source_corpus, lifecycle_phase, maturity, normative_empirical, practitioner_manual, role_juridico, sbdtoe_sbd, traceability]
   glossary_sha256: ab6d9c1fc082f1e6b06e963d2787e3cc6b0d2cc23c207957ffffba57886c75fe
-  translated_at: 2026-12-07T09:36:18Z
-  stamped_at: 2026-12-07T09:36:18Z
+  translated_at: 2026-12-07T13:20:24Z
+  stamped_at: 2026-12-07T13:20:24Z
   reviewed_by: null
 ---
 
@@ -148,7 +148,24 @@ Overview, structure and instructions for use
 
 ---
 
-### 7. **06-exemplo-rto-rpo.md** *(next to be created)* {#7-06-exemplo-rto-rpomd-próximo-a-criar}
+### 7. **[A sprint with agents](exemplo-sprint-com-agentes)** {#7-um-sprint-com-agentes}
+**What it covers:** A product story followed through a sprint, from refinement to operation, with AI at each moment, run under AP1, AP2 and AP3; what happens when the agent touches authorisation and when it weakens a test
+
+**Related to (SbD-ToE):**
+- [Ch. 02 - Risk appetite and specification for implementation by an agent](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite)
+- [Ch. 10 - Criteria an agent cannot get around](/sbd-toe/sbd-manual/testes-seguranca/aplicacao-lifecycle#us-24)
+
+**Deliberate abstention covered:**
+- ❌ The manual does NOT prescribe *backlog*, repository or *pipeline* tools, nor a level of appetite
+- ✓ Example: Who reviews, when they review and what evidence remains, at each moment of the sprint and at each level
+
+**When to use:**
+- Preparing a team to work with agents in the sprint
+- Deciding which level of appetite to declare and what preparation it requires
+
+---
+
+### 8. **07-exemplo-rto-rpo.md** *(next to be created)* {#8-07-exemplo-rto-rpomd-próximo-a-criar}
 **What it covers:** Definition of RTO/RPO per app
 
 **Related to (SbD-ToE):**
@@ -166,7 +183,7 @@ Overview, structure and instructions for use
 
 ---
 
-### 8. **07-exemplo-roadmap-adaptado.md** *(next to be created)* {#8-07-exemplo-roadmap-adaptadomd-próximo-a-criar}
+### 9. **08-exemplo-roadmap-adaptado.md** *(next to be created)* {#9-08-exemplo-roadmap-adaptadomd-próximo-a-criar}
 **What it covers:** Roadmaps adapted to different scenarios
 
 **Related to (SbD-ToE):**
@@ -185,7 +202,7 @@ Overview, structure and instructions for use
 
 ---
 
-### 8. **07-exemplo-politica-seguranca.md** *(next to be created)* {#8-07-exemplo-politica-segurancamd-próximo-a-criar}
+### 10. **09-exemplo-politica-seguranca.md** *(next to be created)* {#10-09-exemplo-politica-segurancamd-próximo-a-criar}
 **What it covers:** Security Policy template
 
 **Related to (SbD-ToE):**
@@ -204,7 +221,7 @@ Overview, structure and instructions for use
 
 ---
 
-### 9. **08-exemplo-contrato-fornecedor.md** *(next to be created)* {#9-08-exemplo-contrato-fornecedormd-próximo-a-criar}
+### 11. **10-exemplo-contrato-fornecedor.md** *(next to be created)* {#11-10-exemplo-contrato-fornecedormd-próximo-a-criar}
 **What it covers:** Technical security clauses in contracts
 
 **Related to (SbD-ToE):**
@@ -236,6 +253,9 @@ Overview, structure and instructions for use
 
 ### "How do I report incidents?" {#como-reporto-incidentes}
 → **[Incident Report](exemplo-relatorio-incidentes)**
+
+### "How does a team work with agents in a sprint?" {#como-trabalha-uma-equipa-com-agentes-num-sprint}
+→ **[A sprint with agents](exemplo-sprint-com-agentes)**
 
 ### "How do I define RTO/RPO?" {#como-defino-rtorpo}
 → **RTO/RPO Example** *(to be created)*
@@ -270,9 +290,9 @@ When using these examples:
 ```
 SbD-ToE Manual
 ├─ [Cap. 01](/sbd-toe/sbd-manual/classificacao-aplicacoes/intro) - Classificação de Aplicações
-│  └─ Exemplo: 05-rto-rpo.md, 06-roadmap.md
+│  └─ Exemplo: 07-rto-rpo.md, 08-roadmap.md
 ├─ [Cap. 02](/sbd-toe/sbd-manual/requisitos-seguranca/intro) - Requisitos de Segurança
-│  └─ Exemplo: 07-politica-seguranca.md
+│  └─ Exemplo: 05-agentic-sdlc, 06-sprint-com-agentes, 09-politica-seguranca.md
 ├─ [Cap. 05](/sbd-toe/sbd-manual/dependencias-sbom-sca/intro) - Dependências, SBOM e SCA
 │  └─ Exemplo: 01-toolchain (SCA)
 ├─ [Cap. 08](/sbd-toe/sbd-manual/iac-infraestrutura/intro) - IaC e Infraestrutura
@@ -280,7 +300,7 @@ SbD-ToE Manual
 ├─ [Cap. 12](/sbd-toe/sbd-manual/monitorizacao-operacoes/intro) - Monitorização e Operações
 │  └─ Exemplo: 01-toolchain (logs), 02-kpis, 04-incidentes
 ├─ [Cap. 14](/sbd-toe/sbd-manual/governanca-contratacao/intro) - Governança e Contratação
-│  └─ Exemplo: 03-raci-governance.md, 07-politica.md, 08-contrato.md
+│  └─ Exemplo: 03-raci-governance.md, 09-politica.md, 10-contrato.md
 └─ Playbook DORA
    └─ Exemplo: Todos (implementar princípios)
 ```

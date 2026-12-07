@@ -7,16 +7,16 @@ genia: us-format-normalization
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/05-dependencias-sbom-sca/aplicacao-lifecycle.md
-  source_sha256: f465d99fa2bf40232a73a617a89fcaff9c43d9dd67d3fdbb7afd3555ea85c769
-  source_commit: 15ac7bcf74458469d8075e572828add007d964d8
-  target_sha256: ec8d501eac10f0c7237556c96738b56a8a5af0070c3c4af5260647f2adf03586
+  source_sha256: e28f8bf86b975b6c604ef50b4c2db0ecbc7fcf9d522b71589d76b37dc4b8fb6b
+  source_commit: 81ac233344eb044723fc8f3b84dd0c47b4b3028e
+  target_sha256: f3e5998b83ed764fadf8c7ffcc65c9ab4c024762cc26c5353f04850eee75d359
   engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, avaliacao, chapter_role, como_fazer, cra_pde, cycle_iteration, eu_startups, framework_source_corpus, lifecycle_phase, mcp, papel_suporte, practitioner_manual, provenance, role_juridico, role_tech_lead, spdx_license_list, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: d5598748aa1cd99854b69ede4512d3a9da39947642fa65e01f378dd818897a77
-  translated_at: 2026-12-07T11:27:37Z
-  stamped_at: 2026-12-07T11:27:37Z
+  translated_at: 2026-12-07T13:20:38Z
+  stamped_at: 2026-12-07T13:20:38Z
   reviewed_by: null
 ---
 
@@ -730,7 +730,7 @@ As **Software Architects + AppSec Engineer**, I want to identify and control eme
 ### US-14 - AI BOM and management of AI model *providers* {#us-14}
 
 **Context.**
-US-10 covers the classic SBOM — packages via a *package manager*, direct and transitive dependencies. When the system includes **AI components** (models, datasets, MCP servers/tools, embedded prompts), there is a class of "dependencies" that escapes the traditional *package manager*: opaque artefacts with their own version, external *providers* (Anthropic, OpenAI, HuggingFace), and update mechanisms that can change behaviour without changing the visible version. This story operationalises the requirements [`DEP-011`](/sbd-toe/sbd-manual/dependencias-sbom-sca/addon/catalogo-requisitos-dependencias#dep-011), [`DEP-012`](/sbd-toe/sbd-manual/dependencias-sbom-sca/addon/catalogo-requisitos-dependencias#dep-012), [`DEP-013`](/sbd-toe/sbd-manual/dependencias-sbom-sca/addon/catalogo-requisitos-dependencias#dep-013) and [`DEP-014`](/sbd-toe/sbd-manual/dependencias-sbom-sca/addon/catalogo-requisitos-dependencias#dep-014) so that these dependencies become as auditable as the rest of the *stack*.
+US-10 covers the classic SBOM — packages via a *package manager*, direct and transitive dependencies. When the system includes **AI components** (models, datasets, MCP servers/tools, embedded prompts), there is a class of "dependencies" that escapes the traditional *package manager*: opaque artefacts with their own version, external *providers* (commercial model vendors and public model repositories), and update mechanisms that can change behaviour without changing the visible version. This story operationalises the requirements [`DEP-011`](/sbd-toe/sbd-manual/dependencias-sbom-sca/addon/catalogo-requisitos-dependencias#dep-011), [`DEP-012`](/sbd-toe/sbd-manual/dependencias-sbom-sca/addon/catalogo-requisitos-dependencias#dep-012), [`DEP-013`](/sbd-toe/sbd-manual/dependencias-sbom-sca/addon/catalogo-requisitos-dependencias#dep-013) and [`DEP-014`](/sbd-toe/sbd-manual/dependencias-sbom-sca/addon/catalogo-requisitos-dependencias#dep-014) so that these dependencies become as auditable as the rest of the *stack*.
 
 :::userstory
 **Story.**
@@ -742,7 +742,7 @@ As **AppSec / DevOps**, I want each *release* of the system to generate an **AI 
   **Then** the **AI BOM** is also generated in `ml-bom` format (CycloneDX 1.6) or equivalent, integrated with the main SBOM
 - **Given** an AI model in operational use
   **When** declared in the AI BOM
-  **Then** it comes **with an explicit fixed version** (e.g. `claude-opus-4-7@sha:…`) — no `latest`, no ranges, no dynamic aliases
+  **Then** it comes **with an explicit fixed version** (e.g. the model identifier with the version and the *digest*) — no `latest`, no ranges, no dynamic aliases
 - **Given** that an AI *provider* changes the model's major version
   **When** the *pinning* is updated
   **Then** a new *eval suite* runs (Ch. 10 §C5) and the *threat model* is reviewed (Ch. 03 US-11) before the *cutover*

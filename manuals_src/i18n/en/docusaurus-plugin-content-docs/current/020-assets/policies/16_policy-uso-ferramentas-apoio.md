@@ -1,23 +1,23 @@
 ---
 id: policy-uso-ferramentas-apoio
 title: Development Support Tools Usage Policy
-description: Organisational policy that defines the requirements for the controlled use of development support tools, including generative AI assistants (GenAI/Copilot) and autonomous agents with tool-use (A0–A4), with a focus on mandatory review of output, traceability, licence validation, autonomy mandates and the maintenance of human responsibility, proportional to the criticality level (L1, L2, L3).
+description: Organisational policy that defines the requirements for the controlled use of development support tools, including generative AI assistants (GenAI) and autonomous agents with tool-use (A0–A4), with a focus on mandatory review of output, traceability, licence validation, autonomy mandates and the maintenance of human responsibility, proportional to the criticality level (L1, L2, L3).
 tags: [policy, GenAI, Copilot, ferramentas, assistentes IA, revisão, licenças, rastreabilidade, desenvolvimento seguro, cap06, L1, L2, L3, governance, agentic, autonomy]
 grupo: desenvolvimento
 sidebar_position: 16
 translation:
   source_locale: pt
   source_path: 020-assets/policies/16_policy-uso-ferramentas-apoio.md
-  source_sha256: 93a8a9616a0738dac711ab890d82786331b8bdc2199739a782e0c7573f33efb8
-  source_commit: 1859b923f6fcd88feceb1d91d9e3b07fed66d6e5
-  target_sha256: 9b8f58daf60c22b53fbed5184180ea1570b2211a3938e41375305e9a976a1461
+  source_sha256: 309c033a144604434cf17d9fe456396990e1671e43bfb3882e2111e884c96fdf
+  source_commit: 4f2546416206eca7f725f6aa11413bd5cbd8e8b8
+  target_sha256: 434298a9109fabfb41db63b39b2ebcd8fcef9777910ebd44d2642ec558c4931f
   engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
-  glossary_keys: [avaliacao, eu_ai_human_oversight, eu_ai_system, framework_source_corpus, github_copilot_trust_center, llm, requirement_runtime, role_tech_lead, sbdtoe_sbd, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
-  glossary_sha256: 10e02b581ede9e663c25117b2eb90b1170ea76c16149abe14a27a8de53231497
-  translated_at: 2026-12-07T11:28:03Z
-  stamped_at: 2026-12-07T11:28:03Z
+  glossary_keys: [avaliacao, cycle_iteration, eu_ai_human_oversight, eu_ai_system, framework_source_corpus, lifecycle_phase, llm, mcp, practitioner_manual, requirement_runtime, role_tech_lead, sbdtoe_sbd, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
+  glossary_sha256: baedfe8d400ae2bc1f139a383493bbc402a4683db470a877f9fee869c391c0e9
+  translated_at: 2026-12-07T13:20:47Z
+  stamped_at: 2026-12-07T13:20:47Z
   reviewed_by: null
 ---
 
@@ -42,10 +42,15 @@ The objective of this policy is to ensure that:
 
 This policy applies to any development support tool that generates, suggests or completes code, configuration, tests or technical documentation in an automated way, including (non-exclusively):
 
-- GenAI assistants integrated into the IDE (GitHub Copilot, Amazon CodeWhisperer, Tabnine, Cursor, etc.)
-- Conversational GenAI assistants used for code generation (ChatGPT, Claude, Gemini, etc.)
+- GenAI assistants integrated into the IDE and code assistants that run in the terminal
+- Conversational GenAI assistants, used to generate code or to work on project material
 - AI-based automated test generation tools
 - AI-based generators of IaC, configuration or scripts
+- The MCP servers and *skills* installed on the developer workstation or in their code agents (§5.1)
+
+Scope is defined by the material, not by the tool or the person. Any AI tool in which someone in the lifecycle (developer, PO, QA, architect, operations) uses code, specifications, architecture documents, *logs* or application data is within the scope of this policy, inside or outside the IDE, and the list of approved tools (`IDE-001`) includes it, under the terms of §4.
+
+The organisation's use of AI outside the software lifecycle is governed by the organisation's AI use policy, which the Manual assumes and does not replace ([Fundamentals, «The three uses of AI»](/sbd-toe/sbd-manual/fundamentos/intro#tres-usos-ia)).
 
 The use of deterministic scaffolding tools or of internally curated templates (e.g. `cookiecutter`, approved project templates) is not within the scope of this policy.
 
@@ -89,6 +94,18 @@ Before a new development support tool is adopted, an assessment must be carried 
 
 The approval must be recorded and the list of approved tools published internally.
 
+### 5.1 MCP servers and *skills* on the developer workstation {#51-servidores-mcp-e-skills-no-posto-do-programador}
+
+A local MCP server or a *skill* installed in a code assistant gives the agent instructions, tools and, often, executable code, which runs with the permissions of whoever installed it. That is why they count as extensions (`IDE-004`, `IDE-005`) and follow these rules:
+
+- [ ] Known origin: they are installed only from sources the organisation accepts, and the version is pinned (version or *hash*).
+- [ ] Review before installing: a third-party *skill* is reviewed as code, together with the *scripts* and files it brings; a MCP server is reviewed like any dependency that runs locally.
+- [ ] Minimum permissions: the tools and access that the server or the *skill* grants the agent are those needed for the task (`IDE-005`). Declaring the allowed tools in the *skill* file itself, where that exists, helps the review, but does not replace the permissions configured in the assistant.
+- [ ] The *skills* and rules written by the organisation have an owner, are reviewed as code ([Policy 15 §2](./policy-revisao-codigo#2-âmbito-e-obrigatoriedade)) and are kept in the per-project inventory ([Ch. 06, US-15](/sbd-toe/sbd-manual/desenvolvimento-seguro/aplicacao-lifecycle#us-15---prompts-e-outputs-de-genai-sob-disciplina-de-código)).
+- [ ] The memory the assistant keeps across sessions often contains project material, and follows the rules of §9 like any other submission to the tool.
+
+It is recommended to keep a catalogue of *skills* and MCP servers approved by the organisation, with owner, version and date of the last review. The MCP servers and *skills* that **the product's** agents use in production are a different matter: they go into the product's AI inventory (`DEP-011`) and into [Policy 39](./policy-ai-bom-supply-chain).
+
 :::warning
 The use of tools not approved by the organisation to generate production code is prohibited at L2/L3, regardless of whether it is personal use or integrated into the IDE.
 :::
@@ -112,7 +129,7 @@ These constraints must be versioned per project (`constrangimentos-genia.md` or 
 
 At L2/L3, PRs that include code generated or significantly assisted by GenAI tools must state this explicitly:
 
-- [ ] Reference in the body of the PR to the tool used (e.g. "Sections X and Y generated with Copilot, reviewed manually")
+- [ ] Reference in the body of the PR to the tool used (e.g. "Sections X and Y generated with the approved code assistant, reviewed manually")
 - [ ] Constraints applied documented or referenced
 - [ ] Record in `uso-genia.md` (or equivalent) when applicable to the project
 
@@ -124,13 +141,15 @@ The objective is not to create bureaucracy, but to ensure that reviewers know th
 
 GenAI tools may suggest code that partially reproduces code under restrictive licences (copyleft). To mitigate this risk:
 
-- [ ] Check whether the tool has a mode that filters suggestions matching public code under incompatible licences (e.g. GitHub Copilot "Duplication detection")
+- [ ] Check whether the tool has a mode that filters suggestions matching public code under incompatible licences (for example, the duplication detection some assistants offer)
 - [ ] Do not accept suggestions of extensive code blocks without checking whether they are derived from licensed code
 - [ ] At L3, submit extensive output to licence analysis before inclusion
 
 ---
 
 ## 9. Prohibition on sending confidential information {#9-proibição-de-envio-de-informação-confidencial}
+
+This section applies to any AI tool, inside or outside the IDE, including chat assistants. Specifications, architecture documents, *logs* and application data are used only in approved tools (`IDE-001`), under the same conditions as code.
 
 It is prohibited to send to external GenAI tools (not approved for processing confidential data):
 
@@ -166,7 +185,7 @@ Sections 1–10 cover the general case: the tool **suggests** and the developer 
 | Assisted use (A0–A1) — the tool suggests, the developer decides | Sections 1–10 of this policy |
 | Autonomous use (A2–A4) — the agent executes real actions | **This section 11** (operational rules) + [Policy 38 — AI Agent Mandates](./policy-mandates-agentes) (mandate, ownership, review) |
 
-> 📌 **The separation matters.** Sections 1–10 are sufficient for Copilot/Cursor in *suggest* mode. From the moment the agent executes (`gh pr create`, `kubectl apply`, `terraform apply`, `npm publish`, any action outside the IDE), Policy 38 applies *in addition to this one*.
+> 📌 **The separation matters.** Sections 1–10 are sufficient for a code assistant in *suggest* mode. From the moment the agent executes (`gh pr create`, `kubectl apply`, `terraform apply`, `npm publish`, any action outside the IDE), Policy 38 applies *in addition to this one*.
 
 ### 11.2 Operational rules for A2+ {#112-regras-operacionais-para-a2}
 
@@ -234,4 +253,3 @@ This policy must be **reviewed half-yearly** given the rapid evolution of GenAI 
 | ISO/IEC 42001:2023 | AI Management System (aligns with [`REQ-AGN-001`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#req-agn) and periodic review) |
 | EU AI Act (Reg. (EU) 2024/1689) | Regulatory requirements for AI systems — see [AI Act cross-check](/sbd-toe/cross-check-normativo/ai-act/intro) |
 | ENISA - Cybersecurity of AI | Security guidance for the use of AI in development |
-| GitHub Copilot Trust Center | Data model and privacy of a reference tool |

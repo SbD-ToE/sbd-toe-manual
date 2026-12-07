@@ -7,16 +7,16 @@ genia: us-format-normalization
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/02-requisitos-seguranca/aplicacao-lifecycle.md
-  source_sha256: 15e5498fa99652850cda40ea08e3c4134efd5634d0bf81407325c8ae475b8505
-  source_commit: 6e087d5f24eb39bcca2c4fc0042c2259a9e51e51
-  target_sha256: 85dd62a30826bcad7161969b98d61bbb768ea3f92f6088697bb49694f48cb1ed
+  source_sha256: c4223c9fae1ea976575f48cfb1b438323208754a2e95868c9c5413df21a713e3
+  source_commit: 4f2546416206eca7f725f6aa11413bd5cbd8e8b8
+  target_sha256: 66bf1a9c6a0c83947a802d843314a22c441293cca4937ebbd76c620bac1fefed
   engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
-  glossary_keys: [alcada, audit_trail, avaliacao, chapter_role, como_fazer, cycle_iteration, discipline, esquema_regime, eu_startups, framework_source_corpus, layer, lifecycle_phase, mapping, maturity, papel_suporte, provenance, requirement_runtime, risk_level, role_tech_lead, schema, slug_threat_modeling, threat, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
-  glossary_sha256: ddd3171eddc8fe4f32074d42f73a51607e62bb6a39f4aa37bc7ed2667e40328f
-  translated_at: 2026-12-07T11:27:32Z
-  stamped_at: 2026-12-07T11:27:32Z
+  glossary_keys: [alcada, audit_trail, avaliacao, chapter_role, como_fazer, cycle_iteration, discipline, esquema_regime, eu_startups, framework_source_corpus, layer, lifecycle_phase, mapping, maturity, mcp, papel_suporte, practitioner_manual, provenance, requirement_runtime, risk_level, role_tech_lead, schema, slug_threat_modeling, threat, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
+  glossary_sha256: 7fd2ac976f3ea04d9347934ed72c4910684df5d1a3132d31e12c85b0e8eb6cca
+  translated_at: 2026-12-07T13:20:33Z
+  stamped_at: 2026-12-07T13:20:33Z
   reviewed_by: null
 ---
 
@@ -965,7 +965,7 @@ As a **DevOps / SRE** and **AppSec Engineer**, I want to **promptly remove the c
 
 The environment where the code is written is also part of the supply chain.  
 
-**Context.** The `IDE-*` requirements cover the development environment: approved tools and IDEs (`IDE-001`), kept up to date (`IDE-002`), extensions from trusted sources (`IDE-004`) and, from L2, controlled extension permissions (`IDE-005`) and local environments under control (`IDE-006`). The review of tool-generated code (`IDE-003`) is that of US-14. An extension of unknown origin or an outdated IDE runs with the developer's access to the code and credentials.  
+**Context.** The `IDE-*` requirements cover the development environment: approved tools and IDEs (`IDE-001`), kept up to date (`IDE-002`), extensions from trusted sources (`IDE-004`) and, from L2, controlled extension permissions (`IDE-005`) and local environments under control (`IDE-006`). The review of tool-generated code (`IDE-003`) is that of US-14. An extension of unknown origin or an outdated IDE runs with the developer's access to the code and credentials. Local MCP servers and the *skills* installed in a code assistant count as extensions: they give the agent instructions and tools and often bring code that runs with the permissions of whoever installed them ([Policy 16 §5.1](/sbd-toe/assets/policies/policy-uso-ferramentas-apoio#51-servidores-mcp-e-skills-no-posto-do-programador)). The list of approved tools also covers AI tools used outside the IDE, such as chat assistants, when they are used to work with the application's code, specifications, architecture, logs or data.  
 
 :::userstory
 **Story.**   
@@ -978,6 +978,9 @@ As a **Tech Lead**, with the **AppSec Engineer**, I want **the team to use only 
 - **Given** a request to use a tool, IDE or extension not on the list  
   **When** it is assessed  
   **Then** it only comes into use after being approved and recorded on the list  
+- **Given** a third-party MCP server or *skill* to be installed on the developer workstation  
+  **When** it is assessed  
+  **Then** it comes from an accepted source, is reviewed before installation, together with the *scripts* it brings, and gets a pinned version  
 - **Given** an extension to be installed, at L2/L3  
   **When** it is assessed  
   **Then** the permissions are reviewed, only the necessary ones are granted and execution is *sandboxed*  
@@ -986,6 +989,7 @@ As a **Tech Lead**, with the **AppSec Engineer**, I want **the team to use only 
 - [ ] List of approved tools and IDEs published and maintained by the organisation, with the approval of each one recorded (IDE-001); the list of development support tools is defined by the AppSec Engineer (Policy 16 §10)  
 - [ ] IDEs and tools in use kept up to date, with update history available (IDE-002)  
 - [ ] Only extensions and plugins from recognised and verified sources, with installation logs (IDE-004)  
+- [ ] Third-party MCP servers and *skills* reviewed before installation, including the *scripts*, and with a pinned version (IDE-004; Policy 16 §5.1)  
 - [ ] At L1, the approved-tools and extensions items do not cover generative AI assistants: using only the approved ones is recommended at L1 and mandatory at L2/L3 (Policy 16 §4)  
 - [ ] At L2/L3: extension permissions reviewed, only the necessary ones granted, with *sandboxed* execution (IDE-005)  
 - [ ] At L2/L3: use of local environments controlled, with network or *proxy* logs where applicable (IDE-006)  
@@ -1062,6 +1066,60 @@ As an **AppSec Engineer**, with the **Software Architect**, I want to assess, wi
 
 ---
 
+### US-23 - Security specification for implementation by an agent {#us-23}
+
+An agent implements what it is asked and sometimes more than that. What it is asked has to be written in a way that lets the result be verified against the request.
+
+**Context.** When implementation is handed to an agent, the specification is what the agent reads and what its work is verified against. Under AP3 it is also the last point at which a person reads what is going to be done before it reaches production, so the review of the specification takes the place that code review has in AP1 ([automation annex, «Appetite»](./addon/governanca-automatismos#apetite-preparacao)). The form is left to the team, because there is not yet a common format for specifications aimed at agents; the minimum content and the link to the change are required. The specification is information for the agent and gives it no authority: the agent does not widen it, and changing the acceptance criteria, the change class or the appetite of a specification already approved is a criteria change, which stays in AP1.
+
+:::userstory
+**Story.**
+As **Product Owner**, with the **Tech Lead**, I want each change handed to an agent to start from a versioned specification, with the applicable security requirements and verifiable acceptance criteria, so that the agent's work is verified against something a person approved.
+
+**Acceptance criteria (BDD).**
+- **Given** a change to be handed to an agent
+  **When** the specification is written
+  **Then** it identifies the applicable requirements by their catalogue identifier, the relevant abuse cases ([Ch. 03, US-13](/sbd-toe/sbd-manual/threat-modeling/aplicacao-lifecycle#us-13---derivação-de-abusemisuse-cases-para-o-backlog)), the change class and the appetite that applies to it, the acceptance criteria and what is out of scope
+- **Given** that the specification is written with the help of an AI assistant
+  **When** the security requirements are chosen
+  **Then** the requirements come from the Manual's catalogue for the application's level and the role of whoever is writing, and the assistant does not invent requirements or identifiers
+- **Given** an approved specification
+  **When** the agent opens the PR
+  **Then** the PR links to the version of the specification it implements
+- **Given** an application with appetite AP3 for the change class
+  **When** the specification is ready
+  **Then** a person who did not request it reviews it before implementation and confirms that the applicable requirements are complete, that the abuse cases are there and that the class and the appetite are right (`REQ-002`)
+- **Given** a specification already approved
+  **When** someone, person or agent, changes the acceptance criteria, the change class or the appetite
+  **Then** the change is treated as a criteria change and goes to a person, in AP1
+
+**Checklist.**
+- [ ] Specification versioned, with history, in the repository or in the *backlog* manager (`REQ-004`)
+- [ ] Applicable requirements by identifier, taken from the catalogue for the application's level (`REQ-001`)
+- [ ] Abuse cases, change class and appetite stated
+- [ ] Verifiable acceptance criteria, each with the way to prove it
+- [ ] PR linked to the version of the specification
+- [ ] Under AP3: review of the specification by a person, recorded before implementation
+
+:::
+
+**Artefacts & evidence.** Versioned specification, with its history and the link to the PRs that implement it; under AP3, the record of the specification review, with the reviewer and the date; record of changes of criteria and of who approved them.
+
+**Proportionality L1–L3.**
+| L1 | L2 | L3 |
+|----|----|----|
+| Recommended under AP1. Under AP2, specification versioned and linked to the PR; under AP3, also reviewed by a person before implementation | Same, with the requirements linked to threats and tests (`REQ-006`) and a new threat analysis when the specification changes requirements (`REQ-005`) | Same |
+
+**Integration into the SDLC.**
+| Phase | Trigger | Responsible | SLA |
+|------|---------|-------------|-----|
+| Planning | Story handed to an agent for implementation | Product Owner | Before implementation starts |
+| Review | Specification ready, under AP3 | Tech Lead | Before implementation starts |
+
+**Useful links.** [`REQ-*` requirements](./addon/lista-requisitos-base#req) · [Automation annex, appetite preparation](./addon/governanca-automatismos#apetite-preparacao) · [A sprint with agents (playbook)](/sbd-toe/cross-check-normativo/exemplo-playbook/exemplo-sprint-com-agentes)
+
+---
+
 ## ⚖️ Proportional application by risk level (L1–L2–L3) {#️-aplicação-proporcional-por-nível-de-risco-l1l2l3}
 
 | Practice                    | L1 (low risk)               | L2 (medium risk)                          | L3 (high risk)                                      |
@@ -1076,7 +1134,8 @@ As an **AppSec Engineer**, with the **Software Architect**, I want to assess, wi
 | Policy and training (US-13) | Basic onboarding and awareness training | Profile-based training and structured onboarding | Complete training tracks with practical exercises |
 | Revocation of a compromised artefact (US-20) | Mandatory | Mandatory | Mandatory |
 | Cryptographic exposure assessment (US-22) | Mandatory when the condition of `ENC-010` holds | Same | Same, linked to the algorithm swap test |
-| Governed development environment (US-21) | Approved, up-to-date tools and extensions from verified sources; approved generative AI assistants recommended | L1 + controlled extension permissions and local environments; approved generative AI assistants | As L2 |
+| Specification for implementation by an agent (US-23) | Recommended under AP1; versioned and linked to the PR under AP2; also reviewed by a person under AP3 | Same + traceability to threats and tests | Same |
+| Governed development environment (US-21) | Approved, up-to-date tools and extensions from verified sources, including MCP servers and *skills*; approved generative AI assistants recommended | L1 + controlled extension permissions and local environments; approved generative AI assistants | As L2 |
 
 ---
 

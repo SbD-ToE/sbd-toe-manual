@@ -8,16 +8,16 @@ sidebar_position: 8
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/00-fundamentos/roles-responsabilidades/product-owner.md
-  source_sha256: 71a7da0ddf7d7f3a9c91d8777495bf40771c670ac52f107f22ba5b2897dcad99
-  source_commit: 75f772e7aac56be4d81b24dfcaf13dae7a253c49
-  target_sha256: a5192a2afb4871d602469d7e7a01b0ca662508e1e6623e418a92ee200ea8dfb3
+  source_sha256: 9744d7ace501c95380cc5e85defaaa4e8a1137246d826110e8827078b2bf189b
+  source_commit: 4f2546416206eca7f725f6aa11413bd5cbd8e8b8
+  target_sha256: 3a6dc699fbdcd30bd5939afbd02b9aee0509a386a6b682b30d0a41883d4ac512
   engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
-  glossary_keys: [avaliacao, chapter_role, cycle_iteration, lifecycle_phase, requirement_runtime, sbdtoe_sbd, slug_threat_modeling, validation_evaluation]
-  glossary_sha256: 240e045c8f00c575a8838d91d5c5ff31b44975baa494f21c068c0a7698ba4173
-  translated_at: 2026-11-28T11:32:56Z
-  stamped_at: 2026-11-28T11:32:56Z
+  glossary_keys: [avaliacao, chapter_role, cycle_iteration, lifecycle_phase, requirement_runtime, role_tech_lead, sbdtoe_sbd, slug_threat_modeling, validation_evaluation]
+  glossary_sha256: 172e84b3a7538257ba77637135f25557510c5ba8eb3d99fe3a36b41728f8c544
+  translated_at: 2026-12-07T13:20:28Z
+  stamped_at: 2026-12-07T13:20:28Z
   reviewed_by: null
 ---
 
@@ -56,6 +56,7 @@ Select **requirements applicable to the project** in proportion to risk. Ensure 
 **User Stories:**
 - [US-01: Selection of requirements by criticality](/sbd-toe/sbd-manual/requisitos-seguranca/aplicacao-lifecycle#us-01---seleção-de-requisitos-por-criticidade) - Security proportional to risk
 - [US-05: Definition of validation criteria](/sbd-toe/sbd-manual/requisitos-seguranca/aplicacao-lifecycle#us-05---definição-de-critérios-de-validação) - Consistent validation
+- [US-23: Security specification for implementation by an agent](/sbd-toe/sbd-manual/requisitos-seguranca/aplicacao-lifecycle#us-23) - A versioned specification, with the applicable requirements, for each change handed to an agent (with Tech Lead)
 
 ### Ch. 03 - Threat Modelling {#cap-03---threat-modeling}
 Prioritise **identified threats** according to business impact, optimising mitigation and investment.

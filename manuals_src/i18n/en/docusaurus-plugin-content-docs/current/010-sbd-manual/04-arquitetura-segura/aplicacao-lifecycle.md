@@ -7,16 +7,16 @@ genia: us-format-normalization
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/04-arquitetura-segura/aplicacao-lifecycle.md
-  source_sha256: 39aaf32f5f1e1ae88ecf8be01b61258448f2028613c7e79ea812bd6614c829ea
-  source_commit: a3f8983ca887174c391f28ec3edb9a79cd239613
-  target_sha256: 98bd6e874cffdc060af87cfc37be606680481c8c84ce2082c98317d1814b2818
+  source_sha256: 446c4eaf86c3d3d4d433bc57c97b86becc318f99ae5244bafae44da94a66eb3b
+  source_commit: 6e087d5f24eb39bcca2c4fc0042c2259a9e51e51
+  target_sha256: d716c46d88e9c66ca08542cc14c38b49e8ae0ce070a57ec4819c72d52978b745
   engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, audit_trail, avaliacao, candidate, chapter_role, como_fazer, cycle_iteration, deterministic, discipline, eu_ai_human_oversight, eu_startups, layer, lifecycle_phase, llm, papel_suporte, plain_rag, provenance, requirement_runtime, risk_level, segregacao_de_funcoes, slug_threat_modeling, threat, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 17a4622d4883e5f0a25d93eb3473799ef8f643d8031da4ccd3e46e5cbb4dd744
-  translated_at: 2026-12-07T09:36:38Z
-  stamped_at: 2026-12-07T09:36:38Z
+  translated_at: 2026-12-07T11:27:35Z
+  stamped_at: 2026-12-07T11:27:35Z
   reviewed_by: null
 ---
 
@@ -899,13 +899,13 @@ As **Software Architects** and **AppSec Engineer**, I want to apply architectura
 
 ### US-19 - Bounded swap of cryptographic mechanisms {#us-19}
 
-An algorithm that is secure today will one day cease to be so. The architectural question is how much it costs to swap it: a change in one place, or a search through the whole codebase.
+An algorithm that is secure today will one day cease to be so, and the architectural question is how much it costs to swap it: whether a change in one place is enough or whether it has to be searched for through the whole codebase.
 
-**Context.** [`ENC-003`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc) requires, at L2 and L3, the swap point of each material cryptographic function to be identified in an ADR (`ARC-004`) and, at L3, the algorithm swap to be a bounded change, demonstrated by a test. Switching to a post-quantum key exchange or signature is not just a change of name: the sizes of keys, signatures and certificates change, and sometimes the protocol too. A design that assumes fixed sizes (columns, headers, *frames*, *token* fields) is what makes the swap expensive.
+**Context.** [`ENC-003`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc) requires, at L2 and L3, the swap point of each material cryptographic function to be identified in an ADR (`ARC-004`) and, at L3, the algorithm swap to be a bounded change, demonstrated by a test. Moving to a post-quantum key exchange or signature changes the sizes of keys, signatures and certificates, and sometimes the protocol, so a design that assumes fixed sizes (columns, headers, *frames*, *token* fields) makes the swap expensive.
 
 :::userstory
 **Story.**
-As a **Software Architect**, together with the **Developer**, I want each material cryptographic function to have an identified swap point and, at L3, the algorithm swap to be demonstrated by a test, including the interfaces and stored data that depend on it, so that swapping a mechanism is a bounded change and not a project.
+As a **Software Architect**, together with the **Developer**, I want each material cryptographic function to have an identified swap point and, at L3, the algorithm swap to be demonstrated by a test, including the interfaces and stored data that depend on it, so that swapping a mechanism is a bounded change.
 
 **Acceptance criteria (BDD).**
 - **Given** an L2 or L3 application

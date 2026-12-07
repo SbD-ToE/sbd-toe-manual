@@ -7,16 +7,16 @@ sidebar_position: 30
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/06-desenvolvimento-seguro/recomendacoes-avancadas.md
-  source_sha256: bccac02d85c8c508cc731b21e32f25e3f62342e814949ec191a2537cb1aafa97
-  source_commit: a3f8983ca887174c391f28ec3edb9a79cd239613
-  target_sha256: eafc7f6f3c8be830549e15afb4d700f5cd9e3f0ff613d410d7c25fde949c0b0c
+  source_sha256: 41bc9f040b2506e6264cdacfb2375f4d22b19be56c3801430bd676572c9bee14
+  source_commit: 15ac7bcf74458469d8075e572828add007d964d8
+  target_sha256: e6d1ef7a66ce77418de76532a39add71cd51a350ef202f22b638e61a2057df92
   engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [chapter_role, esquema_regime, llm, maturity, plain_rag, traceability, validation_evaluation]
   glossary_sha256: 03c7b61a3e74ea0069e874396a01d4c63ff82254a856e72c97ade0a1707d33fc
-  translated_at: 2026-12-07T09:36:55Z
-  stamped_at: 2026-12-07T09:36:55Z
+  translated_at: 2026-12-07T11:27:42Z
+  stamped_at: 2026-12-07T11:27:42Z
   reviewed_by: null
 ---
 
@@ -164,7 +164,7 @@ Applications that **integrate LLMs** (conversational interfaces, RAG, agents wit
 ## 12. ✅ Cryptography in the code {#12--criptografia-no-código}
 
 - **Do not invent primitives.** Use the approved cryptographic libraries and their high-level APIs; never implement algorithms, modes or signature schemes by hand.
-- **Algorithms in configuration, not in code.** The algorithm is chosen at a swap point ([Ch. 04 — Cryptographic swap point pattern](/sbd-toe/sbd-manual/arquitetura-segura/recomendacoes-avancadas#ponto-de-troca-criptografico)), not in scattered constants.
+- **Algorithms in configuration.** The algorithm is chosen at a swap point ([Ch. 04 — Cryptographic swap point pattern](/sbd-toe/sbd-manual/arquitetura-segura/recomendacoes-avancadas#ponto-de-troca-criptografico)), and not in constants scattered through the code.
 - **Never let the data choose the algorithm.** The `alg` field of a *token* or the algorithm identifier in a message is validated against an allowlist.
 - **Mark use without a security function.** An MD5 used as a *cache* key or as a *checksum* against accidental corruption is marked in the code, through the library parameter or a comment, so that SAST and review can tell it apart from a mistake ([`ENC-003`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc); [reference list](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-referencia-primitivas#uso-sem-função-de-segurança)).
 

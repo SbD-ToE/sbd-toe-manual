@@ -8,16 +8,16 @@ sidebar_position: 25
 translation:
   source_locale: pt
   source_path: 020-assets/policies/25_policy-deploy-seguro.md
-  source_sha256: 1561b171e5378a513fdfc62e3bb1ee7229406825dbed82f9652213ed92dfd6ff
-  source_commit: 45fc43c4547c3db5c6e91dfaaa442d3e14a78e89
-  target_sha256: 7c35daecba5648c1c5a8b2a8e211e7b66c4bf99bfebc39630f7645b3e5d2405f
+  source_sha256: eb33c0cdcbaa6725dac2ab24844a966d5dace7accd2e4c5c2408f94981f4485b
+  source_commit: 1859b923f6fcd88feceb1d91d9e3b07fed66d6e5
+  target_sha256: ee10c1ed048c57c5da5f13be8fd1e5bc1515865ada3e076a342e86a3b146d85e
   engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [framework_source_corpus, practitioner_manual, provenance, requirement_runtime, role_tech_lead, sbdtoe_sbd, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: cc6c16c1fc2e8d029e0492c0faeee4892fc31cdf4a17185a21a9c95e0a9a324b
-  translated_at: 2026-12-07T09:37:51Z
-  stamped_at: 2026-12-07T09:37:51Z
+  translated_at: 2026-12-07T11:28:06Z
+  stamped_at: 2026-12-07T11:28:06Z
   reviewed_by: null
 ---
 
@@ -82,7 +82,7 @@ The approval must reference:
 - [ ] Result of the pre-release security gate
 - [ ] Target environment
 
-**With declared appetite.** Per-deploy approval is the rule of AP1 appetite. At AP2, the approval is that of the release, at a release gate. At AP3, declared with the required preparation, the pipeline promotes under pre-approved criteria, and the recorded human approval is that of those criteria, with the version, the digest and the gate results in the record of each promotion ([automation annex, «Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-regras)). Actions that are irreversible in fact (§4.1) are excluded: they are a sensitive class and follow this section.
+Per-deploy approval applies under appetite AP1. At AP2, the approval is that of the release, at a release gate. At AP3, declared with the required preparation, the pipeline promotes under pre-approved criteria, and the recorded human approval is that of those criteria, with the version, the digest and the gate results in the record of each promotion ([automation annex, «Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-regras)). Actions that are irreversible in fact (§4.1) are excluded: they are a sensitive class and follow this section.
 
 ### 4.1 Separation between automation and irreversible authorisation {#41-separação-entre-automação-e-autorização-irreversível}
 

@@ -7,16 +7,16 @@ genia: us-format-normalization
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/11-deploy-seguro/aplicacao-lifecycle.md
-  source_sha256: e7f993071722186bb0a5c78d3c76d9e4ee6fe9f17a48835ed2e8fa103fc00923
-  source_commit: de4c87781ec54cf49f7bdaca681857af955e36f8
-  target_sha256: 11748da1ddd76cf1f36ae6c4e633c66c281b52e464ffdc8ff8ac8fe49ff1dcd9
+  source_sha256: 96cb44bdd482aa885b1b2d4cf41c2712c90b2e58845c9e403bc544a5f143d7c3
+  source_commit: 1859b923f6fcd88feceb1d91d9e3b07fed66d6e5
+  target_sha256: a1518008277b5d072f359aad6225d1baabc3ee8cb6a9fbb7060af1828d32eab8
   engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, audit_trail, avaliacao, chapter_role, como_fazer, cycle_iteration, eu_startups, lifecycle_phase, papel_suporte, practitioner_manual, provenance, role_tech_lead, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: a9c3882af85c38eac7444b27f7ba08cc30e9b41ce5797ba25afb93244b503948
-  translated_at: 2026-12-07T10:02:13Z
-  stamped_at: 2026-12-07T10:02:13Z
+  translated_at: 2026-12-07T11:27:54Z
+  stamped_at: 2026-12-07T11:27:54Z
   reviewed_by: null
 ---
 
@@ -606,7 +606,7 @@ As a **DevOps/SRE**, I want **to document and test *rollback* for each type of c
 A successful automated deployment is not synonymous with secure operation.
 This US complements the prior gate of US-03: after a deployment approved and executed by automation, a human owner validates the security state before the release is closed.
 
-> **Appetite.** This human validation is the rule of appetite AP1. Under AP2 and AP3, declared with the required preparation, it is continuous observation with pre-approved health criteria during the window, and a human decides when a criterion fails ([Policy 28 §7](/sbd-toe/assets/policies/policy-monitorizacao-pos-deploy#7-validação-humana-pós-deploy); [«Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-regras)).
+> This human validation applies under appetite AP1. Under AP2 and AP3, declared with the required preparation, it is continuous observation with pre-approved health criteria during the window, and a human decides when a criterion fails ([Policy 28 §7](/sbd-toe/assets/policies/policy-monitorizacao-pos-deploy#7-validação-humana-pós-deploy); [«Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-regras)).
 
 :::userstory
 **Story.**  
@@ -721,7 +721,7 @@ As **Ops/AppSec**, I want **to ensure that incidents in production are reproduci
 
 Tools can act, but not decide on irreversible impacts.
 
-> **Appetite.** This story deals with what is irreversible in fact (purge, destruction, public release) and with actions that touch sensitive classes (identities and permissions, network, security configuration), which always stay at AP1, at any level of appetite. A promotion or a *deploy* that the tested automatic *rollback* undoes is not irreversible for this purpose ([«Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis)).
+> This story deals with what is irreversible in fact (purge, destruction, public release) and with actions that touch sensitive classes (identities and permissions, network, security configuration), which always stay at AP1, at any level of appetite. A promotion or a *deploy* that the tested automatic *rollback* undoes is not irreversible for this purpose ([«Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis)).
 
 :::userstory
 **Story.**  

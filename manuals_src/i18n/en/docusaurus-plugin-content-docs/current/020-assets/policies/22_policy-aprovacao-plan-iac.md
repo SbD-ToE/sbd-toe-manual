@@ -8,16 +8,16 @@ sidebar_position: 22
 translation:
   source_locale: pt
   source_path: 020-assets/policies/22_policy-aprovacao-plan-iac.md
-  source_sha256: 9e4fdbe31911c9870fa090d68a0968834c47a453643f3f985b314da8a3b70e7f
-  source_commit: de4c87781ec54cf49f7bdaca681857af955e36f8
-  target_sha256: d118ef74c425da807b8124e1c8a820965ee7b25c6a2f3c974603403fed4eab63
+  source_sha256: 3f9f135fcab8b693515b428c0cd3abbe9042595d1bdfac1cc2c592f99fcf67e6
+  source_commit: 1859b923f6fcd88feceb1d91d9e3b07fed66d6e5
+  target_sha256: 35acb6bd1ef04616324137fdc4f1d16039c9ba0086633468c3982554fe05df7c
   engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [chapter_role, framework_source_corpus, papel_suporte, practitioner_manual, provenance, role_tech_lead, sbdtoe_sbd, segregacao_de_funcoes, traceability, verificacao_check, verification_taxonomy]
   glossary_sha256: 8d3921c21f305df133bbb10121521a67bfb612041b1c7c606be11a854cf89d11
-  translated_at: 2026-12-07T10:02:17Z
-  stamped_at: 2026-12-07T10:02:17Z
+  translated_at: 2026-12-07T11:28:05Z
+  stamped_at: 2026-12-07T11:28:05Z
   reviewed_by: null
 ---
 
@@ -46,7 +46,7 @@ The objective of this policy is to ensure that:
 | Staging | Recommended | Mandatory | Mandatory + dual approval |
 | Production | Mandatory | Mandatory + formal approval | Mandatory + dual approval + signature |
 
-**With declared appetite.** Human approval of each plan is the rule of appetite AP1, the default level. At AP2 and AP3, declared with the required preparation ([automation annex, «Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-regras)), a plan that only touches resources outside the sensitive classes, according to the deterministic classification done by the pipeline (and not the declaration of whoever wrote it), and passes the policy as code is applied without per-plan approval. Policy as code (as in `IAC-009`) then becomes a preparation condition at any level, and the recorded human approval is the approval of those rules. As for code, a person reviews a sample of the applied plans, with a defined rate and deadline: before the `apply` at AP2, afterwards at AP3. In L3, the rules are approved by the same two people who would approve the plan (dual approval). Plans that touch identities and permissions (IAM) or network, those that destroy resources (`destroy`) and the publication of shared module versions (Policy 21) always stay at AP1.
+Human approval of each plan applies under appetite AP1, the default level. At AP2 and AP3, declared with the required preparation ([automation annex, «Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-regras)), a plan that only touches resources outside the sensitive classes, according to the deterministic classification done by the pipeline (and not the declaration of whoever wrote it), and passes the policy as code is applied without per-plan approval. Policy as code (as in `IAC-009`) then becomes a preparation condition at any level, and the recorded human approval is the approval of those rules. As for code, a person reviews a sample of the applied plans, with a defined rate and deadline: before the `apply` at AP2, afterwards at AP3. In L3, the rules are approved by the same two people who would approve the plan (dual approval). Plans that touch identities and permissions (IAM) or network, those that destroy resources (`destroy`) and the publication of shared module versions (Policy 21) always stay at AP1.
 
 ---
 

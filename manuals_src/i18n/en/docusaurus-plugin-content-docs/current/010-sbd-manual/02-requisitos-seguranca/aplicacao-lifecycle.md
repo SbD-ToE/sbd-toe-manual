@@ -7,16 +7,16 @@ genia: us-format-normalization
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/02-requisitos-seguranca/aplicacao-lifecycle.md
-  source_sha256: 656b7c4d20e9f28d660451c22bcbe001e379651bd21ebbf32150696680e7e413
-  source_commit: acfed186513e76d9dff6ea9cfda94810e3c8f577
-  target_sha256: f9a27e7bac6a12a7f941f916b256e5b279895f7ad628c7f8afa05e0f8e368a64
+  source_sha256: 15e5498fa99652850cda40ea08e3c4134efd5634d0bf81407325c8ae475b8505
+  source_commit: 6e087d5f24eb39bcca2c4fc0042c2259a9e51e51
+  target_sha256: 85dd62a30826bcad7161969b98d61bbb768ea3f92f6088697bb49694f48cb1ed
   engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, audit_trail, avaliacao, chapter_role, como_fazer, cycle_iteration, discipline, esquema_regime, eu_startups, framework_source_corpus, layer, lifecycle_phase, mapping, maturity, papel_suporte, provenance, requirement_runtime, risk_level, role_tech_lead, schema, slug_threat_modeling, threat, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: ddd3171eddc8fe4f32074d42f73a51607e62bb6a39f4aa37bc7ed2667e40328f
-  translated_at: 2026-12-07T09:36:34Z
-  stamped_at: 2026-12-07T09:36:34Z
+  translated_at: 2026-12-07T11:27:32Z
+  stamped_at: 2026-12-07T11:27:32Z
   reviewed_by: null
 ---
 
@@ -1016,11 +1016,11 @@ As a **Tech Lead**, with the **AppSec Engineer**, I want **the team to use only 
 
 Part of what the application encrypts or signs today must remain protected for many years. Whoever intercepts traffic encrypted with classical key exchange now can store it and decrypt it later, when quantum computing makes that possible.
 
-**Context.** [`ENC-010`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc) applies at any level, as a matter of fact: when the application uses quantum-vulnerable key exchange or public-key signatures to protect information that must hold beyond the organisation's planning horizon (by default, the end of 2030). It does not raise the application's level; it requires a recorded assessment and a plan. The period during which the protection must hold is not the retention period: data deleted after a year may remain sensitive for decades in the interceptor's copy ([explanatory model](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-referencia-primitivas#exposição-temporal-e-horizonte-de-planeamento)).
+**Context.** [`ENC-010`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc) applies at any level, as a matter of fact: when the application uses quantum-vulnerable key exchange or public-key signatures to protect information that must hold beyond the organisation's planning horizon (by default, the end of 2030). When the condition is met, the requirement asks for a recorded assessment and a plan, without changing the application's level. The period during which the protection must hold is not the retention period: data deleted after a year may remain sensitive for decades in the interceptor's copy ([explanatory model](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-referencia-primitivas#exposição-temporal-e-horizonte-de-planeamento)).
 
 :::userstory
 **Story.**
-As an **AppSec Engineer**, with the **Software Architect**, I want to assess, with the application's own information, whether the cryptography it uses protects information beyond the planning horizon and, if it does, to record the assessment and a transition plan with an owner and a deadline, so that migration starts in time and not by surprise.
+As an **AppSec Engineer**, with the **Software Architect**, I want to assess, with the application's own information, whether the cryptography it uses protects information beyond the planning horizon and, if it does, to record the assessment and a transition plan with an owner and a deadline, so that migration starts in time.
 
 **Acceptance criteria (BDD).**
 - **Given** the classification of the application or its review

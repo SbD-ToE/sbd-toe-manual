@@ -32,16 +32,16 @@ sbdtoe_sources:
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/02-requisitos-seguranca/addon/02-lista-requisitos-base.md
-  source_sha256: 179748cc88f5ae87edbb38ef2315eb7dde02578789780b0748d02bc628c271eb
-  source_commit: fd88dedf83403286e47167a08bfc2e24b406e6a2
-  target_sha256: f89840d77be9d5637eae062f0ae6008957267a4a0b1c3d088d901e3392e6d068
+  source_sha256: 981afd1c4874fbd195c0dfa788a49ad8b64355fbee2e7dff90cf8b5ad88a5549
+  source_commit: 6e087d5f24eb39bcca2c4fc0042c2259a9e51e51
+  target_sha256: 0ad1310d8c8e396c4bc89985963323a08bb1bd666f48ee72d946f3b5a6faf713
   engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, avaliacao, capacitacao, chapter_role, cycle_iteration, esquema_regime, framework_source_corpus, lifecycle_phase, mapping, maturity, mcp_reading_programa, normative_empirical, practitioner_manual, programme_line, requirement_runtime, risk_level, role_tech_lead, sbdtoe_sbd, schema, threat, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: b5b719bdacb01d3e004a1446e0d542ec14541a3d0bda952c9470360d990c028a
-  translated_at: 2026-12-07T09:36:28Z
-  stamped_at: 2026-12-07T09:36:28Z
+  translated_at: 2026-12-07T11:27:29Z
+  stamped_at: 2026-12-07T11:27:29Z
   reviewed_by: null
 ---
 
@@ -281,7 +281,7 @@ Requirements that guarantee the protection of sensitive data in transit and at r
 | ENC-009 | Verifiable integrity of critical data | - | - | ✔ | Critical data with an integrity verification mechanism (MACs, signatures, checksums); tampering detected and logged; coverage applied to data with business or regulatory impact. |
 | ENC-010 | Cryptographic exposure assessment and transition plan | ✔ | ✔ | ✔ | When the application uses quantum-vulnerable key exchange or public-key signatures (RSA, elliptic curves, Diffie-Hellman) to protect information whose confidentiality or authenticity must hold beyond the planning horizon declared by the organisation (if it has not declared one, the end of 2030, the date of the EU coordinated roadmap for high-risk cases): there is a record of the assessment with the cryptographic functions affected, the period during which the protection must hold, the estimated migration time, the external dependencies involved and their owners, and the decision taken (migrate, mitigate, or accept the risk under [Policy 05](/sbd-toe/assets/policies/policy-gestao-excecoes)); and there is a transition plan with an owner and a deadline, reviewed together with the list of primitives (`ENC-003`). The condition is decided with the application's own information: what data or signatures it protects, for how long they must hold, and with which mechanisms. The assessment is carried out at classification and repeated when the information handled or the cryptography used changes. Using RSA or elliptic curves does not, by itself, raise the application's level or trigger this requirement ([explanatory model](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-referencia-primitivas#exposição-temporal-e-horizonte-de-planeamento)). |
 
-> **Note to `ENC-010` — field equipment.** When the cryptography is in equipment installed in the field (meters, sensors, controllers), the migration time is not that of a release: it is the replacement cycle of the equipment. If the mechanism that verifies signatures is burnt into the hardware, it only changes when the equipment is replaced, and that can take 15 to 20 years. The assessment counts that time. See the [practical case of the smart meter fleet](/sbd-toe/sbd-manual/arquitetura-segura/recomendacoes-avancadas#caso-pratico-contadores-inteligentes).
+> **Note to `ENC-010` — field equipment.** When the cryptography is in equipment installed in the field (meters, sensors, controllers), the migration time is the replacement cycle of the equipment, much longer than that of a release. If the mechanism that verifies signatures is burnt into the hardware, it only changes when the equipment is replaced, which can take 15 to 20 years, and the assessment counts that time. See the [practical case of the smart meter fleet](/sbd-toe/sbd-manual/arquitetura-segura/recomendacoes-avancadas#caso-pratico-contadores-inteligentes).
 
 ---
 

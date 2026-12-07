@@ -7,16 +7,16 @@ genia: us-format-normalization
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/06-desenvolvimento-seguro/aplicacao-lifecycle.md
-  source_sha256: 49aac554d74a620874509b545947487e12f2e9b2299de27407237638ba75d8c7
-  source_commit: de4c87781ec54cf49f7bdaca681857af955e36f8
-  target_sha256: dd29b5f5e380e556c17b22ec78ceebddb3fdacb190b068e5a87a64de832cd32b
+  source_sha256: 25e3b6bac7ad382f3cf51fecc7cd5143c77222654ab259bec13be778755587c9
+  source_commit: 1859b923f6fcd88feceb1d91d9e3b07fed66d6e5
+  target_sha256: 3fd9b0993fbc9b45b31d2aa437b9bbda5e8980ecd1c911ed15ed44e0d08ece26
   engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, audit_trail, chapter_role, como_fazer, cra_support_period, cycle_iteration, discipline, eu_placing_on_market, eu_startups, framework_source_corpus, lifecycle_phase, mapping, practitioner_manual, provenance, requirement_runtime, risk_level, role_tech_lead, sbdtoe_sbd, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 02780acf6c9375a5023b945133fc0a158f822c2702f3cdbd93b5718e67e49a3a
-  translated_at: 2026-12-07T10:02:08Z
-  stamped_at: 2026-12-07T10:02:08Z
+  translated_at: 2026-12-07T11:27:40Z
+  stamped_at: 2026-12-07T11:27:40Z
   reviewed_by: null
 ---
 
@@ -67,7 +67,7 @@ These states are not “bureaucracy”; they are practical mechanisms for reduci
 > Failing a gate implies correction or rejection.  
 > A PR must not be “accepted” without passing through G1–G3 with evidence.
 
-> **Appetite.** G1 with human review of every PR is the rule of appetite AP1, the default level. With appetite AP2 or AP3 declared for the change class, and its preparation, G1 is done by sampling and by exception (AP2), or by independent verification with a sample reviewed afterwards (AP3), and G3 is decided by the criteria approved under AP3. Sensitive classes always stay at AP1, and exceptions are always human ([«Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-regras)).
+> G1, with human review of every PR, applies under appetite AP1, the default level. With appetite AP2 or AP3 declared for the change class, and its preparation, G1 is done by sampling and by exception (AP2), or by independent verification with a sample reviewed afterwards (AP3), and G3 is decided by the criteria approved under AP3. Sensitive classes always stay at AP1, and exceptions are always human ([«Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-regras)).
 
 ---
 
@@ -324,7 +324,7 @@ Specifics: [Exceptions and justifications](/sbd-toe/sbd-manual/desenvolvimento-s
 **Context.**  
 Generative AI tools (GenAI) speed up code writing, but they can introduce **vulnerabilities, licence violations and misalignment with mandatory technical rules**.  
 Their use must be traceable, validated and always subject to human technical review.  
-Review of every PR is the rule of appetite AP1; with appetite AP2 or AP3 declared and its preparation, it is done by sampling and by exception or by independent verification, outside the sensitive classes ([«Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-regras)).  
+Review of every PR applies under appetite AP1; with appetite AP2 or AP3 declared and its preparation, it is done by sampling and by exception or by independent verification, outside the sensitive classes ([«Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-regras)).  
 The review belongs to the Tech Lead, to whom Policy 16 §10 assigns the review of PRs with GenAI output. 02-US-14 (Ch. 02) refers here.
 
 :::userstory
@@ -850,11 +850,11 @@ As a **Scrum Master / Team Lead**, I want **the team's Definition of Done to inc
 
 An agent writes fast, and a PR written by an agent always looks well written. The risk is that no one is, in fact, independent of whoever wrote it.
 
-**Context.** When an agent opens PRs (level A1 or A2), the code review rules still apply: self-review is prohibited ([Policy 15 §5.2](/sbd-toe/assets/policies/policy-revisao-codigo#52-self-review)) and whoever writes does not approve (incompatibility INC-01 of the [roles](/sbd-toe/sbd-manual/fundamentos/roles-responsabilidades/intro)). With agents, this has three practical consequences. First: the agent that wrote the PR neither approves nor *merges* it, and its identity does not have that permission on the protected branch. Second: the agent's *owner* is not an independent reviewer of their agent's PRs when they are the one who requested the work. Third: a second agent can verify, but it does not replace the human review of appetite AP1. The volume of PRs that agents generate tires reviewers; the answer is not to review less without a rule, it is to declare appetite AP2 or AP3 with the preparation that sustains it ([automation annex, «Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite)).
+**Context.** When an agent opens PRs (level A1 or A2), the code review rules still apply: self-review is prohibited ([Policy 15 §5.2](/sbd-toe/assets/policies/policy-revisao-codigo#52-self-review)) and whoever writes does not approve (incompatibility INC-01 of the [roles](/sbd-toe/sbd-manual/fundamentos/roles-responsabilidades/intro)). With agents, this has three practical consequences: the agent that wrote the PR neither approves nor *merges* it, and its identity does not have that permission on the protected branch; the agent's *owner* is not an independent reviewer of their agent's PRs when they are the one who requested the work; and a second agent can verify, but it does not replace the human review of appetite AP1. The volume of PRs that agents generate tires reviewers, and, to review less without losing control, the application declares appetite AP2 or AP3 with the preparation that sustains it ([automation annex, «Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite)).
 
 :::userstory
 **Story.**
-As **Tech Lead**, I want every PR written by an agent to be reviewed by someone independent of the author, with the protected branch guarded against approval and *merge* by the agent itself, so that review remains a control and not a rubber stamp.
+As **Tech Lead**, I want every PR written by an agent to be reviewed by someone independent of the author, with the protected branch guarded against approval and *merge* by the agent itself, so that review remains an effective control.
 
 **Acceptance criteria (BDD).**
 - **Given** a PR opened by an agent

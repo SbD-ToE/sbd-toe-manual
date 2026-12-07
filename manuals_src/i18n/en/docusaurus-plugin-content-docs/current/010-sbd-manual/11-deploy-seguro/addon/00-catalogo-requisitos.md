@@ -8,16 +8,16 @@ sidebar_position: 0
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/11-deploy-seguro/addon/00-catalogo-requisitos.md
-  source_sha256: 931fdcfd14ab5dff698db7ceae861b8e2d3befd4963d8429ac03d7f39eb876df
-  source_commit: de4c87781ec54cf49f7bdaca681857af955e36f8
-  target_sha256: 46fb3bcd1c42198c8993c96e2082831e506f72b1b503f3a76c11509b4a6aa327
+  source_sha256: 2fc41b4701c927c1dba8683ba3d6690802d8316d563c6edfb338d6f547233e0a
+  source_commit: 563e8625e74ce3a8d89aa9bb6da9c8d2464fdd9b
+  target_sha256: c97c9b8b150ee1a9200104ae69785f255f9ce37ca152a9630dbd8b743b90ac06
   engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [avaliacao, chapter_role, cycle_iteration, eu_startups, lifecycle_phase, mapping, papel_suporte, provenance, requirement_runtime, risk_level, sbdtoe_sbd, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 106adc50b386c8440458b1d8c2256fb3d1b3ae20f79a12463b9583a08abfe12d
-  translated_at: 2026-12-07T10:02:12Z
-  stamped_at: 2026-12-07T10:02:12Z
+  translated_at: 2026-12-07T11:27:53Z
+  stamped_at: 2026-12-07T11:27:53Z
   reviewed_by: null
 ---
 
@@ -72,7 +72,7 @@ Requirements ensuring that each promotion to production is approved, traceable, 
 
 ## Explanatory notes {#notas-explicativas}
 
-- **DPL-001**: "Human approval" is not bureaucracy - it is the mechanism that ensures that an irreversible decision (modifying state in production) has an identifiable owner. In high-frequency deployment contexts (multiple deployments per day), approval may be implemented as a release gate, not necessarily per individual deployment, provided that the scope and the criteria are documented. This is the rule of appetite AP2; AP3 is in the [automation annex](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-regras).
+- **DPL-001**: Human approval is the mechanism that ensures that an irreversible decision (modifying state in production) has an identifiable owner. In high-frequency deployment contexts (multiple deployments per day), approval may be implemented as a release gate, not necessarily per individual deployment, provided that the scope and the criteria are documented. This is the rule of appetite AP2; AP3 is in the [automation annex](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-regras).
 - **DPL-002**: Provenance verification at deployment time is distinct from provenance generation at build time (CIC-007). It is possible to generate a valid signature and never verify it - the effective control requires downstream verification, at promotion.
 - **DPL-005**: An untested rollback is a theoretical plan, not a security control. Real incidents regularly show that rollback procedures that have never been exercised fail or are slower than expected when they are most needed.
 - **DPL-006**: The use of OIDC/workload identity federation to eliminate long-lived deployment credentials is recommended at L1, mandatory at L2 where the platform supports it and mandatory at L3 - ephemeral tokens per pipeline execution eliminate the risk of credentials compromised through exfiltration.

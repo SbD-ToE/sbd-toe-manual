@@ -7,16 +7,16 @@ genia: us-format-normalization
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/09-containers-imagens/aplicacao-lifecycle.md
-  source_sha256: 554478eed71fe3e7dac873ac9c3643a0740e3f4e9efe9112c1d0f00c088abbd6
-  source_commit: a3f8983ca887174c391f28ec3edb9a79cd239613
-  target_sha256: a7e74da70cadbbd0789964305a6909b682341205ffed1bd413e0adb2d2e3cb32
+  source_sha256: ce7a0f14ef8cdd9b8efc79f53fce142d4e0d2fd53f3039a57e38226803c9c27f
+  source_commit: 1859b923f6fcd88feceb1d91d9e3b07fed66d6e5
+  target_sha256: d61241947d013efe117e5828b8167a011508740b8d908da1ca497c33dc76b45a
   engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, audit_trail, chapter_role, como_fazer, cra_support_period, cycle_iteration, discipline, eu_startups, lifecycle_phase, papel_suporte, practitioner_manual, provenance, risk_level, traceability, transversal, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 6f58a5b13b1fa16e30c9585ef5c10997d48d86c180492ada94730efb98e74adb
-  translated_at: 2026-12-07T09:37:19Z
-  stamped_at: 2026-12-07T09:37:19Z
+  translated_at: 2026-12-07T11:27:49Z
+  stamped_at: 2026-12-07T11:27:49Z
   reviewed_by: null
 ---
 
@@ -70,7 +70,7 @@ In this chapter, the automatic mechanisms (scanners, linters, policies, signatur
 
 User stories US-15 to US-17 operationalise these gates.
 
-> **Appetite.** With appetite AP3 declared and its preparation, «who decided» the promotion is whoever approved the criteria under which the pipeline promotes, and the record of each promotion identifies that person, the criterion and the evidence (`CIC-011`). Authorisation for use and the granting of exceptions remain human decisions, case by case ([«Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite)).
+> With appetite AP3 declared and its preparation, «who decided» the promotion is whoever approved the criteria under which the pipeline promotes, and the record of each promotion identifies that person, the criterion and the evidence (`CIC-011`). Authorisation for use and the granting of exceptions remain human decisions, case by case ([«Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite)).
 
 ---
 

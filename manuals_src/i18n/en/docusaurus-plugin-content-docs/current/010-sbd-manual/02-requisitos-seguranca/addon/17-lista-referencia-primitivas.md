@@ -7,16 +7,16 @@ tags: [criptografia, ENC-003, ENC-010, primitivas, algoritmos, pós-quântica, a
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/02-requisitos-seguranca/addon/17-lista-referencia-primitivas.md
-  source_sha256: afdf7dbdbc63ef7eb6fe2198384e7a36eabca0c3349c6322ac5ffa5a596cb1eb
-  source_commit: fd88dedf83403286e47167a08bfc2e24b406e6a2
-  target_sha256: d4d795c6b8841fbf8d75432414d1bb2f912d2529856402da17fc90f9d7b40c82
+  source_sha256: 435cf298bce4881e1e9a34c7cc33043ed37c2ca7bcdbc92de612b736ec62a42e
+  source_commit: 1859b923f6fcd88feceb1d91d9e3b07fed66d6e5
+  target_sha256: 5a6b50a58d66c87f51b4596159d6913bb8d58b63f859ff9eac199fe895d14109
   engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [avaliacao, framework_source_corpus, practitioner_manual, threat]
   glossary_sha256: c733945675c639721793fc7b5bb558606441e3f92459e16c1b6baf6e2bb2e09c
-  translated_at: 2026-12-07T09:36:33Z
-  stamped_at: 2026-12-07T09:36:33Z
+  translated_at: 2026-12-07T11:27:31Z
+  stamped_at: 2026-12-07T11:27:31Z
   reviewed_by: null
 ---
 
@@ -30,11 +30,11 @@ translation:
 
 [`ENC-003`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc) asks for a documented list of approved primitives. Many organisations do not have one, and a team should not have to invent it. This page provides a starting point: the organisation adopts it as it stands, or replaces it with its own, and states which of the two it uses.
 
-The Manual is not an authority on algorithms. This list summarises, at a given date, what the reference sources at the end of the page say. Where they diverge from this page, the sources prevail. The list is reviewed at least once a year and whenever a cryptanalysis advisory affects it, as `ENC-003` requires.
+The Manual is not an authority on algorithms: this list summarises, at a given date, what the reference sources listed at the end of the page say, and where the sources diverge from it, the sources prevail. The list is reviewed at least once a year and whenever a cryptanalysis advisory affects it, as `ENC-003` requires.
 
 ## Classify by function, not only by algorithm {#classificar-por-função}
 
-The same primitive can be prohibited in one function and acceptable in another. MD5 is no good for checking whether a file has been tampered with by someone, but it serves as a *cache* key. For each security function, the list states what is approved, what is being phased out and what is prohibited.
+The same primitive can be prohibited in one function and acceptable in another: for example, MD5 is no good for checking whether a file has been tampered with by someone, but it serves as a *cache* key. For each security function, the list states what is approved, what is being phased out and what is prohibited.
 
 A **security function** is one of the following:
 - confidentiality;
@@ -68,40 +68,30 @@ The primitives marked «quantum-vulnerable» are secure today against classical 
 
 So the list does not require replacing them now. When the information they protect must stay protected beyond the planning horizon, [`ENC-010`](#exposição-temporal-e-horizonte-de-planeamento) applies, and it asks for the assessment and the plan.
 
-**Where the sources diverge.** For Diffie-Hellman and RSA, NIST accepts 2048 bits (112 bits of security) and the BSI asks for at least 3000. The list follows NIST as the minimum and asks for 3072 bits in new design, which also meets the BSI. For SHA-1, the list is stricter than NIST: it prohibits it as a digest function in any security function, as the Manual already did. For AES in CBC or CTR, it follows the BSI and NIST, which accept them with authentication.
+The sources diverge on some points. For Diffie-Hellman and RSA, NIST accepts 2048 bits (112 bits of security) and the BSI asks for at least 3000. The list follows NIST as the minimum and asks for 3072 bits in new design, which also meets the BSI. For SHA-1, the list is stricter than NIST: it prohibits it as a digest function in any security function. For AES in CBC or CTR, it follows the BSI and NIST, which accept them with authentication.
 
 ## Use without a security function {#uso-sem-função-de-segurança}
 
-Outside a security function, the prohibition does not apply. The common cases are:
-- *checksum* against accidental corruption (transfer, disk);
-- *cache* key;
-- deduplication;
-- ETag;
-- content identifiers used by tools.
+Outside a security function, the prohibition does not apply. The common cases are the *checksum* against accidental corruption (transfer, disk), the *cache* key, deduplication, the ETag and content identifiers used by tools.
 
-So that review and SAST can tell it apart from a mistake, the use is marked in the code:
-- **Where the library allows it, by a parameter.** For example, the argument some libraries offer to declare that the *hash* has no security use.
-- **In other cases, by a comment** next to the call, giving the reason.
+So that review and SAST can tell it apart from a mistake, the use is marked in the code: by a parameter, where the library allows it (for example, the argument some libraries offer to declare that the *hash* has no security use), and in other cases by a comment next to the call, giving the reason.
 
-SAST treats the mark as an approved false positive. No formal exception under [Policy 05](/sbd-toe/assets/policies/policy-gestao-excecoes) is needed: the mark is a statement that can be verified in code review.
+SAST treats the mark as an approved false positive, with no need for a formal exception under [Policy 05](/sbd-toe/assets/policies/policy-gestao-excecoes), because the mark is a statement that can be verified in code review.
 
-**When the use changes in nature.** A use marked as having no security function loses that status the moment it comes to support a security decision. The typical case is an MD5 *checksum* published alongside a file to detect corrupted downloads. If the code starts using that *checksum* to decide whether the file is trusted before running it, MD5 is now protecting against an adversary, and falls under the prohibition. Code review asks, for each marked use, whether this still holds.
+A use marked as having no security function loses that status the moment it comes to support a security decision. The typical case is an MD5 *checksum* published alongside a file to detect corrupted downloads. If the code starts using that *checksum* to decide whether the file is trusted before running it, MD5 is now protecting against an adversary, and falls under the prohibition. Code review asks, for each marked use, whether this still holds.
 
 ## Readiness, agility and resilience {#preparação-agilidade-e-resiliência}
 
-The post-quantum transition is the most visible case, but it is not the only reason to change cryptography. There are three different capabilities, and each answers a question:
+The post-quantum transition is the most visible case of a change in cryptography. In every case, it helps to distinguish three capabilities:
 - **Post-quantum readiness.** What the application does about a known threat, with a public timetable. It is the assessment and the plan of [`ENC-010`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc), described in the next section.
 - **Cryptographic agility.** How much it costs to swap an algorithm or a parameter, whatever the reason. It is the swap point of [`ENC-003`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc) and of the [«Cryptographic swap point»](/sbd-toe/sbd-manual/arquitetura-segura/recomendacoes-avancadas#ponto-de-troca-criptografico) pattern.
 - **Cryptographic resilience.** What the application does on the day a mechanism in use falls without warning: a broken algorithm, a flaw in a library, a weak random value generator. It includes dealing with the exposure that has already happened. It is the incident of [Policy 32 §5.1](/sbd-toe/assets/policies/policy-irp#51-mecanismo-criptográfico-comprometido).
 
-The three are linked. Readiness deals with a known threat, with time to plan. Agility is what makes it possible to respond quickly when there is no such time: an application that swaps the algorithm by configuration responds to an incident in hours, and one that has it scattered through the code needs a project. Neither of the two undoes past exposure. Post-quantum cryptography does not protect what has already been captured, nor does it protect against the next discovery. That is why resilience includes assessing what was exposed and reviewing the trust decisions taken with the mechanism that fell.
+The three are linked to one another. Readiness deals with a known threat, with time to plan, and agility is what makes it possible to respond quickly when there is no such time: an application that swaps the algorithm by configuration responds to an incident in hours, and one that has it scattered through the code needs a project. Neither of the two undoes past exposure, because post-quantum cryptography does not protect what has already been captured, nor does it protect against the next discovery. That is why resilience includes assessing what was exposed and reviewing the trust decisions taken with the mechanism that fell.
 
 ## Temporal exposure and planning horizon {#exposição-temporal-e-horizonte-de-planeamento}
 
-Part of the information an application protects today must remain protected for many years. Examples:
-- health data;
-- trade secrets;
-- signed documents that must be verifiable in the future.
+Part of the information an application protects today must remain protected for many years, such as health data, trade secrets or signed documents that must be verifiable in the future.
 
 Whoever intercepts traffic encrypted with classical key exchange today can store it and decrypt it once there is a quantum computer capable of doing so. This is the «harvest now, decrypt later» risk. The period during which confidentiality must hold is not the retention period: the data may be deleted from the application after a year and remain sensitive, in the interceptor's copy, for decades.
 
@@ -113,9 +103,9 @@ A simple model helps to think about this, Mosca's inequality:
 - **Y** is the time the migration takes;
 - **Z** is the time until the threat becomes practical.
 
-If the sum exceeds Z, the application is already late. Z is uncertain and nobody knows it. That is why the Manual does not fix it: it uses it only to explain why migration begins before the threat exists.
+If the sum exceeds Z, the application is already late. Since nobody knows the value of Z for certain, the Manual does not fix it and uses it only to explain why migration begins before the threat exists.
 
-To make the decision workable, [`ENC-010`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc) uses a **planning horizon** instead of Z. The organisation declares its own. If it has not declared one, the end of 2030 applies. That is the date the EU coordinated roadmap sets for completing the transition in high-risk use cases.
+To make the decision workable, [`ENC-010`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc) uses a **planning horizon** instead of Z. The organisation declares its own and, if it has not declared one, the end of 2030 applies, the date the EU coordinated roadmap sets for completing the transition in high-risk use cases.
 
 The known public milestones, as of this review:
 
@@ -125,7 +115,7 @@ The known public milestones, as of this review:
 | NCSC (United Kingdom, March 2025) | By 2028, objectives, full discovery and initial plan; by 2031, priority migrations; by 2035, migration completed in all systems |
 | NIST IR 8547 (final version, October 2026) | Quantum-vulnerable public-key algorithms deprecated after 2030 and disallowed in NIST standards after 2035 |
 
-These milestones are planning facts, not predictions of the threat. Using RSA or elliptic curves does not, by itself, raise the application's level: what triggers `ENC-010` is that the protected information must hold beyond the horizon.
+These milestones are for planning and do not say when the threat becomes practical. Using RSA or elliptic curves does not, by itself, raise the application's level: what triggers `ENC-010` is that the protected information must hold beyond the horizon.
 
 ## Reference sources {#fontes-de-referência}
 

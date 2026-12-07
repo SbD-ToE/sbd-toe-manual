@@ -6,16 +6,16 @@ tags: [mapeamento, requisitos, threats, stride, capitulo2, rastreabilidade]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/03-threat-modeling/addon/07-mapeamento-threats-requisitos.md
-  source_sha256: 4be9b1b4eda2a3e08bf84ccbc915826c1ecc46188b2874b1450e9b589e84cebe
-  source_commit: e91b90635896a30c7ee908329855f5310de4d2cd
-  target_sha256: 05fdf92547fe5e9ef8beed162fbb12768b8c9f8556f8c82c47f2990ea4fd58ff
+  source_sha256: 55f185c4306bfa665b313d247e467ab70aff9d1d245d3aab094472339b5e7a0c
+  source_commit: 6e087d5f24eb39bcca2c4fc0042c2259a9e51e51
+  target_sha256: c954a18fd3d42feb794211be632c37f828c49af943b3245b412f9a56ce42e061
   engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, chapter_role, eu_startups, lifecycle_phase, mapping, practitioner_manual, requirement_runtime, sbdtoe_sbd, slug_threat_modeling, threat, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: e16a154f10f9e4307e27d37c734e2dd8f5b17c56818bbf3f48e302689061325f
-  translated_at: 2026-12-06T16:36:29Z
-  stamped_at: 2026-12-06T16:36:29Z
+  translated_at: 2026-12-07T11:27:34Z
+  stamped_at: 2026-12-07T11:27:34Z
   reviewed_by: null
 ---
 
@@ -64,7 +64,7 @@ The mapping must be based on unique identifiers and consistent formats:
 
 ## 🔐 Cryptographic threats and the requirements that address them {#-ameaças-criptográficas}
 
-Some threats to cryptography do not show up in a data flow diagram, because they depend on time or on decisions taken outside the application. They are worth walking through whenever the model includes encrypted or signed data:
+Some threats to cryptography do not show up in a data flow diagram, because they depend on time or on decisions taken outside the application. It is advisable to walk through them whenever the model includes encrypted or signed data:
 
 | Threat | What happens | Requirements |
 |---|---|---|

@@ -8,16 +8,16 @@ sidebar_position: 28
 translation:
   source_locale: pt
   source_path: 020-assets/policies/28_policy-monitorizacao-pos-deploy.md
-  source_sha256: 7f40c5fe3853ec0e9cffdc9f46062377533de79797585f1c3834a9dbd353d21c
-  source_commit: de4c87781ec54cf49f7bdaca681857af955e36f8
-  target_sha256: e7ea243357c1c19245e56ea613f7b5abd190cc4325be3330781bca47be6c80ec
+  source_sha256: 4a12d2df1f6b489104887afab2dd055e31bddacc2a565c6c1aeb8d527187fb20
+  source_commit: 1859b923f6fcd88feceb1d91d9e3b07fed66d6e5
+  target_sha256: a8b89df0c9c3897de6d174dc1acf2944d512f5c4167625a1899c25a14c0e7796
   engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [cycle_iteration, practitioner_manual, role_tech_lead, sbdtoe_sbd, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 8cffe845be6307038066bcc761212789b25a9da31de36f5c73c5a7f5ab88c746
-  translated_at: 2026-12-07T10:02:19Z
-  stamped_at: 2026-12-07T10:02:19Z
+  translated_at: 2026-12-07T11:28:08Z
+  stamped_at: 2026-12-07T11:28:08Z
   reviewed_by: null
 ---
 
@@ -120,7 +120,7 @@ At L2/L3, the deploy is only considered complete after explicit human validation
 - [ ] If anomalies are detected but do not reach automatic rollback thresholds, the decision to keep or revert is human and recorded
 - [ ] Release marked as "complete" only after positive validation
 
-**With declared appetite.** This human validation is the rule of appetite AP1. At AP2 and AP3, declared with the required preparation, validation is continuous observation with pre-approved health criteria during the window: the release is complete when no criterion fails, and a human decides when one fails, except where automatic *rollback* is defined ([automation annex, «Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-regras)). In L3, the health criteria are approved by the same two people of the dual approval.
+This human validation applies under appetite AP1. At AP2 and AP3, declared with the required preparation, validation is continuous observation with pre-approved health criteria during the window: the release is complete when no criterion fails, and a human decides when one fails, except where automatic *rollback* is defined ([automation annex, «Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-regras)). In L3, the health criteria are approved by the same two people of the dual approval.
 
 ---
 

@@ -7,16 +7,16 @@ genia: us-format-normalization
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/14-governanca-contratacao/aplicacao-lifecycle.md
-  source_sha256: 4590920d8557e8f2a904544e828d6e5ea4fc021b33396179236bb2d59d8e9c19
-  source_commit: 23039fc3a6de752c4dd4fe83bd1e03261cfe9e58
-  target_sha256: 367d0ab0166d39ee4e8f02fbfb43572442de9d0066b6cf021b033fc11141aa6d
+  source_sha256: 70d6decd75fd8c1ce3dfc9bdab2583093e4eca02816c745020cfbd6e45057371
+  source_commit: 563e8625e74ce3a8d89aa9bb6da9c8d2464fdd9b
+  target_sha256: a78f493ef8be367d2ea598edd5d65d39d61b9a26a0196c69812d900b32440e67
   engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, audit_trail, avaliacao, chapter_role, como_fazer, cra_actively_exploited_vulnerability, cycle_iteration, eu_startups, lifecycle_phase, maturity, mcp_reading_programa, nis2_significant_incident, papel_suporte, practitioner_manual, programme_line, provenance, requirement_runtime, risk_level, role_juridico, role_procurement, role_rh_peopleops, role_tech_lead, sbdtoe_sbd, slug_threat_modeling, threat, traceability, transversal, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 6317d1df5c40b0020380a44b5a2cb68b4b00fa65cc30421084885be2baa483df
-  translated_at: 2026-12-06T21:07:26Z
-  stamped_at: 2026-12-06T21:07:26Z
+  translated_at: 2026-12-07T11:27:59Z
+  stamped_at: 2026-12-07T11:27:59Z
   reviewed_by: null
 ---
 
@@ -1132,7 +1132,7 @@ As an **AppSec Engineer**, with **GRC / Compliance**, I want to publish a vulner
 
 ### US-24 - Cryptographic dependencies on suppliers and external services {#us-24}
 
-Part of an application's cryptography is not in its code: it is in the key management service, the identity provider, the certificate authority or a supplier's software. The application does not manage that infrastructure, but it depends on it and must know who answers for it.
+Part of the cryptography an application depends on lies outside its code, in the key management service, the identity provider, the certificate authority or a supplier's software. The application does not manage that infrastructure, but it depends on it and must know who answers for it.
 
 **Context.** The [`ENC-003`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc) requires the external cryptographic services to be identified from L1. The [`GOV-007`](/sbd-toe/sbd-manual/governanca-contratacao/addon/catalogo-requisitos-governanca#catálogo-gov---governação-e-contratação) requires, at L3, the CBOM or a cryptographic declaration from the supplier and, when the supplier supports a function covered by the `ENC-010`, its migration plan. The organisation's cryptographic policy, its PKI and its HSMs are outside the scope of the Manual: the application identifies the dependency, the interface and the owner, and hands that information over to the organisation's migration programme.
 

@@ -8,16 +8,16 @@ sidebar_position: 11
 translation:
   source_locale: pt
   source_path: 020-assets/policies/11_policy-sbom.md
-  source_sha256: 364a11a1a991d82e98fff80cb46b401e7a4e6e54afa92d9b71c9d4c9d62b4c02
-  source_commit: 69dcc3578b0650f2d999604b2be62f387ef1c78d
-  target_sha256: b37c85a54586ada6cff6815700335ff10a651914fa3aa860ba87b9fa4341ec52
+  source_sha256: fdb74a83006c1a8f9dcfbf98f1a11867d0493c91259901968d74640d404bcc32
+  source_commit: 563e8625e74ce3a8d89aa9bb6da9c8d2464fdd9b
+  target_sha256: 488e12903742bd98b5a96d72c1be6b74f90b236fec4e78ceae5367c40e611cbb
   engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [ai_service_vendor, avaliacao, cra_pde, cra_support_period, discipline, eu_market_surveillance_authority, eu_placing_on_market, framework_source_corpus, layer, mcp, mcp_reading_programa, practitioner_manual, programme_line, provenance, requirement_runtime, sbdtoe_sbd, traceability, verificacao_check, verification_taxonomy]
   glossary_sha256: e9f550ac6cf2bd08bf83b807f281373d3d0d5e4ecf4cc322e61e0f09322200b7
-  translated_at: 2026-12-06T16:36:43Z
-  stamped_at: 2026-12-06T16:36:43Z
+  translated_at: 2026-12-07T11:28:00Z
+  stamped_at: 2026-12-07T11:28:00Z
   reviewed_by: null
 ---
 
@@ -221,9 +221,9 @@ The complete operation of the AI BOM — generation, *pinning*, list of approved
 
 ## 12. Annex — CBOM (cryptographic inventory) {#12-cbom-inventário-criptográfico}
 
-The CBOM (*Cryptography Bill of Materials*) is the inventory of an application's cryptographic assets: algorithms, protocols, certificates and related cryptographic material, with the place where each one is used. It answers a question that the SBOM does not. The SBOM says that the cryptographic library is present; the CBOM says which algorithm the application uses, what for and where. It is the inventory that `ENC-003` requires at L2 and L3 and the basis of the exposure assessment of `ENC-010`.
+The CBOM (*Cryptography Bill of Materials*) is the inventory of an application's cryptographic assets: algorithms, protocols, certificates and related cryptographic material, with the place where each one is used. It answers a question that the SBOM does not: the SBOM says that the cryptographic library is present, and the CBOM says which algorithm the application uses, what for and where. It is the inventory that `ENC-003` requires at L2 and L3 and the basis of the exposure assessment of `ENC-010`.
 
-Like the AI BOM, it is not a parallel inventory: it is linked to the SBOM of the same version and accompanies it.
+Like the AI BOM, the CBOM is linked to the SBOM of the same version and accompanies it, without forming a parallel inventory.
 
 ### 12.1 Format {#121-formato}
 
@@ -246,13 +246,13 @@ The cryptography of the *build* environment (*pipeline* signing, CI credentials)
 
 For each asset: identification (algorithm, protocol or certificate, with parameters), component and location, purpose, owner, source of the evidence (code analysis, image analysis, configuration, supplier declaration), status (declared, observed, inferred or **unknown**) and date.
 
-"Unknown" is a legitimate value and preferable to an assumption. An inventory that does not declare what it has not seen gives a false sense of completeness.
+"Unknown" is a legitimate value and preferable to an assumption, because an inventory that does not declare what it has not seen gives a false sense of completeness.
 
-The inventory contains no secrets: where the key is kept is recorded, never the key. The CBOM itself is sensitive information, because it shows where the application is weakest, and it is stored with the restricted access of the SBOM.
+The inventory contains no secrets: it records where each key is kept and never includes the key. The CBOM itself is sensitive information, because it shows where the application is weakest, and it is stored with the restricted access of the SBOM.
 
 ### 12.4 Discovery boundary {#124-fronteira-de-descoberta}
 
-Today's tools cover some languages and libraries well, others poorly, and they do not see what exists only at *runtime*: negotiated parameters, external services, algorithms chosen by configuration, data encrypted before the inventory existed. For that reason the CBOM declares its boundary: which surfaces it covered, with which technique, and what was left out. Presence is not use: a library that offers a weak algorithm does not mean that the application uses it, and the CBOM distinguishes the two.
+Today's tools cover some languages and libraries well, others poorly, and they do not see what exists only at *runtime*: negotiated parameters, external services, algorithms chosen by configuration, data encrypted before the inventory existed. For that reason the CBOM declares its boundary: which surfaces it covered, with which technique, and what was left out. The CBOM also distinguishes presence from use, because a library that offers a weak algorithm does not mean that the application uses it.
 
 The tool-generated inventory is completed by hand where the tool does not reach. This policy does not mandate any tool.
 

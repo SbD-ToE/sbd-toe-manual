@@ -8,16 +8,16 @@ sidebar_position: 32
 translation:
   source_locale: pt
   source_path: 020-assets/policies/32_policy-irp.md
-  source_sha256: f62799f20a7146a8fcc3a492ef9055d6637d4e153b97a64c8d5dd27176f75a3c
-  source_commit: 5e70deb97f4166ca1ecdad0754a3e65c264c5704
-  target_sha256: 579d2ae380c6f122d24a3b9afad00070d51cc375b44d59469581d933fefc05d9
+  source_sha256: e3dbdd9ebb5e848a933fc5cef98791898ea8e7c414b3a226131b3cdca3008bff
+  source_commit: 1859b923f6fcd88feceb1d91d9e3b07fed66d6e5
+  target_sha256: 939d29609da769a07ae2c4791472e2e6ada04b1c2d76d4b87585c302147f9552
   engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, avaliacao, cra_actively_exploited_vulnerability, cra_pde, dora_financial_entity, dora_major_ict_incident, eu_ai_deployer, eu_ai_gpai_model, eu_ai_high_risk_system, eu_ai_system, eu_ai_widespread_infringement, eu_market_surveillance_authority, eu_startups, gdpr_controller, gdpr_personal_data_breach, lifecycle_phase, nis2_early_warning, nis2_essential_entity, nis2_significant_incident, practitioner_manual, role_tech_lead, sbdtoe_sbd, threat, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: a1e4933004116abfb7355f31e91e83977a1887f4ebc300963bf37daa335e55af
-  translated_at: 2026-12-06T21:07:28Z
-  stamped_at: 2026-12-06T21:07:28Z
+  translated_at: 2026-12-07T11:28:09Z
+  stamped_at: 2026-12-07T11:28:09Z
   reviewed_by: null
 ---
 
@@ -140,19 +140,19 @@ At L3, playbooks must be integrated with SOAR to automate immediate containment 
 
 ### 5.1 Compromised cryptographic mechanism {#51-mecanismo-criptográfico-comprometido}
 
-A cryptographic mechanism can stop being secure overnight. For example, an algorithm or mode is broken, a library has a flaw that exposes keys or allows signatures to be forged, or a random value generator produces predictable values. The difference from a compromised credential lies in the scope. An exposed credential is one key; a compromised mechanism affects every key, piece of data and signature that depended on it, including what was produced before the flaw became known. The planned migration of the [list of primitives](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-referencia-primitivas) is not enough: the case is handled as an incident.
+A cryptographic mechanism can stop being secure overnight, for example when an algorithm or mode is broken, when a library has a flaw that exposes keys or allows signatures to be forged, or when a random value generator produces predictable values. The difference from a compromised credential lies in the scope: an exposed credential is one key, whereas a compromised mechanism affects every key, piece of data and signature that depended on it, including what was produced before the flaw became known. That is why the planned migration of the [list of primitives](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-referencia-primitivas) is not enough, and the case is handled as an incident.
 
 Severity is assigned at triage (§4.1), as for other incidents. The regulatory track applies when there is an indication of a personal data breach or a notifiable incident. The playbook has these steps:
 
-1. **Activate the swap point.** The compromised mechanism leaves the list of accepted mechanisms and the replacement comes in, through the swap point recorded in the ADR ([«Cryptographic swap point»](/sbd-toe/sbd-manual/arquitetura-segura/recomendacoes-avancadas#ponto-de-troca-criptografico) pattern). When the swap is not yet possible, containment means taking the affected function out of service, or mitigating the risk with the decision recorded.
-2. **Rotate and revoke in an emergency.** The keys and certificates generated or protected by the mechanism are revoked and replaced, without waiting for the TTL ([Policy 18 §6.3](/sbd-toe/assets/policies/policy-gestao-segredos#63-revogação-por-exposição-suspeita)). Artefacts signed with it follow the revocation of compromised artefacts ([US-20 of Ch. 02](/sbd-toe/sbd-manual/requisitos-seguranca/aplicacao-lifecycle#us-20---revogação-de-artefacto-comprometido)).
-3. **Assess the historical exposure.** The incident record answers four questions:
+1. Activate the swap point: the compromised mechanism leaves the list of accepted mechanisms and the replacement comes in, through the swap point recorded in the ADR ([«Cryptographic swap point»](/sbd-toe/sbd-manual/arquitetura-segura/recomendacoes-avancadas#ponto-de-troca-criptografico) pattern). When the swap is not yet possible, containment means taking the affected function out of service, or mitigating the risk with the decision recorded.
+2. Rotate and revoke in an emergency: the keys and certificates generated or protected by the mechanism are revoked and replaced, without waiting for the TTL ([Policy 18 §6.3](/sbd-toe/assets/policies/policy-gestao-segredos#63-revogação-por-exposição-suspeita)). Artefacts signed with it follow the revocation of compromised artefacts ([US-20 of Ch. 02](/sbd-toe/sbd-manual/requisitos-seguranca/aplicacao-lifecycle#us-20---revogação-de-artefacto-comprometido)).
+3. Assess the historical exposure: the incident record answers four questions:
    - Which data, signatures and *tokens* depended on the mechanism, and for how long? The cryptographic inventory ([`ENC-003`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc); at L2 and L3, the CBOM) gives the starting point.
    - What may have been captured in that period, for example encrypted traffic stored by third parties?
    - Which trust decisions were taken with the mechanism and must be reviewed: authenticated sessions, documents accepted as signed, *firmware* or artefacts accepted as intact?
    - Which notification obligations result (§6)?
-4. **Re-encrypt or re-sign** the data and documents that must continue to hold, through the migration of protected data ([US-22 of Ch. 12](/sbd-toe/sbd-manual/monitorizacao-operacoes/aplicacao-lifecycle#us-22)). Re-encrypting does not protect a copy that someone may already have captured; that exposure is recorded in the assessment of step 3.
-5. **Communicate.** Users, customers and dependants who relied on affected data or signatures are told what changes for them (§7), in addition to any regulatory notifications that apply.
+4. Re-encrypt or re-sign the data and documents that must continue to hold, through the migration of protected data ([US-22 of Ch. 12](/sbd-toe/sbd-manual/monitorizacao-operacoes/aplicacao-lifecycle#us-22)). Re-encrypting does not protect a copy that someone may already have captured; that exposure is recorded in the assessment of step 3.
+5. Communicate: users, customers and dependants who relied on affected data or signatures are told what changes for them (§7), in addition to any regulatory notifications that apply.
 
 The post-mortem (§4.6) reviews the list of primitives, the CBOM and the transition plan of [`ENC-010`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc) where it applies. Actions left to do, such as a long re-encryption, go into the corrective action plan with an owner and a deadline.
 

@@ -6,16 +6,16 @@ tags: [tipo:matriz, risco, controlos, proporcionalidade]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/01-classificacao-aplicacoes/addon/05-matriz-controlos-por-risco.md
-  source_sha256: 49126db34df2311091b849321096db3de3b4d6d52e72441b91a79dceb68994ae
-  source_commit: 45fc43c4547c3db5c6e91dfaaa442d3e14a78e89
-  target_sha256: 4d9b6a41f534e5a76e2c8d3b89736eda1e869edf869b2a3c76170bfb6fe348cd
+  source_sha256: 36ba06846600d13b508cba904f7a2732cc3f3b5b09c5e5774789140da215e932
+  source_commit: 6e087d5f24eb39bcca2c4fc0042c2259a9e51e51
+  target_sha256: fdf28f4c1afb304b983ca289d6875960e9cd5d4ea56e972b084aafbd927f67d3
   engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [avaliacao, chapter_role, cycle_iteration, deterministic, evidenciabilidade, instrument, lifecycle_phase, normative_empirical, practitioner_manual, provenance, risk_level, sbdtoe_sbd, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: bcc665699f65753566f7264035b273bc1eed64e9e7a4d0c3b570e364b67d2530
-  translated_at: 2026-12-07T09:36:26Z
-  stamped_at: 2026-12-07T09:36:26Z
+  translated_at: 2026-12-07T11:27:28Z
+  stamped_at: 2026-12-07T11:27:28Z
   reviewed_by: null
 ---
 
@@ -89,7 +89,7 @@ Whenever the **attributes of the risk** indicate:
 
 This rule applies to any technology or development practice and **does not depend on the explicit presence of AI**.
 
-Automatic execution with real impact **does not trigger the reinforcement** when the application has declared appetite AP2 or AP3 with the required preparation ([automation annex, «Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-preparacao)): that preparation (independent verification, pre-approved criteria, limited blast radius, continuous observation, *kill-switch*) is the control the reinforcement would ask for. If the preparation fails, the application returns to AP1 and the rule applies. The levels do not change, and the other attributes still trigger the reinforcement.
+Automatic execution with real impact does not trigger the reinforcement when the application has declared appetite AP2 or AP3 with the required preparation ([automation annex, «Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-preparacao)): that preparation (independent verification, pre-approved criteria, limited blast radius, continuous observation, *kill-switch*) is the control the reinforcement would ask for. If the preparation fails, the application returns to AP1 and the rule applies. The levels do not change, and the other attributes still trigger the reinforcement.
 
 ---
 

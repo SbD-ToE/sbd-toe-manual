@@ -8,16 +8,16 @@ sidebar_position: 0
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/07-cicd-seguro/addon/00-catalogo-requisitos.md
-  source_sha256: c9a5acc9fd734991e8223725b1a5e44815312333a1eb59f18a4498860f2d9505
-  source_commit: 45fc43c4547c3db5c6e91dfaaa442d3e14a78e89
-  target_sha256: 7ddd607bd845841f47907c52ca06e7ae08e6191323016432648ac7a73bc6717a
+  source_sha256: 490b93225c6309cf04a98797584f63abf7049eef1ee1bc10fadc0ed321ea4e45
+  source_commit: 15ac7bcf74458469d8075e572828add007d964d8
+  target_sha256: 1292fefb5f96e962bb21a2afd2c337e9fbc5a4cec4c75bc391443bdfcecf7f20
   engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, chapter_role, cycle_iteration, framework_source_corpus, mapping, papel_suporte, practitioner_manual, provenance, requirement_runtime, risk_level, sbdtoe_sbd, traceability, validation_evaluation]
   glossary_sha256: c4d217b90b5dd9c05539bbf81517a6d6632ba8595dc4e5f1b3e090488d282f67
-  translated_at: 2026-12-07T09:36:56Z
-  stamped_at: 2026-12-07T09:36:56Z
+  translated_at: 2026-12-07T11:27:43Z
+  stamped_at: 2026-12-07T11:27:43Z
   reviewed_by: null
 ---
 
@@ -78,7 +78,7 @@ Requirements that guarantee that the integration and delivery pipeline is design
 - **CIC-004**: "Human approval for irreversible actions" includes: promotion to production, deploy, publication to a public registry, and any operations that modify external state and cannot be reverted automatically. Under appetite AP3, the promotion and the deploy that the tested automatic *rollback* undoes follow the rule of `CIC-011`; publication to a public registry and non-revertible operations stay at AP1.
 - **CIC-007**: Reference tools: Sigstore/Cosign for signing, the SLSA Provenance Generator, GitHub Artifact Attestations, the in-toto framework. Provenance must be verified downstream, not merely generated.
 - **CIC-010**: Access to the Docker socket by pipeline jobs is a frequently underestimated privilege escalation vector - a job with access to the socket has effective control of the host.
-- **CIC-011**: does not require human presence at each promotion — it requires the promotion to be **attributable**. A pipeline that promotes on its own under deterministic, versioned and pre-approved criteria meets the requirement: it answers who approved the criteria, and the level of autonomy (A0–A4) declares the risk appetite. What the requirement excludes is promotion **with no one to whom it can be imputed** — and decision by probabilistic output, which is not a criterion. It complements `CIC-004`: `004` requires the gate and human approval for irreversible actions, `011` requires that it be recorded **to whom it is imputable**, and extends this to reversible promotions. This is what `DPL-001` already does for production. At L1, the run traceability of `CIC-005` is considered sufficient. When the promotion is executed by an agent, the A0–A4 scale and `REQ-AGN-002` additionally apply to it; a deterministic pipeline without an agent has no level of autonomy to declare and complies by way of the criteria. The complete model (appetite levels, required preparation, sensitive classes and invariants) is in the [automation annex](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite).
+- **CIC-011**: requires each promotion to be attributable, without requiring human presence at each one. A pipeline that promotes on its own under deterministic, versioned and pre-approved criteria meets the requirement: it answers who approved the criteria, and the autonomy level (A0–A4) declares the risk appetite. The requirement excludes promotion with no one to whom it can be imputed and decision by probabilistic output, which is not a criterion. It complements `CIC-004`: `004` requires the gate and human approval for irreversible actions, `011` requires that it be recorded to whom it is imputable, and extends this to reversible promotions; for production, the same follows from `DPL-001`. At L1, the run traceability of `CIC-005` is considered sufficient. When the promotion is executed by an agent, the A0–A4 scale and `REQ-AGN-002` also apply to it; a deterministic pipeline without an agent has no autonomy level to declare and complies by way of the criteria. The complete model (appetite levels, required preparation, sensitive classes and invariants) is in the [automation annex](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite).
 
 ---
 

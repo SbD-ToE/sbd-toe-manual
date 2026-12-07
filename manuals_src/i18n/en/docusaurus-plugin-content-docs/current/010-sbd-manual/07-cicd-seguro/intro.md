@@ -7,16 +7,16 @@ sidebar_position: 0
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/07-cicd-seguro/intro.md
-  source_sha256: b8ba43d0c372656f08b6fb281c94c464ec4a4744bdb918b0d2fe47bf3110f6cc
-  source_commit: a3f8983ca887174c391f28ec3edb9a79cd239613
-  target_sha256: 09e8116c9132db4d0a74d8df3b6b6800e279fb0573a8f9dcdcbf845d167e438e
+  source_sha256: f1d27878d4957852874db5ddc730ce95b3084c17e119580a5ecf2a15512d3356
+  source_commit: 15ac7bcf74458469d8075e572828add007d964d8
+  target_sha256: 1d75542fa555dee6548664a5f9aaa25951a30a4eb82859f212c1c38a41982cc3
   engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, basilar, chapter_role, cycle_iteration, deterministic, discipline, framework_source_corpus, lifecycle_phase, mapping, papel_suporte, practitioner_manual, prescriptive, provenance, risk_level, sbdtoe_sbd, traceability, validation_evaluation]
   glossary_sha256: c483676ec2b90a6feec1768c15b0452a19247ea70a69564397a8610d3dc059bf
-  translated_at: 2026-12-07T09:37:08Z
-  stamped_at: 2026-12-07T09:37:08Z
+  translated_at: 2026-12-07T11:27:46Z
+  stamped_at: 2026-12-07T11:27:46Z
   reviewed_by: null
 ---
 
@@ -43,7 +43,7 @@ Protecting the source code or the application runtime is not enough - it is the 
 For this reason, SbD-ToE establishes here a prescriptive body for pipelines: **how they must be designed, governed and audited to resist attacks, prevent failures and sustain organisational trust**.
 
 > **Canonical note (modern process).**  
-> A pipeline may automate execution and produce signals (results, scores, recommendations), but it **does not replace human decision** in irreversible actions (promotion, deploy, gate bypass). With AP3 appetite declared and its preparation in place, the human decision in a promotion or a deploy that the tested automatic *rollback* undoes is the approval of the criteria under which the pipeline promotes; gate bypass and what is irreversible in fact always stay human ([«Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite)).  
+> A pipeline may automate execution and produce signals (results, scores, recommendations), but it does not replace human decision in irreversible actions (promotion, deploy, gate bypass). With AP3 appetite declared and its preparation in place, the human decision in a promotion or a deploy that the tested automatic *rollback* undoes is the approval of the criteria under which the pipeline promotes; gate bypass and what is irreversible in fact always stay human ([«Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite)).  
 > Likewise, **plausible outputs do not replace empirical evidence**: evidence means observable execution (logs, *run ids*, *exit codes*, artefacts) and verifiable traceability.
 
 ---

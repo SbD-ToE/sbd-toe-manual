@@ -7,16 +7,16 @@ genia: us-format-normalization
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/05-dependencias-sbom-sca/aplicacao-lifecycle.md
-  source_sha256: eaebdb5eac4e959046abdcee6c11271d75ad764cd117e32fa9edb4d397a03295
-  source_commit: de4c87781ec54cf49f7bdaca681857af955e36f8
-  target_sha256: c63dbaa493d298e432217190ba1a7c9d181bdc1802ca5bfbd95b6399c590d026
+  source_sha256: f465d99fa2bf40232a73a617a89fcaff9c43d9dd67d3fdbb7afd3555ea85c769
+  source_commit: 15ac7bcf74458469d8075e572828add007d964d8
+  target_sha256: ec8d501eac10f0c7237556c96738b56a8a5af0070c3c4af5260647f2adf03586
   engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, avaliacao, chapter_role, como_fazer, cra_pde, cycle_iteration, eu_startups, framework_source_corpus, lifecycle_phase, mcp, papel_suporte, practitioner_manual, provenance, role_juridico, role_tech_lead, spdx_license_list, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: d5598748aa1cd99854b69ede4512d3a9da39947642fa65e01f378dd818897a77
-  translated_at: 2026-12-07T10:02:07Z
-  stamped_at: 2026-12-07T10:02:07Z
+  translated_at: 2026-12-07T11:27:37Z
+  stamped_at: 2026-12-07T11:27:37Z
   reviewed_by: null
 ---
 
@@ -386,7 +386,7 @@ Modern tools assess **impact** (semver, *release notes*, *diffs*, test coverage)
 - **open automatic PRs** with *auto‑merge* when the change is safe and the policy allows it for the level and the appetite (*patch* or security updates with no impact, green tests, *gates* OK; *minor* only with appetite AP2 or AP3);
 - **mark them as requires‑human** when there is impact (broken API) and always for a *major*, attaching *refactor* guidelines.
 
-Under appetite AP1, *auto‑merge* follows [Policy 13 §4](/sbd-toe/assets/policies/policy-atualizacao-automatica#4-critérios-de-auto-merge). Under AP2 and AP3, *patch* and *minor* follow the appetite. *Major* is a sensitive class and always stays at AP1 ([«Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis)).
+Under appetite AP1, *auto‑merge* follows [Policy 13 §4](/sbd-toe/assets/policies/policy-atualizacao-automatica#4-critérios-de-auto-merge); under AP2 and AP3, *patch* and *minor* follow the appetite, and *major*, which is a sensitive class, always stays at AP1 ([«Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis)).
 
 :::userstory
 **Story.**   
@@ -423,7 +423,7 @@ As **DevOps/Developer**, I want **update bots with impact assessment**, so that 
 | L2 | Mandatory bots; *auto‑merge* only for *patch* or security updates, with all mandatory *gates* green, a traceable record and declared in the policy; *minor/major* requires human review |
 | L3 | Mandatory bots; *impact analysis* + *canary*; no *auto‑merge*: *patch* and security updates with human review (expedited for CVEs, Policy 13 §4.1); *minor/major* requires human approval and staged promotion |
 
-This table is the rule of appetite AP1. With AP2 or AP3 appetite declared for dependency updates, human review of *patch* and *minor* reads as set out in [Policy 13 §4](/sbd-toe/assets/policies/policy-atualizacao-automatica#4-critérios-de-auto-merge), at any level. *Major* and a new dependency are always a sensitive class, with human review.
+The table applies under appetite AP1. With AP2 or AP3 appetite declared for dependency updates, human review of *patch* and *minor* reads as set out in [Policy 13 §4](/sbd-toe/assets/policies/policy-atualizacao-automatica#4-critérios-de-auto-merge), at any level. *Major* and a new dependency are always a sensitive class, with human review.
 
 **Integration into the SDLC.**
 | Phase | Trigger | Responsible | SLA |
@@ -908,7 +908,7 @@ As **DevOps/SRE**, with the **Developer**, I want each version of the applicatio
   **Then** there is a CBOM linked to the SBOM of the same version, with the surfaces covered, the technique used on each and what was left out
 - **Given** an L3 application
   **When** the *pipeline* generates the CBOM
-  **Then** it compares it with that of the previous version, the difference is reviewed, and only what the `ENC-003` prohibits is blocked; an incomplete inventory is recorded, not blocked
+  **Then** it compares it with that of the previous version, the difference is reviewed, and only what `ENC-003` prohibits is blocked; an incomplete inventory is recorded without blocking
 - **Given** a change to the cryptographic code, a dependency, the configuration, an external service or the list of primitives
   **When** the next version is prepared
   **Then** the inventory is updated

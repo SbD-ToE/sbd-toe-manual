@@ -9,16 +9,16 @@ sidebar_position: 0
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/09-containers-imagens/intro.md
-  source_sha256: 468d0639888997a52a7907876d74096829b93dddc5b65196957592f68e764d8e
-  source_commit: a3f8983ca887174c391f28ec3edb9a79cd239613
-  target_sha256: 7121da04f08f1018b71d6affe3c8a266e028c6a76b16d8e1f52dcefd9b05590d
+  source_sha256: c4f43a5301700b0cc6c9bacb53f5b201b74129c8f84719dfe4d3466450bdd792
+  source_commit: 563e8625e74ce3a8d89aa9bb6da9c8d2464fdd9b
+  target_sha256: e06822d316cce47cb8b58c014dfc8525fb36e35f54985d7cc7dc7671c342517a
   engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, basilar, chapter_role, cycle_iteration, discipline, papel_suporte, provenance, sbdtoe_sbd, traceability, transversal, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 855fad3feb18e4ab4c0f258285e9e08ece188014987b04a5acfcebaf47904d37
-  translated_at: 2026-12-07T09:37:22Z
-  stamped_at: 2026-12-07T09:37:22Z
+  translated_at: 2026-12-07T11:27:50Z
+  stamped_at: 2026-12-07T11:27:50Z
   reviewed_by: null
 ---
 
@@ -94,7 +94,7 @@ This chapter defines minimum pillars that guarantee **continuous operational dis
 5. **Golden Base Images per stack**, with a patching and discontinuation SLA.
 6. **Ephemeral, minimal and signed builders and runners**, protecting the build chain.
 
-🔬 In L3 contexts, reinforced controls also apply, such as **advanced isolation (gVisor, Kata, Firecracker)**, *drift* detection and **staged promotion with explicit approval**. (under appetite AP3, approval of the promotion criteria)
+🔬 In L3 contexts, reinforced controls also apply, such as **advanced isolation (gVisor, Kata, Firecracker)**, *drift* detection and **staged promotion with explicit approval** (under appetite AP3, approval of the promotion criteria).
 
 ---
 

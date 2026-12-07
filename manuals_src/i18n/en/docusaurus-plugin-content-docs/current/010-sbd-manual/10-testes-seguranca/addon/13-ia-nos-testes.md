@@ -6,16 +6,16 @@ tags: [genai, ia, testes, seguranca, triagem, regressao, fuzzing, evidencias, go
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/10-testes-seguranca/addon/13-ia-nos-testes.md
-  source_sha256: 2617519b6d96c5f0db1d3699d54b6542f18e2e2d97268096286b594cc1081d77
-  source_commit: de4c87781ec54cf49f7bdaca681857af955e36f8
-  target_sha256: 254b3e9f9c8ab06b078a31f6c13ee5e6f067574ac1cb892b921ed53092524613
+  source_sha256: 45c3b723eee9677862886806ca014c38361536310f5e4ebd1b0121b8c923a9a1
+  source_commit: 1859b923f6fcd88feceb1d91d9e3b07fed66d6e5
+  target_sha256: 14855905d69c79efe6cbcd0fd88044291da925b240975df246381ea0d5bc0ed2
   engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [avaliacao, chapter_role, como_fazer, deterministic, framework_source_corpus, llm, oracle, plain_rag, practitioner_manual, provenance, requirement_runtime, traceability, transversal, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: c83981e90c460e821c0004addaf4b641e082e51e5d41506cd57ff763194cf332
-  translated_at: 2026-12-07T10:02:11Z
-  stamped_at: 2026-12-07T10:02:11Z
+  translated_at: 2026-12-07T11:27:51Z
+  stamped_at: 2026-12-07T11:27:51Z
   reviewed_by: null
 ---
 
@@ -205,7 +205,7 @@ Any patch generated with AI:
 - requires tests (including security regression),
 - may never bypass gates.
 
-Human review is the rule of appetite AP1. With appetite AP2 or AP3 declared, with its preparation, it follows the appetite: sample and exceptions, or independent verification with a sample reviewed afterwards. A security fix that touches a sensitive class (authentication, authorisation, cryptography, security configuration, among others) always stays at AP1 ([«Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis)). Tests and gates stay in place at any level.
+Human review applies under appetite AP1. With appetite AP2 or AP3 declared, with its preparation, it follows the appetite: sample and exceptions, or independent verification with a sample reviewed afterwards. A security fix that touches a sensitive class (authentication, authorisation, cryptography, security configuration, among others) always stays at AP1 ([«Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis)). Tests and gates stay in place at any level.
 
 ### C5 - Continuous *eval suites* for agents in development and production {#c5-eval-suites}
 

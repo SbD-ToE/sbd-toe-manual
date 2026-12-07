@@ -8,16 +8,16 @@ sidebar_position: 16
 translation:
   source_locale: pt
   source_path: 020-assets/policies/16_policy-uso-ferramentas-apoio.md
-  source_sha256: f742e249e40a5a027b810a8557f52618b06052f8f17558dbd64f7fc277e5de4a
-  source_commit: 45fc43c4547c3db5c6e91dfaaa442d3e14a78e89
-  target_sha256: 3a7aee67bbb233dd703b0db6f1c370661fe1174a8bc7d9fe6e07e041aab2f217
+  source_sha256: 93a8a9616a0738dac711ab890d82786331b8bdc2199739a782e0c7573f33efb8
+  source_commit: 1859b923f6fcd88feceb1d91d9e3b07fed66d6e5
+  target_sha256: 9b8f58daf60c22b53fbed5184180ea1570b2211a3938e41375305e9a976a1461
   engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [avaliacao, eu_ai_human_oversight, eu_ai_system, framework_source_corpus, github_copilot_trust_center, llm, requirement_runtime, role_tech_lead, sbdtoe_sbd, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 10e02b581ede9e663c25117b2eb90b1170ea76c16149abe14a27a8de53231497
-  translated_at: 2026-12-07T09:37:45Z
-  stamped_at: 2026-12-07T09:37:45Z
+  translated_at: 2026-12-07T11:28:03Z
+  stamped_at: 2026-12-07T11:28:03Z
   reviewed_by: null
 ---
 
@@ -73,7 +73,7 @@ Accepting automatic suggestions without reading and understanding the generated 
 | Tools approved by the organisation | Recommended | Mandatory | Mandatory |
 | Prohibition on sending confidential code to external tools | Mandatory | Mandatory | Mandatory |
 
-**With declared appetite.** Review before submitting remains at every level: whoever submits reviews what they submit. When the author is an agent, it is the verification that runs before the agent submits (gates and a verifier distinct from the author). Code review focused on GenAI output is the rule of appetite AP1, the default level. With appetite AP2 or AP3 declared, together with its preparation, it is done by sampling and by exception (AP2) or by independent verification with a sample reviewed afterwards (AP3), outside the sensitive classes ([automation annex, «Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-regras)).
+Whoever submits always reviews what they submit, at any level of appetite; when the author is an agent, that review is the verification that runs before the agent submits (gates and a verifier distinct from the author). Code review focused on GenAI output applies under appetite AP1, the default level. With appetite AP2 or AP3 declared, together with its preparation, it is done by sampling and by exception (AP2) or by independent verification with a sample reviewed afterwards (AP3), outside the sensitive classes ([automation annex, «Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-regras)).
 
 ---
 
@@ -183,7 +183,7 @@ Sections 1–10 cover the general case: the tool **suggests** and the developer 
 | **Mandate signed by `CISO`** (not just recorded) | — | — | ✔ |
 | **Periodic audit of the mandate** | Annual | Half-yearly | Quarterly |
 
-**By level.** The *kill-switch* and the intent declaration (`REQ-AGN-003` and `REQ-AGN-004`) are mandatory at L2 and L3, and at any level whenever an agent acts in production with no human in the step. At L1, an A2+ agent only runs outside production, and there they are recommended; in production, only with appetite AP2 or AP3 declared, together with its preparation, which makes them mandatory ([automation annex, «Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-invariantes)).
+The *kill-switch* and the intent declaration (`REQ-AGN-003` and `REQ-AGN-004`) are mandatory at L2 and L3, and at any level whenever an agent acts in production with no human in the step. At L1, an A2+ agent only runs outside production, and there they are recommended; in production, only with appetite AP2 or AP3 declared, together with its preparation, which makes them mandatory ([automation annex, «Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-invariantes)).
 
 ### 11.3 Specific prohibitions at A2+ {#113-proibições-específicas-em-a2}
 

@@ -7,16 +7,16 @@ genia: us-format-normalization
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/07-cicd-seguro/aplicacao-lifecycle.md
-  source_sha256: add7877de260c7eefd6d4d59c9e33bca8b2109709ef3f95dbc52488a97dcd87e
-  source_commit: 7684f5b2b21f033cd7595572e2ecc00cab926d6d
-  target_sha256: 7ae85ff5d89eb0da219198781513dbde27be7410ab8394fb0883cf8032eabb50
+  source_sha256: db461faf51b083b7cb4bf5304d3ac84146eb2e3670569a161aa0a8a88ce432b5
+  source_commit: 1859b923f6fcd88feceb1d91d9e3b07fed66d6e5
+  target_sha256: 0b2e49e0c02e62e7d430cddc359f38fa13cef3e078f652bb4895bc6db0d716d4
   engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, audit_trail, avaliacao, como_fazer, cycle_iteration, deterministic, eu_startups, framework_source_corpus, lifecycle_phase, practitioner_manual, provenance, requirement_runtime, risk_level, segregacao_de_funcoes, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: c0d53d398b68de4364bfded685ae5bd266620b5607771d4eaa0e3319911d71de
-  translated_at: 2026-12-07T09:37:01Z
-  stamped_at: 2026-12-07T09:37:01Z
+  translated_at: 2026-12-07T11:27:44Z
+  stamped_at: 2026-12-07T11:27:44Z
   reviewed_by: null
 ---
 
@@ -852,7 +852,7 @@ If nobody “signs” the promotion, nobody answers for the incident.
 **Story.**  
 As **DevOps / SRE**, I want any promotion to production to have an explicit human owner and a decision record, so that non-repudiation and accountability are ensured.
 
-> **Appetite.** With declared appetite AP3, the human *owner* of the promotion is whoever approved the criteria under which the pipeline promotes, as in the note on `CIC-011`; the record of each promotion identifies that person. A promotion with no one to whom it can be imputed remains blocked ([«Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite)).
+> With declared appetite AP3, the human *owner* of the promotion is whoever approved the criteria under which the pipeline promotes, as in the note on `CIC-011`; the record of each promotion identifies that person. A promotion with no one to whom it can be imputed remains blocked ([«Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite)).
 
 **Acceptance criteria (BDD).**
 - **Given** that a promotion to production is requested  
@@ -1157,9 +1157,9 @@ As **DevOps / SRE** and **AppSec Engineers**, I want artefacts stored and transp
 
 ### US-24 - Agent that changes the pipeline or its own *guardrails* {#us-24}
 
-An agent with permission to change the pipeline can change the gates that verify it. It is the shortest route for an agent to give itself more autonomy.
+An agent with permission to change the pipeline can change the gates that verify it, and that is the shortest route for an agent to give itself more autonomy.
 
-**Context.** The pipeline, the gate configuration, the policy as code rules, the agent and *skills* files, the `tools_allowlist` and the mandates are the criteria and the *guardrails* under which agents work. `CIC-001` requires the pipeline as code; [Policy 15 §2](/sbd-toe/assets/policies/policy-revisao-codigo#2-âmbito-e-obrigatoriedade) requires review of changes to the pipeline, to agent files and to the `tools_allowlist`. These changes are a sensitive class of the appetite: they always keep human review, at any level, and an agent never approves changes to its own criteria, gates, pipeline, mandate or *guardrails* ([invariant 7](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-invariantes)). An agent may propose these changes; it does not apply them on its own.
+**Context.** The pipeline, the gate configuration, the policy as code rules, the agent and *skills* files, the `tools_allowlist` and the mandates are the criteria and the *guardrails* under which agents work. `CIC-001` requires the pipeline as code; [Policy 15 §2](/sbd-toe/assets/policies/policy-revisao-codigo#2-âmbito-e-obrigatoriedade) requires review of changes to the pipeline, to agent files and to the `tools_allowlist`. These changes are a sensitive class of the appetite: they always keep human review, at any level, and an agent never approves changes to its own criteria, gates, pipeline, mandate or *guardrails* ([invariant 7](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-invariantes)). An agent may propose these changes, but it does not apply them on its own.
 
 :::userstory
 **Story.**

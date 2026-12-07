@@ -8,16 +8,16 @@ sidebar_position: 13
 translation:
   source_locale: pt
   source_path: 020-assets/policies/13_policy-atualizacao-automatica.md
-  source_sha256: c617d6f76d37bdca58949b7f879f76c0a5b89b7b5a933219c0fcd45f6cf74186
-  source_commit: de4c87781ec54cf49f7bdaca681857af955e36f8
-  target_sha256: 2aea6b8af91660d26f832c45a396aa67cc55b23c694c6b7ab568cb738893e3fc
+  source_sha256: 0e1e06a9c4eaa5a719b86d79b4eab2c345e154fda74afdf3395570ba75d80e21
+  source_commit: 1859b923f6fcd88feceb1d91d9e3b07fed66d6e5
+  target_sha256: dcebf26c55f0bca351ad31698c0dc8e8b7d963927aec602cf9a350d2211550e3
   engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [framework_source_corpus, mirror_osf, practitioner_manual, requirement_runtime, role_tech_lead, sbdtoe_sbd, verificacao_check, verification_taxonomy]
   glossary_sha256: e5a57e5832a474f39f6016e5861f6232a196e12ce2c7391f13b0de246fd9db11
-  translated_at: 2026-12-07T10:02:15Z
-  stamped_at: 2026-12-07T10:02:15Z
+  translated_at: 2026-12-07T11:28:01Z
+  stamped_at: 2026-12-07T11:28:01Z
   reviewed_by: null
 ---
 
@@ -76,7 +76,7 @@ Automatic auto-merge of update PRs is only permitted at the levels and for the u
 Minor and major updates always require human review, at any level, even if CI passes. At L3 there is no auto-merge: patches and *security patches* follow human review (expedited in the case of a CVE), as per section 4.1.
 :::
 
-**With declared appetite.** The human review in this section and in 4.1 is the rule of appetite AP1, the default level. When the application has declared appetite AP2 or AP3 for dependency updates, with the required preparation ([automation annex, «Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-regras)), it reads as follows, at any level:
+The human review in this section and in 4.1 applies under appetite AP1, the default level. When the application has declared appetite AP2 or AP3 for dependency updates, with the required preparation ([automation annex, «Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-regras)), it reads as follows, at any level:
 - **AP2:** patch, *security patch* and minor go in by auto-merge, with the criteria in the table above and independent verification; a person reviews a sample;
 - **AP3:** patch, *security patch* and minor go in under the approved criteria; a person reviews a sample afterwards.
 

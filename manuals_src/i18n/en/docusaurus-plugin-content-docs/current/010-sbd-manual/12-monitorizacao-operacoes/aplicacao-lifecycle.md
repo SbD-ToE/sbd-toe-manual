@@ -7,16 +7,16 @@ genia: us-format-normalization
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/12-monitorizacao-operacoes/aplicacao-lifecycle.md
-  source_sha256: 9eccfd49cc3568acfa0634539ce39f5fd7b51f2144b90a9479e10b53dc5e927e
-  source_commit: a3f8983ca887174c391f28ec3edb9a79cd239613
-  target_sha256: 0e0f0e63b3f8420cbb6f6fdfc07ca6bd4bc1e4038f13e71e19d673dfcbda2e40
+  source_sha256: 4ea7504d729efeedc91f63f8f418550c63d436d9bb751d70e611aeb2462e414c
+  source_commit: 563e8625e74ce3a8d89aa9bb6da9c8d2464fdd9b
+  target_sha256: f2fade955f0d9f36f5b99e2144bf1fb935e1a452080fce50f3d3b20b0a6c190f
   engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, audit_trail, avaliacao, chapter_role, como_fazer, cycle_iteration, deterministic, eu_ai_high_risk_system, eu_ai_system, eu_startups, framework_source_corpus, lifecycle_phase, llm, mapping, mcp_reading_programa, papel_suporte, piso_limiar, piso_relacao, plain_rag, practitioner_manual, programme_line, requirement_runtime, risk_level, role_juridico, threat, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 35d4a81448612de8005b34a3ced0090abbe02771bd97704c011e4f08f34fb095
-  translated_at: 2026-12-07T09:37:36Z
-  stamped_at: 2026-12-07T09:37:36Z
+  translated_at: 2026-12-07T11:27:56Z
+  stamped_at: 2026-12-07T11:27:56Z
   reviewed_by: null
 ---
 
@@ -825,7 +825,7 @@ As **IR/AppSec**, I want **to run end-to-end incident response exercises at a de
 
 ### US-18 - SOAR automation governance and alert kill-switch {#us-18---governação-de-automação-soar-e-kill-switch-de-alertas}
 
-Automation that executes irreversible actions without human approval is an operational risk, not a control. What is irreversible in fact keeps human approval at any level of appetite ([«Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis)).  
+Automation that executes irreversible actions without human approval is itself an operational risk, and so what is irreversible in fact keeps human approval at any level of appetite ([«Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis)).  
 
 **Context.** SOAR automation combines deterministic decisions (which may operate without approval) with non-deterministic decisions (which require human validation), and has explicit guardrails: irreversible actions — log purging, alert deactivation, baseline changes — are **never** automatic. When a poorly calibrated alert causes an *alert storm*, the kill-switch allows temporary deactivation with a time limit, mandatory notification and RCA before reactivation.  
 
@@ -1029,7 +1029,7 @@ As **SecOps**, with the **AppSec Engineer**, I want to collect dedicated telemet
 
 ### US-22 - Migration of cryptographically protected data {#us-22}
 
-Changing the algorithm of a key is quick; the data that key protected stays where it was. Backups, archives and signed records go on depending on the old mechanism until someone deals with them.
+Changing the algorithm of a key is quick, but the data that key protected stays as it was: backups, archives and signed records go on depending on the old mechanism until someone deals with them.
 
 **Context.** The [`ENC-007`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc) requires, at L2 and L3, a plan for stored data whenever the algorithm of a key that protects it changes: re-encrypt it, re-wrap the data key with the new key (where envelope encryption is used), or keep it decryptable until the end of retention. At L3, the `ENC-002` requires formats that identify the mechanism and the key, so that the migration can be carried out in stages. A migration interrupted halfway must not leave data unreadable or unmigrated copies forgotten.
 

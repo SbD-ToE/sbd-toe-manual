@@ -7,16 +7,16 @@ sidebar_position: 5
 translation:
   source_locale: pt
   source_path: 002-cross-check-normativo/exemplo-playbook/05-exemplo-agentic-sdlc.md
-  source_sha256: d74867584efb4dcf60cc559b70fe2470dee2c58e115d82e311eaed822ea1102f
-  source_commit: de4c87781ec54cf49f7bdaca681857af955e36f8
-  target_sha256: 96bcb0f9be269babff41d048e43cbc478dbacd6225469c3ea7becf2df2a01291
+  source_sha256: a0323e9e869f98416113fe4841d40be90d8846a4200eb1c563acd50845694f85
+  source_commit: 1859b923f6fcd88feceb1d91d9e3b07fed66d6e5
+  target_sha256: 121897dd3be0d0ee15a70bcb3baf9ce656e00a83fac577a3392f165ef4f05303
   engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [avaliacao, chapter_role, cycle_iteration, eu_ai_deployer, eu_ai_high_risk_system, eu_ai_human_oversight, eu_ai_post_market_monitoring, eu_ai_system, eu_management_body, eu_startups, framework_source_corpus, layer, lifecycle_phase, llm, mapping, mcp, mcp_reading_programa, plain_rag, practitioner_manual, programme_line, requirement_runtime, sbdtoe_sbd, slug_threat_modeling, transversal, trilho_formativo, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 3fc8c968827f01fa7d1bdcb0d9c4a3460ed01d910268154f9ac48ea27d2a2e2c
-  translated_at: 2026-12-07T10:01:59Z
-  stamped_at: 2026-12-07T10:01:59Z
+  translated_at: 2026-12-07T11:27:26Z
+  stamped_at: 2026-12-07T11:27:26Z
   reviewed_by: null
 ---
 
@@ -185,12 +185,12 @@ The stops above follow a specific agent. This section starts from the question t
 | Scale | What it measures | Where it is defined |
 |---|---|---|
 | **L1–L3** | The risk of the application | [Ch. 01](/sbd-toe/sbd-manual/classificacao-aplicacoes/intro) |
-| **A0–A4** | The autonomy of **an agent** within its mandate | [Autonomy levels](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#niveis-autonomia) |
-| **AP1–AP3** | **Where the human is** in the application's change process: in every change (AP1), by sampling and by exception (AP2), or in the criteria and the mandate (AP3) | [Risk appetite](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite) |
+| **A0–A4** | The autonomy of an agent within its mandate | [Autonomy levels](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#niveis-autonomia) |
+| **AP1–AP3** | Where the human is in the application's change process: in every change (AP1), by sampling and by exception (AP2), or in the criteria and the mandate (AP3) | [Risk appetite](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite) |
 
-An L2 application may have an A2 agent opening PRs and declare AP1, as today; or declare AP2 for the business logic and keep AP1 for the sensitive classes. The appetite does not change the level, and each agent's mandate cannot exceed the appetite.
+An L2 application may have an A2 agent opening PRs and declare AP1, or declare AP2 for the business logic and keep AP1 for the sensitive classes. The appetite does not change the level, and each agent's mandate cannot exceed the appetite.
 
-**Agents in the SDLC and agents in the product.** The agents that build the software (open PRs, operate the pipeline) and the agents that are part of the product (act on systems at a user's instruction) follow the same model: A0–A4, mandate, `REQ-AGN`, *kill-switch*. The appetite deals with the application's change process. Product agents also have the specific requirements of AI components (`THR-008`, `ARC-014`, `OPS-011`) and, in a high-risk AI system, the human oversight of the AI Act, which no appetite removes.
+The agents that build the software (open PRs, operate the pipeline) and the agents that are part of the product (act on systems at a user's instruction) follow the same model: A0–A4, mandate, `REQ-AGN`, *kill-switch*. The appetite concerns the application's change process, and product agents also have the specific requirements of AI components (`THR-008`, `ARC-014`, `OPS-011`) and, in a high-risk AI system, the human oversight of the AI Act, which no appetite removes.
 
 ### The six degrees {#seis-graus}
 
@@ -200,46 +200,32 @@ An L2 application may have an A2 agent opening PRs and declare AP1, as today; or
 | **(ii) Chat or CLI that writes files** | The agent edits local files; the commit is human | A1 | AP1 | Agent and *skills* files reviewed as code (Policy 15 §2); agent authorship marked in the commit |
 | **(iii) Agent opens PRs, human reviews** | The agent proposes; a person reviews and does the *merge* | A1/A2 | AP1 | Mandate; [independent review of a PR written by an agent (06-US-18)](/sbd-toe/sbd-manual/desenvolvimento-seguro/aplicacao-lifecycle#us-18) |
 | **(iv) Agent in the CI/CD** | The agent acts on the pipeline or the infrastructure | A2/A3 | AP1; irreversible actions per the autonomy level | [Agent that changes the pipeline or the *guardrails* (07-US-24)](/sbd-toe/sbd-manual/cicd-seguro/aplicacao-lifecycle#us-24); [agent that applies IaC (08-US-20)](/sbd-toe/sbd-manual/iac-infraestrutura/aplicacao-lifecycle#us-20); `CIC-004`; *kill-switch* |
-| **(v) Several agents, human at the release** | Agents write, verify and integrate; a person approves the release | A2/A3 | **AP2** | Preparation for AP2: independent verification, sampling, escalation, tested *rollback*, *kill-switch* |
-| **(vi) Factory with no human intervention per change** | Agents write, verify, integrate and promote under approved criteria | A3/A4 | **AP3** | Preparation for AP3 (next section) |
+| **(v) Several agents, human at the release** | Agents write, verify and integrate; a person approves the release | A2/A3 | AP2 | Preparation for AP2: independent verification, sampling, escalation, tested *rollback*, *kill-switch* |
+| **(vi) Factory with no human intervention per change** | Agents write, verify, integrate and promote under approved criteria | A3/A4 | AP3 | Preparation for AP3 (next section) |
 
-Up to degree (iv), the Manual as it has always been is enough: a human in every change. Degrees (v) and (vi) only exist with the declared appetite and its preparation. Without it, the application returns to AP1, and those degrees are no longer admitted.
+Up to degree (iv), appetite AP1 is enough, with a person in every change. Degrees (v) and (vi) require the declared appetite and its preparation; without it, the application returns to AP1 and those degrees are no longer admitted.
 
 ### The factory with no human intervention per change {#fabrica-sem-intervencao}
 
-The Manual admits it, with conditions. The human does not disappear: they move, from the act to the criteria, and answer for them.
+The Manual admits it under the conditions of this section: the responsible person approves and reviews the criteria and the mandate, instead of each change, and answers for them.
 
-**Preparation.** Everything that [AP3 asks for](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-preparacao), and only with that:
-- **independent verification:** whoever writes never verifies. Deterministic gates (SAST, SCA, tests, policy as code) and a verifier distinct from the author, which may be another agent or another model;
-- **deterministic, versioned and pre-approved criteria**, for verification and for promotion;
-- **a named person** answers for the criteria, the mandates and the appetite register;
-- **limited blast radius:** tested automatic *rollback*, progressive *deploy*, no production data outside production, automatic lowering of autonomy when something fails;
-- **continuous observation:** a record per action, intent declaration, drift detection;
-- ***kill-switch*** exercised;
-- **agent evaluation** (*eval suite*) and periodic review of the criteria;
-- **sample reviewed afterwards** by a person, with a defined rate and deadline;
-- **deterministic classification of changes** into the sensitive classes, done by the pipeline and never by the agent's own declaration; when in doubt, the change goes to a person ([«Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis)).
+To admit it, everything that [AP3 asks for](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-preparacao) must be in place. Whoever writes never verifies: there are deterministic gates (SAST, SCA, tests, policy as code) and a verifier distinct from the author, which may be another agent or another model. The verification and promotion criteria are deterministic, versioned and pre-approved, and a named person answers for them, for the mandates and for the appetite register. The blast radius is limited by tested automatic *rollback*, progressive *deploy*, no production data outside production and automatic lowering of autonomy when something fails. There is continuous observation (a record per action, intent declaration, drift detection), an exercised *kill-switch*, agent evaluation by *eval suite* with periodic review of the criteria, and a sample reviewed afterwards by a person, with a defined rate and deadline. The classification of changes into the sensitive classes is deterministic and done by the pipeline, never by the agent's own declaration, and when in doubt the change goes to a person ([«Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis)).
 
-**Execution.**
-- **Who approves the criteria, and when they review them.** The application owner, with the AppSec Engineer; at L3, the CISO. They review them with the appetite register (annually; half-yearly at L3), at each incident caused by the factory and whenever the sample shows deviations. No agent approves its own criteria, gates, pipeline, mandate or *guardrails*: they are a sensitive class, and changes to them always stay at AP1.
-- **When a gate fails or an agent leaves its mandate.** The change stops and goes to a person, with a deadline (escalation). Leaving the mandate, a divergence between the declared intent and the action, or a *kill-switch* that fails are incidents ([Policy 16 §11.4](/sbd-toe/assets/policies/policy-uso-ferramentas-apoio#114-reporte-de-incidentes-específicos-a-agentes)).
-- **When the factory causes an incident.** It is handled under [Policy 32](/sbd-toe/assets/policies/policy-irp), like any other. The post-mortem reviews the criteria that let the change through, and the appetite register is reviewed. If a preparation condition failed, the application returns to AP1 until it is restored.
-- **What evidence remains for audit:** the appetite register with its evidence; the versions of the criteria and who approved them; for each promotion, the criterion applied, the evidence assessed and the person to whom the promotion is imputed (`CIC-011`); the record of the agents' actions and of the intent declarations; the sample reviewed and the decisions on it; the *kill-switch* exercises.
+The criteria are approved by the application owner, with the AppSec Engineer, and at L3 by the CISO. They are reviewed with the appetite register (annually, or half-yearly at L3), at each incident caused by the factory and whenever the sample shows deviations. No agent approves its own criteria, gates, pipeline, mandate or *guardrails*, because they are a sensitive class and changes to them always stay at AP1.
 
-**Boundary.** Even at AP3, this always stays with a person:
-- everything that is a [sensitive class](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis): authentication and authorisation, cryptography, security configuration, personal data when it changes the processing, IAM and network, new integrations and new trust boundaries, new dependencies, shared modules, the criteria and *guardrails* themselves, and what is irreversible in fact;
+When a gate fails or an agent leaves its mandate, the change stops and goes to a person, with a deadline. Leaving the mandate, a divergence between the declared intent and the action, or a *kill-switch* that fails are incidents ([Policy 16 §11.4](/sbd-toe/assets/policies/policy-uso-ferramentas-apoio#114-reporte-de-incidentes-específicos-a-agentes)). An incident caused by the factory is handled under [Policy 32](/sbd-toe/assets/policies/policy-irp), like any other: the post-mortem reviews the criteria that let the change through, and the appetite register is reviewed. If a preparation condition failed, the application returns to AP1 until it is restored.
+
+For audit there remain the appetite register with its evidence, the versions of the criteria and who approved them, and, for each promotion, the criterion applied, the evidence assessed and the person to whom the promotion is imputed (`CIC-011`). There also remain the record of the agents' actions and of the intent declarations, the sample reviewed and the decisions on it, and the *kill-switch* exercises.
+
+Even at AP3, this always stays with a person:
+- everything that is a [sensitive class](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis): authentication and authorisation, cryptography, security configuration, personal data when it changes the processing, IAM and network, new integrations and new trust boundaries, new dependencies and *major* updates, shared modules, the criteria and *guardrails* themselves, and what is irreversible in fact;
 - accepting risk, approving exceptions and deciding on incidents;
-- in entities subject to DORA, release approval: the maximum appetite without a documented compliance assessment, approved within the ICT risk tolerance set by the management body, is AP2;
+- in entities subject to DORA, release approval, because there the maximum appetite without a documented compliance assessment, approved within the ICT risk tolerance set by the management body, is AP2;
 - for the agents of a high-risk AI system, the human oversight that the AI Act requires.
 
 ### Several agents: orchestration {#orquestracao-varios-agentes}
 
-Orchestrating several agents is not yet mature practice, and the Manual does not set a pattern. The principles remain, in engineering terms:
-- **each agent is a distinct *principal*,** with its own identity, mandate and autonomy level ([`ARC-015`](/sbd-toe/sbd-manual/arquitetura-segura/addon/catalogo-requisitos-arquitetura#arc-015)). An orchestrator does not lend its credentials to an executor agent;
-- **delegation is an audited call:** when one agent invokes another, the call is treated as a tool invocation, recorded (`OPS-012`), with a declared intent when destructive;
-- **trust between agents is not implicit:** one agent's output is untrusted input for the next, like any external input;
-- **the verifier is independent of the author:** an agent that writes does not verify its own work, and the verifier does not depend on the orchestrator that chose it;
-- **approval stays where the action happens:** human approval of a destructive action is requested at the agent that executes it, not at the orchestrator that decided it.
+Orchestrating several agents is not yet mature practice, and the Manual does not set a pattern for it. Any design should respect the following principles. Each agent is a distinct *principal*, with its own identity, mandate and autonomy level ([`ARC-015`](/sbd-toe/sbd-manual/arquitetura-segura/addon/catalogo-requisitos-arquitetura#arc-015)), and an orchestrator does not lend its credentials to an executor agent. When one agent invokes another, the call is treated as a tool invocation, recorded (`OPS-012`) and with a declared intent when it is destructive. One agent's output is untrusted input for the next, like any external input. An agent that writes does not verify its own work, and the verifier does not depend on the orchestrator that chose it. Finally, human approval of a destructive action is requested at the agent that executes it, and not at the orchestrator that decided it.
 
 ---
 

@@ -8,16 +8,16 @@ sidebar_position: 15
 translation:
   source_locale: pt
   source_path: 020-assets/policies/15_policy-revisao-codigo.md
-  source_sha256: 94c365486aa7a94bf31370d3279722940724b5152271f5bef5bac15be01dcbdb
-  source_commit: 9b9e7d3efc165af0d8cfc1ae654e0635e39e8f44
-  target_sha256: f5c8b7453dacd9f0119eccae4089824a9c2c9b751bed549193523c80b56bc1c5
+  source_sha256: 7d51345011d491ca9262ebb72ff2bb2264f4e36c7016e1c199a836fd985f39a5
+  source_commit: 1859b923f6fcd88feceb1d91d9e3b07fed66d6e5
+  target_sha256: ea4fdc1005b9d3d58ccb2c41997bfe3c8b4baf0d8b996e6c99e970ce9790a4b3
   engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, discipline, provenance, role_tech_lead, sbdtoe_sbd, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 1242300918c450ee45119d249cdb72a718ed02c0fb103efc0f0427408fc75e6a
-  translated_at: 2026-12-07T09:37:44Z
-  stamped_at: 2026-12-07T09:37:44Z
+  translated_at: 2026-12-07T11:28:02Z
+  stamped_at: 2026-12-07T11:28:02Z
   reviewed_by: null
 ---
 
@@ -53,7 +53,7 @@ The objective of this policy is to ensure that:
 | **Change to the `tools_allowlist` or *scopes* of an AI agent** | Mandatory + AppSec | Mandatory + AppSec | Mandatory + AppSec + GRC |
 | **AI agent mandate** (Policy 38) | Tech Lead approval | Tech Lead + AppSec approval | Tech Lead + AppSec + GRC approval; A4 with `CISO` |
 
-**With declared appetite.** This table and the following sections describe AP1 appetite, the default level: each change reviewed by the reviewers in the table. The sensitive classes always stay here, and they are defined in a single place, the [automation annex](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis). From this table, the following fall within them:
+This table and the following sections describe AP1 appetite, the default level, in which each change is reviewed by the reviewers in the table. The sensitive classes always stay under this rule and are defined in a single place, the [automation annex](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis). From this table, the following fall within them:
 - authentication, authorisation and sessions;
 - handling of sensitive data or PII, when the change changes the processing of personal data; credentials and secrets come in through security configuration;
 - security configuration;

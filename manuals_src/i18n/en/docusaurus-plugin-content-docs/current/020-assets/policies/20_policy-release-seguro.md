@@ -8,16 +8,16 @@ sidebar_position: 20
 translation:
   source_locale: pt
   source_path: 020-assets/policies/20_policy-release-seguro.md
-  source_sha256: de49adba277431121e7046e5c3c8100119c40f1f80e2d8149301cdcfb5a8ae7d
-  source_commit: 45fc43c4547c3db5c6e91dfaaa442d3e14a78e89
-  target_sha256: 92c44b7f695047447bc802e059730b54ace3d0d081f8946374ac63f65dfdf440
+  source_sha256: 623443cfd6442992a347e02168f884efc07c177e05c0d353f5f9c5d16c9ef194
+  source_commit: 563e8625e74ce3a8d89aa9bb6da9c8d2464fdd9b
+  target_sha256: afefaa79a114b1a92241bb4645b4be24ed9c77ec2f62cf50e6345ec6910f196e
   engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, candidate, cycle_iteration, framework_source_corpus, role_tech_lead, sbdtoe_sbd, traceability]
   glossary_sha256: 437fbfd790231987ea896f0178f3781d61c5ac67883e9803c1d0cb178d3a4f90
-  translated_at: 2026-12-07T09:37:47Z
-  stamped_at: 2026-12-07T09:37:47Z
+  translated_at: 2026-12-07T11:28:04Z
+  stamped_at: 2026-12-07T11:28:04Z
   reviewed_by: null
 ---
 
@@ -60,7 +60,7 @@ The pipeline must include a `release-security-gate` job, run before any promotio
 - [ ] Produces a binary result report: **APPROVED** or **REJECTED**
 - [ ] Archives the report as an immutable artefact of the release (linked to the tag/version)
 
-The gate does not replace human approval - it blocks promotion if the automated criteria are not met, and provides evidence so that the human approval is informed. Under appetite AP3, the gate is the pre-approved criterion and the human approval is that of the criteria (§5.2).
+The gate does not replace human approval: it blocks promotion if the automated criteria are not met, and provides evidence so that the human approval is informed. Under appetite AP3, the gate is the pre-approved criterion and the human approval is that of the criteria (§5.2).
 
 ---
 

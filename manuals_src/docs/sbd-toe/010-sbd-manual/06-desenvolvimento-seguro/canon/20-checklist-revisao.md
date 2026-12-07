@@ -24,7 +24,7 @@ Serve como instrumento de verificação binária e auditável da **adoção prá
 
 | Item                                                                                                   | Verificado? |
 |--------------------------------------------------------------------------------------------------------|-------------|
-| Existe guideline de código seguro versionada e aprovada formalmente (Gestor Técnico e AppSec) por stack, dentro do período de validade? (`DEV-001`) | ☐           |
+| Existe guideline de código seguro versionada e aprovada formalmente (Tech Lead e AppSec) por stack, dentro do período de validade? (`DEV-001`) | ☐           |
 | Estão configurados linters/rulesets de segurança versionados, com enforcement local e em pipeline, e as violações críticas bloqueiam commit ou merge? (`DEV-002`) | ☐           |
 | O SAST está integrado como gate, com findings de severidade alta/crítica a bloquear merge e baseline de falsos positivos aprovada por AppSec? (`DEV-003`) | ☐           |
 | O pipeline deteta e bloqueia padrões perigosos (eval/exec, concatenação SQL, XSS, secrets hardcoded)? (`DEV-002`/`DEV-003`) | ☐           |

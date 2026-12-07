@@ -54,10 +54,10 @@ Os thresholds são cumulativos: L3 inclui todas as obrigações de L1 e L2.
 |----|-----------|:----:|:--:|:--:|:--:|:------:|---------|
 | DEV-K01 | % findings SAST de severidade crítica/alta resolvidos dentro de SLA | Q% | ≥ 70% (SLA: 30d crítica / 90d alta) | ≥ 85% (SLA: 7d / 30d) | ≥ 98% (SLA: 3d / 15d) | T-03 | Por release |
 | DEV-K02 | # secrets detectados em commits e não removidos/rotacionados em menos de 24h | Q# ↓ | ≤ 2/mês | = 0 | = 0 | T-01 | Contínuo |
-| DEV-K03 | % PRs em aplicações L2/L3 com verificação explícita de critério de segurança na code review | Q% | - | ≥ 80% | 100% | T-01, T-04 | Mensal |
-| DEV-K04 | % excepções de SAST (mutes/waives) com aprovação formal registada e rastreável | Q% | ≥ 80% | 100% | 100% | T-02 | Mensal |
+| DEV-K03 | % PRs em aplicações L2/L3 com verificação explícita de critério de segurança na code review | Q% | - | 100% | 100% | T-01, T-04 | Mensal |
+| DEV-K04 | % excepções de SAST (mutes/waives) com aprovação formal registada e rastreável | Q% | 100% | 100% | 100% | T-02 | Mensal |
 | DEV-K05 | % findings de severidade alta/crítica que reaparecem após resolução declarada (taxa de regressão) | Q% ↓ | - | ≤ 10% | ≤ 5% | T-03 | Trimestral |
-| DEV-K06 | % repositórios com SAST activo e configurado para o stack tecnológico em uso | Q% | ≥ 60% | ≥ 90% | 100% | T-01 | Mensal |
+| DEV-K06 | % repositórios com SAST activo e configurado para o stack tecnológico em uso | Q% | 100% | 100% | 100% | T-01 | Mensal |
 
 ---
 
@@ -70,6 +70,8 @@ Os thresholds são cumulativos: L3 inclui todas as obrigações de L1 e L2.
 **DEV-K03 - Critério de segurança em code review:** considera-se verificado quando existe evidência de que pelo menos um reviewer avaliou explicitamente: validação de inputs, gestão de erros, uso de APIs sensíveis, e ausência de padrões proibidos. A evidência pode ser um comentário de review, um checklist de PR, ou label de revisão de segurança.
 
 **DEV-K04 - Excepção de SAST rastreável:** uma excepção é considerada rastreável se incluir: ID do finding, justificação técnica, responsável pela aprovação, e prazo de validade. Anotações sem aprovador registado não satisfazem este critério.
+
+**Alvos de 100 %:** o DEV-K03, o DEV-K04 e o DEV-K06 medem requisitos obrigatórios no nível da coluna (`DEV-004` e Política 15 §2 em L2/L3; `DEV-005` e Política 05; `DEV-003`), e por isso o alvo é 100 %. Um valor abaixo disso é um desvio a tratar como excepção, não uma meta.
 
 **DEV-K05 - Regressão:** um finding é classificado como regressão se tiver sido marcado como resolvido e reaparecer na mesma localização (ficheiro + linha ± 10 linhas) dentro de 90 dias. Ferramentas como DefectDojo suportam rastreamento automático de regressões.
 

@@ -1118,7 +1118,7 @@ Como **AppSec Engineer**, com o **GRC / Compliance**, quero publicar um canal de
 
 ### US-24 - Dependências criptográficas de fornecedores e serviços externos {#us-24}
 
-Parte da criptografia de uma aplicação não está no seu código: está no serviço de gestão de chaves, no fornecedor de identidade, na autoridade de certificação ou no software de um fornecedor. A aplicação não gere essas infraestruturas, mas depende delas e tem de saber quem responde por elas.
+Parte da criptografia de que uma aplicação depende está fora do seu código, no serviço de gestão de chaves, no fornecedor de identidade, na autoridade de certificação ou no software de um fornecedor. A aplicação não gere essas infraestruturas, mas depende delas e tem de saber quem responde por elas.
 
 **Contexto.** O [`ENC-003`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc) pede os serviços criptográficos externos identificados desde L1. O [`GOV-007`](/sbd-toe/sbd-manual/governanca-contratacao/addon/catalogo-requisitos-governanca#catálogo-gov---governação-e-contratação) pede, em L3, o CBOM ou uma declaração criptográfica do fornecedor e, quando ele sustenta uma função abrangida pelo `ENC-010`, o seu plano de migração. A política criptográfica da organização, a sua PKI e os seus HSM ficam fora do âmbito do Manual: a aplicação identifica a dependência, a interface e o dono, e entrega essa informação ao programa de migração da organização.
 

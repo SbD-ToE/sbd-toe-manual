@@ -468,7 +468,7 @@ alert: "Padrão de comportamento suspeito: User X downloads 10GB em 1h"
 | Rollback de BD automaticamente | ❌ NÃO | Pode causar perda de dados |
 | Bloquear users por correlação | ❌ NÃO | Correlação comportamental é heurística (falso positivo) |
 
-> **Apetite ao risco.** Estas linhas descrevem o grau por omissão, AP1: um humano em cada alteração. Uma aplicação pode declarar um apetite maior (AP2, humano por amostragem e por excepção; AP3, humano nos critérios e no mandato), mas só com a preparação que o substitui: verificação independente, critérios determinísticos pré-aprovados, raio de dano limitado, observação contínua, *kill-switch*. As decisões desta tabela que são de governação (classificar, aprovar exceções, aceitar risco) e as acções irreversíveis ficam sempre humanas. A formação ensina a diferença ([anexo de automatismos, «Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite)).
+> **Apetite ao risco.** Estas linhas descrevem o grau por omissão, AP1: um humano em cada alteração. Uma aplicação pode declarar um apetite maior (AP2, humano por amostragem e por excepção; AP3, humano nos critérios e no mandato), mas só com a preparação que o substitui: verificação independente, critérios determinísticos pré-aprovados, raio de dano limitado, observação contínua, *kill-switch*. As decisões desta tabela que são de governação (classificar, aprovar exceções, aceitar risco) e as acções irreversíveis ficam sempre humanas, e a formação ensina essa diferença ([anexo de automatismos, «Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite)).
 
 ---
 
@@ -624,7 +624,7 @@ A formação em uso seguro de IA é eficaz quando:
 - ❌ Decisões automatizadas sem governação em contextos críticos
 - ❌ Confiança cega em alertas/correlações heurísticas
 
-**Princípio fundamental**: Ferramentas **assistem**, humanos **decidem**. Automação é instrumento, não substituto de julgamento humano em contextos não-determinísticos. Onde a organização declarou apetite AP2 ou AP3, os humanos decidem os critérios e respondem por eles, e a automação aplica-os.
+**Princípio fundamental**: as ferramentas assistem e os humanos decidem. A automação é um instrumento e não substitui o julgamento humano em contextos não-determinísticos. Onde a organização declarou apetite AP2 ou AP3, os humanos decidem os critérios e respondem por eles, e a automação aplica-os.
 
 ---
 

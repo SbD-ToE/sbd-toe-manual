@@ -207,9 +207,9 @@ A operação completa do AI BOM — geração, *pinning*, lista de fornecedores 
 
 ## 12. Anexo — CBOM (inventário criptográfico) {#12-cbom-inventário-criptográfico}
 
-O CBOM (*Cryptography Bill of Materials*) é o inventário dos activos criptográficos de uma aplicação: algoritmos, protocolos, certificados e material criptográfico relacionado, com o sítio onde cada um é usado. Responde a uma pergunta que o SBOM não responde. O SBOM diz que a biblioteca criptográfica está presente; o CBOM diz que algoritmo a aplicação usa, para quê e onde. É o inventário que o `ENC-003` pede em L2 e L3 e é a base da avaliação de exposição do `ENC-010`.
+O CBOM (*Cryptography Bill of Materials*) é o inventário dos activos criptográficos de uma aplicação: algoritmos, protocolos, certificados e material criptográfico relacionado, com o sítio onde cada um é usado. Responde a uma pergunta que o SBOM não responde: o SBOM diz que a biblioteca criptográfica está presente, e o CBOM diz que algoritmo a aplicação usa, para quê e onde. É o inventário que o `ENC-003` pede em L2 e L3 e é a base da avaliação de exposição do `ENC-010`.
 
-Tal como o AI BOM, não é um inventário paralelo: liga-se ao SBOM da mesma versão e acompanha-a.
+Tal como o AI BOM, o CBOM liga-se ao SBOM da mesma versão e acompanha-a, sem formar um inventário paralelo.
 
 ### 12.1 Formato {#121-formato}
 
@@ -232,13 +232,13 @@ A criptografia do ambiente de *build* (assinatura do *pipeline*, credenciais do 
 
 Para cada activo: identificação (algoritmo, protocolo ou certificado, com parâmetros), componente e localização, finalidade, dono, fonte da evidência (análise de código, análise de imagem, configuração, declaração do fornecedor), estado (declarado, observado, inferido ou **desconhecido**) e data.
 
-«Desconhecido» é um valor legítimo e preferível a uma suposição. Um inventário que não declara o que não viu dá uma falsa sensação de completude.
+«Desconhecido» é um valor legítimo e preferível a uma suposição, porque um inventário que não declara o que não viu dá uma falsa sensação de completude.
 
-O inventário não contém segredos: regista-se onde está a chave, nunca a chave. O próprio CBOM é informação sensível, porque mostra onde a aplicação é mais fraca, e guarda-se com o acesso restrito do SBOM.
+O inventário não contém segredos: regista onde está cada chave e nunca inclui a chave. O próprio CBOM é informação sensível, porque mostra onde a aplicação é mais fraca, e guarda-se com o acesso restrito do SBOM.
 
 ### 12.4 Fronteira de descoberta {#124-fronteira-de-descoberta}
 
-As ferramentas de hoje cobrem bem algumas linguagens e bibliotecas, mal outras, e não vêem o que só existe em *runtime*: parâmetros negociados, serviços externos, algoritmos escolhidos por configuração, dados cifrados antes do inventário existir. Por isso o CBOM declara a sua fronteira: que superfícies cobriu, com que técnica, e o que ficou de fora. Presença não é uso: uma biblioteca que oferece um algoritmo fraco não quer dizer que a aplicação o use, e o CBOM distingue as duas coisas.
+As ferramentas de hoje cobrem bem algumas linguagens e bibliotecas, mal outras, e não vêem o que só existe em *runtime*: parâmetros negociados, serviços externos, algoritmos escolhidos por configuração, dados cifrados antes do inventário existir. Por isso o CBOM declara a sua fronteira: que superfícies cobriu, com que técnica, e o que ficou de fora. O CBOM distingue também presença de uso, porque uma biblioteca que oferece um algoritmo fraco não quer dizer que a aplicação o use.
 
 O inventário gerado por ferramenta completa-se à mão onde a ferramenta não chega. Esta política não impõe nenhuma ferramenta.
 

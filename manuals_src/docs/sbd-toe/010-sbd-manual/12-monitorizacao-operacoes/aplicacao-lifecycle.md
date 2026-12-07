@@ -811,7 +811,7 @@ Como **IR/AppSec**, quero **executar exercícios de resposta a incidentes end-to
 
 ### US-18 - Governação de automação SOAR e kill-switch de alertas {#us-18---governação-de-automação-soar-e-kill-switch-de-alertas}
 
-Automação que executa ações irreversíveis sem aprovação humana é um risco operacional, não um controlo. O irreversível de facto fica com aprovação humana em qualquer grau de apetite ([«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis)).  
+Uma automação que executa ações irreversíveis sem aprovação humana é, ela própria, um risco operacional, e por isso o irreversível de facto fica com aprovação humana em qualquer grau de apetite ([«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis)).  
 
 **Contexto.** A automação em SOAR combina decisões determinísticas (que podem operar sem aprovação) com decisões não-determinísticas (que exigem validação humana), e tem guardrails explícitos: ações irreversíveis — purga de logs, desativação de alertas, alteração de baselines — **nunca** são automáticas. Quando um alerta mal calibrado provoca uma *alert storm*, o kill-switch permite desativação temporária com limite temporal, notificação obrigatória e RCA antes de reativar.  
 
@@ -1015,7 +1015,7 @@ Como **SecOps**, com o **AppSec Engineer**, quero recolher telemetria dedicada d
 
 ### US-22 - Migração de dados protegidos por criptografia {#us-22}
 
-Trocar o algoritmo de uma chave é rápido; os dados que essa chave protegeu ficam onde estavam. Cópias de segurança, arquivos e registos assinados continuam a depender do mecanismo antigo até alguém tratar deles.
+Trocar o algoritmo de uma chave é rápido, mas os dados que essa chave protegeu ficam como estavam: cópias de segurança, arquivos e registos assinados continuam a depender do mecanismo antigo até alguém tratar deles.
 
 **Contexto.** O [`ENC-007`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc) pede, em L2 e L3, um plano para os dados guardados sempre que muda o algoritmo de uma chave que os protege: re-cifrar, voltar a embrulhar a chave de dados com a chave nova (quando há cifra de envelope), ou mantê-los decifráveis até ao fim da retenção. Em L3, o `ENC-002` pede formatos que identificam o mecanismo e a chave, para que a migração se faça por etapas. Uma migração interrompida a meio não pode deixar dados ilegíveis nem cópias por migrar esquecidas.
 

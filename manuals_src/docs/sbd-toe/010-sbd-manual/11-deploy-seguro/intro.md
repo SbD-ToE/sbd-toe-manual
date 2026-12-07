@@ -96,7 +96,7 @@ Mesmo decisões automatizadas têm **limites explícitos** para ações irrevers
 
 **Princípio**: Automação **NÃO PODE** executar ações irreversíveis ou com impacto lateral crítico sem intervenção humana. Mesmo em contextos determinísticos, ações de alto risco exigem aprovação.
 
-A fronteira é a das [classes sensíveis do apetite](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis): irreversível de facto (purga, destruição, publicação pública), identidades e permissões, rede, configuração de segurança. Ficam sempre com intervenção humana, em qualquer grau de apetite. Uma promoção ou um *deploy* que o *rollback* automático testado desfaz não é irreversível para este efeito: com apetite AP3 declarado e a sua preparação, segue os critérios pré-aprovados.
+A fronteira é a das [classes sensíveis do apetite](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis): irreversível de facto (purga, destruição, publicação pública), identidades e permissões, rede, configuração de segurança, que ficam sempre com intervenção humana em qualquer grau de apetite. Uma promoção ou um *deploy* que o *rollback* automático testado desfaz não é irreversível para este efeito: com apetite AP3 declarado e a sua preparação, segue os critérios pré-aprovados.
 
 ---
 

@@ -46,7 +46,7 @@ O pipeline deve incluir um job `release-security-gate` executado antes de qualqu
 - [ ] Produz um relatório de resultado binário: **APROVADO** ou **REJEITADO**
 - [ ] Arquiva o relatório como artefacto imutável da release (ligado à tag/versão)
 
-O gate não substitui a aprovação humana - bloqueia a promoção se os critérios automáticos não forem cumpridos, e fornece evidência para que a aprovação humana seja informada. Em apetite AP3, o gate é o critério pré-aprovado e a aprovação humana é a dos critérios (§5.2).
+O gate não substitui a aprovação humana: bloqueia a promoção se os critérios automáticos não forem cumpridos, e fornece evidência para que a aprovação humana seja informada. Em apetite AP3, o gate é o critério pré-aprovado e a aprovação humana é a dos critérios (§5.2).
 
 ---
 

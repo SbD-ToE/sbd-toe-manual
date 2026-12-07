@@ -80,7 +80,7 @@ Este capítulo define pilares mínimos que garantem **disciplina operacional con
 5. **Golden Base Images por stack**, com SLA de patching e descontinuação.
 6. **Builders e runners efémeros, mínimos e assinados**, protegendo a cadeia de build.
 
-🔬 Em contextos L3, aplicam-se ainda controlos reforçados como **isolamento avançado (gVisor, Kata, Firecracker)**, deteção de *drift* e **promoção por estágios com aprovação explícita**. (em apetite AP3, a dos critérios de promoção)
+🔬 Em contextos L3, aplicam-se ainda controlos reforçados como **isolamento avançado (gVisor, Kata, Firecracker)**, deteção de *drift* e **promoção por estágios com aprovação explícita** (em apetite AP3, a dos critérios de promoção).
 
 ---
 

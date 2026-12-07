@@ -76,11 +76,11 @@ Este capítulo define pilares mínimos que garantem **disciplina operacional con
 1. **Allowlist de registries e execução por digest**, prevenindo substituições silenciosas.
 2. **Gestão de segredos fora da imagem**, com credenciais efémeras e auditáveis.
 3. **RBAC mínimo e ServiceAccounts dedicadas**, nunca o *default SA* em L2/L3.
-4. **NetworkPolicies com egress controlado**, limitando o *blast radius*.
+4. **NetworkPolicies com deny-all por namespace a partir de L2** e egress controlado, limitando o *blast radius*.
 5. **Golden Base Images por stack**, com SLA de patching e descontinuação.
 6. **Builders e runners efémeros, mínimos e assinados**, protegendo a cadeia de build.
 
-🔬 Em contextos L3, aplicam-se ainda controlos reforçados como **isolamento avançado (gVisor, Kata, Firecracker)**, deteção de *drift* e **promoção por estágios com aprovação explícita** (em apetite AP3, a dos critérios de promoção).
+🔬 Em contextos L3, aplicam-se ainda controlos reforçados como a **sandbox de kernel dedicada** (ex.: gVisor, Kata, Firecracker) para os workloads que executam código não confiável, a microssegmentação de rede, a deteção de *drift* e **promoção por estágios com aprovação explícita** (em apetite AP3, a dos critérios de promoção).
 
 ---
 
@@ -158,12 +158,12 @@ A proporcionalidade permite balancear custo, risco e complexidade:
 | Assinatura + SLSA         | Recomendado| Obrigatório| Obrigatório |
 | Digest-only / allowlist   | Bloqueio por origem (imagens base) | Bloqueio por origem + digest obrigatório | Bloqueio + digest-only |
 | Segredos fora da imagem   | Obrigatório| Obrigatório| Obrigatório + rotação automática |
-| RBAC/SA dedicadas         | Recomendado| Obrigatório| Obrigatório + revisão periódica |
-| NetworkPolicy egress      | Ingress básico | Ingress + egress crítico | Ingress + egress total + auditoria |
+| RBAC/SA dedicadas         | Recomendado (menor privilégio obrigatório, `ACC-002`) | Obrigatório | Obrigatório + revisão periódica |
+| NetworkPolicy (`CNT-012`) | Recomendado | Obrigatório: deny-all por namespace, com ingress explícito; egress crítico controlado | Obrigatório: L2 + microssegmentação e namespaces dedicados; egress total + auditoria |
 | Renovação periódica de imagens base | Obrigatório (≤ 90 dias) | Obrigatório (≤ 60 dias) | Obrigatório (≤ 30 dias) |
 | Catálogo formal de golden base images | Recomendado (basta a lista de origens aprovadas) | Obrigatório | Obrigatório + rollout acelerado |
 | Builders ephemerais       | Recomendado| Obrigatório| Obrigatório + segmentação rede |
-| Sandboxes (gVisor/Kata)   | -          | -          | Recomendado p/ dados sensíveis |
+| Sandbox de kernel dedicada (ex.: gVisor/Kata) | -          | Recomendado p/ código não confiável | Obrigatório p/ código não confiável; recomendado p/ dados sensíveis |
 | Drift & promoção estágios | -          | -          | Obrigatório em ambientes regulados |
 
 ---

@@ -72,8 +72,8 @@ Imagens construídas sobre bases não confiáveis ou com versões flutuantes her
 Como **Dev Team**, quero construir imagens a partir de bases confiáveis, versionadas por digest SHA256 e sem componentes desnecessários, para reduzir superfície de ataque e garantir rastreabilidade desde o primeiro byte.
 
 **Critérios de aceitação (BDD).**  
-- **Dado** que início a construção de uma imagem de container  
-  **Quando** seleciono a imagem base  
+- **Dado** que se inicia a construção de uma imagem de container  
+  **Quando** a imagem base é seleccionada  
   **Então** a imagem referida tem origem confiável (repositório oficial) e digest fixo (`sha256:...`)
 - **Dado** um Dockerfile novo  
   **Quando** é submetido  
@@ -324,7 +324,7 @@ Como **SecOps (SOC) + AppSec Engineer**, quero monitorizar comportamento de cont
 |---|---:|---|
 | L1 | Recomendado | Monitorização básica, alertas críticos |
 | L2 | Sim | Alertas críticos configurados, playbook documentado |
-| L3 | Sim | Cobertura total, resposta automática, investigação correlacionada |
+| L3 | Sim | Cobertura total e investigação correlacionada; resposta automática recomendada, com guardrails (acções que param serviços ou isolam workloads exigem confirmação humana ou limites definidos) |
 
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
@@ -522,8 +522,8 @@ Workloads com permissões excessivas ou usando default ServiceAccount ampliam im
 Como **DevOps + AppSec**, quero ***enforce* uso de ServiceAccounts dedicadas com RBAC mínimo por workload**, para reduzir impacto de credenciais comprometidas e isolar blast radius.
 
 **Critérios de aceitação (BDD).**  
-- **Dado** que um workload é definido  
-  **Quando** especifico a ServiceAccount  
+- **Dado** que um workload L2/L3 é definido  
+  **Quando** a ServiceAccount é especificada  
   **Então** uma SA dedicada é criada (não default) com permissões mínimas exigidas
 - **Dado** um workload em L2/L3  
   **Quando** tenta usar default ServiceAccount  
@@ -552,9 +552,9 @@ Como **DevOps + AppSec**, quero ***enforce* uso de ServiceAccounts dedicadas com
 **⚖️ Proporcionalidade.**  
 | Nível | Obrigatório? | Ajustes |
 |---|---:|---|
-| L1 | Sim | SA dedicadas (não default), sem permissões desnecessárias |
-| L2 | Sim | SA dedicada obrigatória, RBAC mínimo validado |
-| L3 | Sim | SA dedicada + RBAC mínimo + revisão periódica + no wildcard permissions |
+| L1 | Recomendado | SA dedicada (não default) recomendada; em qualquer caso, sem permissões desnecessárias (`ACC-002`) |
+| L2 | Sim | SA dedicada por workload e RBAC mínimo validado (`ACC-001`, `ACC-002`, `ACC-004`); default SA rejeitada por admission control |
+| L3 | Sim | L2 + revisão periódica de permissões (`ACC-010`) + sem permissões com wildcard |
 
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
@@ -579,15 +579,19 @@ Como **DevOps / SRE + Arquitetos de Software**, quero aplicar NetworkPolicy com 
 - **Dado** que um workload tenta contactar um serviço não-autorizado  
   **Quando** o fluxo não está em NetworkPolicy  
   **Então** a conexão é bloqueada e registada em logs de auditoria
-- **Dado** que um novo namespace é criado  
+- **Dado** que um novo namespace é criado numa aplicação L2/L3  
   **Quando** não existe NetworkPolicy por omissão  
-  **Então** deny-all é aplicado automaticamente (L2+)
+  **Então** deny-all é aplicado automaticamente e só o ingress declarado é permitido (`CNT-012`)
+- **Dado** um workload crítico numa aplicação L3  
+  **Quando** é implantado  
+  **Então** corre num namespace dedicado, com políticas de rede explícitas entre workloads (microssegmentação, `CNT-012`)
 - **Dado** que tráfego DNS é observado  
   **Quando** nome não é resolvível  
   **Então** a tentativa é bloqueada e alertada em SIEM
 
 **Checklist.**  
-- [ ] NetworkPolicy deny-all default por namespace (L2+)
+- [ ] NetworkPolicy deny-all default por namespace, com ingress explícito (L2+, `CNT-012`)
+- [ ] Microssegmentação entre workloads e namespaces dedicados para workloads críticos (L3, `CNT-012`)
 - [ ] Whitelist de ingress por serviço/port (Ex: `from:\n  - podSelector: {app: payment}` port 443)
 - [ ] Egress controlado para APIs externas (L3: digest-only registry, NTP, auditoria + SIEM)
 - [ ] Exceções documentadas com expiração (Ex: manutenção, vencimento 30d)
@@ -604,12 +608,12 @@ Como **DevOps / SRE + Arquitetos de Software**, quero aplicar NetworkPolicy com 
 - Relatório de auditoria trimestral: conectividade vs prescrições
 - Exceções documentadas com TTL e revisões
 
-**Proporcionalidade L1–L3.**  
-| Nível | Prescrição | Exemplos | SLA Validação |
-|-------|-----------|----------|---------------|
-| **L1** | Recomendado documentar fluxos | Manual; fluxos observados | Trimestral |
-| **L2** | Deny-all default + ingress crítico | Namespace obrigatório; egress para registry+DNS | Mensal; auditoria anual |
-| **L3** | Egress total + auditoria contínua | Whitelist per-service; no exceptions sem aprovação GRC | Semanal; alertas `<1h` |
+**⚖️ Proporcionalidade.**  
+| Nível | Obrigatório? | Ajustes |
+|---|---:|---|
+| L1 | Recomendado | Fluxos documentados a partir do tráfego observado; deny-all por namespace recomendado (`CNT-012`); validação trimestral |
+| L2 | Sim | Deny-all por defeito em cada namespace, com ingress explícito (`CNT-012`); egress controlado para o registry e o DNS; validação mensal e auditoria anual |
+| L3 | Sim | L2 + microssegmentação entre workloads e namespaces dedicados para workloads críticos (`CNT-012`); egress em lista de permitidos por serviço; excepções só com aprovação do GRC; validação semanal e alertas em menos de 1 h |
 
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
@@ -656,12 +660,12 @@ Como **DevOps + AppSec**, quero manter catálogo de Golden Base Images com versi
 - Logs de patching: data/hora, criticidade, autor, link para upstream advisory
 - Métricas de adoção (% aplicações usando latest, % usando deprecated)
 
-**Proporcionalidade L1–L3.**  
-| Nível | Prescrição | SLA Patch | Assinatura | Deprecation | Auditoria |
-|-------|-----------|----------|-----------|------------|-----------|
-| **L1** | Obrigatório (renovação periódica); catálogo informal | Política de renovação definida (rebuild periódico ou por *trigger* da base) | Não | Manual | Anual |
-| **L2** | Obrigatório para prod; catálogo publicado | 7d crítico | Cosign obrigatório | Aviso na depreciação; remoção ≤ 60d | Semestral |
-| **L3** | Obrigatório; SLA rigoroso | 3d crítico | Cosign + OIDC obrigatório | Aviso na depreciação; remoção ≤ 60d + validação | Mensal |
+**⚖️ Proporcionalidade.**  
+| Nível | Obrigatório? | Ajustes |
+|---|---:|---|
+| L1 | Sim | Renovação periódica (`CNT-010`), com política de renovação definida (rebuild periódico ou por *trigger* da base); catálogo informal; depreciação manual; revisão do catálogo anual |
+| L2 | Sim | Para produção: catálogo publicado; patch crítico em ≤ 7 dias; imagens assinadas; aviso na depreciação e remoção da tag em ≤ 60 dias; revisão do catálogo semestral |
+| L3 | Sim | Patch crítico em ≤ 3 dias; assinatura com identidade OIDC; aviso na depreciação e remoção em ≤ 60 dias, com validação; revisão do catálogo mensal |
 
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
@@ -713,12 +717,12 @@ Como **DevOps/AppSec**, quero que builders e runners sejam mínimos, ephemerais 
 - Dashboard: tempo de build, falhas, logs volume, cache hit rate
 - Auditoria trimestral: compliance vs política, incidentes de builders, recomendações de hardening
 
-**Proporcionalidade L1–L3.**  
-| Nível | Runners | Builder | Assinatura | Auditoria | Suporte Multiplataforma |
-|-------|---------|---------|-----------|-----------|----------------------|
-| **L1** | Recomendado ephemeral | Imagem pública | Não | Logs básicos | Não |
-| **L2** | Obrigatório ephemeral, non-root | Imagem minimizada, versionada | Obrigatória (imagem do builder assinada) | Logs centralizados, auditoria semestral | Sim (Intel + ARM) |
-| **L3** | Obrigatório ephemeral, max 24h TTL, segmentado por team | Imagem minimizada + allowlist rigorosa | Cosign + OIDC obrigatório | Logs estruturados JSON, auditoria mensal + alertas `<1h` | Sim (Intel, ARM, IBM Z) |
+**⚖️ Proporcionalidade.**  
+| Nível | Obrigatório? | Ajustes |
+|---|---:|---|
+| L1 | Recomendado | Runners efémeros; imagem de builder pública; logs básicos de execução |
+| L2 | Sim | Runners efémeros e non-root; imagem do builder minimizada, versionada e assinada; logs centralizados; auditoria semestral |
+| L3 | Sim | Runners efémeros com TTL máximo de 24 h, segmentados por equipa; imagem do builder minimizada, com allowlist rigorosa e assinada com identidade OIDC; logs estruturados; auditoria mensal e alertas em menos de 1 h |
 
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
@@ -795,12 +799,12 @@ Aplicações que processam dados críticos (por exemplo, pagamentos, dados de sa
 
 :::userstory
 **História.**  
-Como **DevOps / SRE + AppSec Engineer + Arquitetos de Software**, quero configurar sandboxes avançados (gVisor, Kata Containers, Firecracker) via RuntimeClass em workloads sensíveis, para garantir isolamento reforçado de syscalls e proteção contra escalada de privilégios.
+Como **DevOps / SRE + AppSec Engineer + Arquitetos de Software**, quero configurar uma sandbox de kernel dedicada (ex.: gVisor, Kata Containers, Firecracker) via RuntimeClass nos workloads que executam código não confiável, e onde o risco o justifique, para garantir isolamento reforçado de syscalls e proteção contra escalada de privilégios.
 
 **Critérios de aceitação (BDD).**  
-- **Dado** que um pod sensível é criado (ex: com label `sandbox=required`)  
+- **Dado** que é criado um pod que executa código não confiável (ex.: código submetido por utilizadores, *plugins* de terceiros, código gerado por agentes), marcado com `sandbox=required`  
   **Quando** é agendado no cluster  
-  **Então** usa RuntimeClass com sandbox avançado (`gvisor` ou `kata`)
+  **Então** usa uma RuntimeClass com sandbox de kernel dedicada
 - **Dado** um workload em sandbox  
   **Quando** tenta fazer syscall perigosa (ex: `ptrace`, `mount`)  
   **Então** é bloqueada pelo sandbox, não pelo host
@@ -828,8 +832,8 @@ Como **DevOps / SRE + AppSec Engineer + Arquitetos de Software**, quero configur
 | Nível | Obrigatório? | Ajustes |
 |---|---:|---|
 | L1 | Não | Opcional, investigativo |
-| L2 | Recomendado | Para workloads sensíveis |
-| L3 | Obrigatório | Para workloads críticas (por exemplo, pagamentos, dados de saúde, outros dados pessoais) |
+| L2 | Recomendado | Para workloads que executam código não confiável |
+| L3 | Recomendado | Recomendado para workloads críticas (por exemplo, pagamentos, dados de saúde, outros dados pessoais); obrigatório para workloads que executam código não confiável, pelo custo operacional e porque é aí que o risco de escape se concentra |
 
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
@@ -864,7 +868,7 @@ Como **DevOps / SRE + AppSec Engineer**, quero gerir um catálogo de Golden Base
 **Checklist.**  
 - [ ] Catálogo versionado em Git (imagem, digest/tag, owner, data aprovação, revisão, estado: active/deprecated/revoked)
 - [ ] Critérios mínimos de aprovação documentados (SBOM, scan, proveniência quando aplicável, EOL conhecido)
-- [ ] Cadência de revisão definida (L2: trimestral; L3: mensal ou por evento)
+- [ ] Cadência de revisão definida (L1: anual; L2: semestral; L3: mensal ou por evento), como na US-11
 - [ ] Processo de revogação com gatilhos e comunicação (inclui rollback/patch plan)
 - [ ] Bloqueio automático em L2/L3 para bases revogadas (admission/pipeline gate)
 
@@ -878,8 +882,8 @@ Como **DevOps / SRE + AppSec Engineer**, quero gerir um catálogo de Golden Base
 **⚖️ Proporcionalidade.**  
 | Nível | Obrigatório? | Ajustes |
 |---|---:|---|
-| L1 | Sim | Catálogo simples de imagens base aprovadas, mantido, com decisão de seleção documentada + revisão ad-hoc |
-| L2 | Sim | Aprovação formal + revisão trimestral + depreciação com prazos |
+| L1 | Sim | Catálogo simples de imagens base aprovadas, mantido, com decisão de seleção documentada + revisão anual |
+| L2 | Sim | Aprovação formal + revisão semestral + depreciação com prazos |
 | L3 | Sim | Aprovação formal + revisão mensal/event-driven + revogação rápida bloqueante |
 
 **Integração no SDLC.**  
@@ -1037,10 +1041,12 @@ Como **DevOps / SRE + AppSec Engineer**, quero que os pesos de modelos *self-hos
 
 > **Referência:** Quando os pesos são promovidos a produção como artefacto do pipeline de *deploy*, a verificação no *deploy* segue a [US-01 do Cap. 11](/sbd-toe/sbd-manual/deploy-seguro/aplicacao-lifecycle#us-01---deploy-apenas-de-artefactos-assinados) (em L1, *hash* verificado; assinatura a partir de L2; Política 25 §3). Esta história trata da verificação no *startup* do *runtime*.
 
-**Proporcionalidade L1–L3.**  
-| L1 | L2 | L3 |
-|----|----|----|
-| Encriptação e hash no *startup* recomendados; acesso restrito básico | Encriptação *at-rest* + hash no *startup* obrigatórios; acesso por *service account* | Tudo de L2 + auditoria de *download* obrigatória + revogação rápida de acesso; assinatura ou proveniência dos pesos verificada (recomendado) |
+**⚖️ Proporcionalidade.**  
+| Nível | Obrigatório? | Ajustes |
+|---|---:|---|
+| L1 | Recomendado | Encriptação e hash no *startup* recomendados; acesso restrito básico |
+| L2 | Sim | Encriptação *at-rest* e hash no *startup*; acesso por *service account* |
+| L3 | Sim | L2 + auditoria de *download* + revogação rápida de acesso; verificação da assinatura ou da proveniência dos pesos recomendada |
 
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
@@ -1082,10 +1088,12 @@ Como **DevOps / SRE + AppSec Engineer + Arquitetos de Software**, quero isolar o
 
 **🧾 Artefactos & evidências.** Manifests com `RuntimeClass`/GPU Operator e *resource limits*; configuração de MIG/MPS; política de *node affinity*/*taints* que separa inferência sensível; documentação dos limites operacionais por modelo.  
 
-**Proporcionalidade L1–L3.**  
-| L1 | L2 | L3 |
-|----|----|----|
-| Isolamento não exigido; limites de recursos recomendados | *Hard* ou *process-level isolation* recomendado; separação de nós + limites obrigatórios | *Hard isolation* obrigatório quando workloads sensíveis partilham hardware; separação total |
+**⚖️ Proporcionalidade.**  
+| Nível | Obrigatório? | Ajustes |
+|---|---:|---|
+| L1 | Recomendado | Isolamento não exigido; limites de recursos recomendados |
+| L2 | Sim | Separação de nós e limites de recursos; *hard* ou *process-level isolation* recomendado |
+| L3 | Sim | *Hard isolation* quando workloads sensíveis partilham hardware; separação total |
 
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
@@ -1130,10 +1138,12 @@ Como **DevOps + AppSec**, quero que o container e a API de inferência apliquem 
 
 **🧾 Artefactos & evidências.** `securityContext` e *network policy* versionados; configuração de auth e *rate limiting* do runtime; logs de auditoria de consumo por *principal*; manifest do runtime com versão *pinned* por digest e relatório SCA.  
 
-**Proporcionalidade L1–L3.**  
-| L1 | L2 | L3 |
-|----|----|----|
-| Autenticação **sempre** obrigatória; *non-root*, versão do runtime *pinned* e SCA obrigatórios; restante *hardening* e limites recomendados | Container *hardening* + *network policy* + *rate limit*/`max_tokens` + *pinning*/SCA obrigatórios | Tudo de L2 + auditoria por *principal* reforçada e revisão periódica |
+**⚖️ Proporcionalidade.**  
+| Nível | Obrigatório? | Ajustes |
+|---|---:|---|
+| L1 | Sim | Autenticação, *non-root*, versão do runtime *pinned* e SCA; o restante *hardening* e os limites são recomendados |
+| L2 | Sim | Container *hardening* + *network policy* + *rate limit*/`max_tokens` + *pinning* e SCA |
+| L3 | Sim | L2 + auditoria por *principal* reforçada e revisão periódica |
 
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
@@ -1175,10 +1185,12 @@ Como **DevOps + AppSec**, quero impor perfis seccomp/AppArmor em todos os worklo
 
 **🧾 Artefactos & evidências.** Perfis seccomp/AppArmor versionados; políticas de admission que exigem o perfil e bloqueiam privilégio; relatório periódico de *drift* (efetivo vs. declarado) com divergências e ações.  
 
-**Proporcionalidade L1–L3.**  
-| L1 | L2 | L3 |
-|----|----|----|
-| Seccomp default recomendado; *drift* ad-hoc | Seccomp obrigatório + bloqueio de privilégio + verificação de *drift* | Tudo de L2 + perfis personalizados + verificação de *drift* contínua/automatizada |
+**⚖️ Proporcionalidade.**  
+| Nível | Obrigatório? | Ajustes |
+|---|---:|---|
+| L1 | Recomendado | Seccomp default; verificação de *drift* ad-hoc |
+| L2 | Sim | Seccomp + bloqueio de privilégio + verificação de *drift* |
+| L3 | Sim | L2 + perfis personalizados + verificação de *drift* contínua e automatizada |
 
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
@@ -1220,10 +1232,12 @@ Como **DevOps / SRE**, quero uma política de retenção/limpeza de imagens com 
 
 **🧾 Artefactos & evidências.** Política de retenção/renovação versionada; relatório de imagens estagnadas sinalizadas; logs de limpeza/arquivo do registry; matriz de rastreabilidade preservada por digest.  
 
-**Proporcionalidade L1–L3.**  
-| L1 | L2 | L3 |
-|----|----|----|
-| Renovação periódica obrigatória (≤90 dias ou por *trigger* da base) com sinalização de imagens desatualizadas; limpeza ad-hoc | Renovação obrigatória + sinalização + retenção definida | Renovação ≤30 dias + limpeza automatizada + rastreabilidade preservada e auditada |
+**⚖️ Proporcionalidade.**  
+| Nível | Obrigatório? | Ajustes |
+|---|---:|---|
+| L1 | Sim | Renovação periódica (≤ 90 dias ou por *trigger* da base), com sinalização de imagens desatualizadas; limpeza ad-hoc |
+| L2 | Sim | Renovação (≤ 60 dias) + sinalização + retenção definida |
+| L3 | Sim | Renovação em ≤ 30 dias + limpeza automatizada + rastreabilidade preservada e auditada |
 
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
@@ -1274,17 +1288,17 @@ A tabela seguinte mostra como escalar cada prática.
 | Scanning de imagens | Bloqueio Critical | Bloqueio High/Critical | Bloqueio Medium+ |
 | Assinatura & proveniência | Opcional | Obrigatório | Obrigatório |
 | Políticas de runtime | Non-root com enforcement activo | Restritivas | Completo + auditoria |
-| Monitorização runtime | Básico | Crítico | Total + resposta automática |
+| Monitorização runtime | Básico | Crítico | Total; resposta automática recomendada, com guardrails |
 | **SBOM por imagem** | Recomendado | Obrigatório | Obrigatório (+ com proveniência) |
 | **Allowlist de registries/digest-only** | Bloqueio por origem (imagens base) | Bloqueio por origem + digest obrigatório | Bloqueio + digest-only |
 | **Acesso autenticado e rastreado ao registry** | Obrigatório (CNT-011) | Obrigatório | Obrigatório |
 | **Segredos fora da imagem / OIDC** | Obrigatório (secret scanning; sem credenciais na imagem) | Obrigatório | Obrigatório + rotação automática |
-| **RBAC mínimo / SA dedicada** | Obrigatório (SA dedicada, menor privilégio) | Obrigatório | Obrigatório + revisão periódica |
-| **NetworkPolicy (ingress/egress)** | Básico | Ingress+egress crítico | Ingress+egress total + auditoria |
+| **RBAC mínimo / SA dedicada** | Recomendado (SA dedicada); menor privilégio obrigatório (`ACC-002`) | Obrigatório | Obrigatório + revisão periódica |
+| **NetworkPolicy (ingress/egress)** | Recomendado | Obrigatório: deny-all por namespace com ingress explícito (`CNT-012`) | Obrigatório: L2 + microssegmentação e namespaces dedicados + auditoria |
 | **Golden base + SLA patch** | Obrigatório (renovação periódica) | Obrigatório | Obrigatório + rollout acelerado |
 | **Builders/runners ephemerais/assinados** | Recomendado | Obrigatório | Obrigatório + segmentação rede |
 | **Enforcement centralizado com auditoria** | Recomendado | Sim (logging + alertas) | Sim (logging + alertas + dashboard + revisão) |
-| **Sandboxing avançado (gVisor/Kata)** | Opcional | Recomendado (workloads sensíveis) | Obrigatório (workloads críticas) |
+| **Sandbox de kernel dedicada (ex.: gVisor/Kata)** | Opcional | Recomendado (código não confiável) | Recomendado; obrigatório para workloads que executam código não confiável |
 
 ---
 
@@ -1297,7 +1311,7 @@ Mais importante do que aplicar controlos dispersos é garantir que estão integr
 - **Shift-left**: a integração de scanners, linters e policies em CI/CD deteta problemas quando ainda são baratos de corrigir.
 - **Assinatura e proveniência (SLSA, Sigstore)** são obrigatórias a partir de L2 (`CNT-007`) e devem ser previstas desde o início em novos projetos.
 - **Enforcement formal com auditoria** garante que nenhuma execução escapa aos controlos; métricas centralizadas permitem revisão periódica e compliance reporting.
-- **Isolamento reforçado** (sandboxes gVisor/Kata) é obrigatório em L3 para workloads críticas (por exemplo, pagamentos, dados de saúde ou outros dados pessoais) - a complexidade é justificada pelo risco.
+- **Isolamento reforçado** (sandbox de kernel dedicada, por exemplo gVisor ou Kata) é obrigatório em L3 para os workloads que executam código não confiável, e recomendado para os restantes workloads críticos (por exemplo, pagamentos, dados de saúde ou outros dados pessoais), porque o custo operacional é alto e o risco de escape concentra-se nesse caso.
 - **Prevenção + deteção coexistem**: políticas restrictivas no cluster são essenciais, mas monitorização em runtime é igualmente crítica para resposta rápida.
 - **Governação deve incluir métricas claras**: % imagens assinadas, % pipelines com scanners ativos, % incidentes detetados/resolvidos, taxa de conformidade com policies.
 - **Golden base images + allowlist + builders ephemerais e assinados** são o tripé de segurança - padronização reduz risco de supply chain.

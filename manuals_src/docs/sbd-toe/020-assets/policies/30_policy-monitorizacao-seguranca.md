@@ -96,7 +96,7 @@ Os requisitos desta secção aplicam-se ao SIEM ou a um sistema central equivale
 | Parsing e normalização (ECS ou schema comum) | Não aplicável | Obrigatório | Obrigatório |
 | Enriquecimento com contexto (ambiente, aplicação, classificação) | Não aplicável | Recomendado | Obrigatório |
 | Regras de correlação configuradas | Não aplicável | Recomendado (básicas; `OPS-008` é L3) | Completas + revisão trimestral |
-| Integração com SOAR (automação de resposta) | Não aplicável | Recomendado | Obrigatório |
+| Integração com SOAR (automação de resposta) | Não aplicável | Recomendado | Recomendado |
 
 ---
 

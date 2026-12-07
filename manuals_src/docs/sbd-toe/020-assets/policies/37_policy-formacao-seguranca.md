@@ -114,7 +114,7 @@ A formação do Security Champion deve ser renovada anualmente. Um Security Cham
 
 ## 6. Exercícios práticos e simulações {#6-exercícios-práticos-e-simulações}
 
-A formação exclusivamente teórica não exercita a resposta em cenários reais. Os exercícios práticos são componente obrigatória dos trilhos L3 e recomendada em L2:
+A formação exclusivamente teórica não exercita a resposta em cenários reais. Os exercícios práticos são componente obrigatória dos trilhos L3 e recomendada em L2, com uma excepção: o tabletop de resposta a incidentes é obrigatório também em L2 (Política 32 §8).
 
 | Tipo de exercício | Descrição | L2 | L3 |
 |---|---|---|---|
@@ -157,7 +157,7 @@ A eficácia da formação deve ser medida com base em indicadores que vão além
 | Tempo médio de resolução em exercícios | MTTR em simulações de incidente - melhoria ao longo do tempo | Trend descendente |
 | % de tópicos falhados no quiz | Identificação de áreas de conhecimento com maior lacuna - informa revisão de conteúdos | Trend descendente por tópico |
 
-Os KPIs de formação devem ser reportados ao GRC trimestralmente em L2 e L3 e anualmente em L1, e integrados nos relatórios de governação de segurança.
+Os KPIs de formação devem ser recolhidos e reportados ao GRC trimestralmente em L2 e L3 e anualmente em L1, e integrados nos relatórios de governação de segurança. O reporte à gestão executiva segue a cadência da [Política 35 §5](/sbd-toe/assets/policies/policy-kpis-governacao#5-cadência-de-recolha-e-reporte).
 
 ---
 
@@ -191,15 +191,17 @@ Quando a organização adopta agentes AI com *tool-use* no SDLC (Política 38), 
 
 ### 11.1 Cobertura mínima por *role* {#111-cobertura-mínima-por-role}
 
-| Role | Conteúdos mínimos | Cadência |
-|---|---|---|
-| **Developer** | Uso assistido seguro (revisão obrigatória do output, *secret scanning*, licenças); prompts e *skill files* como código; anti-padrões; quando escalar para `appsec` | Onboarding + actualização anual |
-| **AppSec Engineer** | Modelo A0–A4 + `REQ-AGN-*`; threat modeling agentic (playbook Cap. 03); MITRE ATLAS + OWASP LLM Top 10; eval suites; resposta a *off-policy actions* e *intent-action divergence* | Onboarding + actualização semestral |
-| **DevOps / SRE** | Identidade *workload* para agentes (OIDC); *scoping* per-tool; *kill-switch* operacional + exercícios; telemetria agentic (OPS-012/013/014) | Onboarding + actualização semestral |
-| **GRC / Compliance** | Política 38 (mandates); cláusulas contratuais AI (Política 33 §10); AI Act Art. 14 + 26 + 53 + 55; revisão organizacional de mandates | Onboarding + actualização semestral |
-| **Tech Lead / Software Architect** | Padrões [`ARC-015`](/sbd-toe/sbd-manual/arquitetura-segura/addon/catalogo-requisitos-arquitetura#arc-015); arquitetura agentic (intent declaration, out-of-band approval, kill-switch); supply chain AI (`DEP-011..014`) | Onboarding + actualização anual |
-| **Product Owner / Scrum Master** | Implicações dos níveis A0–A4 nos requisitos e *acceptance criteria*; quando uma feature exige *mandate* novo | Onboarding + actualização anual |
-| **CISO / Executive Management** | Risco operacional e regulatório de agentes; aprovação A4; revisão periódica do registo de mandates | Anual |
+| Role | Conteúdos mínimos |
+|---|---|
+| **Developer** | Uso assistido seguro (revisão obrigatória do output, *secret scanning*, licenças); prompts e *skill files* como código; anti-padrões; quando escalar para `appsec` |
+| **AppSec Engineer** | Modelo A0–A4 + `REQ-AGN-*`; threat modeling agentic (playbook Cap. 03); MITRE ATLAS + OWASP LLM Top 10; eval suites; resposta a *off-policy actions* e *intent-action divergence* |
+| **DevOps / SRE** | Identidade *workload* para agentes (OIDC); *scoping* per-tool; *kill-switch* operacional + exercícios; telemetria agentic (OPS-012/013/014) |
+| **GRC / Compliance** | Política 38 (mandates); cláusulas contratuais AI (Política 33 §10); AI Act Art. 14 + 26 + 53 + 55; revisão organizacional de mandates |
+| **Tech Lead / Software Architect** | Padrões [`ARC-015`](/sbd-toe/sbd-manual/arquitetura-segura/addon/catalogo-requisitos-arquitetura#arc-015); arquitetura agentic (intent declaration, out-of-band approval, kill-switch); supply chain AI (`DEP-011..014`) |
+| **Product Owner / Scrum Master** | Implicações dos níveis A0–A4 nos requisitos e *acceptance criteria*; quando uma feature exige *mandate* novo |
+| **CISO / Executive Management** | Risco operacional e regulatório de agentes; aprovação A4; revisão periódica do registo de mandates |
+
+A cadência de actualização é a da [13-US-19](/sbd-toe/sbd-manual/formacao-onboarding/aplicacao-lifecycle#us-19---formação-em-uso-seguro-de-ia-e-tooling), pelo nível da aplicação (L1, microlearning; L2, pelo menos semestral; L3, pelo menos trimestral). Este módulo acrescenta os conteúdos da tabela, obrigatórios em qualquer nível quando há agentes A1+ no SDLC.
 
 ### 11.2 Exercícios práticos recomendados {#112-exercícios-práticos-recomendados}
 

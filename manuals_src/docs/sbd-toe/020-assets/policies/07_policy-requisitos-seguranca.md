@@ -144,7 +144,7 @@ Quando um requisito obrigatório para o nível não pode ser implementado, aplic
 | Catálogo do projeto criado e versionado | Obrigatório | Obrigatório | Obrigatório |
 | Tags `SEC-Lx-*` no backlog | Obrigatório | Obrigatório | Obrigatório |
 | Critérios de validação por requisito | Obrigatório | Obrigatório | Obrigatório |
-| Validação automática de tags no pipeline | Não aplicável | Recomendado | Obrigatório |
+| Validação automática de tags no pipeline | Não aplicável | Obrigatório | Obrigatório |
 | Revisão independente da seleção | Não aplicável | Recomendado | Obrigatório |
 | Relatório de rastreabilidade exportável | Opcional | Recomendado | Obrigatório |
 | Reavaliação por alteração relevante | A pedido | Obrigatório | Obrigatório |

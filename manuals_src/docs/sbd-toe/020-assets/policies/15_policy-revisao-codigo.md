@@ -37,7 +37,7 @@ O objetivo desta política é garantir que:
 | Alteração de pipeline CI/CD | Obrigatório (PR com 1 reviewer, `CIC-001`) | Obrigatório | Obrigatório + AppSec |
 | **Prompts, *skill files*, *agent files* e *rules*** (os ficheiros de instruções, *skills* e agentes dos assistentes; por exemplo, `.claude/skills/*`, `.claude/agents/*`, `.cursorrules`, `.github/copilot-instructions.md`, `AGENTS.md`) | Recomendado | Obrigatório | Obrigatório + AppSec |
 | **Alteração de `tools_allowlist` ou *scopes* de agente AI** | Obrigatório + AppSec | Obrigatório + AppSec | Obrigatório + AppSec + GRC |
-| **Mandate de agente AI** (Política 38) | Aprovação Tech Lead | Aprovação Tech Lead + AppSec | Aprovação Tech Lead + AppSec + GRC; A4 com `CISO` |
+| **Mandate de agente AI** (Política 38) | Aprovação conforme o nível de autonomia ([Política 38 §5.3](/sbd-toe/assets/policies/policy-mandates-agentes#53-aprovação)) | Idem | Idem; A4 com `CISO` |
 
 Esta tabela e as secções seguintes descrevem o apetite AP1, o grau por omissão, em que cada alteração é revista pelos reviewers da tabela. As classes sensíveis ficam sempre nesta regra e estão definidas num só sítio, o [anexo de automatismos](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis). Desta tabela, entram nelas:
 - autenticação, autorização e sessões;

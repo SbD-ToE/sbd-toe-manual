@@ -74,7 +74,7 @@ A organização mantém em VCS uma **lista versionada de fornecedores de serviç
 - Conformidade declarada: AI Act art. 53.º (e art. 55.º, se o modelo tiver risco sistémico) quando GPAI; RGPD Art. 28 + 44–49 (quando dados pessoais)
 - `effective_until` — sem aprovações "para sempre"
 
-Adicionar um fornecedor de serviços de IA exige: avaliação técnica (`appsec`) + revisão contratual (`grc` + Legal) + aprovação proporcional ao nível de risco. Remover um fornecedor de serviços de IA da lista exige plano de migração documentado quando o fornecedor de serviços de IA está em uso operacional.
+Adicionar um fornecedor de serviços de IA exige avaliação técnica (`appsec`), revisão contratual (`grc` + Legal) e aprovação, com a profundidade e a obrigatoriedade do nível de risco (§8): em L1, onde a lista aprovada é recomendada (`DEP-014`), esta avaliação é também recomendada. Remover um fornecedor de serviços de IA da lista exige plano de migração documentado quando o fornecedor de serviços de IA está em uso operacional.
 
 ## 7. Resposta a incidentes *upstream* {#7-resposta-a-incidentes-upstream}
 

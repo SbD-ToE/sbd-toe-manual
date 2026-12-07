@@ -127,7 +127,7 @@ Sempre que ocorra uma alteração significativa, o modelo de ameaças deve ser a
 - [ ] Nova versão aprovada formalmente
 - [ ] Ligação ao commit ou PR que originou a alteração
 
-O pipeline CI/CD deve incluir um gate que verifique se o modelo de ameaças está atualizado face a alterações relevantes, bloqueando a promoção em L2/L3 quando o modelo estiver desatualizado sem justificação aprovada.
+O pipeline CI/CD deve incluir um gate que verifique se o modelo de ameaças está atualizado face a alterações relevantes. Em L2, o gate não bloqueia: gera um alerta e abre a obrigação de rever o modelo, dentro do prazo do `THR-006`. Em L3, bloqueia a promoção quando o modelo estiver desatualizado sem justificação aprovada.
 
 ---
 
@@ -190,7 +190,7 @@ A reutilização sem revisão explícita é equivalente a não ter threat modeli
 | STRIDE como metodologia base | Recomendado | Obrigatório | Obrigatório |
 | LINDDUN (dados pessoais) | Obrigatório (forma leve) | Obrigatório | Obrigatório |
 | Aprovação formal | Não aplicável | AppSec independente da equipa + Tech Lead | AppSec + Arquiteto + revisão independente |
-| Gate no pipeline CI/CD | Não aplicável | Recomendado | Obrigatório |
+| Gate no pipeline CI/CD | Não aplicável | Obrigatório (não bloqueante: alerta e obrigação de revisão) | Obrigatório (bloqueante) |
 | Revisão periódica | A pedido | Anual / release major | Semestral / release major |
 | Artefactos com controlo de acesso | Recomendado | Obrigatório | Obrigatório |
 

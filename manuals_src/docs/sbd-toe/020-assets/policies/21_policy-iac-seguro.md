@@ -59,13 +59,13 @@ Executado em cada PR com alterações IaC, antes de qualquer plan ou apply:
 | Gate | L1 | L2 | L3 |
 |---|---|---|---|
 | Scanner de configurações IaC (tfsec, checkov, kics, terrascan) | Bloqueia High/Critical | Bloqueia High/Critical | Bloqueia Medium+ |
-| Policy-as-code (OPA/Rego, Sentinel, Conftest) | Recomendado | Obrigatório | Obrigatório |
+| Políticas próprias versionadas (policy-as-code, §4.3) | Recomendado | Recomendado | Obrigatório (`IAC-009`) |
 | Validação de permissões IAM mínimas | Recomendado | Obrigatório | Obrigatório |
 | Deteção de segredos hardcoded | Obrigatório | Obrigatório | Obrigatório |
 
 ### 4.3 Policy-as-code {#43-policy-as-code}
 
-Em L2/L3, as políticas de segurança de infraestrutura devem ser codificadas em regras verificáveis automaticamente:
+Em L1 e L2, a validação de política que o `IAC-003` exige faz-se com as regras dos scanners de configuração (§4.2), que já cobrem os casos mais comuns. Em L3, a organização codifica as suas próprias políticas de segurança de infraestrutura em regras versionadas e verificáveis automaticamente (`IAC-009`); em L2, isso é recomendado. Quando existem, essas políticas cumprem o seguinte:
 
 - [ ] Políticas cobertas incluem (exemplos): sem buckets públicos, encriptação obrigatória em repouso, grupos de segurança sem acesso 0.0.0.0/0 irrestrito, tags obrigatórias em todos os recursos
 - [ ] Políticas versionadas e aprovadas por AppSec Engineer
@@ -160,7 +160,7 @@ Todos os recursos criados por IaC devem ter tags obrigatórias que permitam rast
 | `Criticality` | L1 / L2 / L3 |
 | `ManagedBy` | terraform / pulumi / etc. |
 
-A conformidade de tagging deve ser verificada automaticamente por policy-as-code em L2/L3.
+A conformidade de tagging deve ser verificada automaticamente em L2/L3, por regras do scanner ou por policy-as-code.
 
 Em L2 e L3, para qualquer recurso provisionado deve ser possível identificar o ficheiro IaC de origem, o ambiente e o pipeline que o criou, com evidência disponível em auditoria (`IAC-008`).
 

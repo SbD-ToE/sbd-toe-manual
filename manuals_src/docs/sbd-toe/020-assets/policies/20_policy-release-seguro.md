@@ -29,7 +29,7 @@ O objetivo desta política é garantir que:
 
 | Nível | Obrigatoriedade |
 |---|---|
-| L1 | Obrigatório; checklist simplificada; gates automáticos de segurança; aprovação explícita do Tech Lead, registada |
+| L1 | Obrigatório; checklist da §4.1 (coluna L1); gates automáticos de segurança; aprovação explícita do Tech Lead, registada |
 | L2 | Obrigatório; checklist completa; gate automático; aprovação formal |
 | L3 | Obrigatório; checklist completa; gate automático; aprovação por três papéis; artefacto de decisão imutável |
 
@@ -56,21 +56,21 @@ Antes de cada release, a checklist seguinte deve ser preenchida e arquivada:
 
 ### 4.1 Critérios obrigatórios {#41-critérios-obrigatórios}
 
-| Critério | L2 | L3 |
-|---|---|---|
-| Findings Critical abertos: 0 (ou exceção aprovada) | Obrigatório | Obrigatório |
-| Findings High abertos: 0 (ou exceção aprovada) | Obrigatório | Obrigatório |
-| Findings Medium abertos sem exceção | Tolerado com registo | Bloqueante |
-| Secret detection: nenhum finding aberto | Obrigatório | Obrigatório |
-| SBOM gerado e assinado para esta versão | Obrigatório | Obrigatório |
-| Artefacto assinado e verificável | Obrigatório | Obrigatório |
-| DAST executado em staging para esta release | Obrigatório | Obrigatório |
-| Cobertura DAST ≥ threshold definido | Recomendado | Obrigatório |
-| Exceções a CVEs: todas dentro de validade | Obrigatório | Obrigatório |
-| Testes de regressão passados | Obrigatório | Obrigatório |
-| Threat model atualizado (se houve alteração arquitetural) | Obrigatório | Obrigatório |
-| PenTest concluído (se obrigatório para este ciclo) | Obrigatório quando houve gatilho da [Política 36 §9](/sbd-toe/assets/policies/policy-pentesting#9-cadência-de-pentesting) | Obrigatório (anual ou por release major) |
-| Documentação de segurança atualizada | Recomendado | Obrigatório |
+| Critério | L1 | L2 | L3 |
+|---|---|---|---|
+| Findings Critical abertos: 0 (ou exceção aprovada) | Obrigatório | Obrigatório | Obrigatório |
+| Findings High abertos: 0 (ou exceção aprovada) | Obrigatório | Obrigatório | Obrigatório |
+| Findings Medium abertos sem exceção | Tolerado (SLA da Política 19 §4.3) | Tolerado com registo | Bloqueante |
+| Secret detection: nenhum finding aberto | Obrigatório | Obrigatório | Obrigatório |
+| SBOM gerado e assinado para esta versão | Gerado obrigatório; assinatura recomendada | Obrigatório | Obrigatório |
+| Artefacto assinado e verificável | Hash verificado obrigatório; assinatura recomendada (Política 17 §4.2) | Obrigatório | Obrigatório |
+| DAST executado em staging para esta release | Recomendado | Obrigatório | Obrigatório |
+| Cobertura DAST ≥ threshold definido | Não aplicável | Recomendado | Obrigatório |
+| Exceções a CVEs: todas dentro de validade | Obrigatório | Obrigatório | Obrigatório |
+| Testes de regressão passados | Recomendado | Obrigatório | Obrigatório |
+| Threat model atualizado (se houve alteração arquitetural) | Não aplicável (salvo LINDDUN leve, com dados pessoais) | Obrigatório | Obrigatório |
+| PenTest concluído (se obrigatório para este ciclo) | Não aplicável | Obrigatório quando houve gatilho da [Política 36 §9](/sbd-toe/assets/policies/policy-pentesting#9-cadência-de-pentesting) | Obrigatório (anual ou por release major) |
+| Documentação de segurança atualizada | Recomendado | Recomendado | Obrigatório |
 
 ### 4.2 Aceitação de risco residual {#42-aceitação-de-risco-residual}
 

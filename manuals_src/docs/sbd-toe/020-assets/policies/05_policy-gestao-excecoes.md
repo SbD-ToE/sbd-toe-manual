@@ -30,7 +30,7 @@ Esta política aplica-se a toda a organização e cobre exceções originadas em
 | Controlos de requisitos não aplicados | Requisito obrigatório para o nível não implementado (Cap. 02) |
 | Dependências com CVEs ativos | Vulnerabilidade sem fix disponível ou com impacto avaliado como aceitável (Cap. 05) |
 | Padrões de código inseguros mantidos | Anti-pattern mantido por constrangimento técnico (Cap. 06) |
-| Gates de CI/CD contornados | Override de gate de segurança sem aprovação formal (Cap. 07) |
+| Gates de CI/CD contornados | Override de gate de segurança (Cap. 07) |
 | Findings de testes não corrigidos | Vulnerabilidade identificada por SAST/DAST/fuzzing sem remediação no SLA (Cap. 10) |
 | Exceções arquiteturais | Padrão inseguro mantido por decisão de negócio ou técnica (Cap. 04) |
 | Exceções IaC ou de containers | Configuração não conforme com baseline de segurança (Cap. 08, Cap. 09) |
@@ -87,19 +87,23 @@ Esta política aplica-se a toda a organização e cobre exceções originadas em
 - [ ] Aprovação formal (nome, role, data)
 - [ ] Data de reavaliação agendada
 
+Em L1, o registo pode ter a forma simples: uma linha com o controlo excecionado, o owner, a justificação, a data de expiração (no máximo 90 dias, §7) e o aprovador da §6. A forma simples não dispensa o registo nem a aprovação.
+
 ---
 
 ## 6. Alçadas de aprovação por nível e severidade {#6-alçadas-de-aprovação-por-nível-e-severidade}
+
+Esta tabela é a referência única de alçadas de aprovação de exceções no Manual. As Políticas 01, 12, 14 e 26 e os capítulos remetem para ela.
 
 | Severidade do risco introduzido | L1 | L2 | L3 |
 |---|---|---|---|
 | Low | Tech Lead | AppSec Engineer | AppSec Engineer |
 | Medium | AppSec Engineer | AppSec Engineer | AppSec Engineer + GRC |
 | High | AppSec Engineer | AppSec Engineer + Product Owner | CISO |
-| Critical | Não recomendado | CISO | Não aceitável como exceção |
+| Critical | AppSec Engineer + CISO | CISO | Não aceitável como exceção |
 
 :::warning
-Exceções a controlos com impacto de risco **Critical** não são aceitáveis em L3. Em L2, requerem aprovação de CISO e plano de remediação ativo com prazo máximo de 7 dias. A aceitação de risco Critical é sempre uma medida de último recurso.
+Exceções a controlos com impacto de risco **Critical** não são aceitáveis em L3. Em L1 requerem aprovação de AppSec Engineer e de CISO, e em L2 aprovação de CISO; em ambos os casos, com plano de remediação ativo e prazo máximo de 7 dias. A aceitação de risco Critical é sempre uma medida de último recurso.
 :::
 
 ---
@@ -133,13 +137,7 @@ Cada exceção deve ser reavaliada na data de expiração. A equipa responsável
 
 Exceções expiradas sem reavaliação são tratadas como **incumprimento ativo** e devem ser escaladas para AppSec Engineer.
 
-O ciclo de reavaliação segue a cadência mínima:
-
-| Nível | Cadência de reavaliação |
-|---|---|
-| L1 | Na data de expiração |
-| L2 | Semestral ou na data de expiração, o que ocorrer primeiro |
-| L3 | Trimestral ou na data de expiração, o que ocorrer primeiro |
+A reavaliação faz-se na data de expiração. Como os TTL da §7 são de 90 dias no máximo, cada renovação é também a reavaliação periódica da exceção. Uma exceção renovada várias vezes deve ser revista na revisão de classificação de risco da aplicação (Política 04).
 
 ---
 

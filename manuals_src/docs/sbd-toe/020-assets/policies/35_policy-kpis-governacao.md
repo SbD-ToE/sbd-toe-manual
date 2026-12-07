@@ -115,7 +115,7 @@ Os KPIs de governação de segurança devem cobrir as seguintes categorias. As m
 | Actividade | L1 | L2 | L3 |
 |---|---|---|---|
 | Recolha automática de métricas | Não aplicável | Recomendado (mensal) | Obrigatório (contínuo + mensal consolidado) |
-| Dashboard actualizado | Não aplicável | Mensal | Contínuo |
+| Dashboard actualizado | Não aplicável | Recomendado (mensal) | Contínuo |
 | Relatório para Tech Lead / AppSec | Não aplicável | Mensal | Mensal |
 | Relatório para CISO / Gestão Executiva | Anual | Semestral | Trimestral |
 | Relatório para Auditoria | Anual | Anual | Semestral (ou sob solicitação) |
@@ -139,7 +139,7 @@ Determinados desvios nos KPIs devem activar acções correctivas imediatas, inde
 
 ## 7. Avaliação de maturidade {#7-avaliação-de-maturidade}
 
-Além dos KPIs operacionais, a organização deve avaliar periodicamente o nível de maturidade do programa de segurança com referência a frameworks reconhecidos:
+Além dos KPIs operacionais, a organização deve avaliar periodicamente o nível de maturidade do programa de segurança com referência a frameworks reconhecidos. A avaliação é obrigatória para a organização que tem aplicações L3 e recomendada nas restantes, na cadência da tabela:
 
 | Framework | Dimensões avaliadas | Cadência |
 |---|---|---|

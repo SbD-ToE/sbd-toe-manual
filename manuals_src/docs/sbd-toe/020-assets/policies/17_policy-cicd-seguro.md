@@ -135,8 +135,7 @@ Cada execução de pipeline deve ser rastreável:
 
 O próprio pipeline é um vector de ataque - deve ser tratado com o mesmo rigor que o código de aplicação:
 
-- [ ] Dependências do pipeline (actions, plugins, steps externos) fixadas a versões específicas com hash (ex: `uses: actions/checkout@<sha-do-commit>`)
-- [ ] Sem uso de `latest` em steps de pipeline em L2/L3
+- [ ] Dependências do pipeline (actions, plugins, steps externos) fixadas: em L1, a uma versão específica, sem `latest`; em L2/L3, por hash (ex: `uses: actions/checkout@<sha-do-commit>`)
 - [ ] Actions ou plugins externos avaliados antes de adoção (origem, manutenção, permissões requeridas)
 - [ ] Pipeline não executa código arbitrário a partir de input de PRs externos sem sandbox adequado
 

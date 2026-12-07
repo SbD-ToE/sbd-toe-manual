@@ -51,6 +51,8 @@ O catálogo de GBIs (`golden-base-images.yaml` ou equivalente) é o inventário 
 - [ ] Data de End-of-Life (EOL) da upstream (quando aplicável)
 - [ ] Changelog das versões anteriores
 
+O catálogo é revisto com a cadência da [09-US-11](/sbd-toe/sbd-manual/containers-imagens/aplicacao-lifecycle): anual em L1, semestral em L2 e mensal em L3.
+
 ### 3.2 Localização {#32-localização}
 
 As GBIs são armazenadas no registo interno de imagens da organização (Artifactory, Harbor, ECR, GCR ou equivalente), com:
@@ -128,7 +130,7 @@ Uma GBI deprecated:
 
 - [ ] Permanece acessível no registo para builds existentes em transição
 - [ ] Não deve ser referenciada em novos Dockerfiles
-- [ ] O pipeline emite aviso (warning) quando uma build usa uma GBI deprecated
+- [ ] O pipeline emite aviso (warning) quando uma build usa uma GBI deprecated, em todos os níveis; em L2/L3, depois do prazo de remoção, a build é bloqueada
 - [ ] Tem um prazo de remoção definido (máximo 60 dias após depreciação em L2/L3)
 
 ---
@@ -162,7 +164,7 @@ O pipeline de build de qualquer serviço deve verificar a GBI utilizada:
 |---|---|---|---|
 | GBI referenciada por digest SHA256 (não por tag) | Recomendado | Obrigatório | Obrigatório |
 | GBI no catálogo com estado `active` | Recomendado | Obrigatório | Obrigatório |
-| Aviso se GBI `deprecated` | Aviso | Aviso bloqueante | Bloqueante |
+| GBI `deprecated` | Aviso | Aviso; bloqueio após o prazo de remoção (§7) | Aviso; bloqueio após o prazo de remoção (§7) |
 | Bloqueio se GBI `revoked` | Bloqueio | Bloqueio | Bloqueio |
 
 ---

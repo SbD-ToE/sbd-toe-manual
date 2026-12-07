@@ -58,10 +58,10 @@ A data da próxima revisão deve ser registada no documento de classificação n
 |---|---|
 | Nível mantido | Registar reavaliação com data, responsável e justificação; agendar próxima revisão |
 | Nível elevado | Atualizar classificação; rever controlos obrigatórios; comunicar às equipas; obter aprovação |
-| Nível reduzido | Atualizar classificação com justificação técnica detalhada; obter aprovação AppSec |
+| Nível reduzido | Atualizar classificação com justificação técnica detalhada; obter aprovação pela alçada do nível de partida ([Política 02 §6.2](/sbd-toe/assets/policies/policy-classificacao-risco)) |
 
 :::warning
-A redução de nível de criticidade requer justificação técnica rigorosa e aprovação de AppSec Engineer. Não é aceitável reduzir o nível com base apenas em razões de conveniência operacional ou para reduzir o esforço de conformidade.
+A redução de nível de criticidade requer justificação técnica rigorosa e a aprovação exigida para o nível de partida: a descida a partir de L2 é aprovada pelo AppSec Engineer, e a descida a partir de L3 é validada pelo AppSec Engineer e aprovada pelo CISO. Não é aceitável reduzir o nível com base apenas em razões de conveniência operacional ou para reduzir o esforço de conformidade.
 :::
 
 ---

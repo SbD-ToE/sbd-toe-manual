@@ -45,7 +45,7 @@ Antes da inclusão de qualquer nova dependência num projeto L2/L3, deve ser rea
 | Critério | Descrição |
 |---|---|
 | **Origem e proveniência** | Repositório público de referência (PyPI, npm, Maven Central, etc.) ou repositório interno aprovado |
-| **Manutenção activa** | Projeto com manutenção activa; sem sinais de abandono nos últimos 12 meses |
+| **Manutenção activa** | Projeto com manutenção activa. A ausência de sinais de manutenção nos últimos 12 meses é um sinal a avaliar na aprovação; ao fim de 24 meses sem manutenção, a dependência é considerada abandonada (`DEP-K04`) |
 | **Licença compatível** | Licença compatível com a política de licenças da organização (`licenses-whitelist.yaml`) |
 | **CVEs conhecidos** | Sem CVEs críticos ou high sem mitigação; CVEs médios avaliados com contexto |
 | **Popularidade e reputação** | Indícios de adoção ampla e historico de resposta a vulnerabilidades |
@@ -155,6 +155,8 @@ Para sistemas em produção, deve existir um mecanismo de correlação entre o S
 - [ ] Fontes de informação sobre vulnerabilidades registadas (bases públicas, avisos de fornecedores, CSIRT) e revistas a intervalos planeados, pelo menos na revisão anual desta política
 - [ ] Alerta gerado quando CVE afeta versão implantada, com componente, versão, ambiente e severidade
 - [ ] SLA de resposta definido por severidade ([Política 19 §4.3](/sbd-toe/assets/policies/policy-estrategia-testes#43-slas-de-triagem-e-resolução); triagem e exceções na Política 12)
+
+A obrigatoriedade por nível do inventário de runtime, dos alertas e da deteção de drift é a da [Política 11 §7](/sbd-toe/assets/policies/policy-sbom#7-inventário-em-produção).
 
 ---
 

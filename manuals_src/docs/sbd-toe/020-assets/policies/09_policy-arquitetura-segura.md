@@ -148,7 +148,7 @@ O documento de arquitetura deve ser atualizado **antes da promoção a produçã
 - [ ] Ligação ao commit ou PR que originou a alteração
 
 :::warning
-Alterações arquiteturais não refletidas na documentação e no modelo de ameaças são tratadas como desvio a esta política. O pipeline CI/CD deve verificar a consistência entre alterações de código relevantes e a atualização dos artefactos de arquitetura em L2/L3.
+Alterações arquiteturais não refletidas na documentação e no modelo de ameaças são tratadas como desvio a esta política. O pipeline CI/CD deve verificar a consistência entre alterações de código relevantes e a atualização dos artefactos de arquitetura em L2/L3 (§11): em L2 a verificação gera um alerta e a obrigação de revisão; em L3 bloqueia.
 :::
 
 ---
@@ -201,7 +201,7 @@ Arquitetura segura e threat modeling estão sincronizados de forma bidirecional:
 |---|---|---|---|
 | Verificação de existência de `solution-architecture.md` | Não aplicável | Recomendado | Obrigatório |
 | Verificação de ADR para PRs com impacto arquitetural | Não aplicável | Recomendado | Obrigatório |
-| Bloqueio se arquitetura desatualizada sem justificação aprovada | Não aplicável | Recomendado | Obrigatório |
+| Arquitetura desatualizada sem justificação aprovada | Não aplicável | Alerta e obrigação de revisão (não bloqueia) | Bloqueio |
 
 A configuração do gate deve ser feita pelo DevOps/SRE, em coordenação com AppSec Engineer, e calibrada de forma a não bloquear alterações que não têm impacto arquitetural relevante.
 
@@ -217,7 +217,7 @@ A configuração do gate deve ser feita pelo DevOps/SRE, em coordenação com Ap
 | Inventário de trust boundaries | Obrigatório | Obrigatório | Obrigatório |
 | `integration-review.md` por nova integração | Recomendado | Obrigatório | Obrigatório |
 | Revisão independente | Não aplicável | Recomendado | Obrigatório |
-| Gate de consistência no pipeline CI/CD | Não aplicável | Recomendado | Obrigatório |
+| Gate de consistência no pipeline CI/CD | Não aplicável | Obrigatório (não bloqueante: alerta e obrigação de revisão) | Obrigatório (bloqueante) |
 | Catálogo de padrões reutilizável | Opcional | Obrigatório | Obrigatório |
 
 ---

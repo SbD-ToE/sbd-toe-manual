@@ -77,7 +77,7 @@ Os thresholds de bloqueio devem ser documentados e versionados em `gates-config.
 | Fuzzing com crash confirmado | Não aplicável | Alerta (triagem obrigatória) | Bloqueia release |
 
 :::warning
-Um gate configurado em modo apenas-alerta em L2/L3 deve ser registado como exceção formal com data de expiração. Exceções a gates de segurança expiradas sem reavaliação são tratadas como não-conformidade.
+Um gate configurado em modo apenas-alerta num nível em que esta tabela manda bloquear deve ser registado como exceção formal com data de expiração. Exceções a gates de segurança expiradas sem reavaliação são tratadas como não-conformidade.
 :::
 
 ---
@@ -101,7 +101,7 @@ Cada finding bloqueante deve ser triado com decisão documentada:
 |---|---|---|
 | **CORRIGIR** | Finding válido e exploitável | Estimativa de resolução; ticket criado |
 | **ACEITAR** | Risco avaliado e aceite explicitamente | Exceção formal conforme Política de Exceções |
-| **SUPRIMIR (FP)** | Falso positivo demonstrado | Evidência técnica; aprovação de AppSec |
+| **SUPRIMIR (FP)** | Falso positivo demonstrado | Evidência técnica; aprovação de AppSec para High/Critical (§6) |
 | **DIFERIR** | Resolução adiada com justificação | Prazo definido; aceitação de risco temporária |
 
 ### 4.3 SLAs de triagem e resolução {#43-slas-de-triagem-e-resolução}

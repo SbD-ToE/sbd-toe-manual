@@ -64,7 +64,7 @@ A aceitação de sugestões automáticas sem leitura e compreensão do código g
 | Ferramentas aprovadas pela organização | Recomendado | Obrigatório | Obrigatório |
 | Proibição de envio de código confidencial para ferramentas externas | Obrigatório | Obrigatório | Obrigatório |
 
-Quem submete revê sempre o que submete, em qualquer grau de apetite; quando o autor é um agente, essa revisão é a verificação que corre antes de o agente submeter (gates e verificador distinto do autor). A revisão de código com foco em output GenAI aplica-se no apetite AP1, o grau por omissão. Com apetite AP2 ou AP3 declarado e a sua preparação, faz-se por amostragem e por excepção (AP2) ou por verificação independente com amostra revista depois (AP3), fora das classes sensíveis ([anexo de automatismos, «Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-regras)).
+As duas revisões da tabela são distintas. A revisão técnica antes de submeter é a auto-revisão por quem submete, obrigatória em todos os níveis. A revisão de código com foco em output GenAI é feita por outra pessoa, ou por amostragem, antes de produção, e é a que o `IDE-003` exige em L2/L3. Quem submete revê sempre o que submete, em qualquer grau de apetite; quando o autor é um agente, essa revisão é a verificação que corre antes de o agente submeter (gates e verificador distinto do autor). A revisão de código com foco em output GenAI aplica-se no apetite AP1, o grau por omissão. Com apetite AP2 ou AP3 declarado e a sua preparação, faz-se por amostragem e por excepção (AP2) ou por verificação independente com amostra revista depois (AP3), fora das classes sensíveis ([anexo de automatismos, «Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-regras)).
 
 ---
 
@@ -168,7 +168,8 @@ As secções 1–10 cobrem o caso geral: a ferramenta **sugere** e o developer *
 
 | Cenário | Coberto por |
 |---|---|
-| Uso assistido (A0–A1) — ferramenta sugere, developer decide | Secções 1–10 desta política |
+| Uso assistido (A0) — ferramenta sugere, developer decide | Secções 1–10 desta política |
+| Agente A1 — prepara alterações que um humano aprova (por exemplo, abre PRs) | Secções 1–10 desta política + *mandate* na forma curta ([Política 38 §4](./policy-mandates-agentes#4-conteúdo-mínimo-de-um-mandate)) |
 | Uso autónomo (A2–A4) — agente executa acções reais | **Esta secção 11** (regras operacionais) + [Política 38 — Mandates de agentes AI](./policy-mandates-agentes) (mandate, ownership, revisão) |
 
 > 📌 **A separação importa.** As secções 1–10 são suficientes para um assistente de código em modo *sugere*. A partir do momento em que o agente executa (`gh pr create`, `kubectl apply`, `terraform apply`, `npm publish`, qualquer ação fora do IDE), passa a aplicar-se a Política 38 *além desta*.

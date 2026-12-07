@@ -86,7 +86,7 @@ As configurações resultantes devem ser:
 | Guidelines documentadas por stack | Regras upstream *default*, aprovadas e revistas dentro do período de validade; se houver tailoring, documentado (`DEV-002`) | Curadas com tailoring documentado | Curadas + policy-as-code |
 | Operacionalização como configuração de ferramenta | Obrigatório | Obrigatório | Obrigatório |
 | Configuração centralizada e reutilizável | Recomendado | Obrigatório | Obrigatório |
-| Desvios à guideline registados por projeto | Opcional | Obrigatório | Obrigatório |
+| Desvios à guideline registados por projeto | Obrigatório (forma simples, Política 05 §5.2) | Obrigatório | Obrigatório |
 
 ---
 
@@ -125,7 +125,7 @@ Projetos individuais podem desativar regras recomendadas, mas não regras obriga
 
 - [ ] Regra desativada identificada (ex: `semgrep-rule-id`)
 - [ ] Justificação técnica documentada (ex: falso positivo sistemático no contexto do projeto)
-- [ ] Aprovação por AppSec Engineer em L2/L3
+- [ ] Aprovação pela alçada da [Política 05 §6](/sbd-toe/assets/policies/policy-gestao-excecoes#6-alçadas-de-aprovação-por-nível-e-severidade)
 - [ ] Registo em ficheiro de configuração do projeto com comentário explícito (não apenas supressão inline)
 
 :::warning

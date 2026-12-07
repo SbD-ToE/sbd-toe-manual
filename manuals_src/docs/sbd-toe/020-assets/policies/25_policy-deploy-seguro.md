@@ -83,15 +83,15 @@ Ferramentas de automação podem executar deploys, mas não podem autorizar acç
 
 ---
 
-## 5. Estratégias de rollout progressivo (L2/L3) {#5-estratégias-de-rollout-progressivo-l2l3}
+## 5. Estratégias de rollout progressivo {#5-estratégias-de-rollout-progressivo-l2l3}
 
-Em L2/L3, o deploy em produção deve ser gradual, para limitar o raio de impacto de regressões não detetadas em testes. Em L2, é obrigatório o rollout gradual com health checks em cada etapa (o rolling update cumpre o requisito); canary e blue-green são recomendados. Em L3, é obrigatório o rollout progressivo automatizado com métricas (canary ou blue-green):
+O deploy gradual limita o raio de impacto de regressões não detetadas em testes. Em L3, é obrigatório o rollout progressivo automatizado com métricas, por canary ou blue-green (`DPL-009`). Em L2, o rollout gradual com health checks em cada etapa é recomendado, e o rolling update é a forma mais simples de o fazer:
 
 | Estratégia | Descrição | Aplicação |
 |---|---|---|
 | **Canary** | Percentagem crescente de tráfego (ex: 1% → 5% → 20% → 100%) com análise de métricas entre etapas | L2 (recomendado); L3 (obrigatório: canary ou blue-green) |
 | **Blue-Green** | Dois ambientes equivalentes; mudança de routing após validação | L2 (recomendado); L3 (obrigatório: canary ou blue-green) |
-| **Rolling update** | Substituição gradual de instâncias/pods, com health checks em cada etapa | L1 (recomendado); L2 (mínimo obrigatório); L3 (não substitui canary ou blue-green) |
+| **Rolling update** | Substituição gradual de instâncias/pods, com health checks em cada etapa | L1 e L2 (recomendado); L3 (não substitui canary ou blue-green) |
 
 ### 5.1 Critérios de promoção entre etapas {#51-critérios-de-promoção-entre-etapas}
 
@@ -198,5 +198,5 @@ Esta política deve ser **revista anualmente** ou após qualquer um dos seguinte
 | Política de Rollback (`27_policy-rollback.md`) | Critérios e processo de rollback |
 | Política de Gestão de Segredos (`18_policy-gestao-segredos.md`) | Injecção de segredos em runtime |
 | SLSA Framework | Integridade de artefactos e proveniência |
-| NIST SP 800-218 (SSDF) | PW.8, RV.1: deploy e monitorização |
+| NIST SP 800-218 (SSDF) | PS.2 (verificação da integridade da release) e RV.1 (identificação contínua de vulnerabilidades após o deploy) |
 | CIS Software Supply Chain Security | Controlos de deploy seguro |

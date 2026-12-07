@@ -151,7 +151,7 @@ A relação contratual não termina com a assinatura - os fornecedores activos c
 
 | Nível | Cadência | Âmbito |
 |---|---|---|
-| L1 | Anual | Revisão de cláusulas e conformidade básica |
+| L1 | Por evento (incidente atribuído ao fornecedor; alteração do nível da aplicação ou do serviço contratado); anual recomendada | Revisão de cláusulas e conformidade básica |
 | L2 | Anual | Due diligence actualizada; verificação de SLAs; análise de incidentes |
 | L3 | Semestral | Due diligence técnica completa; revisão de artefactos; verificação de certificações; análise de risco residual |
 

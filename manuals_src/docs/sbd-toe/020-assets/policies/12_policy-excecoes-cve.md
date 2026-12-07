@@ -56,12 +56,12 @@ Uma exceção não é uma dispensa permanente. É uma aceitação temporária de
 
 | Tipo | Situação | Requisito adicional |
 |---|---|---|
-| **Not affected** | CVE existe mas o componente vulnerável não é utilizado no caminho de código acessível | Evidência técnica de code path analysis |
+| **Not affected** (declaração VEX) | CVE existe mas o componente vulnerável não é utilizado no caminho de código acessível | Evidência técnica de code path analysis, validada pelo AppSec Engineer e registada em `vex.yaml`; não é uma exceção (ver §6.1) |
 | **Fix not available** | Upstream não disponibilizou patch; sem versão alternativa | Plano de monitorização e prazo de reavaliação obrigatório |
 | **Fix deferred** | Fix disponível mas a atualização requer trabalho de compatibilidade | Plano de atualização com data e owner definidos |
 | **Risk accepted** | CVE exploitável mas risco mitigado por controlo compensatório | Controlo compensatório verificável e documentado |
 
-Cada tipo tem requisitos distintos de aprovação e prazo máximo (ver secções 5 e 6).
+Os tipos Fix not available, Fix deferred e Risk accepted são exceções e seguem a aprovação e os prazos das secções 5 e 6. O tipo Not affected é uma declaração VEX: não aceita risco, e por isso fica fora do regime de exceção, mas é revisto por evento (§6.1).
 
 ---
 
@@ -79,14 +79,7 @@ Cada tipo tem requisitos distintos de aprovação e prazo máximo (ver secções
 
 ### 5.2 Alçadas de aprovação {#52-alçadas-de-aprovação}
 
-| Nível da aplicação | Severidade CVE | Aprovador mínimo |
-|---|---|---|
-| L1 | Low / Medium | Tech Lead |
-| L1 | High / Critical | Tech Lead + AppSec Engineer |
-| L2 | Low / Medium | AppSec Engineer |
-| L2 | High | AppSec Engineer + gestor de aplicação |
-| L2 | Critical | AppSec Engineer + gestor de aplicação + CISO |
-| L3 | Low a High (Critical não é aceitável, §6.1) | AppSec Engineer + Security Officer + CISO (ou delegado) |
+As alçadas de aprovação de exceções a CVE são as da [Política 05 §6](/sbd-toe/assets/policies/policy-gestao-excecoes#6-alçadas-de-aprovação-por-nível-e-severidade), com a severidade do CVE como severidade do risco introduzido. Em L3, uma exceção a um CVE Critical não é aceitável (§6.1).
 
 ### 5.3 Conteúdo mínimo do registo de exceção {#53-conteúdo-mínimo-do-registo-de-exceção}
 
@@ -116,11 +109,10 @@ Cada exceção deve ser registada em `excecoes.yaml` (ou equivalente, ex: `vex.y
 | Medium | Qualquer | 90 dias | 60 dias | 30 dias |
 | Low | Qualquer | 90 dias | 60 dias | 30 dias |
 | Fix not available | Qualquer | Tecto da severidade (acima) | Tecto da severidade (acima) | Tecto da severidade (acima) |
-| Not affected | - | Sem TTL* | Sem TTL* | Sem TTL* |
 
 Os tectos seguem a Política 05 §7, que é a master dos prazos de validade de exceções.
 
-*Exceções do tipo "Not affected" devem ser reavaliadas sempre que o componente é atualizado ou quando é publicada nova informação sobre o CVE que altere o contexto de exploitabilidade.
+As declarações "Not affected" não são exceções e não têm TTL de exceção. São revistas por evento: sempre que o componente é atualizado e quando é publicada nova informação sobre o CVE que altere o contexto de exploitabilidade.
 
 ### 6.2 Reavaliação {#62-reavaliação}
 
@@ -183,7 +175,7 @@ O pipeline CI/CD deve verificar o estado das exceções ativas em cada build:
 | Developer | Identificar e comunicar CVEs sem fix imediato; propor justificação e tipo de exceção |
 | AppSec Engineer | Analisar impacto e exploitabilidade; validar controlos compensatórios; aprovar/rejeitar exceções; gerir calendário de reavaliação |
 | Tech Lead | Definir plano de atualização para "Fix deferred"; garantir reavaliação dentro do prazo |
-| Security Officer / CISO | Aprovar exceções Critical em L2 (em L3 não são aceitáveis); ser notificado de exceções expiradas sem resolução |
+| CISO | Aprovar exceções conforme a Política 05 §6 (Critical em L1, com AppSec Engineer, e em L2; em L3 não são aceitáveis); ser notificado de exceções expiradas sem resolução |
 | DevOps / SRE | Configurar gate de exceções no pipeline; integrar alertas de expiração |
 | GRC / Compliance | Auditar registo de exceções; verificar conformidade com prazos; reportar exceções persistentes |
 

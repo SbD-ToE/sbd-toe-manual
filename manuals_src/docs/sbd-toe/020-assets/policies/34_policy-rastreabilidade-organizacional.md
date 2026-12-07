@@ -29,7 +29,7 @@ O objetivo desta política é garantir que:
 
 | Nível | Obrigatoriedade |
 |---|---|
-| L1 | Básico; registo de classificação e owner de segurança formalmente designado (pode ser o Tech Lead); revisão anual |
+| L1 | Básico; registo de classificação e owner de segurança formalmente designado (pode ser o Tech Lead); validação por evento, anual recomendada (§5.1) |
 | L2 | Obrigatório; repositório de conformidade por aplicação; owner de segurança designado; Security Champion recomendado; validação semestral; dashboard recomendado |
 | L3 | Obrigatório; repositório completo versionado; Security Champion com formação; validação trimestral; dashboard obrigatório; evidência formal para auditoria |
 
@@ -98,9 +98,11 @@ As validações periódicas de conformidade têm como objectivo verificar se os 
 
 | Nível | Cadência | Gatilhos adicionais |
 |---|---|---|
-| L1 | Anual | Alteração significativa de arquitectura |
+| L1 | Por evento (anual recomendada) | Release major; incidente de segurança; alteração de nível; alteração significativa de arquitectura |
 | L2 | Semestral | Release major; incidente de segurança; alteração de nível |
 | L3 | Trimestral | Release major; incidente; alteração de proprietário; auditoria externa |
+
+Em L1 não há ciclo periódico obrigatório (`GOV-010` aplica-se a L2/L3): a validação faz-se quando ocorre um dos gatilhos, e uma validação anual é recomendada.
 
 ### 5.2 Processo de validação {#52-processo-de-validação}
 

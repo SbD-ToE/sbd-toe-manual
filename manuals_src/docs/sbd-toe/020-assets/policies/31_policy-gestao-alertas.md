@@ -29,6 +29,16 @@ O objetivo desta política é garantir que:
 
 Esta política aplica-se a todos os alertas de segurança e operacionais configurados nos sistemas de monitorização, SIEM, APM e plataformas de on-call da organização.
 
+| Requisito | L1 | L2 | L3 |
+|---|---|---|---|
+| Classificação de cada alerta por severidade (§3) | Obrigatório | Obrigatório | Obrigatório |
+| SLAs de primeira resposta da §3 | Recomendado (SLA definido pela equipa, em horário laboral) | Obrigatório | Obrigatório |
+| Runbook por alerta (§4) | Recomendado | Obrigatório | Obrigatório |
+| Escalonamento automático por SLA excedido (§5) | Não aplicável | Obrigatório | Obrigatório |
+| Escalonamento regulatório para GRC e EPD/DPO (§5) | Obrigatório | Obrigatório | Obrigatório |
+| On-call 24/7 para P1 (§7) | Não aplicável | Obrigatório | Obrigatório |
+| Revisão periódica do inventário de alertas (§8) | Obrigatório (anual) | Obrigatório | Obrigatório |
+
 ---
 
 ## 3. Classificação de alertas {#3-classificação-de-alertas}
@@ -41,6 +51,8 @@ Todos os alertas devem ser classificados por severidade, que determina o SLA de 
 | **P2 - High** | Impacto significativo em produção ou anomalia de segurança de alta severidade | ≤ 15 minutos | PagerDuty/OpsGenie + Slack |
 | **P3 - Medium** | Degradação de serviço ou anomalia que requer atenção mas não causa impacto imediato | ≤ 60 minutos | Slack + ticket |
 | **P4 - Low** | Evento informativo com potencial de degradação se ignorado | ≤ 4 horas (horário laboral) | Ticket |
+
+A classificação por severidade é obrigatória em todos os níveis. Os SLAs desta tabela são obrigatórios em L2/L3, onde existe on-call (§7). Em L1, sem on-call, a equipa define o seu SLA de primeira resposta em horário laboral e regista-o.
 
 Os SLAs desta tabela, os prazos desta política (revisão de runbooks a 6 meses, notificação a 30 minutos, remoção a 90 dias) e as metas da §6 são escolha do Manual.
 
@@ -59,7 +71,7 @@ Cada alerta configurado deve ter um **runbook** associado que guia a resposta (o
 | Escalonamento | Para quem escalar e em que condições |
 | Links relevantes | Dashboard, logs, playbook de incidente se aplicável |
 
-Runbooks sem os campos mínimos ou com mais de 6 meses sem revisão são tratados como desactualizados e o alerta é candidato a revisão.
+Em L2/L3, runbooks sem os campos mínimos ou com mais de 6 meses sem revisão são tratados como desactualizados e o alerta é candidato a revisão.
 
 ---
 

@@ -120,6 +120,14 @@ O SBOM de build não é suficiente para garantir visibilidade completa em produ�
 
 O inventário de runtime é a base para a correlação de alertas de CVE pós-deploy (ver Política de Dependências e Política de Exceções a CVEs).
 
+| Controlo | L1 | L2 | L3 |
+|---|---|---|---|
+| Inventário de runtime por serviço e ambiente | Obrigatório (forma básica: o SBOM do artefacto implantado, registado por ambiente em cada deploy) | Obrigatório | Obrigatório |
+| Alerta quando um CVE publicado afeta um componente do inventário | Obrigatório (por feed de vulnerabilidades) | Obrigatório | Obrigatório |
+| Correlação SBOM de build × inventário de runtime para deteção de drift | Recomendado | Obrigatório | Obrigatório |
+
+Em L1, o inventário reaproveita o SBOM que o `DEP-001` e o `DST-004` já obrigam a gerar; o que exige infraestrutura própria é a deteção de drift, que fica para L2/L3.
+
 ---
 
 ## 8. Arquivamento e retenção {#8-arquivamento-e-retenção}

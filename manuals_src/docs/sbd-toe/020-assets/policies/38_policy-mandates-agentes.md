@@ -56,12 +56,14 @@ Cada *mandate* é um documento versionado em VCS (formato Markdown ou YAML, à e
 | `environments` | Onde opera (`dev`, `staging`, `prod`, …) | Identidade dedicada por ambiente (Cap. 04 `ARC-011` + [`ARC-015`](/sbd-toe/sbd-manual/arquitetura-segura/addon/catalogo-requisitos-arquitetura#arc-015)) |
 | `identity_ref` | Workload identity / *service account* / OIDC subject | Sem reuso de credenciais humanas |
 | `owner` | Humano responsável pela operação | Necessariamente humano; com *backup* nomeado |
-| `approver` | Quem aprovou o mandate | `tech lead` (L1), `appsec + tech lead` (L2), `CISO + appsec + grc` (L3 ou A4) |
+| `approver` | Quem aprovou o mandate | Conforme o nível de autonomia ([§5.3](#53-aprovação)); o `CISO` assina só em A4 |
 | `kill_switch` | Procedimento + responsável + tempo máximo de efeito | Documentado e exercitável ([`REQ-AGN-003`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#req-agn)). Em A2+: obrigatório em L2 e L3 e sempre que o agente age em produção sem humano no passo; recomendado em L1 fora de produção |
 | `intent_audit_sink` | Onde aterram os *intent events* ([`REQ-AGN-004`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#req-agn)) | Sistema observável (Cap. 12). Em A2+: obrigatório em L2 e L3 e sempre que o agente age em produção sem humano no passo; recomendado em L1 fora de produção |
 | `review_cadence` | Quando voltamos a perguntar | A1: anual · A2: anual · A3: semestral · A4: trimestral |
 | `effective_from` / `effective_until` | Janela de validade do mandate | `effective_until` obrigatório; sem mandates "para sempre" |
 | `risk_residual` | O que esta autorização não cobre / aceita | Honesto sobre limites |
+
+Em A1, o *mandate* pode ter a forma curta: os campos que o [`REQ-AGN-001`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#req-agn) exige (`agent_id`, `autonomy_level`, `scope` e `tools_allowlist`, `environments`, `owner`, `review_cadence`), mais `approver` e `effective_until`, que dá a data de revogação por omissão. Os restantes campos tornam-se obrigatórios a partir de A2.
 
 ## 5. Ciclo de vida do mandate {#5-ciclo-de-vida-do-mandate}
 
@@ -163,11 +165,11 @@ A revisão organizacional cobre: *mandates* sem *owner* activo (ex: pessoa saiu 
 | Requisito | L1 | L2 | L3 |
 |---|---|---|---|
 | Mandate registado para A1+ | Obrigatório | Obrigatório | Obrigatório |
-| A2 permitido em produção | Não | Sim (com guardrails) | Sim (com guardrails reforçados) |
-| A3 permitido em produção | Não | Sim (com revert demonstrado) | Sim (apenas com auditoria mensal informal) |
+| A2 permitido em produção | Não, salvo apetite AP2/AP3 declarado com a preparação ([anexo de automatismos, «Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite)) | Sim (com guardrails) | Sim (com guardrails reforçados) |
+| A3 permitido em produção | Não, salvo apetite declarado que o admita, com a preparação | Sim (com revert demonstrado) | Sim (com revert demonstrado e auditoria mensal) |
 | A4 permitido | Não | Não (excepto excepção formal aprovada pelo `CISO`) | Sim (com mandate assinado) |
 | Revisão organizacional do registo de mandates | Anual | Semestral | Trimestral |
-| Mandate assinado pelo `CISO` | Apenas A4 (raro) | Apenas A4 | A4 sempre; A3 recomendado |
+| Mandate assinado pelo `CISO` | — (A4 não permitido) | Apenas A4 | A4 sempre; A3 recomendado |
 
 ## 9. Gestão de exceções {#9-gestão-de-exceções}
 

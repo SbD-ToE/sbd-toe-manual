@@ -39,7 +39,7 @@ Esta política é **obrigatória para L2 e L3**. Para L1, as práticas aqui desc
 | Promoção de build para staging | Obrigatório |
 | Antes de qualquer release para produção | Obrigatório |
 | Após alteração de arquitetura ou superfície de exposição | Obrigatório |
-| Execução periódica sobre versão em produção | Recomendado (trimestral) |
+| Execução periódica, em staging, sobre a versão que está em produção | Recomendado (trimestral) |
 
 ### 3.2 Pré-requisitos de ambiente {#32-pré-requisitos-de-ambiente}
 
@@ -80,7 +80,7 @@ Esta política é **obrigatória para L2 e L3**. Para L1, as práticas aqui desc
 | Low / Info | Não bloqueia; registo; revisão trimestral |
 
 :::note Separação entre sinal automático e decisão humana
-O pipeline reporta o resultado (sinal automático). A decisão de override ou exceção é sempre **humana e documentada** - nunca implícita ou por timeout. Todo o override requer aprovação explícita de AppSec Engineer com registo de rationale e prazo de validade máximo.
+O pipeline reporta o resultado (sinal automático). A decisão de override ou exceção é sempre **humana e documentada** - nunca implícita ou por timeout. Todo o override é uma exceção e requer aprovação explícita pela alçada da [Política 05 §6](/sbd-toe/assets/policies/policy-gestao-excecoes#6-alçadas-de-aprovação-por-nível-e-severidade), com registo de rationale e prazo de validade máximo.
 :::
 
 ### 3.5 Artefactos produzidos {#35-artefactos-produzidos}
@@ -211,12 +211,12 @@ Em L1 e L2, a decisão de suprimir um finding Critical requer aprovação adicio
 Toda exceção à presente política requer:
 
 1. Justificação técnica documentada
-2. Aprovação de AppSec Engineer
+2. Aprovação pela alçada da Política 05 §6, por nível e severidade
 3. Mitigação compensatória definida e ativa
 4. Prazo de validade máximo conforme a Política 05 §7, por nível e severidade (L1 90 dias; L2 60 / 30 dias; L3 30 / 14 dias; Critical 7 dias com plano, não aceitável em L3), renovável com nova aprovação explícita
 5. Registo formal no repositório de exceções do projeto
 
-Em L1 e L2, exceções a findings de severidade Critical têm prazo máximo de 7 dias e requerem aprovação adicional do responsável de segurança; em L3 não são aceitáveis.
+Em L1 e L2, exceções a findings de severidade Critical têm prazo máximo de 7 dias e requerem a aprovação do CISO (em L1, com o AppSec Engineer); em L3 não são aceitáveis.
 
 ---
 

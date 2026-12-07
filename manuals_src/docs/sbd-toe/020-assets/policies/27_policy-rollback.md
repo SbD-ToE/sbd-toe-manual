@@ -76,7 +76,7 @@ A reversão de alterações de infraestrutura (IaC) deve seguir o mesmo processo
 
 - [ ] Estado IaC anterior disponível no histórico de versões
 - [ ] Plan de rollback gerado e revisto antes de apply reverso
-- [ ] Rollback de IaC executado via pipeline, não manualmente
+- [ ] Rollback de IaC executado via pipeline, não manualmente (obrigatório em L2/L3; recomendado em L1)
 - [ ] Snapshot do estado real de infraestrutura pré-alteração disponível em L3
 
 ---
@@ -116,7 +116,7 @@ Quando o rollback é iniciado por decisão humana (fora da janela automática ou
 
 1. Decisão documentada (quem decidiu, quando, com que base)
 2. Versão de destino identificada
-3. Rollback executado via pipeline (não directamente na plataforma)
+3. Rollback executado via pipeline, não directamente na plataforma (obrigatório em L2/L3; recomendado em L1)
 4. Verificação de saúde pós-rollback
 5. Registo da execução com evidência
 

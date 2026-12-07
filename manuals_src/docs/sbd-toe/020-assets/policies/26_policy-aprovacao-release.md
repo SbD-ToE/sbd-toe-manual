@@ -58,17 +58,17 @@ A decisão por release aplica-se nos apetites AP1 e AP2. Em AP3, declarado com a
 |---|---|---|
 | L1 | Tech Lead | Gate automático APROVADO + revisão da checklist |
 | L2 | Tech Lead + AppSec Engineer | Gate automático APROVADO + checklist verificada + risco residual avaliado |
-| L3 | Tech Lead + AppSec Engineer + Security Officer (ou CISO delegado), aprovação por três papéis | Gate automático APROVADO + checklist verificada + aceitação formal de risco residual |
+| L3 | Tech Lead + AppSec Engineer + CISO (ou Security Officer por delegação do CISO), aprovação por três papéis | Gate automático APROVADO + checklist verificada + aceitação formal de risco residual |
 
 ### 4.2 Aprovação de no-go com exceção {#42-aprovação-de-no-go-com-exceção}
 
-Quando o gate automático retorna REJEITADO mas existe justificação de negócio para avançar (ex: fix de produção urgente, deadline regulatório), o no-go pode ser ultrapassado com:
+Quando o gate automático retorna REJEITADO mas existe justificação de negócio para avançar (ex: fix de produção urgente, deadline regulatório), o no-go só pode ser ultrapassado por uma exceção formal (Política 05). A alçada de aprovação é a da [Política 05 §6](/sbd-toe/assets/policies/policy-gestao-excecoes#6-alçadas-de-aprovação-por-nível-e-severidade), pela severidade do finding que motivou a rejeição; em L3, um finding Critical não admite exceção.
 
-| Nível | Alçada de override | Requisitos adicionais |
-|---|---|---|
-| L1 | Tech Lead | Justificação documentada; plano de correção com prazo |
-| L2 | AppSec Engineer + Tech Lead | Justificação técnica; exceção formal aprovada; plano de correção |
-| L3 | CISO (ou Security Officer delegado) + AppSec Engineer | Justificação técnica e de negócio; exceção formal; plano de correção com data; notificação ao GRC |
+| Nível | Requisitos adicionais |
+|---|---|
+| L1 | Justificação documentada; exceção na forma simples (Política 05 §5.2); plano de correção com prazo |
+| L2 | Justificação técnica; exceção formal aprovada; plano de correção |
+| L3 | Justificação técnica e de negócio; exceção formal; plano de correção com data; notificação ao GRC |
 
 :::warning
 O override de um gate rejeitado não elimina o risco - adia a sua resolução. Toda a aprovação com override deve ser tratada como aceitação de risco residual com TTL máximo igual ao prazo do plano de correção.
@@ -127,7 +127,7 @@ Situações de incidente activo em produção podem requerer uma release de corr
 |---|---|
 | Tech Lead | Coordenar o processo de release; verificar checklist; aprovar em todos os níveis (§4.1) |
 | AppSec Engineer | Verificar estado dos findings e exceções; aprovar em L2/L3; validar risco residual |
-| Security Officer / CISO | Aprovar releases com risco residual significativo em L3; ser notificado de overrides |
+| CISO (ou Security Officer por delegação do CISO) | Aceitar o risco residual das releases L3; ser notificado de overrides |
 | Product Owner | Definir os critérios de aceitação de segurança da release; apresentar justificação de negócio quando existe conflito entre prazo e segurança |
 | DevOps / SRE | Executar o deploy após aprovação registada; não iniciar deploy sem aprovação |
 | GRC / Compliance | Auditar registos de aprovação; verificar rastreabilidade; relatórios de conformidade |

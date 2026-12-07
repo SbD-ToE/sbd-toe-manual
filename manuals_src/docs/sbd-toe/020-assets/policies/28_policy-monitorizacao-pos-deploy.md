@@ -32,7 +32,7 @@ O objetivo desta política é garantir que:
 |---|---|
 | L1 | Recomendado; monitorização básica de health check |
 | L2 | Obrigatório; janela de observação definida; alertas automáticos; validação humana |
-| L3 | Obrigatório; monitorização completa; resposta automática a anomalias críticas; validação humana formal |
+| L3 | Obrigatório; monitorização completa; resposta automática a anomalias críticas; validação humana formal com dupla aprovação (§7) |
 
 ---
 
@@ -103,6 +103,7 @@ Em L2/L3, o deploy só é considerado concluído após validação humana explí
 
 - [ ] Responsável pelo on-call verifica dashboards e confirma estado normal
 - [ ] Verificação documentada (timestamp, identidade, estado observado)
+- [ ] Em L3, a validação é aprovada por duas pessoas distintas (dupla aprovação), registadas com identidade e timestamp
 - [ ] Se anomalias são detectadas mas não atingem thresholds de rollback automático, a decisão de manter ou reverter é humana e registada
 - [ ] Release marcada como "concluída" apenas após validação positiva
 

@@ -28,7 +28,6 @@ O objetivo desta política é garantir que:
 
 | Ambiente | L1 | L2 | L3 |
 |---|---|---|---|
-| Desenvolvimento | Recomendado | Recomendado | Obrigatório (registo mínimo) |
 | Staging | Recomendado | Obrigatório | Obrigatório + dupla aprovação |
 | Produção | Obrigatório | Obrigatório + aprovação formal + integridade do plan por hash | Obrigatório + dupla aprovação + assinatura |
 
@@ -91,7 +90,7 @@ Em L2/L3, o processo de apply deve implementar separação de funções:
 | Função | Responsável | Não pode acumular com |
 |---|---|---|
 | Escrever e submeter o IaC (PR autor) | Developer / DevOps | Aprovar o seu próprio plan |
-| Rever e aprovar o plan | DevOps/SRE sénior + AppSec | Ser o autor do PR |
+| Rever e aprovar o plan | Os reviewers da §4.2, por ambiente e nível | Ser o autor do PR |
 | Executar o apply em produção | Pipeline (automatizado) | Ser o mesmo que aprovou |
 
 Em L3, nenhuma pessoa individual deve ter permissão de executar unilateralmente um apply em produção - a execução deve ser feita pelo pipeline, condicionada à aprovação registada de pelo menos dois papéis distintos.

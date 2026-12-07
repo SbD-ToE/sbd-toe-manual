@@ -115,7 +115,11 @@ Todos os containers em execução devem ter o seguinte `securityContext` configu
 - [ ] Volumes montados em modo read-only sempre que possível
 - [ ] Sem partilha de namespaces do host (`hostNetwork`, `hostPID`, `hostIPC`) sem justificação formal
 
-### 6.3 Policies de admissão (Kubernetes) {#63-policies-de-admissão-kubernetes}
+### 6.3 Sandbox de kernel dedicada {#63-sandbox-de-kernel-dedicada}
+
+Workloads que executam código não confiável (por exemplo, código submetido por utilizadores ou gerado por agentes) correm numa sandbox de kernel dedicada, como gVisor ou Kata Containers, em qualquer nível. Nos restantes workloads L3, a sandbox é recomendada.
+
+### 6.4 Policies de admissão (Kubernetes) {#63-policies-de-admissão-kubernetes}
 
 Em L1, o `runAsNonRoot` é verificado no pipeline ou no admission, e a verificação bloqueia a imagem ou o workload que o viole (`CNT-004`). Em L2/L3 com Kubernetes, políticas de admissão devem ser impostas por admission controller (OPA/Gatekeeper, Kyverno, ou PSA):
 
@@ -127,9 +131,13 @@ Em L1, o `runAsNonRoot` é verificado no pipeline ou no admission, e a verifica�
 
 ## 7. Isolamento de rede {#7-isolamento-de-rede}
 
-- [ ] NetworkPolicy definida para cada namespace/workload (deny-all por defeito, permit explícito)
-- [ ] Sem comunicação irrestrita entre namespaces ou entre pods sem política explícita
-- [ ] Egress controlado para serviços externos necessários (whitelist de destinos)
+| Controlo | L1 | L2 | L3 |
+|---|---|---|---|
+| NetworkPolicy deny-all por defeito em cada namespace, com ingress explícito ([`CNT-012`](/sbd-toe/sbd-manual/containers-imagens/addon/catalogo-requisitos-containers)) | Recomendado | Obrigatório | Obrigatório |
+| Microssegmentação por workload e namespaces dedicados por aplicação | Recomendado | Recomendado | Obrigatório |
+| Egress controlado para os serviços externos necessários (lista de destinos permitidos) | Recomendado | Recomendado | Obrigatório |
+
+Num cluster partilhado, o movimento lateral entre workloads é o risco principal, e uma política deny-all por namespace trava-o com pouco custo. Por isso é obrigatória desde L2.
 
 ---
 
@@ -151,7 +159,7 @@ Segredos não devem ser incluídos em imagens de container em nenhuma circunstâ
 | Logging de eventos de runtime (início, paragem, erros) | Obrigatório (básico) | Obrigatório | Obrigatório |
 | Deteção de anomalias de runtime (Falco, eBPF-based) | Não aplicável | Recomendado | Obrigatório |
 | Alertas em caso de violação de política de runtime | Não aplicável | Obrigatório | Obrigatório |
-| Resposta automática a anomalias críticas (kill container) | Não aplicável | Recomendado | Recomendado |
+| Resposta automática a anomalias críticas (kill container) | Não aplicável | Recomendado | Recomendado, com guardrails (âmbito limitado, registo e reversão manual) |
 
 ---
 

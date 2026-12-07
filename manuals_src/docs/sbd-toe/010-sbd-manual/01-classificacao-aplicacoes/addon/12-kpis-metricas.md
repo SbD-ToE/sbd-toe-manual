@@ -32,7 +32,7 @@ A relação é directa: F-01 (inventário total) e F-02 (classificadas por níve
 
 | Símbolo | Significado |
 |---------|-------------|
-| ✔ | Threshold obrigatório para este nível |
+| Valor (ex.: ≥ 90%, = 0) | Threshold obrigatório para este nível |
 | - | Não aplicável ou não obrigatório a este nível |
 | ↓ | Indicador inverso - valor menor indica melhor desempenho |
 
@@ -57,7 +57,7 @@ Os thresholds são cumulativos: L3 inclui todas as obrigações de L1 e L2.
 | CLA-K02 | % classificações revistas dentro do ciclo definido por nível (L3: trimestral; L2: semestral; L1: anual) | Q% | ≥ 90% | ≥ 95% | 100% | T-01 | Por ciclo |
 | CLA-K03 | % aplicações com alteração significativa (arquitectura, dados, regulação) cuja classificação foi actualizada em ≤ 30 dias | Q% | ≥ 80% | ≥ 95% | 100% | T-01 | Por evento |
 | CLA-K04 | % classificações de sistemas L2/L3 validadas por AppSec ou GRC (não apenas auto-avaliação do owner) | Q% | - | ≥ 90% | 100% | T-01 | Semestral |
-| CLA-K05 | % aplicações com risco residual formalmente documentado e aceite pelo owner com autoridade proporcional | Q% | - | ≥ 85% | 100% | T-01 | Semestral |
+| CLA-K05 | % aplicações com risco residual formalmente documentado e aceite pelo owner com autoridade proporcional | Q% | ≥ 85% (registo simplificado) | ≥ 85% | 100% | T-01 | Semestral |
 | CLA-K06 | # aplicações classificadas como L1 sem revisão nos últimos 12 meses e com mudança funcional significativa registada | Q# ↓ | = 0 | = 0 | = 0 | T-01 | Semestral |
 
 ---

@@ -110,7 +110,7 @@ Independentemente do tipo de ferramenta ou fase do ciclo de vida, **todo o uso d
 | **Ameaças genéricas não-contextuais** | Mapeia "Denial of Service" para todas as apps, sem considerar SLA crítico | Ruído, wasted effort | Filtro: "Incluir apenas ameaças com probabilidade alta ou impacto crítico para este domínio" |
 | **Omissão de ameaças contextuais** | Gera STRIDE genérico, ignora "roubo de IP por insider" (ameaça específica de R&D) | Risco residual não-identificado | Validação por Arquitetos + especialistas de domínio: "Faltam ameaças específicas?" |
 | **Falta de priorização** | Lista 50 ameaças, sem indicar críticas vs. menores | Paralisia de análise | Classificação: crítica (cobertura obrigatória), major (cobertura recomendada), minor (opcional) |
-| **Desalinhamento com nível de risco** | Mesmo mapeamento para L1 e L3 | Proporção perdida | Requerimento: "Ameaças críticas +60% para L3, +30% para L2, -50% para L1" |
+| **Desalinhamento com nível de risco** | Mesmo mapeamento para L1 e L3 | Proporção perdida | Requerimento: profundidade proporcional ao nível (em L3, mais cenários e maior detalhe; em L1, foco nas ameaças críticas) |
 
 ---
 

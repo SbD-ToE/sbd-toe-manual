@@ -73,9 +73,10 @@ A operacionalização do ciclo de vida do risco pode ser suportada por:
 
 O ciclo de vida da classificação de risco deve ser aplicado de forma proporcional ao **nível de criticidade da aplicação**:
 
-- Em aplicações **L3**, a reavaliação de risco deve ser obrigatória a cada release ou alteração relevante;
-- Em aplicações **L2**, deve ocorrer sempre que existam mudanças significativas de arquitetura, dados ou processo;
-- Em aplicações **L1**, pode ser baseada em eventos de risco identificados ou num calendário fixo.
+- Em todos os níveis, a reavaliação é obrigatória por evento (mudança significativa de arquitetura, dados, exposição ou processo, ou incidente relevante), concluída no prazo máximo de 30 dias (`CLA-006`; [Política 04 §4](/sbd-toe/assets/policies/policy-revisao-periodica-risco#4-revisão-event-based---triggers-obrigatórios)), e por calendário, com a cadência mínima da [Política 04 §3.1](/sbd-toe/assets/policies/policy-revisao-periodica-risco#31-cadências-mínimas-obrigatórias) (`CLA-005`);
+- Em aplicações **L1**, a cadência mínima é de 12 meses;
+- Em aplicações **L2**, é de 6 meses;
+- Em aplicações **L3**, é de 3 meses, e a ocorrência de triggers verifica-se no planeamento de cada iteração (Política 04 §7).
 
 Esta proporcionalidade permite equilíbrio entre rigor, custo operacional e eficácia.
 

@@ -124,6 +124,18 @@ No SbD-ToE, **risco sem evidência adequada não pode ser considerado mitigado**
 
 ---
 
+### 7️⃣ Delegação {#7️⃣-delegação}
+
+Indica em que medida a decisão ou a ação associada ao risco é delegada num mecanismo automático, sem revisão humana do ato:
+
+- Nenhuma – uma pessoa decide e executa, ou revê cada ato antes de produzir efeito
+- Parcial – o mecanismo propõe ou prepara, e uma pessoa aprova antes do efeito
+- Elevada – o mecanismo decide ou executa com impacto real (incluindo automação avançada ou apoio à decisão)
+
+Delegação elevada com impacto real é um dos atributos que desencadeiam o reforço para o nível imediatamente superior ([regra de reforço](/sbd-toe/sbd-manual/classificacao-aplicacoes/addon/matriz-controlos-por-risco#️-regra-de-reforço-obrigatório-de-controlos); US-12). Não o desencadeia quando a aplicação declarou apetite AP2 ou AP3 com a preparação exigida ([«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite)).
+
+---
+
 ## 🧪 Exemplo ilustrativo (não normativo) {#-exemplo-ilustrativo-não-normativo}
 
 Um risco identificado através de uma análise assistida por IA pode ser caracterizado como:

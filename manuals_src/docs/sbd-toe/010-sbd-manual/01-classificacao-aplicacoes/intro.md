@@ -94,8 +94,6 @@ Os catálogos de requisitos não mudam com o regime. O que cada contexto exige a
 - Após incidentes de segurança relevantes;
 - Periodicamente, conforme a Política 04 (**anual** em L1, **semestral** em L2, **trimestral** em L3), e **em cada revisão de arquitetura ou roadmap de segurança**.
 
-> A revisão periódica da classificação de risco suporta diretamente práticas de **maturidade intermédia** em **SAMM**, **DSOMM** e **SSDF**.
-
 ---
 
 ### 👥 Quem está envolvido e como {#-quem-está-envolvido-e-como}
@@ -171,6 +169,6 @@ A aplicação prática deste capítulo requer políticas formais que assegurem n
 | [Política de Classificação de Risco Aplicacional](/sbd-toe/assets/policies/policy-classificacao-risco) | ✅ Sim        | Todos os projetos e equipas de produto   | Modelo de classificação; momentos de aplicação; registo formal.                      |
 | [Política de Aceitação de Risco Residual](/sbd-toe/assets/policies/policy-aceitacao-risco)         | ✅ Sim        | Segurança, gestão, donos de produto      | Critérios de aceitação; responsáveis; validade; evidência rastreável.                |
 | [Política de Revisão Periódica de Risco](/sbd-toe/assets/policies/policy-revisao-periodica-risco)          | ✅ Sim        | Toda a organização                       | Frequência mínima; triggers obrigatórios; documentação.                              |
-| [Política de Rastreabilidade de Decisões](/sbd-toe/assets/policies/policy-rastreabilidade)         | ⚠️ Opcional  | Contextos regulados ou auditáveis        | Versionamento; ligação a arquitetura, requisitos e controlos.                        |
+| [Política de Rastreabilidade e Auditoria](/sbd-toe/assets/policies/policy-rastreabilidade)         | ✅ Sim        | Todos os projetos (inventário em todos os níveis, `CLA-008`) | Versionamento; ligação a arquitetura, requisitos e controlos.                        |
 
 > 📌 Ver detalhes no **anexo de políticas do manual**.

@@ -45,11 +45,8 @@ Estas recomendações **complementam as práticas obrigatórias do Capítulo 01*
 
 ## 3. SLA para Revisão da Classificação de Risco {#3-sla-para-revisão-da-classificação-de-risco}
 
-- Estabelecer **prazos máximos para revisão formal da classificação**, como:
-  - L3: reavaliação a cada 90 dias;
-  - L2: a cada 180 dias;
-  - L1: até 365 dias.
-- Automatizar alertas e tarefas no backlog de segurança.
+- Os prazos máximos de revisão da classificação (L1 12 meses, L2 6 meses, L3 3 meses) não são uma recomendação avançada: são obrigatórios pelo `CLA-005` e pela [Política 04 §3.1](/sbd-toe/assets/policies/policy-revisao-periodica-risco#31-cadências-mínimas-obrigatórias).
+- A prática avançada é automatizar os alertas de revisão próxima ou vencida e as tarefas correspondentes no backlog de segurança.
 
 ---
 

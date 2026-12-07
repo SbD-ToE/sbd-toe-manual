@@ -50,7 +50,7 @@ Um sistema classificado como **Crítico** no DRP, com os seguintes parâmetros:
 - Integração com terceiros  
 - Exposto à internet
 
-→ Deve ser automaticamente classificado como **Risco Elevado**, exigindo:
+→ O mapeamento indica **Risco Elevado**, que deve ser confirmado por análise de segurança; confirmado, exige:
 
 - Threat Modeling formal  
 - Requisitos de segurança completos  

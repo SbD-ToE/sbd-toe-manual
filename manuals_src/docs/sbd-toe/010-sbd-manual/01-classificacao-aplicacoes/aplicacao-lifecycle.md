@@ -20,7 +20,7 @@ Este capítulo detalha, de forma operacional e prescritiva, **quando e como impl
 | 🚧 Início de projeto                   | Classificar aplicação segundo modelo E+D+I                      | [Modelo de Classificação](/sbd-toe/sbd-manual/classificacao-aplicacoes/addon/modelo-classificacao-eixos) |
 | 🔄 Nova release ou integração          | Rever classificação com base em alterações relevantes           | [Ciclo de Vida do Risco](/sbd-toe/sbd-manual/classificacao-aplicacoes/addon/ciclo-vida-risco) |
 | 🛠️ Mudança nos dados, exposição ou automação/assistência | Reclassificar eixos E/D/I conforme impacto; avaliar risco residual | [Risco Residual](/sbd-toe/sbd-manual/classificacao-aplicacoes/addon/risco-residual) |
-| 🧪 Revisão de arquitetura              | Aplicar avaliação semiquantitativa e validar controlo aplicado  | [Avaliação Quantitativa](/sbd-toe/sbd-manual/classificacao-aplicacoes/addon/atributos-risco) |
+| 🧪 Revisão de arquitetura              | Aplicar avaliação semiquantitativa e validar controlo aplicado  | [Atributos do Risco](/sbd-toe/sbd-manual/classificacao-aplicacoes/addon/atributos-risco) |
 | 🚀 Go-live                             | Validar conformidade com matriz de controlos por risco          | [Matriz de controlos por Risco](/sbd-toe/sbd-manual/classificacao-aplicacoes/addon/matriz-controlos-por-risco) |
 | ⚠️ Ameaça emergente ou nova CVE        | Reavaliar criticidade e cobertura de ameaças                    | [Mapeamento Ameaças por Risco](/sbd-toe/sbd-manual/classificacao-aplicacoes/addon/mapeamento-ameacas-risco) |
 | 🗓️ Decurso do tempo (cadência formal) | **Revisão periódica time-based** da classificação               | [Ciclo de Vida do Risco](/sbd-toe/sbd-manual/classificacao-aplicacoes/addon/ciclo-vida-risco) |
@@ -85,9 +85,9 @@ Como **Developer / Scrum Master / Team Lead**, quero **classificar a aplicação
 **Proporcionalidade por risco.**
 | Nível | Obrigatório? | Ajustes |
 |---|---|---|
-| L1 | Sim | Classificação simplificada, apenas eixos principais; validação por Tech Lead ou AppSec Engineer (Política 02 §6.2) |
+| L1 | Sim | Classificação simplificada, apenas eixos principais; aprovação pelo Tech Lead ou equivalente (`CLA-002`; Política 02 §6.2) |
 | L2 | Sim | Classificação completa com **validação formal por AppSec Engineer** |
-| L3 | Sim | Classificação formal, **validada por AppSec Engineer + GRC/Compliance e aprovada pelo CISO ou equivalente** |
+| L3 | Sim | Classificação formal, **validada por AppSec Engineer e aprovada pelo CISO ou equivalente**; GRC/Compliance é consultado quando a aplicação está sujeita a regulação |
 
 **Integração no SDLC.**
 | Fase | Trigger | Responsáveis | SLA |
@@ -98,7 +98,7 @@ Como **Developer / Scrum Master / Team Lead**, quero **classificar a aplicação
 **Ligações úteis.**
 - [Modelo de Classificação](/sbd-toe/sbd-manual/classificacao-aplicacoes/addon/modelo-classificacao-eixos)  
 - [Matriz de Controlos por Risco](/sbd-toe/sbd-manual/classificacao-aplicacoes/addon/matriz-controlos-por-risco)  
-- [07-roles.md](/sbd-toe/sbd-manual/fundamentos/roles-responsabilidades/intro)
+- [Papéis e Responsabilidades](/sbd-toe/sbd-manual/fundamentos/roles-responsabilidades/intro)
 
 ---
 
@@ -145,7 +145,7 @@ Como **Developer / Scrum Master / Team Lead**, quero **aplicar a matriz de contr
 **Ligações úteis.**
 - [Matriz de Controlos por Risco](/sbd-toe/sbd-manual/classificacao-aplicacoes/addon/matriz-controlos-por-risco)  
 - [Capítulo 02 - Requisitos de Segurança](/sbd-toe/sbd-manual/requisitos-seguranca/intro)  
-- [07-roles.md](/sbd-toe/sbd-manual/fundamentos/roles-responsabilidades/intro)
+- [Papéis e Responsabilidades](/sbd-toe/sbd-manual/fundamentos/roles-responsabilidades/intro)
 
 ---
 
@@ -202,7 +202,7 @@ Como **AppSec Engineer**, quero **rever a classificação de criticidade sempre 
 
 **Ligações úteis.**
 - [Ciclo de Vida do Risco](/sbd-toe/sbd-manual/classificacao-aplicacoes/addon/ciclo-vida-risco)  
-- [07-roles.md](/sbd-toe/sbd-manual/fundamentos/roles-responsabilidades/intro)
+- [Papéis e Responsabilidades](/sbd-toe/sbd-manual/fundamentos/roles-responsabilidades/intro)
 
 ---
 
@@ -251,7 +251,7 @@ Como **GRC/Compliance**, quero **registar o risco residual após aplicar os cont
 **Ligações úteis.**
 - [Risco Residual](/sbd-toe/sbd-manual/classificacao-aplicacoes/addon/risco-residual)  
 - [Critérios Aceitação Risco](/sbd-toe/sbd-manual/classificacao-aplicacoes/addon/criterios-aceitacao-risco)  
-- [07-roles.md](/sbd-toe/sbd-manual/fundamentos/roles-responsabilidades/intro)
+- [Papéis e Responsabilidades](/sbd-toe/sbd-manual/fundamentos/roles-responsabilidades/intro)
 
 ---
 
@@ -296,7 +296,7 @@ Como **QA**, quero **validar que os requisitos aplicáveis por nível de risco e
 
 **Ligações úteis.**
 - [Matriz de Controlos por Risco](/sbd-toe/sbd-manual/classificacao-aplicacoes/addon/matriz-controlos-por-risco)  
-- [07-roles.md](/sbd-toe/sbd-manual/fundamentos/roles-responsabilidades/intro)
+- [Papéis e Responsabilidades](/sbd-toe/sbd-manual/fundamentos/roles-responsabilidades/intro)
 
 ---
 
@@ -352,11 +352,11 @@ Como **AppSec Engineer**, quero **verificar se as ameaças esperadas para o nív
 **Ligações úteis.**
 - [Mapeamento de Ameaças por Risco](/sbd-toe/sbd-manual/classificacao-aplicacoes/addon/mapeamento-ameacas-risco)  
 - [Capítulo 03 - Threat Modeling](/sbd-toe/sbd-manual/threat-modeling/intro)  
-- [07-roles.md](/sbd-toe/sbd-manual/fundamentos/roles-responsabilidades/intro)
+- [Papéis e Responsabilidades](/sbd-toe/sbd-manual/fundamentos/roles-responsabilidades/intro)
 
 ---
 
-### **US-07 - Revisão Periódica Time-Based da Classificação (Cadência Obrigatória)** {#us-07---revisão-periódica-time-based-da-classificação-cadência-obrigatória}
+### US-07 - Revisão Periódica Time-Based da Classificação (Cadência Obrigatória) {#us-07---revisão-periódica-time-based-da-classificação-cadência-obrigatória}
 
 **Contexto.**  
 Para além dos triggers por alteração, a classificação deve ter **cadência periódica fixa**. Sem calendário, mudanças lentas (ex: crescimento de dados críticos) ficam não-detetadas.
@@ -408,11 +408,11 @@ Como **AppSec Engineer**, quero **rever a classificação com cadência fixa (L1
 **Ligações úteis.**
 - [Ciclo de Vida do Risco](/sbd-toe/sbd-manual/classificacao-aplicacoes/addon/ciclo-vida-risco)  
 - [Critérios Aceitação Risco](/sbd-toe/sbd-manual/classificacao-aplicacoes/addon/criterios-aceitacao-risco)  
-- [07-roles.md](/sbd-toe/sbd-manual/fundamentos/roles-responsabilidades/intro)
+- [Papéis e Responsabilidades](/sbd-toe/sbd-manual/fundamentos/roles-responsabilidades/intro)
 
 ---
 
-### **US-08 - Aceitação de risco residual proporcional à classificação** {#us-08---aceitação-de-risco-com-ttl-e-revalidação-obrigatória}
+### US-08 - Aceitação de risco residual proporcional à classificação {#us-08---aceitação-de-risco-com-ttl-e-revalidação-obrigatória}
 
 **Contexto.**  
 Quando o nível de risco residual é aceitável mas com **Time-To-Live (TTL) limitado**, o risco pode expirar. Sem revalidação automática, excepções "dormem" indefinidamente.
@@ -473,11 +473,11 @@ Como **GRC/Compliance**, quero que cada aceitação de risco residual respeite o
 **Ligações úteis.**
 - [Critérios Aceitação Risco](/sbd-toe/sbd-manual/classificacao-aplicacoes/addon/criterios-aceitacao-risco)  
 - [Análise de Risco Residual](#us-04---análise-de-risco-residual)
-- [07-roles.md](/sbd-toe/sbd-manual/fundamentos/roles-responsabilidades/intro)
+- [Papéis e Responsabilidades](/sbd-toe/sbd-manual/fundamentos/roles-responsabilidades/intro)
 
 ---
 
-### **US-09 - Classificação de Artefactos Técnicos (Pipeline, IaC, Imagens)** {#us-09---classificação-de-artefactos-técnicos-pipeline-iac-imagens}
+### US-09 - Classificação de Artefactos Técnicos (Pipeline, IaC, Imagens) {#us-09---classificação-de-artefactos-técnicos-pipeline-iac-imagens}
 
 **Contexto.**  
 A classificação da aplicação não é suficiente; **artefactos de entrega** (Dockerfile, scripts CI/CD, IaC, imagens) herdam a criticidade e exigem controlos específicos descritos nos capítulos 07 (CI/CD Seguro), 08 (IaC), 09 (Containers).
@@ -513,9 +513,9 @@ Como **DevOps/SRE**, quero classificar **artefactos técnicos da aplicação** (
 | Artefacto | Cap. Aplicável | L1 (Obrigatório) | L2 (Obrigatório) | L3 (Reforçado) |
 |---|---|---|---|---|
 | Dockerfile | 09 | Base segura | Full hardening + scanning | Base segura auditada, scanning automático, registry private |
-| Pipeline (GH/GL/Jenkins) | 07 | Secrets em variables protegidas, audit log, SAST + SCA | Secrets em KV, audit log, SAST + SCA | Secrets em KV, audit log, SAST + SCA + DAST, assinatura imagem, 2FA |
+| Pipeline (GH/GL/Jenkins) | 07 | Secrets em variables protegidas, audit log, SAST + SCA | Secrets em KV, audit log, SAST + SCA, artefactos assinados ou com hash verificável e proveniência (`CIC-007`) | Secrets em KV, audit log, SAST + SCA + DAST, assinatura de artefactos e imagens, 2FA |
 | IaC (Terraform/Helm) | 08 | Versionamento + validação automática (lint, análise de segurança) | Versionamento + validação automática + review | Versionamento + validação automática + review rigorosa + compliance scanning |
-| Imagem registada | 09 | Versão explícita + scan vulnerabilidades | Scan vulnerabilidades | Scan + runtime policy + image signing |
+| Imagem registada | 09 | Versão explícita + scan vulnerabilidades | Versão explícita + scan vulnerabilidades + assinatura verificada antes do deploy (`CNT-007`) | Scan + assinatura (`CNT-007`) + runtime policy |
 
 **Integração no SDLC.**
 | Fase | Trigger | Responsáveis | SLA |
@@ -526,22 +526,22 @@ Como **DevOps/SRE**, quero classificar **artefactos técnicos da aplicação** (
 - [Cap. 07 - CI/CD Seguro](/sbd-toe/sbd-manual/cicd-seguro/intro)  
 - [Cap. 08 - IaC e Infraestrutura](/sbd-toe/sbd-manual/iac-infraestrutura/intro)  
 - [Cap. 09 - Containers e Imagens](/sbd-toe/sbd-manual/containers-imagens/intro)  
-- [07-roles.md](/sbd-toe/sbd-manual/fundamentos/roles-responsabilidades/intro)
+- [Papéis e Responsabilidades](/sbd-toe/sbd-manual/fundamentos/roles-responsabilidades/intro)
 
 ---
 
-### **US-10 - KPIs, Métricas e Reporting de Classificação e Conformidade** {#us-10---kpis-métricas-e-reporting-de-classificação-e-conformidade}
+### US-10 - KPIs, Métricas e Reporting de Classificação e Conformidade {#us-10---kpis-métricas-e-reporting-de-classificação-e-conformidade}
 
 **Contexto.**  
 Sem indicadores e visibilidade executiva, não há governança efetiva nem feedback loop para melhoria contínua. É necessário consolidar métricas operacionais e de conformidade sobre o ciclo de classificação.
 
 :::userstory
 **História.**  
-Como **GRC/Compliance**, quero consolidar **KPIs mensais/trimestrais** sobre a classificação, exceções e ciclos de revisão, para demonstrar maturidade de governação à **Gestão Executiva/CISO** e à **Auditoria**.
+Como **GRC/Compliance**, quero consolidar **KPIs periódicos, na cadência do nível (Política 35 §5)**, sobre a classificação, exceções e ciclos de revisão, para demonstrar maturidade de governação à **Gestão Executiva/CISO** e à **Auditoria**.
 
 **Critérios de aceitação (BDD).**
 - **Dado** que existem classificações, exceções, revisões e artefactos registados  
-  **Quando** consolido os dados mensalmente  
+  **Quando** consolido os dados no fim de cada período de reporte  
   **Então** gero relatório com **KPIs por nível, tendências, alertas de conformidade e recomendações**  
 - E distribuo a **Gestão Executiva/CISO + Auditores Internos**
 
@@ -554,9 +554,9 @@ Como **GRC/Compliance**, quero consolidar **KPIs mensais/trimestrais** sobre a c
 - [ ] **KPI 6: % de controlos mapeados** (aplicações com todos os requisitos do nível implementados ou com excepção TTL válida)  
 - [ ] **KPI 7: Ameaças críticas não cobertas** (número e lista de aplicações com risco crítico residual)  
 - [ ] **Série temporal (trend)**: Gráficos de KPI 1–7 dos últimos 6 meses  
-- [ ] **Alertas automáticos**: Notificação se KPI 2 (exceções expiradas) > 5%, KPI 5 (conformidade) < 90%  
+- [ ] **Alertas automáticos**: Notificação se KPI 2 (exceções expiradas sem reavaliação) > 10% (Política 35 §6), KPI 5 (conformidade) < 90%  
 - [ ] **Fonte única de dados**: Ferramenta GRC, repositório, ou dashboard integrado (com rastreabilidade a aplicação original)  
-- [ ] **Reporte trimestral** assinado por **GRC/Compliance**, distribuído a **Gestão Executiva/CISO + Auditores**  
+- [ ] **Reporte** assinado por **GRC/Compliance**, distribuído a **Gestão Executiva/CISO + Auditores** na cadência do nível (Política 35 §5: Gestão Executiva/CISO anual em L1, semestral em L2 e trimestral em L3; Auditoria anual em L1 e L2 e semestral em L3)  
 - [ ] **Recomendações actionáveis**: Top 3 causas de atraso ou não-conformidade + plano de ação  
 
 :::
@@ -578,8 +578,8 @@ Como **GRC/Compliance**, quero consolidar **KPIs mensais/trimestrais** sobre a c
 |---|---|---|---|
 | **Operações/AppSec** | Semanal (opcional) | % classified, exceções próximas de expirar, atrasos revisão | Dashboard interno |
 | **Product Owners** | Mensal | % classified (por negócio/squad), lead time, exceções de app |  Email com resumo ou Slack |
-| **Gestão Executiva/CISO** | Trimestral | KPI 1,2,5,6,7; alertas críticos; recomendações | PDF formal com gráficos |
-| **Auditores Internos** | Anual + ad-hoc | Série completa KPI 1-7; conformidade a regulamentos; draft policies; lista de exceções | PDF + acesso a repositório versionado |
+| **Gestão Executiva/CISO** | Anual (L1), semestral (L2), trimestral (L3) (Política 35 §5) | KPI 1,2,5,6,7; alertas críticos; recomendações | PDF formal com gráficos |
+| **Auditores Internos** | Anual (L1, L2), semestral (L3) (Política 35 §5) + ad-hoc | Série completa KPI 1-7; conformidade a regulamentos; draft policies; lista de exceções | PDF + acesso a repositório versionado |
 
 **Integração no SDLC.**
 | Fase | Trigger | Responsáveis | SLA |
@@ -589,15 +589,15 @@ Como **GRC/Compliance**, quero consolidar **KPIs mensais/trimestrais** sobre a c
 **Ligações úteis.**
 - [Critérios Aceitação Risco](/sbd-toe/sbd-manual/classificacao-aplicacoes/addon/criterios-aceitacao-risco)  
 - [Mapeamento de Ameaças](/sbd-toe/sbd-manual/classificacao-aplicacoes/addon/mapeamento-ameacas-risco)  
-- [07-roles.md](/sbd-toe/sbd-manual/fundamentos/roles-responsabilidades/intro)  
-- [Auditoría & Rastreabilidade (Cap. 02)](/sbd-toe/sbd-manual/requisitos-seguranca/intro)
+- [Papéis e Responsabilidades](/sbd-toe/sbd-manual/fundamentos/roles-responsabilidades/intro)  
+- [Política 06 - Rastreabilidade e Auditoria](/sbd-toe/assets/policies/policy-rastreabilidade)
 
 ---
 
-### **US-11 - Políticas Organizacionais Formais (Classificação, Risco, Revisão Periódica, Rastreabilidade)** {#us-11---políticas-organizacionais-formais-classificação-risco-revisão-periódica-rastreabilidade}
+### US-11 - Políticas Organizacionais Formais (Classificação, Risco, Revisão Periódica, Rastreabilidade) {#us-11---políticas-organizacionais-formais-classificação-risco-revisão-periódica-rastreabilidade}
 
 **Contexto.**  
-As user stories US-01 a US-15 definem o **como operacionalizar** a classificação. As políticas organizacionais definem o **por quê** (mandato), **quem aprova**, **qual o critério** e **como auditar**. Sem políticas, não há governança formal nem conformidade a regulamentos (NIS2, DORA,).
+As user stories US-01 a US-15 definem o **como operacionalizar** a classificação. As políticas organizacionais definem o **por quê** (mandato), **quem aprova**, **qual o critério** e **como auditar**. Sem políticas, não há governança formal nem conformidade a regulamentos (NIS2, DORA).
 
 :::userstory
 **História.**  
@@ -610,10 +610,10 @@ Como **Gestão Executiva/CISO**, quero que existam **4 políticas organizacionai
   **Então** **Auditores podem validar conformidade** e **todas as decisões de classificação/risco têm fundamento normativo**
 
 **Critérios de aceitação (DoD).**
-- [ ] **Política 1 - Classificação de Risco**: Modelo E+D+I, critérios L1/L2/L3, responsabilidades por nível, frequência de revisão (obrigatória em todos os níveis)  
-- [ ] **Política 2 - Aceitação de Risco**: Critérios de aceitabilidade, TTL por nível, aprovadores, exceções + revalidação obrigatória antes da expiração  
-- [ ] **Política 3 - Revisão Periódica**: Cadência time-based (12m/6m/3m), owners, escalonamento de decisões, triggers para revisão de matriz e ameaças  
-- [ ] **Política 4 - Rastreabilidade & Auditoria**: Registo centralizado de classificações, exceções, revisões; versionamento; pista de auditoria; retenção de dados; acesso restrito  
+- [ ] **[Política 02 - Classificação de Risco](/sbd-toe/assets/policies/policy-classificacao-risco)**: Modelo E+D+I, critérios L1/L2/L3, responsabilidades por nível, frequência de revisão (obrigatória em todos os níveis)  
+- [ ] **[Política 03 - Aceitação de Risco Residual](/sbd-toe/assets/policies/policy-aceitacao-risco)**: Critérios de aceitabilidade, TTL por nível, aprovadores, exceções + revalidação obrigatória antes da expiração  
+- [ ] **[Política 04 - Revisão Periódica de Risco](/sbd-toe/assets/policies/policy-revisao-periodica-risco)**: Cadência time-based (12m/6m/3m), owners, escalonamento de decisões, triggers para revisão de matriz e ameaças  
+- [ ] **[Política 06 - Rastreabilidade e Auditoria](/sbd-toe/assets/policies/policy-rastreabilidade)**: Registo centralizado de classificações, exceções, revisões; versionamento; pista de auditoria; retenção de dados; acesso restrito  
 - [ ] **Cada política contém**: objetivo, âmbito, responsáveis, critérios decisão, processo aprovação, frequência revisão, ligação a capítulos do manual  
 - [ ] **Assinatura formal** por **Gestão Executiva/CISO** e **GRC/Compliance** datada  
 - [ ] **Publicação acessível** em Wiki interna, repositório de políticas, ou portal de compliance  
@@ -624,7 +624,7 @@ Como **Gestão Executiva/CISO**, quero que existam **4 políticas organizacionai
 :::
 
 **Artefactos & evidências.**
-- Ficheiro: `POLITICA-01-classificacao-risco.md`, `POLITICA-02-aceitacao-risco.md`, `POLITICA-03-revisao-periodica.md`, `POLITICA-04-rastreabilidade-auditoria.md`  
+- Documentos: as Políticas 02, 03, 04 e 06 adotadas pela organização (a partir dos modelos do Manual ou de equivalentes internos)  
 - Local: Wiki institucional, Repositório `docs/policies/` ou servidor de compliance  
 - Evidência: PDF assinado, data/versão, distribuição de email, registo de treinamento (nome+data+assinatura), quiz scores, auditoria anual  
 
@@ -645,15 +645,13 @@ Como **Gestão Executiva/CISO**, quero que existam **4 políticas organizacionai
 - [Criterios Aceitação Risco (addon 03)](/sbd-toe/sbd-manual/classificacao-aplicacoes/addon/criterios-aceitacao-risco)  
 - [Ciclo de Vida do Risco (addon 02)](/sbd-toe/sbd-manual/classificacao-aplicacoes/addon/ciclo-vida-risco)  
 - [NIS2 / DORA / ISO 27001 (Cap. 002)](/sbd-toe/cross-check-normativo/intro)  
-- [07-roles.md](/sbd-toe/sbd-manual/fundamentos/roles-responsabilidades/intro)
+- [Papéis e Responsabilidades](/sbd-toe/sbd-manual/fundamentos/roles-responsabilidades/intro)
 
 ---
 
 ### US-12 - Reforço de controlos por atributos do risco {#us-12---reforço-de-controlos-por-atributos-do-risco}
 
-A classificação L1–L3 é uma projeção simplificada (E/D/I); certos atributos internos do risco exigem controlos do nível imediatamente superior, independentemente do nível atribuído.  
-
-**Contexto.** Uma aplicação L1 ou L2 com baixa detetabilidade, baixa evidenciabilidade, comportamento não-determinístico ou delegação/execução automática com impacto real fica subprotegida se os controlos seguirem apenas o nível nominal. A execução automática não desencadeia o reforço quando a aplicação declarou apetite AP2 ou AP3 com a preparação exigida ([matriz, regra de reforço](/sbd-toe/sbd-manual/classificacao-aplicacoes/addon/matriz-controlos-por-risco#️-regra-de-reforço-obrigatório-de-controlos); [«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite)).  
+**Contexto.** A classificação L1–L3 é uma projeção simplificada (E/D/I); certos atributos internos do risco exigem controlos do nível imediatamente superior, independentemente do nível atribuído. Uma aplicação L1 ou L2 com baixa detetabilidade, baixa evidenciabilidade, comportamento não-determinístico ou delegação/execução automática com impacto real fica subprotegida se os controlos seguirem apenas o nível nominal. A execução automática não desencadeia o reforço quando a aplicação declarou apetite AP2 ou AP3 com a preparação exigida ([matriz, regra de reforço](/sbd-toe/sbd-manual/classificacao-aplicacoes/addon/matriz-controlos-por-risco#️-regra-de-reforço-obrigatório-de-controlos); [«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite)).  
 
 :::userstory
 **História.**   
@@ -664,7 +662,7 @@ Como **AppSec Engineer**, quero **avaliar os atributos do risco (detetabilidade,
   **Quando** avalio os atributos do risco face à matriz de controlos  
   **Então** aplico os controlos equivalentes ao nível imediatamente superior e registo o racional do reforço de forma rastreável  
 
-**Checklist.**  
+**Critérios de aceitação (DoD).**  
 - [ ] Atributos do risco avaliados explicitamente para a aplicação (detetabilidade, evidenciabilidade, reprodutibilidade, delegação/execução automática)  
 - [ ] Decisão de reforço (sim/não) documentada com racional técnico por atributo desencadeador  
 - [ ] Quando reforço aplicado: controlos do nível superior associados à aplicação e rastreáveis ao pipeline/backlog  
@@ -681,19 +679,19 @@ Como **AppSec Engineer**, quero **avaliar os atributos do risco (detetabilidade,
 | Obrigatório avaliar; reforça para L2 quando atributo desencadeia | Obrigatório avaliar; reforça para L3 quando atributo desencadeia | Já no topo; atributos exigem controlos mais fortes a montante e evidência reforçada |
 
 **Integração no SDLC.**  
-| Fase | Trigger | Responsável | SLA |
+| Fase | Trigger | Responsáveis | SLA |
 |------|---------|-------------|-----|
 | Classificação / Design | Após classificação inicial ou quando se introduz automação/assistência com impacto nos atributos | AppSec Engineer + Arquitetos de Software | Antes da aprovação de arquitetura |
 
-**Ligações úteis.** [Matriz de Controlos por Risco](/sbd-toe/sbd-manual/classificacao-aplicacoes/addon/matriz-controlos-por-risco) · [Atributos do Risco](/sbd-toe/sbd-manual/classificacao-aplicacoes/addon/atributos-risco)
+**Ligações úteis.**
+- [Matriz de Controlos por Risco](/sbd-toe/sbd-manual/classificacao-aplicacoes/addon/matriz-controlos-por-risco)
+- [Atributos do Risco](/sbd-toe/sbd-manual/classificacao-aplicacoes/addon/atributos-risco)
 
 ---
 
 ### US-13 - Interdições de aceitação de risco em automação e apoio à decisão {#us-13---interdições-de-aceitação-de-risco-em-automação-e-apoio-à-decisão}
 
-Há situações em que a aceitação de risco (e de risco residual) é categoricamente proibida, independentemente da urgência, custo ou nível da aplicação.  
-
-**Contexto.** Sem um gate explícito de interdição, decisões/ações automatizadas com impacto real podem ser aceites sem revisão humana efetiva, ou com resultados não reproduzíveis, contornando os critérios formais de aceitação. A revisão humana efectiva é a revisão do acto ou, com apetite AP2 ou AP3 declarado, a revisão dos critérios e da amostra com a preparação verificada ([«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-registo)).  
+**Contexto.** Há situações em que a aceitação de risco (e de risco residual) é categoricamente proibida, independentemente da urgência, custo ou nível da aplicação. Sem um gate explícito de interdição, decisões/ações automatizadas com impacto real podem ser aceites sem revisão humana efetiva, ou com resultados não reproduzíveis, contornando os critérios formais de aceitação. A revisão humana efectiva é a revisão do acto ou, com apetite AP2 ou AP3 declarado, a revisão dos critérios e da amostra com a preparação verificada ([«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-registo)).  
 
 :::userstory
 **História.**   
@@ -704,7 +702,7 @@ Como **GRC/Compliance**, quero **bloquear qualquer aceitação de risco que reca
   **Quando** verifico as condições de interdição  
   **Então** a aceitação é recusada se: ação automatizada com impacto real sem revisão humana efetiva; resultados não reprodutíveis/não validáveis de forma independente; ausência de evidência do funcionamento dos controlos; impacto legal/regulatório/reputacional significativo; ou aplicação L3 dependente exclusivamente de confiança implícita no mecanismo automatizado  
 
-**Checklist.**  
+**Critérios de aceitação (DoD).**  
 - [ ] Lista de condições de interdição verificada para cada decisão de aceitação que envolva automação/IA  
 - [ ] Aceitação recusada (e registada como recusada) quando qualquer condição interdita se verifica  
 - [ ] Evidência do funcionamento correto dos controlos exigida antes de qualquer aceitação válida  
@@ -723,19 +721,19 @@ Como **GRC/Compliance**, quero **bloquear qualquer aceitação de risco que reca
 | Aplicar interdições; aceitação com registo simplificado só fora das condições interditas | Interdições obrigatórias; aceitação com validação formal e registo | Interdições obrigatórias; recusa automática se dependente de mecanismo não-determinístico ou sem revisão humana |
 
 **Integração no SDLC.**  
-| Fase | Trigger | Responsável | SLA |
+| Fase | Trigger | Responsáveis | SLA |
 |------|---------|-------------|-----|
 | Validação / Aceitação de risco | Pedido de aceitação de risco ou risco residual envolvendo automação/IA | GRC/Compliance + AppSec Engineer | Antes do registo da aceitação |
 
-**Ligações úteis.** [Critérios para Aceitação de Risco](/sbd-toe/sbd-manual/classificacao-aplicacoes/addon/criterios-aceitacao-risco) · [Análise de Risco Residual](/sbd-toe/sbd-manual/classificacao-aplicacoes/addon/risco-residual)
+**Ligações úteis.**
+- [Critérios para Aceitação de Risco](/sbd-toe/sbd-manual/classificacao-aplicacoes/addon/criterios-aceitacao-risco)
+- [Análise de Risco Residual](/sbd-toe/sbd-manual/classificacao-aplicacoes/addon/risco-residual)
 
 ---
 
 ### US-14 - Adoção de modelo de classificação alternativo (DRP/BIA) mapeado para E/D/I {#us-14---adoção-de-modelo-de-classificação-alternativo-drpbia-mapeado-para-edi}
 
-A organização pode reutilizar uma classificação de impacto já existente (DRP/BIA ou outro método formal) desde que mapeie os seus resultados para o contexto de desenvolvimento aplicacional.  
-
-**Contexto.** Reutilizar uma classificação DRP/BIA sem mapeamento confirmado por análise de segurança pode importar uma criticidade desalinhada da exposição e da natureza dos dados da aplicação.  
+**Contexto.** A organização pode reutilizar uma classificação de impacto já existente (DRP/BIA ou outro método formal) desde que mapeie os seus resultados para o contexto de desenvolvimento aplicacional. Reutilizar uma classificação DRP/BIA sem mapeamento confirmado por análise de segurança pode importar uma criticidade desalinhada da exposição e da natureza dos dados da aplicação.  
 
 :::userstory
 **História.**   
@@ -746,7 +744,7 @@ Como **GRC/Compliance**, quero **adotar a classificação DRP/BIA existente como
   **Quando** a importo e mapeio (Crítico→Elevado, Importante/Médio→Médio, Não essencial/Baixo→Baixo)  
   **Então** o nível L1–L3 resultante é confirmado por análise de segurança considerando exposição e natureza dos dados, e divergências são registadas com ambos os racionais  
 
-**Checklist.**  
+**Critérios de aceitação (DoD).**  
 - [ ] Classificação DRP/BIA verificada como atualizada e correspondente ao âmbito da aplicação atual  
 - [ ] Mapeamento DRP/BIA → L1–L3 aplicado e confirmado por análise de segurança (exposição + dados)  
 - [ ] Aplicações multi-módulo classificadas por componente quando aplicável, não só globalmente  
@@ -763,19 +761,19 @@ Como **GRC/Compliance**, quero **adotar a classificação DRP/BIA existente como
 | Mapeamento direto admissível; confirmação leve | Mapeamento confirmado por análise de segurança e registado | Confirmação formal por segurança; classificação por componente quando multi-módulo |
 
 **Integração no SDLC.**  
-| Fase | Trigger | Responsável | SLA |
+| Fase | Trigger | Responsáveis | SLA |
 |------|---------|-------------|-----|
 | Classificação inicial | Existência de DRP/BIA aplicável à aplicação | GRC/Compliance + AppSec Engineer | Antes da primeira release |
 
-**Ligações úteis.** [Adoção de DRP/BIA](/sbd-toe/sbd-manual/classificacao-aplicacoes/addon/adopcao-drp-bia) · [Modelo de Classificação por Eixos](/sbd-toe/sbd-manual/classificacao-aplicacoes/addon/modelo-classificacao-eixos)
+**Ligações úteis.**
+- [Adoção de DRP/BIA](/sbd-toe/sbd-manual/classificacao-aplicacoes/addon/adopcao-drp-bia)
+- [Modelo de Classificação por Eixos](/sbd-toe/sbd-manual/classificacao-aplicacoes/addon/modelo-classificacao-eixos)
 
 ---
 
 ### US-15 - Produção e manutenção do inventário central com autoridade de aprovação proporcional {#us-15---produção-e-manutenção-do-inventário-central-com-autoridade-de-aprovação-proporcional}
 
-O inventário central/GRC (CLA-008) é o artefacto de evidência primário em auditoria; tem de ser produzido e mantido atualizado, com a autoridade de aprovação proporcional ao nível (CLA-002) registada por aplicação.  
-
-**Contexto.** As US existentes consomem o inventário central mas nenhuma o produz; sem registo atualizado de nível, owner, data de revisão e autoridade aprovadora, a evidência de conformidade não é defensável em auditoria.  
+**Contexto.** O inventário central/GRC (CLA-008) é o artefacto de evidência primário em auditoria; tem de ser produzido e mantido atualizado, com a autoridade de aprovação proporcional ao nível (CLA-002) registada por aplicação. As US existentes consomem o inventário central mas nenhuma o produz; sem registo atualizado de nível, owner, data de revisão e autoridade aprovadora, a evidência de conformidade não é defensável em auditoria.  
 
 :::userstory
 **História.**   
@@ -784,11 +782,11 @@ Como **GRC/Compliance**, quero **manter um inventário central (ou GRC) atualiza
 **Critérios de aceitação (BDD).**  
 - **Dado** que uma aplicação é classificada, reclassificada ou muda de responsável  
   **Quando** atualizo o inventário central  
-  **Então** cada aplicação consta com nível atual, data de última revisão, owner, estado de conformidade e autoridade aprovadora (L1 Tech Lead ou AppSec Engineer, L2 AppSec Engineer, L3 AppSec Engineer + CISO ou equivalente; Política 02 §6.2), acessível para auditoria sem preparação manual  
+  **Então** cada aplicação consta com nível atual, data de última revisão, owner, estado de conformidade e autoridade aprovadora (L1 Tech Lead ou equivalente, L2 AppSec Engineer, L3 validação por AppSec Engineer e aprovação pelo CISO ou equivalente; `CLA-002`, Política 02 §6.2), acessível para auditoria sem preparação manual  
 
-**Checklist.**  
+**Critérios de aceitação (DoD).**  
 - [ ] Inventário central ou GRC existe e regista todas as aplicações com nível, data de revisão, owner e estado de conformidade  
-- [ ] Aprovação registada pela autoridade proporcional ao nível (Política 02 §6.2): L1 Tech Lead ou AppSec Engineer, L2 AppSec Engineer, L3 AppSec Engineer + CISO ou equivalente — datada e atribuída ao responsável  
+- [ ] Aprovação registada pela autoridade proporcional ao nível (`CLA-002`, Política 02 §6.2): L1 Tech Lead ou equivalente, L2 AppSec Engineer, L3 validação por AppSec Engineer e aprovação pelo CISO ou equivalente — datada e atribuída ao responsável  
 - [ ] Inventário atualizado após cada alteração de classificação ou transferência de responsabilidade  
 - [ ] Inventário acessível para auditoria sem preparação manual  
 
@@ -799,14 +797,16 @@ Como **GRC/Compliance**, quero **manter um inventário central (ou GRC) atualiza
 **Proporcionalidade L1–L3.**  
 | L1 | L2 | L3 |
 |----|----|----|
-| Entrada no inventário; aprovação por Tech Lead ou AppSec Engineer | Inventário com audit trail; aprovação por AppSec Engineer | Inventário com rastreamento granular; aprovação por AppSec Engineer + CISO ou equivalente |
+| Entrada no inventário; aprovação por Tech Lead ou equivalente | Inventário com audit trail; aprovação por AppSec Engineer | Inventário com rastreamento granular; validação por AppSec Engineer e aprovação pelo CISO ou equivalente |
 
 **Integração no SDLC.**  
-| Fase | Trigger | Responsável | SLA |
+| Fase | Trigger | Responsáveis | SLA |
 |------|---------|-------------|-----|
-| Governação | Classificação inicial, reclassificação ou transferência de responsabilidade | GRC/Compliance (mantém) + Tech Lead ou AppSec Engineer (aprova em L1) + AppSec Engineer (aprova em L2 e L3) + Gestão Executiva / CISO (aprova em L3; Política 02 §6.2) | Atualização ≤ 5 dias úteis após o evento |
+| Governação | Classificação inicial, reclassificação ou transferência de responsabilidade | GRC/Compliance (mantém) + Tech Lead ou equivalente (aprova em L1) + AppSec Engineer (aprova em L2 e L3) + Gestão Executiva / CISO (aprova em L3; Política 02 §6.2) | Atualização ≤ 5 dias úteis após o evento |
 
-**Ligações úteis.** [Catálogo de Requisitos de Classificação](/sbd-toe/sbd-manual/classificacao-aplicacoes/addon/catalogo-requisitos-classificacao) · [Checklist de Revisão](/sbd-toe/sbd-manual/classificacao-aplicacoes/canon/checklist-revisao)
+**Ligações úteis.**
+- [Catálogo de Requisitos de Classificação](/sbd-toe/sbd-manual/classificacao-aplicacoes/addon/catalogo-requisitos-classificacao)
+- [Checklist de Revisão](/sbd-toe/sbd-manual/classificacao-aplicacoes/canon/checklist-revisao)
 
 ---
 
@@ -827,7 +827,7 @@ flowchart TB
 
 | Gate | Responsável | Valida | Bloqueia se |
 |---|---|---|---|
-| Gate 1 · Requisitos & Risco (Cap 01) | QA + AppSec Engineer | ✓ Classificação de risco atribuída (L1/L2/L3)<br/>✓ Matriz de controlos aplicáveis extraída<br/>✓ Ameaças esperadas mapeadas (STRIDE, MITRE ATT&CK)<br/>✓ Nenhuma exceção de risco residual não-aprovada pendente | Risco residual > threshold aprovado ou exceções pendentes |
+| Gate 1 · Requisitos & Risco (Cap 01) | QA + AppSec Engineer | ✓ Classificação de risco atribuída (L1/L2/L3)<br/>✓ Matriz de controlos aplicáveis extraída<br/>✓ Ameaças esperadas mapeadas (STRIDE, MITRE ATT&CK) em L2/L3; opcional em L1 (US-06)<br/>✓ Nenhuma exceção de risco residual não-aprovada pendente | Risco residual > threshold aprovado ou exceções pendentes |
 | Gate 2 · Requisitos de Segurança (Cap 02) | AppSec Engineer | ✓ Requisitos funcionalidade + segurança completos<br/>✓ Gestão de exceções: todas as exceções têm aprovação + SLA<br/>✓ Rastreamento requisito ↔ teste ↔ evidência completo | Requisitos incompletos ou exceções sem aprovação |
 | Gate 3 · Dependências & SBOM (Cap 05) | DevOps + AppSec Engineer | ✓ SBOM completo em CycloneDX/SPDX (todas as dependências listadas)<br/>✓ Scan de vulnerabilidades: nenhum finding acima do limiar do nível sem mitigação ou exceção (Política 17 §4.1)<br/>✓ CVEs com risco > threshold têm mitigação/exceção documentada<br/>✓ Dependências verificadas em repositórios de reputação | Finding acima do limiar do nível sem mitigação ou exceção, ou SBOM incompleto |
 | Gate 4 · Artefactos CI/CD (Cap 07) | DevOps + AppSec Engineer | ✓ Pipeline CI/CD: versionado, auditado, secrets em manager<br/>✓ Assinatura & proveniência de artefactos (in-toto, Cosign)<br/>✓ Testes de segurança integrados (SAST, dependency scanning, SBOM)<br/>✓ Logs de auditoria de cada deploy recolhidos e retidos | Pipeline não-auditado ou artefactos não-assinados |
@@ -869,14 +869,18 @@ flowchart TB
 | US-01 - Classificação inicial                    | ✔  | ✔  | ✔  | Validação AppSec obrigatória em L2/L3 |
 | US-02 - Aplicação da matriz (c/ requisitos do Cap. 02)        | ✔  | ✔  | ✔  | Rastreabilidade REQ para Cap. 02 |
 | US-03 - Revisão por alteração relevante          | ✔  | ✔  | ✔  | Event-based, cascata a US-02/US-06; em L3, verificação de triggers no planeamento de cada iteração (Política 04 §7) |
-| **US-07 - Revisão periódica time-based**        | ✔  | ✔  | ✔  | Cadência: 12m / 6m / 3m (obrigatória em todos os níveis) |
 | US-04 - Risco residual                           | ✔ (registo simplificado) | ✔ | ✔  | Alçada da Política 03 §7; Gestão Executiva/CISO também em L3 |
-| **US-08 - Aceitação com TTL**                    | ✔ (registo simplificado) | ✔ | ✔  | Alçada e expiração da Política 03 §7–§8; TTL da Política 05 §7; re-aprovação obrigatória |
 | US-05 - Validação go-live                        | ✔ | ✔ | ✔  | Aprovação AppSec + Gestão em L3 |
 | US-06 - Mapeamento de ameaças                    | (opcional) | ✔ | ✔  | Validação Arquitetos; escala de risco crítico |
+| **US-07 - Revisão periódica time-based**        | ✔  | ✔  | ✔  | Cadência: 12m / 6m / 3m (obrigatória em todos os níveis) |
+| **US-08 - Aceitação com TTL**                    | ✔ (registo simplificado) | ✔ | ✔  | Alçada e expiração da Política 03 §7–§8; TTL da Política 05 §7; re-aprovação obrigatória |
 | US-09 - Classificação de artefactos técnicos    | ✔ | ✔ | ✔  | Aplica controlos Cap. 07/08/09; Arquitetos valida |
-| **US-11 - Políticas Organizacionais Formais**   | ✔ (simplificado) | ✔ | ✔  | 4 políticas obrigatórias (simplificadas em L1); treinamento + auditoria |
 | **US-10 - KPIs e Reporting**                    | ✔ (básico) | ✔ | ✔  | Cadência por nível da Política 35 §5 (gestão: anual, semestral, trimestral) |
+| **US-11 - Políticas Organizacionais Formais**   | ✔ (simplificado) | ✔ | ✔  | 4 políticas obrigatórias (simplificadas em L1); treinamento + auditoria |
+| US-12 - Reforço de controlos por atributos do risco | ✔ | ✔ | ✔ | Avaliação obrigatória; reforço para o nível imediatamente superior quando um atributo o desencadeia |
+| US-13 - Interdições de aceitação de risco em automação | ✔ | ✔ | ✔ | Interdições verificadas antes da alçada; em L3, recusa se a decisão depende só de confiança no mecanismo automatizado |
+| US-14 - Adoção de classificação DRP/BIA | ✔ (se adotada) | ✔ (se adotada) | ✔ (se adotada) | Aplica-se quando a organização reutiliza uma classificação DRP/BIA; confirmação por análise de segurança, formal em L3 |
+| US-15 - Inventário central com aprovação proporcional | ✔ | ✔ | ✔ | `CLA-008`; aprovação por nível do `CLA-002` |
 
 ---
 

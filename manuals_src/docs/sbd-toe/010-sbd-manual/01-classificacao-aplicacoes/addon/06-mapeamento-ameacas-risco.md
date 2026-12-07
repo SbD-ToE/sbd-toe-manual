@@ -104,7 +104,7 @@ Quando uma ameaça relevante **não tem controlo eficaz**, o risco residual:
 
 ## ⚠️ Regras normativas {#️-regras-normativas}
 
-- Todo o risco identificado **deve ser validável** por pelo menos uma ameaça conhecida.
+- Em aplicações L2 e L3, todo o risco identificado **deve ser validável** por pelo menos uma ameaça conhecida; em L1, o mapeamento é opcional (US-06).
 - A aceitação de risco **não é válida** se ameaças plausíveis permanecerem sem controlo eficaz.
 - Em aplicações L3, ameaças mapeadas em catálogos reconhecidos **exigem mitigação explícita ou justificação formal de exceção**.
 

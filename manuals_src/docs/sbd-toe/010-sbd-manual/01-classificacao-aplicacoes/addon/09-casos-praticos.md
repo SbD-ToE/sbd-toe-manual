@@ -70,7 +70,7 @@ Este caso demonstra que:
 Sistema usado por clientes empresariais autenticados, com integração ERP.
 
 - **Exposição (E)**: Acesso externo autenticado → **2**  
-- **Tipo de Dados (D)**: Dados financeiros e de clientes → **2**  
+- **Tipo de Dados (D)**: Dados de faturação e de contacto de clientes empresariais (pessoais e confidenciais, sem dados de pagamento nem outros dados regulados) → **2**  
 - **Impacto (I)**: Operacional e financeiro → **2**
 
 **Classificação:**  
@@ -81,7 +81,7 @@ Sistema relevante, mas com impacto controlável e sem dados regulados críticos.
 
 **Implicações práticas**:
 - Requisitos de segurança formais, mas proporcionais  
-- Threat modeling simplificado  
+- Threat model formal com DFD (`THR-001`, `THR-002`), proporcional à dimensão do sistema  
 - SCA com política de severidade  
 - Testes de segurança regulares, não contínuos  
 

@@ -32,20 +32,20 @@ Durante a fase de concepção de um novo serviço de autenticação (`auth-servi
 
 ```mermaid
 flowchart TD
-  subgraph Cliente
-    A[Browser / Mobile App]
+  subgraph CLIENTE ["Cliente"]
+    A["Browser / Mobile App"]
   end
 
-  subgraph AuthService
-    B[auth.exemplo.com \nAPI REST]
-    C[JWT Generator]
-    D[User Database]
-    E[Admin Config Endpoint]
-    F[Logging - SIEM / Local]
+  subgraph AUTH ["AuthService"]
+    B["auth.exemplo.com\nAPI REST"]
+    C["JWT Generator"]
+    D["User Database"]
+    E["Admin Config Endpoint"]
+    F["Logging - SIEM / Local"]
   end
 
-  subgraph Backend
-    G[Backend APIs]
+  subgraph BACKEND ["Backend"]
+    G["Backend APIs"]
   end
 
   %% Fluxos de dados

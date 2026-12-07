@@ -146,10 +146,10 @@ flowchart TB
     MS -->|"executa"| T["Tool<br/>(gh, kubectl, fs, db, …)"]
     T -->|"side effect"| EXT["Sistema externo<br/>(repo, cluster, FS, API)"]
 
-    H -.input boundary.-> C
-    C -.inference boundary.-> M
-    M -.agentic boundary.-> MS
-    MS -.tool boundary.-> EXT
+    H -.->|"input boundary"| C
+    C -.->|"inference boundary"| M
+    M -.->|"agentic boundary"| MS
+    MS -.->|"tool boundary"| EXT
 ```
 
 | Fronteira | Adversários típicos | O que controlar nesta fronteira |

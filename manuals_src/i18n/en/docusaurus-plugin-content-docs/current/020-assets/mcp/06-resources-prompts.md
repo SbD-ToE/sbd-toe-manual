@@ -11,16 +11,16 @@ tags:
 translation:
   source_locale: pt
   source_path: 020-assets/mcp/06-resources-prompts.md
-  source_sha256: a0f70bebcba0ffdb2b1e78a4909528d1bc356da2f18a2a605590f81bfc114952
-  source_commit: 058f86265e07bc86cb7f19162dd2c6b87fbcc0a7
-  target_sha256: 4c66b60eb1db7f75863ad4f295404d9878c3973a277a56fdcbbdd6f7ef30e9c8
+  source_sha256: aad3274b379562cdd33c5ee316a05bfb393fa075a5253f870f20021841b1c739
+  source_commit: a68e9267425db2a7d83a2baea7d7cb3171cad7f9
+  target_sha256: fa0e8a3ed80469721d8a176eb0393aa0b4360c73e969a4cfdc2a7e7424fcb05b
   engine: claude-opus-5-5
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
-  glossary_keys: [chapter_role, deterministic, discipline, esquema_regime, framework_source_corpus, lifecycle_phase, mcp, papel_suporte, practitioner_manual, sbdtoe_sbd, schema, traceability]
-  glossary_sha256: 2795d8b2333bd3be10c0a84aa8fcdcadcfdec3c2b1c8171a67403fc0cbb46c87
-  translated_at: 2026-09-26T16:42:02Z
-  stamped_at: 2026-09-26T18:36:36Z
+  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
+  glossary_keys: [chapter_role, deterministic, discipline, esquema_regime, eu_startups, framework_source_corpus, lifecycle_phase, mcp, papel_suporte, practitioner_manual, sbdtoe_sbd, schema, traceability]
+  glossary_sha256: 8275881587f2af9b1707f09b2694c23ffb08a64b090e8989a0b831090cb707c5
+  translated_at: 2026-12-07T20:35:28Z
+  stamped_at: 2026-12-07T20:35:28Z
   reviewed_by: null
 ---
 
@@ -122,7 +122,7 @@ Returns an object of this shape. The top-level object carries `riskLevel`, `sema
 ### `sbd://toe/skill/{role}` · `sbd://toe/subagent/{role}` {#sbdtoeskillrole--sbdtoesubagentrole}
 
 **MIME:** `text/markdown`
-**Parameter:** `{role}` = one of the 13 canonical *roles* (aliases resolve)
+**Parameter:** `{role}` = one of the canonical *roles* (aliases resolve)
 **Content:** the same as `generate_sbd_toe_skill(role, format=skill)` (skill) and `…(role, format=subagent)` (*subagent* definition, *flavour* `harnessed` by default — grants the `mcp__sbd-toe__*` tools). Risk `L2` by default.
 
 **When to use:** installing a role's configuration without calling the tool — read the resource and save it at the client's path.
@@ -182,7 +182,7 @@ Initialises the session.
 
 **Parameters:**
 - `riskLevel`: `L1` | `L2` | `L3`
-- `projectRole`: one of the 13 canonical *roles*
+- `projectRole`: one of the canonical *roles*
 
 **Result:** a user message that fixes the `riskLevel` and the role and leads the agent to make the initialisation calls. The response describes what each chapter demands at that level — applicability is graded, no chapter is excluded — and the rules of the role.
 

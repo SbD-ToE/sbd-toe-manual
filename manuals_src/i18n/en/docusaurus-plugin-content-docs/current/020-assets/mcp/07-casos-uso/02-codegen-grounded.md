@@ -12,16 +12,16 @@ tags:
 translation:
   source_locale: pt
   source_path: 020-assets/mcp/07-casos-uso/02-codegen-grounded.md
-  source_sha256: 27ccb90e82593ab53a612d5b5a877ff84128d1e7f5573570c9a50753fb82482e
-  source_commit: 058f86265e07bc86cb7f19162dd2c6b87fbcc0a7
-  target_sha256: b9816cdecdbc421d4b0ba4f463848a2f37b4076af203a78c605b27e58fe32f24
+  source_sha256: c5831db4226ce02b9a3c72f07aa0e678d13e21c399c2ab1fad0bfe5a76d254a3
+  source_commit: a68e9267425db2a7d83a2baea7d7cb3171cad7f9
+  target_sha256: ad7bd449dc39f9e8e96978fa8a8bf9cead3e6b6ac057eba1e03b9dc92eadd2a3
   engine: claude-opus-5-5
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
-  glossary_keys: [appsec_core, discipline, framework_source_corpus, lifecycle_phase, mcp, open_closed_world, requirement_runtime, shacl_owl, slug_threat_modeling, traceability, verificacao_check, verification_taxonomy]
-  glossary_sha256: 39dbf6c10a94a684d91fd6c88b6bd170c9e62239d5daef726ce3453b1071226f
-  translated_at: 2026-09-26T17:58:19Z
-  stamped_at: 2026-09-26T18:36:37Z
+  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
+  glossary_keys: [appsec_core, discipline, eu_startups, framework_source_corpus, lifecycle_phase, mcp, open_closed_world, requirement_runtime, shacl_owl, slug_threat_modeling, traceability, verificacao_check, verification_taxonomy]
+  glossary_sha256: 4e97400bb7e91a8710ab216e4f17a6e10e1f9bdebe8ce1455c013c28b716c092
+  translated_at: 2026-12-07T20:35:30Z
+  stamped_at: 2026-12-07T20:35:30Z
   reviewed_by: null
 ---
 
@@ -63,7 +63,7 @@ prepare_sbd_toe_codegen_context({
 The response is `ready_for_codegen`, within the envelope. The `task` is recorded as context; what drives the selection is the declaration — `risk_level`, `concerns`, `technologies`. The response's `adjacency` warns of what was left undeclared and would change the set: in this case, public exposure.
 
 :::note What changes when declaring more
-Also declaring `"exposure": "public"` widens the selection to 70 requirements, more than the `lista` level promises to fit. The response then becomes `needs_decomposition`, with executable batches whose union is the whole selection. Batches may share requirements: what the preserved `technologies` bring in by themselves (here, SES-008 via `jwt`) comes in all of them. That is why the sum of the counts may exceed the total. It is not an error: it is the server saying that the task, as declared, does not fit in a single response at that level, and proposing how to go through it without losing anything.
+Also declaring `"exposure": "public"` widens the selection beyond what the `lista` level promises to fit. The response then becomes `needs_decomposition`, with executable batches whose union is the whole selection. Batches may share requirements: what the preserved `technologies` bring in by themselves (here, SES-008 via `jwt`) comes in all of them. That is why the sum of the counts may exceed the total. It is not an error: it is the server saying that the task, as declared, does not fit in a single response at that level, and proposing how to go through it without losing anything.
 :::
 
 ### 3. Branch by `status` {#3-ramificar-por-status}
@@ -122,6 +122,12 @@ What arrives with `ready_for_codegen` is designed to fit in the agent's context 
 - **`adjacency`** — what was not declared and would change the selected set. It is the server's way of saying «this could also count» without deciding it for the agent.
 - **`size_estimate`** — the size of the response itself; `within_envelope: false` warns that it exceeds the expected envelope.
 - **Notes by reference** — instead of repeating the same note, the response carries a `note_id`, which resolves to `sbd://toe/notes/{id}`.
+
+## Closed list, with trace, repeatable {#lista-fechada-repetivel}
+
+The set of requirements that the `prepare` returns is the same that `select_sbd_toe_requirements` returns for the same declaration, with the trace of the resolution, that is, which declaration activated each requirement and why: in the `select`, in `selection_trace`, requirement by requirement; in the `prepare`, by reference, in `activation_trace_ref`. With batches, the union of the executed batches is exactly that set, with nothing missing and nothing extra. What was left out comes declared with the reason, in separate parts: `narrowed_out` (eligible but not activated), `excluded_by_level` (not applicable at the level), `recommended_at_level` (recommended, but not required, at the level) and `out_of_scope_chapters`.
+
+The same declaration, over the same *snapshot*, gives the same response, byte for byte, because the selection is a function only of what was declared: the `task` is recorded and does not change it. This is what allows several agents in the same sprint, the Product Owner's, the implementer and the verifier, to work on the same list without copying it, and allows whoever reviews to ask the question again and get the same result. The [sprint with agents](./sprint-com-agentes) shows it in a concrete story.
 
 ## Output discipline (`ready_for_codegen`) {#disciplina-de-output-ready_for_codegen}
 
@@ -193,4 +199,5 @@ The same tool serves `mode: "review"` and `mode: "test-plan"`:
 
 - [PR audit](./auditoria-pr) — `mode: "review"` for PRs (simpler alternative without `prepare_sbd_toe_codegen_context`).
 - [Threat modelling](./threat-modeling) — before *codegen*, understand the threats.
+- [A sprint with agents](./sprint-com-agentes): the same list used by the Product Owner, by the implementer and by whoever reviews.
 - [`sbd://toe/grounded-codegen-guide`](../06-resources-prompts.md#sbdtoegrounded-codegen-guide) — canonical source.

@@ -27,9 +27,9 @@ derived_from:
 translation:
   source_locale: pt
   source_path: 002-cross-check-normativo/gdpr/90-requisitos-aplicaveis.md
-  source_sha256: b9a404eab9121db92281da2f42816e9134023b75a6632b7263943fe8c28c6e7c
+  source_sha256: 8167a0bb89c4d8b243988d3f8ad9a0ee9b9f216a6bec0ea2f1dc42bcdf659ea9
   source_commit: null
-  target_sha256: 2d78ce049fed3fd67baaab81025d74e59387c2241b69bf1ea223360f13b19a1a
+  target_sha256: 7296fa7cbdaecb453ae7317ea8cde05d6cded851f3ba309fd5cfff757eaf407f
   engine: gen_reg_views
   prompt_sha256: null
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
@@ -263,7 +263,7 @@ Key: ✔ base selection for the level; ▲ elevated or added by the regime (appl
 | `DEV-002` | Security linters and rulesets configured and enforced | ✔ | ✔ | ✔ | — |
 | `DEV-003` | Static analysis (SAST) integrated as an integration gate | ✔ | ✔ | ✔ | — |
 | `DEV-004` | Code review with a security checklist for critical components | ✔ | ✔ | ✔ | — |
-| `DEV-005` | Formal management of technical exceptions and deviations from guidelines | — | ✔ | ✔ | — |
+| `DEV-005` | Formal management of technical exceptions and deviations from guidelines | ✔ | ✔ | ✔ | — |
 | `DEV-006` | Provenance of incorporated code identified and controlled | — | ✔ | ✔ | — |
 | `DEV-007` | Explicit technical constraints for AI-generated code | — | ✔ | ✔ | — |
 | `DEV-008` | Quality profiles with minimum security thresholds by risk level | — | ✔ | ✔ | — |
@@ -303,7 +303,7 @@ Key: ✔ base selection for the level; ▲ elevated or added by the regime (appl
 | `CNT-009` | Active admission control policies | — | ✔ | ✔ | — |
 | `CNT-010` | Periodic renewal of base images | ✔ | ✔ | ✔ | — |
 | `CNT-011` | Access to the registry with authentication and traceability | ✔ | ✔ | ✔ | — |
-| `CNT-012` | Namespace isolation and network policies in Kubernetes | — | — | ✔ | — |
+| `CNT-012` | Namespace isolation and network policies in Kubernetes | — | ✔ | ✔ | — |
 | `TST-001` | Formal security testing strategy by risk level | ✔ | ✔ | ✔ | — |
 | `TST-002` | SAST with a managed coverage profile and false-positive baseline | ✔ | ✔ | ✔ | — |
 | `TST-003` | Formal findings management with remediation SLA by severity | ✔ | ✔ | ✔ | — |
@@ -355,7 +355,7 @@ Key: ✔ base selection for the level; ▲ elevated or added by the regime (appl
 | `GOV-002` | Security ownership assigned per application or project | ✔ | ✔ | ✔ | — |
 | `GOV-003` | Approval authorities defined and known per risk level | ✔ | ✔ | ✔ | — |
 | `GOV-004` | Formal exception management process active | ✔ | ✔ | ✔ | — |
-| `GOV-005` | Exceptions with validity, monitoring and mandatory revalidation | — | ✔ | ✔ | — |
+| `GOV-005` | Exceptions with validity, monitoring and mandatory revalidation | ✔ | ✔ | ✔ | — |
 | `GOV-006` | Security clauses proportional to risk in contracts with third parties | ✔ | ✔ | ✔ | — |
 | `GOV-007` | Formal supplier validation before onboarding | ✔ | ✔ | ✔ | — |
 | `GOV-008` | Organisational traceability of security decisions per application | — | ✔ | ✔ | — |

@@ -114,7 +114,6 @@ O SbD-ToE funciona como:
 - Evidências: diagramas, ADRs, controlo de segredos e fluxos.
 
 🔗 [Introdução do capítulo](/sbd-toe/sbd-manual/arquitetura-segura/intro)  
-🔗 [Ameaças mitigadas](/sbd-toe/sbd-manual/arquitetura-segura/canon/ameacas-mitigadas)  
 
 ---
 
@@ -165,7 +164,6 @@ O SbD-ToE funciona como:
 - Evidências: assinatura, SBOM, logs de publicação, scans de segurança.
 
 🔗 [Introdução do capítulo](/sbd-toe/sbd-manual/containers-imagens/intro)  
-🔗 [Ameaças mitigadas](/sbd-toe/sbd-manual/containers-imagens/canon/ameacas-mitigadas)  
 
 ---
 

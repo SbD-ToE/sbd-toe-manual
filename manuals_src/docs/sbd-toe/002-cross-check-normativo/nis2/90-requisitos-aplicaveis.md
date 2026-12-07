@@ -266,7 +266,7 @@ Legenda: ✔ selecção base do nível; ▲ elevado ou acrescentado pelo regime 
 | `DEV-002` | Linters e rulesets de segurança configurados e enforced | ✔ | ✔ | ✔ | — |
 | `DEV-003` | Análise estática (SAST) integrada como gate de integração | ✔ | ✔ | ✔ | — |
 | `DEV-004` | Revisão de código com checklist de segurança em componentes críticos | ✔ | ✔ | ✔ | — |
-| `DEV-005` | Gestão formal de excepções técnicas e desvios a guidelines | — | ✔ | ✔ | — |
+| `DEV-005` | Gestão formal de excepções técnicas e desvios a guidelines | ✔ | ✔ | ✔ | — |
 | `DEV-006` | Proveniência do código incorporado identificada e controlada | — | ✔ | ✔ | — |
 | `DEV-007` | Constrangimentos técnicos explícitos para código gerado por IA | — | ✔ | ✔ | — |
 | `DEV-008` | Perfis de qualidade com thresholds mínimos de segurança por nível de risco | — | ✔ | ✔ | — |
@@ -306,7 +306,7 @@ Legenda: ✔ selecção base do nível; ▲ elevado ou acrescentado pelo regime 
 | `CNT-009` | Políticas de admission control activas | — | ✔ | ✔ | — |
 | `CNT-010` | Renovação periódica de imagens base | ✔ | ✔ | ✔ | — |
 | `CNT-011` | Acesso ao registry com autenticação e rastreabilidade | ✔ | ✔ | ✔ | — |
-| `CNT-012` | Isolamento de namespace e políticas de rede em Kubernetes | — | — | ✔ | — |
+| `CNT-012` | Isolamento de namespace e políticas de rede em Kubernetes | — | ✔ | ✔ | — |
 | `TST-001` | Estratégia formal de testes de segurança por nível de risco | ✔ | ✔ | ✔ | — |
 | `TST-002` | SAST com perfil de cobertura gerido e baseline de falsos positivos | ✔ | ✔ | ✔ | — |
 | `TST-003` | Gestão formal de findings com SLA de correcção por severidade | ✔ | ✔ | ✔ | — |
@@ -358,7 +358,7 @@ Legenda: ✔ selecção base do nível; ▲ elevado ou acrescentado pelo regime 
 | `GOV-002` | Ownership de segurança atribuído por aplicação ou projecto | ✔ | ✔ | ✔ | — |
 | `GOV-003` | Alçadas de aprovação definidas e conhecidas por nível de risco | ✔ | ✔ | ✔ | — |
 | `GOV-004` | Processo formal de gestão de excepções activo | ✔ | ✔ | ✔ | — |
-| `GOV-005` | Excepções com validade, monitorização e revalidação obrigatória | — | ✔ | ✔ | — |
+| `GOV-005` | Excepções com validade, monitorização e revalidação obrigatória | ✔ | ✔ | ✔ | — |
 | `GOV-006` | Cláusulas de segurança proporcionais ao risco em contratos com terceiros | ✔ | ✔ | ✔ | — |
 | `GOV-007` | Validação formal de fornecedores antes de onboarding | ✔ | ✔ | ✔ | — |
 | `GOV-008` | Rastreabilidade organizacional de decisões de segurança por aplicação | — | ✔ | ✔ | — |
@@ -557,7 +557,7 @@ Legenda: ✔ selecção base do nível; ▲ elevado ou acrescentado pelo regime 
 | `DEV-002` | Linters e rulesets de segurança configurados e enforced | ✔ | ✔ | ✔ | — |
 | `DEV-003` | Análise estática (SAST) integrada como gate de integração | ✔ | ✔ | ✔ | — |
 | `DEV-004` | Revisão de código com checklist de segurança em componentes críticos | ✔ | ✔ | ✔ | — |
-| `DEV-005` | Gestão formal de excepções técnicas e desvios a guidelines | — | ✔ | ✔ | — |
+| `DEV-005` | Gestão formal de excepções técnicas e desvios a guidelines | ✔ | ✔ | ✔ | — |
 | `DEV-006` | Proveniência do código incorporado identificada e controlada | — | ✔ | ✔ | — |
 | `DEV-007` | Constrangimentos técnicos explícitos para código gerado por IA | — | ✔ | ✔ | — |
 | `DEV-008` | Perfis de qualidade com thresholds mínimos de segurança por nível de risco | — | ✔ | ✔ | — |
@@ -597,7 +597,7 @@ Legenda: ✔ selecção base do nível; ▲ elevado ou acrescentado pelo regime 
 | `CNT-009` | Políticas de admission control activas | — | ✔ | ✔ | — |
 | `CNT-010` | Renovação periódica de imagens base | ✔ | ✔ | ✔ | — |
 | `CNT-011` | Acesso ao registry com autenticação e rastreabilidade | ✔ | ✔ | ✔ | — |
-| `CNT-012` | Isolamento de namespace e políticas de rede em Kubernetes | — | — | ✔ | — |
+| `CNT-012` | Isolamento de namespace e políticas de rede em Kubernetes | — | ✔ | ✔ | — |
 | `TST-001` | Estratégia formal de testes de segurança por nível de risco | ✔ | ✔ | ✔ | — |
 | `TST-002` | SAST com perfil de cobertura gerido e baseline de falsos positivos | ✔ | ✔ | ✔ | — |
 | `TST-003` | Gestão formal de findings com SLA de correcção por severidade | ✔ | ✔ | ✔ | — |
@@ -649,7 +649,7 @@ Legenda: ✔ selecção base do nível; ▲ elevado ou acrescentado pelo regime 
 | `GOV-002` | Ownership de segurança atribuído por aplicação ou projecto | ✔ | ✔ | ✔ | — |
 | `GOV-003` | Alçadas de aprovação definidas e conhecidas por nível de risco | ✔ | ✔ | ✔ | — |
 | `GOV-004` | Processo formal de gestão de excepções activo | ✔ | ✔ | ✔ | — |
-| `GOV-005` | Excepções com validade, monitorização e revalidação obrigatória | — | ✔ | ✔ | — |
+| `GOV-005` | Excepções com validade, monitorização e revalidação obrigatória | ✔ | ✔ | ✔ | — |
 | `GOV-006` | Cláusulas de segurança proporcionais ao risco em contratos com terceiros | ▲ | ▲ | ▲ | CTX-NIS2-P08 |
 | `GOV-007` | Validação formal de fornecedores antes de onboarding | ▲ | ▲ | ▲ | CTX-NIS2-P09 |
 | `GOV-008` | Rastreabilidade organizacional de decisões de segurança por aplicação | — | ✔ | ✔ | — |

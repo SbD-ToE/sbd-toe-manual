@@ -217,6 +217,7 @@ non_roles:
   - kind: automated_actor
     forms: [Pipeline, Pipeline CI/CD, CI/CD, CI, CD, Runner, Runtime, Admission Controller, Agente, Agent,
             Automático, Automatic, Scanner SCA, Bot, Automatizado, CD pipeline]
+    note: um agente ou pipeline pode ocupar «autor da alteração» e «executor», nunca «revisor / aprovador» (INC-01, INC-02); quem aprova é sempre uma pessoa, também os critérios ao abrigo dos quais um agente promove (anexo de automatismos, «Apetite»)
   - kind: placeholder
     forms: [Owner, Owner técnico, Owner do agente, Security Owner, GRC Owner, Responsável técnico, Revisores definidos,
             agent owner, designated reviewers]

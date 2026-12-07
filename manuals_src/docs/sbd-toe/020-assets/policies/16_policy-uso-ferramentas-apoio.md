@@ -167,6 +167,8 @@ As secções 1–10 cobrem o caso geral: a ferramenta **sugere** e o developer *
 | **Mandate assinado por `CISO`** (não apenas registado) | — | — | ✔ |
 | **Auditoria periódica do mandate** | Anual | Semestral | Trimestral |
 
+**Por nível.** O *kill-switch* e a declaração de intenção (`REQ-AGN-003` e `REQ-AGN-004`) são obrigatórios em L2 e L3, e em qualquer nível sempre que um agente age em produção sem humano no passo. Em L1, um agente A2+ só corre fora de produção, e aí são recomendados; em produção, só com apetite AP2 ou AP3 declarado e a sua preparação, que os torna obrigatórios ([anexo de automatismos, «Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-invariantes)).
+
 ### 11.3 Proibições específicas em A2+ {#113-proibições-específicas-em-a2}
 
 - ❌ **Reutilizar credenciais humanas** para autenticar o agente. Cada agente é um *principal* distinto.

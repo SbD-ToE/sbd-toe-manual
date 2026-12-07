@@ -852,7 +852,7 @@ Como **AppSec Engineer** e **Tech Lead**, quero que cada agente AI A2+ declare a
 **Proporcionalidade L1–L3.**  
 | L1 | L2 | L3 |
 |----|----|----|
-| Recomendado (A2+ apenas fora de produção) | Intent declaration obrigatória em A2+ | Intent declaration obrigatória + reconciliação auditada por release |
+| Recomendado (A2+ apenas fora de produção); obrigatório quando um agente A2+ age em produção com apetite AP2 ou AP3 ([invariante 3](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-invariantes)) | Intent declaration obrigatória em A2+ | Intent declaration obrigatória + reconciliação auditada por release |
 
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |

@@ -28,8 +28,10 @@ Este anexo aplica-se sempre que, no processo de desenvolvimento, sejam utilizado
 - Ferramentas de geração automática de código, configurações ou testes;
 - Automatismos que produzam *artefactos executáveis* ou logicamente relevantes.
 
+Aplica-se também aos **agentes que executam acções**, no SDLC ou no produto: o modelo de autonomia A0–A4 e os `REQ-AGN` valem para os dois, e o mandato de cada agente segue a [Política 38](/sbd-toe/assets/policies/policy-mandates-agentes). O apetite ao risco ([abaixo](#apetite)) trata do processo de alteração da aplicação. Os requisitos próprios dos componentes de IA do produto continuam onde estão: `THR-008`, `ARC-014` (US-18 do Cap. 04), `ARC-015` (US-16 do Cap. 04), `DEP-011` a `DEP-014` e `OPS-011` a `OPS-014`; quando o sistema é regulado pelo AI Act, também pelo overlay regulatório (contexto CTX-AIA-RE).
+
 Não se aplica:
-- aos componentes de IA do **próprio produto**: regem-se pelo `THR-008`, pelo `ARC-014` (US-18 do Cap. 04), pelo `ARC-015` (US-16 do Cap. 04, que aplica `REQ-AGN-003` e `REQ-AGN-004` aos agentes do produto), pelo `DEP-011` a `DEP-014` e pelo `OPS-011` a `OPS-014`; quando o sistema é regulado pelo AI Act, também pelo overlay regulatório (contexto CTX-AIA-RE);
+- aos componentes de IA do produto que não executam acções (modelos sem uso de ferramentas), que se regem só pelos requisitos acima;
 - a ferramentas puramente informativas sem impacto no código, configuração ou lógica.
 
 ---
@@ -39,7 +41,7 @@ Não se aplica:
 As regras seguintes são **invariantes** no modelo SbD-ToE:
 
 1. **A responsabilidade é sempre humana**  
-   Nenhuma decisão técnica ou de segurança pode ser atribuída a uma ferramenta.
+   Nenhuma decisão técnica ou de segurança pode ser atribuída a uma ferramenta. A responsabilidade por cada decisão é sempre de uma pessoa identificada: uma ferramenta pode executar actos, nunca responder por eles. Onde a pessoa está no processo é o apetite ao risco declarado ([abaixo](#apetite)).
 
 2. **Output automatizado não é evidência**  
    Código, testes ou configurações geradas automaticamente **não constituem evidência de cumprimento** de requisitos.
@@ -85,6 +87,7 @@ O uso de automatismos **reforça** (não substitui) as obrigações nos seguinte
 - Todo o código/configuração gerada deve ser:
   - revisto por um developer qualificado;
   - sujeito aos mesmos critérios de *code review*.
+- É a regra do apetite AP1, o grau por omissão, em todos os níveis. Com apetite AP2 ou AP3 declarado e a sua preparação, a revisão faz-se nos termos da [secção «Apetite»](#apetite-regras): por amostragem e por excepção (AP2), ou por verificação independente com critérios aprovados e amostra revista depois (AP3). As classes sensíveis ficam sempre em AP1.
 
 ### 4. Validação técnica independente {#4-validação-técnica-independente}
 - SAST, SCA, testes e validações **não podem ser desativados** por “confiança na ferramenta”.
@@ -148,7 +151,7 @@ Convenções: ✔ requisito obrigatório para este nível; rec. recomendado para
 
 | Nível de risco | Requisitos mínimos | Notas operacionais |
 |---|---|---|
-| **L1** | [`REQ-AGN-001`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#req-agn), [`REQ-AGN-002`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#req-agn); recomendados: `REQ-AGN-003` e `REQ-AGN-004` | A2+ permitido apenas em ambientes não-produtivos; em produção limitar a A0/A1 |
+| **L1** | [`REQ-AGN-001`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#req-agn), [`REQ-AGN-002`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#req-agn); recomendados: `REQ-AGN-003` e `REQ-AGN-004` | A2+ permitido apenas em ambientes não-produtivos, onde `REQ-AGN-003/004` são recomendados; em produção limitar a A0/A1, salvo com apetite AP2 ou AP3 declarado e a sua preparação, que torna o *kill-switch* e a declaração de intenção obrigatórios ([invariante 3](#apetite-invariantes)) |
 | **L2** | [`REQ-AGN-001`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#req-agn), [`REQ-AGN-002`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#req-agn), [`REQ-AGN-003`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#req-agn), [`REQ-AGN-004`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#req-agn) | A3 em produção apenas para tarefas com *revert* demonstrado; A4 fora de scope típico |
 | **L3** | Todos + auditoria trimestral do registo de *mandates* | A4 apenas com *mandate* assinado pelo `CISO` e revisão GRC; preferência por A2 mesmo em automações maduras |
 
@@ -159,9 +162,128 @@ Convenções: ✔ requisito obrigatório para este nível; rec. recomendado para
 3. **Mapear o efeito da pior acção** que o agente pode tomar nesse escopo.
 4. **Escolher o nível mais baixo** compatível com o trabalho real.
 5. **Registar o *mandate*** (Policy 38) com nível, *tools*, *owner*, revisão.
-6. **Operacionalizar `REQ-AGN-003/004`** se A2+, antes de o agente operar.
+6. **Operacionalizar `REQ-AGN-003/004`** se A2+, antes de o agente operar: obrigatórios em L2 e L3 e sempre que o agente age em produção sem humano no passo; recomendados em L1 quando o agente corre fora de produção.
 
 > 🛑 Quando ficamos em dúvida entre dois níveis, escolhe-se sempre o mais baixo. Subir é sempre mais fácil que reparar consequências de ter subido cedo demais.
+
+---
+
+## ⚖️ Apetite ao risco: onde está o humano {#apetite}
+
+A IA permite entregar a agentes partes cada vez maiores da construção e da entrega de software. O Manual acompanha essa possibilidade com uma condição: o humano só sai de um passo quando o que o substitui está preparado. Quem decide quanto se entrega é a organização, aplicação a aplicação, e não uma regra única. O Manual já tinha o princípio em três sítios:
+- a nota do [`CIC-011`](/sbd-toe/sbd-manual/cicd-seguro/addon/catalogo-requisitos-cicd#catálogo-cic---cicd-seguro): a promoção tem de ser atribuível, não precisa de um humano em cada promoção, e o nível de autonomia declara o apetite ao risco;
+- a [baseline](/sbd-toe/sbd-manual/fundamentos/baseline): a validação automática substitui a aprovação humana quando o dono dessa aprovação a aceitou como suficiente e determinística;
+- a nota do [`DPL-001`](/sbd-toe/sbd-manual/deploy-seguro/addon/catalogo-requisitos-deploy#catálogo-dpl---deploy-seguro): a aprovação pode ser um gate de release, não uma aprovação por deploy.
+
+Esta secção aplica o princípio a todas as regras que põem um humano em cada acto. É a única definição: as regras do Manual que falam de apetite remetem para aqui.
+
+### Três escalas diferentes {#apetite-tres-escalas}
+
+| Escala | O que mede | Quem a fixa |
+|---|---|---|
+| **L1–L3** | O risco da aplicação ([Cap. 01](/sbd-toe/sbd-manual/classificacao-aplicacoes/intro)) | A classificação |
+| **A0–A4** | A autonomia de **um agente** no seu mandato ([acima](#niveis-autonomia)) | O mandato do agente ([Política 38](/sbd-toe/assets/policies/policy-mandates-agentes)) |
+| **AP1–AP3** | **Onde está o humano** no processo de alteração de uma aplicação | O registo de apetite da aplicação |
+
+O apetite não muda o nível da aplicação, nem os controlos que o nível exige. O mandato de um agente não pode exceder o apetite: um agente que faz *merge* sem revisão humana precisa de AP2 ou AP3 declarado para essa classe de alteração.
+
+### Os três graus {#apetite-graus}
+
+| Grau | Onde está o humano | O que deixa de ser exigido |
+|---|---|---|
+| **AP1 — humano em cada alteração** | Revê cada alteração e aprova cada promoção a produção. É o grau **por omissão** e o que as regras do Manual descrevem quando não dizem outra coisa | Nada |
+| **AP2 — humano por amostragem e por excepção** | Revê uma amostra das alterações, todas as que caem numa classe sensível e todas as que falham um gate ou saem do mandato. Aprova a release | A revisão humana de cada alteração fora das classes sensíveis |
+| **AP3 — humano nos critérios e no mandato** | Aprova e revê periodicamente os critérios de verificação e de promoção, o mandato dos agentes e as classes sensíveis. Trata as excepções e os incidentes. Revê depois uma amostra | A revisão de cada alteração e a aprovação de cada release. A promoção faz-se por critérios determinísticos pré-aprovados, como na nota do `CIC-011` |
+
+O apetite declara-se **por aplicação e por classe de alteração**. Uma aplicação pode ter AP3 na lógica de negócio e AP1 em tudo o que é classe sensível.
+
+### Classes sensíveis {#apetite-classes-sensiveis}
+
+As alterações destas classes ficam **sempre em AP1**, seja qual for o apetite declarado:
+1. autenticação e autorização;
+2. criptografia;
+3. configuração de segurança, incluindo credenciais e segredos;
+4. dados pessoais, **quando a alteração muda o tratamento**: finalidade nova, categoria ou campo novo de dados pessoais, destinatário ou partilha nova, prazo de conservação, transferência. Uma alteração que só lê ou usa dados já tratados, nos termos já definidos, não entra nesta classe;
+5. infraestrutura como código com impacto em segurança: identidades e permissões (IAM), rede, e a destruição de recursos (`destroy`);
+6. integração externa nova ou fronteira de confiança nova, e cada nova versão da arquitectura;
+7. dependência nova, nunca antes aprovada. As actualizações de dependências já aprovadas não entram aqui; seguem a [Política 13](/sbd-toe/assets/policies/policy-atualizacao-automatica). A razão é concreta: os agentes propõem pacotes que não existem, e há quem os registe com código malicioso;
+8. publicação de uma versão de um módulo de infraestrutura como código partilhado;
+9. os próprios critérios, gates e pipeline, e o mandato e os *guardrails* dos agentes;
+10. acções irreversíveis de facto: purga ou destruição de dados, publicação pública, destruição de recursos sem cópia. Uma acção que o *rollback* automático testado desfaz não é irreversível para este efeito.
+
+Na [Política 15 §2](/sbd-toe/assets/policies/policy-revisao-codigo#2-âmbito-e-obrigatoriedade), entram nas classes sensíveis as linhas da autenticação e autorização, da criptografia, dos dados (nos termos do ponto 4), da infraestrutura como código com impacto em segurança e da integração externa nova. A linha da lógica de negócio não entra. O `DEV-004` (revisão com checklist formal das alterações a componentes de segurança, autenticação, autorização ou dados sensíveis) aplica-se às classes sensíveis tal como aqui definidas.
+
+### Preparação exigida {#apetite-preparacao}
+
+O apetite declarado sem a preparação correspondente **não vale**. As condições são cumulativas: o AP3 exige tudo o que o AP2 exige, e mais.
+
+| Condição | AP2 | AP3 | Onde o Manual já a tem |
+|---|---|---|---|
+| **Verificação independente.** Quem escreve não verifica. A verificação é feita por gates determinísticos (SAST, SCA, testes, política como código) e por um verificador distinto do autor: outro agente ou modelo, ou uma pessoa na amostra | ✔ | ✔ | `CIC-004`; incompatibilidade «quem escreve não aprova» dos [papéis](/sbd-toe/sbd-manual/fundamentos/roles-responsabilidades/intro); [Política 17](/sbd-toe/assets/policies/policy-cicd-seguro) (o pipeline não aprova PRs) |
+| **Critérios determinísticos, versionados e pré-aprovados.** Nunca uma saída probabilística | Para a verificação | Também para a promoção | `CIC-011` |
+| **Responsabilidade atribuível.** Uma pessoa nomeada responde pelos critérios, pelo mandato e pelo registo de apetite | ✔ | ✔ | `CIC-011`; `REQ-AGN-001`; Política 38 |
+| **Amostragem definida.** Taxa, selecção aleatória e por risco, e prazo para rever a amostra | ✔ (antes do *merge* ou da release) | ✔ (depois) | — |
+| **Escalada escrita.** Gate falhado, saída do mandato, divergência entre intenção e acção, classe sensível: vai a um humano, com prazo | ✔ | ✔ | [Política 16 §11](/sbd-toe/assets/policies/policy-uso-ferramentas-apoio); `REQ-AGN-004` |
+| **Raio de dano limitado.** Reversibilidade e *rollback* automático testado; sem dados de produção fora de produção | *Rollback* testado | Também *deploy* progressivo e descida automática da autonomia | `DPL-009`, `DPL-011`; Política 27 |
+| **Observação contínua.** Registo por acção, declaração de intenção, detecção de desvio | ✔ | ✔ | `OPS-012`, `OPS-013`, `REQ-AGN-004` |
+| ***Kill-switch*** documentado e exercitado | ✔, se algum agente age sem humano no passo | ✔ | `REQ-AGN-003` |
+| **Avaliação dos agentes** (*eval suite*) e revisão periódica dos critérios | Recomendada | ✔ | [10-US-21](/sbd-toe/sbd-manual/testes-seguranca/aplicacao-lifecycle#us-21---governação-do-uso-de-ia-em-testes-e-eval-suites-para-agentes) |
+
+**Regresso automático a AP1.** Quando uma condição falha, a aplicação volta a AP1 até a condição ser reposta. Exemplos: o *kill-switch* não foi exercitado no prazo, a amostragem não correu, um critério expirou. O regresso regista-se e trata-se como excepção ([Política 05](/sbd-toe/assets/policies/policy-gestao-excecoes)).
+
+### Quem declara e o registo de apetite {#apetite-registo}
+
+O dono da aplicação declara o apetite com o AppSec Engineer. Em L3, a aprovação é do Security Officer ou do CISO, como no A4. A declaração fica num **registo de apetite**, junto da classificação da aplicação, com:
+- o grau por classe de alteração;
+- a evidência de cada condição de preparação;
+- a versão dos critérios em vigor;
+- quem aprovou e quando;
+- a data da próxima revisão (anual; semestral em L3);
+- as condições de regresso a AP1.
+
+O registo revê-se em cada reclassificação, em cada incidente causado pela automação e quando falha uma condição de preparação.
+
+**Revisão humana efectiva.** Quando o Manual pede «revisão humana efectiva» de uma acção automatizada, conta uma de duas coisas: a revisão do acto (AP1), ou a revisão humana dos critérios e da amostra, com a preparação do apetite declarado verificada (AP2, AP3). O que não tem nenhuma das duas continua a não ter revisão humana efectiva.
+
+### Invariantes {#apetite-invariantes}
+
+Nenhum grau de apetite altera o seguinte:
+1. **Há sempre uma pessoa responsável e identificável.** Os actos podem ser delegados numa ferramenta; a responsabilidade não.
+2. **Os pisos regulatórios limitam o apetite.** Onde um regime exige um humano, o apetite não o retira. A supervisão humana do AI Act (art. 14.º) aplica-se aos sistemas de IA de risco elevado em utilização, isto é, ao produto; os agentes do produto continuam sujeitos a ela, em qualquer grau de apetite.
+3. **Há *kill-switch* sempre que um agente age sem humano no passo.** Obrigatório em AP2 e AP3, em qualquer nível, sempre que um agente age em produção ou promove sem humano. Em L1, recomendado só quando o agente corre fora de produção.
+4. **Aceitar risco, aprovar excepções e decidir incidentes são decisões humanas.** A automação nunca aceita risco por si.
+5. **Nas entidades sujeitas ao DORA, AP2 por omissão** (secção seguinte).
+6. **Uma saída probabilística nunca é critério de promoção nem de aceitação.** Um modelo pode verificar; quem decide a promoção em AP3 é um critério determinístico.
+7. **Um agente nunca aprova alterações aos seus próprios critérios, gates, pipeline, mandato ou *guardrails*.** São classe sensível.
+
+### Entidades sujeitas ao DORA {#apetite-dora}
+
+No DORA, o órgão de administração «assume a responsabilidade global pela definição e aprovação da estratégia de resiliência operacional digital a que se refere o artigo 6.º, n.º 8, incluindo a determinação do nível adequado de tolerância ao risco associado às TIC da entidade financeira» (art. 5.º, n.º 2, al. d)). O apetite de cada aplicação tem de caber nessa tolerância. Na gestão de alterações, o Regulamento Delegado (UE) 2024/1774 pede «mecanismos para assegurar a independência das funções que aprovam as alterações e das funções responsáveis pelo pedido e pela aplicação dessas alterações» (art. 17.º, n.º 1, al. b)).
+
+Por isso, em todas as aplicações de entidades sujeitas ao DORA:
+- **o apetite por omissão é AP2**: o humano continua a aprovar a release;
+- **o AP3 exige uma avaliação de conformidade documentada**, aprovada dentro da tolerância ao risco definida pelo órgão de administração. A avaliação mostra:
+  - que quem aprova os critérios é independente de quem pede e de quem aplica a alteração, isto é, do agente e do seu *owner* (art. 17.º, n.º 1, al. b));
+  - que os critérios pré-aprovados cumprem o teste e a aprovação dos sistemas antes da utilização e depois de manutenção (art. 16.º, n.º 2, do mesmo regulamento) e, no quadro simplificado, antes da primeira utilização (art. 37.º, al. b)).
+
+É apetite, não proibição, e a responsabilidade fica onde o DORA a põe.
+
+### Como as regras do Manual se lêem com o apetite {#apetite-regras}
+
+Uma regra que põe um humano em cada acto descreve o AP1. Em AP2 e AP3 lê-se como diz este quadro. As classes sensíveis ficam sempre na regra de AP1.
+
+| Regra | Em AP2 | Em AP3 |
+|---|---|---|
+| Revisão humana do código gerado (§3 abaixo), revisão de cada PR ([Política 15](/sbd-toe/assets/policies/policy-revisao-codigo)), evidência de revisão humana por PR (`DEV-006`, `DEV-007`) | Revisão humana da amostra e das excepções; o resto, pela verificação independente | Verificação independente com critérios aprovados; amostra revista depois |
+| *Merge* de actualizações de dependências ([Política 13](/sbd-toe/assets/policies/policy-atualizacao-automatica), `DEP-008`) | Automático com testes e verificação independente; o *major* vai à amostra | Igual, com os critérios aprovados |
+| Decisão go/no-go e promoção a produção ([Política 26](/sbd-toe/assets/policies/policy-aprovacao-release), `DPL-001`, `CIC-004`, [Política 25](/sbd-toe/assets/policies/policy-deploy-seguro)) | Humano aprova a release (gate de release) | Humano aprova os critérios ao abrigo dos quais a pipeline promove |
+| Validação humana depois do *deploy* ([Política 28](/sbd-toe/assets/policies/policy-monitorizacao-pos-deploy)) | Critérios de saúde observados; humano decide quando um falha | Igual, com *rollback* automático |
+| Aprovação de cada `apply` de infraestrutura como código (`IAC-007`, [Política 22](/sbd-toe/assets/policies/policy-aprovacao-plan-iac)) | Plano fora das classes sensíveis e aprovado pela política como código (`IAC-009`) aplica-se sem aprovação por plano | Igual |
+| Decisão de *pass/fail* dos testes de segurança ([10-US-14](/sbd-toe/sbd-manual/testes-seguranca/aplicacao-lifecycle#us-14---validação-humana-da-interpretação-final-dos-resultados)) | O resultado de um gate determinístico é um critério pré-aprovado; um gate que falha vai a um humano, que faz a triagem dos *findings* acima do limiar | Igual |
+| Aprovação *out-of-band* de acções destrutivas de agentes (`ARC-015`) | Pelo grau A do agente ([Política 16 §11](/sbd-toe/assets/policies/policy-uso-ferramentas-apoio)) | Igual |
+| Acções irreversíveis e de impacto lateral crítico (11-US-16, 12-US-18) | Irreversível de facto e classes sensíveis: AP1. O resto: como a promoção | Igual |
+
+Ficam fora do apetite, porque são decisões sobre critérios e desenho e não actos de alteração: aceitação de risco e excepções, aprovação de desenho e de go-live de sistemas de IA (`THR-007`, `ARC-012`, [Política 08](/sbd-toe/assets/policies/policy-threat-modeling)).
 
 ---
 

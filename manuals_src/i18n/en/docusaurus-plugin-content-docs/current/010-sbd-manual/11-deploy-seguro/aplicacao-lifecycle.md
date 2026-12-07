@@ -7,16 +7,16 @@ genia: us-format-normalization
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/11-deploy-seguro/aplicacao-lifecycle.md
-  source_sha256: 6158ee60358517ac81ca38e450a63e5c1ad5a9b70b7cf6282c485160b157e76d
-  source_commit: a3f8983ca887174c391f28ec3edb9a79cd239613
-  target_sha256: b9cf8d057d171bdb4b9f32403a74bb23f0a7a0563877878e1087ce179a0b92ca
+  source_sha256: e7f993071722186bb0a5c78d3c76d9e4ee6fe9f17a48835ed2e8fa103fc00923
+  source_commit: de4c87781ec54cf49f7bdaca681857af955e36f8
+  target_sha256: 11748da1ddd76cf1f36ae6c4e633c66c281b52e464ffdc8ff8ac8fe49ff1dcd9
   engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, audit_trail, avaliacao, chapter_role, como_fazer, cycle_iteration, eu_startups, lifecycle_phase, papel_suporte, practitioner_manual, provenance, role_tech_lead, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: a9c3882af85c38eac7444b27f7ba08cc30e9b41ce5797ba25afb93244b503948
-  translated_at: 2026-12-07T09:37:31Z
-  stamped_at: 2026-12-07T09:37:31Z
+  translated_at: 2026-12-07T10:02:13Z
+  stamped_at: 2026-12-07T10:02:13Z
   reviewed_by: null
 ---
 
@@ -721,7 +721,7 @@ As **Ops/AppSec**, I want **to ensure that incidents in production are reproduci
 
 Tools can act, but not decide on irreversible impacts.
 
-> **Appetite.** This story deals with what is irreversible in fact (purge, destruction, public release) and with actions of critical lateral impact, which are a sensitive class and always stay at AP1, at any level of appetite. A promotion or a *deploy* that the tested automatic *rollback* undoes is not irreversible for this purpose ([«Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis)).
+> **Appetite.** This story deals with what is irreversible in fact (purge, destruction, public release) and with actions that touch sensitive classes (identities and permissions, network, security configuration), which always stay at AP1, at any level of appetite. A promotion or a *deploy* that the tested automatic *rollback* undoes is not irreversible for this purpose ([«Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis)).
 
 :::userstory
 **Story.**  
@@ -994,7 +994,7 @@ Proportionality makes it possible to adapt rigour without compromising security:
 | Progressive deployment (Canary/Blue-Green) | Recommended (manual) | Gradual *rollout* with *health checks* mandatory (*rolling update* suffices); *canary*/*blue-green* recommended | Progressive, automated with metrics + threshold-triggered rollback |
 | Pre-deployment technical validations | SAST + block on High/Critical | SAST + DAST + blocking on High/Critical | SAST + DAST + blocking on Medium+ |
 | Rollback by type (binary, config, DB, infra; model and *prompt*/*skill* with AI) | Documented manual + tested annually | Automated (binary + config) + tested quarterly; model and *prompt*/*skill* tested (DPL-010) | Automated for all types + tested quarterly |
-| Post-deployment human validation (rule of appetite AP1; under AP2/AP3, pre-approved health criteria, Policy 28 §7) | Sample-based (recommended) | Mandatory before the release is closed | Mandatory + dual approval |
+| Post-deployment human validation (rule of appetite AP1; under AP2/AP3, pre-approved health criteria, Policy 28 §7, in L3 by dual approval) | Sample-based (recommended) | Mandatory before the release is closed | Mandatory + dual approval |
 | Operational drift | Alert | Mandatory validation | Blocking until validation |
 | Incident reproducibility | Basic (LOG-002 attributes; `trace.id` recommended) | Documented (`trace.id` mandatory) | Complete and auditable |
 | Authorisation of irreversible actions | Explicit recorded human authorisation | Formal authorisation | Dual approval |

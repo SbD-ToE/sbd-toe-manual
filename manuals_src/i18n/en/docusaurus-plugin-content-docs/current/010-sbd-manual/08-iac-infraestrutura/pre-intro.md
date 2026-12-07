@@ -7,16 +7,16 @@ sidebar_position: -1
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/08-iac-infraestrutura/pre-intro.md
-  source_sha256: c577c6d3ec2f097dcb7a9090fd3c3fac4a2be8cfbff6f2ec237c6f2156e0933f
-  source_commit: 9b9e7d3efc165af0d8cfc1ae654e0635e39e8f44
-  target_sha256: 8c3604fdb2b3e4fac8c4a597bde833551f1d9c4a652e8575750fa593386099b5
+  source_sha256: 648f0c5ba6f94c242be0cac8c808a6d4f0a8eca6ca02425a39c8064dbaba291f
+  source_commit: de4c87781ec54cf49f7bdaca681857af955e36f8
+  target_sha256: d9570eab05fabb11d8be6350dc3d1965e16032075d138dca62bc6ce7e4639b84
   engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, chapter_role, cycle_iteration, discipline, lifecycle_phase, mapping, prescriptive, provenance, requirement_runtime, sbdtoe_sbd, traceability, transversal]
   glossary_sha256: 11a94fa7f1d14a393f9ce2490f2e10b5b49eba07cf5d4f53291071d7e847de1a
-  translated_at: 2026-12-07T09:37:17Z
-  stamped_at: 2026-12-07T09:37:17Z
+  translated_at: 2026-12-07T10:02:10Z
+  stamped_at: 2026-12-07T10:02:10Z
   reviewed_by: null
 ---
 
@@ -129,7 +129,7 @@ Each IaC requirement becomes its **own user story**, because this:
 | Domain | L1 (low) | L2 (medium) | L3 (critical) |
 |---------|------------|------------|--------------|
 | Automatic validations | Block (failure blocks the `apply`) | Block High/Critical | Block Medium+ |
-| `plan` approval (appetite AP1; under AP2/AP3, [Policy 22 §2](/sbd-toe/assets/policies/policy-aprovacao-plan-iac#2-âmbito-e-obrigatoriedade)) | Mandatory in production; recommended in the other environments | Mandatory | Mandatory + dual approval |
+| `plan` approval (appetite AP1; under AP2/AP3, [Policy 22 §2](/sbd-toe/assets/policies/policy-aprovacao-plan-iac#2-âmbito-e-obrigatoriedade), with a sample of plans and, in L3, rules approved by two people) | Mandatory in production; recommended in the other environments | Mandatory | Mandatory + dual approval |
 | Remote backend/state | Recommended | Remote with locking | Remote + monitoring and break-glass |
 | Module origin | Pinning mandatory (Policy 21 §6.1) | Pinning mandatory | Allowlist + formal review + SBOM |
 | Signing/provenance | Recommended | Mandatory | Mandatory + automatic rejection |

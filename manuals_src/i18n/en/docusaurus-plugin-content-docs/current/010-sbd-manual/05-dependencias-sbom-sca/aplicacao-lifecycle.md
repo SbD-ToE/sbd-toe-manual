@@ -7,16 +7,16 @@ genia: us-format-normalization
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/05-dependencias-sbom-sca/aplicacao-lifecycle.md
-  source_sha256: c8318f551433d32ca8f20d56fb605e723e09bd7732e7ffd2d0f2e86e6dab2909
-  source_commit: a3f8983ca887174c391f28ec3edb9a79cd239613
-  target_sha256: 6984afc8518631c0eb260846d1cec7854751a0d31be93a94db004c06b8581220
+  source_sha256: eaebdb5eac4e959046abdcee6c11271d75ad764cd117e32fa9edb4d397a03295
+  source_commit: de4c87781ec54cf49f7bdaca681857af955e36f8
+  target_sha256: c63dbaa493d298e432217190ba1a7c9d181bdc1802ca5bfbd95b6399c590d026
   engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, avaliacao, chapter_role, como_fazer, cra_pde, cycle_iteration, eu_startups, framework_source_corpus, lifecycle_phase, mcp, papel_suporte, practitioner_manual, provenance, role_juridico, role_tech_lead, spdx_license_list, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: d5598748aa1cd99854b69ede4512d3a9da39947642fa65e01f378dd818897a77
-  translated_at: 2026-12-07T09:36:43Z
-  stamped_at: 2026-12-07T09:36:43Z
+  translated_at: 2026-12-07T10:02:07Z
+  stamped_at: 2026-12-07T10:02:07Z
   reviewed_by: null
 ---
 
@@ -383,8 +383,10 @@ As a **Developer**, I want to **use only *package managers*/internal repositorie
 **Context.**  
 Dependencies degrade over time; they need to be updated **safely and quickly**.  
 Modern tools assess **impact** (semver, *release notes*, *diffs*, test coverage) and:
-- **open automatic PRs** with *auto‑merge* when the change is safe (*patch/minor* with no impact, green tests, *gates* OK);
-- **mark as requires‑human** when there is impact (broken API, *major*), attaching *refactor* *guidelines*.
+- **open automatic PRs** with *auto‑merge* when the change is safe and the policy allows it for the level and the appetite (*patch* or security updates with no impact, green tests, *gates* OK; *minor* only with appetite AP2 or AP3);
+- **mark them as requires‑human** when there is impact (broken API) and always for a *major*, attaching *refactor* guidelines.
+
+Under appetite AP1, *auto‑merge* follows [Policy 13 §4](/sbd-toe/assets/policies/policy-atualizacao-automatica#4-critérios-de-auto-merge). Under AP2 and AP3, *patch* and *minor* follow the appetite. *Major* is a sensitive class and always stays at AP1 ([«Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis)).
 
 :::userstory
 **Story.**   
@@ -394,7 +396,8 @@ As **DevOps/Developer**, I want **update bots with impact assessment**, so that 
 - **Given** that a new version is published
   **When** the bot runs **impact analysis**
 - Then:
-  - If **no‑impact** ⇒ PR with **auto‑merge** conditional on green CI and *gates* OK  
+  - If **no‑impact** and Policy 13 §4 allows it for the level and the appetite ⇒ PR with **auto‑merge** conditional on green CI and *gates* OK  
+  - If **major** ⇒ PR **requires‑human**, whatever the appetite  
   - If **impact** ⇒ **requires‑human** PR with *diff*, *breaking notes*, *refactor hints*, or even *GenAI with the appropriate change*.
 
 **Checklist.**
@@ -416,11 +419,11 @@ As **DevOps/Developer**, I want **update bots with impact assessment**, so that 
 **Proportionality by risk.**
 | Level | Policy |
 |---|---|
-| L1 | Optional bots; *auto‑PR* for *patch/minor* |
+| L1 | Optional bots; *auto‑PR* for *patch/minor*, without *auto‑merge* (Policy 13 §2) |
 | L2 | Mandatory bots; *auto‑merge* only for *patch* or security updates, with all mandatory *gates* green, a traceable record and declared in the policy; *minor/major* requires human review |
 | L3 | Mandatory bots; *impact analysis* + *canary*; no *auto‑merge*: *patch* and security updates with human review (expedited for CVEs, Policy 13 §4.1); *minor/major* requires human approval and staged promotion |
 
-With AP2 or AP3 appetite declared for dependency updates, the human review in this table reads as set out in [Policy 13 §4](/sbd-toe/assets/policies/policy-atualizacao-automatica#4-critérios-de-auto-merge), at any level. A new dependency is always a sensitive class.
+This table is the rule of appetite AP1. With AP2 or AP3 appetite declared for dependency updates, human review of *patch* and *minor* reads as set out in [Policy 13 §4](/sbd-toe/assets/policies/policy-atualizacao-automatica#4-critérios-de-auto-merge), at any level. *Major* and a new dependency are always a sensitive class, with human review.
 
 **Integration into the SDLC.**
 | Phase | Trigger | Responsible | SLA |

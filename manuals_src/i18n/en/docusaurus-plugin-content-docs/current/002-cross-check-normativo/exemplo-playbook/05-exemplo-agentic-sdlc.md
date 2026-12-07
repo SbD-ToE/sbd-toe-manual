@@ -7,16 +7,16 @@ sidebar_position: 5
 translation:
   source_locale: pt
   source_path: 002-cross-check-normativo/exemplo-playbook/05-exemplo-agentic-sdlc.md
-  source_sha256: c0ddec658fb7ce51429e35d7eabbb5b851ad4dc1323ba9b4c76e6897843edeb0
-  source_commit: 74501b60ed3ff9b774074a22d3e03757f8705fa3
-  target_sha256: b9055756d6ccca4840edb5419526c818aff8635d56a98e244f0e0276141a6d2b
+  source_sha256: d74867584efb4dcf60cc559b70fe2470dee2c58e115d82e311eaed822ea1102f
+  source_commit: de4c87781ec54cf49f7bdaca681857af955e36f8
+  target_sha256: 96bcb0f9be269babff41d048e43cbc478dbacd6225469c3ea7becf2df2a01291
   engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [avaliacao, chapter_role, cycle_iteration, eu_ai_deployer, eu_ai_high_risk_system, eu_ai_human_oversight, eu_ai_post_market_monitoring, eu_ai_system, eu_management_body, eu_startups, framework_source_corpus, layer, lifecycle_phase, llm, mapping, mcp, mcp_reading_programa, plain_rag, practitioner_manual, programme_line, requirement_runtime, sbdtoe_sbd, slug_threat_modeling, transversal, trilho_formativo, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 3fc8c968827f01fa7d1bdcb0d9c4a3460ed01d910268154f9ac48ea27d2a2e2c
-  translated_at: 2026-12-07T09:45:24Z
-  stamped_at: 2026-12-07T09:45:24Z
+  translated_at: 2026-12-07T10:01:59Z
+  stamped_at: 2026-12-07T10:01:59Z
   reviewed_by: null
 ---
 
@@ -221,7 +221,7 @@ The Manual admits it, with conditions. The human does not disappear: they move, 
 - **deterministic classification of changes** into the sensitive classes, done by the pipeline and never by the agent's own declaration; when in doubt, the change goes to a person ([«Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis)).
 
 **Execution.**
-- **Who approves the criteria, and when they review them.** The application owner, with the AppSec Engineer; at L3, the Security Officer or the CISO. They review them with the appetite register (annually; half-yearly at L3), at each incident caused by the factory and whenever the sample shows deviations. No agent approves its own criteria, gates, pipeline, mandate or *guardrails*: they are a sensitive class, and changes to them always stay at AP1.
+- **Who approves the criteria, and when they review them.** The application owner, with the AppSec Engineer; at L3, the CISO. They review them with the appetite register (annually; half-yearly at L3), at each incident caused by the factory and whenever the sample shows deviations. No agent approves its own criteria, gates, pipeline, mandate or *guardrails*: they are a sensitive class, and changes to them always stay at AP1.
 - **When a gate fails or an agent leaves its mandate.** The change stops and goes to a person, with a deadline (escalation). Leaving the mandate, a divergence between the declared intent and the action, or a *kill-switch* that fails are incidents ([Policy 16 §11.4](/sbd-toe/assets/policies/policy-uso-ferramentas-apoio#114-reporte-de-incidentes-específicos-a-agentes)).
 - **When the factory causes an incident.** It is handled under [Policy 32](/sbd-toe/assets/policies/policy-irp), like any other. The post-mortem reviews the criteria that let the change through, and the appetite register is reviewed. If a preparation condition failed, the application returns to AP1 until it is restored.
 - **What evidence remains for audit:** the appetite register with its evidence; the versions of the criteria and who approved them; for each promotion, the criterion applied, the evidence assessed and the person to whom the promotion is imputed (`CIC-011`); the record of the agents' actions and of the intent declarations; the sample reviewed and the decisions on it; the *kill-switch* exercises.
@@ -229,7 +229,7 @@ The Manual admits it, with conditions. The human does not disappear: they move, 
 **Boundary.** Even at AP3, this always stays with a person:
 - everything that is a [sensitive class](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis): authentication and authorisation, cryptography, security configuration, personal data when it changes the processing, IAM and network, new integrations and new trust boundaries, new dependencies, shared modules, the criteria and *guardrails* themselves, and what is irreversible in fact;
 - accepting risk, approving exceptions and deciding on incidents;
-- in entities subject to DORA, release approval, unless there is a documented compliance assessment within the ICT risk tolerance approved by the management body;
+- in entities subject to DORA, release approval: the maximum appetite without a documented compliance assessment, approved within the ICT risk tolerance set by the management body, is AP2;
 - for the agents of a high-risk AI system, the human oversight that the AI Act requires.
 
 ### Several agents: orchestration {#orquestracao-varios-agentes}

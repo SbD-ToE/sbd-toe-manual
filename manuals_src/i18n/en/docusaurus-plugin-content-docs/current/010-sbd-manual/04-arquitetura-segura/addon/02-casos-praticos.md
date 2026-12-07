@@ -5,16 +5,16 @@ sidebar_label: Practical Cases
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/04-arquitetura-segura/addon/02-casos-praticos.md
-  source_sha256: 2285f2e5a1285175ff5f76baf4b360fba5b7a199efbfd324357e50dbf7947f86
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
-  target_sha256: 88a0ec0bf006be907d81ae1ab28aa990a14371ea8be9c64df9c1d4d53ceaaa6a
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
+  source_sha256: d865a761907eb560df738b89b8cb565be3dd4f66bad1eaea5159b829eb599983
+  source_commit: de4c87781ec54cf49f7bdaca681857af955e36f8
+  target_sha256: 31b8b21384bd2f2656ff9615b2e17f9f267d36b851acd738eafb1befe091db02
+  engine: claude-opus-5-5
+  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [chapter_role, requirement_runtime, risk_level, validation_evaluation]
   glossary_sha256: d22f8d4860a0b2eb7091b4092427833b0989d4a375930fd9bb79c019ebf585b9
-  translated_at: 2026-09-26T08:32:03Z
-  stamped_at: 2026-09-26T18:33:32Z
+  translated_at: 2026-12-07T10:02:03Z
+  stamped_at: 2026-12-07T10:02:03Z
   reviewed_by: null
 ---
 
@@ -37,7 +37,7 @@ These examples demonstrate how to apply the secure architecture requirements in 
 | ARC-001   | Trust zones defined (public frontend, backend, database) |
 | ARC-005   | STRIDE threat modelling applied to the flows between components (critical flows covered and mitigations recorded) |
 | ARC-011   | Segmentation between dev/stage/prod environments with isolated permissions and identity |
-| ARC-012   | Formal approval checklist completed by AppSec before the deploy to production |
+| ARC-012   | Formal approval checklist completed by AppSec before *go-live* and before releases that change the architecture |
 | ARC-013   | Automatic validation of the topology via `Cartography` in CI/CD |
 
 ---

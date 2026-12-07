@@ -8,16 +8,16 @@ sidebar_label: Review Checklist
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/04-arquitetura-segura/canon/20-checklist-revisao.md
-  source_sha256: a2c57174e4cf9fa6036c59a610a71889c471269718b50ee9bc7b8030e7a13a9c
-  source_commit: a3f8983ca887174c391f28ec3edb9a79cd239613
-  target_sha256: cdca830cb8a8193db90cb46ce588710677a6140d94071bc07a94b7a5834c786b
+  source_sha256: 1a3be04677adc0b4f89215d553d16be3b98e1f6746ca054567b42ef066acef00
+  source_commit: de4c87781ec54cf49f7bdaca681857af955e36f8
+  target_sha256: 440c4f166dfc8738b37f89382d9b9947df0480e506a32829b9b47810d737a889
   engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, chapter_role, cycle_iteration, instrument, lifecycle_phase, maturity, provenance, requirement_runtime, sbdtoe_sbd, threat, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 6161bd4c7772c32efc82252c5c742b4bbf0effea5bb6179baee6bf15164687d4
-  translated_at: 2026-12-07T09:36:40Z
-  stamped_at: 2026-12-07T09:36:40Z
+  translated_at: 2026-12-07T10:02:05Z
+  stamped_at: 2026-12-07T10:02:05Z
   reviewed_by: null
 ---
 
@@ -49,7 +49,7 @@ It serves as a binary, auditable verification instrument of the **practical adop
 | Is there a documented threshold for "significant change" and evidence of review after the last one that reached it? (`ARC-009`)     | ☐           |
 | Are the diagrams versioned, accessible and reviewed within the last ≤12 months or at the last significant release? (`ARC-010`)         | ☐           |
 | For L3 applications, is there segregation of network, permissions and identity between dev, staging and production? (`ARC-011`)          | ☐           |
-| For L3 applications, is there a formal approval checklist signed by a security owner before the deploy? (`ARC-012`) | ☐           |
+| For L3 applications, is there a formal approval checklist signed by a security owner before *go-live* and before releases that change the architecture? (`ARC-012`) | ☐           |
 | For L3 applications, is the topology validated automatically in CI/CD, with promotion blocked on failure? (`ARC-013`)        | ☐           |
 | Do systems with AI/ML components have explicit trust boundaries (training/inference/agentic), anti-prompt-injection controls (input/output) and provenance of models/datasets, with the AI figuring as a distinct participant? (`ARC-014`) | ☐           |
 | Does each AI agent with tool use operate with a dedicated ephemeral identity and minimum scope per tool and environment, without reusing human credentials? (`ARC-015`) | ☐           |

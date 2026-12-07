@@ -8,16 +8,16 @@ sidebar_position: 0
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/11-deploy-seguro/addon/00-catalogo-requisitos.md
-  source_sha256: f7e08e76840a9448d54c9c5f4ce61d344a2ab52c20fc94b07c58e805ec8b99c7
-  source_commit: 45fc43c4547c3db5c6e91dfaaa442d3e14a78e89
-  target_sha256: 93217c9faefdef5e880891c6662c0dabd679009d8dd3640e948bed65b50eb9b3
+  source_sha256: 931fdcfd14ab5dff698db7ceae861b8e2d3befd4963d8429ac03d7f39eb876df
+  source_commit: de4c87781ec54cf49f7bdaca681857af955e36f8
+  target_sha256: 46fb3bcd1c42198c8993c96e2082831e506f72b1b503f3a76c11509b4a6aa327
   engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
-  glossary_keys: [chapter_role, cycle_iteration, eu_startups, lifecycle_phase, mapping, papel_suporte, provenance, requirement_runtime, risk_level, sbdtoe_sbd, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
-  glossary_sha256: a5fbd12a496ecee8cceb080ee750a7ccabd0dcf0a4da539f52a2bce3dc6223d9
-  translated_at: 2026-12-07T09:37:29Z
-  stamped_at: 2026-12-07T09:37:29Z
+  glossary_keys: [avaliacao, chapter_role, cycle_iteration, eu_startups, lifecycle_phase, mapping, papel_suporte, provenance, requirement_runtime, risk_level, sbdtoe_sbd, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
+  glossary_sha256: 106adc50b386c8440458b1d8c2256fb3d1b3ae20f79a12463b9583a08abfe12d
+  translated_at: 2026-12-07T10:02:12Z
+  stamped_at: 2026-12-07T10:02:12Z
   reviewed_by: null
 ---
 
@@ -56,7 +56,7 @@ Requirements ensuring that each promotion to production is approved, traceable, 
 
 | ID | Name | L1 | L2 | L3 | Acceptance criterion |
 |----|------|:--:|:--:|:--:|----------------------|
-| DPL-001 | Mandatory formal approval before deployment to production | ✔ | ✔ | ✔ | Deployment to production requires explicit approval by an authorised role; approval recorded with a timestamp and the approver's identity; no automatic promotion to production without a human approval gate. Under appetite AP3, declared with the required preparation, the human approval gate is the approval of the criteria under which the pipeline promotes (note on `CIC-011`); in entities subject to DORA, the default appetite is AP2 ([«Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-dora)). |
+| DPL-001 | Mandatory formal approval before deployment to production | ✔ | ✔ | ✔ | Deployment to production requires explicit approval by an authorised role; approval recorded with a timestamp and the approver's identity; no automatic promotion to production without a human approval gate. Under appetite AP3, declared with the required preparation, the human approval gate is the approval of the criteria under which the pipeline promotes (note on `CIC-011`); in entities subject to DORA, the maximum appetite without a documented compliance assessment is AP2 ([«Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-dora)). |
 | DPL-002 | Promotion only of artefacts with verified provenance | ✔ | ✔ | ✔ | Artefacts promoted to production with a digital signature or hash verified at deployment time; traceable provenance (commit SHA, pipeline run ID); artefacts without verifiable provenance rejected automatically. |
 | DPL-003 | Automated security gates as a condition of promotion | ✔ | ✔ | ✔ | Gates that verify the absence of critical CVEs, passed security tests and the absence of detected secrets run before each promotion; failure of any gate blocks the deployment; evidence of execution available per deployment. |
 | DPL-004 | End-to-end traceability of each deployment | ✔ | ✔ | ✔ | Each deployment identifiable by a unique ID with a record of: who approved, what was deployed (artefact + commit SHA), when, to which environment and which gates were executed; traceability from an incident back to the original commit. |

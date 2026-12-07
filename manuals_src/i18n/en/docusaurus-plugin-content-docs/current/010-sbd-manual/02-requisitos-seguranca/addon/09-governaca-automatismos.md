@@ -6,16 +6,16 @@ tags: [governanca, automatizacao, ia, sdlc, requisitos, validacao, rastreabilida
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/02-requisitos-seguranca/addon/09-governaca-automatismos.md
-  source_sha256: 62a9159349388fcfd544dbc4b499502fcb1b420b1a791c214ae3b70435c48cc4
-  source_commit: 74501b60ed3ff9b774074a22d3e03757f8705fa3
-  target_sha256: 277d6cc54e0319c07acdeb4b903fc332c5fbc259c87317a7128792f1fa0c92b5
+  source_sha256: 03cf43feeaed45f44b3445b2c9f0f8c1d03dcdafb6c8e5747c82977715e71566
+  source_commit: de4c87781ec54cf49f7bdaca681857af955e36f8
+  target_sha256: 16d93386a9bcb6dd73a86cd5742bf303abc92a582c572a6c6ed9cc8592fe1cd6
   engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, avaliacao, chapter_role, deterministic, dora_digital_operational_resilience, dora_financial_entity, dora_ict_risk, eu_ai_high_risk_system, eu_ai_human_oversight, eu_ai_system, eu_management_body, framework_source_corpus, layer, normative_empirical, piso_limiar, practitioner_manual, requirement_runtime, risk_level, sbdtoe_sbd, slug_threat_modeling, traceability, transversal, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 36f498844e6113ad1041321467f9439c12ba4b40b029a94d2b0826b4bebf02b0
-  translated_at: 2026-12-07T09:47:47Z
-  stamped_at: 2026-12-07T09:47:47Z
+  translated_at: 2026-12-07T10:02:01Z
+  stamped_at: 2026-12-07T10:02:01Z
   reviewed_by: null
 ---
 
@@ -220,7 +220,7 @@ Changes in these classes **always stay in AP1**, whatever the declared appetite:
 4. personal data, **when the change changes the processing**: a new purpose, a new category or field of personal data, a new recipient or sharing, retention period, transfer. A change that only reads or uses data already processed, under the terms already defined, does not fall into this class;
 5. infrastructure as code with security impact: identities and permissions (IAM), network, and the destruction of resources (`destroy`);
 6. a new external integration or a new trust boundary, and each new version of the architecture;
-7. a new dependency, never approved before. Updates to dependencies already approved do not fall here; they follow [Policy 13](/sbd-toe/assets/policies/policy-atualizacao-automatica). The reason is concrete: agents suggest packages that do not exist, and some people register them with malicious code;
+7. a new dependency, never approved before, and a *major* update of a dependency. *Patch* and *minor* updates to dependencies already approved do not fall here; they follow the appetite and [Policy 13](/sbd-toe/assets/policies/policy-atualizacao-automatica). The reason is concrete: agents suggest packages that do not exist, and some people register them with malicious code;
 8. publication of a version of a shared infrastructure as code module;
 9. the criteria, gates and pipeline themselves, and the agents' mandates and *guardrails*;
 10. actions that are irreversible in fact: purging or destroying data, public release, destroying resources without a copy. An action that the tested automatic *rollback* undoes is not irreversible for this purpose.
@@ -258,7 +258,7 @@ Declared appetite without the corresponding preparation **does not count**. The 
 
 ### Who declares, and the appetite register {#apetite-registo}
 
-The application owner declares the appetite with the AppSec Engineer. In L3, approval lies with the Security Officer or the CISO, as for A4. The declaration is kept in an **appetite register**, alongside the application's classification, with:
+The application owner declares the appetite with the AppSec Engineer. In L3, approval lies with the CISO, as for A4. The declaration is kept in an **appetite register**, alongside the application's classification, with:
 - the level per change class;
 - the evidence for each preparation condition;
 - the version of the criteria in force;
@@ -277,7 +277,7 @@ No level of appetite changes the following:
 2. **A regulatory floor limits appetite.** Where a regime requires a human, appetite does not remove them. AI Act human oversight (Article 14) applies to high-risk AI systems in use, that is, to the product; the product's agents remain subject to it, at any level of appetite.
 3. **There is a *kill-switch* whenever an agent acts with no human in the step.** Mandatory in AP2 and AP3, at any level, whenever an agent acts in production or promotes with no human. In L1, recommended only when the agent runs outside production.
 4. **Accepting risk, approving exceptions and deciding on incidents are human decisions.** Automation never accepts risk on its own.
-5. **In entities subject to DORA, AP2 by default** (next section).
+5. **In entities subject to DORA, the maximum appetite without a documented compliance assessment is AP2** (next section).
 6. **A probabilistic output is never a promotion or acceptance criterion.** A model may verify; what decides promotion in AP3 is a deterministic criterion.
 7. **An agent never approves changes to its own criteria, gates, pipeline, mandate or *guardrails*.** They are a sensitive class.
 
@@ -285,30 +285,32 @@ No level of appetite changes the following:
 
 Under DORA, the management body shall “bear the overall responsibility for setting and approving the digital operational resilience strategy as referred to in Article 6(8), including the determination of the appropriate risk tolerance level of ICT risk of the financial entity, as referred to in Article 6(8), point (b)” (Article 5(2), point (d)). Each application's appetite must fit within that tolerance. For change management, Delegated Regulation (EU) 2024/1774 requires “mechanisms to ensure the independence of the functions that approve changes and the functions responsible for requesting and implementing those changes” (Article 17(1), point (b)).
 
-Therefore, in every application of entities subject to DORA:
-- **the default appetite is AP2**: the human still approves the release;
+Therefore, in every application of entities subject to DORA, the default level is AP1, as for everyone, and:
+- **the maximum appetite without a documented compliance assessment is AP2**: the human still approves the release;
 - **AP3 requires a documented compliance assessment**, approved within the ICT risk tolerance set by the management body. The assessment shows:
   - that whoever approves the criteria is independent of whoever requests and whoever implements the change, that is, of the agent and its *owner* (Article 17(1), point (b));
   - that the pre-approved criteria meet the requirement to test and approve systems “prior to their use and after maintenance” (Article 16(2) of the same Regulation) and, under the simplified framework, “prior to their first use and before introducing changes to the production environment” (Article 37, point (b)).
+
+For entities under the simplified framework (Article 16(1) of DORA), Article 5 of DORA and Article 17 of Delegated Regulation (EU) 2024/1774 do not apply. The Manual applies the same requirement to them **by its own choice**, on the basis of Article 38(2) of the same Regulation, and the assessment then shows that the criteria meet Article 37, point (b).
 
 It is appetite, not prohibition, and accountability stays where DORA puts it.
 
 ### How the Manual's rules read with appetite {#apetite-regras}
 
-A rule that puts a human in each act describes AP1. In AP2 and AP3 it reads as this table says. Sensitive classes always stay under the AP1 rule.
+A rule that puts a human in each act describes AP1. In AP2 and AP3 it reads as this table says. Sensitive classes always stay under the AP1 rule. In L3, where the AP1 rule requires dual approval of the act, the approval of the criteria that replace it in AP2 or AP3 requires the same two people.
 
 | Rule | In AP2 | In AP3 |
 |---|---|---|
 | Human review of generated code (§3 above), review of each PR ([Policy 15](/sbd-toe/assets/policies/policy-revisao-codigo)), evidence of human review per PR (`DEV-006`, `DEV-007`) | Human review of the sample and the exceptions; the rest, by independent verification | Independent verification with approved criteria; sample reviewed afterwards |
-| *Merge* of dependency updates ([Policy 13](/sbd-toe/assets/policies/policy-atualizacao-automatica), `DEP-008`) | Automatic patch, *security patch* and minor, with tests and independent verification; *major* goes to a human | *Major* as well, with the approved criteria and regression tests |
+| *Merge* of dependency updates ([Policy 13](/sbd-toe/assets/policies/policy-atualizacao-automatica), `DEP-008`) | Automatic patch, *security patch* and minor, with tests, independent verification and a sample reviewed by a person; *major* is a sensitive class (AP1) | Patch, *security patch* and minor under the approved criteria, with a sample reviewed afterwards; *major* stays at AP1 |
 | Go/no-go decision and promotion to production ([Policy 26](/sbd-toe/assets/policies/policy-aprovacao-release), `DPL-001`, `CIC-004`, [Policy 25](/sbd-toe/assets/policies/policy-deploy-seguro)) | Human approves the release (release gate) | Human approves the criteria under which the pipeline promotes |
 | Human validation after *deploy* ([Policy 28](/sbd-toe/assets/policies/policy-monitorizacao-pos-deploy)) | Health criteria observed; a human decides when one fails | Same, with automatic *rollback* |
-| Approval of each infrastructure as code `apply` (`IAC-007`, [Policy 22](/sbd-toe/assets/policies/policy-aprovacao-plan-iac)) | A plan outside the sensitive classes and approved by policy as code (`IAC-009`) is applied without per-plan approval | Same |
+| Approval of each infrastructure as code `apply` (`IAC-007`, [Policy 22](/sbd-toe/assets/policies/policy-aprovacao-plan-iac)) | A plan outside the sensitive classes and approved by policy as code (`IAC-009`) is applied without per-plan approval; a person reviews a sample of the plans, with a defined rate and deadline, as for code | Same, with the sample reviewed afterwards |
 | Security test *pass/fail* decision ([10-US-14](/sbd-toe/sbd-manual/testes-seguranca/aplicacao-lifecycle#us-14---validação-humana-da-interpretação-final-dos-resultados)) | The result of a deterministic gate is a pre-approved criterion; a failing gate goes to a human, who triages the *findings* above the threshold | Same |
 | *Out-of-band* approval of destructive agent actions (`ARC-015`) | By the agent's autonomy level ([Policy 16 §11](/sbd-toe/assets/policies/policy-uso-ferramentas-apoio)) | Same |
-| Irreversible actions and actions with critical lateral impact (11-US-16, 12-US-18) | Irreversible in fact and sensitive classes: AP1. The rest: as for promotion | Same |
+| Irreversible actions and actions that touch sensitive classes, such as identities and permissions, network or security configuration (11-US-16, 12-US-18) | Irreversible in fact and sensitive classes: AP1. The rest: as for promotion | Same |
 
-Outside appetite, because they are decisions about criteria and design and not acts of change: risk acceptance and exceptions, design approval and go-live approval (`THR-007`, `ARC-012`, [Policy 08](/sbd-toe/assets/policies/policy-threat-modeling)).
+Outside appetite, because they are decisions about criteria and design and not acts of change: risk acceptance and exceptions, design approval and go-live approval, and in L3 the approval of releases that change the architecture (`THR-007`, `ARC-012`, [Policy 08](/sbd-toe/assets/policies/policy-threat-modeling)).
 
 ---
 

@@ -7,16 +7,16 @@ sidebar_position: 5
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/04-arquitetura-segura/addon/05-validacao.md
-  source_sha256: db7d4cd7e54b0ae31fe2bdb4ee4cd1ec7db6f4cb47effb301b06bfc345b588bf
-  source_commit: 112711064196b71c545672fe3fb3ae412b36575e
-  target_sha256: 5ee7174cb8be030bdb43a859ac4f045a84dc24ea8fca7ed9f50a833b4f5880f5
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
+  source_sha256: db3791502c7ba855632103615bb153d409de2a506df7e427365ac2bc622fa2ce
+  source_commit: de4c87781ec54cf49f7bdaca681857af955e36f8
+  target_sha256: 0bd23f2cf832fd6afba5e84185f2fc225ac1838b95ad19d63f0308984185368a
+  engine: claude-opus-5-5
+  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, chapter_role, cycle_iteration, lifecycle_phase, papel_suporte, requirement_runtime, risk_level, traceability, validation_evaluation]
   glossary_sha256: 22d2a9edbffff24f48fe53afffb9ba3da2a7c6abce1b491b28e9c8626baf6240
-  translated_at: 2026-09-26T17:23:45Z
-  stamped_at: 2026-09-26T18:33:33Z
+  translated_at: 2026-12-07T10:02:04Z
+  stamped_at: 2026-12-07T10:02:04Z
   reviewed_by: null
 ---
 
@@ -48,7 +48,7 @@ This document defines how to validate each requirement of the secure architectur
 | ARC-009 | Significant changes trigger a new review | Documented process with a definition of the "significant change" threshold; evidence of a review carried out after the last relevant change | After each change that reaches the threshold defined in the process | Architect, PO |
 | ARC-010 | Architecture diagrams versioned and accessible | Diagram in the repository with version history; accessible to the relevant teams; reviewed within the defined period | Periodic review (at least annual or per significant release) | Architect, DevOps |
 | ARC-011 | Logical and physical segmentation between environments | Evidence of network, permission and identity segregation between dev, staging and prod; documented and verifiable by audit | Infrastructure review; cross-environment permissions audit | Platform engineering, Software Architects, AppSec |
-| ARC-012 | Formal approval criteria for high-risk applications | Formal checklist completed and signed by the security owner; approval record prior to deployment to production | Release gate for L3 applications | AppSec, Security owner |
+| ARC-012 | Formal approval criteria for high-risk applications | Formal checklist completed and signed by the security owner; approval record prior to deployment to production | Gate for *go-live* and for releases that change the architecture, for L3 applications | AppSec, Security owner |
 | ARC-013 | Automatic topology validation in CI/CD or as code | CI job with topology validation output; execution logs available; failures block promotion | Per pipeline run; periodic coverage review | DevSecOps, Architect |
 
 ---

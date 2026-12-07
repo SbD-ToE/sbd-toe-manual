@@ -8,16 +8,16 @@ sidebar_position: 13
 translation:
   source_locale: pt
   source_path: 020-assets/policies/13_policy-atualizacao-automatica.md
-  source_sha256: 40c3b3abda90eff51f48fe9df5dbf11caeb8dd8fbb1a09fde3962d1bbb431f1c
-  source_commit: 45fc43c4547c3db5c6e91dfaaa442d3e14a78e89
-  target_sha256: fac26d3a2470c3d986ab85596c910c61daa78c37190f037e76b0ed303f4f3901
+  source_sha256: c617d6f76d37bdca58949b7f879f76c0a5b89b7b5a933219c0fcd45f6cf74186
+  source_commit: de4c87781ec54cf49f7bdaca681857af955e36f8
+  target_sha256: 2aea6b8af91660d26f832c45a396aa67cc55b23c694c6b7ab568cb738893e3fc
   engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [framework_source_corpus, mirror_osf, practitioner_manual, requirement_runtime, role_tech_lead, sbdtoe_sbd, verificacao_check, verification_taxonomy]
   glossary_sha256: e5a57e5832a474f39f6016e5861f6232a196e12ce2c7391f13b0de246fd9db11
-  translated_at: 2026-12-07T09:37:43Z
-  stamped_at: 2026-12-07T09:37:43Z
+  translated_at: 2026-12-07T10:02:15Z
+  stamped_at: 2026-12-07T10:02:15Z
   reviewed_by: null
 ---
 
@@ -77,10 +77,10 @@ Minor and major updates always require human review, at any level, even if CI pa
 :::
 
 **With declared appetite.** The human review in this section and in 4.1 is the rule of appetite AP1, the default level. When the application has declared appetite AP2 or AP3 for dependency updates, with the required preparation ([automation annex, «Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-regras)), it reads as follows, at any level:
-- **AP2:** patch, *security patch* and minor go in by auto-merge, with the criteria in the table above and independent verification; the major goes to a human, as an exception;
-- **AP3:** the major too, under the approved criteria, with regression tests; a human reviews a sample afterwards.
+- **AP2:** patch, *security patch* and minor go in by auto-merge, with the criteria in the table above and independent verification; a person reviews a sample;
+- **AP3:** patch, *security patch* and minor go in under the approved criteria; a person reviews a sample afterwards.
 
-A new dependency, never approved before, is not an update: it is a sensitive class and always stays at AP1 (`DEP-006`).
+The major is a sensitive class and always stays at AP1, with the review in this section and in 4.1, whatever the appetite. A new dependency, never approved before, is also a sensitive class and always stays at AP1 (`DEP-006`).
 
 ### 4.1 Proportionality of auto-merge {#41-proporcionalidade-do-auto-merge}
 

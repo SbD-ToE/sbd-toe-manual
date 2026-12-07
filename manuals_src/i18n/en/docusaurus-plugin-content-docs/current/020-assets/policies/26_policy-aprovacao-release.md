@@ -8,16 +8,16 @@ sidebar_position: 26
 translation:
   source_locale: pt
   source_path: 020-assets/policies/26_policy-aprovacao-release.md
-  source_sha256: c861636763fab23222e612154b349b8fb937c5f2be8343e6eb8158691486f92c
-  source_commit: 45fc43c4547c3db5c6e91dfaaa442d3e14a78e89
-  target_sha256: 0fe59c4b004c842864f40ceb9b8e95d5337e1fc8d5b767c79f46316f5aa63715
+  source_sha256: b709668543e33e960fd9d146827d7f5c9dd95d7164d8f688354030db81efa348
+  source_commit: de4c87781ec54cf49f7bdaca681857af955e36f8
+  target_sha256: 0d1bb3800f7763e308eaa56ba16e094ee966288420db9753f17e69c3826c7c38
   engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, audit_trail, avaliacao, framework_source_corpus, risk_level, role_tech_lead, sbdtoe_sbd, traceability]
   glossary_sha256: 6ce9fcad1522a0807988d7b11d9ea74fbf7ed818e7f8c968ae0a033f3d4c7036
-  translated_at: 2026-12-07T09:37:52Z
-  stamped_at: 2026-12-07T09:37:52Z
+  translated_at: 2026-12-07T10:02:18Z
+  stamped_at: 2026-12-07T10:02:18Z
   reviewed_by: null
 ---
 
@@ -60,7 +60,7 @@ The pipeline produces **signals** - results of automatic gates that inform the s
 
 Promotion to production always requires a human decision recorded by name, even when the automatic gate returns APPROVED. A "green score" is not an approval.
 
-**With declared appetite.** The per-release decision is the rule of appetites AP1 and AP2. Under AP3, declared with the required preparation ([automation annex, «Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-regras)), the nominally recorded human decision is the approval of the criteria under which the pipeline promotes, under the terms of the note on [`CIC-011`](/sbd-toe/sbd-manual/cicd-seguro/addon/catalogo-requisitos-cicd#catálogo-cic---cicd-seguro). The previous sentence still holds: a green score that is not a pre-approved criterion is not an approval. For entities subject to DORA, the default appetite is AP2 ([«Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-dora)). Acceptance of residual risk and emergency releases (§7) are always human decisions.
+**With declared appetite.** The per-release decision is the rule of appetites AP1 and AP2. Under AP3, declared with the required preparation ([automation annex, «Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-regras)), the nominally recorded human decision is the approval of the criteria under which the pipeline promotes, under the terms of the note on [`CIC-011`](/sbd-toe/sbd-manual/cicd-seguro/addon/catalogo-requisitos-cicd#catálogo-cic---cicd-seguro). The previous sentence still holds: a green score that is not a pre-approved criterion is not an approval. For entities subject to DORA, the maximum appetite without a documented compliance assessment is AP2 ([«Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-dora)). Acceptance of residual risk and emergency releases (§7) are always human decisions.
 
 ---
 

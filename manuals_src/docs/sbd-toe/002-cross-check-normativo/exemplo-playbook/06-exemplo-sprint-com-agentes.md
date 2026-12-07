@@ -14,7 +14,7 @@ Este exemplo segue uma única história de produto ao longo de um sprint, desde 
 
 O exemplo mostra as regras do Manual a funcionar em conjunto e remete para cada uma. Não acrescenta obrigações: o que é exigido está no [anexo de automatismos](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite) e nas histórias referidas em cada momento. Os momentos usam os nomes do mapa ágil do ciclo de vida (Refinamento do backlog, Sprint Planning, Sprint, Definition of Done, Sprint Review, Retrospetiva e Operação).
 
-**Sobre as ferramentas.** O texto usa nomes genéricos: «gestor de *backlog*», «plataforma de repositório e *pull requests*», «*pipeline*» e «assistente de código». Na prática, podem ser, por exemplo, o Jira ou o Azure Boards como gestor de *backlog*, e o GitHub ou o Azure DevOps como plataforma de repositório e de *pipeline*; o exemplo não depende de nenhuma delas. Onde a jornada diz que os requisitos vêm do Manual, basta uma fonte de conhecimento governada, que entregue ao agente os requisitos aplicáveis com o rasto de onde vieram. O servidor MCP SbD-ToE é uma forma de o fazer, e as caixas «Com o MCP SbD-ToE» mostram como serve cada momento. A jornada lê-se e vale da mesma forma sem ele.
+O texto usa nomes genéricos para as ferramentas: «gestor de *backlog*», «plataforma de repositório e *pull requests*», «*pipeline*» e «assistente de código». Na prática, podem ser, por exemplo, o Jira ou o Azure Boards como gestor de *backlog*, e o GitHub ou o Azure DevOps como plataforma de repositório e de *pipeline*; o exemplo não depende de nenhuma delas. Onde a jornada diz que os requisitos vêm do Manual, basta uma fonte de conhecimento governada, que entregue ao agente os requisitos aplicáveis com o rasto de onde vieram. O servidor MCP SbD-ToE é uma forma de o fazer, e as caixas «Com o MCP SbD-ToE» mostram como serve cada momento. A jornada lê-se e vale da mesma forma sem ele.
 
 ---
 
@@ -24,7 +24,7 @@ A ACME Energia, S.A. é um operador fictício de rede eléctrica. A sua aplicaç
 
 O registo de apetite da GridDocs declara AP1 por omissão. Nas variantes AP2 e AP3, o grau mais alto vale só para a lógica de negócio da gestão documental, com a preparação correspondente verificada; tudo o que é [classe sensível](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis) (autenticação e autorização, configuração de segurança, critérios e testes existentes, entre outras) fica em AP1 em qualquer variante. A ACME é uma empresa do sector da energia e não está sujeita ao DORA, por isso o AP3 não precisa da avaliação de conformidade que o DORA pediria.
 
-**A história.** «Como técnico de manutenção, quero etiquetar cada documento com a subestação a que diz respeito e filtrar a lista de documentos por subestação, para encontrar depressa o que preciso no terreno.» É lógica de negócio: a lista já aplica o controlo de acesso existente, e a funcionalidade nova acrescenta um campo e um filtro.
+A história escolhida é esta: «Como técnico de manutenção, quero etiquetar cada documento com a subestação a que diz respeito e filtrar a lista de documentos por subestação, para encontrar depressa o que preciso no terreno.» É lógica de negócio: a lista já aplica o controlo de acesso existente, e a funcionalidade nova acrescenta um campo e um filtro.
 
 ---
 

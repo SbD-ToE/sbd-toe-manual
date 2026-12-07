@@ -49,7 +49,7 @@ prepare_sbd_toe_codegen_context({
 A resposta é `ready_for_codegen`, dentro do envelope. O `task` fica registado como contexto; o que conduz a seleção é a declaração — `risk_level`, `concerns`, `technologies`. A `adjacency` da resposta avisa o que ficou por declarar e mudaria o conjunto: neste caso, a exposição pública.
 
 :::note O que muda ao declarar mais
-Declarar também `"exposure": "public"` alarga a seleção para 70 requisitos, mais do que o nível `lista` promete caber. A resposta passa então a `needs_decomposition`, com lotes executáveis cuja união é a seleção inteira. Os lotes podem partilhar requisitos: o que as `technologies` preservadas trazem por si (aqui, SES-008 por `jwt`) vem em todos. Por isso a soma das contagens pode passar do total. Não é um erro: é o servidor a dizer que a tarefa, assim declarada, não cabe numa só resposta desse nível, e a propor como a percorrer sem perder nada.
+Declarar também `"exposure": "public"` alarga a seleção para lá do que o nível `lista` promete caber. A resposta passa então a `needs_decomposition`, com lotes executáveis cuja união é a seleção inteira. Os lotes podem partilhar requisitos: o que as `technologies` preservadas trazem por si (aqui, SES-008 por `jwt`) vem em todos. Por isso a soma das contagens pode passar do total. Não é um erro: é o servidor a dizer que a tarefa, assim declarada, não cabe numa só resposta desse nível, e a propor como a percorrer sem perder nada.
 :::
 
 ### 3. Ramificar por `status` {#3-ramificar-por-status}
@@ -108,6 +108,12 @@ O que chega com `ready_for_codegen` está desenhado para caber no contexto do ag
 - **`adjacency`** — o que não foi declarado e mudaria o conjunto selecionado. É a forma de o servidor dizer «isto também podia contar» sem o decidir pelo agente.
 - **`size_estimate`** — o tamanho da própria resposta; `within_envelope: false` avisa que excede o envelope previsto.
 - **Notas por referência** — em vez de repetir a mesma nota, a resposta traz um `note_id`, que se resolve em `sbd://toe/notes/{id}`.
+
+## Lista fechada, com rasto, repetível {#lista-fechada-repetivel}
+
+O conjunto de requisitos que o `prepare` devolve é o mesmo que `select_sbd_toe_requirements` devolve para a mesma declaração, com o rasto da resolução, isto é, que declaração activou cada requisito e porquê: no `select`, em `selection_trace`, requisito a requisito; no `prepare`, por referência, em `activation_trace_ref`. Com lotes, a união dos lotes executados é exactamente esse conjunto, sem faltas nem extras. O que ficou de fora vem declarado com a razão, em partes separadas: `narrowed_out` (elegível mas não activado), `excluded_by_level` (não aplicável ao nível), `recommended_at_level` (recomendado, mas não exigido, ao nível) e `out_of_scope_chapters`.
+
+A mesma declaração, sobre o mesmo *snapshot*, dá a mesma resposta, byte a byte, porque a selecção é função só do que foi declarado: o `task` fica registado e não a altera. É isto que permite a vários agentes do mesmo sprint, o do Product Owner, o implementador e o verificador, trabalharem sobre a mesma lista sem a copiarem, e a quem revê refazer a pergunta e obter o mesmo. O [sprint com agentes](./sprint-com-agentes) mostra-o numa história concreta.
 
 ## Disciplina de output (`ready_for_codegen`) {#disciplina-de-output-ready_for_codegen}
 
@@ -179,4 +185,5 @@ A mesma tool serve `mode: "review"` e `mode: "test-plan"`:
 
 - [Auditoria de PR](./auditoria-pr) — `mode: "review"` para PRs (alternativa mais simples sem `prepare_sbd_toe_codegen_context`).
 - [Threat modeling](./threat-modeling) — antes do *codegen*, perceber as ameaças.
+- [Um sprint com agentes](./sprint-com-agentes): a mesma lista usada pelo Product Owner, pelo implementador e por quem revê.
 - [`sbd://toe/grounded-codegen-guide`](../06-resources-prompts.md#sbdtoegrounded-codegen-guide) — fonte canónica.

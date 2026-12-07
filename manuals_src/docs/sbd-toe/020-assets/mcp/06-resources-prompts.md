@@ -108,7 +108,7 @@ Devolve um objeto com esta forma. O objecto de topo traz `riskLevel`, `semantics
 ### `sbd://toe/skill/{role}` · `sbd://toe/subagent/{role}` {#sbdtoeskillrole--sbdtoesubagentrole}
 
 **MIME:** `text/markdown`
-**Parâmetro:** `{role}` = um dos 13 *roles* canónicos (aliases resolvem)
+**Parâmetro:** `{role}` = um dos *roles* canónicos (aliases resolvem)
 **Conteúdo:** o mesmo que `generate_sbd_toe_skill(role, format=skill)` (skill) e `…(role, format=subagent)` (definição de *subagent*, *flavour* `harnessed` por omissão — concede as tools `mcp__sbd-toe__*`). Risco `L2` por omissão.
 
 **Quando usar:** instalar a configuração de um papel sem chamar a tool — ler o resource e guardar no caminho do cliente.
@@ -168,7 +168,7 @@ Inicializa a sessão.
 
 **Parâmetros:**
 - `riskLevel`: `L1` | `L2` | `L3`
-- `projectRole`: um dos 13 *roles* canónicos
+- `projectRole`: um dos *roles* canónicos
 
 **Resultado:** uma mensagem do utilizador que fixa o `riskLevel` e o papel e leva o agente a fazer as chamadas de inicialização. A resposta descreve a exigência de cada capítulo nesse nível — a aplicabilidade é graduada, nenhum capítulo fica excluído — e as regras do papel.
 

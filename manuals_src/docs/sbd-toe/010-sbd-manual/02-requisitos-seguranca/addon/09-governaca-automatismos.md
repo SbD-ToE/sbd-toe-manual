@@ -211,7 +211,7 @@ As alterações destas classes ficam **sempre em AP1**, seja qual for o apetite 
 9. os próprios critérios, gates e pipeline, e o mandato e os *guardrails* dos agentes;
 10. acções irreversíveis de facto: purga ou destruição de dados, publicação pública, destruição de recursos sem cópia. Uma acção que o *rollback* automático testado desfaz não é irreversível para este efeito.
 
-Na [Política 15 §2](/sbd-toe/assets/policies/policy-revisao-codigo#2-âmbito-e-obrigatoriedade), entram nas classes sensíveis as linhas da autenticação e autorização, da criptografia, dos dados (nos termos do ponto 4), da infraestrutura como código com impacto em segurança e da integração externa nova. A linha da lógica de negócio não entra. O `DEV-004` (revisão com checklist formal das alterações a componentes de segurança, autenticação, autorização ou dados sensíveis) aplica-se às classes sensíveis tal como aqui definidas.
+Na [Política 15 §2](/sbd-toe/assets/policies/policy-revisao-codigo#2-âmbito-e-obrigatoriedade), entram nas classes sensíveis as linhas da autenticação, autorização e sessões, dos dados (nos termos do ponto 4), da configuração de segurança, da infraestrutura como código com impacto em segurança, da integração externa nova, e as do pipeline, dos prompts e ficheiros de agente, da `tools_allowlist` e dos mandatos (ponto 9). A criptografia não tem linha própria nessa tabela; é classe sensível pelo ponto 2. A linha da lógica de negócio não entra. O `DEV-004` (revisão com checklist formal das alterações a componentes de segurança, autenticação, autorização ou dados sensíveis) aplica-se às classes sensíveis tal como aqui definidas.
 
 ### Preparação exigida {#apetite-preparacao}
 
@@ -258,13 +258,13 @@ Nenhum grau de apetite altera o seguinte:
 
 ### Entidades sujeitas ao DORA {#apetite-dora}
 
-No DORA, o órgão de administração «assume a responsabilidade global pela definição e aprovação da estratégia de resiliência operacional digital a que se refere o artigo 6.º, n.º 8, incluindo a determinação do nível adequado de tolerância ao risco associado às TIC da entidade financeira» (art. 5.º, n.º 2, al. d)). O apetite de cada aplicação tem de caber nessa tolerância. Na gestão de alterações, o Regulamento Delegado (UE) 2024/1774 pede «mecanismos para assegurar a independência das funções que aprovam as alterações e das funções responsáveis pelo pedido e pela aplicação dessas alterações» (art. 17.º, n.º 1, al. b)).
+No DORA, o órgão de administração «assume a responsabilidade global pela definição e aprovação da estratégia de resiliência operacional digital a que se refere o artigo 6.º, n.º 8, incluindo a determinação do nível adequado de tolerância ao risco associado às TIC da entidade financeira, a que se refere o artigo 6.º, n.º 8, alínea b)» (art. 5.º, n.º 2, al. d)). O apetite de cada aplicação tem de caber nessa tolerância. Na gestão de alterações, o Regulamento Delegado (UE) 2024/1774 pede «mecanismos para assegurar a independência das funções que aprovam as alterações e das funções responsáveis pelo pedido e pela aplicação dessas alterações» (art. 17.º, n.º 1, al. b)).
 
 Por isso, em todas as aplicações de entidades sujeitas ao DORA:
 - **o apetite por omissão é AP2**: o humano continua a aprovar a release;
 - **o AP3 exige uma avaliação de conformidade documentada**, aprovada dentro da tolerância ao risco definida pelo órgão de administração. A avaliação mostra:
   - que quem aprova os critérios é independente de quem pede e de quem aplica a alteração, isto é, do agente e do seu *owner* (art. 17.º, n.º 1, al. b));
-  - que os critérios pré-aprovados cumprem o teste e a aprovação dos sistemas antes da utilização e depois de manutenção (art. 16.º, n.º 2, do mesmo regulamento) e, no quadro simplificado, antes da primeira utilização (art. 37.º, al. b)).
+  - que os critérios pré-aprovados cumprem o teste e a aprovação dos sistemas antes da utilização e depois de manutenção (art. 16.º, n.º 2, do mesmo regulamento) e, no quadro simplificado, antes da primeira utilização e antes da introdução de alterações no ambiente de produção (art. 37.º, al. b)).
 
 É apetite, não proibição, e a responsabilidade fica onde o DORA a põe.
 
@@ -274,7 +274,7 @@ Uma regra que põe um humano em cada acto descreve o AP1. Em AP2 e AP3 lê-se co
 
 | Regra | Em AP2 | Em AP3 |
 |---|---|---|
-| Revisão humana do código gerado (§3 abaixo), revisão de cada PR ([Política 15](/sbd-toe/assets/policies/policy-revisao-codigo)), evidência de revisão humana por PR (`DEV-006`, `DEV-007`) | Revisão humana da amostra e das excepções; o resto, pela verificação independente | Verificação independente com critérios aprovados; amostra revista depois |
+| Revisão humana do código gerado (§3 acima), revisão de cada PR ([Política 15](/sbd-toe/assets/policies/policy-revisao-codigo)), evidência de revisão humana por PR (`DEV-006`, `DEV-007`) | Revisão humana da amostra e das excepções; o resto, pela verificação independente | Verificação independente com critérios aprovados; amostra revista depois |
 | *Merge* de actualizações de dependências ([Política 13](/sbd-toe/assets/policies/policy-atualizacao-automatica), `DEP-008`) | Patch, *security patch* e minor automáticos, com testes e verificação independente; o *major* vai a um humano | Também o *major*, com os critérios aprovados e testes de regressão |
 | Decisão go/no-go e promoção a produção ([Política 26](/sbd-toe/assets/policies/policy-aprovacao-release), `DPL-001`, `CIC-004`, [Política 25](/sbd-toe/assets/policies/policy-deploy-seguro)) | Humano aprova a release (gate de release) | Humano aprova os critérios ao abrigo dos quais a pipeline promove |
 | Validação humana depois do *deploy* ([Política 28](/sbd-toe/assets/policies/policy-monitorizacao-pos-deploy)) | Critérios de saúde observados; humano decide quando um falha | Igual, com *rollback* automático |
@@ -283,7 +283,7 @@ Uma regra que põe um humano em cada acto descreve o AP1. Em AP2 e AP3 lê-se co
 | Aprovação *out-of-band* de acções destrutivas de agentes (`ARC-015`) | Pelo grau A do agente ([Política 16 §11](/sbd-toe/assets/policies/policy-uso-ferramentas-apoio)) | Igual |
 | Acções irreversíveis e de impacto lateral crítico (11-US-16, 12-US-18) | Irreversível de facto e classes sensíveis: AP1. O resto: como a promoção | Igual |
 
-Ficam fora do apetite, porque são decisões sobre critérios e desenho e não actos de alteração: aceitação de risco e excepções, aprovação de desenho e de go-live de sistemas de IA (`THR-007`, `ARC-012`, [Política 08](/sbd-toe/assets/policies/policy-threat-modeling)).
+Ficam fora do apetite, porque são decisões sobre critérios e desenho e não actos de alteração: aceitação de risco e excepções, aprovação de desenho e de go-live (`THR-007`, `ARC-012`, [Política 08](/sbd-toe/assets/policies/policy-threat-modeling)).
 
 ---
 

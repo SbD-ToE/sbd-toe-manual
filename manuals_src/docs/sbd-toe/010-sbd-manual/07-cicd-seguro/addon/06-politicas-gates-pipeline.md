@@ -56,7 +56,7 @@ Nem todas as aplicações requerem o mesmo nível de segurança, mas **todas dev
 |-------|-------------------------------------------------------------|----------------------------------------------------------|
 | **L1** | Regras básicas: build clean, SAST e SCA, SBOM básico por build, scan de imagens quando existam containers | Findings High/Critical de SAST e SCA bloqueiam; scan de imagens bloqueia Critical |
 | **L2** | Findings validados; cobertura mínima; segredos verificados; SBOM completo e assinado | Findings de severidade alta impedem promoção             |
-| **L3** | Gates completos: SAST, DAST, IaC, SBOM, proveniência        | Só avança com aprovação formal de segurança              |
+| **L3** | Gates completos: SAST, DAST, IaC, SBOM, proveniência        | Só avança com aprovação formal de segurança (em apetite AP3, a dos critérios de promoção; [«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-regras)) |
 
 ---
 

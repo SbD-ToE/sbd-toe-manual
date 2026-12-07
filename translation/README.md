@@ -16,10 +16,11 @@ translation/
 ├── terms/
 │   ├── input/                 ← inputs de outras personas, IMUTÁVEIS (levantamento do Curator, SHA-256 no brief)
 │   └── registry.yaml          ← registo de termos (frente 3) — a única fonte de terminologia
-├── prompts/translate-v1.md    ← prompt versionado; o seu SHA-256 fica no frontmatter de cada ficheiro EN
+├── prompts/translate-v3.md    ← prompt versionado (v1 e v2 ficam para proveniência); o SHA-256 fica no frontmatter de cada ficheiro EN
 ├── scripts/                   ← Python 3, sem dependências fora da stdlib + PyYAML
 │   ├── anchors_freeze.py      ← frente 2: ids explícitos em cabeçalhos + prova de diff de âncoras vazio
 │   ├── fingerprint.py         ← frente 4: impressão digital estrutural de um ficheiro, independente da língua
+│   ├── mermaid_labels.py      ← rótulos dos diagramas `mermaid`: o que se traduz e o esqueleto que se compara
 │   ├── equivalence.py         ← frente 4: compara fonte vs tradução; falha em qualquer divergência não-textual
 │   ├── sync_state.py          ← frente 5: deriva estados por hash e escreve state/sync-state.json
 │   ├── terms_lint.py          ← frente 3: lint de espécie 3, ortografia en-GB, detector de blocos `pending`
@@ -125,6 +126,22 @@ Ficheiros fonte **sem frontmatter** (46) recebem no espelho um frontmatter míni
 
 `sha256` do **conteúdo do ficheiro** normalizado: UTF-8, `\n`, sem BOM, sem espaço final de linha, com uma
 `\n` final. A mesma função (`scripts/common.py: content_sha256`) é usada por todos os scripts.
+
+## Diagramas `mermaid`
+
+Um bloco `mermaid` é código, mas os rótulos que o leitor vê no diagrama são prosa. `scripts/mermaid_labels.py` lê-os
+(nós, arestas, títulos de `subgraph`, e em `gantt` o título, as secções e os nomes das tarefas):
+
+- `translate.py prepare` oferece cada rótulo como célula traduzível do segmento `code_block` (`sNNNN.mK`, com os
+  delimitadores que a tradução não pode mudar); `assemble` repõe cada tradução no lugar e recusa um rótulo que
+  mudaria a contagem de aspas, parênteses, `|`, `<`, `>`, `;` (e `:` e `#` em `gantt`) ou acrescentaria uma seta;
+- `fingerprint.py` passa a calcular o `sha256` de um bloco `mermaid` sobre o **esqueleto** (os rótulos trocados por um
+  marcador), e `equivalence.py` aceita rótulos traduzidos mas não um diagrama diferente. Os outros blocos de código
+  continuam comparados à letra.
+
+O que o leitor não reconhece fica código: tipos de diagrama que não são `flowchart`/`graph` nem `gantt`, e o
+`subgraph Nome` sem título à parte, em que o nome é também o id (para o traduzir, a fonte escreve
+`subgraph Nome [Nome]`).
 
 ## Integração das frentes (Fase 1)
 

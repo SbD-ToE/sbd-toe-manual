@@ -56,12 +56,13 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import common  # noqa: E402
 import equivalence  # noqa: E402
 import fingerprint  # noqa: E402
+import mermaid_labels  # noqa: E402
 import protected_tokens  # noqa: E402
 import sync_state  # noqa: E402
 import terms_lint  # noqa: E402
 
 JOB_SCHEMA = 1
-PROMPT_RELPATH = "translation/prompts/translate-v2.md"
+PROMPT_RELPATH = "translation/prompts/translate-v3.md"
 MARKER_RE = re.compile(r"⟦P(\d+)⟧")  # ⟦Pn⟧
 PENDING_COMMENT = "<!-- i18n:pending key={keys} -->"
 
@@ -73,7 +74,7 @@ KINDS = (
 ELIGIBLE_DEFAULT = ("untranslated", sync_state.STATE_SOURCE_AHEAD, "stale-terms")
 ELIGIBLE_STALE = (sync_state.STATE_SOURCE_AHEAD, "stale-terms")
 
-PROTECTED_KINDS = ("code_span", "html_comment", "link_dest", "ref_link", "html_tag", "url", "id", "acronym", "dnt", "line_break")
+PROTECTED_KINDS = ("code_span", "html_comment", "link_dest", "ref_link", "html_tag", "url", "id", "acronym", "dnt", "line_break", "mermaid_escape")
 
 
 class TranslateError(common.TranslationToolError):
@@ -99,6 +100,8 @@ _THEMATIC_BREAK_RE = re.compile(r"^ {0,3}([-*_])(?:[ \t]*\1){2,}[ \t]*$")
 _QUOTE_PREFIX_RE = re.compile(r"^[ \t]*(?:>[ \t]?)*")
 _STYLE_OPEN_RE = re.compile(r"^\s*<(style|script)\b", re.I)
 _STYLE_CLOSE_RE = re.compile(r"</(style|script)\s*>\s*$", re.I)
+# Inside a mermaid label: a literal "\n" line break and the #name; / &name; entities stay verbatim.
+_MERMAID_ESCAPE_RE = re.compile(r"\\n|#\w+;|&\w+;")
 
 
 def dnt_pattern(registry: Optional[dict], target_locale: str) -> Optional[re.Pattern]:
@@ -230,6 +233,7 @@ class Segment:
     indent: Optional[int] = None  # list_item: marker column
     first_item: Optional[bool] = None  # list_item: first item of its list
     depth: Optional[int] = None  # list_item
+    lang: Optional[str] = None  # code_block: info-string language
 
     def to_json(self) -> dict:
         data: dict = {"id": self.id, "kind": self.kind, "line": self.line, "raw": self.raw}
@@ -244,6 +248,9 @@ class Segment:
             data["table"] = self.table
             data["row"] = self.row
             data["cells"] = [dict(c.to_json(), start=c_start, end=c_end) for c, (c_start, c_end) in zip(self.cells, self._cell_spans)]
+        if self.kind == "code_block" and self.cells:
+            data["lang"] = self.lang
+            data["cells"] = [dict(c.to_json(), start=c_start, end=c_end, delims=d) for c, (c_start, c_end), d in zip(self.cells, self._cell_spans, self._cell_delims)]
         if self.kind == "frontmatter":
             data["fields"] = [dict(f["unit"].to_json(), key=f["key"], index=f["index"], quoted=f["quoted"]) for f in self.fields]
         if self.kind == "list_item":
@@ -253,6 +260,7 @@ class Segment:
         return data
 
     _cell_spans: List[Tuple[int, int]] = field(default_factory=list, repr=False)
+    _cell_delims: List[str] = field(default_factory=list, repr=False)  # code_block (mermaid): per-label delimiters
 
 
 def restore(text_out: str, protected: List[dict]) -> str:
@@ -524,7 +532,9 @@ class Segmenter:
                 kind = klass[offset]
                 while offset + 1 < total and klass[offset + 1] == kind and not any(g[1] == offset + 1 for g in groups):
                     offset += 1
-                self._segment(kind, lineno(start), body_lines[start : offset + 1])
+                seg = self._segment(kind, lineno(start), body_lines[start : offset + 1])
+                if kind == "code_block":
+                    self._mermaid_labels(seg)
                 in_list = False
                 list_stack = []
                 offset += 1
@@ -674,6 +684,36 @@ class Segmenter:
         seg.suffix = trailing
         seg.unit = self._unit(seg.id, pieces)
         return offset + 1
+
+    def _mermaid_labels(self, seg: Segment) -> None:
+        """Offer the labels of a ``mermaid`` block as translatable cells (``mermaid_labels``)."""
+        lines = seg.raw.split("\n")
+        fence = common._FENCE_RE.match(lines[0])
+        if fence is None:
+            return
+        info = fence.group("info").strip()
+        seg.lang = info.split()[0] if info else ""
+        if seg.lang != "mermaid" or len(lines) < 2:
+            return
+        closing = lines[-1].strip()
+        closed = bool(closing) and set(closing) == {fence.group("fence")[0]} and len(closing) >= len(fence.group("fence"))
+        content = "\n".join(lines[1:-1] if closed else lines[1:])
+        base = len(lines[0]) + 1
+        for k, label in enumerate(mermaid_labels.labels(content)):
+            text = content[label.start : label.end]
+            unit = Unit(id=f"{seg.id}.m{k}")
+            cursor = 0
+            for m in _MERMAID_ESCAPE_RE.finditer(text):
+                if m.start() > cursor:
+                    unit.add_text(text[cursor : m.start()], self.dnt)
+                unit.add_protected(m.group(0), "mermaid_escape")
+                cursor = m.end()
+            if cursor < len(text):
+                unit.add_text(text[cursor:], self.dnt)
+            unit.finish()
+            seg.cells.append(unit)
+            seg._cell_spans.append((base + label.start, base + label.end))
+            seg._cell_delims.append(label.delims)
 
     def _table_row(self, line_no: int, line: str, table_index: int, row: str) -> Segment:
         seg = self._segment("table_row", line_no, [line], table=table_index, row=row)
@@ -1081,7 +1121,7 @@ def localise_official_links(text: str, source_locale: Optional[str], target_loca
 
 
 def _render_unit(unit: dict, translations: Dict[str, str], problems: List[str], *, cell: bool = False,
-                 locales: Tuple[Optional[str], Optional[str]] = (None, None)) -> Optional[str]:
+                 locales: Tuple[Optional[str], Optional[str]] = (None, None), mermaid_delims: Optional[str] = None) -> Optional[str]:
     """Restored translated text of a unit, or ``None`` when the unit is not translated."""
     if not unit.get("translate"):
         return None
@@ -1097,6 +1137,11 @@ def _render_unit(unit: dict, translations: Dict[str, str], problems: List[str], 
     except TranslateError as exc:
         problems.append(f"{unit['id']}: {exc}")
         return None
+    if mermaid_delims is not None:
+        bad = mermaid_labels.delimiter_problems(restore(unit["text"], unit["protected"]), restored, mermaid_delims)
+        if bad:
+            problems.append(f"{unit['id']}: mermaid label changes the count of " + ", ".join(bad) + " (it would change the diagram)")
+            return None
     if cell:
         unescaped = re.sub(r"\\\|", "", common._CODE_SPAN_RE.sub("", restored))
         if "|" in unescaped:
@@ -1149,6 +1194,19 @@ def assemble_text(job: dict, translations: Dict[str, str], meta: dict) -> Tuple[
                 if rendered is not None:
                     row = row[: cell["start"]] + rendered + row[cell["end"] :]
             body_lines.append(row)
+            continue
+        if kind == "code_block" and seg.get("cells"):
+            mermaid_keys = sorted({key for cell in seg["cells"] for key in cell["blocked_by"]})
+            if mermaid_keys:
+                # Like a table: the comment goes before the block (nothing can be added inside a fence).
+                indent = seg["raw"][: len(seg["raw"]) - len(seg["raw"].lstrip(" \t"))]
+                body_lines.append(indent + pending_comment(mermaid_keys))
+            block = seg["raw"]
+            for cell in sorted(seg["cells"], key=lambda c: -c["start"]):
+                rendered = _render_unit(cell, translations, problems, locales=locales, mermaid_delims=cell["delims"])
+                if rendered is not None:
+                    block = block[: cell["start"]] + rendered + block[cell["end"] :]
+            body_lines.append(block)
             continue
         if "text" in seg and seg.get("protected") is not None and seg["kind"] in ("heading", "paragraph", "list_item", "admonition_open"):
             if seg["blocked_by"]:

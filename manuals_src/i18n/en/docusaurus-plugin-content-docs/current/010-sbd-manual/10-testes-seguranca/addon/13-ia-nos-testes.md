@@ -6,16 +6,16 @@ tags: [genai, ia, testes, seguranca, triagem, regressao, fuzzing, evidencias, go
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/10-testes-seguranca/addon/13-ia-nos-testes.md
-  source_sha256: 345249ed8e64f0948a7c38fdef909f81cc11bb7426f0d00ba6e8999c7c400d0b
-  source_commit: 5c1e6ce0b18b152b962eda73d12db974f911df6e
-  target_sha256: 1f838e77efb6bac767bfbb67a1718430372f3781ccd206a54a941a03cc0dc750
-  engine: claude-fable-5-2
+  source_sha256: 45c3b723eee9677862886806ca014c38361536310f5e4ebd1b0121b8c923a9a1
+  source_commit: 1859b923f6fcd88feceb1d91d9e3b07fed66d6e5
+  target_sha256: 14855905d69c79efe6cbcd0fd88044291da925b240975df246381ea0d5bc0ed2
+  engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [avaliacao, chapter_role, como_fazer, deterministic, framework_source_corpus, llm, oracle, plain_rag, practitioner_manual, provenance, requirement_runtime, traceability, transversal, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: c83981e90c460e821c0004addaf4b641e082e51e5d41506cd57ff763194cf332
-  translated_at: 2026-12-06T11:30:35Z
-  stamped_at: 2026-12-06T11:30:35Z
+  translated_at: 2026-12-07T11:27:51Z
+  stamped_at: 2026-12-07T11:27:51Z
   reviewed_by: null
 ---
 
@@ -36,7 +36,7 @@ This addon prescribes how to use AI to accelerate and increase coverage **withou
 
 ### P1 - AI is an "assistant", not a "decision-maker" {#p1---ia-é-assistente-não-decisor}
 AI may propose: triage, hypotheses, prioritisation, reproduction paths, patch candidates, tests.  
-The final decision (fix/accept/suppress/defer) is always human and traceable - see **US-12** and **US-13** in the lifecycle.
+The final decision (fix/accept/suppress/defer) is always human and traceable - see **US-12** and **US-13** in the lifecycle. All that declared appetite can make automatic is the *pass/fail* of a deterministic gate, as a pre-approved criterion; the disposition of *findings* stays human ([«Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-regras)).
 
 ### P2 - Evidence must be reproducible without AI {#p2---evidência-tem-de-ser-reprodutível-sem-ia}
 Any confirmed finding must be reproducible by:
@@ -101,7 +101,7 @@ Controls equivalent to those applied to dependencies and CI/CD must exist:
   - safe fixtures.
 
 **Restrictions:**
-- Never accept generated code without review.
+- Never accept generated code without review (under the terms of the declared appetite; see C4).
 - Require the test to explicitly reference:
   - the finding (ID),
   - the relevant requirement (Ch. 02),
@@ -204,6 +204,8 @@ Any patch generated with AI:
 - requires human review,
 - requires tests (including security regression),
 - may never bypass gates.
+
+Human review applies under appetite AP1. With appetite AP2 or AP3 declared, with its preparation, it follows the appetite: sample and exceptions, or independent verification with a sample reviewed afterwards. A security fix that touches a sensitive class (authentication, authorisation, cryptography, security configuration, among others) always stays at AP1 ([«Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis)). Tests and gates stay in place at any level.
 
 ### C5 - Continuous *eval suites* for agents in development and production {#c5-eval-suites}
 

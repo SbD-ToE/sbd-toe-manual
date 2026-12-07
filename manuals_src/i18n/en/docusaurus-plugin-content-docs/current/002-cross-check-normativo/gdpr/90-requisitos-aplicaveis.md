@@ -27,9 +27,9 @@ derived_from:
 translation:
   source_locale: pt
   source_path: 002-cross-check-normativo/gdpr/90-requisitos-aplicaveis.md
-  source_sha256: 075c160be2093e8e9d2b67ebeeb224bd8ca52be66a000b7c79c7d22ed36f4efb
+  source_sha256: b9a404eab9121db92281da2f42816e9134023b75a6632b7263943fe8c28c6e7c
   source_commit: null
-  target_sha256: d6128e9585997a1c150983b0d2f6ccd8af5d2be1f1cc64e864c95f007e64234c
+  target_sha256: 2d78ce049fed3fd67baaab81025d74e59387c2241b69bf1ea223360f13b19a1a
   engine: gen_reg_views
   prompt_sha256: null
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
@@ -164,13 +164,14 @@ Key: ✔ base selection for the level; ▲ elevated or added by the regime (appl
 | `CFG-007` | Configuration drift monitoring | — | — | ✔ | — |
 | `ENC-001` | Encryption of all communications in transit | ✔ | ✔ | ✔ | — |
 | `ENC-002` | Encryption of sensitive data at rest | — | ✔ | ✔ | — |
-| `ENC-003` | Robust cryptographic algorithms and configurations | — | ✔ | ✔ | — |
+| `ENC-003` | Robust cryptographic algorithms and configurations | ✔ | ✔ | ✔ | — |
 | `ENC-004` | Adaptive password hashing | ✔ | ✔ | ✔ | — |
 | `ENC-005` | Masking of sensitive data in logs, outputs and API responses | ✔ | ✔ | ✔ | — |
 | `ENC-006` | Detection and prevention of secrets exposed in repositories | ✔ | ✔ | ✔ | — |
 | `ENC-007` | Lifecycle of keys, secrets and certificates | — | ✔ | ✔ | — |
 | `ENC-008` | Prevention of client-side caching of sensitive data | — | ✔ | ✔ | — |
 | `ENC-009` | Verifiable integrity of critical data | — | — | ✔ | — |
+| `ENC-010` | Cryptographic exposure assessment and transition plan | ✔ | ✔ | ✔ | — |
 | `PRI-001` | Minimisation of the personal data collected | ✔ | ✔ | ✔ | — |
 | `PRI-002` | Retention of personal data with a deadline and effective deletion | ✔ | ✔ | ✔ | — |
 | `PRI-003` | Technical capability for access, rectification, deletion and export on request | ✔ | ✔ | ✔ | — |
@@ -254,8 +255,8 @@ Key: ✔ base selection for the level; ▲ elevated or added by the regime (appl
 | `DEP-008` | Automated updates with impact analysis | — | ✔ | ✔ | — |
 | `DEP-009` | Detection of unintended or emergent dependencies | — | — | ✔ | — |
 | `DEP-010` | SBOM → vulnerability → fix traceability | — | ✔ | ✔ | — |
-| `DEP-011` | Inventory and provenance of AI/ML dependencies | — | ✔ | ✔ | — |
-| `DEP-012` | AI BOM generated per build in a standardised format | — | ✔ | ✔ | — |
+| `DEP-011` | Inventory and provenance of AI/ML dependencies | ✔ | ✔ | ✔ | — |
+| `DEP-012` | AI BOM generated per build in a standardised format | ✔ | ✔ | ✔ | — |
 | `DEP-013` | Explicit pinned version for AI models and providers | ✔ | ✔ | ✔ | — |
 | `DEP-014` | List of approved AI providers with risk classification | — | ✔ | ✔ | — |
 | `DEV-001` | Secure code guidelines versioned and approved per stack | ✔ | ✔ | ✔ | — |

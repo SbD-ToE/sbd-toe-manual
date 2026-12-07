@@ -7991,7 +7991,7 @@ itens:
       en: Data classified as sensitive (PII, credentials, financial data) encrypted in persistent storage
   - tipo: requisito
     alvo: ENC-003
-    niveis: [L2, L3]
+    niveis: [L1, L2, L3]
     ficheiro: 010-sbd-manual/02-requisitos-seguranca/addon/02-lista-requisitos-base.md
     ancora: enc
     citacao:
@@ -8927,7 +8927,7 @@ itens:
       en: Data classified as sensitive (PII, credentials, financial data) encrypted in persistent storage
   - tipo: requisito
     alvo: ENC-003
-    niveis: [L2, L3]
+    niveis: [L1, L2, L3]
     ficheiro: 010-sbd-manual/02-requisitos-seguranca/addon/02-lista-requisitos-base.md
     ancora: enc
     citacao:
@@ -9142,7 +9142,7 @@ itens:
   resposta:
   - tipo: requisito
     alvo: ENC-003
-    niveis: [L2, L3]
+    niveis: [L1, L2, L3]
     ficheiro: 010-sbd-manual/02-requisitos-seguranca/addon/02-lista-requisitos-base.md
     ancora: enc
     citacao:
@@ -9177,7 +9177,7 @@ itens:
   resposta:
   - tipo: requisito
     alvo: ENC-003
-    niveis: [L2, L3]
+    niveis: [L1, L2, L3]
     ficheiro: 010-sbd-manual/02-requisitos-seguranca/addon/02-lista-requisitos-base.md
     ancora: enc
     citacao:
@@ -12069,7 +12069,9 @@ itens:
   confianca: alta
   aplicavel_desde: '2025-01-17'
   substitui: [EXT-DORA-OBL-8-15]
-  nota: null
+  nota:
+    pt: Com apetite AP3 declarado (anexo de automatismos, «Apetite»), a aprovação antes da utilização e após manutenção é a aprovação humana, nominal e registada, dos critérios determinísticos ao abrigo dos quais a pipeline promove, e cada promoção regista o critério aplicado e a evidência avaliada (CIC-011). Nas entidades sujeitas ao DORA, o grau por omissão é AP1, como para todos, e o apetite máximo sem avaliação de conformidade documentada é AP2, em que uma pessoa aprova a release; o AP3 exige uma avaliação de conformidade documentada que mostre que esses critérios cumprem o teste e a aprovação exigidos por este artigo e que quem os aprova é independente de quem pede e de quem aplica a alteração (art. 17.º, n.º 1, al. b)).
+    en: With declared appetite AP3 (automation annex, «Appetite»), approval before use and after maintenance is the human, named and recorded approval of the deterministic criteria under which the pipeline promotes, and each promotion records the criterion applied and the evidence assessed (CIC-011). In entities subject to DORA, the default level is AP1, as for everyone, and the maximum appetite without a documented compliance assessment is AP2, in which a person approves the release; AP3 requires a documented compliance assessment showing that those criteria meet the testing and approval this Article requires and that whoever approves them is independent of whoever requests and whoever implements the change (Article 17(1)(b)).
 - id: DORA-RTS1774-16-2-p2
   acto_fonte: 32024R1774
   referencia:
@@ -16111,7 +16113,9 @@ itens:
   confianca: alta
   aplicavel_desde: '2025-01-17'
   substitui: []
-  nota: null
+  nota:
+    pt: Com apetite AP3 declarado (anexo de automatismos, «Apetite»), a aprovação antes da primeira utilização e antes da introdução de alterações no ambiente de produção é a aprovação humana, nominal e registada, dos critérios determinísticos ao abrigo dos quais a pipeline promove, e cada promoção regista o critério aplicado e a evidência avaliada (CIC-011). Nas entidades sujeitas ao DORA, o grau por omissão é AP1, como para todos, e o apetite máximo sem avaliação de conformidade documentada é AP2, em que uma pessoa aprova a release; o AP3 exige uma avaliação de conformidade documentada que mostre que esses critérios cumprem o teste e a aprovação exigidos por este artigo e que quem os aprova é independente de quem pede e de quem aplica a alteração. No quadro simplificado, o art. 5.º do DORA e o art. 17.º do RTS não se aplicam, e o Manual aplica esta exigência por escolha própria, com base no art. 38.º, n.º 2, do RTS.
+    en: With declared appetite AP3 (automation annex, «Appetite»), approval before first use and before changes are introduced into the production environment is the human, named and recorded approval of the deterministic criteria under which the pipeline promotes, and each promotion records the criterion applied and the evidence assessed (CIC-011). In entities subject to DORA, the default level is AP1, as for everyone, and the maximum appetite without a documented compliance assessment is AP2, in which a person approves the release; AP3 requires a documented compliance assessment showing that those criteria meet the testing and approval this Article requires and that whoever approves them is independent of whoever requests and whoever implements the change. In the simplified framework, Article 5 of DORA and Article 17 of the RTS do not apply, and the Manual applies this requirement by its own choice, on the basis of Article 38(2) of the RTS.
 - id: DORA-RTS1774-37-c
   acto_fonte: 32024R1774
   referencia:

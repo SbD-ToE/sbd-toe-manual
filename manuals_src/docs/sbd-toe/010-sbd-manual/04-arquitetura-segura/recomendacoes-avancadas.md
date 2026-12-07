@@ -121,7 +121,7 @@ Este desenho não pede que o agente *peça permissão* a cada passo — pede que
 
 #### Aprovação humana out-of-band {#aprovação-humana-out-of-band}
 
-Para acções com efeito crítico (delete, transfer, send, deploy, rotate-secrets, contactar sistemas externos sensíveis), exige-se aprovação **fora do canal do agente** — Slack approval, GitHub review com 2FA, webhook assinado, *push notification* a humano de plantão. A razão é simples: se o canal de aprovação é o mesmo onde o agente actua, a aprovação está sujeita ao mesmo conjunto de adversários do canal principal (prompt injection inclusive). Out-of-band força um *humano real, num canal independente*, a confirmar.
+Para acções com efeito crítico (delete, transfer, send, deploy, rotate-secrets, contactar sistemas externos sensíveis), exige-se aprovação fora do canal do agente: Slack approval, GitHub review com 2FA, webhook assinado, *push notification* a humano de plantão. Se o canal de aprovação for o mesmo onde o agente actua, a aprovação fica sujeita aos mesmos adversários do canal principal (prompt injection inclusive); com a aprovação out-of-band, quem confirma é um humano real, num canal independente. A aprovação por acção segue o grau de autonomia: em A3, é substituída por *revert* automático e notificação; em A4, por auditoria periódica ([Política 16 §11.2](/sbd-toe/assets/policies/policy-uso-ferramentas-apoio#112-regras-operacionais-para-a2)). As acções irreversíveis de facto e as dos agentes de sistemas de IA de risco elevado mantêm-na ([«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-invariantes)).
 
 #### Kill-switch operacional {#kill-switch-operacional}
 
@@ -201,13 +201,130 @@ Para sistemas A2+ que invocam *tools* a partir de contexto RAG, esta camada da *
 
 ### Nota sobre sistemas multi-agente {#nota-sobre-sistemas-multi-agente}
 
-*Frameworks* de orquestração multi-agente (*LangGraph*, *CrewAI*, *AutoGen*, *orchestrator → executor → reviewer* construídos sobre SDKs próprios) tornaram-se comuns durante 2024–2025 e continuam em evolução rápida. Não se escreve uma secção dedicada porque o espaço de soluções **ainda não estabilizou** — convenções de *agent-to-agent communication*, *trust delegation* entre agentes e supervisão hierárquica variam significativamente entre *frameworks*. O princípio operacional é, no entanto, estável:
+Um sistema multi-agente reparte o trabalho entre um orquestrador, agentes executores e verificadores, que delegam tarefas uns nos outros. A comunicação entre agentes, a delegação de confiança e a supervisão hierárquica ainda não têm um padrão estável, e por isso o Manual não fixa um. Os princípios operacionais são, no entanto, estáveis:
 
 - **Cada agente no sistema é um *principal* distinto** ([`ARC-015`](./addon/catalogo-requisitos-arquitetura#arc-015)) com identidade, *mandate* (Policy 38) e nível A0–A4 próprios. Um orquestrador não "empresta" as suas credenciais a um sub-agente.
 - ***Trust delegation* explícita** — quando um agente invoca outro, a chamada é tratada como *tool call* (auditada por [`OPS-012`](../monitorizacao-operacoes/addon/catalogo-requisitos-operacoes#ops-012)), com `intent` declarado quando destrutiva.
 - ***Out-of-band approval* no agente que executa**, não no orquestrador — a aprovação humana é exigida no ponto onde a acção destrutiva acontece, não no ponto onde foi decidida.
 
-Quando os padrões multi-agente estabilizarem (provavelmente 2026–2027), será revisitado para extrair uma secção dedicada com base na prática operacional acumulada.
+A orientação completa, com a confiança entre agentes, a independência do verificador e o lugar do humano em cada grau de agentificação, está no [exemplo de playbook *Agentic SDLC*](/sbd-toe/cross-check-normativo/exemplo-playbook/exemplo-agentic-sdlc#orquestracao-varios-agentes).
+
+---
+
+## 🔐 Agilidade criptográfica {#agilidade-criptografica}
+
+Os algoritmos criptográficos envelhecem: a criptoanálise enfraquece-os, as normas descontinuam-nos e, no caso da criptografia de chave pública actual, a computação quântica ameaça-os. O que a arquitectura decide é quanto custará trocá-los quando for preciso. Esta secção descreve o percurso completo, da identificação do uso à troca, num padrão com nome.
+
+A troca tanto pode ser planeada (uma transição anunciada, como a pós-quântica) como de emergência (um mecanismo que cai sem aviso). O padrão serve as duas; a diferença entre preparação, agilidade e resiliência está explicada na [lista de referência de primitivas](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-referencia-primitivas#preparação-agilidade-e-resiliência), e a resposta de emergência na [Política 32 §5.1](/sbd-toe/assets/policies/policy-irp#51-mecanismo-criptográfico-comprometido).
+
+### Padrão: Ponto de troca criptográfico {#ponto-de-troca-criptografico}
+
+**Problema.** Quando o algoritmo está escrito em vários sítios do código, nos formatos dos dados e nas mensagens trocadas com outros sistemas, trocá-lo obriga a procurar tudo e a mudar tudo ao mesmo tempo, e os dados já guardados continuam protegidos pelo mecanismo antigo. O que devia ser uma alteração transforma-se num projecto, e por isso adia-se.
+
+**Quando se aplica.**
+- A toda a função criptográfica material de uma aplicação L2 ou L3: cifrar dados, assinar, autenticar um par, estabelecer chaves.
+- Com mais urgência quando a aplicação é abrangida pelo [`ENC-010`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc), isto é, quando a informação protegida tem de valer para lá do horizonte de planeamento.
+- Em L1 não é obrigatório, mas as regras de «não presumir tamanhos» e «falhar de forma segura» custam pouco quando se desenha de raiz e evitam o custo maior de corrigir depois.
+
+**O percurso.**
+1. Identificar o uso: as dependências criptográficas da aplicação, e onde cada algoritmo é usado e para quê, ficam no inventário ([`ENC-003`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc); em L2 e L3, o CBOM da [Política 11 §12](/sbd-toe/assets/policies/policy-sbom#12-cbom-inventário-criptográfico)).
+2. Escolher um ponto de troca por função e registá-lo num ADR (`ARC-004`).
+3. Desenhar os dados e os protocolos de forma a que a troca seja possível.
+4. Demonstrar a troca num teste, em L3.
+5. Migrar os dados que o mecanismo antigo protegeu.
+
+**Solução e variantes.** Cada função criptográfica material passa por um ponto onde o mecanismo se escolhe. O ponto pode ter três formas, da mais simples para a mais centralizada:
+
+| Variante | Como é | Quando serve |
+|---|---|---|
+| **Configuração da biblioteca** | O algoritmo e os parâmetros vêm da configuração da biblioteca criptográfica ou da plataforma (por exemplo, o perfil TLS do servidor, o algoritmo de assinatura dos *tokens*) | A maioria das aplicações. Não acrescenta código |
+| **Módulo criptográfico interno** | Um único módulo da aplicação expõe operações com significado («cifrar registo», «assinar documento») e esconde o algoritmo | Quando a aplicação usa a mesma função em muitos sítios ou combina primitivas |
+| **Delegação num serviço** | A operação é feita por um serviço de gestão de chaves, HSM ou serviço criptográfico da organização; a aplicação pede a operação e não escolhe o algoritmo | Quando a organização centraliza chaves e algoritmos; a troca passa a ser do dono do serviço |
+
+Não é preciso construir uma camada própria. Muitas vezes a biblioteca ou a plataforma já são o ponto de troca, e uma camada caseira só acrescentaria código criptográfico a manter; o que se exige é que trocar o algoritmo não obrigue a procurá-lo por todo o código.
+
+```mermaid
+flowchart LR
+  A[Código da aplicação] -->|"operação: cifrar, assinar, verificar"| B{"Ponto de troca<br/>(configuração, módulo ou serviço)"}
+  B -->|algoritmo e chave actuais| C[Biblioteca ou serviço criptográfico]
+  C --> D[("Dados e mensagens<br/>com id do mecanismo")]
+  D -->|"leitura: o id escolhe o mecanismo"| B
+  E[Configuração / política] --> B
+```
+
+Os dados guardados, os *tokens* e as mensagens levam o identificador do mecanismo e da chave que os produziram, num formato versionado ([`ENC-002`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc) em L3). Durante uma troca, o sistema lê os dois formatos e escreve só o novo, e os dados migram por etapas, sem decifrar tudo de uma vez. O identificador serve para escolher o mecanismo de entre os permitidos, e nunca para deixar quem envia os dados escolher o algoritmo.
+
+Contratos, registos de auditoria e documentos arquivados têm de continuar verificáveis depois de o algoritmo que os assinou deixar de ser seguro, e uma assinatura antiga só mantém valor se houver prova de que já existia antes de o algoritmo cair. Essa prova faz-se com um carimbo temporal: um serviço de carimbo temporal (RFC 3161; no eIDAS, os carimbos temporais qualificados) atesta que a assinatura existia numa data, e assim, depois de o algoritmo cair, quem verifica consegue distinguir uma assinatura de antes, com valor, de uma falsificação recente. Como o carimbo também assenta num algoritmo, que também envelhece, a prova tem de ser renovada: antes de esse algoritmo ficar fraco, o arquivo é carimbado de novo, ou re-assinado pela organização com um mecanismo actual, por cima da prova anterior. Para conjuntos grandes, o registo de evidência (RFC 4998) faz esta renovação com uma árvore de *hashes*.
+
+A re-assinatura pela organização não substitui a assinatura original de quem assinou: atesta que o documento estava no arquivo, íntegro, numa data. Quem decide os prazos de renovação é o plano do [`ENC-010`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc), quando se aplica. Se o algoritmo cair sem aviso, as assinaturas ainda sem carimbo ficam sem essa prova, e a avaliação da exposição histórica da [Política 32 §5.1](/sbd-toe/assets/policies/policy-irp#51-mecanismo-criptográfico-comprometido) tem de as tratar.
+
+Quando dois sistemas negoceiam um mecanismo (TLS, troca de chaves), a lista de mecanismos aceites é a do ponto de troca, por ordem de preferência, e um mecanismo retirado sai da lista em vez de ficar disponível «por compatibilidade». Durante a transição, uma troca de chaves híbrida, clássica e pós-quântica em conjunto, mantém a segurança se uma das duas falhar.
+
+Quando o mecanismo previsto não está disponível, a aplicação falha com um erro claro, em vez de recuar sozinha para um mecanismo mais fraco.
+
+As chaves, assinaturas e certificados pós-quânticos são maiores do que os actuais, nalguns casos muito maiores, e por isso colunas de base de dados, cabeçalhos, *frames* de protocolo, campos de *token* e limites de mensagem dimensionados para os tamanhos de hoje tornam a troca cara.
+
+Os serviços de que a criptografia depende (gestão de chaves, HSM, autoridade de certificação, fornecedor de identidade) entram no ADR com a interface e o dono, porque a aplicação não os gere mas a troca depende deles. A terminação TLS, a malha de serviços e os *gateways* também escolhem algoritmos, e essa configuração faz parte do inventário e conta para a troca tanto como o código.
+
+Num equipamento de campo, a chave ou o mecanismo que verifica o *firmware* estão muitas vezes gravados no hardware: é a raiz de confiança. Não se trocam por configuração nem por uma actualização assinada com o mecanismo que se quer abandonar, porque é esse mecanismo que valida a actualização. Por isso, a agilidade decide-se no desenho e na compra do equipamento, e há duas opções maduras:
+- **Raiz dupla.** O equipamento aceita duas chaves de verificação, de preferência com mecanismos diferentes, e a segunda fica de reserva. Se a primeira cair, uma actualização assinada com a segunda revoga-a.
+- **Assinatura de *firmware* baseada em *hash*.** A segurança destes esquemas depende só da função de *hash*, e por isso resistem à computação quântica. O NIST normalizou duas famílias com estado, LMS e XMSS (SP 800-208), pensadas para este caso: equipamentos com décadas de vida em que o código que verifica as actualizações não se pode mudar depois de instalado. Exigem gerir o estado da chave e assinar em módulo de hardware. O SLH-DSA (FIPS 205) não tem estado, mas as assinaturas são maiores.
+
+Na compra, o fornecedor declara como se troca o mecanismo da raiz de confiança ([`GOV-007`](/sbd-toe/sbd-manual/governanca-contratacao/addon/catalogo-requisitos-governanca#catálogo-gov---governação-e-contratação), em L3). O [caso prático da frota de contadores](/sbd-toe/sbd-manual/arquitetura-segura/recomendacoes-avancadas#caso-pratico-contadores-inteligentes) mostra a decisão.
+
+**Anti-padrões.**
+
+| Anti-padrão | Porque falha |
+|---|---|
+| Algoritmo escrito em constantes espalhadas pelo código | A troca exige procurar e alterar todos os sítios ao mesmo tempo |
+| Algoritmo escolhido pelos dados recebidos (o `alg` de um *token* sem lista permitida) | O atacante escolhe o mecanismo mais fraco |
+| Recuo automático para o mecanismo antigo quando o novo falha | Reabre o *downgrade* que a troca queria fechar |
+| Formatos sem identificador de mecanismo | Os dados antigos e novos não se distinguem; a migração tem de ser de uma só vez |
+| Tamanhos fixos para chaves, assinaturas ou certificados | O mecanismo novo não cabe |
+| Camada de abstracção caseira que implementa primitivas | Acrescenta código criptográfico próprio, que é o que mais se deve evitar |
+| Dependência externa sem dono conhecido | A troca fica à espera de quem ninguém sabe quem é |
+| Uma só raiz de confiança, com mecanismo vulnerável, gravada em equipamento de vida longa | A troca só se faz substituindo o equipamento no terreno |
+
+**Como se verifica.**
+- **L2:** o ADR identifica o ponto de troca de cada função criptográfica material e as dependências afectadas.
+- **L3:** o teste de troca substitui o algoritmo pelo ponto de troca e confirma que as interfaces e os dados guardados continuam a funcionar, ou que o plano de migração de dados é accionado ([US-19](./aplicacao-lifecycle#us-19)). O resultado fica registado.
+- Em todos os níveis, o SAST e a revisão confirmam que o algoritmo não é escolhido pelos dados e que não há recuo silencioso ([`ENC-003`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc)).
+
+**Requisitos e histórias ligados.**
+- Requisitos: [`ENC-003`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc) (lista de primitivas, ponto de troca, teste de troca), [`ENC-002`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc) (formatos versionados), [`ENC-007`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc) (plano para os dados quando muda o algoritmo), [`ENC-010`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc) (exposição criptográfica), `ARC-004` (ADR).
+- Histórias: [04-US-19 — Troca delimitada](./aplicacao-lifecycle#us-19), [12-US-22 — Migração de dados protegidos](/sbd-toe/sbd-manual/monitorizacao-operacoes/aplicacao-lifecycle#us-22), [05-US-17 — CBOM](/sbd-toe/sbd-manual/dependencias-sbom-sca/aplicacao-lifecycle#us-17).
+- Que algoritmos escolher: [lista de referência de primitivas](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-referencia-primitivas).
+
+### Caso prático: frota de contadores inteligentes {#caso-pratico-contadores-inteligentes}
+
+Uma empresa de distribuição de energia tem uma frota de contadores inteligentes, e cada contador fica no terreno 15 a 20 anos. O exemplo mostra a avaliação do [`ENC-010`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc) e as três capacidades, preparação, agilidade e resiliência ([explicadas aqui](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-referencia-primitivas#preparação-agilidade-e-resiliência)).
+
+Ficam no âmbito as aplicações que gerem os equipamentos (o sistema central de contadores, o servidor de actualização de *firmware* e as aplicações SCADA) e o *firmware* assinado, como artefacto de software. A rede OT e a PKI da organização ficam fora do âmbito do Manual. As normas de protocolo do sector, como a IEC 62351 (segurança de protocolos como o IEC 61850 e o DNP3), e o OCPP e a ISO 15118 nos carregadores de veículos eléctricos, dizem como cada protocolo usa a criptografia, e o Manual não lhes acrescenta obrigações.
+
+**Preparação: a avaliação do `ENC-010`.** O horizonte de planeamento é o fim de 2030, porque a organização não declarou outro. A equipa regista, por função:
+
+| Função | O que protege | Durante quanto tempo tem de valer | Mecanismo | Conclusão |
+|---|---|---|---|---|
+| Assinatura do *firmware* | Autenticidade: só *firmware* da empresa corre no contador | Enquanto o contador estiver no terreno: um contador instalado em 2027 fica até 2042–2047 | ECDSA, chave de verificação gravada no hardware | Abrangida. Migrar exige substituir o contador |
+| Comandos remotos de corte e religação | Autenticidade: só o sistema central desliga ou religa um cliente | Cada comando vale minutos, mas o contador aceita o mecanismo enquanto estiver no terreno | Assinatura ou MAC com chave estabelecida por ECDH | Abrangida. Um comando forjado no futuro corta um cliente |
+| Dados de consumo e da rede | Confidencialidade: perfis de consumo revelam hábitos das pessoas; dados de carga e topologia da rede são sensíveis durante décadas | Para lá de 2030 | Troca de chaves clássica | Abrangida pelo risco de «recolher agora, decifrar depois» |
+
+Além da confidencialidade, a propriedade crítica aqui é a autenticidade: um atacante que um dia consiga forjar assinaturas não precisa de ter guardado nada, basta-lhe que os contadores ainda aceitem o mecanismo antigo. O tempo de migração é o ciclo de substituição da frota, e a soma passa largamente o horizonte, pelo que a decisão é migrar, com plano.
+
+**Agilidade: o que se decide na compra.** A raiz de confiança dos contadores instalados está gravada no hardware, e uma actualização de *firmware* não a troca, porque a própria actualização é verificada por ela. Para os contadores já instalados, o plano combina:
+- medidas que atenuam o risco no sistema central: autenticar os comandos também na rede, e vigiar comandos e actualizações fora do padrão;
+- substituição dos contadores por ordem de exposição.
+
+Para os contadores novos, o caderno de encargos pede raiz dupla ou assinatura de *firmware* baseada em *hash* (LMS ou XMSS, NIST SP 800-208). O fornecedor declara como se troca o mecanismo da raiz de confiança ([`GOV-007`](/sbd-toe/sbd-manual/governanca-contratacao/addon/catalogo-requisitos-governanca#catálogo-gov---governação-e-contratação)). No servidor de actualização, a assinatura passa a ser feita num módulo de hardware que guarda o estado da chave.
+
+**Resiliência: se a assinatura do *firmware* cair com os contadores no terreno.** O caso segue a [Política 32 §5.1](/sbd-toe/assets/policies/policy-irp#51-mecanismo-criptográfico-comprometido):
+1. Ponto de troca: nos contadores com raiz dupla, uma actualização assinada com a chave de reserva revoga a comprometida. Nos outros não há ponto de troca: a contenção é bloquear actualizações e comandos que não venham do sistema central por canais controlados.
+2. Rotação e revogação: as chaves de assinatura afectadas são revogadas no servidor de actualização.
+3. Exposição histórica: que versões de *firmware* foram assinadas com o mecanismo? Algum contador aceitou uma imagem que não está no registo de releases? A comparação do *firmware* instalado com o registo de proveniência dá a resposta.
+4. Re-assinatura: o *firmware* é re-assinado com o mecanismo novo, para os contadores que o aceitam. Os restantes entram no plano de substituição, com prioridade.
+5. Comunicação: as notificações seguem a [Política 32 §6](/sbd-toe/assets/policies/policy-irp#6-notificação-regulatória). A distribuição de electricidade está entre os sectores do anexo I da NIS2.
+
+Neste caso as três capacidades ligam-se: a preparação deu o plano, a agilidade comprada com os contadores novos é o que permite responder ao incidente e, nos contadores antigos, que não a têm, a resposta é conter e substituir.
 
 ---
 

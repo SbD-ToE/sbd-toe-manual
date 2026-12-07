@@ -17,7 +17,7 @@ Este documento define **o que é aceitável**, **o que é proibido**, e **que va
 ## 1) Princípio base: sugestão ≠ decisão {#1-princípio-base-sugestão--decisão}
 
 Independentemente da origem, **o IaC proposto é sempre tratado como entrada não confiável**.  
-A decisão de executar (`apply`) é sempre humana e formalizada por gates e aprovações (proporcional ao risco).
+A decisão de executar (`apply`) é sempre humana e formalizada por gates e aprovações (proporcional ao risco). Com apetite AP2 ou AP3 declarado, a decisão humana pode ser a aprovação das regras de política como código ao abrigo das quais o pipeline aplica, fora das classes sensíveis ([Política 22 §2](/sbd-toe/assets/policies/policy-aprovacao-plan-iac#2-âmbito-e-obrigatoriedade)).
 
 ---
 

@@ -26,6 +26,8 @@ Esta política aplica-se a **qualquer agente AI** em uso operacional na organiza
 - Agentes de operação (remediação de alertas, *moderation*, manutenção automatizada)
 - Agentes de produto que actuam em sistemas internos por instrução de utilizador final
 
+O âmbito é o do [anexo de automatismos](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#-âmbito-e-enquadramento): agentes que executam acções, no SDLC ou no produto. O mandato de um agente não pode exceder o apetite ao risco declarado para a aplicação em que actua ([«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite)).
+
 Não está no âmbito:
 - Uso A0 (consulta sem execução), que continua coberto pela Policy 16 secções 1–10
 - Modelos AI que são parte do produto sem capacidade de tool-use externa (caem em Cap. 04 ARC-014 e cross-check AI Act)
@@ -55,8 +57,8 @@ Cada *mandate* é um documento versionado em VCS (formato Markdown ou YAML, à e
 | `identity_ref` | Workload identity / *service account* / OIDC subject | Sem reuso de credenciais humanas |
 | `owner` | Humano responsável pela operação | Necessariamente humano; com *backup* nomeado |
 | `approver` | Quem aprovou o mandate | `tech lead` (L1), `appsec + tech lead` (L2), `CISO + appsec + grc` (L3 ou A4) |
-| `kill_switch` | Procedimento + responsável + tempo máximo de efeito | Documentado e exercitável ([`REQ-AGN-003`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#req-agn)) |
-| `intent_audit_sink` | Onde aterram os *intent events* ([`REQ-AGN-004`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#req-agn)) | Sistema observável (Cap. 12) |
+| `kill_switch` | Procedimento + responsável + tempo máximo de efeito | Documentado e exercitável ([`REQ-AGN-003`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#req-agn)). Em A2+: obrigatório em L2 e L3 e sempre que o agente age em produção sem humano no passo; recomendado em L1 fora de produção |
+| `intent_audit_sink` | Onde aterram os *intent events* ([`REQ-AGN-004`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#req-agn)) | Sistema observável (Cap. 12). Em A2+: obrigatório em L2 e L3 e sempre que o agente age em produção sem humano no passo; recomendado em L1 fora de produção |
 | `review_cadence` | Quando voltamos a perguntar | A1: anual · A2: anual · A3: semestral · A4: trimestral |
 | `effective_from` / `effective_until` | Janela de validade do mandate | `effective_until` obrigatório; sem mandates "para sempre" |
 | `risk_residual` | O que esta autorização não cobre / aceita | Honesto sobre limites |
@@ -100,8 +102,8 @@ Ao activar, verificamos pré-requisitos operacionais:
 
 - [ ] Identidade efémera do agente criada (`identity_ref` resolve a workload identity real)
 - [ ] *Scope* e *tools_allowlist* configurados na infraestrutura (não apenas declarados no doc)
-- [ ] *Kill-switch* testado em sandbox/staging com cronómetro registado
-- [ ] Sink de *intent events* a receber eventos de teste
+- [ ] *Kill-switch* testado em sandbox/staging com cronómetro registado (quando o campo `kill_switch` é obrigatório, §4)
+- [ ] Sink de *intent events* a receber eventos de teste (quando o campo `intent_audit_sink` é obrigatório, §4)
 - [ ] Notificação a *owner* + *backup* configurada
 
 Sem todos os pré-requisitos, o agente fica em A1; não opera no nível pedido.

@@ -132,7 +132,7 @@ Sempre que é adicionada uma nova integração externa ou uma nova fronteira de 
 - [ ] Fluxos de dados envolvidos e classificação dos dados
 - [ ] Controlos aplicados na integração
 - [ ] Alteração ao modelo de ameaças (se aplicável)
-- [ ] Aprovação formal antes da promoção a produção
+- [ ] Aprovação formal antes da promoção a produção; uma integração externa nova ou uma fronteira de confiança nova é classe sensível e fica sempre em apetite AP1 ([«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis))
 
 ---
 
@@ -144,7 +144,7 @@ O documento de arquitetura deve ser atualizado **antes da promoção a produçã
 - [ ] Artefactos afetados (`solution-architecture.md`, `trust-boundaries.md`) atualizados
 - [ ] ADR criada se a decisão o justificar
 - [ ] Modelo de ameaças atualizado se a alteração introduzir novas superfícies ou fluxos
-- [ ] Nova versão aprovada formalmente
+- [ ] Nova versão aprovada formalmente (classe sensível: sempre em apetite AP1, [«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis))
 - [ ] Ligação ao commit ou PR que originou a alteração
 
 :::warning

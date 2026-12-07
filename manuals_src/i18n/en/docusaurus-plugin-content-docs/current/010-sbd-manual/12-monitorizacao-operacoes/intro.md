@@ -7,16 +7,16 @@ sidebar_position: 0
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/12-monitorizacao-operacoes/intro.md
-  source_sha256: 95e9292315352a3f41ceb3e2cbeab785b50db8d10ec0d3a6fe29ce2a34bc6f56
-  source_commit: 036d74010f423f247be988e4a417375c74edb9d9
-  target_sha256: ce4e8fc97c1c0f22e43d0bc2d860f06a7f9b41fe36399e859239d2ccde003b42
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: 740bf440657434f2680e8b3e2e5b7f069a9b07bceba4d9fc3fab698ab88c4a2f
+  source_sha256: 5215381f46c9337695e03f8424231e6377b7236dc9d146ddd00d63519e76ab1f
+  source_commit: 4685b7618832853e421d81ac774f22d6ae1e4572
+  target_sha256: 551f706298d55f2deec4a63c1519e5789fbedfbb99b925f6981aa29d90e39bb7
+  engine: claude-opus-5-5
+  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [basilar, capacitacao, chapter_role, cycle_iteration, lifecycle_phase, practitioner_manual, sbdtoe_sbd, traceability, validation_evaluation]
   glossary_sha256: 4e4c8a329c7550f5284f312e7fe7b7b5197dee9c019258792f558e2fc096478c
-  translated_at: 2026-09-27T07:53:57Z
-  stamped_at: 2026-09-27T07:53:57Z
+  translated_at: 2026-12-07T10:02:14Z
+  stamped_at: 2026-12-07T10:02:14Z
   reviewed_by: null
 ---
 
@@ -103,6 +103,8 @@ Even automated playbooks have **explicit limits**:
 | Baseline changes | Always manual + approval | Lateral impact on correlation |
 
 **Principle**: Automation **MUST NOT** execute irreversible actions or actions with critical operational impact without human intervention. Even in deterministic contexts, high-risk actions require approval.
+
+The boundary is the same as that of the [sensitive classes of the appetite](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis) and of Ch. 11: what is irreversible in fact and actions that touch sensitive classes (identities and permissions, network, security configuration) always keep human intervention, at any level of appetite.
 
 ---
 

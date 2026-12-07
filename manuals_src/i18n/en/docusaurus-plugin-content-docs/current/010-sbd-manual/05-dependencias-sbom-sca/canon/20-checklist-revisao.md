@@ -8,16 +8,16 @@ sidebar_label: Review Checklist
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/05-dependencias-sbom-sca/canon/20-checklist-revisao.md
-  source_sha256: 7d04b5fb7b88f91f9c71cff60206a2bd74749c5273e783fe0dcc02ac701da8f8
-  source_commit: 164fa8f66dbc4e0f4fecd02d1cfa9f37348d7da7
-  target_sha256: 56e45f1a5e1c7550810a0c88adb641ec3db27b7a2b720d352dbb57cd07c957b4
-  engine: claude-fable-5-2
+  source_sha256: 10b02534489e2b5edc96cdf46fc617b43f230699ac4ed8657750dc09078b5c1b
+  source_commit: 69dcc3578b0650f2d999604b2be62f387ef1c78d
+  target_sha256: 7f849c41426998115fc6c6c4b0fa8924b97d56052c5eccb01c78232b06f5a0b9
+  engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, chapter_role, cycle_iteration, instrument, lifecycle_phase, maturity, mcp, sbdtoe_sbd, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 1e1c1592af6e9f665439287c1fc5c79a87df1b481e9caa9098e0a46b3fda3929
-  translated_at: 2026-12-06T11:30:29Z
-  stamped_at: 2026-12-06T11:30:29Z
+  translated_at: 2026-12-06T16:36:34Z
+  stamped_at: 2026-12-06T16:36:34Z
   reviewed_by: null
 ---
 
@@ -55,7 +55,7 @@ It serves as a binary, auditable verification instrument of the **practical adop
 | Are vulnerability exceptions formalised (justification, context of use, deadline, approver, compensation) and expired ones reviewed? | ☐           |
 | Is the inventory boundary (SBOM boundary) defined and documented, with detection of emergent dependencies (unexpected delta) and an approval process? (`DEP-009`) | ☐           |
 | Is there detection of composition drift between the SBOM and the runtime, with an incident opened in the event of divergence (L3)? | ☐           |
-| Do systems with AI/ML components have an inventory of AI dependencies (models, datasets, MCP servers/tools, prompts) and an AI BOM per build (CycloneDX 1.6 `ml-bom`) linked to the SBOM? (`DEP-011`/`DEP-012`) | ☐           |
+| Do systems with AI/ML components have an inventory of AI dependencies (models, datasets, MCP servers/tools, prompts) and an AI BOM per build (CycloneDX 1.6 `ml-bom`) linked to the SBOM, or, at L1, a declared list of models, providers and MCP servers with version? (`DEP-011`/`DEP-012`) | ☐           |
 | Do the AI models have a pinned version (no `latest`/aliases), appear on a list of approved providers with a risk classification, and does a major version change trigger a new eval suite and a review of the threat model? (`DEP-013`/`DEP-014`) | ☐           |
 | Are the practices documented and traceable in the repository or pipeline? | ☐           |
 

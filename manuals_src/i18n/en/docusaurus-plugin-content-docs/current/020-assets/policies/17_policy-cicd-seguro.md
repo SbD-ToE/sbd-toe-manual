@@ -8,16 +8,16 @@ sidebar_position: 17
 translation:
   source_locale: pt
   source_path: 020-assets/policies/17_policy-cicd-seguro.md
-  source_sha256: 76e4e7a3fd4e1852ca67c15b41c82ad812695f8b53103f3bb9f4d79187615d5b
-  source_commit: b395c765b844924c07f9ab3c65eeabdc1172ae75
-  target_sha256: ce54660b395a80da55b9219eacfbfb3bd0e28480e8475885ae7d53dcf39a6f98
-  engine: claude-fable-5-2
+  source_sha256: ca654a3e038f8ae023b9ee3ec5ca081d51552c0619561fcf4dc2b46e7d7e52aa
+  source_commit: de4c87781ec54cf49f7bdaca681857af955e36f8
+  target_sha256: a52023d2335b455d3a75ec8e6d7c3c178a9aa6b120fe6b8551f49d02ac7d77ae
+  engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [framework_source_corpus, practitioner_manual, requirement_runtime, role_tech_lead, sbdtoe_sbd, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 3ab65579479763a74a25d09c08b15d3e952c3cfb3c97e236360972fe1b2e559c
-  translated_at: 2026-12-06T12:45:53Z
-  stamped_at: 2026-12-06T12:45:53Z
+  translated_at: 2026-12-07T10:02:16Z
+  stamped_at: 2026-12-07T10:02:16Z
   reviewed_by: null
 ---
 
@@ -113,7 +113,7 @@ The pipeline must implement physical or logical separation between environments 
 |---|---|---|---|
 | Separate environments with distinct credentials | Recommended | Mandatory | Mandatory |
 | Promotion to staging requires green CI + gates OK | Recommended | Mandatory | Mandatory |
-| Promotion to production requires human approval | Mandatory | Mandatory | Mandatory (dual approval) |
+| Promotion to production requires human approval (under appetite AP3, that of the criteria under which the pipeline promotes, in L3 by the same two people; [«Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-regras)) | Mandatory | Mandatory | Mandatory (dual approval) |
 | Promotion to production uses the immutable build artefact (no rebuild) | Recommended (the verified digest is mandatory: Policy 25 §3) | Mandatory | Mandatory |
 | Automatic rollback available in the event of a health check failure | Recommended | Mandatory | Mandatory |
 

@@ -8,16 +8,16 @@ sidebar_position: 39
 translation:
   source_locale: pt
   source_path: 020-assets/policies/39_policy-ai-bom-supply-chain.md
-  source_sha256: 18030447820ce432ddf952f5afb5d22ca384a0f8610a4b2e77ff652e03e209a5
-  source_commit: b8ce768a94df0281215156c8358b55b7d012b568
-  target_sha256: 8167bcf21df4bbc4bd45c17aa1b854542819f898f5a23c055b7e23b0a18f24e0
+  source_sha256: 6dd4f8c4bf877ae3b79d3ae20ec6d3b6869734968223f5000afb3ba86f0bdf0d
+  source_commit: 69dcc3578b0650f2d999604b2be62f387ef1c78d
+  target_sha256: ea9da2e9290e26a3a87c74c1b8924bec32a8c4172741b974d4a8b9b24774aadd
   engine: claude-opus-5-5
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
+  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [ai_service_vendor, audit_trail, avaliacao, cycle_iteration, esquema_regime, lifecycle_phase, llm, mcp, plain_rag, requirement_runtime, risk_level, role_tech_lead, sbdtoe_sbd, schema]
   glossary_sha256: f807e448de3465bd2d9d97a90c9450cc28e528f2c1d2f571ec97146ddfd83565
-  translated_at: 2026-09-27T09:05:47Z
-  stamped_at: 2026-09-27T09:05:47Z
+  translated_at: 2026-12-06T16:36:46Z
+  stamped_at: 2026-12-06T16:36:46Z
   reviewed_by: null
 ---
 
@@ -63,6 +63,8 @@ Operating in production with an AI model referenced by `latest` (or by a range, 
 | `providers` | AI service vendors used | Each one with `name`, `risk_classification` (L1/L2/L3), `contract_ref` |
 | `build_ref` | Reference to the *build* | Link to the main SBOM and to the *release* |
 
+At L1, when the system has AI components, a declared list, versioned in the repository, of the models, the AI service vendors and the MCP servers, each with its version, is enough. Embedded prompts, *hashes*, dataset curation and generation per *build* in this format apply from L2 onwards.
+
 ## 5. Version *pinning* — operational rules {#5-version-pinning--regras-operacionais}
 
 - **AI models**: an explicit fixed version with a hash when the AI service vendor exposes one — e.g. `claude-opus-4-7@2026-05-20#sha:…`. Semver ranges, dynamic *aliases* (`latest`, `stable`, `production`) and unversioned references are **prohibited** in any environment other than exploratory ([`DEP-013`](/sbd-toe/sbd-manual/dependencias-sbom-sca/addon/catalogo-requisitos-dependencias#dep-013)).
@@ -103,7 +105,8 @@ The same IR *runbooks* used for CVEs in dependencies apply to incidents in the A
 
 | Requirement | L1 | L2 | L3 |
 |---|---|---|---|
-| AI BOM generated per *build* (DEP-012) | Recommended | Mandatory | Mandatory |
+| Declared AI inventory: models, vendors and MCP servers, with version (DEP-011) | Mandatory | Mandatory | Mandatory |
+| AI BOM generated per *build* in a standardised format, with embedded prompts, *hash* and dataset curation (DEP-012) | — (the declared list serves as the AI BOM) | Mandatory | Mandatory |
 | Explicit *pinned* version (DEP-013) | Mandatory | Mandatory | Mandatory |
 | List of approved AI service vendors (DEP-014) | Recommended | Mandatory | Mandatory + GRC review |
 | Detailed contractual clauses | Recommended | Mandatory | Mandatory + Legal review |

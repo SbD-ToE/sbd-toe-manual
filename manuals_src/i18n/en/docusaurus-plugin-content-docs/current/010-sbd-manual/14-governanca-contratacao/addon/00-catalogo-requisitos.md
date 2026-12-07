@@ -8,16 +8,16 @@ sidebar_position: 0
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/14-governanca-contratacao/addon/00-catalogo-requisitos.md
-  source_sha256: d12e6bac128e7897389a2baf15fae85fb5af64f89bd52325471acadcf0292c24
-  source_commit: 164fa8f66dbc4e0f4fecd02d1cfa9f37348d7da7
-  target_sha256: 69a52fb280d049578b4da306db52ec4049753add859b3de0b4544251d1bb1447
-  engine: claude-fable-5-2
+  source_sha256: 9f1d5a3959512e881ab6052ce606e79b1c9b7eed6e9641acf0c09db5af7f68fb
+  source_commit: 23039fc3a6de752c4dd4fe83bd1e03261cfe9e58
+  target_sha256: e9c99456ebf61969cd0541fdc9b5350eff79a4628fc534baed39269c489a3699
+  engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, audit_trail, avaliacao, cycle_iteration, gap_family, layer, lifecycle_phase, mapping, maturity, practitioner_manual, requirement_runtime, risk_level, role_tech_lead, sbdtoe_sbd, traceability, validation_evaluation]
   glossary_sha256: 5f28ce3541d1479139075edbbb02d0cfffe0ce607541368d7b98aba8dd44cd7e
-  translated_at: 2026-12-06T11:30:47Z
-  stamped_at: 2026-12-06T11:30:47Z
+  translated_at: 2026-12-06T21:07:26Z
+  stamped_at: 2026-12-06T21:07:26Z
   reviewed_by: null
 ---
 
@@ -65,7 +65,7 @@ Requirements ensuring that security is applied with formal authority, complete t
 | GOV-004 | Formal exception management process active | ✔ | ✔ | ✔ | A formal exception process exists, documented and in use; every non-application of a control is recorded with justification, compensation, approver and deadline; unrecorded exceptions are treated as active non-compliance; the process covers the complete chain of authority. |
 | GOV-005 | Exceptions with validity, monitoring and mandatory revalidation | - | ✔ | ✔ | All active exceptions have a defined expiry date; an alert mechanism exists before expiry; expired exceptions without renewal are treated as non-compliance; the list of active exceptions is reviewed in each audit cycle. |
 | GOV-006 | Security clauses proportional to risk in contracts with third parties | ✔ | ✔ | ✔ | Contracts with suppliers, outsourcing and contractors include security clauses proportional to the risk level; clauses reviewed at renewals; evidence of the clauses applied available per active contract. |
-| GOV-007 | Formal supplier validation before onboarding | ✔ | ✔ | ✔ | Suppliers with access to data, code or pipelines are validated with a questionnaire or checklist before onboarding; validation proportional to risk (L3: SBOM, incident SLA, formal right to audit); validation record retained and traceable. |
+| GOV-007 | Formal supplier validation before onboarding | ✔ | ✔ | ✔ | Suppliers with access to data, code or pipelines are validated with a questionnaire or checklist before onboarding; validation proportional to risk (L3: SBOM, incident SLA, formal right to audit); validation record retained and traceable. At L3, the supplier also delivers the CBOM or a cryptographic declaration of what it supplies and, when it supports a function covered by the `ENC-010`, its migration plan. At L3, when purchasing long-lived equipment or components, the supplier also declares how the root-of-trust mechanism is swapped (for example, the one that verifies the *firmware* signature). |
 | GOV-008 | Organisational traceability of security decisions per application | - | ✔ | ✔ | A consolidated record per application exists that links: risk classification → requirements applied → approved exceptions → validated suppliers → security owner; record updated at each relevant release or change of risk; available for audit. |
 | GOV-009 | Evidence of decisions traceable, referenceable and retained | ✔ | ✔ | ✔ | Every risk decision or exception has referenceable evidence artefacts (ticket, note, GRC record, ADR or equivalent); the chain of authority - who requested, who assessed, who approved - is verifiable; evidence retained for the period defined in policy. |
 | GOV-010 | Continuous validation cycle and periodic compliance review | - | ✔ | ✔ | Periodic review cycle defined by asset type (L3 applications: quarterly; L2: half-yearly; suppliers: annual, half-yearly at L3 and upon a critical event); reviews produce traceable evidence; identified deviations generate corrective actions with a defined owner and deadline. |

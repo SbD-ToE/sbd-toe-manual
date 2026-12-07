@@ -49,6 +49,8 @@ Operar em produção com modelo AI referenciado por `latest` (ou range, ou alias
 | `providers` | Fornecedores de serviços de IA utilizados | Cada um com `name`, `risk_classification` (L1/L2/L3), `contract_ref` |
 | `build_ref` | Referência ao *build* | Ligação ao SBOM principal e ao *release* |
 
+Em L1, quando o sistema tem componentes AI, basta uma lista declarada e versionada no repositório com os modelos, os fornecedores de serviços de IA e os MCP servers, cada um com a versão. Os prompts embebidos, os *hashes*, a curadoria de datasets e a geração por *build* neste formato aplicam-se a partir de L2.
+
 ## 5. Version *pinning* — regras operacionais {#5-version-pinning--regras-operacionais}
 
 - **Modelos AI**: versão fixa explícita com hash quando o fornecedor de serviços de IA o exponha — ex.: `claude-opus-4-7@2026-05-20#sha:…`. Ranges semver, *aliases* dinâmicos (`latest`, `stable`, `production`) e referências sem versão são **proibidos** em qualquer ambiente além de exploratório ([`DEP-013`](/sbd-toe/sbd-manual/dependencias-sbom-sca/addon/catalogo-requisitos-dependencias#dep-013)).
@@ -89,7 +91,8 @@ Os mesmos *runbooks* IR que usa-se para CVE em dependências aplicam-se a incide
 
 | Requisito | L1 | L2 | L3 |
 |---|---|---|---|
-| AI BOM gerado por *build* (DEP-012) | Recomendado | Obrigatório | Obrigatório |
+| Inventário AI declarado: modelos, fornecedores e MCP servers, com versão (DEP-011) | Obrigatório | Obrigatório | Obrigatório |
+| AI BOM gerado por *build* em formato standardizado, com prompts embebidos, *hash* e curadoria de datasets (DEP-012) | — (a lista declarada faz as vezes de AI BOM) | Obrigatório | Obrigatório |
 | Versão *pinned* explícita (DEP-013) | Obrigatório | Obrigatório | Obrigatório |
 | Lista de fornecedores de serviços de IA aprovados (DEP-014) | Recomendado | Obrigatório | Obrigatório + revisão GRC |
 | Cláusulas contratuais detalhadas | Recomendado | Obrigatório | Obrigatório + revisão Legal |

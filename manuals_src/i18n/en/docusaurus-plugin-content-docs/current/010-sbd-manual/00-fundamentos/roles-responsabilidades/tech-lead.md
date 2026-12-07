@@ -8,16 +8,16 @@ sidebar_position: 9.5
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/00-fundamentos/roles-responsabilidades/tech-lead.md
-  source_sha256: bb09a2cce82260319ee2b77e4b8a39c8f207f897917eef4c9b6ca2d6a218b736
-  source_commit: 75f772e7aac56be4d81b24dfcaf13dae7a253c49
-  target_sha256: affb08d516e09c172a5785c999c0db419ee74d8e8b8e81d385a2928cc9e7e28b
+  source_sha256: 81a000bc56c3bb99bbc9cf848b9a4c0c22e68b95eb513c8953dade0c3dfec7c8
+  source_commit: 7684f5b2b21f033cd7595572e2ecc00cab926d6d
+  target_sha256: 3b2a36f948bb2c112e71466b8da7409a3b817e485627f36f69d0813aa38c48be
   engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, chapter_role, eu_ai_high_risk_system, eu_ai_human_oversight, eu_ai_system, practitioner_manual, risk_level, role_tech_lead, sbdtoe_sbd, slug_threat_modeling, validation_evaluation]
   glossary_sha256: fc77abda3d9d86a9a686f62fa3a5dfda02f550a366030af49b8a260ad27bd97f
-  translated_at: 2026-11-28T11:32:57Z
-  stamped_at: 2026-11-28T11:32:57Z
+  translated_at: 2026-12-07T09:36:22Z
+  stamped_at: 2026-12-07T09:36:22Z
   reviewed_by: null
 ---
 
@@ -74,6 +74,12 @@ Validate **dependency findings and exceptions before go-live** and document the 
 
 **User Stories:**
 - [US-05: Release validation (go/no-go)](/sbd-toe/sbd-manual/dependencias-sbom-sca/aplicacao-lifecycle#us-05---validação-de-release-gono-go) - Documented go/no-go decision (with the approvers of Policy 26 §4.1)
+
+### Ch. 06 - Secure Development {#cap-06---desenvolvimento-seguro}
+Ensure that PRs written by agents have review independent of the author.
+
+**User Stories:**
+- [US-18: Independent review of a PR written by an agent](/sbd-toe/sbd-manual/desenvolvimento-seguro/aplicacao-lifecycle#us-18) - Reviewer independent of the agent; protected branch against approval and *merge* by the agent
 
 ### Ch. 10 - Security Testing {#cap-10---testes-de-segurança}
 Receive escalations of triage conflicts and **co-approve overrides at L3** (dual approval with AppSec Engineer).

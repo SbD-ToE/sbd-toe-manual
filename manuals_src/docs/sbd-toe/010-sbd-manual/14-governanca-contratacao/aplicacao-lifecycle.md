@@ -273,7 +273,7 @@ Como **Procurement Officer**, quero **executar o fluxo formal de validação de 
 - [ ] Análise técnica por AppSec Engineer documentada  
 - [ ] Decisão formalizada (Aprovação / Rejeição / Exceção) registada em GRC  
 - [ ] Owner de Fornecedor designado e notificado  
-- [ ] Em L3: aprovação condicionada a SBOM (software desenvolvido), SLA de notificação de incidentes e cláusula de direito formal de auditoria (GOV-007; Política 33 §3.1, §4.1 e §4.2)  
+- [ ] Em L3: aprovação condicionada a SBOM (software desenvolvido), CBOM ou declaração criptográfica do que fornece (e, se sustenta uma função abrangida pelo `ENC-010`, o seu plano de migração), SLA de notificação de incidentes e cláusula de direito formal de auditoria (GOV-007; Política 33 §3.1, §4.1 e §4.2)  
 
 :::
 
@@ -282,7 +282,7 @@ Como **Procurement Officer**, quero **executar o fluxo formal de validação de 
 **Proporcionalidade.**  
 | L1 | L2 | L3 |
 |----|----|----|
-| Obrigatório (questionário ou checklist) | Obrigatório | Obrigatório + SBOM, SLA de notificação de incidentes e direito formal de auditoria |
+| Obrigatório (questionário ou checklist) | Obrigatório | Obrigatório + SBOM, CBOM ou declaração criptográfica, SLA de notificação de incidentes e direito formal de auditoria |
 
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
@@ -603,7 +603,7 @@ Como **Procurement Officer + AppSec Engineer**, quero **reavalia e reaprovar for
 **Critérios de aceitação (BDD).**  
 - **Dado** um fornecedor ativo com contrato vigente  
   **Quando** chega data de revisão agendada (calendário) ou evento crítico ocorre (incidente, CVE crítico, mudança SLA)  
-  **Então** fornecedor é reavaliado com questionário atualizado, evidência técnica validada (SBOM, SLA compliance, mudanças) e decisão é formalizada  
+  **Então** fornecedor é reavaliado com questionário atualizado, evidência técnica validada (SBOM e, em L3, CBOM ou declaração criptográfica; SLA compliance; mudanças) e decisão é formalizada  
 
 **Critérios de aceitação (DoD).**  
 - [ ] Calendário de revisão de fornecedores definido e comunicado (anual para L1 e L2, semestral para L3, ou por evento crítico)  
@@ -1113,6 +1113,58 @@ Como **AppSec Engineer**, com o **GRC / Compliance**, quero publicar um canal de
 - [Catálogo de Requisitos de Governação (GOV-015)](/sbd-toe/sbd-manual/governanca-contratacao/addon/catalogo-requisitos-governanca)
 - [Política de Estratégia de Testes (§4.3)](/sbd-toe/assets/policies/policy-estrategia-testes#43-slas-de-triagem-e-resolução)
 
+
+---
+
+### US-24 - Dependências criptográficas de fornecedores e serviços externos {#us-24}
+
+Parte da criptografia de que uma aplicação depende está fora do seu código, no serviço de gestão de chaves, no fornecedor de identidade, na autoridade de certificação ou no software de um fornecedor. A aplicação não gere essas infraestruturas, mas depende delas e tem de saber quem responde por elas.
+
+**Contexto.** O [`ENC-003`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc) pede os serviços criptográficos externos identificados desde L1. O [`GOV-007`](/sbd-toe/sbd-manual/governanca-contratacao/addon/catalogo-requisitos-governanca#catálogo-gov---governação-e-contratação) pede, em L3, o CBOM ou uma declaração criptográfica do fornecedor e, quando ele sustenta uma função abrangida pelo `ENC-010`, o seu plano de migração. A política criptográfica da organização, a sua PKI e os seus HSM ficam fora do âmbito do Manual: a aplicação identifica a dependência, a interface e o dono, e entrega essa informação ao programa de migração da organização.
+
+:::userstory
+**História.**
+Como **Procurement Officer**, com o **AppSec Engineer**, quero obter dos fornecedores e serviços externos a informação criptográfica de que a aplicação depende e, em L3, o CBOM ou uma declaração criptográfica e o plano de migração quando aplicável, para que as dependências fora do controlo da equipa tenham dono e não travem a transição.
+
+**Critérios de aceitação (BDD).**
+- **Dado** um serviço criptográfico externo de que a aplicação depende
+  **Quando** é identificado
+  **Então** fica registado com a interface usada e o dono
+- **Dado** a validação de um fornecedor numa aplicação L3
+  **Quando** decorre o onboarding ou a reavaliação
+  **Então** o fornecedor entrega o CBOM ou uma declaração criptográfica do que fornece e, quando sustenta uma função abrangida pelo `ENC-010`, o seu plano de migração
+- **Dado** uma declaração do fornecedor
+  **Quando** é avaliada
+  **Então** distingue-se o que é declarado do que foi verificado, e a decisão fica registada
+- **Dado** a compra de equipamentos ou componentes de vida longa com raiz de confiança em hardware, numa aplicação L3
+  **Quando** o fornecedor é avaliado
+  **Então** declara como se troca o mecanismo da raiz de confiança (por exemplo, raiz dupla ou assinatura de *firmware* baseada em *hash*), e a resposta entra na decisão de compra
+
+**Checklist.**
+- [ ] Serviços criptográficos externos com interface e dono identificados (L1+)
+- [ ] Em L3: CBOM ou declaração criptográfica do fornecedor
+- [ ] Em L3: plano de migração do fornecedor quando sustenta uma função do `ENC-010`
+- [ ] Em L3: declaração de como se troca o mecanismo da raiz de confiança, na compra de equipamentos ou componentes de vida longa
+- [ ] Declarado e verificado distinguidos no registo de validação
+- [ ] Informação entregue ao programa de migração da organização, quando existe
+
+:::
+
+**Artefactos & evidências.** Registo das dependências criptográficas externas com dono; CBOM ou declaração criptográfica do fornecedor (L3); plano de migração do fornecedor (L3, quando aplicável).
+
+**Proporcionalidade L1–L3.**
+| L1 | L2 | L3 |
+|----|----|----|
+| Dependências externas identificadas com dono | Idem, no CBOM | Idem + CBOM ou declaração criptográfica do fornecedor e plano de migração quando aplicável; troca da raiz de confiança declarada nos equipamentos de vida longa |
+
+**Integração no SDLC.**
+| Fase | Trigger | Responsável | SLA |
+|------|---------|-------------|-----|
+| Pré-onboarding | Contratação ou renovação de fornecedor com função criptográfica | Procurement Officer + AppSec Engineer | Antes do onboarding |
+| Revisão periódica | Reavaliação do fornecedor ou revisão do plano do `ENC-010` | AppSec Engineer | Na reavaliação |
+
+**Ligações úteis.** [US-06 — Validação de fornecedores](#us-06---execução-de-fluxo-formal-de-validação-de-fornecedores) · [Política 33 — Contratação Segura](/sbd-toe/assets/policies/policy-contratacao-segura) · [Política 11 §12 — CBOM](/sbd-toe/assets/policies/policy-sbom#12-cbom-inventário-criptográfico)
+
 ---
 
 ## 📦 Artefactos esperados {#-artefactos-esperados}
@@ -1144,9 +1196,10 @@ Como **AppSec Engineer**, com o **GRC / Compliance**, quero publicar um canal de
 | Exceções formais com alçadas | Obrigatório (registo formal; alçada da Política 05 §6) | Obrigatório | Obrigatório |
 | Cláusulas contratuais | Obrigatório (cláusulas mínimas) | Obrigatório; notificação prévia de alterações recomendada (SaaS e API) | Obrigatório + auditorias; notificação prévia de alterações recomendada (SaaS e API) |
 | Validação contínua de fornecedores | Opcional | Obrigatório (anual) | Obrigatório |
+| Dependências criptográficas de fornecedores (US-24) | Identificadas, com dono | Idem, no CBOM | Idem + CBOM ou declaração criptográfica e plano de migração quando aplicável; troca da raiz de confiança declarada nos equipamentos de vida longa |
 | Rastreabilidade organizacional | Básico | Obrigatório | Obrigatório |
 | KPIs de governação | Obrigatório (básico: KPIs mínimos de conformidade e reporte anual, Política 35 §2) | Obrigatório | Obrigatório |
-| Fluxo formal de validação fornecedores | Obrigatório (questionário ou checklist) | Obrigatório | Obrigatório + SBOM, SLA de notificação de incidentes e direito formal de auditoria |
+| Fluxo formal de validação fornecedores | Obrigatório (questionário ou checklist) | Obrigatório | Obrigatório + SBOM, CBOM ou declaração criptográfica, SLA de notificação de incidentes e direito formal de auditoria |
 | Revisão contínua de exceções | Básico | Obrigatório | Obrigatório |
 | Repositório de conformidade por app | Básico | Obrigatório | Obrigatório |
 | Designação formal de owners de segurança | Obrigatório | Obrigatório | Obrigatório |

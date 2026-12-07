@@ -8,16 +8,16 @@ sidebar_position: 4
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/00-fundamentos/roles-responsabilidades/devops-sre.md
-  source_sha256: e6167ede72b9857a1a56716b6b42e1e5de4b7834ae189a1896d66a5d4c313b16
-  source_commit: f246de925fde5782cb30a0844e01c302e7c3c5d0
-  target_sha256: 2ea4e76f71a124818ed9a6ef4f9fa5d70dbe6e7909f7f3688fec9cd9ef9dc025
+  source_sha256: e4897fed8427dac221ee68d4edeaad9af52f69ea28b9ecb49e91aa4222e96d34
+  source_commit: 7684f5b2b21f033cd7595572e2ecc00cab926d6d
+  target_sha256: 8951025993b95cb610d65feb19ed3530f19019b878cc2184b194e7506f3ea7dd
   engine: claude-opus-5-5
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
+  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [avaliacao, chapter_role, deterministic, dora_digital_operational_resilience, framework_source_corpus, provenance, sbdtoe_sbd, slug_threat_modeling, threat, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 1ce65131643e0be4e56099c48d55ad06c2a0a39e64a8127677af165e69fa281b
-  translated_at: 2026-11-27T19:36:44Z
-  stamped_at: 2026-11-27T19:36:44Z
+  translated_at: 2026-12-07T09:36:21Z
+  stamped_at: 2026-12-07T09:36:21Z
   reviewed_by: null
 ---
 
@@ -85,6 +85,7 @@ Automate **SBOM generation and management**, integrating dependency vulnerabilit
 - [US-08: Update automation with impact assessment](/sbd-toe/sbd-manual/dependencias-sbom-sca/aplicacao-lifecycle#us-08---automação-da-atualização-com-avaliação-de-impacto) - Automated secure PRs
 - [US-10: Inventory and SBOM per Build](/sbd-toe/sbd-manual/dependencias-sbom-sca/aplicacao-lifecycle#us-10---inventário-e-sbom-por-build) - Signed SBOM per artefact
 - [US-11: Alerts on Vulnerabilities in Components in Use](/sbd-toe/sbd-manual/dependencias-sbom-sca/aplicacao-lifecycle#us-11---alertas-sobre-vulnerabilidades-em-componentes-usados) - Proactive notifications
+- [US-17: Cryptographic dependencies identified and CBOM per version](/sbd-toe/sbd-manual/dependencias-sbom-sca/aplicacao-lifecycle#us-17) - Cryptographic libraries and services identified; CBOM linked to the SBOM from L2
 
 ### Ch. 06 - Secure Development {#cap-06---desenvolvimento-seguro}
 Integrate **linters and SAST into the pipeline** to detect failures early and generate continuous evidence of compliance.
@@ -103,6 +104,7 @@ Design **pipelines with scanners, gates and release signatures**, ensuring that 
 - [US-05: Runner isolation](/sbd-toe/sbd-manual/cicd-seguro/aplicacao-lifecycle#us-05---isolamento-de-runners) - Ephemeral, segregated runners
 - [US-06: Signing and provenance](/sbd-toe/sbd-manual/cicd-seguro/aplicacao-lifecycle#us-06---assinatura-e-proveniência) - Trust in artefacts
 - [US-13: Base image integrity validation](/sbd-toe/sbd-manual/cicd-seguro/aplicacao-lifecycle#us-13---validação-de-integridade-de-imagens-base) - Supply chain protection
+- [US-24: Agent that changes the pipeline or its own *guardrails*](/sbd-toe/sbd-manual/cicd-seguro/aplicacao-lifecycle#us-24) - Sensitive class: human review; agent without direct write access
 
 ### Ch. 08 - IaC {#cap-08---iac}
 Apply **policy enforcement** in IaC with *policy-as-code*, validating compliance before deployment.
@@ -115,6 +117,7 @@ Apply **policy enforcement** in IaC with *policy-as-code*, validating compliance
 - [US-09: Signing and Provenance of IaC artefacts](/sbd-toe/sbd-manual/iac-infraestrutura/aplicacao-lifecycle#us-09---assinatura-e-proveniência-de-artefactos-iac) - End-to-end integrity
 - [US-10: Secrets and identity management for IaC](/sbd-toe/sbd-manual/iac-infraestrutura/aplicacao-lifecycle#us-10---gestão-de-segredos-e-identidades-para-iac) - OIDC with least-privilege permissions
 - [US-12: Rollback and destroy safeguard](/sbd-toe/sbd-manual/iac-infraestrutura/aplicacao-lifecycle#us-12---rollback-e-salvaguarda-de-destroy) - Restore points
+- [US-20: Agent that applies IaC](/sbd-toe/sbd-manual/iac-infraestrutura/aplicacao-lifecycle#us-20) - `apply` only through the pipeline; IAM, network and `destroy` always with human approval
 
 ### Ch. 09 - Containers and Images {#cap-09---containers-e-imagens}
 Run vulnerability scanners on every build, validate executions against formal policies (OPA/Kyverno), generate SBOM automatically, enforce a registry allowlist and SHA256 digests, prohibit static credentials, apply minimal RBAC and NetworkPolicy, maintain the Golden Images catalogue.
@@ -158,6 +161,7 @@ Configure production environments with **continuous monitoring** and coordinate 
 - [US-07: Log Security and Integrity](/sbd-toe/sbd-manual/monitorizacao-operacoes/aplicacao-lifecycle#us-07---segurança-e-integridade-de-logs) - WORM retention + restricted access
 - [US-08: SIEM Integration and Event Normalisation](/sbd-toe/sbd-manual/monitorizacao-operacoes/aplicacao-lifecycle#us-08---integração-com-siem-e-normalização-de-eventos) - Parsing and normalisation
 - [US-19: Backups with tested restore and recovery objectives](/sbd-toe/sbd-manual/monitorizacao-operacoes/aplicacao-lifecycle#us-19---cópias-de-segurança-com-restauro-testado-e-objetivos-de-recuperação) - Restore tested against the RTO and the RPO
+- [US-22: Migration of cryptographically protected data](/sbd-toe/sbd-manual/monitorizacao-operacoes/aplicacao-lifecycle#us-22) - Plan for stored data when the algorithm changes, including backups
 
 ---
 

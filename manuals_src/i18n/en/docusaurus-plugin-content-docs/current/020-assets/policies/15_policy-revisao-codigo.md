@@ -8,16 +8,16 @@ sidebar_position: 15
 translation:
   source_locale: pt
   source_path: 020-assets/policies/15_policy-revisao-codigo.md
-  source_sha256: ca8a626c244e69dc4f2f8ffe77d6dcf28fb8a497d842799b9ce4fc707df2c3b7
-  source_commit: 669654884169f1058b227d223ba42a39de00e399
-  target_sha256: 6b0398a71711bea2bf13bf6ff435cc8ca1f48d33b2adba71491cbf8728689cab
-  engine: claude-fable-5-2
+  source_sha256: 7d51345011d491ca9262ebb72ff2bb2264f4e36c7016e1c199a836fd985f39a5
+  source_commit: 1859b923f6fcd88feceb1d91d9e3b07fed66d6e5
+  target_sha256: ea4fdc1005b9d3d58ccb2c41997bfe3c8b4baf0d8b996e6c99e970ce9790a4b3
+  engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, discipline, provenance, role_tech_lead, sbdtoe_sbd, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 1242300918c450ee45119d249cdb72a718ed02c0fb103efc0f0427408fc75e6a
-  translated_at: 2026-12-06T12:30:19Z
-  stamped_at: 2026-12-06T12:30:19Z
+  translated_at: 2026-12-07T11:28:02Z
+  stamped_at: 2026-12-07T11:28:02Z
   reviewed_by: null
 ---
 
@@ -53,6 +53,16 @@ The objective of this policy is to ensure that:
 | **Change to the `tools_allowlist` or *scopes* of an AI agent** | Mandatory + AppSec | Mandatory + AppSec | Mandatory + AppSec + GRC |
 | **AI agent mandate** (Policy 38) | Tech Lead approval | Tech Lead + AppSec approval | Tech Lead + AppSec + GRC approval; A4 with `CISO` |
 
+This table and the following sections describe AP1 appetite, the default level, in which each change is reviewed by the reviewers in the table. The sensitive classes always stay under this rule and are defined in a single place, the [automation annex](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis). From this table, the following fall within them:
+- authentication, authorisation and sessions;
+- handling of sensitive data or PII, when the change changes the processing of personal data; credentials and secrets come in through security configuration;
+- security configuration;
+- IaC with security impact;
+- new external integration;
+- changes to the pipeline, to prompts and agent files, to `tools_allowlist` or *scopes* and to mandates, which are the criteria, the pipeline and the *guardrails*.
+
+Business logic does not fall within them. When the application has declared AP2 or AP3 appetite for it, with the required preparation, the review of each PR is done as the annex says: a human reviews the sample and the exceptions (AP2), or independent verification decides with approved criteria and a human reviews the sample afterwards (AP3). The prohibition of self-review (§5.2) remains: whoever writes never verifies, whether a person or an agent.
+
 > 📌 **On prompts and *skill files* as code.** These artefacts decide what the assistant knows, which *tools* it can invoke and how it interacts with the organisation. They are treated with the same review discipline that applies to code — including *secret scanning* and heightened attention to changes to `tools_allowlist`/*scopes*. See the operational detail in [Ch. 06 — Prompts as code](/sbd-toe/sbd-manual/desenvolvimento-seguro/addon/genia-e-seguranca#prompts-como-codigo) and in [Policy 38 — AI Agent Mandates](./policy-mandates-agentes).
 
 ---
@@ -87,7 +97,8 @@ Each PR must be assessed against the following control points. The checklist mus
 - [ ] Logging without exposure of sensitive data
 
 ### 3.6 Cryptography and communications {#36-criptografia-e-comunicações}
-- [ ] Cryptographic algorithms approved by the organisation (no MD5, SHA-1, DES, RC4)
+- [ ] Cryptographic algorithms approved by the organisation in security functions (no MD5, SHA-1 as a digest function, DES, RC4 for confidentiality, integrity against an adversary, authentication, signing, key exchange and derivation, password *hashing* or generation of unpredictable values); a use with no security function (*checksum* against accidental corruption, *cache*, ETag) is marked in the code and still does not support any security decision ([`ENC-003`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc))
+- [ ] The algorithm is not chosen by received data (for example, the `alg` of a *token*) and there is no silent fallback to a weaker mechanism
 - [ ] External communications over TLS; no disabled certificate validation
 
 ### 3.7 Patterns and anti-patterns {#37-padrões-e-anti-patterns}

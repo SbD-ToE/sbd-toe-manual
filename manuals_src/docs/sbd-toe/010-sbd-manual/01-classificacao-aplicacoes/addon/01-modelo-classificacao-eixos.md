@@ -116,16 +116,22 @@ A manutenção da classificação original **só é aceitável** quando exista:
 - controlo explícito dos outputs automatizados;
 - evidência suficiente de que os atributos do risco não foram alterados.
 
+### 🔐 Exposição criptográfica {#-exposição-criptográfica}
+
+Pela mesma razão, a criptografia que a aplicação usa não é um eixo. Usar RSA ou curvas elípticas, que um dia serão vulneráveis a computação quântica, não sobe a classificação; o que conta é se a informação protegida tem de continuar protegida para lá do horizonte de planeamento da organização. Quando tem, aplica-se o [`ENC-010`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc) em qualquer nível: uma avaliação registada e um plano de transição, sem alterar E, D ou I. A avaliação faz-se no momento da classificação, com a informação da própria aplicação ([Cap. 02 US-22](/sbd-toe/sbd-manual/requisitos-seguranca/aplicacao-lifecycle#us-22)).
+
 ### 🔎 Orientação prática mínima {#-orientação-prática-mínima}
 
 | Situação observada                                                                 | Ajuste esperado |
 |-----------------------------------------------------------------------------------|-----------------|
 | Integração com serviços externos de automação ou IA                                | Avaliar E       |
 | Envio de dados pessoais, regulados ou IP em prompts, contexto ou artefactos        | D ≥ 2           |
-| Execução automática de código, infraestrutura ou decisões sem revisão humana       | I = 3           |
+| Execução automática de código, infraestrutura ou decisões sem revisão humana nem a preparação do apetite declarado | I = 3 |
 | Resultados não determinísticos aceites como evidência final                        | I = 3           |
 
 > 📌 Esta orientação é prescritiva quanto à necessidade de avaliação, não quanto ao resultado final, que deve ser sempre contextual e documentado.
+
+> Uma aplicação que declarou apetite AP2 ou AP3, com a preparação exigida ([anexo de automatismos, «Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite)), não sobe para I = 3 só por isso, porque a preparação faz o papel da revisão que falta à execução automática. A classificação continua a reflectir o impacto real da aplicação.
 
 ---
 

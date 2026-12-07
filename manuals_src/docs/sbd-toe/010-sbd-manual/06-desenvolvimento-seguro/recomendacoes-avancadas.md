@@ -138,7 +138,7 @@ Aplicações que **integram LLMs** (interfaces conversacionais, RAG, agentes com
 - **Sanitização de output ao destino de renderização** — outputs LLM colocados em HTML são vector de XSS persistente; aplicar VAL-008 (codificação contextual; ver Cap. 02 §VAL) ao output do modelo como se fosse user input não confiável.
 - **Rate limiting agressivo por sessão** — prompt injection requer múltiplas iterações em muitos casos; thresholds devem distinguir uso normal de tentativas de exploração.
 - **Logging completo de inputs e outputs do modelo** — com sanitização de PII; ver Cap. 12 §OPS-011 para framing observability.
-- **Aprovação humana out-of-band para tool calls com impacto crítico** — em agentes autónomos, qualquer acção write/mutativa (delete, transfer, send, deploy) deve exigir confirmação explícita; arquitectura associada em Cap. 04 §AI/ML.
+- **Aprovação humana out-of-band para tool calls com impacto crítico** — em agentes autónomos, qualquer acção write/mutativa (delete, transfer, send, deploy) deve exigir confirmação explícita, segundo o grau de autonomia (em A3, *revert* automático e notificação; em A4, auditoria periódica; [Política 16 §11.2](/sbd-toe/assets/policies/policy-uso-ferramentas-apoio#112-regras-operacionais-para-a2)); arquitectura associada em Cap. 04 §AI/ML.
 
 ### Catálogos relevantes {#catálogos-relevantes}
 
@@ -146,6 +146,13 @@ Aplicações que **integram LLMs** (interfaces conversacionais, RAG, agentes com
 - **MITRE ATLAS** techniques relevantes: `AML.T0051.001` Indirect Prompt Injection, `AML.T0086` Exfiltration via AI Agent Tool Invocation, `AML.T0069.002` System Prompt extraction.
 
 > Estas práticas complementam (não substituem) os requisitos VAL- (input validation) e ENC- (output encoding) do Cap. 02. Em particular, **VAL-008** (codificação de output em renderização anti-XSS) aplica-se a outputs LLM colocados em superfícies renderizadas (HTML, terminal, logs).
+
+## 12. ✅ Criptografia no código {#12--criptografia-no-código}
+
+- **Não inventar primitivas.** Usar as bibliotecas criptográficas aprovadas e as suas APIs de alto nível; nunca implementar algoritmos, modos ou esquemas de assinatura à mão.
+- **Algoritmos na configuração.** O algoritmo escolhe-se num ponto de troca ([Cap. 04 — padrão Ponto de troca criptográfico](/sbd-toe/sbd-manual/arquitetura-segura/recomendacoes-avancadas#ponto-de-troca-criptografico)), e não em constantes espalhadas pelo código.
+- **Nunca deixar os dados escolherem o algoritmo.** O campo `alg` de um *token* ou o identificador de algoritmo numa mensagem validam-se contra uma lista permitida.
+- **Marcar o uso sem função de segurança.** Um MD5 usado como chave de *cache* ou *checksum* contra corrupção acidental fica marcado no código, pelo parâmetro da biblioteca ou por comentário, para que o SAST e a revisão o distingam de um erro ([`ENC-003`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc); [lista de referência](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-referencia-primitivas#uso-sem-função-de-segurança)).
 
 ---
 

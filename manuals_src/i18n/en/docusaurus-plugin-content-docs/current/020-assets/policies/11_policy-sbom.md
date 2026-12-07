@@ -8,16 +8,16 @@ sidebar_position: 11
 translation:
   source_locale: pt
   source_path: 020-assets/policies/11_policy-sbom.md
-  source_sha256: bf4c3854c670289d5a57dd6adbaf6b959afdff5aa943871a38632593677b51cb
-  source_commit: 47de65cc40f594cc7001975900e1e36853ad3674
-  target_sha256: 5ddab527022c32804fe81fc9d6483b9729b267a22e846d6d1e40362292805f4e
-  engine: claude-fable-5-2
+  source_sha256: fdb74a83006c1a8f9dcfbf98f1a11867d0493c91259901968d74640d404bcc32
+  source_commit: 563e8625e74ce3a8d89aa9bb6da9c8d2464fdd9b
+  target_sha256: 488e12903742bd98b5a96d72c1be6b74f90b236fec4e78ceae5367c40e611cbb
+  engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
-  glossary_keys: [ai_service_vendor, cra_pde, cra_support_period, discipline, eu_market_surveillance_authority, eu_placing_on_market, framework_source_corpus, layer, mcp, practitioner_manual, provenance, requirement_runtime, sbdtoe_sbd, traceability, verificacao_check, verification_taxonomy]
-  glossary_sha256: 397ec8b9d83c2b41e1051072fcb4652dd075845def344eb9303d068a588f6b38
-  translated_at: 2026-11-30T15:40:07Z
-  stamped_at: 2026-11-30T15:40:07Z
+  glossary_keys: [ai_service_vendor, avaliacao, cra_pde, cra_support_period, discipline, eu_market_surveillance_authority, eu_placing_on_market, framework_source_corpus, layer, mcp, mcp_reading_programa, practitioner_manual, programme_line, provenance, requirement_runtime, sbdtoe_sbd, traceability, verificacao_check, verification_taxonomy]
+  glossary_sha256: e9f550ac6cf2bd08bf83b807f281373d3d0d5e4ecf4cc322e61e0f09322200b7
+  translated_at: 2026-12-07T11:28:00Z
+  stamped_at: 2026-12-07T11:28:00Z
   reviewed_by: null
 ---
 
@@ -54,7 +54,7 @@ This policy applies to all builds that produce artefacts intended for test, pre-
 
 | Format | Minimum version | Notes |
 |---|---|---|
-| **CycloneDX** | 1.4 | Preferred format; native support in Trivy, Syft, cdxgen |
+| **CycloneDX** | 1.4 (1.6 when the document includes the CBOM, §12, or the AI BOM, §11) | Preferred format; native support in Trivy, Syft, cdxgen |
 | **SPDX** | 2.3 | Accepted; interoperable with audit tools |
 
 SBOMs must be produced in JSON or XML format. Proprietary formats are not accepted as substitutes.
@@ -207,8 +207,8 @@ In addition to the fields common to all components:
 
 | Level | AI BOM generation | Notes |
 |---|---|---|
-| L1 | Recommended | Simple format acceptable |
-| L2 | Mandatory | Standard format (CycloneDX 1.6 `ml-bom` preferred) |
+| L1 | Mandatory when there are AI components | Declared list of models, vendors and MCP servers, with version, in a free format (`DEP-011`, `DEP-012`) |
+| L2 | Mandatory | Standard format per *build* (CycloneDX 1.6 `ml-bom` preferred), with embedded prompts, *hash* and dataset curation |
 | L3 | Mandatory + GRC review | Contractual clauses detailed in the `providers` field; cross-link with the AI Act cross-check where applicable |
 
 ### 11.4 Detailed operation {#114-operação-detalhada}
@@ -219,22 +219,75 @@ The complete operation of the AI BOM — generation, *pinning*, list of approved
 
 ---
 
-## 12. Review and audit of this policy {#12-revisão-e-auditoria-desta-política}
+## 12. Annex — CBOM (cryptographic inventory) {#12-cbom-inventário-criptográfico}
+
+The CBOM (*Cryptography Bill of Materials*) is the inventory of an application's cryptographic assets: algorithms, protocols, certificates and related cryptographic material, with the place where each one is used. It answers a question that the SBOM does not: the SBOM says that the cryptographic library is present, and the CBOM says which algorithm the application uses, what for and where. It is the inventory that `ENC-003` requires at L2 and L3 and the basis of the exposure assessment of `ENC-010`.
+
+Like the AI BOM, the CBOM is linked to the SBOM of the same version and accompanies it, without forming a parallel inventory.
+
+### 12.1 Format {#121-formato}
+
+CycloneDX 1.6 or later, with components of type `cryptographic-asset`. Other formats are accepted if they cover the same fields and can be consumed by the organisation's governance *pipeline*. At L1, where the CBOM is recommended, a simple list linked to the version is acceptable.
+
+### 12.2 Surfaces to inventory {#122-superfícies-a-inventariar}
+
+| Surface | What is recorded |
+|---|---|
+| Own code | Calls to cryptographic APIs: algorithm, mode, key size, purpose |
+| Libraries, *runtime* and image | Cryptographic libraries and providers present (from the SBOM), cryptographic configuration of the *runtime* and of the image |
+| Configuration | TLS versions and ciphers, *token* algorithms (JWS/JWE), *trust stores*, parameters chosen by configuration |
+| External interfaces and services | Key management, HSM, identity provider, certificate authority, SaaS: interface used and owner of the service |
+| Stored data | Which mechanism and which key protect each data set, including backups |
+| Supply chain | Algorithm and root of trust of the signatures on artefacts, images and updates |
+
+The cryptography of the *build* environment (*pipeline* signing, CI credentials) is recorded separately from the cryptography of the delivered application.
+
+### 12.3 Minimum attributes {#123-atributos-mínimos}
+
+For each asset: identification (algorithm, protocol or certificate, with parameters), component and location, purpose, owner, source of the evidence (code analysis, image analysis, configuration, supplier declaration), status (declared, observed, inferred or **unknown**) and date.
+
+"Unknown" is a legitimate value and preferable to an assumption, because an inventory that does not declare what it has not seen gives a false sense of completeness.
+
+The inventory contains no secrets: it records where each key is kept and never includes the key. The CBOM itself is sensitive information, because it shows where the application is weakest, and it is stored with the restricted access of the SBOM.
+
+### 12.4 Discovery boundary {#124-fronteira-de-descoberta}
+
+Today's tools cover some languages and libraries well, others poorly, and they do not see what exists only at *runtime*: negotiated parameters, external services, algorithms chosen by configuration, data encrypted before the inventory existed. For that reason the CBOM declares its boundary: which surfaces it covered, with which technique, and what was left out. The CBOM also distinguishes presence from use, because a library that offers a weak algorithm does not mean that the application uses it.
+
+The tool-generated inventory is completed by hand where the tool does not reach. This policy does not mandate any tool.
+
+### 12.5 Applicability {#125-obrigatoriedade}
+
+| Level | CBOM | Notes |
+|---|---|---|
+| L1 | Recommended | Simple list. At L1, the `ENC-003` already requires the cryptographic libraries and services to be identified |
+| L2 | Mandatory | Linked to the version, with the discovery boundary declared; updated when the cryptographic code, a dependency, the configuration, an external service or the list of primitives changes |
+| L3 | Mandatory, generated in the *pipeline* | Generated per *build* where the language allows and compared with that of the previous version; the difference is reviewed. Only what the `ENC-003` prohibits is blocked; an incomplete inventory is recorded, not blocked |
+
+### 12.6 What the CBOM serves beyond the team {#126-o-que-o-cbom-serve-fora-da-equipa}
+
+The CBOM and the `ENC-010` assessment are the application's contribution to the organisation's cryptographic migration programme. The EU coordinated roadmap recommends a standardised format such as the CBOM for cryptographic inventories. The organisation's cryptographic policy, its PKI and its HSMs are outside the scope of this Manual: the application identifies what it depends on and who the owner is, and does not take on the management of that infrastructure.
+
+---
+
+## 13. Review and audit of this policy {#13-revisão-e-auditoria-desta-política}
 
 This policy must be **reviewed annually** or after any of the following events:
 
 - Publication of a new major version of the CycloneDX or SPDX format
 - Publication of a new version of the CycloneDX `ml-bom` specification or the SPDX AI Profile
+- Publication of a new version of the cryptographic inventory (CBOM) specifications
 - A regulatory change that imposes additional SBOM requirements (e.g. CRA, Annex I, Part II, point (1); implementing acts under Article 13(24) of the CRA)
 - Incident originating in a component that was not inventoried (SBOM or AI BOM)
 
 ---
 
-## 13. Normative and technical references {#13-referências-normativas-e-técnicas}
+## 14. Normative and technical references {#14-referências-normativas-e-técnicas}
 
 | Reference | Relevance |
 |---|---|
 | SbD-ToE Ch. 05 - Dependencies, SBOM and SCA | Generation, correlation with SCA, runtime inventory; **DEP-012 AI BOM**; **US-14** |
+| SbD-ToE Ch. 02 - Security Requirements | **ENC-003** (cryptographic inventory and list of primitives); **ENC-010** (cryptographic exposure) |
 | SbD-ToE Ch. 07 - Secure CI/CD | SBOM integration into the build and release pipeline |
 | SbD-ToE Ch. 09 - Containers and Images | SBOM per image layer |
 | Dependency Management Policy (`10_policy-dependencias.md`) | Approval and traceability of components; AI service vendors annex |
@@ -242,6 +295,8 @@ This policy must be **reviewed annually** or after any of the following events:
 | Traceability Policy (`06_policy-rastreabilidade.md`) | Archiving and retention of build artefacts |
 | CycloneDX 1.6 `ml-bom` (OWASP, 2024) | Preferred format for AI BOM |
 | SPDX 3.0 AI Profile | Alternative format for AI BOM |
+| CycloneDX 1.6 or later, cryptographic assets (CBOM) | Preferred format for the CBOM |
+| NIS Cooperation Group, *A Coordinated Implementation Roadmap for the Transition to Post-Quantum Cryptography* (2025) | Cryptographic inventories and the CBOM as the first step of the transition |
 | CycloneDX Specification | Preferred SBOM format |
 | SPDX Specification (SPDX 2.3) | Accepted alternative SBOM format |
 | SLSA Framework | Build provenance and integrity |

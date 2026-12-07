@@ -64,7 +64,7 @@ Este ficheiro identifica onde esse modelo falha.
 
 **Mitigação prescrita**
 
-* Definir pontos explícitos de decisão humana (aceitação, exceção, promoção).
+* Definir pontos explícitos de decisão humana (aceitação, exceção, promoção). Com apetite AP3 declarado, o ponto de decisão da promoção é a aprovação dos critérios; aceitação e exceção continuam humanas.
 * Registar quem decidiu, com base em que evidência.
 
 **Evidência esperada**
@@ -119,7 +119,7 @@ Este ficheiro identifica onde esse modelo falha.
 
 **Mitigação prescrita**
 
-* Promoção por estágios com aprovação explícita em L2/L3.
+* Promoção por estágios com aprovação explícita em L2/L3. Em apetite AP3, a aprovação é a dos critérios ([«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-regras)).
 * Revalidação de políticas e proveniência por ambiente.
 
 **Evidência esperada**

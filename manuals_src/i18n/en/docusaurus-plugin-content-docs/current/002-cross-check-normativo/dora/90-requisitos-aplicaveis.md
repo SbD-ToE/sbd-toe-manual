@@ -27,9 +27,9 @@ derived_from:
 translation:
   source_locale: pt
   source_path: 002-cross-check-normativo/dora/90-requisitos-aplicaveis.md
-  source_sha256: 87e200a3ff0ed3c0f1ad92565a55400e1becde99731471fe034462b02bf636a7
+  source_sha256: 4c258e75cd3a28d3b0795d1c8bbce85b3bd0c00e571b2f22e56be68fc0143b78
   source_commit: null
-  target_sha256: 63112fe6eefb11bc48e5793b8a22bd81ad69c1c23c222f57256ed9e2a1926515
+  target_sha256: a91f2a00f59e2d5014d199272d5829cf68f7c5650e425c62aa246087f4f057ce
   engine: gen_reg_views
   prompt_sha256: null
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
@@ -185,6 +185,7 @@ Key: ✔ base selection for the level; ▲ elevated or added by the regime (appl
 | `ENC-007` | Lifecycle of keys, secrets and certificates | ▲ | ▲ | ▲ | CTX-DORA-P15 |
 | `ENC-008` | Prevention of client-side caching of sensitive data | — | ✔ | ✔ | — |
 | `ENC-009` | Verifiable integrity of critical data | — | — | ✔ | — |
+| `ENC-010` | Cryptographic exposure assessment and transition plan | ✔ | ✔ | ✔ | — |
 | `PRI-001` | Minimisation of the personal data collected | ✔ | ✔ | ✔ | — |
 | `PRI-002` | Retention of personal data with a deadline and effective deletion | ✔ | ✔ | ✔ | — |
 | `PRI-003` | Technical capability for access, rectification, deletion and export on request | ✔ | ✔ | ✔ | — |
@@ -268,8 +269,8 @@ Key: ✔ base selection for the level; ▲ elevated or added by the regime (appl
 | `DEP-008` | Automated updates with impact analysis | — | ✔ | ✔ | — |
 | `DEP-009` | Detection of unintended or emergent dependencies | — | — | ✔ | — |
 | `DEP-010` | SBOM → vulnerability → fix traceability | — | ✔ | ✔ | — |
-| `DEP-011` | Inventory and provenance of AI/ML dependencies | — | ✔ | ✔ | — |
-| `DEP-012` | AI BOM generated per build in a standardised format | — | ✔ | ✔ | — |
+| `DEP-011` | Inventory and provenance of AI/ML dependencies | ✔ | ✔ | ✔ | — |
+| `DEP-012` | AI BOM generated per build in a standardised format | ✔ | ✔ | ✔ | — |
 | `DEP-013` | Explicit pinned version for AI models and providers | ✔ | ✔ | ✔ | — |
 | `DEP-014` | List of approved AI providers with risk classification | — | ✔ | ✔ | — |
 | `DEV-001` | Secure code guidelines versioned and approved per stack | ✔ | ✔ | ✔ | — |
@@ -477,6 +478,7 @@ Key: ✔ base selection for the level; ▲ elevated or added by the regime (appl
 | `ENC-007` | Lifecycle of keys, secrets and certificates | ▲ | ▲ | ▲ | CTX-DORA-P15, CTX-DORA-P16 |
 | `ENC-008` | Prevention of client-side caching of sensitive data | — | ✔ | ✔ | — |
 | `ENC-009` | Verifiable integrity of critical data | — | — | ✔ | — |
+| `ENC-010` | Cryptographic exposure assessment and transition plan | ✔ | ✔ | ✔ | — |
 | `PRI-001` | Minimisation of the personal data collected | ✔ | ✔ | ✔ | — |
 | `PRI-002` | Retention of personal data with a deadline and effective deletion | ✔ | ✔ | ✔ | — |
 | `PRI-003` | Technical capability for access, rectification, deletion and export on request | ✔ | ✔ | ✔ | — |
@@ -560,8 +562,8 @@ Key: ✔ base selection for the level; ▲ elevated or added by the regime (appl
 | `DEP-008` | Automated updates with impact analysis | — | ✔ | ✔ | — |
 | `DEP-009` | Detection of unintended or emergent dependencies | — | — | ✔ | — |
 | `DEP-010` | SBOM → vulnerability → fix traceability | — | ✔ | ✔ | — |
-| `DEP-011` | Inventory and provenance of AI/ML dependencies | — | ✔ | ✔ | — |
-| `DEP-012` | AI BOM generated per build in a standardised format | — | ✔ | ✔ | — |
+| `DEP-011` | Inventory and provenance of AI/ML dependencies | ✔ | ✔ | ✔ | — |
+| `DEP-012` | AI BOM generated per build in a standardised format | ✔ | ✔ | ✔ | — |
 | `DEP-013` | Explicit pinned version for AI models and providers | ✔ | ✔ | ✔ | — |
 | `DEP-014` | List of approved AI providers with risk classification | — | ✔ | ✔ | — |
 | `DEV-001` | Secure code guidelines versioned and approved per stack | ✔ | ✔ | ✔ | — |

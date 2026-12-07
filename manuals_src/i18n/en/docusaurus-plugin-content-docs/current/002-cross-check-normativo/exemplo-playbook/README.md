@@ -6,16 +6,16 @@ tags: [playbook, exemplos, dora, nis2, iso27001, cra, gdpr, templates]
 translation:
   source_locale: pt
   source_path: 002-cross-check-normativo/exemplo-playbook/README.md
-  source_sha256: bf9f51377107ba299ba342e82a713d57c137b45cc6dd6ab33c48c65b3ba5b19c
-  source_commit: 08bf36a1ce25c3f1e804b8a1119e4006b60c63bc
-  target_sha256: b07bf09c48700521468cfc6b3bf7511f2b59f51a2bbf1bfec18dc2d408649fe1
+  source_sha256: ed540e5f872a3bceac55a380b385b23a825ac34b0c217d7681583460c498ea9b
+  source_commit: 7684f5b2b21f033cd7595572e2ecc00cab926d6d
+  target_sha256: 6d327e1205c36063b66a4ade0f3743bdf86a9d525f4a8a99225d31a4f722b4da
   engine: claude-opus-5-5
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
+  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
-  glossary_keys: [audit_trail, eu_startups, framework_source_corpus, lifecycle_phase, maturity, normative_empirical, practitioner_manual, role_juridico, sbdtoe_sbd, traceability]
-  glossary_sha256: 274c8014149e431f890a33a2b4a6fe38b5f53736a81b39e0d79108ddf32a403c
-  translated_at: 2026-09-27T23:21:27Z
-  stamped_at: 2026-09-27T23:21:27Z
+  glossary_keys: [audit_trail, chapter_role, eu_startups, framework_source_corpus, lifecycle_phase, maturity, normative_empirical, practitioner_manual, role_juridico, sbdtoe_sbd, traceability]
+  glossary_sha256: ab6d9c1fc082f1e6b06e963d2787e3cc6b0d2cc23c207957ffffba57886c75fe
+  translated_at: 2026-12-07T09:36:18Z
+  stamped_at: 2026-12-07T09:36:18Z
   reviewed_by: null
 ---
 
@@ -130,7 +130,25 @@ Overview, structure and instructions for use
 
 ---
 
-### 6. **05-exemplo-rto-rpo.md** *(next to be created)* {#6-05-exemplo-rto-rpomd-próximo-a-criar}
+### 6. **[End-to-end agentic SDLC](exemplo-agentic-sdlc)** {#6-agentic-sdlc-ponta-a-ponta}
+**What it covers:** The secure development process when AI agents carry out actions, from the mandate to the *kill-switch*; the degrees of agentification of the SDLC; risk appetite (where the human is) and the factory with no human intervention per change
+
+**Related to (SbD-ToE):**
+- [Ch. 02 - Automation governance, levels A0–A4 and risk appetite](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos)
+- [Policy 38 - AI Agent Mandates](/sbd-toe/assets/policies/policy-mandates-agentes)
+
+**Deliberate abstention covered:**
+- ❌ The manual does NOT prescribe tools, orchestration *frameworks* or a level of appetite
+- ✓ Example: Stopping points per chapter for a PR audit agent (A2)
+- ✓ Example: Which rules apply at each degree of agentification, and what preparation each level of appetite requires
+
+**When to use:**
+- Adopting an agent in the SDLC or in the product
+- Deciding how much of the process to hand over to agents
+
+---
+
+### 7. **06-exemplo-rto-rpo.md** *(next to be created)* {#7-06-exemplo-rto-rpomd-próximo-a-criar}
 **What it covers:** Definition of RTO/RPO per app
 
 **Related to (SbD-ToE):**
@@ -148,7 +166,7 @@ Overview, structure and instructions for use
 
 ---
 
-### 7. **06-exemplo-roadmap-adaptado.md** *(next to be created)* {#7-06-exemplo-roadmap-adaptadomd-próximo-a-criar}
+### 8. **07-exemplo-roadmap-adaptado.md** *(next to be created)* {#8-07-exemplo-roadmap-adaptadomd-próximo-a-criar}
 **What it covers:** Roadmaps adapted to different scenarios
 
 **Related to (SbD-ToE):**

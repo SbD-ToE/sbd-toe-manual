@@ -8,16 +8,16 @@ sidebar_position: 20
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/09-containers-imagens/canon/20-checklist-revisao.md
-  source_sha256: f043a287886c11c82226df0bb96ef1512b60b2ebcf970481938ad9df91ae13e8
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
-  target_sha256: 3853689369efd9ddb1892a2932932f9c6fd14df89aa9fda78592d55711d786a3
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
+  source_sha256: ff19c38cc37860321b4fe8f756a101823a74c260eac24f294966da43880c3130
+  source_commit: a3f8983ca887174c391f28ec3edb9a79cd239613
+  target_sha256: 9dd7a111b77762f74413bb56a6b9b831ec2e03757a36e6485e1d529864c01f18
+  engine: claude-opus-5-5
+  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, avaliacao, chapter_role, cycle_iteration, instrument, lifecycle_phase, maturity, provenance, sbdtoe_sbd, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 7baa0e6e972e3388da665e6d26207b442590a76521787868ed0ef5640a407993
-  translated_at: 2026-09-26T09:58:22Z
-  stamped_at: 2026-09-26T18:34:57Z
+  translated_at: 2026-12-07T09:37:21Z
+  stamped_at: 2026-12-07T09:37:21Z
   reviewed_by: null
 ---
 
@@ -54,7 +54,7 @@ It serves as an instrument of binary and auditable verification of the **practic
 | Do workloads use a dedicated ServiceAccount with minimal RBAC and a NetworkPolicy with default deny-all and controlled egress, with critical workloads in dedicated namespaces? (`CNT-012`) | ☐           |
 | Are images free of embedded credentials (verified by secret scanning at build), and do containers obtain credentials via ephemeral identity? | ☐           |
 | For L3 critical workloads, is advanced sandboxing used (gVisor/Kata/Firecracker via RuntimeClass), and are runners/builders ephemeral, signed and resource-limited? | ☐           |
-| Is there commit → pipeline → image → decision → execution traceability, with a record of the human promotion decision, retention/cleanup of obsolete images, and exceptions with a TTL and a formal object in the admission controller? | ☐           |
+| Is there commit → pipeline → image → decision → execution traceability, with a record of the human promotion decision, retention/cleanup of obsolete images, and exceptions with a TTL and a formal object in the admission controller? (Under appetite AP3, the recorded decision is the approval of the criteria.) | ☐ |
 | Do self-hosted AI inference runtimes protect the model weights (at-rest encryption with keys in the vault, integrity verification by hash, audited access), with GPU isolation and separation of sensitive workloads? | ☐           |
 | Do AI inference APIs require authentication, consumption-based rate limiting and `max_tokens`/prompt/timeout limits, with auditing per principal, a restrictive network policy and a pinned runtime with SCA? | ☐           |
 

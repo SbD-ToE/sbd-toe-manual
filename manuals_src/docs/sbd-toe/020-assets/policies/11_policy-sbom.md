@@ -40,7 +40,7 @@ Esta política aplica-se a todos os builds que produzam artefactos destinados a 
 
 | Formato | Versão mínima | Notas |
 |---|---|---|
-| **CycloneDX** | 1.4 | Formato preferido; suporte nativo em Trivy, Syft, cdxgen |
+| **CycloneDX** | 1.4 (1.6 quando o documento inclui o CBOM, §12, ou o AI BOM, §11) | Formato preferido; suporte nativo em Trivy, Syft, cdxgen |
 | **SPDX** | 2.3 | Aceite; interoperável com ferramentas de auditoria |
 
 Os SBOMs devem ser produzidos em formato JSON ou XML. Formatos proprietários não são aceites como substitutos.
@@ -193,8 +193,8 @@ Para além dos campos comuns a todos os componentes:
 
 | Nível | Geração do AI BOM | Notas |
 |---|---|---|
-| L1 | Recomendado | Formato simples aceitável |
-| L2 | Obrigatório | Formato standard (CycloneDX 1.6 `ml-bom` preferido) |
+| L1 | Obrigatório quando há componentes AI | Lista declarada de modelos, fornecedores e MCP servers, com versão, em formato livre (`DEP-011`, `DEP-012`) |
+| L2 | Obrigatório | Formato standard por *build* (CycloneDX 1.6 `ml-bom` preferido), com prompts embebidos, *hash* e curadoria de datasets |
 | L3 | Obrigatório + revisão GRC | Cláusulas contratuais detalhadas no campo `providers`; cross-link com cross-check AI Act quando aplicável |
 
 ### 11.4 Operação detalhada {#114-operação-detalhada}
@@ -205,22 +205,75 @@ A operação completa do AI BOM — geração, *pinning*, lista de fornecedores 
 
 ---
 
-## 12. Revisão e auditoria desta política {#12-revisão-e-auditoria-desta-política}
+## 12. Anexo — CBOM (inventário criptográfico) {#12-cbom-inventário-criptográfico}
+
+O CBOM (*Cryptography Bill of Materials*) é o inventário dos activos criptográficos de uma aplicação: algoritmos, protocolos, certificados e material criptográfico relacionado, com o sítio onde cada um é usado. Responde a uma pergunta que o SBOM não responde: o SBOM diz que a biblioteca criptográfica está presente, e o CBOM diz que algoritmo a aplicação usa, para quê e onde. É o inventário que o `ENC-003` pede em L2 e L3 e é a base da avaliação de exposição do `ENC-010`.
+
+Tal como o AI BOM, o CBOM liga-se ao SBOM da mesma versão e acompanha-a, sem formar um inventário paralelo.
+
+### 12.1 Formato {#121-formato}
+
+CycloneDX 1.6 ou posterior, com componentes do tipo `cryptographic-asset`. Outros formatos aceitam-se se cobrirem os mesmos campos e forem consumíveis pelo *pipeline* de governação da organização. Em L1, onde o CBOM é recomendado, uma lista simples ligada à versão é aceitável.
+
+### 12.2 Superfícies a inventariar {#122-superfícies-a-inventariar}
+
+| Superfície | O que se regista |
+|---|---|
+| Código próprio | Chamadas a APIs criptográficas: algoritmo, modo, tamanho de chave, finalidade |
+| Bibliotecas, *runtime* e imagem | Bibliotecas e fornecedores criptográficos presentes (do SBOM), configuração criptográfica do *runtime* e da imagem |
+| Configuração | Versões e cifras TLS, algoritmos de *tokens* (JWS/JWE), *trust stores*, parâmetros escolhidos por configuração |
+| Interfaces e serviços externos | Gestão de chaves, HSM, fornecedor de identidade, autoridade de certificação, SaaS: interface usada e dono do serviço |
+| Dados guardados | Que mecanismo e que chave protegem cada conjunto de dados, incluindo cópias de segurança |
+| Cadeia de fornecimento | Algoritmo e raiz de confiança das assinaturas de artefactos, imagens e actualizações |
+
+A criptografia do ambiente de *build* (assinatura do *pipeline*, credenciais do CI) regista-se à parte da criptografia da aplicação entregue.
+
+### 12.3 Atributos mínimos {#123-atributos-mínimos}
+
+Para cada activo: identificação (algoritmo, protocolo ou certificado, com parâmetros), componente e localização, finalidade, dono, fonte da evidência (análise de código, análise de imagem, configuração, declaração do fornecedor), estado (declarado, observado, inferido ou **desconhecido**) e data.
+
+«Desconhecido» é um valor legítimo e preferível a uma suposição, porque um inventário que não declara o que não viu dá uma falsa sensação de completude.
+
+O inventário não contém segredos: regista onde está cada chave e nunca inclui a chave. O próprio CBOM é informação sensível, porque mostra onde a aplicação é mais fraca, e guarda-se com o acesso restrito do SBOM.
+
+### 12.4 Fronteira de descoberta {#124-fronteira-de-descoberta}
+
+As ferramentas de hoje cobrem bem algumas linguagens e bibliotecas, mal outras, e não vêem o que só existe em *runtime*: parâmetros negociados, serviços externos, algoritmos escolhidos por configuração, dados cifrados antes do inventário existir. Por isso o CBOM declara a sua fronteira: que superfícies cobriu, com que técnica, e o que ficou de fora. O CBOM distingue também presença de uso, porque uma biblioteca que oferece um algoritmo fraco não quer dizer que a aplicação o use.
+
+O inventário gerado por ferramenta completa-se à mão onde a ferramenta não chega. Esta política não impõe nenhuma ferramenta.
+
+### 12.5 Obrigatoriedade {#125-obrigatoriedade}
+
+| Nível | CBOM | Notas |
+|---|---|---|
+| L1 | Recomendado | Lista simples. O `ENC-003` já pede, em L1, as bibliotecas e os serviços criptográficos identificados |
+| L2 | Obrigatório | Ligado à versão, com fronteira de descoberta declarada; actualizado quando muda o código criptográfico, uma dependência, a configuração, um serviço externo ou a lista de primitivas |
+| L3 | Obrigatório, gerado no *pipeline* | Gerado por *build* onde a linguagem o permita e comparado com o da versão anterior; a diferença é revista. Só bloqueia o que o `ENC-003` proíbe; um inventário incompleto regista-se, não bloqueia |
+
+### 12.6 O que o CBOM serve fora da equipa {#126-o-que-o-cbom-serve-fora-da-equipa}
+
+O CBOM e a avaliação do `ENC-010` são o contributo da aplicação para o programa de migração criptográfica da organização. O roteiro coordenado da UE recomenda um formato normalizado como o CBOM para os inventários criptográficos. A política criptográfica da organização, a sua PKI e os seus HSM ficam fora do âmbito deste Manual: a aplicação identifica do que depende e quem é o dono, e não assume a gestão dessas infraestruturas.
+
+---
+
+## 13. Revisão e auditoria desta política {#13-revisão-e-auditoria-desta-política}
 
 Esta política deve ser **revista anualmente** ou após qualquer um dos seguintes eventos:
 
 - Publicação de nova versão major do formato CycloneDX ou SPDX
 - Publicação de nova versão da especificação CycloneDX `ml-bom` ou SPDX AI Profile
+- Publicação de nova versão das especificações de inventário criptográfico (CBOM)
 - Alteração regulatória que imponha requisitos adicionais de SBOM (ex.: CRA, Anexo I, Parte II, ponto 1; atos de execução do art. 13.º, n.º 24, do CRA)
 - Incidente com origem em componente não inventariado (SBOM ou AI BOM)
 
 ---
 
-## 13. Referências normativas e técnicas {#13-referências-normativas-e-técnicas}
+## 14. Referências normativas e técnicas {#14-referências-normativas-e-técnicas}
 
 | Referência | Relevância |
 |---|---|
 | SbD-ToE Cap. 05 - Dependências, SBOM e SCA | Geração, correlação com SCA, inventário de runtime; **DEP-012 AI BOM**; **US-14** |
+| SbD-ToE Cap. 02 - Requisitos de Segurança | **ENC-003** (inventário criptográfico e lista de primitivas); **ENC-010** (exposição criptográfica) |
 | SbD-ToE Cap. 07 - CI/CD Seguro | Integração SBOM no pipeline de build e release |
 | SbD-ToE Cap. 09 - Containers e Imagens | SBOM por camada de imagem |
 | Política de Dependências (`10_policy-dependencias.md`) | Aprovação e rastreabilidade de componentes; anexo Fornecedores de serviços de IA |
@@ -228,6 +281,8 @@ Esta política deve ser **revista anualmente** ou após qualquer um dos seguinte
 | Política de Rastreabilidade (`06_policy-rastreabilidade.md`) | Arquivo e retenção de artefactos de build |
 | CycloneDX 1.6 `ml-bom` (OWASP, 2024) | Formato preferido para AI BOM |
 | SPDX 3.0 AI Profile | Formato alternativo para AI BOM |
+| CycloneDX 1.6 ou posterior, activos criptográficos (CBOM) | Formato preferido para o CBOM |
+| NIS Cooperation Group, *A Coordinated Implementation Roadmap for the Transition to Post-Quantum Cryptography* (2025) | Inventários criptográficos e CBOM como primeiro passo da transição |
 | CycloneDX Specification | Formato SBOM preferido |
 | SPDX Specification (SPDX 2.3) | Formato SBOM alternativo aceite |
 | SLSA Framework | Proveniência e integridade de build |

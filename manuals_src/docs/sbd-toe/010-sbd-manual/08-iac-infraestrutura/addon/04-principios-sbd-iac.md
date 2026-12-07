@@ -48,7 +48,7 @@ Qualquer código IaC que seja:
 A confiança resulta exclusivamente de:
 
 * validação técnica automatizada;
-* revisão humana qualificada;
+* revisão humana qualificada (com apetite AP2 ou AP3 declarado, a das regras de política como código ao abrigo das quais o `plan` passa, fora das classes sensíveis; [Política 22 §2](/sbd-toe/assets/policies/policy-aprovacao-plan-iac#2-âmbito-e-obrigatoriedade));
 * evidência explícita de aprovação;
 * execução controlada em pipelines autorizados.
 

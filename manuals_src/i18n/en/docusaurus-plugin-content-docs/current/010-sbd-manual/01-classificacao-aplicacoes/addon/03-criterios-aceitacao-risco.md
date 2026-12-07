@@ -6,16 +6,16 @@ tags: [tipo:criterios, aceitacao, excecao, rastreabilidade]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/01-classificacao-aplicacoes/addon/03-criterios-aceitacao-risco.md
-  source_sha256: fb293a5084a28775dbd85c1f6b1ea94d06861a2d6af588a21f05cf19fd15244b
-  source_commit: 41e694f743ba76790374bbeb114bd85b8dbf540f
-  target_sha256: 74558b5664a46dbc02974ff6e8154fab7cb910c1eadfa395fdc67c643102e5f1
-  engine: claude-fable-5-2
+  source_sha256: 91952e3c2eac36d7d64e70be9d3a903fa6fc3e54a44a9a01eeedf05903936438
+  source_commit: 45fc43c4547c3db5c6e91dfaaa442d3e14a78e89
+  target_sha256: 703abddbd11f9f0ac0dafa56709241364ed97941162289a48c675a64382e64d1
+  engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, avaliacao, deterministic, evidenciabilidade, maturity, sbdtoe_sbd, validation_evaluation]
   glossary_sha256: 0dffef96a50718ff56c391b29a67b0e865f1560cdd6248315f52d80f829c7ec8
-  translated_at: 2026-11-30T15:21:40Z
-  stamped_at: 2026-11-30T15:21:40Z
+  translated_at: 2026-12-07T09:36:25Z
+  stamped_at: 2026-12-07T09:36:25Z
   reviewed_by: null
 ---
 
@@ -80,7 +80,7 @@ However, acceptance **becomes conditional** when such mechanisms change relevant
 - **reduce the detectability** of errors or failures;
 - **diminish the evidentiability** of decisions;
 - **introduce relevant non-determinism**;
-- **carry out actions with real impact** without mandatory human validation.
+- **carry out actions with real impact** without mandatory human validation or the preparation of the declared appetite.
 
 ### ❌ Situations in which risk acceptance **is not permitted** {#-situações-em-que-a-aceitação-de-risco-não-é-permitida}
 
@@ -91,6 +91,8 @@ It is not acceptable to accept risk when:
 - there is no clear evidence that the controls work correctly;
 - the potential impact is significant in legal, regulatory or reputational terms;
 - the risk falls within an **L3** application and depends exclusively on implicit trust in the automated mechanism.
+
+**Effective human review** is review of the act (AP1 appetite) or human review of the criteria and of the sample with the preparation of the declared appetite verified (AP2, AP3), as defined in the [automation annex](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-registo). An application with declared appetite and preparation does not, for that reason alone, fall under this prohibition; risk acceptance always remains a human decision.
 
 ---
 

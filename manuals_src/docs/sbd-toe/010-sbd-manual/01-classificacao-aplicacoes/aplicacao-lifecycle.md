@@ -653,7 +653,7 @@ Como **Gestão Executiva/CISO**, quero que existam **4 políticas organizacionai
 
 A classificação L1–L3 é uma projeção simplificada (E/D/I); certos atributos internos do risco exigem controlos do nível imediatamente superior, independentemente do nível atribuído.  
 
-**Contexto.** Uma aplicação L1 ou L2 com baixa detetabilidade, baixa evidenciabilidade, comportamento não-determinístico ou delegação/execução automática com impacto real fica subprotegida se os controlos seguirem apenas o nível nominal.  
+**Contexto.** Uma aplicação L1 ou L2 com baixa detetabilidade, baixa evidenciabilidade, comportamento não-determinístico ou delegação/execução automática com impacto real fica subprotegida se os controlos seguirem apenas o nível nominal. A execução automática não desencadeia o reforço quando a aplicação declarou apetite AP2 ou AP3 com a preparação exigida ([matriz, regra de reforço](/sbd-toe/sbd-manual/classificacao-aplicacoes/addon/matriz-controlos-por-risco#️-regra-de-reforço-obrigatório-de-controlos); [«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite)).  
 
 :::userstory
 **História.**   
@@ -669,6 +669,7 @@ Como **AppSec Engineer**, quero **avaliar os atributos do risco (detetabilidade,
 - [ ] Decisão de reforço (sim/não) documentada com racional técnico por atributo desencadeador  
 - [ ] Quando reforço aplicado: controlos do nível superior associados à aplicação e rastreáveis ao pipeline/backlog  
 - [ ] Reforço aplicado independentemente da presença explícita de IA (regra tecnologicamente neutra)  
+- [ ] Execução automática coberta pelo apetite declarado e pela sua preparação verificada não conta como atributo desencadeador; preparação em falha conta  
 
 :::
 
@@ -692,7 +693,7 @@ Como **AppSec Engineer**, quero **avaliar os atributos do risco (detetabilidade,
 
 Há situações em que a aceitação de risco (e de risco residual) é categoricamente proibida, independentemente da urgência, custo ou nível da aplicação.  
 
-**Contexto.** Sem um gate explícito de interdição, decisões/ações automatizadas com impacto real podem ser aceites sem revisão humana efetiva, ou com resultados não reproduzíveis, contornando os critérios formais de aceitação.  
+**Contexto.** Sem um gate explícito de interdição, decisões/ações automatizadas com impacto real podem ser aceites sem revisão humana efetiva, ou com resultados não reproduzíveis, contornando os critérios formais de aceitação. A revisão humana efectiva é a revisão do acto ou, com apetite AP2 ou AP3 declarado, a revisão dos critérios e da amostra com a preparação verificada ([«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-registo)).  
 
 :::userstory
 **História.**   

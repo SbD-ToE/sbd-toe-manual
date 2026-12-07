@@ -50,6 +50,7 @@ O IRP é activado formalmente quando um alerta ou evento de segurança é confir
 | Disponibilidade | Indisponibilidade prolongada com suspeita de causa de segurança | Após 15 minutos de impacto |
 | Anomalia de segurança de alta severidade | Padrão comportamental suspeito confirmado pelo SIEM | Após triagem positiva |
 | Vulnerabilidade crítica em produção | CVE Critical com exploit activo em sistema exposto | Activação preventiva |
+| Mecanismo criptográfico comprometido | Algoritmo ou modo em uso partido por criptoanálise pública; falha numa biblioteca criptográfica em uso que expõe chaves ou permite forjar; gerador de valores aleatórios fraco | Imediata se há exploração conhecida; activação preventiva nos outros casos |
 
 Um alerta não confirmado não activa o IRP formalmente - activa a fase de triagem. A activação formal ocorre após confirmação.
 
@@ -119,8 +120,27 @@ Cada categoria de incidente deve ter um playbook que detalha as acções especí
 | Vulnerabilidade crítica em produção | Patching de emergência, contenção temporária, comunicação |
 | Deploy de código malicioso | Rollback, análise da pipeline, revogação de credenciais de CI |
 | Comprometimento de dependência (supply chain) | Identificação do âmbito, remoção, rebuild |
+| Mecanismo criptográfico comprometido | Activação do ponto de troca, rotação e revogação de emergência, avaliação da exposição histórica, re-cifra ou re-assinatura, comunicação (§5.1) |
 
 Em L3, os playbooks devem estar integrados com SOAR para automação das acções de contenção imediata (ex: bloqueio de IP, revogação de token, isolamento de pod).
+
+### 5.1 Mecanismo criptográfico comprometido {#51-mecanismo-criptográfico-comprometido}
+
+Um mecanismo criptográfico pode deixar de ser seguro de um dia para o outro, por exemplo quando um algoritmo ou modo é partido, quando uma biblioteca tem uma falha que expõe chaves ou permite forjar assinaturas, ou quando um gerador de valores aleatórios produz valores previsíveis. A diferença em relação a uma credencial comprometida está no âmbito: uma credencial exposta é uma chave, ao passo que um mecanismo comprometido atinge todas as chaves, dados e assinaturas que dependeram dele, incluindo o que foi produzido antes de se saber da falha. Por isso a migração planeada da [lista de primitivas](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-referencia-primitivas) não chega, e o caso trata-se como incidente.
+
+A severidade atribui-se na triagem (§4.1), como nos outros incidentes. O trilho regulatório aplica-se quando houver indício de violação de dados pessoais ou de incidente notificável. O playbook tem estes passos:
+
+1. Activar o ponto de troca: o mecanismo comprometido sai da lista de mecanismos aceites e entra o substituto, pelo ponto de troca registado no ADR (padrão [«Ponto de troca criptográfico»](/sbd-toe/sbd-manual/arquitetura-segura/recomendacoes-avancadas#ponto-de-troca-criptografico)). Quando a troca ainda não é possível, a contenção é retirar de serviço a função afectada, ou atenuar o risco com registo da decisão.
+2. Rodar e revogar de emergência: as chaves e os certificados gerados ou protegidos pelo mecanismo são revogados e substituídos, sem esperar pelo TTL ([Política 18 §6.3](/sbd-toe/assets/policies/policy-gestao-segredos#63-revogação-por-exposição-suspeita)). Os artefactos assinados com ele seguem a revogação de artefactos comprometidos ([US-20 do Cap. 02](/sbd-toe/sbd-manual/requisitos-seguranca/aplicacao-lifecycle#us-20---revogação-de-artefacto-comprometido)).
+3. Avaliar a exposição histórica: o registo do incidente responde a quatro perguntas:
+   - Que dados, assinaturas e *tokens* dependeram do mecanismo, e durante quanto tempo? O inventário criptográfico ([`ENC-003`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc); em L2 e L3, o CBOM) dá o ponto de partida.
+   - O que pode ter sido capturado nesse período, por exemplo tráfego cifrado guardado por terceiros?
+   - Que decisões de confiança foram tomadas com o mecanismo e têm de ser revistas: sessões autenticadas, documentos aceites como assinados, *firmware* ou artefactos aceites como íntegros?
+   - Que obrigações de notificação resultam (§6)?
+4. Re-cifrar ou re-assinar os dados e os documentos que continuam a ter de valer, pela migração de dados protegidos ([US-22 do Cap. 12](/sbd-toe/sbd-manual/monitorizacao-operacoes/aplicacao-lifecycle#us-22)). Re-cifrar não protege a cópia que alguém já tenha capturado; essa exposição fica registada na avaliação do passo 3.
+5. Comunicar: utilizadores, clientes e dependentes que confiaram em dados ou assinaturas afectados são informados do que muda para eles (§7), além das notificações regulatórias que se apliquem.
+
+O post-mortem (§4.6) revê a lista de primitivas, o CBOM e o plano de transição do [`ENC-010`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc) quando se aplica. As acções que ficarem por fazer, como uma re-cifra longa, entram no plano de acções correctivas com dono e prazo.
 
 ---
 

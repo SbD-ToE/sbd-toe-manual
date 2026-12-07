@@ -40,7 +40,7 @@ Serve como instrumento de verificação binária e auditável da **adoção prá
 | Os workloads usam ServiceAccount dedicada com RBAC mínimo e NetworkPolicy com deny-all default e egress controlado, com workloads críticos em namespaces dedicados? (`CNT-012`) | ☐           |
 | As imagens estão livres de credenciais embebidas (verificado por secret scanning no build) e os containers obtêm credenciais via identidade efémera? | ☐           |
 | Para workloads críticos L3, é usado sandboxing avançado (gVisor/Kata/Firecracker via RuntimeClass) e os runners/builders são efémeros, assinados e com limites de recursos? | ☐           |
-| Existe rastreabilidade commit → pipeline → imagem → decisão → execução, com registo da decisão humana de promoção, retenção/limpeza de imagens obsoletas e exceções com TTL e objeto formal no admission controller? | ☐           |
+| Existe rastreabilidade commit → pipeline → imagem → decisão → execução, com registo da decisão humana de promoção, retenção/limpeza de imagens obsoletas e exceções com TTL e objeto formal no admission controller? (Em apetite AP3, a decisão registada é a aprovação dos critérios.) | ☐ |
 | Os runtimes de inferência AI self-hosted protegem os pesos do modelo (encriptação at-rest com chaves no cofre, verificação de integridade por hash, acesso auditado), com isolamento de GPU e separação de workloads sensíveis? | ☐           |
 | As APIs de inferência AI exigem autenticação, rate limiting por consumo e limites de `max_tokens`/prompt/timeout, com auditoria por principal, network policy restritiva e runtime pinned com SCA? | ☐           |
 

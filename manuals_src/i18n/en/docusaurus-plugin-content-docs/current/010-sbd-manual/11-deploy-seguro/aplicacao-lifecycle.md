@@ -7,16 +7,16 @@ genia: us-format-normalization
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/11-deploy-seguro/aplicacao-lifecycle.md
-  source_sha256: bf116e607f6291645064a496091a46c06d6746b1752e638ca8464ace7b50b651
-  source_commit: 5c1e6ce0b18b152b962eda73d12db974f911df6e
-  target_sha256: cabd3c8bab3982a2e892c6cc15e7b678c75fea052068087f099862ddc615f1fb
-  engine: claude-fable-5-2
+  source_sha256: 96cb44bdd482aa885b1b2d4cf41c2712c90b2e58845c9e403bc544a5f143d7c3
+  source_commit: 1859b923f6fcd88feceb1d91d9e3b07fed66d6e5
+  target_sha256: a1518008277b5d072f359aad6225d1baabc3ee8cb6a9fbb7060af1828d32eab8
+  engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, audit_trail, avaliacao, chapter_role, como_fazer, cycle_iteration, eu_startups, lifecycle_phase, papel_suporte, practitioner_manual, provenance, role_tech_lead, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: a9c3882af85c38eac7444b27f7ba08cc30e9b41ce5797ba25afb93244b503948
-  translated_at: 2026-12-06T11:30:39Z
-  stamped_at: 2026-12-06T11:30:39Z
+  translated_at: 2026-12-07T11:27:54Z
+  stamped_at: 2026-12-07T11:27:54Z
   reviewed_by: null
 ---
 
@@ -170,13 +170,13 @@ As an **AppSec Engineer**, I want **to define automatic *gates* and *thresholds*
 
 - **Given** a *release* that has passed the *gates*  
   **When** promotion to production is requested  
-  **Then** promotion only occurs after explicit human approval, recorded with identity, *timestamp* and digest: the release *go* by the approvers of Policy 26 §4.1 and the *deployment* by those of Policy 25 §4, at all levels
+  **Then** promotion only occurs after explicit human approval, recorded with identity, *timestamp* and digest: the release *go* by the approvers of Policy 26 §4.1 and the *deployment* by those of Policy 25 §4, at all levels; with appetite AP3 declared, the human approval is that of the criteria under which the pipeline promotes ([«Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-regras))
 
 **Checklist.**  
 - [ ] Automatic *gates* configured  
 - [ ] *Thresholds* documented  
 - [ ] Exceptions recorded and approved
-- [ ] Human approval of the *go* and of the *deployment* recorded before promotion, from L1 (DPL-001)
+- [ ] Human approval of the *go* and of the *deployment* recorded before promotion, from L1 (DPL-001); under appetite AP3, approval of the criteria and a record of each promotion with the criterion applied
 :::
 
 **Artefacts & evidence.** Pipeline configuration + exception register.
@@ -606,6 +606,8 @@ As a **DevOps/SRE**, I want **to document and test *rollback* for each type of c
 A successful automated deployment is not synonymous with secure operation.
 This US complements the prior gate of US-03: after a deployment approved and executed by automation, a human owner validates the security state before the release is closed.
 
+> This human validation applies under appetite AP1. Under AP2 and AP3, declared with the required preparation, it is continuous observation with pre-approved health criteria during the window, and a human decides when a criterion fails ([Policy 28 §7](/sbd-toe/assets/policies/policy-monitorizacao-pos-deploy#7-validação-humana-pós-deploy); [«Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-regras)).
+
 :::userstory
 **Story.**  
 As a **DevOps / SRE** and **AppSec Engineer**, I want **to explicitly validate the security state after an automated deployment**, so that **it is ensured that there are no unexpected impacts before the release is considered complete**.
@@ -718,6 +720,8 @@ As **Ops/AppSec**, I want **to ensure that incidents in production are reproduci
 ### US-16 - Separation between automatic action and irreversible authorisation {#us-16---separação-entre-ação-automática-e-autorização-irreversível}
 
 Tools can act, but not decide on irreversible impacts.
+
+> This story deals with what is irreversible in fact (purge, destruction, public release) and with actions that touch sensitive classes (identities and permissions, network, security configuration), which always stay at AP1, at any level of appetite. A promotion or a *deploy* that the tested automatic *rollback* undoes is not irreversible for this purpose ([«Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis)).
 
 :::userstory
 **Story.**  
@@ -990,7 +994,7 @@ Proportionality makes it possible to adapt rigour without compromising security:
 | Progressive deployment (Canary/Blue-Green) | Recommended (manual) | Gradual *rollout* with *health checks* mandatory (*rolling update* suffices); *canary*/*blue-green* recommended | Progressive, automated with metrics + threshold-triggered rollback |
 | Pre-deployment technical validations | SAST + block on High/Critical | SAST + DAST + blocking on High/Critical | SAST + DAST + blocking on Medium+ |
 | Rollback by type (binary, config, DB, infra; model and *prompt*/*skill* with AI) | Documented manual + tested annually | Automated (binary + config) + tested quarterly; model and *prompt*/*skill* tested (DPL-010) | Automated for all types + tested quarterly |
-| Post-deployment human validation | Sample-based (recommended) | Mandatory before the release is closed | Mandatory + dual approval |
+| Post-deployment human validation (rule of appetite AP1; under AP2/AP3, pre-approved health criteria, Policy 28 §7, in L3 by dual approval) | Sample-based (recommended) | Mandatory before the release is closed | Mandatory + dual approval |
 | Operational drift | Alert | Mandatory validation | Blocking until validation |
 | Incident reproducibility | Basic (LOG-002 attributes; `trace.id` recommended) | Documented (`trace.id` mandatory) | Complete and auditable |
 | Authorisation of irreversible actions | Explicit recorded human authorisation | Formal authorisation | Dual approval |

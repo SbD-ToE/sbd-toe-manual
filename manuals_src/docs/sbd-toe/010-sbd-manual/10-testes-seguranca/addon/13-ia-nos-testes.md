@@ -22,7 +22,7 @@ Este addon prescreve como usar IA para acelerar e aumentar cobertura **sem subst
 
 ### P1 - IA é “assistente”, não “decisor” {#p1---ia-é-assistente-não-decisor}
 A IA pode propor: triagens, hipóteses, priorização, caminhos de reprodução, patch candidates, testes.  
-A decisão final (corrigir/aceitar/suprimir/defer) é sempre humana e rastreável - ver **US-12** e **US-13** no lifecycle.
+A decisão final (corrigir/aceitar/suprimir/defer) é sempre humana e rastreável - ver **US-12** e **US-13** no lifecycle. O que o apetite declarado pode tornar automático é só o *pass/fail* de um gate determinístico, como critério pré-aprovado; a disposição dos *findings* continua humana ([«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-regras)).
 
 ### P2 - Evidência tem de ser reprodutível sem IA {#p2---evidência-tem-de-ser-reprodutível-sem-ia}
 Qualquer finding confirmado tem de poder ser reproduzido por:
@@ -87,7 +87,7 @@ Devem existir controlos equivalentes aos aplicados a dependências e CI/CD:
   - fixtures seguras.
 
 **Restrições:**
-- Nunca aceitar código gerado sem revisão.
+- Nunca aceitar código gerado sem revisão (nos termos do apetite declarado; ver C4).
 - Exigir que o teste referencia explicitamente:
   - o finding (ID),
   - o requisito relevante (Cap. 02),
@@ -190,6 +190,8 @@ Qualquer patch gerado com IA:
 - requer revisão humana,
 - requer testes (incluindo regressão de segurança),
 - nunca pode bypassar gates.
+
+A revisão humana aplica-se no apetite AP1. Com apetite AP2 ou AP3 declarado e a sua preparação, segue o apetite: amostra e excepções, ou verificação independente com amostra revista depois. Uma correcção de segurança que toque uma classe sensível (autenticação, autorização, criptografia, configuração de segurança, entre outras) fica sempre em AP1 ([«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis)). Os testes e os gates mantêm-se em qualquer grau.
 
 ### C5 - *Eval suites* contínuas para agentes em desenvolvimento e produção {#c5-eval-suites}
 

@@ -8,16 +8,16 @@ sidebar_position: 0
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/11-deploy-seguro/addon/00-catalogo-requisitos.md
-  source_sha256: 80a6697eda59ab1b32fbae0956f443e9693e2476e0ab6719e57e94b6f11510e4
-  source_commit: 16831f2c52c544ae8cdfcb2f95fa54bd315e280d
-  target_sha256: 47969592ff8e407d48a51f6b4db008783e632106366037dfcdd6d8ab87869026
-  engine: claude-fable-5-2
+  source_sha256: 2fc41b4701c927c1dba8683ba3d6690802d8316d563c6edfb338d6f547233e0a
+  source_commit: 563e8625e74ce3a8d89aa9bb6da9c8d2464fdd9b
+  target_sha256: c97c9b8b150ee1a9200104ae69785f255f9ce37ca152a9630dbd8b743b90ac06
+  engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
-  glossary_keys: [chapter_role, cycle_iteration, eu_startups, lifecycle_phase, mapping, papel_suporte, provenance, requirement_runtime, risk_level, sbdtoe_sbd, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
-  glossary_sha256: a5fbd12a496ecee8cceb080ee750a7ccabd0dcf0a4da539f52a2bce3dc6223d9
-  translated_at: 2026-11-30T16:05:17Z
-  stamped_at: 2026-11-30T16:05:17Z
+  glossary_keys: [avaliacao, chapter_role, cycle_iteration, eu_startups, lifecycle_phase, mapping, papel_suporte, provenance, requirement_runtime, risk_level, sbdtoe_sbd, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
+  glossary_sha256: 106adc50b386c8440458b1d8c2256fb3d1b3ae20f79a12463b9583a08abfe12d
+  translated_at: 2026-12-07T11:27:53Z
+  stamped_at: 2026-12-07T11:27:53Z
   reviewed_by: null
 ---
 
@@ -56,7 +56,7 @@ Requirements ensuring that each promotion to production is approved, traceable, 
 
 | ID | Name | L1 | L2 | L3 | Acceptance criterion |
 |----|------|:--:|:--:|:--:|----------------------|
-| DPL-001 | Mandatory formal approval before deployment to production | ✔ | ✔ | ✔ | Deployment to production requires explicit approval by an authorised role; approval recorded with a timestamp and the approver's identity; no automatic promotion to production without a human approval gate. |
+| DPL-001 | Mandatory formal approval before deployment to production | ✔ | ✔ | ✔ | Deployment to production requires explicit approval by an authorised role; approval recorded with a timestamp and the approver's identity; no automatic promotion to production without a human approval gate. Under appetite AP3, declared with the required preparation, the human approval gate is the approval of the criteria under which the pipeline promotes (note on `CIC-011`); in entities subject to DORA, the maximum appetite without a documented compliance assessment is AP2 ([«Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-dora)). |
 | DPL-002 | Promotion only of artefacts with verified provenance | ✔ | ✔ | ✔ | Artefacts promoted to production with a digital signature or hash verified at deployment time; traceable provenance (commit SHA, pipeline run ID); artefacts without verifiable provenance rejected automatically. |
 | DPL-003 | Automated security gates as a condition of promotion | ✔ | ✔ | ✔ | Gates that verify the absence of critical CVEs, passed security tests and the absence of detected secrets run before each promotion; failure of any gate blocks the deployment; evidence of execution available per deployment. |
 | DPL-004 | End-to-end traceability of each deployment | ✔ | ✔ | ✔ | Each deployment identifiable by a unique ID with a record of: who approved, what was deployed (artefact + commit SHA), when, to which environment and which gates were executed; traceability from an incident back to the original commit. |
@@ -72,7 +72,7 @@ Requirements ensuring that each promotion to production is approved, traceable, 
 
 ## Explanatory notes {#notas-explicativas}
 
-- **DPL-001**: "Human approval" is not bureaucracy - it is the mechanism that ensures that an irreversible decision (modifying state in production) has an identifiable owner. In high-frequency deployment contexts (multiple deployments per day), approval may be implemented as a release gate, not necessarily per individual deployment, provided that the scope and the criteria are documented.
+- **DPL-001**: Human approval is the mechanism that ensures that an irreversible decision (modifying state in production) has an identifiable owner. In high-frequency deployment contexts (multiple deployments per day), approval may be implemented as a release gate, not necessarily per individual deployment, provided that the scope and the criteria are documented. This is the rule of appetite AP2; AP3 is in the [automation annex](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-regras).
 - **DPL-002**: Provenance verification at deployment time is distinct from provenance generation at build time (CIC-007). It is possible to generate a valid signature and never verify it - the effective control requires downstream verification, at promotion.
 - **DPL-005**: An untested rollback is a theoretical plan, not a security control. Real incidents regularly show that rollback procedures that have never been exercised fail or are slower than expected when they are most needed.
 - **DPL-006**: The use of OIDC/workload identity federation to eliminate long-lived deployment credentials is recommended at L1, mandatory at L2 where the platform supports it and mandatory at L3 - ephemeral tokens per pipeline execution eliminate the risk of credentials compromised through exfiltration.

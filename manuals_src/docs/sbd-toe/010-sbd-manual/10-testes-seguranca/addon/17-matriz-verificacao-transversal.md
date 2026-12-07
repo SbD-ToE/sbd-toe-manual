@@ -48,11 +48,14 @@ Cada linha é uma atividade de verificação prescrita num capítulo. As colunas
 | SAST como *gate* de integração | Teste | Comportamental (estático) | [Cap. 06](/sbd-toe/sbd-manual/desenvolvimento-seguro/intro) | ✔ | ✔ | ✔ | `DEV-003`, `TST-002` |
 | Code review com checklist de segurança em componentes críticos | Revisão | Juízo perito contra padrões | [Cap. 06](/sbd-toe/sbd-manual/desenvolvimento-seguro/intro) | ✔ | ✔ | ✔ | `DEV-004` |
 | Perfis de qualidade com *thresholds* mínimos por nível de risco | Análise (policy) | *Baseline* de qualidade | [Cap. 06](/sbd-toe/sbd-manual/desenvolvimento-seguro/intro) | — | ✔ | ✔ | `DEV-008` |
+| Algoritmos criptográficos aprovados e escolha do algoritmo (SAST, teste de `alg`) | Análise (policy) | Regra / lista de primitivas | [Cap. 02](/sbd-toe/sbd-manual/requisitos-seguranca/intro) | ✔ | ✔ | ✔ | `ENC-003` |
+| Teste de troca de algoritmo | Teste | Comportamental | [Cap. 04](/sbd-toe/sbd-manual/arquitetura-segura/intro) | — | — | ✔ | `ENC-003` |
+| Avaliação da exposição criptográfica (quando a condição se verifica) | Revisão | Juízo perito | [Cap. 02](/sbd-toe/sbd-manual/requisitos-seguranca/intro) | ✔ | ✔ | ✔ | `ENC-010` |
 | Geração de SBOM por *build* (*composition analysis*) | Análise (sem oráculo) | Inventário | [Cap. 05](/sbd-toe/sbd-manual/dependencias-sbom-sca/intro) | ✔ | ✔ | ✔ | `DEP-001` |
 | SCA — *vulnerability verdict* com bloqueio por severidade | Análise (lookup) | Base de CVE | [Cap. 05](/sbd-toe/sbd-manual/dependencias-sbom-sca/intro) | ✔ | ✔ | ✔ | `DEP-002` |
 | Verificação de versões fixas e integridade de dependências | Análise (policy) | Regra (*lockfile*, *hash*) | [Cap. 05](/sbd-toe/sbd-manual/dependencias-sbom-sca/intro) | ✔ | ✔ | ✔ | `DEP-003`, `DEP-004` |
 | Rastreabilidade SBOM → CVE → correção | Análise (lookup) | Base de CVE | [Cap. 05](/sbd-toe/sbd-manual/dependencias-sbom-sca/intro) | — | ✔ | ✔ | `DEP-010` |
-| Inventário e proveniência de dependências AI/ML (AI BOM) | Análise (sem oráculo) | Inventário | [Cap. 05](/sbd-toe/sbd-manual/dependencias-sbom-sca/intro) | rec. | ✔ | ✔ | `DEP-011`, `DEP-012` |
+| Inventário e proveniência de dependências AI/ML (AI BOM) | Análise (sem oráculo) | Inventário | [Cap. 05](/sbd-toe/sbd-manual/dependencias-sbom-sca/intro) | ✔ | ✔ | ✔ | `DEP-011`, `DEP-012` |
 | Versão *pinned* e *providers* AI aprovados (anti *rug-pull*) | Análise (policy) | Política (versão fixa / lista aprovada) | [Cap. 05](/sbd-toe/sbd-manual/dependencias-sbom-sca/intro) | ✔ `DEP-013`; rec. `DEP-014` | ✔ | ✔ | `DEP-013`, `DEP-014` |
 | Secrets scanning no código e no pipeline | Análise (policy) | Regra (padrões de segredo) | [Cap. 06](/sbd-toe/sbd-manual/desenvolvimento-seguro/intro) | ✔ | ✔ | ✔ | `IAC-011`, `CIC-003` |
 | *Gates* de segurança bloqueantes antes de promoção (SAST, SCA, lint, secrets) | Análise (policy) | Política de pipeline | [Cap. 07](/sbd-toe/sbd-manual/cicd-seguro/intro) | ✔ | ✔ | ✔ | `CIC-004` |

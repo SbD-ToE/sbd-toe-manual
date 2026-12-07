@@ -35,11 +35,11 @@ Serve como instrumento de verificação binária e auditável da **adoção prá
 | Existe limiar documentado de "alteração significativa" e evidência de revisão após a última que o atingiu? (`ARC-009`)     | ☐           |
 | Os diagramas estão versionados, acessíveis e revistos há ≤12 meses ou no último release significativo? (`ARC-010`)         | ☐           |
 | Para aplicações L3, existe segregação de rede, permissões e identidade entre dev, staging e produção? (`ARC-011`)          | ☐           |
-| Para aplicações L3, existe checklist formal de aprovação assinado por responsável de segurança antes do deploy? (`ARC-012`) | ☐           |
+| Para aplicações L3, existe checklist formal de aprovação assinado por responsável de segurança antes do *go-live* e das releases que mudam a arquitectura? (`ARC-012`) | ☐           |
 | Para aplicações L3, a topologia é validada automaticamente em CI/CD, com bloqueio de promoção em falha? (`ARC-013`)        | ☐           |
 | Os sistemas com componentes AI/ML têm trust boundaries explícitas (training/inference/agentic), controlos anti-prompt-injection (input/output) e proveniência de modelos/datasets, figurando a IA como participante distinto? (`ARC-014`) | ☐           |
 | Cada agente de IA com uso de tools opera com identidade dedicada efémera e scope mínimo por tool e ambiente, sem reuso de credenciais humanas? (`ARC-015`) | ☐           |
-| Em autonomia A2+, existe intent declaration em audit antes de tool-call destrutivo, aprovação humana out-of-band, kill-switch exercitado e audit por tool invocation integrado com o Cap. 12? (`ARC-015`) | ☐           |
+| Em autonomia A2+, existe intent declaration em audit antes de tool-call destrutivo, aprovação humana out-of-band (segundo o grau de autonomia, Política 16 §11.2), kill-switch exercitado e audit por tool invocation integrado com o Cap. 12? (`ARC-015`) | ☐           |
 | Existe rastreabilidade requisito ARC → ameaça → decisão/ADR → controlo → evidência, com exceções aprovadas (compensação, owner, sunset)? | ☐           |
 
 ---

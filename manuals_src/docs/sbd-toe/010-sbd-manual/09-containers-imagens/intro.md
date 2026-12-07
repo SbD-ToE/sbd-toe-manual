@@ -30,7 +30,7 @@ Neste contexto, falhas de governação - e não apenas falhas técnicas - tornam
 
 Casos reais ilustram este risco: ataques por *typosquatting* em registries públicos, segredos embebidos em imagens explorados em ambientes Kubernetes (como no **Tesla Kubernetes breach, 2018**), e incidentes de cadeia de fornecimento como o **SolarWinds** demonstram que **artefactos aparentemente válidos podem ser operacionalmente inseguros**.
 
-Este capítulo estabelece, por isso, as bases para uma execução **confiável, rastreável e auditável**, tratando containers como **artefactos de software completos**, sujeitos a decisão humana explícita, validação independente e evidência verificável ao longo de todo o ciclo.
+Este capítulo estabelece, por isso, as bases para uma execução **confiável, rastreável e auditável**, tratando containers como **artefactos de software completos**, sujeitos a decisão humana explícita, validação independente e evidência verificável ao longo de todo o ciclo. Onde a aplicação declarou apetite AP2 ou AP3, a decisão humana de promoção pode ser a aprovação dos critérios ao abrigo dos quais a pipeline promove ([«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite)).
 
 👉 O objetivo não é apenas garantir que “o container corre”, mas assegurar que **corre por decisão consciente, com risco conhecido e evidência suficiente**.
 
@@ -80,7 +80,7 @@ Este capítulo define pilares mínimos que garantem **disciplina operacional con
 5. **Golden Base Images por stack**, com SLA de patching e descontinuação.
 6. **Builders e runners efémeros, mínimos e assinados**, protegendo a cadeia de build.
 
-🔬 Em contextos L3, aplicam-se ainda controlos reforçados como **isolamento avançado (gVisor, Kata, Firecracker)**, deteção de *drift* e **promoção por estágios com aprovação explícita**.
+🔬 Em contextos L3, aplicam-se ainda controlos reforçados como **isolamento avançado (gVisor, Kata, Firecracker)**, deteção de *drift* e **promoção por estágios com aprovação explícita** (em apetite AP3, a dos critérios de promoção).
 
 ---
 

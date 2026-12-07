@@ -36,7 +36,7 @@ No contexto de testes de segurança, o SbD-ToE assume explicitamente que:
 - Ferramentas **podem detetar, priorizar e correlacionar**,  
   mas **não tomam decisões finais**.
 - Resultados automáticos **não constituem evidência suficiente por si só**.
-- A decisão de *pass/fail*, aceitação de exceções ou risco residual é **sempre humana**, atribuída a um papel explícito.
+- A decisão de *pass/fail*, aceitação de exceções ou risco residual é **sempre humana**, atribuída a um papel explícito. Com apetite AP2 ou AP3 declarado, o *pass/fail* de um gate determinístico é um critério pré-aprovado por esse papel, e um gate que falha vai a um humano; aceitar exceções e risco residual continua sempre humano ([«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-regras)).
 - Um teste só “conta” quando produz **evidência verificável, reproduzível e auditável**.
 - O próprio processo de teste introduz riscos (ex.: exposição de dados, credenciais, telemetria) que devem ser **explicitamente controlados**.
 

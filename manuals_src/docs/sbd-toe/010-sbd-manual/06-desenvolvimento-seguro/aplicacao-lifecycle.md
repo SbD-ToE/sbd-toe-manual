@@ -53,6 +53,8 @@ Estes estados não são “burocracia”; são mecanismos práticos para reduzir
 > Falhar um gate implica correção ou rejeição.  
 > Um PR não deve ser “aceite” sem atravessar G1–G3 com evidência.
 
+> O G1, com revisão humana de cada PR, aplica-se no apetite AP1, o grau por omissão. Com apetite AP2 ou AP3 declarado para a classe de alteração, e a sua preparação, o G1 faz-se por amostragem e por excepção (AP2), ou por verificação independente com amostra revista depois (AP3), e o G3 decide-se pelos critérios aprovados em AP3. As classes sensíveis ficam sempre em AP1, e as excepções são sempre humanas ([«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-regras)).
+
 ---
 
 ## 👥 Quem executa cada ação {#-quem-executa-cada-ação}
@@ -143,7 +145,7 @@ Como **Scrum Master / Team Lead**, quero garantir que cada PR é revisto com che
 - [ ] Comentários de segurança registados quando aplicável  
 - [ ] Eventos de segurança do fluxo alterado registados conforme o catálogo de eventos críticos (Cap. 12, OPS-002), com os campos mínimos da Política 29 §4  
 - [ ] **PR rejeitado automaticamente se checklist não estiver completa**  
-- [ ] O PR só progride quando existe aprovação humana registada (estado “revisto”)
+- [ ] O PR só progride quando existe aprovação humana registada (estado “revisto”), ou, com apetite AP2 ou AP3 declarado, nos termos do G1 acima
 :::
 
 **Artefactos & evidências.**  
@@ -308,6 +310,7 @@ Especificidades: [Exceções e justificações](/sbd-toe/sbd-manual/desenvolvime
 **Contexto.**  
 Ferramentas de IA generativa (GenIA) aceleram a escrita de código, mas podem introduzir **vulnerabilidades, violações de licença e desalinhamento com regras técnicas obrigatórias**.  
 O seu uso deve ser rastreável, validado e sempre sujeito a revisão técnica humana.  
+A revisão de cada PR aplica-se no apetite AP1; com apetite AP2 ou AP3 declarado e a sua preparação, faz-se por amostragem e por excepção ou por verificação independente, fora das classes sensíveis ([«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-regras)).  
 A revisão é do Tech Lead, a quem a Política 16 §10 dá a revisão dos PRs com output GenAI. A 02-US-14 (Cap. 02) remete para aqui.
 
 :::userstory
@@ -762,7 +765,7 @@ Como **AppSec Engineer**, quero que a proveniência de todo o código incorporad
 
 **Checklist.**  
 - [ ] Proveniência do código incorporado (interno, reutilizado, adaptado ou GenAI) identificada antes da incorporação, com política de proveniência documentada  
-- [ ] Revisão humana por PR registada para código de proveniência não interna  
+- [ ] Revisão humana por PR registada para código de proveniência não interna (em apetite AP2/AP3, por amostragem e por excepção ou por verificação independente; `DEV-006`)  
 - [ ] *Baseline* de falsos positivos do SAST versionada e aprovada por **AppSec Engineer**  
 - [ ] Perfis de qualidade com *thresholds* de segurança por nível de risco versionados; desvios bloqueiam o pipeline ou exigem aprovação explícita documentada  
 
@@ -829,6 +832,56 @@ Como **Scrum Master / Team Lead**, quero **que a Definition of Done da equipa in
 
 ---
 
+### US-18 - Revisão independente de PR escrito por agente {#us-18}
+
+Um agente escreve depressa, e um PR escrito por agente parece sempre bem escrito. O risco está em ninguém ser, de facto, independente de quem o escreveu.
+
+**Contexto.** Quando um agente abre PRs (grau A1 ou A2), as regras da revisão de código continuam a valer: a self-review é proibida ([Política 15 §5.2](/sbd-toe/assets/policies/policy-revisao-codigo#52-self-review)) e quem escreve não aprova (incompatibilidade INC-01 dos [papéis](/sbd-toe/sbd-manual/fundamentos/roles-responsabilidades/intro)). Com agentes, isto tem três consequências práticas: o agente que escreveu não aprova nem faz *merge* do seu PR, e a sua identidade não tem essa permissão no ramo protegido; o *owner* do agente não é revisor independente dos PRs do seu agente quando é ele quem pede o trabalho; e um segundo agente pode verificar, mas não substitui a revisão humana do apetite AP1. O volume de PRs que os agentes geram cansa os revisores, e, para rever menos sem perder o controlo, a aplicação declara apetite AP2 ou AP3 com a preparação que o sustenta ([anexo de automatismos, «Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite)).
+
+:::userstory
+**História.**
+Como **Tech Lead**, quero que cada PR escrito por um agente seja revisto por alguém independente do autor, com o ramo protegido contra a aprovação e o *merge* pelo próprio agente, para que a revisão continue a ser um controlo efectivo.
+
+**Critérios de aceitação (BDD).**
+- **Dado** um PR aberto por um agente
+  **Quando** é submetido para *merge*
+  **Então** está marcado como escrito por agente (identidade do agente e mandato), e a aprovação vem de uma pessoa que não é o agente; em L2 e L3, também não é quem lhe pediu o trabalho
+- **Dado** a identidade de um agente
+  **Quando** tenta aprovar ou fazer *merge* de um PR no ramo protegido
+  **Então** a plataforma recusa, porque a identidade do agente não tem essa permissão
+- **Dado** uma aplicação com apetite AP2 ou AP3 declarado para a classe de alteração, com a preparação verificada
+  **Quando** o PR do agente não toca em nenhuma classe sensível e passa os gates e o verificador independente
+  **Então** segue a regra do apetite: entra na amostra para revisão humana (AP2) ou faz *merge* ao abrigo dos critérios aprovados, com a amostra revista depois (AP3)
+- **Dado** um PR do agente que a classificação determinística do pipeline põe numa classe sensível, ou que ela não consegue classificar
+  **Quando** é submetido
+  **Então** tem revisão humana, seja qual for o apetite declarado
+
+**Checklist.**
+- [ ] PRs de agentes identificados (identidade do agente, referência ao mandato)
+- [ ] Protecção do ramo: a identidade do agente não aprova nem faz *merge*
+- [ ] Revisor independente do agente e de quem pediu o trabalho
+- [ ] Verificador automático distinto do agente autor, quando usado
+- [ ] Classes sensíveis sempre com revisão humana
+- [ ] Em AP2/AP3: amostragem definida e registo da amostra revista
+
+:::
+
+**Artefactos & evidências.** Configuração da protecção do ramo e das permissões da identidade do agente; PRs com a marca de autoria do agente; registo de revisão com o revisor; em AP2/AP3, registo da amostra.
+
+**Proporcionalidade L1–L3.**
+| L1 | L2 | L3 |
+|----|----|----|
+| Obrigatório quando há agentes a abrir PRs: protecção do ramo e revisor distinto do agente | Idem + revisor independente de quem pediu o trabalho; verificador distinto do autor | Idem + revisão com AppSec nas classes sensíveis (Política 15 §2) |
+
+**Integração no SDLC.**
+| Fase | Trigger | Responsável | SLA |
+|------|---------|-------------|-----|
+| Desenvolvimento | Agente abre um PR | Tech Lead | Antes do *merge* |
+
+**Ligações úteis.** [Política 15 — Revisão de código](/sbd-toe/assets/policies/policy-revisao-codigo) · [`DEV-004`, `DEV-006`](/sbd-toe/sbd-manual/desenvolvimento-seguro/addon/catalogo-requisitos-desenvolvimento#catálogo-dev---desenvolvimento-seguro) · [Graus de agentificação (playbook)](/sbd-toe/cross-check-normativo/exemplo-playbook/exemplo-agentic-sdlc#graus-de-agentificacao)
+
+---
+
 ## 📦 Artefactos Esperados {#-artefactos-esperados}
 
 | Artefacto                  | Evidência auditável                                      |
@@ -869,6 +922,7 @@ Como **Scrum Master / Team Lead**, quero **que a Definition of Done da equipa in
 | Padrões Perigosos (US-13) | Críticos + High | Críticos + High | Completo + educação |
 | Métricas & Conformidade (US-14) | Recomendado | Com alertas | Contínuo + SLA |
 | Definition of Done (US-17) | Recomendado: requisitos mínimos do nível (Cap. 02) | Recomendado: requisitos mínimos do nível (Cap. 02) | Recomendado: requisitos mínimos do nível (Cap. 02) |
+| PR escrito por agente (US-18) | Protecção do ramo; revisor distinto do agente | + revisor independente de quem pediu; verificador distinto | + AppSec nas classes sensíveis |
 
 ---
 

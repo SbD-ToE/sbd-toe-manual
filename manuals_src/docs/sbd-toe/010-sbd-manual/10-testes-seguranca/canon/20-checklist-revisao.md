@@ -35,7 +35,7 @@ Este checklist aplica-se a todas as aplicações que exigem validação de segur
 | Os findings são triados, classificados e geridos com ciclo de vida e SLA de correção por severidade, centralizados numa plataforma de gestão? (`TST-003`) | ☐           |
 | As exceções de segurança são aprovadas formalmente, com justificação, prazo e plano de reteste, e as vencidas são revalidadas? | ☐           |
 | A evidência de testes é reproduzível e auditável a partir do mesmo estado do código, ligada ao commit ou release? (`TST-004`) | ☐           |
-| Cada decisão pass/fail e cada override têm responsável humano explícito registado?                        | ☐           |
+| Cada decisão pass/fail e cada override têm responsável humano explícito registado (em apetite AP2/AP3, quem aprovou os critérios do gate)?                        | ☐           |
 | Os ativos do processo de teste são protegidos (dados reais proibidos por omissão, credenciais segregadas e de privilégio mínimo, masking de segredos nos logs)? | ☐           |
 | Foi realizado PenTesting com âmbito, metodologia documentada e rules of engagement, com reteste de correções e integração dos findings (quando aplicável)? (`TST-008`) | ☐           |
 | A eficácia do programa é medida com KPIs (cobertura, SLA de resolução, regressão, ruído) e os findings são comunicados automaticamente às equipas? | ☐           |

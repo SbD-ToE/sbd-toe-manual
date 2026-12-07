@@ -8,16 +8,16 @@ sidebar_position: 20
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/07-cicd-seguro/canon/20-checklist-revisao.md
-  source_sha256: fec0daccadd10f5fd7fe4c27521a10a2ec6fd6dc1430b5320d002dcbdb4bce8c
-  source_commit: 036d74010f423f247be988e4a417375c74edb9d9
-  target_sha256: c44d6f5f90f92889bbce8927b66a6f3e4e04a760817480183493e16b672e18c9
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: 740bf440657434f2680e8b3e2e5b7f069a9b07bceba4d9fc3fab698ab88c4a2f
+  source_sha256: 8df3b7c794cb485b135d41d533af1236492985b9fc5440886cf9d0c8c8b857f7
+  source_commit: a3f8983ca887174c391f28ec3edb9a79cd239613
+  target_sha256: 6f657afa9f0e32319216ad86d5dc34a7f91661062316f9b72a5549271298d3e3
+  engine: claude-opus-5-5
+  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, chapter_role, instrument, maturity, papel_suporte, provenance, risk_level, sbdtoe_sbd, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: ef311bd8c338ee2dfc64c9d9869862a083ec88e5ca593f66cda13d1c117fa006
-  translated_at: 2026-09-27T07:53:46Z
-  stamped_at: 2026-09-27T07:53:46Z
+  translated_at: 2026-12-07T09:37:06Z
+  stamped_at: 2026-12-07T09:37:06Z
   reviewed_by: null
 ---
 
@@ -51,7 +51,7 @@ This file works as:
 | Does the pipeline run the applicable security validations (SAST, secrets scanning, IaC scanning, container scanning, SBOM/SCA and DAST in staging for L2/L3)? (`CIC-004`) | ☐           |
 | Do scanner results correspond to observable execution (logs, run id, exit code), and does the build fail automatically on unjustified critical findings? | ☐           |
 | Is the risk level (L1–L3) declared and does it condition the pipeline, with policies applied as versioned policy-as-code? | ☐           |
-| Are security gates explicit, binary and blocking before irreversible actions, with named human approval and separation between automatic signal and decision? (`CIC-004`/`CIC-011`) | ☐           |
+| Are security gates explicit, binary and blocking before irreversible actions, with named human approval and separation between automatic signal and decision? (`CIC-004`/`CIC-011`; under appetite AP3, named approval of the criteria) | ☐ |
 | Is each promotion between environments attributable to an identified person — whoever decided it or, when the promotion is automatic, whoever approved the criteria — with a record of the person (not only a role or service account), of the criterion applied and of the evidence assessed, the criteria for automatic promotion being deterministic, versioned and pre-approved, with the level of autonomy declared when the promotion is executed by an agent, and with no promotion decided by the output of a probabilistic model? (`CIC-011`) | ☐           |
 | Are runners ephemeral and segregated by project/risk, with hardening and verified integrity of base images, without privileged execution or access to the Docker socket or to production? (`CIC-006`/`CIC-010`) | ☐           |
 | Are the build, test and deploy phases separated, without cross permissions and with credential scope per stage? (`CIC-008`) | ☐           |

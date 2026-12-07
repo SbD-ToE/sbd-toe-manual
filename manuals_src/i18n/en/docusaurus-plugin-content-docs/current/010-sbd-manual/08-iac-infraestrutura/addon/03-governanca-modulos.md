@@ -8,16 +8,16 @@ tags: [governação, módulos, iac, reutilização, segurança, supply-chain, ra
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/08-iac-infraestrutura/addon/03-governanca-modulos.md
-  source_sha256: 6bf1a077d167780c0f455177d1c044bde3294d0727de87e2eb6a1f3c2cda616b
-  source_commit: 5c1e6ce0b18b152b962eda73d12db974f911df6e
-  target_sha256: e0e73bed47c8715e15e1efdae0a6feef401d89d8221f8b1e4fa7e47b2a52dfb8
-  engine: claude-fable-5-2
+  source_sha256: d901ce90a45cde9f51e0fccca3bfaafbd55c478b92ad22e9936a766248b7dfa2
+  source_commit: a3f8983ca887174c391f28ec3edb9a79cd239613
+  target_sha256: 4626660905806b790725e01f1dbf4c79a44e8ace8e1c5a9ec82636380b953081
+  engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, chapter_role, cycle_iteration, lifecycle_phase, papel_suporte, provenance, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 96f2bac96bf978a0e5c844c3e4aba3a03d6b73d19a0dc2f974f00c3a9890c527
-  translated_at: 2026-12-06T11:30:32Z
-  stamped_at: 2026-12-06T11:30:32Z
+  translated_at: 2026-12-07T09:37:09Z
+  stamped_at: 2026-12-07T09:37:09Z
   reviewed_by: null
 ---
 
@@ -107,7 +107,7 @@ When modules are:
 **reinforced rules** must apply:
 
 * semantic validation of the module's impact (resources, permissions, exposure);
-* mandatory human review before approval;
+* mandatory human review before approval (publishing a version of a shared module is a sensitive class and stays under appetite AP1 in any case, [«Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis));
 * explicit evidence of the decision (who approved, why, for which environments).
 
 > This control prevents **systematic errors or insecure defaults** from propagating automatically.

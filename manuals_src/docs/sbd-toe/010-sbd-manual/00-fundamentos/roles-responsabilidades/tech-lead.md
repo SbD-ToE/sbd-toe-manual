@@ -61,6 +61,12 @@ Validar **findings e exceções de dependências antes do go-live** e documentar
 **User Stories:**
 - [US-05: Validação de release (go/no-go)](/sbd-toe/sbd-manual/dependencias-sbom-sca/aplicacao-lifecycle#us-05---validação-de-release-gono-go) - Decisão de go/no-go documentada (com os aprovadores da Política 26 §4.1)
 
+### Cap. 06 - Desenvolvimento Seguro {#cap-06---desenvolvimento-seguro}
+Garantir que os PRs escritos por agentes têm revisão independente do autor.
+
+**User Stories:**
+- [US-18: Revisão independente de PR escrito por agente](/sbd-toe/sbd-manual/desenvolvimento-seguro/aplicacao-lifecycle#us-18) - Revisor independente do agente; ramo protegido contra aprovação e *merge* pelo agente
+
 ### Cap. 10 - Testes de Segurança {#cap-10---testes-de-segurança}
 Receber as escalações de conflito de triagem e **co-aprovar overrides em L3** (dupla aprovação com AppSec Engineer).
 

@@ -7,16 +7,16 @@ sidebar_position: 0
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/05-dependencias-sbom-sca/intro.md
-  source_sha256: d3e1ea8cd695f83a40bfac94adf1b8e31df2f0c2dad72b3ed42dd83c04c8f994
-  source_commit: 5c1e6ce0b18b152b962eda73d12db974f911df6e
-  target_sha256: f97b71f583436e878fc0e7faa76e439f2aecbdeedf065f5186c4fb0fea6091df
-  engine: claude-fable-5-2
+  source_sha256: 1be3f98d0558b7ace543066d3f2843577b53e25a70d3d5d628fd736126f510d1
+  source_commit: a3f8983ca887174c391f28ec3edb9a79cd239613
+  target_sha256: a86f7c16d0babe3ff9bcb16ca45652734fe7e785f83753970742dff4433b6696
+  engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, avaliacao, basilar, chapter_role, cycle_iteration, framework_source_corpus, lifecycle_phase, papel_suporte, practitioner_manual, provenance, sbdtoe_sbd, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 749b12cdb247975ac61930961662081bfeff314cfe94bc90dda00fa5f06daf06
-  translated_at: 2026-12-06T11:30:30Z
-  stamped_at: 2026-12-06T11:30:30Z
+  translated_at: 2026-12-07T09:36:45Z
+  stamped_at: 2026-12-07T09:36:45Z
   reviewed_by: null
 ---
 
@@ -74,7 +74,7 @@ Links to other chapters:
 - **Prohibition of locally copied dependencies** (JS, PHP, DLLs, JARs, etc.).
 - **Update automation with impact assessment** (Renovate/Dependabot/similar):
   - automatic PRs when the impact is nil/low (compatible semver *patch*/*minor*, green tests),
-  - *handoff* to human intervention when there is impact (major/breaking, changed APIs).
+  - *handoff* to human intervention when there is impact (major/breaking, changed APIs); with appetite AP2 or AP3 declared, under the terms of Policy 13 §4.
 
 ---
 

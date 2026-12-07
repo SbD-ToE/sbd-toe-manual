@@ -9,16 +9,16 @@ sidebar_position: 0
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/09-containers-imagens/intro.md
-  source_sha256: 00765c2c645701d6f7e0b3de90b646e5bf46aa480665772a6ef55cb7a833293d
-  source_commit: 16831f2c52c544ae8cdfcb2f95fa54bd315e280d
-  target_sha256: 5bd574c5fe1ff9c82926e3e1b2037fa2e961580084e6c93eff911854b13eb256
-  engine: claude-fable-5-2
+  source_sha256: c4f43a5301700b0cc6c9bacb53f5b201b74129c8f84719dfe4d3466450bdd792
+  source_commit: 563e8625e74ce3a8d89aa9bb6da9c8d2464fdd9b
+  target_sha256: e06822d316cce47cb8b58c014dfc8525fb36e35f54985d7cc7dc7671c342517a
+  engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, basilar, chapter_role, cycle_iteration, discipline, papel_suporte, provenance, sbdtoe_sbd, traceability, transversal, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 855fad3feb18e4ab4c0f258285e9e08ece188014987b04a5acfcebaf47904d37
-  translated_at: 2026-11-30T16:05:11Z
-  stamped_at: 2026-11-30T16:05:11Z
+  translated_at: 2026-12-07T11:27:50Z
+  stamped_at: 2026-12-07T11:27:50Z
   reviewed_by: null
 ---
 
@@ -44,7 +44,7 @@ In this context, governance failures - and not only technical failures - become 
 
 Real cases illustrate this risk: *typosquatting* attacks on public registries, secrets embedded in images exploited in Kubernetes environments (as in the **Tesla Kubernetes breach, 2018**), and supply chain incidents such as **SolarWinds** demonstrate that **apparently valid artefacts can be operationally insecure**.
 
-This chapter therefore establishes the foundations for **trustworthy, traceable and auditable** execution, treating containers as **complete software artefacts**, subject to explicit human decision, independent validation and verifiable evidence throughout the entire cycle.
+This chapter therefore establishes the foundations for **trustworthy, traceable and auditable** execution, treating containers as **complete software artefacts**, subject to explicit human decision, independent validation and verifiable evidence throughout the entire cycle. Where the application has declared AP2 or AP3 appetite, the human promotion decision may be the approval of the criteria under which the pipeline promotes ([«Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite)).
 
 👉 The objective is not only to ensure that “the container runs”, but to ensure that **it runs by conscious decision, with known risk and sufficient evidence**.
 
@@ -94,7 +94,7 @@ This chapter defines minimum pillars that guarantee **continuous operational dis
 5. **Golden Base Images per stack**, with a patching and discontinuation SLA.
 6. **Ephemeral, minimal and signed builders and runners**, protecting the build chain.
 
-🔬 In L3 contexts, reinforced controls also apply, such as **advanced isolation (gVisor, Kata, Firecracker)**, *drift* detection and **staged promotion with explicit approval**.
+🔬 In L3 contexts, reinforced controls also apply, such as **advanced isolation (gVisor, Kata, Firecracker)**, *drift* detection and **staged promotion with explicit approval** (under appetite AP3, approval of the promotion criteria).
 
 ---
 

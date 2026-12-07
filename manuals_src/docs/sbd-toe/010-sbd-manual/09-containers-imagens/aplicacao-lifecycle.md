@@ -56,6 +56,8 @@ A **autorização de uso**, a **promoção entre ambientes** e a **concessão de
 
 Os user stories US-15 a US-17 operacionalizam estes gates.
 
+> Com apetite AP3 declarado e a sua preparação, «quem decidiu» a promoção é quem aprovou os critérios ao abrigo dos quais a pipeline promove, e o registo de cada promoção identifica essa pessoa, o critério e a evidência (`CIC-011`). A autorização de uso e a concessão de exceções continuam a ser decisões humanas caso a caso ([«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite)).
+
 ---
 
 ## 📖 User Stories Reutilizáveis {#-user-stories-reutilizáveis}
@@ -885,7 +887,7 @@ Como **DevOps / SRE + AppSec Engineer**, quero gerir um catálogo de Golden Base
 ### US-16 - Promoção por estágios com aprovação explícita e revalidação por ambiente {#us-16---promoção-por-estágios-com-aprovação-explícita-e-revalidação-por-ambiente}
 
 **Contexto.**  
-Promoções automáticas DEV→QA→PROD criam aceitação implícita de risco. A promoção para produção é sempre uma decisão humana suportada por evidência; em L2/L3, a promoção entre ambientes não produtivos é atribuível a um responsável (`CIC-011`) e só dispensa aprovação quando os *gates* passam e o ambiente de destino não tem dados de produção (Política 25 §4.1); a validação deve considerar o **contexto do ambiente**.
+Promoções automáticas DEV→QA→PROD criam aceitação implícita de risco quando não há preparação. Com apetite AP3 declarado e a preparação exigida, a aceitação é explícita, porque está na própria declaração, e a aprovação humana é a dos critérios de promoção ([«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-regras)). Sem isso, a promoção para produção é sempre uma decisão humana suportada por evidência; em L2/L3, a promoção entre ambientes não produtivos é atribuível a um responsável (`CIC-011`) e só dispensa aprovação quando os *gates* passam e o ambiente de destino não tem dados de produção (Política 25 §4.1); a validação deve considerar o **contexto do ambiente**.
 
 :::userstory
 **História.**  

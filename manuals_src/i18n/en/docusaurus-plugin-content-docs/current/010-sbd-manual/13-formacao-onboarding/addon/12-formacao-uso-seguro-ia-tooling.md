@@ -6,16 +6,16 @@ tags: [formacao, ia, tooling, copilot, code-generation, llm, automacao, guardrai
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/13-formacao-onboarding/addon/12-formacao-uso-seguro-ia-tooling.md
-  source_sha256: 2a8dcc4235506064db118d9d6dec2edaed48916a92eecfba73e7bbfa1ba9d8fc
-  source_commit: c4dc5e0ab3a1644a96f34a49ecae3686b35086ed
-  target_sha256: 10d909fc08b8900f7f497c661eadc0d55355802b0145a30f3cc1e855a46a226e
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: 740bf440657434f2680e8b3e2e5b7f069a9b07bceba4d9fc3fab698ab88c4a2f
-  glossary_keys: [chapter_role, instrument, llm, practitioner_manual, requirement_runtime, sbdtoe_sbd, validation_evaluation]
-  glossary_sha256: f98282a1ba8014d288c86a12a7a44f2075dbdbe1b77036c829eb632a30dbca5b
-  translated_at: 2026-09-27T08:02:35Z
-  stamped_at: 2026-09-27T08:02:35Z
+  source_sha256: 26dbcbb1f0730151ff5a48d492a876532342117b1d2da35179b368bd543e0a70
+  source_commit: 1859b923f6fcd88feceb1d91d9e3b07fed66d6e5
+  target_sha256: 6ee9e38f0f44c5cb6e8ded7017ff731dee3710bf2728e27e2b2e6d85e3dbfa16
+  engine: claude-opus-5-5
+  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
+  glossary_keys: [chapter_role, instrument, llm, practitioner_manual, requirement_runtime, sbdtoe_sbd, validation_evaluation, verificacao_check, verification_taxonomy]
+  glossary_sha256: bb4095710c2c3853925a6370bfa28820bce56f5ab52c0b8c658efb211be1cdc5
+  translated_at: 2026-12-07T11:27:58Z
+  stamped_at: 2026-12-07T11:27:58Z
   reviewed_by: null
 ---
 
@@ -250,10 +250,10 @@ Resultado: "Gate passa após correção"
 # Caso de falso positivo
 Gate bloqueado: "SAST: Uso de MD5 (inseguro)"
 Análise:
-  - Contexto: Usado para checksum de ficheiro, não criptografia
-  - É falso positivo? ✓
-Ação: "Solicitar exceção formal com justificação"
-Aprovação: "AppSec valida contexto, aprova exceção com validade conforme a Política 05 §7 (p. ex. 60 dias em L2)"
+  - Contexto: checksum contra corrupção acidental de um ficheiro, sem função de segurança
+  - É falso positivo? ✓ (o checksum não decide se o ficheiro é de confiança)
+Ação: "Marcar o uso no código como sem função de segurança, com a razão (ENC-003)"
+Aprovação: "O SAST trata a marca como falso positivo aprovado, sem excepção formal; o revisor confirma na revisão de código que o checksum não sustenta nenhuma decisão de segurança"
 ```
 
 ---
@@ -475,12 +475,14 @@ alert: "Padrão de comportamento suspeito: User X downloads 10GB em 1h"
 | Generate security requirements | ⚠️ Assist | A human validates completeness and applicability |
 | Create threat models | ⚠️ Assist | AppSec validates that the threats are realistic for the architecture |
 | Accept CVEs without analysis | ❌ NO | May be a false positive or not applicable |
-| Generate code without review | ❌ NO | May contain vulnerabilities or logic bugs |
+| Generate code without review | ❌ NO, except under the declared appetite | May contain vulnerabilities or logic bugs; with AP2 or AP3 appetite and its preparation, review is by sampling or by independent verification, never none |
 | Generate tests that "prove" the code | ❌ NO | Tests must validate requirements, not the implementation |
 | Approve exceptions to findings | ❌ NO | Requires formal justification + human approval |
 | Purge logs automatically | ❌ NO | Evidence is irreversible |
 | Roll back a DB automatically | ❌ NO | May cause data loss |
 | Block users by correlation | ❌ NO | Behavioural correlation is heuristic (false positive) |
+
+> These rows describe the default level, AP1: a human in every change. An application may declare a higher appetite (AP2, human by sampling and by exception; AP3, human in the criteria and the mandate), but only with the preparation that replaces it: independent verification, deterministic pre-approved criteria, limited blast radius, continuous observation, *kill-switch*. The decisions in this table that are governance decisions (classifying, approving exceptions, accepting risk) and irreversible actions always remain human, and training teaches that difference ([automation annex, «Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite)).
 
 ---
 
@@ -636,7 +638,7 @@ Training in the secure use of AI is effective when:
 - ❌ Automated decisions without governance in critical contexts
 - ❌ Blind trust in heuristic alerts/correlations
 
-**Fundamental principle**: Tools **assist**, humans **decide**. Automation is an instrument, not a substitute for human judgement in non-deterministic contexts.
+**Fundamental principle**: tools assist and humans decide. Automation is an instrument and does not replace human judgement in non-deterministic contexts. Where the organisation has declared AP2 or AP3 appetite, humans decide the criteria and answer for them, and automation applies them.
 
 ---
 

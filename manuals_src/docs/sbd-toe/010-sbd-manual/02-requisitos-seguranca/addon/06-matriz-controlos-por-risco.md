@@ -22,7 +22,7 @@ Esta matriz resume, por **tema técnico de segurança**, quais os domínios onde
 | 📮 4. Gestão de Sessão                            | ✔ | ✔ | ✔ |
 | 🧱 5. Validação de Entrada                        | ✔ | ✔ | ✔ |
 | 🪪 6. Proteção de Dados Sensíveis                 |    | ✔ | ✔ |
-| 🧮 7. Criptografia e Gestão de Chaves             |    | ✔ | ✔ |
+| 🧮 7. Criptografia e Gestão de Chaves             | ✔ | ✔ | ✔ |
 | 🚧 8. Tratamento de Erros e Comportamentos Invulgares | ✔ | ✔ | ✔ |
 | 🧯 9. Segurança na API e Interface                | ✔ | ✔ | ✔ |
 | 🧼 10. Sanitização e Output Seguro                | ✔ | ✔ | ✔ |

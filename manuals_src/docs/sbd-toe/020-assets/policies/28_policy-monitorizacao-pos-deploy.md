@@ -106,6 +106,8 @@ Em L2/L3, o deploy só é considerado concluído após validação humana explí
 - [ ] Se anomalias são detectadas mas não atingem thresholds de rollback automático, a decisão de manter ou reverter é humana e registada
 - [ ] Release marcada como "concluída" apenas após validação positiva
 
+Esta validação humana aplica-se no apetite AP1. Em AP2 e AP3, declarados com a preparação exigida, a validação é a observação contínua com critérios de saúde pré-aprovados durante a janela: a release fica concluída quando nenhum critério falha, e um humano decide quando um falha, salvo onde o *rollback* automático está definido ([anexo de automatismos, «Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-regras)). Em L3, os critérios de saúde são aprovados pelas mesmas duas pessoas da dupla aprovação.
+
 ---
 
 ## 8. Dashboards de monitorização pós-deploy {#8-dashboards-de-monitorização-pós-deploy}

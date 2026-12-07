@@ -106,6 +106,7 @@ Cada modelo está associado a:
 - Disponibilizar modelos em `.drawio` ou `.puml` no repositório interno
 - Atribuir owner técnico por modelo
 - Validar anualmente e associar a projetos reais como referência
+- Incluir no catálogo os padrões transversais que não dependem da topologia, como o [Ponto de troca criptográfico](../recomendacoes-avancadas#ponto-de-troca-criptografico) para a agilidade criptográfica
 
 > Estes modelos não substituem o design específico de cada aplicação, mas constituem **padrões mínimos obrigatórios a validar** em função do nível de risco.
 

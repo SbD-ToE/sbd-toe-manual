@@ -1314,9 +1314,11 @@ lista_ids:
         - {id: CFG-003, origem: base}
         - {id: CFG-004, origem: base}
         - {id: ENC-001, origem: base}
+        - {id: ENC-003, origem: base}
         - {id: ENC-004, origem: base}
         - {id: ENC-005, origem: base}
         - {id: ENC-006, origem: base}
+        - {id: ENC-010, origem: base}
         - {id: PRI-001, origem: base}
         - {id: PRI-002, origem: base}
         - {id: PRI-003, origem: base}
@@ -1354,6 +1356,8 @@ lista_ids:
         - {id: DEP-003, origem: base, cap: '05'}
         - {id: DEP-004, origem: base, cap: '05'}
         - {id: DEP-007, origem: base, cap: '05'}
+        - {id: DEP-011, origem: base, cap: '05'}
+        - {id: DEP-012, origem: base, cap: '05'}
         - {id: DEP-013, origem: base, cap: '05'}
         - {id: DEV-001, origem: base, cap: '06'}
         - {id: DEV-002, origem: base, cap: '06'}
@@ -1492,6 +1496,7 @@ lista_ids:
         - {id: ENC-006, origem: base}
         - {id: ENC-007, origem: base}
         - {id: ENC-008, origem: base}
+        - {id: ENC-010, origem: base}
         - {id: PRI-001, origem: base}
         - {id: PRI-002, origem: base}
         - {id: PRI-003, origem: base}
@@ -1757,6 +1762,7 @@ lista_ids:
         - {id: ENC-007, origem: base}
         - {id: ENC-008, origem: base}
         - {id: ENC-009, origem: base}
+        - {id: ENC-010, origem: base}
         - {id: PRI-001, origem: base}
         - {id: PRI-002, origem: base}
         - {id: PRI-003, origem: base}
@@ -2008,9 +2014,11 @@ lista_ids:
         - {id: CFG-003, origem: base}
         - {id: CFG-004, origem: base}
         - {id: ENC-001, origem: base}
+        - {id: ENC-003, origem: elevado, grau: PERTINENTE, pisos: [CTX-NIS2-P21], obrigacoes: [NIS2-IR2690-9.2, NIS2-IR2690-9.3]}
         - {id: ENC-004, origem: base}
         - {id: ENC-005, origem: base}
         - {id: ENC-006, origem: base}
+        - {id: ENC-010, origem: base}
         - {id: PRI-001, origem: base}
         - {id: PRI-002, origem: base}
         - {id: PRI-003, origem: base}
@@ -2048,6 +2056,8 @@ lista_ids:
         - {id: DEP-003, origem: base, cap: '05'}
         - {id: DEP-004, origem: base, cap: '05'}
         - {id: DEP-007, origem: base, cap: '05'}
+        - {id: DEP-011, origem: base, cap: '05'}
+        - {id: DEP-012, origem: base, cap: '05'}
         - {id: DEP-013, origem: base, cap: '05'}
         - {id: DEV-001, origem: base, cap: '06'}
         - {id: DEV-002, origem: base, cap: '06'}
@@ -2101,7 +2111,6 @@ lista_ids:
         - {id: GOV-017, origem: elevado, cap: '14', grau: PERTINENTE, pisos: [CTX-NIS2-P19], obrigacoes: [NIS2-IR2690-11.2.1, NIS2-IR2690-11.5.1, NIS2-IR2690-11.5.2, NIS2-IR2690-11.5.3]}
         - {id: LOG-004, origem: elevado, grau: PERTINENTE, pisos: [CTX-NIS2-P03], obrigacoes: [NIS2-IR2690-3.2.4]}
         - {id: LOG-007, origem: elevado, grau: PERTINENTE, pisos: [CTX-NIS2-P04], obrigacoes: [NIS2-IR2690-3.2.4]}
-        - {id: ENC-003, origem: elevado, grau: PERTINENTE, pisos: [CTX-NIS2-P21], obrigacoes: [NIS2-IR2690-9.2, NIS2-IR2690-9.3]}
         - {id: ENC-007, origem: elevado, grau: PERTINENTE, pisos: [CTX-NIS2-P20], obrigacoes: [NIS2-IR2690-9.2]}
         - {id: DPL-007, origem: elevado, cap: '11', grau: PERTINENTE, pisos: [CTX-NIS2-P10], obrigacoes: [NIS2-IR2690-6.4.2]}
         - {id: OPS-005, origem: elevado, cap: '12', grau: PERTINENTE, pisos: [CTX-NIS2-P05], obrigacoes: [NIS2-IR2690-3.2.4]}
@@ -2195,6 +2204,7 @@ lista_ids:
         - {id: ENC-006, origem: base}
         - {id: ENC-007, origem: elevado, grau: PERTINENTE, pisos: [CTX-NIS2-P20], obrigacoes: [NIS2-IR2690-9.2]}
         - {id: ENC-008, origem: base}
+        - {id: ENC-010, origem: base}
         - {id: PRI-001, origem: base}
         - {id: PRI-002, origem: base}
         - {id: PRI-003, origem: base}
@@ -2462,6 +2472,7 @@ lista_ids:
         - {id: ENC-007, origem: elevado, grau: PERTINENTE, pisos: [CTX-NIS2-P20], obrigacoes: [NIS2-IR2690-9.2]}
         - {id: ENC-008, origem: base}
         - {id: ENC-009, origem: base}
+        - {id: ENC-010, origem: base}
         - {id: PRI-001, origem: base}
         - {id: PRI-002, origem: base}
         - {id: PRI-003, origem: base}
@@ -2716,9 +2727,11 @@ lista_ids:
         - {id: CFG-003, origem: base}
         - {id: CFG-004, origem: base}
         - {id: ENC-001, origem: base}
+        - {id: ENC-003, origem: elevado, pisos: [CTX-DORA-P17], obrigacoes: [DORA-RTS1774-6-4]}
         - {id: ENC-004, origem: base}
         - {id: ENC-005, origem: base}
         - {id: ENC-006, origem: base}
+        - {id: ENC-010, origem: base}
         - {id: PRI-001, origem: base}
         - {id: PRI-002, origem: base}
         - {id: PRI-003, origem: base}
@@ -2756,6 +2769,8 @@ lista_ids:
         - {id: DEP-003, origem: base, cap: '05'}
         - {id: DEP-004, origem: base, cap: '05'}
         - {id: DEP-007, origem: base, cap: '05'}
+        - {id: DEP-011, origem: base, cap: '05'}
+        - {id: DEP-012, origem: base, cap: '05'}
         - {id: DEP-013, origem: base, cap: '05'}
         - {id: DEV-001, origem: base, cap: '06'}
         - {id: DEV-002, origem: base, cap: '06'}
@@ -2809,7 +2824,6 @@ lista_ids:
         - {id: GOV-017, origem: elevado, cap: '14', pisos: [CTX-DORA-P14], obrigacoes: [DORA-RTS1774-20-1, DORA-RTS1774-20-2-b, DORA-RTS1774-21-c]}
         - {id: AUT-001, origem: elevado, pisos: [CTX-DORA-P07], obrigacoes: [DORA-RTS1774-21-f-ii, DORA-RTS1774-33-d]}
         - {id: LOG-008, origem: elevado, pisos: [CTX-DORA-P04], obrigacoes: [DORA-RTS1774-12-2-e]}
-        - {id: ENC-003, origem: elevado, pisos: [CTX-DORA-P17], obrigacoes: [DORA-RTS1774-6-4]}
         - {id: ENC-007, origem: elevado, pisos: [CTX-DORA-P15], obrigacoes: [DORA-RTS1774-7-1]}
         - {id: TST-005, origem: elevado, cap: '10', pisos: [CTX-DORA-P03], obrigacoes: [DORA-RTS1774-16-3]}
         - {id: OPS-007, origem: elevado, cap: '12', pisos: [CTX-DORA-P02], obrigacoes: [DORA-17-1]}
@@ -2901,6 +2915,7 @@ lista_ids:
         - {id: ENC-006, origem: base}
         - {id: ENC-007, origem: elevado, pisos: [CTX-DORA-P15], obrigacoes: [DORA-RTS1774-7-1]}
         - {id: ENC-008, origem: base}
+        - {id: ENC-010, origem: base}
         - {id: PRI-001, origem: base}
         - {id: PRI-002, origem: base}
         - {id: PRI-003, origem: base}
@@ -3168,6 +3183,7 @@ lista_ids:
         - {id: ENC-007, origem: elevado, pisos: [CTX-DORA-P15], obrigacoes: [DORA-RTS1774-7-1]}
         - {id: ENC-008, origem: base}
         - {id: ENC-009, origem: base}
+        - {id: ENC-010, origem: base}
         - {id: PRI-001, origem: base}
         - {id: PRI-002, origem: base}
         - {id: PRI-003, origem: base}
@@ -3421,9 +3437,11 @@ lista_ids:
         - {id: CFG-003, origem: base}
         - {id: CFG-004, origem: base}
         - {id: ENC-001, origem: base}
+        - {id: ENC-003, origem: elevado, pisos: [CTX-DORA-P17], obrigacoes: [DORA-RTS1774-6-4]}
         - {id: ENC-004, origem: base}
         - {id: ENC-005, origem: base}
         - {id: ENC-006, origem: base}
+        - {id: ENC-010, origem: base}
         - {id: PRI-001, origem: base}
         - {id: PRI-002, origem: base}
         - {id: PRI-003, origem: base}
@@ -3461,6 +3479,8 @@ lista_ids:
         - {id: DEP-003, origem: base, cap: '05'}
         - {id: DEP-004, origem: base, cap: '05'}
         - {id: DEP-007, origem: base, cap: '05'}
+        - {id: DEP-011, origem: base, cap: '05'}
+        - {id: DEP-012, origem: base, cap: '05'}
         - {id: DEP-013, origem: base, cap: '05'}
         - {id: DEV-001, origem: base, cap: '06'}
         - {id: DEV-002, origem: base, cap: '06'}
@@ -3514,7 +3534,6 @@ lista_ids:
         - {id: GOV-017, origem: elevado, cap: '14', pisos: [CTX-DORA-P14], obrigacoes: [DORA-RTS1774-20-1, DORA-RTS1774-20-2-b, DORA-RTS1774-21-c]}
         - {id: AUT-001, origem: elevado, pisos: [CTX-DORA-P07], obrigacoes: [DORA-RTS1774-21-f-ii, DORA-RTS1774-33-d]}
         - {id: LOG-008, origem: elevado, pisos: [CTX-DORA-P04], obrigacoes: [DORA-RTS1774-12-2-e]}
-        - {id: ENC-003, origem: elevado, pisos: [CTX-DORA-P17], obrigacoes: [DORA-RTS1774-6-4]}
         - {id: ENC-007, origem: elevado, grau: FCI, pisos: [CTX-DORA-P15, CTX-DORA-P16], obrigacoes: [DORA-RTS1774-7-1, DORA-RTS1774-7-4]}
         - {id: TST-005, origem: elevado, cap: '10', pisos: [CTX-DORA-P03], obrigacoes: [DORA-RTS1774-16-3]}
         - {id: OPS-005, origem: elevado, cap: '12', grau: FCI, pisos: [CTX-DORA-P09], obrigacoes: [DORA-RTS1774-23-2-b]}
@@ -3608,6 +3627,7 @@ lista_ids:
         - {id: ENC-006, origem: base}
         - {id: ENC-007, origem: elevado, grau: FCI, pisos: [CTX-DORA-P15, CTX-DORA-P16], obrigacoes: [DORA-RTS1774-7-1, DORA-RTS1774-7-4]}
         - {id: ENC-008, origem: base}
+        - {id: ENC-010, origem: base}
         - {id: PRI-001, origem: base}
         - {id: PRI-002, origem: base}
         - {id: PRI-003, origem: base}
@@ -3875,6 +3895,7 @@ lista_ids:
         - {id: ENC-007, origem: elevado, grau: FCI, pisos: [CTX-DORA-P15, CTX-DORA-P16], obrigacoes: [DORA-RTS1774-7-1, DORA-RTS1774-7-4]}
         - {id: ENC-008, origem: base}
         - {id: ENC-009, origem: base}
+        - {id: ENC-010, origem: base}
         - {id: PRI-001, origem: base}
         - {id: PRI-002, origem: base}
         - {id: PRI-003, origem: base}
@@ -4129,9 +4150,11 @@ lista_ids:
         - {id: CFG-003, origem: base}
         - {id: CFG-004, origem: base}
         - {id: ENC-001, origem: base}
+        - {id: ENC-003, origem: base}
         - {id: ENC-004, origem: base}
         - {id: ENC-005, origem: base}
         - {id: ENC-006, origem: base}
+        - {id: ENC-010, origem: base}
         - {id: PRI-001, origem: base}
         - {id: PRI-002, origem: base}
         - {id: PRI-003, origem: base}
@@ -4169,6 +4192,8 @@ lista_ids:
         - {id: DEP-003, origem: base, cap: '05'}
         - {id: DEP-004, origem: base, cap: '05'}
         - {id: DEP-007, origem: base, cap: '05'}
+        - {id: DEP-011, origem: base, cap: '05'}
+        - {id: DEP-012, origem: base, cap: '05'}
         - {id: DEP-013, origem: base, cap: '05'}
         - {id: DEV-001, origem: base, cap: '06'}
         - {id: DEV-002, origem: base, cap: '06'}
@@ -4311,6 +4336,7 @@ lista_ids:
         - {id: ENC-006, origem: base}
         - {id: ENC-007, origem: base}
         - {id: ENC-008, origem: base}
+        - {id: ENC-010, origem: base}
         - {id: PRI-001, origem: base}
         - {id: PRI-002, origem: base}
         - {id: PRI-003, origem: base}
@@ -4580,6 +4606,7 @@ lista_ids:
         - {id: ENC-007, origem: base}
         - {id: ENC-008, origem: base}
         - {id: ENC-009, origem: base}
+        - {id: ENC-010, origem: base}
         - {id: PRI-001, origem: base}
         - {id: PRI-002, origem: base}
         - {id: PRI-003, origem: base}
@@ -4836,9 +4863,11 @@ lista_ids:
         - {id: CFG-003, origem: base}
         - {id: CFG-004, origem: base}
         - {id: ENC-001, origem: base}
+        - {id: ENC-003, origem: base}
         - {id: ENC-004, origem: base}
         - {id: ENC-005, origem: base}
         - {id: ENC-006, origem: base}
+        - {id: ENC-010, origem: base}
         - {id: PRI-001, origem: base}
         - {id: PRI-002, origem: base}
         - {id: PRI-003, origem: base}
@@ -4876,6 +4905,8 @@ lista_ids:
         - {id: DEP-003, origem: base, cap: '05'}
         - {id: DEP-004, origem: base, cap: '05'}
         - {id: DEP-007, origem: base, cap: '05'}
+        - {id: DEP-011, origem: elevado, cap: '05', pisos: [CTX-AIA-RE-P06], obrigacoes: [AIA-15-5]}
+        - {id: DEP-012, origem: elevado, cap: '05', pisos: [CTX-AIA-RE-P07], obrigacoes: [AIA-15-5]}
         - {id: DEP-013, origem: base, cap: '05'}
         - {id: DEV-001, origem: base, cap: '06'}
         - {id: DEV-002, origem: base, cap: '06'}
@@ -4930,8 +4961,6 @@ lista_ids:
         - {id: THR-008, origem: elevado, cap: '03', pisos: [CTX-AIA-RE-P04], obrigacoes: [AIA-15-5]}
         - {id: ARC-009, origem: elevado, cap: '04', pisos: [CTX-AIA-RE-P11], obrigacoes: [AIA-12-2, AIA-43-4, AIA-AnxIV-2-f]}
         - {id: ARC-014, origem: elevado, cap: '04', pisos: [CTX-AIA-RE-P05, CTX-AIA-RE-P08], obrigacoes: [AIA-14-1, AIA-14-2, AIA-14-3, AIA-14-4, AIA-15-5]}
-        - {id: DEP-011, origem: elevado, cap: '05', pisos: [CTX-AIA-RE-P06], obrigacoes: [AIA-15-5]}
-        - {id: DEP-012, origem: elevado, cap: '05', pisos: [CTX-AIA-RE-P07], obrigacoes: [AIA-15-5]}
         - {id: OPS-003, origem: elevado, cap: '12', pisos: [CTX-AIA-RE-P03], obrigacoes: [AIA-19-1, AIA-26-6]}
         - {id: OPS-011, origem: elevado, cap: '12', pisos: [CTX-AIA-RE-P01], obrigacoes: [AIA-12-1, AIA-12-2]}
         - {id: OPS-012, origem: elevado, cap: '12', pisos: [CTX-AIA-RE-P02], obrigacoes: [AIA-12-1, AIA-12-2]}
@@ -5022,6 +5051,7 @@ lista_ids:
         - {id: ENC-006, origem: base}
         - {id: ENC-007, origem: base}
         - {id: ENC-008, origem: base}
+        - {id: ENC-010, origem: base}
         - {id: PRI-001, origem: base}
         - {id: PRI-002, origem: base}
         - {id: PRI-003, origem: base}
@@ -5288,6 +5318,7 @@ lista_ids:
         - {id: ENC-007, origem: base}
         - {id: ENC-008, origem: base}
         - {id: ENC-009, origem: base}
+        - {id: ENC-010, origem: base}
         - {id: PRI-001, origem: base}
         - {id: PRI-002, origem: base}
         - {id: PRI-003, origem: base}
@@ -5540,9 +5571,11 @@ lista_ids:
         - {id: CFG-003, origem: base}
         - {id: CFG-004, origem: base}
         - {id: ENC-001, origem: base}
+        - {id: ENC-003, origem: base}
         - {id: ENC-004, origem: base}
         - {id: ENC-005, origem: base}
         - {id: ENC-006, origem: base}
+        - {id: ENC-010, origem: base}
         - {id: PRI-001, origem: base}
         - {id: PRI-002, origem: base}
         - {id: PRI-003, origem: base}
@@ -5580,6 +5613,8 @@ lista_ids:
         - {id: DEP-003, origem: base, cap: '05'}
         - {id: DEP-004, origem: base, cap: '05'}
         - {id: DEP-007, origem: base, cap: '05'}
+        - {id: DEP-011, origem: base, cap: '05'}
+        - {id: DEP-012, origem: base, cap: '05'}
         - {id: DEP-013, origem: base, cap: '05'}
         - {id: DEV-001, origem: base, cap: '06'}
         - {id: DEV-002, origem: base, cap: '06'}
@@ -5720,6 +5755,7 @@ lista_ids:
         - {id: ENC-006, origem: base}
         - {id: ENC-007, origem: base}
         - {id: ENC-008, origem: base}
+        - {id: ENC-010, origem: base}
         - {id: PRI-001, origem: base}
         - {id: PRI-002, origem: base}
         - {id: PRI-003, origem: base}
@@ -5986,6 +6022,7 @@ lista_ids:
         - {id: ENC-007, origem: base}
         - {id: ENC-008, origem: base}
         - {id: ENC-009, origem: base}
+        - {id: ENC-010, origem: base}
         - {id: PRI-001, origem: base}
         - {id: PRI-002, origem: base}
         - {id: PRI-003, origem: base}
@@ -6239,9 +6276,11 @@ lista_ids:
         - {id: CFG-003, origem: base}
         - {id: CFG-004, origem: base}
         - {id: ENC-001, origem: base}
+        - {id: ENC-003, origem: base}
         - {id: ENC-004, origem: base}
         - {id: ENC-005, origem: base}
         - {id: ENC-006, origem: base}
+        - {id: ENC-010, origem: base}
         - {id: PRI-001, origem: base}
         - {id: PRI-002, origem: base}
         - {id: PRI-003, origem: base}
@@ -6279,6 +6318,8 @@ lista_ids:
         - {id: DEP-003, origem: base, cap: '05'}
         - {id: DEP-004, origem: base, cap: '05'}
         - {id: DEP-007, origem: base, cap: '05'}
+        - {id: DEP-011, origem: base, cap: '05'}
+        - {id: DEP-012, origem: base, cap: '05'}
         - {id: DEP-013, origem: base, cap: '05'}
         - {id: DEV-001, origem: base, cap: '06'}
         - {id: DEV-002, origem: base, cap: '06'}
@@ -6423,6 +6464,7 @@ lista_ids:
         - {id: ENC-006, origem: base}
         - {id: ENC-007, origem: base}
         - {id: ENC-008, origem: base}
+        - {id: ENC-010, origem: base}
         - {id: PRI-001, origem: base}
         - {id: PRI-002, origem: base}
         - {id: PRI-003, origem: base}
@@ -6693,6 +6735,7 @@ lista_ids:
         - {id: ENC-007, origem: base}
         - {id: ENC-008, origem: base}
         - {id: ENC-009, origem: base}
+        - {id: ENC-010, origem: base}
         - {id: PRI-001, origem: base}
         - {id: PRI-002, origem: base}
         - {id: PRI-003, origem: base}

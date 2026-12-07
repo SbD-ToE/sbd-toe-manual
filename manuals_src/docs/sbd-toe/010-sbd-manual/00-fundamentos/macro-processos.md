@@ -121,7 +121,7 @@ Aplica-se à **aplicação** (unidade de `CLA-001` e do inventário `CLA-008`), 
 A aplicabilidade a agentes segue o mesmo movimento — classificar, depois selecionar —, com um eixo de contexto adicional: o [nível de autonomia A0–A4](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#niveis-autonomia), atribuído por agente e por contexto (projeto × ambiente × tarefa), reavaliado a cada mudança de contexto (`REQ-AGN-002`).
 
 - A classificação da aplicação identifica as ferramentas de automação e IA e reflete-as nos eixos E/D/I (Classificação, US-01); a matriz de controlos aplica a regra de reforço a automação com impacto real, com ou sem IA.
-- O nível A0–A4 seleciona os requisitos `REQ-AGN-001..004` aplicáveis (a tabela por nível de risco em [Governação do Uso de Automatismos](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos)) e os requisitos AI dos capítulos técnicos: `DEP-013` desde L1; `DEP-011`, `DEP-012` e `DEP-014` recomendados em L1 e obrigatórios a partir de L2; os restantes a partir de L2 (`ARC-014`, `THR-008`, `DPL-010`, `OPS-011..013`) ou só em L3 (`OPS-014`).
+- O nível A0–A4 seleciona os requisitos `REQ-AGN-001..004` aplicáveis (a tabela por nível de risco em [Governação do Uso de Automatismos](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos)) e os requisitos AI dos capítulos técnicos: `DEP-013` desde L1; `DEP-011` e `DEP-012` desde L1 (em L1, a lista declarada de modelos, fornecedores e servidores MCP, com versão; o AI BOM por *build* a partir de L2); `DEP-014` recomendado em L1 e obrigatório a partir de L2; os restantes a partir de L2 (`ARC-014`, `THR-008`, `DPL-010`, `OPS-011..013`) ou só em L3 (`OPS-014`).
 - A formação em uso seguro de IA e *tooling* é selecionada por perfil e nível (Formação e Onboarding, US-19).
 
 ### Proporcionalidade L1–L3 {#proporcionalidade-l1l3}
@@ -288,7 +288,7 @@ Aplica-se à **versão lançada** (*build* → artefacto → imagem → *deploy*
 3. **Executar o *pipeline* como código**, com *triggers* restritos a fontes autorizadas e *runners* isolados — CI/CD Seguro, `CIC-001`, `CIC-002`, `CIC-006`.
 4. **Assinar e registar proveniência** do artefacto e da imagem: *commit* SHA, *run ID*, assinatura verificada antes de promoção — CI/CD Seguro, `CIC-007`; Containers e Imagens, `CNT-007`, `CNT-008`.
 5. **Aplicar *policy-as-code* e *admission control***: IaC validado antes de *apply* (`IAC-003`, `IAC-007`), *containers* admitidos só por política (`CNT-009`) — Infraestrutura como Código, Containers e Imagens.
-6. **Promover só com proveniência verificada, *gates* passados e aprovação humana** — Deploy Seguro, `DPL-002`, `DPL-003`, `DPL-001`; a separação entre sinal automático e decisão de promoção é explícita (CI/CD Seguro, US-15; Deploy Seguro, US-16).
+6. **Promover só com proveniência verificada, *gates* passados e aprovação humana** — Deploy Seguro, `DPL-002`, `DPL-003`, `DPL-001`; a separação entre sinal automático e decisão de promoção é explícita (CI/CD Seguro, US-15; Deploy Seguro, US-16). Com apetite AP3 declarado e a sua preparação, a aprovação humana é a dos critérios ao abrigo dos quais a pipeline promove ([«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite)).
 7. **Registar o *deploy*** com rastreabilidade *end-to-end* e evidência (Deploy Seguro, `DPL-004`, US-17) e validar em *staging* antes de produção (`DPL-007`).
 8. **Observar em *runtime***: *logging* estruturado e centralizado, eventos críticos, alertas, sinais de saúde, deteção de *drift* — Monitorização e Operações, `OPS-001`, `OPS-002`, `OPS-004`, `OPS-005`, `OPS-015`; Infraestrutura como Código, `IAC-012`.
 9. **Fechar o laço** de vulnerabilidade e de incidente: SBOM → CVE → correção (`DEP-010`); *rollback* testado com SLA (`DPL-005`); reprodutibilidade de incidentes em *runtime* (Deploy Seguro, US-15).
@@ -309,7 +309,7 @@ Aplica-se à **versão lançada** (*build* → artefacto → imagem → *deploy*
 - ***Gate* SCA** com bloqueio por severidade (`DEP-002`) e ***gates* de *pipeline*** bloqueantes antes de promoção (`CIC-004`).
 - **Verificação de assinatura e proveniência** antes de promoção (`CIC-007`, `CNT-007`, `DPL-002`): artefacto sem proveniência verificável é rejeitado.
 - ***Admission control*** (`CNT-009`) e ***plan* aprovado antes de *apply*** (`IAC-007`).
-- **Aprovação humana de *deploy*** para ações irreversíveis (`DPL-001`; `CIC-004`), sem *bypass* automatizado; *bypass* de *gate* só com aprovação formal registada (`CIC-K02`).
+- **Aprovação humana de *deploy*** para ações irreversíveis (`DPL-001`; `CIC-004`), sem *bypass* automatizado (em apetite AP3, a dos critérios, salvo no irreversível de facto); *bypass* de *gate* só com aprovação formal registada (`CIC-K02`).
 - **Janela de observação pós-*deploy*** (`DPL-008`) e **deteção de falha de ingestão de logs** (`OPS-004`): a monitorização que deixa de receber é sinal, não silêncio.
 
 ### Evidência esperada {#evidência-esperada-2}
@@ -346,7 +346,7 @@ O *mandate* que define o que o agente pode fazer é matéria de MP4; MP3 garante
 
 ### Proporcionalidade L1–L3 {#proporcionalidade-l1l3-2}
 
-Em L1 são obrigatórios SBOM, SCA com bloqueio, versões fixas, *gates* de *pipeline*, aprovação formal de *deploy*, *rollback* testado e *logging* estruturado (colunas L1 dos catálogos). Em L2 acrescem assinatura e proveniência de artefactos e imagens (`CIC-007`, `CNT-007`), *runners* isolados (`CIC-006`), validação em *staging* (`DPL-007`), SIEM (`OPS-004`), os requisitos AI (`DEP-011`, `DEP-012`, `DEP-014`, `DPL-010`, `OPS-011..013`; a versão fixa de modelos, `DEP-013`, já é obrigatória em L1) e o *canary* de modelo (`DPL-011`). Em L3 acrescem proteção contra execução não autorizada em *runners* (`CIC-010`), *policy-as-code* em IaC (`IAC-009`), políticas de rede por *namespace* (`CNT-012`), *deploy* progressivo (`DPL-009`), demoção automática de autonomia (`DPL-011`), correlação e deteção comportamental (`OPS-008`, `OPS-009`) e deteção de *jailbreak* (`OPS-014`).
+Em L1 são obrigatórios SBOM, SCA com bloqueio, versões fixas, *gates* de *pipeline*, aprovação formal de *deploy*, *rollback* testado e *logging* estruturado (colunas L1 dos catálogos). Em L2 acrescem assinatura e proveniência de artefactos e imagens (`CIC-007`, `CNT-007`), *runners* isolados (`CIC-006`), validação em *staging* (`DPL-007`), SIEM (`OPS-004`), os requisitos AI (`DEP-014`, `DPL-010`, `OPS-011..013`; a versão fixa de modelos, `DEP-013`, e o inventário AI declarado, `DEP-011`/`DEP-012`, já são obrigatórios em L1, e em L2 o inventário passa a AI BOM por *build*) e o *canary* de modelo (`DPL-011`). Em L3 acrescem proteção contra execução não autorizada em *runners* (`CIC-010`), *policy-as-code* em IaC (`IAC-009`), políticas de rede por *namespace* (`CNT-012`), *deploy* progressivo (`DPL-009`), demoção automática de autonomia (`DPL-011`), correlação e deteção comportamental (`OPS-008`, `OPS-009`) e deteção de *jailbreak* (`OPS-014`).
 
 ### Referências cruzadas {#referências-cruzadas-2}
 

@@ -33,7 +33,7 @@ A escolha do método depende do tipo de requisito e da fase em que é aplicado. 
 Aplica-se a requisitos que se traduzem em padrões de código, configurações ou estruturas previsíveis. Deve ser executada durante o desenvolvimento e no pipeline de build, e deve verificar:
 
 - Presença de validações de entrada;
-- Uso de bibliotecas e algoritmos criptográficos aprovados;
+- Uso de bibliotecas e algoritmos criptográficos aprovados nas funções de segurança; os usos marcados no código como sem função de segurança (`ENC-003`) tratam-se como falso positivo aprovado;
 - Ausência de segredos hardcoded;
 - Controlo de fluxo de autenticação e autorização.
 
@@ -201,6 +201,15 @@ Para cada requisito do catálogo canónico são indicados: a tag operacional de 
 | CFG-005 | SEC-Lx-CFG-START | L2+ | Remover parâmetro obrigatório. Confirmar que arranque falha com erro explícito. | Log de falha de arranque com causa identificada. |
 | CFG-006 | SEC-Lx-CFG-VAULT | L2+ | Rever gestão de segredos. Confirmar uso de cofre e ausência local. | Configuração do cofre. Políticas de acesso. Ausência de segredos locais. |
 | CFG-007 | SEC-Lx-CFG-DRIFT | L3 | Alterar configuração crítica fora do processo normal. Confirmar detecção e alerta. | Alerta de drift. Log de alteração inesperada. |
+
+---
+
+### ENC - Criptografia {#enc---criptografia}
+
+| ID | Tag operacional | Nível | Método de validação | Evidência esperada |
+|----|-----------------|:-----:|---------------------|-------------------|
+| ENC-003 | SEC-Lx-ENC-ALG | L1+ | Correr o SAST com regras de algoritmos proibidos e rever cada uso marcado como sem função de segurança. Enviar um *token* com outro `alg` e confirmar a rejeição. Comparar a lista de bibliotecas e serviços criptográficos com o SBOM. Em L2/L3, confirmar que o CBOM corresponde à versão e declara a fronteira; em L3, executar o teste de troca de algoritmo. | Relatório SAST sem usos proibidos; lista de dependências criptográficas (L1) ou CBOM (L2/L3); ADR com o ponto de troca (L2/L3); resultado do teste de troca (L3). |
+| ENC-010 | SEC-Lx-ENC-EXPO | L1+ (se aplicável) | Rever a condição com a informação da aplicação: que dados ou assinaturas protege, durante quanto tempo têm de valer, com que mecanismos. Se se verifica, confirmar o registo da avaliação e o plano com dono e prazo. | Registo da avaliação (ou da constatação de que a condição não se verifica); plano de transição com dono, prazo e data da última revisão. |
 
 ---
 

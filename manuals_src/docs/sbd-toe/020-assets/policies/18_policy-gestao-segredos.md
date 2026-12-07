@@ -128,6 +128,8 @@ Em caso de suspeita ou confirmação de exposição de um segredo:
 3. Rever os logs de acesso do cofre para avaliar uso indevido do período de exposição
 4. Registar o incidente e notificar conforme Política de Rastreabilidade e processo de IRP
 
+Quando o que falhou não é um segredo mas o próprio mecanismo criptográfico (algoritmo partido, falha da biblioteca, gerador de valores aleatórios fraco), todas as chaves que dele dependem estão afectadas. A resposta é a da [Política 32 §5.1](/sbd-toe/assets/policies/policy-irp#51-mecanismo-criptográfico-comprometido).
+
 ### 6.4 Ciclo de vida das chaves e inventário de certificados {#64-ciclo-de-vida-das-chaves-e-inventário-de-certificados}
 
 As chaves criptográficas da aplicação (cifra de dados, assinatura, TLS) seguem um ciclo de vida definido por tipo de chave (`ENC-007`):
@@ -140,6 +142,7 @@ As chaves criptográficas da aplicação (cifra de dados, assinatura, TLS) segue
 | Cópia de segurança e arquivo | Cifradas, com acesso restrito e separado das cópias dos dados que a chave protege |
 | Recuperação | Procedimento documentado e testado, com registo de quem recuperou |
 | Rotação e retirada | Nos prazos da §6.1; uma chave retirada guarda-se só para decifrar dados existentes |
+| Mudança de algoritmo | Quando a chave nova usa outro algoritmo, há um plano para os dados que a antiga protege, com dono e prazo: re-cifrar, voltar a embrulhar a chave de dados, ou mantê-los decifráveis até ao fim da retenção (L2 e L3) |
 | Revogação | Imediata em caso de exposição (§6.3) |
 | Destruição | Quando já não há dados que dependam da chave, com registo |
 

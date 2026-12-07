@@ -63,7 +63,7 @@ Um pipeline seguro resulta da soma de esforços: do programador que submete cód
 Cada prática é expressa como **user story reutilizável**, com critérios verificáveis, artefactos concretos e proporcionalidade por nível de risco.
 
 > Nota editorial: estas user stories assumem explicitamente que **“output bonito” não é evidência** e que **sugestões nunca equivalem a decisão**.  
-> Sempre que existam sinais automáticos (scores, recomendações, flags), estes são tratados como *inputs* para uma decisão humana formal.
+> Sempre que existam sinais automáticos (scores, recomendações, flags), estes são tratados como *inputs* para uma decisão humana formal. Com apetite AP3 declarado, um sinal só decide quando é um critério determinístico pré-aprovado por uma pessoa identificada (`CIC-011`; [«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite)).
 
 ---
 
@@ -723,7 +723,7 @@ Como **AppSec Engineers**, quero que qualquer recomendação/score/flag seja for
 - [ ] Promoção exige aprovação nominal  
 - [ ] Registo inclui evidência referenciada  
 - [ ] Bloqueio automático a promoções “sem owner”
-- [ ] Em L2/L3: promoção automática só para desenvolvimento e, quando os gates passam e o staging não tem dados de produção, para staging (Política 25 §4.1); a promoção a produção exige sempre decisão humana nominal (Política 26 §3)
+- [ ] Em L2/L3: promoção automática só para desenvolvimento e, quando os gates passam e o staging não tem dados de produção, para staging (Política 25 §4.1); a promoção a produção exige sempre decisão humana nominal (Política 26 §3), que em apetite AP3 é a aprovação nominal dos critérios
 - [ ] Em L2/L3: critérios de promoção automática determinísticos, versionados e pré-aprovados por pessoa identificada; a saída de um modelo probabilístico não é critério; quando um agente executa a promoção, o nível de autonomia está declarado (CIC-011)
 :::
 
@@ -837,6 +837,8 @@ Se ninguém “assina” a promoção, ninguém responde pelo incidente.
 :::userstory
 **História.**  
 Como **DevOps / SRE**, quero que qualquer promoção para produção tenha owner humano explícito e registo de decisão, para garantir não-repúdio e responsabilização.
+
+> Com apetite AP3 declarado, o *owner* humano da promoção é quem aprovou os critérios ao abrigo dos quais a pipeline promove, como na nota do `CIC-011`; o registo de cada promoção identifica essa pessoa. Uma promoção sem ninguém a quem imputar continua bloqueada ([«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite)).
 
 **Critérios de aceitação (BDD).**
 - **Dado** que uma promoção para produção é solicitada  
@@ -1139,6 +1141,56 @@ Como **DevOps / SRE** e **AppSec Engineers**, quero artefactos armazenados e tra
 
 ---
 
+### US-24 - Agente que altera o pipeline ou os próprios *guardrails* {#us-24}
+
+Um agente com permissão para mudar o pipeline pode mudar os gates que o verificam, e essa é a forma mais curta de um agente se dar a si próprio mais autonomia.
+
+**Contexto.** O pipeline, a configuração dos gates, as regras de política como código, os ficheiros de agente e de *skills*, a `tools_allowlist` e os mandatos são os critérios e os *guardrails* ao abrigo dos quais os agentes trabalham. O `CIC-001` pede o pipeline como código; a [Política 15 §2](/sbd-toe/assets/policies/policy-revisao-codigo#2-âmbito-e-obrigatoriedade) pede revisão das alterações ao pipeline, aos ficheiros de agente e à `tools_allowlist`. Estas alterações são classe sensível do apetite: ficam sempre com revisão humana, em qualquer grau, e um agente nunca aprova alterações aos seus próprios critérios, gates, pipeline, mandato ou *guardrails* ([invariante 7](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-invariantes)). Um agente pode propor estas alterações, mas não as aplica sozinho.
+
+:::userstory
+**História.**
+Como **DevOps / SRE**, com o **AppSec Engineer**, quero que qualquer alteração de um agente ao pipeline, aos gates, às regras de política, aos ficheiros de agente, à `tools_allowlist` ou aos mandatos passe por revisão humana independente e nunca seja aplicada pelo próprio agente, para que nenhum agente consiga alargar a sua própria autonomia.
+
+**Critérios de aceitação (BDD).**
+- **Dado** um PR de um agente que altera a definição do pipeline, a configuração de um gate, uma regra de política como código, um ficheiro de agente ou de *skills*, a `tools_allowlist` ou um mandato
+  **Quando** é submetido
+  **Então** exige revisão humana de um dono designado desses caminhos, distinto do agente e do seu *owner*, seja qual for o apetite declarado
+- **Dado** a identidade de um agente
+  **Quando** tenta escrever directamente nesses caminhos, ou alterar a configuração dos gates fora do repositório
+  **Então** não tem permissão, e a tentativa fica registada
+- **Dado** uma alteração aos gates ou às regras aplicada sem essa revisão
+  **Quando** é detectada (comparação da configuração em vigor com a versionada)
+  **Então** é tratada como incidente de agente (Política 16 §11.4) e a aplicação volta a apetite AP1 até a configuração ser reposta
+
+**Checklist.**
+- [ ] Caminhos do pipeline, dos gates, das regras, dos ficheiros de agente, da `tools_allowlist` e dos mandatos com donos designados (por exemplo, *code owners*)
+- [ ] A identidade dos agentes não escreve nesses caminhos nem na configuração dos gates
+- [ ] Revisão humana independente do agente e do seu *owner*
+- [ ] Configuração dos gates em vigor comparada com a versionada; desvio tratado como incidente
+- [ ] Alterações ao mandato aprovadas como a Política 38 pede
+
+:::
+
+**Artefactos & evidências.** Ficheiro de donos dos caminhos protegidos; permissões da identidade dos agentes; PRs com a revisão do dono designado; registo da comparação da configuração dos gates; registo de incidentes de agente.
+
+**Proporcionalidade L1–L3.**
+| L1 | L2 | L3 |
+|----|----|----|
+| Obrigatório quando um agente pode alterar estes caminhos: revisão humana e identidade do agente sem permissão de escrita directa | Idem + donos designados por caminho + comparação periódica da configuração dos gates | Idem + revisão com AppSec + comparação contínua no pipeline |
+
+**Integração no SDLC.**
+| Fase | Trigger | Responsável | SLA |
+|------|---------|-------------|-----|
+| Build | Agente propõe alteração ao pipeline, aos gates ou aos *guardrails* | DevOps / SRE + AppSec Engineer | Antes do *merge* |
+| Operação | Desvio entre a configuração dos gates em vigor e a versionada | DevOps / SRE | Tratamento como incidente |
+
+**Ligações úteis.**
+- 🔗 [Catálogo `CIC-001` (Cap. 07)](/sbd-toe/sbd-manual/cicd-seguro/addon/catalogo-requisitos-cicd)
+- 🔗 [US-19 — Agentes AI como principals na pipeline](#us-19)
+- 🔗 [Política 38 — Mandatos de agentes](/sbd-toe/assets/policies/policy-mandates-agentes)
+
+---
+
 ## 📦 Artefactos esperados {#-artefactos-esperados}
 
 Cada prática deixa pegadas técnicas. Sem elas, não há prova de conformidade:
@@ -1179,6 +1231,7 @@ A matriz assegura que o esforço é proporcional ao risco **sem nunca compromete
 | Rastreabilidade     | Logs 30 dias                       | Logs 90 dias + correlação commit-build        | ≥1 ano + export imutável + dashboards |
 | DAST                | Manual periódico                   | Em staging pré-release + bloqueio High/Critical | Contínuo + bloqueio automático |
 | Métricas            | Relatórios manuais                 | Dashboard diário                              | Quase tempo real + alertas |
+| Agente e *guardrails* (US-24) | Revisão humana; agente sem escrita directa | + donos por caminho; comparação periódica dos gates | + AppSec; comparação contínua |
 
 ---
 

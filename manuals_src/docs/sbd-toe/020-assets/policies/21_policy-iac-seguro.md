@@ -104,7 +104,7 @@ Em L2/L3, a organização deve manter um catálogo de módulos IaC internos apro
 
 - [ ] Módulos versionados com changelog
 - [ ] Módulos com outputs documentados e tipados
-- [ ] Aprovação formal antes de publicação (AppSec Engineer + DevOps/SRE)
+- [ ] Aprovação formal antes de publicação (AppSec Engineer + DevOps/SRE); a publicação de uma versão de um módulo partilhado é classe sensível e fica sempre em apetite AP1 ([«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis))
 - [ ] Módulos novos ou alterados sujeitos a revisão e scanning antes de publicação
 - [ ] Projetos referenciam módulos do catálogo interno - não cópias locais
 

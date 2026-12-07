@@ -7,16 +7,16 @@ sidebar_position: -1
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/08-iac-infraestrutura/pre-intro.md
-  source_sha256: 34a727a28b134c983045933855f9474f85f1b6a3faa402780124d0cadb3749d7
-  source_commit: 5c1e6ce0b18b152b962eda73d12db974f911df6e
-  target_sha256: 22167bfdce4df49ab7845412b6f1d95570814e14c07a91d5121b2055bfb17ec0
-  engine: claude-fable-5-2
+  source_sha256: 648f0c5ba6f94c242be0cac8c808a6d4f0a8eca6ca02425a39c8064dbaba291f
+  source_commit: de4c87781ec54cf49f7bdaca681857af955e36f8
+  target_sha256: d9570eab05fabb11d8be6350dc3d1965e16032075d138dca62bc6ce7e4639b84
+  engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, chapter_role, cycle_iteration, discipline, lifecycle_phase, mapping, prescriptive, provenance, requirement_runtime, sbdtoe_sbd, traceability, transversal]
   glossary_sha256: 11a94fa7f1d14a393f9ce2490f2e10b5b49eba07cf5d4f53291071d7e847de1a
-  translated_at: 2026-12-06T11:30:34Z
-  stamped_at: 2026-12-06T11:30:34Z
+  translated_at: 2026-12-07T10:02:10Z
+  stamped_at: 2026-12-07T10:02:10Z
   reviewed_by: null
 ---
 
@@ -129,7 +129,7 @@ Each IaC requirement becomes its **own user story**, because this:
 | Domain | L1 (low) | L2 (medium) | L3 (critical) |
 |---------|------------|------------|--------------|
 | Automatic validations | Block (failure blocks the `apply`) | Block High/Critical | Block Medium+ |
-| `plan` approval | Mandatory in production; recommended in the other environments | Mandatory | Mandatory + dual approval |
+| `plan` approval (appetite AP1; under AP2/AP3, [Policy 22 §2](/sbd-toe/assets/policies/policy-aprovacao-plan-iac#2-âmbito-e-obrigatoriedade), with a sample of plans and, in L3, rules approved by two people) | Mandatory in production; recommended in the other environments | Mandatory | Mandatory + dual approval |
 | Remote backend/state | Recommended | Remote with locking | Remote + monitoring and break-glass |
 | Module origin | Pinning mandatory (Policy 21 §6.1) | Pinning mandatory | Allowlist + formal review + SBOM |
 | Signing/provenance | Recommended | Mandatory | Mandatory + automatic rejection |

@@ -7,16 +7,16 @@ tags: [verificacao, matriz, testes, sca, sast, dast, iac, oraculo, transversal, 
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/10-testes-seguranca/addon/17-matriz-verificacao-transversal.md
-  source_sha256: f8b76e370d6bb7f105774fe1e1354a4e7dc90f4c45ce53c1bac7c8dec0a20471
-  source_commit: 5c1e6ce0b18b152b962eda73d12db974f911df6e
-  target_sha256: b11dac7d28bc3e0d93b7d4a44a959db1e6fbe5b502a60d1f3047e15974176aed
-  engine: claude-fable-5-2
+  source_sha256: 119c264756cea1390377b583f9272f83aa9a4e978a5a9920801d543abec4c1df
+  source_commit: e91b90635896a30c7ee908329855f5310de4d2cd
+  target_sha256: 0c5a4d5108104b3fff5b4f0e6e8347cb49b4b6e9ddefdcb56824cc5aae41a225
+  engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
-  glossary_keys: [chapter_role, cycle_iteration, framework_source_corpus, lifecycle_phase, oracle, provenance, requirement_runtime, risk_level, sbdtoe_sbd, slug_threat_modeling, threat, traceability, transversal, validation_evaluation, verificacao_check, verification_taxonomy]
-  glossary_sha256: 839c41df5bd01421cb1345fecef361309031b8b15eca90fb1e28d440d01c6a55
-  translated_at: 2026-12-06T11:30:36Z
-  stamped_at: 2026-12-06T11:30:36Z
+  glossary_keys: [avaliacao, chapter_role, cycle_iteration, framework_source_corpus, lifecycle_phase, oracle, provenance, requirement_runtime, risk_level, sbdtoe_sbd, slug_threat_modeling, threat, traceability, transversal, validation_evaluation, verificacao_check, verification_taxonomy]
+  glossary_sha256: 88f2db26bb2c68e540bfea1e104c9c626266493f7e26b7fefd57aaaffab745c3
+  translated_at: 2026-12-06T16:36:36Z
+  stamped_at: 2026-12-06T16:36:36Z
   reviewed_by: null
 ---
 
@@ -62,11 +62,14 @@ Each row is a verification activity prescribed in a chapter. The L1/L2/L3 column
 | SAST as an integration *gate* | Test | Behavioural (static) | [Ch. 06](/sbd-toe/sbd-manual/desenvolvimento-seguro/intro) | ✔ | ✔ | ✔ | `DEV-003`, `TST-002` |
 | Code review with a security checklist on critical components | Review | Expert judgement against patterns | [Ch. 06](/sbd-toe/sbd-manual/desenvolvimento-seguro/intro) | ✔ | ✔ | ✔ | `DEV-004` |
 | Quality profiles with minimum *thresholds* by risk level | Analysis (policy) | Quality *baseline* | [Ch. 06](/sbd-toe/sbd-manual/desenvolvimento-seguro/intro) | — | ✔ | ✔ | `DEV-008` |
+| Approved cryptographic algorithms and choice of algorithm (SAST, `alg` test) | Analysis (policy) | Rule / list of primitives | [Ch. 02](/sbd-toe/sbd-manual/requisitos-seguranca/intro) | ✔ | ✔ | ✔ | `ENC-003` |
+| Algorithm swap test | Test | Behavioural | [Ch. 04](/sbd-toe/sbd-manual/arquitetura-segura/intro) | — | — | ✔ | `ENC-003` |
+| Assessment of cryptographic exposure (when the condition applies) | Review | Expert judgement | [Ch. 02](/sbd-toe/sbd-manual/requisitos-seguranca/intro) | ✔ | ✔ | ✔ | `ENC-010` |
 | SBOM generation per *build* (*composition analysis*) | Analysis (no oracle) | Inventory | [Ch. 05](/sbd-toe/sbd-manual/dependencias-sbom-sca/intro) | ✔ | ✔ | ✔ | `DEP-001` |
 | SCA — *vulnerability verdict* with blocking by severity | Analysis (lookup) | CVE database | [Ch. 05](/sbd-toe/sbd-manual/dependencias-sbom-sca/intro) | ✔ | ✔ | ✔ | `DEP-002` |
 | Verification of pinned versions and dependency integrity | Analysis (policy) | Rule (*lockfile*, *hash*) | [Ch. 05](/sbd-toe/sbd-manual/dependencias-sbom-sca/intro) | ✔ | ✔ | ✔ | `DEP-003`, `DEP-004` |
 | Traceability SBOM → CVE → fix | Analysis (lookup) | CVE database | [Ch. 05](/sbd-toe/sbd-manual/dependencias-sbom-sca/intro) | — | ✔ | ✔ | `DEP-010` |
-| Inventory and provenance of AI/ML dependencies (AI BOM) | Analysis (no oracle) | Inventory | [Ch. 05](/sbd-toe/sbd-manual/dependencias-sbom-sca/intro) | rec. | ✔ | ✔ | `DEP-011`, `DEP-012` |
+| Inventory and provenance of AI/ML dependencies (AI BOM) | Analysis (no oracle) | Inventory | [Ch. 05](/sbd-toe/sbd-manual/dependencias-sbom-sca/intro) | ✔ | ✔ | ✔ | `DEP-011`, `DEP-012` |
 | *Pinned* version and approved AI *providers* (anti *rug-pull*) | Analysis (policy) | Policy (pinned version / approved list) | [Ch. 05](/sbd-toe/sbd-manual/dependencias-sbom-sca/intro) | ✔ `DEP-013`; rec. `DEP-014` | ✔ | ✔ | `DEP-013`, `DEP-014` |
 | Secrets scanning in the code and in the pipeline | Analysis (policy) | Rule (secret patterns) | [Ch. 06](/sbd-toe/sbd-manual/desenvolvimento-seguro/intro) | ✔ | ✔ | ✔ | `IAC-011`, `CIC-003` |
 | Blocking security *gates* before promotion (SAST, SCA, lint, secrets) | Analysis (policy) | Pipeline policy | [Ch. 07](/sbd-toe/sbd-manual/cicd-seguro/intro) | ✔ | ✔ | ✔ | `CIC-004` |

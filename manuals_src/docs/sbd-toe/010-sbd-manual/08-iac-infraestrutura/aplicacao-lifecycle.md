@@ -333,7 +333,8 @@ Ficheiro `NAMING.md`, logs de Git com commits estruturados, tags e releases no r
 ### US-06 - Revisão formal de plan antes de apply {#us-06---revisão-formal-de-plan-antes-de-apply}
 
 **Contexto.**  
-O `terraform plan` (ou equivalente) deve ser revisto e aprovado antes de qualquer aplicação. Isso permite validar impacto, detectar alterações inesperadas e associar a change request.
+O `terraform plan` (ou equivalente) deve ser revisto e aprovado antes de qualquer aplicação. Isso permite validar impacto, detectar alterações inesperadas e associar a change request.  
+A aprovação humana de cada plan aplica-se no apetite AP1. Com apetite AP2 ou AP3 declarado e a sua preparação, um plan fora das classes sensíveis que passa a política como código aplica-se sem aprovação por plan; IAM, rede, `destroy` e módulos partilhados ficam sempre aqui ([Política 22 §2](/sbd-toe/assets/policies/policy-aprovacao-plan-iac#2-âmbito-e-obrigatoriedade); [«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-regras)).
 
 :::userstory
 **História.**  
@@ -829,6 +830,7 @@ A proporcionalidade permite equilibrar custo, risco e controlo.
 | Drift detection | Recomendado | Obrigatório (quinzenal) | Obrigatório (semanal) + alertas |
 | Rollback e guardrails | Obrigatório (*rollback* manual documentado e testado) | Obrigatório (snapshots) | Obrigatório + rollback automatizado |
 | Assinatura + proveniência | Recomendado | Obrigatório (gate críticos) | Obrigatório + rejeição automática |
+| Agente que aplica IaC (US-20) | `apply` só pelo pipeline; aprovação humana em produção (ou regras em AP2/AP3) | + staging e separação de funções | + dupla aprovação nas classes sensíveis |
 
 ---
 
@@ -853,7 +855,8 @@ Em síntese, **IaC é software** - e deve ser tratado com o mesmo rigor, visibil
 ### US-15 - Separação de funções (SoD) e controlo de execução de `apply` {#us-15---separação-de-funções-sod-e-controlo-de-execução-de-apply}
 
 **Contexto.**  
-Em IaC, `apply` é a ação de maior impacto: cria, altera ou destrói recursos reais. Para reduzir risco operacional e evitar abuso (incluindo por automatismos), é necessário aplicar **separação de funções** e controlo explícito de quem pode executar.
+Em IaC, `apply` é a ação de maior impacto: cria, altera ou destrói recursos reais. Para reduzir risco operacional e evitar abuso (incluindo por automatismos), é necessário aplicar **separação de funções** e controlo explícito de quem pode executar.  
+Com apetite AP2 ou AP3 declarado, a aprovação pode ser a das regras de política como código ao abrigo das quais o pipeline aplica (Política 22 §2); a separação mantém-se: quem aprova as regras não é o autor nem o executor, e um agente nunca aprova ([«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-invariantes)).
 
 :::userstory
 **História.**  
@@ -1081,3 +1084,53 @@ Como **AppSec Engineers** e **DevOps / SRE**, quero **tratar a alteração de m�
 | Governação | Módulo obsoleto ou com vulnerabilidade conhecida identificado na revisão | AppSec Engineers | Em L3: retirada de serviço, com registo |
 
 **Ligações úteis.** [Princípios SbD para IaC — Integridade do baseline](/sbd-toe/sbd-manual/iac-infraestrutura/addon/principios-sbd-iac) · [Catálogo IAC-013](/sbd-toe/sbd-manual/iac-infraestrutura/addon/catalogo-requisitos-iac)
+
+---
+
+### US-20 - Agente que aplica IaC (`plan` e `apply`) {#us-20}
+
+Um `apply` cria, altera ou destrói infraestrutura real. Quando é um agente a pedi-lo, é preciso saber quem aprovou a alteração e com base em quê.
+
+**Contexto.** Um agente pode escrever IaC, gerar o `plan` e pedir o `apply`. As regras do `apply` não mudam por isso: o `apply` só corre no pipeline ([US-18](#us-18---proibição-de-apply-manuallocal-fora-do-pipeline)), sobre o `plan` aprovado ([US-06](#us-06---revisão-formal-de-plan-antes-de-apply)), com separação de funções ([US-15](#us-15---separação-de-funções-sod-e-controlo-de-execução-de-apply)). O agente pode ocupar o papel de autor ou de quem pede; nunca o de quem aprova. Em apetite AP1, uma pessoa aprova cada `plan`; em AP2 e AP3, declarados com a preparação exigida, um `plan` fora das classes sensíveis que passa a política como código aplica-se sem aprovação por `plan` ([Política 22 §2](/sbd-toe/assets/policies/policy-aprovacao-plan-iac#2-âmbito-e-obrigatoriedade)). Os `plan` que tocam identidades e permissões, rede, ou que destroem recursos ficam sempre com aprovação humana.
+
+:::userstory
+**História.**
+Como **DevOps / SRE**, quero que um agente que trabalha com IaC só consiga aplicar alterações pelo pipeline, sobre um `plan` aprovado por uma pessoa ou pelas regras de política aprovadas, com as classes sensíveis sempre aprovadas por uma pessoa, para que a infraestrutura não mude por iniciativa de um agente sem alguém que responda por isso.
+
+**Critérios de aceitação (BDD).**
+- **Dado** um agente com mandato para IaC
+  **Quando** pede um `apply`
+  **Então** declara a intenção antes (`REQ-AGN-004`), o `apply` corre no pipeline e a identidade do agente não tem permissão para o executar fora dele
+- **Dado** um `plan` gerado por um agente em apetite AP1
+  **Quando** é submetido
+  **Então** é aprovado por uma pessoa distinta do agente e do seu *owner*, pelos aprovadores da Política 22
+- **Dado** um `plan` em apetite AP2 ou AP3 declarado, que só toca recursos fora das classes sensíveis
+  **Quando** passa todas as regras de política como código
+  **Então** aplica-se sem aprovação por `plan`, e o registo identifica a versão das regras e quem as aprovou
+- **Dado** um `plan` que altera identidades e permissões, rede, ou que destrói recursos
+  **Quando** é submetido
+  **Então** exige aprovação humana, seja qual for o apetite declarado
+
+**Checklist.**
+- [ ] Mandato do agente com os ambientes e as acções de IaC permitidas
+- [ ] Identidade do agente sem permissão de `apply` fora do pipeline
+- [ ] Declaração de intenção antes de cada `apply`; *kill-switch* que revoga as credenciais do agente
+- [ ] Aprovação humana em AP1 e sempre nas classes sensíveis
+- [ ] Em AP2/AP3: política como código activa, versionada e aprovada; registo da versão das regras em cada `apply`
+
+:::
+
+**Artefactos & evidências.** Mandato do agente; `plan` e logs do `apply` no pipeline; registo de aprovação (pessoa ou versão das regras); eventos de intenção; exercício do *kill-switch*.
+
+**Proporcionalidade L1–L3.**
+| L1 | L2 | L3 |
+|----|----|----|
+| Obrigatório quando um agente pede `apply`: só pelo pipeline, com aprovação humana do `plan` em produção (ou regras de política em AP2/AP3) | Idem em staging e produção, com separação de funções | Idem + dupla aprovação nas classes sensíveis + `plan` assinado |
+
+**Integração no SDLC.**
+| Fase | Trigger | Responsável | SLA |
+|------|---------|-------------|-----|
+| Build | Agente gera um `plan` | DevOps / SRE | Antes do `apply` |
+| Release | `apply` pedido por um agente | DevOps / SRE + AppSec Engineer | Aprovação (ou regras) antes do `apply` |
+
+**Ligações úteis.** [Política 22 — Aprovação de `plan` IaC](/sbd-toe/assets/policies/policy-aprovacao-plan-iac) · [Graus de agentificação (playbook)](/sbd-toe/cross-check-normativo/exemplo-playbook/exemplo-agentic-sdlc#graus-de-agentificacao)

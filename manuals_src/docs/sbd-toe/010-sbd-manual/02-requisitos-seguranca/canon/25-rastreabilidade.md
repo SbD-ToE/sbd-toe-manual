@@ -91,6 +91,7 @@ Total: **156 entidades** Manual ontology V2 mapped a este capítulo.
 | Requirement | `ENC-007` | Rotação periódica de chaves e segredos | normative | explicit | deterministic |
 | Requirement | `ENC-008` | Prevenção de caching de dados sensíveis no cliente | normative | explicit | deterministic |
 | Requirement | `ENC-009` | Integridade verificável de dados críticos | normative | explicit | deterministic |
+| Requirement | `ENC-010` | Avaliação da exposição criptográfica e plano de transição | normative | explicit | deterministic |
 | Requirement | `ERR-001` | Erros não expõem dados sensíveis | normative | explicit | deterministic |
 | Requirement | `ERR-002` | Mensagens genéricas no cliente | normative | explicit | deterministic |
 | Requirement | `ERR-003` | Não revelar existência de recursos | normative | explicit | deterministic |

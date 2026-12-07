@@ -15,16 +15,16 @@ sbdtoe_provenance:
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/02-requisitos-seguranca/canon/25-rastreabilidade.md
-  source_sha256: c9762017612ecd8536df5445d38a679d1664a01dd580a011e78f67b11e53cd78
-  source_commit: b1ef4e10cdccc51fc470937a9a2504a7d2f12142
-  target_sha256: 77068f6d8c83d78f780edab78728f67134a890e29962a32095630ccb11ced37e
+  source_sha256: 575889187c601de45f71c5d477b60fbdf09db860a6edaa14844418b366022b8d
+  source_commit: 69dcc3578b0650f2d999604b2be62f387ef1c78d
+  target_sha256: 88c887b8fd9c24f3a038b1e440f289b1ea56e3a058d02fb0ad820bd2ebdb7ea2
   engine: claude-opus-5-5
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
+  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
-  glossary_keys: [appsec_core, capacitacao, chapter_role, esquema_regime, practitioner_manual, requirement_runtime, schema, slice, slug_threat_modeling, threat, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
-  glossary_sha256: 5f5a6f528753132091d10c1270c41dd8f45685538c6bdd886880a3389c0caee8
-  translated_at: 2026-09-28T09:11:57Z
-  stamped_at: 2026-09-28T09:11:57Z
+  glossary_keys: [appsec_core, avaliacao, capacitacao, chapter_role, esquema_regime, practitioner_manual, requirement_runtime, schema, slice, slug_threat_modeling, threat, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
+  glossary_sha256: 5ad639864b3a5d93700c0ddc2a1251087b22d12a0021ea5850d6ed25e8c30b0a
+  translated_at: 2026-12-06T16:36:28Z
+  stamped_at: 2026-12-06T16:36:28Z
   reviewed_by: null
 ---
 
@@ -105,6 +105,7 @@ Total: **156 entities** of Manual ontology V2 mapped to this chapter.
 | Requirement | `ENC-007` | Periodic rotation of keys and secrets | normative | explicit | deterministic |
 | Requirement | `ENC-008` | Prevention of client-side caching of sensitive data | normative | explicit | deterministic |
 | Requirement | `ENC-009` | Verifiable integrity of critical data | normative | explicit | deterministic |
+| Requirement | `ENC-010` | Cryptographic exposure assessment and transition plan | normative | explicit | deterministic |
 | Requirement | `ERR-001` | Errors do not expose sensitive data | normative | explicit | deterministic |
 | Requirement | `ERR-002` | Generic messages on the client | normative | explicit | deterministic |
 | Requirement | `ERR-003` | Do not reveal the existence of resources | normative | explicit | deterministic |

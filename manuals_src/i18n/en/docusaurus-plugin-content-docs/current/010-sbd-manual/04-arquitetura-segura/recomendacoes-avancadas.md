@@ -7,16 +7,16 @@ sidebar_position: 30
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/04-arquitetura-segura/recomendacoes-avancadas.md
-  source_sha256: 06653bccc378030261c441cc94979a6809671337923b543ba1d603bbaa22a604
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
-  target_sha256: 545f56afeeace79a0f6373efd11fcce4b9023cc0c9b17c7a033e477dd23f4fb2
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
-  glossary_keys: [chapter_role, framework_source_corpus, layer, llm, maturity, mcp, plain_rag, requirement_runtime, slug_threat_modeling, validation_evaluation]
-  glossary_sha256: 6ce1ffc289f6d57706c2bcbbccf4e930b9f37b9365426dde1d1bbf19bacdbecb
-  translated_at: 2026-09-26T08:32:13Z
-  stamped_at: 2026-09-26T18:33:43Z
+  source_sha256: b0e09c55da9294d18e3060e57a86f4ea44dc2360f4cb6a9e48b4acfce5f1e173
+  source_commit: 1859b923f6fcd88feceb1d91d9e3b07fed66d6e5
+  target_sha256: af9a5650afa84437502296ba21375a9cda816b3877232044fe28b47838bbf903
+  engine: claude-opus-5-5
+  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
+  glossary_keys: [avaliacao, chapter_role, cycle_iteration, esquema_regime, eu_ai_high_risk_system, eu_ai_system, framework_source_corpus, layer, llm, maturity, mcp, plain_rag, practitioner_manual, provenance, requirement_runtime, slug_threat_modeling, threat, validation_evaluation, verificacao_check, verification_taxonomy]
+  glossary_sha256: 509a7198cb2df34ed91b1b1d0966a36ee5ef814620e1619860155eeaf6d060b8
+  translated_at: 2026-12-07T11:27:36Z
+  stamped_at: 2026-12-07T11:27:36Z
   reviewed_by: null
 ---
 
@@ -135,7 +135,7 @@ This design does not ask the agent to *ask permission* at every step — it asks
 
 #### Out-of-band human approval {#aprovação-humana-out-of-band}
 
-For actions with a critical effect (delete, transfer, send, deploy, rotate-secrets, contacting sensitive external systems), approval **outside the agent's channel** is required — Slack approval, GitHub review with 2FA, signed webhook, *push notification* to an on-call human. The reason is simple: if the approval channel is the same one in which the agent acts, the approval is subject to the same set of adversaries as the main channel (prompt injection included). Out-of-band forces a *real human, in an independent channel*, to confirm.
+For actions with a critical effect (delete, transfer, send, deploy, rotate-secrets, contacting sensitive external systems), approval outside the agent's channel is required: Slack approval, GitHub review with 2FA, signed webhook, *push notification* to an on-call human. If the approval channel is the same one in which the agent acts, the approval is subject to the same adversaries as the main channel (prompt injection included); with out-of-band approval, whoever confirms is a real human, in an independent channel. Per-action approval follows the autonomy level: at A3, it is replaced by automatic *revert* and notification; at A4, by periodic audit ([Policy 16 §11.2](/sbd-toe/assets/policies/policy-uso-ferramentas-apoio#112-regras-operacionais-para-a2)). Actions that are irreversible in fact and those of agents of high-risk AI systems keep it ([«Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-invariantes)).
 
 #### Operational kill-switch {#kill-switch-operacional}
 
@@ -215,13 +215,130 @@ For A2+ systems that invoke *tools* from a RAG context, this layer of the *eval 
 
 ### Note on multi-agent systems {#nota-sobre-sistemas-multi-agente}
 
-Multi-agent orchestration *frameworks* (*LangGraph*, *CrewAI*, *AutoGen*, *orchestrator → executor → reviewer* built on their own SDKs) became common during 2024–2025 and continue to evolve rapidly. No dedicated section is written because the solution space **has not yet stabilised** — conventions for *agent-to-agent communication*, *trust delegation* between agents and hierarchical supervision vary significantly between *frameworks*. The operational principle is, however, stable:
+A multi-agent system splits the work between an orchestrator, executor agents and verifiers, which delegate tasks to one another. Communication between agents, trust delegation and hierarchical supervision do not yet have a stable pattern, and so the Manual does not set one. The operational principles are, however, stable:
 
 - **Each agent in the system is a distinct *principal*** ([`ARC-015`](./addon/catalogo-requisitos-arquitetura#arc-015)) with its own identity, *mandate* (Policy 38) and A0–A4 level. An orchestrator does not "lend" its credentials to a sub-agent.
 - **Explicit *trust delegation*** — when one agent invokes another, the call is treated as a *tool call* (audited by [`OPS-012`](../monitorizacao-operacoes/addon/catalogo-requisitos-operacoes#ops-012)), with `intent` declared when destructive.
 - ***Out-of-band approval* at the executing agent**, not at the orchestrator — human approval is required at the point where the destructive action happens, not at the point where it was decided.
 
-When multi-agent patterns stabilise (probably 2026–2027), this will be revisited to extract a dedicated section based on accumulated operational practice.
+The complete guidance, with trust between agents, the independence of the verifier and the place of the human at each degree of agentification, is in the [*Agentic SDLC* playbook example](/sbd-toe/cross-check-normativo/exemplo-playbook/exemplo-agentic-sdlc#orquestracao-varios-agentes).
+
+---
+
+## 🔐 Cryptographic agility {#agilidade-criptografica}
+
+Cryptographic algorithms age: cryptanalysis weakens them, standards deprecate them and, in the case of current public-key cryptography, quantum computing threatens them. What architecture decides is how much it will cost to swap them when the time comes. This section describes the full path, from identifying the use to the swap, as a named pattern.
+
+The swap can be either planned (an announced transition, such as the post-quantum one) or an emergency (a mechanism that falls without warning). The pattern serves both; the difference between readiness, agility and resilience is explained in the [reference list of primitives](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-referencia-primitivas#preparação-agilidade-e-resiliência), and the emergency response in [Policy 32 §5.1](/sbd-toe/assets/policies/policy-irp#51-mecanismo-criptográfico-comprometido).
+
+### Pattern: Cryptographic swap point {#ponto-de-troca-criptografico}
+
+**Problem.** When the algorithm is written in several places in the code, in the data formats and in the messages exchanged with other systems, swapping it requires finding everything and changing everything at once, and data already stored remain protected by the old mechanism. What should be a change becomes a project, and so it is postponed.
+
+**When it applies.**
+- To every material cryptographic function of an L2 or L3 application: encrypting data, signing, authenticating a peer, establishing keys.
+- More urgently when the application falls within the scope of [`ENC-010`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc), that is, when the protected information must remain valid beyond the planning horizon.
+- At L1 it is not mandatory, but the rules “do not assume sizes” and “fail securely” cost little when designing from scratch and avoid the greater cost of fixing things later.
+
+**The path.**
+1. Identify the use: the application's cryptographic dependencies, and where each algorithm is used and for what, are recorded in the inventory ([`ENC-003`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc); at L2 and L3, the CBOM of [Policy 11 §12](/sbd-toe/assets/policies/policy-sbom#12-cbom-inventário-criptográfico)).
+2. Choose a swap point per function and record it in an ADR (`ARC-004`).
+3. Design the data and the protocols so that the swap is possible.
+4. Demonstrate the swap in a test, at L3.
+5. Migrate the data that the old mechanism protected.
+
+**Solution and variants.** Each material cryptographic function goes through a point where the mechanism is chosen. The point can take three forms, from the simplest to the most centralised:
+
+| Variant | What it is | When it fits |
+|---|---|---|
+| **Library configuration** | The algorithm and parameters come from the configuration of the cryptographic library or the platform (for example, the server's TLS profile, the signing algorithm of the *tokens*) | Most applications. It adds no code |
+| **Internal cryptographic module** | A single module of the application exposes meaningful operations (“encrypt record”, “sign document”) and hides the algorithm | When the application uses the same function in many places or combines primitives |
+| **Delegation to a service** | The operation is performed by a key management service, HSM or cryptographic service of the organisation; the application requests the operation and does not choose the algorithm | When the organisation centralises keys and algorithms; the swap becomes the responsibility of the service owner |
+
+A dedicated layer is not required. Often the library or the platform is already the swap point, and a home-grown layer would only add cryptographic code to maintain; what is required is that swapping the algorithm does not mean searching for it throughout the code.
+
+```mermaid
+flowchart LR
+  A[Código da aplicação] -->|"operação: cifrar, assinar, verificar"| B{"Ponto de troca<br/>(configuração, módulo ou serviço)"}
+  B -->|algoritmo e chave actuais| C[Biblioteca ou serviço criptográfico]
+  C --> D[("Dados e mensagens<br/>com id do mecanismo")]
+  D -->|"leitura: o id escolhe o mecanismo"| B
+  E[Configuração / política] --> B
+```
+
+Stored data, *tokens* and messages carry the identifier of the mechanism and key that produced them, in a versioned format ([`ENC-002`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc) at L3). During a swap, the system reads both formats and writes only the new one, and data migrate in stages, without decrypting everything at once. The identifier serves to choose the mechanism from among those permitted, and never to let whoever sends the data choose the algorithm.
+
+Contracts, audit records and archived documents must remain verifiable after the algorithm that signed them stops being secure, and an old signature only keeps its value if there is proof that it already existed before the algorithm fell. That proof is made with a time-stamp: a time-stamping service (RFC 3161; under eIDAS, qualified electronic time-stamps) attests that the signature existed at a given date, so that, after the algorithm falls, whoever verifies can tell an earlier signature, which holds, from a recent forgery. Because the time-stamp also rests on an algorithm, which also ages, the proof has to be renewed: before that algorithm becomes weak, the archive is time-stamped again, or re-signed by the organisation with a current mechanism, on top of the previous proof. For large sets, the evidence record (RFC 4998) does this renewal with a *hash* tree.
+
+Re-signing by the organisation does not replace the original signature of whoever signed: it attests that the document was in the archive, intact, at a given date. The renewal deadlines are set by the plan of [`ENC-010`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc), when it applies. If the algorithm falls without warning, the signatures not yet time-stamped are left without that proof, and the assessment of historical exposure in [Policy 32 §5.1](/sbd-toe/assets/policies/policy-irp#51-mecanismo-criptográfico-comprometido) has to deal with them.
+
+When two systems negotiate a mechanism (TLS, key exchange), the list of accepted mechanisms is that of the swap point, in order of preference, and a retired mechanism leaves the list instead of remaining available “for compatibility”. During the transition, a hybrid key exchange, classical and post-quantum together, maintains security if either of the two fails.
+
+When the intended mechanism is not available, the application fails with a clear error, instead of falling back on its own to a weaker mechanism.
+
+Post-quantum keys, signatures and certificates are larger than current ones, in some cases much larger, and so database columns, headers, protocol *frames*, *token* fields and message limits sized for today's sizes make the swap expensive.
+
+The services on which cryptography depends (key management, HSM, certificate authority, identity provider) go into the ADR with their interface and owner, because the application does not manage them but the swap depends on them. TLS termination, the service mesh and the *gateways* also choose algorithms, and that configuration is part of the inventory and counts for the swap as much as the code.
+
+In field equipment, the key or the mechanism that verifies the *firmware* is often burnt into the hardware: it is the root of trust. It cannot be swapped by configuration or by an update signed with the mechanism to be abandoned, because that mechanism is what validates the update. Agility is therefore decided at the design and purchase of the equipment, and there are two mature options:
+- **Dual root.** The equipment accepts two verification keys, preferably with different mechanisms, and the second is held in reserve. If the first falls, an update signed with the second revokes it.
+- ***Hash*-based *firmware* signing.** The security of these schemes depends only on the *hash* function, and so they resist quantum computing. NIST standardised two stateful families, LMS and XMSS (SP 800-208), designed for this case: equipment with decades of life in which the code that verifies updates cannot be changed once installed. They require managing the key state and signing in a hardware module. SLH-DSA (FIPS 205) is stateless, but its signatures are larger.
+
+At purchase, the supplier declares how the root-of-trust mechanism is swapped ([`GOV-007`](/sbd-toe/sbd-manual/governanca-contratacao/addon/catalogo-requisitos-governanca#catálogo-gov---governação-e-contratação), at L3). The [practical case of the meter fleet](/sbd-toe/sbd-manual/arquitetura-segura/recomendacoes-avancadas#caso-pratico-contadores-inteligentes) shows the decision.
+
+**Anti-patterns.**
+
+| Anti-pattern | Why it fails |
+|---|---|
+| Algorithm written in constants scattered across the code | The swap requires finding and changing every place at once |
+| Algorithm chosen by the received data (the `alg` of a *token* without an allowlist) | The attacker chooses the weakest mechanism |
+| Automatic fallback to the old mechanism when the new one fails | Reopens the *downgrade* the swap was meant to close |
+| Formats without a mechanism identifier | Old and new data cannot be told apart; the migration has to happen all at once |
+| Fixed sizes for keys, signatures or certificates | The new mechanism does not fit |
+| Home-grown abstraction layer that implements primitives | Adds in-house cryptographic code, which is precisely what should most be avoided |
+| External dependency without a known owner | The swap waits on someone nobody can identify |
+| A single root of trust, with a vulnerable mechanism, burnt into long-lived equipment | The swap can only be made by replacing the equipment in the field |
+
+**How it is verified.**
+- **L2:** the ADR identifies the swap point of each material cryptographic function and the dependencies affected.
+- **L3:** the swap test replaces the algorithm through the swap point and confirms that the interfaces and stored data keep working, or that the data migration plan is triggered ([US-19](./aplicacao-lifecycle#us-19)). The result is recorded.
+- At every level, SAST and review confirm that the algorithm is not chosen by the data and that there is no silent fallback ([`ENC-003`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc)).
+
+**Linked requirements and stories.**
+- Requirements: [`ENC-003`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc) (list of primitives, swap point, swap test), [`ENC-002`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc) (versioned formats), [`ENC-007`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc) (plan for the data when the algorithm changes), [`ENC-010`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc) (cryptographic exposure), `ARC-004` (ADR).
+- Stories: [04-US-19 — Bounded swap](./aplicacao-lifecycle#us-19), [12-US-22 — Migration of protected data](/sbd-toe/sbd-manual/monitorizacao-operacoes/aplicacao-lifecycle#us-22), [05-US-17 — CBOM](/sbd-toe/sbd-manual/dependencias-sbom-sca/aplicacao-lifecycle#us-17).
+- Which algorithms to choose: [reference list of primitives](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-referencia-primitivas).
+
+### Practical case: smart meter fleet {#caso-pratico-contadores-inteligentes}
+
+An energy distribution company has a fleet of smart meters, and each meter stays in the field for 15 to 20 years. The example shows the [`ENC-010`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc) assessment and the three capabilities, readiness, agility and resilience ([explained here](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-referencia-primitivas#preparação-agilidade-e-resiliência)).
+
+In scope are the applications that manage the equipment (the central metering system, the *firmware* update server and the SCADA applications) and the signed *firmware*, as a software artefact. The OT network and the organisation's PKI are outside the Manual's scope. The sector's protocol standards, such as IEC 62351 (security of protocols such as IEC 61850 and DNP3), and OCPP and ISO 15118 for electric vehicle chargers, say how each protocol uses cryptography, and the Manual adds no obligations to them.
+
+**Readiness: the `ENC-010` assessment.** The planning horizon is the end of 2030, because the organisation has not declared another. The team records, per function:
+
+| Function | What it protects | How long it must hold | Mechanism | Conclusion |
+|---|---|---|---|---|
+| *Firmware* signature | Authenticity: only the company's *firmware* runs on the meter | As long as the meter is in the field: a meter installed in 2027 stays until 2042–2047 | ECDSA, verification key burnt into the hardware | Covered. Migrating requires replacing the meter |
+| Remote disconnect and reconnect commands | Authenticity: only the central system disconnects or reconnects a customer | Each command holds for minutes, but the meter accepts the mechanism as long as it is in the field | Signature or MAC with a key established by ECDH | Covered. A command forged in the future disconnects a customer |
+| Consumption and grid data | Confidentiality: consumption profiles reveal people's habits; grid load and topology data are sensitive for decades | Beyond 2030 | Classical key exchange | Covered by the «harvest now, decrypt later» risk |
+
+Beyond confidentiality, the critical property here is authenticity: an attacker who one day manages to forge signatures need not have stored anything; it is enough that the meters still accept the old mechanism. The migration time is the replacement cycle of the fleet, and the sum goes well beyond the horizon, so the decision is to migrate, with a plan.
+
+**Agility: what is decided at purchase.** The root of trust of the installed meters is burnt into the hardware, and a *firmware* update does not swap it, because the update itself is verified by it. For the meters already installed, the plan combines:
+- measures that mitigate the risk in the central system: authenticating commands on the network as well, and monitoring commands and updates outside the usual pattern;
+- replacement of the meters in order of exposure.
+
+For new meters, the tender specification asks for a dual root or *hash*-based *firmware* signing (LMS or XMSS, NIST SP 800-208). The supplier declares how the root-of-trust mechanism is swapped ([`GOV-007`](/sbd-toe/sbd-manual/governanca-contratacao/addon/catalogo-requisitos-governanca#catálogo-gov---governação-e-contratação)). On the update server, signing is moved to a hardware module that keeps the key state.
+
+**Resilience: if the *firmware* signature falls with the meters in the field.** The case follows [Policy 32 §5.1](/sbd-toe/assets/policies/policy-irp#51-mecanismo-criptográfico-comprometido):
+1. Swap point: on meters with a dual root, an update signed with the reserve key revokes the compromised one. On the others there is no swap point: containment means blocking updates and commands that do not come from the central system through controlled channels.
+2. Rotation and revocation: the affected signing keys are revoked on the update server.
+3. Historical exposure: which *firmware* versions were signed with the mechanism? Did any meter accept an image that is not in the release record? Comparing the installed *firmware* with the provenance record gives the answer.
+4. Re-signing: the *firmware* is re-signed with the new mechanism, for the meters that accept it. The rest go into the replacement plan, with priority.
+5. Communication: notifications follow [Policy 32 §6](/sbd-toe/assets/policies/policy-irp#6-notificação-regulatória). Electricity distribution is among the sectors in Annex I of NIS2.
+
+In this case the three capabilities are linked: readiness provided the plan, the agility bought with the new meters is what makes it possible to respond to the incident and, on the old meters, which lack it, the response is to contain and replace.
 
 ---
 

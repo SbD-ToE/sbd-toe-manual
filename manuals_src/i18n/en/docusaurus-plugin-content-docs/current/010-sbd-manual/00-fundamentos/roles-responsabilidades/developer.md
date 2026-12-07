@@ -8,16 +8,16 @@ sidebar_position: 2
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/00-fundamentos/roles-responsabilidades/developer.md
-  source_sha256: 999a92e4e57f7b8c722ad1773a6c2cdfb8b4695ac79284b21a4add0efe80f6db
-  source_commit: 16831f2c52c544ae8cdfcb2f95fa54bd315e280d
-  target_sha256: ef5841c9076ad154861e9f25dc211f2252b3ca3437589a0004830c9687beca7a
-  engine: claude-fable-5-2
+  source_sha256: 0b4b4c1c6539ea14929f5abb3f3945de0077b61841e9219303c2edeb680209af
+  source_commit: 8fd561507400432022e064af48db50e98cdef1d8
+  target_sha256: b33ae4d89b7b55ac7ce3e5342ffa55379df8c84b9835467a20d7e69f0feb04f9
+  engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, audit_trail, avaliacao, capacitacao, chapter_role, eu_ai_system, framework_source_corpus, papel_suporte, practitioner_manual, requirement_runtime, risk_level, sbdtoe_sbd, slug_threat_modeling, threat, traceability, transversal, v1_entity_tmr_peer_review, validation_evaluation]
   glossary_sha256: 23c8945e6197b6e6942058c8795ae67c87ab52737e4c26b5f6a3eb45ee6ed2b3
-  translated_at: 2026-11-30T16:05:19Z
-  stamped_at: 2026-11-30T16:05:19Z
+  translated_at: 2026-12-06T16:36:20Z
+  stamped_at: 2026-12-06T16:36:20Z
   reviewed_by: null
 ---
 
@@ -75,6 +75,7 @@ Ensure that the implementation respects the defined **architectural patterns**. 
 
 **User Stories:**
 - [US-06: Updating the baseline after a significant architectural change](/sbd-toe/sbd-manual/arquitetura-segura/aplicacao-lifecycle#us-06---atualização-da-baseline-após-alteração-arquitetural-significativa) - Update the architecture sheet when structural changes arise
+- [US-19: Bounded swap of cryptographic mechanisms](/sbd-toe/sbd-manual/arquitetura-segura/aplicacao-lifecycle#us-19) - Swap point in an ADR (L2) and swap demonstrated by a test (L3)
 
 ### Ch. 05 - Dependencies and SBOM {#cap-05---dependências-e-sbom}
 Explicitly declare all **libraries and dependencies** used, supporting the creation of auditable inventories (SBOM) essential for vulnerability management.
@@ -83,6 +84,7 @@ Explicitly declare all **libraries and dependencies** used, supporting the creat
 - [US-01: Secure dependency management](/sbd-toe/sbd-manual/dependencias-sbom-sca/aplicacao-lifecycle#us-01---gestão-de-dependências-seguras) - Use only approved dependencies
 - [US-07: Prohibit manually copied libraries](/sbd-toe/sbd-manual/dependencias-sbom-sca/aplicacao-lifecycle#us-07---proibir-bibliotecas-copiadas-manualmente) - Use package managers, never manual copies
 - [US-12: Automatic Validation of Licence Compatibility](/sbd-toe/sbd-manual/dependencias-sbom-sca/aplicacao-lifecycle#us-12---validação-automática-de-compatibilidade-de-licenças) - Ensure legal compliance
+- [US-17: Cryptographic dependencies identified and CBOM per version](/sbd-toe/sbd-manual/dependencias-sbom-sca/aplicacao-lifecycle#us-17) - Cryptographic libraries and services identified; CBOM linked to the SBOM from L2
 
 ### Ch. 06 - Secure Development {#cap-06---desenvolvimento-seguro}
 Follow **secure coding guidelines**, use linters and automatic validation, fix SAST findings. Prevent trivial vulnerabilities through tools integrated into the development workflow.
@@ -130,6 +132,7 @@ Implement **structured, centralised logging**, generating events with enough con
 
 **User Stories:**
 - [US-01: Structured and centralised logging](/sbd-toe/sbd-manual/monitorizacao-operacoes/aplicacao-lifecycle#us-01---logging-estruturado-e-centralizado) - Ensure full visibility during incidents
+- [US-22: Migration of cryptographically protected data](/sbd-toe/sbd-manual/monitorizacao-operacoes/aplicacao-lifecycle#us-22) - Plan for stored data when the algorithm changes, including backups
 
 ### Ch. 13 - Training and Onboarding {#cap-13---formação-e-onboarding}
 Take part in **continuous upskilling programmes** and, as Security Champion, lead threat modelling sessions per feature, epic or refactor.

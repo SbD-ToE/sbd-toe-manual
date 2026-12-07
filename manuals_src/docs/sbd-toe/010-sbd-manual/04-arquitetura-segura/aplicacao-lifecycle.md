@@ -627,6 +627,7 @@ Como **Arquitetos de Software**, quero manter um catálogo versionado de padrõe
 
 **Ligações úteis.**
 - 🔗 Diagramas/modelos: `addon/04-diagramas-referencia`
+- 🔗 Padrão [Ponto de troca criptográfico](./recomendacoes-avancadas#ponto-de-troca-criptografico): candidato natural ao catálogo, com diagrama, requisitos aplicáveis, anti-padrões e verificação
 
 ---
 
@@ -753,7 +754,7 @@ Como **Software Architect** e **AppSec Engineer**, quero validar que a arquitect
 - [ ] **Identidade dedicada** — agente tem *workload identity* efémera (OIDC) por ambiente; sem reuso de credenciais humanas; TTL ≤ 1h
 - [ ] **Scope mínimo per-tool** — cada *tool* na *allowlist* com argumentos limitados ao necessário; etiquetada `read`/`write`/`destructive`/`external`
 - [ ] **Intent declaration** — mecanismo ([`REQ-AGN-004`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#req-agn)) emite *intent event* estruturado antes de cada *tool call* destrutivo, com schema mínimo: `agent_id`, `mandate_ref`, `tool`, `args`, `intent`, `expected_outcome`, `risk_self_assessment`
-- [ ] **Aprovação out-of-band** — canal independente do canal do agente (Slack approval com 2FA, GitHub review, webhook assinado, *push notification*); ataques de *prompt injection* no canal principal não conseguem aprovar
+- [ ] **Aprovação out-of-band** — canal independente do canal do agente (Slack approval com 2FA, GitHub review, webhook assinado, *push notification*); ataques de *prompt injection* no canal principal não conseguem aprovar; em A3 e A4, a aprovação por acção é substituída como na [Política 16 §11.2](/sbd-toe/assets/policies/policy-uso-ferramentas-apoio#112-regras-operacionais-para-a2)
 - [ ] **Kill-switch operacional** — revogação de credenciais + terminação de *runtime* + isolamento de *namespace* + alerta on-call; exercitado em sandbox/staging com cadência registada (trimestral A3; mensal A4)
 - [ ] **Audit completo per-tool** — *event* estruturado com `timestamp`, `agent_id`, `session_id`, `mandate_ref`, `autonomy_level`, `tool`, `tool_version`, `args` (PII e segredos redactados), `intent_event_ref`, `outcome`, `external_effect`; integrado com observabilidade do Cap. 12
 - [ ] *Threat model* do agente (US-11 do Cap. 03) referenciado e *mitigations* mapeadas a este checklist
@@ -770,7 +771,7 @@ Como **Software Architect** e **AppSec Engineer**, quero validar que a arquitect
 **Proporcionalidade por risco.**
 | Nível | Obrigatório? | Ajustes |
 |---|---|---|
-| L1 | A2+ tipicamente fora de produção; revisão simplificada quando aplicável | Checklist [`ARC-015`](/sbd-toe/sbd-manual/arquitetura-segura/addon/catalogo-requisitos-arquitetura#arc-015) essencial; *kill-switch* exercitado anualmente |
+| L1 | A2+ tipicamente fora de produção; revisão simplificada quando aplicável | Checklist [`ARC-015`](/sbd-toe/sbd-manual/arquitetura-segura/addon/catalogo-requisitos-arquitetura#arc-015) essencial; *kill-switch* exercitado anualmente, recomendado; obrigatório quando um agente A2+ age em produção com apetite AP2 ou AP3 ([invariante 3](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-invariantes)) |
 | L2 | Obrigatório para A2+ | Checklist [`ARC-015`](/sbd-toe/sbd-manual/arquitetura-segura/addon/catalogo-requisitos-arquitetura#arc-015) completa; *kill-switch* exercitado trimestralmente (A3) |
 | L3 | Obrigatório para A2+; A3/A4 com revisão independente do AppSec Engineer | Checklist [`ARC-015`](/sbd-toe/sbd-manual/arquitetura-segura/addon/catalogo-requisitos-arquitetura#arc-015) completa + revisão independente; A4 com assinatura formal do `CISO` no *mandate*; *kill-switch* exercitado mensalmente (A4) |
 
@@ -879,6 +880,54 @@ Como **Arquitetos de Software** e **AppSec Engineer**, quero aplicar padrões ar
 
 **Ligações úteis.** [`ARC-014` — padrões arquitetónicos AI/ML](./addon/catalogo-requisitos-arquitetura#arc-014) · [Recomendações Avançadas — §AI/ML](./recomendacoes-avancadas#ai-ml) · [Cap. 3 - Metodologias AI/ML](/sbd-toe/sbd-manual/threat-modeling/addon/metodologias-e-ferramentas#ai-ml)
 
+
+---
+
+### US-19 - Troca delimitada de mecanismos criptográficos {#us-19}
+
+Um algoritmo que hoje é seguro vai um dia deixar de o ser, e a pergunta de arquitectura é quanto custa trocá-lo: se basta uma alteração num sítio ou se é preciso procurá-lo por todo o código.
+
+**Contexto.** O [`ENC-003`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc) pede, em L2 e L3, o ponto de troca de cada função criptográfica material identificado num ADR (`ARC-004`) e, em L3, a troca de algoritmo como alteração delimitada, demonstrada por teste. Passar para uma troca de chaves ou uma assinatura pós-quântica muda os tamanhos das chaves, das assinaturas e dos certificados, e às vezes o protocolo, por isso um desenho que presume tamanhos fixos (colunas, cabeçalhos, *frames*, campos de *token*) torna a troca cara.
+
+:::userstory
+**História.**
+Como **Software Architect**, com o **Developer**, quero que cada função criptográfica material tenha um ponto de troca identificado e, em L3, que a troca de algoritmo seja demonstrada por teste, incluindo as interfaces e os dados guardados que dependem dele, para que trocar um mecanismo seja uma alteração delimitada.
+
+**Critérios de aceitação (BDD).**
+- **Dado** uma aplicação L2 ou L3
+  **Quando** se desenha ou altera uma função criptográfica material
+  **Então** o ADR identifica o ponto de troca (configuração ou um único ponto do código) e as dependências que a troca afecta
+- **Dado** uma aplicação L3
+  **Quando** se executa o teste de troca
+  **Então** o algoritmo é substituído pelo ponto de troca, as interfaces e os dados guardados continuam a funcionar (ou o plano de migração de dados é accionado) e o resultado fica registado
+- **Dado** um formato de dados, *token* ou mensagem que guarda material criptográfico
+  **Quando** é desenhado
+  **Então** não presume um tamanho fixo de chave, assinatura ou certificado, e identifica o mecanismo usado (formato versionado, `ENC-002` em L3)
+
+**Checklist.**
+- [ ] Em L2/L3: ponto de troca de cada função criptográfica material em ADR
+- [ ] Em L2/L3: dependências da troca identificadas (interfaces, dados guardados, serviços externos)
+- [ ] Sem presunções de tamanho fixo em formatos, colunas e mensagens novos ou revistos
+- [ ] Em L3: teste de troca executado e registado
+- [ ] Sem recuo silencioso para um mecanismo mais fraco quando o novo falha
+
+:::
+
+**Artefactos & evidências.** ADR com o ponto de troca; resultado do teste de troca (L3); formatos de dados com identificador de mecanismo (L3).
+
+**Proporcionalidade L1–L3.**
+| L1 | L2 | L3 |
+|----|----|----|
+| Recomendado: evitar presunções de tamanho fixo | Ponto de troca identificado em ADR | Troca demonstrada por teste; formatos versionados |
+
+**Integração no SDLC.**
+| Fase | Trigger | Responsável | SLA |
+|------|---------|-------------|-----|
+| Design / Revisão | Introdução ou alteração de função criptográfica material | Software Architect + AppSec Engineer | Antes da aprovação do design |
+| Validação | Preparação de release com alteração criptográfica, ou revisão anual da lista de primitivas (L3) | Developer + AppSec Engineer | Antes da promoção |
+
+**Ligações úteis.** [Padrão: Ponto de troca criptográfico](./recomendacoes-avancadas#ponto-de-troca-criptografico) · [`ENC-003`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc) · [Lista de referência de primitivas](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-referencia-primitivas) · [Cap. 02 US-22 — exposição criptográfica](/sbd-toe/sbd-manual/requisitos-seguranca/aplicacao-lifecycle#us-22)
+
 ---
 
 ## 📑 Artefactos esperados {#-artefactos-esperados}
@@ -907,8 +956,8 @@ Como **Arquitetos de Software** e **AppSec Engineer**, quero aplicar padrões ar
 | Nível | Aplicação de práticas de Arquitetura Segura |
 |---|---|
 | L1 | Zonas de confiança, exposição externa justificada, isolamento de domínios sensíveis e controlos nas fronteiras (ficha simplificada); diagramas versionados; princípios mínimos; decisões (ADR) apenas para alto impacto; gate simplificado quando aplicável; triggers mínimos |
-| L2 | Princípios completos; ficha detalhada; revisão formal; ADR para decisões significativas; exceções formais; validações automatizáveis quando aplicável; sincronização com threat modeling |
-| L3 | Cobertura integral; segregação de funções; evidência reforçada; governação formal; gates rigorosos; revisão independente quando aplicável; disciplina de “arquitetura viva” |
+| L2 | Princípios completos; ficha detalhada; revisão formal; ADR para decisões significativas; exceções formais; validações automatizáveis quando aplicável; sincronização com threat modeling; ponto de troca de cada função criptográfica material em ADR |
+| L3 | Cobertura integral; segregação de funções; evidência reforçada; governação formal; gates rigorosos; revisão independente quando aplicável; disciplina de “arquitetura viva”; troca de algoritmo demonstrada por teste |
 
 ---
 

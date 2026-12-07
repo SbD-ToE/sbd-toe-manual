@@ -32,18 +32,18 @@ O rigor é o primeiro pilar. A voz serve a leitura; não a antecede.
 
 O manual é técnico, mas escrito para **humanos lerem**. O alvo de voz tem três tensões mantidas em equilíbrio:
 
-- **Sério e caloroso ao mesmo tempo.** Engenharia sem formalismo burocrático, mas sem familiaridade. A clareza é a forma de calor — não o tom coloquial.
-- **Terceira pessoa, impessoal.** O calor vem da precisão e do cuidado com o leitor, nunca de o tratar por tu, de o incluir num "nós", ou de conversar com ele.
-- **Direto, claro, objetivo.** Leitura de uma passagem, sem reler. Frase curta. Um conceito por parágrafo.
+- **Natural e direto, informal mas educado.** O manual escreve como um engenheiro experiente explica a um colega: frases completas, ligadas umas às outras, com o porquê quando ajuda o leitor a decidir. Sem formalismo burocrático e sem familiaridade.
+- **Terceira pessoa, impessoal.** O cuidado com o leitor vem da precisão, nunca de o tratar por tu, de o incluir num "nós", ou de conversar com ele.
+- **Claro e objetivo.** Lê-se de uma passagem, sem reler. Cada parágrafo trata de um assunto, e as frases têm o tamanho que o raciocínio pede: nem séries de frases curtas e secas, nem períodos que obriguem a voltar atrás.
 
 A calibração é mais fácil de ver por contraste:
 
 | Frio demais (burocrático) | Alvo (sério + caloroso) | Familiar demais ("à vontadinha") |
 | --- | --- | --- |
-| "A não implementação do controlo constitui não conformidade passível de sanção." | "Um controlo que não corre não protege. A sua ausência deve ser tratada como risco, não como detalhe." | "Convém mesmo não te esqueceres deste controlo, senão é chatice à frente." |
+| "A não implementação do controlo constitui não conformidade passível de sanção." | "Um controlo que não corre não protege a aplicação, por isso a sua ausência deve ser registada e tratada como qualquer outro risco." | "Convém mesmo não te esqueceres deste controlo, senão é chatice à frente." |
 | "Proceder-se-á à validação anteriormente à operação de implantação." | "A validação deve ocorrer antes do deploy." | "Valida antes de fazeres deploy, ok?" |
 
-O ponto central da coluna do meio: afirma com confiança, explica o porquê com economia, respeita o tempo do leitor. Não pratica abuso de confiança com o interlocutor.
+A coluna do meio afirma com confiança e explica o porquê numa só frase, ligada, em vez de o partir em duas frases de efeito. O tom é educado e próximo, sem abuso de confiança com o leitor.
 
 ---
 
@@ -84,13 +84,17 @@ O manual não deve carregar *tell-signs* de texto gerado. Estas marcas removem-s
 - **Aberturas ocas:** "Num mundo cada vez mais...", "Na era digital...".
 - **Preâmbulos de ênfase vazios:** "É importante notar que", "Vale a pena mencionar", "De salientar que". Se é importante, afirma-se diretamente.
 - **Conclusões ocas e promocionais:** "A abordagem é escalável e replicável noutras organizações", "Ao seguir estes passos...", "Em última análise...". Uma conclusão acrescenta algo ou não existe (ver §5).
-- **Slogans e aforismos motivacionais:** "a segurança vive-se e respira", "não nasce com um documento, nasce com o exemplo", "desenhar com consciência é desenhar seguro". Espelhamento retórico (X não é A, é B) usado como ornamento.
+- **Slogans e aforismos:** "a segurança vive-se e respira", "não nasce com um documento, nasce com o exemplo", "desenhar com consciência é desenhar seguro".
+- **Contrastes de efeito:** "X não é A, é B", "não X, mas Y", "o grau é o que se pratica, não o que se declara". Diz-se o facto diretamente: "o grau que conta é o que a equipa pratica".
+- **Staccato:** séries de frases curtas e secas ("Sem excepções. Sem atalhos. Sempre."), e listas de frases partidas que deviam ser um parágrafo. Listas e tabelas ficam quando organizam informação de facto (requisitos, níveis, comparações, checklists).
+- **Negrito decorativo e travessão de ênfase:** o negrito marca termos definidos e rótulos de bloco, não palavras que se quer sublinhar; o "—" não serve para criar suspense ou ênfase.
+- **História interna:** frases sobre o próprio manual a mudar ("o Manual já tinha", "passa a", "deixa de", "agora"). O texto descreve o estado em vigor; a história fica no registo de alterações.
 - **Encadeamento mecânico:** "Além disso / Adicionalmente / Por outro lado" a ligar bullets sem argumento real entre eles.
-- **Padding de tríade:** listas de três itens construídas pelo ritmo, não pela substância ("garantir, reduzir, suportar").
+- **Tríades de efeito:** listas de três itens construídas pelo ritmo e não pela substância ("garantir, reduzir, suportar").
 - **Hedge empilhado:** "pode eventualmente, em certos casos, dependendo do contexto, ser por vezes...".
 - **Plugs de fornecedores como enchimento:** listas de nomes de ferramentas (Checkmarx / Snyk / Kiuwan ...) que não acrescentam decisão.
 
-Algum tecido conjuntivo é necessário, e é desejado. O manual é prosa contínua, para humanos lerem e máquinas processarem — não uma bullet list seca, nem uma peça literária. Frases de ligação que dão ritmo, contexto ou transição têm função e devem existir; é o que separa um manual legível de um inventário.
+Algum tecido conjuntivo é necessário, e é desejado. O manual é prosa contínua, para humanos lerem e máquinas processarem, e fica entre a lista seca e a peça literária. Frases de ligação que dão ritmo, contexto ou transição têm função e devem existir; é o que separa um manual legível de um inventário.
 
 O alvo é o **oco**, não toda a palavra apagável. O teste: a frase serve o ritmo, o contexto ou a transição? Fica. Apenas decora — slogan, conclusão que repete, ênfase vazia, tríade construída pelo som? Sai.
 
@@ -158,6 +162,7 @@ Antes de dar uma passagem por terminada:
 - [ ] Sem primeira pessoa do plural ("nós") e sem segunda pessoa ("tu/você"), exceto exemplo narrativo autorizado.
 - [ ] Construções com `se` impessoal estão gramaticais (concordância com o sujeito).
 - [ ] Nenhuma frase pode ser apagada sem perda de informação (sem enchimento, sem slogan, sem conclusão oca).
+- [ ] Sem staccato, sem contrastes de efeito («não X, mas Y»), sem tríades de efeito, sem negrito decorativo nem travessão de ênfase, sem história interna do manual.
 - [ ] Emoji só como rótulo de secção, nunca como emoção; sem "👉" ao leitor.
 - [ ] Cada métrica, citação e referência normativa tem fonte.
 - [ ] Sem erros de PT-PT, sem inglês infiltrado evitável, sem frase truncada.

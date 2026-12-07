@@ -59,6 +59,8 @@ A aceitação de sugestões automáticas sem leitura e compreensão do código g
 | Ferramentas aprovadas pela organização | Recomendado | Obrigatório | Obrigatório |
 | Proibição de envio de código confidencial para ferramentas externas | Obrigatório | Obrigatório | Obrigatório |
 
+Quem submete revê sempre o que submete, em qualquer grau de apetite; quando o autor é um agente, essa revisão é a verificação que corre antes de o agente submeter (gates e verificador distinto do autor). A revisão de código com foco em output GenAI aplica-se no apetite AP1, o grau por omissão. Com apetite AP2 ou AP3 declarado e a sua preparação, faz-se por amostragem e por excepção (AP2) ou por verificação independente com amostra revista depois (AP3), fora das classes sensíveis ([anexo de automatismos, «Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-regras)).
+
 ---
 
 ## 5. Aprovação de ferramentas {#5-aprovação-de-ferramentas}
@@ -166,6 +168,8 @@ As secções 1–10 cobrem o caso geral: a ferramenta **sugere** e o developer *
 | **Kill-switch exercitado** com cadência registada | Anual | Trimestral | Mensal |
 | **Mandate assinado por `CISO`** (não apenas registado) | — | — | ✔ |
 | **Auditoria periódica do mandate** | Anual | Semestral | Trimestral |
+
+O *kill-switch* e a declaração de intenção (`REQ-AGN-003` e `REQ-AGN-004`) são obrigatórios em L2 e L3, e em qualquer nível sempre que um agente age em produção sem humano no passo. Em L1, um agente A2+ só corre fora de produção, e aí são recomendados; em produção, só com apetite AP2 ou AP3 declarado e a sua preparação, que os torna obrigatórios ([anexo de automatismos, «Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-invariantes)).
 
 ### 11.3 Proibições específicas em A2+ {#113-proibições-específicas-em-a2}
 

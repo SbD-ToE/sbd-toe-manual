@@ -7,16 +7,16 @@ sidebar_position: 7
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/02-requisitos-seguranca/addon/07-validacao-requisitos.md
-  source_sha256: a9a1519d4facbbed0fc656de413758428636f6c58a5dae98b2fa91799b487e14
-  source_commit: 47de65cc40f594cc7001975900e1e36853ad3674
-  target_sha256: fa19c78949d63624fd1c3be532a13c075c03470452d7c6bc87e49d6a347f0622
-  engine: claude-fable-5-2
+  source_sha256: d1b390da9274b8bd783a3104d151888eea19910a92455092af8c2b09e9cbfdd9
+  source_commit: 69dcc3578b0650f2d999604b2be62f387ef1c78d
+  target_sha256: 28d5e1519e1f358a5bb09d405fabb2bf99c43034e48170b4978e303a8a12389f
+  engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, avaliacao, cycle_iteration, esquema_regime, eu_startups, gap_family, lifecycle_phase, mapping, practitioner_manual, requirement_runtime, risk_level, sbdtoe_sbd, schema, threat, traceability, transversal, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 7beaad0698ebe261bca42ad993794bd334b5bc87f8de82556890e2cf7216aa6e
-  translated_at: 2026-11-30T15:40:13Z
-  stamped_at: 2026-11-30T15:40:13Z
+  translated_at: 2026-12-06T16:36:26Z
+  stamped_at: 2026-12-06T16:36:26Z
   reviewed_by: null
 ---
 
@@ -47,7 +47,7 @@ The choice of method depends on the type of requirement and on the phase in whic
 Applies to requirements that translate into code patterns, configurations or predictable structures. It must be run during development and in the build pipeline, and must verify:
 
 - Presence of input validation;
-- Use of approved cryptographic libraries and algorithms;
+- Use of approved cryptographic libraries and algorithms in the security functions; uses marked in the code as having no security function (`ENC-003`) are treated as approved false positives;
 - Absence of hardcoded secrets;
 - Control of the authentication and authorisation flow.
 
@@ -215,6 +215,15 @@ For each requirement of the canonical catalogue the following are given: the ref
 | CFG-005 | SEC-Lx-CFG-START | L2+ | Remove a mandatory parameter. Confirm that start-up fails with an explicit error. | Start-up failure log with the cause identified. |
 | CFG-006 | SEC-Lx-CFG-VAULT | L2+ | Review secrets management. Confirm use of a vault and absence of local secrets. | Vault configuration. Access policies. Absence of local secrets. |
 | CFG-007 | SEC-Lx-CFG-DRIFT | L3 | Change a critical configuration outside the normal process. Confirm detection and alert. | Drift alert. Log of the unexpected change. |
+
+---
+
+### ENC - Cryptography {#enc---criptografia}
+
+| ID | Operational tag | Level | Validation method | Expected evidence |
+|----|-----------------|:-----:|---------------------|-------------------|
+| ENC-003 | SEC-Lx-ENC-ALG | L1+ | Run SAST with rules for prohibited algorithms and review each use marked as having no security function. Send a *token* with a different `alg` and confirm the rejection. Compare the list of cryptographic libraries and services with the SBOM. At L2/L3, confirm that the CBOM matches the version and declares the boundary; at L3, run the algorithm swap test. | SAST report with no prohibited uses; list of cryptographic dependencies (L1) or CBOM (L2/L3); ADR with the swap point (L2/L3); result of the swap test (L3). |
+| ENC-010 | SEC-Lx-ENC-EXPO | L1+ (if applicable) | Review the condition with the application's information: what data or signatures it protects, for how long they must hold, with which mechanisms. If it holds, confirm the assessment record and the plan with an owner and a deadline. | Assessment record (or record of the observation that the condition does not hold); transition plan with owner, deadline and date of the last review. |
 
 ---
 

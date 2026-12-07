@@ -47,6 +47,7 @@ Estabelecer e manter **catálogo de requisitos de segurança** versionado e audi
 
 **User Stories:**
 - [US-08: Catálogo de requisitos do projeto (criação e manutenção)](/sbd-toe/sbd-manual/requisitos-seguranca/aplicacao-lifecycle#us-08---catálogo-de-requisitos-do-projeto-criação-e-manutenção) - Aplicação consistente e rastreável
+- [US-22: Avaliação da exposição criptográfica](/sbd-toe/sbd-manual/requisitos-seguranca/aplicacao-lifecycle#us-22) - Registo e plano de transição quando a protecção tem de valer para lá do horizonte (`ENC-010`)
 
 ### Cap. 03 - Threat Modeling {#cap-03---threat-modeling}
 Documentar e **aprovar formalmente riscos residuais** identificados no threat modeling, garantindo decisões transparentes e auditáveis.
@@ -85,6 +86,7 @@ Aplicar **gates distintos por L1-L3** e garantir scanners de containers/SBOM em 
 - [US-07: Gates por risco (separação sinal/decisão)](/sbd-toe/sbd-manual/cicd-seguro/aplicacao-lifecycle#us-07---gates-por-risco-separação-sinaldecisão) - Segurança proporcional
 - [US-08: Cobertura ampliada (containers e SBOM)](/sbd-toe/sbd-manual/cicd-seguro/aplicacao-lifecycle#us-08---cobertura-ampliada-containers-e-sbom) - Containers e SBOM
 - [US-11: Testes de segurança dinâmicos (DAST)](/sbd-toe/sbd-manual/cicd-seguro/aplicacao-lifecycle#us-11---testes-de-segurança-dinâmicos-dast) - Validação comportamental
+- [US-24: Agente que altera o pipeline ou os próprios *guardrails*](/sbd-toe/sbd-manual/cicd-seguro/aplicacao-lifecycle#us-24) - Classe sensível: revisão humana; agente sem escrita directa
 
 ### Cap. 08 - IaC e Infraestrutura {#cap-08---iac-e-infraestrutura}
 Governar **módulos IaC com origem confiável**, aplicar enforcement automático de políticas, auditar drift periodicamente.
@@ -149,6 +151,7 @@ Agregar práticas em **dashboard organizacional**, revisar exceções periodicam
 - [US-13: Controlo sistemático e periódico por capítulo SbD-ToE](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-13---controlo-sistemático-e-periódico-por-capítulo-sbd-toe) - Estado real de todas as práticas
 - [US-18: Monitorização Contínua de Conformidade de Fornecedores (Alertas e Escalação)](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-18---monitorização-contínua-de-conformidade-de-fornecedores-alertas-e-escalação) - Deteção de eventos em tempo real
 - [US-23: Divulgação coordenada de vulnerabilidades](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-23---divulgação-coordenada-de-vulnerabilidades) - Canal publicado e relatos externos com prazos
+- [US-24: Dependências criptográficas de fornecedores e serviços externos](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-24) - Dono e interface de cada dependência externa; CBOM ou declaração criptográfica do fornecedor em L3
 
 ---
 

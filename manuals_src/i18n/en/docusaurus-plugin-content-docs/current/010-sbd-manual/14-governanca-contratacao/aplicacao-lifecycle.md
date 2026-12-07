@@ -7,16 +7,16 @@ genia: us-format-normalization
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/14-governanca-contratacao/aplicacao-lifecycle.md
-  source_sha256: 9969adbe7fc8989129bb64c83dfaf857efcd59864d859173618c55d8e64be8a5
-  source_commit: 669654884169f1058b227d223ba42a39de00e399
-  target_sha256: 11fd1c397ea2c08978e52c2edfcc1edcbb89dbcbc9ff239bb3302e8ddb04d341
-  engine: claude-fable-5-2
+  source_sha256: 70d6decd75fd8c1ce3dfc9bdab2583093e4eca02816c745020cfbd6e45057371
+  source_commit: 563e8625e74ce3a8d89aa9bb6da9c8d2464fdd9b
+  target_sha256: a78f493ef8be367d2ea598edd5d65d39d61b9a26a0196c69812d900b32440e67
+  engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, audit_trail, avaliacao, chapter_role, como_fazer, cra_actively_exploited_vulnerability, cycle_iteration, eu_startups, lifecycle_phase, maturity, mcp_reading_programa, nis2_significant_incident, papel_suporte, practitioner_manual, programme_line, provenance, requirement_runtime, risk_level, role_juridico, role_procurement, role_rh_peopleops, role_tech_lead, sbdtoe_sbd, slug_threat_modeling, threat, traceability, transversal, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 6317d1df5c40b0020380a44b5a2cb68b4b00fa65cc30421084885be2baa483df
-  translated_at: 2026-12-06T12:30:16Z
-  stamped_at: 2026-12-06T12:30:16Z
+  translated_at: 2026-12-07T11:27:59Z
+  stamped_at: 2026-12-07T11:27:59Z
   reviewed_by: null
 ---
 
@@ -287,7 +287,7 @@ As a **Procurement Officer**, I want **to execute the formal supplier validation
 - [ ] Technical analysis by the AppSec Engineer documented  
 - [ ] Formalised decision (Approval / Rejection / Exception) recorded in GRC  
 - [ ] Supplier Owner designated and notified  
-- [ ] At L3: approval conditional on an SBOM (developed software), an incident notification SLA and a formal right-to-audit clause (GOV-007; Policy 33 §3.1, §4.1 and §4.2)  
+- [ ] At L3: approval conditional on an SBOM (developed software), a CBOM or cryptographic declaration of what it supplies (and, if it supports a function covered by the `ENC-010`, its migration plan), an incident notification SLA and a formal right-to-audit clause (GOV-007; Policy 33 §3.1, §4.1 and §4.2)  
 
 :::
 
@@ -296,7 +296,7 @@ As a **Procurement Officer**, I want **to execute the formal supplier validation
 **Proportionality.**  
 | L1 | L2 | L3 |
 |----|----|----|
-| Mandatory (questionnaire or checklist) | Mandatory | Mandatory + SBOM, incident notification SLA and formal right to audit |
+| Mandatory (questionnaire or checklist) | Mandatory | Mandatory + SBOM, CBOM or cryptographic declaration, incident notification SLA and formal right to audit |
 
 **Integration into the SDLC.**
 | Phase | Trigger | Responsible | SLA |
@@ -617,7 +617,7 @@ As **Procurement Officer + AppSec Engineer**, I want to **reassess and re-approv
 **Acceptance criteria (BDD).**  
 - **Given** an active supplier with a contract in force  
   **When** the scheduled review date arrives (calendar) or a critical event occurs (incident, critical CVE, SLA change)  
-  **Then** the supplier is reassessed with an updated questionnaire, validated technical evidence (SBOM, SLA compliance, changes) and the decision is formalised  
+  **Then** the supplier is reassessed with an updated questionnaire, validated technical evidence (SBOM and, at L3, CBOM or cryptographic declaration; SLA compliance; changes) and the decision is formalised  
 
 **Acceptance criteria (DoD).**  
 - [ ] Supplier review schedule defined and communicated (annual for L1 and L2, half-yearly for L3, or upon a critical event)  
@@ -1127,6 +1127,58 @@ As an **AppSec Engineer**, with **GRC / Compliance**, I want to publish a vulner
 - [Governance Requirements Catalogue (GOV-015)](/sbd-toe/sbd-manual/governanca-contratacao/addon/catalogo-requisitos-governanca)
 - [Testing Strategy Policy (§4.3)](/sbd-toe/assets/policies/policy-estrategia-testes#43-slas-de-triagem-e-resolução)
 
+
+---
+
+### US-24 - Cryptographic dependencies on suppliers and external services {#us-24}
+
+Part of the cryptography an application depends on lies outside its code, in the key management service, the identity provider, the certificate authority or a supplier's software. The application does not manage that infrastructure, but it depends on it and must know who answers for it.
+
+**Context.** The [`ENC-003`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc) requires the external cryptographic services to be identified from L1. The [`GOV-007`](/sbd-toe/sbd-manual/governanca-contratacao/addon/catalogo-requisitos-governanca#catálogo-gov---governação-e-contratação) requires, at L3, the CBOM or a cryptographic declaration from the supplier and, when the supplier supports a function covered by the `ENC-010`, its migration plan. The organisation's cryptographic policy, its PKI and its HSMs are outside the scope of the Manual: the application identifies the dependency, the interface and the owner, and hands that information over to the organisation's migration programme.
+
+:::userstory
+**Story.**
+As **Procurement Officer**, with the **AppSec Engineer**, I want to obtain from suppliers and external services the cryptographic information on which the application depends and, at L3, the CBOM or a cryptographic declaration and the migration plan where applicable, so that dependencies outside the team's control have an owner and do not hold back the transition.
+
+**Acceptance criteria (BDD).**
+- **Given** an external cryptographic service on which the application depends
+  **When** it is identified
+  **Then** it is recorded with the interface used and the owner
+- **Given** the validation of a supplier for an L3 application
+  **When** onboarding or reassessment takes place
+  **Then** the supplier delivers the CBOM or a cryptographic declaration of what it supplies and, when it supports a function covered by the `ENC-010`, its migration plan
+- **Given** a supplier declaration
+  **When** it is assessed
+  **Then** what is declared is distinguished from what has been verified, and the decision is recorded
+- **Given** the purchase of long-lived equipment or components with a hardware root of trust, in an L3 application
+  **When** the supplier is assessed
+  **Then** it declares how the root-of-trust mechanism is swapped (for example, a dual root or *hash*-based *firmware* signing), and the answer feeds into the purchase decision
+
+**Checklist.**
+- [ ] External cryptographic services identified with interface and owner (L1+)
+- [ ] At L3: CBOM or cryptographic declaration from the supplier
+- [ ] At L3: supplier migration plan when it supports a function of the `ENC-010`
+- [ ] At L3: declaration of how the root-of-trust mechanism is swapped, when purchasing long-lived equipment or components
+- [ ] Declared and verified distinguished in the validation record
+- [ ] Information handed over to the organisation's migration programme, where one exists
+
+:::
+
+**Artefacts & evidence.** Record of external cryptographic dependencies with an owner; CBOM or cryptographic declaration from the supplier (L3); supplier migration plan (L3, where applicable).
+
+**Proportionality L1–L3.**
+| L1 | L2 | L3 |
+|----|----|----|
+| External dependencies identified with an owner | Same, in the CBOM | Same + CBOM or cryptographic declaration from the supplier and migration plan where applicable; root-of-trust swap declared for long-lived equipment |
+
+**Integration into the SDLC.**
+| Phase | Trigger | Responsible | SLA |
+|------|---------|-------------|-----|
+| Pre-onboarding | Contracting or renewal of a supplier with a cryptographic function | Procurement Officer + AppSec Engineer | Before onboarding |
+| Periodic review | Supplier reassessment or review of the `ENC-010` plan | AppSec Engineer | At reassessment |
+
+**Useful links.** [US-06 — Supplier validation](#us-06---execução-de-fluxo-formal-de-validação-de-fornecedores) · [Policy 33 — Secure Contracting](/sbd-toe/assets/policies/policy-contratacao-segura) · [Policy 11 §12 — CBOM](/sbd-toe/assets/policies/policy-sbom#12-cbom-inventário-criptográfico)
+
 ---
 
 ## 📦 Expected artefacts {#-artefactos-esperados}
@@ -1158,9 +1210,10 @@ As an **AppSec Engineer**, with **GRC / Compliance**, I want to publish a vulner
 | Formal exceptions with approval authorities | Mandatory (formal record; approval authority of Policy 05 §6) | Mandatory | Mandatory |
 | Contractual clauses | Mandatory (minimum clauses) | Mandatory; prior notification of changes recommended (SaaS and API) | Mandatory + audits; prior notification of changes recommended (SaaS and API) |
 | Continuous supplier validation | Optional | Mandatory (annual) | Mandatory |
+| Cryptographic dependencies on suppliers (US-24) | Identified, with an owner | Same, in the CBOM | Same + CBOM or cryptographic declaration and migration plan where applicable; root-of-trust swap declared for long-lived equipment |
 | Organisational traceability | Basic | Mandatory | Mandatory |
 | Governance KPIs | Mandatory (basic: minimum compliance KPIs and annual reporting, Policy 35 §2) | Mandatory | Mandatory |
-| Formal supplier validation flow | Mandatory (questionnaire or checklist) | Mandatory | Mandatory + SBOM, incident notification SLA and formal right to audit |
+| Formal supplier validation flow | Mandatory (questionnaire or checklist) | Mandatory | Mandatory + SBOM, CBOM or cryptographic declaration, incident notification SLA and formal right to audit |
 | Continuous review of exceptions | Basic | Mandatory | Mandatory |
 | Compliance repository per app | Basic | Mandatory | Mandatory |
 | Formal designation of security owners | Mandatory | Mandatory | Mandatory |

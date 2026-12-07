@@ -24,7 +24,7 @@ Serve como instrumento de verificação binária e auditável da **adoção prá
 
 | Item                                                                                              | Verificado? |
 |---------------------------------------------------------------------------------------------------|-------------|
-| Existe aprovação formal humana do deploy registada com timestamp e identidade do aprovador? (`DPL-001`) | ☐           |
+| Existe aprovação formal humana do deploy registada com timestamp e identidade do aprovador? (`DPL-001`; em apetite AP3, a aprovação registada é a dos critérios ao abrigo dos quais a pipeline promove) | ☐ |
 | Os artefactos promovidos têm assinatura/hash e proveniência (commit SHA, run id) verificados no deploy, com rejeição automática dos que não a têm? (`DPL-002`) | ☐           |
 | Os gates automáticos de segurança (CVEs críticos, testes, secret scanning) bloqueiam o deploy em caso de falha, com evidência de execução? (`DPL-003`) | ☐           |
 | As validações estão integradas em gates condicionais parametrizados por criticidade (L1–L3)?     | ☐           |

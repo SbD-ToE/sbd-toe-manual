@@ -27,9 +27,9 @@ derived_from:
 translation:
   source_locale: pt
   source_path: 002-cross-check-normativo/ai-act/90-requisitos-aplicaveis.md
-  source_sha256: 46bc6ba5aa7b5297d3239819261c4a00fa4782edd65df2cedd9da4e34f12c8a8
+  source_sha256: 1fe74a91ea52087dc1aca6690d6d209270e1d29e1ce1bc128f2283a14e2e0787
   source_commit: null
-  target_sha256: c5b2a3bfaaa6d3e76690aed1ad3a00b58e6bf0c51e564b7eb94ea99f9a228c90
+  target_sha256: 5dbbf084c6271234230a4b3cc906be848d1999750277af38358a56e32c878093
   engine: gen_reg_views
   prompt_sha256: null
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
@@ -174,13 +174,14 @@ Key: ✔ base selection for the level; ▲ elevated or added by the regime (appl
 | `CFG-007` | Configuration drift monitoring | — | — | ✔ | — |
 | `ENC-001` | Encryption of all communications in transit | ✔ | ✔ | ✔ | — |
 | `ENC-002` | Encryption of sensitive data at rest | — | ✔ | ✔ | — |
-| `ENC-003` | Robust cryptographic algorithms and configurations | — | ✔ | ✔ | — |
+| `ENC-003` | Robust cryptographic algorithms and configurations | ✔ | ✔ | ✔ | — |
 | `ENC-004` | Adaptive password hashing | ✔ | ✔ | ✔ | — |
 | `ENC-005` | Masking of sensitive data in logs, outputs and API responses | ✔ | ✔ | ✔ | — |
 | `ENC-006` | Detection and prevention of secrets exposed in repositories | ✔ | ✔ | ✔ | — |
 | `ENC-007` | Lifecycle of keys, secrets and certificates | — | ✔ | ✔ | — |
 | `ENC-008` | Prevention of client-side caching of sensitive data | — | ✔ | ✔ | — |
 | `ENC-009` | Verifiable integrity of critical data | — | — | ✔ | — |
+| `ENC-010` | Cryptographic exposure assessment and transition plan | ✔ | ✔ | ✔ | — |
 | `PRI-001` | Minimisation of the personal data collected | ✔ | ✔ | ✔ | — |
 | `PRI-002` | Retention of personal data with a deadline and effective deletion | ✔ | ✔ | ✔ | — |
 | `PRI-003` | Technical capability for access, rectification, deletion and export on request | ✔ | ✔ | ✔ | — |
@@ -465,13 +466,14 @@ Key: ✔ base selection for the level; ▲ elevated or added by the regime (appl
 | `CFG-007` | Configuration drift monitoring | — | — | ✔ | — |
 | `ENC-001` | Encryption of all communications in transit | ✔ | ✔ | ✔ | — |
 | `ENC-002` | Encryption of sensitive data at rest | — | ✔ | ✔ | — |
-| `ENC-003` | Robust cryptographic algorithms and configurations | — | ✔ | ✔ | — |
+| `ENC-003` | Robust cryptographic algorithms and configurations | ✔ | ✔ | ✔ | — |
 | `ENC-004` | Adaptive password hashing | ✔ | ✔ | ✔ | — |
 | `ENC-005` | Masking of sensitive data in logs, outputs and API responses | ✔ | ✔ | ✔ | — |
 | `ENC-006` | Detection and prevention of secrets exposed in repositories | ✔ | ✔ | ✔ | — |
 | `ENC-007` | Lifecycle of keys, secrets and certificates | — | ✔ | ✔ | — |
 | `ENC-008` | Prevention of client-side caching of sensitive data | — | ✔ | ✔ | — |
 | `ENC-009` | Verifiable integrity of critical data | — | — | ✔ | — |
+| `ENC-010` | Cryptographic exposure assessment and transition plan | ✔ | ✔ | ✔ | — |
 | `PRI-001` | Minimisation of the personal data collected | ✔ | ✔ | ✔ | — |
 | `PRI-002` | Retention of personal data with a deadline and effective deletion | ✔ | ✔ | ✔ | — |
 | `PRI-003` | Technical capability for access, rectification, deletion and export on request | ✔ | ✔ | ✔ | — |
@@ -555,8 +557,8 @@ Key: ✔ base selection for the level; ▲ elevated or added by the regime (appl
 | `DEP-008` | Automated updates with impact analysis | — | ✔ | ✔ | — |
 | `DEP-009` | Detection of unintended or emergent dependencies | — | — | ✔ | — |
 | `DEP-010` | SBOM → vulnerability → fix traceability | — | ✔ | ✔ | — |
-| `DEP-011` | Inventory and provenance of AI/ML dependencies | — | ✔ | ✔ | — |
-| `DEP-012` | AI BOM generated per build in a standardised format | — | ✔ | ✔ | — |
+| `DEP-011` | Inventory and provenance of AI/ML dependencies | ✔ | ✔ | ✔ | — |
+| `DEP-012` | AI BOM generated per build in a standardised format | ✔ | ✔ | ✔ | — |
 | `DEP-013` | Explicit pinned version for AI models and providers | ✔ | ✔ | ✔ | — |
 | `DEP-014` | List of approved AI providers with risk classification | — | ✔ | ✔ | — |
 | `DEV-001` | Secure code guidelines versioned and approved per stack | ✔ | ✔ | ✔ | — |

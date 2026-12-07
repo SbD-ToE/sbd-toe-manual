@@ -7,16 +7,16 @@ tags: [containers, imagens, risco-processo, pipeline, decisao-humana, evidencias
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/09-containers-imagens/addon/09-risco-processo-imagens.md
-  source_sha256: 321405787c36d866718c937bfdfd6f4e30b4636efd29f56a990f6d20ac170352
-  source_commit: 4430e7c4ca4536589773f3f465bd05857a1e6c38
-  target_sha256: 5d71a909aaced6576848fe00336975241f0a636653b6d4d9eeaa45dfcd60d100
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
+  source_sha256: 846f0e7730832348b750c9483232e8f37b3d93273d7cf1b23bc19a508493951f
+  source_commit: a3f8983ca887174c391f28ec3edb9a79cd239613
+  target_sha256: c35eda3a310f8c1d3460acd18c1dc8f632bea7bc9420b4d563939a3d42e9de85
+  engine: claude-opus-5-5
+  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [avaliacao, chapter_role, maturity, prescriptive, provenance, requirement_runtime, sbdtoe_sbd, threat, traceability, transversal, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: f997f93a72f1e91be3b9d1e22be5c159f1bddd9d6112b365dcee2355914c7f9a
-  translated_at: 2026-09-26T09:58:48Z
-  stamped_at: 2026-09-26T18:34:54Z
+  translated_at: 2026-12-07T09:37:18Z
+  stamped_at: 2026-12-07T09:37:18Z
   reviewed_by: null
 ---
 
@@ -78,7 +78,7 @@ This file identifies where that model fails.
 
 **Prescribed mitigation**
 
-* Define explicit points of human decision (acceptance, exception, promotion).
+* Define explicit points of human decision (acceptance, exception, promotion). With declared appetite AP3, the promotion decision point is the approval of the criteria; acceptance and exception remain human.
 * Record who decided, and on the basis of what evidence.
 
 **Expected evidence**
@@ -133,7 +133,7 @@ This file identifies where that model fails.
 
 **Prescribed mitigation**
 
-* Staged promotion with explicit approval at L2/L3.
+* Staged promotion with explicit approval at L2/L3. Under appetite AP3, the approval is that of the criteria ([«Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-regras)).
 * Revalidation of policies and provenance per environment.
 
 **Expected evidence**

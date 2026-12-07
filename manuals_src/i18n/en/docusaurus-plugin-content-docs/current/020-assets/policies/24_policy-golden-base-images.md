@@ -8,16 +8,16 @@ sidebar_position: 24
 translation:
   source_locale: pt
   source_path: 020-assets/policies/24_policy-golden-base-images.md
-  source_sha256: 33200f8d2e966e4ad9543881a3479b4fe8de3b1920bcd0aa436e431af440b0b8
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
-  target_sha256: 9d3a7be4aa98b8b81f52add453624a9a7ee9e5ea212a68e389ff163f55275363
+  source_sha256: 1eda47d0ce2af4acbbec2f258e7a834725558e9a2ae5de3fd69e52c91d51d594
+  source_commit: 45fc43c4547c3db5c6e91dfaaa442d3e14a78e89
+  target_sha256: c05d2eedef40214ab7a0a850110d48619ac84219d1aa9e6aebfcc1c195f4de5b
   engine: claude-opus-5-5
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
+  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [avaliacao, cycle_iteration, harbor_registry, lifecycle_phase, practitioner_manual, requirement_runtime, sbdtoe_sbd, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 126ca78138cfd7a45c40ad3e5c4b5d3f4a1d9820e6b479dab9d226a901061511
-  translated_at: 2026-09-26T14:10:57Z
-  stamped_at: 2026-09-26T18:36:57Z
+  translated_at: 2026-12-07T09:37:50Z
+  stamped_at: 2026-12-07T09:37:50Z
   reviewed_by: null
 ---
 
@@ -123,7 +123,7 @@ Patching consists of:
 
 1. Updating the GBI (new PATCH or MINOR version as appropriate)
 2. Running the build and scanning pipeline for the new version
-3. Publishing to the internal registry after automatic approval (green CI) + manual review where applicable
+3. Publishing to the internal registry after passing the gates (green CI) + manual review where applicable
 4. Notifying the teams with builds that reference the affected version
 5. Deprecating the previous version (see section 7)
 

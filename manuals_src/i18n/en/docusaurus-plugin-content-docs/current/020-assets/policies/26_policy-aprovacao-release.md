@@ -8,16 +8,16 @@ sidebar_position: 26
 translation:
   source_locale: pt
   source_path: 020-assets/policies/26_policy-aprovacao-release.md
-  source_sha256: 0d8594ae6e9b694d93f3dcfb4699e25b83e08e56ac60797e46f0bd8680413338
-  source_commit: 41e694f743ba76790374bbeb114bd85b8dbf540f
-  target_sha256: 6e85d745bdfa33c6745766c37e4d951e87fbec4f24bb30f70fdd5bb655df568e
-  engine: claude-fable-5-2
+  source_sha256: bde811c84714f717f022b0dfa8a249e3127b72ef23670416e7177ec8dacb1a7a
+  source_commit: 1859b923f6fcd88feceb1d91d9e3b07fed66d6e5
+  target_sha256: 452fe09da0f5fa15e208af8196d7b3ae57d2fa75d71fd9157f0170e1edafa469
+  engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, audit_trail, avaliacao, framework_source_corpus, risk_level, role_tech_lead, sbdtoe_sbd, traceability]
   glossary_sha256: 6ce9fcad1522a0807988d7b11d9ea74fbf7ed818e7f8c968ae0a033f3d4c7036
-  translated_at: 2026-11-30T15:21:15Z
-  stamped_at: 2026-11-30T15:21:15Z
+  translated_at: 2026-12-07T11:28:07Z
+  stamped_at: 2026-12-07T11:28:07Z
   reviewed_by: null
 ---
 
@@ -59,6 +59,8 @@ The pipeline produces **signals** - results of automatic gates that inform the s
 | Quality score (e.g. SonarQube quality gate) | Code quality level | Approval of the release |
 
 Promotion to production always requires a human decision recorded by name, even when the automatic gate returns APPROVED. A "green score" is not an approval.
+
+The per-release decision applies under appetites AP1 and AP2. Under AP3, declared with the required preparation ([automation annex, «Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-regras)), the nominally recorded human decision is the approval of the criteria under which the pipeline promotes, under the terms of the note on [`CIC-011`](/sbd-toe/sbd-manual/cicd-seguro/addon/catalogo-requisitos-cicd#catálogo-cic---cicd-seguro). A green score that is not a pre-approved criterion is not an approval. For entities subject to DORA, the maximum appetite without a documented compliance assessment is AP2 ([«Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-dora)). Acceptance of residual risk and emergency releases (§7) are always human decisions.
 
 ---
 

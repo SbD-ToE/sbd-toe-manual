@@ -238,7 +238,7 @@ Especificidades: [Exceções e aceitação de risco](/sbd-toe/sbd-manual/depende
 ### US-05 - Validação de release (*go/no-go*) {#us-05---validação-de-release-gono-go}
 
 **Contexto.**  
-Cada release é uma decisão de risco que deve ser **explícita e rastreável**.
+Cada release é uma decisão de risco que deve ser **explícita e rastreável**. Com apetite AP3 declarado, a decisão de *go/no-go* é a aprovação dos critérios ao abrigo dos quais a pipeline promove; as exceções e o risco residual continuam a ser decididos por pessoas ([«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-regras)).
 
 :::userstory
 **História.**   
@@ -369,8 +369,10 @@ Como **Developer**, quero **usar apenas *package managers*/repositórios interno
 **Contexto.**  
 Dependências degradam com o tempo; é necessário atualizar **com segurança e rapidez**.  
 Ferramentas modernas avaliam **impacto** (semver, *release notes*, *diffs*, cobertura de testes) e:
-- **abrem PRs automáticos** com *auto‑merge* quando a alteração é segura (*patch/minor* sem impacto, testes verdes, *gates* OK);
-- **marcam como requires‑human** quando há impacto (API quebrada, *major*), anexando *guidelines* de *refactor*.
+- **abrem PRs automáticos** com *auto‑merge* quando a alteração é segura e a política o admite para o nível e o apetite (*patch* ou de segurança sem impacto, testes verdes, *gates* OK; *minor* só com apetite AP2 ou AP3);
+- **marcam como requires‑human** quando há impacto (API quebrada) e sempre num *major*, anexando *guidelines* de *refactor*.
+
+Em apetite AP1, o *auto‑merge* segue a [Política 13 §4](/sbd-toe/assets/policies/policy-atualizacao-automatica#4-critérios-de-auto-merge); em AP2 e AP3, *patch* e *minor* seguem o apetite, e o *major*, que é classe sensível, fica sempre em AP1 ([«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis)).
 
 :::userstory
 **História.**   
@@ -380,7 +382,8 @@ Como **DevOps/Developer**, quero **bots de atualização com avaliação de impa
 - **Dado** que é publicada nova versão
   **Quando** o bot executa **impact analysis**
 - Então:
-  - Se **no‑impact** ⇒ PR com **auto‑merge** condicionado a CI verde e *gates* ok  
+  - Se **no‑impact** e a Política 13 §4 o admite para o nível e o apetite ⇒ PR com **auto‑merge** condicionado a CI verde e *gates* ok  
+  - Se **major** ⇒ PR **requires‑human**, seja qual for o apetite  
   - Se **impact** ⇒ PR **requires‑human** com *diff*, *breaking notes*, *refactor hints*, ou mesmo *GenAI com a alteração* adequada.
 
 **Checklist.**
@@ -402,9 +405,11 @@ Como **DevOps/Developer**, quero **bots de atualização com avaliação de impa
 **Proporcionalidade por risco.**
 | Nível | Política |
 |---|---|
-| L1 | Bots opcionais; *auto‑PR* para *patch/minor* |
+| L1 | Bots opcionais; *auto‑PR* para *patch/minor*, sem *auto‑merge* (Política 13 §2) |
 | L2 | Bots obrigatórios; *auto‑merge* apenas para actualizações *patch* ou de segurança, com todos os *gates* obrigatórios verdes, registo rastreável e declarado na política; *minor/major* requer revisão humana |
 | L3 | Bots obrigatórios; *impact analysis* + *canary*; sem *auto‑merge*: *patch* e actualizações de segurança com revisão humana (acelerada para CVE, Política 13 §4.1); *minor/major* requer aprovação humana e promoção por estágios |
+
+A tabela aplica-se ao apetite AP1. Com apetite AP2 ou AP3 declarado para as actualizações de dependências, a revisão humana de *patch* e *minor* lê-se pela [Política 13 §4](/sbd-toe/assets/policies/policy-atualizacao-automatica#4-critérios-de-auto-merge), em qualquer nível. O *major* e uma dependência nova são sempre classe sensível, com revisão humana.
 
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
@@ -512,7 +517,7 @@ Como **DevOps / SRE**, quero gerar automaticamente um **SBOM por build**, assina
 **Artefactos & evidências.**  
 `sbom-<build>.json`, `attestation-<build>.json`, `proveniencia-<deploy>.json`, relatórios de drift e logs de build.
 
-> **Nota de IA:** Esta história aplica-se também aos componentes do AI BOM: modelos, datasets, MCP servers/tools e prompts embebidos. Estes componentes escapam ao package manager tradicional e podem mudar de comportamento sem mudar de versão visível; um modelo legítimo pode ser substituído por uma variante maliciosa através de um update (`AML.T0109`). A prática é a mesma do SBOM, em L2 e L3 (em L1 é recomendada, como o próprio AI BOM): a deteção de drift compara a versão de modelo registada em produção (OPS-011) com a versão pinned (DEP-013), e um incidente upstream num modelo, dataset ou MCP server segue o mesmo processo de triagem das outras dependências (DEP-007), com os SLA da [US-11](#us-11---alertas-sobre-vulnerabilidades-em-componentes-usados) e as ações mínimas por classe de incidente da Política 39 §7. A [US-14](#us-14) remete para esta história.
+> **Nota de IA:** Esta história aplica-se também aos componentes do AI BOM: modelos, datasets, MCP servers/tools e prompts embebidos. Estes componentes escapam ao package manager tradicional e podem mudar de comportamento sem mudar de versão visível; um modelo legítimo pode ser substituído por uma variante maliciosa através de um update (`AML.T0109`). A prática é a mesma do SBOM, em L2 e L3 (em L1 é recomendada; a lista declarada de L1 já dá a versão a comparar): a deteção de drift compara a versão de modelo registada em produção (OPS-011) com a versão pinned (DEP-013), e um incidente upstream num modelo, dataset ou MCP server segue o mesmo processo de triagem das outras dependências (DEP-007), com os SLA da [US-11](#us-11---alertas-sobre-vulnerabilidades-em-componentes-usados) e as ações mínimas por classe de incidente da Política 39 §7. A [US-14](#us-14) remete para esta história.
 
 **Proporcionalidade.**
 | Nível | Obrigatório? | Cobertura |
@@ -581,7 +586,7 @@ Como **Gestor de Aplicação** e **AppSec**, quero **receber alertas correlacion
 **Artefactos & evidências.**  
 `sbom-<build>.json` assinado; `inventario-runtime-<servico>-<ambiente>.json`; feed de CVEs correlacionadas; tickets/incidentes; decisões VEX.
 
-> **Nota de IA:** Esta história aplica-se também aos componentes do AI BOM: modelos, datasets, MCP servers/tools e prompts embebidos. Estes componentes escapam ao package manager tradicional e podem mudar de comportamento sem mudar de versão visível; um modelo legítimo pode ser substituído por uma variante maliciosa através de um update (`AML.T0109`). A prática é a mesma do SBOM, em L2 e L3 (em L1 é recomendada, como o próprio AI BOM): a deteção de drift compara a versão de modelo registada em produção (OPS-011) com a versão pinned (DEP-013), e um incidente upstream num modelo, dataset ou MCP server segue o mesmo processo de triagem das outras dependências (DEP-007), com os SLA desta história e as ações mínimas por classe de incidente da Política 39 §7. A [US-14](#us-14) remete para esta história.
+> **Nota de IA:** Esta história aplica-se também aos componentes do AI BOM: modelos, datasets, MCP servers/tools e prompts embebidos. Estes componentes escapam ao package manager tradicional e podem mudar de comportamento sem mudar de versão visível; um modelo legítimo pode ser substituído por uma variante maliciosa através de um update (`AML.T0109`). A prática é a mesma do SBOM, em L2 e L3 (em L1 é recomendada; a lista declarada de L1 já dá a versão a comparar): a deteção de drift compara a versão de modelo registada em produção (OPS-011) com a versão pinned (DEP-013), e um incidente upstream num modelo, dataset ou MCP server segue o mesmo processo de triagem das outras dependências (DEP-007), com os SLA desta história e as ações mínimas por classe de incidente da Política 39 §7. A [US-14](#us-14) remete para esta história.
 
 **Proporcionalidade.**
 | Nível | Obrigatório? | SLA triagem | SLA mitigação | Ajustes |
@@ -639,7 +644,7 @@ Como **Developer**, quero **validar automaticamente a compatibilidade de licenç
 - Logs de CI/CD com validação de licenças
 - Issues de remediação (trocar dependência ou requerer exceção formal)
 
-> **Nota de IA:** Esta história aplica-se também aos componentes do AI BOM com licença própria, como modelos e datasets. O AI BOM regista a licença de cada componente (DEP-012), mas o registo não a valida; um modelo ou dataset é uma dependência, e uma licença incompatível traz as mesmas obrigações legais inesperadas que numa biblioteca. A prática é a mesma validação contra a lista branca da organização, com os níveis desta história; em L1, onde o AI BOM é só recomendado (Política 39 §8), a validação aplica-se quando o AI BOM existe. A [US-14](#us-14) remete para esta história.
+> **Nota de IA:** Esta história aplica-se também aos componentes do AI BOM com licença própria, como modelos e datasets. O AI BOM regista a licença de cada componente (DEP-012), mas o registo não a valida; um modelo ou dataset é uma dependência, e uma licença incompatível traz as mesmas obrigações legais inesperadas que numa biblioteca. A prática é a mesma validação contra a lista branca da organização, com os níveis desta história; em L1, a lista declarada (Política 39 §8) não regista licenças, e a validação aplica-se às licenças conhecidas dos modelos e datasets usados. A [US-14](#us-14) remete para esta história.
 
 **Proporcionalidade por risco.**
 | Nível | Obrigatório? | Ajustes |
@@ -718,7 +723,7 @@ A US-10 cobre SBOM clássico — pacotes via *package manager*, dependências di
 Como **AppSec / DevOps**, quero que cada *release* do sistema gere um **AI BOM em formato standardizado** (preferencialmente CycloneDX 1.6 `ml-bom`) com modelos, datasets, MCP servers/tools e prompts embebidos *pinned* a versões específicas, alinhado com a lista de *providers* aprovados, para garantir rastreabilidade equivalente à do SBOM clássico e detecção rápida de incidentes *upstream* em qualquer das classes.
 
 **Critérios de aceitação (BDD).**
-- **Dado** um *build* de sistema com componentes AI
+- **Dado** um *build* de sistema com componentes AI, em L2 ou L3
   **Quando** o pipeline gera o SBOM
   **Então** é também gerado o **AI BOM** em formato `ml-bom` (CycloneDX 1.6) ou equivalente, integrado com o SBOM principal
 - **Dado** um modelo AI em uso operacional
@@ -732,13 +737,14 @@ Como **AppSec / DevOps**, quero que cada *release* do sistema gere um **AI BOM e
   **Então** o *gate* de CI bloqueia (cross-link Cap. 07 US-19) ou exige excepção formal, com a alçada e o TTL da [Política 05](/sbd-toe/assets/policies/policy-gestao-excecoes) (§6–§7)
 
 **Checklist.**
-- [ ] AI BOM gerado por *build* em formato standardizado (preferência: CycloneDX 1.6 `ml-bom`)
-- [ ] Modelos, datasets, MCP servers/tools, prompts com versão *pinned* + hash + *provider*
+- [ ] Em L1: lista declarada e versionada no repositório com os modelos, os *providers* e os MCP servers, cada um com a versão (`DEP-011`)
+- [ ] Em L2/L3: AI BOM gerado por *build* em formato standardizado (preferência: CycloneDX 1.6 `ml-bom`)
+- [ ] Em L2/L3: modelos, datasets, MCP servers/tools, prompts com versão *pinned* + hash + *provider*
 - [ ] Lista de *providers* AI aprovados versionada em VCS, com classificação de risco
 - [ ] Em L2/L3: cada *provider* aprovado cumpre os critérios mínimos do DEP-014: zero retention para dados sensíveis quando aplicável; localização do processamento conforme o RGPD (art. 44.º–49.º); auditoria contratualizada; SLA de notificação prévia de mudanças de versão; conformidade declarada com o AI Act art. 53.º (e art. 55.º, se o modelo tiver risco sistémico) quando fornece GPAI
 - [ ] Lista de *providers* revista com a cadência da Política 39 §8 (anual em L1, semestral em L2, trimestral em L3), com registo da revisão
 - [ ] Cláusulas contratuais aplicáveis registadas por *provider* (cross-link Cap. 14, Policy 33)
-- [ ] *Gate* de CI que falha se: (a) AI BOM não foi gerado, (b) componente usa `latest`/range, (c) *provider* não está na lista aprovada
+- [ ] Em L2/L3: *gate* de CI que falha se: (a) AI BOM não foi gerado, (b) componente usa `latest`/range, (c) *provider* não está na lista aprovada
 - [ ] Processo de triagem `DEP-007` estendido a incidentes em modelos/datasets/MCP/prompts (`AML.T0010`, `AML.T0019`, `AML.T0109`, `AML.T0110`, LLM03-2025)
 - [ ] *Eval suite* + *threat model* corridos em cada mudança de versão maior
 - [ ] Em L2/L3: AI BOM assinado como o SBOM a que está ligado (Política 11 §5.1) e retido pelos prazos do SBOM por build (Política 11 §8.2)
@@ -755,7 +761,7 @@ Como **AppSec / DevOps**, quero que cada *release* do sistema gere um **AI BOM e
 **Proporcionalidade por risco.**
 | Nível | Obrigatório? | Ajustes |
 |---|---|---|
-| L1 | Recomendado; *pinning* obrigatório | AI BOM em formato simples; versão *pinned* explícita para modelos (DEP-013, Política 39 §8); lista de providers conhecida |
+| L1 | Sim, quando há componentes AI | Lista declarada de modelos, *providers* e MCP servers, com versão, em formato livre (`DEP-011`, `DEP-012`); sem prompts embebidos, *hash* nem curadoria de datasets; versão *pinned* explícita para modelos (DEP-013, Política 39 §8) |
 | L2 | Sim | AI BOM em formato standard, assinado e retido como o SBOM; *providers* aprovados; *gate* de CI |
 | L3 | Sim | AI BOM standard, assinado e retido como o SBOM, + revisão GRC dos *providers*; cláusulas contratuais detalhadas (data retention, audit rights, localização); cross-link com cross-check AI Act |
 
@@ -869,6 +875,57 @@ Como **AppSec Engineer**, quero **manter versionada a política de severidade, a
 
 ---
 
+### US-17 - Dependências criptográficas identificadas e CBOM por versão {#us-17}
+
+Para migrar um algoritmo, a equipa tem primeiro de saber onde ele está. O SBOM diz que a biblioteca criptográfica está presente; não diz que algoritmo a aplicação usa, para quê, nem de que serviços externos depende.
+
+**Contexto.** O [`ENC-003`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc) pede, em L1, as bibliotecas e os serviços criptográficos identificados, com o desconhecido declarado; em L2 e L3, o inventário por componente mantido com o SBOM como CBOM ([Política 11 §12](/sbd-toe/assets/policies/policy-sbom#12-cbom-inventário-criptográfico)). As ferramentas de hoje geram uma boa parte desse inventário em algumas linguagens e quase nada noutras, e não vêem o que só existe em *runtime*. Por isso o CBOM declara a sua fronteira e completa-se à mão onde a ferramenta não chega.
+
+:::userstory
+**História.**
+Como **DevOps/SRE**, com o **Developer**, quero que cada versão da aplicação tenha as suas dependências criptográficas identificadas e, a partir de L2, um CBOM ligado ao SBOM com a fronteira de descoberta declarada, para que a organização saiba onde está cada algoritmo quando tiver de o trocar.
+
+**Critérios de aceitação (BDD).**
+- **Dado** uma aplicação L1
+  **Quando** se prepara uma versão
+  **Então** existe uma lista das bibliotecas criptográficas (as do SBOM) e dos serviços criptográficos externos de que a aplicação depende, com dono, e o que não se sabe está declarado como desconhecido
+- **Dado** uma aplicação L2 ou L3
+  **Quando** a versão é construída
+  **Então** existe um CBOM ligado ao SBOM da mesma versão, com as superfícies cobertas, a técnica usada em cada uma e o que ficou de fora
+- **Dado** uma aplicação L3
+  **Quando** o *pipeline* gera o CBOM
+  **Então** compara-o com o da versão anterior, a diferença é revista, e só bloqueia o que o `ENC-003` proíbe; um inventário incompleto regista-se sem bloquear
+- **Dado** que muda o código criptográfico, uma dependência, a configuração, um serviço externo ou a lista de primitivas
+  **Quando** se prepara a versão seguinte
+  **Então** o inventário é actualizado
+
+**Checklist.**
+- [ ] Bibliotecas e serviços criptográficos identificados, com dono; desconhecidos declarados (L1+)
+- [ ] Em L2/L3: CBOM ligado ao SBOM e à versão, em CycloneDX 1.6 ou posterior ou equivalente
+- [ ] Em L2/L3: fronteira de descoberta declarada por superfície (código, bibliotecas, configuração, serviços externos, dados guardados, cadeia de fornecimento)
+- [ ] Em L2/L3: estado de cada activo (declarado, observado, inferido, desconhecido) e fonte da evidência
+- [ ] Nenhum segredo no inventário; acesso restrito como o do SBOM
+- [ ] Em L3: CBOM gerado no *pipeline* e diferença revista por versão
+
+:::
+
+**Artefactos & evidências.** Lista de dependências criptográficas (L1); `cbom.cdx.json` ou equivalente por versão, ligado ao SBOM (L2/L3); relatório da diferença entre versões (L3).
+
+**Proporcionalidade L1–L3.**
+| L1 | L2 | L3 |
+|----|----|----|
+| Bibliotecas e serviços criptográficos identificados; CBOM recomendado | CBOM por versão com fronteira declarada | CBOM gerado no *pipeline*, comparado entre versões |
+
+**Integração no SDLC.**
+| Fase | Trigger | Responsável | SLA |
+|------|---------|-------------|-----|
+| Build | Cada versão | DevOps/SRE (gera) + Developer (completa o que a ferramenta não vê) | Por versão |
+| Revisão | Mudança de código criptográfico, dependência, configuração, serviço externo ou lista de primitivas | Developer + AppSec Engineer | Na versão seguinte |
+
+**Ligações úteis.** [Política 11 §12 — CBOM](/sbd-toe/assets/policies/policy-sbom#12-cbom-inventário-criptográfico) · [Lista de referência de primitivas](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-referencia-primitivas) · [US-10 — SBOM](#us-10---inventário-e-sbom-por-build)
+
+---
+
 ## 🧩 Nota complementar - Inventário contínuo de componentes e alertas em produção {#-nota-complementar---inventário-contínuo-de-componentes-e-alertas-em-produção}
 
 A gestão de dependências não termina no build.  
@@ -904,6 +961,7 @@ Ums dos aspetos fundamentais no  **Cap. 12 - Monitorização & Operação Segura
 |-----------|-----------|
 | `dependencies-approval.md` | Lista aprovada de dependências |
 | `sbom.json` / `sbom.xml` | Inventário por build (CycloneDX/SPDX) |
+| `cbom.cdx.json` | Inventário criptográfico por versão, ligado ao SBOM, com fronteira declarada (L2/L3) |
 | `attestation-<build>.json` | Proveniência e assinatura do build |
 | `inventario-runtime-<servico>-<ambiente>.json` | Inventário de componentes efetivamente implantados |
 | `sca-report.html/json` | Vulnerabilidades detetadas e *gates* aplicados |
@@ -926,6 +984,7 @@ Ums dos aspetos fundamentais no  **Cap. 12 - Monitorização & Operação Segura
 |---------|----|----|----|
 | SBOM | Básico por build | Completo por release, assinado (Política 11 §5.1) | Assinado + integridade + proveniência |
 | Inventário runtime | Recomendado | Obrigatório | Contínuo + deteção de *drift* |
+| Inventário criptográfico | Bibliotecas e serviços identificados; CBOM recomendado | CBOM por versão, fronteira declarada | CBOM no *pipeline* + diferença revista |
 | SCA | Bloqueio High/Critical | Bloqueio High/Critical | Bloqueio Medium+ + feed CVE ativo |
 | Alertas CVE implantadas | Manual, com triagem dentro do SLA por severidade | Automático por ambiente | Automático + correlação e escalonamento |
 | Pinning de versões | Obrigatório (*lockfile* + hash) | Obrigatório | Obrigatório + validação de proveniência |

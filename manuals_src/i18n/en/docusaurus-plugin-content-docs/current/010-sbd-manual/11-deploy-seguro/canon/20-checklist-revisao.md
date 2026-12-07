@@ -8,16 +8,16 @@ sidebar_position: 20
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/11-deploy-seguro/canon/20-checklist-revisao.md
-  source_sha256: 2debdae304472f8c5117c730de29294511a12d3cb019fe57c3bde7e7a31ef433
-  source_commit: 3fa10eb67a32dde0a2e8f6920fce28cbf7fe3bfd
-  target_sha256: 45de4225781d117f799011e428c213569071a3fe1d5712b05d10783f8c2c48ad
+  source_sha256: 4b20b697a54e5fb448d9ebdd0007a6add5dd4f9c11fd7a1f9c790531b42d2f32
+  source_commit: a3f8983ca887174c391f28ec3edb9a79cd239613
+  target_sha256: bdc9312d131cd8846e23344e53c04b4d79322ff579f35b9cd736b6b36bd6b9b7
   engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, chapter_role, cycle_iteration, instrument, lifecycle_phase, maturity, provenance, sbdtoe_sbd, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 51c3d06f65294a323ca963b5646b740dc82e58db90ddb5654e56d1a6d6b04566
-  translated_at: 2026-11-27T22:28:05Z
-  stamped_at: 2026-11-27T22:28:05Z
+  translated_at: 2026-12-07T09:37:34Z
+  stamped_at: 2026-12-07T09:37:34Z
   reviewed_by: null
 ---
 
@@ -38,7 +38,7 @@ It serves as an instrument of binary and auditable verification of the **practic
 
 | Item                                                                                              | Verified? |
 |---------------------------------------------------------------------------------------------------|-------------|
-| Is there a formal human approval of the deployment recorded with a timestamp and the approver's identity? (`DPL-001`) | ☐           |
+| Is there a formal human approval of the deployment recorded with a timestamp and the approver's identity? (`DPL-001`; under appetite AP3, the recorded approval is that of the criteria under which the pipeline promotes) | ☐ |
 | Do the promoted artefacts have a signature/hash and provenance (commit SHA, run id) verified at deployment, with automatic rejection of those that lack them? (`DPL-002`) | ☐           |
 | Do the automatic security gates (critical CVEs, tests, secret scanning) block the deployment in the event of failure, with evidence of execution? (`DPL-003`) | ☐           |
 | Are the validations integrated into conditional gates parameterised by criticality (L1–L3)?     | ☐           |

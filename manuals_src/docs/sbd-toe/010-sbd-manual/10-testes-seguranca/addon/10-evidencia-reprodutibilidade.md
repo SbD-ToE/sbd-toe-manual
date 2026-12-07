@@ -35,7 +35,7 @@ Mas **não podem**:
 - aceitar risco residual.
 
 ### Prescrição {#prescrição}
-- Cada *gate* de segurança (pass/fail) deve ter um **responsável humano explícito** (ex.: Tech Lead, AppSec, QA Lead, Release Manager).
+- Cada *gate* de segurança (pass/fail) deve ter um **responsável humano explícito** (ex.: Tech Lead, AppSec, QA Lead, Release Manager). Com apetite AP2 ou AP3, é quem aprovou os critérios do gate.
 - “Passou no scanner” **não é** um argumento aceite sem:
   - evidência de execução (logs/artefactos),
   - condições de execução (config/versões),

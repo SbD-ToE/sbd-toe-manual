@@ -90,7 +90,7 @@ Mesmo playbooks automatizados têm **limites explícitos**:
 
 **Princípio**: Automação **NÃO PODE** executar ações irreversíveis ou com impacto operacional crítico sem intervenção humana. Mesmo em contextos determinísticos, ações de alto risco exigem aprovação.
 
-A fronteira é a mesma das [classes sensíveis do apetite](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis) e do Cap. 11: o irreversível de facto e o impacto lateral crítico ficam sempre com intervenção humana, em qualquer grau de apetite.
+A fronteira é a mesma das [classes sensíveis do apetite](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis) e do Cap. 11: o irreversível de facto e as acções que tocam classes sensíveis (identidades e permissões, rede, configuração de segurança) ficam sempre com intervenção humana, em qualquer grau de apetite.
 
 ---
 

@@ -81,7 +81,7 @@ Independentemente do nível de risco, **todas as aplicações** devem implementa
 ---
 
 ### 6️⃣ **Registo e Monitorização Essencial** (Cap. 12) {#6️⃣-registo-e-monitorização-essencial-cap-12}
-**O que**: Ativar logging mínimo em todos os serviços (eventos de autenticação, alterações críticas, erros). Correlacionar logs em ponto central e monitorizar anomalias.
+**O que**: Ativar logging mínimo em todos os serviços (eventos de autenticação, alterações críticas, erros), em formato estruturado e persistido fora da instância (`OPS-001`). A partir de L2, correlacionar logs em ponto central e monitorizar anomalias.
 
 **Por quê**: Logs são o alicerce da deteção de incidentes e da accountability regulatória.
 
@@ -214,8 +214,8 @@ Para cada aplicação, validar:
 - [ ] **Dependency scanning ativo** com alertas
 - [ ] **Coding guidelines** distribuídas à equipa
 - [ ] **CI/CD gates** implementados (SAST, deps, secrets)
-- [ ] **Logging mínimo** implementado e centralizado
-- [ ] **Monitorização essencial** ativa (alertas críticos)
+- [ ] **Logging mínimo** implementado, estruturado e persistido fora da instância (centralizado a partir de L2)
+- [ ] **Monitorização essencial** ativa (alertas críticos; deteção de anomalias a partir de L2)
 - [ ] **Formação de segurança** completada por todos
 - [ ] **Cláusulas contratuais** em lugar com fornecedores
 

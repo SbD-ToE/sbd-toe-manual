@@ -119,8 +119,8 @@ Os catálogos de requisitos não mudam com o regime. O que cada contexto exige a
 - Informar decisões estratégicas (roadmap, orçamentação, outsourcing);
 - Promover melhoria contínua e visibilidade do risco.
 
-> 📌 A aplicação proporcional de controlos pode ser guiada pela  
-> [Matriz de Controlos por Risco](/sbd-toe/sbd-manual/classificacao-aplicacoes/addon/matriz-controlos-por-risco).
+> 📌 Os controlos mínimos de cada nível estão nos catálogos de requisitos; ver  
+> [Controlos Mínimos por Nível de Risco](/sbd-toe/sbd-manual/classificacao-aplicacoes/addon/matriz-controlos-por-risco).
 
 ---
 

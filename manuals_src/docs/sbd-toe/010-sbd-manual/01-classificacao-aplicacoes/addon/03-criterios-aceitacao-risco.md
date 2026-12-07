@@ -46,11 +46,15 @@ A decisão de aceitação de risco deve considerar, no mínimo:
 
 ## ⚖️ Limiares de aceitação por nível {#️-limiares-de-aceitação-por-nível}
 
-| Nível da aplicação         | Risco Residual Máximo Aceitável | Observações                                     |
-| -------------------------- | ------------------------------- | ----------------------------------------------- |
-| **L1** (baixa criticidade) | ≤ 9 (médio)                     | Registo simplificado, aprovado pela alçada da Política 03 §7 |
-| **L2** (média criticidade) | ≤ 6 (baixo a médio)             | Requer validação formal e registo               |
-| **L3** (alta criticidade)  | ≤ 4 (baixo)                     | Exceção apenas com aprovação de gestor de risco |
+O risco residual mede-se na escala de severidade da [Política 03 §5](/sbd-toe/assets/policies/policy-aceitacao-risco#5-limiares-de-aceitação-por-nível) (Low, Medium, High, Critical), a mesma em que a §7 fixa as alçadas de aprovação.
+
+| Nível da aplicação         | Severidade máxima do risco residual aceitável | Observações |
+| -------------------------- | --------------------------------------------- | ----------- |
+| **L1** (baixa criticidade) | High, com justificação e compensação | Registo simplificado, aprovado pela alçada da Política 03 §7 |
+| **L2** (média criticidade) | Medium; High pela alçada da Política 03 §7 | Validação formal e registo |
+| **L3** (alta criticidade)  | Medium e High pela alçada da Política 03 §7; Critical não é aceitável | Validação formal, registo e aprovação pela alçada (High: CISO) |
+
+Um risco residual Critical segue a regra própria da Política 03 §5: só com plano de remediação activo e, em L1 e L2, como excepção de último recurso aprovada pelo CISO.
 
 > 📌 Estes limiares assumem **controlo efetivo e evidência adequada**.  
 > A ausência de evidência invalida automaticamente a aceitação.

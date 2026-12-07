@@ -31,7 +31,7 @@ Serve como **instrumento de verificação periódica, auditoria interna e KPI op
 | Existem critérios e triggers de reclassificação documentados?                                      | ☐           |
 | Após cada mudança significativa, a classificação foi reavaliada no prazo máximo definido (≤30 dias)? | ☐           |
 | A classificação foi revista dentro do ciclo periódico do nível (L1 anual, L2 semestral, L3 trimestral), com evidência? | ☐           |
-| As decisões de aceitação de risco verificam os critérios formais do nível (evidência suficiente; risco residual dentro do limiar L1≤9 / L2≤6 / L3≤4)? | ☐           |
+| As decisões de aceitação de risco verificam os critérios formais do nível (evidência suficiente; severidade do risco residual dentro do máximo aceitável no nível, pela escala da Política 03 §5)? | ☐           |
 | O risco residual aceite está documentado com compensação, owner e data de expiração, sem exceções expiradas por renovar? | ☐           |
 | Em L2 e L3, cada risco está validado por pelo menos uma ameaça de catálogo reconhecido (STRIDE, MITRE ATT&CK ou CAPEC)? (Em L1, opcional.) | ☐           |
 | A aplicação consta de inventário central ou GRC com nível, data de revisão, owner e estado de conformidade, acessível para auditoria? | ☐           |

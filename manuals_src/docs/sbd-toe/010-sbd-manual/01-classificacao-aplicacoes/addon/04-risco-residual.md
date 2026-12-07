@@ -90,11 +90,11 @@ A sua aceitação depende do nível da aplicação e da evidência disponível.
 
 O risco residual deve ser comparado com os **limiares de aceitação definidos por nível de aplicação**:
 
-| Nível da Aplicação         | Risco Residual Máximo Aceitável |
+| Nível da Aplicação         | Severidade máxima do risco residual aceitável ([Política 03 §5](/sbd-toe/assets/policies/policy-aceitacao-risco#5-limiares-de-aceitação-por-nível)) |
 |---------------------------|----------------------------------|
-| **L1** (baixa criticidade) | até 9                            |
-| **L2** (média criticidade) | até 6                            |
-| **L3** (alta criticidade)  | até 4                            |
+| **L1** (baixa criticidade) | High, com justificação e compensação |
+| **L2** (média criticidade) | Medium; High pela alçada da Política 03 §7 |
+| **L3** (alta criticidade)  | Medium e High pela alçada da Política 03 §7; Critical não é aceitável |
 
 > 📌 Estes valores **assumem evidência adequada e controlo efetivo**.  
 > Sem evidência suficiente, o risco residual **não pode ser considerado baixo**, independentemente do valor estimado.

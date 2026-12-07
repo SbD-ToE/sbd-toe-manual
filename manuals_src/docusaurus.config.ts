@@ -100,11 +100,11 @@ const config: Config = {
           // `versao` como acima, para src/plugins/paineis.
           // Por fim, a secção #cobertura dos «Requisitos aplicáveis» (n75): <CoberturaRegulamento> no lugar das três
           // listas; `versao` como acima, para src/plugins/cobertura/rehype.js e dados.js.
-          rehypePlugins: [[rehypeSeccoes, {versao: 3}], [rehypePaineis, {versao: 5}], [rehypeCobertura, {versao: 1}]],
+          rehypePlugins: [[rehypeSeccoes, {versao: 3}], [rehypePaineis, {versao: 6}], [rehypeCobertura, {versao: 1}]],
         },
         pages: {
           path: 'src/pages',
-          rehypePlugins: [[rehypeSeccoes, {versao: 3}], [rehypePaineis, {versao: 5}]],
+          rehypePlugins: [[rehypeSeccoes, {versao: 3}], [rehypePaineis, {versao: 6}]],
         },
         blog: false,
         theme: {

@@ -63,7 +63,7 @@ Como **AppSec Engineer**, quero **definir uma estratégia de testes de seguranç
 
 **Critérios de aceitação (BDD).**  
 - **Dado** que a aplicação tem criticidade Lx  
-  **Quando** defino a estratégia  
+  **Quando** a estratégia é definida  
   **Então** os tipos de teste e gates ficam estabelecidos por L1–L3 e ligados a requisitos
 - **Dado** uma estratégia de testes em vigor  
   **Quando** passa um ano desde a última revisão ou muda significativamente o risco ou a arquitetura  
@@ -80,12 +80,12 @@ Como **AppSec Engineer**, quero **definir uma estratégia de testes de seguranç
 
 **Artefactos & evidências.** Documento `strategy-testing.md`, matriz requisitos⇄testes.  
 
-**Proporcionalidade por risco.**  
-| Nível | Obrigatório? | Cobertura mínima |
-|---|---|---|
+**⚖️ Proporcionalidade.**  
+| Nível | Obrigatório? | Ajustes |
+|---|---:|---|
 | L1 | Sim | SAST + checklist |
-| L2 | Sim | + DAST autenticado + PenTest anual |
-| L3 | Sim | + fuzzing/IAST + PenTest |
+| L2 | Sim | L1 + DAST autenticado + PenTest anual |
+| L3 | Sim | L2 + fuzzing e IAST + PenTest |
 
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
@@ -109,7 +109,7 @@ PRs sem SAST permitem que vulnerabilidades entrem cedo no código base.
 Como **Developer**, quero **executar SAST automático no PR com comentários inline**, para **corrigir vulnerabilidades antes do merge**.
 
 **Critérios de aceitação (BDD).**  
-- **Dado** que abro um PR  
+- **Dado** que é aberto um PR  
   **Quando** o pipeline corre SAST  
   **Então** resultados aparecem inline e bloqueiam acima do threshold definido  
 
@@ -122,12 +122,12 @@ Como **Developer**, quero **executar SAST automático no PR com comentários inl
 
 **Artefactos & evidências.** Logs CI + SARIF.  
 
-**Proporcionalidade por risco.**  
-| Nível | Política de gate |
-|---|---|
-| L1 | Bloqueio High/Critical |
-| L2 | Bloqueio High/Critical |
-| L3 | Bloqueio Medium+ |
+**⚖️ Proporcionalidade.**  
+| Nível | Obrigatório? | Ajustes |
+|---|---:|---|
+| L1 | Sim | Bloqueio High/Critical |
+| L2 | Sim | Bloqueio High/Critical |
+| L3 | Sim | Bloqueio Medium+ |
 
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
@@ -150,7 +150,7 @@ Como **QA**, quero **executar DAST autenticado em staging**, para **detetar vuln
 
 **Critérios de aceitação (BDD).**  
 - **Dado** ambiente staging configurado  
-  **Quando** executo DAST autenticado  
+  **Quando** é executado DAST autenticado  
   **Então** relatórios são gerados e findings abertos no backlog  
 
 **Checklist.**  
@@ -162,12 +162,12 @@ Como **QA**, quero **executar DAST autenticado em staging**, para **detetar vuln
 
 **Artefactos & evidências.** Relatórios DAST.  
 
-**Proporcionalidade por risco.**  
-| Nível | Cobertura |
-|---|---|
-| L1 | Manual/exploratório, não obrigatório (Políticas 01 §2 e 19 §2.1) |
-| L2 | Automático autenticado |
-| L3 | Automático + cobertura ampliada |
+**⚖️ Proporcionalidade.**  
+| Nível | Obrigatório? | Ajustes |
+|---|---:|---|
+| L1 | Não | DAST manual ou exploratório, opcional (Políticas 01 §2 e 19 §2.1) |
+| L2 | Sim | Automático autenticado |
+| L3 | Sim | Automático + cobertura ampliada |
 
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
@@ -203,12 +203,12 @@ Como **DevOps / SRE**, quero **integrar gates automáticos no pipeline (SAST/SCA
 
 **Artefactos & evidências.** Configuração `ci.yml`, relatórios e registo de exceções.  
 
-**Proporcionalidade por risco.**  
-| Nível | Política |
-|---|---|
-| L1 | Bloqueio de Critical; High/Critical em SAST e SCA |
-| L2 | Bloqueio High/Critical |
-| L3 | Bloqueio Medium+ |
+**⚖️ Proporcionalidade.**  
+| Nível | Obrigatório? | Ajustes |
+|---|---:|---|
+| L1 | Sim | Bloqueio de Critical; High/Critical em SAST e SCA |
+| L2 | Sim | Bloqueio High/Critical |
+| L3 | Sim | Bloqueio Medium+ |
 
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
@@ -238,7 +238,7 @@ Como **Developer**, quero **criar testes de regressão para findings corrigidos*
 
 **Critérios de aceitação (BDD).**  
 - **Dado** um finding resolvido  
-  **Quando** crio o teste de regressão  
+  **Quando** é criado o teste de regressão  
   **Então** ele falha se a vulnerabilidade regressar  
 
 **Checklist.**  
@@ -250,12 +250,12 @@ Como **Developer**, quero **criar testes de regressão para findings corrigidos*
 
 **Artefactos & evidências.** Código de regressão + logs CI.  
 
-**Proporcionalidade por risco.**  
-| Nível | Exigência |
-|---|---|
-| L1 | Recomendado (casos críticos) |
-| L2 | Obrigatório, por falha conhecida |
-| L3 | Cobertura obrigatória |
+**⚖️ Proporcionalidade.**  
+| Nível | Obrigatório? | Ajustes |
+|---|---:|---|
+| L1 | Recomendado | Para os casos críticos |
+| L2 | Sim | Por falha conhecida (`TST-006`) |
+| L3 | Sim | Cobertura de regressão para todas as vulnerabilidades corrigidas (`TST-006`) |
 
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
@@ -278,7 +278,7 @@ Como **QA**, quero **aplicar fuzzing a endpoints críticos**, para **detectar fa
 
 **Critérios de aceitação (BDD).**  
 - **Dado** endpoints críticos definidos  
-  **Quando** executo fuzzing  
+  **Quando** é executado fuzzing  
   **Então** anomalias são registadas com PoC mínima  
 
 **Checklist.**  
@@ -290,12 +290,12 @@ Como **QA**, quero **aplicar fuzzing a endpoints críticos**, para **detectar fa
 
 **Artefactos & evidências.** Relatório de fuzzing + corpora.  
 
-**Proporcionalidade por risco.**  
-| Nível | Cobertura |
-|---|---|
-| L1 | Opcional |
-| L2 | Recomendado (endpoints prioritários); crash confirmado gera alerta com triagem obrigatória (Política 19 §3) |
-| L3 | Obrigatório (endpoints críticos); crash confirmado bloqueia a release (Política 19 §3) |
+**⚖️ Proporcionalidade.**  
+| Nível | Obrigatório? | Ajustes |
+|---|---:|---|
+| L1 | Não | Opcional |
+| L2 | Recomendado | Endpoints prioritários; um crash confirmado gera alerta, com triagem obrigatória (Política 19 §3) |
+| L3 | Sim | Endpoints críticos; um crash confirmado bloqueia a release (Política 19 §3) |
 
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
@@ -318,7 +318,7 @@ Como **Product Owner**, quero **estabelecer critérios de aceitação de seguran
 
 **Critérios de aceitação (BDD).**  
 - **Dado** uma release pronta  
-  **Quando** verifico critérios e findings  
+  **Quando** os critérios e os findings são verificados  
   **Então** a release é aprovada, atrasada ou excecionada com prazo e compensações, pelos aprovadores da Política 26 §4.1 ([US-03 do Cap. 11](/sbd-toe/sbd-manual/deploy-seguro/aplicacao-lifecycle#us-03---gates-de-aprovação-no-deploy))  
 
 **Checklist.**  
@@ -332,12 +332,12 @@ Como **Product Owner**, quero **estabelecer critérios de aceitação de seguran
 
 > **Referência:** Exceções a findings: alçada e TTL da [Política 05](/sbd-toe/assets/policies/policy-gestao-excecoes); aceitação de risco residual: [Política 03](/sbd-toe/assets/policies/policy-aceitacao-risco); processo na [14-US-01](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-01---processo-formal-de-exceções-com-alçadas-por-nível-de-risco). Quem aprova o *go* em cada nível está na [US-03 do Cap. 11](/sbd-toe/sbd-manual/deploy-seguro/aplicacao-lifecycle#us-03---gates-de-aprovação-no-deploy).
 
-**Proporcionalidade por risco.**  
-| Nível | Política |
-|---|---|
-| L1 | Checklist simples + bloqueio pelos limiares dos *gates* que agrega (High/Critical em SAST, SCA e IaC; Critical em imagens) |
-| L2 | Bloqueio High/Critical |
-| L3 | Nenhum Critical em release; não há exceção (Políticas 03 §7 e 05 §6) |
+**⚖️ Proporcionalidade.**  
+| Nível | Obrigatório? | Ajustes |
+|---|---:|---|
+| L1 | Sim | Checklist simples + bloqueio pelos limiares dos *gates* que agrega (High/Critical em SAST, SCA e IaC; Critical em imagens) |
+| L2 | Sim | Bloqueio High/Critical |
+| L3 | Sim | Nenhum Critical em release; não há exceção (Políticas 03 §7 e 05 §6) |
 
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
@@ -391,8 +391,8 @@ Como **AppSec Engineer (Pentest)**, quero **validar ofensivamente a eficácia do
 
 **Critérios de aceitação (BDD).**  
 - **Dado** âmbito baseado em risco  
-  **Quando** executo PenTest  
-  **Então** emito relatório com vetores, impacto e recomendações  
+  **Quando** é executado o PenTest  
+  **Então** é emitido um relatório com vetores, impacto e recomendações
 
 **Checklist.**  
 - [ ] âmbito definido e consentimento  
@@ -406,12 +406,12 @@ Como **AppSec Engineer (Pentest)**, quero **validar ofensivamente a eficácia do
 
 > **Nota de IA:** Esta história aplica-se também a sistemas com componente AI/ML. Nesses sistemas, a superfície de ataque inclui o próprio modelo e os seus dados: prompt injection direta e indireta (LLM01-2025, `AML.T0051.001`), e ataques que combinam técnicas próprias da IA com ataques clássicos, como a exfiltração provocada por prompt injection. A prática é o mesmo pentest baseado em risco, com a mesma cadência; o âmbito passa a incluir o componente AI/ML e estes vetores.
 
-**Proporcionalidade por risco.**  
-| Nível | Exigência |
-|---|---|
-| L1 | Não aplicável |
-| L2 | Anual + após alteração de arquitectura significativa (Política 36) |
-| L3 | Anual + antes da primeira produção + release major (Política 36) |
+**⚖️ Proporcionalidade.**  
+| Nível | Obrigatório? | Ajustes |
+|---|---:|---|
+| L1 | Não | Não aplicável |
+| L2 | Sim | Anual + após alteração de arquitectura significativa (Política 36) |
+| L3 | Sim | Anual + antes da primeira produção + release major (Política 36) |
 
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
@@ -454,12 +454,12 @@ Como **QA + AppSec Engineer**, quero **instrumentar a aplicação em staging com
 
 **Artefactos & evidências.** Configuração de agent IAST (YAML/HCL versionado), relatórios IAST (JSON/XML), logs de performance, dashboard de correlação SAST↔DAST↔IAST, métricas de cobertura.  
 
-**Proporcionalidade por risco.**  
+**⚖️ Proporcionalidade.**  
 | Nível | Obrigatório? | Ajustes |
-|---|---|---|
+|---|---:|---|
 | L1 | Não | Opcional, investigativo |
 | L2 | Recomendado | Em endpoints críticos (autenticação, pagamento) |
-| L3 | Obrigatório | Cobertura total + correlação com DAST |
+| L3 | Sim | Cobertura total + correlação com DAST |
 
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
@@ -507,12 +507,12 @@ Como **AppSec Engineer + DevOps / SRE**, quero **centralizar todos os findings d
 
 **Artefactos & evidências.** Configuração plataforma centralizada versionada, regras de deduplicação, dashboard de findings, SLA documento, logs de mudança de estado, relatórios mensais KPIs.  
 
-**Proporcionalidade por risco.**  
-| Nível | Exigência | Detalhes |
-|---|---|---|
-| L1 | Centralização simples | Triagem manual, SLA por severidade obrigatório (Política 19 §4.3) |
-| L2 | Centralização com SLA | Estados formais, alertas por exceção |
-| L3 | Centralização + auditoria | SLA rigoroso, exceções pela alçada da Política 05 §6, relatório mensal |
+**⚖️ Proporcionalidade.**  
+| Nível | Obrigatório? | Ajustes |
+|---|---:|---|
+| L1 | Sim | Centralização simples: triagem manual, SLA por severidade (Política 19 §4.3) |
+| L2 | Sim | Centralização com SLA: estados formais, alertas por exceção |
+| L3 | Sim | Centralização com auditoria: SLA rigoroso, exceções pela alçada da Política 05 §6, relatório mensal |
 
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
@@ -559,12 +559,12 @@ Como **AppSec Engineer + DevOps / SRE**, quero **automatizar delivery de finding
 
 **Artefactos & evidências.** Configuração webhooks e integrações (YAML versionado), templates de comentários em PR, dashboard comunicação, feedback logs, relatório trimestral eficácia.  
 
-**Proporcionalidade por risco.**  
-| Nível | Canais | Frequência |
-|---|---|---|
-| L1 | Email/relatório semanal | Agregado |
-| L2 | PR comments + Slack diário | Por severidade |
-| L3 | PR comments + Slack + IDE + dashboard | Real-time críticos |
+**⚖️ Proporcionalidade.**  
+| Nível | Obrigatório? | Ajustes |
+|---|---:|---|
+| L1 | Sim | Relatório semanal agregado, por email ou equivalente |
+| L2 | Sim | Comentários no PR + notificação diária no canal de mensagens da equipa, por severidade |
+| L3 | Sim | Comentários no PR + canal de mensagens + IDE + dashboard; críticos em tempo real |
 
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
@@ -657,8 +657,8 @@ Como **AppSec Engineer + DevOps / SRE**, quero **framework de validação empír
   **Quando** executa teste T4 (reproduzir crash + root cause analysis + testar RCE)  
   **Então** se DoS confirmado, severidade ajustada; se apenas edge case handled, marcado como LOW
 - **Dado** incidente de produção (XSS explorado)  
-  **Quando** confirmo que SAST/DAST não detetaram  
-  **Então** registo FN com template S2 (Root Cause Analysis), ajusto ferramentas, adiciono teste de regressão
+  **Quando** se confirma que SAST/DAST não o detetaram  
+  **Então** o FN é registado com o template S2 (Root Cause Analysis), as ferramentas são ajustadas e é acrescentado um teste de regressão
 - **Dado** métrica de qualidade  
   **Quando** revisão mensal  
   **Então** FP dentro do alvo do `TST-K07` (≤ 30% em L2, ≤ 15% em L3), FN `<5%`, tempo-validação `<4h` (L2) ou `<2h` (L3); as metas além do `TST-K07` são escolha do Manual
@@ -687,7 +687,7 @@ Como **AppSec Engineer + DevOps / SRE**, quero **framework de validação empír
 **⚖️ Proporcionalidade.**  
 | Nível | Obrigatório? | Ajustes |
 |---|---:|---|
-| L1 | Opcional | Testes para CRITICAL apenas, sem exigência de tempo-validação |
+| L1 | Não | Opcional: testes para CRITICAL apenas, sem exigência de tempo-validação |
 | L2 | Sim | Testes T1-T5 para CRITICAL+HIGH, template S1 obrigatório, métricas FP ≤ 30% (`TST-K07`), tempo `<4h` |
 | L3 | Sim | Testes T1-T5 para todos findings ≥MEDIUM, template S1+S2, métricas FP ≤ 15% (`TST-K07`), FN `<5%`, tempo `<2h` |
 
@@ -739,12 +739,12 @@ Como **AppSec Engineer**, quero **validar a interpretação final dos resultados
 
 **Artefactos & evidências.** Registo de triagem (ticket/nota), anexos técnicos, link para finding original e decisão final.
 
-**Proporcionalidade por risco.**  
-| Nível | Exigência |
-|---|---|
-| L1 | Triagem humana para High/Critical |
-| L2 | Triagem humana para Medium+ |
-| L3 | Igual a L2 (triagem humana para Medium+) |
+**⚖️ Proporcionalidade.**  
+| Nível | Obrigatório? | Ajustes |
+|---|---:|---|
+| L1 | Sim | Triagem humana para High/Critical |
+| L2 | Sim | Triagem humana para Medium+ |
+| L3 | Sim | Igual a L2 (triagem humana para Medium+) |
 
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
@@ -791,12 +791,12 @@ Como **QA**, quero **garantir que resultados críticos/altos de testes de segura
 
 **Artefactos & evidências.** Runbook de reprodução, ficheiros de input/corpus, logs antes/depois, identificação da versão de ferramenta e configuração.
 
-**Proporcionalidade por risco.**  
-| Nível | Exigência |
-|---|---|
-| L1 | Reprodutibilidade para Critical; relatórios ligados ao build e retidos (Política 06 §10) |
-| L2 | Reprodutibilidade para High/Critical |
-| L3 | Reprodutibilidade para Medium+ (e Critical/High obrigatórios) |
+**⚖️ Proporcionalidade.**  
+| Nível | Obrigatório? | Ajustes |
+|---|---:|---|
+| L1 | Sim | Reprodutibilidade para Critical; relatórios ligados ao build e retidos (Política 06 §10, `TST-004`) |
+| L2 | Sim | Reprodutibilidade para High/Critical |
+| L3 | Sim | Reprodutibilidade para Medium+ (e Critical/High obrigatórios) |
 
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
@@ -839,12 +839,12 @@ Como **DevOps / SRE**, quero **separar formalmente o sinal automático (resultad
 
 **Artefactos & evidências.** Registo de override/aceitação, evidência de compensações, expiração, ligação a release e findings.
 
-**Proporcionalidade por risco.**  
-| Nível | Exigência |
-|---|---|
-| L1 | Override com registo de justificação, compensação, decisor, prazo e plano de *retest* |
-| L2 | Igual a L1; execução do *retest* antes da expiração recomendada |
-| L3 | Igual a L2 + *retest* obrigatório; override de Critical não é possível |
+**⚖️ Proporcionalidade.**  
+| Nível | Obrigatório? | Ajustes |
+|---|---:|---|
+| L1 | Sim | Override com registo de justificação, compensação, decisor, prazo e plano de *retest* |
+| L2 | Sim | Igual a L1; execução do *retest* antes da expiração recomendada |
+| L3 | Sim | Igual a L2 + *retest* obrigatório; override de Critical não é possível |
 
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
@@ -886,9 +886,9 @@ Como **AppSec Engineer**, quero **avaliar criticamente a cobertura real dos test
 
 **Artefactos & evidências.** Relatório de cobertura comentado, lista de limitações e áreas não testadas, registo de ameaças não cobertas, plano de mitigação por lacuna com owner e prazo, e registo de revisão e aprovação por AppSec/QA.  
 
-**Proporcionalidade por risco.**
+**⚖️ Proporcionalidade.**  
 | Nível | Obrigatório? | Ajustes |
-|---|---|---|
+|---|---:|---|
 | L1 | Recomendado | Scope real e limitações registados no sumário de validação (o TST-007 aplica-se a partir de L2) |
 | L2 | Sim | Critérios de cobertura mínima por nível de risco definidos; cobertura medida e reportada; desvios documentados e tratados (TST-007) |
 | L3 | Sim | Como em L2, com a cobertura DAST abaixo do threshold (80% de endpoints) a bloquear (Política 19 §3) |
@@ -926,10 +926,12 @@ Como **AppSec Engineer**, quero **versionar o perfil de regras SAST e manter uma
 
 **Artefactos & evidências.** Ruleset versionado, registo de supressões aprovadas (Finding ID + aprovador), série temporal da taxa de FP.  
 
-**Proporcionalidade L1–L3.**  
-| L1 | L2 | L3 |
-|----|----|----|
-| Perfil versionado; baseline para CRITICAL; taxa de FP revista periodicamente (TST-002) | + baseline para CRITICAL/HIGH; revisão trimestral da taxa de FP | + revisão mensal; supressões com dupla validação e expiração |
+**⚖️ Proporcionalidade.**  
+| Nível | Obrigatório? | Ajustes |
+|---|---:|---|
+| L1 | Sim | Perfil versionado; baseline para CRITICAL; taxa de FP revista periodicamente (`TST-002`) |
+| L2 | Sim | L1 + baseline para CRITICAL/HIGH; revisão trimestral da taxa de FP |
+| L3 | Sim | L2 + revisão mensal; supressões com dupla validação e expiração |
 
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
@@ -966,10 +968,12 @@ Como **DevOps / SRE + AppSec Engineer**, quero **proteger os ativos do processo 
 
 **Artefactos & evidências.** Política de dados de teste, registo de contas técnicas e rotação, configuração de masking, regras de network policy/egress do ambiente de teste.  
 
-**Proporcionalidade L1–L3.**  
-| L1 | L2 | L3 |
-|----|----|----|
-| Sem dados reais; masking básico de segredos | + contas técnicas dedicadas com rotação; egress restrito | + segregação completa de ambiente, exceções de dados reais com dupla aprovação e auditoria |
+**⚖️ Proporcionalidade.**  
+| Nível | Obrigatório? | Ajustes |
+|---|---:|---|
+| L1 | Sim | Sem dados reais; masking básico de segredos |
+| L2 | Sim | L1 + contas técnicas dedicadas com rotação; egress restrito |
+| L3 | Sim | L2 + segregação completa de ambiente; exceções de dados reais com dupla aprovação e auditoria |
 
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
@@ -1006,10 +1010,12 @@ Como **AppSec Engineer**, quero **recolher e reportar os KPIs do programa de tes
 
 **Artefactos & evidências.** Dashboard de KPIs, série temporal por indicador, registo de desvios e ações corretivas, mapeamento para T-01/T-03.  
 
-**Proporcionalidade L1–L3.**  
-| L1 | L2 | L3 |
-|----|----|----|
-| TST-K01/K03/K05 com thresholds L1 | + TST-K02/K04/K07; revisão trimestral | + TST-K06; revisão mensal e reporte à governação |
+**⚖️ Proporcionalidade.**  
+| Nível | Obrigatório? | Ajustes |
+|---|---:|---|
+| L1 | Sim | `TST-K01`/`K03`/`K05` com os thresholds de L1 |
+| L2 | Sim | L1 + `TST-K02`/`K04`/`K07`; revisão trimestral |
+| L3 | Sim | L2 + `TST-K06`; revisão mensal e reporte à governação |
 
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
@@ -1053,10 +1059,12 @@ Como **AppSec Engineer + DevOps / SRE**, quero **enquadrar o uso de IA em testes
 
 **Artefactos & evidências.** Política de IA em testes, registos de interação com IA (C1 do `addon/13`), eval suite versionada, logs de eval run com `eval_run_id`, corpus de red-team, relatórios de drift.  
 
-**Proporcionalidade L1–L3.**  
-| L1 | L2 | L3 |
-|----|----|----|
-| Política C1–C4; eval suite recomendada (A1 ou componente AI/ML sem nível de autonomia) | C1–C4 obrigatórios; eval suite como gate obrigatório em cada promoção que altere modelo, *skill files* ou *system prompts*; num componente AI/ML sem nível de autonomia, na mudança de versão maior (Política 39 §8) | + red-team manual periódico, drift em janelas curtas e telemetria de produção (A4) |
+**⚖️ Proporcionalidade.**  
+| Nível | Obrigatório? | Ajustes |
+|---|---:|---|
+| L1 | Sim | Política C1–C4 definida; eval suite recomendada (A1 ou componente AI/ML sem nível de autonomia) |
+| L2 | Sim | C1–C4 obrigatórios; eval suite como gate obrigatório em cada promoção que altere modelo, *skill files* ou *system prompts*; num componente AI/ML sem nível de autonomia, na mudança de versão maior (Política 39 §8) |
+| L3 | Sim | L2 + red-team manual periódico, drift em janelas curtas e telemetria de produção (A4) |
 
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
@@ -1093,10 +1101,12 @@ Como **CISO + AppSec Engineer**, quero **manter a readiness técnica para TLPT d
 
 **Artefactos & evidências.** Threat model baseline, inventário de crown jewels, sumário de maturidade do programa de testes, playbooks de IR testados, dossiê de evidências de suporte ao attestation.  
 
-**Proporcionalidade L1–L3.**  
-| L1 | L2 | L3 |
-|----|----|----|
-| N/A (fora de âmbito regulatório típico) | Readiness documental básica se houver exposição DORA | Readiness completa para entidades sujeitas a DORA — threat model, maturidade, IR e dossiê de attestation |
+**⚖️ Proporcionalidade.**  
+| Nível | Obrigatório? | Ajustes |
+|---|---:|---|
+| L1 | Não | Fora do âmbito regulatório típico |
+| L2 | Sim | Só com exposição ao DORA: readiness documental básica |
+| L3 | Sim | Para entidades sujeitas ao DORA: readiness completa (threat model, maturidade, IR e dossiê de attestation) |
 
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
@@ -1145,10 +1155,12 @@ Como **SecOps (SOC) + AppSec Engineer**, quero confirmar, depois de cada DAST, f
 
 > **Referência:** A validação e a afinação das regras de alerta são as da [US-10 do Cap. 12](/sbd-toe/sbd-manual/monitorizacao-operacoes/aplicacao-lifecycle#us-10---validação-e-tuning-de-alertas), e a evidência de geração dos eventos a do `OPS-002` (Cap. 12). Esta história não as repete: usa os testes deste capítulo como ocasião de confirmação.
 
-**Proporcionalidade L1–L3.**
-| L1 | L2 | L3 |
-|----|----|----|
-| Recomendado, para os eventos P1 | Recomendado em cada DAST | Igual a L2 + relatório de deteção recomendado em cada pentest, avaliado com os resultados do pentest |
+**⚖️ Proporcionalidade.**  
+| Nível | Obrigatório? | Ajustes |
+|---|---:|---|
+| L1 | Recomendado | Para os eventos P1 |
+| L2 | Recomendado | Em cada DAST |
+| L3 | Recomendado | Igual a L2 + relatório de deteção em cada pentest, avaliado com os resultados do pentest |
 
 A evidência de emissão dos eventos críticos é obrigatória em todos os níveis pelo `OPS-002`; esta tabela gradua a confirmação da deteção e o relatório de deteção, que não têm requisito próprio no catálogo deste capítulo.
 
@@ -1203,10 +1215,12 @@ Como **QA**, com o **DevOps / SRE**, quero que o pipeline detecte qualquer alter
 
 **Artefactos & evidências.** Regra de detecção versionada e os seus casos de teste; registo das alterações de testes enviadas a revisão humana; em AP3, os resultados da medição da força dos testes por release.
 
-**Proporcionalidade L1–L3.**
-| L1 | L2 | L3 |
-|----|----|----|
-| Detecção recomendada em AP1, onde ajuda o revisor; obrigatória em AP2 e AP3. Força dos testes recomendada em AP2 e obrigatória em AP3 | Idem, com os testes ligados aos requisitos e às ameaças (`REQ-006`) | Idem |
+**⚖️ Proporcionalidade.**  
+| Nível | Obrigatório? | Ajustes |
+|---|---:|---|
+| L1 | Recomendado | Em AP1, detecção recomendada, onde ajuda o revisor. Em AP2 e AP3, detecção obrigatória; força dos testes recomendada em AP2 e obrigatória em AP3 |
+| L2 | Recomendado | Como em L1, com os testes ligados aos requisitos e às ameaças (`REQ-006`) |
+| L3 | Recomendado | Como em L2 |
 
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |

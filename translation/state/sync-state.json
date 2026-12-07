@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T14:12:38Z",
+  "generated_at": "2026-12-07T14:31:35Z",
   "source_locale": "pt",
   "target_locale": "en",
   "terms_sha256": "153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99",
@@ -836,12 +836,12 @@
     },
     "010-sbd-manual/02-requisitos-seguranca/addon/09-governaca-automatismos.md": {
       "state": "synced",
-      "source_sha256": "60f430305689f0c2f945d49ab8df33d2d8e89fe057cd906e9abe079892af08a0",
-      "translated_source_sha256": "60f430305689f0c2f945d49ab8df33d2d8e89fe057cd906e9abe079892af08a0",
-      "target_sha256": "98faff46428512517517ea5ed152edda5cff63d0647d5590d08812080133a991",
+      "source_sha256": "087c913757be7ba167ccc1c0445e8b3f1730f662b24dab2684a4d56f23df45ac",
+      "translated_source_sha256": "087c913757be7ba167ccc1c0445e8b3f1730f662b24dab2684a4d56f23df45ac",
+      "target_sha256": "660e96f854b0105f8ed8407e6f6f3478aad279849ba3eaf24a3f8f524bee1749",
       "terms_sha256_at_translation": "153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99",
       "glossary_sha256_at_translation": "d491f88466504e4134a15b7f0150dcbbcea2bbc4eacc84de81978efeaef5f9dc",
-      "translated_at": "2026-12-07T14:12:08Z",
+      "translated_at": "2026-12-07T14:31:21Z",
       "pending_blocks": 0
     },
     "010-sbd-manual/02-requisitos-seguranca/addon/10-validacao-requisitos.md": {

@@ -6,16 +6,16 @@ tags: [governanca, automatizacao, ia, sdlc, requisitos, validacao, rastreabilida
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/02-requisitos-seguranca/addon/09-governaca-automatismos.md
-  source_sha256: 60f430305689f0c2f945d49ab8df33d2d8e89fe057cd906e9abe079892af08a0
-  source_commit: 69b545bf05499687ff04cb21eb4e2760af095055
-  target_sha256: 98faff46428512517517ea5ed152edda5cff63d0647d5590d08812080133a991
+  source_sha256: 087c913757be7ba167ccc1c0445e8b3f1730f662b24dab2684a4d56f23df45ac
+  source_commit: 209531bfb05af0d2933516ec470d40b3adef04dd
+  target_sha256: 660e96f854b0105f8ed8407e6f6f3478aad279849ba3eaf24a3f8f524bee1749
   engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, avaliacao, chapter_role, cycle_iteration, deterministic, dora_digital_operational_resilience, dora_financial_entity, dora_ict_risk, eu_ai_high_risk_system, eu_ai_human_oversight, eu_ai_system, eu_management_body, framework_source_corpus, instrument, layer, lifecycle_phase, mcp, mirror_osf, normative_empirical, oracle, piso_limiar, practitioner_manual, requirement_runtime, risk_level, sbdtoe_sbd, slug_threat_modeling, traceability, transversal, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: d491f88466504e4134a15b7f0150dcbbcea2bbc4eacc84de81978efeaef5f9dc
-  translated_at: 2026-12-07T14:12:08Z
-  stamped_at: 2026-12-07T14:12:08Z
+  translated_at: 2026-12-07T14:31:21Z
+  stamped_at: 2026-12-07T14:31:21Z
   reviewed_by: null
 ---
 
@@ -211,29 +211,6 @@ Appetite does not change the application's level, nor the controls that level re
 | **AP3 — human in the criteria and the mandate** | Approves and periodically reviews the verification and promotion criteria, the agents' mandates and the sensitive classes. Handles exceptions and incidents. Reviews a sample afterwards | Review of each change and approval of each release. Promotion is done by pre-approved deterministic criteria, as in the note on `CIC-011` |
 
 Appetite is declared per application and per change class. An application may have AP3 for business logic and AP1 for everything in a sensitive class.
-
-The diagram shows the same as the table: under AP1 the person reviews every change and approves every promotion; under AP2 they review the sample, the sensitive classes and the exceptions, and approve the release; under AP3 they approve the criteria and the mandate beforehand, and review the sample afterwards. Sensitive classes go to a person at any level.
-
-```mermaid
-flowchart TB
-  classDef pessoa fill:#fde68a,stroke:#b45309,color:#1f2937
-  subgraph G1["AP1: humano em cada alteração"]
-    direction LR
-    g1a["Agente escreve"] --> g1b["Gates e verificador"] --> g1c["Pessoa revê cada alteração"]:::pessoa --> g1d["Pessoa aprova a promoção"]:::pessoa --> g1e["Produção"]
-  end
-  subgraph G2["AP2: humano por amostragem e por excepção"]
-    direction LR
-    g2a["Agente escreve"] --> g2b["Gates e verificador"] --> g2c{"Amostra, classe sensível<br/>ou excepção?"}
-    g2c -->|sim| g2d["Pessoa revê"]:::pessoa --> g2e["Integração"]
-    g2c -->|não| g2e
-    g2e --> g2f["Pessoa aprova a release"]:::pessoa --> g2g["Produção"]
-  end
-  subgraph G3["AP3: humano nos critérios e no mandato"]
-    direction LR
-    g3p["Pessoa aprova critérios e mandato"]:::pessoa -.-> g3b
-    g3a["Agente escreve"] --> g3b["Gates, verificador e critérios aprovados"] --> g3c["Promoção pelos critérios"] --> g3d["Produção"] --> g3e["Pessoa revê a amostra depois"]:::pessoa
-  end
-```
 
 ### Sensitive classes {#apetite-classes-sensiveis}
 

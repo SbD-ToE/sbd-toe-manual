@@ -156,13 +156,13 @@ Como **AppSec Engineer**, quero **definir *gates* automáticos e *thresholds* no
 
 - **Dado** uma *release* que passou os *gates*  
   **Quando** é pedida a promoção para produção  
-  **Então** a promoção só ocorre depois de aprovação humana explícita, registada com identidade, *timestamp* e digest: o *go* da release pelos aprovadores da Política 26 §4.1 e o *deploy* pelos da Política 25 §4, em todos os níveis
+  **Então** a promoção só ocorre depois de aprovação humana explícita, registada com identidade, *timestamp* e digest: o *go* da release pelos aprovadores da Política 26 §4.1 e o *deploy* pelos da Política 25 §4, em todos os níveis; com apetite AP3 declarado, a aprovação humana é a dos critérios ao abrigo dos quais a pipeline promove ([«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-regras))
 
 **Checklist.**  
 - [ ] *Gates* automáticos configurados  
 - [ ] *Thresholds* documentados  
 - [ ] Exceções registadas e aprovadas
-- [ ] Aprovação humana do *go* e do *deploy* registada antes da promoção, desde L1 (DPL-001)
+- [ ] Aprovação humana do *go* e do *deploy* registada antes da promoção, desde L1 (DPL-001); em apetite AP3, aprovação dos critérios e registo de cada promoção com o critério aplicado
 :::
 
 **Artefactos & evidências.** Configuração de pipeline + registo de exceções.
@@ -592,6 +592,8 @@ Como **DevOps/SRE**, quero **documentar e testar *rollback* para cada tipo de al
 Um deploy automático bem-sucedido não é sinónimo de operação segura.
 Esta US complementa o gate prévio da US-03: depois de um deploy aprovado e executado por automação, um responsável humano valida o estado de segurança antes de fechar a release.
 
+> **Apetite.** Esta validação humana é a regra do apetite AP1. Em AP2 e AP3, declarados com a preparação exigida, é a observação contínua com critérios de saúde pré-aprovados durante a janela, e um humano decide quando um critério falha ([Política 28 §7](/sbd-toe/assets/policies/policy-monitorizacao-pos-deploy#7-validação-humana-pós-deploy); [«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-regras)).
+
 :::userstory
 **História.**  
 Como **DevOps / SRE** e **AppSec Engineer**, quero **validar explicitamente o estado de segurança após deploy automático**, para **assegurar que não existem impactos inesperados antes de considerar a release concluída**.
@@ -704,6 +706,8 @@ Como **Ops/AppSec**, quero **garantir que incidentes em produção são reprodut
 ### US-16 - Separação entre ação automática e autorização irreversível {#us-16---separação-entre-ação-automática-e-autorização-irreversível}
 
 Ferramentas podem agir, mas não decidir impactos irreversíveis.
+
+> **Apetite.** Esta história trata do irreversível de facto (purga, destruição, publicação pública) e das acções de impacto lateral crítico, que são classe sensível e ficam sempre em AP1, em qualquer grau de apetite. Uma promoção ou um *deploy* que o *rollback* automático testado desfaz não é irreversível para este efeito ([«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis)).
 
 :::userstory
 **História.**  
@@ -976,7 +980,7 @@ A proporcionalidade permite adaptar rigor sem comprometer segurança:
 | Deploy progressivo (Canary/Blue-Green) | Recomendado (manual) | *Rollout* gradual com *health checks* obrigatório (*rolling update* serve); *canary*/*blue-green* recomendado | Progressivo automatizado com métricas + threshold-triggered rollback |
 | Validações técnicas pré-deploy | SAST + bloqueio High/Critical | SAST + DAST + bloqueio High/Critical | SAST + DAST + bloqueio Medium+ |
 | Rollback por tipo (binário, config, BD, infra; modelo e *prompt*/*skill* com IA) | Manual documentado + testado anualmente | Automatizado (binário + config) + testado trimestralmente; modelo e *prompt*/*skill* testados (DPL-010) | Automatizado todos os tipos + testado trimestralmente |
-| Validação humana pós-deploy | Amostral (recomendada) | Obrigatória antes de fechar a release | Obrigatória + aprovação dupla |
+| Validação humana pós-deploy (regra do apetite AP1; em AP2/AP3, critérios de saúde pré-aprovados, Política 28 §7) | Amostral (recomendada) | Obrigatória antes de fechar a release | Obrigatória + aprovação dupla |
 | Drift operacional | Alerta | Validação obrigatória | Bloqueio até validação |
 | Reprodutibilidade de incidentes | Básica (atributos LOG-002; `trace.id` recomendado) | Documentada (`trace.id` obrigatório) | Completa e auditável |
 | Autorização de ações irreversíveis | Autorização humana explícita registada | Autorização formal | Dupla aprovação |

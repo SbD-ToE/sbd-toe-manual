@@ -712,6 +712,8 @@ Como **AppSec Engineer + DevOps / SRE**, quero **framework de validação empír
 Ferramentas podem correlacionar, priorizar e sugerir severidade - mas **não substituem validação humana**.  
 Esta US garante que a equipa não toma decisões (merge/release/aceitação) com base apenas em scoring automático ou agregação de resultados.
 
+> **Apetite.** Com apetite AP2 ou AP3 declarado e a sua preparação, o *pass/fail* de um gate determinístico é um critério pré-aprovado, e a validação humana desta história é a escalada: um gate que falha vai a um humano, que faz a triagem dos *findings* acima do limiar. Aceitar exceções e risco residual é sempre humano ([«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-regras)).
+
 **Contexto.**  
 Resultados “plausíveis” ou bem priorizados podem estar errados, incompletos ou fora de contexto. Sem validação humana, aumenta o risco de falsos positivos/negativos e de decisões não auditáveis.
 

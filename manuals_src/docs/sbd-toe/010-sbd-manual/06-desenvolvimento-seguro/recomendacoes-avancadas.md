@@ -138,7 +138,7 @@ Aplicações que **integram LLMs** (interfaces conversacionais, RAG, agentes com
 - **Sanitização de output ao destino de renderização** — outputs LLM colocados em HTML são vector de XSS persistente; aplicar VAL-008 (codificação contextual; ver Cap. 02 §VAL) ao output do modelo como se fosse user input não confiável.
 - **Rate limiting agressivo por sessão** — prompt injection requer múltiplas iterações em muitos casos; thresholds devem distinguir uso normal de tentativas de exploração.
 - **Logging completo de inputs e outputs do modelo** — com sanitização de PII; ver Cap. 12 §OPS-011 para framing observability.
-- **Aprovação humana out-of-band para tool calls com impacto crítico** — em agentes autónomos, qualquer acção write/mutativa (delete, transfer, send, deploy) deve exigir confirmação explícita; arquitectura associada em Cap. 04 §AI/ML.
+- **Aprovação humana out-of-band para tool calls com impacto crítico** — em agentes autónomos, qualquer acção write/mutativa (delete, transfer, send, deploy) deve exigir confirmação explícita, segundo o grau de autonomia (em A3, *revert* automático e notificação; em A4, auditoria periódica; [Política 16 §11.2](/sbd-toe/assets/policies/policy-uso-ferramentas-apoio#112-regras-operacionais-para-a2)); arquitectura associada em Cap. 04 §AI/ML.
 
 ### Catálogos relevantes {#catálogos-relevantes}
 

@@ -461,12 +461,14 @@ alert: "Padrão de comportamento suspeito: User X downloads 10GB em 1h"
 | Gerar requisitos de segurança | ⚠️ Assistir | Humano valida completude e aplicabilidade |
 | Criar threat models | ⚠️ Assistir | AppSec valida ameaças são realistas para arquitetura |
 | Aceitar CVEs sem análise | ❌ NÃO | Pode ser falso positivo ou não-aplicável |
-| Gerar código sem revisão | ❌ NÃO | Pode ter vulnerabilidades ou bugs lógicos |
+| Gerar código sem revisão | ❌ NÃO, salvo no apetite declarado | Pode ter vulnerabilidades ou bugs lógicos; com apetite AP2 ou AP3 e a sua preparação, a revisão é por amostragem ou por verificação independente, nunca nenhuma |
 | Gerar testes que "provam" código | ❌ NÃO | Testes devem validar requisitos, não implementação |
 | Aprovar exceções a findings | ❌ NÃO | Exige justificação formal + aprovação humana |
 | Purgar logs automaticamente | ❌ NÃO | Evidência é irreversível |
 | Rollback de BD automaticamente | ❌ NÃO | Pode causar perda de dados |
 | Bloquear users por correlação | ❌ NÃO | Correlação comportamental é heurística (falso positivo) |
+
+> **Apetite ao risco.** Estas linhas descrevem o grau por omissão, AP1: um humano em cada alteração. Uma aplicação pode declarar um apetite maior (AP2, humano por amostragem e por excepção; AP3, humano nos critérios e no mandato), mas só com a preparação que o substitui: verificação independente, critérios determinísticos pré-aprovados, raio de dano limitado, observação contínua, *kill-switch*. As decisões desta tabela que são de governação (classificar, aprovar exceções, aceitar risco) e as acções irreversíveis ficam sempre humanas. A formação ensina a diferença ([anexo de automatismos, «Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite)).
 
 ---
 
@@ -622,7 +624,7 @@ A formação em uso seguro de IA é eficaz quando:
 - ❌ Decisões automatizadas sem governação em contextos críticos
 - ❌ Confiança cega em alertas/correlações heurísticas
 
-**Princípio fundamental**: Ferramentas **assistem**, humanos **decidem**. Automação é instrumento, não substituto de julgamento humano em contextos não-determinísticos.
+**Princípio fundamental**: Ferramentas **assistem**, humanos **decidem**. Automação é instrumento, não substituto de julgamento humano em contextos não-determinísticos. Onde a organização declarou apetite AP2 ou AP3, os humanos decidem os critérios e respondem por eles, e a automação aplica-os.
 
 ---
 

@@ -63,7 +63,7 @@ Um pipeline seguro resulta da soma de esforços: do programador que submete cód
 Cada prática é expressa como **user story reutilizável**, com critérios verificáveis, artefactos concretos e proporcionalidade por nível de risco.
 
 > Nota editorial: estas user stories assumem explicitamente que **“output bonito” não é evidência** e que **sugestões nunca equivalem a decisão**.  
-> Sempre que existam sinais automáticos (scores, recomendações, flags), estes são tratados como *inputs* para uma decisão humana formal.
+> Sempre que existam sinais automáticos (scores, recomendações, flags), estes são tratados como *inputs* para uma decisão humana formal. Com apetite AP3 declarado, um sinal só decide quando é um critério determinístico pré-aprovado por uma pessoa identificada (`CIC-011`; [«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite)).
 
 ---
 
@@ -723,7 +723,7 @@ Como **AppSec Engineers**, quero que qualquer recomendação/score/flag seja for
 - [ ] Promoção exige aprovação nominal  
 - [ ] Registo inclui evidência referenciada  
 - [ ] Bloqueio automático a promoções “sem owner”
-- [ ] Em L2/L3: promoção automática só para desenvolvimento e, quando os gates passam e o staging não tem dados de produção, para staging (Política 25 §4.1); a promoção a produção exige sempre decisão humana nominal (Política 26 §3)
+- [ ] Em L2/L3: promoção automática só para desenvolvimento e, quando os gates passam e o staging não tem dados de produção, para staging (Política 25 §4.1); a promoção a produção exige sempre decisão humana nominal (Política 26 §3), que em apetite AP3 é a aprovação nominal dos critérios
 - [ ] Em L2/L3: critérios de promoção automática determinísticos, versionados e pré-aprovados por pessoa identificada; a saída de um modelo probabilístico não é critério; quando um agente executa a promoção, o nível de autonomia está declarado (CIC-011)
 :::
 
@@ -837,6 +837,8 @@ Se ninguém “assina” a promoção, ninguém responde pelo incidente.
 :::userstory
 **História.**  
 Como **DevOps / SRE**, quero que qualquer promoção para produção tenha owner humano explícito e registo de decisão, para garantir não-repúdio e responsabilização.
+
+> **Apetite.** Com apetite AP3 declarado, o *owner* humano da promoção é quem aprovou os critérios ao abrigo dos quais a pipeline promove, como na nota do `CIC-011`; o registo de cada promoção identifica essa pessoa. Uma promoção sem ninguém a quem imputar continua bloqueada ([«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite)).
 
 **Critérios de aceitação (BDD).**
 - **Dado** que uma promoção para produção é solicitada  

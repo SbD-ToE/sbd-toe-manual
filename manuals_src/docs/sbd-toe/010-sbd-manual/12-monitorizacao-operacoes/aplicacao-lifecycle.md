@@ -811,7 +811,7 @@ Como **IR/AppSec**, quero **executar exercícios de resposta a incidentes end-to
 
 ### US-18 - Governação de automação SOAR e kill-switch de alertas {#us-18---governação-de-automação-soar-e-kill-switch-de-alertas}
 
-Automação que executa ações irreversíveis sem aprovação humana é um risco operacional, não um controlo.  
+Automação que executa ações irreversíveis sem aprovação humana é um risco operacional, não um controlo. O irreversível de facto fica com aprovação humana em qualquer grau de apetite ([«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis)).  
 
 **Contexto.** A automação em SOAR combina decisões determinísticas (que podem operar sem aprovação) com decisões não-determinísticas (que exigem validação humana), e tem guardrails explícitos: ações irreversíveis — purga de logs, desativação de alertas, alteração de baselines — **nunca** são automáticas. Quando um alerta mal calibrado provoca uma *alert storm*, o kill-switch permite desativação temporária com limite temporal, notificação obrigatória e RCA antes de reativar.  
 

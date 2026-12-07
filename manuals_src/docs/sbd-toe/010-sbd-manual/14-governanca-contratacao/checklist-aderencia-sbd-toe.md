@@ -128,7 +128,7 @@ Os níveis são cumulativos: L3 inclui todos os itens L2+, que incluem todos os 
 | 4.07 | Code review com checklist de segurança explícito é obrigatório para todo o código que vai a produção | **L2+** | pol-15 |
 | 4.08 | Findings críticos e altos de SAST bloqueiam o merge | **L1+** | pol-15, pol-17 |
 | 4.09 | Revisão de AppSec é obrigatória para código de autenticação, autorização, dados sensíveis e configuração de segurança | **L2+** | pol-15 |
-| 4.10 | O uso de ferramentas de IA generativa para produção de código segue política aprovada, com revisão humana obrigatória e sem envio de dados confidenciais | **L2+** | pol-16 |
+| 4.10 | O uso de ferramentas de IA generativa para produção de código segue política aprovada, com revisão humana obrigatória (nos termos do apetite declarado; AP1 por omissão) e sem envio de dados confidenciais | **L2+** | pol-16 |
 | 4.11 | Guidelines estão operacionalizadas como policy-as-code e desvios requerem aprovação de AppSec | **L3** | pol-14 |
 
 ---
@@ -162,7 +162,7 @@ Os níveis são cumulativos: L3 inclui todos os itens L2+, que incluem todos os 
 | 6.01 | IaC é gerida como código: versionada, revista e aplicada via pipeline - nunca manualmente em produção | **S** | pol-21 |
 | 6.02 | O princípio de mínimo privilégio é aplicado: sem wildcards em políticas de IAM em produção | **S** | pol-21 |
 | 6.03 | Linting e scanning de IaC estão integrados no pipeline, com findings críticos e altos a bloquearem o apply | **L1+** | pol-21 |
-| 6.04 | O apply de IaC requer aprovação formal antes de execução, registada com identidade e timestamp (em L1, em produção, por um aprovador distinto do autor) | **L1+** | pol-22 |
+| 6.04 | O apply de IaC requer aprovação formal antes de execução, registada com identidade e timestamp (em L1, em produção, por um aprovador distinto do autor); com apetite AP2 ou AP3, pode ser a aprovação das regras de política (Política 22 §2) | **L1+** | pol-22 |
 | 6.05 | Imagens de container usam bases de origem verificada, referenciadas por digest (nunca por tag mutável como `latest`) | **L2+** | pol-23, pol-24 |
 | 6.06 | Imagens são construídas com multi-stage build e correm como utilizador não-root | **L2+** | pol-23 |
 | 6.07 | Secrets não estão presentes em ARG, ENV do Dockerfile, nem em camadas da imagem | **S** | pol-23, pol-18 |

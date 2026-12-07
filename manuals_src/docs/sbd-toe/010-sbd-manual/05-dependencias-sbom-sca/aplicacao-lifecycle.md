@@ -238,7 +238,7 @@ Especificidades: [Exceções e aceitação de risco](/sbd-toe/sbd-manual/depende
 ### US-05 - Validação de release (*go/no-go*) {#us-05---validação-de-release-gono-go}
 
 **Contexto.**  
-Cada release é uma decisão de risco que deve ser **explícita e rastreável**.
+Cada release é uma decisão de risco que deve ser **explícita e rastreável**. Com apetite AP3 declarado, a decisão de *go/no-go* é a aprovação dos critérios ao abrigo dos quais a pipeline promove; as exceções e o risco residual continuam a ser decididos por pessoas ([«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-regras)).
 
 :::userstory
 **História.**   
@@ -405,6 +405,8 @@ Como **DevOps/Developer**, quero **bots de atualização com avaliação de impa
 | L1 | Bots opcionais; *auto‑PR* para *patch/minor* |
 | L2 | Bots obrigatórios; *auto‑merge* apenas para actualizações *patch* ou de segurança, com todos os *gates* obrigatórios verdes, registo rastreável e declarado na política; *minor/major* requer revisão humana |
 | L3 | Bots obrigatórios; *impact analysis* + *canary*; sem *auto‑merge*: *patch* e actualizações de segurança com revisão humana (acelerada para CVE, Política 13 §4.1); *minor/major* requer aprovação humana e promoção por estágios |
+
+Com apetite AP2 ou AP3 declarado para as actualizações de dependências, a revisão humana desta tabela lê-se pela [Política 13 §4](/sbd-toe/assets/policies/policy-atualizacao-automatica#4-critérios-de-auto-merge), em qualquer nível. Uma dependência nova é sempre classe sensível.
 
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |

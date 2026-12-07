@@ -22,7 +22,7 @@ Este addon prescreve como usar IA para acelerar e aumentar cobertura **sem subst
 
 ### P1 - IA é “assistente”, não “decisor” {#p1---ia-é-assistente-não-decisor}
 A IA pode propor: triagens, hipóteses, priorização, caminhos de reprodução, patch candidates, testes.  
-A decisão final (corrigir/aceitar/suprimir/defer) é sempre humana e rastreável - ver **US-12** e **US-13** no lifecycle.
+A decisão final (corrigir/aceitar/suprimir/defer) é sempre humana e rastreável - ver **US-12** e **US-13** no lifecycle. O que o apetite declarado pode tornar automático é só o *pass/fail* de um gate determinístico, como critério pré-aprovado; a disposição dos *findings* continua humana ([«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-regras)).
 
 ### P2 - Evidência tem de ser reprodutível sem IA {#p2---evidência-tem-de-ser-reprodutível-sem-ia}
 Qualquer finding confirmado tem de poder ser reproduzido por:

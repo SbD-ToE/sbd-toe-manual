@@ -93,7 +93,7 @@ Quando módulos são:
 devem aplicar-se **regras reforçadas**:
 
 * validação semântica do impacto do módulo (recursos, permissões, exposição);
-* revisão humana obrigatória antes de aprovação;
+* revisão humana obrigatória antes de aprovação (a publicação de uma versão de um módulo partilhado é classe sensível e fica em apetite AP1 em qualquer caso, [«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis));
 * evidência explícita de decisão (quem aprovou, porquê, para que ambientes).
 
 > Este controlo evita que **erros sistemáticos ou defaults inseguros** se propaguem automaticamente.

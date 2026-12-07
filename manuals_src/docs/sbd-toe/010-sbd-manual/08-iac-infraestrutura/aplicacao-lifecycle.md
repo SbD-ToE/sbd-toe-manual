@@ -333,7 +333,8 @@ Ficheiro `NAMING.md`, logs de Git com commits estruturados, tags e releases no r
 ### US-06 - Revisão formal de plan antes de apply {#us-06---revisão-formal-de-plan-antes-de-apply}
 
 **Contexto.**  
-O `terraform plan` (ou equivalente) deve ser revisto e aprovado antes de qualquer aplicação. Isso permite validar impacto, detectar alterações inesperadas e associar a change request.
+O `terraform plan` (ou equivalente) deve ser revisto e aprovado antes de qualquer aplicação. Isso permite validar impacto, detectar alterações inesperadas e associar a change request.  
+A aprovação humana de cada plan é a regra do apetite AP1. Com apetite AP2 ou AP3 declarado e a sua preparação, um plan fora das classes sensíveis que passa a política como código aplica-se sem aprovação por plan; IAM, rede, `destroy` e módulos partilhados ficam sempre aqui ([Política 22 §2](/sbd-toe/assets/policies/policy-aprovacao-plan-iac#2-âmbito-e-obrigatoriedade); [«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-regras)).
 
 :::userstory
 **História.**  
@@ -853,7 +854,8 @@ Em síntese, **IaC é software** - e deve ser tratado com o mesmo rigor, visibil
 ### US-15 - Separação de funções (SoD) e controlo de execução de `apply` {#us-15---separação-de-funções-sod-e-controlo-de-execução-de-apply}
 
 **Contexto.**  
-Em IaC, `apply` é a ação de maior impacto: cria, altera ou destrói recursos reais. Para reduzir risco operacional e evitar abuso (incluindo por automatismos), é necessário aplicar **separação de funções** e controlo explícito de quem pode executar.
+Em IaC, `apply` é a ação de maior impacto: cria, altera ou destrói recursos reais. Para reduzir risco operacional e evitar abuso (incluindo por automatismos), é necessário aplicar **separação de funções** e controlo explícito de quem pode executar.  
+Com apetite AP2 ou AP3 declarado, a aprovação pode ser a das regras de política como código ao abrigo das quais o pipeline aplica (Política 22 §2); a separação mantém-se: quem aprova as regras não é o autor nem o executor, e um agente nunca aprova ([«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-invariantes)).
 
 :::userstory
 **História.**  

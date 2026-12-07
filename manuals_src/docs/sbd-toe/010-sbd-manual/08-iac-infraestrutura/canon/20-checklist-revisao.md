@@ -30,7 +30,7 @@ Este checklist aplica-se a todos os projetos de **Infraestrutura como Código (I
 | Os módulos usam versão fixa ou hash (sem `latest`/`main`), de fontes em allowlist (L2–L3; recomendada em L1), com proveniência/integridade verificada? (`IAC-004`) | ☐           |
 | Existe histórico versionado com tags semânticas e notas por release? (`IAC-005`) | ☐           |
 | As convenções de naming/tagging/layout são validadas automaticamente e os recursos sem tags obrigatórias são rejeitados? (`IAC-006`) | ☐           |
-| Cada `apply` ocorre apenas após aprovação humana registada sobre o `plan` anexado ao PR, sem `apply` manual fora do pipeline? (`IAC-007`) | ☐           |
+| Cada `apply` ocorre apenas após aprovação humana registada sobre o `plan` anexado ao PR, sem `apply` manual fora do pipeline? (`IAC-007`; em apetite AP2/AP3, ou ao abrigo das regras de política aprovadas, Política 22 §2) | ☐           |
 | É possível rastrear, para qualquer recurso, o ficheiro IaC, o ambiente e o pipeline de origem? (`IAC-008`) | ☐           |
 | O enforcement de policy-as-code é bloqueante em pre-merge e pre-apply, com policy versionada e logs de bloqueio? (`IAC-009`) | ☐           |
 | Os artefactos `plan`/manifests são versionados com hash, com integridade confirmada antes do `apply` e sem reutilização entre ambientes? (`IAC-010`) | ☐           |

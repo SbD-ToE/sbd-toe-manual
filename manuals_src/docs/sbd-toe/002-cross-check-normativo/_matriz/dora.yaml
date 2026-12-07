@@ -12069,7 +12069,9 @@ itens:
   confianca: alta
   aplicavel_desde: '2025-01-17'
   substitui: [EXT-DORA-OBL-8-15]
-  nota: null
+  nota:
+    pt: Com apetite AP3 declarado (anexo de automatismos, «Apetite»), a aprovação antes da utilização e após manutenção é a aprovação humana, nominal e registada, dos critérios determinísticos ao abrigo dos quais a pipeline promove, e cada promoção regista o critério aplicado e a evidência avaliada (CIC-011). Nas entidades sujeitas ao DORA, o apetite por omissão é AP2, em que uma pessoa aprova a release; o AP3 exige uma avaliação de conformidade documentada que mostre que esses critérios cumprem o teste e a aprovação exigidos por este artigo e que quem os aprova é independente de quem pede e de quem aplica a alteração (art. 17.º, n.º 1, al. b)).
+    en: With declared appetite AP3 (automation annex, «Appetite»), approval before use and after maintenance is the human, named and recorded approval of the deterministic criteria under which the pipeline promotes, and each promotion records the criterion applied and the evidence assessed (CIC-011). In entities subject to DORA, the default appetite is AP2, in which a person approves the release; AP3 requires a documented compliance assessment showing that those criteria meet the testing and approval this Article requires and that whoever approves them is independent of whoever requests and whoever implements the change (Article 17(1)(b)).
 - id: DORA-RTS1774-16-2-p2
   acto_fonte: 32024R1774
   referencia:
@@ -16111,7 +16113,9 @@ itens:
   confianca: alta
   aplicavel_desde: '2025-01-17'
   substitui: []
-  nota: null
+  nota:
+    pt: Com apetite AP3 declarado (anexo de automatismos, «Apetite»), a aprovação antes da primeira utilização é a aprovação humana, nominal e registada, dos critérios determinísticos ao abrigo dos quais a pipeline promove, e cada promoção regista o critério aplicado e a evidência avaliada (CIC-011). Nas entidades sujeitas ao DORA, o apetite por omissão é AP2, em que uma pessoa aprova a release; o AP3 exige uma avaliação de conformidade documentada que mostre que esses critérios cumprem o teste e a aprovação exigidos por este artigo e que quem os aprova é independente de quem pede e de quem aplica a alteração (art. 17.º, n.º 1, al. b)).
+    en: With declared appetite AP3 (automation annex, «Appetite»), approval before first use is the human, named and recorded approval of the deterministic criteria under which the pipeline promotes, and each promotion records the criterion applied and the evidence assessed (CIC-011). In entities subject to DORA, the default appetite is AP2, in which a person approves the release; AP3 requires a documented compliance assessment showing that those criteria meet the testing and approval this Article requires and that whoever approves them is independent of whoever requests and whoever implements the change (Article 17(1)(b)).
 - id: DORA-RTS1774-37-c
   acto_fonte: 32024R1774
   referencia:

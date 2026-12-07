@@ -117,7 +117,7 @@ Release Management é o processo de **preparação, aprovação, distribuição 
 ## ✅ Boas práticas {#-boas-práticas}
 
 - Integrar segurança no processo de release (shift-left + shift-right);
-- Exigir aprovação explícita para releases em produção;
+- Exigir aprovação explícita para releases em produção; em apetite AP3, a aprovação é a dos critérios de promoção ([«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-regras));
 - Evitar releases manuais fora do processo documentado;
 - Documentar todos os passos, alterações e decisões;
 - Garantir testes de rollback e fallback antes do go-live;

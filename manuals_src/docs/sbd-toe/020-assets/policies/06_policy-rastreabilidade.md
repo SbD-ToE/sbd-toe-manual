@@ -98,7 +98,7 @@ commit SHA → execução de pipeline → artefacto produzido → release tag �
 - [ ] ID de correlação único por execução de pipeline
 - [ ] Relatórios de segurança (SAST, DAST, SCA) arquivados como artefactos do pipeline com referência ao commit
 - [ ] Logs de pipeline retidos conforme tabela acima
-- [ ] Promoções a produção associadas a aprovação humana rastreável (nome, timestamp, contexto)
+- [ ] Promoções a produção associadas a aprovação humana rastreável (nome, timestamp, contexto); em apetite AP3, à aprovação dos critérios ao abrigo dos quais a pipeline promove, com o critério aplicado no registo de cada promoção
 
 ---
 

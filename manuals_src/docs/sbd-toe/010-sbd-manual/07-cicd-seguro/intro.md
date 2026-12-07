@@ -29,7 +29,7 @@ Não basta proteger o código-fonte ou o runtime da aplicação - é o pipeline 
 Por isso, o SbD-ToE estabelece aqui um corpo prescritivo para pipelines: **como devem ser concebidos, governados e auditados para resistirem a ataques, prevenirem falhas e suportarem a confiança organizacional**.
 
 > **Nota canónica (processo moderno).**  
-> Um pipeline pode automatizar execução e produzir sinais (resultados, scores, recomendações), mas **não substitui decisão humana** em ações irreversíveis (promoção, deploy, bypass de gate).  
+> Um pipeline pode automatizar execução e produzir sinais (resultados, scores, recomendações), mas **não substitui decisão humana** em ações irreversíveis (promoção, deploy, bypass de gate). Com apetite AP3 declarado e a sua preparação, a decisão humana numa promoção ou num deploy que o *rollback* automático testado desfaz é a aprovação dos critérios ao abrigo dos quais a pipeline promove; o bypass de gate e o irreversível de facto ficam sempre humanos ([«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite)).  
 > Do mesmo modo, **outputs plausíveis não substituem evidência empírica**: evidência significa execução observável (logs, *run ids*, *exit codes*, artefactos) e rastreabilidade verificável.
 
 ---

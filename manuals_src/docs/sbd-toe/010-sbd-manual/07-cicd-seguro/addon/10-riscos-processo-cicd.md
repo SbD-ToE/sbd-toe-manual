@@ -41,7 +41,7 @@ O CI/CD **pode executar ações**,
 
 Mas **não pode assumir responsabilidade**.
 
-A decisão final sobre qualquer ação irreversível - promoção, deploy, rollback, exposição a utilizadores - é sempre humana, atribuída a um papel explícito e sustentada por evidência verificável.
+A decisão final sobre qualquer ação irreversível - promoção, deploy, rollback, exposição a utilizadores - é sempre humana, atribuída a um papel explícito e sustentada por evidência verificável. Com apetite AP3 declarado, a promoção e o deploy que o *rollback* automático testado desfaz não são irreversíveis para este efeito: decide-os o critério pré-aprovado, e responde quem o aprovou ([«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis)).
 
 ---
 
@@ -133,7 +133,7 @@ um *soft gate* mal definido transforma-se num *hard bypass*.
 ### Mitigações prescritas {#mitigações-prescritas-1}
 
 - Gates devem ser **explícitos, binários e inequívocos**;
-- A decisão final deve exigir **aprovação humana nominal**;
+- A decisão final deve exigir **aprovação humana nominal**; em AP3, a aprovação nominal é a dos critérios;
 - Deve existir distinção formal entre:
   - sinal automático;
   - decisão de promoção.
@@ -256,7 +256,7 @@ A ausência de um responsável humano explícito destrói a noção de não-rep�
 
 ### Mitigações prescritas {#mitigações-prescritas-4}
 
-- Cada promoção deve ter um **owner humano explícito**;
+- Cada promoção deve ter um **owner humano explícito**; em AP3, quem aprovou os critérios ao abrigo dos quais promove;
 - Responsabilidades devem estar associadas a papéis claros;
 - Ações irreversíveis exigem decisão nominativa.
 
@@ -275,7 +275,7 @@ A ausência de um responsável humano explícito destrói a noção de não-rep�
 | Risco | Onde ocorre | Mitigação chave | Evidência exigida |
 |-----|------------|----------------|------------------|
 | R1 | Definição do pipeline | Versionamento explícito | YAML + logs |
-| R2 | Gates de decisão | Aprovação humana | Registo nominal |
+| R2 | Gates de decisão | Aprovação humana (em apetite AP3, dos critérios) | Registo nominal |
 | R3 | Outputs | Execução observável | Artefactos |
 | R4 | Execução | Contenção de contexto | Políticas |
 | R5 | Promoção | Responsabilidade clara | Audit trail |

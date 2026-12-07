@@ -288,7 +288,7 @@ Aplica-se à **versão lançada** (*build* → artefacto → imagem → *deploy*
 3. **Executar o *pipeline* como código**, com *triggers* restritos a fontes autorizadas e *runners* isolados — CI/CD Seguro, `CIC-001`, `CIC-002`, `CIC-006`.
 4. **Assinar e registar proveniência** do artefacto e da imagem: *commit* SHA, *run ID*, assinatura verificada antes de promoção — CI/CD Seguro, `CIC-007`; Containers e Imagens, `CNT-007`, `CNT-008`.
 5. **Aplicar *policy-as-code* e *admission control***: IaC validado antes de *apply* (`IAC-003`, `IAC-007`), *containers* admitidos só por política (`CNT-009`) — Infraestrutura como Código, Containers e Imagens.
-6. **Promover só com proveniência verificada, *gates* passados e aprovação humana** — Deploy Seguro, `DPL-002`, `DPL-003`, `DPL-001`; a separação entre sinal automático e decisão de promoção é explícita (CI/CD Seguro, US-15; Deploy Seguro, US-16).
+6. **Promover só com proveniência verificada, *gates* passados e aprovação humana** — Deploy Seguro, `DPL-002`, `DPL-003`, `DPL-001`; a separação entre sinal automático e decisão de promoção é explícita (CI/CD Seguro, US-15; Deploy Seguro, US-16). Com apetite AP3 declarado e a sua preparação, a aprovação humana é a dos critérios ao abrigo dos quais a pipeline promove ([«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite)).
 7. **Registar o *deploy*** com rastreabilidade *end-to-end* e evidência (Deploy Seguro, `DPL-004`, US-17) e validar em *staging* antes de produção (`DPL-007`).
 8. **Observar em *runtime***: *logging* estruturado e centralizado, eventos críticos, alertas, sinais de saúde, deteção de *drift* — Monitorização e Operações, `OPS-001`, `OPS-002`, `OPS-004`, `OPS-005`, `OPS-015`; Infraestrutura como Código, `IAC-012`.
 9. **Fechar o laço** de vulnerabilidade e de incidente: SBOM → CVE → correção (`DEP-010`); *rollback* testado com SLA (`DPL-005`); reprodutibilidade de incidentes em *runtime* (Deploy Seguro, US-15).
@@ -309,7 +309,7 @@ Aplica-se à **versão lançada** (*build* → artefacto → imagem → *deploy*
 - ***Gate* SCA** com bloqueio por severidade (`DEP-002`) e ***gates* de *pipeline*** bloqueantes antes de promoção (`CIC-004`).
 - **Verificação de assinatura e proveniência** antes de promoção (`CIC-007`, `CNT-007`, `DPL-002`): artefacto sem proveniência verificável é rejeitado.
 - ***Admission control*** (`CNT-009`) e ***plan* aprovado antes de *apply*** (`IAC-007`).
-- **Aprovação humana de *deploy*** para ações irreversíveis (`DPL-001`; `CIC-004`), sem *bypass* automatizado; *bypass* de *gate* só com aprovação formal registada (`CIC-K02`).
+- **Aprovação humana de *deploy*** para ações irreversíveis (`DPL-001`; `CIC-004`), sem *bypass* automatizado (em apetite AP3, a dos critérios, salvo no irreversível de facto); *bypass* de *gate* só com aprovação formal registada (`CIC-K02`).
 - **Janela de observação pós-*deploy*** (`DPL-008`) e **deteção de falha de ingestão de logs** (`OPS-004`): a monitorização que deixa de receber é sinal, não silêncio.
 
 ### Evidência esperada {#evidência-esperada-2}

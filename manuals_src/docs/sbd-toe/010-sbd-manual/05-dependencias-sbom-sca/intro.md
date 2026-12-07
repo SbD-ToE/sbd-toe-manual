@@ -60,7 +60,7 @@ Ligação a outros capítulos:
 - **Proibição de dependências copiadas localmente** (JS, PHP, DLLs, JARs, etc.).
 - **Automação da atualização com avaliação de impacto** (Renovate/Dependabot/afins):
   - PRs automáticos quando o impacto é nulo/baixo (semver *patch*/*minor* compatível, testes verdes),
-  - *handoff* para intervenção humana quando há impacto (major/breaking, APIs alteradas).
+  - *handoff* para intervenção humana quando há impacto (major/breaking, APIs alteradas); com apetite AP2 ou AP3 declarado, nos termos da Política 13 §4.
 
 ---
 

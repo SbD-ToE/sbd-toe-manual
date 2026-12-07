@@ -89,6 +89,6 @@ Estas implicações refletem-se diretamente:
 
 Ao tratar o código como artefacto de proveniência controlada, o desenvolvimento seguro deixa de depender da “qualidade média” das contribuições e passa a depender de **processos robustos e verificáveis**.
 
-Este é o único modelo que escala quando o desenvolvimento se torna rápido, distribuído e assistido por tooling avançado.
+Este modelo mantém-se aplicável quando o desenvolvimento se torna rápido, distribuído e assistido por ferramentas.
 
 ---

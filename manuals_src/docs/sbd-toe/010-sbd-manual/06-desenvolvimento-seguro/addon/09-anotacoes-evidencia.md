@@ -49,7 +49,7 @@ tags: [evidência, anotação, validação, rastreabilidade, SDLC]
    - Preferencialmente antes de blocos de lógica sensível.
 
 3. **Associar anotação à referência formal (requisito, exceção, finding)**
-   - Ex: `@sec:justificado #SEC-EXC-014`, `@sec:reviewed-CWE79`
+   - Ex: `@sec:justificado: SEC-EXC-014` (a sintaxe de exceção usada em todo o capítulo), `@sec:reviewed-CWE79`
 
 4. **Reutilizar comentários nas revisões e reports**
    - As anotações servem de fonte para gerar evidência e relatórios.

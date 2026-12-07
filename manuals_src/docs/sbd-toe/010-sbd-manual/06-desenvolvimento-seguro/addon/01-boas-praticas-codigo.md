@@ -83,7 +83,7 @@ Estas práticas devem estar integradas nas guidelines técnicas da organização
 - Inclusão de *debug code* ou *console logging* em produção
 - Acesso direto a `request` sem validação/sanitização
 - Query strings construídas por concatenação
-- Commit de dependências alteradas sem revisão formal
+- Commit de dependências alteradas sem revisão (a aprovação formal é obrigatória em L2/L3 e recomendada em L1, Política 10 §3.3)
 
 ---
 

@@ -145,7 +145,7 @@ Aplicações que **integram LLMs** (interfaces conversacionais, RAG, agentes com
 - **OWASP LLM Top 10 (2025)** — particularmente LLM01 (Prompt Injection) e LLM02 (Sensitive Information Disclosure); referenciados em Cap. 03 §AI/ML.
 - **MITRE ATLAS** techniques relevantes: `AML.T0051.001` Indirect Prompt Injection, `AML.T0086` Exfiltration via AI Agent Tool Invocation, `AML.T0069.002` System Prompt extraction.
 
-> Estas práticas complementam (não substituem) os requisitos VAL- (input validation) e ENC- (output encoding) do Cap. 02. Em particular, **VAL-008** (codificação de output em renderização anti-XSS) aplica-se a outputs LLM colocados em superfícies renderizadas (HTML, terminal, logs).
+> Estas práticas complementam (não substituem) os requisitos VAL- do Cap. 02 (validação de input e codificação de output). Em particular, **VAL-008** (codificação de output em renderização anti-XSS) aplica-se a outputs LLM colocados em superfícies renderizadas (HTML, terminal, logs).
 
 ## 12. ✅ Criptografia no código {#12--criptografia-no-código}
 

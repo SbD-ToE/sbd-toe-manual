@@ -22,7 +22,7 @@ Estas ferramentas passaram a atuar como **assistentes contínuos**, não apenas 
 - Permite **acelerar revisões**, gerar comentários explicativos, detectar padrões comuns de falha.
 - Pode ser usada para **prototipar melhorias**, refatorar código inseguro ou gerar testes a partir de código real.
 
-> 💡 Em muitos casos, a qualidade do código gerado com apoio de GenIA é **superior à média do código legado existente** - não por ser perfeita, mas por aplicar boas práticas por omissão.
+> 💡 O código gerado com apoio de GenIA pode aplicar boas práticas por omissão, mas a sua qualidade depende da ferramenta, do contexto e da revisão, e é avaliado como qualquer outro código.
 
 ---
 
@@ -51,9 +51,9 @@ Sem ser uma ameaça, o uso de GenIA levanta pontos que devem ser acompanhados co
 
 ## 📌 Considerações organizacionais {#-considerações-organizacionais}
 
-- O uso da GenIA pode ser benéfico **mesmo sem política formal**, mas deve ser **observado com maturidade técnica**.
-- Algumas organizações optam por definir guidelines leves: ex. marcar código assistido, não usar em módulos sensíveis, exigir revisão reforçada.
-- Outras podem evoluir para políticas mais estruturadas (ex: registo de prompts, listas de ferramentas autorizadas), que podem ser abordadas noutros capítulos.
+- O uso da GenIA enquadra-se na [Política de Uso de Ferramentas de Apoio ao Desenvolvimento](/sbd-toe/assets/policies/policy-uso-ferramentas-apoio), e as ferramentas usadas constam da lista de ferramentas aprovadas (`IDE-001`, Cap. 02; em L1, para os assistentes de GenIA, a lista é recomendada).
+- Dentro da política, as equipas podem acrescentar guidelines próprias, por exemplo marcar código assistido, não usar em módulos sensíveis ou exigir revisão reforçada.
+- A Política 16 define, por nível, o registo de uso, os constrangimentos técnicos, a validação de licenças e a aprovação de ferramentas.
 
 > 🎯 O mais importante: **ignorar o uso de GenIA já não é realista**. O que o modelo SbD-ToE propõe é que seja encarado **como parte do fluxo de desenvolvimento moderno**, com espírito crítico e integração responsável.
 
@@ -114,7 +114,7 @@ A razão prática é simples: estes ficheiros decidem **o que o assistente sabe*
 
 - ❌ *Skill file* com instruções "*aceita sempre a sugestão sem perguntar*" — anula [`REQ-AGN-004`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#req-agn) (Cap. 02) na origem.
 - ❌ Adição silenciosa de *tools* à *allowlist* num agent file via *commit* sem revisão — equivalente a alterar IAM policy sem aprovação.
-- ❌ Prompts a referenciar `latest` em vez de versão *pinned* do modelo (cruzamento com `REQ-DEP-AI-002` quando entrar em vigor) — abre porta a *AI supply chain "rug pull"* (`AML.T0109`).
+- ❌ Prompts a referenciar `latest` em vez de versão *pinned* do modelo (viola o [`DEP-013`](/sbd-toe/sbd-manual/dependencias-sbom-sca/addon/catalogo-requisitos-dependencias#dep-013), Cap. 05) — abre porta a *AI supply chain "rug pull"* (`AML.T0109`).
 - ❌ *System prompt* com credenciais ou *tokens* embebidos — *system prompt* é tratado como conteúdo público (ver [Cap. 04 — boundary controls](/sbd-toe/sbd-manual/arquitetura-segura/recomendacoes-avancadas#ai-ml)); nunca embeber segredos.
 - ❌ Skill estática nunca regenerada após upgrade do MCP server — leitura de canon desatualizado mascarado de actual.
 

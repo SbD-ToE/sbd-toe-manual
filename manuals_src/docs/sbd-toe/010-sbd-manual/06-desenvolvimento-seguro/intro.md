@@ -24,10 +24,10 @@ O desenvolvimento é o **coração do ciclo de vida do software**.
 
 Por esse motivo, este capítulo assume um papel **estrutural** no manual: sem práticas consistentes de desenvolvimento seguro, todos os controlos posteriores (CI/CD, testes, IaC, containers ou operações) passam a atuar apenas de forma corretiva ou paliativa.
 
-A evidência empírica é clara. Relatórios como o **Verizon DBIR**, bem como múltiplos estudos académicos e industriais, mostram de forma consistente que uma parte significativa das falhas exploradas tem origem em **más práticas de programação, validação insuficiente ou decisões técnicas não controladas** durante o desenvolvimento.
+Uma parte das falhas exploradas tem origem em **más práticas de programação, validação insuficiente ou decisões técnicas não controladas** durante o desenvolvimento.
 
 A boa notícia é que estas falhas são, em grande medida, **preveníveis**.  
-Através de práticas sistemáticas e auditáveis - como guidelines claras, validações automatizadas, revisões formais, governação de exceções e o uso responsável de ferramentas de apoio ao desenvolvimento - é possível reduzir drasticamente a superfície de erro introduzida nesta fase.
+Através de práticas sistemáticas e auditáveis - como guidelines claras, validações automatizadas, revisões formais, governação de exceções e o uso responsável de ferramentas de apoio ao desenvolvimento - é possível reduzir a superfície de erro introduzida nesta fase.
 
 Neste âmbito, o capítulo cobre também a disciplina de **segredos, parâmetros sensíveis, material criptográfico e configuração protegida** sempre que esses elementos são introduzidos, revistos ou validados em código, PRs, pipelines e artefactos de build. Esta autoridade mantém-se **bounded ao que é decidido e evidenciado no desenvolvimento** e não substitui os capítulos de arquitetura, IaC, deploy, monitorização ou governação.
 
@@ -105,7 +105,7 @@ Aplica-se de forma contínua:
 ## 🎯 Para quê {#-para-quê}
 
 - Prevenir vulnerabilidades na origem  
-- Reduzir drasticamente o custo de correção através da deteção precoce  
+- Reduzir o custo de correção através da deteção precoce  
 - Assegurar rastreabilidade de decisões técnicas e exceções  
 - Demonstrar conformidade em auditorias internas e externas  
 - Sustentar métricas e KPIs de maturidade em segurança aplicacional  

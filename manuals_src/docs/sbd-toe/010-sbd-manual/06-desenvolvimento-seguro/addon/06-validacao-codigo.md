@@ -90,7 +90,7 @@ existe para **disciplinar o processo presente** e reduzir erro sistémico.
 ## Ligação ao ciclo de vida {#ligação-ao-ciclo-de-vida}
 
 Este addon define o **racional técnico** da validação de código.  
-A sua aplicação prática - gates, responsabilidades e artefactos - é descrita no `15-aplicacao-lifecycle.md` do capítulo.
+A sua aplicação prática - gates, responsabilidades e artefactos - é descrita na [aplicação no ciclo de vida](/sbd-toe/sbd-manual/desenvolvimento-seguro/aplicacao-lifecycle) do capítulo.
 
 A validação não substitui outras práticas do manual;  
 funciona como **ponto de convergência** entre desenvolvimento, testes e governação.

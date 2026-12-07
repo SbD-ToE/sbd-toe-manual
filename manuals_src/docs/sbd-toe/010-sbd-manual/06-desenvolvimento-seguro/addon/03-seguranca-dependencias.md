@@ -74,8 +74,8 @@ Este documento define os critérios mínimos para a utilização segura de depen
 
 ## 🚨 Sinais de risco {#-sinais-de-risco}
 
-- Bibliotecas sem manutenção há mais de 1 ano.
-- Pacotes com menos de 10 estrelas e nenhum release oficial.
+- Bibliotecas sem sinais de manutenção nos últimos 12 meses (critério da Política 10 §3.1).
+- Pacotes com pouca adoção e nenhum release oficial.
 - Scripts ou binários incluídos sem validação.
 - Forks privados sem atualização de upstream.
 
@@ -84,7 +84,7 @@ Este documento define os critérios mínimos para a utilização segura de depen
 ## ✅ Como validar {#-como-validar}
 
 - Scans automatizados em cada commit/PR (`dependency-check`, `snyk test`, etc.).
-- Aprovação manual de cada novo pacote.
+- Aprovação formal de cada novo pacote, recomendada em L1 e obrigatória em L2/L3 (Política 10 §3.3).
 - Triggers de bloqueio no pipeline por vulnerabilidade severa.
 - Revisão do changelog e do repositório da dependência.
 
@@ -110,5 +110,5 @@ Este documento define os critérios mínimos para a utilização segura de depen
 
 ---
 
-> 📌 A inclusão de dependências inseguras é uma das causas mais comuns de compromissos aplicacionais.  
+> 📌 A inclusão de dependências inseguras é uma via conhecida de compromisso de aplicações.  
 > O processo de validação deve ser sistemático, rastreável e bloqueante nos casos críticos.

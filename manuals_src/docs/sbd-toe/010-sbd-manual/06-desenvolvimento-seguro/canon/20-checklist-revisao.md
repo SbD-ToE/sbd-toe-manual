@@ -36,7 +36,7 @@ Serve como instrumento de verificação binária e auditável da **adoção prá
 | Os prompts, skill files, agent files e rules são tratados como código (versionados, code review, secret scanning, drift detection, inventário com owner)? | ☐           |
 | O output estruturado de modelos é validado lado-servidor (schema versionado, validação sintáctica e semântica) antes de ser consumido? | ☐           |
 | Existem perfis de qualidade com thresholds de segurança por nível de risco, versionados, com desvios a bloquear o pipeline ou a exigir aprovação? (`DEV-008`) | ☐           |
-| As validações e exceções estão anotadas no código/testes com referência rastreável (`@sec:`) ao requisito ou decisão? (`DEV-009`) | ☐           |
+| As validações e exceções estão anotadas no código/testes com referência rastreável (`@sec:`) ao requisito ou decisão? (`DEV-009`, L3) | ☐           |
 | As evidências de validação (linters, scanners, testes) estão versionadas ou arquivadas, e existe gate de segurança obrigatório antes de cada release? | ☐           |
 | Os controlos implementados estão alinhados com o nível de risco da aplicação (L1–L3) definido no Cap. 01? | ☐           |
 

@@ -23,11 +23,11 @@ Estas políticas garantem que:
 
 | Nome da Política                                  | Obrigatória? | Aplicação                            | Resumo do conteúdo necessário |
 |---------------------------------------------------|--------------|---------------------------------------|-------------------------------|
-| [Política de Padrões de Codificação Segura](/sbd-toe/assets/policies/policy-guidelines-desenvolvimento)         | ✅ Sim       | Todas as equipas de desenvolvimento  | Guia formal com boas práticas, padrões proibidos, regras obrigatórias por stack ou linguagem. |
-| [Política de Validação e Revisão de Código](/sbd-toe/assets/policies/policy-revisao-codigo)         | ✅ Sim       | Todos os repositórios e pipelines     | Requisitos para revisão por pares, uso de linters, tags `@sec:`, rastreabilidade e bloqueios. |
-| [Política de Aprovação de Dependências de Código](/sbd-toe/assets/policies/policy-dependencias)   | ✅ Sim       | Introdução de bibliotecas e pacotes    | Processo formal para aprovar e rastrear dependências externas ou internas reutilizadas. |
-| [Política de Justificação de Exceções Técnicas](/sbd-toe/assets/policies/policy-gestao-excecoes)     | ⚠️ Opcional | Equipa de segurança, tech leads        | Casos aceitáveis de exceção, requisitos de documentação, prazo e aprovação formal. |
-| [Política de Uso Controlado de GenIA em Desenvolvimento](/sbd-toe/assets/policies/policy-uso-ferramentas-apoio) | ⚠️ Opcional | Equipas com acesso a ferramentas GenIA | Critérios para uso de sugestões automáticas (ex: Copilot); validação, anotação de origem, revisão obrigatória. |
+| [Política de Curadoria de Guidelines de Desenvolvimento Seguro](/sbd-toe/assets/policies/policy-guidelines-desenvolvimento)         | ✅ Sim       | Todas as equipas de desenvolvimento  | Guia formal com boas práticas, padrões proibidos, regras obrigatórias por stack ou linguagem. |
+| [Política de Revisão de Código](/sbd-toe/assets/policies/policy-revisao-codigo)         | ✅ Sim       | Todos os repositórios e pipelines     | Requisitos para revisão por pares, checklist de segurança, aprovação rastreável e bloqueios. |
+| [Política de Gestão de Dependências](/sbd-toe/assets/policies/policy-dependencias)   | ✅ Sim       | Introdução de bibliotecas e pacotes    | Processo formal para aprovar e rastrear dependências externas ou internas reutilizadas. |
+| [Política de Gestão de Exceções de Segurança](/sbd-toe/assets/policies/policy-gestao-excecoes)     | ✅ Sim       | Equipa de segurança, tech leads        | Casos aceitáveis de exceção, requisitos de documentação, prazo e aprovação formal. |
+| [Política de Uso de Ferramentas de Apoio ao Desenvolvimento](/sbd-toe/assets/policies/policy-uso-ferramentas-apoio) | ✅ Sim       | Equipas com acesso a ferramentas GenIA | Critérios para uso de sugestões automáticas; validação, anotação de origem, revisão obrigatória. |
 
 ---
 
@@ -52,4 +52,4 @@ Cada política organizacional deve conter, no mínimo:
 - A sua existência e aplicação são **critérios formais de maturidade em desenvolvimento seguro**;
 - Recomenda-se que as políticas sejam acompanhadas de exemplos práticos, checklists e templates reutilizáveis.
 
-> 📁 Templates de políticas poderão ser incluídos como ficheiros `60-*.md` complementares em futuras versões do manual.
+> 📁 As políticas referidas estão publicadas na secção «Políticas Organizacionais» do Manual e servem de base à versão adaptada por cada organização.

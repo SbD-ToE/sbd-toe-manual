@@ -26,7 +26,7 @@ tags: [linters, validação, IDE, pre-commit, segurança, automação]
 
 Este documento define os requisitos mínimos de **validação local e linting de segurança** que devem estar presentes em qualquer projeto ativo.
 
-A aplicação consistente destas validações **reduz significativamente a introdução de erros triviais de segurança** e melhora a rastreabilidade das correções.
+A aplicação consistente destas validações **reduz a introdução de erros triviais de segurança** e melhora a rastreabilidade das correções.
 
 ---
 

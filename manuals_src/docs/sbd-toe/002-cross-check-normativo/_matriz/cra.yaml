@@ -3681,7 +3681,7 @@ itens:
   resposta:
   - tipo: requisito
     alvo: CNT-012
-    niveis: [L3]
+    niveis: [L2, L3]
     ficheiro: 010-sbd-manual/09-containers-imagens/addon/00-catalogo-requisitos.md
     ancora: catálogo-cnt---containers-e-imagens
     citacao:

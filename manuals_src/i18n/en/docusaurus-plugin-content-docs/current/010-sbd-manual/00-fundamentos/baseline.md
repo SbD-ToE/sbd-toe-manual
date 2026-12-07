@@ -95,7 +95,7 @@ Regardless of the risk level, **every application** must implement:
 ---
 
 ### 6️⃣ **Essential Logging and Monitoring** (Ch. 12) {#6️⃣-registo-e-monitorização-essencial-cap-12}
-**What**: Enable minimum logging on every service (authentication events, critical changes, errors). Correlate logs at a central point and monitor for anomalies.
+**What**: Enable minimum logging on every service (authentication events, critical changes, errors). From L2, correlate logs at a central point and monitor for anomalies.
 
 **Why**: Logs are the foundation of incident detection and of regulatory accountability.
 

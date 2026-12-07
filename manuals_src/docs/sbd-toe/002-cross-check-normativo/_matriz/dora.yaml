@@ -906,8 +906,8 @@ itens:
     ficheiro: 010-sbd-manual/00-fundamentos/baseline.md
     ancora: 6️⃣-registo-e-monitorização-essencial-cap-12
     citacao:
-      pt: Correlacionar logs em ponto central e monitorizar anomalias.
-      en: Correlate logs at a central point and monitor for anomalies.
+      pt: A partir de L2, correlacionar logs em ponto central e monitorizar anomalias.
+      en: From L2, correlate logs at a central point and monitor for anomalies.
   - tipo: requisito
     alvo: OPS-005
     niveis: [L2, L3]
@@ -1394,8 +1394,8 @@ itens:
     ficheiro: 010-sbd-manual/00-fundamentos/baseline.md
     ancora: 6️⃣-registo-e-monitorização-essencial-cap-12
     citacao:
-      pt: Correlacionar logs em ponto central e monitorizar anomalias.
-      en: Correlate logs at a central point and monitor for anomalies.
+      pt: A partir de L2, correlacionar logs em ponto central e monitorizar anomalias.
+      en: From L2, correlate logs at a central point and monitor for anomalies.
   - tipo: requisito
     alvo: OPS-001
     niveis: [L1, L2, L3]
@@ -1420,8 +1420,8 @@ itens:
   aplicavel_desde: '2025-01-17'
   substitui: [EXT-DORA-OBL-8-15]
   nota:
-    pt: Baseline obriga a monitorizar anomalias em todos os serviços; alertas automáticos a partir de L2.
-    en: Baseline requires monitoring of anomalies in all services; automatic alerts from L2 onwards.
+    pt: O baseline obriga a registo estruturado e persistido fora da instância em todos os serviços (OPS-001); a correlação central, a monitorização de anomalias e os alertas automáticos aplicam-se a partir de L2.
+    en: The baseline requires structured logging persisted off the instance on every service (OPS-001); central correlation, anomaly monitoring and automatic alerts apply from L2 onwards.
 - id: DORA-9-2
   acto_fonte: 32022R2554
   referencia:
@@ -1712,7 +1712,7 @@ itens:
       en: Logical and physical segmentation between environments
   - tipo: requisito
     alvo: CNT-012
-    niveis: [L3]
+    niveis: [L2, L3]
     ficheiro: 010-sbd-manual/09-containers-imagens/addon/00-catalogo-requisitos.md
     ancora: catálogo-cnt---containers-e-imagens
     citacao:
@@ -1972,8 +1972,8 @@ itens:
     ficheiro: 010-sbd-manual/00-fundamentos/baseline.md
     ancora: 6️⃣-registo-e-monitorização-essencial-cap-12
     citacao:
-      pt: Correlacionar logs em ponto central e monitorizar anomalias.
-      en: Correlate logs at a central point and monitor for anomalies.
+      pt: A partir de L2, correlacionar logs em ponto central e monitorizar anomalias.
+      en: From L2, correlate logs at a central point and monitor for anomalies.
   - tipo: requisito
     alvo: OPS-005
     niveis: [L2, L3]
@@ -3194,8 +3194,8 @@ itens:
     ficheiro: 010-sbd-manual/00-fundamentos/baseline.md
     ancora: 6️⃣-registo-e-monitorização-essencial-cap-12
     citacao:
-      pt: Correlacionar logs em ponto central e monitorizar anomalias.
-      en: Correlate logs at a central point and monitor for anomalies.
+      pt: A partir de L2, correlacionar logs em ponto central e monitorizar anomalias.
+      en: From L2, correlate logs at a central point and monitor for anomalies.
   - tipo: requisito
     alvo: OPS-001
     niveis: [L1, L2, L3]
@@ -3211,7 +3211,9 @@ itens:
   confianca: media
   aplicavel_desde: '2025-01-17'
   substitui: []
-  nota: null
+  nota:
+    pt: Em L1, o baseline exige o registo estruturado e persistido fora da instância (OPS-001); a correlação central e a monitorização de anomalias aplicam-se a partir de L2.
+    en: At L1, the baseline requires structured logging persisted off the instance (OPS-001); central correlation and anomaly monitoring apply from L2 onwards.
 - id: DORA-16-1-c
   acto_fonte: 32022R2554
   referencia:
@@ -11120,7 +11122,7 @@ itens:
       en: Logical and physical segmentation between environments
   - tipo: requisito
     alvo: CNT-012
-    niveis: [L3]
+    niveis: [L2, L3]
     ficheiro: 010-sbd-manual/09-containers-imagens/addon/00-catalogo-requisitos.md
     ancora: catálogo-cnt---containers-e-imagens
     citacao:
@@ -13974,8 +13976,8 @@ itens:
   aplicavel_desde: '2025-01-17'
   substitui: [EXT-DORA-OBL-8-15]
   nota:
-    pt: On-call 24/7 para P1 só em L2/L3.
-    en: 24/7 on-call for P1 only at L2/L3.
+    pt: On-call 24/7 para P1 e os SLAs de primeira resposta da Política 31 §3 só são obrigatórios em L2/L3; em L1, sem on-call, a equipa define e regista o seu SLA de primeira resposta em horário laboral.
+    en: 24/7 on-call for P1 and the first-response SLAs of Policy 31 §3 are mandatory only at L2/L3; at L1, without on-call, the team defines and records its own first-response SLA within business hours.
 - id: DORA-RTS1774-23-2-d
   acto_fonte: 32024R1774
   referencia:
@@ -15573,8 +15575,8 @@ itens:
     ficheiro: 010-sbd-manual/00-fundamentos/baseline.md
     ancora: 6️⃣-registo-e-monitorização-essencial-cap-12
     citacao:
-      pt: Correlacionar logs em ponto central e monitorizar anomalias.
-      en: Correlate logs at a central point and monitor for anomalies.
+      pt: A partir de L2, correlacionar logs em ponto central e monitorizar anomalias.
+      en: From L2, correlate logs at a central point and monitor for anomalies.
   - tipo: requisito
     alvo: OPS-005
     niveis: [L2, L3]

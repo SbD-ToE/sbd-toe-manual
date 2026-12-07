@@ -587,8 +587,8 @@ itens:
   aplicavel_desde: 18.10.2024 (art. 41.º — aplicação das medidas nacionais de transposição)
   substitui: [EXT-NIS2-OBL-21]
   nota:
-    pt: 'Dever da Diretiva (UE) 2022/2555: aplica-se às entidades essenciais e importantes através da transposição nacional (em Portugal, o regime jurídico da cibersegurança que a transpõe); o texto nacional pode concretizar ou acrescentar.'
-    en: 'Obligation under Directive (EU) 2022/2555: it applies to essential entities and important entities through national transposition (in Portugal, the national cybersecurity legal framework that transposes it); the national text may specify or add to it.'
+    pt: 'Dever da Diretiva (UE) 2022/2555: aplica-se às entidades essenciais e importantes através da transposição nacional (em Portugal, o regime jurídico da cibersegurança que a transpõe); o texto nacional pode concretizar ou acrescentar. A avaliação de maturidade da Política 35 §7 só é obrigatória na organização que tem aplicações L3 e é recomendada nas restantes; nestas, a avaliação da eficácia assenta nos KPIs de governação reportados à gestão (GOV-011).'
+    en: 'Obligation under Directive (EU) 2022/2555: it applies to essential entities and important entities through national transposition (in Portugal, the national cybersecurity legal framework that transposes it); the national text may specify or add to it. The maturity assessment in Policy 35 §7 is mandatory only for an organisation that has L3 applications and recommended for the others; for these, the assessment of effectiveness rests on the governance KPIs reported to management (GOV-011).'
 - id: NIS2-21-2-g
   acto_fonte: 32022L2555
   referencia:
@@ -3343,8 +3343,8 @@ itens:
     ficheiro: 010-sbd-manual/00-fundamentos/baseline.md
     ancora: 6️⃣-registo-e-monitorização-essencial-cap-12
     citacao:
-      pt: Correlacionar logs em ponto central e monitorizar anomalias.
-      en: Correlate logs at a central point and monitor for anomalies.
+      pt: A partir de L2, correlacionar logs em ponto central e monitorizar anomalias.
+      en: From L2, correlate logs at a central point and monitor for anomalies.
   falta:
     pt: Análise regular de registos e alarmes automáticos com limiares só obrigatórios em L2/L3.
     en: Regular analysis of logs and automatic alarms with thresholds mandatory only at L2/L3.
@@ -5833,7 +5833,7 @@ itens:
       en: Evidence of network, permission and identity segregation between dev, staging and prod
   - tipo: requisito
     alvo: CNT-012
-    niveis: [L3]
+    niveis: [L2, L3]
     ficheiro: 010-sbd-manual/09-containers-imagens/addon/00-catalogo-requisitos.md
     ancora: catálogo-cnt---containers-e-imagens
     citacao:
@@ -6234,8 +6234,8 @@ itens:
   aplicavel_desde: '7.11.2024 (entrada em vigor: 20.º dia após publicação no JO, art. 16.º; sem data de aplicação diferida)'
   substitui: [EXT-NIS2-OBL-21]
   nota:
-    pt: 'Reg. de Execução (UE) 2024/2690: directamente aplicável desde 7.11.2024, mas apenas às entidades pertinentes do art. 1.º (DNS, registos TLD, nuvem, centros de dados, CDN, serviços geridos e de segurança gerida, mercados em linha, motores de pesquisa, redes sociais, serviços de confiança); para as restantes entidades NIS2 serve de referência de boas práticas.'
-    en: 'Implementing Regulation (EU) 2024/2690: directly applicable since 7.11.2024, but only to the relevant entities of Article 1 (DNS, TLD registries, cloud, data centres, CDN, managed services and managed security services, online marketplaces, search engines, social networks, trust services); for the other NIS2 entities it serves as a good-practice reference.'
+    pt: 'Reg. de Execução (UE) 2024/2690: directamente aplicável desde 7.11.2024, mas apenas às entidades pertinentes do art. 1.º (DNS, registos TLD, nuvem, centros de dados, CDN, serviços geridos e de segurança gerida, mercados em linha, motores de pesquisa, redes sociais, serviços de confiança); para as restantes entidades NIS2 serve de referência de boas práticas. A avaliação de maturidade da Política 35 §7 só é obrigatória na organização que tem aplicações L3 e é recomendada nas restantes; nestas, a avaliação da eficácia assenta nos KPIs de governação reportados à gestão (GOV-011).'
+    en: 'Implementing Regulation (EU) 2024/2690: directly applicable since 7.11.2024, but only to the relevant entities of Article 1 (DNS, TLD registries, cloud, data centres, CDN, managed services and managed security services, online marketplaces, search engines, social networks, trust services); for the other NIS2 entities it serves as a good-practice reference. The maturity assessment in Policy 35 §7 is mandatory only for an organisation that has L3 applications and recommended for the others; for these, the assessment of effectiveness rests on the governance KPIs reported to management (GOV-011).'
 - id: NIS2-IR2690-7.2
   acto_fonte: 32024R2690
   referencia:

@@ -81,7 +81,7 @@ Dar o sign-off de conclusão do onboarding técnico de contractors, que condicio
 Validar a necessidade de cada acesso de contractors e dar feedback pós-projeto.
 
 **User Stories:**
-- [US-19: Revisão Periódica de Acesso: Contractors, Identidades Internas e Contas Privilegiadas (Least Privilege)](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-19) - Least privilege mantido (com Security Champion e DevOps / SRE)
+- [US-19: Revisão Periódica de Acesso: Contractors, Identidades Internas e Contas Privilegiadas (Least Privilege)](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-19---revisão-trimestral-de-acesso-de-contractors-least-privilege) - Least privilege mantido (com Security Champion e DevOps / SRE)
 - [US-20: Feedback Pós-Projeto e Rating de Contractors](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-20---feedback-pós-projeto-e-rating-de-contractors) - Decisões de re-contratação informadas (com Security Champion)
 
 ---

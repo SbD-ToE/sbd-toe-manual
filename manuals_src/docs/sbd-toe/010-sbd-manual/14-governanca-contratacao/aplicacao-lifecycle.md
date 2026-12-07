@@ -817,7 +817,7 @@ Como **AppSec Engineer + Operações (Ops)**, quero **monitorizar continuamente 
 
 ---
 
-### US-19 - Revisão Periódica de Acesso: Contractors, Identidades Internas e Contas Privilegiadas (Least Privilege) {#us-19}
+### US-19 - Revisão Periódica de Acesso: Contractors, Identidades Internas e Contas Privilegiadas (Least Privilege) {#us-19---revisão-trimestral-de-acesso-de-contractors-least-privilege}
 **Contexto.** Contractors e colaboradores ganham acesso inicial, mas permissões acumulam ao longo do tempo ("acesso creep"). Uma conta de administração comprometida vale mais do que muitas contas de utilizador. Sem revisão periódica por tipo de identidade, principle of least privilege é violado.
 
 :::userstory

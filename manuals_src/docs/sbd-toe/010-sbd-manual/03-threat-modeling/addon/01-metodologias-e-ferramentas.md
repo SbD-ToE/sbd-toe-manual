@@ -28,7 +28,7 @@ Fornecer uma visão comparativa e orientada à decisão sobre as principais **me
 | **PASTA**       | Modelação baseada em risco  | Sistemas regulados, críticos, exigência formal   | Alta         | Ameaças mapeadas para risco e controlo |
 | **MITRE ATLAS** | Ameaças adversariais a AI/ML | Sistemas com componentes ML/LLM/agentic         | Média        | Mapping tactics/techniques específicas AI |
 
-> 💡 STRIDE é versátil e o mais amplamente usado. LINDDUN complementa com foco em privacidade. PASTA é adequado para equipas maduras ou contextos regulatórios. MITRE ATLAS é mandatório como complemento (não substituto) em sistemas com componentes AI/ML — ver [§AI/ML](#ai-ml).
+> 💡 STRIDE é versátil e de uso corrente. LINDDUN complementa com foco em privacidade. PASTA é adequado para equipas maduras ou contextos regulatórios. Em sistemas com componentes AI/ML, o MITRE ATLAS é obrigatório como complemento do STRIDE a partir de L2 (`THR-008`) e recomendado em L1 — ver [§AI/ML](#ai-ml).
 
 ---
 
@@ -119,7 +119,7 @@ MITRE ATLAS organiza ameaças adversariais a AI systems em **tactics** (objectiv
 - **Supply Chain Compromise** (`AML.T0010`, com `AML.T0109` AI Supply Chain Rug Pull e `AML.T0110` AI Agent Tool Poisoning) — distribuir artefactos AI maliciosos via canais legítimos (model registries, MCP tools, *skills* de agentes)
 - **Exfiltration via AI Agent Tool Invocation** (`AML.T0086`) — usar capacidades de write do agente AI para exfiltrar dados
 
-Os IDs ATLAS (`AML.*`) referenciados acima são identificadores canónicos navegáveis para análise técnica; cada um corresponde a um item rastreável no [Capítulo 25 — Rastreabilidade](../canon/25-rastreabilidade.md) deste capítulo.
+Os IDs ATLAS (`AML.*`) referenciados acima são identificadores canónicos navegáveis para análise técnica.
 
 ### Boas práticas para threat modeling AI/ML {#boas-práticas-para-threat-modeling-aiml}
 
@@ -190,7 +190,7 @@ Trabalhamos com IDs MITRE ATLAS (`AML.*`) e OWASP LLM Top 10 2025 (`LLM*-2025`);
 5. **Mapear para controlos**: cada *threat* não eliminada gera uma entrada de controlo a aterrar em Cap. 04 (arquitetura), Cap. 07 (CI/CD), Cap. 10 (testes) ou Cap. 12 (monitorização).
 6. **Acoplar ao registo organizacional**: cruzar com o *mandate* do agente (Policy 38) — se uma mitigação não estiver implementada, o agente não opera nesse nível até estar.
 
-> 🧭 Repetimos o exercício sempre que o nível A muda, sempre que uma *tool* é adicionada à allowlist, e sempre que o provider de modelo muda de versão maior (ver `REQ-DEP-AI-002` quando v1.7.0 entrar em vigor).
+> 🧭 O exercício repete-se sempre que o nível A muda, sempre que uma *tool* é adicionada à allowlist e sempre que o provider de modelo muda de versão maior (ver [`DEP-013`](/sbd-toe/sbd-manual/dependencias-sbom-sca/addon/catalogo-requisitos-dependencias#dep-013)).
 
 ---
 
@@ -207,9 +207,9 @@ Trabalhamos com IDs MITRE ATLAS (`AML.*`) e OWASP LLM Top 10 2025 (`LLM*-2025`);
 
 | Documento                    | Relação com este ficheiro                         |
 |------------------------------|---------------------------------------------------|
-| `01-metodologia-base.md`     | Abordagem geral e objetivos do threat modeling    |
-| `03-diagramas-ameacas.md`    | Apoio à criação de DFDs e representação visual    |
-| `07-validacao-ameacas.md`    | Validação e cobertura dos modelos utilizados      |
+| [Introdução do capítulo](../intro) | Abordagem geral e objetivos do threat modeling    |
+| [Exemplo de aplicação STRIDE](../exemplos-aplicacao-stride) | Apoio à criação de DFDs e representação visual    |
+| [Validação e evidência](./validacao-evidencia-threat-modeling) | Validação e cobertura dos modelos utilizados      |
 
 ---
 

@@ -122,7 +122,7 @@ cat threats.json | jq '.[] | select(.criticality == "High")' |
 | `addon/07-mapeamento-threats-requisitos.md` | Alternativa manual ao mapeamento entre ameaças e requisitos |
 | `addon/06-threat-modeling-ci.md` | Validação de threat modeling em pipelines CI/CD           |
 | `25-rastreabilidade.md`    | Rastreabilidade formal com frameworks e requisitos         |
-| `15-aplicacao-lifecycle.md`| Integração com o ciclo de vida do projeto                 |
+| [Aplicação no ciclo de vida](../aplicacao-lifecycle) | Integração com o ciclo de vida do projeto                 |
 
 ---
 

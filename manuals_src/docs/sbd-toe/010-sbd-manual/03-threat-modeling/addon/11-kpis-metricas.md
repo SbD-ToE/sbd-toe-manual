@@ -66,7 +66,7 @@ Os thresholds são cumulativos: L3 inclui todas as obrigações de L1 e L2.
 
 **THR-K01 - Threat model actualizado:** considera-se actualizado um threat model que reflecte a arquitectura actual e foi revisto após a última mudança arquitectural significativa ou no prazo máximo do ciclo definido. A ferramenta é livre (STRIDE manual, IriusRisk, Threat Dragon, Microsoft Threat Modeling Tool); a evidência de revisão é obrigatória.
 
-**THR-K02 - Controlo associado ou risco aceite:** cada ameaça deve ter uma disposição explícita - (a) controlo implementado com referência ao requisito; (b) mitigação em curso com prazo; ou (c) risco aceite formalmente com owner e registo. Ameaças sem disposição são lacunas de processo, não posições de risco consciente.
+**THR-K02 - Controlo associado ou risco aceite:** cada ameaça deve ter uma disposição explícita do `THR-004` (mitigada, aceite, transferida ou excluída). Para este KPI, uma ameaça mitigada conta quando o controlo está implementado com referência ao requisito ou quando a mitigação está em curso com prazo; uma ameaça aceite conta quando o risco foi aceite formalmente com owner e registo; transferida e excluída contam quando a justificação está registada. Ameaças sem disposição são lacunas de processo, não posições de risco consciente.
 
 **THR-K03 - Revisão por AppSec:** a revisão pode ser realizada como parte de um security design review, de uma revisão de ADR, ou de um processo formal de threat model review. O critério é a existência de um revisor com competência de segurança independente do team que produziu o threat model.
 

@@ -70,10 +70,8 @@ Em vez de percentagens rígidas, usar **critérios determinísticos baseados em 
 
 - **L2 (médio risco)**
   - Threat Model **aprovado** (baseline + revisões) para a versão/arquitetura a libertar.
-  - Todas as ameaças “Alta”:
-    - com decisão explícita (mitigar/aceitar/transferir/rejeitar com justificação),
-    - com *owner*,
-    - com evidência de mitigação ou aceitação formal.
+  - Todas as ameaças identificadas com disposição explícita (mitigada, aceite, transferida ou excluída, com justificação) e com *owner*, como exige o `THR-004`.
+  - As ameaças “Alta” com evidência de mitigação ou aceitação formal.
   - Exceções com *sunset* e mitigação compensatória quando aplicável.
 
 - **L3 (alto risco)**
@@ -97,8 +95,8 @@ O *gate* deve produzir evidência verificável:
 **Relação com frameworks**
 | Referência | Domínio | Benefício |
 |---|---|---|
-| SSDF (RV) | Risk Validation | Governação objetiva antes de produção |
-| OWASP SAMM (Verification) | Quality & Release Gating | Critérios *go/no-go* baseados em evidência |
+| SSDF (PO.4) | Critérios para verificações de segurança do software | Governação objetiva antes de produção |
+| OWASP SAMM (Verification) | Verificação baseada em evidência | Critérios *go/no-go* baseados em evidência |
 | OWASP DSOMM (Measurement/Metrics) | Continuous Improvement | Métricas auditáveis e acionáveis |
 
 ---
@@ -131,4 +129,4 @@ Estas práticas elevam maturidade e disciplina operacional quando:
 - há múltiplas equipas/projetos e necessidade de normalização;
 - se pretende controlo sistemático de risco com evidência auditável.
 
-> 📌 Este anexo complementa o `15-aplicacao-lifecycle.md` do capítulo, que define as práticas basilares obrigatórias e a integração no SSDLC.
+> 📌 Este anexo complementa a [aplicação no ciclo de vida](./aplicacao-lifecycle) do capítulo, que define as práticas basilares obrigatórias e a integração no SSDLC.

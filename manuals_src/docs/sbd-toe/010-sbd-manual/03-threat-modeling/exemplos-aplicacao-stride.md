@@ -87,13 +87,13 @@ flowchart TD
 
 | Fonte                   | Destino              | Dados Transmitidos                                  |
 |------------------------|----------------------|-----------------------------------------------------|
-| Browser → auth API     | `email/password` via `POST /login` (HTTPS)               |
-| auth API → DB          | Consulta de utilizador                                  |
-| auth API → JWT Gen     | Pedido de token JWT                                      |
-| JWT Gen → Browser      | JWT (`Authorization: Bearer &lt;token&gt;`)                   |
-| Browser → Backend APIs | Pedido autenticado com JWT                              |
-| Browser → Admin Config | Acesso com JWT a `/admin/config`                        |
-| auth API → SIEM        | (Ausente) - sem logs estruturados                       |
+| Browser                | auth API             | `email/password` via `POST /login` (HTTPS)          |
+| auth API               | DB                   | Consulta de utilizador                              |
+| auth API               | JWT Gen              | Pedido de token JWT                                 |
+| JWT Gen                | Browser              | JWT (`Authorization: Bearer &lt;token&gt;`)         |
+| Browser                | Backend APIs         | Pedido autenticado com JWT                          |
+| Browser                | Admin Config         | Acesso com JWT a `/admin/config`                    |
+| auth API               | SIEM                 | (Ausente) - sem logs estruturados                   |
 
 ---
 
@@ -134,4 +134,4 @@ Este exemplo ilustra um caso típico de arquitectura moderna com:
 > Mesmo em arquitecturas aparentemente simples, o **uso indevido de standards** (ex: JWT sem assinatura) pode introduzir **falhas críticas**.  
 > O uso de uma abordagem estruturada (ex.: STRIDE) e de uma representação explícita dos fluxos (DFD) permite identificar e mitigar ameaças antes da entrada em produção.
 
-Este modelo de ameaça deve ser documentado, versionado e reutilizado noutros serviços com arquitectura idêntica, conforme descrito na secção “♻️ Reutilização de Threat Models”.
+Este modelo de ameaça deve ser documentado, versionado e reutilizado noutros serviços com arquitectura idêntica, conforme descrito na [US-07 do ciclo de vida](./aplicacao-lifecycle#us-07---reutilização-controlada-e-revisão-de-modelos-anteriores) e na Política 08 §10.

@@ -1,7 +1,7 @@
 ---
 id: catalogo-requisitos-threat-modeling
 title: Catálogo de Requisitos de Threat Modeling
-description: Catálogo canónico de requisitos de threat modeling (THR-001 a THR-007), com aplicabilidade por nível de risco e critérios de aceitação para identificação de ameaças, disposição formal, derivação de requisitos e rastreabilidade metodológica.
+description: Catálogo canónico de requisitos de threat modeling (THR-001 a THR-008), com aplicabilidade por nível de risco e critérios de aceitação para identificação de ameaças, disposição formal, derivação de requisitos e rastreabilidade metodológica.
 requirement_class: dominio
 tags: [tipo:catalogo, classe:dominio, tema:threat-modeling, THR, STRIDE, LINDDUN, DFD, ameacas, requisitos, rastreabilidade, L1, L2, L3, auditoria]
 sidebar_position: 0
@@ -58,9 +58,9 @@ Requisitos que garantem que o processo de threat modeling é conduzido com rigor
 ## Notas explicativas {#notas-explicativas}
 
 - **THR-001**: A aplicabilidade a partir de L2 é intencional — o threat modeling é um controlo com custo de execução que deve ser proporcional ao risco. Para L1, práticas de análise informal de risco são suficientes e recomendadas, com uma excepção: havendo dados pessoais, a análise LINDDUN em forma leve é obrigatória (`THR-003`); para L2 e L3, a formalidade é necessária porque a complexidade dos sistemas e o impacto de comprometimento justificam o investimento.
-- **THR-002**: DFDs desactualizados são o vector mais comum de invalidação de threat models em produção. Um sistema que evoluiu sem actualização do DFD tem trust boundaries erradas, fluxos não mapeados e ameaças que o threat model não cobre porque simplesmente desconhece os componentes actuais.
+- **THR-002**: DFDs desactualizados invalidam o threat model em produção. Um sistema que evoluiu sem actualização do DFD tem trust boundaries erradas, fluxos não mapeados e ameaças que o threat model não cobre porque simplesmente desconhece os componentes actuais.
 - **THR-003**: A distinção entre STRIDE e LINDDUN é operacionalmente importante. STRIDE cobre as categorias de ameaça clássicas de segurança (Spoofing, Tampering, Repudiation, Information Disclosure, Denial of Service, Elevation of Privilege); LINDDUN é específico para fluxos de dados pessoais e privacidade — é insuficiente usar apenas STRIDE em sistemas com tratamento de dados pessoais sujeitos ao RGPD ou equivalente. Por isso o LINDDUN é exigido em todos os níveis quando há dados pessoais: uma aplicação interna com dados pessoais e impacto baixo pode ser L1, e o dano ao titular não depende do nível. Em L1, a forma leve basta.
-- **THR-004**: A disposição "excluído" (out of scope) é legítima mas requer justificação rigorosa — não é uma forma de ignorar ameaças inconvenientes. A ausência de disposição documentada é a forma mais comum de threat model formalmente existente mas operacionalmente inútil.
+- **THR-004**: A disposição "excluído" (out of scope) é legítima mas requer justificação rigorosa — não é uma forma de ignorar ameaças inconvenientes. Sem disposição documentada, o threat model existe formalmente mas não orienta nenhum controlo.
 - **THR-005**: A rastreabilidade bidirecional (ameaça→requisito→backlog→validação e validação→backlog→requisito→ameaça) é o que transforma o threat modeling num controlo verificável. Sem ela, o threat model é um documento isolado que não influencia os controlos reais do sistema.
 - **THR-006**: O TTL de 30 dias após trigger é conservador por design. Em contextos L3, o trigger de revisão pode ser mais granular (qualquer PR com impacto em trust boundaries, por exemplo). A integração do threat modeling no ciclo de CI — mesmo que em modo de revisão lightweight — é a prática recomendada para L3.
 - **THR-007**: A revisão independente serve dois propósitos: cobertura de pontos cegos da equipa (que pode ter dificuldade em identificar ameaças em sistemas que conhece profundamente) e como gate de governação formal antes de go-live. A independência pode ser assegurada por equipa AppSec centralizada, por peer review de arquitecto sénior ou por consultoria especializada — o critério é a ausência de conflito de interesse com a entrega.

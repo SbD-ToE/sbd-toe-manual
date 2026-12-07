@@ -17,7 +17,7 @@ A adoção eficaz do Capítulo 03 - Threat Modeling - depende da existência de 
 
 ## 📌 Nota fundamental {#-nota-fundamental}
 
-> ✅ A modelação de ameaças deve ser tratada como uma **atividade obrigatória em aplicações L2 e L3**, com critérios formais definidos por política organizacional.
+> ✅ A modelação de ameaças deve ser tratada como uma **atividade obrigatória em aplicações L2 e L3**, com critérios formais definidos por política organizacional. Em L1, quando a aplicação trata dados pessoais, é obrigatória a análise LINDDUN leve (`THR-003`).
 
 Estas políticas:
 
@@ -33,9 +33,9 @@ Estas políticas:
 
 | Nome da Política                               | Obrigatória | Aplicação                                             | Conteúdo mínimo esperado                                                                 |
 |------------------------------------------------|-------------|--------------------------------------------------------|------------------------------------------------------------------------------------------|
-| [Política de Threat Modeling](/sbd-toe/assets/policies/policy-threat-modeling)                    | ✅ Sim      | Todas as aplicações classificadas como L2 ou L3        | Critérios de obrigatoriedade, momentos de aplicação no ciclo, papéis envolvidos, ferramentas permitidas |
-| [Política de Validação de Modelos de Ameaça](/sbd-toe/assets/policies/policy-threat-modeling)     | ⚠️ Recomendado | Projetos com arquitetura nova ou alterações críticas | Processo de revisão técnica, validação cruzada por segurança, aceitação formal de risco  |
-| [Política de Reutilização de Modelos de Ameaça](/sbd-toe/assets/policies/policy-threat-modeling)  | ⚠️ Recomendado | Organizações com arquiteturas padronizadas           | Critérios para reaproveitamento seguro de modelos anteriores, validação por contexto     |
+| [Política de Threat Modeling](/sbd-toe/assets/policies/policy-threat-modeling)                    | ✅ Sim      | Todas as aplicações classificadas como L2 ou L3, e L1 com dados pessoais (LINDDUN leve, `THR-003`) | Critérios de obrigatoriedade, momentos de aplicação no ciclo, papéis envolvidos, ferramentas permitidas |
+| [Política de Threat Modeling, §6 — Aprovação formal](/sbd-toe/assets/policies/policy-threat-modeling#6-aprovação-formal)     | ⚠️ Recomendado | Projetos com arquitetura nova ou alterações críticas | Processo de revisão técnica, validação cruzada por segurança, aceitação formal de risco  |
+| [Política de Threat Modeling, §10 — Reutilização de modelos anteriores](/sbd-toe/assets/policies/policy-threat-modeling#10-reutilização-de-modelos-anteriores)  | ⚠️ Recomendado | Organizações com arquiteturas padronizadas           | Critérios para reaproveitamento seguro de modelos anteriores, validação por contexto     |
 
 ---
 

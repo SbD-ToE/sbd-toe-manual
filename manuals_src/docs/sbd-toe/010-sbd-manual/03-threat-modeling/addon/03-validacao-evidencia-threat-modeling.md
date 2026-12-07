@@ -33,11 +33,11 @@ Um Threat Model é considerado aceite quando, no mínimo:
 - o contexto do sistema está claramente definido;
 - a arquitetura analisada está identificada e versionada;
 - as principais ameaças foram identificadas e classificadas;
-- cada ameaça tem uma decisão associada:
+- cada ameaça tem uma disposição associada, com o vocabulário do `THR-004`:
   - mitigada,
   - aceite,
   - transferida,
-  - ou rejeitada com justificação.
+  - ou excluída (fora de âmbito) com justificação.
 
 ---
 

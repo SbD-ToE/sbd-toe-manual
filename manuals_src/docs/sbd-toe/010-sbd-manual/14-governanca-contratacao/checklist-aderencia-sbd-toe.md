@@ -230,7 +230,7 @@ Os níveis são cumulativos: L3 inclui todos os itens L2+, que incluem todos os 
 | 9.04 | Existe programa de formação em segurança com trilhos definidos por perfil (developer, QA, DevOps, PO, Tech Lead) | **L1+** | pol-37 |
 | 9.05 | Onboarding de novas pessoas inclui formação em segurança com avaliação mínima de 80% | **L1+** | pol-37 |
 | 9.06 | Existe conjunto de KPIs de segurança definidos com fontes de dados, responsáveis e cadência de recolha (em L1, KPIs mínimos de conformidade e reporte anual) | **L1+** | pol-35 |
-| 9.07 | Fornecedores e terceiros têm due diligence de segurança realizado antes de contrato (política de segurança, gestão de vulnerabilidades, incidentes nos últimos 12 meses) | **L1+** | pol-33 |
+| 9.07 | Fornecedores e terceiros têm due diligence de segurança realizado antes de contrato (política de segurança, gestão de vulnerabilidades, incidentes nos últimos 12 meses) | **L2+** | pol-33 |
 | 9.08 | Contratos com fornecedores incluem cláusulas SbD-ToE (notificação de incidentes, proibição de subcontratação sem aprovação, rescisão por incumprimento) | **L1+** | pol-33 |
 | 9.09 | Offboarding de fornecedores e colaboradores inclui revogação de todos os acessos no próprio dia em saídas planeadas, em ≤ 2 horas em saídas não planeadas e de imediato por causa de segurança | **S** | pol-33 |
 | 9.10 | Fornecedores L3 entregam SBOM por release, com CBOM ou declaração criptográfica, e relatórios de testes de segurança periódicos | **L3** | pol-33 |

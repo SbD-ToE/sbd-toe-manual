@@ -48,7 +48,7 @@ Ser **owner de segurança designado** para aplicações críticas. Executar proc
 - [US-09: Designação formal de owners de segurança por aplicação](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-09---designação-formal-de-owners-de-segurança-por-aplicação) - Responsabilização clara (com Gestão Executiva)
 - [US-15: Preparação Técnica e Validação de Contractors pré-Acesso](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-15---preparação-técnica-e-validação-de-contractors-pré-acesso) - Garantir preparação antes de acesso (com RH / PeopleOps)
 - [US-17: Offboarding Seguro de Contractors e Rescisão de Fornecedores](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-17---offboarding-seguro-de-contractors-e-rescisão-de-fornecedores) - Revogar acesso completamente (com RH / PeopleOps / DevOps / SRE)
-- [US-19: Revisão Periódica de Acesso: Contractors, Identidades Internas e Contas Privilegiadas (Least Privilege)](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-19---revisão-trimestral-de-acesso-de-contractors-least-privilege) - Manter least privilege (com Tech Lead)
+- [US-19: Revisão Periódica de Acesso: Contractors, Identidades Internas e Contas Privilegiadas (Least Privilege)](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-19) - Manter least privilege (com Tech Lead)
 - [US-20: Feedback Pós-Projeto e Rating de Contractors](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-20---feedback-pós-projeto-e-rating-de-contractors) - Informar re-hire (com Tech Lead)
 
 ---

@@ -35,6 +35,8 @@ Os oito indicadores são um **subconjunto curado** dos indicadores técnicos - n
 | 7 | As equipas têm formação em segurança actualizada? | ≥ 80% | ≥ 90% | 100% | Trimestral |
 | 8 | As aplicações críticas foram testadas por uma entidade independente? | - | ≥ 80% | 100% | Semestral |
 
+Os alvos são escolha do Manual, derivados dos indicadores técnicos de cada capítulo; um regime aplicável pode exigir valores mais exigentes.
+
 ---
 
 ## Como ler o semáforo {#como-ler-o-semáforo}
@@ -85,7 +87,7 @@ Sem um responsável identificado, não existe ponto de escalada quando algo corr
 
 **A pergunta:** quantas das nossas aplicações em produção têm falhas de segurança graves conhecidas que ainda não foram corrigidas?
 
-Falhas críticas conhecidas - identificadas publicamente, com base de dados de vulnerabilidades publicada - são o vector mais explorado em ataques. Uma aplicação com uma falha crítica não corrigida está a operar com uma porta aberta cujo endereço é público. Este indicador agrega a exposição em dois vectores: as bibliotecas e componentes de software que as aplicações usam, e as imagens de sistema operativo e runtime em que correm.
+Falhas críticas conhecidas - identificadas publicamente, com base de dados de vulnerabilidades publicada - são um vector de ataque conhecido, porque qualquer atacante pode consultar as mesmas bases de dados. Uma aplicação com uma falha crítica não corrigida está a operar com uma porta aberta cujo endereço é público. Este indicador agrega a exposição em dois vectores: as bibliotecas e componentes de software que as aplicações usam, e as imagens de sistema operativo e runtime em que correm.
 
 **Objectivo:** L1 ≥ 70%, L2 ≥ 90%, L3 = 100% das aplicações sem falhas críticas não mitigadas. Excepções formais documentadas com compensação técnica são admissíveis - falhas sem qualquer registo de tratamento não são.
 
@@ -132,7 +134,7 @@ O tempo que decorre entre um ataque e a sua detecção determina o tamanho do da
 
 Detectar um incidente não resolve o problema - a resposta é que limita o dano. Este indicador mede o tempo entre o alerta e a primeira acção concreta de contenção: isolamento de sistemas, bloqueio de acesso, activação de plano de resposta. Detectar depressa e reagir tarde é tão perigoso como não detectar.
 
-**Objectivo:** L1 ≤ 48 horas, L2 ≤ 4 horas, L3 ≤ 1 hora - para eventos de severidade alta ou crítica.
+**Objectivo:** L1 ≤ 8 horas, L2 ≤ 4 horas, L3 ≤ 1 hora - para eventos de severidade alta ou crítica.
 
 **Leitura conjunta com o indicador 5:** velocidade de detecção alta com velocidade de resposta baixa aponta para falta de capacidade operacional ou de processos de resposta; o problema não é a tecnologia de monitorização, é a organização de resposta a incidentes.
 
@@ -144,7 +146,7 @@ Detectar um incidente não resolve o problema - a resposta é que limita o dano.
 
 **A pergunta:** as pessoas que desenvolvem e operam os sistemas têm conhecimentos de segurança actualizados?
 
-A maioria dos incidentes de segurança tem origem em erro humano - uma configuração errada, um padrão de código inseguro, uma decisão tomada sem conhecimento das implicações. A formação em segurança é o investimento de menor custo e maior impacto na redução deste risco. "Actualizada" significa realizada ou renovada no último ano - formação de há três anos não cobre as ameaças actuais.
+Muitos incidentes de segurança têm origem em erro humano - uma configuração errada, um padrão de código inseguro, uma decisão tomada sem conhecimento das implicações. A formação em segurança é uma das formas de reduzir este risco. "Actualizada" significa realizada ou renovada no último ano - formação de há três anos não cobre as ameaças actuais.
 
 **Objectivo:** L1 ≥ 80%, L2 ≥ 90%, L3 = 100% das equipas com formação actualizada.
 

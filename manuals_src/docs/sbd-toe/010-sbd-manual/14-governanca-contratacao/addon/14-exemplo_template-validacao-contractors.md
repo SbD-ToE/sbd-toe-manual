@@ -201,10 +201,10 @@ Se APROVADO, as seguintes ações são acionadas automaticamente:
 
 | Data | Ação | Owner | Status |
 |------|------|-------|--------|
-| T-14 dias | Sandbox setup + LMS enrollment | DevOps + Training | [ ] Done |
+| T-14 dias | Sandbox setup (L2/L3) + LMS enrollment | DevOps + Training | [ ] Done |
 | T-10 dias | Email de bem-vindo + onboarding info | HR | [ ] Done |
 | T-7 dias | Formação online iniciada | Training Manager | [ ] Done |
-| T-3 dias | Quiz de compreensão (score >80%) | Contractor + AppSec | [ ] Done |
+| T-3 dias | Quiz de compreensão (score ≥ 80%; L2/L3) | Contractor + AppSec | [ ] Done |
 | T-1 dia | Confirmação de conclusão | Security Champion | [ ] Done |
 | T-0 (Dia 1) | Acesso concedido + Onboarding técnico | DevOps | [ ] Done |
 
@@ -230,6 +230,6 @@ Após aprovação neste template, o contractor segue:
 ## 🏁 Notas Finais {#-notas-finais}
 
 - **Este template é obrigatório para L2–L3** e recomendado para L1.
-- **Manter histórico de todas as validações** pela duração do contrato + 1 ano (+ 3 anos em L3), conforme a [Política 33](/sbd-toe/assets/policies/policy-contratacao-segura#8-registo-e-rastreabilidade).
+- **Manter histórico de todas as validações** pela duração do contrato + 1 ano, conforme a [Política 33](/sbd-toe/assets/policies/policy-contratacao-segura#8-registo-e-rastreabilidade).
 - **Revisar este template anualmente** contra políticas de segurança atualizadas.
 - **Escalação:** Se algum campo levanta red flag, contactar CISO antes de aprovação.

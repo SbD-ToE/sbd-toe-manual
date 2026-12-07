@@ -32,12 +32,10 @@ Estas políticas:
 
 | Nome da Política                                     | Obrigatória? | Aplicação                                           | Resumo do conteúdo necessário                                                                    |
 | ---------------------------------------------------- | ------------ | --------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| [Política de Aprovação e Justificação de Exceções](/sbd-toe/assets/policies/policy-gestao-excecoes)     | ✅ Sim        | Projetos com exigências de segurança                | Critérios para submissão, aprovação, validade e reavaliação de exceções.                         |
-| [Política de Responsabilidades de Decisão de Risco](/sbd-toe/assets/policies/policy-rastreabilidade-organizacional)    | ✅ Sim        | Todas as aplicações classificadas por risco         | Definição de owners por domínio, autoridade, registo e rastreabilidade.                          |
-| [Política de Integração e Validação de Terceiros](/sbd-toe/assets/policies/policy-contratacao-segura)      | ✅ Sim        | Fornecedores, outsourcing, contractors              | Processo de onboarding, validação de formação, requisitos contratuais obrigatórios.              |
-| [Política de Requisitos Contratuais de Segurança](/sbd-toe/assets/policies/policy-contratacao-segura)      | ✅ Sim        | Contratação de software, serviços, operação crítica | Requisitos mínimos por tipo de risco, templates e revisão legal obrigatória.                     |
-| [Política de Formação de Aprovadores e Decisores](/sbd-toe/assets/policies/policy-formacao-seguranca)      | ⚠️ Opcional  | Owners de exceções, risco, conformidade             | Exigência de formação atualizada sobre SbD antes de autorizar decisões com impacto de segurança. |
-| [Política de Ciclo de Revisão de Exceções e Contratos](/sbd-toe/assets/policies/policy-gestao-excecoes) | ⚠️ Opcional  | Exceções, contratos, sistemas críticos              | Revalidação obrigatória a cada release ou alteração significativa de risco.                      |
+| [Política de Gestão de Exceções de Segurança](/sbd-toe/assets/policies/policy-gestao-excecoes) (Política 05) | ✅ Sim | Projetos com exigências de segurança | Critérios para submissão, alçadas de aprovação (§6), validade (§7) e reavaliação (§8) de exceções. |
+| [Política de Rastreabilidade Organizacional](/sbd-toe/assets/policies/policy-rastreabilidade-organizacional) (Política 34) | ✅ Sim | Todas as aplicações classificadas por risco | Definição de owners por domínio, autoridade, registo e rastreabilidade. |
+| [Política de Contratação Segura](/sbd-toe/assets/policies/policy-contratacao-segura) (Política 33) | ✅ Sim | Fornecedores, outsourcing, contractors; contratação de software, serviços e operação crítica | Due diligence, cláusulas contratuais mínimas por nível, onboarding e validação de formação de terceiros, reavaliação periódica e offboarding. |
+| [Política de Formação e Capacitação em Segurança](/sbd-toe/assets/policies/policy-formacao-seguranca) (Política 37) | ⚠️ Opcional | Owners de exceções, risco, conformidade | Formação atualizada sobre SbD antes de autorizar decisões com impacto de segurança. |
 
 ---
 

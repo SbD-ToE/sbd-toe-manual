@@ -36,8 +36,11 @@ Este checklist aplica-se a **projetos, aplicações ou contratos** com impacto t
 | A aplicação consta da matriz de controlo das práticas SbD-ToE e as políticas organizacionais relevantes estão formalmente aprovadas e auditadas? | ☐           |
 | Os contratos com provedores de modelos de IA incluem data retention, training opt-out, localização RGPD (Art. 44–49), audit rights, SLA de notificação de mudanças e conformidade com o AI Act art. 53.º (e art. 55.º, se o modelo tiver risco sistémico) quando GPAI, constando o provedor da lista aprovada (`DEP-014`)? | ☐           |
 | Existe processo formal de offboarding seguro (revogação de acesso, recuperação de ativos, rotação de segredos) e os decisores têm formação SbD válida nos últimos 12 meses (Cap. 13)? | ☐           |
-| Os terceiros completam onboarding técnico e formação obrigatória (por perfil, com quiz e sandbox) com *sign-off* registado **antes** de acesso a sistemas, sendo o registo rastreável e retido conforme regulação (`GOV-013`)? | ☐           |
+| Os terceiros completam onboarding técnico e formação obrigatória (por perfil, com quiz de 80% e sandbox de prática, que pode ser partilhado) com *sign-off* registado **antes** de acesso a sistemas, sendo o registo rastreável e retido conforme regulação (`GOV-013`, L2/L3; em L1 recomendado, com o termo de responsabilidade obrigatório)? | ☐           |
 | O acesso de contractors ativos é revisto periodicamente (semestral L1 / trimestral L2–L3) com validação de necessidade, remoção de acesso excessivo no próprio dia, revisão assinada e mudanças em *audit trail* (`GOV-014`)? | ☐           |
+| Existe política de divulgação coordenada de vulnerabilidades publicada, com canal de receção de relatos externos e prazos de acusação e avaliação definidos? (`GOV-015`) | ☐           |
+| O acesso privilegiado e de administração aos sistemas de suporte usa contas dedicadas e individuais, com autenticação multifator e registo das ações, e com os reforços do nível (just-in-time e break-glass em L2; PAM em L3)? (`GOV-016`) | ☐           |
+| Cada identidade com acesso é única e associada a uma pessoa ou responsável, com concessão, alteração e retirada registadas e a retirada nos prazos da Política 33 §7.2? (`GOV-017`) | ☐           |
 
 ---
 

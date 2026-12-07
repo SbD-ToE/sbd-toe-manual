@@ -106,7 +106,7 @@ Location: /archive/offboarded/{contractor-name}/{date}/
 
 ## 🔐 OFFBOARDING EXECUTION (T+0 DATA DE TÉRMINO) {#-offboarding-execution-t0-data-de-término}
 
-### 4. Revogação de Acesso Técnico (no próprio dia de T+0) {#4-revogação-de-acesso-técnico-24h-após-t0}
+### 4. Revogação de Acesso Técnico (no próprio dia de T+0) {#4-revogação-de-acesso-técnico-no-próprio-dia-de-t0}
 
 **Timeline:** Começar revogação entre T+0 (fim de expediente) e T+1 (manhã)
 
@@ -359,7 +359,7 @@ Se qualquer uma das seguintes ocorrer, **ESCALATE IMEDIATAMENTE**:
 ### A. Rescisão Imediata (por Causa) {#a-rescisão-imediata-por-causa}
 
 ```
-Diferença: Sem avisos, revogação no mesmo dia
+Diferença: Sem avisos, revogação imediata, prioritária antes de qualquer outro procedimento (Política 33 §7.2)
 
 [ ] Security incident confirmado
 [ ] Violação de política de segurança
@@ -420,7 +420,7 @@ Offboarding é considerado **COMPLETO** quando:
 - [Offboarding - US-17](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-17---offboarding-seguro-de-contractors-e-rescisão-de-fornecedores)
 - [Feedback Pós-Projeto - US-20](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-20---feedback-pós-projeto-e-rating-de-contractors)
 - [Template de Validação](./template-validacao-contractors)
-- [Política de Confidencialidade Pós-Término] (link interno)
+- Obrigações de confidencialidade pós-término: cláusula de confidencialidade do contrato ([Política 33 §4.1](/sbd-toe/assets/policies/policy-contratacao-segura#41-cláusulas-universais-todos-os-níveis))
 
 ---
 

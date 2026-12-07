@@ -85,6 +85,8 @@ Cada camada do funil é o denominador da camada seguinte. A diferença entre cam
 
 ## Dimensões transversais {#dimensões-transversais}
 
+Os thresholds das dimensões transversais são escolha do Manual; um regime aplicável ou a própria organização pode fixar valores mais exigentes.
+
 ### T-01 - Cobertura de Controlos {#t-01---cobertura-de-controlos}
 
 **Definição:** percentagem de aplicações, por nível de risco (L1/L2/L3), que têm os controlos obrigatórios de cada domínio aplicados e verificados.
@@ -211,7 +213,7 @@ Cada camada do funil é o denominador da camada seguinte. A diferença entre cam
 | Indicador composto | Threshold L1 | Threshold L2 | Threshold L3 |
 |-------------------|:------------:|:------------:|:------------:|
 | % aplicações com SBOM actualizado | ≥ 50% | ≥ 90% | 100% |
-| % contratos L2/L3 com cláusulas de segurança | ≥ 80% | 100% | 100% |
+| % contratos L2/L3 com cláusulas de segurança | - | 100% | 100% |
 | % fornecedores L3 com validação semestral | - | - | 100% |
 | % imagens de produção assinadas e verificadas | - | ≥ 70% | 100% |
 | # dependências EOL sem mantedor activo em produção | ≤ 5 | ≤ 2 | = 0 |
@@ -331,6 +333,6 @@ O dashboard executivo é uma vista condensada das seis dimensões, orientada à 
 | Cap. 09 `addon/11-kpis-metricas.md` | Indicadores CNT → T-01, T-03, T-05 |
 | Cap. 10 `addon/15-kpis-metricas.md` | Indicadores TST → T-01, T-03 |
 | Cap. 11 `addon/10-kpis-metricas.md` | Indicadores DPL → T-01, T-02 |
-| Cap. 12 `addon/07-metricas-indicadores.md` | Indicadores OPS → T-03 |
+| Cap. 12 `addon/11-kpis-metricas.md` | Indicadores OPS → T-03 |
 | Cap. 13 `addon/11-kpis-metricas.md` | Indicadores TRN → T-04 |
 | `addon/00-catalogo-requisitos.md` | Requisitos GOV-011 (KPIs definidos e reportados) |

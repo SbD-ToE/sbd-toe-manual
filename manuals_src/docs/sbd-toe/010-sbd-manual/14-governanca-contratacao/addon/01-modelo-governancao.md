@@ -61,7 +61,7 @@ Cada decisão deve incluir:
 - Identificação da aplicação, risco e controlos;
 - Justificação técnica e organizacional;
 - Responsável pela decisão (nome e função);
-- Validade (temporária ou permanente);
+- Validade, com data de expiração dentro do TTL da [Política 05 §7](/sbd-toe/assets/policies/policy-gestao-excecoes#7-prazos-máximos-de-validade-ttl) (90 dias é o tecto absoluto);
 - Referência à evidência (scanner, revisão, formulário de exceção).
 - Identificação de processos ou mecanismos técnicos envolvidos na execução da decisão, quando aplicável.
 
@@ -105,7 +105,7 @@ Cada decisão deve incluir:
 
 | Documento / Capítulo         | Relação com este modelo                             |
 |------------------------------|-----------------------------------------------------|
-| Capítulo 01 - Gestão de Risco | Ponto de partida: classificação de risco           |
+| Capítulo 01 - Classificação da Criticidade Aplicacional | Ponto de partida: classificação de risco           |
 | Capítulo 02 - Requisitos     | Define os requisitos aplicáveis por nível           |
 | Capítulo 06 - Desenvolvimento Seguro | Implica validações formais                     |
 | addon/06-validacao-continuada.md | Aplica a lógica de reavaliação e exceções        |

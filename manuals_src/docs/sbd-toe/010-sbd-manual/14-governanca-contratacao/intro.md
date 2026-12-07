@@ -141,7 +141,7 @@ defensável e sustentável**.
 | [Política de Gestão de Exceções de Segurança](/sbd-toe/assets/policies/policy-gestao-excecoes) | Sim | AppSec Engineer + Gestão Executiva | Fluxo formal de pedido, aprovação e prazo |
 | [Política de Contratação Segura](/sbd-toe/assets/policies/policy-contratacao-segura) | Sim | Jurídico + Procurement | Cláusulas SbD-ToE, validação contínua |
 | [Política de Rastreabilidade Organizacional](/sbd-toe/assets/policies/policy-rastreabilidade-organizacional) | Sim | GRC / Compliance | Registo centralizado, dashboards |
-| [Política de Contratação Segura — Auditoria de Fornecedores](/sbd-toe/assets/policies/policy-contratacao-segura) | Recomendado | Procurement + AppSec Engineer | Auditorias periódicas de segurança |
+| [Política de Contratação Segura — Reavaliação de fornecedores (§6)](/sbd-toe/assets/policies/policy-contratacao-segura#6-monitorização-de-conformidade-de-fornecedores-activos) | Sim; direito formal de auditoria em L3 | Procurement + AppSec Engineer | Reavaliação periódica e auditorias de segurança |
 | [Política de KPIs de Governação de Segurança](/sbd-toe/assets/policies/policy-kpis-governacao) | Sim | GRC / Compliance + Gestão Executiva | Métricas, relatórios, objetivos |
 
 Na versão impressa, consultar o **Anexo de Políticas Organizacionais do manual**,

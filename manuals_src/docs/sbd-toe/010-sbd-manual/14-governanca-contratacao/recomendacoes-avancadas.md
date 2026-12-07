@@ -13,7 +13,7 @@ Este ficheiro inclui práticas que reforçam a governança da segurança aplicac
 
 ---
 
-## 🏢 1. Governança distribuída com controlo central {#-1-governaça-distribuída-com-controlo-central}
+## 🏢 1. Governança distribuída com controlo central {#-1-governança-distribuída-com-controlo-central}
 
 * Definição de *owners* de segurança por domínio ou unidade organizacional;
 * Modelo federado de exceções, com revisão central (GRC ou AppSec board);
@@ -66,6 +66,6 @@ Este ficheiro inclui práticas que reforçam a governança da segurança aplicac
 
 * Cap. 1 - Modelo de risco e ownership
 * Cap. 2 - Requisitos aplicacionais
-* Cap. 5 - Rastreabilidade e exceções
+* Cap. 5 - Dependências: rastreabilidade de vulnerabilidades e exceções a CVE
 * Cap. 13 - Formação e onboarding
 * `addon/01` a `addon/07` - Processos de governança e contratação

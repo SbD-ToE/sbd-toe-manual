@@ -1,6 +1,6 @@
 ---
 id: controles-logging-centralizado
-title: Controles de Logging Estruturado e Centralizado
+title: Controlos de Logging Estruturado e Centralizado
 sidebar_position: 2
 description: Práticas para garantir logging estruturado, transporte seguro e centralização de eventos operacionais.
 tags: [logging, estruturação, centralização, ECS, transporte seguro]
@@ -65,7 +65,7 @@ Adotar uma convenção como o Elastic Common Schema (ECS) ou formato próprio ba
 | **Assinatura ou hash**            | Verificação de integridade por lote ou ficheiro                  |
 | **Isolamento de função**          | Logging separado da aplicação (ex: forwarder, sidecar, service)  |
 
-> ⚠️ Logs apenas locais são aceitáveis apenas para aplicações L1 - com recolha periódica e justificação documentada.
+> ⚠️ Logs apenas locais não satisfazem o `OPS-001` em nenhum nível: mesmo em L1, os logs persistem fora da instância (por exemplo, por envio periódico para armazenamento central), e a retenção segue a [Política 29 §7](/sbd-toe/assets/policies/policy-logging-estruturado#7-retenção-de-logs).
 
 ---
 

@@ -23,7 +23,7 @@ Os capítulos operacionais implementam o SbD-ToE em contextos técnicos específ
 Monitorizar é muito mais do que recolher dados técnicos.  
 É transformar sinais dispersos em **inteligência acionável** que permite às equipas antecipar riscos, detetar falhas e responder antes que um problema se transforme em incidente grave.  
 
-A experiência mostra-nos que grande parte dos ataques não são descobertos pela sofisticação do adversário, mas pela falta de visibilidade. Casos como o da Equifax ou da Target provaram que **logs estavam lá** - mas eram incompletos, mal estruturados ou simplesmente ignorados.  
+Em incidentes muito estudados, a falha esteve na resposta aos sinais e não na sua ausência. Na Target (2013), os alertas da intrusão foram gerados e não tiveram seguimento (Senado dos EUA, *A "Kill Chain" Analysis of the 2013 Target Data Breach*, 2014); na Equifax (2017), um certificado expirado num equipamento de inspeção de tráfego impediu durante meses a deteção da exfiltração (GAO-18-559, 2018).  
 
 É por isso que frameworks, como o **SSDF**, e regulamentos como a **NIS2** exigem controlos claros de monitorização e resposta. Não basta prevenir: é preciso **detetar e reagir**.  
 
@@ -110,10 +110,7 @@ Exceções a alertas (ex: padrão legítimo mas suspeito) seguem processo formal
    evidence: "link/to/ticket-JIRA-123"
    ```
 
-2. **Aprovador por severidade de alerta**:
-   - CRITICAL: AppSec + IR Lead
-   - HIGH: AppSec Engineer
-   - MEDIUM: IR Analyst
+2. **Aprovador**: o da alçada da [Política 05 §6](/sbd-toe/assets/policies/policy-gestao-excecoes#6-alçadas-de-aprovação-por-nível-e-severidade), por nível e severidade do risco introduzido pela supressão (por exemplo, Medium com o AppSec Engineer; High com o CISO em L3; Critical não aceitável em L3). O IR Lead é consultado nas exceções a alertas críticos.
 
 3. **Validade temporal**: Exceções expiram automaticamente (tectos da Política 05 §7: L1 90 dias; L2 60 dias (Low/Medium) e 30 dias (High); L3 30 dias (Low/Medium) e 14 dias (High); Critical 7 dias com plano de remediação, não aceitável em L3)
 
@@ -191,7 +188,6 @@ Reconhecer estes riscos desde início ajuda a construir sistemas mais robustos.
 - SREs configuram Prometheus/Grafana para alertar sobre degradação de serviço associada a ataques DoS.  
 - O SOC integra SOAR para bloquear automaticamente IPs maliciosos ou fazer rotate de credenciais comprometidas.  
 
-Estes exemplos ilustram que monitorização não é abstrata: são práticas já aplicadas em milhares de organizações e exigidas por reguladores.
 
 ---
 
@@ -228,7 +224,7 @@ A segurança não termina no deploy: prolonga-se em runtime através da visibili
 - Sem SLAs → não há compromisso de resposta.  
 - Sem IRP → não há ação coordenada.  
 
-Este capítulo é **basilar** porque traduz segurança em capacidade de **detetar, reagir e aprender**. É aqui que a teoria se transforma em prática viva, todos os dias, em produção.
+Este capítulo é **operacional** porque traduz segurança em capacidade de **detetar, reagir e aprender**. É aqui que a teoria se transforma em prática viva, todos os dias, em produção.
 
 ---
 
@@ -239,7 +235,7 @@ Este capítulo é **basilar** porque traduz segurança em capacidade de **deteta
 | [Política de Logging Estruturado](/sbd-toe/assets/policies/policy-logging-estruturado) | Sim | Dev + DevOps | Logs normalizados e centralizados |
 | [Política de Monitorização de Segurança](/sbd-toe/assets/policies/policy-monitorizacao-seguranca) | Sim | AppSec + SRE | Métricas críticas, dashboards e thresholds |
 | [Política de Gestão de Alertas](/sbd-toe/assets/policies/policy-gestao-alertas) | Sim | Operações (Ops) + AppSec | Alertas críticos com SLA definido |
-| [Política de Integração com IRP](/sbd-toe/assets/policies/policy-irp) | Sim | Operações (Ops) + GRC | Playbooks documentados e rastreabilidade |
+| [Política de Integração com IRP](/sbd-toe/assets/policies/policy-irp) | Sim em L2/L3; recomendada em L1 | Operações (Ops) + GRC | Playbooks documentados e rastreabilidade |
 | [Política de KPIs de Governação de Segurança](/sbd-toe/assets/policies/policy-kpis-governacao) | Recomendado | GRC | Revisão periódica de MTTD e MTTR |
 
 Na versão impressa, consultar o **Anexo de Políticas Organizacionais do manual**, onde estas políticas estão consolidadas transversalmente.

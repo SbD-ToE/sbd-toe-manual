@@ -27,22 +27,24 @@ Serve como instrumento de verificação binária e auditável da **adoção prá
 |-----------------------------------------------------------------------------------------------------------------|-------------|
 | Todos os componentes em produção emitem logs estruturados (JSON/CEF/ECS) persistidos fora da instância, com os campos mínimos normalizados e sem dados sensíveis em claro? (`OPS-001`) | ☐           |
 | Existe catálogo de eventos críticos de segurança por aplicação, com evidência de que são gerados e retidos, e os domínios de monitorização mapeados? (`OPS-002`) | ☐           |
-| A integridade dos logs está protegida (retenção WORM, acesso restrito e auditado, assinatura/hash, função de logging isolada)? | ☐           |
-| Existe política de retenção de logs por tipo e contexto regulatório, com retenção mínima cumprida e arquivo/purga auditável? (`OPS-003`) | ☐           |
-| Os logs são centralizados num SIEM com ingestão verificável, transporte TLS+autenticação, buffering no forwarder e deteção/alerta de falhas de ingestão? (`OPS-004`) | ☐           |
-| Os eventos são normalizados para esquema comum com tagging por aplicação/ambiente e timestamps UTC sincronizados por NTP? | ☐           |
-| Existem regras de alerta automáticas para os eventos críticos, com thresholds documentados e testadas antes de ativação? (`OPS-005`) | ☐           |
-| Os falsos positivos são documentados com causa e as condições revistas periodicamente, e cada alerta crítico tem runbook associado? | ☐           |
-| Existe SLA de resposta a alertas (time-to-acknowledge e time-to-resolve) definido por severidade? (`OPS-006`) | ☐           |
-| Existe integração com o processo de gestão de incidentes (IRP/SOAR), com evidência de ativação de playbooks num incidente ou exercício? (`OPS-007`) | ☐           |
-| Os alertas são correlacionados entre múltiplas fontes por regras ativas no SIEM, com deteção comportamental e baseline para as fontes críticas? (`OPS-008`/`OPS-009`) | ☐           |
-| As regras de deteção declaram as técnicas MITRE ATT&CK que cobrem, com a versão ATT&CK em uso registada? | ☐           |
-| As métricas de MTTD e MTTR são medidas e reportadas, com dashboards atualizados e evidência de melhoria contínua? (`OPS-010`) | ☐           |
-| A priorização de remediação aplica EPSS e KEV sobre os SLAs por severidade, mantendo o SLA por severidade como piso? | ☐           |
+| A integridade dos logs está protegida: protegidos contra alteração e com acesso restrito em todos os níveis; WORM e assinatura/hash obrigatórios em L3 e recomendados em L2 (Política 29 §8)? | ☐           |
+| Existe política de retenção de logs por tipo e contexto regulatório, com retenção mínima cumprida e arquivo/purga auditável? (`OPS-003`, L2/L3) | ☐           |
+| Os logs são centralizados num SIEM com ingestão verificável, transporte TLS+autenticação, buffering no forwarder e deteção/alerta de falhas de ingestão? (`OPS-004`, L2/L3) | ☐           |
+| Os eventos são normalizados para esquema comum com tagging por aplicação/ambiente e timestamps UTC sincronizados por NTP? (L2/L3) | ☐           |
+| Existem regras de alerta automáticas para os eventos críticos, com thresholds documentados e testadas antes de ativação? (`OPS-005`, L2/L3) | ☐           |
+| Os falsos positivos são documentados com causa e as condições revistas periodicamente, e cada alerta crítico tem runbook associado? (L2/L3; Política 31 §4) | ☐           |
+| Existe SLA de resposta a alertas (time-to-acknowledge e time-to-resolve) definido por severidade? (`OPS-006`, L2/L3) | ☐           |
+| Existe integração com o processo de gestão de incidentes (IRP/SOAR), com evidência de ativação de playbooks num incidente ou exercício? (`OPS-007`, L2/L3) | ☐           |
+| Os alertas são correlacionados entre múltiplas fontes por regras ativas no SIEM, com deteção comportamental e baseline para as fontes críticas? (`OPS-008`/`OPS-009`, L3) | ☐           |
+| As regras de deteção declaram as técnicas MITRE ATT&CK que cobrem, com a versão ATT&CK em uso registada? (regras críticas em L2; todas em L3) | ☐           |
+| As métricas de MTTD e MTTR são medidas e reportadas, com dashboards atualizados e evidência de melhoria contínua? (`OPS-010`, L3) | ☐           |
+| A priorização de remediação aplica EPSS e KEV sobre os SLAs por severidade, mantendo o SLA por severidade como piso? (KEV em todos os níveis; EPSS em L2/L3) | ☐           |
 | Os controlos estão ajustados ao nível de risco (L1–L3) com rastreabilidade, e as exceções à monitorização têm justificação, data de fim e controlo compensatório de visibilidade? | ☐           |
 | As ações irreversíveis (purga de logs, desativação de alertas, alteração de baselines) exigem aprovação humana, e o kill-switch de alertas tem limite temporal, notificação obrigatória e RCA antes de reativar? | ☐           |
 | Para serviços críticos L2/L3, existe inventário de serviços com sinal monitorizado de saúde/prontidão/disponibilidade (endpoint de saúde, heartbeat, readiness/liveness probe ou equivalente), alerta accionável e integração com incidente ou rollback quando aplicável? (`OPS-015`) | ☐           |
-| Os sistemas com componentes AI/ML registam inputs/outputs do modelo (com sanitização de PII), drift, anomalias de prompt input e versões de modelo/dataset; cada tool invocation de agente (A1+) gera audit event estruturado no SIEM; existe budget de token spend com kill-switch; e existe deteção de jailbreak/off-policy para A2+? (`OPS-011` a `OPS-014`) | ☐           |
+| Os sistemas com componentes AI/ML registam inputs/outputs do modelo (com sanitização de PII), drift, anomalias de prompt input e versões de modelo/dataset; cada tool invocation de agente (A1+) gera audit event estruturado no SIEM; existe budget de token spend com kill-switch; e existe deteção de jailbreak/off-policy para A2+? (`OPS-011` a `OPS-013` em L2/L3; `OPS-014` em L3) | ☐           |
+| Existem cópias de segurança dos dados e da configuração necessários para repor a aplicação, guardadas fora do sistema de origem, com restauro testado na cadência do nível (anual em L1, semestral em L2, trimestral em L3)? (`OPS-016`) | ☐           |
+| Estão definidos RTO e RPO para a aplicação e documentado o procedimento de recuperação, exercitado anualmente em L3? (`OPS-017`, L2/L3) | ☐           |
 | As práticas estão integradas no ciclo de vida (pipeline, PR, release)? | ☐           |
 
 ---
@@ -53,7 +55,7 @@ Serve como instrumento de verificação binária e auditável da **adoção prá
 - Cada resposta afirmativa deve ser suportada por **evidência objetiva**: regras, dashboards, tickets, configs, capturas de teste;
 - A proporcionalidade deve seguir a [matriz de controlo por risco](/sbd-toe/sbd-manual/monitorizacao-operacoes/addon/matriz-controles-por-risco).
 
-> ⚠️ **Respostas negativas exigem exceção formal aprovada e justificada.**
+> ⚠️ **Uma resposta negativa a um item que o nível da aplicação exige carece de exceção formal aprovada e justificada.** Os itens que o nível não exige registam-se como não aplicáveis.
 
 ---
 

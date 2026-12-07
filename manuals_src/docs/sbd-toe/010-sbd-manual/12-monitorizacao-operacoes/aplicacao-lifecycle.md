@@ -167,7 +167,7 @@ Como **Ops**, quero **configurar alertas críticos com SLAs definidos**, para **
 | Release | Pré go-live: alertas críticos configurados e escalonamento testado | SecOps + DevOps / SRE | Antes do go-live (obrigatório em L2 e L3; recomendado em L1; Política 28 §2 e §5) |
 | Produção | Incidente crítico | Ops + AppSec | Conforme SLA |
 
-**Ligações úteis.** [Formação & Onboarding](/sbd-toe/sbd-manual/formacao-onboarding/intro)
+**Ligações úteis.** [Alertas e Eventos Críticos](/sbd-toe/sbd-manual/monitorizacao-operacoes/addon/alertas-eventos-criticos)
 
 ---
 
@@ -208,7 +208,7 @@ Como **Ops**, quero **integrar alertas com playbooks de resposta a incidentes**,
 | Release | Pré go-live: alerta novo | SecOps | Runbook ligado antes de ativar o alerta (obrigatório em L2/L3; recomendado em L1; Política 31 §4) |
 | Operação | Alerta confirmado | Operações (Ops) | Por severidade, conforme as Políticas 31 e 32 (P1: primeira resposta ≤ 5 min, triagem ≤ 15 min) |
 
-**Ligações úteis.** [Formação & Onboarding](/sbd-toe/sbd-manual/formacao-onboarding/intro)
+**Ligações úteis.** [Integração da Monitorização com Resposta a Incidentes](/sbd-toe/sbd-manual/monitorizacao-operacoes/addon/monitorizacao-operacoes); [Política 32 — Integração com IRP](/sbd-toe/assets/policies/policy-irp)
 
 ---
 
@@ -230,8 +230,8 @@ Como **GRC / Compliance**, quero **medir MTTD e MTTR de incidentes**, para **ava
 
 **Checklist.**  
 - [ ] Métricas definidas  
-- [ ] Cálculo automático  
-- [ ] Relatórios trimestrais  
+- [ ] Em L2/L3: cálculo automático (OPS-006)  
+- [ ] Em L2/L3: relatórios trimestrais (OPS-006; em L3, comparados com ciclos anteriores, OPS-010)  
 
 :::
 
@@ -245,7 +245,7 @@ Como **GRC / Compliance**, quero **medir MTTD e MTTR de incidentes**, para **ava
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
 |------|---------|-------------|-----|
-| Auditoria | Revisão periódica | GRC | Trimestral |
+| Auditoria | Revisão periódica | GRC | Trimestral (L2/L3) |
 
 **Ligações úteis.** [Monitorização & Operações](/sbd-toe/sbd-manual/monitorizacao-operacoes/intro)
 
@@ -265,7 +265,7 @@ Como **AppSec/DevOps**, quero **classificar e mapear domínios de monitorizaçã
 - **Dado** uma aplicação com classificação de risco  
   **Quando** mapeio domínios aplicáveis  
   **Então** defino fontes de dados, ferramentas e retenção para cada domínio  
-- E a cobertura é documentada e validada periodicamente  
+- **E** a cobertura é documentada e validada periodicamente  
 
 **Checklist.**  
 - [ ] Mapeamento de domínios por aplicação  
@@ -282,7 +282,7 @@ Como **AppSec/DevOps**, quero **classificar e mapear domínios de monitorizaçã
 **Proporcionalidade L1–L3.**  
 | L1 | L2 | L3 |
 |----|----|----|
-| Técnica (health e erros básicos) + segurança (eventos críticos) | Técnica + segurança; sinal contínuo de saúde dos componentes críticos (OPS-015) | Completo (técnica, segurança, negócio, conformidade, CI/CD); sinal contínuo de saúde dos componentes críticos (OPS-015) |
+| Técnica (health e erros básicos) + segurança (eventos críticos) | Técnica + segurança + CI/CD (deploys, gates, aprovações; Política 30 §4); sinal contínuo de saúde dos componentes críticos (OPS-015) | Completo (técnica, segurança, negócio, conformidade, CI/CD); sinal contínuo de saúde dos componentes críticos (OPS-015) |
 
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
@@ -308,14 +308,14 @@ Como **DevOps/GRC**, quero **garantir segurança e integridade de logs** (reten�
 - **Dado** logs em central  
   **Quando** aplicadas políticas de proteção  
   **Então** logs são imutáveis, acesso auditado e integridade verificável  
-- E retenção respeita requisitos regulatórios  
+- **E** retenção respeita requisitos regulatórios  
 
 **Checklist.**  
-- [ ] Retenção WORM ativada no armazenamento  
+- [ ] Retenção WORM ativada no armazenamento: obrigatória em L3, recomendada em L2 (Política 29 §8)  
 - [ ] Acesso a logs restrito e auditado  
-- [ ] Hash ou assinatura digital aplicada por lote  
+- [ ] Hash ou assinatura digital aplicada por lote: obrigatória em L3, recomendada em L2 (Política 29 §8)  
 - [ ] Logs separados de aplicação (forwarder, sidecar, serviço)  
-- [ ] Retenção mínima conforme a [Política 29](/sbd-toe/assets/policies/policy-logging-estruturado#7-retenção-de-logs): logs de segurança 90 dias (L1), 1 ano (L2), 2 anos (L3); logs operacionais 30 dias (L1), 90 dias (L2), 1 ano (L3)  
+- [ ] Retenção mínima conforme a [Política 29](/sbd-toe/assets/policies/policy-logging-estruturado#7-retenção-de-logs): logs de segurança 90 dias (L1), 1 ano (L2), 2 anos (L3); logs operacionais 30 dias (L1), 90 dias (L2), 1 ano (L3); em L1 estes prazos são recomendados (`OPS-003` aplica-se a partir de L2), e prevalece sempre o prazo legal aplicável (Política 29 §7)  
 - [ ] Registos gerados automaticamente por sistemas de IA de risco elevado (OPS-011/012) retidos conforme a [Política 29 §7](/sbd-toe/assets/policies/policy-logging-estruturado#7-retenção-de-logs): pelo menos 6 meses (L1), 1 ano (L2), 2 anos (L3); prevalece o prazo legal mais exigente  
 - [ ] Mapa de retenção mantido por tipo de registo, com o regime que fixa o prazo e o valor adotado (o mais exigente dos aplicáveis), revisto quando muda um regime aplicável (Política 29 §7)  
 - [ ] Em L2/L3: processo de arquivo e purga documentado e auditável, com evidência de cumprimento (OPS-003)  
@@ -330,7 +330,7 @@ Como **DevOps/GRC**, quero **garantir segurança e integridade de logs** (reten�
 **Proporcionalidade L1–L3.**  
 | L1 | L2 | L3 |
 |----|----|----|
-| Persistidos fora da instância, protegidos contra alteração; 30 dias (operacionais), 90 dias (segurança) | WORM + 1 ano (segurança) | WORM + 2 anos (segurança) + integridade verificável |
+| Persistidos fora da instância, protegidos contra alteração; recomendados 30 dias (operacionais) e 90 dias (segurança), prevalecendo o prazo legal aplicável | Protegidos contra alteração (WORM recomendado) + 1 ano (segurança) | WORM + 2 anos (segurança) + integridade verificável |
 
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
@@ -356,7 +356,7 @@ Como **DevOps/AppSec**, quero **integrar logs com SIEM** (parsing, normalizaçã
 - **Dado** logs estruturados emitidos  
   **Quando** enviados para SIEM  
   **Então** são parseados, normalizados em ECS/formato comum, enriquecidos com contexto  
-- E disponíveis para queries, dashboards e alertas  
+- **E** disponíveis para queries, dashboards e alertas  
 
 **Checklist.**  
 - [ ] Forwarder configurado (Filebeat, Fluentbit, Vector)  
@@ -373,7 +373,7 @@ Como **DevOps/AppSec**, quero **integrar logs com SIEM** (parsing, normalizaçã
 **Proporcionalidade L1–L3.**  
 | L1 | L2 | L3 |
 |----|----|----|
-| Opcional | Obrigatório | Obrigatório + normalização ECS completa |
+| Opcional | Obrigatório (SIEM ou sistema central equivalente, OPS-004) | Obrigatório + normalização ECS completa |
 
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
@@ -399,7 +399,7 @@ Como **AppSec/IR**, quero **correlacionar eventos entre múltiplas fontes** (apl
 - **Dado** eventos de múltiplas fontes centralizadas  
   **Quando** aplicadas regras de correlação  
   **Então** padrões suspeitos (ex: login + download massivo) geram alertas de severidade elevada  
-- E desvios de baseline por utilizador/IP/role são detetados  
+- **E** desvios de baseline por utilizador/IP/role são detetados  
 
 **Checklist.**  
 - [ ] Regras de correlação temporal/contextual definidas  
@@ -417,7 +417,7 @@ Como **AppSec/IR**, quero **correlacionar eventos entre múltiplas fontes** (apl
 **Proporcionalidade L1–L3.**  
 | L1 | L2 | L3 |
 |----|----|----|
-| Não aplicável | Opcional | Obrigatório |
+| Não aplicável | Recomendado | Obrigatório |
 
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
@@ -443,8 +443,8 @@ Como **AppSec/IR**, quero **validar e afinar alertas** (teste de *trigger*, simu
 - **Dado** um alerta configurado  
   **Quando** é testado  
   **Então** comporta-se conforme esperado em cenários reais e simulados  
-- E threshold está ajustado para minimizar falsos positivos  
-- E está documentado com runbook associado  
+- **E** threshold está ajustado para minimizar falsos positivos  
+- **E** está documentado com runbook associado  
 
 **Checklist.**  
 - [ ] Simulação ativa (*trigger* evento em staging)  
@@ -453,7 +453,7 @@ Como **AppSec/IR**, quero **validar e afinar alertas** (teste de *trigger*, simu
 - [ ] Threshold ajustado com base em estatísticas reais  
 - [ ] Falsos positivos documentados e causa identificada  
 - [ ] Runbook/playbook associado ao alerta  
-- [ ] Validação trimestral dos alertas  
+- [ ] Revisão periódica dos alertas conforme a Política 31 §8 (anual em L1, semestral em L2, trimestral em L3)  
 
 :::
 
@@ -489,8 +489,8 @@ Como **AppSec/GRC**, quero **aplicar controlos de monitorização de forma propo
 - **Dado** uma aplicação classificada em risco L1, L2 ou L3  
   **Quando** defino arquitetura de monitorização  
   **Então** são aplicados os controlos mínimos obrigatórios conforme o nível  
-- E documentação reflete a matriz de proporcionalidade  
-- E exceções (ex: L1 com dados sensíveis) são aprovadas e auditadas  
+- **E** documentação reflete a matriz de proporcionalidade  
+- **E** exceções (ex: L1 com dados sensíveis) são aprovadas e auditadas  
 
 **Checklist.**  
 - [ ] Classificação de risco da aplicação realizada  
@@ -534,8 +534,8 @@ Como **GRC/Auditoria**, quero **documentar e demonstrar conformidade entre contr
 - **Dado** um framework de conformidade aplicável (SSDF, NIS2, ISO 27001)  
   **Quando** mapeio controlos técnicos (logging, alertas, correlação, IRP, métricas)  
   **Então** cada controlo técnico é rastreável até um requisito regulatório específico  
-- E existe evidência auditável (logs, dashboards, relatórios, métricas)  
-- E relatórios de conformidade são gerados trimestralmente  
+- **E** existe evidência auditável (logs, dashboards, relatórios, métricas)  
+- **E** relatórios de conformidade são gerados trimestralmente  
 
 **Checklist.**  
 - [ ] Mapeamento de controlo técnico → requisito regulatório criado e versionado  
@@ -609,14 +609,14 @@ Como **Ops / AppSec**, quero recolher telemetria dedicada de operação de agent
 **Proporcionalidade por risco.**
 | Nível | Obrigatório? | Ajustes |
 |---|---|---|
-| L1 | Recomendado para A1+; obrigatório se agente em produção | OPS-012 essencial; OPS-013 com budget simples; OPS-014 não-obrigatório |
+| L1 | Recomendado para A1+; obrigatório quando a aplicação declara apetite AP2 ou AP3 ([preparação exigida](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-preparacao)) | OPS-012 e OPS-013 (com budget simples) recomendados; OPS-014 não-obrigatório |
 | L2 | Sim para A1+ | OPS-012 + OPS-013 obrigatórios; OPS-014 recomendado |
-| L3 | Sim para A1+ | OPS-012 + OPS-013 + OPS-014 obrigatórios; A4 com revisão trimestral do corpus de detecção |
+| L3 | Sim para A1+ | OPS-012 + OPS-013 + OPS-014 obrigatórios; corpus de detecção actualizado conforme a cadência do *mandate* (OPS-014) |
 
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
 |---|---|---|---|
-| Onboarding do agente | Activação do *mandate* (Policy 38) | DevOps / SRE + AppSec Engineer | Antes da operação em produção |
+| Onboarding do agente | Activação do *mandate* (Política 38) | DevOps / SRE + AppSec Engineer | Antes da operação em produção |
 | Operação | Cada *tool invocation* | Agente (audit automático) + AppSec Engineer (revisão de sinais) | *Real-time* |
 | Incidente | OPS-014 dispara | AppSec Engineer + SecOps | Conforme severidade (US-04 deste capítulo) |
 | Revisão periódica | `review_cadence` do *mandate* | AppSec Engineer + *owner* | Conforme cadência |
@@ -627,8 +627,8 @@ Como **Ops / AppSec**, quero recolher telemetria dedicada de operação de agent
 - 🔗 [`OPS-014` — Detecção de *jailbreak* / *off-policy*](./addon/catalogo-requisitos-operacoes#ops-014)
 - 🔗 [Catálogo `REQ-AGN-*` (Cap. 02)](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#req-agn)
 - 🔗 [Eval suites contínuas (Cap. 10 §C5)](/sbd-toe/sbd-manual/testes-seguranca/addon/ia-nos-testes#c5-eval-suites)
-- 🔗 [Policy 30 — Monitorização de Segurança (anexo agentic)](/sbd-toe/assets/policies/policy-monitorizacao-seguranca)
-- 🔗 [Policy 38 — Mandates de Agentes AI](/sbd-toe/assets/policies/policy-mandates-agentes)
+- 🔗 [Política 30 — Monitorização de Segurança (anexo agentic)](/sbd-toe/assets/policies/policy-monitorizacao-seguranca)
+- 🔗 [Política 38 — Mandates de Agentes AI](/sbd-toe/assets/policies/policy-mandates-agentes)
 
 ---
 
@@ -798,12 +798,12 @@ Como **IR/AppSec**, quero **executar exercícios de resposta a incidentes end-to
 **Proporcionalidade L1–L3.**  
 | L1 | L2 | L3 |
 |----|----|----|
-| Tabletop anual | Exercício semestral de playbooks críticos (tabletop + simulação) | Exercícios semestrais end-to-end (war room com simulação activa) + medição de MTTR e melhoria contínua |
+| Tabletop anual (recomendado; `OPS-007` aplica-se a partir de L2) | Exercício semestral de playbooks críticos (tabletop + simulação) | Exercícios semestrais end-to-end (war room com simulação activa) + medição de MTTR e melhoria contínua |
 
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
 |------|---------|-------------|-----|
-| Operação | Ciclo de exercício / revisão de playbook | Operações (Ops) + AppSec | No último ciclo (Política 32 §8: anual em L1, semestral em L2/L3) |
+| Operação | Ciclo de exercício / revisão de playbook | Operações (Ops) + AppSec | No último ciclo (Política 32 §8: semestral em L2/L3; em L1, tabletop anual recomendado) |
 
 **Ligações úteis.** [Monitorização & Operações](/sbd-toe/sbd-manual/monitorizacao-operacoes/intro); [Catálogo de Requisitos de Operações](/sbd-toe/sbd-manual/monitorizacao-operacoes/addon/catalogo-requisitos-operacoes)
 
@@ -1104,13 +1104,19 @@ A matriz seguinte traduz os controlos em níveis proporcionais (L1–L3), equili
 | Alertas | Aviso | SLA crítico | SLA crítico + automação |
 | Integração IRP | Manual | Playbooks definidos | Playbooks automatizados |
 | Métricas | Básico | Calculadas | Calculadas + metas |
-| Domínios de monitorização | Técnica (health e erros básicos) + segurança (eventos críticos) | Técnica + segurança; sinal contínuo de saúde dos componentes críticos (OPS-015) | Completo (técnica, segurança, negócio, conformidade, CI/CD); sinal contínuo de saúde dos componentes críticos (OPS-015) |
-| Segurança de logs | Persistidos fora da instância + proteção contra alteração | WORM + acesso controlado | WORM + assinatura + isolamento de função |
-| Integração SIEM | Opcional | Forwarder configurado | SIEM + parsing + dashboards |
-| Correlação comportamental | Não aplicável | Opcional | Obrigatório |
+| Domínios de monitorização | Técnica (health e erros básicos) + segurança (eventos críticos) | Técnica + segurança + CI/CD (Política 30 §4); sinal contínuo de saúde dos componentes críticos (OPS-015) | Completo (técnica, segurança, negócio, conformidade, CI/CD); sinal contínuo de saúde dos componentes críticos (OPS-015) |
+| Segurança de logs | Persistidos fora da instância + proteção contra alteração | Proteção contra alteração (WORM recomendado) + acesso controlado | WORM + assinatura + isolamento de função |
+| Integração SIEM | Opcional | Obrigatória: forwarder para SIEM ou sistema central equivalente (OPS-004) | SIEM + parsing + dashboards |
+| Correlação comportamental | Não aplicável | Recomendado | Obrigatório |
 | Validação de alertas | Manual ocasional | Periódica; recomendado: unit test + simulação em staging antes da ativação | Contínua + automação; recomendado: unit test + simulação automáticos |
 | Proporcionalidade por domínio | Logging estruturado fora da instância + catálogo de eventos críticos + mapeamento básico | Matriz aplicada; SIEM e alertas implementados | Matriz aplicada + revisão contínua com métricas |
 | Rastreabilidade regulatória | Mapeamento básico | Mapeamento + evidência documentada | Mapeamento + evidência + métricas + auditoria contínua |
+| Telemetria de agentes AI (US-13) | Recomendada para A1+; obrigatória com apetite AP2 ou AP3 | Obrigatória para A1+ (`OPS-012`, `OPS-013`) | Obrigatória para A1+ (`OPS-012` a `OPS-014`) |
+| Não-logging de secrets e exceções (US-14) | Redacção verificada por amostragem + exceções formais com prazo | Idem + TTL da Política 05 §7 + alerta pré-expiração | Idem + reavaliação pré-expiração |
+| Falha de ingestão e dashboards (US-15) | Verificação manual de fontes | Alerta de falha de ingestão + dashboard básico | Deteção por baseline + dashboards completos |
+| Cobertura ATT&CK e EPSS/KEV (US-16) | KEV na priorização | Mapeamento ATT&CK das regras críticas + KEV | Cobertura ATT&CK completa + EPSS/KEV |
+| Exercícios de resposta a incidentes (US-17) | Tabletop anual (recomendado) | Semestral: tabletop + simulação | Semestral: end-to-end com simulação activa + MTTR |
+| Automação SOAR e kill-switch (US-18) | Automação determinística simples; ações irreversíveis manuais | Guardrails + kill-switch com RCA | Guardrails + kill-switch + auditoria de aprovações |
 | Cópias de segurança e recuperação | Cópias fora do sistema de origem; restauro anual | Cópia isolada ou imutável; RTO/RPO e procedimento; restauro semestral | Domínio de falha separado; restauro trimestral; recuperação exercitada anualmente |
 | Post-mortem de incidente | Recomendado; sob DORA ou NIS2, obrigatório nos incidentes que atingem o limiar de notificação | Obrigatório (≤ 5 dias úteis) | Obrigatório (≤ 5 dias úteis) |
 | Observabilidade de IA não-agentic (US-21) | Não obrigatória | Obrigatória (`OPS-011`); registos de IA de risco elevado retidos 1 ano | Obrigatória + *baselines* AI-aware (`OPS-009`); registos de IA de risco elevado retidos 2 anos |

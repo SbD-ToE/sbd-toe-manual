@@ -89,7 +89,7 @@ Este anexo apresenta **exemplos práticos** de aplicação das recomendações d
 
 ---
 
-## 🧪 Caso 5 - Aplicação interna de baixa criticidade com logging local e validação manual {#-caso-5---aplicação-interna-de-baixa-criticidade-com-logging-local-e-validação-manual}
+## 🧪 Caso 5 - Aplicação interna de baixa criticidade com logging fora da instância e validação manual {#-caso-5---aplicação-interna-de-baixa-criticidade-com-logging-local-e-validação-manual}
 
 > 🛡️ **Classificação de risco: L1 - Aplicação de suporte técnico, uso limitado**
 
@@ -97,9 +97,9 @@ Este anexo apresenta **exemplos práticos** de aplicação das recomendações d
 
 **Controlos aplicados:**
 
-- Logging local em ficheiro rotativo com formato estruturado (JSON)
+- Logging estruturado (JSON) em ficheiro rotativo, enviado periodicamente para armazenamento fora da instância (`OPS-001`)
 - Eventos registados: `login`, `erro`, `config.change`
-- Retenção de 30 dias em disco local com backups semanais
+- Retenção de 90 dias para os eventos de segurança (`login`, `config.change`) e de 30 dias para os operacionais, como recomenda a Política 29 §7 em L1
 - Validação manual do funcionamento do logging nas revisões de release
 - Sem SIEM, sem correlação automática nem alertas em tempo real
 
@@ -117,7 +117,7 @@ Este anexo apresenta **exemplos práticos** de aplicação das recomendações d
 | 2    | L3    | Gestão documental com risco de fuga      | Syslog, correlação, isolamento, SOAR                |
 | 3    | L2    | CI/CD com execução anómala               | Logs de pipeline, correlação por comando e branch   |
 | 4    | L3    | Multiuser com sessões hijack             | trace.id, correlação de login/token/sessão          |
-| 5    | L1    | Aplicação interna de suporte             | Logging local, sem SIEM, revisão manual             |
+| 5    | L1    | Aplicação interna de suporte             | Logging fora da instância, sem SIEM, revisão manual             |
 
 ---
 

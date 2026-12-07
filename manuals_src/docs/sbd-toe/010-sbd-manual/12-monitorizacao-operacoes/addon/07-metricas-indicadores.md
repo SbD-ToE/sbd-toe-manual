@@ -58,18 +58,18 @@ Definir métricas e indicadores para avaliar a **eficácia, cobertura e maturida
 
 | Nível de maturidade | Indicadores esperados                                              |
 | ------------------- | ------------------------------------------------------------------ |
-| **L1 (mínimo)**     | Logging ativo local, análise manual ocasional                      |
+| **L1 (mínimo)**     | Logging estruturado persistido fora da instância (`OPS-001`), análise manual ocasional                      |
 | **L2 (moderado)**   | Alertas automáticos com tuning, dashboards de operação básicos     |
 | **L3 (avançado)**     | Correlação de fontes, detecção comportamental, KPIs como MTTD/MTTR |
 
-> 📊 Estas métricas contribuem também para os Capítulos 10 (Testes de Segurança) e 11 (Controlo de Execução).
+> 📊 Estas métricas contribuem também para os Capítulos 10 (Testes de Segurança) e 11 (Deploy Seguro).
 
 ---
 
 ## ✅ Recomendações finais {#-recomendações-finais}
 
 * Medir e publicar métricas **pelo menos mensalmente**
-* Estabelecer metas de melhoria (ex: -20% MTTD em 3 meses)
+* Estabelecer metas de melhoria, fixadas pela equipa a partir da sua própria base (por exemplo, uma redução do MTTD num prazo definido)
 * Correlacionar métricas com eventos reais e exercícios simulados
 * Priorizar visibilidade e cobertura sobre ativos críticos
 

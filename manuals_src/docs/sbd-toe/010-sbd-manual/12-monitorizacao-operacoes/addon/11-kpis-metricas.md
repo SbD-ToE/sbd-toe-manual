@@ -40,6 +40,8 @@ Ver `kpis-governanca.md` - secção "Fundação de portfólio" - para o funil de
 
 Os thresholds são cumulativos: L3 inclui todas as obrigações de L1 e L2.
 
+Os valores-alvo dos indicadores e os limiares de MTTD e MTTR deste addon são escolha do Manual: não vêm de uma norma, e um regime aplicável ou a própria organização pode fixar valores mais exigentes.
+
 **Tipos de indicador:**
 
 | Código | Significado |
@@ -61,7 +63,7 @@ Os thresholds são cumulativos: L3 inclui todas as obrigações de L1 e L2.
 | OPS-K05 | % alertas disparados que resultam em falso positivo (taxa de ruído) | Q% ↓ | ≤ 50% | ≤ 30% | ≤ 15% | T-03 | Mensal |
 | OPS-K06 | % eventos de segurança críticos com cobertura de correlação entre pelo menos duas fontes distintas | Q% | - | ≥ 70% | ≥ 95% | T-03 | Trimestral |
 | OPS-K07 | % incidentes de segurança com processo formal de resposta (IRP) activado e rastreável | Q% | ≥ 80% | 100% | 100% | T-03 | Por incidente |
-| OPS-K08 | % logs de sistemas L2/L3 retidos dentro do período mínimo obrigatório por política e regulação aplicável | Q% | ≥ 80% | 100% | 100% | T-03 | Semestral |
+| OPS-K08 | % logs de sistemas L2/L3 retidos dentro do período mínimo obrigatório por política e regulação aplicável | Q% | - | 100% | 100% | T-03 | Semestral |
 
 ---
 
@@ -92,7 +94,7 @@ Os thresholds são cumulativos: L3 inclui todas as obrigações de L1 e L2.
 | MTTD (detecção) | ≤ 24h | ≤ 4h | ≤ 30min |
 | MTTR (resposta) | ≤ 8h | ≤ 4h | ≤ 1h |
 
-Estes thresholds aplicam a eventos de segurança de severidade alta/crítica. Para eventos de severidade média, os thresholds podem ser 3× superiores. Sectores regulados (financeiro, saúde, infraestruturas críticas) podem ter requisitos mais exigentes por norma sectorial.
+Estes thresholds aplicam a eventos de segurança de severidade alta/crítica. Para eventos de severidade média, os thresholds podem ser 3× superiores (escolha do Manual). Sectores regulados (financeiro, saúde, infraestruturas críticas) podem ter requisitos mais exigentes por norma sectorial.
 
 ---
 

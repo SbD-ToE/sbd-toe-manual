@@ -32,7 +32,7 @@ Serve como instrumento de verificação binária e auditável da **adoção prá
 | Cada deploy tem ID único e registo que associa quem aprovou, artefacto, commit SHA, momento, ambiente e gates, permitindo traçar de incidente a commit? (`DPL-004`) | ☐           |
 | Existe procedimento de rollback documentado e testado com a cadência da Política 27 §7 (anual em L1, trimestral em L2/L3), com data e tempo máximo verificados? (`DPL-005`) | ☐           |
 | Existem mecanismos de reversibilidade imediata (blue/green, toggles), com releases anteriores documentadas e reversíveis (L3)? (`DPL-009`) | ☐           |
-| As credenciais de deploy têm âmbito mínimo e vida curta (OIDC/workload identity), não partilhadas entre aplicações, com logs de uso? (`DPL-006`) | ☐           |
+| As credenciais de deploy têm âmbito mínimo e vida curta, não partilhadas entre aplicações, com logs de uso, e usam OIDC/workload identity em L3 (e em L2 onde a plataforma o suporta)? (`DPL-006`) | ☐           |
 | A validação em staging representativo (mesmas versões/configuração, dados não reais) foi executada antes da promoção (L2/L3)? (`DPL-007`) | ☐           |
 | A pipeline de produção está segregada, com segredos em cofres distintos e acesso por MFA e RBAC? | ☐           |
 | Existe monitorização durante a janela de deploy e período de observação pós-deploy por nível, com thresholds para rollback automático e playbook de reação por incidente? (`DPL-008`) | ☐           |

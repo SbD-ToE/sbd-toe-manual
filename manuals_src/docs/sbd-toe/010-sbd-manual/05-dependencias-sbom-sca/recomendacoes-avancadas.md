@@ -147,4 +147,4 @@ Este anexo apresenta práticas de segurança reforçadas aplicáveis a contextos
 
 ---
 
-> 🧭 Estas recomendações devem ser aplicadas de forma gradual e proporcional à criticidade do sistema. Em ambientes L3, pelo menos 2 destas práticas devem ser adotadas como baseline de maturidade elevada.
+> 🧭 Estas recomendações aplicam-se de forma gradual e proporcional à criticidade do sistema. São facultativas em todos os níveis; o mínimo de cada nível está no catálogo de requisitos do capítulo.

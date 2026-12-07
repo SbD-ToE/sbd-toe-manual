@@ -20,14 +20,14 @@ Excepções a findings de análise de composição de software (SCA) - vulnerabi
 
 ## Triggers específicos deste domínio {#triggers-específicos-deste-domínio}
 
-Uma excepção SCA exige que **todos** os seguintes critérios sejam analisados e documentados:
+Uma excepção SCA exige que se verifique pelo menos uma destas condições, como na [US-04](/sbd-toe/sbd-manual/dependencias-sbom-sca/aplicacao-lifecycle#us-04---exceções-a-cves-formais-e-temporárias):
 
 - a vulnerabilidade não tem impacto directo no contexto de execução da aplicação (ex: dependência usada apenas no build, não no runtime);
-- não existe versão alternativa viável com o mesmo comportamento esperado;
-- existem controlos compensatórios eficazes e verificáveis (ex: sandboxing, WAF, isolamento de build);
-- o risco residual é explicitamente documentado e aceite formalmente.
+- não existe versão corrigida ou alternativa viável com o mesmo comportamento esperado.
 
-A ausência de patch disponível é condição necessária mas não suficiente para aprovação da excepção.
+Em qualquer dos casos, a análise fica documentada, existem controlos compensatórios eficazes e verificáveis (ex: sandboxing, WAF, isolamento de build), e o risco residual é explicitamente documentado e aceite formalmente.
+
+A ausência de patch disponível não é condição necessária, porque há vulnerabilidades sem impacto no contexto de execução.
 
 ---
 

@@ -55,8 +55,8 @@ Dependências externas sem validação introduzem risco invisível (componentes 
 Como **Developer**, quero **usar apenas dependências aprovadas**, para **reduzir risco de vulnerabilidades herdadas e conflitos de licença**.
 
 **Critérios de aceitação (BDD).**
-- **Dado** que pretendo incluir uma dependência
-  **Quando** submeto pedido de aprovação
+- **Dado** que a equipa pretende incluir uma dependência
+  **Quando** submete o pedido de aprovação
   **Então** a dependência é validada segundo a política (origem, licença, manutenção, CVEs)
 
 **Checklist.**
@@ -160,11 +160,11 @@ Como **AppSec Engineer**, quero **executar SCA automático nos pipelines**, para
 - Logs de pipeline com *gates*
 
 **Proporcionalidade por risco.**
-| Nível | Política |
-|---|---|
-| L1 | Bloqueio High/Critical |
-| L2 | Bloqueio High/Critical |
-| L3 | Bloqueio Medium+ |
+| Nível | Obrigatório? | Ajustes |
+|---|---|---|
+| L1 | Sim | Bloqueio High/Critical |
+| L2 | Sim | Bloqueio High/Critical |
+| L3 | Sim | Bloqueio Medium+ |
 
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
@@ -246,8 +246,8 @@ Como **Tech Lead**, quero **validar findings e exceções antes do go‑live**, 
 
 **Critérios de aceitação (BDD).**
 - **Dado** uma release candidata
-  **Quando** verifico critérios de segurança e risco residual
-  **Então** documento a decisão e condicionantes (se existirem)
+  **Quando** os critérios de segurança e o risco residual são verificados
+  **Então** a decisão e as condicionantes, se existirem, ficam documentadas
 
 **Checklist.**
 - [ ] Lista de findings e estado  
@@ -307,9 +307,9 @@ Como **DevOps / SRE**, quero ***enforce* repositórios internos aprovados**, par
 **Proporcionalidade por risco.**
 | Nível | Obrigatório? | Ajustes |
 |---|---|---|
-| L1 | Opcional | Recomendado |
-| L2 | Sim | Obrigatório |
-| L3 | Sim | Obrigatório + assinatura/verificação de pacotes |
+| L1 | Recomendado | - |
+| L2 | Sim | Repositório interno como fonte única |
+| L3 | Sim | Repositório interno + assinatura/verificação de pacotes |
 
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
@@ -331,8 +331,8 @@ JS, PHP, DLLs, JARs copiados diretamente para o repo escapam ao SBOM e ao SCA, c
 Como **Developer**, quero **usar apenas *package managers*/repositórios internos**, **nunca** copiar bibliotecas para o repo.
 
 **Critérios de aceitação (BDD).**
-- **Dado** que preciso de uma biblioteca externa
-  **Quando** a adiciono ao projeto
+- **Dado** que o projeto precisa de uma biblioteca externa
+  **Quando** ela é adicionada ao projeto
   **Então** é gerida via *package manager* e **não** por cópia manual
 
 **Checklist.**
@@ -406,11 +406,11 @@ Como **DevOps/Developer**, quero **bots de atualização com avaliação de impa
 - Relatórios de testes e *gates* do CI/CD
 
 **Proporcionalidade por risco.**
-| Nível | Política |
-|---|---|
-| L1 | Bots recomendados; *auto‑PR* para *patch/minor*, sem *auto‑merge* (Política 13 §2) |
-| L2 | Bots obrigatórios; *auto‑merge* apenas para actualizações *patch* ou de segurança, com todos os *gates* obrigatórios verdes, registo rastreável e declarado na política; *minor/major* requer revisão humana |
-| L3 | Bots obrigatórios; *impact analysis* + *canary*; sem *auto‑merge*: *patch* e actualizações de segurança com revisão humana (acelerada para CVE, Política 13 §4.1); *minor/major* requer aprovação humana e promoção por estágios |
+| Nível | Obrigatório? | Ajustes |
+|---|---|---|
+| L1 | Recomendado | Bots com *auto‑PR* para *patch/minor*, sem *auto‑merge* (Política 13 §2) |
+| L2 | Sim | Bots obrigatórios; *auto‑merge* apenas para actualizações *patch* ou de segurança, com todos os *gates* obrigatórios verdes, registo rastreável e declarado na política; *minor/major* requer revisão humana |
+| L3 | Sim | Bots obrigatórios; *impact analysis* + *canary*; sem *auto‑merge*: *patch* e actualizações de segurança com revisão humana (acelerada para CVE, Política 13 §4.1); *minor/major* requer aprovação humana e promoção por estágios |
 
 A tabela aplica-se ao apetite AP1. Com apetite AP2 ou AP3 declarado para as actualizações de dependências, a revisão humana de *patch* e *minor* lê-se pela [Política 13 §4](/sbd-toe/assets/policies/policy-atualizacao-automatica#4-critérios-de-auto-merge), em qualquer nível. O *major* e uma dependência nova são sempre classe sensível, com revisão humana.
 
@@ -493,7 +493,7 @@ Como **DevOps / SRE**, quero gerar automaticamente um **SBOM por build**, assina
   **Quando** o serviço é implantado em `stage` ou `prod`  
   **Então** o orquestrador mantém **etiquetas de proveniência** (commit, build-id, imagem) que associam cada instância ao SBOM correto. 
 
-- **Dado** telemetria de runtime  
+- **Dado** telemetria de runtime, em L2/L3  
   **Quando** é detetado um componente carregado que não existe no SBOM  
   **Então** é aberto **incidente de drift** com correção requerida.  
 
@@ -510,7 +510,7 @@ Como **DevOps / SRE**, quero gerar automaticamente um **SBOM por build**, assina
 - [ ] Armazenamento seguro do SBOM.  
 - [ ] Em L2/L3: SBOM assinado (Política 11 §5.1).  
 - [ ] Proveniência do deploy: labels por ambiente; em L3, attestations (Política 11 §3.3), recomendadas em L2.  
-- [ ] Comparação runtime vs SBOM e deteção de drift.  
+- [ ] Em L2/L3: comparação runtime vs SBOM e deteção de drift (Política 11 §7).  
 - [ ] Em L2/L3: deteção de drift alargada aos componentes do AI BOM, com a versão de modelo registada em produção (OPS-011) comparada com a versão *pinned* (DEP-013) (recomendado em L1).  
 - [ ] Exportação de inventário para CMDB ou data-lake de compliance.  
 - [ ] Integração com alertas de vulnerabilidade e com Cap. 12 (Monitorização & Operação Segura).
@@ -522,10 +522,10 @@ Como **DevOps / SRE**, quero gerar automaticamente um **SBOM por build**, assina
 
 > **Nota de IA:** Esta história aplica-se também aos componentes do AI BOM: modelos, datasets, MCP servers/tools e prompts embebidos. Estes componentes escapam ao package manager tradicional e podem mudar de comportamento sem mudar de versão visível; um modelo legítimo pode ser substituído por uma variante maliciosa através de um update (`AML.T0109`). A prática é a mesma do SBOM, em L2 e L3 (em L1 é recomendada; a lista declarada de L1 já dá a versão a comparar): a deteção de drift compara a versão de modelo registada em produção (OPS-011) com a versão pinned (DEP-013), e um incidente upstream num modelo, dataset ou MCP server segue o mesmo processo de triagem das outras dependências (DEP-007), com os SLA da [US-11](#us-11---alertas-sobre-vulnerabilidades-em-componentes-usados) e as ações mínimas por classe de incidente da Política 39 §7. A [US-14](#us-14) remete para esta história.
 
-**Proporcionalidade.**
-| Nível | Obrigatório? | Cobertura |
-|---|---:|---|
-| L1 | Sim | SBOM por build e associação básica por imagem. |
+**Proporcionalidade por risco.**
+| Nível | Obrigatório? | Ajustes |
+|---|---|---|
+| L1 | Sim | SBOM por build e associação básica por imagem e por ambiente; o SBOM do artefacto implantado em cada ambiente é o inventário de runtime (Política 11 §7). Sem deteção de drift. |
 | L2 | Sim | SBOM assinado (Política 11 §5.1); labels por ambiente e deteção de drift básica; attestations recomendadas (obrigatórias em L3, Política 11 §3.3). |
 | L3 | Sim | Drift contínuo + bloqueio de execuções não atestadas. |
 
@@ -575,7 +575,7 @@ Como **Gestor de Aplicação** e **AppSec**, quero **receber alertas correlacion
   **Então** as fontes são revistas e a revisão fica registada.  
 
 **Checklist.**
-- [ ] Inventário contínuo por serviço e ambiente com SBOM associado.  
+- [ ] Inventário por serviço e ambiente com SBOM associado: em L1, o SBOM do artefacto implantado em cada ambiente; em L2/L3, contínuo e com deteção de drift (Política 11 §7).  
 - [ ] Correlação de CVEs e advisories para versões implantadas.  
 - [ ] Enriquecimento de risco (exploit disponível, exposição, dados sensíveis).  
 - [ ] Integração com Cap. 12 (SIEM/SOAR/alerting) e ITSM (incidentes/tarefas).  
@@ -591,12 +591,14 @@ Como **Gestor de Aplicação** e **AppSec**, quero **receber alertas correlacion
 
 > **Nota de IA:** Esta história aplica-se também aos componentes do AI BOM (modelos, datasets, MCP servers/tools e prompts embebidos), nos termos da nota da [US-10](#us-10---inventário-e-sbom-por-build): um advisory ou incidente upstream num modelo, dataset ou MCP server segue a triagem do DEP-007, com os SLA desta história e as ações mínimas por classe de incidente da Política 39 §7. A [US-14](#us-14) remete para esta história.
 
-**Proporcionalidade.**
-| Nível | Obrigatório? | SLA triagem | SLA mitigação | Ajustes |
-|---|---:|---:|---:|---|
-| L1 | Sim | Crítico ≤ 24 h; Alto ≤ 48 h; Médio 5 dias úteis; Baixo 10 dias úteis | Crítico 30 dias; Alto 90 dias | Alertar apenas *high/critical* implantadas sem compensações. |
-| L2 | Sim | Crítico ≤ 24 h; Alto ≤ 48 h; Médio 5 dias úteis; Baixo 10 dias úteis | Crítico 7 dias; Alto 30 dias | Incluir *medium* em serviços expostos; escalonamento automático. |
-| L3 | Sim | Crítico ≤ 24 h; Alto ≤ 48 h; Médio 5 dias úteis; Baixo 10 dias úteis | Crítico 3 dias; Alto 15 dias | *Blockers* com auto-rollback/kill-switch quando aplicável. |
+**Proporcionalidade por risco.**
+| Nível | Obrigatório? | Ajustes |
+|---|---|---|
+| L1 | Sim | Inventário = SBOM do artefacto implantado por ambiente, com alerta de CVE por feed, sem deteção de drift (Política 11 §7). Alertar apenas *high/critical* implantadas sem compensações. Mitigação: Crítico 30 dias; Alto 90 dias |
+| L2 | Sim | Inventário com deteção de drift. Incluir *medium* em serviços expostos; escalonamento automático. Mitigação: Crítico 7 dias; Alto 30 dias |
+| L3 | Sim | Inventário contínuo com deteção de drift. *Blockers* com auto-rollback/kill-switch quando aplicável. Mitigação: Crítico 3 dias; Alto 15 dias |
+
+Triagem, igual em todos os níveis: Crítico ≤ 24 h; Alto ≤ 48 h; Médio 5 dias úteis; Baixo 10 dias úteis.
 
 > Estes SLAs são escolha do Manual. Uma vulnerabilidade com indício de exploração ativa num produto com elementos digitais que a organização coloca no mercado sai desta escada: triagem ≤4 h e, se confirmada, trilho do CRA art. 14.º (notificação de alerta precoce ≤24 h à CSIRT designada como coordenadora e à ENISA).
 
@@ -631,12 +633,12 @@ Como **Developer**, quero **validar automaticamente a compatibilidade de licenç
 
 - **Dado** que uma licença é incompatível
   **Quando** o build tenta resolver a dependência
-  **Então** o pipeline bloqueia com mensagem clara (L2–L3) ou avisa (L1)
+  **Então** o pipeline bloqueia com mensagem clara em L3, e em L2 quando a licença está proibida pela política (ex.: GPL/AGPL em software distribuído); nos restantes casos de L2 alerta para revisão; em L1 a validação pode ser manual
 
 **Checklist.**
 - [ ] Lista branca de licenças aprovadas definida (ex: MIT, Apache 2.0, BSD)
 - [ ] Validador automático de licenças integrado no CI/CD
-- [ ] Bloqueio para licenças proibidas/incompatíveis (L2–L3)
+- [ ] Bloqueio para licenças incompatíveis em L3, e para as licenças proibidas pela política em L2
 - [ ] Alerta para licenças não reconhecidas (para revisão manual)
 - [ ] Documentação do critério de aprovação por licença
 
@@ -652,8 +654,8 @@ Como **Developer**, quero **validar automaticamente a compatibilidade de licenç
 **Proporcionalidade por risco.**
 | Nível | Obrigatório? | Ajustes |
 |---|---|---|
-| L1 | Opcional | Validação manual, ad hoc |
-| L2 | Sim | Automática com alerta; bloqueio para GPL/AGPL |
+| L1 | Não | Opcional: validação manual, ad hoc |
+| L2 | Sim | Automática com alerta; bloqueio para licenças proibidas pela política (ex.: GPL/AGPL em software distribuído) |
 | L3 | Sim | Automática com bloqueio; exceções requerem aprovação formal |
 
 **Integração no SDLC.**
@@ -680,8 +682,8 @@ Como **Arquitetos de Software + AppSec Engineer**, quero identificar e controlar
 
 **Critérios de aceitação (BDD).**
 - **Dado** que um SBOM é gerado para a aplicação ou pipeline  
-  **Quando** comparo a composição atual com a baseline conhecida  
-  **Então** consigo identificar dependências novas, inesperadas ou fora da fronteira definida
+  **Quando** a composição atual é comparada com a baseline conhecida  
+  **Então** as dependências novas, inesperadas ou fora da fronteira definida ficam identificadas
 
 **Checklist.**
 - [ ] Fronteira de inventário (SBOM boundary) definida e documentada
@@ -701,7 +703,7 @@ Como **Arquitetos de Software + AppSec Engineer**, quero identificar e controlar
 **Proporcionalidade por risco.**
 | Nível | Obrigatório? | Ajustes |
 |---|---|---|
-| L1 | Opcional | Análise manual pontual |
+| L1 | Não | Opcional: análise manual pontual |
 | L2 | Sim | Deteção automática de *delta* |
 | L3 | Sim | *Gate* automático + aprovação formal |
 
@@ -764,7 +766,7 @@ Como **AppSec / DevOps**, quero que cada *release* do sistema gere um **AI BOM e
 **Proporcionalidade por risco.**
 | Nível | Obrigatório? | Ajustes |
 |---|---|---|
-| L1 | Sim, quando há componentes AI | Lista declarada de modelos, *providers* e MCP servers, com versão, em formato livre (`DEP-011`, `DEP-012`); sem prompts embebidos, *hash* nem curadoria de datasets; versão *pinned* explícita para modelos e nova *eval suite*, pequena, em cada mudança de versão maior (DEP-013, Política 39 §8) |
+| L1 | Sim | Quando há componentes AI: lista declarada de modelos, *providers* e MCP servers, com versão, em formato livre (`DEP-011`, `DEP-012`); sem prompts embebidos, *hash* nem curadoria de datasets; versão *pinned* explícita para modelos e nova *eval suite*, pequena, em cada mudança de versão maior (DEP-013, Política 39 §8) |
 | L2 | Sim | AI BOM em formato standard, assinado e retido como o SBOM; *providers* aprovados; *gate* de CI |
 | L3 | Sim | AI BOM standard, assinado e retido como o SBOM, + revisão GRC dos *providers*; cláusulas contratuais detalhadas (data retention, audit rights, localização); cross-link com cross-check AI Act |
 
@@ -816,10 +818,12 @@ Como **Developer/Lead**, quero **fixar todas as dependências a versões exactas
 
 **Artefactos & evidências.** `package-lock.json`/`poetry.lock`/`Gemfile.lock`/`go.sum` (versionado); relatório do *linter* de *pinning*; logs de CI com verificação de hash.  
 
-**Proporcionalidade L1–L3.**  
-| L1 | L2 | L3 |
-|----|----|----|
-| *Lockfile* obrigatório, sem `latest`/`*`/ranges não limitados, + verificação de hash | *Lockfile* obrigatório + verificação de hash | *Lockfile* + hash + proveniência verificada (*attestation*) e *gate* bloqueante |
+**Proporcionalidade por risco.**
+| Nível | Obrigatório? | Ajustes |
+|---|---|---|
+| L1 | Sim | *Lockfile*, sem `latest`/`*`/ranges não limitados, + verificação de hash |
+| L2 | Sim | *Lockfile* + verificação de hash |
+| L3 | Sim | *Lockfile* + hash + proveniência verificada (*attestation*) e *gate* bloqueante |
 
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
@@ -862,10 +866,12 @@ Como **AppSec Engineer**, quero **manter versionada a política de severidade, a
 
 **Artefactos & evidências.** `severity-policy.yaml`; `repo-config.yaml` com regra de *fallback*; `dependencies-approval.md` com campos versão/hash/responsável/data; logs de *fallback* auditados.  
 
-**Proporcionalidade L1–L3.**  
-| L1 | L2 | L3 |
-|----|----|----|
-| Política de severidade mínima documentada; *registries* recomendados; aprovação simples | Política versionada; *allowlist* enforced + *fallback* auditado; registo com campos obrigatórios | Idem + revisão AppSec/GRC do *fallback* e do registo; *fallback* requer aprovação formal por evento |
+**Proporcionalidade por risco.**
+| Nível | Obrigatório? | Ajustes |
+|---|---|---|
+| L1 | Sim | Política de severidade mínima documentada; *registries* recomendados; aprovação simples |
+| L2 | Sim | Política versionada; *allowlist* enforced + *fallback* auditado; registo com campos obrigatórios |
+| L3 | Sim | Como em L2, mais revisão AppSec/GRC do *fallback* e do registo; *fallback* requer aprovação formal por evento |
 
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
@@ -914,10 +920,12 @@ Como **DevOps/SRE**, com o **Developer**, quero que cada versão da aplicação 
 
 **Artefactos & evidências.** Lista de dependências criptográficas (L1); `cbom.cdx.json` ou equivalente por versão, ligado ao SBOM (L2/L3); relatório da diferença entre versões (L3).
 
-**Proporcionalidade L1–L3.**
-| L1 | L2 | L3 |
-|----|----|----|
-| Bibliotecas e serviços criptográficos identificados; CBOM recomendado | CBOM por versão com fronteira declarada | CBOM gerado no *pipeline*, comparado entre versões |
+**Proporcionalidade por risco.**
+| Nível | Obrigatório? | Ajustes |
+|---|---|---|
+| L1 | Sim | Bibliotecas e serviços criptográficos identificados; CBOM recomendado |
+| L2 | Sim | CBOM por versão com fronteira declarada |
+| L3 | Sim | CBOM gerado no *pipeline*, comparado entre versões |
 
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
@@ -942,7 +950,7 @@ Isto complementa o SCA no pipeline ao:
 **Prática recomendada.**
 1. Gerar SBOM no build e assinar.  
 2. Etiquetar por ambiente no registo/orquestrador.  
-3. Descoberta contínua em runtime (inventário por deploy) e comparação com SBOM.  
+3. Inventário por deploy: em L1, o SBOM do artefacto implantado em cada ambiente; em L2/L3, descoberta contínua em runtime e comparação com o SBOM (Política 11 §7).  
 4. Correlação de CVEs e alertas quando: versão implantada afetada / exploit ativo / caminho crítico.  
 5. Abertura automática de incidente/tarefa com SLA proporcional L1–L3.  
 6. Evidência: SBOM, inventário, alertas, VEX, histórico de patching.
@@ -986,17 +994,17 @@ Ums dos aspetos fundamentais no  **Cap. 12 - Monitorização & Operação Segura
 | Prática | L1 | L2 | L3 |
 |---------|----|----|----|
 | SBOM | Básico por build | Completo por release, assinado (Política 11 §5.1) | Assinado + integridade + proveniência |
-| Inventário runtime | Recomendado | Obrigatório | Contínuo + deteção de *drift* |
+| Inventário runtime | Obrigatório na forma básica: SBOM do artefacto implantado por ambiente (Política 11 §7) | Obrigatório + deteção de *drift* | Contínuo + deteção de *drift* |
 | Inventário criptográfico | Bibliotecas e serviços identificados; CBOM recomendado | CBOM por versão, fronteira declarada | CBOM no *pipeline* + diferença revista |
 | SCA | Bloqueio High/Critical | Bloqueio High/Critical | Bloqueio Medium+ + feed CVE ativo |
-| Alertas CVE implantadas | Manual, com triagem dentro do SLA por severidade | Automático por ambiente | Automático + correlação e escalonamento |
+| Alertas CVE implantadas | Alerta de CVE por feed sobre o inventário, com triagem dentro do SLA por severidade | Automático por ambiente | Automático + correlação e escalonamento |
 | Pinning de versões | Obrigatório (*lockfile* + hash) | Obrigatório | Obrigatório + validação de proveniência |
 | Exceções / VEX | Formais (justificação, compensação, aprovador e prazo) | Formais + revisão periódica | Formais + revalidação automática |
 | Repositório interno | Recomendado | Obrigatório | Obrigatório + assinatura e *provenance attestation* |
 | Bibliotecas copiadas | Proibidas (política) | Auditoria periódica + bloqueio CI/CD | Enforcement CI/CD + bloqueio |
 | Auditoria de libs copiadas | Política documentada; mensal | Scanner automático; quinzenal + bloqueio CI/CD | Scanner automático; semanal + bloqueio CI/CD |
-| Validação de licenças | Manual, ad hoc | Automática com alerta | Automática com bloqueio (exceto exceções formais) |
-| Bots / automação de patching | Recomendado (configuração mínima, sem *auto-merge*) | Ativos + *auto-merge* só de *patch*/segurança com *gates* verdes, registo rastreável e declarado na política; *minor/major* com revisão humana | Ativos + *impact analysis*, *canary* e rollback |
+| Validação de licenças | Manual, ad hoc | Automática com alerta; bloqueio para licenças proibidas pela política | Automática com bloqueio (exceto exceções formais) |
+| Bots / automação de patching | Recomendado (configuração mínima, sem *auto-merge*) | Ativos + *auto-merge* só de *patch*/segurança com *gates* verdes, registo rastreável e declarado na política; *minor/major* com revisão humana | Ativos + *impact analysis*, *canary* e rollback; sem *auto-merge* em AP1 (revisão humana acelerada de *patch* e segurança); com apetite AP2/AP3, Política 13 §4 |
 | Integração com Cap. 12 | Opcional | Alertas SIEM básicos | Total: SOAR, métricas MTTR/MTTA e escalonamento |
 
 ---

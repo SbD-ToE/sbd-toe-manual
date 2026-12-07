@@ -52,13 +52,15 @@ Os thresholds são cumulativos: L3 inclui todas as obrigações de L1 e L2.
 
 | ID | Indicador | Tipo | L1 | L2 | L3 | Dim. T | Período |
 |----|-----------|:----:|:--:|:--:|:--:|:------:|---------|
-| DEP-K01 | % aplicações com SBOM gerado automaticamente e actualizado a cada release | Q% | ≥ 50% | ≥ 90% | 100% | T-01, T-05 | Por release |
-| DEP-K02 | % CVEs críticos (CVSS ≥ 9.0) em dependências directas mitigados dentro de SLA | Q% | ≥ 70% (SLA: 30d) | ≥ 90% (SLA: 7d) | 100% (SLA: 3d) | T-03 | Contínuo |
-| DEP-K03 | % CVEs altos (CVSS 7.0–8.9) em dependências directas mitigados dentro de SLA | Q% | ≥ 60% (SLA: 90d) | ≥ 80% (SLA: 30d) | ≥ 95% (SLA: 15d) | T-03 | Mensal |
+| DEP-K01 | % aplicações com SBOM gerado automaticamente e actualizado a cada release | Q% | 100% | 100% | 100% | T-01, T-05 | Por release |
+| DEP-K02 | % CVEs críticos (CVSS ≥ 9.0) em dependências directas mitigados dentro de SLA | Q% | 100% (SLA: 30d) | 100% (SLA: 7d) | 100% (SLA: 3d) | T-03 | Contínuo |
+| DEP-K03 | % CVEs altos (CVSS 7.0–8.9) em dependências directas mitigados dentro de SLA | Q% | 100% (SLA: 90d) | 100% (SLA: 30d) | 100% (SLA: 15d) | T-03 | Mensal |
 | DEP-K04 | # dependências directas sem mantedor activo (EOL, abandonadas ≥ 24 meses) em produção | Q# ↓ | ≤ 5 | ≤ 2 | = 0 | T-05 | Trimestral |
-| DEP-K05 | % pipelines com SCA automatizado integrado com gate de bloqueio por severidade (crítica e elevada; também média em L3) | Q% | ≥ 60% | ≥ 90% | 100% | T-01 | Mensal |
+| DEP-K05 | % pipelines com SCA automatizado integrado com gate de bloqueio por severidade (crítica e elevada; também média em L3) | Q% | 100% | 100% | 100% | T-01 | Mensal |
 | DEP-K06 | % dependências com licença incompatível com política organizacional activas em produção | Q% ↓ | - | = 0% | = 0% | T-05 | Trimestral |
-| DEP-K07 | % aplicações L3 com SBOM entregue a stakeholders relevantes (GRC, procurement, cliente) | Q% | - | - | ≥ 80% | T-05 | Por release major |
+| DEP-K07 | % aplicações L3 com SBOM entregue a stakeholders relevantes (GRC, procurement, cliente) | Q% | - | - | ≥ 80% (meta de adopção, escolha do Manual) | T-05 | Por release major |
+
+Os indicadores que medem um requisito obrigatório no nível têm alvo de 100 %, isto é, nenhum desvio sem excepção formal: `DEP-K01` (`DEP-001`), `DEP-K02` e `DEP-K03` (`DEP-007`) e `DEP-K05` (`DEP-002`). Um alvo mais baixo leria-se como dispensa de parte da obrigação. Os valores abaixo de 100 % ficam para práticas recomendadas e são metas de adopção.
 
 ---
 
@@ -66,7 +68,7 @@ Os thresholds são cumulativos: L3 inclui todas as obrigações de L1 e L2.
 
 **DEP-K02/K03 - SLA de mitigação:** o SLA conta a partir da data de publicação da CVE em NVD/OSV, ou da data de detecção pelo scanner SCA, consoante o que for mais tardio. Mitigação válida inclui: actualização da dependência, remoção da dependência, ou excepção formal documentada com compensação (que suspende o contador mas não fecha o indicador).
 
-**DEP-K04 - Dependência abandonada:** uma dependência é considerada sem mantedor activo quando o repositório não tem commits relevantes há ≥ 24 meses E não existe versão de suporte de longo prazo activa. Dependências com fork interno activo são excluídas desta contagem se o fork tiver política de patch documentada.
+**DEP-K04 - Dependência abandonada:** o Manual usa dois limiares, que medem coisas diferentes. Doze meses sem manutenção é um sinal a avaliar na aprovação da dependência ([Política 10](/sbd-toe/assets/policies/policy-dependencias)). Para este indicador, uma dependência é considerada abandonada, sem mantedor activo, quando o repositório não tem commits relevantes há ≥ 24 meses E não existe versão de suporte de longo prazo activa. Dependências com fork interno activo são excluídas desta contagem se o fork tiver política de patch documentada.
 
 **DEP-K05 - Gate de bloqueio:** o SCA apenas conta para este indicador se bloquear o pipeline em caso de CVE de severidade crítica ou elevada (e média em L3) sem excepção formal, como exige o `DEP-002`. SCA em modo report-only não satisfaz este critério.
 

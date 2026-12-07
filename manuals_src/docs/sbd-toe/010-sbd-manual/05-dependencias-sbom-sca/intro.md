@@ -85,7 +85,7 @@ Ligação a outros capítulos:
 - Ativar **bots de atualização** com:
   - análise de *semver*, *release notes* e *diffs*,
   - execução de testes e validações (CI),
-  - **PRs “auto-merge” condicionados** a *no-impact* comprovado,
+  - **PRs com *auto-merge*** condicionado a *no-impact* comprovado, só para *patch* e segurança em L2; em L3, com o apetite por omissão (AP1), revisão humana acelerada antes do *merge*; com apetite AP2 ou AP3 declarado, nos termos da Política 13 §4 (o *major* fica sempre com revisão humana),
   - marcação “requires-human” quando há impacto no código (*breaking*).  
 - Remover bibliotecas copiadas manualmente e substituí-las por dependências declaradas.
 
@@ -132,10 +132,10 @@ Ligação a outros capítulos:
 | SBOM                          | Básico por build           | Completo por release, assinado (Política 11 §5.1) | Assinado + verificação de integridade            |
 | SCA                           | Bloqueio High/Critical     | Bloqueio High/Critical                      | Bloqueio Medium+                                 |
 | Pinning                       | Obrigatório                | Obrigatório                                 | Obrigatório + proveniência verificada            |
-| Exceções                      | Simples                    | Formais + revisão periódica                 | Formais + validação executiva                    |
+| Exceções                      | Registo simples: dono, prazo ≤ 90 dias, aprovador da Política 05 §6 | Formais + revisão periódica                 | Formais + validação executiva                    |
 | Repositório interno           | Recomendado                | Obrigatório                                 | Obrigatório + assinatura/verificação              |
 | Bibliotecas copiadas locais   | Proibidas (política)       | Auditoria periódica                         | Enforcement em CI/CD                              |
-| **Bots de atualização**       | Recomendado                | Ativos com auto‑PR e *no‑impact merge*      | Ativos + *impact analysis* + *canary* + *gates*  |
+| **Bots de atualização**       | Recomendado                | Ativos com auto‑PR e *auto-merge* de *patch*/segurança *no‑impact* | Ativos + *impact analysis* + *canary* + *gates*; sem *auto-merge* em AP1 (revisão humana acelerada) |
 
 ---
 

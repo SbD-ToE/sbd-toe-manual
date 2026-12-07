@@ -41,7 +41,7 @@ O rollback deve ser planeado como parte de cada release.
 
 ### Requisitos: {#requisitos}
 
-- Rollback deve ser **automático ou documentado**
+- Rollback deve ser **documentado** em todos os níveis e **automático** em L2/L3 (Política 27 §5.1); em L1, o rollback manual documentado é aceite
 - Testado em staging antes do go-live
 - Ligado a eventos de rollback no sistema de logs
 
@@ -51,7 +51,7 @@ O rollback deve ser planeado como parte de cada release.
 
 - Releases sem tag Git ou hash verificável
 - Múltiplos artefactos com o mesmo número de versão
-- Rollback não testado / manual
+- Rollback não testado, ou manual em L2/L3
 - Migrações sem reversão possível
 - Alterar configuração de produção manualmente e sem registo
 

@@ -73,9 +73,8 @@ São exemplos típicos:
 |------------------------------------|----------------------------------------------------|
 | Cap. 07 - CI/CD Seguro             | Validação de ambientes e execução por pipeline     |
 | Cap. 10 - Testes de Segurança      | Testes funcionais a toggles, guards e fallbacks    |
-| Cap. 12 - Monitorização e Alertas  | Observabilidade de runtime e resposta a falhas     |
-| SLSA L3/L4                         | Execução verificada, ambientes controlados         |
-| NIST SSDF PR.AC-3                  | Controlo de execução autorizado                    |
+| Cap. 12 - Monitorização & Operações | Observabilidade de runtime e resposta a falhas     |
+| SLSA (Build L1–L3)                 | Execução verificada, ambientes controlados         |
 
 ---
 

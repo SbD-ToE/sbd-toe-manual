@@ -23,7 +23,7 @@ Os capítulos operacionais implementam o SbD-ToE em contextos técnicos específ
 
 O momento de *deploy* é, por natureza, um dos mais delicados de todo o ciclo de vida. Até ao último instante, a aplicação pode estar íntegra, testada e auditada; mas se a passagem a produção for feita de forma insegura, o investimento anterior perde valor.
 
-A evidência recolhida em relatórios e análises de incidentes mostra que compromissos relevantes ocorrem frequentemente na fase de *release* e operação inicial, por falhas de rastreabilidade, ausência de *rollback*, permissões excessivas, gestão deficiente de segredos ou promoção de artefactos sem proveniência verificável.
+Na fase de *release* e operação inicial, um compromisso pode nascer de falhas de rastreabilidade, ausência de *rollback*, permissões excessivas, gestão deficiente de segredos ou promoção de artefactos sem proveniência verificável.
 
 Este capítulo não se limita a “executar o pipeline”. Procura estabelecer práticas que tornem cada *deploy* **auditável, reversível e proporcional ao risco da aplicação**.  
 A segurança do *deploy* é também governação: traduz-se na capacidade de explicar, perante auditoria ou incidente, **quem decidiu**, **o que foi aprovado**, **que evidência suportou a decisão** e **como se garantiu a integridade do que chegou a produção**.
@@ -58,7 +58,7 @@ O deploy seguro combina **automação extensiva** com **governação explícita*
 
 Quando critérios são **objetivos, reprodutíveis e isentos de contexto**, a automação pode operar sem intervenção humana:
 
-- **Gates técnicos**: SAST detecta CVE crítico → bloqueio automático
+- **Gates técnicos**: SCA ou scanner de imagens detecta CVE crítico → bloqueio automático
 - **Proveniência**: Assinatura de artefacto inválida → rejeição automática
 - **Rollback automático**: Métrica de erro >threshold → reversão imediata
 - **Secret scanning**: Credencial detectada → build interrompido
@@ -89,7 +89,7 @@ Mesmo decisões automatizadas têm **limites explícitos** para ações irrevers
 
 | Ação | Limite | Razão |
 |------|--------|-------|
-| Rollback automático | Até N-1 versão apenas | Prevenir cascata de reversões |
+| Rollback automático | Até N-1 versão apenas (escolha do Manual) | Prevenir cascata de reversões |
 | Purga de dados | Sempre manual + aprovação | Irreversível |
 | Alteração de permissões | Sempre manual + revisão | Impacto lateral alto |
 | Injeção de segredos | Ambientes aprovados apenas | Prevenir vazamento |
@@ -148,7 +148,7 @@ Nenhum *deploy* seguro é responsabilidade de um só perfil. A prática exige co
 - **Dev** → garante que o artefacto está pronto, versionado e documentado.  
 - **QA/Testes** → executa validações funcionais e de segurança em *staging*.  
 - **AppSec** → define *gates*, critérios e processo de exceções com rastreabilidade e validade temporal.  
-- **DevOps/SRE** → executa pipelines, prepara *rollback* e assegura rastreabilidade técnica e evidência.  
+- **DevOps / SRE** → executa pipelines, prepara *rollback* e assegura rastreabilidade técnica e evidência.  
 - **Tech Lead** → aprova o *go/no-go* e o *deploy* em produção, com os outros aprovadores do nível (Políticas 26 §4.1 e 25 §4).  
 - **Product Owner** → define os critérios de aceitação da release; o risco residual é aceite pela alçada da Política 03 §7.
 
@@ -160,10 +160,10 @@ Esta matriz não é opcional: é o que garante que cada *deploy* é simultaneame
 
 | Política | Obrigatória? | Aplicação | Conteúdo mínimo |
 |----------|--------------|-----------|-----------------|
-| [Política de Deploy Seguro](/sbd-toe/assets/policies/policy-deploy-seguro) | Sim | DevOps/SRE + AppSec | Promoção apenas de artefactos assinados e rastreáveis; validações mínimas; evidência |
+| [Política de Deploy Seguro](/sbd-toe/assets/policies/policy-deploy-seguro) | Sim | DevOps / SRE + AppSec | Promoção apenas de artefactos assinados e rastreáveis; *gates* de segurança em todos os níveis; validação em staging em L2/L3; evidência |
 | [Política de Aprovação de Release](/sbd-toe/assets/policies/policy-aprovacao-release) | Sim | Tech Lead + AppSec (aprovação); Product Owner (critérios) | *Gates* formais; critérios por criticidade; exceções registadas e temporais |
-| [Política de Rollback](/sbd-toe/assets/policies/policy-rollback) | Sim | DevOps/SRE | *Rollback* definido por tipo, testado periodicamente, com evidência |
-| [Política de Deploy Seguro — Validação em Staging](/sbd-toe/assets/policies/policy-deploy-seguro) | Recomendado | QA/Testes | Validação funcional + segurança antes de promoção; dados controlados |
-| [Política de Monitorização Pós-Deploy](/sbd-toe/assets/policies/policy-monitorizacao-pos-deploy) | Sim | DevOps/SRE | Métricas/alertas; correlação com eventos de *deploy*; processo de resposta |
+| [Política de Rollback](/sbd-toe/assets/policies/policy-rollback) | Sim | DevOps / SRE | *Rollback* definido por tipo, testado periodicamente, com evidência |
+| [Política de Monitorização Pós-Deploy](/sbd-toe/assets/policies/policy-monitorizacao-pos-deploy) | Sim em L2/L3; recomendado em L1 | DevOps / SRE | Métricas/alertas; correlação com eventos de *deploy*; processo de resposta |
+| [Política de Logging Estruturado](/sbd-toe/assets/policies/policy-logging-estruturado) | Sim | DevOps / SRE + AppSec | Eventos de segurança obrigatórios; formato estruturado; retenção; correlação com eventos de *deploy* |
 
 Na versão impressa, consultar o **Anexo de Políticas Organizacionais do manual**, onde estas políticas estão consolidadas transversalmente.

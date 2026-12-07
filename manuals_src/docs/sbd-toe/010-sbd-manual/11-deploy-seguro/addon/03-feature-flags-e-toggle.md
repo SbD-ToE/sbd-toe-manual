@@ -76,7 +76,7 @@ description: Ativa logging estendido para debugging
 owner: equipa-devsecops
 enabled_by_default: false
 scope: ["staging", "grupo-beta"]
-expires_after: 2025-12-01
+expires_after: 2027-03-01
 justification: Necessário para investigação de comportamento anómalo
 ```
 
@@ -119,7 +119,7 @@ justification: Necessário para investigação de comportamento anómalo
 
 | Documento / Capítulo              | Relação com este tema                             |
 |-----------------------------------|---------------------------------------------------|
-| Cap. 01 - Gestão de Risco         | Avaliação de risco associada a toggles            |
+| Cap. 01 - Classificação da Criticidade Aplicacional | Avaliação de risco associada a toggles            |
 | Cap. 06 - Desenvolvimento Seguro  | Testabilidade de caminhos condicionais            |
 | Cap. 10 - Testes de Segurança     | Testes A/B, falhas induzidas e fallback           |
 | Cap. 11 - Deploy Seguro           | Toggles como mecanismo de controle de execução    |

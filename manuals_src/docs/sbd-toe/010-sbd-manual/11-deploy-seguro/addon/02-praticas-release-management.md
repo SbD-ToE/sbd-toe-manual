@@ -50,8 +50,8 @@ Release Management é o processo de **preparação, aprovação, distribuição 
 
 | Nível de Risco | Validações mínimas antes de produção                                            |
 |----------------|---------------------------------------------------------------------------------|
-| **L1 (baixo)** | Checklists manuais, validação funcional básica                                 |
-| **L2 (médio)** | Aprovação dupla, revisão AppSec, scan de dependências                          |
+| **L1 (baixo)** | Aprovação formal antes de produção (`DPL-001`), checklists manuais, validação funcional básica |
+| **L2 (médio)** | Aprovação pelos papéis da Política 26 §4.1 (US-03), revisão AppSec, scan de dependências |
 | **L3 (elevado)**| Validação formal, fuzzing, análise de impacto, rollback validado em staging   |
 
 ---
@@ -134,8 +134,7 @@ Release Management é o processo de **preparação, aprovação, distribuição 
 | Cap. 05 - Dependências e SBOM| SBOM como requisito para release            |
 | Cap. 10 - Testes de Segurança| Validação antes do deploy                   |
 | Cap. 12 - Monitorização      | Observação pós-release                      |
-| SLSA L3/L4                   | Proveniência de release e rollback seguro   |
-| NIST SSDF PM.3, RV.1         | Aprovação formal e gestão de riscos         |
+| SLSA (Build L1–L3)           | Proveniência de release                     |
 
 ---
 

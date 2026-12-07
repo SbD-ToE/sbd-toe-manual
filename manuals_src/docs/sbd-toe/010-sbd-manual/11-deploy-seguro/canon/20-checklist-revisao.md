@@ -10,7 +10,7 @@ sidebar_position: 20
 # Checklist de Revisão Periódica - Deploy Seguro
 
 Este checklist aplica-se a todas as aplicações em vias de serem colocadas em produção, especialmente as classificadas como L2 ou L3.
-Serve como instrumento de verificação binária e auditável da **adoção prática das prescrições do Capítulo 11** (`DPL-001` a `DPL-009`), permitindo:
+Serve como instrumento de verificação binária e auditável da **adoção prática das prescrições do Capítulo 11** (`DPL-001` a `DPL-011`), permitindo:
 
 - Controlo formal da execução segura
 - Verificação da existência de rollback testado
@@ -30,13 +30,15 @@ Serve como instrumento de verificação binária e auditável da **adoção prá
 | As validações estão integradas em gates condicionais parametrizados por criticidade (L1–L3)?     | ☐           |
 | Existe SBOM atualizado ligado ao artefacto e todos os findings estão resolvidos ou com exceção formal aprovada (aprovador e validade)? | ☐           |
 | Cada deploy tem ID único e registo que associa quem aprovou, artefacto, commit SHA, momento, ambiente e gates, permitindo traçar de incidente a commit? (`DPL-004`) | ☐           |
-| Existe procedimento de rollback documentado e testado no último ciclo de release ou ano, com data e tempo máximo verificados? (`DPL-005`) | ☐           |
-| Existem mecanismos de reversibilidade imediata (blue/green, toggles), com releases anteriores documentadas e reversíveis? (`DPL-009`) | ☐           |
+| Existe procedimento de rollback documentado e testado com a cadência da Política 27 §7 (anual em L1, trimestral em L2/L3), com data e tempo máximo verificados? (`DPL-005`) | ☐           |
+| Existem mecanismos de reversibilidade imediata (blue/green, toggles), com releases anteriores documentadas e reversíveis (L3)? (`DPL-009`) | ☐           |
 | As credenciais de deploy têm âmbito mínimo e vida curta (OIDC/workload identity), não partilhadas entre aplicações, com logs de uso? (`DPL-006`) | ☐           |
 | A validação em staging representativo (mesmas versões/configuração, dados não reais) foi executada antes da promoção (L2/L3)? (`DPL-007`) | ☐           |
 | A pipeline de produção está segregada, com segredos em cofres distintos e acesso por MFA e RBAC? | ☐           |
 | Existe monitorização durante a janela de deploy e período de observação pós-deploy por nível, com thresholds para rollback automático e playbook de reação por incidente? (`DPL-008`) | ☐           |
 | Para componentes críticos, o deploy é progressivo (canary, blue-green ou feature flags) com thresholds e critérios de rollback por etapa (L3)? (`DPL-009`) | ☐           |
+| Quando o sistema inclui agente AI ou modelo AI *load-bearing* (L2/L3), a *eval suite* corre como gate nas promoções que alteram modelo, *skill files* ou *system prompts*, com *rollback* dessas versões independente do aplicacional? (`DPL-010`) | ☐ |
+| Em sistemas com agentes AI, a mudança de versão maior de modelo é promovida por canary (L2/L3), com gate de demoção automática de autonomia em L3? (`DPL-011`) | ☐ |
 | As feature flags têm metadata obrigatória (owner, âmbito, ativação, expiração), são versionadas como código, auditáveis, avaliadas no backend e revistas periodicamente? | ☐           |
 | A release segue versionamento semântico com changelog técnico e de segurança (CVEs corrigidas, breaking changes)? | ☐           |
 | As exceções a gates seguem template versionado (aprovador por severidade, validade conforme a Política 05 §7), e as ações irreversíveis e decisões de go/no-go exigem registo humano (quem, quando, porquê, evidência)? | ☐           |

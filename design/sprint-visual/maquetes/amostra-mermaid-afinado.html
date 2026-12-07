@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-PT" data-theme="light">
+<head>
+<meta charset="utf-8">
+<title>Amostra — mermaid afinado (opção a)</title>
+<!-- Para ver: copiar para esta pasta o mermaid.min.js da versão do site (node_modules/mermaid/dist/mermaid.min.js, 11.17.2). Não é versionado aqui. -->
+<script src="mermaid.min.js"></script>
+<style>
+html[data-theme='light'] { --page:#ffffff; --ink:#1c1e21; --muted:#444950; --rule:#dfe2e7; --surface:#f7f8fa; --accent:#f00041; --accent-soft:#fdeef0; }
+html[data-theme='dark']  { --page:#0f1014; --ink:#f5f6f8; --muted:#c4c7cf; --rule:#2a2d38; --surface:#161821; --accent:#ff3a6e; --accent-soft:#26121a; }
+body { margin:0; background:var(--page); color:var(--ink); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+main { max-width:958px; margin:0 auto; padding:32px 0 64px; }
+h1 { font-size:1.6rem; } h2 { font-size:1.2rem; margin-top:40px; }
+p { color:var(--muted); line-height:1.6; }
+.m { border:1px solid var(--rule); border-radius:4px; padding:16px; background:var(--page); }
+/* a afinação que a opção (a) põe no custom.css do site: as cores vêm das variáveis do site, em claro e em escuro */
+.m { text-align:center; }
+.m .node rect, .m .node polygon, .m .node path { fill: var(--surface) !important; stroke: var(--rule) !important; stroke-width:1.5px !important; }
+.m .node.pessoa rect { fill: var(--accent-soft) !important; stroke: var(--accent) !important; stroke-width:2px !important; }
+.m .nodeLabel, .m .nodeLabel p { color: var(--ink) !important; }
+.m .flowchart-link { stroke: var(--muted) !important; }
+.m marker path { fill: var(--muted) !important; stroke: var(--muted) !important; }
+.m .edgeLabel, .m .edgeLabel p, .m .edgeLabel span { background: var(--page) !important; color: var(--muted) !important; }
+.m .cluster rect { fill: transparent !important; stroke: var(--rule) !important; }
+.m .cluster-label .nodeLabel { color: var(--muted) !important; }
+</style>
+</head>
+<body>
+<main>
+<h1>Amostra — mermaid afinado (opção a)</h1>
+<p>O mesmo motor do site, com três mudanças: tema <code>base</code> com as cores do site por CSS (claro e escuro), texto a 16 px, e os fluxos longos escritos na vertical (<code>flowchart TB</code>), para não serem encolhidos à largura da coluna. A classe <code>pessoa</code> marca os pontos em que uma pessoa decide.</p>
+
+<h2>Diagrama do sprint (playbook 06), na vertical</h2>
+<div class="m"><pre class="mermaid">
+flowchart TB
+  M1["1 · Refinamento: o PO escreve a história"]:::pessoa --> M2["2 · Revisão da especificação"]:::pessoa
+  M2 --> M3["3 · Sprint Planning: o QA define o plano de testes"]:::pessoa
+  M3 --> M4["4 · Sprint: o agente implementa"]
+  M4 --> M5["5 · Verificação e revisão"]
+  M5 --> M6["6 · Definition of Done, release e operação"]
+  M6 -.->|"Sprint Review e Retrospetiva: amostra e critérios"| M1
+  classDef pessoa fill:#fff
+</pre></div>
+
+<h2>Fontes de conhecimento do agente (cap. 04), redesenhado</h2>
+<div class="m"><pre class="mermaid">
+flowchart TB
+  subgraph F["Fontes de conhecimento"]
+    direction LR
+    f1["Índice vectorial"] ~~~ f2["Grafo"] ~~~ f3["Memória"] ~~~ f4["Skills"] ~~~ f5["Respostas de ferramentas"]
+  end
+  F --> B{{"Fronteira única: proveniência, integridade, autorização na recuperação"}}
+  B --> C["Contexto do modelo: conteúdo não confiável, separado das instruções"]
+  U["Pedido e instruções"] --> C
+  C --> A["Agente"]
+</pre></div>
+<p>Notas: na segunda figura, as ligações invisíveis (<code>~~~</code>) põem as fontes em linha, e as duas setas de volta (o agente escreve na memória e invoca ferramentas) saem do desenho e ficam no texto, que já o diz.</p>
+</main>
+<script>
+const dark = new URLSearchParams(location.search).get('tema') === 'escuro';
+if (dark) document.documentElement.dataset.theme = 'dark';
+mermaid.initialize({ startOnLoad: true, theme: 'base',
+  themeVariables: { fontSize: '16px', fontFamily: 'system-ui, -apple-system, Segoe UI, Roboto, sans-serif' },
+  flowchart: { htmlLabels: true, curve: 'basis', nodeSpacing: 24, rankSpacing: 36 } });
+</script>
+</body>
+</html>

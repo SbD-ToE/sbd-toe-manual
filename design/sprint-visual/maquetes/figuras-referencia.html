@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pt-PT" data-theme="light">
+<head>
+<meta charset="utf-8">
+<title>Maquetes — figuras de referência (opção c)</title>
+<style>
+/* Paleta copiada de manuals_src/src/css/custom.css (v1.20.0). Na execução, o componente usa as variáveis do site. */
+html[data-theme='light'] {
+  --page: #ffffff; --ink: #1c1e21; --muted: #444950; --faint: #525860;
+  --rule: #dfe2e7; --surface: #f7f8fa; --accent: #f00041; --accent-ink: #a8002d;
+  --accent-soft: #fdeef0; --line: #8d949e;
+}
+html[data-theme='dark'] {
+  --page: #0f1014; --ink: #f5f6f8; --muted: #c4c7cf; --faint: #a8adb7;
+  --rule: #2a2d38; --surface: #161821; --accent: #ff3a6e; --accent-ink: #ff9aa4;
+  --accent-soft: #26121a; --line: #6b7280;
+}
+body { margin: 0; background: var(--page); color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, Cantarell, "Noto Sans", sans-serif; }
+main { max-width: 958px; margin: 0 auto; padding: 32px 0 64px; }
+h1 { font-size: 1.6rem; margin: 0 0 4px; }
+h2 { font-size: 1.25rem; margin: 48px 0 8px; }
+p { line-height: 1.6; color: var(--muted); margin: 0 0 12px; }
+.bar { display: flex; gap: 12px; align-items: center; margin-bottom: 24px; }
+button { font: inherit; padding: 6px 12px; border: 1px solid var(--rule); background: var(--surface); color: var(--ink); border-radius: 4px; cursor: pointer; }
+figure { margin: 16px 0 0; }
+figcaption { font-size: .875rem; color: var(--faint); margin-top: 8px; }
+svg { display: block; width: 100%; height: auto; }
+/* classes do SVG */
+.box { fill: var(--surface); stroke: var(--rule); stroke-width: 1.5; }
+.box-accent { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2; }
+.band { fill: var(--surface); stroke: var(--rule); stroke-width: 1.5; }
+.t { fill: var(--ink); font-size: 15px; }
+.tb { fill: var(--ink); font-size: 16px; font-weight: 700; }
+.tm { fill: var(--muted); font-size: 14px; }
+.tf { fill: var(--faint); font-size: 13px; }
+.ts { fill: var(--ink); font-size: 14px; }
+.tchip { fill: var(--accent-ink); font-size: 13px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.chip { fill: none; stroke: var(--rule); }
+.arrow { stroke: var(--line); stroke-width: 1.5; fill: none; }
+.arrow-dash { stroke: var(--line); stroke-width: 1.5; fill: none; stroke-dasharray: 5 5; }
+.arrowhead { fill: var(--line); }
+.step { fill: var(--page); stroke: var(--rule); stroke-width: 1.5; }
+.step-p { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2; }
+.dot { fill: var(--accent); }
+.rowlabel { fill: var(--ink); font-size: 16px; font-weight: 700; }
+.rowsub { fill: var(--muted); font-size: 13px; }
+.sep { stroke: var(--rule); stroke-width: 1; }
+</style>
+</head>
+<body>
+<main>
+<div class="bar">
+  <h1 style="flex:1">Maquetes — figuras de referência</h1>
+  <button id="t" type="button">Mudar para tema escuro</button>
+</div>
+<p>Opção (c) do relatório: três figuras desenhadas em SVG, com as cores do site e a 1:1 na coluna de texto (958 px), por isso o texto fica com 13 a 16 px. Na execução, cada figura seria um componente React como o <code>ToeDiagram</code> da página inicial, com os rótulos em <code>translate()</code>, o que os põe no <code>code.json</code> do EN. O texto da página continua a dizer o essencial.</p>
+
+<h2>1. Os três usos da IA (fundamentos, <code>#tres-usos-ia</code>)</h2>
+<figure>
+<svg viewBox="0 0 958 380" role="img" aria-label="Os três usos da IA assentam nos mesmos elementos do software">
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead"/></marker></defs>
+  <!-- três cartões -->
+  <g>
+    <rect class="box" x="8" y="8" width="300" height="190" rx="6"/>
+    <text class="tb" x="28" y="42">Construir IA</text>
+    <text class="tm" x="28" y="70">Treino e fine-tuning, datasets,</text>
+    <text class="tm" x="28" y="90">pesos, modelos servidos em</text>
+    <text class="tm" x="28" y="110">infraestrutura própria</text>
+    <text class="tchip" x="28" y="176">Caps. 03 · 05 · 09 · 10 · Pol. 39</text>
+  </g>
+  <g>
+    <rect class="box-accent" x="329" y="8" width="300" height="190" rx="6"/>
+    <text class="tb" x="349" y="42">Usar IA no ciclo de vida</text>
+    <text class="tm" x="349" y="70">Assistentes e agentes que</text>
+    <text class="tm" x="349" y="90">especificam, escrevem, revêem,</text>
+    <text class="tm" x="349" y="110">testam e operam software</text>
+    <text class="tchip" x="349" y="176">Cap. 02 (AUT) · Pol. 16 · 38</text>
+  </g>
+  <g>
+    <rect class="box" x="650" y="8" width="300" height="190" rx="6"/>
+    <text class="tb" x="670" y="42">A IA como produto</text>
+    <text class="tm" x="670" y="70">Componentes de IA, com ou sem</text>
+    <text class="tm" x="670" y="90">agentes, no produto ou em</text>
+    <text class="tm" x="670" y="110">processos da organização</text>
+    <text class="tchip" x="670" y="176">Caps. 03–05 · 11 · 12 · AI Act</text>
+  </g>
+  <!-- setas para a base -->
+  <path class="arrow" d="M158,198 V262" marker-end="url(#ah)"/>
+  <path class="arrow" d="M479,198 V262" marker-end="url(#ah)"/>
+  <path class="arrow" d="M800,198 V262" marker-end="url(#ah)"/>
+  <!-- base comum -->
+  <rect class="band" x="8" y="266" width="942" height="104" rx="6"/>
+  <text class="tb" x="479" y="300" text-anchor="middle">Os mesmos elementos, seguros por desenho</text>
+  <text class="t" x="479" y="328" text-anchor="middle">código · dependências · containers · infraestrutura · identidades · dados</text>
+  <text class="tf" x="479" y="354" text-anchor="middle">Por isso a IA não tem manual à parte e atravessa os capítulos</text>
+</svg>
+<figcaption>O cartão do meio é o que o Manual mais desenvolve (anexo de automatismos), e por isso leva o acento. Cada cartão liga, no componente, à página onde o uso é tratado.</figcaption>
+</figure>
+
+<h2>2. O apetite ao risco: onde está a pessoa (<code>AUT/#apetite-graus</code>)</h2>
+<figure>
+<svg viewBox="0 0 958 458" role="img" aria-label="Em que pontos do processo intervém uma pessoa em AP1, AP2 e AP3">
+  <defs><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="arrowhead"/></marker></defs>
+  <g class="tf">
+  <text x="236" y="20" text-anchor="middle">Especificação</text>
+  <text x="360" y="20" text-anchor="middle">Agente escreve</text>
+  <text x="484" y="20" text-anchor="middle">Gates e verificador</text>
+  <text x="608" y="20" text-anchor="middle">Revisão / merge</text>
+  <text x="732" y="20" text-anchor="middle">Promoção</text>
+  <text x="856" y="20" text-anchor="middle">Depois: amostra</text>
+  </g>
+  <line class="sep" x1="0" y1="34" x2="958" y2="34"/>
+  <text class="rowlabel" x="8" y="70">AP1</text><text class="rowsub" x="8" y="90">Humano em cada</text><text class="rowsub" x="8" y="108">alteração (omissão)</text>
+  <rect class="step-p" x="178" y="54" width="116" height="44" rx="6"/><text class="ts" x="236" y="81" text-anchor="middle">lê</text>
+  <path class="arrow" d="M294,76 H301" marker-end="url(#ah2)"/>
+  <rect class="step" x="302" y="54" width="116" height="44" rx="6"/><text class="ts" x="360" y="81" text-anchor="middle">escreve</text>
+  <path class="arrow" d="M418,76 H425" marker-end="url(#ah2)"/>
+  <rect class="step" x="426" y="54" width="116" height="44" rx="6"/><text class="ts" x="484" y="81" text-anchor="middle">verifica</text>
+  <path class="arrow" d="M542,76 H549" marker-end="url(#ah2)"/>
+  <rect class="step-p" x="550" y="54" width="116" height="44" rx="6"/><text class="ts" x="608" y="81" text-anchor="middle">revê cada uma</text>
+  <path class="arrow" d="M666,76 H673" marker-end="url(#ah2)"/>
+  <rect class="step-p" x="674" y="54" width="116" height="44" rx="6"/><text class="ts" x="732" y="81" text-anchor="middle">aprova</text>
+  <text class="tf" x="856" y="81" text-anchor="middle">—</text>
+  <line class="sep" x1="0" y1="134" x2="958" y2="134"/>
+  <text class="rowlabel" x="8" y="170">AP2</text><text class="rowsub" x="8" y="190">Humano por amostra</text><text class="rowsub" x="8" y="208">e por excepção</text>
+  <rect class="step-p" x="178" y="154" width="116" height="44" rx="6"/><text class="ts" x="236" y="181" text-anchor="middle">lê</text>
+  <path class="arrow" d="M294,176 H301" marker-end="url(#ah2)"/>
+  <rect class="step" x="302" y="154" width="116" height="44" rx="6"/><text class="ts" x="360" y="181" text-anchor="middle">escreve</text>
+  <path class="arrow" d="M418,176 H425" marker-end="url(#ah2)"/>
+  <rect class="step" x="426" y="154" width="116" height="44" rx="6"/><text class="ts" x="484" y="181" text-anchor="middle">verifica</text>
+  <path class="arrow" d="M542,176 H549" marker-end="url(#ah2)"/>
+  <rect class="step-p" x="550" y="154" width="116" height="44" rx="6" style="stroke-dasharray:5 4"/><text class="ts" x="608" y="173" text-anchor="middle">revê a amostra</text><text class="ts" x="608" y="190" text-anchor="middle">e as excepções</text>
+  <path class="arrow" d="M666,176 H673" marker-end="url(#ah2)"/>
+  <rect class="step-p" x="674" y="154" width="116" height="44" rx="6"/><text class="ts" x="732" y="181" text-anchor="middle">aprova</text>
+  <text class="tf" x="856" y="181" text-anchor="middle">—</text>
+  <line class="sep" x1="0" y1="234" x2="958" y2="234"/>
+  <text class="rowlabel" x="8" y="270">AP3</text><text class="rowsub" x="8" y="290">Humano nos critérios</text><text class="rowsub" x="8" y="308">e no mandato</text>
+  <rect class="step-p" x="178" y="254" width="116" height="44" rx="6"/><text class="ts" x="236" y="281" text-anchor="middle">revê e regista</text>
+  <path class="arrow" d="M294,276 H301" marker-end="url(#ah2)"/>
+  <rect class="step" x="302" y="254" width="116" height="44" rx="6"/><text class="ts" x="360" y="281" text-anchor="middle">escreve</text>
+  <path class="arrow" d="M418,276 H425" marker-end="url(#ah2)"/>
+  <rect class="step" x="426" y="254" width="116" height="44" rx="6"/><text class="ts" x="484" y="281" text-anchor="middle">verifica</text>
+  <path class="arrow" d="M542,276 H549" marker-end="url(#ah2)"/>
+  <rect class="step" x="550" y="254" width="116" height="44" rx="6"/><text class="ts" x="608" y="273" text-anchor="middle">merge pelos</text><text class="ts" x="608" y="290" text-anchor="middle">critérios</text>
+  <path class="arrow" d="M666,276 H673" marker-end="url(#ah2)"/>
+  <rect class="step" x="674" y="254" width="116" height="44" rx="6"/><text class="ts" x="732" y="273" text-anchor="middle">promove pelos</text><text class="ts" x="732" y="290" text-anchor="middle">critérios</text>
+  <path class="arrow" d="M790,276 H797" marker-end="url(#ah2)"/>
+  <rect class="step-p" x="798" y="254" width="116" height="44" rx="6"/><text class="ts" x="856" y="273" text-anchor="middle">revê a amostra</text><text class="ts" x="856" y="290" text-anchor="middle">depois</text>
+  <rect class="step-p" x="426" y="314" width="364" height="30" rx="6"/><text class="ts" x="608" y="334" text-anchor="middle">antes: aprova os critérios e o mandato</text>
+  <path class="arrow-dash" d="M608,314 V300" marker-end="url(#ah2)"/>
+  <line class="sep" x1="0" y1="354" x2="958" y2="354"/>
+  <rect class="box" x="8" y="370" width="942" height="44" rx="6"/><text class="t" x="28" y="397">Classes sensíveis (autenticação, criptografia, critérios e testes existentes, …): sempre AP1, seja qual for o grau</text>
+  <rect class="step-p" x="8" y="430" width="18" height="18" rx="3"/><text class="tf" x="34" y="444">uma pessoa decide aqui</text><rect class="step" x="200" y="430" width="18" height="18" rx="3"/><text class="tf" x="226" y="444">automático, pelos critérios aprovados</text>
+</svg>
+<figcaption>Os graus empilham-se de cima para baixo (AP1, AP2, AP3), sempre com as mesmas colunas, para que se veja de relance onde a pessoa sai e para onde vai. Substitui o diagrama que saiu na Emenda 4 do tema 3, sem repetir o quadro: o quadro diz o que deixa de ser exigido, e a figura diz onde está a pessoa.</figcaption>
+</figure>
+
+<h2>3. O ponto de troca criptográfico (cap. 04, <code>#ponto-de-troca-criptografico</code>)</h2>
+<figure>
+<svg viewBox="0 0 958 300" role="img" aria-label="O código chama um ponto de troca que escolhe o mecanismo; os dados guardam o identificador do mecanismo">
+  <defs><marker id="ah3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="arrowhead"/></marker></defs>
+  <rect class="box" x="8" y="40" width="200" height="64" rx="6"/>
+  <text class="tb" x="108" y="68" text-anchor="middle">Código da aplicação</text>
+  <text class="tm" x="108" y="90" text-anchor="middle">cifrar · assinar · verificar</text>
+  <rect class="box" x="8" y="178" width="200" height="64" rx="6"/>
+  <text class="tb" x="108" y="206" text-anchor="middle">Configuração</text>
+  <text class="tm" x="108" y="228" text-anchor="middle">qual mecanismo está activo</text>
+  <path class="arrow" d="M208,72 C250,72 260,120 300,128" marker-end="url(#ah3)"/>
+  <path class="arrow" d="M208,210 C250,210 260,160 300,152" marker-end="url(#ah3)"/>
+  <rect class="box-accent" x="302" y="100" width="220" height="80" rx="6"/>
+  <text class="tb" x="412" y="134" text-anchor="middle">Ponto de troca</text>
+  <text class="tm" x="412" y="156" text-anchor="middle">um só sítio no código</text>
+  <path class="arrow" d="M522,124 H586" marker-end="url(#ah3)"/>
+  <rect class="box" x="588" y="70" width="170" height="56" rx="6"/>
+  <text class="t" x="673" y="96" text-anchor="middle">Mecanismo actual</text>
+  <text class="tf" x="673" y="114" text-anchor="middle">algoritmo e chave</text>
+  <path class="arrow-dash" d="M522,160 H586" marker-end="url(#ah3)"/>
+  <rect class="box" x="588" y="154" width="170" height="56" rx="6" style="stroke-dasharray:5 4"/>
+  <text class="t" x="673" y="180" text-anchor="middle">Mecanismo novo</text>
+  <text class="tf" x="673" y="198" text-anchor="middle">troca sem mudar o código</text>
+  <path class="arrow" d="M758,98 H806" marker-end="url(#ah3)"/>
+  <rect class="box" x="808" y="70" width="142" height="140" rx="6"/>
+  <text class="tb" x="879" y="110" text-anchor="middle">Dados</text>
+  <text class="tm" x="879" y="132" text-anchor="middle">e mensagens</text>
+  <text class="tm" x="879" y="154" text-anchor="middle">com o id do</text>
+  <text class="tm" x="879" y="176" text-anchor="middle">mecanismo</text>
+  <path class="arrow-dash" d="M879,210 V262 H412 V182" marker-end="url(#ah3)"/>
+  <text class="tf" x="645" y="282" text-anchor="middle">na leitura, o id escolhe o mecanismo: dados antigos continuam legíveis</text>
+</svg>
+<figcaption>Mostra o que o diagrama actual não mostra: a troca para o mecanismo novo sem tocar no código, e o caminho de leitura dos dados antigos.</figcaption>
+</figure>
+</main>
+<script>
+const b=document.getElementById('t');
+b.onclick=()=>{const h=document.documentElement; const d=h.dataset.theme==='dark'; h.dataset.theme=d?'light':'dark'; b.textContent=d?'Mudar para tema escuro':'Mudar para tema claro';};
+const q=new URLSearchParams(location.search).get('tema'); if(q==='escuro'){document.documentElement.dataset.theme='dark'; b.textContent='Mudar para tema claro';}
+</script>
+</body>
+</html>

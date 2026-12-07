@@ -19,11 +19,11 @@ Inclui modelos reutilizáveis de user stories, ações por papel, artefactos esp
 
 | Fase / Evento                    | Ação esperada                                                                 | Quem participa                                                     | Evidência mínima (artefacto principal) |
 |----------------------------------|------------------------------------------------------------------------------|--------------------------------------------------------------------|----------------------------------------|
-| Início de projeto / épico        | Criar baseline do Threat Model e definir âmbito/assunções                     | DevOps / SRE, Product Owner, Arquitetos de Software, AppSec Engineer, Scrum Master / Team Lead           | DFD + lista inicial de ameaças + registo de decisão (*baseline*) |
+| Início de projeto / épico        | Criar baseline do Threat Model e definir âmbito/assunções                     | DevOps / SRE, Product Owner, Arquitetos de Software, AppSec Engineer, Tech Lead           | DFD + lista inicial de ameaças + registo de decisão (*baseline*) |
 | Grooming / Planeamento           | Rever impacto de novas user stories no Threat Model (delta)                   | Developer, Arquitetos de Software (quando aplicável), AppSec Engineer                    | Atualização versionada + ligação a backlog (`THREAT-*`)          |
-| Revisão de Arquitetura / ADR     | Validar ameaças antes de decisões arquiteturais irreversíveis                 | Arquitetos de Software, AppSec Engineer, Scrum Master / Team Lead                                      | ADR + Threat Model revisto + decisões por ameaça                 |
+| Revisão de Arquitetura / ADR     | Validar ameaças antes de decisões arquiteturais irreversíveis                 | Arquitetos de Software, AppSec Engineer, Tech Lead                                      | ADR + Threat Model revisto + decisões por ameaça                 |
 | Alterações críticas / refactors  | Revalidar o modelo quando há mudança estrutural (fluxos, trust boundaries, deps) | Developer, QA, Arquitetos de Software, AppSec Engineer                              | Modelo atualizado + diffs + justificações                         |
-| Release / Go-live                | Confirmar ameaças abertas, exceções, risco residual e compensações            | QA, AppSec Engineer, Product Owner (impacto), Scrum Master / Team Lead                | Decisões (mitigar/aceitar) + evidência de aprovação              |
+| Release / Go-live                | Confirmar ameaças abertas, exceções, risco residual e compensações            | QA, AppSec Engineer, Product Owner (impacto), Tech Lead                | Decisões (mitigar/aceitar) + evidência de aprovação              |
 | CI/CD (gate de controlo)         | Verificar “frescura” do Threat Model face a mudanças relevantes (determinístico) | DevOps / SRE, AppSec Engineer                                                 | Resultado de verificação + link para versão do modelo             |
 
 ---
@@ -50,11 +50,11 @@ No início do projeto, deve ser criado um modelo de ameaça proporcional ao risc
 
 :::userstory
 **História.**   
-Como **Arquitetos de Software** e **Scrum Master / Team Lead**, quero criar um modelo de ameaça inicial com DFDs e STRIDE/LINDDUN, para que os riscos de arquitetura sejam visíveis e tratados desde o início.
+Como **Arquitetos de Software** e **Tech Lead**, quero criar um modelo de ameaça inicial com DFDs e STRIDE/LINDDUN, para que os riscos de arquitetura sejam visíveis e tratados desde o início.
 
 **Critérios de aceitação (BDD).**
 - **Dado** que o projeto inicia  
-  **Quando** construo o modelo de ameaça com DFDs  
+  **Quando** a equipa constrói o modelo de ameaça com DFDs  
   **Então** as ameaças identificadas ficam registadas com decisões explícitas e evidência mínima,
   **e** as assunções/limites do modelo ficam documentados.
 
@@ -77,7 +77,7 @@ Como **Arquitetos de Software** e **Scrum Master / Team Lead**, quero criar um m
 **Proporcionalidade por risco.**
 | Nível | Obrigatório? | Ajustes |
 |---|---|---|
-| L1 | Opcional | Checklist simplificada |
+| L1 | Não | Opcional: checklist simplificada; com dados pessoais, LINDDUN leve (THR-003, US-08) |
 | L2 | Sim | Modelos formais com STRIDE |
 | L3 | Sim | Modelos completos com STRIDE/LINDDUN/PASTA |
 
@@ -102,7 +102,7 @@ Como **Arquitetos de Software** e **AppSec Engineer**, quero validar a arquitetu
 
 **Critérios de aceitação (BDD).**
 - **Dado** que ocorre revisão da arquitetura  
-  **Quando** aplico threat modeling  
+  **Quando** se aplica threat modeling  
   **Então** ameaças estruturais são registadas e mitigadas
 
 **Checklist.**
@@ -120,7 +120,7 @@ Como **Arquitetos de Software** e **AppSec Engineer**, quero validar a arquitetu
 **Proporcionalidade por risco.**
 | Nível | Obrigatório? | Ajustes |
 |---|---|---|
-| L1 | Opcional | Revisão simplificada |
+| L1 | Não | Opcional: revisão simplificada |
 | L2 | Sim | Revisão da arquitetura com threat modeling |
 | L3 | Sim | Revisão detalhada + validação independente |
 
@@ -142,7 +142,7 @@ Como **Arquitetos de Software** e **DevOps/SRE**, quero atualizar o modelo de am
 
 **Critérios de aceitação (BDD).**
 - **Dado** que ocorre alteração significativa  
-  **Quando** atualizo o modelo  
+  **Quando** o modelo é atualizado  
   **Então** ameaças novas ou alteradas ficam registadas e mapeadas para requisitos
 
 **Checklist.**
@@ -161,14 +161,14 @@ Como **Arquitetos de Software** e **DevOps/SRE**, quero atualizar o modelo de am
 **Proporcionalidade por risco.**
 | Nível | Obrigatório? | Ajustes |
 |---|---|---|
-| L1 | Opcional | Apenas integrações externas |
+| L1 | Não | Opcional: apenas integrações externas |
 | L2 | Sim | Todas as mudanças críticas |
 | L3 | Sim | Qualquer alteração da arquitetura |
 
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
 |---|---|---|---|
-| Refactor / Alteração | Alteração significativa, incidente com origem em ameaça não modelada ou nova ameaça com impacto relevante (Política 08 §4.1; THR-006) | Arquitetos de Software + Scrum Master / Team Lead | Antes da promoção a produção (Política 08 §7); em L2/L3, no máximo 30 dias após o trigger (THR-006) |
+| Refactor / Alteração | Alteração significativa, incidente com origem em ameaça não modelada ou nova ameaça com impacto relevante (Política 08 §4.1; THR-006) | Arquitetos de Software + Tech Lead | Antes da promoção a produção (Política 08 §7); em L2/L3, no máximo 30 dias após o trigger (THR-006) |
 
 **Ligações úteis.**
 - 🔗 [SSDF Practices](https://csrc.nist.gov/publications/detail/sp/800-218/final)  
@@ -185,8 +185,8 @@ Como **AppSec Engineer** e **GRC/Compliance**, quero documentar e aprovar formal
 
 **Critérios de aceitação (BDD).**
 - **Dado** que há ameaças não mitigadas  
-  **Quando** registo risco aceite  
-  **Então** decisão é documentada, aprovada e arquivada
+  **Quando** o risco aceite é registado  
+  **Então** a decisão é documentada, aprovada e arquivada
 
 **Checklist.**
 - [ ] Risco residual identificado  
@@ -206,7 +206,7 @@ Como **AppSec Engineer** e **GRC/Compliance**, quero documentar e aprovar formal
 **Proporcionalidade por risco.**
 | Nível | Obrigatório? | Ajustes |
 |---|---|---|
-| L1 | Sim (quando exista risco aceite) | Registo simples e referenciável da aceitação (ticket ou nota), com quem pediu, avaliou e aprovou |
+| L1 | Sim | Quando exista risco aceite: registo simples e referenciável da aceitação (ticket ou nota), com quem pediu, avaliou e aprovou |
 | L2 | Sim | Documentação formal |
 | L3 | Sim | Documentação formal + mitigação compensatória |
 
@@ -227,7 +227,7 @@ O pipeline deve garantir que mudanças relevantes não passam sem atualização/
 
 :::userstory
 **História.**  
-Como **DevOps/SRE** e **AppSec Engineer**, quero aplicar um **gate determinístico** que verifique se o Threat Model está atualizado face a alterações relevantes, para impedir releases com modelo obsoleto.
+Como **DevOps/SRE** e **AppSec Engineer**, quero aplicar um **gate determinístico** que verifique se o Threat Model está atualizado face a alterações relevantes, para assinalar (L2) ou impedir (L3) releases com modelo obsoleto.
 
 **Critérios de aceitação (BDD).**
 - **Dado** que uma alteração relevante é introduzida (ex.: novo fluxo, nova dependência, nova trust boundary)  
@@ -272,7 +272,7 @@ Como **Product Owner**, quero priorizar as ameaças identificadas no modelo de a
 
 **Critérios de aceitação (BDD).**
 - **Dado** que ameaças foram identificadas  
-  **Quando** as avalio pelo impacto de negócio  
+  **Quando** são avaliadas pelo impacto de negócio  
   **Então** prioridades são registadas e comunicadas
 
 **Checklist.**
@@ -290,7 +290,7 @@ Como **Product Owner**, quero priorizar as ameaças identificadas no modelo de a
 **Proporcionalidade por risco.**
 | Nível | Obrigatório? | Ajustes |
 |---|---|---|
-| L1 | Opcional | Avaliação simplificada |
+| L1 | Não | Opcional: avaliação simplificada |
 | L2 | Sim | Análise de impacto formal |
 | L3 | Sim | Análise formal + revisão executiva |
 
@@ -311,9 +311,9 @@ Como **Arquitetos de Software** e **AppSec Engineer**, quero reutilizar modelos 
 
 **Critérios de aceitação (BDD).**
 - **Dado** que existe um modelo anterior semelhante  
-  **Quando** o reutilizo como base  
-  **Então** documento diferenças de contexto/arquitetura e valido novamente decisões críticas  
-- **E** registo um responsável pela aprovação da revisão
+  **Quando** é reutilizado como base  
+  **Então** as diferenças de contexto e de arquitetura ficam documentadas e as decisões críticas são validadas de novo  
+- **E** fica registado um responsável pela aprovação da revisão
 
 **Checklist.**
 - [ ] Modelo anterior identificado (referência versionada)
@@ -330,7 +330,7 @@ Como **Arquitetos de Software** e **AppSec Engineer**, quero reutilizar modelos 
 **Proporcionalidade por risco.**
 | Nível | Obrigatório? | Ajustes |
 |---|---|---|
-| L1 | Opcional | Revisão simplificada |
+| L1 | Não | Opcional: revisão simplificada |
 | L2 | Sim | Revisão formal com diffs |
 | L3 | Sim | Revisão formal + revisão independente |
 
@@ -353,8 +353,8 @@ Como **Arquitetos de Software** e **AppSec Engineer**, quero aplicar **LINDDUN**
 
 **Critérios de aceitação (BDD).**
 - **Dado** que o sistema trata dados pessoais  
-  **Quando** executo Threat Modeling  
-  **Então** **incluo análise LINDDUN** com ameaças, mitigação e **mapeamento para os requisitos de privacidade do Cap. 02 (`PRI-001`–`PRI-007`)**  
+  **Quando** se executa o threat modeling  
+  **Então** inclui-se a análise LINDDUN, com ameaças, mitigação e mapeamento para os requisitos de privacidade do Cap. 02 (`PRI-001`–`PRI-007`)  
 - E **crio `privacy-dfd`** com trust boundaries específicos  
 
 **Checklist.**
@@ -398,7 +398,7 @@ Como **Tech Lead** e **AppSec Engineer**, quero aprovar formalmente o Threat Mod
 
 **Critérios de aceitação (BDD).**
 - **Dado** que o Threat Model foi atualizado  
-  **Quando** concluo a revisão  
+  **Quando** a revisão é concluída  
   **Então** existe uma decisão formal de aprovação com responsável identificado  
 - **E** a evidência mínima obrigatória está presente e versionada
 
@@ -420,14 +420,14 @@ Como **Tech Lead** e **AppSec Engineer**, quero aprovar formalmente o Threat Mod
 **Proporcionalidade por risco.**
 | Nível | Obrigatório? | Ajustes |
 |---|---|---|
-| L1 | Opcional | Aprovação leve (registo simples) |
+| L1 | Não | Opcional: aprovação leve pelo Tech Lead (registo simples) |
 | L2 | Sim | Aprovação formal por Tech Lead + AppSec Engineer, com revisão por AppSec Engineer independente da equipa de entrega antes do go-live (THR-007, US-14) |
 | L3 | Sim | Aprovação formal + revisão independente (segregação) |
 
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
 |---|---|---|---|
-| Aprovação | Conclusão da revisão de um Threat Model atualizado | Scrum Master / Team Lead + AppSec Engineer | Aprovação leve por registo simples (L1); formal, com revisão por AppSec Engineer independente da equipa de entrega antes do go-live (L2); formal + revisão independente (L3) |
+| Aprovação | Conclusão da revisão de um Threat Model atualizado | Tech Lead + AppSec Engineer | Aprovação leve por registo simples (L1); formal, com revisão por AppSec Engineer independente da equipa de entrega antes do go-live (L2); formal + revisão independente (L3) |
 
 ---
 
@@ -512,9 +512,9 @@ Como **Arquitetos de Software** e **AppSec Engineer**, quero executar o [playboo
 **Proporcionalidade por risco.**
 | Nível | Obrigatório? | Ajustes |
 |---|---|---|
-| L1 | Recomendado (THR-001 e THR-008 só a partir de L2; a Política 08 §11 não torna o threat modeling obrigatório em L1) | DFD simplificado + *threat library* curta (Top 3–5 *threats*) |
-| L2 | Obrigatório para A1+ | DFD completo + *threat library* completa do playbook + *mitigations* ancoradas |
-| L3 | Obrigatório para A1+ | DFD completo + *threat library* + revisão independente do AppSec Engineer + cruzamento com cross-check AI Act quando aplicável |
+| L1 | Recomendado | THR-001 e THR-008 só a partir de L2; a Política 08 §11 não torna o threat modeling obrigatório em L1. DFD simplificado + *threat library* curta (Top 3–5 *threats*) |
+| L2 | Sim | Para agentes A1+: DFD completo + *threat library* completa do playbook + *mitigations* ancoradas |
+| L3 | Sim | Para agentes A1+: DFD completo + *threat library* + revisão independente do AppSec Engineer + cruzamento com cross-check AI Act quando aplicável |
 
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
@@ -563,10 +563,12 @@ Como **Arquitetos de Software** e **AppSec Engineer**, quero estender o threat m
 - Tabela `threat_id` × `boundary` × `mitigations` referenciada a ATLAS/NIST/OWASP
 - Ligação a `REQ-*` derivados
 
-**Proporcionalidade L1–L3.**  
-| L1 | L2 | L3 |
-|----|----|----|
-| Recomendado: triagem por OWASP LLM/ML Top 10 | Obrigatório: framing AI/ML completo + boundaries + mitigações ancoradas | Obrigatório: framing completo + adversary capabilities (NIST AI 100-2) + revisão independente do AppSec Engineer |
+**Proporcionalidade por risco.**
+| Nível | Obrigatório? | Ajustes |
+|---|---|---|
+| L1 | Recomendado | Triagem por OWASP LLM/ML Top 10 |
+| L2 | Sim | Framing AI/ML completo + boundaries + mitigações ancoradas |
+| L3 | Sim | Framing completo + adversary capabilities (NIST AI 100-2) + revisão independente do AppSec Engineer |
 
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
@@ -612,10 +614,12 @@ Como **AppSec Engineer** e **Product Owner**, quero derivar abuse/misuse cases n
 - Itens de backlog com critério de aceitação adversarial
 - Ligação a `THREAT-*` e a testes
 
-**Proporcionalidade L1–L3.**  
-| L1 | L2 | L3 |
-|----|----|----|
-| Não aplicável | Obrigatório: workshop em fluxos críticos + integração no backlog | Obrigatório: workshop sistemático + cobertura por fluxo + rastreabilidade a testes e a regras de deteção |
+**Proporcionalidade por risco.**
+| Nível | Obrigatório? | Ajustes |
+|---|---|---|
+| L1 | Não | - |
+| L2 | Sim | Workshop em fluxos críticos + integração no backlog |
+| L3 | Sim | Workshop sistemático + cobertura por fluxo + rastreabilidade a testes e a regras de deteção |
 
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
@@ -663,10 +667,12 @@ Como **AppSec Engineer** e **Tech Lead**, quero que o threat model seja revisto 
 - Lista de desvios com plano (quando aplicável)
 - Artefacto PASTA com mapeamento ameaça → risco → controlo (alto risco)
 
-**Proporcionalidade L1–L3.**  
-| L1 | L2 | L3 |
-|----|----|----|
-| Não aplicável | Revisão independente obrigatória antes de go-live; PASTA opcional | Revisão independente obrigatória + PASTA (ou equivalente) com rastreio formal |
+**Proporcionalidade por risco.**
+| Nível | Obrigatório? | Ajustes |
+|---|---|---|
+| L1 | Não | - |
+| L2 | Sim | Revisão independente antes de go-live; PASTA opcional |
+| L3 | Sim | Revisão independente + PASTA (ou equivalente) com rastreio formal |
 
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
@@ -713,10 +719,12 @@ Como **AppSec Engineer** e **Arquitetos de Software**, quero reconhecer e tratar
 - Separação versionada entre notas exploratórias e decisão aprovada
 - Nota de risco de omissão no artefacto
 
-**Proporcionalidade L1–L3.**  
-| L1 | L2 | L3 |
-|----|----|----|
-| Nota informal de assunções | Assunções e limites documentados; separação apoio/decisão | Tratamento formal dos riscos de processo + revisão independente da cobertura |
+**Proporcionalidade por risco.**
+| Nível | Obrigatório? | Ajustes |
+|---|---|---|
+| L1 | Recomendado | Nota informal de assunções |
+| L2 | Sim | Assunções e limites documentados; separação apoio/decisão |
+| L3 | Sim | Tratamento formal dos riscos de processo + revisão independente da cobertura |
 
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |

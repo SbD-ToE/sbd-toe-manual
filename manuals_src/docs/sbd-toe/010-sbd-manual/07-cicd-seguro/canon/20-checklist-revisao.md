@@ -31,9 +31,9 @@ Este ficheiro funciona como:
 | O acesso de escrita é granular por branch/projeto com identidade empresarial (SSO/RBAC), e as aplicações L3 exigem assinatura de commits ou tags? | ☐           |
 | Os triggers estão restritos a fontes autorizadas, com execuções originadas em forks externos desativadas ou mediadas por aprovação? (`CIC-002`) | ☐           |
 | O CI e o CD estão separados por função, com templates reutilizáveis versionados, e a configuração efetiva de execução é registada para auditoria? | ☐           |
-| Os segredos são injetados via cofre ou variáveis protegidas, fora de YAML/logs/artefactos, mascarados nos logs e eliminados após uso? (`CIC-003`) | ☐           |
-| Os segredos têm âmbito mínimo, segregados por ambiente e aplicação, com rotação periódica e revogação imediata de comprometidos? (`CIC-009`) | ☐           |
-| O pipeline usa OIDC ou tokens de curta duração em vez de segredos estáticos long-lived, sem credenciais partilhadas entre aplicações distintas? (`CIC-009`) | ☐           |
+| Os segredos são injetados via cofre ou variáveis protegidas, fora de YAML/logs/artefactos, mascarados nos logs e eliminados após uso, sem credenciais partilhadas entre pipelines de aplicações distintas? (`CIC-003`) | ☐           |
+| Em L2/L3, os segredos têm âmbito mínimo, segregados por ambiente e aplicação, com rotação periódica e revogação imediata de comprometidos? (`CIC-009`) | ☐           |
+| Em L2/L3, o pipeline usa OIDC ou tokens de curta duração em vez de segredos estáticos long-lived? (`CIC-009`) | ☐           |
 | O pipeline executa as validações de segurança aplicáveis (SAST, secrets scanning, IaC scanning, container scanning, SBOM/SCA e DAST em staging para L2/L3)? (`CIC-004`) | ☐           |
 | Os resultados dos scanners correspondem a execução observável (logs, run id, exit code) e a build falha automaticamente em findings críticos não justificados? | ☐           |
 | O nível de risco (L1–L3) está declarado e condiciona o pipeline, com políticas aplicadas como policy-as-code versionada? | ☐           |

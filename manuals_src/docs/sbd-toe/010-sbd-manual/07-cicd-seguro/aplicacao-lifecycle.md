@@ -78,8 +78,8 @@ Como **Developer**, quero que todas as alterações ao repositório sejam proteg
 
 **Critérios de aceitação (BDD).**
 - **Dado** que existe um repositório protegido  
-  **Quando** submeto um PR para `main`  
-  **Então** só é aceite após revisão obrigatória e todos os *checks* concluídos com sucesso.  
+  **Quando** um Developer submete um PR para `main`  
+  **Então** o PR só é aceite após revisão obrigatória e todos os *checks* concluídos com sucesso.  
 - **Dado** que ocorre um *merge*  
   **Quando** são detetados conflitos ou alterações relevantes na superfície de ataque  
   **Então** é exigida nova revisão e reexecução automática dos validadores definidos.  
@@ -119,9 +119,9 @@ Pipelines inseguros são alvos privilegiados de ataque - e pipelines não reprod
 Como **DevOps / SRE**, quero pipelines versionados e aprovados por PR, com comportamento determinístico, para evitar alterações não auditadas e resultados não reproduzíveis.
 
 **Critérios de aceitação (BDD).**
-- **Dado** que altero a definição do pipeline  
-  **Quando** submeto PR  
-  **Então** só é aceite após revisão por DevOps, com AppSec em L3 (Política 15 §2).  
+- **Dado** que um DevOps / SRE altera a definição do pipeline  
+  **Quando** submete o PR  
+  **Então** o PR só é aceite após revisão por DevOps, com AppSec em L3 (Política 15 §2).  
 - **Dado** que o pipeline depende de configuração ou parâmetros  
   **Quando** é executado  
   **Então** a configuração efetiva usada é registada como evidência (sem dados sensíveis).  
@@ -170,7 +170,7 @@ Detetar cedo é mais barato e eficaz - mas só conta se houver execução real.
 Como **Developer**, quero que o pipeline execute validadores de segurança com execução observável, para impedir falhas graves em produção.
 
 **Critérios de aceitação (BDD).**
-- **Dado** que submeto código  
+- **Dado** que um Developer submete código  
   **Quando** corre o pipeline  
   **Então** os validadores obrigatórios são executados e produzem logs/artefactos rastreáveis.  
 - **Dado** que existem falhas críticas  
@@ -229,7 +229,7 @@ Como **DevOps / SRE**, quero segredos injetados por OIDC com TTL curto e outputs
 - [ ] TTL curto  
 - [ ] Variáveis mascaradas  
 - [ ] Logging revisto para não expor contexto sensível
-- [ ] Sem credenciais partilhadas entre pipelines de aplicações distintas (Política 18 §3)
+- [ ] Sem credenciais partilhadas entre pipelines de aplicações distintas, em todos os níveis (`CIC-003`; Política 18 §3)
 - [ ] Em L2/L3: rotação definida e evidenciada para as credenciais que não são OIDC, nos TTL da Política 18 §6.1 (CIC-009)
 :::
 
@@ -281,7 +281,7 @@ Configuração de runners; logs de execução; registos de isolamento; scripts d
 **⚖️ Proporcionalidade.**
 | Nível | Obrigatório? | Ajustes |
 |---|---|---|
-| L1 | Opcional | Runners partilhados com limites e hardening |
+| L1 | Recomendado | Runners partilhados com limites e hardening |
 | L2 | Sim | Segregação de runners por projeto |
 | L3 | Sim | Runners efémeros + rede isolada + destruição automática |
 
@@ -436,10 +436,10 @@ Como **GRC / Compliance**, quero rastrear commit→pipeline→release, para supo
 
 **Critérios de aceitação (BDD).**
 - **Dado** que ocorre um incidente  
-  **Quando** analiso um release  
-  **Então** consigo traçar origem até commit e execução do pipeline.  
+  **Quando** a equipa analisa uma release  
+  **Então** consegue traçar a origem até ao commit e à execução do pipeline.  
 - **Dado** que um auditor pede evidências  
-  **Quando** executo consulta  
+  **Quando** a consulta é executada  
   **Então** o sistema exporta logs correlacionados e verificáveis (sem dados sensíveis).
 
 **Checklist.**
@@ -512,7 +512,7 @@ Especificidades: [Exceções e visibilidade](/sbd-toe/sbd-manual/cicd-seguro/add
 **⚖️ Proporcionalidade.**
 | Nível | Obrigatório? | Ajustes |
 |---|---|---|
-| L1 | Sim | Exceção assinalada no pipeline (label ou ficheiro) |
+| L1 | Sim | Exceção assinalada no pipeline (label ou ficheiro), com registo de uma linha (dono, prazo de no máximo 90 dias e aprovador da alçada da Política 05 §6) |
 | L2 | Sim | Exceção assinalada no pipeline + reversão automática na expiração |
 | L3 | Sim | Igual a L2 + revisão frequente + auditoria obrigatória |
 
@@ -554,7 +554,7 @@ Relatórios DAST; logs de execução; evidências de correção; rastreabilidade
 **⚖️ Proporcionalidade.**
 | Nível | Obrigatório? | Ajustes |
 |---|---|---|
-| L1 | Opcional | DAST manual periódico |
+| L1 | Recomendado | DAST manual periódico |
 | L2 | Sim | DAST em staging pré-release; High/Critical bloqueiam a promoção a produção (Política 19 §3) |
 | L3 | Sim | DAST contínuo + bloqueio automático + revalidação pós-correção |
 
@@ -579,9 +579,9 @@ Como **Gestão Executiva / CISO**, quero visualizar métricas de CI/CD (cobertur
 - **Dado** que o pipeline executa  
   **Quando** ocorrem eventos (merge, bloqueio, exceção, promoção)  
   **Então** são registados com timestamp, contexto e atores.  
-- **Dado** que consulto o dashboard  
-  **Quando** filtro por projeto/período/risco  
-  **Então** obtenho indicadores acionáveis e auditáveis.
+- **Dado** que a Gestão Executiva consulta o dashboard  
+  **Quando** filtra por projeto, período ou risco  
+  **Então** o dashboard mostra indicadores acionáveis e auditáveis.
 
 **Checklist.**
 - [ ] Eventos centralizados  
@@ -596,7 +596,7 @@ Dashboard; logs centralizados; relatórios; alertas; evidência de retenção.
 **⚖️ Proporcionalidade.**
 | Nível | Obrigatório? | Ajustes |
 |---|---|---|
-| L1 | Opcional | Relatórios manuais periódicos |
+| L1 | Recomendado | Relatórios manuais periódicos |
 | L2 | Sim | Dashboard com KPIs principais, atualizado diariamente |
 | L3 | Sim | Dashboard quase em tempo real + alertas automáticos |
 
@@ -638,7 +638,7 @@ Registos de hashes/assinaturas; logs de validação; relatórios de drift; açõ
 **⚖️ Proporcionalidade.**
 | Nível | Obrigatório? | Ajustes |
 |---|---|---|
-| L1 | Opcional | Validação manual periódica |
+| L1 | Recomendado | Validação manual periódica |
 | L2 | Sim | Validação automática no pull com logs |
 | L3 | Sim | Validação + assinatura + alertas automáticos em drift/vulnerabilidade |
 
@@ -667,8 +667,8 @@ Como **DevOps / SRE**, quero que execuções do pipeline sejam reprodutíveis e 
 
 **Critérios de aceitação (BDD).**
 - **Dado** que um build é executado  
-  **Quando** volto a executar o mesmo pipeline sobre o mesmo commit  
-  **Então** obtenho resultados equivalentes (ou divergências justificadas e registadas).  
+  **Quando** o mesmo pipeline volta a ser executado sobre o mesmo commit  
+  **Então** os resultados são equivalentes, ou as divergências são justificadas e registadas.  
 - **Dado** que existem parâmetros/configuração  
   **Quando** o pipeline corre  
   **Então** a configuração efetiva usada é registada como evidência (sem segredos).  
@@ -903,7 +903,7 @@ Como **DevOps / SRE** e **AppSec**, quero que os agentes AI que operam o pipelin
 - [ ] *Audit event* por *tool invocation* com `timestamp`, `agent_id`, `session_id`, `mandate_ref`, `autonomy_level`, `tool`, `tool_version`, `args` (PII redactada), `intent_event_ref`, `outcome`, `external_effect`
 - [ ] *Kill-switch* operacional: revogação de credenciais + terminação de runtime + isolamento de namespace + alerta on-call
 - [ ] *Kill-switch* exercitado em sandbox/staging com cadência conforme nível de autonomia (trimestral A3, mensal A4)
-- [ ] *Secret scanning* + *diff review* sobre *skill files* / *agent files* / *rules* que dirigem o agente (cross-link Policy 15 §2)
+- [ ] *Secret scanning* + *diff review* sobre *skill files* / *agent files* / *rules* que dirigem o agente (cross-link Política 15 §2)
 
 :::
 
@@ -912,12 +912,12 @@ Como **DevOps / SRE** e **AppSec**, quero que os agentes AI que operam o pipelin
 - Registo de `mandate_ref` em audit *trail* de cada *tool invocation*
 - *Logs* estruturados de *intent events* + *tool invocation audit events*
 - *Log* do exercício do *kill-switch* (timestamp + cronómetro + outcome)
-- Evidência de *secret scanning* sobre prompts/skills (cross-link Policy 15)
+- Evidência de *secret scanning* sobre prompts/skills (cross-link Política 15)
 
 **⚖️ Proporcionalidade.**
 | Nível | Obrigatório? | Ajustes |
 |---|---|---|
-| L1 | Sim | OIDC obrigatório; A2+ tipicamente fora de produção |
+| L1 | Sim | OIDC obrigatório; A2+ em produção não, salvo apetite AP2/AP3 declarado com a sua preparação (Política 38 §8) |
 | L2 | Sim | OIDC + audit completo + *intent events* em A2+; *kill-switch* exercitado trimestralmente em A3 |
 | L3 | Sim | OIDC + audit completo + *intent events* em A2+ + *kill-switch* exercitado mensalmente em A4; revisão independente do AppSec Engineer |
 
@@ -926,7 +926,7 @@ A história aplica-se às aplicações com agentes AI em grau A1 ou superior na 
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
 |---|---|---|---|
-| Onboarding do agente | Activação do *mandate* (Policy 38) | DevOps / SRE + AppSec Engineer | Antes do primeiro *tool call* |
+| Onboarding do agente | Activação do *mandate* (Política 38) | DevOps / SRE + AppSec Engineer | Antes do primeiro *tool call* |
 | Operação | Cada *tool invocation* | Agente (com audit automático) | *Real-time* |
 | Revisão periódica | `review_cadence` do *mandate* | AppSec Engineer | Conforme cadência |
 
@@ -936,8 +936,8 @@ A história aplica-se às aplicações com agentes AI em grau A1 ou superior na 
 - 🔗 [Catálogo `REQ-AGN-*` (Cap. 02)](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#req-agn)
 - 🔗 [`ARC-015` — agente como *principal* (Cap. 04)](/sbd-toe/sbd-manual/arquitetura-segura/addon/catalogo-requisitos-arquitetura#arc-015)
 - 🔗 [US-04 — Gestão de segredos (padrão herdado)](#us-04---gestão-de-segredos)
-- 🔗 [Policy 18 — Gestão de Segredos (anexo agentes)](/sbd-toe/assets/policies/policy-gestao-segredos)
-- 🔗 [Policy 38 — Mandates de Agentes AI](/sbd-toe/assets/policies/policy-mandates-agentes)
+- 🔗 [Política 18 — Gestão de Segredos (anexo agentes)](/sbd-toe/assets/policies/policy-gestao-segredos)
+- 🔗 [Política 38 — Mandates de Agentes AI](/sbd-toe/assets/policies/policy-mandates-agentes)
 
 ---
 
@@ -947,14 +947,14 @@ A história aplica-se às aplicações com agentes AI em grau A1 ou superior na 
 
 :::userstory
 **História.**   
-Como **DevOps / SRE** e **AppSec Engineer**, quero que o acesso de escrita ao SCM seja granular por *branch*/projeto através de identidade empresarial (SSO/RBAC) e que aplicações L3 exijam assinatura verificada de *commits* e *tags*, para garantir autorização mínima e não-repúdio na origem do pipeline.  
+Como **DevOps / SRE** e **AppSec Engineer**, quero que o acesso de escrita ao SCM seja granular por *branch*/projeto através de identidade empresarial (SSO/RBAC) e que aplicações L3 exijam assinatura verificada das *tags* de release (e, recomendada, dos *commits*), para garantir autorização mínima e não-repúdio na origem do pipeline.  
 
 **Critérios de aceitação (BDD).**  
 - **Dado** que um colaborador necessita de escrever num *branch* protegido  
   **Quando** o acesso é concedido  
   **Então** é mediado por SSO/RBAC com âmbito mínimo por *branch*/projeto, sem contas partilhadas nem permissões herdadas em excesso.  
 - **Dado** que uma aplicação é L3  
-  **Quando** um *commit* ou *tag* entra no fluxo de promoção  
+  **Quando** uma *tag* de release entra no fluxo de promoção  
   **Então** a assinatura é verificada e, em falha, o *trigger* é recusado e registado.  
 - **Dado** que, numa aplicação L3, um *trigger* é desencadeado por uma *tag*  
   **Quando** a *tag* não está assinada por identidade autorizada  
@@ -963,17 +963,19 @@ Como **DevOps / SRE** e **AppSec Engineer**, quero que o acesso de escrita ao SC
 **Checklist.**  
 - [ ] Acesso de escrita granular por *branch*/projeto via SSO/RBAC  
 - [ ] Sem contas partilhadas nem *tokens* pessoais *long-lived* para escrita  
-- [ ] Assinatura de *commits*/*tags* verificada em L3  
+- [ ] Em L3: assinatura das *tags* de release verificada; assinatura de *commits* recomendada  
 - [ ] Em L3: falha de assinatura recusa o *trigger* e gera registo  
 
 :::
 
 **🧾 Artefactos & evidências.** Matriz de RBAC do SCM; configuração SSO; política de *branch protection*; registos de verificação de assinatura; logs de *triggers* recusados.  
 
-**⚖️ Proporcionalidade.**  
-| L1 | L2 | L3 |
-|----|----|----|
-| Identidade empresarial no SCM; RBAC básico por projeto | RBAC granular por *branch*; assinatura de *tags* recomendada | RBAC granular + assinatura de *commits* **e** *tags* obrigatória e verificada no pipeline |
+**⚖️ Proporcionalidade.**
+| Nível | Obrigatório? | Ajustes |
+|---|---|---|
+| L1 | Sim | Identidade empresarial no SCM; RBAC básico por projeto |
+| L2 | Sim | RBAC granular por *branch*; assinatura de *tags* recomendada |
+| L3 | Sim | RBAC granular + assinatura das *tags* de release obrigatória e verificada no pipeline; assinatura de *commits* recomendada (`07/addon/00`, gestão segura do código-fonte) |
 
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
@@ -1018,10 +1020,12 @@ Como **DevOps / SRE**, quero pipelines com CI e CD separados por função, fases
 
 **🧾 Artefactos & evidências.** Definição do pipeline com *stages* separados; *templates* versionados; matriz de credenciais por *stage*; registo da configuração efetiva; logs de execução por fase.  
 
-**⚖️ Proporcionalidade.**  
-| L1 | L2 | L3 |
-|----|----|----|
-| Fases logicamente distintas; *templates* versionados | CI/CD separados + âmbito de credenciais por *stage* | Separação reforçada com identidades dedicadas por *stage* e ausência verificada de permissões cruzadas |
+**⚖️ Proporcionalidade.**
+| Nível | Obrigatório? | Ajustes |
+|---|---|---|
+| L1 | Recomendado | Fases logicamente distintas; *templates* versionados (`CIC-008` obrigatório desde L2) |
+| L2 | Sim | CI/CD separados + âmbito de credenciais por *stage* |
+| L3 | Sim | Separação reforçada com identidades dedicadas por *stage* e ausência verificada de permissões cruzadas |
 
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
@@ -1066,10 +1070,12 @@ Como **DevOps / SRE**, quero que os *runners* não exponham o Docker socket a *j
 
 **🧾 Artefactos & evidências.** Configuração de *runners* (sem socket exposto); políticas de capacidades/`securityContext`; logs de tentativas bloqueadas; evidência de efemeridade.  
 
-**⚖️ Proporcionalidade.**  
-| L1 | L2 | L3 |
-|----|----|----|
-| *Hardening* base; sem privilégios desnecessários | *Runners* segregados (`CIC-006`); socket não exposto a *jobs* não privilegiados recomendado | Isolamento forte (efémero/descartável) + interdição de *privesc* + logs de bloqueio verificados |
+**⚖️ Proporcionalidade.**
+| Nível | Obrigatório? | Ajustes |
+|---|---|---|
+| L1 | Recomendado | *Hardening* base; sem privilégios desnecessários |
+| L2 | Sim | *Runners* segregados (`CIC-006`); socket não exposto a *jobs* não privilegiados recomendado |
+| L3 | Sim | Isolamento forte (efémero/descartável) + interdição de *privesc* + logs de bloqueio verificados (`CIC-010`) |
 
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
@@ -1114,10 +1120,12 @@ Como **DevOps / SRE** e **AppSec Engineer**, quero artefactos armazenados e tran
 
 **🧾 Artefactos & evidências.** Configuração de *artifact store* (controlo de acesso/transporte); registos de verificação de integridade; sinalização de exceção nos logs/UI da execução; inventário de integrações externas e respetivo âmbito de contexto.  
 
-**⚖️ Proporcionalidade.**  
-| L1 | L2 | L3 |
-|----|----|----|
-| Armazenamento controlado; exceção registada | Transporte seguro + deteção de manipulação + exceção sinalizada na execução | Custódia reforçada + verificação obrigatória downstream + integrações externas auditadas e contexto minimizado |
+**⚖️ Proporcionalidade.**
+| Nível | Obrigatório? | Ajustes |
+|---|---|---|
+| L1 | Sim | Armazenamento controlado; exceção registada |
+| L2 | Sim | Transporte seguro + deteção de manipulação + exceção sinalizada na execução |
+| L3 | Sim | Custódia reforçada + verificação obrigatória downstream + integrações externas auditadas e contexto minimizado |
 
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
@@ -1165,10 +1173,12 @@ Como **DevOps / SRE**, com o **AppSec Engineer**, quero que qualquer alteração
 
 **Artefactos & evidências.** Ficheiro de donos dos caminhos protegidos; permissões da identidade dos agentes; PRs com a revisão do dono designado; registo da comparação da configuração dos gates; registo de incidentes de agente.
 
-**Proporcionalidade L1–L3.**
-| L1 | L2 | L3 |
-|----|----|----|
-| Obrigatório quando um agente pode alterar estes caminhos: revisão humana e identidade do agente sem permissão de escrita directa | Idem + donos designados por caminho + comparação periódica da configuração dos gates | Idem + revisão com AppSec + comparação contínua no pipeline |
+**⚖️ Proporcionalidade.**
+| Nível | Obrigatório? | Ajustes |
+|---|---|---|
+| L1 | Sim | Quando um agente pode alterar estes caminhos: revisão humana e identidade do agente sem permissão de escrita directa |
+| L2 | Sim | Igual a L1 + donos designados por caminho + comparação periódica da configuração dos gates |
+| L3 | Sim | Igual a L2 + revisão com AppSec + comparação contínua no pipeline |
 
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
@@ -1223,8 +1233,8 @@ A matriz assegura que o esforço é proporcional ao risco **sem nunca compromete
 | Rastreabilidade     | Logs 30 dias                       | Logs 90 dias + correlação commit-build        | ≥1 ano + export imutável + dashboards |
 | DAST                | Manual periódico                   | Em staging pré-release + bloqueio High/Critical | Contínuo + bloqueio automático |
 | Métricas            | Relatórios manuais                 | Dashboard diário                              | Quase tempo real + alertas |
-| Agentes como *principals* (US-19) | OIDC; A2+ tipicamente fora de produção | + audit completo e *intent events* em A2+; *kill-switch* exercitado em A3 | + *kill-switch* exercitado em A4; revisão independente do AppSec Engineer |
-| Identidade e assinatura no SCM (US-20) | Identidade empresarial; RBAC básico | RBAC por *branch*; assinatura de *tags* recomendada | Assinatura de *commits* e *tags* verificada no pipeline |
+| Agentes como *principals* (US-19) | OIDC; A2+ em produção só com apetite AP2/AP3 declarado e preparado | + audit completo e *intent events* em A2+; *kill-switch* exercitado em A3 | + *kill-switch* exercitado em A4; revisão independente do AppSec Engineer |
+| Identidade e assinatura no SCM (US-20) | Identidade empresarial; RBAC básico | RBAC por *branch*; assinatura de *tags* recomendada | Assinatura das *tags* de release verificada no pipeline; *commits* assinados recomendados |
 | Separação de fases (US-21) | Fases distintas; *templates* versionados | CI/CD separados; credenciais por *stage* | Identidades dedicadas por *stage* |
 | Privilégios em runners (US-22) | *Hardening* base | *Runners* segregados; socket não exposto recomendado | Isolamento forte; interdição de *privesc* e Docker socket |
 | Custódia de artefactos e integrações (US-23) | Armazenamento controlado; exceção registada | Transporte seguro; deteção de manipulação; exceção sinalizada | Custódia reforçada; verificação downstream; integrações auditadas |

@@ -89,6 +89,8 @@ Cada linha é uma atividade de verificação prescrita num capítulo. As colunas
 
 Confrontam comportamento observado com comportamento esperado. SAST (`DEV-003`/`TST-002`) sobre o código estático; DAST (`TST-005`) sobre a aplicação em execução; IAST (`TST-010`) instrumentado em runtime; fuzzing (`TST-009`) com input adversarial; PenTesting (`TST-008`) com exploração real. É a fatia que vive em Cap. 10 — e quase a única que aí vive: a *eval suite* como gate de release de sistemas agentic (`DPL-010`) é também oráculo comportamental, mas executa-se no *deploy* (Cap. 11), porque é aí que a mudança de modelo/*prompt* entra em produção.
 
+Quando os testes servem de critério de aceitação ou de promoção ao trabalho de um agente, o oráculo tem de ficar fora do alcance desse agente. Alterar ou enfraquecer testes existentes é por isso uma alteração de critérios, que vai a uma pessoa, e em AP3 mede-se a força dos testes, por mutação ou por técnica equivalente, para saber se o oráculo comportamental detecta de facto um erro ([Cap. 10, US-24](/sbd-toe/sbd-manual/testes-seguranca/aplicacao-lifecycle#us-24); [anexo de automatismos, preparação do apetite](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-preparacao)). Um modelo não serve de oráculo ao seu próprio trabalho.
+
 ### Lookup — confronto com base de CVE {#lookup--confronto-com-base-de-cve}
 
 Confrontam um inventário com vulnerabilidades conhecidas. O *vulnerability verdict* do SCA (`DEP-002`), a rastreabilidade SBOM → CVE → correção (`DEP-010`) e o scanning de imagens de container (`CNT-002`). Não há comportamento confrontado: há um inventário comparado com uma lista. É por isto que o SCA é **análise** e não teste — o oráculo é a base de CVE, não o comportamento do sistema.

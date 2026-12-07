@@ -134,7 +134,24 @@ Visão geral, estrutura e instruções de uso
 
 ---
 
-### 7. **06-exemplo-rto-rpo.md** *(próximo a criar)* {#7-06-exemplo-rto-rpomd-próximo-a-criar}
+### 7. **[Um sprint com agentes](exemplo-sprint-com-agentes)** {#7-um-sprint-com-agentes}
+**O que aborda:** Uma história de produto seguida ao longo de um sprint, do refinamento à operação, com a IA em cada momento, corrida em AP1, AP2 e AP3; o que acontece quando o agente toca a autorização e quando enfraquece um teste
+
+**Relacionado com (SbD-ToE):**
+- [Cap. 02 - Apetite ao risco e especificação para implementação por agente](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite)
+- [Cap. 10 - Critérios que um agente não consegue contornar](/sbd-toe/sbd-manual/testes-seguranca/aplicacao-lifecycle#us-24)
+
+**Abstenção deliberada coberta:**
+- ❌ O manual NÃO prescreve ferramentas de *backlog*, de repositório ou de *pipeline*, nem um grau de apetite
+- ✓ Exemplo: Quem revê, quando revê e que evidência fica, em cada momento do sprint e em cada grau
+
+**Quando usar:**
+- Preparando uma equipa para trabalhar com agentes no sprint
+- Decidindo que grau de apetite declarar e que preparação ele pede
+
+---
+
+### 8. **07-exemplo-rto-rpo.md** *(próximo a criar)* {#8-07-exemplo-rto-rpomd-próximo-a-criar}
 **O que aborda:** Definição de RTO/RPO por app
 
 **Relacionado com (SbD-ToE):**
@@ -152,7 +169,7 @@ Visão geral, estrutura e instruções de uso
 
 ---
 
-### 8. **07-exemplo-roadmap-adaptado.md** *(próximo a criar)* {#8-07-exemplo-roadmap-adaptadomd-próximo-a-criar}
+### 9. **08-exemplo-roadmap-adaptado.md** *(próximo a criar)* {#9-08-exemplo-roadmap-adaptadomd-próximo-a-criar}
 **O que aborda:** Roadmaps adaptados a diferentes cenários
 
 **Relacionado com (SbD-ToE):**
@@ -171,7 +188,7 @@ Visão geral, estrutura e instruções de uso
 
 ---
 
-### 8. **07-exemplo-politica-seguranca.md** *(próximo a criar)* {#8-07-exemplo-politica-segurancamd-próximo-a-criar}
+### 10. **09-exemplo-politica-seguranca.md** *(próximo a criar)* {#10-09-exemplo-politica-segurancamd-próximo-a-criar}
 **O que aborda:** Template de Política de Segurança
 
 **Relacionado com (SbD-ToE):**
@@ -190,7 +207,7 @@ Visão geral, estrutura e instruções de uso
 
 ---
 
-### 9. **08-exemplo-contrato-fornecedor.md** *(próximo a criar)* {#9-08-exemplo-contrato-fornecedormd-próximo-a-criar}
+### 11. **10-exemplo-contrato-fornecedor.md** *(próximo a criar)* {#11-10-exemplo-contrato-fornecedormd-próximo-a-criar}
 **O que aborda:** Cláusulas técnicas de segurança em contratos
 
 **Relacionado com (SbD-ToE):**
@@ -222,6 +239,9 @@ Visão geral, estrutura e instruções de uso
 
 ### "Como reporto incidentes?" {#como-reporto-incidentes}
 → **[Relatório de Incidentes](exemplo-relatorio-incidentes)**
+
+### "Como trabalha uma equipa com agentes num sprint?" {#como-trabalha-uma-equipa-com-agentes-num-sprint}
+→ **[Um sprint com agentes](exemplo-sprint-com-agentes)**
 
 ### "Como defino RTO/RPO?" {#como-defino-rtorpo}
 → **Exemplo RTO/RPO** *(a criar)*
@@ -256,9 +276,9 @@ Ao usar estes exemplos:
 ```
 SbD-ToE Manual
 ├─ [Cap. 01](/sbd-toe/sbd-manual/classificacao-aplicacoes/intro) - Classificação de Aplicações
-│  └─ Exemplo: 05-rto-rpo.md, 06-roadmap.md
+│  └─ Exemplo: 07-rto-rpo.md, 08-roadmap.md
 ├─ [Cap. 02](/sbd-toe/sbd-manual/requisitos-seguranca/intro) - Requisitos de Segurança
-│  └─ Exemplo: 07-politica-seguranca.md
+│  └─ Exemplo: 05-agentic-sdlc, 06-sprint-com-agentes, 09-politica-seguranca.md
 ├─ [Cap. 05](/sbd-toe/sbd-manual/dependencias-sbom-sca/intro) - Dependências, SBOM e SCA
 │  └─ Exemplo: 01-toolchain (SCA)
 ├─ [Cap. 08](/sbd-toe/sbd-manual/iac-infraestrutura/intro) - IaC e Infraestrutura
@@ -266,7 +286,7 @@ SbD-ToE Manual
 ├─ [Cap. 12](/sbd-toe/sbd-manual/monitorizacao-operacoes/intro) - Monitorização e Operações
 │  └─ Exemplo: 01-toolchain (logs), 02-kpis, 04-incidentes
 ├─ [Cap. 14](/sbd-toe/sbd-manual/governanca-contratacao/intro) - Governança e Contratação
-│  └─ Exemplo: 03-raci-governance.md, 07-politica.md, 08-contrato.md
+│  └─ Exemplo: 03-raci-governance.md, 09-politica.md, 10-contrato.md
 └─ Playbook DORA
    └─ Exemplo: Todos (implementar princípios)
 ```

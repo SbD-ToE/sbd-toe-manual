@@ -162,6 +162,7 @@ Por cada agente AI em nível A1+ no projecto:
 ### 7.2 Operação {#72-operação}
 
 - *Eval suite* versionada em VCS, com `eval_run_id` arquivado em cada release e ligado a `mandate_ref` (Policy 38).
+- Acrescentar casos à *eval suite* é livre. Alterar ou remover casos existentes, ou relaxar a tolerância declarada de um caso, é uma alteração de critérios, que fica em AP1 em qualquer grau de apetite e nunca é aprovada pelo agente avaliado ([anexo de automatismos, classes sensíveis](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis)).
 - Corre em CI antes do *merge* de mudanças a *system prompts* / *skill files* / *agent files*, e após *bump* da versão do modelo (cross-link Cap. 07 US-19 e Cap. 06 §prompts-como-codigo).
 - *Eval failure* bloqueia *merge* ou força descida de nível de autonomia até estar resolvido.
 - Cobertura tem de ser proporcional ao nível de autonomia declarado — subir nível sem suite à medida é proibido.

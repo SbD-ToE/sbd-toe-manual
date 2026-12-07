@@ -148,11 +148,35 @@ Estes eventos alimentam directamente a observabilidade do Cap. 12 (a aterrar na 
 
 > 🧭 Tudo o que descrevemos nesta secção é especialização do que já praticamos para identidades não-humanas tradicionais. Se a equipa já tem maturidade em OIDC + scope mínimo + audit por invocação, falta-lhe apenas reconhecer o agente como mais um *principal* a passar pelo mesmo crivo — e adicionar *intent declaration* e *kill-switch* exercitado, que são as duas peças genuinamente novas.
 
-### Padrões para sistemas RAG (*Retrieval-Augmented Generation*) {#rag-patterns}
+### Fontes de conhecimento do agente {#rag-patterns}
 
-RAG é hoje a arquitectura dominante em aplicações LLM em produção — o modelo recebe, além do *prompt* do utilizador, conteúdo recuperado de uma fonte externa (base de documentos, vector DB, *knowledge base* corporativa) que enriquece o contexto. A vantagem operacional é clara: respostas baseadas em informação actual da organização sem re-treinar o modelo. O preço é que **a fronteira `inference-time` deixa de ser uma só** — passam a existir duas entradas distintas no contexto do modelo, com graus de confiança muito diferentes, e ambas merecem tratamento como *user-untrusted*.
+Um modelo recebe no contexto, além do pedido do utilizador e do *system prompt*, conteúdo que vem de outras fontes: documentos recuperados de um índice vectorial (RAG), factos e relações de um grafo de conhecimento, a memória que o próprio agente guardou em sessões anteriores, as instruções e os ficheiros de uma *skill*, e as respostas das ferramentas que invoca. Qualquer destas fontes consegue mudar o comportamento do modelo tanto quanto o texto do utilizador, e chega por um canal que parece interno. Por isso o Manual trata-as todas com uma só fronteira de confiança, a do conteúdo recuperado (`retrieved_context`), e com os mesmos controlos, a que cada tipo de fonte acrescenta o que tem de próprio. As fontes externas agrupam a ameaça da mesma forma: o OWASP como *Memory & Context Poisoning* (ASI06) e o MITRE ATLAS como `AML.T0080` AI Agent Context Poisoning.
 
-Esta secção complementa o que já dissemos sobre [trust zones em arquitecturas AI/ML](#ai-ml) e [boundary controls para prompt injection](#boundary-controls-para-prompt-injection), com a especialização operacional para RAG.
+Esta secção complementa as [trust zones em arquitecturas AI/ML](#ai-ml) e os [boundary controls para prompt injection](#boundary-controls-para-prompt-injection).
+
+#### Os controlos comuns a todas as fontes {#fontes-conhecimento-controlos}
+
+- **Conteúdo não confiável por desenho.** O que vem de uma fonte de conhecimento entra no contexto separado das instruções (`system` / `user` / `retrieved_context`), nunca concatenado com elas, e não pode alargar o que o agente está autorizado a fazer.
+- **Proveniência.** Cada parte do contexto tem uma origem identificável, que fica registada para auditoria e que permite distinguir o que é instrução do que é dado.
+- **Integridade do que entra na fonte.** A ingestão é curada, está definido quem pode escrever em cada fonte, e a integridade do conteúdo verifica-se (por exemplo, por *hash* sobre o original).
+- **Autorização no ponto de recuperação.** A recuperação respeita as permissões de quem pede, e um contexto não transporta dados de outra tarefa, de outro utilizador ou de outro cliente.
+- **Avaliação adversarial.** A *eval suite* inclui, para cada tipo de fonte em uso, casos com conteúdo envenenado que o sistema tem de neutralizar ([Cap. 10 §C5](/sbd-toe/sbd-manual/testes-seguranca/addon/ia-nos-testes#c5-eval-suites)).
+
+#### O que cada fonte acrescenta {#fontes-conhecimento-por-tipo}
+
+| Fonte | O que tem de próprio | Controlos próprios |
+|---|---|---|
+| **Índice vectorial (RAG)** | Documentos ingeridos que podem trazer instruções escondidas; *embeddings* e *retriever* como componentes novos | As subsecções seguintes |
+| **Grafo de conhecimento** | O envenenamento pode ser relacional: uma relação injectada muda as respostas sobre entidades que nunca foram tocadas. A extracção de entidades e relações feita por um modelo é uma fonte nova de erro e de manipulação | Autorização por nó e por relação, e não só por documento; proveniência de cada relação; validação da extracção; perguntas sobre entidades vizinhas na *eval suite*. A segurança de grafos na recuperação ainda não é prática madura, e por isso estes controlos ficam como orientação |
+| **Memória entre sessões** | O próprio agente escreve na memória, muitas vezes a partir de conteúdo não confiável, e o que lá fica volta a entrar no contexto noutras sessões | A memória como armazém de dados (`ARC-014`): escrita controlada e com origem, isolamento por utilizador, tarefa e cliente, retenção e apagamento definidos, dados pessoais tratados como na aplicação |
+| ***Skills* e ficheiros de instruções** | Instruções que o agente segue e, muitas vezes, *scripts* que executa | Revistos como código e com versão fixada ([Cap. 06 §prompts-como-codigo](/sbd-toe/sbd-manual/desenvolvimento-seguro/addon/genia-e-seguranca#prompts-como-codigo)); os do produto no inventário de IA (`DEP-011`, [Política 39](/sbd-toe/assets/policies/policy-ai-bom-supply-chain)) |
+| **Respostas e descrições de ferramentas** | O que um servidor MCP ou uma ferramenta devolve, e a própria descrição da ferramenta, é controlado por quem a fornece | Descrições e resultados tratados como não confiáveis, salvo de servidor de confiança, como pede a especificação MCP; validação do esquema das respostas; ferramentas na *allowlist* do mandato ([`ARC-015`](/sbd-toe/sbd-manual/arquitetura-segura/addon/catalogo-requisitos-arquitetura#arc-015)) |
+
+#### Gestão do contexto {#gestao-contexto}
+
+O que entra no contexto deve ser o que a tarefa precisa. Os dados pessoais e confidenciais seguem a minimização da [Política 18 §10](/sbd-toe/assets/policies/policy-gestao-segredos). Uma sessão de agente não transporta dados de uma tarefa, de um utilizador ou de um cliente para outro, e num sistema com vários clientes esse isolamento é o controlo de acesso da aplicação aplicado ao contexto. O mesmo vale para as *caches* da inferência partilhadas entre pedidos, que não devem servir dados de um cliente a outro ([inferência *self-hosted*](/sbd-toe/sbd-manual/containers-imagens/addon/self-hosted-inference)). A proveniência de cada parte do contexto, acima, é o que permite reconstruir depois o que o modelo viu quando decidiu.
+
+O RAG vectorial é o caso mais comum e o mais estudado. As subsecções seguintes detalham-no.
 
 #### O que muda em RAG {#o-que-muda-em-rag}
 
@@ -166,7 +190,7 @@ Esta secção complementa o que já dissemos sobre [trust zones em arquitecturas
 
 #### Padrões arquitectónicos para RAG seguro {#padrões-arquitectónicos-para-rag-seguro}
 
-- **Tratar *retrieved content* como *user-untrusted* por desenho** — em RAG, o documento recuperado entra no contexto do modelo como se fosse texto do utilizador. Aplica-se literalmente o controlo da secção [boundary controls para prompt injection](#boundary-controls-para-prompt-injection): separação canónica `system` / `user` / `retrieved_context` quando o modelo suporta (Anthropic *documents* parameter, OpenAI *tool messages*) — não fazer *string concatenation*. Onde o modelo não distingue estruturalmente, isolar com *delimiters* + *prompt hardening* no *system prompt*.
+- **Tratar *retrieved content* como *user-untrusted* por desenho** — em RAG, o documento recuperado entra no contexto do modelo como se fosse texto do utilizador. Aplica-se literalmente o controlo da secção [boundary controls para prompt injection](#boundary-controls-para-prompt-injection): separação canónica `system` / `user` / `retrieved_context` quando o modelo suporta (por exemplo, um campo próprio para documentos ou para mensagens de ferramenta na API do modelo) — não fazer *string concatenation*. Onde o modelo não distingue estruturalmente, isolar com *delimiters* + *prompt hardening* no *system prompt*.
 - **Curadoria da ingestão** — documentos ingeridos no corpus passam por um *pipeline* de curadoria: validação de origem, *content scanning* para padrões adversariais conhecidos (LLM01-2025 *indirect prompt injection* patterns), classificação de sensibilidade. Não tratar a ingestão como *trusted by default*.
 - **Vector DB como activo crítico** — controlo de acesso (autenticação + autorização per-namespace), *audit log* de leituras e escritas, encriptação *at-rest* e *in-transit*, integridade dos *embeddings* (hash sobre o conteúdo original que originou cada *embedding*).
 - ***Embedding model* pinned** — versão fixa explícita (cross-link [`DEP-013`](../dependencias-sbom-sca/addon/catalogo-requisitos-dependencias#dep-013)). Mudança de versão maior do *embedding model* obriga a re-indexar o corpus inteiro e a re-correr *eval suite* RAG (ver abaixo) — *embedding spaces* não são compatíveis entre versões maiores.
@@ -199,11 +223,19 @@ Para sistemas A2+ que invocam *tools* a partir de contexto RAG, esta camada da *
 
 > 🧭 RAG vê-se frequentemente como "apenas adicionar contexto ao prompt". Tecnicamente é mais do que isso: introduz uma nova fronteira de confiança (`retrieved_context`) que tem o mesmo poder de manipular o modelo que o input do utilizador, mas chega por um canal que parece interno. É essa assimetria que torna RAG seguro um problema arquitectónico distinto.
 
+#### Referências {#fontes-conhecimento-referencias}
+
+- OWASP, *Top 10 for LLM Applications 2025*: LLM01 Prompt Injection, LLM04 Data and Model Poisoning, LLM08 Vector and Embedding Weaknesses.
+- OWASP GenAI Security Project, *Top 10 for Agentic Applications for 2026* (9 de Dezembro de 2025): ASI04 Agentic Supply Chain Vulnerabilities, ASI06 Memory & Context Poisoning.
+- MITRE ATLAS, release v2026.11: `AML.T0080` AI Agent Context Poisoning (`.000` Memory, `.001` Thread), `AML.T0070` RAG Poisoning, `AML.T0110` AI Agent Tool Poisoning.
+- *Model Context Protocol*, especificação 2026-07-28, «Security Best Practices».
+- J. Liang et al., «GraphRAG under Fire», arXiv:2501.14050: envenenamento de grafos de conhecimento por injecção de relações.
+
 ### Nota sobre sistemas multi-agente {#nota-sobre-sistemas-multi-agente}
 
 Um sistema multi-agente reparte o trabalho entre um orquestrador, agentes executores e verificadores, que delegam tarefas uns nos outros. A comunicação entre agentes, a delegação de confiança e a supervisão hierárquica ainda não têm um padrão estável, e por isso o Manual não fixa um. Os princípios operacionais são, no entanto, estáveis:
 
-- **Cada agente no sistema é um *principal* distinto** ([`ARC-015`](./addon/catalogo-requisitos-arquitetura#arc-015)) com identidade, *mandate* (Policy 38) e nível A0–A4 próprios. Um orquestrador não "empresta" as suas credenciais a um sub-agente.
+- **Cada agente no sistema é um *principal* distinto** ([`ARC-015`](/sbd-toe/sbd-manual/arquitetura-segura/addon/catalogo-requisitos-arquitetura#arc-015)) com identidade, *mandate* (Policy 38) e nível A0–A4 próprios. Um orquestrador não "empresta" as suas credenciais a um sub-agente.
 - ***Trust delegation* explícita** — quando um agente invoca outro, a chamada é tratada como *tool call* (auditada por [`OPS-012`](../monitorizacao-operacoes/addon/catalogo-requisitos-operacoes#ops-012)), com `intent` declarado quando destrutiva.
 - ***Out-of-band approval* no agente que executa**, não no orquestrador — a aprovação humana é exigida no ponto onde a acção destrutiva acontece, não no ponto onde foi decidida.
 

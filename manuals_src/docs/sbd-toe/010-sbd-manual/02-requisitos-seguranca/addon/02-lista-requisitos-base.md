@@ -338,8 +338,8 @@ Requisitos que asseguram a incorporação sistemática da segurança no processo
 
 | ID | Nome | L1 | L2 | L3 | Critério de aceitação |
 |----|------|:--:|:--:|:--:|----------------------|
-| REQ-001 | Inclusão de requisitos de segurança | ✔ | ✔ | ✔ | Requisitos de segurança explícitos em backlog/documentação; marcados e rastreáveis. |
-| REQ-002 | Revisão formal de segurança dos requisitos | ✔ | ✔ | ✔ | Processo de revisão documentado e evidenciado; responsável identificado. |
+| REQ-001 | Inclusão de requisitos de segurança | ✔ | ✔ | ✔ | Requisitos de segurança explícitos em backlog/documentação; marcados e rastreáveis. Quando a implementação é feita por um agente, a especificação que ele recebe identifica os requisitos aplicáveis pelo seu identificador ([US-23](/sbd-toe/sbd-manual/requisitos-seguranca/aplicacao-lifecycle#us-23)). |
+| REQ-002 | Revisão formal de segurança dos requisitos | ✔ | ✔ | ✔ | Processo de revisão documentado e evidenciado; responsável identificado. Com apetite AP3, a especificação de cada alteração feita por um agente é revista por uma pessoa antes da implementação ([anexo de automatismos](./governanca-automatismos#apetite-preparacao)). |
 | REQ-003 | Alinhamento com classificação de risco | ✔ | ✔ | ✔ | Mapeamento entre requisitos e nível de criticidade disponível e actualizado. |
 | REQ-004 | Versionamento e gestão de requisitos | ✔ | ✔ | ✔ | Histórico de alterações disponível; controlo de versões aplicado ao catálogo do projecto. |
 | REQ-005 | Nova análise de ameaça após alteração de requisito | - | ✔ | ✔ | Alterações relevantes disparam revisão de threat modeling; registo da decisão disponível. |
@@ -370,11 +370,11 @@ Requisitos que controlam o ambiente de desenvolvimento como superfície de risco
 
 | ID | Nome | L1 | L2 | L3 | Critério de aceitação |
 |----|------|:--:|:--:|:--:|----------------------|
-| IDE-001 | Ferramentas e IDEs autorizadas | ✔ | ✔ | ✔ | Apenas ferramentas aprovadas são utilizadas; lista mantida e actualizada pela organização. |
+| IDE-001 | Ferramentas e IDEs autorizadas | ✔ | ✔ | ✔ | Apenas ferramentas aprovadas são utilizadas; lista mantida e actualizada pela organização. A lista inclui as ferramentas de IA em que se usa material do ciclo de vida (código, especificações, arquitectura, registos e dados da aplicação), dentro ou fora do IDE, nos termos da Política 16 §4 (em L1, para os assistentes de IA generativa, a lista é recomendada). |
 | IDE-002 | Actualização e gestão de vulnerabilidades | ✔ | ✔ | ✔ | IDEs e ferramentas mantidas actualizadas; histórico de actualizações disponível. |
 | IDE-003 | Auditoria de código gerado por ferramentas | - | ✔ | ✔ | Código gerado por ferramentas ou assistentes é revisto antes de integração em produção. |
-| IDE-004 | Extensões e plugins de fontes confiáveis | ✔ | ✔ | ✔ | Apenas extensões de fontes reconhecidas e verificadas são instaladas; logs de instalação. |
-| IDE-005 | Controlo de permissões de extensões | - | ✔ | ✔ | Permissões de extensões revistas; apenas as necessárias concedidas; execução sandboxed. |
+| IDE-004 | Extensões e plugins de fontes confiáveis | ✔ | ✔ | ✔ | Apenas extensões de fontes reconhecidas e verificadas são instaladas; logs de instalação. Os servidores MCP locais e as *skills* instalados no posto do programador ou nos seus agentes de código contam como extensões; uma *skill* de terceiros é revista antes de ser instalada, incluindo os *scripts* que traz, e fica com versão fixada. |
+| IDE-005 | Controlo de permissões de extensões | - | ✔ | ✔ | Permissões de extensões revistas; apenas as necessárias concedidas; execução sandboxed. Inclui as ferramentas e os acessos que um servidor MCP ou uma *skill* permite ao agente. |
 | IDE-006 | Limitação de ambientes locais sem controlo | - | ✔ | ✔ | Utilização de ambientes locais controlada; logs de rede ou proxy disponíveis quando aplicável. |
 
 ---

@@ -126,6 +126,7 @@ Integrar **gates automáticos no pipeline** (SAST/SCA/IAST) com thresholds por L
 - [US-04: Gates de segurança no CI/CD](/sbd-toe/sbd-manual/testes-seguranca/aplicacao-lifecycle#us-04---gates-de-segurança-no-cicd) - Thresholds por nível de criticidade
 - [US-10: Gestão Centralizada de Findings com Triagem e SLA](/sbd-toe/sbd-manual/testes-seguranca/aplicacao-lifecycle#us-10---gestão-centralizada-de-findings-com-triagem-e-sla) - Plataforma unificada
 - [US-11: Feedback Automático de Findings às Equipas](/sbd-toe/sbd-manual/testes-seguranca/aplicacao-lifecycle#us-11---feedback-automático-de-findings-às-equipas) - Delivery contextualizado
+- [US-24: Critérios que um agente não consegue contornar](/sbd-toe/sbd-manual/testes-seguranca/aplicacao-lifecycle#us-24) - Detecção no pipeline de testes alterados ou enfraquecidos (com QA)
 
 ### Cap. 11 - Deploy Seguro {#cap-11---deploy-seguro}
 Executar deploy **apenas de artefactos assinados e versionados**. Implementar rollback rápido testado periodicamente, ativar monitorização pós-deploy, implementar feature flags com metadados, garantir que segredos nunca são embebidos, implementar deploy progressivo (canary/blue-green).

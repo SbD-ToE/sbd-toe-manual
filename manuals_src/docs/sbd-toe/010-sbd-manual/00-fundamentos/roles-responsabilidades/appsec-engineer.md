@@ -60,6 +60,7 @@ Rever **designs de arquitetura** para garantir conformidade com padrões de segu
 
 **User Stories:**
 - [US-03: Revisão formal do design arquitetural](/sbd-toe/sbd-manual/arquitetura-segura/aplicacao-lifecycle#us-03---revisão-formal-do-design-arquitetural) - Validar conformidade técnica
+- [US-20: Fontes de conhecimento e memória de um agente](/sbd-toe/sbd-manual/arquitetura-segura/aplicacao-lifecycle#us-20) - Fontes de conhecimento e memória dos agentes no *threat model* e na *eval suite* (com Arquitetos de Software)
 
 ### Cap. 05 - Dependências e SBOM {#cap-05---dependências-e-sbom}
 Executar **SCA automático em pipelines** e formalizar exceções a CVEs com governação explícita. Auditar bibliotecas copiadas manualmente.

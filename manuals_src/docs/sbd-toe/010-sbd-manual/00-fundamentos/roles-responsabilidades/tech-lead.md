@@ -47,6 +47,7 @@ Rever requisitos em alterações críticas, responder pelo código gerado com as
 - [US-15: Classificação e registo do mandate de agente AI](/sbd-toe/sbd-manual/requisitos-seguranca/aplicacao-lifecycle#us-15) - Aprovador de A1; co-aprovador de A2 e A3 (com AppSec Engineer)
 - [US-18: Intent declaration por tool-call destrutivo de agente AI](/sbd-toe/sbd-manual/requisitos-seguranca/aplicacao-lifecycle#us-18---intent-declaration-por-tool-call-destrutivo-de-agente-ai) - Ações de risco precedidas de intenção registada (com AppSec Engineer)
 - [US-21: Ambiente de desenvolvimento governado](/sbd-toe/sbd-manual/requisitos-seguranca/aplicacao-lifecycle#us-21---ambiente-de-desenvolvimento-governado) - IDEs, ferramentas e extensões aprovadas e atualizadas (com AppSec Engineer)
+- [US-23: Especificação de segurança para implementação por agente](/sbd-toe/sbd-manual/requisitos-seguranca/aplicacao-lifecycle#us-23) - Revisão da especificação antes da implementação, em AP3 (com Product Owner)
 
 ### Cap. 03 - Threat Modeling {#cap-03---threat-modeling}
 Tomar a **decisão final do modelo** no contexto da equipa e aprovar formalmente o baseline e as revisões.

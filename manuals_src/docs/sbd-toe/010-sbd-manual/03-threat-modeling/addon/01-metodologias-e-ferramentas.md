@@ -116,7 +116,7 @@ MITRE ATLAS organiza ameaças adversariais a AI systems em **tactics** (objectiv
 - **Prompt Injection** (`AML.T0051.001` Indirect / `AML.T0093` via Public-Facing App) — adversário injecta prompts via canais de dados ingeridos pelo LLM (websites, databases, ficheiros) para manipular comportamento do modelo
 - **AI Model Manipulation** (`AML.T0018` Manipulate AI Model / `AML.T0018.000` Poison AI Model) — modificação directa de pesos ou arquitectura do modelo
 - **Training Data Poisoning** (`AML.T0019` Publish Poisoned Datasets / `AML.T0020` Poison Training Data) — corromper dados de treino para induzir comportamento malicioso ou degradar precisão
-- **AI Supply Chain Compromise** (`AML.T0109` AI Supply Chain Rug Pull / `AML.T0110` AI Agent Tool Poisoning) — distribuir artefactos AI maliciosos via canais legítimos (model registries, MCP tools)
+- **Supply Chain Compromise** (`AML.T0010`, com `AML.T0109` AI Supply Chain Rug Pull e `AML.T0110` AI Agent Tool Poisoning) — distribuir artefactos AI maliciosos via canais legítimos (model registries, MCP tools, *skills* de agentes)
 - **Exfiltration via AI Agent Tool Invocation** (`AML.T0086`) — usar capacidades de write do agente AI para exfiltrar dados
 
 Os IDs ATLAS (`AML.*`) referenciados acima são identificadores canónicos navegáveis para análise técnica; cada um corresponde a um item rastreável no [Capítulo 25 — Rastreabilidade](../canon/25-rastreabilidade.md) deste capítulo.
@@ -140,7 +140,7 @@ Em qualquer arquitectura com agente + tool-use, identifica-se pelo menos cinco p
 
 ```mermaid
 flowchart LR
-    H["👤 Humano<br/>(operador)"] -->|"objectivo / prompt"| C["🖥️ Cliente AI<br/>(Claude Code, Cursor, IDE)"]
+    H["👤 Humano<br/>(operador)"] -->|"objectivo / prompt"| C["🖥️ Cliente AI<br/>(assistente de código, IDE)"]
     C -->|"context + history"| M["🧠 Modelo LLM<br/>(provider externo)"]
     M -->|"tool call request"| MS["🔌 MCP Server / Tool Runtime"]
     MS -->|"executa"| T["🛠️ Tool<br/>(gh, kubectl, fs, db, …)"]
@@ -175,6 +175,9 @@ Trabalhamos com IDs MITRE ATLAS (`AML.*`) e OWASP LLM Top 10 2025 (`LLM*-2025`);
 | LLM meta-prompt extraction | `AML.T0061` · LLM07-2025 | Inference | Cap. 04 — output filtering anti-exfiltração de system prompt; assumir system prompt como público |
 | LLM jailbreak (multi-turn social) | `AML.T0054` | Inference | Cap. 10 — eval suites de regressão; red-team contínuo |
 | AI supply chain "rug pull" (modelo/tool muda silenciosamente) | `AML.T0109` | Agentic · (Tool) | Cap. 05 — provider pinning + AI BOM; Cap. 12 — drift detection |
+| Envenenamento da memória ou do contexto do agente (conteúdo malicioso guardado na memória entre sessões ou numa conversa, que volta a entrar no contexto mais tarde) | `AML.T0080` (`.000` Memory, `.001` Thread) · OWASP ASI06 | Inference · memória | Cap. 04 — [fontes de conhecimento do agente](/sbd-toe/sbd-manual/arquitetura-segura/recomendacoes-avancadas#rag-patterns); [`ARC-014`](/sbd-toe/sbd-manual/arquitetura-segura/addon/catalogo-requisitos-arquitetura#arc-014) (memória entre sessões) |
+| *Skill* ou servidor MCP de terceiros malicioso ou alterado depois de aprovado | `AML.T0110` · `AML.T0115.002` · OWASP ASI04 | Agentic | Cap. 02 — `IDE-004`/`IDE-005` e [Política 16 §5.1](/sbd-toe/assets/policies/policy-uso-ferramentas-apoio#51-servidores-mcp-e-skills-no-posto-do-programador) (posto do programador); Cap. 05 — `DEP-011` e Política 39 (agentes do produto) |
+| Envenenamento de um índice ou de um grafo de conhecimento usado na recuperação, incluindo relações injectadas que mudam respostas sobre entidades não tocadas | `AML.T0070` · LLM04-2025 · LLM08-2025 | Inference (via retrieval) | Cap. 04 — [fontes de conhecimento do agente](/sbd-toe/sbd-manual/arquitetura-segura/recomendacoes-avancadas#rag-patterns) |
 
 > 💡 Quando o agente é parte do produto que enviamos para o cliente (e não apenas operador interno), aplicam-se adicionalmente os requisitos do AI Act — ver [cross-check AI Act](/sbd-toe/cross-check-normativo/ai-act/intro) e a [convergência com o CRA](/sbd-toe/cross-check-normativo/ai-act/convergencia-cra).
 

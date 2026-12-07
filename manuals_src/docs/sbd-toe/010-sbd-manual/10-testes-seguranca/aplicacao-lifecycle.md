@@ -1164,6 +1164,59 @@ A evidência de emissão dos eventos críticos é obrigatória em todos os níve
 
 ---
 
+### US-24 - Critérios que um agente não consegue contornar {#us-24}
+
+Um agente que conhece o teste que o avalia consegue fazê-lo passar sem que o código esteja certo. Há registos publicados de modelos que alteram os testes, ou devolvem directamente os valores esperados, em vez de resolverem o problema.
+
+**Contexto.** Quando os testes são o critério de aceitação ou de promoção do trabalho de um agente, têm de ficar fora do alcance do agente que avaliam. Acrescentar testes novos é livre. Alterar ou remover um teste existente, marcá-lo para ser saltado, enfraquecer uma asserção ou trocar por um *mock* o comportamento que o teste devia exercitar é uma alteração de critérios, que fica em AP1 em qualquer grau de apetite, e o mesmo vale para os ficheiros de referência (*snapshots*, *golden files*) e para os casos da *eval suite* ([anexo de automatismos, classes sensíveis](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis)). Em AP3 conta também a força dos testes: a cobertura diz que linhas correram, e um teste de mutação mostra se os testes detectam um erro introduzido de propósito. Saber qual é o resultado correcto de cada critério, o oráculo, vem dos requisitos e da [matriz transversal de verificação](./addon/matriz-verificacao-transversal#a-taxonomia-de-oráculos), e um modelo não serve de oráculo ao seu próprio trabalho.
+
+:::userstory
+**História.**
+Como **QA**, com o **DevOps / SRE**, quero que o pipeline detecte qualquer alteração que enfraqueça os testes existentes e, em AP3, que a força dos testes usados como critério seja medida, para que um agente não consiga passar os critérios sem cumprir o que eles verificam.
+
+**Critérios de aceitação (BDD).**
+- **Dado** uma alteração que só acrescenta testes novos
+  **Quando** o pipeline a classifica
+  **Então** segue o apetite declarado para a classe da alteração
+- **Dado** uma alteração que altera ou remove testes existentes, os marca para serem saltados, enfraquece asserções, troca por *mock* o comportamento testado, ou muda ficheiros de referência ou casos da *eval suite*
+  **Quando** o pipeline a classifica
+  **Então** é uma alteração de critérios e vai a uma pessoa, seja qual for o apetite declarado
+- **Dado** um teste de regressão gerado por um agente
+  **Quando** é integrado
+  **Então** tem uma asserção que falha enquanto a correcção ou a funcionalidade não existe, e passa depois
+- **Dado** uma aplicação com apetite AP3
+  **Quando** se prepara uma release
+  **Então** a força dos testes usados como critério de promoção é medida por testes de mutação ou por técnica equivalente, o resultado fica com a release, e uma descida face à release anterior leva à revisão dos critérios
+- **Dado** que se descobre, na amostra, numa auditoria ou num incidente, um teste enfraquecido que passou fora de AP1
+  **Quando** é confirmado
+  **Então** trata-se como incidente, e a aplicação volta a AP1 até a regra de detecção ser corrigida
+
+**Checklist.**
+- [ ] Regra do pipeline que detecta a alteração, a remoção e o enfraquecimento de testes existentes, incluindo ficheiros de referência e casos da *eval suite*, testada com casos conhecidos
+- [ ] Estas alterações classificadas como alteração de critérios (AP1)
+- [ ] Testes de regressão com asserção que falha antes e passa depois ([IA nos testes §2.2](./addon/ia-nos-testes#22-geração-assistida-de-testes-de-regressão-de-segurança))
+- [ ] Oráculo de cada critério identificado a partir do requisito
+- [ ] Em AP3: força dos testes medida por release, com a tendência registada
+
+:::
+
+**Artefactos & evidências.** Regra de detecção versionada e os seus casos de teste; registo das alterações de testes enviadas a revisão humana; em AP3, os resultados da medição da força dos testes por release.
+
+**Proporcionalidade L1–L3.**
+| L1 | L2 | L3 |
+|----|----|----|
+| Detecção recomendada em AP1, onde ajuda o revisor; obrigatória em AP2 e AP3. Força dos testes recomendada em AP2 e obrigatória em AP3 | Idem, com os testes ligados aos requisitos e às ameaças (`REQ-006`) | Idem |
+
+**Integração no SDLC.**
+| Fase | Trigger | Responsável | SLA |
+|------|---------|-------------|-----|
+| Build | Alteração submetida ao pipeline | DevOps / SRE | Antes do *merge* |
+| Release | Preparação de uma release em AP3 | QA | Antes da promoção |
+
+**Ligações úteis.** [Anexo de automatismos, preparação do apetite](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-preparacao) · [IA nos testes, §C5](./addon/ia-nos-testes#c5-eval-suites) · [Política 19 §7](/sbd-toe/assets/policies/policy-estrategia-testes#eval-suites-agentes) · [Um sprint com agentes (playbook)](/sbd-toe/cross-check-normativo/exemplo-playbook/exemplo-sprint-com-agentes)
+
+---
+
 ## 📦 Artefactos esperados {#-artefactos-esperados}
 
 Cada teste deixa um rasto tangível.  
@@ -1201,6 +1254,7 @@ O objetivo é calibrar testes de acordo com a criticidade da aplicação:
 | **Gestão findings** | **Backlog simples com SLA por severidade** | **Centralizado com SLA** | **Centralizado + auditoria** |
 | Release | Checklist simples + bloqueio pelos limiares dos *gates* que agrega (High/Critical em SAST, SCA e IaC; Critical em imagens) | Bloqueio High/Critical | Nenhum Critical; sem exceção (Políticas 03 §7 e 05 §6) |
 | Confirmação da deteção | Recomendado (eventos P1) | Recomendado em cada DAST | Recomendado em cada DAST e em cada pentest |
+| Critérios que um agente não contorna (US-24) | Detecção de testes enfraquecidos recomendada em AP1 e obrigatória em AP2/AP3; força dos testes obrigatória em AP3 | Idem + testes ligados a requisitos e ameaças | Idem |
 | Cobertura real e limitações | Recomendado | Obrigatório (TST-007) | Obrigatório + threshold de cobertura DAST bloqueante (Política 19 §3) |
 
 ---

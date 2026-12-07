@@ -64,6 +64,7 @@ Definir **princípios de arquitetura segura**, produzir ficha de arquitetura com
 - [US-02: Ficha de solução com controlos e rastreabilidade arquitetural](/sbd-toe/sbd-manual/arquitetura-segura/aplicacao-lifecycle#us-02---ficha-de-solução-com-controlos-e-rastreabilidade-arquitetural) - Resiliência a sobre-carga e falhas
 - [US-15: Identificação e governação de componentes não determinísticos](/sbd-toe/sbd-manual/arquitetura-segura/aplicacao-lifecycle#us-15---identificação-e-governação-de-componentes-não-determinísticos) - Especificar controlos proporcionais
 - [US-19: Troca delimitada de mecanismos criptográficos](/sbd-toe/sbd-manual/arquitetura-segura/aplicacao-lifecycle#us-19) - Ponto de troca em ADR (L2) e troca demonstrada por teste (L3)
+- [US-20: Fontes de conhecimento e memória de um agente](/sbd-toe/sbd-manual/arquitetura-segura/aplicacao-lifecycle#us-20) - Fronteira de confiança única para as fontes de conhecimento e memória entre sessões governada (com AppSec Engineer)
 
 ### Cap. 08 - IaC e Infraestrutura {#cap-08---iac-e-infraestrutura}
 Colaborar na **segregação de ambientes** com tagging e permissões mínimas, governar módulos IaC com origem confiável.

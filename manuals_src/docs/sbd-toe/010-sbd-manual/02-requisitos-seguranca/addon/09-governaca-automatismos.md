@@ -26,13 +26,14 @@ Este anexo aplica-se sempre que, no processo de desenvolvimento, sejam utilizado
 - Assistentes de código baseados em IA (ex.: *code assistants*, *copilots*);
 - Plataformas *low-code / no-code*;
 - Ferramentas de geração automática de código, configurações ou testes;
-- Automatismos que produzam *artefactos executáveis* ou logicamente relevantes.
+- Automatismos que produzam *artefactos executáveis* ou logicamente relevantes;
+- Qualquer ferramenta de IA, dentro ou fora do IDE (por exemplo, um assistente de conversa), em que as pessoas do ciclo de vida usem material do software: código, especificações, documentos de arquitectura, registos (*logs*) e dados da aplicação.
 
 Aplica-se também aos agentes que executam acções, no SDLC ou no produto: o modelo de autonomia A0–A4 e os `REQ-AGN` valem para os dois, e o mandato de cada agente segue a [Política 38](/sbd-toe/assets/policies/policy-mandates-agentes). O apetite ao risco ([abaixo](#apetite)) trata do processo de alteração da aplicação. Os componentes de IA do produto regem-se também pelos seus requisitos próprios, `THR-008`, `ARC-014` (US-18 do Cap. 04), `ARC-015` (US-16 do Cap. 04), `DEP-011` a `DEP-014` e `OPS-011` a `OPS-014`, e, quando o sistema é regulado pelo AI Act, também pelo overlay regulatório (contexto CTX-AIA-RE).
 
 Não se aplica:
 - aos componentes de IA do produto que não executam acções (modelos sem uso de ferramentas), que se regem só pelos requisitos acima;
-- a ferramentas puramente informativas sem impacto no código, configuração ou lógica.
+- a ferramentas puramente informativas sem impacto no código, configuração ou lógica, salvo quanto ao material do ciclo de vida que nelas se use, que segue as regras 1 e 2 abaixo.
 
 ---
 
@@ -77,7 +78,8 @@ O uso de automatismos **reforça** (não substitui) as obrigações nos seguinte
 
 ### 1. Uso autorizado e conhecido {#1-uso-autorizado-e-conhecido}
 - A organização **deve saber** que ferramentas são usadas;
-- O uso deve estar coberto por política interna (ver Cap. 14).
+- O uso deve estar coberto por política interna (ver Cap. 14);
+- A lista de ferramentas autorizadas (`IDE-001`) inclui as ferramentas de IA usadas com material do ciclo de vida fora do IDE, nos termos da [Política 16 §4](/sbd-toe/assets/policies/policy-uso-ferramentas-apoio#4-regras-de-uso-por-nível), e os servidores MCP e as *skills* instalados no posto do programador seguem as regras das extensões (`IDE-004`, `IDE-005`; [Política 16 §5.1](/sbd-toe/assets/policies/policy-uso-ferramentas-apoio#51-servidores-mcp-e-skills-no-posto-do-programador)).
 
 ### 2. Proteção de informação {#2-proteção-de-informação}
 - É **proibido** introduzir segredos, chaves, dados sensíveis ou informação confidencial em prompts;
@@ -207,7 +209,7 @@ As alterações destas classes ficam sempre em AP1, seja qual for o apetite decl
 6. integração externa nova ou fronteira de confiança nova, e cada nova versão da arquitectura;
 7. dependência nova, nunca antes aprovada, e actualização *major* de uma dependência. As actualizações *patch* e *minor* de dependências já aprovadas não entram aqui; seguem o apetite e a [Política 13](/sbd-toe/assets/policies/policy-atualizacao-automatica). As dependências novas ficam nesta classe porque os agentes propõem pacotes que não existem, e há quem os registe com código malicioso;
 8. publicação de uma versão de um módulo de infraestrutura como código partilhado;
-9. os próprios critérios, gates e pipeline, e o mandato e os *guardrails* dos agentes;
+9. os próprios critérios, gates e pipeline, incluindo os testes existentes, a *eval suite* e os critérios de aceitação de uma especificação já aprovada, e o mandato e os *guardrails* dos agentes;
 10. acções irreversíveis de facto: purga ou destruição de dados, publicação pública, destruição de recursos sem cópia. Uma acção que o *rollback* automático testado desfaz não é irreversível para este efeito.
 
 Na [Política 15 §2](/sbd-toe/assets/policies/policy-revisao-codigo#2-âmbito-e-obrigatoriedade), entram nas classes sensíveis as linhas da autenticação, autorização e sessões, dos dados (nos termos do ponto 4), da configuração de segurança, da infraestrutura como código com impacto em segurança, da integração externa nova, e as do pipeline, dos prompts e ficheiros de agente, da `tools_allowlist` e dos mandatos (ponto 9). A criptografia não tem linha própria nessa tabela; é classe sensível pelo ponto 2. A linha da lógica de negócio não entra. O `DEV-004` (revisão com checklist formal das alterações a componentes de segurança, autenticação, autorização ou dados sensíveis) aplica-se às classes sensíveis tal como aqui definidas.
@@ -219,13 +221,15 @@ A classificação de cada alteração nas classes sensíveis é determinística 
 
 Uma alteração que a regra não consegue classificar com segurança vai a uma pessoa, como em AP1. Quando se descobre, na amostra, numa auditoria ou num incidente, que uma alteração sensível passou fora de AP1, a preparação falhou: a aplicação volta a AP1 até a regra ser corrigida e revista, e uma manipulação deliberada trata-se como incidente. A própria regra de classificação é um critério e pertence à classe 9, por isso nenhum agente a altera nem a aprova ([invariante 7](#apetite-invariantes)).
 
+Os testes existentes fazem parte dos critérios. Acrescentar testes novos é livre e segue o apetite da alteração. Alterar ou remover um teste existente, marcá-lo para ser saltado, enfraquecer uma asserção ou trocar por um *mock* o comportamento que o teste devia exercitar é uma alteração de critérios, da classe 9, e fica em AP1; o mesmo vale para os casos da *eval suite* dos agentes. Um agente que conhece o teste que o avalia consegue fazê-lo passar sem que o código esteja certo, e há registos publicados de modelos que alteram os testes ou devolvem directamente os valores esperados em vez de resolverem o problema ([referências](#apetite-referencias)). O pipeline detecta estas alterações pelo diff dos ficheiros de teste e dos ficheiros de referência (incluindo *snapshots* e *golden files*) e pela variação do número de testes e de asserções, e classifica-as na classe 9. Em AP3, isto tira à fábrica as refactorizações e as actualizações que obrigam a mudar testes existentes, que vão a uma pessoa; é o preço de manter os critérios fora do alcance de quem é avaliado por eles. Pela mesma razão, uma alteração a uma especificação já aprovada que mude os critérios de aceitação, a classe da alteração ou o apetite é também uma alteração de critérios.
+
 ### Preparação exigida {#apetite-preparacao}
 
 O apetite declarado sem a preparação correspondente não vale. As condições são cumulativas: o AP3 exige tudo o que o AP2 exige, e mais.
 
 | Condição | AP2 | AP3 | Referências |
 |---|---|---|---|
-| **Verificação independente.** Quem escreve não verifica: a verificação é feita por gates determinísticos (SAST, SCA, testes, política como código) e por um verificador distinto do autor: outro agente ou modelo, ou uma pessoa na amostra | ✔ | ✔ | `CIC-004`; incompatibilidade «quem escreve não aprova» dos [papéis](/sbd-toe/sbd-manual/fundamentos/roles-responsabilidades/intro); [Política 17](/sbd-toe/assets/policies/policy-cicd-seguro) (o pipeline não aprova PRs) |
+| **Verificação independente.** Quem escreve não verifica: a verificação é feita por gates determinísticos (SAST, SCA, testes, política como código) e por um verificador distinto do autor: um modelo diferente do que escreveu, uma ferramenta de outra natureza, ou uma pessoa na amostra. Dois agentes sobre o mesmo modelo não contam como verificadores independentes um do outro, porque os erros de um modelo tendem a repetir-se | ✔ | ✔ | `CIC-004`; incompatibilidade «quem escreve não aprova» dos [papéis](/sbd-toe/sbd-manual/fundamentos/roles-responsabilidades/intro); [Política 17](/sbd-toe/assets/policies/policy-cicd-seguro) (o pipeline não aprova PRs) |
 | **Critérios determinísticos, versionados e pré-aprovados**, e nunca uma saída probabilística | Para a verificação | Também para a promoção | `CIC-011` |
 | **Responsabilidade atribuível.** Uma pessoa nomeada responde pelos critérios, pelo mandato e pelo registo de apetite | ✔ | ✔ | `CIC-011`; `REQ-AGN-001`; Política 38 |
 | **Amostragem definida.** Taxa, selecção aleatória e por risco, e prazo para rever a amostra | ✔ (antes do *merge* ou da release) | ✔ (depois) | — |
@@ -233,10 +237,17 @@ O apetite declarado sem a preparação correspondente não vale. As condições 
 | **Raio de dano limitado.** Reversibilidade e *rollback* automático testado; sem dados de produção fora de produção | *Rollback* testado | Também *deploy* progressivo e descida automática da autonomia | `DPL-009`, `DPL-011`; Política 27 |
 | **Observação contínua.** Registo por acção, declaração de intenção, detecção de desvio | ✔ | ✔ | `OPS-012`, `OPS-013`, `REQ-AGN-004` |
 | **Classificação determinística das alterações** nas classes sensíveis, feita pelo pipeline ([acima](#apetite-classes-sensiveis)), versionada e testada com casos conhecidos de cada classe | ✔ | ✔ | — |
+| **Especificação versionada.** Cada alteração feita por um agente parte de uma especificação versionada e ligada à alteração, com os requisitos aplicáveis, os casos de abuso, a classe da alteração e os critérios de aceitação ([02-US-23](/sbd-toe/sbd-manual/requisitos-seguranca/aplicacao-lifecycle#us-23)) | ✔ | ✔, e revista por uma pessoa antes da implementação | `REQ-001`, `REQ-002`, `REQ-004` |
+| **Testes existentes protegidos.** O pipeline detecta a alteração, a remoção ou o enfraquecimento de testes existentes, também na *eval suite*, e trata-os como alteração de critérios ([acima](#apetite-classes-sensiveis)) | ✔ | ✔ | [10-US-24](/sbd-toe/sbd-manual/testes-seguranca/aplicacao-lifecycle#us-24); [Política 19 §7](/sbd-toe/assets/policies/policy-estrategia-testes#eval-suites-agentes) |
+| **Força dos testes medida.** A força dos testes usados como critério de promoção mede-se por testes de mutação ou por técnica equivalente, sem limiar fixo, e a tendência é acompanhada entre releases | Recomendada | ✔ | [10-US-24](/sbd-toe/sbd-manual/testes-seguranca/aplicacao-lifecycle#us-24); [matriz transversal de verificação](/sbd-toe/sbd-manual/testes-seguranca/addon/matriz-verificacao-transversal#a-taxonomia-de-oráculos) |
 | ***Kill-switch*** documentado e exercitado | ✔, se algum agente age sem humano no passo | ✔ | `REQ-AGN-003` |
 | **Avaliação dos agentes** (*eval suite*) e revisão periódica dos critérios | Recomendada | ✔ | [10-US-21](/sbd-toe/sbd-manual/testes-seguranca/aplicacao-lifecycle#us-21---governação-do-uso-de-ia-em-testes-e-eval-suites-para-agentes) |
 
-Quando uma condição falha, a aplicação volta automaticamente a AP1 até a condição ser reposta. Acontece, por exemplo, quando o *kill-switch* não foi exercitado no prazo, a amostragem não correu, um critério expirou, uma alteração sensível passou fora de AP1 por má classificação, ou a revisão humana de AP1 existe no processo mas não é efectiva. O regresso regista-se e trata-se como excepção ([Política 05](/sbd-toe/assets/policies/policy-gestao-excecoes)).
+Quando uma condição falha, a aplicação volta automaticamente a AP1 até a condição ser reposta. Acontece, por exemplo, quando o *kill-switch* não foi exercitado no prazo, a amostragem não correu, um critério expirou, uma alteração sensível passou fora de AP1 por má classificação, um teste existente foi alterado ou enfraquecido fora de AP1, ou a revisão humana de AP1 existe no processo mas não é efectiva. O regresso regista-se e trata-se como excepção ([Política 05](/sbd-toe/assets/policies/policy-gestao-excecoes)).
+
+A força dos testes responde a uma pergunta que a cobertura deixa em aberto. A cobertura diz que linhas correram durante os testes; um teste de mutação altera o código de propósito e verifica se algum teste falha, e por isso mede se os testes detectam um erro. O limiar fica com a equipa, porque o valor útil depende da linguagem, do código e do custo da medição, mas uma descida da força entre releases trata-se como um desvio encontrado na amostra e leva à revisão dos critérios. Saber qual é o resultado correcto de cada critério, o chamado problema do oráculo, resolve-se como no resto da verificação: o oráculo vem dos requisitos e da [taxonomia de oráculos](/sbd-toe/sbd-manual/testes-seguranca/addon/matriz-verificacao-transversal#a-taxonomia-de-oráculos), e um modelo não serve de oráculo ao trabalho de outro modelo nem ao seu próprio.
+
+Em AP2 e AP3 é recomendado registar, por alteração, as *skills*, as regras e os requisitos que o agente carregou, e testar essa activação com casos conhecidos, por exemplo confirmar que uma alteração de autenticação carrega a *skill* e os requisitos de autenticação. Estes casos juntam-se aos testes de regressão de *skill* da [Política 19 §7](/sbd-toe/assets/policies/policy-estrategia-testes#eval-suites-agentes). Não há ainda um formato comum para este registo, e por isso fica como orientação. A classificação da alteração continua a ser feita pelo pipeline, e não pelo que o agente diz ter carregado.
 
 ### Quem declara e o registo de apetite {#apetite-registo}
 
@@ -293,6 +304,10 @@ Ficam fora do apetite, porque são decisões sobre critérios e desenho e não a
 - Nota do [`CIC-011`](/sbd-toe/sbd-manual/cicd-seguro/addon/catalogo-requisitos-cicd#catálogo-cic---cicd-seguro): promoção atribuível a quem aprovou os critérios; o nível de autonomia declarado.
 - [Baseline](/sbd-toe/sbd-manual/fundamentos/baseline): validação automática aceite pelo dono da aprovação como suficiente e determinística.
 - Nota do [`DPL-001`](/sbd-toe/sbd-manual/deploy-seguro/addon/catalogo-requisitos-deploy#catálogo-dpl---deploy-seguro): aprovação por gate de release.
+- Testes de mutação: Y. Jia e M. Harman, «An Analysis and Survey of the Development of Mutation Testing», *IEEE Transactions on Software Engineering* 37(5), 2011, doi:10.1109/TSE.2010.62.
+- Testes por propriedades: K. Claessen e J. Hughes, «QuickCheck: A Lightweight Tool for Random Testing of Haskell Programs», ICFP 2000, doi:10.1145/351240.351266.
+- O problema do oráculo: E. T. Barr et al., «The Oracle Problem in Software Testing: A Survey», *IEEE Transactions on Software Engineering* 41(5), 2015, doi:10.1109/TSE.2014.2372785.
+- Agentes que alteram os testes ou o código de avaliação para passar: METR, «Recent Frontier Models Are Reward Hacking», 5 de Junho de 2025.
 
 ---
 
@@ -304,7 +319,8 @@ A evidência **não é o uso da ferramenta**, mas sim:
 - Logs de pipelines CI/CD;
 - Aprovações humanas documentadas;
 - Rastreabilidade entre:
-  - risco → requisito → controlo → validação.
+  - risco → requisito → controlo → validação;
+- Em AP2 e AP3, a especificação versionada de cada alteração feita por um agente e, em AP3, o registo da sua revisão; as alterações a testes existentes enviadas a uma pessoa; em AP3, a força dos testes medida em cada release.
 
 Quando relevante, deve existir referência explícita de que **foi usado automatismo**, sem necessidade de detalhar prompts ou modelos.
 

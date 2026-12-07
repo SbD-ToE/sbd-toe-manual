@@ -1,7 +1,7 @@
 ---
 id: policy-uso-ferramentas-apoio
 title: Política de Uso de Ferramentas de Apoio ao Desenvolvimento
-description: Política organizacional que define os requisitos para o uso controlado de ferramentas de apoio ao desenvolvimento, incluindo assistentes de IA generativa (GenAI/Copilot) e agentes autónomos com tool-use (A0–A4), com foco em revisão obrigatória de output, rastreabilidade, validação de licenças, mandates de autonomia e manutenção da responsabilidade humana, proporcional ao nível de criticidade (L1, L2, L3).
+description: Política organizacional que define os requisitos para o uso controlado de ferramentas de apoio ao desenvolvimento, incluindo assistentes de IA generativa (GenAI) e agentes autónomos com tool-use (A0–A4), com foco em revisão obrigatória de output, rastreabilidade, validação de licenças, mandates de autonomia e manutenção da responsabilidade humana, proporcional ao nível de criticidade (L1, L2, L3).
 tags: [policy, GenAI, Copilot, ferramentas, assistentes IA, revisão, licenças, rastreabilidade, desenvolvimento seguro, cap06, L1, L2, L3, governance, agentic, autonomy]
 grupo: desenvolvimento
 sidebar_position: 16
@@ -28,10 +28,15 @@ O objetivo desta política é garantir que:
 
 Esta política aplica-se a qualquer ferramenta de apoio ao desenvolvimento que gere, sugira ou complete código, configuração, testes ou documentação técnica de forma automatizada, incluindo (sem carácter exclusivo):
 
-- Assistentes GenAI integrados no IDE (GitHub Copilot, Amazon CodeWhisperer, Tabnine, Cursor, etc.)
-- Assistentes GenAI conversacionais usados para geração de código (ChatGPT, Claude, Gemini, etc.)
+- Assistentes GenAI integrados no IDE e assistentes de código que correm no terminal
+- Assistentes GenAI conversacionais, usados para gerar código ou para trabalhar sobre material do projecto
 - Ferramentas de geração de testes automatizados por IA
 - Geradores de IaC, configuração ou scripts por IA
+- Os servidores MCP e as *skills* instalados no posto do programador ou nos seus agentes de código (§5.1)
+
+O âmbito define-se pelo material e não pela ferramenta nem pela pessoa. Qualquer ferramenta de IA em que alguém do ciclo de vida (developer, PO, QA, arquitecto, operações) use código, especificações, documentos de arquitectura, registos (*logs*) ou dados da aplicação está no âmbito desta política, dentro ou fora do IDE, e a lista de ferramentas aprovadas (`IDE-001`) inclui-a, nos termos do §4.
+
+O uso de IA pela organização fora do ciclo de vida do software rege-se pela política de uso de IA da organização, que o Manual pressupõe e não substitui ([Fundamentos, «Os três usos da IA»](/sbd-toe/sbd-manual/fundamentos/intro#tres-usos-ia)).
 
 Não está no âmbito desta política o uso de ferramentas determinísticas de scaffolding ou de templates curados internamente (ex: `cookiecutter`, templates de projeto aprovados).
 
@@ -75,6 +80,18 @@ Antes de adotar uma nova ferramenta de apoio ao desenvolvimento, deve ser realiz
 
 A aprovação deve ser registada e a lista de ferramentas aprovadas publicada internamente.
 
+### 5.1 Servidores MCP e *skills* no posto do programador {#51-servidores-mcp-e-skills-no-posto-do-programador}
+
+Um servidor MCP local ou uma *skill* instalada num assistente de código dá ao agente instruções, ferramentas e, muitas vezes, código executável, que corre com as permissões de quem o instalou. Por isso contam como extensões (`IDE-004`, `IDE-005`) e seguem estas regras:
+
+- [ ] Origem conhecida: só se instalam a partir de fontes que a organização aceita, e a versão fica fixada (versão ou *hash*).
+- [ ] Revisão antes de instalar: uma *skill* de terceiros revê-se como código, com os *scripts* e os ficheiros que traz; um servidor MCP revê-se como qualquer dependência que corre localmente.
+- [ ] Permissões mínimas: as ferramentas e os acessos que o servidor ou a *skill* concede ao agente são os necessários à tarefa (`IDE-005`). A declaração das ferramentas permitidas no próprio ficheiro da *skill*, quando existe, ajuda a revisão, mas não substitui as permissões configuradas no assistente.
+- [ ] As *skills* e as regras escritas pela organização têm dono, revêem-se como código ([Política 15 §2](./policy-revisao-codigo#2-âmbito-e-obrigatoriedade)) e ficam no inventário por projecto ([Cap. 06, US-15](/sbd-toe/sbd-manual/desenvolvimento-seguro/aplicacao-lifecycle#us-15---prompts-e-outputs-de-genai-sob-disciplina-de-código)).
+- [ ] A memória que o assistente guarda entre sessões contém, muitas vezes, material do projecto, e segue as regras da §9 como qualquer outro envio para a ferramenta.
+
+É recomendado manter um catálogo de *skills* e servidores MCP aprovados pela organização, com dono, versão e data da última revisão. Os servidores MCP e as *skills* que os agentes **do produto** usam em produção são outra coisa: entram no inventário de IA do produto (`DEP-011`) e na [Política 39](./policy-ai-bom-supply-chain).
+
 :::warning
 O uso de ferramentas não aprovadas pela organização para gerar código de produção é proibido em L2/L3, independentemente de ser uso pessoal ou integrado no IDE.
 :::
@@ -98,7 +115,7 @@ Estes constrangimentos devem estar versionados por projeto (`constrangimentos-ge
 
 Em L2/L3, os PRs que incluam código gerado ou significativamente assistido por ferramentas GenAI devem indicá-lo explicitamente:
 
-- [ ] Referência no corpo do PR à ferramenta utilizada (ex: "Secções X e Y geradas com Copilot, revistas manualmente")
+- [ ] Referência no corpo do PR à ferramenta utilizada (ex: "Secções X e Y geradas com o assistente de código aprovado, revistas manualmente")
 - [ ] Constrangimentos aplicados documentados ou referenciados
 - [ ] Registo em `uso-genia.md` (ou equivalente) quando aplicável ao projeto
 
@@ -110,13 +127,15 @@ O objetivo não é criar burocracia, mas assegurar que os reviewers sabem que o 
 
 Ferramentas GenAI podem sugerir código que reproduz parcialmente código com licenças restritivas (copyleft). Para mitigar este risco:
 
-- [ ] Verificar se a ferramenta tem modo de filtragem de sugestões com correspondência em código público sob licenças incompatíveis (ex: GitHub Copilot "Duplication detection")
+- [ ] Verificar se a ferramenta tem modo de filtragem de sugestões com correspondência em código público sob licenças incompatíveis (por exemplo, a detecção de duplicados que alguns assistentes oferecem)
 - [ ] Não aceitar sugestões de blocos de código extensos sem verificar se são derivações de código licenciado
 - [ ] Em L3, submeter output extenso a análise de licença antes de inclusão
 
 ---
 
 ## 9. Proibição de envio de informação confidencial {#9-proibição-de-envio-de-informação-confidencial}
+
+Esta secção vale para qualquer ferramenta de IA, dentro ou fora do IDE, incluindo os assistentes de conversa. Especificações, documentos de arquitectura, registos (*logs*) e dados da aplicação só se usam em ferramentas aprovadas (`IDE-001`), nas mesmas condições que o código.
 
 É proibido enviar para ferramentas GenAI externas (não aprovadas para processamento de dados confidenciais):
 
@@ -152,7 +171,7 @@ As secções 1–10 cobrem o caso geral: a ferramenta **sugere** e o developer *
 | Uso assistido (A0–A1) — ferramenta sugere, developer decide | Secções 1–10 desta política |
 | Uso autónomo (A2–A4) — agente executa acções reais | **Esta secção 11** (regras operacionais) + [Policy 38 — Mandates de agentes AI](./policy-mandates-agentes) (mandate, ownership, revisão) |
 
-> 📌 **A separação importa.** As secções 1–10 são suficientes para Copilot/Cursor em modo *sugere*. A partir do momento em que o agente executa (`gh pr create`, `kubectl apply`, `terraform apply`, `npm publish`, qualquer ação fora do IDE), passa a aplicar-se a Policy 38 *além desta*.
+> 📌 **A separação importa.** As secções 1–10 são suficientes para um assistente de código em modo *sugere*. A partir do momento em que o agente executa (`gh pr create`, `kubectl apply`, `terraform apply`, `npm publish`, qualquer ação fora do IDE), passa a aplicar-se a Policy 38 *além desta*.
 
 ### 11.2 Regras operacionais para A2+ {#112-regras-operacionais-para-a2}
 
@@ -220,4 +239,3 @@ Esta política deve ser **revista semestralmente** dada a rápida evolução das
 | ISO/IEC 42001:2023 | AI Management System (alinha com [`REQ-AGN-001`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#req-agn) e revisão periódica) |
 | EU AI Act (Reg. (UE) 2024/1689) | Requisitos regulatórios para sistemas de IA — ver [cross-check AI Act](/sbd-toe/cross-check-normativo/ai-act/intro) |
 | ENISA - Cybersecurity of AI | Orientações de segurança para uso de IA em desenvolvimento |
-| GitHub Copilot Trust Center | Modelo de dados e privacidade de ferramenta de referência |

@@ -7,16 +7,16 @@ genia: us-format-normalization
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/06-desenvolvimento-seguro/aplicacao-lifecycle.md
-  source_sha256: 66c084e92722fc6cfd92d8975008174c3d0a91cf94e2f4b6f369a7bf409dbb28
-  source_commit: 7684f5b2b21f033cd7595572e2ecc00cab926d6d
-  target_sha256: 902cb840754aec50ae51f082e4f297bbbf02f46c62d5c505bf53f78ae716b30b
+  source_sha256: 58b2f8b54a18271f57033767c4b7ecb040c38611dbf57a57643b08680abdecef
+  source_commit: 74501b60ed3ff9b774074a22d3e03757f8705fa3
+  target_sha256: b2bcc30c694ce0253742a04c34aa222146f8ff637f9f357ba612e214f12bb1ae
   engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, audit_trail, chapter_role, como_fazer, cra_support_period, cycle_iteration, discipline, eu_placing_on_market, eu_startups, framework_source_corpus, lifecycle_phase, mapping, practitioner_manual, provenance, requirement_runtime, risk_level, role_tech_lead, sbdtoe_sbd, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 02780acf6c9375a5023b945133fc0a158f822c2702f3cdbd93b5718e67e49a3a
-  translated_at: 2026-12-07T09:36:52Z
-  stamped_at: 2026-12-07T09:36:52Z
+  translated_at: 2026-12-07T09:45:26Z
+  stamped_at: 2026-12-07T09:45:26Z
   reviewed_by: null
 ---
 
@@ -866,7 +866,7 @@ As **Tech Lead**, I want every PR written by an agent to be reviewed by someone 
 - **Given** an application with appetite AP2 or AP3 declared for the change class, with the preparation verified
   **When** the agent's PR touches no sensitive class and passes the gates and the independent verifier
   **Then** it follows the appetite rule: it enters the sample for human review (AP2) or is *merged* under the approved criteria, with the sample reviewed afterwards (AP3)
-- **Given** an agent's PR that touches a sensitive class
+- **Given** an agent's PR that the pipeline's deterministic classification places in a sensitive class, or that it cannot classify
   **When** it is submitted
   **Then** it has human review, whatever the declared appetite
 

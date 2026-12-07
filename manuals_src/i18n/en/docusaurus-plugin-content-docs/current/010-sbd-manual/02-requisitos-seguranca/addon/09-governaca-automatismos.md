@@ -6,16 +6,16 @@ tags: [governanca, automatizacao, ia, sdlc, requisitos, validacao, rastreabilida
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/02-requisitos-seguranca/addon/09-governaca-automatismos.md
-  source_sha256: ece7a9b83daee39851971469f94bb9c09541404f68131d5e72da998ac1040ed1
-  source_commit: 9b9e7d3efc165af0d8cfc1ae654e0635e39e8f44
-  target_sha256: f7af3361d2109360b67bb71588d2ce9d3070cb2703382e39ad1b4c27c8465450
+  source_sha256: 62a9159349388fcfd544dbc4b499502fcb1b420b1a791c214ae3b70435c48cc4
+  source_commit: 74501b60ed3ff9b774074a22d3e03757f8705fa3
+  target_sha256: 277d6cc54e0319c07acdeb4b903fc332c5fbc259c87317a7128792f1fa0c92b5
   engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, avaliacao, chapter_role, deterministic, dora_digital_operational_resilience, dora_financial_entity, dora_ict_risk, eu_ai_high_risk_system, eu_ai_human_oversight, eu_ai_system, eu_management_body, framework_source_corpus, layer, normative_empirical, piso_limiar, practitioner_manual, requirement_runtime, risk_level, sbdtoe_sbd, slug_threat_modeling, traceability, transversal, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 36f498844e6113ad1041321467f9439c12ba4b40b029a94d2b0826b4bebf02b0
-  translated_at: 2026-12-07T09:36:30Z
-  stamped_at: 2026-12-07T09:36:30Z
+  translated_at: 2026-12-07T09:47:47Z
+  stamped_at: 2026-12-07T09:47:47Z
   reviewed_by: null
 ---
 
@@ -42,7 +42,7 @@ This annex applies whenever the development process uses:
 - Tools for automatic generation of code, configurations or tests;
 - Automation that produces *executable artefacts* or logically relevant ones.
 
-It also applies to **agents that execute actions**, in the SDLC or in the product: the A0–A4 autonomy model and the `REQ-AGN` apply to both, and each agent's mandate follows [Policy 38](/sbd-toe/assets/policies/policy-mandates-agentes). Risk appetite ([below](#apetite)) deals with the application's change process. The requirements specific to the product's AI components remain where they are: `THR-008`, `ARC-014` (US-18 of Ch. 04), `ARC-015` (US-16 of Ch. 04), `DEP-011` to `DEP-014` and `OPS-011` to `OPS-014`; when the system is regulated by the AI Act, also the regulatory overlay (context CTX-AIA-RE).
+It also applies to **agents that execute actions**, in the SDLC or in the product: the A0–A4 autonomy model and the `REQ-AGN` apply to both, and each agent's mandate follows [Policy 38](/sbd-toe/assets/policies/policy-mandates-agentes). Risk appetite ([below](#apetite)) deals with the application's change process. The requirements specific to the product's AI components remain where they are: `THR-008`, `ARC-014` (US-18 of Ch. 04), `ARC-015` (US-16 of Ch. 04), `DEP-011` to `DEP-014` and `OPS-011` to `OPS-014`; when the system is regulated by the AI Act, also by the regulatory overlay (context CTX-AIA-RE).
 
 It does not apply:
 - to the product's AI components that do not execute actions (models without tool use), which are governed only by the requirements above;
@@ -227,6 +227,16 @@ Changes in these classes **always stay in AP1**, whatever the declared appetite:
 
 In [Policy 15 §2](/sbd-toe/assets/policies/policy-revisao-codigo#2-âmbito-e-obrigatoriedade), the sensitive classes include the rows for authentication, authorisation and sessions, for data (under the terms of point 4), for security configuration, for infrastructure as code with security impact, for new external integration, and those for the pipeline, for agent prompts and files, for `tools_allowlist` and for mandates (point 9). Cryptography has no row of its own in that table; it is a sensitive class under point 2. The business logic row is not included. `DEV-004` (review with a formal checklist of changes to security, authentication, authorisation or sensitive-data components) applies to the sensitive classes as defined here.
 
+**Who decides that a change is sensitive.** Each change is classified into the sensitive classes **deterministically, by the pipeline, never by the declaration of the agent** that wrote it. An agent that makes a mistake, or that is manipulated, cannot take an authentication change out of AP1 just by saying it is business logic. The rule uses verifiable signals, for example:
+- the code's paths and owners (an owners file, such as *code owners*, or equivalent);
+- detectors on the diff: authentication and authorisation, cryptography, security configuration, IAM and network files and symbols; dependency manifests; shared IaC modules;
+- the link between the change and the requirements it affects.
+
+Three rules complete the classification:
+- **when in doubt, AP1:** a change that the rule cannot classify with confidence goes to a person;
+- **a misclassification is a failure of preparation:** a sensitive change that went through outside AP1, found in the sample, an audit or an incident, returns the application to AP1 until the rule is corrected and reviewed. Deliberate manipulation is handled as an incident;
+- **the classification rule is a criterion:** it belongs to class 9, so no agent changes or approves it ([invariant 7](#apetite-invariantes)).
+
 ### Preparation required {#apetite-preparacao}
 
 Declared appetite without the corresponding preparation **does not count**. The conditions are cumulative: AP3 requires everything AP2 requires, and more.
@@ -240,10 +250,11 @@ Declared appetite without the corresponding preparation **does not count**. The 
 | **Written escalation.** Failed gate, out-of-mandate action, divergence between intent and action, sensitive class: goes to a human, with a deadline | ✔ | ✔ | [Policy 16 §11](/sbd-toe/assets/policies/policy-uso-ferramentas-apoio); `REQ-AGN-004` |
 | **Limited blast radius.** Reversibility and tested automatic *rollback*; no production data outside production | Tested *rollback* | Also progressive *deploy* and automatic lowering of autonomy | `DPL-009`, `DPL-011`; Policy 27 |
 | **Continuous observation.** Per-action logging, intent declaration, deviation detection | ✔ | ✔ | `OPS-012`, `OPS-013`, `REQ-AGN-004` |
+| **Deterministic classification of changes** into the sensitive classes, done by the pipeline ([above](#apetite-classes-sensiveis)), versioned and tested with known cases of each class | ✔ | ✔ | — |
 | ***Kill-switch*** documented and exercised | ✔, if any agent acts with no human in the step | ✔ | `REQ-AGN-003` |
 | **Agent evaluation** (*eval suite*) and periodic review of the criteria | Recommended | ✔ | [10-US-21](/sbd-toe/sbd-manual/testes-seguranca/aplicacao-lifecycle#us-21---governação-do-uso-de-ia-em-testes-e-eval-suites-para-agentes) |
 
-**Automatic return to AP1.** When a condition fails, the application returns to AP1 until the condition is restored. Examples: the *kill-switch* was not exercised within the deadline, sampling did not run, a criterion expired. The return is recorded and handled as an exception ([Policy 05](/sbd-toe/assets/policies/policy-gestao-excecoes)).
+**Automatic return to AP1.** When a condition fails, the application returns to AP1 until the condition is restored. Examples: the *kill-switch* was not exercised within the deadline, sampling did not run, a criterion expired, a sensitive change went through outside AP1 because it was misclassified. The return is recorded and handled as an exception ([Policy 05](/sbd-toe/assets/policies/policy-gestao-excecoes)).
 
 ### Who declares, and the appetite register {#apetite-registo}
 

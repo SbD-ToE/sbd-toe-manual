@@ -7,16 +7,16 @@ sidebar_position: 5
 translation:
   source_locale: pt
   source_path: 002-cross-check-normativo/exemplo-playbook/05-exemplo-agentic-sdlc.md
-  source_sha256: a9472b42e27b9e7534af79f5bb50db5e91d63cf4f35827015ce95d9c8f33a303
-  source_commit: 7684f5b2b21f033cd7595572e2ecc00cab926d6d
-  target_sha256: 009d726051f5139d70208713fdc6ceb6d0e56ea6c2345a171d382918de0def95
+  source_sha256: c0ddec658fb7ce51429e35d7eabbb5b851ad4dc1323ba9b4c76e6897843edeb0
+  source_commit: 74501b60ed3ff9b774074a22d3e03757f8705fa3
+  target_sha256: b9055756d6ccca4840edb5419526c818aff8635d56a98e244f0e0276141a6d2b
   engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [avaliacao, chapter_role, cycle_iteration, eu_ai_deployer, eu_ai_high_risk_system, eu_ai_human_oversight, eu_ai_post_market_monitoring, eu_ai_system, eu_management_body, eu_startups, framework_source_corpus, layer, lifecycle_phase, llm, mapping, mcp, mcp_reading_programa, plain_rag, practitioner_manual, programme_line, requirement_runtime, sbdtoe_sbd, slug_threat_modeling, transversal, trilho_formativo, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 3fc8c968827f01fa7d1bdcb0d9c4a3460ed01d910268154f9ac48ea27d2a2e2c
-  translated_at: 2026-12-07T09:36:16Z
-  stamped_at: 2026-12-07T09:36:16Z
+  translated_at: 2026-12-07T09:45:24Z
+  stamped_at: 2026-12-07T09:45:24Z
   reviewed_by: null
 ---
 
@@ -217,7 +217,8 @@ The Manual admits it, with conditions. The human does not disappear: they move, 
 - **continuous observation:** a record per action, intent declaration, drift detection;
 - ***kill-switch*** exercised;
 - **agent evaluation** (*eval suite*) and periodic review of the criteria;
-- **sample reviewed afterwards** by a person, with a defined rate and deadline.
+- **sample reviewed afterwards** by a person, with a defined rate and deadline;
+- **deterministic classification of changes** into the sensitive classes, done by the pipeline and never by the agent's own declaration; when in doubt, the change goes to a person ([«Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis)).
 
 **Execution.**
 - **Who approves the criteria, and when they review them.** The application owner, with the AppSec Engineer; at L3, the Security Officer or the CISO. They review them with the appetite register (annually; half-yearly at L3), at each incident caused by the factory and whenever the sample shows deviations. No agent approves its own criteria, gates, pipeline, mandate or *guardrails*: they are a sensitive class, and changes to them always stay at AP1.

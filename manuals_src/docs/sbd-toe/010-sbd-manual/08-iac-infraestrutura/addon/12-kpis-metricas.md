@@ -52,19 +52,21 @@ Os thresholds são cumulativos: L3 inclui todas as obrigações de L1 e L2.
 
 | ID | Indicador | Tipo | L1 | L2 | L3 | Dim. T | Período |
 |----|-----------|:----:|:--:|:--:|:--:|:------:|---------|
-| IAC-K01 | % módulos/stacks IaC com policy-as-code activa e em modo de bloqueio no pipeline | Q% | ≥ 50% | ≥ 90% | 100% | T-01 | Mensal |
+| IAC-K01 | % módulos/stacks IaC com validação de política activa e em modo de bloqueio no pipeline (regras dos scanners; em L3, políticas próprias) | Q% | 100% | 100% | 100% | T-01 | Mensal |
 | IAC-K02 | # recursos de infraestrutura com drift detectado e não resolvido em mais de 7 dias | Q# ↓ | ≤ 10 | ≤ 3 | = 0 | T-01 | Semanal |
-| IAC-K03 | % infraestrutura de produção de sistemas L2/L3 provisionada manualmente (não gerida por IaC) | Q% ↓ | - | ≤ 10% | = 0% | T-01 | Trimestral |
-| IAC-K04 | % excepções de policy activas em IaC com registo formal, aprovador e data de expiração | Q% | ≥ 80% | 100% | 100% | T-02 | Mensal |
+| IAC-K03 | % infraestrutura de produção de sistemas L2/L3 provisionada manualmente (não gerida por IaC) | Q% ↓ | - | ≤ 10% (meta de adopção, escolha do Manual) | = 0% (meta de adopção, escolha do Manual) | T-01 | Trimestral |
+| IAC-K04 | % excepções de policy activas em IaC com registo formal, aprovador e data de expiração | Q% | 100% | 100% | 100% | T-02 | Mensal |
 | IAC-K05 | # segredos detectados em repositórios IaC e não removidos e rotacionados em menos de 24h | Q# ↓ | = 0 | = 0 | = 0 | T-01 | Contínuo |
 | IAC-K06 | % módulos IaC reutilizáveis (internos ou de registo privado) sem revisão de segurança activa | Q% ↓ | - | ≤ 15% | = 0% | T-01 | Semestral |
-| IAC-K07 | % pipelines de IaC com plan + review obrigatório antes de apply em produção | Q% | ≥ 70% | ≥ 95% | 100% | T-01 | Mensal |
+| IAC-K07 | % pipelines de IaC com plan + review obrigatório antes de apply em produção | Q% | 100% | 100% | 100% | T-01 | Mensal |
 
 ---
 
 ## Definições complementares {#definições-complementares}
 
-**IAC-K01 - Policy-as-code em modo bloqueio:** apenas contam módulos onde a falha de policy (OPA/Rego, Sentinel, Checkov, tfsec, kube-linter, cfn-guard) bloqueia o pipeline. Execuções em modo `plan-only` sem bloqueio não satisfazem este critério.
+**Alvos de 100 % e metas de adopção:** o IAC-K01, o IAC-K04 e o IAC-K07 medem requisitos obrigatórios em todos os níveis (`IAC-003`; Política 05; `IAC-007`), e por isso o alvo é 100 %: um valor abaixo é um desvio a tratar como excepção. O IAC-K03 mede a adopção de IaC na infra-estrutura de produção, que o catálogo não fixa como requisito; os seus valores são metas de adopção.
+
+**IAC-K01 - Validação de política em modo bloqueio:** apenas contam módulos onde a falha de policy (OPA/Rego, Sentinel, Checkov, tfsec, kube-linter, cfn-guard) bloqueia o pipeline. Execuções em modo `plan-only` sem bloqueio não satisfazem este critério.
 
 **IAC-K02 - Drift:** desvio entre o estado declarado no código IaC e o estado efectivo do recurso em cloud/on-premise. Ferramentas de detecção de drift: `terraform plan` com output analisado, AWS Config, Azure Policy, Driftctl. O prazo de 7 dias conta a partir do primeiro registo de drift detectado.
 

@@ -32,7 +32,7 @@ Este checklist aplica-se a todos os projetos de **Infraestrutura como Código (I
 | As convenções de naming/tagging/layout são validadas automaticamente e os recursos sem tags obrigatórias são rejeitados? (`IAC-006`) | ☐           |
 | Cada `apply` ocorre apenas após aprovação humana registada sobre o `plan` anexado ao PR, sem `apply` manual fora do pipeline? (`IAC-007`; em apetite AP2/AP3, pode ocorrer ao abrigo das regras de política aprovadas, Política 22 §2) | ☐           |
 | É possível rastrear, para qualquer recurso, o ficheiro IaC, o ambiente e o pipeline de origem? (`IAC-008`) | ☐           |
-| O enforcement de policy-as-code é bloqueante em pre-merge e pre-apply, com policy versionada e logs de bloqueio? (`IAC-009`) | ☐           |
+| Em L3, o enforcement de políticas próprias versionadas é bloqueante em pre-merge e pre-apply, com logs de bloqueio? (`IAC-009`; recomendado em L2) | ☐           |
 | Os artefactos `plan`/manifests são versionados com hash, com integridade confirmada antes do `apply` e sem reutilização entre ambientes? (`IAC-010`) | ☐           |
 | Existe secret scanning automatizado e proibição de segredos em código, com integração a cofre (Vault/KMS/OIDC) e credenciais efémeras de curta duração? (`IAC-011`) | ☐           |
 | Existe deteção automatizada de drift entre o IaC e o estado real, com alertas, tratada como falha de segurança corrigida via PR? (`IAC-012`) | ☐           |

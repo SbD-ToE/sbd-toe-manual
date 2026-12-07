@@ -68,7 +68,7 @@ Quando um destes eventos ocorre, a equipa deve pelo menos:
 |-------------------|--------------|--------|----------------------|
 | Versionar módulos e backends remotos | DevOps / SRE | AppSec Engineer | `backend.tf`, `state.tf`, logs de locking |
 | Validar formato e sintaxe de IaC | Developer | Quality Assurance | Relatórios de validação automática |
-| Aplicar *policy-as-code* nos *pipelines* | AppSec Engineer | DevOps / SRE | Relatórios OPA/Sentinel |
+| Aplicar validação de política nos *pipelines* (regras dos scanners; políticas próprias em L3) | AppSec Engineer | DevOps / SRE | Relatórios de validação de política |
 | Garantir a integridade dos *plans* (hash em L2; assinatura e *attestations* em L3) | DevOps / SRE | AppSec Engineer | Assinaturas digitais e `attestation.json` |
 | Detetar e corrigir *drift* | DevOps / SRE | AppSec Engineer | Relatórios de `plan -refresh-only` |
 | Gerir exceções e revisões | GRC / Compliance | AppSec Engineer | `excecoes-iac.json`, logs de aprovação |
@@ -196,7 +196,7 @@ Como **Developer** e **AppSec Engineer**, quero **validações automáticas obri
 **Checklist.**
 - [ ] Linters (`terraform validate`, `tflint`) no CI/CD  
 - [ ] Scanners de segurança (`tfsec`, `checkov`)  
-- [ ] Policy-as-code (OPA/Rego, Sentinel)  
+- [ ] Validação de política: regras dos scanners em L1/L2; políticas próprias versionadas em L3 (`IAC-009`), recomendadas em L2  
 - [ ] Pre-commit hooks obrigatórios  
 :::
 
@@ -388,11 +388,11 @@ Como **GRC / Compliance** e **Auditores Internos**, quero **mapeamento documenta
 
 **Critérios de aceitação (BDD).**
 - **Dado** um recurso em produção  
-  **Quando** preciso identificar origem  
-  **Então** consigo mapear: ficheiro `.tf` (branch + commit) → recurso (ID, nome) → ambiente (prod).  
+  **Quando** é preciso identificar a sua origem  
+  **Então** o mapeamento ficheiro `.tf` (branch + commit) → recurso (ID, nome) → ambiente (prod) está disponível.  
 - **Dado** uma auditoria de conformidade  
   **Quando** é executada  
-  **Então** consigo gerar relatório de "recurso criado em ambiente X por quem, quando, com que código".  
+  **Então** é possível gerar o relatório "recurso criado em ambiente X por quem, quando, com que código".  
 - **Dado** metadata em código  
   **Quando** é preservada (ex: `locals { application = "..." }`, tags com aplicação)  
   **Então** facilita rastreabilidade automática.
@@ -426,7 +426,7 @@ Metadata em código, tags em recursos, dashboard de rastreabilidade, script de m
 ### US-08 - Enforcement automático de políticas {#us-08---enforcement-automático-de-políticas}
 
 **Contexto.**  
-Políticas de segurança devem ser aplicadas automaticamente via OPA/Sentinel/Rego no pipeline, sem depender exclusivamente de revisão manual.
+Políticas de segurança devem ser aplicadas automaticamente no pipeline, sem depender exclusivamente de revisão manual. Em L1 e L2, a validação de política do `IAC-003` faz-se com as regras dos scanners de IaC; as políticas próprias versionadas, escritas num motor de política como código, são as do `IAC-009`, obrigatórias em L3 e recomendadas em L2.
 
 :::userstory
 **História.**  
@@ -434,7 +434,7 @@ Como **AppSec Engineer** e **DevOps / SRE**, quero **enforcement automático de 
 
 **Critérios de aceitação (BDD).**
 - **Dado** um recurso com permissões amplas (ex: `s3:*`)  
-  **Quando** é validado em `conftest` ou OPA  
+  **Quando** é validado pelas regras dos scanners ou pelo motor de política como código  
   **Então** é **rejeitado automaticamente** com mensagem clara.  
 - **Dado** uma política configurada (ex: "todos buckets S3 devem ter versionamento")  
   **Quando** é executada no pipeline  
@@ -444,26 +444,26 @@ Como **AppSec Engineer** e **DevOps / SRE**, quero **enforcement automático de 
   **Então** é auditada e contabilizada em métricas de conformidade.
 
 **Checklist.**
-- [ ] Regras OPA/Rego/Sentinel definidas e versionadas  
+- [ ] Regras de política definidas e versionadas: as dos scanners em L1/L2; políticas próprias num motor de política como código em L3 (`IAC-009`), recomendadas em L2  
 - [ ] Integração em pipeline (pre-merge, pre-apply)  
 - [ ] Mecanismo de exceção rastreável  
 - [ ] Métricas de conformidade (% bloqueios, exceções ativas)  
 :::
 
 **🧾 Artefactos & evidências.**  
-Regras OPA em repositório, output de execução, logs de bloqueios, exceções registadas, métricas de conformidade.
+Regras de política em repositório (as dos scanners; em L3, as políticas próprias), output de execução, logs de bloqueios, exceções registadas, métricas de conformidade.
 
 **⚖️ Proporcionalidade.**
 | Nível | Obrigatório? | Ajustes |
 |---|---:|---|
 | L1 | Recomendado | Validação básica em pipeline |
-| L2 | Sim | OPA/Rego com enforcement, logs de bloqueios |
-| L3 | Sim | OPA/Rego + exceções formais + métricas + revisão trimestral |
+| L2 | Sim | Regras dos scanners com bloqueio (`IAC-003`) e logs de bloqueios; políticas próprias versionadas recomendadas (`IAC-009` obrigatório em L3) |
+| L3 | Sim | Políticas próprias versionadas com enforcement (`IAC-009`) + exceções formais + métricas + revisão trimestral |
 
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
 |---|---|---|---|
-| CI/CD | Recurso com permissões amplas validado em OPA ou `conftest` | AppSec Engineer + DevOps / SRE | Rejeição automática com mensagem clara |
+| CI/CD | Recurso com permissões amplas validado pelas regras de política | AppSec Engineer + DevOps / SRE | Rejeição automática com mensagem clara |
 | Deploy / Operação | Execução de política no pipeline | AppSec Engineer + DevOps / SRE | Bloqueio do `apply` se a política não for cumprida |
 | Governação | Registo de exceção justificada | AppSec Engineer + DevOps / SRE | Auditada e contabilizada em métricas; revisão trimestral em L3 |
 
@@ -726,7 +726,7 @@ Especificidades: [Exceções em IaC](/sbd-toe/sbd-manual/iac-infraestrutura/addo
 **⚖️ Proporcionalidade.**
 | Nível | Obrigatório? | Ajustes |
 |---|---:|---|
-| L1 | Sim | Exceção por regra e por recurso, nunca desativando a regra |
+| L1 | Sim | Exceção por regra e por recurso, nunca desativando a regra; registo de uma linha com dono, prazo de no máximo 90 dias e o aprovador da alçada da Política 05 §6 |
 | L2 | Sim | Igual a L1 + aprovação dupla (AppSec + Product Owner) de Low a High |
 | L3 | Sim | Igual a L2 (aprovação AppSec + Product Owner) + GRC no mínimo (em High, CISO) + *review* por sprint |
 
@@ -908,10 +908,12 @@ Como **DevOps / SRE** e **AppSec Engineer**, quero **garantir que todo o `apply`
 
 **Artefactos & evidências.** Configuração OIDC/environment protection, política de execução controlada, logs de `apply` com origem (pipeline run ID), evidência de bloqueio de tentativas fora do pipeline.  
 
-**Proporcionalidade L1–L3.**  
-| L1 | L2 | L3 |
-|----|----|----|
-| Política documentada + `apply` via pipeline em prod | Bloqueio técnico (sem credenciais locais) em staging/prod | Bloqueio técnico em todos os ambientes + auditoria de tentativas e break-glass registado |
+**⚖️ Proporcionalidade.**
+| Nível | Obrigatório? | Ajustes |
+|---|---|---|
+| L1 | Sim | Política documentada + `apply` via pipeline em produção (`IAC-007`) |
+| L2 | Sim | Bloqueio técnico (sem credenciais locais) em staging e produção |
+| L3 | Sim | Bloqueio técnico em todos os ambientes + auditoria de tentativas e *break-glass* registado |
 
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
@@ -954,10 +956,12 @@ Como **AppSec Engineer** e **DevOps / SRE**, quero **tratar a alteração de mó
 
 **Artefactos & evidências.** Registo de revisão de baseline (data, *owner*, findings), output de `plan` associado, relatórios de validação/policy pós-alteração, relatórios de drift e respetivas decisões, registo de exceções aplicáveis.  
 
-**Proporcionalidade L1–L3.**  
-| L1 | L2 | L3 |
-|----|----|----|
-| Revisão manual registada quando módulo/policy/template muda | Gate no pipeline marca eventos de baseline + revisão obrigatória antes de `apply` | Revisão formal com owner + revisão periódica de templates/módulos + retirada de módulos obsoletos ou vulneráveis + drift confirmado como falha de segurança bloqueante |
+**⚖️ Proporcionalidade.**
+| Nível | Obrigatório? | Ajustes |
+|---|---|---|
+| L1 | Sim | Revisão manual registada quando módulo, *policy* ou *template* muda |
+| L2 | Sim | Gate no pipeline marca eventos de baseline + revisão obrigatória antes de `apply` |
+| L3 | Sim | Revisão formal com *owner* + revisão periódica de *templates* e módulos + retirada de módulos obsoletos ou vulneráveis (`IAC-013`) + *drift* confirmado como falha de segurança bloqueante |
 
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
@@ -1004,10 +1008,12 @@ Como **DevOps / SRE**, quero que um agente que trabalha com IaC só consiga apli
 
 **Artefactos & evidências.** Mandato do agente; `plan` e logs do `apply` no pipeline; registo de aprovação (pessoa ou versão das regras); eventos de intenção; exercício do *kill-switch*.
 
-**Proporcionalidade L1–L3.**
-| L1 | L2 | L3 |
-|----|----|----|
-| Obrigatório quando um agente pede `apply`: só pelo pipeline, com aprovação humana do `plan` em produção (ou regras de política em AP2/AP3) | Idem em staging e produção, com separação de funções | Idem + dupla aprovação nas classes sensíveis + `plan` assinado |
+**⚖️ Proporcionalidade.**
+| Nível | Obrigatório? | Ajustes |
+|---|---|---|
+| L1 | Sim | Quando um agente pede `apply`: só pelo pipeline, com aprovação humana do `plan` em produção (ou regras de política em AP2/AP3) |
+| L2 | Sim | Igual a L1, em staging e produção, com separação de funções |
+| L3 | Sim | Igual a L2 + dupla aprovação nas classes sensíveis + `plan` assinado |
 
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
@@ -1079,7 +1085,7 @@ Sem evidência, não há conformidade. A tabela abaixo resume os outputs esperad
 | Trilha de aprovações (roles) | US-06 | Reviewers da Política 22 §4.2, por ambiente e nível |
 | Dashboard/script de rastreabilidade | US-07 | Mapas ficheiro → recurso → ambiente |
 | Metadata em `locals` e tags por equipa/aplicação | US-07 | Suporte a rastreabilidade automática |
-| Regras OPA/Rego/Sentinel versionadas | US-08 | Enforcement policy-as-code |
+| Regras de política versionadas | US-08 | Validação de política (`IAC-003`); políticas próprias em L3 (`IAC-009`) |
 | Logs de bloqueios, métricas e exceções | US-08 | Exceções ativas, % conformidade |
 | Hash do `plan` (L2); assinaturas + `attestation.json` (L3) | US-09 | Gate obrigatório em L2/L3 |
 | Logs de verificação de proveniência antes de `prod` | US-09 | Rejeição automática quando inválido |
@@ -1105,7 +1111,7 @@ A proporcionalidade permite equilibrar custo, risco e controlo.
 | Rastreabilidade e naming | Obrigatório (histórico Git + tags semânticas + notas de versão) | Obrigatório + convenções formais | Obrigatório + pre-commit + CHANGELOG |
 | Revisão formal de plan | Obrigatório em produção; recomendado nos restantes ambientes | Obrigatório | Obrigatório + dupla aprovação + janela de mudança |
 | Rastreabilidade ficheiro→recurso | Recomendado | Obrigatório + documentação | Obrigatório + dashboard automático |
-| Enforcement de políticas | Recomendado | OPA/Rego obrigatório | OPA + exceções formais + métricas |
+| Enforcement de políticas | Regras dos scanners com bloqueio (`IAC-003`) | Regras dos scanners com bloqueio; políticas próprias recomendadas | Políticas próprias versionadas (`IAC-009`) + exceções formais + métricas |
 | Origem confiável de módulos | Pinagem e origem documentada obrigatórias (IAC-004; Política 21 §6.1); allowlist e repositório central recomendados | Obrigatório + pinagem | Obrigatório + proveniência formal |
 | Gestão de segredos IaC | Obrigatório (sem *hardcoding*; cofre + scan de segredos); OIDC/workload identity recomendado | Obrigatório (OIDC/workload identity onde a plataforma o suporta; caso contrário, segredo de vida curta com rotação) | Obrigatório (OIDC/workload identity) + JIT + auditoria |
 | Drift detection | Recomendado | Obrigatório (quinzenal) | Obrigatório (semanal) + alertas |

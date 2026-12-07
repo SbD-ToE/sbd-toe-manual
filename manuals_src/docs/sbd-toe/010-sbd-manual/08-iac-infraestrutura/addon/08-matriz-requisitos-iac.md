@@ -46,7 +46,7 @@ Requisitos que garantem que o projecto IaC é desenvolvido, versionado, validado
 |----|------|:--:|:--:|:--:|----------------------|
 | IAC-001 | Backend remoto autenticado com locking activo | - | ✔ | ✔ | `backend` configurado com autenticação e locking; tentativa de `apply` concorrente resulta em bloqueio; logs de lock disponíveis. |
 | IAC-002 | Ambientes segregados e versionados | ✔ | ✔ | ✔ | Configurações de `dev`, `staging` e `prod` distintas, versionadas em directórios ou workspaces separados; deploy não pode cruzar ambientes sem aprovação explícita. |
-| IAC-003 | Validações automáticas obrigatórias em pipeline | ✔ | ✔ | ✔ | Pipeline com etapas de lint, análise de segurança (ex: tfsec, checkov) e validação de política; falha em qualquer etapa bloqueia o `apply`. |
+| IAC-003 | Validações automáticas obrigatórias em pipeline | ✔ | ✔ | ✔ | Pipeline com etapas de lint, análise de segurança e validação de política; falha em qualquer etapa bloqueia o `apply`. Em L1 e L2, a validação de política faz-se com as regras dos scanners de IaC; as políticas próprias versionadas são as do `IAC-009`, obrigatórias em L3 e recomendadas em L2. |
 | IAC-004 | Módulos reutilizados com origem confiável e versão imutável | ✔ | ✔ | ✔ | Referências de módulos com versão semântica fixa ou hash; ausência de referências sem versão (`latest`, `master`, `HEAD`); origem documentada. |
 | IAC-005 | Histórico completo com versionamento, tags e releases | ✔ | ✔ | ✔ | Repositório Git com histórico intacto, tags semânticas por release e notas de versão; sem squash obrigatório em branches principais. |
 | IAC-006 | Convenções formais de naming, tagging e layout | - | ✔ | ✔ | Linter ou política automática que valida convenções de nomes e tags obrigatórias; recursos sem tags de identificação obrigatórias são rejeitados. |
@@ -64,6 +64,7 @@ Requisitos que garantem que o projecto IaC é desenvolvido, versionado, validado
 
 - **IAC-001**: Aplica-se sempre que exista colaboração entre múltiplos engenheiros, pipelines partilhados ou mais de um ambiente gerido pelo mesmo estado. Em contextos de operador único e pipeline isolado, o locking pode ser dispensado com justificação documentada.
 - **IAC-004**: Qualquer dependência de módulo externo deve ser tratada como código não confiável por origem até validação explícita. Módulos internos partilhados estão também sujeitos a este requisito.
+- **IAC-003 e IAC-009**: Em L1 e L2, a «validação de política» do `IAC-003` são as regras dos scanners de IaC, que dão a barreira necessária sem custo novo. Escrever e manter políticas próprias num motor de política como código exige competência própria, e por isso é obrigatório só em L3 (`IAC-009`) e recomendado em L2.
 - **IAC-007**: Materializa o princípio de *change control* técnico em IaC: nenhum `apply` deve ocorrer sem rastreabilidade directa a uma aprovação humana sobre um `plan` verificável. Em apetite AP2 ou AP3, a aprovação humana pode ser a das regras de política como código ao abrigo das quais o plan passa (Política 22 §2).
 - **IAC-009**: Requisito estrutural para ambientes de risco elevado (L3) onde a dependência de revisão manual é insuficiente para garantir cobertura contínua de política.
 - **IAC-011**: O scan de segredos deve cobrir código, histórico Git e variáveis de pipeline; ferramentas de referência: TruffleHog, GitLeaks, detect-secrets.

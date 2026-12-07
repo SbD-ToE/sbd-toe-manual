@@ -20,7 +20,7 @@ Este anexo apresenta **práticas avançadas não obrigatórias** que podem ser a
 > **Objetivo**: Permitir rastreabilidade contínua entre requisitos, código, testes e validações.
 
 - Usar ALM com suporte a rastreabilidade (ex: Codebeamer, Jama, Polarion, Jira + plugins)
-- Criar **ligações bidirecionais** entre requisitos e artefactos
+- Criar **ligações bidirecionais** entre requisitos e artefactos (a rastreabilidade bidirecional requisito → código já é obrigatória em L2 e L3 pela [Política 07 §4](/sbd-toe/assets/policies/policy-requisitos-seguranca#4-seleção-proporcional-de-requisitos); a prática avançada é automatizá-la e estendê-la a testes e validações)
 - Automatizar extração de coverage por requisito (ex: CI valida que cada requisito está coberto)
 
 ---
@@ -58,7 +58,7 @@ Feature: Autenticação multifator
 
 > **Objetivo**: Alinhar os requisitos com ameaças reais modeladas.
 
-- Ligar REQ-IDs a threats (ex: `VAL-002` mitiga [STRIDE] Input Validation)
+- Ligar REQ-IDs a threats (ex: `VAL-004`, sanitização contra injeções, mitiga ameaças STRIDE de *Tampering*)
 - Justificar requisitos com outputs de modelos (ex: DFDs, IriusRisk)
 - Usar marcações automatizadas com ferramentas como ThreatSpec ou Diagrams as Code
 
@@ -103,19 +103,6 @@ Feature: Autenticação multifator
 
 ---
 
-## ✅ Considerações Finais {#-considerações-finais}
-
-Estas práticas **não são obrigatórias**, mas recomendadas quando:
-
-- A organização está sujeita a certificações formais
-- A criticidade exige rastreabilidade total
-- Existem equipas grandes e multidisciplinares
-- É necessário suportar auditorias de terceiros
-
-> 📌 Este anexo pode ser estendido com exemplos reais e scripts de rastreabilidade automática.
-
----
-
 ## 🤖 8. Requisitos como Código (Policy as Code) {#-8-requisitos-como-código-policy-as-code}
 
 > **Objetivo**: Representar requisitos em formato estruturado e aplicável automaticamente.
@@ -149,3 +136,16 @@ permitir {
 - Garantir que decisões de arquitetura resultam em requisitos rastreáveis
 
 > 🧐 Esta prática reforça o alinhamento com o **DSOMM - Design & Development**.
+
+---
+
+## ✅ Considerações Finais {#-considerações-finais}
+
+Fora dos pontos em que coincidem com uma obrigação do nível (como a rastreabilidade bidirecional em L2 e L3), estas práticas **não são obrigatórias**, mas recomendadas quando:
+
+- A organização está sujeita a certificações formais
+- A criticidade exige rastreabilidade total
+- Existem equipas grandes e multidisciplinares
+- É necessário suportar auditorias de terceiros
+
+> 📌 Este anexo pode ser estendido com exemplos reais e scripts de rastreabilidade automática.

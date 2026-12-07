@@ -176,6 +176,21 @@ Para cada requisito do catálogo canónico são indicados: a tag operacional de 
 
 ---
 
+### FIL - Tratamento de Ficheiros {#fil---tratamento-de-ficheiros}
+
+| ID | Tag operacional | Nível | Método de validação | Evidência esperada |
+|----|-----------------|:-----:|---------------------|-------------------|
+| FIL-001 | SEC-Lx-FIL-SIZE | L1+ | Submeter um ficheiro acima do limite da funcionalidade. Confirmar a rejeição antes de qualquer processamento. | Limite documentado por funcionalidade. Registo da rejeição. |
+| FIL-002 | SEC-Lx-FIL-TYPE | L1+ | Submeter um ficheiro com extensão permitida e conteúdo de outro tipo. Confirmar a rejeição pela verificação do conteúdo. | Teste com ficheiro disfarçado rejeitado. Configuração da validação de conteúdo. |
+| FIL-003 | SEC-Lx-FIL-ARCHIVE | L2+ | Submeter arquivos com tamanho descomprimido excessivo, demasiados ficheiros, *symlinks* e caminhos relativos (*zip slip*). Confirmar a rejeição antes de descomprimir. | Testes com arquivos maliciosos rejeitados. Limites configurados. |
+| FIL-004 | SEC-Lx-FIL-QUOTA | L2+ | Exceder a quota de espaço ou o número de ficheiros de um utilizador. Confirmar a rejeição e o registo. | Quota configurada. Registo da tentativa rejeitada. |
+| FIL-005 | SEC-Lx-FIL-STORE | L1+ | Carregar um ficheiro com código executável e pedi-lo por HTTP. Confirmar que não é executado e que o nome guardado é gerado internamente. | Ficheiro servido sem execução. Caminho de armazenamento fora da árvore servida. |
+| FIL-006 | SEC-Lx-FIL-SERVE | L2+ | Pedir um ficheiro de utilizador com conteúdo HTML ou script. Confirmar `Content-Disposition` e que o conteúdo não é interpretado no domínio da aplicação. | Cabeçalhos de resposta. Teste de conteúdo ativo não interpretado. |
+| FIL-007 | SEC-Lx-FIL-MALWARE | L2+ | Submeter um ficheiro de teste anti-malware. Confirmar o bloqueio da disponibilização e o registo. | Registo da deteção. Ficheiro não disponibilizado. |
+| FIL-008 | SEC-Lx-FIL-PIXEL | L2+ | Submeter uma imagem com dimensão em píxeis acima do máximo. Confirmar a rejeição. | Máximo definido. Registo da rejeição. |
+
+---
+
 ### ERR - Gestão de Erros {#err---gestão-de-erros}
 
 | ID | Tag operacional | Nível | Método de validação | Evidência esperada |
@@ -204,11 +219,19 @@ Para cada requisito do catálogo canónico são indicados: a tag operacional de 
 
 ---
 
-### ENC - Criptografia {#enc---criptografia}
+### ENC - Dados Sensíveis e Criptografia {#enc---criptografia}
 
 | ID | Tag operacional | Nível | Método de validação | Evidência esperada |
 |----|-----------------|:-----:|---------------------|-------------------|
+| ENC-001 | SEC-Lx-ENC-TRANSIT | L1+ | Verificar a configuração TLS entre cliente e servidor e entre serviços internos. Confirmar a versão mínima e que as versões inseguras estão desativadas. | Resultado de scanner TLS. Configuração com versão mínima. |
+| ENC-002 | SEC-Lx-ENC-REST | L2+ | Rever a configuração de cada *datastore* com dados sensíveis e a gestão das chaves. Em L3, confirmar que os formatos novos ou revistos identificam o mecanismo e a chave. | Configuração de encriptação por *datastore*. Chaves geridas separadamente dos dados. |
 | ENC-003 | SEC-Lx-ENC-ALG | L1+ | Correr o SAST com regras de algoritmos proibidos e rever cada uso marcado como sem função de segurança. Enviar um *token* com outro `alg` e confirmar a rejeição. Comparar a lista de bibliotecas e serviços criptográficos com o SBOM. Em L2/L3, confirmar que o CBOM corresponde à versão e declara a fronteira; em L3, executar o teste de troca de algoritmo. | Relatório SAST sem usos proibidos; lista de dependências criptográficas (L1) ou CBOM (L2/L3); ADR com o ponto de troca (L2/L3); resultado do teste de troca (L3). |
+| ENC-004 | SEC-Lx-ENC-PWDHASH | L1+ | Rever o armazenamento de *passwords*. Confirmar algoritmo adaptativo e fator de custo configurado. | Configuração do *hashing*. Ausência de *hash* estático ou reversível. |
+| ENC-005 | SEC-Lx-ENC-MASK | L1+ | Provocar operações e erros com dados sensíveis. Confirmar que não aparecem em claro em logs, respostas de erro ou *outputs* de *debugging*. | Amostra de logs e respostas sem dados sensíveis em claro. |
+| ENC-006 | SEC-Lx-ENC-SECRETS | L1+ | Confirmar a deteção de segredos ativa no *pipeline* e fazer um *commit* de teste com um segredo fictício. | Relatório da deteção. *Commit* bloqueado ou alertado. Histórico sem segredos em claro. |
+| ENC-007 | SEC-Lx-ENC-KEYLIFE | L2+ | Rever a política de rotação, o ciclo de vida das chaves e o inventário de certificados. Confirmar rotações dentro dos prazos e alertas antes da expiração. | Registos de rotação. Inventário de certificados com dono e validade. |
+| ENC-008 | SEC-Lx-ENC-NOCACHE | L2+ | Analisar os cabeçalhos das respostas com dados sensíveis em ambiente de teste. | Cabeçalhos que inibem *caching* (`Cache-Control: no-store`). |
+| ENC-009 | SEC-Lx-ENC-INTEG | L3 | Alterar um dado crítico fora do fluxo normal. Confirmar a deteção da adulteração e o registo. | Mecanismo de integridade configurado. Registo da adulteração detetada. |
 | ENC-010 | SEC-Lx-ENC-EXPO | L1+ (se aplicável) | Rever a condição com a informação da aplicação: que dados ou assinaturas protege, durante quanto tempo têm de valer, com que mecanismos. Se se verifica, confirmar o registo da avaliação e o plano com dono e prazo. | Registo da avaliação (ou da constatação de que a condição não se verifica); plano de transição com dono, prazo e data da última revisão. |
 
 ---
@@ -239,6 +262,10 @@ Para cada requisito do catálogo canónico são indicados: a tag operacional de 
 | INT-006 | SEC-Lx-INT-ORIGIN | L2+ | Enviar mensagem de origem não autorizada. Confirmar rejeição. | Log de rejeição com origem identificada. Lista de origens autorizadas. |
 | INT-007 | SEC-Lx-INT-ANOMALY | L3 | Simular padrão de comunicação anómalo. Confirmar alerta. | Alerta disparado. Log com contexto do padrão detectado. |
 | INT-008 | SEC-Lx-INT-REVIEW | L3 | Verificar documentação de integrações e cláusulas de segurança nos contratos. | Documentação de integração. Cláusulas contratuais de segurança. |
+| INT-009 | SEC-Lx-INT-IDEMP | L2+ | Reenviar a mesma mensagem ao consumidor. Confirmar que não há efeitos duplicados. | Teste de idempotência. |
+| INT-010 | SEC-Lx-INT-DLQ | L2+ | Enviar uma mensagem não processável. Confirmar o encaminhamento para a DLQ, o tratamento definido e o alarme. | Mensagem na DLQ. Alarme disparado. |
+| INT-011 | SEC-Lx-INT-REPLAY | L2+ | Reinjetar uma mensagem duplicada ou fora da janela de validade. Confirmar a rejeição e o registo. | Registo da rejeição com o identificador da mensagem. |
+| INT-012 | SEC-Lx-INT-ORDER | L3 | Onde a ordem é exigida, enviar mensagens fora de ordem. Confirmar que o processamento a garante ou que a violação é detetada. | Teste de ordem. Registo da violação detetada. |
 
 ---
 

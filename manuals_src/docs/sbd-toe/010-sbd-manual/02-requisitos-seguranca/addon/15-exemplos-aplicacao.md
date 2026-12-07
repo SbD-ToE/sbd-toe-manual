@@ -46,7 +46,7 @@ Com base nos temas do catálogo (Cap. 2) e nos domínios impactados pela feature
 
 | ID       | Descrição                                                                 | Tema                            |
 |----------|---------------------------------------------------------------------------|---------------------------------|
-| REQ-003  | Sessões com timeout de 15 minutos de inatividade                          | Sessões e Estado                |
+| EX-REQ-003  | Sessões com timeout de 15 minutos de inatividade                       | Sessões e Estado                |
 | EX-REQ-010  | Validação de tipo, extensão e tamanho no upload de ficheiros             | Validação de Input e Output     |
 | EX-REQ-011  | Análise de malware antes do armazenamento de ficheiros                   | Antivírus e Malware             |
 | EX-REQ-015  | Logging de tentativas de upload e erros associados                        | Registo e Auditoria             |
@@ -62,7 +62,7 @@ Com base nos temas do catálogo (Cap. 2) e nos domínios impactados pela feature
 |--------------------------------------------|-----------|----------------------------------------------|-------------------------------|
 | Upload de ficheiros maliciosos             | EX-REQ-011   | Integração com antivírus no pipeline         | CI/CD com scan automático     |
 | Abuso do endpoint com ficheiros grandes    | EX-REQ-010   | Limite de 10 MB + verificação de MIME type   | Teste funcional + logs        |
-| Sessões abusivamente longas                | REQ-003   | Timeout de 15 min com reautenticação         | Teste de UI + script Selenium |
+| Sessões abusivamente longas                | EX-REQ-003   | Timeout de 15 min com reautenticação         | Teste de UI + script Selenium |
 | Falta de visibilidade sobre ações críticas | EX-REQ-015   | Logging com nível de alerta e centralização  | Revisão de logs + alertas     |
 
 *Identificadores ilustrativos (`EX-…`); não correspondem ao Catálogo de Requisitos do Cap. 02.*

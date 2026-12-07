@@ -14,7 +14,7 @@ O seu objetivo é **assegurar que a adoção destas ferramentas não compromete*
 - a **rastreabilidade** entre risco, requisito, controlo e evidência;
 - a **verificabilidade prática** e a responsabilização humana.
 
-> ⚠️ Este anexo **não define novos requisitos aplicacionais** nem altera o catálogo T01–T20.  
+> ⚠️ Este anexo **não define novos requisitos aplicacionais** nem altera o catálogo de requisitos.  
 > Define apenas **condições de governação e validação** para a correta aplicação dos requisitos existentes quando são usados automatismos.
 
 ---
@@ -60,15 +60,15 @@ As regras seguintes são **invariantes** no modelo SbD-ToE:
 
 ## 🔗 Impacto nos temas de requisitos existentes {#-impacto-nos-temas-de-requisitos-existentes}
 
-O uso de automatismos **reforça** (não substitui) as obrigações nos seguintes temas do catálogo:
+O uso de automatismos **reforça** (não substitui) as obrigações nos seguintes domínios:
 
-| Tema | Impacto específico |
+| Domínio (catálogo) | Impacto específico |
 |---|---|
-| **T11 – Segurança do Código e Build** | Revisão humana obrigatória de código gerado |
-| **T12 – Dependências e SBOM** | Identificação de dependências implícitas introduzidas |
-| **T13 – CI/CD Seguro** | Gates automáticos tornam-se críticos |
-| **T17 – Testes de Segurança** | Testes não podem assumir confiança implícita |
-| **T20 – Governação e Conformidade** | Uso deve ser conhecido, autorizado e auditável |
+| **Desenvolvimento seguro (`DEV`, Cap. 06) e ferramentas de desenvolvimento (`IDE`)** | Revisão humana obrigatória de código gerado |
+| **Dependências e SBOM (`DEP`, Cap. 05)** | Identificação de dependências implícitas introduzidas |
+| **CI/CD seguro (`CIC`, Cap. 07)** | Gates automáticos tornam-se críticos |
+| **Testes de segurança (`TST`, Cap. 10)** | Testes não podem assumir confiança implícita |
+| **Governação (`GOV`, Cap. 14)** | Uso deve ser conhecido, autorizado e auditável |
 
 > Estes impactos são operacionalizados no ficheiro `aplicacao-lifecycle.md` através de user stories e gates específicos.
 

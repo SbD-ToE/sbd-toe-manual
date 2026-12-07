@@ -25,18 +25,14 @@ Estas políticas:
 
 > 🧩 Este capítulo **implementa, na prática, o que as políticas definem**. A política aprova, o capítulo operacionaliza.
 
-> 📎 A exigência de políticas formais sobre requisitos de segurança é explicitamente referida em frameworks como **NIST SSDF**, **ISO/IEC 27001**, **OWASP SAMM**, **ENISA SDLC** e **CIS Controls v8** - estas políticas não são apenas boas práticas, são uma expectativa normativa.
-
 ---
 
 ## 🧾 Políticas recomendadas {#-políticas-recomendadas}
 
 | Nome da Política                                        | Obrigatória? | Aplicação                                | Resumo do conteúdo necessário |
 |---------------------------------------------------------|--------------|-------------------------------------------|-------------------------------|
-| [Política de Requisitos de Segurança Aplicacionais](/sbd-toe/assets/policies/policy-requisitos-seguranca)       | ✅ Sim       | Todos os projetos e equipas de produto    | Catálogo obrigatório, seleção por risco, rastreabilidade, critérios de aceitação |
-| [Política de Integração de Requisitos no Backlog](/sbd-toe/assets/policies/policy-requisitos-seguranca)         | ⚠️ Opcional  | Equipa de desenvolvimento, PO, QA         | Requisitos devem constar nos artefactos de planeamento (stories/tasks) com tags |
-| [Política de Validação de Requisitos em Pipelines](/sbd-toe/assets/policies/policy-requisitos-seguranca)        | ⚠️ Opcional  | DevOps, QA, segurança                     | Critérios mínimos automatizados para bloqueio de builds e validação de releases |
-| [Política de Rastreabilidade e Auditoria](/sbd-toe/assets/policies/policy-rastreabilidade) | ⚠️ Opcional | Apps críticas, contextos auditados | Mapeamento requisito→controlo→validação; evidências rastreáveis para auditoria |
+| [Política de Requisitos de Segurança Aplicacionais](/sbd-toe/assets/policies/policy-requisitos-seguranca)       | ✅ Sim       | Todos os projetos e equipas de produto    | Catálogo obrigatório, seleção por risco, tags `SEC-Lx-*` no backlog, critérios de aceitação e validação de tags no pipeline (§6, §10) |
+| [Política de Rastreabilidade e Auditoria](/sbd-toe/assets/policies/policy-rastreabilidade) | ✅ Sim | Todas as aplicações (SBOM desde L1; assinatura e proveniência em L2/L3) | Mapeamento requisito→controlo→validação; evidências rastreáveis para auditoria |
 | [Política de Gestão de Exceções de Segurança](/sbd-toe/assets/policies/policy-gestao-excecoes) | ✅ Sim | Todas as aplicações | Processo formal de justificação, registo, prazo e aceitação de exceções a requisitos |
 
 ---
@@ -62,5 +58,3 @@ Cada política organizacional deve conter, no mínimo:
   - Garantir **coerência e maturidade organizacional**;
   - Sustentar **auditorias de segurança ou certificações**;
   - Servir de base a processos de **contratação de software e avaliação de fornecedores**.
-
-> 📌 Templates para estas políticas poderão ser disponibilizados como ficheiros `60-*.md` complementares em futuras versões do manual.

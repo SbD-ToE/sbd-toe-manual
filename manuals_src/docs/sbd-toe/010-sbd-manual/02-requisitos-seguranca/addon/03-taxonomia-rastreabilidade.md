@@ -26,7 +26,7 @@ CATEGORIA-NNN
 | `CATEGORIA` | 2–3 letras maiúsculas, identifica o domínio de segurança | `AUT`, `LOG`, `VAL` |
 | `NNN` | Número sequencial de 3 dígitos | `001`, `003`, `012` |
 
-**Exemplos:** `AUT-001` (MFA obrigatório), `LOG-003` (protecção de integridade de logs), `VAL-002` (validação de parâmetros de entrada)
+**Exemplos:** `AUT-001` (MFA obrigatório), `LOG-003` (protecção de integridade de logs), `VAL-002` (uso de *whitelists* em vez de *blacklists*)
 
 Este ID é a **referência normativa permanente** - identifica o requisito no manual, nos cross-checks regulatórios, nas matrizes de controlo e em documentação de arquitectura. É independente de qualquer projecto específico.
 
@@ -61,9 +61,10 @@ O ID canónico é a **fonte**; a tag operacional é a **instância contextualiza
 Catálogo SbD-ToE          Projecto concreto
 ─────────────────          ────────────────────────────────
 AUT-001                →   SEC-L2-AUT-MFA   (aplicação pública, risco L2)
-AUT-001                →   SEC-L1-AUT-MFA   (ferramenta interna, risco L1)
+AUT-003                →   SEC-L2-AUT-BRUTE (aplicação pública, risco L2)
+AUT-003                →   SEC-L1-AUT-BRUTE (ferramenta interna, risco L1)
 LOG-003                →   SEC-L2-LOG-INTEG
-VAL-002                →   SEC-L3-VAL-SQLI  (app com dados regulados, risco L3)
+VAL-004                →   SEC-L3-VAL-SQLI  (app com dados regulados, risco L3)
 ```
 
 O mesmo requisito canónico pode originar tags distintas em projectos diferentes, reflectindo contextos de risco diferentes. Isto é intencional: **a proporcionalidade é uma propriedade do projecto, não do requisito**.
@@ -88,6 +89,7 @@ Sem esta cadeia, o requisito fica “presente” no projecto mas deixa de ser go
 | `LOG` | Registo, auditoria e monitorização |
 | `SES` | Sessões e gestão de estado |
 | `VAL` | Validação e sanitização de dados |
+| `FIL` | Tratamento de ficheiros |
 | `ERR` | Gestão de erros e mensagens |
 | `CFG` | Configuração segura e gestão de parâmetros |
 | `API` | Segurança de APIs e serviços externos |
@@ -96,6 +98,7 @@ Sem esta cadeia, o requisito fica “presente” no projecto mas deixa de ser go
 | `DST` | Distribuição de artefactos |
 | `IDE` | Ferramentas e ambientes de desenvolvimento |
 | `ENC` | Dados sensíveis e criptografia |
+| `PRI` | Dados pessoais (engenharia) |
 
 ---
 

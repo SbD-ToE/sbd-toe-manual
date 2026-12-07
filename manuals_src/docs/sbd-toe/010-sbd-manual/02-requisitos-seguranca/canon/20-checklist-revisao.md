@@ -27,15 +27,15 @@ Este ficheiro fornece uma lista objetiva e auditável para avaliar se os requisi
 | Existe uma matriz de rastreabilidade que liga risco → requisito → tag → controlo → validação → evidência, com o tipo de controlo (Preventivo, Detetivo ou Corretivo) classificado? | ☐           |
 | Foram consideradas as restrições legais, normativas e contratuais aplicáveis na definição dos requisitos? | ☐           |
 | Os requisitos de segurança estão integrados no backlog ou nos artefactos de arquitetura como trabalho rastreável? | ☐           |
-| Existe um processo de revisão e re-versionamento dos requisitos disparado por alterações materiais, com nova análise de Threat Modeling registada? | ☐           |
+| Existe um processo de revisão e re-versionamento dos requisitos disparado por alterações materiais, com nova análise de Threat Modeling registada em L2/L3 (`REQ-005`; em L1, revisão a pedido)? | ☐           |
 | Cada requisito aplicável foi validado por método adequado (SAST, DAST, testes funcionais de segurança, revisão ou gate de CI/CD), com validação independente ou gate de bloqueio para requisitos críticos e evidência ligada ao ID? | ☐           |
 | Existe um processo formal de exceções com ID, justificação, aprovação, TTL e revalidação obrigatória antes da expiração? | ☐           |
 | O uso de ferramentas de automatização ou IA assistida está autorizado, conhecido e coberto por política interna? | ☐           |
 | Todo o código, configuração ou teste gerado por automatismos é sujeito a revisão humana e validação técnica independente antes da integração (revisão humana nos termos do apetite declarado; AP1 por omissão)? | ☐           |
 | Cada agente de IA em uso operacional (A1+) tem um mandate documentado e versionado em VCS? (`REQ-AGN-001`) | ☐           |
 | O nível de autonomia (A0–A4) de cada agente está classificado por contexto e reavaliado em mudança de contexto? (`REQ-AGN-002`) | ☐           |
-| Os agentes de IA A2+ têm kill-switch operacional documentado e exercitado na cadência definida? (`REQ-AGN-003`) | ☐           |
-| Os agentes de IA A2+ declaram a intenção (audit event) antes de cada tool-call destrutivo ou com efeito externo? (`REQ-AGN-004`) | ☐           |
+| Os agentes de IA A2+ têm kill-switch operacional documentado e exercitado na cadência definida? (`REQ-AGN-003`; em L1, recomendado) | ☐           |
+| Os agentes de IA A2+ declaram a intenção (audit event) antes de cada tool-call destrutivo ou com efeito externo? (`REQ-AGN-004`; em L1, recomendado) | ☐           |
 | O tratamento de ficheiros (upload, conteúdo, arquivos comprimidos, quota, armazenamento e serving) cumpre os requisitos `FIL-*` aplicáveis ao nível? | ☐           |
 | Os dados pessoais têm minimização, retenção com prazo, capacidade de apagamento/exportação e finalidade registada, conforme os requisitos `PRI-*` aplicáveis? | ☐           |
 | As integrações por mensagens têm consumidores idempotentes, DLQ com tratamento e alarme, protecção contra replay e ordem onde exigida (`INT-009`…`INT-012`)? | ☐           |

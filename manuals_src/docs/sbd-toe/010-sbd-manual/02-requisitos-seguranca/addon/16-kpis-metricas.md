@@ -38,6 +38,8 @@ A interpretação de qualquer percentagem RQS pressupõe que F-02 está completo
 
 Os thresholds são cumulativos: L3 inclui todas as obrigações de L1 e L2.
 
+Os valores-alvo dos indicadores deste addon são escolha do Manual: não vêm de uma norma, e um regime aplicável ou a própria organização pode fixar valores mais exigentes.
+
 **Tipos de indicador:**
 
 | Código | Significado |

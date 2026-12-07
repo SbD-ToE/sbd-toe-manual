@@ -36,7 +36,7 @@ Inclui, em particular:
 - Um **catálogo normativo de requisitos técnicos**, organizado por tema e tipo de aplicação  
   → ver [Catálogo de Requisitos](/sbd-toe/sbd-manual/requisitos-seguranca/addon/catalogo-requisitos)
 - Uma **taxonomia de rastreabilidade** com identificadores e tags normalizadas  
-  → ver [Taxonomia de Rastreabilidade](/sbd-toe/sbd-manual/requisitos-seguranca/addon/rastreabilidade-controlo)
+  → ver [Taxonomia de Rastreabilidade](/sbd-toe/sbd-manual/requisitos-seguranca/addon/taxonomia-rastreabilidade)
 - Recomendações para **validação objetiva e testável** dos requisitos  
   → ver [Validação de Requisitos](/sbd-toe/sbd-manual/requisitos-seguranca/addon/validacao-requisitos)
 - Um **processo formal de gestão de exceções**, incluindo justificação e aceitação de risco  
@@ -45,35 +45,31 @@ Inclui, em particular:
 
 ---
 
-## 📊 Tabela-Resumo dos Temas de Requisitos {#-tabela-resumo-dos-temas-de-requisitos}
+## 📊 Tabela-Resumo dos Domínios de Requisitos {#-tabela-resumo-dos-temas-de-requisitos}
 
-O catálogo de requisitos está organizado em **20 temas técnicos**, identificados pelos códigos **T01–T20**.  
-Cada tema agrupa requisitos com afinidade técnica e operacional, sendo aplicável de forma proporcional ao **nível de risco da aplicação**.
+O catálogo de requisitos aplicacionais está organizado em **15 domínios**, cada um identificado pelo prefixo dos seus requisitos (por exemplo, `AUT-001`). Cada requisito tem aplicabilidade própria por nível de risco (L1–L3).
 
-| Código | Tema                                     | Descrição resumida                                                     |
-|--------|------------------------------------------|------------------------------------------------------------------------|
-| T01    | Autenticação e Gestão de Identidade       | MFA, sessões, gestão de credenciais                                    |
-| T02    | Controlo de Acesso                        | RBAC, privilégio mínimo, separação de funções                          |
-| T03    | Registo, Auditoria e Monitorização        | Logs, eventos críticos, retenção, SIEM                                 |
-| T04    | Gestão de Sessões                         | Tokens, timeouts, logout, proteção contra roubo                        |
-| T05    | Validação e Sanitização de Dados          | Validação de input, output seguro, proteção contra injeções            |
-| T06    | Proteção de Dados Sensíveis               | Cifras, hashing, classificação, políticas de acesso                    |
-| T07    | Criptografia e Gestão de Chaves           | Algoritmos, rotação, armazenamento seguro, uso de cofres               |
-| T08    | Tratamento de Erros e Mensagens           | Stack traces, mensagens genéricas, exceções                            |
-| T09    | Segurança de APIs e Integrações            | Autenticação mútua, whitelisting, rate limiting, mTLS                  |
-| T10    | Configuração Segura                       | Separação de ambientes, parametrização, validação de configuração      |
-| T11    | Segurança do Código e Build               | Linters, SAST, pipelines, dependências internas                        |
-| T12    | Gestão de Dependências e SBOM             | Atualizações, SCA, SBOM, políticas de severidade                       |
-| T13    | CI/CD Seguro                              | Controlo de ambientes, proveniência, pipelines e validação             |
-| T14    | Infraestrutura como Código                | Terraform, Ansible, validação de políticas                             |
-| T15    | Containers e Execução Isolada             | Imagens fiáveis, hardening, scanning, controlos em runtime             |
-| T16    | Deploy, Release e Runtime Controls        | Reversibilidade, validação pré-produção, segregação de ambientes       |
-| T17    | Testes de Segurança                       | SAST, DAST, fuzzing, integração em pipeline                            |
-| T18    | Monitorização Contínua e Alertas          | Deteção de incidentes, alertas em tempo real                           |
-| T19    | Formação, Onboarding e Perfis             | Perfis seguros, segregação, sensibilização                             |
-| T20    | Governança, Revisões e Conformidade       | Revisões de segurança, cláusulas contratuais, aceitação de risco       |
+| Prefixo | Domínio |
+|---------|---------|
+| `AUT` | Autenticação e Identidade |
+| `ACC` | Controlo de Acesso |
+| `LOG` | Registo e Monitorização |
+| `SES` | Sessões e Estado |
+| `VAL` | Validação de Dados |
+| `FIL` | Tratamento de Ficheiros |
+| `ERR` | Gestão de Erros |
+| `CFG` | Configuração Segura |
+| `ENC` | Dados Sensíveis e Criptografia |
+| `PRI` | Dados Pessoais (engenharia) |
+| `API` | Segurança de APIs |
+| `INT` | Mensagens e Integrações |
+| `REQ` | Definição de Requisitos |
+| `DST` | Distribuição de Artefactos |
+| `IDE` | Ferramentas de Desenvolvimento |
 
-> 📌 A seleção dos temas a aplicar é realizada com base na  
+Os domínios de processo e de plataforma (threat modeling, arquitetura, dependências, desenvolvimento, CI/CD, IaC, containers, testes, deploy, operações, formação e governação) têm catálogo próprio no respetivo capítulo, com prefixo próprio ([mapeamento de catálogos](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#mapeamento-de-catalogos)).
+
+> 📌 A seleção dos requisitos a aplicar é feita pelo nível de cada requisito no catálogo e pela  
 > [Matriz de Controlo por Risco](./addon/matriz-controlos-por-risco).
 
 ---
@@ -97,7 +93,7 @@ Cada tema agrupa requisitos com afinidade técnica e operacional, sendo aplicáv
 - Adaptar os requisitos ao **nível de risco e tipo de aplicação**
 - Manter os requisitos em formato **versionado e auditável** (ex.: Markdown, Excel, Jira)
 - Associar requisitos a **critérios de aceitação claros** (ex.: Gherkin, checklists)
-- Identificar requisitos com **tags normalizadas** da taxonomia `SEC-Lx-XXX`
+- Identificar requisitos com **tags normalizadas** da taxonomia `SEC-Lx-DOMINIO-CODIGO`
 - Registar decisões de revisão, alterações e *re-trigger* de análise sempre que o contexto da aplicação mude materialmente
 - Validar os requisitos com base nos critérios definidos na secção de validação
 
@@ -174,8 +170,8 @@ Aplicações com perfis técnicos específicos (ex.: sistemas embebidos, IoT, SC
 | Política                           | Obrigatória | Aplicação           | Conteúdo mínimo esperado                                 |
 |------------------------------------|:-----------:|---------------------|----------------------------------------------------------|
 | [Política de Requisitos de Segurança](/sbd-toe/assets/policies/policy-requisitos-seguranca) | Sim         | Todas as aplicações | Definição, revisão, rastreabilidade, aceitação de risco  |
-| [Política de Estratégia de Testes de Segurança](/sbd-toe/assets/policies/policy-estrategia-testes)    | Sim         | Apps L2/L3          | Critérios, evidência, aceitação, ciclo de revisão        |
-| [Política de Rastreabilidade](/sbd-toe/assets/policies/policy-rastreabilidade)        | Opcional    | Apps críticas       | Mapeamento requisito→controlo→validação, auditoria       |
+| [Política de Estratégia de Testes de Segurança](/sbd-toe/assets/policies/policy-estrategia-testes)    | Sim         | Todas as aplicações (SAST, deteção de segredos e SCA desde L1) | Critérios, evidência, aceitação, ciclo de revisão        |
+| [Política de Rastreabilidade](/sbd-toe/assets/policies/policy-rastreabilidade)        | Sim         | Todas as aplicações (SBOM desde L1; assinatura e proveniência em L2/L3) | Mapeamento requisito→controlo→validação, auditoria       |
 | [Política de Gestão de Exceções](/sbd-toe/assets/policies/policy-gestao-excecoes)     | Sim         | Todas               | Processo formal de justificação, registo e aceitação     |
 
 [📎 Ver detalhe das políticas recomendadas para este capítulo](./policies-relevantes)  

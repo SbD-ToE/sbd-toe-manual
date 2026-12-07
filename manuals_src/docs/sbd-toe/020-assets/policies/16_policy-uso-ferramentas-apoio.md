@@ -59,6 +59,8 @@ A aceitação de sugestões automáticas sem leitura e compreensão do código g
 | Ferramentas aprovadas pela organização | Recomendado | Obrigatório | Obrigatório |
 | Proibição de envio de código confidencial para ferramentas externas | Obrigatório | Obrigatório | Obrigatório |
 
+**Com apetite declarado.** A revisão antes de submeter mantém-se em todos os graus: quem submete revê o que submete. Quando o autor é um agente, é a verificação que corre antes de o agente submeter (gates e verificador distinto do autor). A revisão de código com foco em output GenAI é a regra do apetite AP1, o grau por omissão. Com apetite AP2 ou AP3 declarado e a sua preparação, faz-se por amostragem e por excepção (AP2) ou por verificação independente com amostra revista depois (AP3), fora das classes sensíveis ([anexo de automatismos, «Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-regras)).
+
 ---
 
 ## 5. Aprovação de ferramentas {#5-aprovação-de-ferramentas}

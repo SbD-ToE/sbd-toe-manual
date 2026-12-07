@@ -66,7 +66,7 @@ Contudo, a aceitação **fica condicionada** quando esses mecanismos alteram atr
 - **reduzem a detetabilidade** de erros ou falhas;
 - **diminuem a evidenciabilidade** das decisões;
 - **introduzem não determinismo** relevante;
-- **executam ações com impacto real** sem validação humana obrigatória.
+- **executam ações com impacto real** sem validação humana obrigatória nem a preparação do apetite declarado.
 
 ### ❌ Situações em que a aceitação de risco **não é permitida** {#-situações-em-que-a-aceitação-de-risco-não-é-permitida}
 
@@ -77,6 +77,8 @@ Não é aceitável aceitar risco quando:
 - não existe evidência clara do funcionamento correto dos controlos;
 - o impacto potencial é legal, regulatório ou reputacional significativo;
 - o risco se enquadra em aplicação **L3** e depende exclusivamente de confiança implícita no mecanismo automatizado.
+
+**Revisão humana efectiva** é a revisão do acto (apetite AP1) ou a revisão humana dos critérios e da amostra com a preparação do apetite declarado verificada (AP2, AP3), como define o [anexo de automatismos](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-registo). Uma aplicação com apetite declarado e preparação não cai, só por isso, nesta interdição; a aceitação de risco continua a ser sempre uma decisão humana.
 
 ---
 

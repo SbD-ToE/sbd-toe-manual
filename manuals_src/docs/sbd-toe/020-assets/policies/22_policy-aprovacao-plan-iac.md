@@ -32,6 +32,8 @@ O objetivo desta política é garantir que:
 | Staging | Recomendado | Obrigatório | Obrigatório + dupla aprovação |
 | Produção | Obrigatório | Obrigatório + aprovação formal | Obrigatório + dupla aprovação + assinatura |
 
+**Com apetite declarado.** A aprovação humana de cada plan é a regra do apetite AP1, o grau por omissão. Em AP2 e AP3, declarados com a preparação exigida ([anexo de automatismos, «Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-regras)), um plan que só toca recursos fora das classes sensíveis e passa a política como código aplica-se sem aprovação por plan. A política como código (como no `IAC-009`) passa então a ser condição de preparação em qualquer nível, e a aprovação humana registada é a dessas regras. Ficam sempre em AP1 os plans que tocam identidades e permissões (IAM) ou rede, os que destroem recursos (`destroy`) e a publicação de versões de módulos partilhados (Política 21).
+
 ---
 
 ## 3. Geração do plan {#3-geração-do-plan}
@@ -93,6 +95,8 @@ Em L2/L3, o processo de apply deve implementar separação de funções:
 | Executar o apply em produção | Pipeline (automatizado) | Ser o mesmo que aprovou |
 
 Em L3, nenhuma pessoa individual deve ter permissão de executar unilateralmente um apply em produção - a execução deve ser feita pelo pipeline, condicionada à aprovação registada de pelo menos dois papéis distintos.
+
+Em apetite AP2 ou AP3, a separação mantém-se: quem aprova as regras de política ao abrigo das quais o pipeline aplica não é o autor do IaC nem o executor, e um agente nunca ocupa o papel de quem aprova.
 
 ---
 

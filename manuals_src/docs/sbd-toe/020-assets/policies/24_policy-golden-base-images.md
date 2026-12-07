@@ -109,7 +109,7 @@ O patching consiste em:
 
 1. Actualizar a GBI (nova versão PATCH ou MINOR conforme o caso)
 2. Executar o pipeline de build e scanning da nova versão
-3. Publicar no registo interno após aprovação automática (CI verde) + revisão manual quando aplicável
+3. Publicar no registo interno após passagem nos gates (CI verde) + revisão manual quando aplicável
 4. Notificar as equipas com builds que referenciam a versão afectada
 5. Deprecar a versão anterior (ver secção 7)
 

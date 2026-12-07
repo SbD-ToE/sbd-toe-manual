@@ -68,6 +68,8 @@ A aprovação deve referenciar:
 - [ ] Resultado do gate de segurança pré-release
 - [ ] Ambiente destino
 
+**Com apetite declarado.** A aprovação por deploy é a regra do apetite AP1. Em AP2, a aprovação é a da release, num gate de release. Em AP3, declarado com a preparação exigida, a pipeline promove ao abrigo de critérios pré-aprovados, e a aprovação humana registada é a desses critérios, com a versão, o digest e o resultado dos gates no registo de cada promoção ([anexo de automatismos, «Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-regras)). As acções irreversíveis de facto (§4.1) ficam fora: são classe sensível e seguem esta secção.
+
 ### 4.1 Separação entre automação e autorização irreversível {#41-separação-entre-automação-e-autorização-irreversível}
 
 Ferramentas de automação podem executar deploys, mas não podem autorizar acções irreversíveis sem aprovação humana prévia registada:
@@ -75,6 +77,7 @@ Ferramentas de automação podem executar deploys, mas não podem autorizar acç
 - O pipeline executa mecanicamente o que foi aprovado - não decide
 - A aprovação deve preceder sempre a execução em produção; em staging, só é dispensada nas condições do ponto seguinte
 - Deploys automáticos sem aprovação humana são permitidos em ambientes de desenvolvimento e, quando os gates passam e o staging não tem dados de produção, também em staging
+- Um deploy que o *rollback* automático testado desfaz não é irreversível para este efeito; em apetite AP3, segue a §4 ([«Apetite», classes sensíveis](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis))
 
 ---
 

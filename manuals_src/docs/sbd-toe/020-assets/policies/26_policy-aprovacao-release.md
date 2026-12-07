@@ -46,6 +46,8 @@ O pipeline produz **sinais** - resultados de gates automáticos que informam o e
 
 A promoção a produção requer sempre uma decisão humana nominalmente registada, mesmo quando o gate automático retorna APROVADO. Um "score verde" não é uma aprovação.
 
+**Com apetite declarado.** A decisão por release é a regra dos apetites AP1 e AP2. Em AP3, declarado com a preparação exigida ([anexo de automatismos, «Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-regras)), a decisão humana nominalmente registada é a aprovação dos critérios ao abrigo dos quais a pipeline promove, nos termos da nota do [`CIC-011`](/sbd-toe/sbd-manual/cicd-seguro/addon/catalogo-requisitos-cicd#catálogo-cic---cicd-seguro). Continua a valer a frase anterior: um score verde que não seja um critério pré-aprovado não é aprovação. Nas entidades sujeitas ao DORA, o apetite por omissão é AP2 ([«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-dora)). A aceitação de risco residual e as releases de emergência (§7) são sempre decisões humanas.
+
 ---
 
 ## 4. Alçadas de aprovação por nível {#4-alçadas-de-aprovação-por-nível}

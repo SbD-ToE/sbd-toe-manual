@@ -39,6 +39,16 @@ O objetivo desta política é garantir que:
 | **Alteração de `tools_allowlist` ou *scopes* de agente AI** | Obrigatório + AppSec | Obrigatório + AppSec | Obrigatório + AppSec + GRC |
 | **Mandate de agente AI** (Policy 38) | Aprovação Tech Lead | Aprovação Tech Lead + AppSec | Aprovação Tech Lead + AppSec + GRC; A4 com `CISO` |
 
+**Com apetite declarado.** Esta tabela e as secções seguintes descrevem o apetite AP1, o grau por omissão: um reviewer por alteração. As classes sensíveis ficam sempre aqui, e são definidas num só sítio, o [anexo de automatismos](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis). Desta tabela, entram nelas:
+- autenticação, autorização e sessões;
+- tratamento de dados sensíveis ou PII, quando a alteração muda o tratamento de dados pessoais; as credenciais e os segredos entram pela configuração de segurança;
+- configuração de segurança;
+- IaC com impacto em segurança;
+- integração externa nova;
+- alteração de pipeline, de prompts e ficheiros de agente, de `tools_allowlist` ou *scopes* e de mandatos, que são os critérios, o pipeline e os *guardrails*.
+
+A lógica de negócio não entra. Quando a aplicação declarou apetite AP2 ou AP3 para ela, com a preparação exigida, a revisão de cada PR faz-se como o anexo diz: um humano revê a amostra e as excepções (AP2), ou a verificação independente decide com critérios aprovados e um humano revê depois a amostra (AP3). A proibição da self-review (§5.2) mantém-se: quem escreve nunca verifica, seja pessoa ou agente.
+
 > 📌 **Sobre prompts e *skill files* como código.** Estes artefactos decidem o que o assistente sabe, que *tools* pode invocar e como interage com a organização. Tratamo-los com a mesma disciplina de revisão que aplica-se a código — incluindo *secret scanning* e atenção redobrada a mudanças em `tools_allowlist`/*scopes*. Ver detalhe operacional em [Cap. 06 — Prompts como código](/sbd-toe/sbd-manual/desenvolvimento-seguro/addon/genia-e-seguranca#prompts-como-codigo) e em [Policy 38 — Mandates de Agentes AI](./policy-mandates-agentes).
 
 ---

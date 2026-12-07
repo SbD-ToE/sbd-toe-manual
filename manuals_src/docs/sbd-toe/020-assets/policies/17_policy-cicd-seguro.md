@@ -99,7 +99,7 @@ O pipeline deve implementar separação física ou lógica entre ambientes (dese
 |---|---|---|---|
 | Ambientes separados com credenciais distintas | Recomendado | Obrigatório | Obrigatório |
 | Promoção a staging requer CI verde + gates OK | Recomendado | Obrigatório | Obrigatório |
-| Promoção a produção requer aprovação humana | Obrigatório | Obrigatório | Obrigatório (dupla aprovação) |
+| Promoção a produção requer aprovação humana (em apetite AP3, a dos critérios ao abrigo dos quais a pipeline promove; [«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-regras)) | Obrigatório | Obrigatório | Obrigatório (dupla aprovação) |
 | Promoção a produção usa artefacto imutável do build (não rebuild) | Recomendado (o digest verificado é obrigatório: Política 25 §3) | Obrigatório | Obrigatório |
 | Rollback automático disponível em caso de falha de health check | Recomendado | Obrigatório | Obrigatório |
 

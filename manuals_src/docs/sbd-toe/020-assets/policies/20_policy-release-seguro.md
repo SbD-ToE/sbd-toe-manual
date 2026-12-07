@@ -46,7 +46,7 @@ O pipeline deve incluir um job `release-security-gate` executado antes de qualqu
 - [ ] Produz um relatório de resultado binário: **APROVADO** ou **REJEITADO**
 - [ ] Arquiva o relatório como artefacto imutável da release (ligado à tag/versão)
 
-O gate não substitui a aprovação humana - bloqueia a promoção se os critérios automáticos não forem cumpridos, e fornece evidência para que a aprovação humana seja informada.
+O gate não substitui a aprovação humana - bloqueia a promoção se os critérios automáticos não forem cumpridos, e fornece evidência para que a aprovação humana seja informada. Em apetite AP3, o gate é o critério pré-aprovado e a aprovação humana é a dos critérios (§5.2).
 
 ---
 
@@ -97,7 +97,7 @@ A promoção a produção é automaticamente bloqueada se:
 
 ### 5.2 Aprovação humana {#52-aprovação-humana}
 
-Mesmo quando o gate automático retorna APROVADO, a promoção a produção requer aprovação humana explícita:
+Mesmo quando o gate automático retorna APROVADO, a promoção a produção requer aprovação humana explícita. Em apetite AP3, declarado com a preparação exigida, a aprovação humana é a dos critérios ao abrigo dos quais a pipeline promove ([Política 26 §3](/sbd-toe/assets/policies/policy-aprovacao-release#3-distinção-entre-sinal-automático-e-decisão-humana); [anexo de automatismos, «Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-regras)):
 
 | Nível | Aprovador mínimo | Formato |
 |---|---|---|

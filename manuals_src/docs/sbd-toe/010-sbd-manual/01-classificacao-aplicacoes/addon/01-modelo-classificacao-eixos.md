@@ -126,10 +126,12 @@ Pela mesma razão, a criptografia que a aplicação usa não é um eixo. Usar RS
 |-----------------------------------------------------------------------------------|-----------------|
 | Integração com serviços externos de automação ou IA                                | Avaliar E       |
 | Envio de dados pessoais, regulados ou IP em prompts, contexto ou artefactos        | D ≥ 2           |
-| Execução automática de código, infraestrutura ou decisões sem revisão humana       | I = 3           |
+| Execução automática de código, infraestrutura ou decisões sem revisão humana nem a preparação do apetite declarado | I = 3 |
 | Resultados não determinísticos aceites como evidência final                        | I = 3           |
 
 > 📌 Esta orientação é prescritiva quanto à necessidade de avaliação, não quanto ao resultado final, que deve ser sempre contextual e documentado.
+
+> Uma aplicação que declarou apetite AP2 ou AP3, com a preparação exigida ([anexo de automatismos, «Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite)), não sobe para I = 3 só por isso: a preparação é a revisão que falta à execução automática. A classificação continua a reflectir o impacto real da aplicação.
 
 ---
 

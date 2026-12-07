@@ -93,7 +93,7 @@ A arquitetura deve prever:
 - mecanismos de degradação segura;
 - observabilidade suficiente para detetar desvios.
 
-**Relaciona.** Sem requisito ligável no catálogo actual; materializa `MT-062`.
+**Relaciona.** [`ARC-014`](./catalogo-requisitos-arquitetura#arc-014), operacionalizado pela [US-15](../aplicacao-lifecycle#us-15---identificação-e-governação-de-componentes-não-determinísticos) e pela [US-18](../aplicacao-lifecycle#us-18---padrões-arquitetónicos-para-sistemas-aiml-não-agentic); materializa `MT-062`.
 
 ---
 

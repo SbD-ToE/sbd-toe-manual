@@ -38,6 +38,8 @@ Ver `kpis-governanca.md` - secção "Fundação de portfólio" - para o funil de
 
 Os thresholds são cumulativos: L3 inclui todas as obrigações de L1 e L2.
 
+Os valores-alvo dos indicadores deste addon são escolha do Manual: não vêm de uma norma, e um regime aplicável ou a própria organização pode fixar valores mais exigentes.
+
 **Tipos de indicador:**
 
 | Código | Significado |
@@ -53,9 +55,9 @@ Os thresholds são cumulativos: L3 inclui todas as obrigações de L1 e L2.
 
 | ID | Indicador | Tipo | L1 | L2 | L3 | Dim. T | Período |
 |----|-----------|:----:|:--:|:--:|:--:|:------:|---------|
-| ARC-K01 | % aplicações com threat model documentado, revisto e actualizado no último ciclo de avaliação | Q% | - | ≥ 80% | 100% | T-01 | Semestral / por release major |
+| ARC-K01 | % aplicações com threat model documentado, revisto e actualizado no último ciclo de avaliação | Q% | - | ≥ 80% | 100% | T-01 | Anual (L2) / semestral (L3), e por release major |
 | ARC-K02 | % decisões de arquitectura de segurança com ADR registado e rastreável a requisito ARC canónico | Q% | - | ≥ 70% | ≥ 95% | T-01 | Por release |
-| ARC-K03 | % fluxos de comunicação entre zonas de confiança distintas sem cifra em trânsito (deve tender a zero) | Q% ↓ | - | = 0% | = 0% | T-01 | Trimestral |
+| ARC-K03 | % fluxos de comunicação entre zonas de confiança distintas sem cifra em trânsito (deve tender a zero) | Q% ↓ | = 0% | = 0% | = 0% | T-01 | Trimestral |
 | ARC-K04 | % revisões de arquitectura com participação formal de AppSec antes de entrada em produção | Q% | - | ≥ 80% | 100% | T-01, T-04 | Por release |
 | ARC-K05 | Nível de implementação de defence-in-depth por aplicação (múltiplas camadas de controlo independentes) | Ord | nível 1 | nível 2 | nível 3 | T-06 | Anual |
 | ARC-K06 | % componentes críticos sem isolamento de blast radius documentado e verificado | Q% ↓ | - | ≤ 20% | = 0% | T-01 | Semestral |
@@ -64,7 +66,7 @@ Os thresholds são cumulativos: L3 inclui todas as obrigações de L1 e L2.
 
 ## Definições complementares {#definições-complementares}
 
-**ARC-K01 - Threat model:** considera-se "revisto e actualizado" um threat model que reflecte a arquitectura actual e foi sujeito a revisão formal após a última mudança arquitectural significativa ou no prazo máximo definido pelo ciclo de avaliação do domínio (semestral para L2; por release major para L3). Ferramenta e formato são livres; a evidência é obrigatória.
+**ARC-K01 - Threat model:** considera-se "revisto e actualizado" um threat model que reflecte a arquitectura actual e foi sujeito a revisão formal após a última mudança arquitectural significativa ou no prazo máximo da cadência da Política 08 §11 (anual ou por release major em L2; semestral ou por release major em L3). Ferramenta e formato são livres; a evidência é obrigatória.
 
 **ARC-K02 - ADR rastreável:** um ADR (Architecture Decision Record) é considerado rastreável se identificar o requisito ARC a que responde, o responsável pela decisão, a data e o contexto que a motivou. ADRs sem requisito associado não contam para este indicador.
 
@@ -94,7 +96,7 @@ Os thresholds são cumulativos: L3 inclui todas as obrigações de L1 e L2.
 
 | Documento | Relação |
 |-----------|---------|
-| `addon/01-catalogo-requisitos.md` | Requisitos ARC-001..013 que fundamentam os indicadores |
+| `addon/01-catalogo-requisitos.md` | Requisitos ARC-001..015 que fundamentam os indicadores |
 | `addon/06-rastreabilidade.md` | Modelo de rastreabilidade threat→requisito→ADR→controlo→evidência |
 | `addon/03-excecoes.md` | Desvios aos controlos ARC requerem excepção formal |
 | Cap. 14 `kpis-governanca.md` | Dimensões transversais T-01, T-04, T-06 |

@@ -2,7 +2,7 @@
 id: excecoes
 sidebar_position: 3
 title: Excepções a Requisitos de Arquitectura Segura
-description: Especificidades da gestão de excepções no contexto dos requisitos de arquitectura segura (ARC-001..013)
+description: Especificidades da gestão de excepções no contexto dos requisitos de arquitectura segura (ARC-001..015)
 tags: [exceções, arquitectura, risco, rastreabilidade, adr]
 ---
 
@@ -14,7 +14,7 @@ tags: [exceções, arquitectura, risco, rastreabilidade, adr]
 
 ## Âmbito {#âmbito}
 
-Excepções a requisitos do catálogo de arquitectura: `ARC-001` a `ARC-013`.
+Excepções a requisitos do catálogo de arquitectura: `ARC-001` a `ARC-015`.
 
 ---
 
@@ -49,8 +49,7 @@ Excepções não registadas na matriz de rastreabilidade são tratadas como lacu
 
 ## Alinhamento normativo {#alinhamento-normativo}
 
-- ISO/IEC 27001 A.18.1.4 - aceitação formal de riscos residuais
-- SSDF GV.3 - aprovação de excepções e desvios de processos de segurança
+- ISO/IEC 27001:2022 §6.1.3 f) - aprovação pelos donos do risco e aceitação dos riscos residuais
 - OWASP SAMM Governance - registo e lifecycle de decisões excepcionais
 
 ---
@@ -59,6 +58,6 @@ Excepções não registadas na matriz de rastreabilidade são tratadas como lacu
 
 | Documento | Relação |
 |---|---|
-| `01-catalogo-requisitos.md` | Catálogo ARC-001..013 - requisitos que podem ter excepções |
+| `01-catalogo-requisitos.md` | Catálogo ARC-001..015 - requisitos que podem ter excepções |
 | `06-rastreabilidade.md` | Matriz de rastreabilidade onde a excepção é registada |
 | Cap. 14 - `addon/12-processo-excecoes.md` | Processo canónico de gestão de excepções |

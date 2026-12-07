@@ -31,11 +31,12 @@ Estas políticas:
 
 | Nome da Política                                 | Obrigatória? | Aplicação                                 | Conteúdo mínimo esperado                                                                 |
 |--------------------------------------------------|--------------|--------------------------------------------|--------------------------------------------------------------------------------------------|
-| [Política de Arquitetura Segura](/sbd-toe/assets/policies/policy-arquitetura-segura)                   | ✅ Sim       | Todas as equipas com responsabilidade técnica | Padrões obrigatórios, definição de zonas de confiança, segmentação, requisitos mínimos     |
-| [Política de Aprovação Técnica de Design](/sbd-toe/assets/policies/policy-arquitetura-segura)          | ✅ Sim       | Projetos com impacto da arquitetura            | Processo formal de revisão, papéis e responsabilidades, critérios técnicos de aceitação    |
-| [Política de Documentação e Versionamento Arquitetural](/sbd-toe/assets/policies/policy-arquitetura-segura) | ✅ Sim   | Sistemas com criticidade L2 ou L3            | Regras de diagrama, versão controlada, atualização em alterações estruturais               |
-| [Política de Rastreabilidade Arquitetónica](/sbd-toe/assets/policies/policy-rastreabilidade)        | ✅ Sim       | Projetos sujeitos a controlo ou auditoria    | Mapeamento de requisitos (ARC-00x) → componente → controlo técnico                         |
-| [Política de Exceções Técnicas em Arquitetura](/sbd-toe/assets/policies/policy-gestao-excecoes)     | ✅ Sim       | Sempre que um requisito não for aplicável    | Formulário formal, ciclo de revisão, plano compensatório, validade e owner técnico         |
+| [Política de Arquitetura Segura](/sbd-toe/assets/policies/policy-arquitetura-segura)                   | ✅ Sim       | Todas as equipas com responsabilidade técnica; em L1 na forma simplificada (zonas de confiança, exposição, fronteiras e diagrama) | Padrões obrigatórios, definição de zonas de confiança, segmentação, requisitos mínimos     |
+| [Política de Arquitetura Segura, §9 — Aprovação formal](/sbd-toe/assets/policies/policy-arquitetura-segura#9-aprovação-formal) | ✅ Sim (L2–L3) | Projetos L2–L3 com impacto na arquitetura (`ARC-003`) | Processo formal de revisão, papéis e responsabilidades, critérios técnicos de aceitação    |
+| [Política de Arquitetura Segura, §4 — Baseline e documentação](/sbd-toe/assets/policies/policy-arquitetura-segura#4-baseline-e-documentação-obrigatória) | ✅ Sim   | Todos os sistemas; em L1, o diagrama versionado (`ARC-010`) | Regras de diagrama, versão controlada, atualização em alterações estruturais               |
+| [Política de CI/CD Seguro](/sbd-toe/assets/policies/policy-cicd-seguro)        | ✅ Sim (L3); recomendado em L2 | Projetos com CI/CD | Validação automatizada da topologia no pipeline (`ARC-013`) |
+| [Política de Rastreabilidade e Auditoria](/sbd-toe/assets/policies/policy-rastreabilidade)        | ✅ Sim (L2–L3) | Projetos sujeitos a controlo ou auditoria (`ARC-004`) | Mapeamento de requisitos (`ARC-*`) → componente → controlo técnico                         |
+| [Política de Gestão de Exceções de Segurança](/sbd-toe/assets/policies/policy-gestao-excecoes)     | ✅ Sim       | Sempre que há exceção a um requisito que o nível exige | Formulário formal, ciclo de revisão, plano compensatório, validade e owner técnico         |
 
 ---
 

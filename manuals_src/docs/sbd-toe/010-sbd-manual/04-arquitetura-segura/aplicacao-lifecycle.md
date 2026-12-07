@@ -78,7 +78,7 @@ Como **Arquitetos de Software**, quero definir e versionar princípios de arquit
 **Proporcionalidade por risco.**
 | Nível | Obrigatório? | Ajustes |
 |---|---|---|
-| L1 | Opcional | Princípios mínimos e baseline simplificada |
+| L1 | Sim | Baseline simplificada: zonas de confiança, exposição externa, fronteiras e diagrama versionado (ARC-001, ARC-002, ARC-008, ARC-010); princípios mínimos |
 | L2 | Sim | Princípios completos e baseline formal |
 | L3 | Sim | Princípios completos + revisão independente |
 
@@ -88,8 +88,8 @@ Como **Arquitetos de Software**, quero definir e versionar princípios de arquit
 | Início | Novo projeto / épico estrutural | Arquitetos de Software | Antes do design detalhado |
 
 **Ligações úteis.**
-- 🔗 Cap. 2 - Requisitos de Segurança: `/sbd-manual/requisitos-seguranca/intro`
-- 🔗 Cap. 3 - Threat Modeling: `/sbd-manual/threat-modeling/intro`
+- 🔗 [Cap. 2 - Requisitos de Segurança](/sbd-toe/sbd-manual/requisitos-seguranca/intro)
+- 🔗 [Cap. 3 - Threat Modeling](/sbd-toe/sbd-manual/threat-modeling/intro)
 
 ---
 
@@ -139,8 +139,8 @@ Como **Arquitetos de Software**, quero produzir uma ficha de arquitetura com con
 | Design | Definição de solução | Arquitetos de Software + AppSec Engineer | Antes da implementação |
 
 **Ligações úteis.**
-- 🔗 Catálogo de requisitos arquiteturais (ARC-*): `addon/01-catalogo-requisitos`
-- 🔗 Diagramas/modelos de referência: `addon/04-diagramas-referencia`
+- 🔗 [Catálogo de requisitos arquiteturais (ARC-*)](./addon/catalogo-requisitos-arquitetura)
+- 🔗 [Diagramas/modelos de referência](./addon/diagramas-referencia)
 
 ---
 
@@ -181,7 +181,7 @@ Como **AppSec Engineer**, quero rever formalmente o design arquitetural, para ga
 | Planeamento | Design pronto para implementação | AppSec Engineer | Antes da implementação |
 
 **Ligações úteis.**
-- 🔗 Cap. 3 - Threat Modeling: `/sbd-manual/threat-modeling/intro`
+- 🔗 [Cap. 3 - Threat Modeling](/sbd-toe/sbd-manual/threat-modeling/intro)
 
 ---
 
@@ -224,7 +224,7 @@ Como **Arquitetos de Software**, quero registar decisões arquiteturais (ADR) co
 | Design | Decisão arquitetural relevante | Arquitetos de Software | Antes da implementação |
 
 **Ligações úteis.**
-- 🔗 Decisão e evidência arquitetural (addon): `addon/decisao-evidencia-arquitetural`
+- 🔗 [Decisão e evidência arquitetural (addon)](./addon/decisao-evidencia-arquitetural)
 
 ---
 
@@ -270,7 +270,7 @@ Como **Arquitetos de Software + AppSec Engineer**, quero rever trust boundaries 
 | Contínuo | Revisão periódica das regras de filtragem de rede | DevOps/SRE + Arquitetos de Software | Anual (L1, L2); semestral (L3) (ARC-006) |
 
 **Ligações úteis.**
-- 🔗 Riscos de processo na arquitetura (addon): `addon/riscos-processo-arquitetura`
+- 🔗 [Riscos de processo na arquitetura (addon)](./addon/riscos-processo-arquitetura)
 
 ---
 
@@ -314,7 +314,7 @@ Como **Developer**, quero atualizar a baseline arquitetural quando ocorrem alter
 | Desenvolvimento | Alteração significativa | Developer + Arquitetos de Software | No mesmo sprint |
 
 **Ligações úteis.**
-- 🔗 Cap. 3 - Threat Modeling: `/sbd-manual/threat-modeling/intro`
+- 🔗 [Cap. 3 - Threat Modeling](/sbd-toe/sbd-manual/threat-modeling/intro)
 
 ---
 
@@ -358,7 +358,7 @@ Como **DevOps/SRE + AppSec Engineer**, quero integrar validações automatizáve
 | CI/CD | Alteração com impacto | DevOps/SRE + AppSec Engineer | Em cada build relevante |
 
 **Ligações úteis.**
-- 🔗 Cap. 7 - CI/CD Seguro: `/sbd-manual/cicd-seguro//intro`
+- 🔗 [Cap. 7 - CI/CD Seguro](/sbd-toe/sbd-manual/cicd-seguro/intro)
 
 ---
 
@@ -399,7 +399,7 @@ Como **Product Owner**, quero avaliar impacto no negócio de requisitos e decis�
 | Planeamento | Requisitos/decisões definidas | Product Owner | Antes da priorização de sprint |
 
 **Ligações úteis.**
-- 🔗 Cap. 1 - Classificação / risco: `/sbd-manual/classificacao-aplicacoes/intro`
+- 🔗 [Cap. 1 - Classificação / risco](/sbd-toe/sbd-manual/classificacao-aplicacoes/intro)
 
 ---
 
@@ -442,7 +442,7 @@ Como **Arquitetos de Software + AppSec Engineer**, quero sincronizar arquitetura
 | Design / Alteração | Decisão/alteração significativa | Arquitetos de Software + AppSec Engineer | Antes do release |
 
 **Ligações úteis.**
-- 🔗 Cap. 3 - Threat Modeling: `/sbd-manual/threat-modeling/intro`
+- 🔗 [Cap. 3 - Threat Modeling](/sbd-toe/sbd-manual/threat-modeling/intro)
 
 ---
 
@@ -532,7 +532,7 @@ Como **Arquitetos de Software + DevOps/SRE**, quero manter uma lista de triggers
 **Proporcionalidade por risco.**
 | Nível | Obrigatório? | Ajustes |
 |---|---|---|
-| L1 | Sim | Subconjunto mínimo de triggers |
+| L1 | Recomendado | Subconjunto mínimo de triggers; o diagrama mantém-se atualizado nas alterações estruturais (ARC-010, US-06) |
 | L2 | Sim | Conjunto completo |
 | L3 | Sim | Conjunto completo + deteção/alertas quando viável |
 
@@ -540,6 +540,10 @@ Como **Arquitetos de Software + DevOps/SRE**, quero manter uma lista de triggers
 | Fase | Trigger | Responsável | SLA |
 |---|---|---|---|
 | Contínuo | Trigger arquitetural | Arquitetos de Software + DevOps/SRE | Dentro do sprint corrente (ou SLA definido) |
+
+**Ligações úteis.**
+- 🔗 [Validação arquitetural](./addon/validacao-arquitetural)
+- 🔗 [`ARC-009` e `ARC-010` no catálogo](./addon/catalogo-requisitos-arquitetura)
 
 ---
 
@@ -583,7 +587,7 @@ Como **QA + AppSec Engineer + Arquitetos de Software**, quero executar um gate a
 | Release / Go-live | Preparação de release | QA + AppSec + Arquitetura | Antes da entrada em produção |
 
 **Ligações úteis.**
-- 🔗 Critérios e evidência arquitetural (addon): `addon/decisao-evidencia-arquitetural`
+- 🔗 [Critérios e evidência arquitetural (addon)](./addon/decisao-evidencia-arquitetural)
 
 ---
 
@@ -626,7 +630,7 @@ Como **Arquitetos de Software**, quero manter um catálogo versionado de padrõe
 | Design | Novo projeto / alteração estrutural | Arquitetos de Software + AppSec Engineer | Antes da ficha de solução |
 
 **Ligações úteis.**
-- 🔗 Diagramas/modelos: `addon/04-diagramas-referencia`
+- 🔗 [Diagramas/modelos](./addon/diagramas-referencia)
 - 🔗 Padrão [Ponto de troca criptográfico](./recomendacoes-avancadas#ponto-de-troca-criptografico): candidato natural ao catálogo, com diagrama, requisitos aplicáveis, anti-padrões e verificação
 
 ---
@@ -671,7 +675,7 @@ Como **Gestão Executiva/CISO + Arquitetos de Software**, quero estabelecer um p
 | Release / Go-live | Release L3 | Gestão/CISO + Revisores definidos | SLA interno (ex.: ≥ 2 semanas antes) |
 
 **Ligações úteis.**
-- 🔗 Cap. 14 - Governação: `/cap14/intro`
+- 🔗 [Cap. 14 - Governação](/sbd-toe/sbd-manual/governanca-contratacao/intro)
 
 ---
 
@@ -725,8 +729,8 @@ Como **Arquitetos de Software + AppSec Engineer**, quero identificar e governar 
 | Design / Revisão | Introdução ou alteração de componente não determinístico | Arquitetos de Software + AppSec Engineer | Antes da aprovação do design |
 
 **Ligações úteis.**
-- 🔗 Cap. 3 - Threat Modeling  
-- 🔗 Requisitos de arquitectura aplicáveis à arquitetura
+- 🔗 [Cap. 3 - Threat Modeling](/sbd-toe/sbd-manual/threat-modeling/intro)
+- 🔗 [Catálogo de requisitos de arquitetura (`ARC-014`)](./addon/catalogo-requisitos-arquitetura#arc-014)
 
 ---
 
@@ -737,7 +741,7 @@ A US-15 cobre *componentes não determinísticos* em geral (modelos preditivos, 
 
 :::userstory
 **História.**
-Como **Software Architect** e **AppSec Engineer**, quero validar que a arquitectura do sistema cumpre integralmente [`ARC-015`](/sbd-toe/sbd-manual/arquitetura-segura/addon/catalogo-requisitos-arquitetura#arc-015) (identidade dedicada, *least privilege* per-tool, *intent declaration*, aprovação humana *out-of-band*, *kill-switch* exercitado, audit completo por *tool invocation*) **antes** de aprovar a operação de um agente AI em A2 ou superior, para evitar que problemas estruturais sejam descobertos só quando já tiveram efeito em produção.
+Como **Arquitetos de Software** e **AppSec Engineer**, quero validar que a arquitectura do sistema cumpre integralmente [`ARC-015`](/sbd-toe/sbd-manual/arquitetura-segura/addon/catalogo-requisitos-arquitetura#arc-015) (identidade dedicada, *least privilege* per-tool, *intent declaration*, aprovação humana *out-of-band*, *kill-switch* exercitado, audit completo por *tool invocation*) **antes** de aprovar a operação de um agente AI em A2 ou superior, para evitar que problemas estruturais sejam descobertos só quando já tiveram efeito em produção.
 
 **Critérios de aceitação (BDD).**
 - **Dado** que um agente AI vai operar em A2+
@@ -750,11 +754,11 @@ Como **Software Architect** e **AppSec Engineer**, quero validar que a arquitect
   **Quando** se pretende activar A3 ou A4
   **Então** o exercício é executado em sandbox/staging com cronómetro e *log* arquivado antes da activação
 
-**Critérios de aceitação (DoD).**
+**Checklist.**
 - [ ] **Identidade dedicada** — agente tem *workload identity* efémera (OIDC) por ambiente; sem reuso de credenciais humanas; TTL ≤ 1h
 - [ ] **Scope mínimo per-tool** — cada *tool* na *allowlist* com argumentos limitados ao necessário; etiquetada `read`/`write`/`destructive`/`external`
 - [ ] **Intent declaration** — mecanismo ([`REQ-AGN-004`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#req-agn)) emite *intent event* estruturado antes de cada *tool call* destrutivo, com schema mínimo: `agent_id`, `mandate_ref`, `tool`, `args`, `intent`, `expected_outcome`, `risk_self_assessment`
-- [ ] **Aprovação out-of-band** — canal independente do canal do agente (Slack approval com 2FA, GitHub review, webhook assinado, *push notification*); ataques de *prompt injection* no canal principal não conseguem aprovar; em A3 e A4, a aprovação por acção é substituída como na [Política 16 §11.2](/sbd-toe/assets/policies/policy-uso-ferramentas-apoio#112-regras-operacionais-para-a2)
+- [ ] **Aprovação out-of-band** — canal independente do canal do agente (aprovação numa ferramenta de mensagens com 2FA, revisão no repositório, webhook assinado, notificação *push*); ataques de *prompt injection* no canal principal não conseguem aprovar; em A3 e A4, a aprovação por acção é substituída como na [Política 16 §11.2](/sbd-toe/assets/policies/policy-uso-ferramentas-apoio#112-regras-operacionais-para-a2)
 - [ ] **Kill-switch operacional** — revogação de credenciais + terminação de *runtime* + isolamento de *namespace* + alerta on-call; exercitado em sandbox/staging com cadência registada (trimestral A3; mensal A4)
 - [ ] **Audit completo per-tool** — *event* estruturado com `timestamp`, `agent_id`, `session_id`, `mandate_ref`, `autonomy_level`, `tool`, `tool_version`, `args` (PII e segredos redactados), `intent_event_ref`, `outcome`, `external_effect`; integrado com observabilidade do Cap. 12
 - [ ] *Threat model* do agente (US-11 do Cap. 03) referenciado e *mitigations* mapeadas a este checklist
@@ -771,9 +775,9 @@ Como **Software Architect** e **AppSec Engineer**, quero validar que a arquitect
 **Proporcionalidade por risco.**
 | Nível | Obrigatório? | Ajustes |
 |---|---|---|
-| L1 | A2+ tipicamente fora de produção; revisão simplificada quando aplicável | Checklist [`ARC-015`](/sbd-toe/sbd-manual/arquitetura-segura/addon/catalogo-requisitos-arquitetura#arc-015) essencial; *kill-switch* exercitado anualmente, recomendado; obrigatório quando um agente A2+ age em produção com apetite AP2 ou AP3 ([invariante 3](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-invariantes)) |
-| L2 | Obrigatório para A2+ | Checklist [`ARC-015`](/sbd-toe/sbd-manual/arquitetura-segura/addon/catalogo-requisitos-arquitetura#arc-015) completa; *kill-switch* exercitado trimestralmente (A3) |
-| L3 | Obrigatório para A2+; A3/A4 com revisão independente do AppSec Engineer | Checklist [`ARC-015`](/sbd-toe/sbd-manual/arquitetura-segura/addon/catalogo-requisitos-arquitetura#arc-015) completa + revisão independente; A4 com assinatura formal do `CISO` no *mandate*; *kill-switch* exercitado mensalmente (A4) |
+| L1 | Sim, só quando um agente A2+ opera em produção com apetite AP2 ou AP3 declarado; fora disso, recomendado | Revisão simplificada; checklist [`ARC-015`](/sbd-toe/sbd-manual/arquitetura-segura/addon/catalogo-requisitos-arquitetura#arc-015) essencial; *kill-switch* exercitado anualmente, recomendado; obrigatório quando um agente A2+ age em produção com apetite AP2 ou AP3 ([invariante 3](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-invariantes)) |
+| L2 | Sim (A2+) | Checklist [`ARC-015`](/sbd-toe/sbd-manual/arquitetura-segura/addon/catalogo-requisitos-arquitetura#arc-015) completa; *kill-switch* exercitado trimestralmente (A3) |
+| L3 | Sim (A2+) | Checklist [`ARC-015`](/sbd-toe/sbd-manual/arquitetura-segura/addon/catalogo-requisitos-arquitetura#arc-015) completa; A3/A4 com revisão independente do AppSec Engineer; A4 com assinatura formal do `CISO` no *mandate*; *kill-switch* exercitado mensalmente (A4) |
 
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
@@ -891,7 +895,7 @@ Um algoritmo que hoje é seguro vai um dia deixar de o ser, e a pergunta de arqu
 
 :::userstory
 **História.**
-Como **Software Architect**, com o **Developer**, quero que cada função criptográfica material tenha um ponto de troca identificado e, em L3, que a troca de algoritmo seja demonstrada por teste, incluindo as interfaces e os dados guardados que dependem dele, para que trocar um mecanismo seja uma alteração delimitada.
+Como **Arquitetos de Software**, com o **Developer**, quero que cada função criptográfica material tenha um ponto de troca identificado e, em L3, que a troca de algoritmo seja demonstrada por teste, incluindo as interfaces e os dados guardados que dependem dele, para que trocar um mecanismo seja uma alteração delimitada.
 
 **Critérios de aceitação (BDD).**
 - **Dado** uma aplicação L2 ou L3
@@ -923,7 +927,7 @@ Como **Software Architect**, com o **Developer**, quero que cada função cripto
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
 |------|---------|-------------|-----|
-| Design / Revisão | Introdução ou alteração de função criptográfica material | Software Architect + AppSec Engineer | Antes da aprovação do design |
+| Design / Revisão | Introdução ou alteração de função criptográfica material | Arquitetos de Software + AppSec Engineer | Antes da aprovação do design |
 | Validação | Preparação de release com alteração criptográfica, ou revisão anual da lista de primitivas (L3) | Developer + AppSec Engineer | Antes da promoção |
 
 **Ligações úteis.** [Padrão: Ponto de troca criptográfico](./recomendacoes-avancadas#ponto-de-troca-criptografico) · [`ENC-003`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc) · [Lista de referência de primitivas](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-referencia-primitivas) · [Cap. 02 US-22 — exposição criptográfica](/sbd-toe/sbd-manual/requisitos-seguranca/aplicacao-lifecycle#us-22)
@@ -938,7 +942,7 @@ Tudo o que entra no contexto de um modelo pode mudar o que ele faz, venha do uti
 
 :::userstory
 **História.**
-Como **Software Architect**, com o **AppSec Engineer**, quero que todas as fontes de conhecimento de um agente ou de um componente de IA entrem no contexto pela mesma fronteira de confiança, e que a memória entre sessões seja governada como um armazém de dados, para que nenhuma fonte dê a conteúdo de terceiros a autoridade de uma instrução.
+Como **Arquitetos de Software**, com o **AppSec Engineer**, quero que todas as fontes de conhecimento de um agente ou de um componente de IA entrem no contexto pela mesma fronteira de confiança, e que a memória entre sessões seja governada como um armazém de dados, para que nenhuma fonte dê a conteúdo de terceiros a autoridade de uma instrução.
 
 **Critérios de aceitação (BDD).**
 - **Dado** um sistema com um componente de IA que recupera conteúdo ou invoca ferramentas
@@ -973,7 +977,7 @@ Como **Software Architect**, com o **AppSec Engineer**, quero que todas as fonte
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
 |------|---------|-------------|-----|
-| Design | Componente de IA novo, ou fonte de conhecimento nova | Software Architect | Antes da implementação |
+| Design | Componente de IA novo, ou fonte de conhecimento nova | Arquitetos de Software | Antes da implementação |
 | Alteração | Mudança numa fonte de conhecimento ou na memória do agente | AppSec Engineer | Antes de entrar em produção |
 
 **Ligações úteis.** [Fontes de conhecimento do agente](./recomendacoes-avancadas#rag-patterns) · [`ARC-014`](./addon/catalogo-requisitos-arquitetura#arc-014) · [Cap. 10, *eval suites*](/sbd-toe/sbd-manual/testes-seguranca/addon/ia-nos-testes#c5-eval-suites)
@@ -998,6 +1002,12 @@ Como **Software Architect**, com o **AppSec Engineer**, quero que todas as fonte
 | `checklist-arquitetura.md` | US-12 | Gate + aprovações |
 | `modelos-referencia.md` | US-13 | Catálogo + changelog |
 | `governance-checklist-l3.md` | US-14 | Parecer formal |
+| `solution-architecture.md` (componentes não determinísticos) + `decision-evidence.md` | US-15 | Identificação, controlos e decisão |
+| `arc-015-review.md` | US-16 | Checklist `ARC-015` + log do exercício de *kill-switch* |
+| `ci-architecture-report.*` (segregação e topologia) | US-17 | Output do job + registo de bloqueio/remediação |
+| `solution-architecture.md` (trust boundaries AI/ML) | US-18 | DFD versionado + proveniência de modelos/datasets |
+| ADR com o ponto de troca criptográfico | US-19 | Resultado do teste de troca (L3) |
+| Ficha de solução com fontes de conhecimento e memória | US-20 | Regras de memória + casos da *eval suite* |
 
 ---
 
@@ -1005,7 +1015,7 @@ Como **Software Architect**, com o **AppSec Engineer**, quero que todas as fonte
 
 | Nível | Aplicação de práticas de Arquitetura Segura |
 |---|---|
-| L1 | Zonas de confiança, exposição externa justificada, isolamento de domínios sensíveis e controlos nas fronteiras (ficha simplificada); diagramas versionados; princípios mínimos; decisões (ADR) apenas para alto impacto; gate simplificado quando aplicável; triggers mínimos; fontes de conhecimento e memória dos agentes recomendadas (US-20) |
+| L1 | Zonas de confiança, exposição externa justificada, isolamento de domínios sensíveis e controlos nas fronteiras (ficha simplificada); diagramas versionados; princípios mínimos; decisões (ADR) apenas para alto impacto; gate simplificado quando aplicável; triggers mínimos recomendados, com o diagrama sempre atualizado (ARC-010); fontes de conhecimento e memória dos agentes recomendadas (US-20) |
 | L2 | Princípios completos; ficha detalhada; revisão formal; ADR para decisões significativas; exceções formais; validações automatizáveis quando aplicável; sincronização com threat modeling; ponto de troca de cada função criptográfica material em ADR; fontes de conhecimento dos agentes numa fronteira de confiança única, e memória entre sessões governada como armazém de dados (US-20) |
 | L3 | Cobertura integral; segregação de funções; evidência reforçada; governação formal; gates rigorosos; revisão independente quando aplicável; disciplina de “arquitetura viva”; troca de algoritmo demonstrada por teste; fontes de conhecimento e memória dos agentes como em L2 (US-20) |
 

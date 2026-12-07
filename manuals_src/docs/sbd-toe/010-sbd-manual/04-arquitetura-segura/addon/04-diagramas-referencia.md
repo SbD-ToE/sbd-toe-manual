@@ -28,8 +28,12 @@ Cada modelo está associado a:
 ### ✔️ Requisitos aplicáveis {#️-requisitos-aplicáveis}
 
 - `ARC-001` (Zonas de confiança identificadas e documentadas)
-- `ARC-007` (Padrões de arquitectura reutilizáveis e aprovados)
+- `ARC-002` (Exposição externa minimizada e justificada)
+- `ARC-006` (Controlos técnicos de isolamento entre domínios sensíveis)
+- `ARC-008` (Fluxos de dados entre zonas de confiança protegidos)
 - `ARC-010` (Diagramas de arquitectura versionados e acessíveis)
+
+O uso de padrões aprovados (`ARC-007`) é recomendado em L1 e exigido a partir de L2.
 
 ### 🔑 Ameaças mitigadas {#-ameaças-mitigadas}
 
@@ -70,7 +74,7 @@ Cada modelo está associado a:
                  [Auth Service]
 ```
 
-> ✅ Requer validação técnica formal (ARC-005) e revisão de threat modeling (ARC-010).
+> ✅ Requer revisão de arquitetura formal (ARC-003) e threat modeling dos fluxos críticos (ARC-005).
 
 ---
 
@@ -84,7 +88,7 @@ Cada modelo está associado a:
 
 ### ✔️ Requisitos aplicáveis {#️-requisitos-aplicáveis-2}
 
-- Todos os requisitos ARC-001 a ARC-013
+- Todos os requisitos ARC-001 a ARC-013, e ARC-014 e ARC-015 quando há componentes de IA ou agentes
 
 ### 🔑 Ameaças mitigadas {#-ameaças-mitigadas-2}
 
@@ -97,7 +101,7 @@ Cada modelo está associado a:
                             --> [Backend Pod] --> [Data Services]
 ```
 
-> ✅ Este modelo exige aplicação completa do capítulo, incluindo segmentação entre ambientes (ARC-011), aprovação formal (ARC-012), validação automática de topologia (ARC-013) e rastreabilidade integral (ARC-008).
+> ✅ Este modelo exige aplicação completa do capítulo, incluindo segmentação entre ambientes (ARC-011), aprovação formal (ARC-012), validação automática de topologia (ARC-013) e fluxos protegidos em cada fronteira de confiança (ARC-008).
 
 ---
 
@@ -108,6 +112,6 @@ Cada modelo está associado a:
 - Validar anualmente e associar a projetos reais como referência
 - Incluir no catálogo os padrões transversais que não dependem da topologia, como o [Ponto de troca criptográfico](../recomendacoes-avancadas#ponto-de-troca-criptografico) para a agilidade criptográfica
 
-> Estes modelos não substituem o design específico de cada aplicação, mas constituem **padrões mínimos obrigatórios a validar** em função do nível de risco.
+> Estes modelos não substituem o design específico de cada aplicação, mas constituem **padrões de referência a validar**, com os requisitos que o nível de risco da aplicação exige.
 
 ---

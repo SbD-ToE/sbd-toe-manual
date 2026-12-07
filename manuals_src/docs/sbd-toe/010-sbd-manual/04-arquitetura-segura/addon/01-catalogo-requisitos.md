@@ -1,7 +1,7 @@
 ---
 id: catalogo-requisitos-arquitetura
 title: Catálogo de Requisitos de Arquitectura Segura
-description: Catálogo canónico de requisitos de segurança estruturais e de design (ARC-001 a ARC-013), organizados por nível de risco, com critérios de aceitação para revisão de arquitectura, ADRs e auditorias técnicas.
+description: Catálogo canónico de requisitos de segurança estruturais e de design (ARC-001 a ARC-015), organizados por nível de risco, com critérios de aceitação para revisão de arquitectura, ADRs e auditorias técnicas.
 requirement_class: dominio
 tags: [tipo:catalogo, classe:dominio, tema:arquitetura, ARC, rastreabilidade, L1, L2, L3, threat-modeling, zonas-de-confianca, ADR, auditoria]
 sidebar_position: 1

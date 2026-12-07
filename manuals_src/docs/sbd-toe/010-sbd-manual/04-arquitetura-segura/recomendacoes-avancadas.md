@@ -20,11 +20,11 @@ Este documento complementa as práticas fundamentais do capítulo com recomenda�
 |------------------------------------------------------|------------------------------------------------|------------------------|
 | Adotar o princípio de Zero Trust entre microserviços  | Reduz risco de lateral movement                | ARC-002, ARC-006       |
 | Aplicar OPA ou rego para enforcement dinâmico        | Governa políticas de acesso da arquitetura       | ARC-001, ARC-008       |
-| Usar sidecars para segurança e comunicação interservice | Cria controlo de rede e logging distribuído   | ARC-002, ARC-003       |
-| Aplicar segmentação em ambiente de CI/CD             | Garante que a execução reflete o desenho arquitetónico | ARC-004, ARC-007 |
+| Usar sidecars para segurança e comunicação interservice | Cria controlo de rede e logging distribuído   | ARC-006, ARC-008       |
+| Aplicar segmentação em ambiente de CI/CD             | Garante que a execução reflete o desenho arquitetónico | ARC-011, ARC-013 |
 | Integrar threat modeling em stories e epics          | Deteta falhas antes do desenho detalhado       | ARC-005, ARC-010       |
-| Formalizar ADRs para todas as decisões de arquitetura  | Melhora auditabilidade e revisão futura        | ARC-004, ARC-011       |
-| Validar consistência entre arquitetura e SBOMs       | Garante que o SBOM reflete a arquitetura planeada | ARC-006, ARC-007       |
+| Formalizar ADRs para todas as decisões de arquitetura  | Melhora auditabilidade e revisão futura        | ARC-004                |
+| Validar consistência entre arquitetura e SBOMs       | Garante que o SBOM reflete a arquitetura planeada | ARC-010; `DEP-001` (Cap. 05) |
 
 ---
 
@@ -46,13 +46,13 @@ Este documento complementa as práticas fundamentais do capítulo com recomenda�
 - Plataformas com alto volume de integração externa
 - Organizações com função de arquitetura ou segurança dedicada
 
-> 🧭 Estas recomendações alinham com os níveis mais elevados de maturidade em SAMM, SSDF e DSOMM.
+> 🧭 Estas recomendações correspondem aos níveis mais elevados de maturidade do SAMM e do DSOMM; o SSDF não define níveis de maturidade.
 
 ---
 
 ## 🤖 Padrões arquitetónicos para sistemas AI/ML {#ai-ml}
 
-Sistemas que integram componentes de inteligência artificial — LLMs em interface conversacional, modelos preditivos, sistemas de retrieval-augmented generation (RAG), agentes autónomos com tool invocation — introduzem padrões arquitetónicos com superfícies de ataque qualitativamente distintas das aplicações tradicionais. As recomendações nesta secção complementam (não substituem) ARC-001..ARC-013 e operacionalizam o requisito [ARC-014](./addon/catalogo-requisitos-arquitetura#arc-014).
+Sistemas que integram componentes de inteligência artificial — LLMs em interface conversacional, modelos preditivos, sistemas de retrieval-augmented generation (RAG), agentes autónomos com tool invocation — introduzem padrões arquitetónicos com superfícies de ataque qualitativamente distintas das aplicações tradicionais. As recomendações nesta secção complementam (não substituem) ARC-001..ARC-013 e operacionalizam os requisitos [ARC-014](./addon/catalogo-requisitos-arquitetura#arc-014) e [ARC-015](./addon/catalogo-requisitos-arquitetura#arc-015).
 
 ### Trust zones em arquitecturas AI/ML {#trust-zones-em-arquitecturas-aiml}
 
@@ -66,7 +66,7 @@ Componentes AI/ML introduzem três classes de fronteira de confiança que devem 
 
 ### Boundary controls para prompt injection {#boundary-controls-para-prompt-injection}
 
-Prompt injection é a vulnerabilidade arquitectónica mais comum em aplicações LLM. Controlos arquitectónicos relevantes:
+A prompt injection ocupa a primeira posição do OWASP Top 10 for LLM Applications 2025 (LLM01:2025). Controlos arquitectónicos relevantes:
 
 - **Separar canalmente** system prompt (configuração da aplicação) de user input (dados não confiáveis) — usar mensagens estruturadas (ex: roles `system`/`user`/`assistant`) em vez de string concatenation
 - **Tratar todo conteúdo retrieval-augmented como user-level untrusted** — em sistemas RAG, documentos retornados são dados externos; aplicar mesmos controlos que ao input directo do utilizador (`AML.T0051.001` Indirect Prompt Injection)
@@ -144,7 +144,7 @@ Cada *tool call* gera um *audit event* estruturado — não basta logar "agente 
 - `outcome`: success / failure / timeout / rejected_by_gate; payload de retorno (resumido)
 - `external_effect`: se o tool afectou sistema externo, qual e como (URL, recurso, mudança de estado)
 
-Estes eventos alimentam directamente a observabilidade do Cap. 12 (a aterrar na v1.6.0 — `REQ-MON-AI-*`) e a evidência de auditoria operacional periódica (Cap. 14).
+Estes eventos alimentam directamente a observabilidade do Cap. 12 ([`OPS-012`](/sbd-toe/sbd-manual/monitorizacao-operacoes/addon/catalogo-requisitos-operacoes#ops-012)) e a evidência de auditoria operacional periódica (Cap. 14).
 
 > 🧭 Tudo o que descrevemos nesta secção é especialização do que já praticamos para identidades não-humanas tradicionais. Se a equipa já tem maturidade em OIDC + scope mínimo + audit por invocação, falta-lhe apenas reconhecer o agente como mais um *principal* a passar pelo mesmo crivo — e adicionar *intent declaration* e *kill-switch* exercitado, que são as duas peças genuinamente novas.
 
@@ -240,7 +240,7 @@ A *eval suite* (Cap. 10 §C5) ganha em RAG uma camada própria:
 - ***Adversarial documents corpus*** — documentos com tentativas conhecidas de *indirect prompt injection* devem ser detectados ou neutralizados sem alterar o comportamento do modelo.
 - ***Cross-namespace isolation*** — query do utilizador A nunca retorna chunks do namespace de B.
 
-Para sistemas A2+ que invocam *tools* a partir de contexto RAG, esta camada da *eval suite* é obrigatória — porque o vector de ataque mais comum em produção é precisamente *"documento envenenado leva o agente a invocar tool destrutiva"*.
+Para sistemas A2+ que invocam *tools* a partir de contexto RAG, esta camada da *eval suite* é obrigatória — porque a prompt injection indirecta (LLM01:2025) inclui precisamente o caso *"documento envenenado leva o agente a invocar tool destrutiva"*.
 
 > 🧭 RAG vê-se frequentemente como "apenas adicionar contexto ao prompt". Tecnicamente é mais do que isso: introduz uma nova fronteira de confiança (`retrieved_context`) que tem o mesmo poder de manipular o modelo que o input do utilizador, mas chega por um canal que parece interno. É essa assimetria que torna RAG seguro um problema arquitectónico distinto.
 
@@ -350,7 +350,7 @@ Na compra, o fornecedor declara como se troca o mecanismo da raiz de confiança 
 
 ### Um exemplo: frota de contadores inteligentes {#caso-pratico-contadores-inteligentes}
 
-O problema deste exemplo repete-se em muitos sectores, e as [outras situações](#outras-situacoes-mesmo-problema) vêm logo a seguir. Uma empresa de distribuição de energia tem uma frota de contadores inteligentes, e cada contador fica no terreno 15 a 20 anos. O exemplo mostra a avaliação do [`ENC-010`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc) e as três capacidades, preparação, agilidade e resiliência ([explicadas aqui](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-referencia-primitivas#preparação-agilidade-e-resiliência)).
+O problema deste exemplo repete-se em muitos sectores, e as [outras situações](#outras-situacoes-mesmo-problema) vêm logo a seguir. Uma empresa de distribuição de energia tem uma frota de contadores inteligentes, e cada contador fica muitos anos no terreno. O exemplo mostra a avaliação do [`ENC-010`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc) e as três capacidades, preparação, agilidade e resiliência ([explicadas aqui](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-referencia-primitivas#preparação-agilidade-e-resiliência)).
 
 Ficam no âmbito as aplicações que gerem os equipamentos (o sistema central de contadores, o servidor de actualização de *firmware* e as aplicações SCADA) e o *firmware* assinado, como artefacto de software. A rede OT e a PKI da organização ficam fora do âmbito do Manual. As normas de protocolo do sector, como a IEC 62351 (segurança de protocolos como o IEC 61850 e o DNP3), e o OCPP e a ISO 15118 nos carregadores de veículos eléctricos, dizem como cada protocolo usa a criptografia, e o Manual não lhes acrescenta obrigações.
 

@@ -79,4 +79,4 @@ Capacitar developers para:
 
 ---
 
-> ✅ A aprendizagem consolidada sobre revisão segura de código reduz significativamente a introdução de vulnerabilidades e acelera a maturidade das equipas técnicas.
+> ✅ A revisão segura de código, aprendida e praticada, ajuda a evitar a introdução de vulnerabilidades e a acelerar a maturidade das equipas técnicas.

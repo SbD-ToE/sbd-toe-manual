@@ -68,7 +68,7 @@ São abordagens centradas na **experiência prática**, que ligam conhecimento �
 | 🛠️ Formato        | Sessões regulares com revisões coletivas (30–45 min)                     |
 | 💡 Recomendações  | PRs reais com boas práticas e erros comuns                               |
 
-> Baixa fricção, altamente eficaz. Pode integrar a sprint review.
+> Tem pouca fricção e pode integrar a sprint review.
 
 ---
 
@@ -125,10 +125,10 @@ São abordagens centradas na **experiência prática**, que ligam conhecimento �
 
 | Documento                         | Relevância                                       |
 |-----------------------------------|--------------------------------------------------|
-| `03-programa-champions.md`        | Champions como facilitadores                     |
-| `01-catalogo-formativo.md`        | Técnicas alinhadas com os temas de formação      |
-| `15-aplicacao-lifecycle.md`       | Aplicação contínua destas técnicas nos rituais   |
-| `90-indicadores-metricas.md`      | Avaliação do impacto e adesão às técnicas        |
+| [Programa de Security Champions](/sbd-toe/sbd-manual/formacao-onboarding/addon/programa-champions) | Champions como facilitadores |
+| [Catálogo de Formação por Perfil Técnico](/sbd-toe/sbd-manual/formacao-onboarding/addon/catalogo-formativo) | Técnicas alinhadas com os temas de formação |
+| [Aplicação no ciclo de vida](/sbd-toe/sbd-manual/formacao-onboarding/aplicacao-lifecycle) | Aplicação contínua destas técnicas nos rituais |
+| [Indicadores e Métricas de Formação em Segurança](/sbd-toe/sbd-manual/formacao-onboarding/addon/indicadores-metricas) | Avaliação do impacto e adesão às técnicas |
 
 ---
 

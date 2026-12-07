@@ -15,13 +15,13 @@ sidebar_position: 0
 
 Este catálogo cobre os **requisitos de formação e onboarding de segurança** — os controlos que garantem que as pessoas que constroem, operam e mantêm sistemas têm a competência necessária para fazê-lo com segurança, e que essa competência é verificável.
 
-A formação não é um benefício opcional: é um controlo organizacional com impacto directo na superfície de ataque. As vulnerabilidades mais prevalentes — injecção, autenticação fraca, gestão de segredos, configuração insegura — são, em grande parte, consequência de lacunas de competência rastreáveis a ausência de formação proporcional ao risco.
+A formação não é um benefício opcional: é um controlo organizacional com impacto directo na superfície de ataque. Várias das vulnerabilidades mais prevalentes — injecção, autenticação fraca, gestão de segredos, configuração insegura — resultam de erros que a formação proporcional ao risco ajuda a evitar.
 
 Os requisitos TRN são verificáveis: a existência de trilhos formativos definidos, de evidência de onboarding validado, de conteúdo actualizado e de KPIs recolhidos são factos auditáveis. A ausência de evidência equivale a ausência de controlo.
 
 Para o mapeamento completo de todos os catálogos de requisitos do SbD-ToE por domínio técnico, prefixo canónico e responsável, consultar [Cap. 02 - Mapeamento de Catálogos](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#mapeamento-de-catalogos).
 
-> **Sobre a curadoria:** Consolidado a partir de NIST SSDF, NIST SP 800-30, ISO/IEC 27001, ISO/IEC 27005, OWASP SAMM v2.1, OWASP DSOMM, BSIMM13 e práticas de governação aplicacional orientadas a risco. Deve ser adaptado ao modelo organizacional de risco, mas sem perder a rastreabilidade para L1, L2 e L3.
+> **Sobre a curadoria:** Consolidado a partir de NIST SSDF, ISO/IEC 27001, OWASP SAMM v2.1, OWASP DSOMM, BSIMM13 e práticas de governação aplicacional orientadas a risco. Deve ser adaptado ao modelo organizacional de risco, mas sem perder a rastreabilidade para L1, L2 e L3.
 
 Para instanciação em projecto e nomenclatura operacional (`SEC-Lx-TRN-CODIGO`), ver [Taxonomia e Rastreabilidade](/sbd-toe/sbd-manual/requisitos-seguranca/addon/taxonomia-rastreabilidade).
 
@@ -66,7 +66,7 @@ Requisitos que garantem que a competência de segurança das equipas é proporci
 - **TRN-006**: O versionamento do conteúdo formativo serve dois propósitos: permite rastrear o que cada colaborador aprendeu em que momento (relevante em incidentes — "a boa prática estava a ser ensinada?") e garante que o conteúdo reflecte o estado actual das ameaças e políticas.
 - **TRN-007**: A equivalência de onboarding para terceiros é frequentemente negligenciada em favor da velocidade de onboarding. O critério de proporcionalidade ao perfil de acesso é o calibrador correcto: um contratado com acesso de leitura a repositórios não críticos não requer o mesmo nível de onboarding que um parceiro com acesso a pipelines de produção L3.
 - **TRN-008**: O programa de Security Champions é o mecanismo de escala de AppSec sem a necessidade de crescer a equipa centralizada proporcionalmente ao número de projectos. O Champion é um multiplicador — mas a sua eficácia depende directamente de ter tempo formal dedicado, acesso a formação especializada e ligação à comunidade AppSec da organização. Um Champion sem tempo e sem suporte é apenas um título.
-- **TRN-009**: KPIs sem thresholds e sem acção correctiva são métricas decorativas. O critério de aceitação de TRN-009 exige explicitamente que os KPIs produzam decisões. A taxa de aprovação em validações objectivas é o KPI mais predictivo de eficácia formativa real.
+- **TRN-009**: KPIs sem thresholds e sem acção correctiva são métricas decorativas. O critério de aceitação de TRN-009 exige explicitamente que os KPIs produzam decisões.
 
 ---
 

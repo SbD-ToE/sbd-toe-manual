@@ -30,7 +30,7 @@ O objetivo é garantir que a aprendizagem **não é paralela à execução real*
 
 ## 📘 Exemplos de integração por capítulo {#-exemplos-de-integração-por-capítulo}
 
-### 1. Gestão de Risco {#1-gestão-de-risco}
+### 1. Classificação da Criticidade Aplicacional {#1-gestão-de-risco}
 
 - **Workshops periódicos** com equipas sobre classificação e impacto
 - Sessões de partilha entre equipas sobre decisões de risco (ex: exceções, racional)
@@ -156,11 +156,11 @@ O objetivo é garantir que a aprendizagem **não é paralela à execução real*
 
 | Documento                         | Relevância                                         |
 |-----------------------------------|----------------------------------------------------|
-| `01-catalogo-formativo.md`        | Base dos conteúdos por capítulo e função           |
-| `04-tecnicas-formativas.md`       | Técnicas práticas para aplicar transversalmente    |
-| `03-programa-champions.md`        | Champions como facilitadores locais                |
-| `15-aplicacao-lifecycle.md`       | Aplicação prática no ciclo de vida de desenvolvimento |
-| `90-indicadores-metricas.md`      | Medição da eficácia das ações formativas integradas |
+| [Catálogo de Formação por Perfil Técnico](/sbd-toe/sbd-manual/formacao-onboarding/addon/catalogo-formativo) | Base dos conteúdos por capítulo e função |
+| [Técnicas Formativas Adaptadas à Realidade Técnica](/sbd-toe/sbd-manual/formacao-onboarding/addon/tecnicas-formativas) | Técnicas práticas para aplicar transversalmente |
+| [Programa de Security Champions](/sbd-toe/sbd-manual/formacao-onboarding/addon/programa-champions) | Champions como facilitadores locais |
+| [Aplicação no ciclo de vida](/sbd-toe/sbd-manual/formacao-onboarding/aplicacao-lifecycle) | Aplicação prática no ciclo de vida de desenvolvimento |
+| [Indicadores e Métricas de Formação em Segurança](/sbd-toe/sbd-manual/formacao-onboarding/addon/indicadores-metricas) | Medição da eficácia das ações formativas integradas |
 
 ---
 

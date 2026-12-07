@@ -86,7 +86,7 @@ A capacitação deve estar presente em todo o ciclo:
 - **KPIs de capacitação**: taxa de conclusão, retenção de conhecimento, aplicação prática em auditorias.  
 - **Métricas de eficácia**: redução de findings repetidos em código, diminuição de incidentes atribuídos a erro humano.  
 - **Governança**: relatórios periódicos para GRC e integração em objetivos de performance individuais.  
-- **Conformidade**: mapeamento direto para SSDF PO.3/PO.7 e SAMM PO2/PO3, garantindo cobertura normativa.  
+- **Conformidade**: mapeamento direto para o SSDF PO.2 (papéis e responsabilidades, incluindo a formação por papel, PO.2.2) e para a prática Education & Guidance do SAMM (função Governance).  
 
 ---
 
@@ -98,7 +98,7 @@ A formação é o que **transforma processos em cultura**.
 - Sem champions, as equipas ficam órfãs de liderança em segurança.  
 - Sem métricas, não há melhoria contínua.  
 
-👉 Por isso, este capítulo é considerado **basilar**: é nele que se garante que o SbD-ToE não é apenas documentação, mas prática viva.
+👉 Por isso, este capítulo é considerado **organizacional**: é nele que se garante que o SbD-ToE não é apenas documentação, mas prática viva.
 
 ---
 
@@ -106,11 +106,11 @@ A formação é o que **transforma processos em cultura**.
 
 | Política | Obrigatória? | Aplicação | Conteúdo mínimo |
 |----------|--------------|-----------|-----------------|
-| [Política de Formação e Capacitação em Segurança](/sbd-toe/assets/policies/policy-formacao-seguranca) | Sim | RH / PeopleOps + AppSec Engineer | Plano anual, LMS, revisão periódica |
-| [Política de Formação e Capacitação em Segurança — Onboarding](/sbd-toe/assets/policies/policy-formacao-seguranca) | Sim | RH / PeopleOps + Gestão Executiva | Formação obrigatória no início |
-| [Política de Formação e Capacitação — Security Champions](/sbd-toe/assets/policies/policy-formacao-seguranca) | Recomendado | AppSec Engineer + Developer | Programa formal com papéis claros |
-| [Política de KPIs de Governação de Segurança](/sbd-toe/assets/policies/policy-kpis-governacao) | Sim | GRC / Compliance | KPIs, eficácia, relatórios de auditoria |
-| [Política de Formação e Capacitação — Exercícios Práticos](/sbd-toe/assets/policies/policy-formacao-seguranca) | Recomendado | AppSec Engineer + QA + Developer | Labs, CTFs, simulações |
+| [Política de Formação e Capacitação em Segurança](/sbd-toe/assets/policies/policy-formacao-seguranca) (Política 37) | Sim | RH / PeopleOps + AppSec Engineer | Trilhos por perfil e nível, actualização de conteúdos, plano anual, revisão periódica |
+| [Política 37 §3 — Onboarding](/sbd-toe/assets/policies/policy-formacao-seguranca#3-onboarding-de-novos-colaboradores) | Sim | RH / PeopleOps + Gestão Executiva | Formação obrigatória no início, com validação antes do acesso |
+| [Política 37 §5 — Security Champions](/sbd-toe/assets/policies/policy-formacao-seguranca#5-programa-de-security-champions) | Obrigatório em L3; recomendado em L2 (`TRN-008`) | AppSec Engineer + Developer | Programa formal com papéis claros |
+| [Política de KPIs de Governação de Segurança](/sbd-toe/assets/policies/policy-kpis-governacao) (Política 35) | Sim em L2/L3 (`TRN-009`); recomendada em L1 | GRC / Compliance | KPIs, eficácia, relatórios de auditoria |
+| [Política 37 §6 — Exercícios práticos e simulações](/sbd-toe/assets/policies/policy-formacao-seguranca#6-exercícios-práticos-e-simulações) | Obrigatório em L3; recomendado em L2 | AppSec Engineer + QA + Developer | Labs, CTFs, simulações |
 
 Na versão impressa, consultar o **Anexo de Políticas Organizacionais do manual**, onde estas políticas estão consolidadas transversalmente.
 

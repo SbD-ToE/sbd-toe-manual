@@ -11,7 +11,7 @@ sidebar_position: 30
 
 Este documento apresenta recomendações avançadas que **complementam as práticas mínimas descritas no Capítulo 13**, aplicáveis a organizações com maior maturidade em segurança, cultura DevSecOps consolidada e foco na **escala, automação e melhoria contínua** da formação técnica em segurança.
 
-> 🔍 Estas práticas permitem atingir níveis elevados de maturidade definidos por **SAMM EDU.3**, **SSDF PO.4** e **DSOMM Training & Awareness L4**.
+> 🔍 Estas práticas permitem atingir níveis elevados de maturidade definidos por **SAMM EDU.3**, **SSDF PO.2** e **DSOMM Training & Awareness L4**.
 
 ---
 
@@ -64,17 +64,15 @@ Este documento apresenta recomendações avançadas que **complementam as práti
 | L3    | Integração com processos técnicos (CI/CD, permissões, deploys)                                         | ✅                            |
 | L4    | Formação adaptativa, uso de dados reais, métricas de eficácia, feedback contínuo                       | ✅                            |
 
-> ✅ As recomendações aqui descritas permitem atingir **DSOMM nível 4** no domínio `Training & Awareness`.
 
 ### 📘 SAMM v2.1 - `Education & Guidance` {#-samm-v21---education--guidance}
 
 - **EDU.3 - Automated, role-specific training**: Os trilhos por perfil, gating via CI/CD e dashboards suportam integralmente este nível.
 - A integração com onboarding técnico, conteúdo por capítulo e métricas são exemplos de **aplicação contínua da EDU.3**.
 
-### 📘 NIST SSDF v1.1 - `PO.4` {#-nist-ssdf-v11---po4}
+### 📘 NIST SSDF v1.1 - `PO.2` {#-nist-ssdf-v11---po4}
 
-- **PO.4.1 / PO.4.2**: Definem que a formação deve ser atualizada com base em incidentes e centrada em papéis.
-- **PO.4.3 / PO.4.4**: Apoiam a medição e revisão contínua - tal como recomendado com os dashboards e KPIs.
+- **PO.2.2**: Pede formação por papel para todas as pessoas com responsabilidades no desenvolvimento seguro, com revisão periódica da proficiência e da formação, e actualização quando necessário. Os trilhos por perfil, os dashboards e os KPIs deste documento são formas de o cumprir.
 
 ---
 

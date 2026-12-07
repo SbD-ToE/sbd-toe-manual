@@ -45,10 +45,10 @@ Este checklist permite verificar se o processo de onboarding de um colaborador (
 
 | Documento                         | Função                                                   |
 |-----------------------------------|-----------------------------------------------------------|
-| `trilho-formativo.md`             | Matriz de trilhos por perfil e risco                      |
-| `90-catalogo-formativo.md`        | Lista de conteúdos a ensinar por capítulo e função        |
-| `manual-formacao-por-perfil.md`   | Módulos formativos sugeridos por função                   |
-| `02-formacao-onboarding.md`       | Descrição dos objetivos e fluxo de onboarding             |
+| [Trilho de Formação por Nível de Risco](/sbd-toe/sbd-manual/formacao-onboarding/addon/trilho-formativo) | Matriz de trilhos por perfil e risco |
+| [Catálogo de Formação por Perfil Técnico](/sbd-toe/sbd-manual/formacao-onboarding/addon/catalogo-formativo) | Lista de conteúdos a ensinar por capítulo e função |
+| [Manual de Formação por Capítulo do SbD-ToE](/sbd-toe/sbd-manual/formacao-onboarding/addon/manual-formacao-capitulos) | Módulos formativos sugeridos por capítulo e função |
+| [Formação e Capacitação (introdução ao capítulo)](/sbd-toe/sbd-manual/formacao-onboarding/intro) | Descrição dos objetivos e fluxo de onboarding |
 
 ---
 

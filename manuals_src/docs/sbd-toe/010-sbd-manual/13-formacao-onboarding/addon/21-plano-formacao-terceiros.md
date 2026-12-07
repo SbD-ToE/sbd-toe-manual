@@ -46,7 +46,7 @@ Este modelo aplica-se a:
 
 ## ✅ Validação obrigatória {#-validação-obrigatória}
 
-Em L2 e L3, todos os terceiros com acesso técnico devem cumprir os quatro pontos seguintes. Em L1, o trilho formativo e o quiz são recomendados; o termo de responsabilidade e confidencialidade e o registo são obrigatórios em todos os níveis (`TRN-007`).
+Em L2 e L3, todos os terceiros com acesso técnico devem cumprir os quatro pontos seguintes. Em L1, o trilho formativo e o quiz são recomendados; o termo de responsabilidade e confidencialidade é obrigatório em todos os níveis, e fica registado (`TRN-007`; Política 33 §5.1).
 
 - ✅ Confirmar leitura e compreensão dos materiais
 - ✅ Realizar **quiz de validação de conhecimento** com resultado ≥ 80%
@@ -81,10 +81,10 @@ Em L2 e L3, todos os terceiros com acesso técnico devem cumprir os quatro ponto
 
 | Documento                         | Relevância prática                             |
 |-----------------------------------|------------------------------------------------|
-| `04-modelo-inclusao-terceiros.md` | Estratégia global de onboarding de terceiros   |
-| `03-checklist-onboarding.md`      | Checklist rastreável aplicável a todos os perfis |
-| `trilho-formativo.md`            | Referência cruzada por função e risco          |
-| `14-governanca-contratacao.md`   | Cláusulas contratuais e responsabilidades formais |
+| [Modelo de Inclusão de Terceiros e Fornecedores](/sbd-toe/sbd-manual/formacao-onboarding/addon/inclusao-terceiros) | Estratégia global de onboarding de terceiros |
+| [Checklist de Onboarding Técnico](/sbd-toe/sbd-manual/formacao-onboarding/addon/checklist-onboarding) | Checklist rastreável aplicável a todos os perfis |
+| [Trilho de Formação por Nível de Risco](/sbd-toe/sbd-manual/formacao-onboarding/addon/trilho-formativo) | Referência cruzada por função e risco |
+| [Governança & Contratação - Capítulo 14](/sbd-toe/sbd-manual/governanca-contratacao/intro) | Cláusulas contratuais e responsabilidades formais |
 
 ---
 

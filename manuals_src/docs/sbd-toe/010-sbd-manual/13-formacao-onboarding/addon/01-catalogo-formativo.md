@@ -36,40 +36,33 @@ A matriz define, por capítulo técnico do manual:
 
 ---
 
-## 📋 Estrutura da Tabela {#-estrutura-da-tabela}
-
-| Capítulo | Tópico a ensinar                   | Público-alvo       | Nível de risco | Formato sugerido                         |
-|----------|------------------------------------|---------------------|----------------|------------------------------------------|
-
----
-
 ## 📘 Mapa por Capítulo {#-mapa-por-capítulo}
 
-| Capítulo | Tópico a ensinar                              | Público-alvo       | Nível | Formato sugerido                    |
+| Capítulo | Tópico a ensinar                              | Público-alvo       | Nível mínimo | Formato sugerido                    |
 |----------|-----------------------------------------------|---------------------|--------|-------------------------------------|
-| 1. Gestão de Risco         | Classificação de aplicações             | PO, Dev, QA         | Médio  | Exercício prático + template       |
-|                            | Avaliação de risco técnico              | PO, AppSec          | Elevado| Workshop + simulação               |
-| 2. Requisitos de Segurança | Especificação segura de user stories   | PO, QA              | Médio  | Lab + revisão cruzada              |
-|                            | Uso de catálogo interno de requisitos  | Dev, PO             | Médio  | Quiz + aplicação prática           |
-| 3. Threat Modeling         | Modelação por funcionalidade real      | Dev, QA, PO         | Médio  | Sessão prática + rotação de lead   |
-|                            | Uso de checklists em design            | QA, AppSec          | Baixo  | Template + explicação peer-led     |
-| 4. Arquitetura Segura      | Padrões e antipadrões de arquitetura    | Dev, Tech Leads      | Elevado| Oficina comparativa + pairing      |
-| 5. Controlo de Dependências| SBOM, lockfiles e controlo de SCA      | Dev, DevOps         | Médio  | PR clinic + lab com scanner        |
-|                            | Triagem de alertas                     | AppSec, Dev          | Elevado| Revisão rotativa + lab interno     |
-| 6. Desenvolvimento Seguro  | PR seguro e validação de código        | Dev, QA             | Médio  | Revisão pública + guia comentado   |
-|                            | Common mistakes / top 5 falhas         | Dev                 | Baixo  | Quiz + exemplo de PR real          |
-| 7. CI/CD Seguro            | Pipelines com scanners                 | DevOps              | Médio  | Oficina prática + checklist        |
-|                            | âmbitos de permissões em tokens        | DevOps              | Elevado| Lab + simulação de abuso           |
-| 8. IaC Seguro              | Uso de scanners (ex: TFSec)            | DevOps, CloudEng    | Médio  | Lab com Terraform inseguro         |
-|                            | Boas práticas em pipelines IaC         | DevOps              | Médio  | PR review + clinic                 |
-| 9. *containers* & Imagens   | Dockerfiles seguros                    | Dev, DevOps         | Médio  | Lab + análise de imagem real       |
-|                            | Imagens base e hardening               | DevOps              | Elevado| Checklist de validação + pairing   |
-| 10. Testes de Segurança    | Uso de DAST em staging                 | QA, Testers         | Médio  | Lab hands-on + template de bug     |
-|                            | Introdução ao fuzzing                  | QA, AppSec          | Elevado| Demo + exercício dirigido          |
-| 11. Deploy Seguro          | Configuração segura e rollback         | DevOps              | Médio  | Simulação + pós-mortem educativo   |
-| 12. Monitorização          | Alertas relevantes e falsos positivos | DevOps, QA          | Médio  | Jogo de deteção + dashboard        |
-| 13. Formação & Onboarding  | Labs rotativos, PR clinics, CTF        | Todos               | Todos  | Sessões regulares + rotação        |
-| 14. Governança & Contratação | Cláusulas de segurança em contratos | Gestão, Procurement | Elevado| Estudo de caso + checklist legal   |
+| 1. Classificação da Criticidade Aplicacional | Classificação de aplicações             | PO, Dev, QA         | L2 | Exercício prático + template       |
+|                            | Avaliação de risco técnico              | PO, AppSec          | L3 | Workshop + simulação               |
+| 2. Requisitos de Segurança | Especificação segura de user stories   | PO, QA              | L2 | Lab + revisão cruzada              |
+|                            | Uso de catálogo interno de requisitos  | Dev, PO             | L2 | Quiz + aplicação prática           |
+| 3. Threat Modeling         | Modelação por funcionalidade real      | Dev, QA, PO         | L2 | Sessão prática + rotação de lead   |
+|                            | Uso de checklists em design            | QA, AppSec          | L1 | Template + explicação peer-led     |
+| 4. Arquitetura Segura      | Padrões e antipadrões de arquitetura    | Dev, Tech Leads      | L3 | Oficina comparativa + pairing      |
+| 5. Controlo de Dependências| SBOM, lockfiles e controlo de SCA      | Dev, DevOps         | L2 | PR clinic + lab com scanner        |
+|                            | Triagem de alertas                     | AppSec, Dev          | L3 | Revisão rotativa + lab interno     |
+| 6. Desenvolvimento Seguro  | PR seguro e validação de código        | Dev, QA             | L2 | Revisão pública + guia comentado   |
+|                            | Common mistakes / top 5 falhas         | Dev                 | L1 | Quiz + exemplo de PR real          |
+| 7. CI/CD Seguro            | Pipelines com scanners                 | DevOps              | L2 | Oficina prática + checklist        |
+|                            | âmbitos de permissões em tokens        | DevOps              | L3 | Lab + simulação de abuso           |
+| 8. IaC Seguro              | Uso de scanners (ex: TFSec)            | DevOps, CloudEng    | L2 | Lab com Terraform inseguro         |
+|                            | Boas práticas em pipelines IaC         | DevOps              | L2 | PR review + clinic                 |
+| 9. *containers* & Imagens   | Dockerfiles seguros                    | Dev, DevOps         | L2 | Lab + análise de imagem real       |
+|                            | Imagens base e hardening               | DevOps              | L3 | Checklist de validação + pairing   |
+| 10. Testes de Segurança    | Uso de DAST em staging                 | QA, Testers         | L2 | Lab hands-on + template de bug     |
+|                            | Introdução ao fuzzing                  | QA, AppSec          | L3 | Demo + exercício dirigido          |
+| 11. Deploy Seguro          | Configuração segura e rollback         | DevOps              | L2 | Simulação + pós-mortem educativo   |
+| 12. Monitorização          | Alertas relevantes e falsos positivos | DevOps, QA          | L2 | Jogo de deteção + dashboard        |
+| 13. Formação & Onboarding  | Labs rotativos, PR clinics, CTF        | Todos               | L1–L3 | Sessões regulares + rotação        |
+| 14. Governança & Contratação | Cláusulas de segurança em contratos | Gestão, Procurement | L3 | Estudo de caso + checklist legal   |
 
 ---
 

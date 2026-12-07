@@ -29,7 +29,7 @@ Permite avaliar de forma **binária, objetiva e rastreável** a adoção prátic
 | O acesso a repositórios, pipelines ou ambientes L2+ está condicionado a evidência de onboarding válido? (`TRN-004`) | ☐           |
 | Existe formação contínua diferenciada por nível (L2 ≥ semestral, L3 ≥ trimestral), com participação registada? (`TRN-005`) | ☐           |
 | O conteúdo formativo está sob controlo de versão e é revisto após triggers (incidentes, alterações de política, novas classes de vulnerabilidade)? (`TRN-006`) | ☐           |
-| Existe processo de onboarding equivalente para terceiros, com termo de responsabilidade e registo (nome, entidade, data, validador)? O trilho formativo é obrigatório em L2/L3 e recomendado em L1; o termo, em todos os níveis (`TRN-007`) | ☐           |
+| Existe processo de onboarding equivalente para terceiros, com termo de responsabilidade e registo (por exemplo, nome, entidade, data e validador)? O trilho formativo é obrigatório em L2/L3 e recomendado em L1; o termo, em todos os níveis (`TRN-007`) | ☐           |
 | Existe programa formal de Security Champions em equipas L3 (papel documentado, tempo alocado, designação rastreável)? (`TRN-008`) | ☐           |
 | Existem KPIs de eficácia formativa definidos e recolhidos, com desvios a gerar ação corretiva (owner e prazo)? (`TRN-009`) | ☐           |
 | Existe mecanismo ativo de reforço prático (PR clinics, war rooms, CTFs ou labs) e repositório de boas práticas de PR? | ☐           |

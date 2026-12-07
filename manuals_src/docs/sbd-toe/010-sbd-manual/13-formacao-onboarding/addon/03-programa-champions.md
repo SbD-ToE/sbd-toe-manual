@@ -35,7 +35,7 @@ Os champions desempenham um papel humano ativo na interpretação, aplicação e
 |------------------------|---------------------------------------------------------------------------|
 | Background técnico     | Conhecimento sólido da stack da equipa                                    |
 | Interesse por segurança| Motivação genuína (curiosidade, experiência anterior, proatividade)       |
-| Tempo disponível       | Tipicamente 10–15% do tempo (ex: ½ dia por semana)                         |
+| Tempo disponível       | Tempo formalmente reservado; valor indicativo, escolha do Manual: 10–15% do tempo (ex: ½ dia por semana) |
 | Reconhecimento         | Nomeado visivelmente, com impacto reconhecido e validado na equipa        |
 
 ---

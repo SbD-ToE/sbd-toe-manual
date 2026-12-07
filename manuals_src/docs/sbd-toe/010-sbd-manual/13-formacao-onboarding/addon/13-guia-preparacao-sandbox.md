@@ -12,6 +12,8 @@ tags: [governanca, contractors, sandbox, formacao, onboarding, pratica]
 **Responsável:** DevOps + AppSec Engineer + Training Manager  
 **Ciclo de vida:** Criação T-5 dias, ativo durante onboarding (1–2 semanas), destruição pós-conclusão
 
+> Os prazos deste guia (T-5, T+7, T+14) e o limiar de 70% nos exercícios são escolha do Manual. O quiz com nota mínima de 80% vem da [Política 33 §5.1](/sbd-toe/assets/policies/policy-contratacao-segura#51-processo-de-onboarding).
+
 ---
 
 ## 📖 Objetivo {#-objetivo}
@@ -394,7 +396,7 @@ Exercícios devem ser completados até [data]. Quiz passa em [data + 1].
 
 ## 🎓 Integration com Cap. 13 (Formação) {#-integration-com-cap-13-formação}
 
-Sandbox é **componente prático de US-16 (Trilho de Formação)**:
+Sandbox é **componente prático da [US-20 (Sandbox isolado para prática de contractors)](/sbd-toe/sbd-manual/formacao-onboarding/aplicacao-lifecycle#us-20---sandbox-isolado-para-prática-de-contractors)**:
 
 - Trilho teórico: LMS + cursos online
 - Trilho prático: Sandbox exercises

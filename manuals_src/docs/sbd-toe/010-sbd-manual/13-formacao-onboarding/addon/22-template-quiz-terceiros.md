@@ -11,7 +11,7 @@ tags: [formacao, terceiros, quiz, validacao, onboarding, contratados, segurança
 
 Este questionário destina-se a validar se os terceiros (fornecedores, contractors ou equipas externas) **compreenderam os conteúdos mínimos obrigatórios** antes de receberem permissões técnicas.
 
-> 📌 Recomenda-se nota mínima de 80% e registo formal dos resultados.
+> 📌 Nota mínima de 80%, obrigatória em L2/L3 e recomendada em L1 ([Política 33 §5.1](/sbd-toe/assets/policies/policy-contratacao-segura#51-processo-de-onboarding)), com registo formal dos resultados.
 
 ---
 

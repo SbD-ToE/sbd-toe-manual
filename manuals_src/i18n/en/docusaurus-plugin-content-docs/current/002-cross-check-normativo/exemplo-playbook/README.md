@@ -6,16 +6,16 @@ tags: [playbook, exemplos, dora, nis2, iso27001, cra, gdpr, templates]
 translation:
   source_locale: pt
   source_path: 002-cross-check-normativo/exemplo-playbook/README.md
-  source_sha256: c6bd55e128354d979cce9ab18efd4f14cdcc28747ef8b06cc39ae42eac4a5dcc
-  source_commit: 4f2546416206eca7f725f6aa11413bd5cbd8e8b8
-  target_sha256: bb1fd0a909846d8e652a9d0588b95f396457680a4d3de983d6454c20ee7dd400
+  source_sha256: 272af25f971bad3ac92c11a88283d89d13b1f1682902a49d6847b8d3887606ba
+  source_commit: 69b545bf05499687ff04cb21eb4e2760af095055
+  target_sha256: 102fdcb0bc4620a48d1b5d1973713aa12e538a8749f4b6b9ba15a97bf7503c39
   engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, chapter_role, eu_startups, framework_source_corpus, lifecycle_phase, maturity, normative_empirical, practitioner_manual, role_juridico, sbdtoe_sbd, traceability]
   glossary_sha256: ab6d9c1fc082f1e6b06e963d2787e3cc6b0d2cc23c207957ffffba57886c75fe
-  translated_at: 2026-12-07T13:20:24Z
-  stamped_at: 2026-12-07T13:20:24Z
+  translated_at: 2026-12-07T14:12:05Z
+  stamped_at: 2026-12-07T14:12:05Z
   reviewed_by: null
 ---
 
@@ -149,7 +149,7 @@ Overview, structure and instructions for use
 ---
 
 ### 7. **[A sprint with agents](exemplo-sprint-com-agentes)** {#7-um-sprint-com-agentes}
-**What it covers:** A product story followed through a sprint, from refinement to operation, with AI at each moment, run under AP1, AP2 and AP3; what happens when the agent touches authorisation and when it weakens a test
+**What it covers:** A product story followed through a sprint, from refinement to operation, with AI at each moment, run under AP1, AP2 and AP3; what happens when a change touches SIM swap and when the agent weakens a test; fictitious scenario of a telecommunications operator
 
 **Related to (SbD-ToE):**
 - [Ch. 02 - Risk appetite and specification for implementation by an agent](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite)

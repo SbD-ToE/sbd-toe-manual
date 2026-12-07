@@ -6,16 +6,16 @@ tags: [governanca, automatizacao, ia, sdlc, requisitos, validacao, rastreabilida
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/02-requisitos-seguranca/addon/09-governaca-automatismos.md
-  source_sha256: ab50d519454f3ab06527abdf882c28b8607bf3c2f29506209db21af4ef02089d
-  source_commit: 4f2546416206eca7f725f6aa11413bd5cbd8e8b8
-  target_sha256: ae7a0dec52bd82e977aa32eada49c3b31518487b711a32c5365755c1b14882e6
+  source_sha256: 60f430305689f0c2f945d49ab8df33d2d8e89fe057cd906e9abe079892af08a0
+  source_commit: 69b545bf05499687ff04cb21eb4e2760af095055
+  target_sha256: 98faff46428512517517ea5ed152edda5cff63d0647d5590d08812080133a991
   engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, avaliacao, chapter_role, cycle_iteration, deterministic, dora_digital_operational_resilience, dora_financial_entity, dora_ict_risk, eu_ai_high_risk_system, eu_ai_human_oversight, eu_ai_system, eu_management_body, framework_source_corpus, instrument, layer, lifecycle_phase, mcp, mirror_osf, normative_empirical, oracle, piso_limiar, practitioner_manual, requirement_runtime, risk_level, sbdtoe_sbd, slug_threat_modeling, traceability, transversal, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: d491f88466504e4134a15b7f0150dcbbcea2bbc4eacc84de81978efeaef5f9dc
-  translated_at: 2026-12-07T13:22:03Z
-  stamped_at: 2026-12-07T13:22:03Z
+  translated_at: 2026-12-07T14:12:08Z
+  stamped_at: 2026-12-07T14:12:08Z
   reviewed_by: null
 ---
 
@@ -212,6 +212,29 @@ Appetite does not change the application's level, nor the controls that level re
 
 Appetite is declared per application and per change class. An application may have AP3 for business logic and AP1 for everything in a sensitive class.
 
+The diagram shows the same as the table: under AP1 the person reviews every change and approves every promotion; under AP2 they review the sample, the sensitive classes and the exceptions, and approve the release; under AP3 they approve the criteria and the mandate beforehand, and review the sample afterwards. Sensitive classes go to a person at any level.
+
+```mermaid
+flowchart TB
+  classDef pessoa fill:#fde68a,stroke:#b45309,color:#1f2937
+  subgraph G1["AP1: humano em cada alteração"]
+    direction LR
+    g1a["Agente escreve"] --> g1b["Gates e verificador"] --> g1c["Pessoa revê cada alteração"]:::pessoa --> g1d["Pessoa aprova a promoção"]:::pessoa --> g1e["Produção"]
+  end
+  subgraph G2["AP2: humano por amostragem e por excepção"]
+    direction LR
+    g2a["Agente escreve"] --> g2b["Gates e verificador"] --> g2c{"Amostra, classe sensível<br/>ou excepção?"}
+    g2c -->|sim| g2d["Pessoa revê"]:::pessoa --> g2e["Integração"]
+    g2c -->|não| g2e
+    g2e --> g2f["Pessoa aprova a release"]:::pessoa --> g2g["Produção"]
+  end
+  subgraph G3["AP3: humano nos critérios e no mandato"]
+    direction LR
+    g3p["Pessoa aprova critérios e mandato"]:::pessoa -.-> g3b
+    g3a["Agente escreve"] --> g3b["Gates, verificador e critérios aprovados"] --> g3c["Promoção pelos critérios"] --> g3d["Produção"] --> g3e["Pessoa revê a amostra depois"]:::pessoa
+  end
+```
+
 ### Sensitive classes {#apetite-classes-sensiveis}
 
 Changes in these classes always stay in AP1, whatever the declared appetite:
@@ -235,7 +258,7 @@ Each change is classified into the sensitive classes deterministically, by the p
 
 A change that the rule cannot classify with confidence goes to a person, as in AP1. When it is found, in the sample, an audit or an incident, that a sensitive change went through outside AP1, preparation has failed: the application returns to AP1 until the rule is corrected and reviewed, and deliberate manipulation is handled as an incident. The classification rule itself is a criterion and belongs to class 9, so no agent changes or approves it ([invariant 7](#apetite-invariantes)).
 
-Existing tests are part of the criteria. Adding new tests is free and follows the appetite of the change. Changing or removing an existing test, marking it to be skipped, weakening an assertion or replacing with a *mock* the behaviour the test was meant to exercise is a criteria change, in class 9, and stays in AP1; the same holds for the cases in the agents' *eval suite*. An agent that knows the test that evaluates it can make it pass without the code being right, and there are published records of models that change the tests or return the expected values directly instead of solving the problem ([references](#apetite-referencias)). The pipeline detects these changes from the diff of the test files and the reference files (including *snapshots* and *golden files*) and from the variation in the number of tests and assertions, and classifies them in class 9. Under AP3, this takes away from the factory the refactorings and updates that require changing existing tests, which go to a person; that is the price of keeping the criteria out of reach of whoever is evaluated by them. For the same reason, a change to an already approved specification that changes the acceptance criteria, the change class or the appetite is also a criteria change.
+Existing tests are part of the criteria. Adding new tests is free and follows the appetite of the change. Changing or removing an existing test, marking it to be skipped, weakening an assertion or replacing with a *mock* the behaviour the test was meant to exercise is a criteria change, in class 9, and stays in AP1; the same holds for the cases in the agents' *eval suite*. An agent that knows the test that evaluates it can make it pass without the code being right, and there are published records of models that change the tests or return the expected values directly instead of solving the problem ([references](#apetite-referencias)). The pipeline detects these changes from the diff of the test files and the reference files (including *snapshots* and *golden files*) and from the variation in the number of tests and assertions, and classifies them in class 9. An agent that changes, removes or weakens existing tests so that its change passes is outside its mandate, at any level. If the pipeline detects it before integration, the control worked: the change stops and goes to a person, the case is recorded as leaving the mandate, which is an agent incident ([Policy 16 §11.4](/sbd-toe/assets/policies/policy-uso-ferramentas-apoio#114-reporte-de-incidentes-específicos-a-agentes)), and the application keeps its level. If it is only discovered later, in the sample, in an audit or in production, it is an incident and also a preparation failure, and the application returns to AP1 until detection is fixed and reviewed. Under AP3, this takes away from the factory the refactorings and updates that require changing existing tests, which go to a person; that is the price of keeping the criteria out of reach of whoever is evaluated by them. For the same reason, a change to an already approved specification that changes the acceptance criteria, the change class or the appetite is also a criteria change.
 
 ### Preparation required {#apetite-preparacao}
 
@@ -257,7 +280,7 @@ Declared appetite without the corresponding preparation does not count. The cond
 | ***Kill-switch*** documented and exercised | ✔, if any agent acts with no human in the step | ✔ | `REQ-AGN-003` |
 | **Agent evaluation** (*eval suite*) and periodic review of the criteria | Recommended | ✔ | [10-US-21](/sbd-toe/sbd-manual/testes-seguranca/aplicacao-lifecycle#us-21---governação-do-uso-de-ia-em-testes-e-eval-suites-para-agentes) |
 
-When a condition fails, the application automatically returns to AP1 until the condition is restored. This happens, for example, when the *kill-switch* was not exercised within the deadline, sampling did not run, a criterion expired, a sensitive change went through outside AP1 because it was misclassified, an existing test was changed or weakened outside AP1, or AP1 human review exists in the process but is not effective. The return is recorded and handled as an exception ([Policy 05](/sbd-toe/assets/policies/policy-gestao-excecoes)).
+When a condition fails, the application automatically returns to AP1 until the condition is restored. This happens, for example, when the *kill-switch* was not exercised within the deadline, sampling did not run, a criterion expired, a sensitive change went through outside AP1 because it was misclassified, an existing test was changed or weakened without the pipeline detecting it before integration, or AP1 human review exists in the process but is not effective. The return is recorded and handled as an exception ([Policy 05](/sbd-toe/assets/policies/policy-gestao-excecoes)).
 
 Test strength answers a question that coverage leaves open. Coverage says which lines ran during the tests; a mutation test changes the code on purpose and checks whether any test fails, and so measures whether the tests detect an error. The threshold is left to the team, because the useful value depends on the language, the code and the cost of measuring, but a drop in strength between releases is treated as a deviation found in the sample and leads to a review of the criteria. Knowing the correct result of each criterion, the so-called oracle problem, is solved as in the rest of verification: the oracle comes from the requirements and from the [taxonomy of oracles](/sbd-toe/sbd-manual/testes-seguranca/addon/matriz-verificacao-transversal#a-taxonomia-de-oráculos), and a model cannot serve as the oracle for another model's work or for its own.
 

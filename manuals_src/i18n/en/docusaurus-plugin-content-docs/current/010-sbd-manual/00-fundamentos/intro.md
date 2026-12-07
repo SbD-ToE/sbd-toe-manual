@@ -8,18 +8,21 @@ sidebar_position: 0
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/00-fundamentos/intro.md
-  source_sha256: e813a4387c8a5ee248c9fd56bf75378e46165a3986f5c78efcd49cba3baade9c
-  source_commit: 8868d754c208ce7a6694ec9e6f0744fab2e08d0c
-  target_sha256: 24616e341736882bd51aca101cc4da6b7b42ce19da1a60cbe7ae17a5d1bac9d0
+  source_sha256: c8505d1080aee6fe30f9a0ab1412b1b6b0986b1a960f10dc380a659a24c7de4e
+  source_commit: 69b545bf05499687ff04cb21eb4e2760af095055
+  target_sha256: ac821dd176f17b3e4804be093a37bc361a238befcbf0b1b95d92d313747a8c22
   engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, chapter_role, como_fazer, cycle_iteration, deterministic, eu_ai_system, eu_ai_training_data, instrument, lifecycle_phase, mcp, practitioner_manual, prescriptive, role_procurement, sbdtoe_sbd, slug_threat_modeling, threat, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 1e53da3b2d1564d7a2e6bbe69e64a59e30a9c1868b4c934e24167912c31482da
-  translated_at: 2026-12-07T13:20:25Z
-  stamped_at: 2026-12-07T13:20:25Z
+  translated_at: 2026-12-07T14:12:06Z
+  stamped_at: 2026-12-07T14:12:06Z
   reviewed_by: null
 ---
+
+import UseCaseCard from '@site/src/components/UseCaseCard';
+import UseCaseGrid from '@site/src/components/UseCaseGrid';
 
 # Foundations of the Technical Manual
 
@@ -82,6 +85,24 @@ AI enters software in three ways:
 3. **AI as a product:** a standalone AI component, or one integrated into a software product or, through software, into a process of the organisation.
 
 In all three cases, AI rests on the same elements as the rest of the software: code, dependencies, *containers*, infrastructure, identities and data. As long as this is the infrastructure, those elements have to be secure by design like any others, and so AI does not have a separate manual and runs across the chapters. What AI adds, such as behaviour that varies from one run to the next, content that can carry hidden instructions or agents that act on real systems, is dealt with in the chapter where the corresponding element is dealt with.
+
+<UseCaseGrid>
+  <UseCaseCard
+    title="Building AI"
+    summary="Training and fine-tuning, datasets, weights and models served on own infrastructure. Covered in Chs. 03, 05, 09 and 10 and in Policy 39."
+    to="/sbd-toe/sbd-manual/dependencias-sbom-sca/addon/catalogo-requisitos-dependencias#dep-011"
+  />
+  <UseCaseCard
+    title="Using AI in the lifecycle"
+    summary="Assistants and agents that specify, write, review, test and operate software, and the AI tools of the people in the lifecycle. Covered in the automation annex, in Policies 16 and 38 and in the playbooks."
+    to="/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos"
+  />
+  <UseCaseCard
+    title="AI as a product"
+    summary="AI components, with or without agents, in the product or in processes of the organisation. Covered in Chs. 03, 04, 05, 11 and 12 and in the AI Act cross-check."
+    to="/sbd-toe/sbd-manual/arquitetura-segura/recomendacoes-avancadas#ai-ml"
+  />
+</UseCaseGrid>
 
 The Manual treats AI as an instrument, chosen and assessed by the task it is meant for. An agent does not always behave the same way when given the same request and may do more than it was asked, and no agent or tool is enough on its own to verify what was done. An agent that knows the tool that verifies it can satisfy that tool without being right, and so verification uses instruments that the agent does not control and that are of a different nature, samples reviewed by people and observation of the result in production. A model's errors tend to repeat across many changes, and two agents on the same model are not independent verifiers. What AI did stays visible and recorded, so that its quality can be measured and improved. The [risk appetite model](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite), which decides at which points a person intervenes, rests on these premises.
 

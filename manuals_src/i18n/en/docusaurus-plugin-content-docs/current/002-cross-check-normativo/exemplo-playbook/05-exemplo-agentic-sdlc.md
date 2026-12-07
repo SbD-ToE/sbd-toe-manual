@@ -7,16 +7,16 @@ sidebar_position: 5
 translation:
   source_locale: pt
   source_path: 002-cross-check-normativo/exemplo-playbook/05-exemplo-agentic-sdlc.md
-  source_sha256: e3bb26d2bcd60eb5562e84e39b35abc7924bc7b77bb8741ae7e8d568684d96b2
-  source_commit: 4f2546416206eca7f725f6aa11413bd5cbd8e8b8
-  target_sha256: a2705e7f0e95b9708e3b53340dc4d74da20aeced1be5b0d86046b468612ee186
+  source_sha256: 9e7b1e8eeb0bc661c8f9c6efc98a3fbd2c93189a09308a4e5f8feb4dbf1e1c0e
+  source_commit: 69b545bf05499687ff04cb21eb4e2760af095055
+  target_sha256: 8110972fab3fcb8762e522bf54f8000e437027740c2a2992f1878cbeebfed173
   engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [avaliacao, chapter_role, cycle_iteration, eu_ai_deployer, eu_ai_high_risk_system, eu_ai_human_oversight, eu_ai_post_market_monitoring, eu_ai_system, eu_management_body, eu_startups, framework_source_corpus, layer, lifecycle_phase, llm, mapping, mcp, mcp_reading_programa, plain_rag, practitioner_manual, programme_line, requirement_runtime, sbdtoe_sbd, slug_threat_modeling, transversal, trilho_formativo, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 3fc8c968827f01fa7d1bdcb0d9c4a3460ed01d910268154f9ac48ea27d2a2e2c
-  translated_at: 2026-12-07T13:20:23Z
-  stamped_at: 2026-12-07T13:20:23Z
+  translated_at: 2026-12-07T14:12:03Z
+  stamped_at: 2026-12-07T14:12:03Z
   reviewed_by: null
 ---
 
@@ -213,7 +213,7 @@ To admit it, everything that [AP3 asks for](/sbd-toe/sbd-manual/requisitos-segur
 
 The criteria are approved by the application owner, with the AppSec Engineer, and at L3 by the CISO. They are reviewed with the appetite register (annually, or half-yearly at L3), at each incident caused by the factory and whenever the sample shows deviations. No agent approves its own criteria, gates, pipeline, mandate or *guardrails*, because they are a sensitive class and changes to them always stay at AP1.
 
-When a gate fails or an agent leaves its mandate, the change stops and goes to a person, with a deadline. Leaving the mandate, a divergence between the declared intent and the action, or a *kill-switch* that fails are incidents ([Policy 16 §11.4](/sbd-toe/assets/policies/policy-uso-ferramentas-apoio#114-reporte-de-incidentes-específicos-a-agentes)). An incident caused by the factory is handled under [Policy 32](/sbd-toe/assets/policies/policy-irp), like any other: the post-mortem reviews the criteria that let the change through, and the appetite register is reviewed. If a preparation condition failed, the application returns to AP1 until it is restored.
+When a gate fails or an agent leaves its mandate, the change stops and goes to a person, with a deadline. Leaving the mandate, a divergence between the declared intent and the action, or a *kill-switch* that fails are incidents ([Policy 16 §11.4](/sbd-toe/assets/policies/policy-uso-ferramentas-apoio#114-reporte-de-incidentes-específicos-a-agentes)). An agent that changes, removes or weakens existing tests so that its change passes also leaves its mandate: if the pipeline detects it before integration, the change stops and goes to a person and the incident is recorded, without the application dropping a level, because the control worked; if it is only discovered later, it is also a preparation failure. An incident caused by the factory is handled under [Policy 32](/sbd-toe/assets/policies/policy-irp), like any other: the post-mortem reviews the criteria that let the change through, and the appetite register is reviewed. If a preparation condition failed, the application returns to AP1 until it is restored.
 
 For audit there remain the appetite register with its evidence, the versions of the criteria and who approved them, and, for each promotion, the criterion applied, the evidence assessed and the person to whom the promotion is imputed (`CIC-011`). There also remain the record of the agents' actions and of the intent declarations, the sample reviewed and the decisions on it, and the *kill-switch* exercises.
 
@@ -223,7 +223,7 @@ Even at AP3, this always stays with a person:
 - in entities subject to DORA, release approval, because there the maximum appetite without a documented compliance assessment, approved within the ICT risk tolerance set by the management body, is AP2;
 - for the agents of a high-risk AI system, the human oversight that the AI Act requires.
 
-The playbook [“A sprint with agents”](exemplo-sprint-com-agentes) follows a product story from refinement to operation, run under AP1, AP2 and AP3, and shows the factory working and failing in a controlled way: when the agent touches authorisation and when it weakens a test.
+The playbook [“A sprint with agents”](exemplo-sprint-com-agentes) follows a product story from refinement to operation, run under AP1, AP2 and AP3, and shows the factory working and failing in a controlled way: when a change touches SIM swap and when the agent weakens a test.
 
 ### Several agents: orchestration {#orquestracao-varios-agentes}
 

@@ -7,16 +7,16 @@ genia: us-format-normalization
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/10-testes-seguranca/aplicacao-lifecycle.md
-  source_sha256: 1e45538eda4d969ea7a1996728e59cf3121d10dda58f983acae6bc82093ca67e
-  source_commit: 4f2546416206eca7f725f6aa11413bd5cbd8e8b8
-  target_sha256: 72195297beeaee1b76027e32cd22f84b7b5967c47708e9c671e15eff87300873
+  source_sha256: c68e1f9d0bdd4954ff5a2f9618dfcb2db439eae8ee96b00828b68e957cf11bb4
+  source_commit: 515473a11f876c2a98a19b1fd3271060c1fddaf6
+  target_sha256: bb9163957635160be70fd0d2d381ad73dda356956eca6daede1e98aba40f3fd2
   engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, audit_trail, avaliacao, candidate, chapter_role, como_fazer, cycle_iteration, deterministic, eu_startups, framework_source_corpus, gap_family, lifecycle_phase, mapping, maturity, mcp_reading_programa, oracle, papel_suporte, plain_rag, practitioner_manual, programme_line, requirement_runtime, risk_level, role_tech_lead, sbdtoe_sbd, traceability, transversal, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: ed6e046efba65de28fa548c50db6ec2738cf6547de4c75c3dc3cac5d82012de1
-  translated_at: 2026-12-07T13:20:43Z
-  stamped_at: 2026-12-07T13:20:43Z
+  translated_at: 2026-12-07T14:12:10Z
+  stamped_at: 2026-12-07T14:12:10Z
   reviewed_by: null
 ---
 
@@ -1182,7 +1182,7 @@ Evidence that the critical events are emitted is mandatory at all levels under `
 
 An agent that knows the test that evaluates it can make it pass without the code being right. There are published records of models that change the tests, or return the expected values directly, instead of solving the problem.
 
-**Context.** When tests are the acceptance or promotion criterion for an agent's work, they have to stay out of reach of the agent they evaluate. Adding new tests is free. Changing or removing an existing test, marking it to be skipped, weakening an assertion or replacing with a *mock* the behaviour the test was meant to exercise is a criteria change, which stays in AP1 at any level of appetite, and the same holds for reference files (*snapshots*, *golden files*) and for the cases in the *eval suite* ([automation annex, sensitive classes](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis)). Under AP3 test strength also counts: coverage says which lines ran, and a mutation test shows whether the tests detect an error introduced on purpose. Knowing the correct result of each criterion, the oracle, comes from the requirements and from the [cross-cutting verification matrix](./addon/matriz-verificacao-transversal#a-taxonomia-de-oráculos), and a model cannot serve as the oracle for its own work.
+**Context.** When tests are the acceptance or promotion criterion for an agent's work, they have to stay out of reach of the agent they evaluate. Adding new tests is free. Changing or removing an existing test, marking it to be skipped, weakening an assertion or replacing with a *mock* the behaviour the test was meant to exercise is a criteria change, which stays in AP1 at any level of appetite, and the same holds for reference files (*snapshots*, *golden files*) and for the cases in the *eval suite* ([automation annex, sensitive classes](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis)). An agent that does this so that its change passes is outside its mandate, at any level: if the pipeline catches it before integration, it is an agent incident and the application keeps its level; if it is only discovered later, it is also a preparation failure and the application returns to AP1. Under AP3 test strength also counts: coverage says which lines ran, and a mutation test shows whether the tests detect an error introduced on purpose. Knowing the correct result of each criterion, the oracle, comes from the requirements and from the [cross-cutting verification matrix](./addon/matriz-verificacao-transversal#a-taxonomia-de-oráculos), and a model cannot serve as the oracle for its own work.
 
 :::userstory
 **Story.**
@@ -1201,9 +1201,12 @@ As **QA**, with **DevOps / SRE**, I want the pipeline to detect any change that 
 - **Given** an application with appetite AP3
   **When** a release is being prepared
   **Then** the strength of the tests used as a promotion criterion is measured by mutation testing or an equivalent technique, the result is kept with the release, and a drop compared with the previous release leads to a review of the criteria
-- **Given** that a weakened test that went through outside AP1 is discovered, in the sample, in an audit or in an incident
+- **Given** an agent that changes, removes or weakens existing tests so that its change passes
+  **When** the pipeline detects it before integration
+  **Then** the change stops and goes to a person, the case is recorded as leaving the mandate, which is an agent incident ([Policy 16 §11.4](/sbd-toe/assets/policies/policy-uso-ferramentas-apoio#114-reporte-de-incidentes-específicos-a-agentes)), and the application keeps its level of appetite
+- **Given** that a test weakened by an agent, which the pipeline did not detect, is discovered later, in the sample, in an audit or in production
   **When** it is confirmed
-  **Then** it is handled as an incident, and the application returns to AP1 until the detection rule is corrected
+  **Then** it is handled as an incident and as a preparation failure, and the application returns to AP1 until detection is fixed and reviewed
 
 **Checklist.**
 - [ ] Pipeline rule that detects the change, removal and weakening of existing tests, including reference files and *eval suite* cases, tested with known cases

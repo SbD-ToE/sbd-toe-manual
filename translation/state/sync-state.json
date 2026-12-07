@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T13:22:06Z",
+  "generated_at": "2026-12-07T14:12:38Z",
   "source_locale": "pt",
   "target_locale": "en",
   "terms_sha256": "153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99",
@@ -196,32 +196,32 @@
     },
     "002-cross-check-normativo/exemplo-playbook/05-exemplo-agentic-sdlc.md": {
       "state": "synced",
-      "source_sha256": "e3bb26d2bcd60eb5562e84e39b35abc7924bc7b77bb8741ae7e8d568684d96b2",
-      "translated_source_sha256": "e3bb26d2bcd60eb5562e84e39b35abc7924bc7b77bb8741ae7e8d568684d96b2",
-      "target_sha256": "a2705e7f0e95b9708e3b53340dc4d74da20aeced1be5b0d86046b468612ee186",
+      "source_sha256": "9e7b1e8eeb0bc661c8f9c6efc98a3fbd2c93189a09308a4e5f8feb4dbf1e1c0e",
+      "translated_source_sha256": "9e7b1e8eeb0bc661c8f9c6efc98a3fbd2c93189a09308a4e5f8feb4dbf1e1c0e",
+      "target_sha256": "8110972fab3fcb8762e522bf54f8000e437027740c2a2992f1878cbeebfed173",
       "terms_sha256_at_translation": "153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99",
       "glossary_sha256_at_translation": "3fc8c968827f01fa7d1bdcb0d9c4a3460ed01d910268154f9ac48ea27d2a2e2c",
-      "translated_at": "2026-12-07T13:20:23Z",
+      "translated_at": "2026-12-07T14:12:03Z",
       "pending_blocks": 0
     },
     "002-cross-check-normativo/exemplo-playbook/06-exemplo-sprint-com-agentes.md": {
       "state": "synced",
-      "source_sha256": "5e01792e79fdea7b9337288978dda2ffb634ebf5f7f6a2e726244f28ffddb6e0",
-      "translated_source_sha256": "5e01792e79fdea7b9337288978dda2ffb634ebf5f7f6a2e726244f28ffddb6e0",
-      "target_sha256": "c04d67858b3f7a486ed7c3d386f4f3979b955b7c4bb8e3021d2b5846e10a9190",
+      "source_sha256": "6e1c2860e1905a8268e13243ef2bafd36106536aab7bfe0d82f0bbf881c521d8",
+      "translated_source_sha256": "6e1c2860e1905a8268e13243ef2bafd36106536aab7bfe0d82f0bbf881c521d8",
+      "target_sha256": "b182c6129a5605b63245cb0d0c70f5e7c5d54092b98bf6d9322c993c1a076f6c",
       "terms_sha256_at_translation": "153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99",
       "glossary_sha256_at_translation": "68f1d0be91cfea8176afb2bef23dc6f9d74944c603b28e698ab65e60138574d2",
-      "translated_at": "2026-12-07T13:20:23Z",
+      "translated_at": "2026-12-07T14:12:30Z",
       "pending_blocks": 0
     },
     "002-cross-check-normativo/exemplo-playbook/README.md": {
       "state": "synced",
-      "source_sha256": "c6bd55e128354d979cce9ab18efd4f14cdcc28747ef8b06cc39ae42eac4a5dcc",
-      "translated_source_sha256": "c6bd55e128354d979cce9ab18efd4f14cdcc28747ef8b06cc39ae42eac4a5dcc",
-      "target_sha256": "bb1fd0a909846d8e652a9d0588b95f396457680a4d3de983d6454c20ee7dd400",
+      "source_sha256": "272af25f971bad3ac92c11a88283d89d13b1f1682902a49d6847b8d3887606ba",
+      "translated_source_sha256": "272af25f971bad3ac92c11a88283d89d13b1f1682902a49d6847b8d3887606ba",
+      "target_sha256": "102fdcb0bc4620a48d1b5d1973713aa12e538a8749f4b6b9ba15a97bf7503c39",
       "terms_sha256_at_translation": "153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99",
       "glossary_sha256_at_translation": "ab6d9c1fc082f1e6b06e963d2787e3cc6b0d2cc23c207957ffffba57886c75fe",
-      "translated_at": "2026-12-07T13:20:24Z",
+      "translated_at": "2026-12-07T14:12:05Z",
       "pending_blocks": 0
     },
     "002-cross-check-normativo/gdpr/01-intro.md": {
@@ -336,12 +336,12 @@
     },
     "010-sbd-manual/00-fundamentos/intro.md": {
       "state": "synced",
-      "source_sha256": "e813a4387c8a5ee248c9fd56bf75378e46165a3986f5c78efcd49cba3baade9c",
-      "translated_source_sha256": "e813a4387c8a5ee248c9fd56bf75378e46165a3986f5c78efcd49cba3baade9c",
-      "target_sha256": "24616e341736882bd51aca101cc4da6b7b42ce19da1a60cbe7ae17a5d1bac9d0",
+      "source_sha256": "c8505d1080aee6fe30f9a0ab1412b1b6b0986b1a960f10dc380a659a24c7de4e",
+      "translated_source_sha256": "c8505d1080aee6fe30f9a0ab1412b1b6b0986b1a960f10dc380a659a24c7de4e",
+      "target_sha256": "ac821dd176f17b3e4804be093a37bc361a238befcbf0b1b95d92d313747a8c22",
       "terms_sha256_at_translation": "153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99",
       "glossary_sha256_at_translation": "1e53da3b2d1564d7a2e6bbe69e64a59e30a9c1868b4c934e24167912c31482da",
-      "translated_at": "2026-12-07T13:20:25Z",
+      "translated_at": "2026-12-07T14:12:06Z",
       "pending_blocks": 0
     },
     "010-sbd-manual/00-fundamentos/macro-processos.md": {
@@ -766,12 +766,12 @@
     },
     "010-sbd-manual/02-requisitos-seguranca/addon/02-lista-requisitos-base.md": {
       "state": "synced",
-      "source_sha256": "43c7957d9b4eabff72ed1378b21982484f333838aad57bfd89216c91676d1cf1",
-      "translated_source_sha256": "43c7957d9b4eabff72ed1378b21982484f333838aad57bfd89216c91676d1cf1",
-      "target_sha256": "7a9a86115e441f72beb84e98c9d448b281de60914c510ee8f96db624d2e85cd8",
+      "source_sha256": "4e919b4872a2f90cc5897f1e474f5e5ec35b58f515c4b8895b4f2e404c45e4b5",
+      "translated_source_sha256": "4e919b4872a2f90cc5897f1e474f5e5ec35b58f515c4b8895b4f2e404c45e4b5",
+      "target_sha256": "bbba58ff4fc9ab9e880cc231d8666999aaa6a1164b9c0818eff1a7a04064ed21",
       "terms_sha256_at_translation": "153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99",
       "glossary_sha256_at_translation": "f31bc79f474cda005f7819a8227dc4d8b8b00ebfbe77b1efc783ee2ebec3ae11",
-      "translated_at": "2026-12-07T13:20:30Z",
+      "translated_at": "2026-12-07T14:12:07Z",
       "pending_blocks": 0
     },
     "010-sbd-manual/02-requisitos-seguranca/addon/03-taxonomia-rastreabilidade.md": {
@@ -836,12 +836,12 @@
     },
     "010-sbd-manual/02-requisitos-seguranca/addon/09-governaca-automatismos.md": {
       "state": "synced",
-      "source_sha256": "ab50d519454f3ab06527abdf882c28b8607bf3c2f29506209db21af4ef02089d",
-      "translated_source_sha256": "ab50d519454f3ab06527abdf882c28b8607bf3c2f29506209db21af4ef02089d",
-      "target_sha256": "ae7a0dec52bd82e977aa32eada49c3b31518487b711a32c5365755c1b14882e6",
+      "source_sha256": "60f430305689f0c2f945d49ab8df33d2d8e89fe057cd906e9abe079892af08a0",
+      "translated_source_sha256": "60f430305689f0c2f945d49ab8df33d2d8e89fe057cd906e9abe079892af08a0",
+      "target_sha256": "98faff46428512517517ea5ed152edda5cff63d0647d5590d08812080133a991",
       "terms_sha256_at_translation": "153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99",
       "glossary_sha256_at_translation": "d491f88466504e4134a15b7f0150dcbbcea2bbc4eacc84de81978efeaef5f9dc",
-      "translated_at": "2026-12-07T13:22:03Z",
+      "translated_at": "2026-12-07T14:12:08Z",
       "pending_blocks": 0
     },
     "010-sbd-manual/02-requisitos-seguranca/addon/10-validacao-requisitos.md": {
@@ -1356,12 +1356,12 @@
     },
     "010-sbd-manual/04-arquitetura-segura/recomendacoes-avancadas.md": {
       "state": "synced",
-      "source_sha256": "03be226a4aa0b34dc7cfec2c194f153d1746ad764a770db45117c346eb73461a",
-      "translated_source_sha256": "03be226a4aa0b34dc7cfec2c194f153d1746ad764a770db45117c346eb73461a",
-      "target_sha256": "715a602ede9e6d10323b7976d7a4f6931c1589757c2e3755107827d3be8fd624",
+      "source_sha256": "a8e8240ea6270d7d1b86cda64322f8715cdaa11e63390c176f697880fcc76997",
+      "translated_source_sha256": "a8e8240ea6270d7d1b86cda64322f8715cdaa11e63390c176f697880fcc76997",
+      "target_sha256": "9befe52d61c13333f41fd09198a39d68c25e511c10ca1adbd9d04551ec730d75",
       "terms_sha256_at_translation": "153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99",
       "glossary_sha256_at_translation": "5e1cd5bb85d7742096213f539eec1686878bba7fae44fbe28d10e5d987ea1f14",
-      "translated_at": "2026-12-07T13:20:37Z",
+      "translated_at": "2026-12-07T14:12:09Z",
       "pending_blocks": 0
     },
     "010-sbd-manual/05-dependencias-sbom-sca/achievable-maturity.md": {
@@ -2616,12 +2616,12 @@
     },
     "010-sbd-manual/10-testes-seguranca/aplicacao-lifecycle.md": {
       "state": "synced",
-      "source_sha256": "1e45538eda4d969ea7a1996728e59cf3121d10dda58f983acae6bc82093ca67e",
-      "translated_source_sha256": "1e45538eda4d969ea7a1996728e59cf3121d10dda58f983acae6bc82093ca67e",
-      "target_sha256": "72195297beeaee1b76027e32cd22f84b7b5967c47708e9c671e15eff87300873",
+      "source_sha256": "c68e1f9d0bdd4954ff5a2f9618dfcb2db439eae8ee96b00828b68e957cf11bb4",
+      "translated_source_sha256": "c68e1f9d0bdd4954ff5a2f9618dfcb2db439eae8ee96b00828b68e957cf11bb4",
+      "target_sha256": "bb9163957635160be70fd0d2d381ad73dda356956eca6daede1e98aba40f3fd2",
       "terms_sha256_at_translation": "153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99",
       "glossary_sha256_at_translation": "ed6e046efba65de28fa548c50db6ec2738cf6547de4c75c3dc3cac5d82012de1",
-      "translated_at": "2026-12-07T13:20:43Z",
+      "translated_at": "2026-12-07T14:12:10Z",
       "pending_blocks": 0
     },
     "010-sbd-manual/10-testes-seguranca/canon/20-checklist-revisao.md": {

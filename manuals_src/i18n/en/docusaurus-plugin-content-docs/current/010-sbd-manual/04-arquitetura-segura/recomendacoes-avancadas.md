@@ -7,16 +7,16 @@ sidebar_position: 30
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/04-arquitetura-segura/recomendacoes-avancadas.md
-  source_sha256: 03be226a4aa0b34dc7cfec2c194f153d1746ad764a770db45117c346eb73461a
-  source_commit: 4f2546416206eca7f725f6aa11413bd5cbd8e8b8
-  target_sha256: 715a602ede9e6d10323b7976d7a4f6931c1589757c2e3755107827d3be8fd624
+  source_sha256: a8e8240ea6270d7d1b86cda64322f8715cdaa11e63390c176f697880fcc76997
+  source_commit: 69b545bf05499687ff04cb21eb4e2760af095055
+  target_sha256: 9befe52d61c13333f41fd09198a39d68c25e511c10ca1adbd9d04551ec730d75
   engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [avaliacao, chapter_role, cycle_iteration, esquema_regime, eu_ai_high_risk_system, eu_ai_system, framework_source_corpus, layer, llm, maturity, mcp, plain_rag, practitioner_manual, provenance, requirement_runtime, schema, slug_threat_modeling, threat, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 5e1cd5bb85d7742096213f539eec1686878bba7fae44fbe28d10e5d987ea1f14
-  translated_at: 2026-12-07T13:20:37Z
-  stamped_at: 2026-12-07T13:20:37Z
+  translated_at: 2026-12-07T14:12:09Z
+  stamped_at: 2026-12-07T14:12:09Z
   reviewed_by: null
 ---
 
@@ -167,6 +167,27 @@ These events feed directly into the Ch. 12 observability (landing in v1.6.0 — 
 A model receives in its context, besides the user's request and the *system prompt*, content that comes from other sources: documents retrieved from a vector index (RAG), facts and relations from a knowledge graph, the memory the agent itself stored in earlier sessions, the instructions and files of a *skill*, and the responses of the tools it invokes. Any of these sources can change the model's behaviour as much as the user's text, and it arrives through a channel that looks internal. That is why the Manual treats them all with a single trust boundary, that of retrieved content (`retrieved_context`), and with the same controls, to which each type of source adds what is specific to it. External sources group the threat in the same way: the OWASP as *Memory & Context Poisoning* (ASI06) and MITRE ATLAS as `AML.T0080` AI Agent Context Poisoning.
 
 This section complements the [trust zones in AI/ML architectures](#ai-ml) and the [boundary controls for prompt injection](#boundary-controls-para-prompt-injection).
+
+The diagram shows the single boundary: the request and the instructions enter the context through their own channel, and everything that comes from the knowledge sources passes through the same boundary, with provenance, integrity and authorisation at retrieval, and enters as untrusted content. The agent itself writes to memory and receives the responses of the tools it invokes, which is why those sources also pass through the boundary.
+
+```mermaid
+flowchart LR
+  subgraph F["Fontes de conhecimento"]
+    direction TB
+    f1["Índice vectorial (RAG)"]
+    f2["Grafo de conhecimento"]
+    f3["Memória entre sessões"]
+    f4["Skills e ficheiros de instruções"]
+    f5["Respostas de ferramentas"]
+  end
+  F --> B{{"Fronteira única:<br/>proveniência, integridade,<br/>autorização na recuperação"}}
+  B --> C["Contexto do modelo:<br/>conteúdo não confiável,<br/>separado das instruções"]
+  U["Pedido do utilizador"] --> C
+  S["System prompt e instruções"] --> C
+  C --> A["Agente"]
+  A -->|"escreve"| f3
+  A -->|"invoca ferramentas"| f5
+```
 
 #### The controls common to all sources {#fontes-conhecimento-controlos}
 
@@ -341,9 +362,9 @@ At purchase, the supplier declares how the root-of-trust mechanism is swapped ([
 - Stories: [04-US-19 — Bounded swap](./aplicacao-lifecycle#us-19), [12-US-22 — Migration of protected data](/sbd-toe/sbd-manual/monitorizacao-operacoes/aplicacao-lifecycle#us-22), [05-US-17 — CBOM](/sbd-toe/sbd-manual/dependencias-sbom-sca/aplicacao-lifecycle#us-17).
 - Which algorithms to choose: [reference list of primitives](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-referencia-primitivas).
 
-### Practical case: smart meter fleet {#caso-pratico-contadores-inteligentes}
+### An example: smart meter fleet {#caso-pratico-contadores-inteligentes}
 
-An energy distribution company has a fleet of smart meters, and each meter stays in the field for 15 to 20 years. The example shows the [`ENC-010`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc) assessment and the three capabilities, readiness, agility and resilience ([explained here](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-referencia-primitivas#preparação-agilidade-e-resiliência)).
+The problem in this example recurs in many sectors, and the [other situations](#outras-situacoes-mesmo-problema) come right after it. An energy distribution company has a fleet of smart meters, and each meter stays in the field for 15 to 20 years. The example shows the [`ENC-010`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc) assessment and the three capabilities, readiness, agility and resilience ([explained here](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-referencia-primitivas#preparação-agilidade-e-resiliência)).
 
 In scope are the applications that manage the equipment (the central metering system, the *firmware* update server and the SCADA applications) and the signed *firmware*, as a software artefact. The OT network and the organisation's PKI are outside the Manual's scope. The sector's protocol standards, such as IEC 62351 (security of protocols such as IEC 61850 and DNP3), and OCPP and ISO 15118 for electric vehicle chargers, say how each protocol uses cryptography, and the Manual adds no obligations to them.
 
@@ -371,6 +392,18 @@ For new meters, the tender specification asks for a dual root or *hash*-based *f
 5. Communication: notifications follow [Policy 32 §6](/sbd-toe/assets/policies/policy-irp#6-notificação-regulatória). Electricity distribution is among the sectors in Annex I of NIS2.
 
 In this case the three capabilities are linked: readiness provided the plan, the agility bought with the new meters is what makes it possible to respond to the incident and, on the old meters, which lack it, the response is to contain and replace.
+
+### Other situations with the same problem {#outras-situacoes-mesmo-problema}
+
+The meters are one example among several. The problem is the same whenever a piece of equipment or a piece of data has to remain valid for many years after the algorithm ages, and what changes from case to case is how long it takes to replace the mechanism and who can replace it:
+- **Connected medical devices:** they stay in use for many years, and a *firmware* update goes through validation and, often, a new assessment of the device, which makes replacing the algorithm slow.
+- **Payment terminals:** keys and certificates follow the payment schemes' rules, replacement is coordinated with the acquiring bank and the manufacturer, and the terminals are spread across retailers.
+- **Vehicles and automotive components:** signed *firmware* and the communications between control units have to remain valid for the life of the vehicle, and updates depend on the manufacturer, the workshop or over-the-air updates, when the vehicle supports them.
+- **Railway signalling and industrial controllers:** these are equipment certified for functional safety, with rare maintenance windows, and any change to the *firmware* requires the equipment to be verified again.
+- **Identity cards and documents:** the *chip* is issued with fixed algorithms, which only change when the document is reissued.
+- **Long-term archives and signatures:** signed contracts, records and documents have to be verifiable for decades, which requires renewing the signatures or timestamps before the algorithm stops being secure.
+
+In all of them, the [`ENC-010`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc) assessment and the three capabilities read as in the meter example.
 
 ---
 

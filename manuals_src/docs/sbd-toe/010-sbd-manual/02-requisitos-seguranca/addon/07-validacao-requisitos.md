@@ -350,6 +350,6 @@ A validação deve ser incorporada num ciclo de melhoria contínua, com os méto
 |-----------|---------|
 | [Catálogo Base de Requisitos](./lista-requisitos-base) | Define os requisitos e critérios de aceitação a validar |
 | [Taxonomia e Rastreabilidade](./taxonomia-rastreabilidade) | Define IDs canónicos e tags operacionais usadas neste documento |
-| [Matriz de Controlos por Risco](./matriz-controlos-por-risco) | Indica aplicabilidade por domínio e nível de risco |
+| [Aplicação de Requisitos por Nível de Risco](./matriz-controlos-por-risco) | Explica como ler a obrigatoriedade por nível nos catálogos |
 | [Rastreabilidade e Controlos](./rastreabilidade-controlo) | Modelo de matriz risco → requisito → controlo → evidência |
 | [Gestão de Excepções](./gestao-excecoes) | Processo para requisitos que não podem ser validados ou cumpridos |

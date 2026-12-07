@@ -23,7 +23,7 @@ Inclui modelos reutilizáveis de *user stories*, ações por papel, artefactos e
 
 | Fase / Evento                    | Ação esperada                                                                 | Artefacto principal                      |
 | -------------------------------- | ----------------------------------------------------------------------------- | ---------------------------------------- |
-| Início de projeto                | Seleção proporcional de requisitos com base na criticidade                    | `matriz-controlos-por-risco.md`          |
+| Início de projeto                | Seleção proporcional de requisitos com base na criticidade                    | Catálogos, coluna do nível ([aplicação por nível](/sbd-toe/sbd-manual/requisitos-seguranca/addon/matriz-controlos-por-risco)) |
 | Grooming / Planeamento           | Transformar requisitos em cartões rastreáveis                                 | Backlog (cards + tags `SEC-...`)         |
 | Nova funcionalidade / refactor   | Revalidar requisitos aplicáveis, registar decisão de revisão e atualizar ligações a risco, ameaça e validação | Story/tarefa técnica + registo de revisão |
 | Integração ou exposição externa  | Rever requisitos de autenticação, logging, controlo de acesso e APIs, atualizando baseline e tags operacionais quando aplicável | Issue/checklist de integração + baseline atualizada |
@@ -81,19 +81,19 @@ Como **Product Owner**, quero selecionar os requisitos aplicáveis ao projeto, p
 
 **Critérios de aceitação (BDD).**
 - **Dado** que a aplicação tem um nível de criticidade atribuído  
-  **Quando** consulto a matriz de aplicação de requisitos adequada  
-  **Então** marco no backlog os requisitos aplicáveis ao nível definido e registo a evidência da decisão
+  **Quando** a equipa consulta os catálogos pela coluna do nível  
+  **Então** os requisitos aplicáveis ao nível definido são marcados no backlog e a evidência da decisão fica registada
 
 **Checklist.**
 - [ ] Classificação de criticidade (L1–L3) atribuída  
-- [ ] Matriz de aplicação usada (`SEC-Lx-...`)  
+- [ ] Requisitos seleccionados pela coluna do nível nos catálogos (`SEC-Lx-...`)  
 - [ ] Requisitos marcados no backlog  
 - [ ] Evidência documentada no repositório do projeto
 
 :::
 
 **Artefactos & evidências.**
-- Artefacto: `matriz-controlos-por-risco.md`  
+- Artefacto: registo dos requisitos seleccionados para o nível da aplicação  
 - Evidência: backlog com tags `SEC-Lx-*` e referência ao nível Lx do projeto
 
 **Proporcionalidade por risco.**
@@ -134,10 +134,14 @@ Como **Arquitetos de Software / Tech Lead** e **Scrum Master / Team Lead**, quer
 :::
 
 **Artefactos & evidências.**
-- `matriz-controlos-por-risco.md` atualizado; PR/issue; wiki/diagrama de arquitetura; registo de decisão e notificação
+- Registo dos requisitos seleccionados atualizado; PR/issue; wiki/diagrama de arquitetura; registo de decisão e notificação
 
-**Proporcionalidade.**
-- L1: revisão ad-hoc (a pedido); L2: revisão obrigatória + validação AppSec; L3: revisão obrigatória + validação AppSec (Política 07 §10 e §12)
+**Proporcionalidade por risco.**
+| Nível | Obrigatório? | Ajustes |
+|---|---|---|
+| L1 | Não | Revisão a pedido (Política 07 §10) |
+| L2 | Sim | Revisão com validação AppSec (Política 07 §10 e §12) |
+| L3 | Sim | Revisão com validação AppSec (Política 07 §10 e §12) |
 
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
@@ -161,7 +165,7 @@ Como **Developer** (proponente), quero registar cada requisito que não consigo 
 
 **Critérios de aceitação (BDD).**
 - **Dado** um requisito obrigatório para o nível que não pode ser aplicado
-  **Quando** registo a exceção
+  **Quando** a exceção é registada
   **Então** a matriz de rastreabilidade mostra o requisito em estado «Exceção», com o ID da exceção e a data de expiração
 - **Dado** uma exceção expirada sem re-aprovação
   **Quando** a matriz é gerada
@@ -192,8 +196,12 @@ Como **Developer** (proponente), quero registar cada requisito que não consigo 
 
 Especificidades: [Gestão de exceções](./addon/gestao-excecoes).
 
-**Proporcionalidade.**
-- L1: processo simplificado, com registo formal obrigatório (justificação, compensação, aprovador e prazo); L2: formalização obrigatória; L3: formal + mitigação exigida
+**Proporcionalidade por risco.**
+| Nível | Obrigatório? | Ajustes |
+|---|---|---|
+| L1 | Sim | Processo simplificado, com registo formal (justificação, compensação, aprovador e prazo) |
+| L2 | Sim | Processo formal |
+| L3 | Sim | Processo formal, com mitigação exigida |
 
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
@@ -216,8 +224,8 @@ Como **QA**, quero garantir que todos os requisitos aplicados têm rastreabilida
 
 **Critérios de aceitação (BDD).**
 - **Dado** que os requisitos aplicáveis foram selecionados  
-  **Quando** reviso backlog e PRs  
-  **Então** encontro trabalho associado com tags `SEC-Lx-*` e referências rastreáveis às validações/evidências
+  **Quando** o backlog e os PRs são revistos  
+  **Então** existe trabalho associado com tags `SEC-Lx-*` e referências rastreáveis às validações/evidências
 
 **Checklist.**
 - [ ] Todos os cartões relevantes têm tag `SEC-Lx-DOMINIO-CODIGO`, com o código do requisito no [plano de validação](./addon/validacao-requisitos#4-plano-de-validação-por-domínio)
@@ -261,8 +269,8 @@ Como **Product Owner/QA**, quero garantir que cada requisito selecionado no back
 
 **Critérios de aceitação (BDD).**
 - **Dado** que um requisito é selecionado  
-  **Quando** o coloco no backlog  
-  **Então** adiciono critérios de aceitação/validação formais e verificáveis
+  **Quando** é colocado no backlog  
+  **Então** recebe critérios de aceitação/validação formais e verificáveis
 
 **Checklist.**
 - [ ] Critérios definidos no cartão  
@@ -306,8 +314,8 @@ Como **QA**, quero garantir que os requisitos aplicáveis têm validação assoc
 
 **Critérios de aceitação (BDD).**
 - **Dado** que requisitos foram aplicados  
-  **Quando** executo os testes/revisões de validação  
-  **Então** obtenho evidência documentada e rastreável do resultado
+  **Quando** os testes/revisões de validação são executados  
+  **Então** produzem evidência documentada e rastreável do resultado
 
 **Checklist.**
 - [ ] Testes automáticos ou manuais documentados  
@@ -349,8 +357,8 @@ Como **Equipa de Segurança / AppSec**, quero validar a aplicação dos requisit
 
 **Critérios de aceitação (BDD).**
 - **Dado** que a release está pronta  
-  **Quando** reviso requisitos aplicados e exceções  
-  **Então** aprovo ou rejeito com base no risco e evidência disponível
+  **Quando** os requisitos aplicados e as exceções são revistos  
+  **Então** a release é aprovada ou rejeitada com base no risco e evidência disponível
 
 **Checklist.**
 - [ ] Requisitos aplicáveis verificados (evidência disponível)
@@ -392,7 +400,7 @@ Como **AppSec/PO/TL**, quero estabelecer e manter um catálogo de requisitos de 
 
 **Critérios de aceitação (BDD).**
 - **Dado** que a aplicação tem criticidade L1–L3 definida  
-  **Quando** derivo o catálogo do projeto a partir da baseline e filtro por nível  
+  **Quando** o catálogo do projeto é derivado da baseline e filtrado por nível  
   **Então** o catálogo fica versionado, com owner definido e ligação a critérios de validação
 
 **Checklist.**
@@ -436,8 +444,8 @@ Como **QA/AppSec/TL**, quero validar cada requisito do catálogo segundo os crit
 
 **Critérios de aceitação (BDD).**
 - **Dado** um requisito do catálogo com critérios definidos  
-  **Quando** executo a validação associada  
-  **Então** registo o resultado e anexo evidência ao requisito
+  **Quando** a validação associada é executada  
+  **Então** o resultado é registado e a evidência fica anexada ao requisito
 
 **Checklist.**
 - [ ] Método de validação definido por requisito  
@@ -625,7 +633,7 @@ Como **Gestão Executiva/CISO** e **GRC/Compliance**, quero publicar a política
 **Proporcionalidade por risco.**
 | Nível | Obrigatório? | Ajustes |
 |---|---|---|
-| L1 | Sim (básico) | Política publicada; formação básica de onboarding e awareness; acesso a recursos formativos (Política 37 §2) |
+| L1 | Sim | Forma básica: política publicada; formação básica de onboarding e awareness; acesso a recursos formativos (Política 37 §2) |
 | L2 | Sim | Formação por perfil e onboarding estruturado; revisão anual dos conteúdos (Política 37 §2 e §7) |
 | L3 | Sim | Trilhos completos com exercícios práticos; KPIs de eficácia acompanhados (Política 37 §2) |
 
@@ -725,9 +733,9 @@ Como **AppSec Engineer** e **Tech Lead**, quero classificar o nível de autonomi
 **Proporcionalidade por risco.**
 | Nível | Obrigatório? | Ajustes |
 |---|---|---|
-| L1 | A1+ | *Mandate* simples; aprovação por Tech Lead; A2+ permitido apenas fora de produção |
-| L2 | A1+ | *Mandate* completo; *kill-switch* exercitado trimestralmente em A3 |
-| L3 | A1+ | *Mandate* completo + revisão trimestral do registo organizacional de *mandates* (Política 38 §6); A4 exige assinatura formal do `CISO` |
+| L1 | Sim | Com agentes A1+: *mandate* simples (âmbito, dono e revogação, `REQ-AGN-001`), aprovado pelo Tech Lead; A2+ só fora de produção, salvo apetite AP2 ou AP3 declarado com a preparação; A4 não permitido |
+| L2 | Sim | Com agentes A1+: *mandate* completo, aprovado por nível de autonomia (Política 38 §5.3); *kill-switch* exercitado trimestralmente em A3 |
+| L3 | Sim | Com agentes A1+: *mandate* completo, aprovado por nível de autonomia (Política 38 §5.3), e revisão trimestral do registo organizacional de *mandates* (Política 38 §6); A4 exige assinatura formal do `CISO` |
 
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
@@ -768,10 +776,12 @@ Como **Arquitetos de Software / DevOps / SRE**, quero classificar cada controlo 
 
 **Artefactos & evidências.** Matriz de rastreabilidade versionada com a coluna `Tipo de Controlo` preenchida; nota de revisão de equilíbrio defensivo.  
 
-**Proporcionalidade L1–L3.**  
-| L1 | L2 | L3 |
-|----|----|----|
-| Tipo declarado nos controlos críticos | Tipo declarado em todos os requisitos selecionados; SecOps participa na classificação dos controlos detetivos | Tipo declarado + revisão formal do equilíbrio Prev/Det/Cor por release; cada controlo detetivo com sinal e responsável de resposta |
+**Proporcionalidade por risco.**
+| Nível | Obrigatório? | Ajustes |
+|---|---|---|
+| L1 | Sim | Tipo declarado nos controlos críticos |
+| L2 | Sim | Tipo declarado em todos os requisitos selecionados; SecOps participa na classificação dos controlos detetivos |
+| L3 | Sim | Tipo declarado e revisão formal do equilíbrio entre preventivos, detetivos e corretivos por release; cada controlo detetivo com sinal e responsável de resposta |
 
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
@@ -806,10 +816,12 @@ Como **GRC/Compliance** e **Arquitetura**, quero incorporar as restrições lega
 
 **Artefactos & evidências.** Registo de obrigações aplicáveis com mapeamento requisito↔fonte; catálogo de requisitos do projeto atualizado; aprovação GRC.  
 
-**Proporcionalidade L1–L3.**  
-| L1 | L2 | L3 |
-|----|----|----|
-| Obrigações legais essenciais identificadas | Levantamento documentado e mapeado | Levantamento formal + validação GRC e revisão por alteração de contexto contratual |
+**Proporcionalidade por risco.**
+| Nível | Obrigatório? | Ajustes |
+|---|---|---|
+| L1 | Sim | Obrigações legais essenciais identificadas |
+| L2 | Sim | Levantamento documentado e mapeado |
+| L3 | Sim | Levantamento formal, com validação GRC e revisão quando muda o contexto contratual |
 
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
@@ -842,10 +854,12 @@ Como **AppSec Engineer** e **Tech Lead**, quero que cada agente AI A2+ declare a
 
 **Artefactos & evidências.** *Audit trail* com *intent events* por *tool-call*; relatório de reconciliação *intent* vs. ação real; ligação ao *mandate_ref* do agente.  
 
-**Proporcionalidade L1–L3.**  
-| L1 | L2 | L3 |
-|----|----|----|
-| Recomendado (A2+ apenas fora de produção); obrigatório quando um agente A2+ age em produção com apetite AP2 ou AP3 ([invariante 3](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-invariantes)) | Intent declaration obrigatória em A2+ | Intent declaration obrigatória + reconciliação auditada por release |
+**Proporcionalidade por risco.**
+| Nível | Obrigatório? | Ajustes |
+|---|---|---|
+| L1 | Recomendado | A2+ só fora de produção; obrigatório quando um agente A2+ age em produção com apetite AP2 ou AP3 ([invariante 3](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-invariantes)) |
+| L2 | Sim | *Intent declaration* em A2+ |
+| L3 | Sim | *Intent declaration* em A2+, com reconciliação auditada por release |
 
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
@@ -880,10 +894,12 @@ Como **GRC/Compliance** e **AppSec**, quero recolher os indicadores RQS e compar
 
 **Artefactos & evidências.** Relatório RQS por aplicação com valores vs. thresholds; registo de desvios e plano de remediação; evidência de tratamento de RQS-K06.  
 
-**Proporcionalidade L1–L3.**  
-| L1 | L2 | L3 |
-|----|----|----|
-| RQS-K01/K02/K06 nos thresholds L1 | RQS-K01–K06 nos thresholds L2 | RQS-K01–K06 nos thresholds L3 + revisão formal de desvios |
+**Proporcionalidade por risco.**
+| Nível | Obrigatório? | Ajustes |
+|---|---|---|
+| L1 | Sim | `RQS-K01`, `RQS-K02` e `RQS-K06` nos thresholds de L1 |
+| L2 | Sim | `RQS-K01` a `RQS-K06` nos thresholds de L2 |
+| L3 | Sim | `RQS-K01` a `RQS-K06` nos thresholds de L3, com revisão formal dos desvios |
 
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
@@ -922,10 +938,12 @@ Como **DevOps / SRE** e **AppSec Engineer**, quero **remover prontamente a vers�
 
 > **Referência:** Para imagens base, a revogação de uma *Golden Base Image* segue a [Política 24 §8](/sbd-toe/assets/policies/policy-golden-base-images) e a [US-15 do Cap. 09](/sbd-toe/sbd-manual/containers-imagens/aplicacao-lifecycle#us-15---aprovação-depreciação-e-revogação-de-golden-base-images-catálogo-organizacional). Quando o comprometimento resulta de um incidente, a resposta segue o Cap. 12. Quando é o mecanismo de assinatura que deixa de ser seguro, todas as versões assinadas com ele ficam em causa, e a resposta é a da [Política 32 §5.1](/sbd-toe/assets/policies/policy-irp#51-mecanismo-criptográfico-comprometido).
 
-**Proporcionalidade L1–L3.**  
-| L1 | L2 | L3 |
-|----|----|----|
-| Obrigatório (DST-007) | Obrigatório (DST-007) | Obrigatório (DST-007) |
+**Proporcionalidade por risco.**
+| Nível | Obrigatório? | Ajustes |
+|---|---|---|
+| L1 | Sim | `DST-007` |
+| L2 | Sim | `DST-007` |
+| L3 | Sim | `DST-007` |
 
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
@@ -973,10 +991,12 @@ Como **Tech Lead**, com o **AppSec Engineer**, quero **que a equipa use só IDEs
 
 > **Referência:** Para os assistentes de IA generativa, a aprovação de uma ferramenta nova segue a avaliação da [Política 16 §5](/sbd-toe/assets/policies/policy-uso-ferramentas-apoio), e a revisão do output é a da [US-14](#us-14---uso-controlado-de-assistentes-automatizados-incluindo-ia-no-desenvolvimento).
 
-**Proporcionalidade L1–L3.**  
-| L1 | L2 | L3 |
-|----|----|----|
-| Obrigatório: IDE-001, IDE-002 e IDE-004; assistentes de IA generativa aprovados recomendados (Política 16 §4) | Obrigatório: IDE-001, IDE-002, IDE-004, IDE-005 e IDE-006, incluindo os assistentes de IA generativa | Obrigatório: IDE-001, IDE-002, IDE-004, IDE-005 e IDE-006, incluindo os assistentes de IA generativa |
+**Proporcionalidade por risco.**
+| Nível | Obrigatório? | Ajustes |
+|---|---|---|
+| L1 | Sim | `IDE-001`, `IDE-002` e `IDE-004`; a lista de assistentes de IA generativa aprovados é recomendada (Política 16 §4) |
+| L2 | Sim | `IDE-001`, `IDE-002`, `IDE-004`, `IDE-005` e `IDE-006`, incluindo os assistentes de IA generativa |
+| L3 | Sim | `IDE-001`, `IDE-002`, `IDE-004`, `IDE-005` e `IDE-006`, incluindo os assistentes de IA generativa |
 
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
@@ -1022,10 +1042,12 @@ Como **AppSec Engineer**, com o **Software Architect**, quero avaliar, com a inf
 
 **Artefactos & evidências.** Registo da avaliação de exposição (ou da constatação de que a condição não se verifica); plano de transição com dono, prazo e data da última revisão; ligação ao inventário criptográfico.
 
-**Proporcionalidade L1–L3.**
-| L1 | L2 | L3 |
-|----|----|----|
-| Obrigatório quando a condição se verifica; constatação simples quando não se verifica | Idem, com as dependências do CBOM | Idem, e o plano liga-se ao teste de troca de algoritmo ([Cap. 04 US-19](/sbd-toe/sbd-manual/arquitetura-segura/aplicacao-lifecycle#us-19)) |
+**Proporcionalidade por risco.**
+| Nível | Obrigatório? | Ajustes |
+|---|---|---|
+| L1 | Sim | Avaliação e plano quando a condição do `ENC-010` se verifica; constatação simples quando não se verifica |
+| L2 | Sim | Como em L1, com as dependências do CBOM |
+| L3 | Sim | Como em L2, e o plano liga-se ao teste de troca de algoritmo ([Cap. 04 US-19](/sbd-toe/sbd-manual/arquitetura-segura/aplicacao-lifecycle#us-19)) |
 
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
@@ -1074,10 +1096,12 @@ Como **Product Owner**, com o **Tech Lead**, quero que cada alteração entregue
 
 **Artefactos & evidências.** Especificação versionada, com o histórico e a ligação aos PRs que a implementam; em AP3, o registo da revisão da especificação, com o revisor e a data; registo das alterações de critérios e de quem as aprovou.
 
-**Proporcionalidade L1–L3.**
-| L1 | L2 | L3 |
-|----|----|----|
-| Em AP1, a especificação dada ao agente identifica os requisitos aplicáveis pelo identificador (`REQ-001`); o resto da especificação é recomendado. Em AP2, especificação versionada e ligada ao PR; em AP3, também revista por uma pessoa antes da implementação | Idem, com os requisitos ligados às ameaças e aos testes (`REQ-006`) e nova análise de ameaças quando a especificação muda requisitos (`REQ-005`) | Idem |
+**Proporcionalidade por risco.**
+| Nível | Obrigatório? | Ajustes |
+|---|---|---|
+| L1 | Sim | Em AP1, a especificação dada ao agente identifica os requisitos aplicáveis pelo identificador (`REQ-001`); o resto da especificação é recomendado. Em AP2, especificação versionada e ligada ao PR; em AP3, também revista por uma pessoa antes da implementação |
+| L2 | Sim | Como em L1, com os requisitos ligados às ameaças e aos testes (`REQ-006`) e nova análise de ameaças quando a especificação muda requisitos (`REQ-005`) |
+| L3 | Sim | Como em L2 |
 
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |

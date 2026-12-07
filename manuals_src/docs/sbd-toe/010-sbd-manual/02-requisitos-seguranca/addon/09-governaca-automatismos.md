@@ -86,10 +86,9 @@ O uso de automatismos **reforça** (não substitui) as obrigações nos seguinte
 - A violação constitui incidente de segurança.
 
 ### 3. Revisão humana obrigatória {#3-revisão-humana-obrigatória}
-- Todo o código/configuração gerada deve ser:
-  - revisto por um developer qualificado;
-  - sujeito aos mesmos critérios de *code review*.
-- É a regra do apetite AP1, o grau por omissão, em todos os níveis. Com apetite AP2 ou AP3 declarado e a sua preparação, a revisão faz-se nos termos da [secção «Apetite»](#apetite-regras): por amostragem e por excepção (AP2), ou por verificação independente com critérios aprovados e amostra revista depois (AP3). As classes sensíveis ficam sempre em AP1.
+- Todo o código, configuração ou teste gerado é revisto por quem o submete, com os mesmos critérios de *code review* do código escrito à mão. É a regra do apetite AP1, o grau por omissão, em todos os níveis.
+- Em L2 e L3, o código gerado é também revisto por outra pessoa antes de chegar a produção (`IDE-003`).
+- Com apetite AP2 ou AP3 declarado e a sua preparação, a revisão faz-se nos termos da [secção «Apetite»](#apetite-regras): por amostragem e por excepção (AP2), ou por verificação independente com critérios aprovados e amostra revista depois (AP3). As classes sensíveis ficam sempre em AP1.
 
 ### 4. Validação técnica independente {#4-validação-técnica-independente}
 - SAST, SCA, testes e validações **não podem ser desativados** por “confiança na ferramenta”.

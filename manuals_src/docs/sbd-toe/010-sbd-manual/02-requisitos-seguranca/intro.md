@@ -69,8 +69,8 @@ O catálogo de requisitos aplicacionais está organizado em **15 domínios**, ca
 
 Os domínios de processo e de plataforma (threat modeling, arquitetura, dependências, desenvolvimento, CI/CD, IaC, containers, testes, deploy, operações, formação e governação) têm catálogo próprio no respetivo capítulo, com prefixo próprio ([mapeamento de catálogos](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#mapeamento-de-catalogos)).
 
-> 📌 A seleção dos requisitos a aplicar é feita pelo nível de cada requisito no catálogo e pela  
-> [Matriz de Controlo por Risco](./addon/matriz-controlos-por-risco).
+> 📌 A seleção dos requisitos a aplicar é feita pelo nível de cada requisito no catálogo  
+> ([Aplicação de Requisitos por Nível de Risco](./addon/matriz-controlos-por-risco)).
 
 ---
 

@@ -67,7 +67,7 @@ LOG-003                →   SEC-L2-LOG-INTEG
 VAL-004                →   SEC-L3-VAL-SQLI  (app com dados regulados, risco L3)
 ```
 
-O mesmo requisito canónico pode originar tags distintas em projectos diferentes, reflectindo contextos de risco diferentes. Isto é intencional: **a proporcionalidade é uma propriedade do projecto, não do requisito**.
+O mesmo requisito canónico pode originar tags distintas em projectos diferentes, porque o `Lx` da tag é o nível da aplicação. A exigência que resulta para cada projecto vem de cruzar esse nível com a coluna do requisito no catálogo: um requisito «✔» em L1 aplica-se em qualquer aplicação, e um requisito «-» em L1 só se aplica a partir do nível em que o catálogo o marca.
 
 Mais importante: a rastreabilidade não termina na tag operacional. A tag é o identificador visível do projecto, mas a cadeia mínima esperada deve continuar para montante e para jusante:
 
@@ -121,7 +121,7 @@ A presença do ID canónico em relatórios e evidências é o que permite ligar 
 
 As tags operacionais devem ser **validadas periodicamente** contra:
 - O [catálogo canónico](./catalogo-requisitos) - para garantir que os IDs referenciados existem e estão actualizados;
-- A [matriz de controlos por risco](./matriz-controlos-por-risco) - para confirmar que o nível `Lx` da tag é coerente com a classificação actual da aplicação.
+- A coluna do nível no catálogo ([aplicação de requisitos por nível de risco](./matriz-controlos-por-risco)) - para confirmar que o nível `Lx` da tag é coerente com a classificação actual da aplicação.
 
 Sempre que exista alteração material de risco, arquitetura, integração, dados tratados ou forma de validação, esta verificação deve ser tratada como **evento de revisão do requisito**. Nesses casos, a organização deve confirmar se:
 

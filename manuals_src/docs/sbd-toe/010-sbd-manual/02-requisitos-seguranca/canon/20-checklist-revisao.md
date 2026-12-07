@@ -20,7 +20,7 @@ Este ficheiro fornece uma lista objetiva e auditável para avaliar se os requisi
 | Item                                                                                                       | Verificado? |
 |------------------------------------------------------------------------------------------------------------|-------------|
 | Existe um catálogo de requisitos de segurança aplicacional adaptado à organização e derivado do catálogo canónico SbD-ToE? | ☐           |
-| A seleção dos requisitos aplicáveis ao projeto foi feita com base na classificação de risco (L1–L3) e na matriz por nível? | ☐           |
+| A seleção dos requisitos aplicáveis ao projeto foi feita com base na classificação de risco (L1–L3) e na coluna do nível nos catálogos? | ☐           |
 | Cada requisito selecionado tem um critério de aceitação explícito, verificável e testável?                | ☐           |
 | O catálogo de requisitos do projeto está versionado, com histórico de alterações e owner identificado?    | ☐           |
 | Foram atribuídas tags de rastreabilidade normalizadas (`SEC-Lx-DOMINIO-CODIGO`) ligadas ao ID canónico aos requisitos definidos? | ☐           |
@@ -31,7 +31,7 @@ Este ficheiro fornece uma lista objetiva e auditável para avaliar se os requisi
 | Cada requisito aplicável foi validado por método adequado (SAST, DAST, testes funcionais de segurança, revisão ou gate de CI/CD), com validação independente ou gate de bloqueio para requisitos críticos e evidência ligada ao ID? | ☐           |
 | Existe um processo formal de exceções com ID, justificação, aprovação, TTL e revalidação obrigatória antes da expiração? | ☐           |
 | O uso de ferramentas de automatização ou IA assistida está autorizado, conhecido e coberto por política interna? | ☐           |
-| Todo o código, configuração ou teste gerado por automatismos é sujeito a revisão humana e validação técnica independente antes da integração (revisão humana nos termos do apetite declarado; AP1 por omissão)? | ☐           |
+| Todo o código, configuração ou teste gerado por automatismos é revisto por quem o submete e sujeito a validação técnica independente antes da integração, e, em L2/L3, revisto por outra pessoa antes de produção (`IDE-003`; revisão humana nos termos do apetite declarado, AP1 por omissão)? | ☐           |
 | Cada agente de IA em uso operacional (A1+) tem um mandate documentado e versionado em VCS? (`REQ-AGN-001`) | ☐           |
 | O nível de autonomia (A0–A4) de cada agente está classificado por contexto e reavaliado em mudança de contexto? (`REQ-AGN-002`) | ☐           |
 | Os agentes de IA A2+ têm kill-switch operacional documentado e exercitado na cadência definida? (`REQ-AGN-003`; em L1, recomendado) | ☐           |

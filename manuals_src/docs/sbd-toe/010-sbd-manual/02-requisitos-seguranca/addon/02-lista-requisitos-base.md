@@ -377,8 +377,10 @@ Requisitos que controlam o ambiente de desenvolvimento como superfície de risco
 | IDE-005 | Controlo de permissões de extensões | - | ✔ | ✔ | Permissões de extensões revistas; apenas as necessárias concedidas; execução sandboxed. Inclui as ferramentas e os acessos que um servidor MCP ou uma *skill* permite ao agente. |
 | IDE-006 | Limitação de ambientes locais sem controlo | - | ✔ | ✔ | Utilização de ambientes locais controlada; logs de rede ou proxy disponíveis quando aplicável. |
 
+> **Nota ao `IDE-003` — duas revisões distintas.** Quem submete código, configuração ou testes gerados por um assistente revê-os sempre, com os mesmos critérios do código que escreve, em todos os níveis: é a regra do apetite AP1 ([anexo de automatismos, §3](./governanca-automatismos#3-revisão-humana-obrigatória); [Política 16 §4](/sbd-toe/assets/policies/policy-uso-ferramentas-apoio#4-regras-de-uso-por-nível)). O `IDE-003` é outra revisão: em L2 e L3, o código gerado é revisto por outra pessoa, ou por amostragem nos apetites AP2 e AP3, antes de chegar a produção.
+
 ---
 
 > Para validação detalhada por requisito, métodos de teste e evidências esperadas, ver [Validação de Requisitos](./validacao-requisitos).
 > Para o modelo de rastreabilidade e instanciação em projecto, ver [Taxonomia e Rastreabilidade](./taxonomia-rastreabilidade).
-> Para a matriz de aplicabilidade por domínio e nível de risco, ver [Matriz de Controlos por Risco](./matriz-controlos-por-risco).
+> Para ler a obrigatoriedade por nível e seleccionar os requisitos de uma aplicação, ver [Aplicação de Requisitos por Nível de Risco](./matriz-controlos-por-risco).

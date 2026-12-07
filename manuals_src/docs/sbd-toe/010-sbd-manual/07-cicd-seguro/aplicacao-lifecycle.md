@@ -838,7 +838,7 @@ Se ninguém “assina” a promoção, ninguém responde pelo incidente.
 **História.**  
 Como **DevOps / SRE**, quero que qualquer promoção para produção tenha owner humano explícito e registo de decisão, para garantir não-repúdio e responsabilização.
 
-> **Apetite.** Com apetite AP3 declarado, o *owner* humano da promoção é quem aprovou os critérios ao abrigo dos quais a pipeline promove, como na nota do `CIC-011`; o registo de cada promoção identifica essa pessoa. Uma promoção sem ninguém a quem imputar continua bloqueada ([«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite)).
+> Com apetite AP3 declarado, o *owner* humano da promoção é quem aprovou os critérios ao abrigo dos quais a pipeline promove, como na nota do `CIC-011`; o registo de cada promoção identifica essa pessoa. Uma promoção sem ninguém a quem imputar continua bloqueada ([«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite)).
 
 **Critérios de aceitação (BDD).**
 - **Dado** que uma promoção para produção é solicitada  

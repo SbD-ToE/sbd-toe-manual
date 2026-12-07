@@ -468,7 +468,7 @@ alert: "Padrão de comportamento suspeito: User X downloads 10GB em 1h"
 | Rollback de BD automaticamente | ❌ NÃO | Pode causar perda de dados |
 | Bloquear users por correlação | ❌ NÃO | Correlação comportamental é heurística (falso positivo) |
 
-> **Apetite ao risco.** Estas linhas descrevem o grau por omissão, AP1: um humano em cada alteração. Uma aplicação pode declarar um apetite maior (AP2, humano por amostragem e por excepção; AP3, humano nos critérios e no mandato), mas só com a preparação que o substitui: verificação independente, critérios determinísticos pré-aprovados, raio de dano limitado, observação contínua, *kill-switch*. As decisões desta tabela que são de governação (classificar, aprovar exceções, aceitar risco) e as acções irreversíveis ficam sempre humanas, e a formação ensina essa diferença ([anexo de automatismos, «Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite)).
+> Estas linhas descrevem o grau por omissão, AP1: um humano em cada alteração. Uma aplicação pode declarar um apetite maior (AP2, humano por amostragem e por excepção; AP3, humano nos critérios e no mandato), mas só com a preparação que o substitui: verificação independente, critérios determinísticos pré-aprovados, raio de dano limitado, observação contínua, *kill-switch*. As decisões desta tabela que são de governação (classificar, aprovar exceções, aceitar risco) e as acções irreversíveis ficam sempre humanas, e a formação ensina essa diferença ([anexo de automatismos, «Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite)).
 
 ---
 

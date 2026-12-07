@@ -176,7 +176,7 @@ As paragens acima seguem um agente concreto. Esta secção parte da pergunta que
 
 Uma aplicação L2 pode ter um agente A2 a abrir PRs e declarar AP1, ou declarar AP2 para a lógica de negócio e manter AP1 nas classes sensíveis. O apetite não muda o nível, e o mandato de cada agente não pode exceder o apetite.
 
-**Agentes no SDLC e agentes no produto.** Os agentes que constroem o software (abrem PRs, operam o pipeline) e os agentes que fazem parte do produto (actuam em sistemas por instrução de um utilizador) seguem o mesmo modelo: A0–A4, mandato, `REQ-AGN`, *kill-switch*. O apetite diz respeito ao processo de alteração da aplicação, e os agentes do produto têm ainda os requisitos próprios dos componentes de IA (`THR-008`, `ARC-014`, `OPS-011`) e, num sistema de IA de risco elevado, a supervisão humana do AI Act, que nenhum apetite retira.
+Os agentes que constroem o software (abrem PRs, operam o pipeline) e os agentes que fazem parte do produto (actuam em sistemas por instrução de um utilizador) seguem o mesmo modelo: A0–A4, mandato, `REQ-AGN`, *kill-switch*. O apetite diz respeito ao processo de alteração da aplicação, e os agentes do produto têm ainda os requisitos próprios dos componentes de IA (`THR-008`, `ARC-014`, `OPS-011`) e, num sistema de IA de risco elevado, a supervisão humana do AI Act, que nenhum apetite retira.
 
 ### Os seis graus {#seis-graus}
 
@@ -195,37 +195,23 @@ Até ao grau (iv) basta o apetite AP1, com uma pessoa em cada alteração. Os gr
 
 O Manual admite-a nas condições desta secção: a pessoa responsável aprova e revê os critérios e o mandato, em vez de cada alteração, e responde por eles.
 
-**Preparação.** Tudo o que o [AP3 pede](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-preparacao), e só com isso:
-- **verificação independente:** quem escreve nunca verifica, e há gates determinísticos (SAST, SCA, testes, política como código) e um verificador distinto do autor, que pode ser outro agente ou outro modelo;
-- critérios determinísticos, versionados e pré-aprovados, para a verificação e para a promoção;
-- uma pessoa nomeada responde pelos critérios, pelos mandatos e pelo registo de apetite;
-- **raio de dano limitado:** *rollback* automático testado, *deploy* progressivo, sem dados de produção fora de produção, descida automática da autonomia quando algo falha;
-- **observação contínua:** registo por acção, declaração de intenção, detecção de desvio;
-- *kill-switch* exercitado;
-- avaliação dos agentes (*eval suite*) e revisão periódica dos critérios;
-- amostra revista depois por uma pessoa, com taxa e prazo definidos;
-- classificação determinística das alterações nas classes sensíveis, feita pelo pipeline e nunca pela declaração do agente; na dúvida, a alteração vai a uma pessoa ([«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis)).
+Para a admitir, tem de estar tudo o que o [AP3 pede](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-preparacao). Quem escreve nunca verifica: há gates determinísticos (SAST, SCA, testes, política como código) e um verificador distinto do autor, que pode ser outro agente ou outro modelo. Os critérios de verificação e de promoção são determinísticos, versionados e pré-aprovados, e uma pessoa nomeada responde por eles, pelos mandatos e pelo registo de apetite. O raio de dano está limitado por *rollback* automático testado, *deploy* progressivo, ausência de dados de produção fora de produção e descida automática da autonomia quando algo falha. Há observação contínua (registo por acção, declaração de intenção, detecção de desvio), um *kill-switch* exercitado, avaliação dos agentes por *eval suite* com revisão periódica dos critérios, e uma amostra revista depois por uma pessoa, com taxa e prazo definidos. A classificação das alterações nas classes sensíveis é determinística e feita pelo pipeline, nunca pela declaração do agente, e na dúvida a alteração vai a uma pessoa ([«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis)).
 
-**Execução.**
-- **Quem aprova os critérios, e quando os revê.** O dono da aplicação, com o AppSec Engineer; em L3, o CISO. Revêem-nos com o registo de apetite (anual; semestral em L3), em cada incidente causado pela fábrica e sempre que a amostra mostre desvios. Nenhum agente aprova os seus próprios critérios, gates, pipeline, mandato ou *guardrails*: são classe sensível, e as alterações a eles ficam sempre em AP1.
-- **Quando um gate falha ou um agente sai do mandato.** A alteração pára e vai a uma pessoa, com prazo (escalada). Uma saída do mandato, uma divergência entre a intenção declarada e a acção, ou um *kill-switch* que falha são incidentes ([Política 16 §11.4](/sbd-toe/assets/policies/policy-uso-ferramentas-apoio#114-reporte-de-incidentes-específicos-a-agentes)).
-- **Quando a fábrica causa um incidente.** Trata-se pela [Política 32](/sbd-toe/assets/policies/policy-irp), como qualquer outro incidente; o post-mortem revê os critérios que deixaram passar a alteração, e o registo de apetite é revisto. Se uma condição de preparação falhou, a aplicação volta a AP1 até ser reposta.
-- **Que evidência fica para auditoria:** o registo de apetite com a sua evidência; as versões dos critérios e quem as aprovou; para cada promoção, o critério aplicado, a evidência avaliada e a pessoa a quem a promoção se imputa (`CIC-011`); o registo das acções dos agentes e das declarações de intenção; a amostra revista e as decisões sobre ela; os exercícios do *kill-switch*.
+Os critérios são aprovados pelo dono da aplicação, com o AppSec Engineer, e em L3 pelo CISO. São revistos com o registo de apetite (anualmente, ou semestralmente em L3), em cada incidente causado pela fábrica e sempre que a amostra mostre desvios. Nenhum agente aprova os seus próprios critérios, gates, pipeline, mandato ou *guardrails*, porque são classe sensível e as alterações a eles ficam sempre em AP1.
 
-**Fronteira.** Mesmo em AP3, fica sempre com uma pessoa:
-- tudo o que é [classe sensível](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis): autenticação e autorização, criptografia, configuração de segurança, dados pessoais quando muda o tratamento, IAM e rede, integrações e fronteiras de confiança novas, dependências novas, módulos partilhados, os próprios critérios e *guardrails*, e o irreversível de facto;
+Quando um gate falha ou um agente sai do mandato, a alteração pára e vai a uma pessoa, com prazo. Uma saída do mandato, uma divergência entre a intenção declarada e a acção, ou um *kill-switch* que falha são incidentes ([Política 16 §11.4](/sbd-toe/assets/policies/policy-uso-ferramentas-apoio#114-reporte-de-incidentes-específicos-a-agentes)). Um incidente causado pela fábrica trata-se pela [Política 32](/sbd-toe/assets/policies/policy-irp), como qualquer outro: o post-mortem revê os critérios que deixaram passar a alteração, e o registo de apetite é revisto. Se uma condição de preparação falhou, a aplicação volta a AP1 até ela ser reposta.
+
+Para auditoria fica o registo de apetite com a sua evidência, as versões dos critérios e quem as aprovou, e, para cada promoção, o critério aplicado, a evidência avaliada e a pessoa a quem a promoção se imputa (`CIC-011`). Ficam também o registo das acções dos agentes e das declarações de intenção, a amostra revista e as decisões sobre ela, e os exercícios do *kill-switch*.
+
+Mesmo em AP3, ficam sempre com uma pessoa:
+- tudo o que é [classe sensível](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis): autenticação e autorização, criptografia, configuração de segurança, dados pessoais quando muda o tratamento, IAM e rede, integrações e fronteiras de confiança novas, dependências novas e actualizações *major*, módulos partilhados, os próprios critérios e *guardrails*, e o irreversível de facto;
 - aceitar risco, aprovar excepções e decidir incidentes;
-- nas entidades sujeitas ao DORA, a aprovação da release: o apetite máximo sem avaliação de conformidade documentada, aprovada dentro da tolerância ao risco definida pelo órgão de administração, é AP2;
+- nas entidades sujeitas ao DORA, a aprovação da release, porque aí o apetite máximo sem avaliação de conformidade documentada, aprovada dentro da tolerância ao risco definida pelo órgão de administração, é AP2;
 - nos agentes de um sistema de IA de risco elevado, a supervisão humana que o AI Act exige.
 
 ### Vários agentes: orquestração {#orquestracao-varios-agentes}
 
-A orquestração de vários agentes ainda não é prática madura, e o Manual não fixa um padrão. Aplicam-se, em termos de engenharia, os princípios seguintes:
-- **cada agente é um *principal* distinto,** com identidade, mandato e grau A próprios ([`ARC-015`](/sbd-toe/sbd-manual/arquitetura-segura/addon/catalogo-requisitos-arquitetura#arc-015)). Um orquestrador não empresta as suas credenciais a um agente executor;
-- **a delegação é uma chamada auditada:** quando um agente invoca outro, a chamada trata-se como uma invocação de ferramenta, registada (`OPS-012`), com intenção declarada quando destrutiva;
-- **a confiança entre agentes não é implícita:** o resultado de um agente é entrada não confiável para o seguinte, como qualquer entrada externa;
-- **o verificador é independente do autor:** um agente que escreve não verifica o seu próprio trabalho, e o verificador não depende do orquestrador que o escolheu;
-- **a aprovação fica onde a acção acontece:** a aprovação humana de uma acção destrutiva é pedida no agente que a executa, não no orquestrador que a decidiu.
+A orquestração de vários agentes ainda não é prática madura, e o Manual não fixa um padrão para ela. Qualquer desenho deve respeitar os princípios seguintes. Cada agente é um *principal* distinto, com identidade, mandato e grau A próprios ([`ARC-015`](/sbd-toe/sbd-manual/arquitetura-segura/addon/catalogo-requisitos-arquitetura#arc-015)), e um orquestrador não empresta as suas credenciais a um agente executor. Quando um agente invoca outro, a chamada trata-se como uma invocação de ferramenta, registada (`OPS-012`) e com intenção declarada quando é destrutiva. O resultado de um agente é entrada não confiável para o seguinte, como qualquer entrada externa. Um agente que escreve não verifica o seu próprio trabalho, e o verificador não depende do orquestrador que o escolheu. Por fim, a aprovação humana de uma acção destrutiva pede-se no agente que a executa, e não no orquestrador que a decidiu.
 
 ---
 

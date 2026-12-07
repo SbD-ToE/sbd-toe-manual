@@ -592,7 +592,7 @@ Como **DevOps/SRE**, quero **documentar e testar *rollback* para cada tipo de al
 Um deploy automático bem-sucedido não é sinónimo de operação segura.
 Esta US complementa o gate prévio da US-03: depois de um deploy aprovado e executado por automação, um responsável humano valida o estado de segurança antes de fechar a release.
 
-> **Apetite.** Esta validação humana é a regra do apetite AP1. Em AP2 e AP3, declarados com a preparação exigida, é a observação contínua com critérios de saúde pré-aprovados durante a janela, e um humano decide quando um critério falha ([Política 28 §7](/sbd-toe/assets/policies/policy-monitorizacao-pos-deploy#7-validação-humana-pós-deploy); [«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-regras)).
+> Esta validação humana aplica-se no apetite AP1. Em AP2 e AP3, declarados com a preparação exigida, é a observação contínua com critérios de saúde pré-aprovados durante a janela, e um humano decide quando um critério falha ([Política 28 §7](/sbd-toe/assets/policies/policy-monitorizacao-pos-deploy#7-validação-humana-pós-deploy); [«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-regras)).
 
 :::userstory
 **História.**  
@@ -707,7 +707,7 @@ Como **Ops/AppSec**, quero **garantir que incidentes em produção são reprodut
 
 Ferramentas podem agir, mas não decidir impactos irreversíveis.
 
-> **Apetite.** Esta história trata do irreversível de facto (purga, destruição, publicação pública) e das acções que tocam classes sensíveis (identidades e permissões, rede, configuração de segurança), que ficam sempre em AP1, em qualquer grau de apetite. Uma promoção ou um *deploy* que o *rollback* automático testado desfaz não é irreversível para este efeito ([«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis)).
+> Esta história trata do irreversível de facto (purga, destruição, publicação pública) e das acções que tocam classes sensíveis (identidades e permissões, rede, configuração de segurança), que ficam sempre em AP1, em qualquer grau de apetite. Uma promoção ou um *deploy* que o *rollback* automático testado desfaz não é irreversível para este efeito ([«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis)).
 
 :::userstory
 **História.**  

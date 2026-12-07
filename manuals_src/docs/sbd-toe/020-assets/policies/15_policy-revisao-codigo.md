@@ -39,7 +39,7 @@ O objetivo desta política é garantir que:
 | **Alteração de `tools_allowlist` ou *scopes* de agente AI** | Obrigatório + AppSec | Obrigatório + AppSec | Obrigatório + AppSec + GRC |
 | **Mandate de agente AI** (Policy 38) | Aprovação Tech Lead | Aprovação Tech Lead + AppSec | Aprovação Tech Lead + AppSec + GRC; A4 com `CISO` |
 
-**Com apetite declarado.** Esta tabela e as secções seguintes descrevem o apetite AP1, o grau por omissão: cada alteração revista pelos reviewers da tabela. As classes sensíveis ficam sempre aqui, e são definidas num só sítio, o [anexo de automatismos](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis). Desta tabela, entram nelas:
+Esta tabela e as secções seguintes descrevem o apetite AP1, o grau por omissão, em que cada alteração é revista pelos reviewers da tabela. As classes sensíveis ficam sempre nesta regra e estão definidas num só sítio, o [anexo de automatismos](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis). Desta tabela, entram nelas:
 - autenticação, autorização e sessões;
 - tratamento de dados sensíveis ou PII, quando a alteração muda o tratamento de dados pessoais; as credenciais e os segredos entram pela configuração de segurança;
 - configuração de segurança;

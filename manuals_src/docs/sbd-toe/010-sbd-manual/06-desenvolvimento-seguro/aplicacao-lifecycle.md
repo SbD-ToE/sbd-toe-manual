@@ -53,7 +53,7 @@ Estes estados não são “burocracia”; são mecanismos práticos para reduzir
 > Falhar um gate implica correção ou rejeição.  
 > Um PR não deve ser “aceite” sem atravessar G1–G3 com evidência.
 
-> **Apetite.** O G1 com revisão humana de cada PR é a regra do apetite AP1, o grau por omissão. Com apetite AP2 ou AP3 declarado para a classe de alteração, e a sua preparação, o G1 faz-se por amostragem e por excepção (AP2), ou por verificação independente com amostra revista depois (AP3), e o G3 decide-se pelos critérios aprovados em AP3. As classes sensíveis ficam sempre em AP1, e as excepções são sempre humanas ([«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-regras)).
+> O G1, com revisão humana de cada PR, aplica-se no apetite AP1, o grau por omissão. Com apetite AP2 ou AP3 declarado para a classe de alteração, e a sua preparação, o G1 faz-se por amostragem e por excepção (AP2), ou por verificação independente com amostra revista depois (AP3), e o G3 decide-se pelos critérios aprovados em AP3. As classes sensíveis ficam sempre em AP1, e as excepções são sempre humanas ([«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-regras)).
 
 ---
 
@@ -310,7 +310,7 @@ Especificidades: [Exceções e justificações](/sbd-toe/sbd-manual/desenvolvime
 **Contexto.**  
 Ferramentas de IA generativa (GenIA) aceleram a escrita de código, mas podem introduzir **vulnerabilidades, violações de licença e desalinhamento com regras técnicas obrigatórias**.  
 O seu uso deve ser rastreável, validado e sempre sujeito a revisão técnica humana.  
-A revisão de cada PR é a regra do apetite AP1; com apetite AP2 ou AP3 declarado e a sua preparação, faz-se por amostragem e por excepção ou por verificação independente, fora das classes sensíveis ([«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-regras)).  
+A revisão de cada PR aplica-se no apetite AP1; com apetite AP2 ou AP3 declarado e a sua preparação, faz-se por amostragem e por excepção ou por verificação independente, fora das classes sensíveis ([«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-regras)).  
 A revisão é do Tech Lead, a quem a Política 16 §10 dá a revisão dos PRs com output GenAI. A 02-US-14 (Cap. 02) remete para aqui.
 
 :::userstory

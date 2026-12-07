@@ -181,8 +181,8 @@ A organização decide, para cada aplicação e para cada classe de alteração,
 | Escala | O que mede | Quem a fixa |
 |---|---|---|
 | **L1–L3** | O risco da aplicação ([Cap. 01](/sbd-toe/sbd-manual/classificacao-aplicacoes/intro)) | A classificação |
-| **A0–A4** | A autonomia de **um agente** no seu mandato ([acima](#niveis-autonomia)) | O mandato do agente ([Política 38](/sbd-toe/assets/policies/policy-mandates-agentes)) |
-| **AP1–AP3** | **Onde está o humano** no processo de alteração de uma aplicação | O registo de apetite da aplicação |
+| **A0–A4** | A autonomia de um agente no seu mandato ([acima](#niveis-autonomia)) | O mandato do agente ([Política 38](/sbd-toe/assets/policies/policy-mandates-agentes)) |
+| **AP1–AP3** | Onde está o humano no processo de alteração de uma aplicação | O registo de apetite da aplicação |
 
 O apetite não muda o nível da aplicação, nem os controlos que o nível exige. O mandato de um agente não pode exceder o apetite: um agente que faz *merge* sem revisão humana precisa de AP2 ou AP3 declarado para essa classe de alteração.
 
@@ -190,7 +190,7 @@ O apetite não muda o nível da aplicação, nem os controlos que o nível exige
 
 | Grau | Onde está o humano | O que deixa de ser exigido |
 |---|---|---|
-| **AP1 — humano em cada alteração** | Revê cada alteração e aprova cada promoção a produção. É o grau **por omissão** e o que as regras do Manual descrevem quando não dizem outra coisa | Nada |
+| **AP1 — humano em cada alteração** | Revê cada alteração e aprova cada promoção a produção. É o grau por omissão e o que as regras do Manual descrevem quando não dizem outra coisa | Nada |
 | **AP2 — humano por amostragem e por excepção** | Revê uma amostra das alterações, todas as que caem numa classe sensível e todas as que falham um gate ou saem do mandato. Aprova a release | A revisão humana de cada alteração fora das classes sensíveis |
 | **AP3 — humano nos critérios e no mandato** | Aprova e revê periodicamente os critérios de verificação e de promoção, o mandato dos agentes e as classes sensíveis. Trata as excepções e os incidentes. Revê depois uma amostra | A revisão de cada alteração e a aprovação de cada release. A promoção faz-se por critérios determinísticos pré-aprovados, como na nota do `CIC-011` |
 
@@ -212,15 +212,12 @@ As alterações destas classes ficam sempre em AP1, seja qual for o apetite decl
 
 Na [Política 15 §2](/sbd-toe/assets/policies/policy-revisao-codigo#2-âmbito-e-obrigatoriedade), entram nas classes sensíveis as linhas da autenticação, autorização e sessões, dos dados (nos termos do ponto 4), da configuração de segurança, da infraestrutura como código com impacto em segurança, da integração externa nova, e as do pipeline, dos prompts e ficheiros de agente, da `tools_allowlist` e dos mandatos (ponto 9). A criptografia não tem linha própria nessa tabela; é classe sensível pelo ponto 2. A linha da lógica de negócio não entra. O `DEV-004` (revisão com checklist formal das alterações a componentes de segurança, autenticação, autorização ou dados sensíveis) aplica-se às classes sensíveis tal como aqui definidas.
 
-**Quem decide que uma alteração é sensível.** A classificação de cada alteração nas classes sensíveis é determinística e feita pelo pipeline, nunca pela declaração do agente que a escreveu. Um agente que se engana, ou que é manipulado, não pode pôr uma alteração de autenticação fora do AP1 só por dizer que é lógica de negócio. A regra usa sinais verificáveis, por exemplo:
+A classificação de cada alteração nas classes sensíveis é determinística e feita pelo pipeline, nunca pela declaração do agente que a escreveu, para que um agente que se engana, ou que é manipulado, não consiga pôr uma alteração de autenticação fora do AP1 só por dizer que é lógica de negócio. A regra de classificação usa sinais verificáveis, por exemplo:
 - os caminhos e os donos do código (um ficheiro de donos, como *code owners*, ou equivalente);
 - detectores no diff: ficheiros e símbolos de autenticação e autorização, de criptografia, de configuração de segurança, de IAM e rede; manifestos de dependências; módulos de IaC partilhados;
 - a ligação da alteração aos requisitos que afecta.
 
-Três regras completam a classificação:
-- **na dúvida, AP1:** uma alteração que a regra não consegue classificar com segurança vai a uma pessoa;
-- **uma má classificação é falha da preparação:** uma alteração sensível que passou fora de AP1, descoberta na amostra, numa auditoria ou num incidente, devolve a aplicação a AP1 até a regra ser corrigida e revista. Uma manipulação deliberada trata-se como incidente;
-- **a regra de classificação é um critério:** pertence à classe 9, e por isso nenhum agente a altera nem a aprova ([invariante 7](#apetite-invariantes)).
+Uma alteração que a regra não consegue classificar com segurança vai a uma pessoa, como em AP1. Quando se descobre, na amostra, numa auditoria ou num incidente, que uma alteração sensível passou fora de AP1, a preparação falhou: a aplicação volta a AP1 até a regra ser corrigida e revista, e uma manipulação deliberada trata-se como incidente. A própria regra de classificação é um critério e pertence à classe 9, por isso nenhum agente a altera nem a aprova ([invariante 7](#apetite-invariantes)).
 
 ### Preparação exigida {#apetite-preparacao}
 
@@ -228,18 +225,18 @@ O apetite declarado sem a preparação correspondente não vale. As condições 
 
 | Condição | AP2 | AP3 | Referências |
 |---|---|---|---|
-| **Verificação independente.** Quem escreve não verifica. A verificação é feita por gates determinísticos (SAST, SCA, testes, política como código) e por um verificador distinto do autor: outro agente ou modelo, ou uma pessoa na amostra | ✔ | ✔ | `CIC-004`; incompatibilidade «quem escreve não aprova» dos [papéis](/sbd-toe/sbd-manual/fundamentos/roles-responsabilidades/intro); [Política 17](/sbd-toe/assets/policies/policy-cicd-seguro) (o pipeline não aprova PRs) |
-| **Critérios determinísticos, versionados e pré-aprovados.** Nunca uma saída probabilística | Para a verificação | Também para a promoção | `CIC-011` |
+| **Verificação independente.** Quem escreve não verifica: a verificação é feita por gates determinísticos (SAST, SCA, testes, política como código) e por um verificador distinto do autor: outro agente ou modelo, ou uma pessoa na amostra | ✔ | ✔ | `CIC-004`; incompatibilidade «quem escreve não aprova» dos [papéis](/sbd-toe/sbd-manual/fundamentos/roles-responsabilidades/intro); [Política 17](/sbd-toe/assets/policies/policy-cicd-seguro) (o pipeline não aprova PRs) |
+| **Critérios determinísticos, versionados e pré-aprovados**, e nunca uma saída probabilística | Para a verificação | Também para a promoção | `CIC-011` |
 | **Responsabilidade atribuível.** Uma pessoa nomeada responde pelos critérios, pelo mandato e pelo registo de apetite | ✔ | ✔ | `CIC-011`; `REQ-AGN-001`; Política 38 |
 | **Amostragem definida.** Taxa, selecção aleatória e por risco, e prazo para rever a amostra | ✔ (antes do *merge* ou da release) | ✔ (depois) | — |
-| **Escalada escrita.** Gate falhado, saída do mandato, divergência entre intenção e acção, classe sensível: vai a um humano, com prazo | ✔ | ✔ | [Política 16 §11](/sbd-toe/assets/policies/policy-uso-ferramentas-apoio); `REQ-AGN-004` |
+| **Escalada escrita.** Um gate falhado, uma saída do mandato, uma divergência entre intenção e acção ou uma classe sensível vão a um humano, com prazo | ✔ | ✔ | [Política 16 §11](/sbd-toe/assets/policies/policy-uso-ferramentas-apoio); `REQ-AGN-004` |
 | **Raio de dano limitado.** Reversibilidade e *rollback* automático testado; sem dados de produção fora de produção | *Rollback* testado | Também *deploy* progressivo e descida automática da autonomia | `DPL-009`, `DPL-011`; Política 27 |
 | **Observação contínua.** Registo por acção, declaração de intenção, detecção de desvio | ✔ | ✔ | `OPS-012`, `OPS-013`, `REQ-AGN-004` |
 | **Classificação determinística das alterações** nas classes sensíveis, feita pelo pipeline ([acima](#apetite-classes-sensiveis)), versionada e testada com casos conhecidos de cada classe | ✔ | ✔ | — |
 | ***Kill-switch*** documentado e exercitado | ✔, se algum agente age sem humano no passo | ✔ | `REQ-AGN-003` |
 | **Avaliação dos agentes** (*eval suite*) e revisão periódica dos critérios | Recomendada | ✔ | [10-US-21](/sbd-toe/sbd-manual/testes-seguranca/aplicacao-lifecycle#us-21---governação-do-uso-de-ia-em-testes-e-eval-suites-para-agentes) |
 
-**Regresso automático a AP1.** Quando uma condição falha, a aplicação volta a AP1 até a condição ser reposta. Exemplos: o *kill-switch* não foi exercitado no prazo, a amostragem não correu, um critério expirou, uma alteração sensível passou fora de AP1 por má classificação, ou a revisão humana de AP1 existe no processo mas não é efectiva. O regresso regista-se e trata-se como excepção ([Política 05](/sbd-toe/assets/policies/policy-gestao-excecoes)).
+Quando uma condição falha, a aplicação volta automaticamente a AP1 até a condição ser reposta. Acontece, por exemplo, quando o *kill-switch* não foi exercitado no prazo, a amostragem não correu, um critério expirou, uma alteração sensível passou fora de AP1 por má classificação, ou a revisão humana de AP1 existe no processo mas não é efectiva. O regresso regista-se e trata-se como excepção ([Política 05](/sbd-toe/assets/policies/policy-gestao-excecoes)).
 
 ### Quem declara e o registo de apetite {#apetite-registo}
 
@@ -253,32 +250,26 @@ O dono da aplicação declara o apetite com o AppSec Engineer. Em L3, a aprovaç
 
 O registo revê-se em cada reclassificação, em cada incidente causado pela automação e quando falha uma condição de preparação.
 
-**Revisão humana efectiva.** Quando o Manual pede «revisão humana efectiva» de uma acção automatizada, conta uma de duas coisas: a revisão do acto (AP1), ou a revisão humana dos critérios e da amostra, com a preparação do apetite declarado verificada (AP2, AP3). Uma revisão do acto que existe no processo mas não é feita de facto, por exemplo porque as alterações são aprovadas sem tempo para as ler, não conta: a aplicação está a operar com a autonomia de AP2 ou AP3 sem a preparação correspondente, e trata-se como uma condição de preparação em falta, com a revisão do acto reposta. O que não tem nenhuma das duas não tem revisão humana efectiva.
+Quando o Manual pede **revisão humana efectiva** de uma acção automatizada, conta uma de duas coisas: a revisão do acto (AP1), ou a revisão humana dos critérios e da amostra, com a preparação do apetite declarado verificada (AP2, AP3). Uma revisão do acto que existe no processo mas não é feita de facto, por exemplo porque as alterações são aprovadas sem tempo para as ler, não conta: a aplicação está a operar com a autonomia de AP2 ou AP3 sem a preparação correspondente, e trata-se como uma condição de preparação em falta, com a revisão do acto reposta. O que não tem nenhuma das duas não tem revisão humana efectiva.
 
 ### Invariantes {#apetite-invariantes}
 
 Nenhum grau de apetite altera o seguinte:
-1. **Há sempre uma pessoa responsável e identificável.** Os actos podem ser delegados numa ferramenta, mas a responsabilidade fica com essa pessoa.
-2. **Os pisos regulatórios limitam o apetite.** Onde um regime exige um humano, o apetite não o retira. A supervisão humana do AI Act (art. 14.º) aplica-se aos sistemas de IA de risco elevado em utilização, isto é, ao produto; os agentes do produto continuam sujeitos a ela, em qualquer grau de apetite.
-3. **Há *kill-switch* sempre que um agente age sem humano no passo.** Obrigatório em AP2 e AP3, em qualquer nível, sempre que um agente age em produção ou promove sem humano. Em L1, recomendado só quando o agente corre fora de produção.
-4. **Aceitar risco, aprovar excepções e decidir incidentes são decisões humanas.** A automação nunca aceita risco por si.
-5. **Nas entidades sujeitas ao DORA, o apetite máximo sem avaliação de conformidade documentada é AP2** (secção seguinte).
-6. **Uma saída probabilística nunca é critério de promoção nem de aceitação.** Um modelo pode verificar; quem decide a promoção em AP3 é um critério determinístico.
-7. **Um agente nunca aprova alterações aos seus próprios critérios, gates, pipeline, mandato ou *guardrails*.** São classe sensível.
+1. Há sempre uma pessoa responsável e identificável. Os actos podem ser delegados numa ferramenta, mas a responsabilidade fica com essa pessoa.
+2. Os pisos regulatórios limitam o apetite: onde um regime exige um humano, o apetite não o retira. A supervisão humana do AI Act (art. 14.º) aplica-se aos sistemas de IA de risco elevado em utilização, isto é, ao produto; os agentes do produto continuam sujeitos a ela, em qualquer grau de apetite.
+3. Há *kill-switch* sempre que um agente age sem humano no passo. É obrigatório em AP2 e AP3, em qualquer nível, sempre que um agente age em produção ou promove sem humano; em L1 é recomendado quando o agente corre fora de produção.
+4. Aceitar risco, aprovar excepções e decidir incidentes são decisões humanas, e a automação nunca aceita risco por si.
+5. Nas entidades sujeitas ao DORA, o apetite máximo sem avaliação de conformidade documentada é AP2 (secção seguinte).
+6. Uma saída probabilística nunca é critério de promoção nem de aceitação. Um modelo pode verificar, mas em AP3 a promoção decide-se por um critério determinístico.
+7. Um agente nunca aprova alterações aos seus próprios critérios, gates, pipeline, mandato ou *guardrails*, que são classe sensível.
 
 ### Entidades sujeitas ao DORA {#apetite-dora}
 
 No DORA, o órgão de administração «assume a responsabilidade global pela definição e aprovação da estratégia de resiliência operacional digital a que se refere o artigo 6.º, n.º 8, incluindo a determinação do nível adequado de tolerância ao risco associado às TIC da entidade financeira, a que se refere o artigo 6.º, n.º 8, alínea b)» (art. 5.º, n.º 2, al. d)). O apetite de cada aplicação tem de caber nessa tolerância. Na gestão de alterações, o Regulamento Delegado (UE) 2024/1774 pede «mecanismos para assegurar a independência das funções que aprovam as alterações e das funções responsáveis pelo pedido e pela aplicação dessas alterações» (art. 17.º, n.º 1, al. b)).
 
-Por isso, em todas as aplicações de entidades sujeitas ao DORA, o grau por omissão é AP1, como para todos, e:
-- **o apetite máximo sem avaliação de conformidade documentada é AP2**: o humano continua a aprovar a release;
-- **o AP3 exige uma avaliação de conformidade documentada**, aprovada dentro da tolerância ao risco definida pelo órgão de administração. A avaliação mostra:
-  - que quem aprova os critérios é independente de quem pede e de quem aplica a alteração, isto é, do agente e do seu *owner* (art. 17.º, n.º 1, al. b));
-  - que os critérios pré-aprovados cumprem o teste e a aprovação dos sistemas antes da utilização e depois de manutenção (art. 16.º, n.º 2, do mesmo regulamento) e, no quadro simplificado, antes da primeira utilização e antes da introdução de alterações no ambiente de produção (art. 37.º, al. b)).
+Por isso, em todas as aplicações de entidades sujeitas ao DORA, o grau por omissão é AP1, como para todos, e o apetite máximo sem avaliação de conformidade documentada é AP2, em que uma pessoa continua a aprovar a release. O AP3 exige uma avaliação de conformidade documentada, aprovada dentro da tolerância ao risco definida pelo órgão de administração. A avaliação mostra que quem aprova os critérios é independente de quem pede e de quem aplica a alteração, isto é, do agente e do seu *owner* (art. 17.º, n.º 1, al. b)). Mostra também que os critérios pré-aprovados cumprem o teste e a aprovação dos sistemas antes da utilização e depois de manutenção (art. 16.º, n.º 2, do mesmo regulamento) e, no quadro simplificado, antes da primeira utilização e antes da introdução de alterações no ambiente de produção (art. 37.º, al. b)).
 
-Nas entidades do quadro simplificado (art. 16.º, n.º 1, do DORA), o art. 5.º do DORA e o art. 17.º do Regulamento Delegado (UE) 2024/1774 não se aplicam. O Manual aplica-lhes a mesma exigência por escolha própria, com base no art. 38.º, n.º 2, do mesmo regulamento, e a avaliação mostra então que os critérios cumprem o art. 37.º, al. b).
-
-O AP3 continua possível nestas entidades, com a avaliação, e a responsabilidade fica onde o DORA a põe.
+Nas entidades do quadro simplificado (art. 16.º, n.º 1, do DORA), o art. 5.º do DORA e o art. 17.º do Regulamento Delegado (UE) 2024/1774 não se aplicam. O Manual aplica-lhes a mesma exigência por escolha própria, com base no art. 38.º, n.º 2, do mesmo regulamento, e a avaliação mostra então que os critérios cumprem o art. 37.º, al. b). Em todas estas entidades o AP3 continua possível com a avaliação, e a responsabilidade fica onde o DORA a põe.
 
 ### Como as regras do Manual se lêem com o apetite {#apetite-regras}
 

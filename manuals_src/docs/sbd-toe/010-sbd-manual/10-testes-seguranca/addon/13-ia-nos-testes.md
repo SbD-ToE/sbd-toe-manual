@@ -191,7 +191,7 @@ Qualquer patch gerado com IA:
 - requer testes (incluindo regressão de segurança),
 - nunca pode bypassar gates.
 
-A revisão humana é a regra do apetite AP1. Com apetite AP2 ou AP3 declarado e a sua preparação, segue o apetite: amostra e excepções, ou verificação independente com amostra revista depois. Uma correcção de segurança que toque uma classe sensível (autenticação, autorização, criptografia, configuração de segurança, entre outras) fica sempre em AP1 ([«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis)). Os testes e os gates mantêm-se em qualquer grau.
+A revisão humana aplica-se no apetite AP1. Com apetite AP2 ou AP3 declarado e a sua preparação, segue o apetite: amostra e excepções, ou verificação independente com amostra revista depois. Uma correcção de segurança que toque uma classe sensível (autenticação, autorização, criptografia, configuração de segurança, entre outras) fica sempre em AP1 ([«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis)). Os testes e os gates mantêm-se em qualquer grau.
 
 ### C5 - *Eval suites* contínuas para agentes em desenvolvimento e produção {#c5-eval-suites}
 

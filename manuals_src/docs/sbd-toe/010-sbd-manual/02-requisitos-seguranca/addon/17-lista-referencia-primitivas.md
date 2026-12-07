@@ -54,7 +54,7 @@ As primitivas marcadas «vulnerável a computação quântica» são seguras hoj
 
 Por isso a lista não manda trocá-las já. Quando a informação que protegem tem de valer para lá do horizonte de planeamento, aplica-se o [`ENC-010`](#exposição-temporal-e-horizonte-de-planeamento), que pede a avaliação e o plano.
 
-**Onde as fontes divergem.** Para Diffie-Hellman e RSA, o NIST aceita 2048 bits (112 bits de segurança) e o BSI pede pelo menos 3000. A lista segue o NIST como mínimo e pede 3072 bits em desenho novo, o que cumpre também o BSI. Para o SHA-1, a lista é mais estrita do que o NIST: proíbe-o como função de resumo em qualquer função de segurança. Para o AES em CBC ou CTR, segue o BSI e o NIST, que os aceitam com autenticação.
+As fontes divergem nalguns pontos. Para Diffie-Hellman e RSA, o NIST aceita 2048 bits (112 bits de segurança) e o BSI pede pelo menos 3000. A lista segue o NIST como mínimo e pede 3072 bits em desenho novo, o que cumpre também o BSI. Para o SHA-1, a lista é mais estrita do que o NIST: proíbe-o como função de resumo em qualquer função de segurança. Para o AES em CBC ou CTR, segue o BSI e o NIST, que os aceitam com autenticação.
 
 ## Uso sem função de segurança {#uso-sem-função-de-segurança}
 
@@ -64,11 +64,11 @@ Para que a revisão e o SAST o distingam de um erro, o uso fica marcado no códi
 
 O SAST trata a marca como falso positivo aprovado, sem ser preciso uma excepção formal pela [Política 05](/sbd-toe/assets/policies/policy-gestao-excecoes), porque a marca é uma declaração verificável na revisão de código.
 
-**Quando o uso muda de natureza.** Um uso marcado como sem função de segurança perde essa condição no momento em que passa a sustentar uma decisão de segurança. O caso típico é um *checksum* MD5 publicado ao lado de um ficheiro para detectar downloads corrompidos. Se o código passar a usar esse *checksum* para decidir se o ficheiro é de confiança antes de o executar, o MD5 está agora a proteger contra um adversário, e cai na proibição. A revisão de código pergunta, em cada uso marcado, se ainda é assim.
+Um uso marcado como sem função de segurança perde essa condição no momento em que passa a sustentar uma decisão de segurança. O caso típico é um *checksum* MD5 publicado ao lado de um ficheiro para detectar downloads corrompidos. Se o código passar a usar esse *checksum* para decidir se o ficheiro é de confiança antes de o executar, o MD5 está agora a proteger contra um adversário, e cai na proibição. A revisão de código pergunta, em cada uso marcado, se ainda é assim.
 
 ## Preparação, agilidade e resiliência {#preparação-agilidade-e-resiliência}
 
-A transição pós-quântica é o caso mais visível, mas não é a única razão para mudar de criptografia. Há três capacidades diferentes, e cada uma responde a uma pergunta:
+A transição pós-quântica é o caso mais visível de mudança de criptografia. Para todos os casos, convém distinguir três capacidades:
 - **Preparação pós-quântica.** O que a aplicação faz em relação a uma ameaça conhecida, com calendário público. É a avaliação e o plano do [`ENC-010`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc), descritos na secção seguinte.
 - **Agilidade criptográfica.** Quanto custa trocar um algoritmo ou um parâmetro, seja qual for a razão. É o ponto de troca do [`ENC-003`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc) e do padrão [«Ponto de troca criptográfico»](/sbd-toe/sbd-manual/arquitetura-segura/recomendacoes-avancadas#ponto-de-troca-criptografico).
 - **Resiliência criptográfica.** O que a aplicação faz no dia em que um mecanismo em uso cai sem aviso: um algoritmo partido, uma falha numa biblioteca, um gerador de valores aleatórios fraco. Inclui tratar a exposição que já aconteceu. É o incidente da [Política 32 §5.1](/sbd-toe/assets/policies/policy-irp#51-mecanismo-criptográfico-comprometido).

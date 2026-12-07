@@ -334,7 +334,7 @@ Ficheiro `NAMING.md`, logs de Git com commits estruturados, tags e releases no r
 
 **Contexto.**  
 O `terraform plan` (ou equivalente) deve ser revisto e aprovado antes de qualquer aplicação. Isso permite validar impacto, detectar alterações inesperadas e associar a change request.  
-A aprovação humana de cada plan é a regra do apetite AP1. Com apetite AP2 ou AP3 declarado e a sua preparação, um plan fora das classes sensíveis que passa a política como código aplica-se sem aprovação por plan; IAM, rede, `destroy` e módulos partilhados ficam sempre aqui ([Política 22 §2](/sbd-toe/assets/policies/policy-aprovacao-plan-iac#2-âmbito-e-obrigatoriedade); [«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-regras)).
+A aprovação humana de cada plan aplica-se no apetite AP1. Com apetite AP2 ou AP3 declarado e a sua preparação, um plan fora das classes sensíveis que passa a política como código aplica-se sem aprovação por plan; IAM, rede, `destroy` e módulos partilhados ficam sempre aqui ([Política 22 §2](/sbd-toe/assets/policies/policy-aprovacao-plan-iac#2-âmbito-e-obrigatoriedade); [«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-regras)).
 
 :::userstory
 **História.**  

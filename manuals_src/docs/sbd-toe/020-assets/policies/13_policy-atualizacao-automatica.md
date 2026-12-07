@@ -62,7 +62,7 @@ O auto-merge automático de PRs de atualização só é permitido nos níveis e 
 Atualizações minor e major requerem sempre revisão humana, em qualquer nível, mesmo que o CI passe. Em L3 não há auto-merge: patches e *security patches* seguem revisão humana (acelerada no caso de CVE), conforme a secção 4.1.
 :::
 
-**Com apetite declarado.** A revisão humana desta secção e da 4.1 é a regra do apetite AP1, o grau por omissão. Quando a aplicação declarou apetite AP2 ou AP3 para as actualizações de dependências, com a preparação exigida ([anexo de automatismos, «Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-regras)), lê-se assim, em qualquer nível:
+A revisão humana desta secção e da 4.1 aplica-se no apetite AP1, o grau por omissão. Quando a aplicação declarou apetite AP2 ou AP3 para as actualizações de dependências, com a preparação exigida ([anexo de automatismos, «Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-regras)), lê-se assim, em qualquer nível:
 - **AP2:** patch, *security patch* e minor entram por auto-merge, com os critérios da tabela acima e verificação independente; uma pessoa revê uma amostra;
 - **AP3:** patch, *security patch* e minor entram ao abrigo dos critérios aprovados; uma pessoa revê depois uma amostra.
 

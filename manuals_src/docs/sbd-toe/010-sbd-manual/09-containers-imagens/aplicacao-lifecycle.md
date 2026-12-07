@@ -56,7 +56,7 @@ A **autorização de uso**, a **promoção entre ambientes** e a **concessão de
 
 Os user stories US-15 a US-17 operacionalizam estes gates.
 
-> **Apetite.** Com apetite AP3 declarado e a sua preparação, «quem decidiu» a promoção é quem aprovou os critérios ao abrigo dos quais a pipeline promove, e o registo de cada promoção identifica essa pessoa, o critério e a evidência (`CIC-011`). A autorização de uso e a concessão de exceções continuam a ser decisões humanas caso a caso ([«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite)).
+> Com apetite AP3 declarado e a sua preparação, «quem decidiu» a promoção é quem aprovou os critérios ao abrigo dos quais a pipeline promove, e o registo de cada promoção identifica essa pessoa, o critério e a evidência (`CIC-011`). A autorização de uso e a concessão de exceções continuam a ser decisões humanas caso a caso ([«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite)).
 
 ---
 

@@ -150,7 +150,7 @@ Aplicações que **integram LLMs** (interfaces conversacionais, RAG, agentes com
 ## 12. ✅ Criptografia no código {#12--criptografia-no-código}
 
 - **Não inventar primitivas.** Usar as bibliotecas criptográficas aprovadas e as suas APIs de alto nível; nunca implementar algoritmos, modos ou esquemas de assinatura à mão.
-- **Algoritmos na configuração, não no código.** O algoritmo escolhe-se num ponto de troca ([Cap. 04 — padrão Ponto de troca criptográfico](/sbd-toe/sbd-manual/arquitetura-segura/recomendacoes-avancadas#ponto-de-troca-criptografico)), não em constantes espalhadas.
+- **Algoritmos na configuração.** O algoritmo escolhe-se num ponto de troca ([Cap. 04 — padrão Ponto de troca criptográfico](/sbd-toe/sbd-manual/arquitetura-segura/recomendacoes-avancadas#ponto-de-troca-criptografico)), e não em constantes espalhadas pelo código.
 - **Nunca deixar os dados escolherem o algoritmo.** O campo `alg` de um *token* ou o identificador de algoritmo numa mensagem validam-se contra uma lista permitida.
 - **Marcar o uso sem função de segurança.** Um MD5 usado como chave de *cache* ou *checksum* contra corrupção acidental fica marcado no código, pelo parâmetro da biblioteca ou por comentário, para que o SAST e a revisão o distingam de um erro ([`ENC-003`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc); [lista de referência](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-referencia-primitivas#uso-sem-função-de-segurança)).
 

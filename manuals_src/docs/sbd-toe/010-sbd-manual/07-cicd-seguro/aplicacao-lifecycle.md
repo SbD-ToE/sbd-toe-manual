@@ -1143,9 +1143,9 @@ Como **DevOps / SRE** e **AppSec Engineers**, quero artefactos armazenados e tra
 
 ### US-24 - Agente que altera o pipeline ou os próprios *guardrails* {#us-24}
 
-Um agente com permissão para mudar o pipeline pode mudar os gates que o verificam. É a forma mais curta de um agente se dar a si próprio mais autonomia.
+Um agente com permissão para mudar o pipeline pode mudar os gates que o verificam, e essa é a forma mais curta de um agente se dar a si próprio mais autonomia.
 
-**Contexto.** O pipeline, a configuração dos gates, as regras de política como código, os ficheiros de agente e de *skills*, a `tools_allowlist` e os mandatos são os critérios e os *guardrails* ao abrigo dos quais os agentes trabalham. O `CIC-001` pede o pipeline como código; a [Política 15 §2](/sbd-toe/assets/policies/policy-revisao-codigo#2-âmbito-e-obrigatoriedade) pede revisão das alterações ao pipeline, aos ficheiros de agente e à `tools_allowlist`. Estas alterações são classe sensível do apetite: ficam sempre com revisão humana, em qualquer grau, e um agente nunca aprova alterações aos seus próprios critérios, gates, pipeline, mandato ou *guardrails* ([invariante 7](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-invariantes)). Um agente pode propor estas alterações; não as aplica sozinho.
+**Contexto.** O pipeline, a configuração dos gates, as regras de política como código, os ficheiros de agente e de *skills*, a `tools_allowlist` e os mandatos são os critérios e os *guardrails* ao abrigo dos quais os agentes trabalham. O `CIC-001` pede o pipeline como código; a [Política 15 §2](/sbd-toe/assets/policies/policy-revisao-codigo#2-âmbito-e-obrigatoriedade) pede revisão das alterações ao pipeline, aos ficheiros de agente e à `tools_allowlist`. Estas alterações são classe sensível do apetite: ficam sempre com revisão humana, em qualquer grau, e um agente nunca aprova alterações aos seus próprios critérios, gates, pipeline, mandato ou *guardrails* ([invariante 7](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-invariantes)). Um agente pode propor estas alterações, mas não as aplica sozinho.
 
 :::userstory
 **História.**

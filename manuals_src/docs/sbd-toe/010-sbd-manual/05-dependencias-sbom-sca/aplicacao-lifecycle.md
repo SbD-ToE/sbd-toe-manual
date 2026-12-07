@@ -372,7 +372,7 @@ Ferramentas modernas avaliam **impacto** (semver, *release notes*, *diffs*, cobe
 - **abrem PRs automáticos** com *auto‑merge* quando a alteração é segura e a política o admite para o nível e o apetite (*patch* ou de segurança sem impacto, testes verdes, *gates* OK; *minor* só com apetite AP2 ou AP3);
 - **marcam como requires‑human** quando há impacto (API quebrada) e sempre num *major*, anexando *guidelines* de *refactor*.
 
-Em apetite AP1, o *auto‑merge* segue a [Política 13 §4](/sbd-toe/assets/policies/policy-atualizacao-automatica#4-critérios-de-auto-merge). Em AP2 e AP3, *patch* e *minor* seguem o apetite. O *major* é classe sensível e fica sempre em AP1 ([«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis)).
+Em apetite AP1, o *auto‑merge* segue a [Política 13 §4](/sbd-toe/assets/policies/policy-atualizacao-automatica#4-critérios-de-auto-merge); em AP2 e AP3, *patch* e *minor* seguem o apetite, e o *major*, que é classe sensível, fica sempre em AP1 ([«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis)).
 
 :::userstory
 **História.**   
@@ -409,7 +409,7 @@ Como **DevOps/Developer**, quero **bots de atualização com avaliação de impa
 | L2 | Bots obrigatórios; *auto‑merge* apenas para actualizações *patch* ou de segurança, com todos os *gates* obrigatórios verdes, registo rastreável e declarado na política; *minor/major* requer revisão humana |
 | L3 | Bots obrigatórios; *impact analysis* + *canary*; sem *auto‑merge*: *patch* e actualizações de segurança com revisão humana (acelerada para CVE, Política 13 §4.1); *minor/major* requer aprovação humana e promoção por estágios |
 
-Esta tabela é a regra do apetite AP1. Com apetite AP2 ou AP3 declarado para as actualizações de dependências, a revisão humana de *patch* e *minor* lê-se pela [Política 13 §4](/sbd-toe/assets/policies/policy-atualizacao-automatica#4-critérios-de-auto-merge), em qualquer nível. O *major* e uma dependência nova são sempre classe sensível, com revisão humana.
+A tabela aplica-se ao apetite AP1. Com apetite AP2 ou AP3 declarado para as actualizações de dependências, a revisão humana de *patch* e *minor* lê-se pela [Política 13 §4](/sbd-toe/assets/policies/policy-atualizacao-automatica#4-critérios-de-auto-merge), em qualquer nível. O *major* e uma dependência nova são sempre classe sensível, com revisão humana.
 
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
@@ -894,7 +894,7 @@ Como **DevOps/SRE**, com o **Developer**, quero que cada versão da aplicação 
   **Então** existe um CBOM ligado ao SBOM da mesma versão, com as superfícies cobertas, a técnica usada em cada uma e o que ficou de fora
 - **Dado** uma aplicação L3
   **Quando** o *pipeline* gera o CBOM
-  **Então** compara-o com o da versão anterior, a diferença é revista, e só bloqueia o que o `ENC-003` proíbe; um inventário incompleto regista-se, não bloqueia
+  **Então** compara-o com o da versão anterior, a diferença é revista, e só bloqueia o que o `ENC-003` proíbe; um inventário incompleto regista-se sem bloquear
 - **Dado** que muda o código criptográfico, uma dependência, a configuração, um serviço externo ou a lista de primitivas
   **Quando** se prepara a versão seguinte
   **Então** o inventário é actualizado

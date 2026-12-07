@@ -119,7 +119,7 @@ Este ficheiro identifica onde esse modelo falha.
 
 **Mitigação prescrita**
 
-* Promoção por estágios com aprovação explícita em L2/L3. Em apetite AP3, a aprovação é a dos critérios ([«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-regras)).
+* Aprovação explícita antes de produção em todos os níveis (`DPL-001`); em L2/L3, também entre ambientes não produtivos fora das condições de dispensa da Política 25 §4.1. Em apetite AP3, a aprovação é a dos critérios ([«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-regras)).
 * Revalidação de políticas e proveniência por ambiente.
 
 **Evidência esperada**
@@ -153,7 +153,7 @@ Este ficheiro identifica onde esse modelo falha.
 * Política explícita de aceitação de imagens.
 * Registos de decisão associados à proveniência.
 
-**Relaciona.** Viola `CNT-009`; materializa `MT-162`.
+**Relaciona.** Viola `CNT-001`; materializa `MT-162`.
 
 ---
 

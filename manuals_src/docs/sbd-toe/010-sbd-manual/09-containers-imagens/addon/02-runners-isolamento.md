@@ -63,8 +63,8 @@ A escolha do tipo de runner **é uma decisão de risco**, não apenas de conveni
 
 A execução segura exige que o runner **não introduza confiança implícita** nem amplifique erros a montante:
 
-1. **Evitar runners partilhados** em projetos críticos ou regulados (L3);
-2. **Executar containers em ambientes efémeros**, destruídos após cada execução;
+1. **Evitar runners partilhados** em pipelines L2/L3 (`CIC-006`), e não os usar em projetos críticos ou regulados (L3);
+2. **Executar containers em ambientes efémeros**, destruídos após cada execução (obrigatório em L2/L3, recomendado em L1);
 3. **Proibir execução privilegiada** (`--privileged`, `--cap-add`, acesso a `/var/run/docker.sock`);
 4. **Aplicar limites explícitos de recursos** (CPU, RAM, storage);
 5. **Garantir que o utilizador de execução não tem permissões administrativas**;
@@ -87,8 +87,7 @@ Estes controlos não substituem decisão humana, mas **reduzem o impacto de deci
 | Jenkins          | Execução em containers efémeros com filesystem read-only            |
 | Kubernetes       | Pods temporários com `securityContext`, PSA e quotas                |
 
-Independentemente da plataforma, a regra é invariável:  
-**o runner não deve sobreviver à execução**.
+Independentemente da plataforma, em L2/L3 o runner não deve sobreviver à execução (`CIC-006`); em L1, a mesma regra é recomendada.
 
 ---
 
@@ -127,8 +126,8 @@ Sem estes elementos, a automação transforma-se em risco sistémico.
 | `01-imagens-base.md`             | Imagens permitidas nos ambientes de execução    |
 | `05-policies-runtime-opa.md`    | Enforcement técnico de políticas                |
 | `06-inventario-sbom.md`         | Inventário do ambiente de execução              |
-| `09-riscos-processo-imagens.md` | Separação entre execução automática e decisão   |
-| `15-aplicacao-lifecycle.md`     | Aplicação operacional no ciclo de vida          |
+| [`09-risco-processo-imagens.md`](/sbd-toe/sbd-manual/containers-imagens/addon/riscos-processo-imagens) | Separação entre execução automática e decisão   |
+| [`aplicacao-lifecycle.md`](/sbd-toe/sbd-manual/containers-imagens/aplicacao-lifecycle) | Aplicação operacional no ciclo de vida          |
 
 > 🧱 A segurança do pipeline começa na execução.  
 > Um runner inseguro **não é apenas um risco técnico** - é um mecanismo de aceitação implícita de risco.

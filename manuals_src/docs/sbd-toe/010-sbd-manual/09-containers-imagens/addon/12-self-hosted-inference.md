@@ -10,7 +10,7 @@ tags: [ai, ml, inference, runtime, vllm, ollama, tgi, triton, gpu, hardening, se
 
 ## Porque trata-se a inferência *self-hosted* como caso próprio {#porque-trata-se-a-inferência-self-hosted-como-caso-próprio}
 
-Em 2026 muitas equipas operam misturas saudáveis de **modelos consumidos via *provider* externo** (Anthropic, OpenAI, Google) com **modelos servidos internamente** — seja porque os dados são sensíveis e não podem sair do perímetro, seja porque a economia muda quando o uso é elevado, seja porque a equipa quer controlo total sobre o ciclo de vida do modelo. *vLLM*, *Ollama*, *Text Generation Inference (TGI)*, *llama.cpp*, *NVIDIA Triton Inference Server* tornaram-se *runtimes* mainstream para esse uso.
+Muitas equipas operam misturas saudáveis de **modelos consumidos via *provider* externo** (Anthropic, OpenAI, Google) com **modelos servidos internamente** — seja porque os dados são sensíveis e não podem sair do perímetro, seja porque a economia muda quando o uso é elevado, seja porque a equipa quer controlo total sobre o ciclo de vida do modelo. *vLLM*, *Ollama*, *Text Generation Inference (TGI)*, *llama.cpp*, *NVIDIA Triton Inference Server* tornaram-se *runtimes* mainstream para esse uso.
 
 O que muda em relação a uma aplicação web tradicional não é a categoria do problema — continua a ser *hardening* de runtime — mas três elementos concretos:
 
@@ -43,7 +43,7 @@ Não se faz prescrição entre runtimes — escolhem-se com base em escala, *har
 
 Os pesos do modelo — `.safetensors`, `.gguf`, `.bin`, `.onnx`, *checkpoints* — recebem **o mesmo tratamento que segredos em runtime**, com três especializações:
 
-- **Encriptação *at-rest*** no *volume* / *object store* onde vivem; chaves geridas no cofre da organização (cross-link [Policy 18](/sbd-toe/assets/policies/policy-gestao-segredos)).
+- **Encriptação *at-rest*** no *volume* / *object store* onde vivem; chaves geridas no cofre da organização (cross-link [Política 18](/sbd-toe/assets/policies/policy-gestao-segredos)).
 - **Integridade verificada antes de carregar** — hash SHA-256 do artefacto declarado no AI BOM ([`DEP-012`](../../dependencias-sbom-sca/addon/catalogo-requisitos-dependencias#dep-012)) e validado no *startup* do runtime. Mitiga `AML.T0109` *Supply Chain Rug Pull* localmente: se alguém troca o ficheiro no *storage*, o runtime recusa carregar.
 - **Controlo de acesso ao *artifact registry*** que serve os pesos — não toda a equipa precisa de *download* directo dos `.safetensors`. Limitar a *service accounts* dos runtimes + um conjunto restrito de operadores.
 
@@ -54,7 +54,7 @@ Os pesos do modelo — `.safetensors`, `.gguf`, `.bin`, `.onnx`, *checkpoints* �
 A inferência corre tipicamente em GPU, e GPUs partilhadas têm uma postura de isolamento que vale a pena considerar com cuidado:
 
 - ***Hard isolation*** quando possível — pod com GPU dedicada via *NVIDIA GPU Operator* + *MIG (Multi-Instance GPU)* ou equivalente em hardware AMD/Intel. Dois *tenants* diferentes não partilham o mesmo SM/CU.
-- ***Process-level isolation* quando *hard isolation* não é viável** — *MPS (Multi-Process Service)* + cgroup limits + namespaces. A defesa em profundidade aqui é importante, dado que *side-channels* em GPU partilhada são área de research activa (ex.: trabalhos sobre *cross-tenant timing* desde 2023). Não se exige paranóia academica em produção, mas exige-se consciência operacional do risco.
+- ***Process-level isolation* quando *hard isolation* não é viável** — *MPS (Multi-Process Service)* + cgroup limits + namespaces. A defesa em profundidade aqui é importante, dado que *side-channels* em GPU partilhada são área de investigação activa (ex.: trabalhos sobre *cross-tenant timing*). Não se exige paranóia academica em produção, mas exige-se consciência operacional do risco.
 - **Não misturar inferência sensível com workloads de utilizador no mesmo nó** — se o utilizador final consegue executar código no mesmo *host* onde corre a inferência (caso comum em plataformas de *notebooks* tipo *JupyterHub*), trata-se de adversário co-localizado. Separar.
 - **Limites de recursos explícitos** — `--gpu-memory-utilization`, *quota* de VRAM, *quota* de batch size. Sem limites, um *prompt* malicioso com `max_tokens` extremo pode degradar o serviço (categoria DoS clássica especializada).
 
@@ -66,7 +66,7 @@ Aplica-se os princípios do [§4 — *Hardening* de Containers](./hardening-cont
 - ***Drop capabilities*** — `cap_drop: ALL`; adicionar **apenas** o necessário (nenhuma capability privilegiada deve ser exigida por um *inference runtime* moderno).
 - **Utilizador *non-root*** — verificar que a imagem do runtime corre como UID não-root; várias imagens *upstream* ainda usam root por defeito (HF *transformers* histórico, algumas *Ollama base images*) — overriding necessário.
 - ***Network policy* restritiva** — o pod de inferência aceita tráfego apenas do *gateway* / *load balancer* da aplicação consumidora; egress apenas para o *artifact registry* (pesos), telemetria (Cap. 12) e — quando aplicável — para o cofre de segredos. Sem egress *internet* arbitrário; em particular, **sem acesso a *registries* públicos em runtime** (a transferência de pesos faz-se no *startup*, não em *runtime*).
-- **Imagem base curada** — preferir imagens oficiais do *vendor* do runtime; aplicar [§3 — Assinatura e Cadeia de Trust](./assinatura-cadeia-trust). Imagens de *third party* sem assinatura ficam em quarentena (uma quantidade não-trivial de imagens populares no Docker Hub para inferência AI já foi reportada com *artifacts* ou *malicious payloads* desde 2024).
+- **Imagem base curada** — preferir imagens oficiais do *vendor* do runtime; aplicar [§3 — Assinatura e Cadeia de Trust](./assinatura-cadeia-trust). Imagens de *third party* sem assinatura ficam em quarentena.
 
 ### 4. APIs de inferência — *hardening* específico {#4-apis-de-inferência--hardening-específico}
 
@@ -76,7 +76,7 @@ O *runtime* expõe APIs com superficie nova. Para além do *hardening* HTTP conv
 - ***Rate limiting* baseado em consumo** — não apenas pedidos por segundo; também tokens por janela, tempo de inferência total. Cruzar com [`OPS-013`](../../monitorizacao-operacoes/addon/catalogo-requisitos-operacoes#ops-013) (*token budget*).
 - ***Streaming endpoints* (SSE / WebSocket)** — verificar gestão de conexões longas; impor *timeout* máximo; limitar conexões concorrentes por *principal*.
 - **Limite de `max_tokens` no servidor** — não confiar apenas no cliente. Um *prompt* com `max_tokens=1000000` em modelo grande sem servidor a limitar é DoS pronto a usar.
-- ***Prompt size limit*** — limite ao tamanho do `prompt` aceite. Para modelos com janela de contexto longa (≥ 200k tokens em 2026), *prompts* extremamente longos têm custo computacional não linear; servidor deve recusar acima de um limite operacional.
+- ***Prompt size limit*** — limite ao tamanho do `prompt` aceite. Para modelos com janela de contexto longa (centenas de milhares de tokens), *prompts* extremamente longos têm custo computacional não linear; servidor deve recusar acima de um limite operacional.
 - **Audit do consumo por *principal*** — quem invocou, com que tamanho de prompt, com que `max_tokens`, em que *modelo / version*. Alimenta [`OPS-011..014`](../../monitorizacao-operacoes/addon/catalogo-requisitos-operacoes).
 
 ### 5. Versão do runtime *pinned* {#5-versão-do-runtime-pinned}
@@ -114,7 +114,7 @@ O runtime (vLLM, TGI, etc.) é uma dependência de cadeia como qualquer outra �
 - ❌ **Runtime exposto sem autenticação porque "é rede interna"** — em arquitecturas modernas a "rede interna" inclui demasiados *principals* para se confiar nessa fronteira como única defesa.
 - ❌ **Pesos no repositório Git** — `.safetensors` de 70 GB em LFS resolve um problema mas cria outro; preferir *artifact registry* dedicado com controlo de acesso e auditoria.
 - ❌ **GPU partilhada entre *tenants* sem isolamento configurado** — *side-channels* em research activa; mesmo que improváveis na prática, a ausência de configuração explícita é gap de postura.
-- ❌ **Imagem `latest` do runtime** — viola [`DEP-013`](/sbd-toe/sbd-manual/dependencias-sbom-sca/addon/catalogo-requisitos-dependencias#dep-013) (cross-link com [`ARC-015`](../../arquitetura-segura/addon/catalogo-requisitos-arquitetura#arc-015)); inferência fica vulnerável a *upgrade* não anunciado.
+- ❌ **Imagem `latest` do runtime** — viola a fixação de versão de [`DEP-003`](/sbd-toe/sbd-manual/dependencias-sbom-sca/addon/catalogo-requisitos-dependencias) e a origem aprovada de [`CNT-001`](./catalogo-requisitos-containers) (cross-link com [`ARC-015`](../../arquitetura-segura/addon/catalogo-requisitos-arquitetura#arc-015)); inferência fica vulnerável a *upgrade* não anunciado.
 - ❌ **`max_tokens` confiado apenas ao cliente** — servidor sem limite operacional é DoS pronto a explorar.
 - ❌ ***Streaming endpoints* sem *timeout* máximo** — conexões longas consomem recursos GPU em modelos que mantêm KV cache; sem limite, atacante mantém canal aberto e bloqueia capacidade.
 

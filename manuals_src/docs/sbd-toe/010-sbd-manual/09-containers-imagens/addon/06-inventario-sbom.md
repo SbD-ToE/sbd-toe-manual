@@ -9,7 +9,7 @@ tags: [sbom, containers, rastreabilidade, supply-chain, assinatura]
 
 ## 🌟 Objetivo {#-objetivo}
 
-Garantir que todas as **imagens de container utilizadas em pipelines ou produção** possuem um **SBOM (Software Bill of Materials)** gerado a partir do artefacto real, versionado e rastreável, permitindo:
+Garantir que as **imagens de container** possuem um **SBOM (Software Bill of Materials)** gerado a partir do artefacto real em cada build (`DEP-001`, todos os níveis), versionado e rastreável, e que a partir de L2 esse SBOM fica anexado a cada imagem publicada no registry (`CNT-008`), permitindo:
 
 - Visibilidade objetiva sobre componentes, bibliotecas e camadas;
 - Análise de vulnerabilidades com base no conteúdo efetivo da imagem;
@@ -128,8 +128,8 @@ Não deve ser usado como:
 | `01-imagens-base.md`             | Imagens aprovadas devem ter SBOM associado  |
 | `03-assinatura-cadeia-trust.md` | Ligação entre integridade e composição      |
 | `07-vulnerabilidades-imagens.md`| Análise SCA baseada no SBOM                 |
-| `09-riscos-processo-imagens.md` | SBOM como evidência, não decisão            |
-| `15-aplicacao-lifecycle.md`     | Integração operacional no ciclo de vida     |
+| [`09-risco-processo-imagens.md`](/sbd-toe/sbd-manual/containers-imagens/addon/riscos-processo-imagens) | SBOM como evidência, não decisão            |
+| [`aplicacao-lifecycle.md`](/sbd-toe/sbd-manual/containers-imagens/aplicacao-lifecycle) | Integração operacional no ciclo de vida     |
 
 > 🔍 O SBOM responde à pergunta **“o que está aqui?”**.  
 > A pergunta **“isto é aceitável?”** continua a exigir análise e decisão humana.

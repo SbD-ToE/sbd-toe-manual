@@ -140,7 +140,7 @@ Cada camada reduz a probabilidade de erro, mas **nenhuma é suficiente isoladame
 | `02-runners-isolamento.md`       | Isolamento do ambiente de execução             |
 | `05-policies-runtime-opa.md`     | Enforcement técnico de restrições              |
 | `08-kubernetes-execucao.md`      | Aplicação prática em clusters                  |
-| `09-riscos-processo-imagens.md`  | Diferença entre intenção e estado efetivo      |
+| [`09-risco-processo-imagens.md`](/sbd-toe/sbd-manual/containers-imagens/addon/riscos-processo-imagens) | Diferença entre intenção e estado efetivo      |
 
 > 🔐 Hardening só existe quando pode ser **observado, reproduzido e auditado**.  
 > Configuração sem verificação é apenas suposição.

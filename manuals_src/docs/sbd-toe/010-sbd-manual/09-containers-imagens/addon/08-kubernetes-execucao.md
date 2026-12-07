@@ -72,7 +72,7 @@ Este ficheiro trata explicitamente os **três níveis**, não apenas o segundo.
 
 ### 1️⃣ Declarar restrições mínimas obrigatórias {#1️⃣-declarar-restrições-mínimas-obrigatórias}
 
-Todos os pods devem declarar explicitamente:
+Todos os pods devem declarar explicitamente execução como não-root (`CNT-004`, todos os níveis). A partir de L2, declaram também sistema de ficheiros read-only e `drop: ALL` (`CNT-005`, `CNT-006`); em L1, estas duas restrições são recomendadas:
 
 ```yaml
 securityContext:
@@ -146,8 +146,8 @@ Sem esta verificação, a segurança é apenas **assumida**.
 | `02-runners-isolamento.md`      | Runners como pods efémeros             |
 | `04-hardening-containers.md`    | Restrições aplicadas ao runtime        |
 | `05-policies-runtime-opa.md`    | Enforcement técnico no admission       |
-| `09-riscos-processo-imagens.md` | Separação entre intenção e estado real |
-| `15-aplicacao-lifecycle.md`     | Integração no SSDLC                    |
+| [`09-risco-processo-imagens.md`](/sbd-toe/sbd-manual/containers-imagens/addon/riscos-processo-imagens) | Separação entre intenção e estado real |
+| [`aplicacao-lifecycle.md`](/sbd-toe/sbd-manual/containers-imagens/aplicacao-lifecycle) | Integração no SSDLC                    |
 
 > ☁️ Kubernetes executa o que lhe é pedido.
 > A segurança existe apenas quando **o que é executado corresponde ao que foi conscientemente decidido**.

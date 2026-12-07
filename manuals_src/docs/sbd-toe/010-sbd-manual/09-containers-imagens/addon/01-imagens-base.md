@@ -120,7 +120,7 @@ A reutilização automática de imagens **não dispensa** esta revalidação.
 | `05-policies-runtime-opa.md`    | Enforcement técnico de imagens aprovadas                  |
 | `06-inventario-sbom.md`         | Inventário e composição das imagens                       |
 | `07-vulnerabilidades-imagens.md`| Análise contínua de vulnerabilidades                      |
-| `09-riscos-processo-imagens.md` | Separação entre validação automática e decisão humana     |
+| [`09-risco-processo-imagens.md`](/sbd-toe/sbd-manual/containers-imagens/addon/riscos-processo-imagens) | Separação entre validação automática e decisão humana     |
 
 > 🧩 A imagem base é o **primeiro ponto de decisão consciente** na cadeia de execução de containers.  
 > Sem essa decisão explícita, todo o restante controlo perde significado.

@@ -125,7 +125,7 @@ A rastreabilidade deve permitir reconstruir o percurso completo da imagem.
 | `01-imagens-base.md`             | Assinatura após aprovação da imagem base       |
 | `05-policies-runtime-opa.md`    | Enforcement técnico de verificação             |
 | `06-inventario-sbom.md`         | Ligação entre composição e integridade         |
-| `09-riscos-processo-imagens.md` | Separação entre evidência e decisão            |
+| [`09-risco-processo-imagens.md`](/sbd-toe/sbd-manual/containers-imagens/addon/riscos-processo-imagens) | Separação entre evidência e decisão            |
 | `25-rastreabilidade.md`         | Demonstração auditável de integridade          |
 
 > 🔐 A assinatura de imagens é um **pilar técnico da confiança**,  

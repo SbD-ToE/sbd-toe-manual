@@ -117,7 +117,7 @@ Como **Dev Team**, quero construir imagens a partir de bases confiáveis, versio
 ### US-02 - Validação automática de vulnerabilidades em imagens no pipeline CI/CD {#us-02---validação-automática-de-vulnerabilidades-em-imagens-no-pipeline-cicd}
 
 **Contexto.**  
-Vulnerabilidades descobertas tarde no ciclo têm custo exponencial. Shift-left é imperativo: identificar CVEs durante a build, não em produção.
+Vulnerabilidades descobertas tarde no ciclo custam mais a corrigir do que as que se identificam durante a build, antes de a imagem chegar a produção.
 
 :::userstory
 **História.**   
@@ -217,14 +217,14 @@ Como **AppSec Engineer**, quero que todas as imagens produzidas sejam assinadas 
 > **Padrão Comum:** Assinatura e verificação de proveniência ocorrem em **múltiplos contextos** 
 > (CI/CD, IaC, imagens container, deploy). Este US foca o contexto de **imagens container** com 
 > *Cosign* e *Rekor*; ver também [Cap 07-US-06: Assinatura e proveniência em artefactos CI/CD] 
-> e [Cap 08-US-09: Assinatura de módulos IaC]. Todos aplicam o **mesmo princípio** (sign → validate → use).
+> e [Cap 08-US-09: Assinatura e proveniência de artefactos IaC]. Todos aplicam o **mesmo princípio** (sign → validate → use).
 
 ---
 
 ### US-04 - Aplicação de políticas formais de segurança no runtime com OPA/Kyverno {#us-04---aplicação-de-políticas-formais-de-segurança-no-runtime-com-opakyverno}
 
 **Contexto.**  
-Um container sem restrições de execução expande a superfície de ataque exponencialmente. Políticas formais garantem conformidade automática com baseline de segurança.
+Um container sem restrições de execução alarga a superfície de ataque. Políticas formais garantem conformidade automática com baseline de segurança.
 
 :::userstory
 **História.**   
@@ -331,7 +331,7 @@ Como **SecOps (SOC) + AppSec Engineer**, quero monitorizar comportamento de cont
 |------|---------|-------------|-----|
 | Produção | Execução de containers | SecOps + AppSec Engineer | Contínuo, resposta em minutos |
 | Operação | Retenção de logs e conformidade das runtime policies | GRC / Compliance | Conforme as Políticas 29 e 23 §11 |
-| Incidente | Indício de trilho regulatório | GRC / Compliance | Escalonamento ≤ 1 h (Política 31 §5); notificação conforme a Política 32 §9 |
+| Incidente | Indício de trilho regulatório | GRC / Compliance | Escalonamento ≤ 1 h (Política 31 §5); notificação conforme a Política 32 §6 |
 
 **Ligações úteis.**  
 [Monitorização & Operações](/sbd-toe/sbd-manual/monitorizacao-operacoes/intro)
@@ -576,9 +576,15 @@ Sem segmentação de rede, workloads comprometidos exfiltram dados e propagam at
 Como **DevOps / SRE + Arquitetos de Software**, quero aplicar NetworkPolicy com ingress/egress explícito em cada namespace, para limitar comunicações ao estritamente necessário e detetar anomalias.
 
 **Critérios de aceitação (BDD).**  
-- **Dado** que um workload tenta contactar um serviço não-autorizado **Quando** o fluxo não está em NetworkPolicy **Então** a conexão é bloqueada e registada em logs de auditoria
-- **Dado** que um novo namespace é criado **Quando** não existe NetworkPolicy por omissão **Então** deny-all é aplicado automaticamente (L2+)
-- **Dado** que tráfego DNS é observado **Quando** nome não é resolvível **Então** a tentativa é bloqueada e alertada em SIEM
+- **Dado** que um workload tenta contactar um serviço não-autorizado  
+  **Quando** o fluxo não está em NetworkPolicy  
+  **Então** a conexão é bloqueada e registada em logs de auditoria
+- **Dado** que um novo namespace é criado  
+  **Quando** não existe NetworkPolicy por omissão  
+  **Então** deny-all é aplicado automaticamente (L2+)
+- **Dado** que tráfego DNS é observado  
+  **Quando** nome não é resolvível  
+  **Então** a tentativa é bloqueada e alertada em SIEM
 
 **Checklist.**  
 - [ ] NetworkPolicy deny-all default por namespace (L2+)
@@ -591,7 +597,7 @@ Como **DevOps / SRE + Arquitetos de Software**, quero aplicar NetworkPolicy com 
 
 :::
 
-**Artefactos & evidências.**  
+**🧾 Artefactos & evidências.**  
 - `networkpolicy/*.yaml` (organizados por namespace e tipo: deny-default, ingress, egress)
 - Logs de rejeição em SIEM (volume de pacotes bloqueados, top 10 destinos não-autorizados)
 - Métricas de Prometheus: `calico_denied_packets`, `cilium_policy_drop`
@@ -643,7 +649,7 @@ Como **DevOps + AppSec**, quero manter catálogo de Golden Base Images com versi
 
 :::
 
-**Artefactos & evidências.**  
+**🧾 Artefactos & evidências.**  
 - `golden-images-catalog.md` (tabela: base, latest tag, release date, EOL date, SBOM, assinatura status)
 - Changelog de segurança (Ex: "ubuntu-22.04:v1.2.4 - patch CVE-2024-12345 expat")
 - SBOM de cada golden image (formato CycloneDX, armazenado em registry via tag `.sbom.json` ou atributo custom)
@@ -689,7 +695,7 @@ Como **DevOps/AppSec**, quero que builders e runners sejam mínimos, ephemerais 
 - [ ] Runner ephemeral: criado por job, destruído obrigatoriamente após conclusão (max 24h TTL mesmo se bug)
 - [ ] Runner com utilizador não-root (Ex: `runAsUser: 1000`, `runAsNonRoot: true`)
 - [ ] Builder image assinada com Cosign + OIDC, versionada e imutável (digest-only)
-- [ ] Builder image minimizada (ex: 50MB vs 500MB stock) com Dockerfile linting (Hadolint)
+- [ ] Builder image minimizada, só com as ferramentas necessárias, com Dockerfile linting
 - [ ] Allowlist de ferramentas aprovadas (ex: `curl`, `git`, `gcc` apenas se necessário), bloqueio de shells interativas
 - [ ] Nenhum acesso a Docker socket (`/var/run/docker.sock` blocked), nenhum `privileged: true`, nenhum `hostPath` mount
 - [ ] Logs de builder assinados (gravidade ≥DEBUG, consolidados em journald ou stdout com JSON structuring)
@@ -698,7 +704,7 @@ Como **DevOps/AppSec**, quero que builders e runners sejam mínimos, ephemerais 
 
 :::
 
-**Artefactos & evidências.**  
+**🧾 Artefactos & evidências.**  
 - Configuração de runners (YAML/HCL versionado em Git, signed tag para cada release)
 - Manifest de builder image com assinatura Cosign (Ex: `builder:v2.1.0@sha256:abc123...`)
 - Logs de criação e destruição de runners (retention 1+ anos, indexados em ELK/Splunk)
@@ -711,7 +717,7 @@ Como **DevOps/AppSec**, quero que builders e runners sejam mínimos, ephemerais 
 | Nível | Runners | Builder | Assinatura | Auditoria | Suporte Multiplataforma |
 |-------|---------|---------|-----------|-----------|----------------------|
 | **L1** | Recomendado ephemeral | Imagem pública | Não | Logs básicos | Não |
-| **L2** | Obrigatório ephemeral, non-root | Imagem minimizada, versionada | Cosign recomendado | Logs centralizados, auditoria semestral | Sim (Intel + ARM) |
+| **L2** | Obrigatório ephemeral, non-root | Imagem minimizada, versionada | Obrigatória (imagem do builder assinada) | Logs centralizados, auditoria semestral | Sim (Intel + ARM) |
 | **L3** | Obrigatório ephemeral, max 24h TTL, segmentado por team | Imagem minimizada + allowlist rigorosa | Cosign + OIDC obrigatório | Logs estruturados JSON, auditoria mensal + alertas `<1h` | Sim (Intel, ARM, IBM Z) |
 
 **Integração no SDLC.**  
@@ -785,7 +791,7 @@ Como **DevOps/AppSec**, quero que o enforcement de políticas de segurança seja
 ### US-14 - Sandboxing Avançado com gVisor/Kata para Workloads Críticas {#us-14---sandboxing-avançado-com-gvisorkata-para-workloads-críticas}
 
 **Contexto.**  
-Aplicações que processam dados críticos (pagamentos, dados pessoais) exigem isolamento reforçado para proteção contra escalada de privilégios ou acesso ao host.
+Aplicações que processam dados críticos (por exemplo, pagamentos, dados de saúde ou outros dados pessoais) exigem isolamento reforçado para proteção contra escalada de privilégios ou acesso ao host.
 
 :::userstory
 **História.**  
@@ -808,7 +814,7 @@ Como **DevOps / SRE + AppSec Engineer + Arquitetos de Software**, quero configur
 - [ ] CPU/memória extra alocada para overhead de sandbox
 - [ ] Auditoria de pods que usam sandbox
 - [ ] Performance testada e aprovada (overhead aceitável)
-- [ ] Documentação de workloads que requerem sandbox (ex: processamento de pagamentos)
+- [ ] Documentação de workloads que requerem sandbox (ex: processamento de pagamentos ou de dados de saúde)
 
 :::
 
@@ -823,7 +829,7 @@ Como **DevOps / SRE + AppSec Engineer + Arquitetos de Software**, quero configur
 |---|---:|---|
 | L1 | Não | Opcional, investigativo |
 | L2 | Recomendado | Para workloads sensíveis |
-| L3 | Obrigatório | Para workloads críticas (pagamentos, dados sensíveis, PII) |
+| L3 | Obrigatório | Para workloads críticas (por exemplo, pagamentos, dados de saúde, outros dados pessoais) |
 
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
@@ -997,9 +1003,8 @@ Especificidades: [Exceções em containers](/sbd-toe/sbd-manual/containers-image
 
 ### US-18 - Pesos de modelo AI self-hosted tratados como ativo crítico {#us-18---pesos-de-modelo-ai-self-hosted-tratados-como-ativo-crítico}
 
-Os pesos de um modelo servido internamente são o núcleo do produto materializado em bytes, não configuração.  
-
-**Contexto.** Em inferência AI *self-hosted* (vLLM, TGI, Ollama, Triton, llama.cpp), os ficheiros de pesos (`.safetensors`, `.gguf`, `.onnx`, *checkpoints*) vivem *at-rest* na infraestrutura e recebem o mesmo tratamento que segredos em runtime. Sem encriptação, verificação de integridade e controlo de acesso, um modelo trocado no *storage* compromete a inferência silenciosamente (`AML.T0109` *Supply Chain Rug Pull* local).  
+**Contexto.**  
+Em inferência AI *self-hosted* (vLLM, TGI, Ollama, Triton, llama.cpp), os ficheiros de pesos (`.safetensors`, `.gguf`, `.onnx`, *checkpoints*) vivem *at-rest* na infraestrutura e recebem o mesmo tratamento que segredos em runtime. Sem encriptação, verificação de integridade e controlo de acesso, um modelo trocado no *storage* compromete a inferência silenciosamente (`AML.T0109` *Supply Chain Rug Pull* local).  
 
 :::userstory
 **História.**   
@@ -1028,7 +1033,7 @@ Como **DevOps / SRE + AppSec Engineer**, quero que os pesos de modelos *self-hos
 
 :::
 
-**Artefactos & evidências.** AI BOM com hash/provider/licença/versão *pinned*; logs de validação de integridade no *startup*; política de acesso do *artifact registry*; trilho de auditoria de *downloads*.  
+**🧾 Artefactos & evidências.** AI BOM com hash/provider/licença/versão *pinned*; logs de validação de integridade no *startup*; política de acesso do *artifact registry*; trilho de auditoria de *downloads*.  
 
 > **Referência:** Quando os pesos são promovidos a produção como artefacto do pipeline de *deploy*, a verificação no *deploy* segue a [US-01 do Cap. 11](/sbd-toe/sbd-manual/deploy-seguro/aplicacao-lifecycle#us-01---deploy-apenas-de-artefactos-assinados) (em L1, *hash* verificado; assinatura a partir de L2; Política 25 §3). Esta história trata da verificação no *startup* do *runtime*.
 
@@ -1049,9 +1054,8 @@ Como **DevOps / SRE + AppSec Engineer**, quero que os pesos de modelos *self-hos
 
 ### US-19 - Isolamento de GPU e separação de workloads de inferência sensíveis {#us-19---isolamento-de-gpu-e-separação-de-workloads-de-inferência-sensíveis}
 
-Uma GPU partilhada sem isolamento explícito é um gap de postura, não uma otimização de custo neutra.  
-
-**Contexto.** A inferência corre tipicamente em GPU, e GPUs partilhadas têm uma postura de isolamento ainda em maturação (*side-channels cross-tenant* são área de research ativa desde 2023). Misturar inferência sensível com workloads de utilizador no mesmo nó cria adversário co-localizado; ausência de limites de recursos permite DoS por `max_tokens` extremo.  
+**Contexto.**  
+A inferência corre tipicamente em GPU, e GPUs partilhadas têm uma postura de isolamento ainda em maturação (*side-channels cross-tenant* são área de investigação ativa). Misturar inferência sensível com workloads de utilizador no mesmo nó cria adversário co-localizado; ausência de limites de recursos permite DoS por `max_tokens` extremo.  
 
 :::userstory
 **História.**   
@@ -1076,7 +1080,7 @@ Como **DevOps / SRE + AppSec Engineer + Arquitetos de Software**, quero isolar o
 
 :::
 
-**Artefactos & evidências.** Manifests com `RuntimeClass`/GPU Operator e *resource limits*; configuração de MIG/MPS; política de *node affinity*/*taints* que separa inferência sensível; documentação dos limites operacionais por modelo.  
+**🧾 Artefactos & evidências.** Manifests com `RuntimeClass`/GPU Operator e *resource limits*; configuração de MIG/MPS; política de *node affinity*/*taints* que separa inferência sensível; documentação dos limites operacionais por modelo.  
 
 **Proporcionalidade L1–L3.**  
 | L1 | L2 | L3 |
@@ -1095,9 +1099,8 @@ Como **DevOps / SRE + AppSec Engineer + Arquitetos de Software**, quero isolar o
 
 ### US-20 - Hardening da API e do container de inferência AI {#us-20---hardening-da-api-e-do-container-de-inferência-ai}
 
-A "rede interna" inclui demasiados *principals* para ser a única fronteira de defesa de um *inference runtime*.  
-
-**Contexto.** Vários runtimes (Ollama clássico, *llama.cpp server*) iniciam **sem autenticação** por defeito, e várias imagens *upstream* correm como root. As APIs de inferência expõem semântica de consumo nova (*chat completions*, *embeddings*, *streaming* SSE/WebSocket) que o *rate-limiting* HTTP convencional não cobre — um `max_tokens` confiado apenas ao cliente é DoS pronto a usar.  
+**Contexto.**  
+Vários runtimes (Ollama clássico, *llama.cpp server*) iniciam **sem autenticação** por defeito, e várias imagens *upstream* correm como root. As APIs de inferência expõem semântica de consumo nova (*chat completions*, *embeddings*, *streaming* SSE/WebSocket) que o *rate-limiting* HTTP convencional não cobre — um `max_tokens` confiado apenas ao cliente é DoS pronto a usar.  
 
 :::userstory
 **História.**   
@@ -1125,7 +1128,7 @@ Como **DevOps + AppSec**, quero que o container e a API de inferência apliquem 
 
 :::
 
-**Artefactos & evidências.** `securityContext` e *network policy* versionados; configuração de auth e *rate limiting* do runtime; logs de auditoria de consumo por *principal*; manifest do runtime com versão *pinned* por digest e relatório SCA.  
+**🧾 Artefactos & evidências.** `securityContext` e *network policy* versionados; configuração de auth e *rate limiting* do runtime; logs de auditoria de consumo por *principal*; manifest do runtime com versão *pinned* por digest e relatório SCA.  
 
 **Proporcionalidade L1–L3.**  
 | L1 | L2 | L3 |
@@ -1144,9 +1147,8 @@ Como **DevOps + AppSec**, quero que o container e a API de inferência apliquem 
 
 ### US-21 - Perfis seccomp/AppArmor e verificação de drift de hardening {#us-21---perfis-seccompapparmor-e-verificação-de-drift-de-hardening}
 
-Um *baseline* de hardening declarado mas não verificado em execução é confiança implícita, não controlo.  
-
-**Contexto.** O `CNT-006` exige `drop: ALL` mais um perfil seccomp/AppArmor ativo e o bloqueio de `--privileged`/`hostPID`/`hostNetwork`. Sem confinamento de syscalls, capabilities mínimas são insuficientes contra escape; e sem verificação de *drift*, o estado efetivo de runtime pode divergir silenciosamente do declarado após alterações manuais ou *upgrades*.  
+**Contexto.**  
+O `CNT-006` exige `drop: ALL` mais um perfil seccomp/AppArmor ativo e o bloqueio de `--privileged`/`hostPID`/`hostNetwork`. Sem confinamento de syscalls, capabilities mínimas são insuficientes contra escape; e sem verificação de *drift*, o estado efetivo de runtime pode divergir silenciosamente do declarado após alterações manuais ou *upgrades*.  
 
 :::userstory
 **História.**   
@@ -1171,7 +1173,7 @@ Como **DevOps + AppSec**, quero impor perfis seccomp/AppArmor em todos os worklo
 
 :::
 
-**Artefactos & evidências.** Perfis seccomp/AppArmor versionados; políticas de admission que exigem o perfil e bloqueiam privilégio; relatório periódico de *drift* (efetivo vs. declarado) com divergências e ações.  
+**🧾 Artefactos & evidências.** Perfis seccomp/AppArmor versionados; políticas de admission que exigem o perfil e bloqueiam privilégio; relatório periódico de *drift* (efetivo vs. declarado) com divergências e ações.  
 
 **Proporcionalidade L1–L3.**  
 | L1 | L2 | L3 |
@@ -1190,9 +1192,8 @@ Como **DevOps + AppSec**, quero impor perfis seccomp/AppArmor em todos os worklo
 
 ### US-22 - Retenção e limpeza de imagens com renovação periódica por SLA {#us-22---retenção-e-limpeza-de-imagens-com-renovação-periódica-por-sla}
 
-Imagens obsoletas acumuladas no registry são superfície de ataque latente e custo de auditoria.  
-
-**Contexto.** O `CNT-010` exige rebuild periódico (ou trigger por atualização da base) para incorporar patches, com sinalização de imagens sem rebuild há mais de X dias. Sem política de retenção/limpeza, o registry acumula tags vulneráveis reutilizáveis e dilui a rastreabilidade da cadeia commit → pipeline → imagem → execução.  
+**Contexto.**  
+O `CNT-010` exige rebuild periódico (ou trigger por atualização da base) para incorporar patches, com sinalização de imagens sem rebuild há mais de X dias. Sem política de retenção/limpeza, o registry acumula tags vulneráveis reutilizáveis e dilui a rastreabilidade da cadeia commit → pipeline → imagem → execução.  
 
 :::userstory
 **História.**   
@@ -1217,7 +1218,7 @@ Como **DevOps / SRE**, quero uma política de retenção/limpeza de imagens com 
 
 :::
 
-**Artefactos & evidências.** Política de retenção/renovação versionada; relatório de imagens estagnadas sinalizadas; logs de limpeza/arquivo do registry; matriz de rastreabilidade preservada por digest.  
+**🧾 Artefactos & evidências.** Política de retenção/renovação versionada; relatório de imagens estagnadas sinalizadas; logs de limpeza/arquivo do registry; matriz de rastreabilidade preservada por digest.  
 
 **Proporcionalidade L1–L3.**  
 | L1 | L2 | L3 |
@@ -1293,10 +1294,10 @@ A segurança de containers deve ser entendida como um **ciclo contínuo** e não
 Mais importante do que aplicar controlos dispersos é garantir que estão integrados entre si, desde a seleção da imagem base até à resposta a incidentes em produção.
 
 - **Containers são artefactos de software críticos**: devem ser tratados com SBOM, proveniência, políticas de execução e auditoria como qualquer código de negócio.
-- **Shift-left é imperativo**: integração de scanners, linters e policies em CI/CD reduz risco e custo exponencialmente.
-- **Assinatura e proveniência (SLSA, Sigstore)** são práticas em rápida adoção - devem ser incluídas já em novos projetos, especialmente em L2/L3.
+- **Shift-left**: a integração de scanners, linters e policies em CI/CD deteta problemas quando ainda são baratos de corrigir.
+- **Assinatura e proveniência (SLSA, Sigstore)** são obrigatórias a partir de L2 (`CNT-007`) e devem ser previstas desde o início em novos projetos.
 - **Enforcement formal com auditoria** garante que nenhuma execução escapa aos controlos; métricas centralizadas permitem revisão periódica e compliance reporting.
-- **Isolamento reforçado** (sandboxes gVisor/Kata) é obrigatório em L3 para workloads críticas (pagamentos, PII) - a complexidade é justificada pelo risco.
+- **Isolamento reforçado** (sandboxes gVisor/Kata) é obrigatório em L3 para workloads críticas (por exemplo, pagamentos, dados de saúde ou outros dados pessoais) - a complexidade é justificada pelo risco.
 - **Prevenção + deteção coexistem**: políticas restrictivas no cluster são essenciais, mas monitorização em runtime é igualmente crítica para resposta rápida.
 - **Governação deve incluir métricas claras**: % imagens assinadas, % pipelines com scanners ativos, % incidentes detetados/resolvidos, taxa de conformidade com policies.
 - **Golden base images + allowlist + builders ephemerais e assinados** são o tripé de segurança - padronização reduz risco de supply chain.

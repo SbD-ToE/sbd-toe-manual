@@ -28,7 +28,7 @@ Esta ubiquidade trouxe ganhos significativos de agilidade e portabilidade, mas i
 Hoje, imagens são frequentemente **derivadas, geradas, recombinadas ou promovidas automaticamente**, muitas vezes sem intervenção humana direta.  
 Neste contexto, falhas de governação - e não apenas falhas técnicas - tornam-se o vetor dominante de compromisso.
 
-Casos reais ilustram este risco: ataques por *typosquatting* em registries públicos, segredos embebidos em imagens explorados em ambientes Kubernetes (como no **Tesla Kubernetes breach, 2018**), e incidentes de cadeia de fornecimento como o **SolarWinds** demonstram que **artefactos aparentemente válidos podem ser operacionalmente inseguros**.
+Casos reais ilustram este risco: ataques por *typosquatting* em registries públicos, credenciais de cloud expostas num cluster Kubernetes cuja consola de administração não exigia autenticação (caso Tesla, 2018), e incidentes de cadeia de fornecimento como o **SolarWinds** demonstram que **artefactos aparentemente válidos podem ser operacionalmente inseguros**.
 
 Este capítulo estabelece, por isso, as bases para uma execução **confiável, rastreável e auditável**, tratando containers como **artefactos de software completos**, sujeitos a decisão humana explícita, validação independente e evidência verificável ao longo de todo o ciclo. Onde a aplicação declarou apetite AP2 ou AP3, a decisão humana de promoção pode ser a aprovação dos critérios ao abrigo dos quais a pipeline promove ([«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite)).
 
@@ -123,10 +123,9 @@ A segurança de containers é transversal:
 
 | Papel                   | Responsabilidade principal |
 |-------------------------|----------------------------|
-| **DevOps / SRE** | Definir imagens aprovadas, runners seguros e enforcement |
+| **DevOps / SRE** | Definir imagens aprovadas, runners seguros e enforcement; garantir isolamento e políticas no cluster |
 | **Developer**       | Usar imagens validadas e integrar controlos nos manifests |
 | **AppSec Engineer**  | Validar cadeia de confiança e analisar sinais técnicos |
-| **DevOps / SRE**     | Garantir isolamento e políticas no cluster |
 | **GRC / Compliance** | Manter evidência, rastreabilidade e políticas |
 
 A ausência de um destes papéis compromete toda a cadeia.
@@ -158,10 +157,11 @@ A proporcionalidade permite balancear custo, risco e complexidade:
 | Scanner de imagens        | Bloqueio Critical | Bloqueio High/Critical | Bloqueio Medium+ |
 | Assinatura + SLSA         | Recomendado| Obrigatório| Obrigatório |
 | Digest-only / allowlist   | Bloqueio por origem (imagens base) | Bloqueio por origem + digest obrigatório | Bloqueio + digest-only |
-| Segredos fora da imagem   | Recomendado| Obrigatório| Obrigatório + rotação automática |
+| Segredos fora da imagem   | Obrigatório| Obrigatório| Obrigatório + rotação automática |
 | RBAC/SA dedicadas         | Recomendado| Obrigatório| Obrigatório + revisão periódica |
 | NetworkPolicy egress      | Ingress básico | Ingress + egress crítico | Ingress + egress total + auditoria |
-| Golden base + SLA patch   | Recomendado| Obrigatório| Obrigatório + rollout acelerado |
+| Renovação periódica de imagens base | Obrigatório (≤ 90 dias) | Obrigatório (≤ 60 dias) | Obrigatório (≤ 30 dias) |
+| Catálogo formal de golden base images | Recomendado (basta a lista de origens aprovadas) | Obrigatório | Obrigatório + rollout acelerado |
 | Builders ephemerais       | Recomendado| Obrigatório| Obrigatório + segmentação rede |
 | Sandboxes (gVisor/Kata)   | -          | -          | Recomendado p/ dados sensíveis |
 | Drift & promoção estágios | -          | -          | Obrigatório em ambientes regulados |
@@ -175,10 +175,10 @@ Elas garantem que não dependemos apenas da disciplina individual, mas de regras
 
 | Política organizacional         | Obrigatória | Aplicação | Conteúdo mínimo |
 |---------------------------------|-------------|-----------|-----------------|
-| [Política de Containers Seguros](/sbd-toe/assets/policies/policy-containers-seguros)  | Sim         | Todos os projetos | Allowlist + digest-only, scanners, assinatura/proveniência, RBAC/SA, NetworkPolicy |
+| [Política de Containers Seguros](/sbd-toe/assets/policies/policy-containers-seguros)  | Sim         | Todos os projetos | Allowlist de origens (digest-only a partir de L2), scanners, assinatura/proveniência, RBAC/SA, NetworkPolicy |
 | [Política de Gestão de Segredos](/sbd-toe/assets/policies/policy-gestao-segredos)  | Sim         | DevOps / SRE, AppSec Engineer | OIDC/TTL curto, proibição de segredos na imagem, rotação |
-| [Política de Rastreabilidade](/sbd-toe/assets/policies/policy-rastreabilidade)     | Recomendado | GRC / Compliance | Logs commit→pipeline→deploy, retenção, export imutável |
+| [Política de Rastreabilidade e Auditoria](/sbd-toe/assets/policies/policy-rastreabilidade)     | Sim | GRC / Compliance | Logs commit→pipeline→deploy, retenção, export imutável |
 | [Política de Golden Base Images](/sbd-toe/assets/policies/policy-golden-base-images)  | Sim         | DevOps / SRE, AppSec Engineer | Catálogo, SLA de patching, depreciação |
-| [Política de CI/CD Seguro — Builders/Runners](/sbd-toe/assets/policies/policy-cicd-seguro)    | Recomendado | DevOps / SRE | Ephemerais, mínimos, assinados, cache controlada |
+| [Política de CI/CD Seguro](/sbd-toe/assets/policies/policy-cicd-seguro)    | Sim (builders efémeros a partir de L2) | DevOps / SRE | Builders efémeros, mínimos e assinados, cache controlada |
 
 ---

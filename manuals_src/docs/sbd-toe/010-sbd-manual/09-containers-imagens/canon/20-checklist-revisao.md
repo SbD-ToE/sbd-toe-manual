@@ -25,7 +25,7 @@ Serve como instrumento de verificação binária e auditável da **adoção prá
 | Item                                                                                                           | Verificado? |
 |----------------------------------------------------------------------------------------------------------------|-------------|
 | As imagens base provêm de uma lista de origens aprovada e mantida, e as imagens de origem não aprovada são rejeitadas? (`CNT-001`) | ☐           |
-| Cada imagem é referenciada por digest SHA imutável, sem tags flutuantes? (`CNT-001`)                          | ☐           |
+| Cada imagem é referenciada por digest SHA imutável, sem tags flutuantes? (obrigatório em L2/L3, recomendado em L1; Política 23 §3.1) | ☐           |
 | As imagens são minimalistas (sem binários interativos não justificados), com rebuild periódico por SLA de patching? (`CNT-003`/`CNT-010`) | ☐           |
 | Existe catálogo versionado de Golden Base Images com estados de aprovação, depreciação e revogação?           | ☐           |
 | Existe allowlist de registries com bloqueio por origem, acesso autenticado com logs retidos e aprovação para publicação em registries públicos? (`CNT-011`) | ☐           |
@@ -37,7 +37,8 @@ Serve como instrumento de verificação binária e auditável da **adoção prá
 | A execução privilegiada e o acesso ao Docker socket / hostPID / hostNetwork estão bloqueados, e o estado efetivo de hardening é verificado contra o declarado (drift)? (`CNT-006`) | ☐           |
 | As imagens são assinadas (com transparency log) e a assinatura/proveniência é verificada por admission controller antes do deploy? (`CNT-007`) | ☐           |
 | O admission controller está em modo enforce e valida os manifestos contra políticas versionadas (OPA/Kyverno), com logs de admissão e rejeição? (`CNT-009`) | ☐           |
-| Os workloads usam ServiceAccount dedicada com RBAC mínimo e NetworkPolicy com deny-all default e egress controlado, com workloads críticos em namespaces dedicados? (`CNT-012`) | ☐           |
+| Os workloads usam ServiceAccount dedicada com RBAC mínimo? | ☐           |
+| Existe NetworkPolicy com deny-all default e egress controlado, com workloads críticos em namespaces dedicados? (`CNT-012`) | ☐           |
 | As imagens estão livres de credenciais embebidas (verificado por secret scanning no build) e os containers obtêm credenciais via identidade efémera? | ☐           |
 | Para workloads críticos L3, é usado sandboxing avançado (gVisor/Kata/Firecracker via RuntimeClass) e os runners/builders são efémeros, assinados e com limites de recursos? | ☐           |
 | Existe rastreabilidade commit → pipeline → imagem → decisão → execução, com registo da decisão humana de promoção, retenção/limpeza de imagens obsoletas e exceções com TTL e objeto formal no admission controller? (Em apetite AP3, a decisão registada é a aprovação dos critérios.) | ☐ |

@@ -156,8 +156,8 @@ Sem esta distinção, a policy torna-se um substituto indevido da governação.
 | `01-imagens-base.md`             | Bloqueio de imagens não aprovadas              |
 | `03-assinatura-cadeia-trust.md` | Verificação de integridade como evidência      |
 | `04-hardening-containers.md`    | Enforcement de restrições mínimas              |
-| `09-riscos-processo-imagens.md` | Separação entre sinal, bloqueio e decisão      |
-| `15-aplicacao-lifecycle.md`     | Integração operacional no ciclo de vida        |
+| [`09-risco-processo-imagens.md`](/sbd-toe/sbd-manual/containers-imagens/addon/riscos-processo-imagens) | Separação entre sinal, bloqueio e decisão      |
+| [`aplicacao-lifecycle.md`](/sbd-toe/sbd-manual/containers-imagens/aplicacao-lifecycle) | Integração operacional no ciclo de vida        |
 
 > 🧩 Policies são **limites técnicos**, não decisões de confiança.  
 > Quando uma policy decide por nós, a governação já falhou.

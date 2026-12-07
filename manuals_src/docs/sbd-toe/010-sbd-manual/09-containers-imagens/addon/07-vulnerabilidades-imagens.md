@@ -110,13 +110,13 @@ No SbD-ToE, os resultados de vulnerabilidades devem ser usados para:
 Não devem ser usados como:
 - substituto de análise de risco;
 - prova de segurança;
-- mecanismo único de bloqueio sem contexto.
+- mecanismo único de bloqueio sem contexto. O bloqueio de CVE crítico na promoção da imagem é, ainda assim, obrigatório em todos os níveis (`CNT-002`), com limiares mais exigentes em L2/L3 (Política 23 §4).
 
 ---
 
 ## ✅ Boas práticas {#-boas-práticas}
 
-- Definir **limiares técnicos iniciais** (ex.: CVSS ≥ 7) como *trigger*, não como veredicto;
+- Definir **limiares técnicos** por nível: o bloqueio da Política 23 §4 aplica-se sempre, e abaixo dele os resultados servem de *trigger* para análise;
 - Distinguir vulnerabilidades exploráveis de teóricas;
 - Rever vulnerabilidades herdadas da base image regularmente;
 - Automatizar correção quando fix está disponível;
@@ -132,8 +132,8 @@ Não devem ser usados como:
 | `01-imagens-base.md`             | Minimização reduz superfície de CVEs         |
 | `06-inventario-sbom.md`          | Scanner usa SBOM como base                   |
 | `03-assinatura-cadeia-trust.md` | Integridade da imagem analisada              |
-| `09-riscos-processo-imagens.md` | Scanners como sinal, não decisão             |
-| `15-aplicacao-lifecycle.md`     | Integração no SSDLC                          |
+| [`09-risco-processo-imagens.md`](/sbd-toe/sbd-manual/containers-imagens/addon/riscos-processo-imagens) | Scanners como sinal, não decisão             |
+| [`aplicacao-lifecycle.md`](/sbd-toe/sbd-manual/containers-imagens/aplicacao-lifecycle) | Integração no SSDLC                          |
 
 > 🚨 Vulnerabilidades detetadas são **sinais técnicos**, não sentenças.  
 > O risco real só existe quando o sinal é interpretado no contexto correto.

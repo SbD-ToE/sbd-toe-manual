@@ -6,16 +6,16 @@ tags: [exemplos, kpis, metricas, targets, monitoramento]
 translation:
   source_locale: pt
   source_path: 002-cross-check-normativo/exemplo-playbook/02-exemplo-kpis-targets.md
-  source_sha256: f4c5e5289649536835d3fb348f163e486b9e9b629c459de5674f1f9829a1bb80
-  source_commit: 036d74010f423f247be988e4a417375c74edb9d9
-  target_sha256: 398c102f9714dbe1f10d162fcea554156c0063f55e025e3cc50b3c4d0ad2be10
+  source_sha256: 2f8ffce7d0f684c87dff641ee9e14e0d061843336e72597e44470403210419de
+  source_commit: 3ca2f17766a01f5bfa45052c0e7b615047f82375
+  target_sha256: 62d9cb8ef2d9af3c2bf02eb9ffb9fac3d709665835669753f71d9fd88c3bb9ee
   engine: claude-opus-5-5
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: 740bf440657434f2680e8b3e2e5b7f069a9b07bceba4d9fc3fab698ab88c4a2f
-  glossary_keys: [avaliacao, cycle_iteration, gdpr_dpo, maturity, practitioner_manual, requirement_runtime, sbdtoe_sbd]
-  glossary_sha256: 07b8d257fffe6e0515d8b110f8bb5a96d4a5740a2a4c82f729fcde517572c2f2
-  translated_at: 2026-09-27T07:53:32Z
-  stamped_at: 2026-09-27T07:53:32Z
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
+  glossary_keys: [audit_trail, avaliacao, cycle_iteration, eu_startups, gdpr_dpo, lifecycle_phase, maturity, practitioner_manual, requirement_runtime, sbdtoe_sbd]
+  glossary_sha256: ddfedd7b376b047bab472aeb958e413b839f1b39ce010de94ab966df166780f7
+  translated_at: 2026-12-07T21:09:37Z
+  stamped_at: 2026-12-07T21:09:37Z
   reviewed_by: null
 ---
 
@@ -78,62 +78,27 @@ For each dimension, example targets are presented.
 
 ### Dashboard (Visual example) {#dashboard-exemplo-visual}
 
-```mermaid
-%%{init: {'theme':'base', 'themeVariables': { 'fontSize':'13px'}}}%%
-graph TB
-    subgraph FINTECH["📊 FINTECH SEGURANÇA - Novembro 2025"]
-        subgraph RISCO["🎯 RISCO APLICACIONAL"]
-            R1["Apps classificadas: 100%<br/>🟢 OK"]
-            R2["Threat modeling L3: 95%<br/>target: 98% | ⚠️ DELAYED"]
-            R3["Critical vulns: 0<br/>🟢 OK"]
-            R4["High vulns: 2<br/>target: 0 | 🔴 CRITICAL"]
-        end
-        
-        subgraph DEV["⚙️ DESENVOLVIMENTO"]
-            D1["Cobertura testes: 72%<br/>target: 80% | ⚠️ DELAYED"]
-            D2["SAST findings altos: 0<br/>🟢 OK"]
-            D3["SCA findings altos: 0<br/>🟢 OK"]
-        end
-        
-        subgraph OPS["OPERAÇÕES"]
-            O1["MTTR P1: 1.5h<br/>🟢 OK"]
-            O2["MTTR P2: 6h<br/>🟢 OK"]
-            O3["Incidents/month: 3<br/>target: `<5` | 🟢 OK"]
-        end
-        
-        subgraph SUPPLY["📦 SUPPLY CHAIN"]
-            S1["Fornecedores inventariados: 100%<br/>🟢 OK"]
-            S2["Com onboarding: 95%<br/>target: 100% | ⚠️ DELAYED"]
-            S3["Com training: 95%<br/>target: 100% | ⚠️ DELAYED"]
-        end
-        
-        subgraph CONF["📋 CONFORMIDADE"]
-            C1["Política board: Assinada<br/>🟢 OK"]
-            C2["Trilho auditoria: 3 anos<br/>🟢 OK"]
-            C3["Staff training: 85%<br/>target: 100% | ⚠️ DELAYED"]
-            C4["Readiness DORA: 92%<br/>target: 95% | ⚠️ DELAYED"]
-        end
-    end
-    
-    style R1 fill:#d4edda,stroke:#155724,stroke-width:2px
-    style R2 fill:#fff3cd,stroke:#856404,stroke-width:2px
-    style R3 fill:#d4edda,stroke:#155724,stroke-width:2px
-    style R4 fill:#f8d7da,stroke:#721c24,stroke-width:2px
-    style D1 fill:#fff3cd,stroke:#856404,stroke-width:2px
-    style D2 fill:#d4edda,stroke:#155724,stroke-width:2px
-    style D3 fill:#d4edda,stroke:#155724,stroke-width:2px
-    style O1 fill:#d4edda,stroke:#155724,stroke-width:2px
-    style O2 fill:#d4edda,stroke:#155724,stroke-width:2px
-    style O3 fill:#d4edda,stroke:#155724,stroke-width:2px
-    style S1 fill:#d4edda,stroke:#155724,stroke-width:2px
-    style S2 fill:#fff3cd,stroke:#856404,stroke-width:2px
-    style S3 fill:#fff3cd,stroke:#856404,stroke-width:2px
-    style C1 fill:#d4edda,stroke:#155724,stroke-width:2px
-    style C2 fill:#d4edda,stroke:#155724,stroke-width:2px
-    style C3 fill:#fff3cd,stroke:#856404,stroke-width:2px
-    style C4 fill:#fff3cd,stroke:#856404,stroke-width:2px
-    style FINTECH fill:#f8f9fa,stroke:#343a40,stroke-width:3px
-```
+Fintech, security, November 2025:
+
+| Area | Indicator | Value | Target | Status |
+|---|---|---|---|---|
+| Application risk | Apps classified | 100% | — | OK |
+| | Threat modelling L3 | 95% | 98% | DELAYED |
+| | Critical vulns | 0 | — | OK |
+| | High vulns | 2 | 0 | CRITICAL |
+| Development | Test coverage | 72% | 80% | DELAYED |
+| | High SAST findings | 0 | — | OK |
+| | High SCA findings | 0 | — | OK |
+| Operations | MTTR P1 | 1.5h | — | OK |
+| | MTTR P2 | 6h | — | OK |
+| | Incidents/month | 3 | `<5` | OK |
+| Supply chain | Suppliers in the inventory | 100% | — | OK |
+| | With onboarding | 95% | 100% | DELAYED |
+| | With training | 95% | 100% | DELAYED |
+| Compliance | Board policy | Signed | — | OK |
+| | Audit trail | 3 years | — | OK |
+| | Staff training | 85% | 100% | DELAYED |
+| | DORA readiness | 92% | 95% | DELAYED |
 
 ---
 
@@ -178,25 +143,15 @@ graph TB
 
 ### New: A Different Timeline {#novidade-timeline-diferente}
 
-```mermaid
-gantt
-    title Timeline de Implementação: Fintech vs Banco
-    dateFormat YYYY-MM-DD
-    axisFormat %b
-    
-    section Fintech (12 meses)
-    Foundation rápida           :f1, 2025-01-01, 60d
-    Automatização              :f2, after f1, 120d
-    Operação + TLPT            :f3, after f2, 180d
-    Conformidade               :milestone, f4, after f3, 0d
-    
-    section Banco (18 meses)
-    Foundation (mais apps)      :b1, 2025-01-01, 90d
-    Automatização (complexa)    :b2, after b1, 180d
-    Operação + TLPT             :b3, after b2, 180d
-    Auditoria interna          :b4, after b3, 90d
-    Conformidade               :milestone, b5, after b4, 0d
-```
+Implementation timeline, Fintech and Bank:
+
+| Phase | Fintech (12 months) | Bank (18 months) |
+|---|---|---|
+| Foundation | Fast: 60 days | More apps: 90 days |
+| Automation | 120 days | Complex: 180 days |
+| Operations + TLPT | 180 days | 180 days |
+| Internal audit | — | 90 days |
+| Compliance | After 12 months | After 18 months |
 
 **Key differences:**
 - **Fintech:** 12 months, fast foundation (M0-M2), focus on speed
@@ -280,49 +235,22 @@ Regardless of the scenario, the dashboard must have:
 
 ### 📊 Unified Dashboard {#-dashboard-unificado}
 
-```mermaid
-%%{init: {'theme':'base', 'themeVariables': { 'fontSize':'14px'}}}%%
-graph TB
-    subgraph DASH["📊 DASHBOARD - Período: Trimestral | Status: 92% on-track"]
-        subgraph RISK["🎯 RISCO"]
-            R1["Critical: 0 / target: 0<br/>🟢 OK"]
-            R2["High: 3 / target: `<5`<br/>🟢 OK"]
-            R3["Medium: 12 / target: `<20`<br/>🟡 WATCH"]
-        end
-        
-        subgraph COMP["📋 CONFORMIDADE"]
-            C1["Apps classificadas: 95%<br/>target: 100% | 🟡 DELAYED"]
-            C2["Policy signed: YES<br/>🟢 OK"]
-            C3["Trilho logs: 3 years<br/>🟢 OK"]
-            C4["Staff trained: 80%<br/>target: 100% | 🟡 DELAYED"]
-        end
-        
-        subgraph TREND["📈 TREND últimos 6 meses"]
-            T1["Critical vulns: ↓<br/>🟢 melhorando"]
-            T2["High vulns: →<br/>➡️ estável"]
-            T3["Training: ↑<br/>🟢 melhorando"]
-        end
-        
-        subgraph ALERT["⚠️ ALERTAS CRÍTICOS"]
-            A1["🚨 2 fornecedores sem training<br/>Deadline: M3"]
-            A2["🚨 1 app L3 sem threat modeling<br/>Status: atrasado"]
-        end
-    end
-    
-    style R1 fill:#d4edda,stroke:#155724,stroke-width:2px
-    style R2 fill:#d4edda,stroke:#155724,stroke-width:2px
-    style R3 fill:#fff3cd,stroke:#856404,stroke-width:2px
-    style C1 fill:#fff3cd,stroke:#856404,stroke-width:2px
-    style C2 fill:#d4edda,stroke:#155724,stroke-width:2px
-    style C3 fill:#d4edda,stroke:#155724,stroke-width:2px
-    style C4 fill:#fff3cd,stroke:#856404,stroke-width:2px
-    style T1 fill:#d4edda,stroke:#155724,stroke-width:2px
-    style T2 fill:#e2e3e5,stroke:#6c757d,stroke-width:2px
-    style T3 fill:#d4edda,stroke:#155724,stroke-width:2px
-    style A1 fill:#f8d7da,stroke:#721c24,stroke-width:2px
-    style A2 fill:#f8d7da,stroke:#721c24,stroke-width:2px
-    style DASH fill:#f8f9fa,stroke:#343a40,stroke-width:3px
-```
+Quarterly dashboard, 92% on-track:
+
+| Area | Indicator | Value | Status |
+|---|---|---|---|
+| Risk | Critical | 0 (target: 0) | OK |
+| | High | 3 (target: `<5`) | OK |
+| | Medium | 12 (target: `<20`) | WATCH |
+| Compliance | Apps classified | 95% (target: 100%) | DELAYED |
+| | Policy signed | YES | OK |
+| | Log trail | 3 years | OK |
+| | Staff trained | 80% (target: 100%) | DELAYED |
+| Trend, last 6 months | Critical vulns | ↓ | improving |
+| | High vulns | → | stable |
+| | Training | ↑ | improving |
+| Critical alerts | 2 suppliers without training | Deadline: M3 | — |
+| | 1 L3 app without threat modelling | Status: delayed | — |
 
 ---
 

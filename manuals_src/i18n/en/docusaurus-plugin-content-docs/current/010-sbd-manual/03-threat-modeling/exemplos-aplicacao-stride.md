@@ -6,16 +6,16 @@ tags: [exemplos, threat-modeling, stride, dfd, mitigação]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/03-threat-modeling/exemplos-aplicacao-stride.md
-  source_sha256: 95ca7f3f42c23a40fb6432954def730383c204cb7585d86a8fef38beff283ba6
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
-  target_sha256: 94da943cf85a9b121c4e7b35382c413b61e9888950a20eaa45daecbadec63b39
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
-  glossary_keys: [framework_source_corpus, lifecycle_phase, threat, validation_evaluation]
-  glossary_sha256: 5703039decea24c8b9fe2c496045b1d37f2289a50c0bfa268d3e96d47dee6c95
-  translated_at: 2026-09-25T20:17:06Z
-  stamped_at: 2026-09-26T18:33:27Z
+  source_sha256: 47e5cb7f0f923f3ceac4f1f5b924cc26dc0b7b60ff7fa8a078d17dfe9442d5fa
+  source_commit: b1fdde955a9dd6b69fb09cb4eaaa4c452460b2ea
+  target_sha256: c852a05d3296846b7a72ed7b8eebf5f1941cea628c854fbf634824aa759ff84d
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
+  glossary_keys: [eu_startups, framework_source_corpus, lifecycle_phase, threat, validation_evaluation]
+  glossary_sha256: 70ec1ab6cc985bcd32409212277334b36659eb0bb45d9dcd3385ad87ca73c35a
+  translated_at: 2026-12-07T21:09:47Z
+  stamped_at: 2026-12-07T21:09:47Z
   reviewed_by: null
 ---
 
@@ -46,39 +46,31 @@ During the design phase of a new authentication service (`auth-service`), the te
 
 ```mermaid
 flowchart TD
-  subgraph Cliente
-    A[Browser / Mobile App]
+  subgraph CLIENTE ["Client"]
+    A["Browser / Mobile App"]
   end
 
-  subgraph AuthService
-    B[auth.exemplo.com \nAPI REST]
-    C[JWT Generator]
-    D[User Database]
-    E[Admin Config Endpoint]
-    F[Logging - SIEM / Local]
+  subgraph AUTH ["AuthService"]
+    B["auth.exemplo.com\nREST API"]
+    C["JWT Generator"]
+    D["User Database"]
+    E["Admin Config Endpoint"]
+    F["Logging - SIEM / Local"]
   end
 
-  subgraph Backend
-    G[Backend APIs]
+  subgraph BACKEND ["Backend"]
+    G["Backend APIs"]
   end
 
   %% Fluxos de dados
   A -->|"1. POST /login\n(email/pwd)"| B
-  B -->|"2. Verifica utilizador"| D
-  B -->|"3. Gera JWT"| C
-  C -->|"4. Retorna JWT"| A
+  B -->|"2. Verifies user"| D
+  B -->|"3. Generates JWT"| C
+  C -->|"4. Returns JWT"| A
 
-  A -->|"5. Chamada autenticada com JWT"| G
-  A -->|"6. Acesso a /admin/config com JWT"| E
-  B -->|"7. Logging (opcional)"| F
-
-  style A fill:#e3f2fd,stroke:#2196f3,stroke-width:2px
-  style B fill:#fff3e0,stroke:#ff9800,stroke-width:2px
-  style C fill:#ede7f6,stroke:#673ab7,stroke-width:2px
-  style D fill:#f1f8e9,stroke:#8bc34a,stroke-width:2px
-  style E fill:#fce4ec,stroke:#e91e63,stroke-width:2px
-  style F fill:#f3e5f5,stroke:#9c27b0,stroke-width:2px
-  style G fill:#e8f5e9,stroke:#4caf50,stroke-width:2px
+  A -->|"5. Authenticated call with JWT"| G
+  A -->|"6. Access to /admin/config with JWT"| E
+  B -->|"7. Logging (optional)"| F
 ```
 
 ---

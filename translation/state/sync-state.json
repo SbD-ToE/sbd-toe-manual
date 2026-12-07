@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T14:42:29Z",
+  "generated_at": "2026-12-07T21:10:39Z",
   "source_locale": "pt",
   "target_locale": "en",
   "terms_sha256": "153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99",
@@ -166,12 +166,12 @@
     },
     "002-cross-check-normativo/exemplo-playbook/02-exemplo-kpis-targets.md": {
       "state": "synced",
-      "source_sha256": "f4c5e5289649536835d3fb348f163e486b9e9b629c459de5674f1f9829a1bb80",
-      "translated_source_sha256": "f4c5e5289649536835d3fb348f163e486b9e9b629c459de5674f1f9829a1bb80",
-      "target_sha256": "398c102f9714dbe1f10d162fcea554156c0063f55e025e3cc50b3c4d0ad2be10",
-      "terms_sha256_at_translation": "740bf440657434f2680e8b3e2e5b7f069a9b07bceba4d9fc3fab698ab88c4a2f",
-      "glossary_sha256_at_translation": "07b8d257fffe6e0515d8b110f8bb5a96d4a5740a2a4c82f729fcde517572c2f2",
-      "translated_at": "2026-09-27T07:53:32Z",
+      "source_sha256": "2f8ffce7d0f684c87dff641ee9e14e0d061843336e72597e44470403210419de",
+      "translated_source_sha256": "2f8ffce7d0f684c87dff641ee9e14e0d061843336e72597e44470403210419de",
+      "target_sha256": "62d9cb8ef2d9af3c2bf02eb9ffb9fac3d709665835669753f71d9fd88c3bb9ee",
+      "terms_sha256_at_translation": "153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99",
+      "glossary_sha256_at_translation": "ddfedd7b376b047bab472aeb958e413b839f1b39ce010de94ab966df166780f7",
+      "translated_at": "2026-12-07T21:09:37Z",
       "pending_blocks": 0
     },
     "002-cross-check-normativo/exemplo-playbook/03-exemplo-raci-governance.md": {
@@ -196,22 +196,22 @@
     },
     "002-cross-check-normativo/exemplo-playbook/05-exemplo-agentic-sdlc.md": {
       "state": "synced",
-      "source_sha256": "9e7b1e8eeb0bc661c8f9c6efc98a3fbd2c93189a09308a4e5f8feb4dbf1e1c0e",
-      "translated_source_sha256": "9e7b1e8eeb0bc661c8f9c6efc98a3fbd2c93189a09308a4e5f8feb4dbf1e1c0e",
-      "target_sha256": "8110972fab3fcb8762e522bf54f8000e437027740c2a2992f1878cbeebfed173",
+      "source_sha256": "4cd4665d69c6f3dcf914bca3de0a9376909468b8fc4999e20bdbef69267446b1",
+      "translated_source_sha256": "4cd4665d69c6f3dcf914bca3de0a9376909468b8fc4999e20bdbef69267446b1",
+      "target_sha256": "7848b79cf355152182c1551c329f66acee4270f44ddac88ec50441b5fccdda4e",
       "terms_sha256_at_translation": "153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99",
       "glossary_sha256_at_translation": "3fc8c968827f01fa7d1bdcb0d9c4a3460ed01d910268154f9ac48ea27d2a2e2c",
-      "translated_at": "2026-12-07T14:12:03Z",
+      "translated_at": "2026-12-07T21:09:38Z",
       "pending_blocks": 0
     },
     "002-cross-check-normativo/exemplo-playbook/06-exemplo-sprint-com-agentes.md": {
       "state": "synced",
-      "source_sha256": "fd7739130a804b82b0e2d78b7b0bd6301bb45d6923581954c5d40ad4ac0d7903",
-      "translated_source_sha256": "fd7739130a804b82b0e2d78b7b0bd6301bb45d6923581954c5d40ad4ac0d7903",
-      "target_sha256": "fca8bdd9f817756fadd53205628b996877dc804b26fe329fc54d25928ba0a12e",
+      "source_sha256": "87d639dc93e02197497b849673335162871365259160808523377f8b44b86472",
+      "translated_source_sha256": "87d639dc93e02197497b849673335162871365259160808523377f8b44b86472",
+      "target_sha256": "8474d3e1ea05c91214d2c1ff22298e237fd616b89aea5bd6dd479916335b91ee",
       "terms_sha256_at_translation": "153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99",
       "glossary_sha256_at_translation": "68f1d0be91cfea8176afb2bef23dc6f9d74944c603b28e698ab65e60138574d2",
-      "translated_at": "2026-12-07T14:42:19Z",
+      "translated_at": "2026-12-07T21:09:39Z",
       "pending_blocks": 0
     },
     "002-cross-check-normativo/exemplo-playbook/README.md": {
@@ -336,22 +336,22 @@
     },
     "010-sbd-manual/00-fundamentos/intro.md": {
       "state": "synced",
-      "source_sha256": "c8505d1080aee6fe30f9a0ab1412b1b6b0986b1a960f10dc380a659a24c7de4e",
-      "translated_source_sha256": "c8505d1080aee6fe30f9a0ab1412b1b6b0986b1a960f10dc380a659a24c7de4e",
-      "target_sha256": "ac821dd176f17b3e4804be093a37bc361a238befcbf0b1b95d92d313747a8c22",
+      "source_sha256": "b93209b5d45d1d3a052354aa7608469efb3b655111f9432480aab68646f67650",
+      "translated_source_sha256": "b93209b5d45d1d3a052354aa7608469efb3b655111f9432480aab68646f67650",
+      "target_sha256": "b4e24955944ccab33ea874e5caf110b021b46e845030cccc1d370cd9d3012ff9",
       "terms_sha256_at_translation": "153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99",
       "glossary_sha256_at_translation": "1e53da3b2d1564d7a2e6bbe69e64a59e30a9c1868b4c934e24167912c31482da",
-      "translated_at": "2026-12-07T14:12:06Z",
+      "translated_at": "2026-12-07T21:09:40Z",
       "pending_blocks": 0
     },
     "010-sbd-manual/00-fundamentos/macro-processos.md": {
       "state": "synced",
-      "source_sha256": "b32548bc6b02ba2ba41cf02663278abb079441de87b8514a144090cae40398a6",
-      "translated_source_sha256": "b32548bc6b02ba2ba41cf02663278abb079441de87b8514a144090cae40398a6",
-      "target_sha256": "210d7102c08b30a755819bea0ea50158a3f503b9e9bec831d1a9e1363164f575",
+      "source_sha256": "8b409621e0e23b270b9349faf186cc4e921ebfd3bba0c9d952a4cc072ecc79a4",
+      "translated_source_sha256": "8b409621e0e23b270b9349faf186cc4e921ebfd3bba0c9d952a4cc072ecc79a4",
+      "target_sha256": "99bdea9fbf15cd53b5be8aad1ea017ef31f717cc461f72288a84fff08129245c",
       "terms_sha256_at_translation": "153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99",
       "glossary_sha256_at_translation": "f170aa9185d54dbe6f0e30426beaa60241d5132ee314f06b6fe843d414fd03fc",
-      "translated_at": "2026-12-07T09:36:19Z",
+      "translated_at": "2026-12-07T21:09:41Z",
       "pending_blocks": 0
     },
     "010-sbd-manual/00-fundamentos/roles-responsabilidades/appsec-engineer.md": {
@@ -666,12 +666,12 @@
     },
     "010-sbd-manual/01-classificacao-aplicacoes/aplicacao-lifecycle.md": {
       "state": "synced",
-      "source_sha256": "c3cd59d93f5aa4aa1f84f003288b1fe5444e70339deb4a990985eedee7ef6349",
-      "translated_source_sha256": "c3cd59d93f5aa4aa1f84f003288b1fe5444e70339deb4a990985eedee7ef6349",
-      "target_sha256": "f73a81451bf912e133cfedf6de7667cf1e68eebcd28946d3068d2f79be99548d",
+      "source_sha256": "a03bbb51041f40254fb2cdc61947f7a6cae8e2b1c555308ab1c4f5811781733e",
+      "translated_source_sha256": "a03bbb51041f40254fb2cdc61947f7a6cae8e2b1c555308ab1c4f5811781733e",
+      "target_sha256": "65285602df8818165b75fdcdf0042f2b3ede1e167ad7f46302ef30b58bc2981d",
       "terms_sha256_at_translation": "153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99",
       "glossary_sha256_at_translation": "1032e74773b044fac4877008ce8a2f6c7fec5f9ec44f42086b72780d211a1238",
-      "translated_at": "2026-12-07T09:36:27Z",
+      "translated_at": "2026-12-07T21:09:43Z",
       "pending_blocks": 0
     },
     "010-sbd-manual/01-classificacao-aplicacoes/canon/20-checklist-revisao.md": {
@@ -836,12 +836,12 @@
     },
     "010-sbd-manual/02-requisitos-seguranca/addon/09-governaca-automatismos.md": {
       "state": "synced",
-      "source_sha256": "087c913757be7ba167ccc1c0445e8b3f1730f662b24dab2684a4d56f23df45ac",
-      "translated_source_sha256": "087c913757be7ba167ccc1c0445e8b3f1730f662b24dab2684a4d56f23df45ac",
-      "target_sha256": "660e96f854b0105f8ed8407e6f6f3478aad279849ba3eaf24a3f8f524bee1749",
+      "source_sha256": "b20053ffbf788059843cc6a5416b320619823c2c85db0e0c586546ea838f7d4b",
+      "translated_source_sha256": "b20053ffbf788059843cc6a5416b320619823c2c85db0e0c586546ea838f7d4b",
+      "target_sha256": "2161bf7b41fa78651c957bd98cedfa1af194261742d40be15ea506d984b13f52",
       "terms_sha256_at_translation": "153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99",
       "glossary_sha256_at_translation": "d491f88466504e4134a15b7f0150dcbbcea2bbc4eacc84de81978efeaef5f9dc",
-      "translated_at": "2026-12-07T14:31:21Z",
+      "translated_at": "2026-12-07T21:09:44Z",
       "pending_blocks": 0
     },
     "010-sbd-manual/02-requisitos-seguranca/addon/10-validacao-requisitos.md": {
@@ -996,12 +996,12 @@
     },
     "010-sbd-manual/03-threat-modeling/addon/01-metodologias-e-ferramentas.md": {
       "state": "synced",
-      "source_sha256": "927847d3917898616dd6b866deee544f625a6d226f7c58950521ca49318b4f42",
-      "translated_source_sha256": "927847d3917898616dd6b866deee544f625a6d226f7c58950521ca49318b4f42",
-      "target_sha256": "5060ba5027cec45708c9f91d32f40304c8966b83d66bd1d21d1c4c84de54787b",
+      "source_sha256": "945a5ef07dc17be295b8cc40a5f1ec0cbaf63a68bca55b5c3fc937dcf2d791c2",
+      "translated_source_sha256": "945a5ef07dc17be295b8cc40a5f1ec0cbaf63a68bca55b5c3fc937dcf2d791c2",
+      "target_sha256": "031214a165ac3af6c5767246c81ad3950d1658e74f52bd4f81510a14a2e90629",
       "terms_sha256_at_translation": "153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99",
       "glossary_sha256_at_translation": "396bd172c31ec160bc4b803ed4a776cd8ab5f9837eee69897f1cf1ee0b8c58be",
-      "translated_at": "2026-12-07T13:20:34Z",
+      "translated_at": "2026-12-07T21:09:45Z",
       "pending_blocks": 0
     },
     "010-sbd-manual/03-threat-modeling/addon/02-riscos-processo-threat-modeling.md": {
@@ -1136,22 +1136,22 @@
     },
     "010-sbd-manual/03-threat-modeling/exemplo-privacidade.md": {
       "state": "synced",
-      "source_sha256": "42fba21e891881ec6635064dfead9ea7d5101d091507766e060731e40985c010",
-      "translated_source_sha256": "42fba21e891881ec6635064dfead9ea7d5101d091507766e060731e40985c010",
-      "target_sha256": "97fc3895d89f9431f6e9eef65c0fa2329e263fa7850b467a2fc5c94942fa5ffb",
-      "terms_sha256_at_translation": "bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10",
+      "source_sha256": "ec12c56e531c90df63802d1b9daefbf0ce3b3017dc63d789418ab9ad612f2128",
+      "translated_source_sha256": "ec12c56e531c90df63802d1b9daefbf0ce3b3017dc63d789418ab9ad612f2128",
+      "target_sha256": "a9b11ab04418e583cfd7618d9275e75bac43e9fe5a14427e78cb6d8ff2c186bc",
+      "terms_sha256_at_translation": "153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99",
       "glossary_sha256_at_translation": "9525a76c4baa0f9f3278672cd0b83d968a13c363492c0c3ed2275106f149c100",
-      "translated_at": "2026-09-25T20:17:05Z",
+      "translated_at": "2026-12-07T21:09:46Z",
       "pending_blocks": 0
     },
     "010-sbd-manual/03-threat-modeling/exemplos-aplicacao-stride.md": {
       "state": "synced",
-      "source_sha256": "95ca7f3f42c23a40fb6432954def730383c204cb7585d86a8fef38beff283ba6",
-      "translated_source_sha256": "95ca7f3f42c23a40fb6432954def730383c204cb7585d86a8fef38beff283ba6",
-      "target_sha256": "94da943cf85a9b121c4e7b35382c413b61e9888950a20eaa45daecbadec63b39",
-      "terms_sha256_at_translation": "bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10",
-      "glossary_sha256_at_translation": "5703039decea24c8b9fe2c496045b1d37f2289a50c0bfa268d3e96d47dee6c95",
-      "translated_at": "2026-09-25T20:17:06Z",
+      "source_sha256": "47e5cb7f0f923f3ceac4f1f5b924cc26dc0b7b60ff7fa8a078d17dfe9442d5fa",
+      "translated_source_sha256": "47e5cb7f0f923f3ceac4f1f5b924cc26dc0b7b60ff7fa8a078d17dfe9442d5fa",
+      "target_sha256": "c852a05d3296846b7a72ed7b8eebf5f1941cea628c854fbf634824aa759ff84d",
+      "terms_sha256_at_translation": "153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99",
+      "glossary_sha256_at_translation": "70ec1ab6cc985bcd32409212277334b36659eb0bb45d9dcd3385ad87ca73c35a",
+      "translated_at": "2026-12-07T21:09:47Z",
       "pending_blocks": 0
     },
     "010-sbd-manual/03-threat-modeling/intro.md": {
@@ -1356,12 +1356,12 @@
     },
     "010-sbd-manual/04-arquitetura-segura/recomendacoes-avancadas.md": {
       "state": "synced",
-      "source_sha256": "a8e8240ea6270d7d1b86cda64322f8715cdaa11e63390c176f697880fcc76997",
-      "translated_source_sha256": "a8e8240ea6270d7d1b86cda64322f8715cdaa11e63390c176f697880fcc76997",
-      "target_sha256": "9befe52d61c13333f41fd09198a39d68c25e511c10ca1adbd9d04551ec730d75",
+      "source_sha256": "89259c42dd6aada1ebde25eeca5169ed54299df20adca4f52341938e938fd461",
+      "translated_source_sha256": "89259c42dd6aada1ebde25eeca5169ed54299df20adca4f52341938e938fd461",
+      "target_sha256": "c80e2f0f2084e781e51c942b9b12bc32299cdd08300b3314c860113a2e50bedd",
       "terms_sha256_at_translation": "153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99",
       "glossary_sha256_at_translation": "5e1cd5bb85d7742096213f539eec1686878bba7fae44fbe28d10e5d987ea1f14",
-      "translated_at": "2026-12-07T14:12:09Z",
+      "translated_at": "2026-12-07T21:09:48Z",
       "pending_blocks": 0
     },
     "010-sbd-manual/05-dependencias-sbom-sca/achievable-maturity.md": {
@@ -3426,22 +3426,22 @@
     },
     "010-sbd-manual/14-governanca-contratacao/addon/03-modelo-validacao-fornecedores.md": {
       "state": "synced",
-      "source_sha256": "d8489e339d255b6cdeec882909987ceb5ac6ae9a5a03ccbda3f06093201d6226",
-      "translated_source_sha256": "d8489e339d255b6cdeec882909987ceb5ac6ae9a5a03ccbda3f06093201d6226",
-      "target_sha256": "6faa414a8f112ae0da6775ddcf5e8b3d857758fd584d18e786d53ea727388c66",
-      "terms_sha256_at_translation": "740bf440657434f2680e8b3e2e5b7f069a9b07bceba4d9fc3fab698ab88c4a2f",
-      "glossary_sha256_at_translation": "a434679b09aecbc542f47a2687e82aff39f0e5dac6a0d0919f3dd3b0b65d8f70",
-      "translated_at": "2026-09-27T07:54:00Z",
+      "source_sha256": "358665153db1b88c7617af642f112f5f6a84904d788922d00e4945d925966eda",
+      "translated_source_sha256": "358665153db1b88c7617af642f112f5f6a84904d788922d00e4945d925966eda",
+      "target_sha256": "f7b2bfd307c42e75c682dd6e24d76f697fc1a22248cdf0e47b7ac7869c10e3a3",
+      "terms_sha256_at_translation": "153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99",
+      "glossary_sha256_at_translation": "430c4ca7f78590c5af54de62de720fbbb6fb82545f24569a19f2f6c1e140bdb4",
+      "translated_at": "2026-12-07T21:09:49Z",
       "pending_blocks": 0
     },
     "010-sbd-manual/14-governanca-contratacao/addon/04-rastreabilidade-organizacional.md": {
       "state": "synced",
-      "source_sha256": "906bb9b77dc039b034961577dd3fb3405ecd55a84d4411201f4287c7713a09b0",
-      "translated_source_sha256": "906bb9b77dc039b034961577dd3fb3405ecd55a84d4411201f4287c7713a09b0",
-      "target_sha256": "709dd4a80cdffa8b5adbafa9d56c9592522f355794cc5d426477e07cfb008480",
-      "terms_sha256_at_translation": "bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10",
+      "source_sha256": "f44fa42acf693bb16a3a11ebdac7250a3299d36be928384abbe1c4bad7d966c6",
+      "translated_source_sha256": "f44fa42acf693bb16a3a11ebdac7250a3299d36be928384abbe1c4bad7d966c6",
+      "target_sha256": "16b27f9fbbb39b40701e3d396f3e6a98f7dd384cb16beb5286f77c847a001d29",
+      "terms_sha256_at_translation": "153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99",
       "glossary_sha256_at_translation": "54f9cf3fa610be317a0e15bb93714a3f09664865a8414bd095d952e7c2351a12",
-      "translated_at": "2026-09-26T12:49:05Z",
+      "translated_at": "2026-12-07T21:09:50Z",
       "pending_blocks": 0
     },
     "010-sbd-manual/14-governanca-contratacao/addon/05-exemplos-praticos.md": {
@@ -3476,12 +3476,12 @@
     },
     "010-sbd-manual/14-governanca-contratacao/addon/08-diagramas-governanca.md": {
       "state": "synced",
-      "source_sha256": "9e778ccbb43e5eb31623d50adc9978a70257040b56c81dbcfa5023740c59f411",
-      "translated_source_sha256": "9e778ccbb43e5eb31623d50adc9978a70257040b56c81dbcfa5023740c59f411",
-      "target_sha256": "68521ec15e778d89368728b1b3ae21aeb20c45a507b5e8f9e5d667e4bc24dc9c",
-      "terms_sha256_at_translation": "bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10",
-      "glossary_sha256_at_translation": "c65294a25cb103eeb18c01b72efdedf37bbbac840796ddd9e658adb4b527fa3b",
-      "translated_at": "2026-09-26T12:00:16Z",
+      "source_sha256": "944da5d906accb82e96a2fa91d89186f976123ba9e3da96b90147b346c0b485f",
+      "translated_source_sha256": "944da5d906accb82e96a2fa91d89186f976123ba9e3da96b90147b346c0b485f",
+      "target_sha256": "eae6c0e59e93503123a7463d7535dc6ef94e7910dff6613cbdc62ff267177e52",
+      "terms_sha256_at_translation": "153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99",
+      "glossary_sha256_at_translation": "857b889e7cd410fdc3a8c7297063c67004f2a98cd40f86250c234865af785301",
+      "translated_at": "2026-12-07T21:09:51Z",
       "pending_blocks": 0
     },
     "010-sbd-manual/14-governanca-contratacao/addon/10-governanca-legada.md": {
@@ -3606,12 +3606,12 @@
     },
     "010-sbd-manual/14-governanca-contratacao/kpis-arquitetura-visao-geral.md": {
       "state": "synced",
-      "source_sha256": "b55d1fd280d129ceddb6bfbc6664e829075c02c8eb51ed10905aa6b025b897c3",
-      "translated_source_sha256": "b55d1fd280d129ceddb6bfbc6664e829075c02c8eb51ed10905aa6b025b897c3",
-      "target_sha256": "c7f58d96757712c50d4e25f546d789cbc920337c2e294e341091a28feab3bae5",
-      "terms_sha256_at_translation": "bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10",
+      "source_sha256": "09f3cacf09f2487da0fc87f7e4460cffca5ef74152bde1d5f2c384d20c57a5e1",
+      "translated_source_sha256": "09f3cacf09f2487da0fc87f7e4460cffca5ef74152bde1d5f2c384d20c57a5e1",
+      "target_sha256": "76a8f9fc3f2d0606be0c200122172070e5f3bed839ded4643adb88b95012ef9c",
+      "terms_sha256_at_translation": "153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99",
       "glossary_sha256_at_translation": "9deb1ab5ce73d6a4aed8a7f71eeef2a390681ed93fb9c656dff836b7d1bde6eb",
-      "translated_at": "2026-09-26T12:00:25Z",
+      "translated_at": "2026-12-07T21:09:52Z",
       "pending_blocks": 0
     },
     "010-sbd-manual/14-governanca-contratacao/kpis-governanca.md": {
@@ -4246,12 +4246,12 @@
     },
     "tldr.md": {
       "state": "synced",
-      "source_sha256": "42351bc5f40e7c81263924056a665e53474966b6c1716a36d79f3059b7de6e91",
-      "translated_source_sha256": "42351bc5f40e7c81263924056a665e53474966b6c1716a36d79f3059b7de6e91",
-      "target_sha256": "61829bd5a70fc1d330d15d2d4e8269a39b587b1f366e02526b287e5a0a7c2da2",
+      "source_sha256": "2aef3d28948ce42e0ac35d947f4540c7d13672a021a09ec3162f11b36aa62d38",
+      "translated_source_sha256": "2aef3d28948ce42e0ac35d947f4540c7d13672a021a09ec3162f11b36aa62d38",
+      "target_sha256": "5df65ebba6b976eca3f287f86c5169e3f5ced89eb92368746f6f3212494c6ae6",
       "terms_sha256_at_translation": "153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99",
       "glossary_sha256_at_translation": "0fe84ff204f92cbc7852b8ec1d4047b338f68cc162437696df902d0fc27e238e",
-      "translated_at": "2026-09-28T09:12:29Z",
+      "translated_at": "2026-12-07T21:09:53Z",
       "pending_blocks": 0
     }
   },

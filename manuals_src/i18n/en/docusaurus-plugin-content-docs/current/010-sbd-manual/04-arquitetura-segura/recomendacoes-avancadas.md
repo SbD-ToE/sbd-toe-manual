@@ -7,18 +7,20 @@ sidebar_position: 30
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/04-arquitetura-segura/recomendacoes-avancadas.md
-  source_sha256: a8e8240ea6270d7d1b86cda64322f8715cdaa11e63390c176f697880fcc76997
-  source_commit: 69b545bf05499687ff04cb21eb4e2760af095055
-  target_sha256: 9befe52d61c13333f41fd09198a39d68c25e511c10ca1adbd9d04551ec730d75
+  source_sha256: 89259c42dd6aada1ebde25eeca5169ed54299df20adca4f52341938e938fd461
+  source_commit: 3ca2f17766a01f5bfa45052c0e7b615047f82375
+  target_sha256: c80e2f0f2084e781e51c942b9b12bc32299cdd08300b3314c860113a2e50bedd
   engine: claude-opus-5-5
-  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [avaliacao, chapter_role, cycle_iteration, esquema_regime, eu_ai_high_risk_system, eu_ai_system, framework_source_corpus, layer, llm, maturity, mcp, plain_rag, practitioner_manual, provenance, requirement_runtime, schema, slug_threat_modeling, threat, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 5e1cd5bb85d7742096213f539eec1686878bba7fae44fbe28d10e5d987ea1f14
-  translated_at: 2026-12-07T14:12:09Z
-  stamped_at: 2026-12-07T14:12:09Z
+  translated_at: 2026-12-07T21:09:48Z
+  stamped_at: 2026-12-07T21:09:48Z
   reviewed_by: null
 ---
+
+import FiguraPontoDeTroca from '@site/src/components/Figuras/PontoDeTroca';
 
 # Advanced Recommendations - Secure Architecture
 
@@ -171,22 +173,15 @@ This section complements the [trust zones in AI/ML architectures](#ai-ml) and th
 The diagram shows the single boundary: the request and the instructions enter the context through their own channel, and everything that comes from the knowledge sources passes through the same boundary, with provenance, integrity and authorisation at retrieval, and enters as untrusted content. The agent itself writes to memory and receives the responses of the tools it invokes, which is why those sources also pass through the boundary.
 
 ```mermaid
-flowchart LR
-  subgraph F["Fontes de conhecimento"]
-    direction TB
-    f1["Índice vectorial (RAG)"]
-    f2["Grafo de conhecimento"]
-    f3["Memória entre sessões"]
-    f4["Skills e ficheiros de instruções"]
-    f5["Respostas de ferramentas"]
+flowchart TB
+  subgraph F["Knowledge sources"]
+    direction LR
+    f1["Vector index"] ~~~ f2["Graph"] ~~~ f3["Memory"] ~~~ f4["Skills"] ~~~ f5["Tools"]
   end
-  F --> B{{"Fronteira única:<br/>proveniência, integridade,<br/>autorização na recuperação"}}
-  B --> C["Contexto do modelo:<br/>conteúdo não confiável,<br/>separado das instruções"]
-  U["Pedido do utilizador"] --> C
-  S["System prompt e instruções"] --> C
-  C --> A["Agente"]
-  A -->|"escreve"| f3
-  A -->|"invoca ferramentas"| f5
+  F --> B{{"Single boundary:<br/>provenance, integrity,<br/>authorisation at retrieval"}}
+  B --> C["Model context:<br/>untrusted content,<br/>separate from instructions"]
+  U["User request<br/>and instructions"] --> C
+  C --> A["Agent"]
 ```
 
 #### The controls common to all sources {#fontes-conhecimento-controlos}
@@ -310,14 +305,7 @@ The swap can be either planned (an announced transition, such as the post-quantu
 
 A dedicated layer is not required. Often the library or the platform is already the swap point, and a home-grown layer would only add cryptographic code to maintain; what is required is that swapping the algorithm does not mean searching for it throughout the code.
 
-```mermaid
-flowchart LR
-  A[Código da aplicação] -->|"operação: cifrar, assinar, verificar"| B{"Ponto de troca<br/>(configuração, módulo ou serviço)"}
-  B -->|algoritmo e chave actuais| C[Biblioteca ou serviço criptográfico]
-  C --> D[("Dados e mensagens<br/>com id do mecanismo")]
-  D -->|"leitura: o id escolhe o mecanismo"| B
-  E[Configuração / política] --> B
-```
+<FiguraPontoDeTroca />
 
 Stored data, *tokens* and messages carry the identifier of the mechanism and key that produced them, in a versioned format ([`ENC-002`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc) at L3). During a swap, the system reads both formats and writes only the new one, and data migrate in stages, without decrypting everything at once. The identifier serves to choose the mechanism from among those permitted, and never to let whoever sends the data choose the algorithm.
 

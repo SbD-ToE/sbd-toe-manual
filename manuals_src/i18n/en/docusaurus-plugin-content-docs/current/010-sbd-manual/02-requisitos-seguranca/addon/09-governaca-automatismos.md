@@ -6,18 +6,20 @@ tags: [governanca, automatizacao, ia, sdlc, requisitos, validacao, rastreabilida
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/02-requisitos-seguranca/addon/09-governaca-automatismos.md
-  source_sha256: 087c913757be7ba167ccc1c0445e8b3f1730f662b24dab2684a4d56f23df45ac
-  source_commit: 209531bfb05af0d2933516ec470d40b3adef04dd
-  target_sha256: 660e96f854b0105f8ed8407e6f6f3478aad279849ba3eaf24a3f8f524bee1749
+  source_sha256: b20053ffbf788059843cc6a5416b320619823c2c85db0e0c586546ea838f7d4b
+  source_commit: 3ca2f17766a01f5bfa45052c0e7b615047f82375
+  target_sha256: 2161bf7b41fa78651c957bd98cedfa1af194261742d40be15ea506d984b13f52
   engine: claude-opus-5-5
-  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, avaliacao, chapter_role, cycle_iteration, deterministic, dora_digital_operational_resilience, dora_financial_entity, dora_ict_risk, eu_ai_high_risk_system, eu_ai_human_oversight, eu_ai_system, eu_management_body, framework_source_corpus, instrument, layer, lifecycle_phase, mcp, mirror_osf, normative_empirical, oracle, piso_limiar, practitioner_manual, requirement_runtime, risk_level, sbdtoe_sbd, slug_threat_modeling, traceability, transversal, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: d491f88466504e4134a15b7f0150dcbbcea2bbc4eacc84de81978efeaef5f9dc
-  translated_at: 2026-12-07T14:31:21Z
-  stamped_at: 2026-12-07T14:31:21Z
+  translated_at: 2026-12-07T21:09:44Z
+  stamped_at: 2026-12-07T21:09:44Z
   reviewed_by: null
 ---
+
+import FiguraApetiteGraus from '@site/src/components/Figuras/ApetiteGraus';
 
 # Governance of the Use of Automation in Development
 
@@ -211,6 +213,8 @@ Appetite does not change the application's level, nor the controls that level re
 | **AP3 — human in the criteria and the mandate** | Approves and periodically reviews the verification and promotion criteria, the agents' mandates and the sensitive classes. Handles exceptions and incidents. Reviews a sample afterwards | Review of each change and approval of each release. Promotion is done by pre-approved deterministic criteria, as in the note on `CIC-011` |
 
 Appetite is declared per application and per change class. An application may have AP3 for business logic and AP1 for everything in a sensitive class.
+
+<FiguraApetiteGraus />
 
 ### Sensitive classes {#apetite-classes-sensiveis}
 

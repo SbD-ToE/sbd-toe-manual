@@ -139,6 +139,5 @@ deny[msg] {
 | `addon/02-validacoes-e-checks.md`               | Validações automáticas e evidência           |
 | `addon/03-governanca-modulos.md`                | Governação e supply chain de módulos         |
 | `addon/11-uso-ferramentas-automatizadas-iac.md` | Automação e ferramentas assistidas           |
-| SAMM (AA2.1, CM1.3)                             | Padrões de arquitetura e controlo de mudança |
-| SSDF (CM.5)                                     | Design seguro e separação de ambientes       |
+| SAMM (função *Design*, prática *Security Architecture*) | Padrões de arquitetura                       |
 | SLSA                                            | Proveniência e rastreabilidade de código     |

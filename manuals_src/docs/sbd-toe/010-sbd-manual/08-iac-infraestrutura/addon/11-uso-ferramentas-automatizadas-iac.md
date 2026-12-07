@@ -105,7 +105,7 @@ deve ser tratado como **dependência de segurança**:
 |---|---|---|---|
 | Uso de automação/assistência | Permitido com revisão + validações bloqueantes em pipeline | Permitido com gates bloqueantes | Permitido com gates + SoD reforçada |
 | Validação semântica do `plan` | Recomendado | Obrigatório | Obrigatório (reforçado) |
-| Aprovação antes de `apply` | Simples | 2º revisor | Dupla aprovação + janela de mudança |
+| Aprovação antes de `apply` (Política 22 §4.2) | Em produção, um aprovador distinto do autor (Tech Lead ou DevOps / SRE) | Produção: DevOps / SRE + AppSec Engineer; staging: DevOps / SRE | Dupla aprovação (DevOps / SRE + AppSec Engineer) + janela de mudança em produção |
 | Evidência e retenção | Básica | Obrigatória | Obrigatória + retenção reforçada |
 | Integrações externas | Restringir | Minimizar e redigir | Minimizar+redigir + controlo reforçado |
 

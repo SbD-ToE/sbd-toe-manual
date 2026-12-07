@@ -8,7 +8,7 @@ tags: [caso-de-estudo, iac, sbd-toe, aplicacao-pratica, seguranca]
 
 # Caso de Estudo – Aplicar o SbD-ToE a um Projeto de Infraestrutura como Código (IaC)
 
-Este estudo de caso descreve a **aplicação prática, integrada e rastreável** do manual **Security by Design – Theory of Everything (SbD-ToE)** a um projeto real de **Infraestrutura como Código (IaC)**.
+Este estudo de caso descreve a **aplicação prática, integrada e rastreável** do manual **Security by Design – Theory of Everything (SbD-ToE)** a um projeto de **Infraestrutura como Código (IaC)**, apresentado como exemplo.
 
 O objetivo não é ilustrar ferramentas, estilos de autoria ou processos criativos, mas demonstrar **como as prescrições do Capítulo 08 são aplicadas de forma objetiva e verificável**, desde a fase de *inception* até à operação contínua em produção.
 
@@ -23,7 +23,7 @@ O projeto analisado define ambientes `dev`, `staging` e `prod` para um cluster K
 
 ## 🧭 Classificação de risco {#-classificação-de-risco}
 
-A classificação foi realizada segundo o **Capítulo 01 - Gestão de Risco**, tendo resultado em **L3**, com base nos seguintes fatores:
+A classificação foi realizada segundo o **Capítulo 01 - Classificação da Criticidade Aplicacional**, tendo resultado em **L3**, com base nos seguintes fatores:
 
 * Capacidade de impactar diretamente ambientes produtivos;
 * Controlo de recursos críticos (rede, identidade, certificados, logging);
@@ -138,4 +138,4 @@ A abordagem permite:
 * Manter critérios de aceitação estáveis ao longo do tempo;
 * Escalar IaC seguro sem depender de confiança implícita em pessoas ou ferramentas.
 
-> 💡 Este estudo constitui o **modelo canónico de aplicação do SbD-ToE a IaC**, válido independentemente da evolução das ferramentas de autoria.
+> 💡 Este estudo é um exemplo de aplicação do SbD-ToE a IaC, válido independentemente da evolução das ferramentas de autoria.

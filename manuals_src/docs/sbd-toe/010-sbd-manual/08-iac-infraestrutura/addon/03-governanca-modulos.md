@@ -177,7 +177,7 @@ ALLOW_MODULE_SOURCES = [
 | ----------------------------------------------- | ------------------------------------------ |
 | `addon/02-validacoes-e-checks.md`               | Validação e evidência de módulos           |
 | `addon/11-uso-ferramentas-automatizadas-iac.md` | Automação/assistência e riscos de processo |
-| SSDF (PW.4, CM.3)                               | Governação de componentes reutilizados     |
+| SSDF (PW.4)                                     | Governação de componentes reutilizados     |
 | SLSA (Source L2+)                               | Proveniência e integridade de código       |
 | CIS Controls (2, 8)                             | Gestão segura de software reutilizado      |
 

@@ -22,13 +22,9 @@ Estas políticas asseguram que:
 
 | Nome da Política | Obrigatória? | Aplicação | Resumo do Conteúdo Necessário |
 |------------------|--------------|------------|--------------------------------|
-| [**Política de Governação de IaC**](/sbd-toe/assets/policies/policy-iac-seguro) | ✅ Sim | Todos os repositórios e pipelines que definem ou aplicam infraestrutura | Define princípios, papéis e responsabilidades; requer *code review*, segregação de ambientes, controlo de acesso e aprovação formal antes de *apply*. |
-| [**Política de Gestão de Segredos e Credenciais em IaC**](/sbd-toe/assets/policies/policy-gestao-segredos) | ✅ Sim | Repositórios IaC, pipelines e ferramentas de orquestração | Proíbe inclusão de segredos em código; obriga uso de *secret managers*; estabelece *rotation policy*, *scopes* mínimos e monitorização de acessos. |
-| [**Política de Validação e Testes de Segurança IaC**](/sbd-toe/assets/policies/policy-iac-seguro) | ✅ Sim | Pipelines CI/CD e módulos partilhados | Requer execução de *IaC scanning* e *policy-as-code* (tfsec, Checkov, KICS, OPA); validações obrigatórias antes do *merge* e *deploy*. |
-| [**Política de Hardening e Configuração Segura de Recursos Cloud**](/sbd-toe/assets/policies/policy-iac-seguro) | ✅ Sim | Ambientes Cloud, híbridos e on-premises automatizados | Define controlos mínimos (IAM, rede, storage, logging); impõe linhas de base (CIS, ENISA Cloud); obriga detecção e mitigação de *drift*. |
-| [**Política de Gestão de Módulos e Reutilização de IaC**](/sbd-toe/assets/policies/policy-iac-seguro) | ⚠️ Recomendável | Registos internos de módulos e templates | Estabelece critérios de aprovação, versionamento semântico, revisão de segurança e ciclo de vida de módulos reutilizáveis. |
-| [**Política de Rollback e Recuperação Automatizada**](/sbd-toe/assets/policies/policy-rollback) | ⚠️ Reforçada | Ambientes críticos e de produção | Define mecanismos de reversão automatizada e testes periódicos de restauração de configuração e estado; estabelece requisitos de consistência. |
-| [**Política de Observabilidade e Auditoria de Alterações de Infraestrutura**](/sbd-toe/assets/policies/policy-iac-seguro) | ⚠️ Reforçada | Todos os ambientes geridos via IaC | Determina que todas as alterações (automáticas ou manuais) sejam registadas com *commit ID*, *pipeline run* e evidências de aprovação. |
+| [**Política de IaC Seguro**](/sbd-toe/assets/policies/policy-iac-seguro) | ✅ Sim | Todos os repositórios e pipelines que definem ou aplicam infraestrutura | Princípios, papéis e responsabilidades; *code review*, segregação de ambientes, controlo de acesso e aprovação antes de *apply*; *IaC scanning* e validações antes do *merge* e do *deploy*, com *policy-as-code* por nível; controlos mínimos de configuração (IAM, rede, storage, logging), com linhas de base (CIS, ENISA Cloud), e deteção de *drift*; gestão de módulos com origem confiável e versão fixa (`IAC-004`); registo das alterações com *commit ID*, *pipeline run* e evidência de aprovação. |
+| [**Política de Gestão de Segredos**](/sbd-toe/assets/policies/policy-gestao-segredos) | ✅ Sim | Repositórios IaC, pipelines e ferramentas de orquestração | Proíbe inclusão de segredos em código; obriga uso de cofres de segredos; estabelece rotação, âmbitos mínimos e monitorização de acessos. |
+| [**Política de Rollback**](/sbd-toe/assets/policies/policy-rollback) | ✅ Sim | Ambientes de produção | Mecanismos de reversão e testes periódicos de restauração de configuração e estado, proporcionais ao nível (US-12). |
 | [**Política de Aprovação de Plan IaC**](/sbd-toe/assets/policies/policy-aprovacao-plan-iac) | ✅ Sim | DevOps, AppSec | Revisão humana obrigatória antes de *apply*; critérios de impacto; separação de funções e SoD |
 
 ---
@@ -54,4 +50,4 @@ Cada política deve conter, no mínimo:
 - Recomenda-se alinhamento contínuo com **benchmarks CIS/ENISA** e com práticas dos *cloud providers*.  
 - A conformidade com estas políticas é **critério formal de maturidade** em segurança de infraestrutura e DevSecOps.
 
-> 📁 Templates ou exemplos detalhados destas políticas poderão ser incluídos em versões futuras como ficheiros complementares `60-*.md` do manual.
+> 📁 As políticas referidas estão publicadas na secção «Políticas Organizacionais» do Manual e servem de base à versão adaptada por cada organização.

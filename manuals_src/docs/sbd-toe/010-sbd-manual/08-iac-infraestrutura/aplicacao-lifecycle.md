@@ -33,13 +33,13 @@ A segurança em IaC deve ser aplicada **desde o planeamento até à operação**
 
 | Momento *trigger* | Objetivo de segurança | Papéis principais |
 |------------------|-----------------------|------------------|
-| Criação de módulo IaC | Garantir origem confiável e *pinning* | DevOps / SRE, AppSec Engineers |
-| Execução de `plan` | Validar alterações e simulações seguras | DevOps / SRE, AppSec Engineers |
+| Criação de módulo IaC | Garantir origem confiável e *pinning* | DevOps / SRE, AppSec Engineer |
+| Execução de `plan` | Validar alterações e simulações seguras | DevOps / SRE, AppSec Engineer |
 | Execução de `apply` | Executar apenas alterações aprovadas e assinadas | DevOps / SRE, GRC / Compliance |
-| Auditorias de *drift* | Detetar divergências entre IaC e ambiente real | DevOps / SRE, AppSec Engineers |
-| Atualização de módulos | Rever proveniência e *attestations* | AppSec Engineers, Auditores Internos |
-| Alteração de policy/provider/template | Revalidar baseline, regras de enforcement e impacto no hardening | DevOps / SRE, AppSec Engineers |
-| Revisão de exceções | Reavaliar riscos e prazos de compensação | GRC / Compliance, AppSec Engineers |
+| Auditorias de *drift* | Detetar divergências entre IaC e ambiente real | DevOps / SRE, AppSec Engineer |
+| Atualização de módulos | Rever proveniência e *attestations* | AppSec Engineer, Auditores Internos |
+| Alteração de policy/provider/template | Revalidar baseline, regras de enforcement e impacto no hardening | DevOps / SRE, AppSec Engineer |
+| Revisão de exceções | Reavaliar riscos e prazos de compensação | GRC / Compliance, AppSec Engineer |
 
 ---
 
@@ -66,12 +66,12 @@ Quando um destes eventos ocorre, a equipa deve pelo menos:
 
 | Ação operacional | Responsável | Apoio | Evidência/Artefactos |
 |-------------------|--------------|--------|----------------------|
-| Versionar módulos e backends remotos | DevOps / SRE | AppSec Engineers | `backend.tf`, `state.tf`, logs de locking |
-| Validar formato e sintaxe de IaC | Developers | Quality Assurance | Relatórios de validação automática |
-| Aplicar *policy-as-code* nos *pipelines* | AppSec Engineers | DevOps / SRE | Relatórios OPA/Sentinel |
-| Assinar *plans* e gerar *attestations* | DevOps / SRE | AppSec Engineers | Assinaturas digitais e `attestation.json` |
-| Detetar e corrigir *drift* | DevOps / SRE | AppSec Engineers | Relatórios de `plan -refresh-only` |
-| Gerir exceções e revisões | GRC / Compliance | AppSec Engineers | `excecoes-iac.json`, logs de aprovação |
+| Versionar módulos e backends remotos | DevOps / SRE | AppSec Engineer | `backend.tf`, `state.tf`, logs de locking |
+| Validar formato e sintaxe de IaC | Developer | Quality Assurance | Relatórios de validação automática |
+| Aplicar *policy-as-code* nos *pipelines* | AppSec Engineer | DevOps / SRE | Relatórios OPA/Sentinel |
+| Garantir a integridade dos *plans* (hash em L2; assinatura e *attestations* em L3) | DevOps / SRE | AppSec Engineer | Assinaturas digitais e `attestation.json` |
+| Detetar e corrigir *drift* | DevOps / SRE | AppSec Engineer | Relatórios de `plan -refresh-only` |
+| Gerir exceções e revisões | GRC / Compliance | AppSec Engineer | `excecoes-iac.json`, logs de aprovação |
 
 ---
 
@@ -180,7 +180,7 @@ Erros de sintaxe, configurações inseguras e violações de políticas devem se
 
 :::userstory
 **História.**  
-Como **Developers** e **AppSec Engineers**, quero **validações automáticas obrigatórias no pipeline** (lint, segurança, policies), para bloquear erros e configurações perigosas.
+Como **Developer** e **AppSec Engineer**, quero **validações automáticas obrigatórias no pipeline** (lint, segurança, policies), para bloquear erros e configurações perigosas.
 
 **Critérios de aceitação (BDD).**
 - **Dado** um commit com IaC  
@@ -208,14 +208,14 @@ Relatórios de lint, outputs de scanners, logs de pipeline, badges de conformida
 |---|---:|---|
 | L1 | Sim | Linters + scanners de segurança + validação de política; falha bloqueia o `apply` |
 | L2 | Sim | Linters + scanners + validação de política; falha bloqueia o `apply` |
-| L3 | Sim | Linters + scanners + policies + cobertura 100% |
+| L3 | Sim | Linters + scanners + policies aplicados a todos os ficheiros e módulos IaC do repositório |
 
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
 |---|---|---|---|
-| CI/CD | Push de commit com IaC | Developers + AppSec Engineers | Linters e scanners de segurança a cada push |
-| PR/MR | Violação de política crítica detetada | Developers + AppSec Engineers | Bloqueio do merge, reportado em PR |
-| Deploy / Operação | `plan` que não passa validação mínima | Developers + AppSec Engineers | `apply` impedido |
+| CI/CD | Push de commit com IaC | Developer + AppSec Engineer | Linters e scanners de segurança a cada push |
+| PR/MR | Violação de política crítica detetada | Developer + AppSec Engineer | Bloqueio do merge, reportado em PR |
+| Deploy / Operação | `plan` que não passa validação mínima | Developer + AppSec Engineer | `apply` impedido |
 
 ---
 
@@ -226,14 +226,14 @@ Módulos mal mantidos ou não verificados propagam riscos na cadeia de fornecime
 
 :::userstory
 **História.**  
-Como **AppSec Engineers**, **Arquitetos de Software** e **DevOps / SRE**, quero **governança formal de módulos com verificação de origem confiável**, para evitar propagação de má prática e reduzir risco de supply chain.
+Como **AppSec Engineer**, **Arquitetos de Software** e **DevOps / SRE**, quero **governança formal de módulos com verificação de origem confiável**, para evitar propagação de má prática e reduzir risco de supply chain.
 
 **Critérios de aceitação (BDD).**
 
 **Fase 1: Governança & Aprovação**
 - **Dado** um módulo externo novo  
   **Quando** é referenciado no projeto  
-  **Então** deve estar **pinned a versão exata** (sem `main`, `latest`) e, em L2/L3, constar de **allowlist** (Política 21 §6.1).  
+  **Então** deve estar **pinned a versão exata** (sem `main`, `latest`) e, em L2/L3, constar de **allowlist** de módulos aprovados, depois da avaliação de origem da Política 21 §6.1.  
 - **Dado** um módulo interno  
   **Quando** é publicado  
   **Então** passou por **testes automatizados** e **linting** e, em L2/L3, por **revisão explícita** (Política 21 §6.2).  
@@ -275,12 +275,12 @@ Registry de módulos, policy de whitelist, SBOM, registos de aprovação, histó
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
 |---|---|---|---|
-| Governação | Referência a módulo externo novo | AppSec Engineers + Arquitetos de Software + DevOps / SRE | Pinned a versão exata, sem `main` nem `latest`; em L2/L3, também em allowlist |
-| Governação | Publicação de módulo interno | AppSec Engineers + Arquitetos de Software + DevOps / SRE | Testes automatizados e linting antes da publicação; em L2/L3, também revisão explícita |
-| Governação | Vulnerabilidade reportada numa atualização de módulo | AppSec Engineers + Arquitetos de Software + DevOps / SRE | Marcação e revisão de uso obrigatória |
-| CI/CD | Referência a módulo novo no repositório | AppSec Engineers + Arquitetos de Software + DevOps / SRE | Em L2/L3: em allowlist, versionado sem ranges e com digest verificado |
-| CI/CD | Execução do pipeline sobre atualização de módulo | AppSec Engineers + Arquitetos de Software + DevOps / SRE | Em L3: validação de attestation; recusa se a origem não cumprir a política |
-| CI/CD | Consumo de módulo private | AppSec Engineers + Arquitetos de Software + DevOps / SRE | Em L3: assinatura do produtor interno e revisão por AppSec |
+| Governação | Referência a módulo externo novo | AppSec Engineer + Arquitetos de Software + DevOps / SRE | Pinned a versão exata, sem `main` nem `latest`; em L2/L3, também em allowlist |
+| Governação | Publicação de módulo interno | AppSec Engineer + Arquitetos de Software + DevOps / SRE | Testes automatizados e linting antes da publicação; em L2/L3, também revisão explícita |
+| Governação | Vulnerabilidade reportada numa atualização de módulo | AppSec Engineer + Arquitetos de Software + DevOps / SRE | Marcação e revisão de uso obrigatória |
+| CI/CD | Referência a módulo novo no repositório | AppSec Engineer + Arquitetos de Software + DevOps / SRE | Em L2/L3: em allowlist, versionado sem ranges e com digest verificado |
+| CI/CD | Execução do pipeline sobre atualização de módulo | AppSec Engineer + Arquitetos de Software + DevOps / SRE | Em L3: validação de attestation; recusa se a origem não cumprir a política |
+| CI/CD | Consumo de módulo private | AppSec Engineer + Arquitetos de Software + DevOps / SRE | Em L3: assinatura do produtor interno e revisão por AppSec |
 
 ---
 
@@ -338,7 +338,7 @@ A aprovação humana de cada plan aplica-se no apetite AP1. Com apetite AP2 ou A
 
 :::userstory
 **História.**  
-Como **DevOps / SRE** e **AppSec Engineers**, quero **aprovação formal de `terraform plan` em PR antes de `apply`**, para validar impacto e associar a change control.
+Como **DevOps / SRE** e **AppSec Engineer**, quero **aprovação formal de `terraform plan` em PR antes de `apply`**, para validar impacto e associar a change control.
 
 **Critérios de aceitação (BDD).**
 - **Dado** um PR com mudança de IaC  
@@ -364,16 +364,16 @@ PR com plan anexado, comentários de aprovação, logs de gate em pipeline, tril
 **⚖️ Proporcionalidade.**
 | Nível | Obrigatório? | Ajustes |
 |---|---:|---|
-| L1 | Sim (produção) | Plan anexado em PR; aprovação obrigatória em produção (um aprovador distinto do autor: Tech Lead ou DevOps / SRE) e recomendada em staging (Tech Lead) |
+| L1 | Sim | Em produção: plan anexado em PR; aprovação obrigatória em produção (um aprovador distinto do autor: Tech Lead ou DevOps / SRE) e recomendada em staging (Tech Lead) |
 | L2 | Sim | Plan + aprovação por DevOps / SRE (staging) ou DevOps / SRE + AppSec Engineer (produção) |
 | L3 | Sim | Plan + dupla aprovação (DevOps / SRE + AppSec Engineer) + janela de mudança em produção (Política 22 §4.2 e §7) |
 
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
 |---|---|---|---|
-| PR/MR | Submissão de PR com mudança de IaC | DevOps / SRE + AppSec Engineers | `terraform plan` executado e anexado ao PR na submissão |
-| Desenvolvimento / Revisão | `plan` revisto sem alterações inesperadas | DevOps / SRE + AppSec Engineers | Aprovação explícita pelos reviewers da Política 22 §4.2 para o ambiente e o nível |
-| Deploy / Operação | `apply` agendado para ambiente crítico (staging/prod) | DevOps / SRE + AppSec Engineers | Em L3: dupla aprovação e, em produção, janela de mudança antes do `apply` |
+| PR/MR | Submissão de PR com mudança de IaC | DevOps / SRE + AppSec Engineer | `terraform plan` executado e anexado ao PR na submissão |
+| Desenvolvimento / Revisão | `plan` revisto sem alterações inesperadas | DevOps / SRE + AppSec Engineer | Aprovação explícita pelos reviewers da Política 22 §4.2 para o ambiente e o nível |
+| Deploy / Operação | `apply` agendado para ambiente crítico (staging/prod) | DevOps / SRE + AppSec Engineer | Em L3: dupla aprovação e, em produção, janela de mudança antes do `apply` |
 
 ---
 
@@ -430,7 +430,7 @@ Políticas de segurança devem ser aplicadas automaticamente via OPA/Sentinel/Re
 
 :::userstory
 **História.**  
-Como **AppSec Engineers** e **DevOps / SRE**, quero **enforcement automático de políticas em pipeline** (bloqueio de permissões amplas, ausência de tags, etc.), para aplicar conformidade sistemática.
+Como **AppSec Engineer** e **DevOps / SRE**, quero **enforcement automático de políticas em pipeline** (bloqueio de permissões amplas, ausência de tags, etc.), para aplicar conformidade sistemática.
 
 **Critérios de aceitação (BDD).**
 - **Dado** um recurso com permissões amplas (ex: `s3:*`)  
@@ -440,7 +440,7 @@ Como **AppSec Engineers** e **DevOps / SRE**, quero **enforcement automático de
   **Quando** é executada no pipeline  
   **Então** bloqueia `apply` se não for cumprida.  
 - **Dado** uma exceção justificada  
-  **Quando** é registada (ex: comentário `# opa-exception: IAC-003`)  
+  **Quando** é registada (comentário `# iac-exception: <ID>` no recurso, como na US-14)  
   **Então** é auditada e contabilizada em métricas de conformidade.
 
 **Checklist.**
@@ -463,36 +463,36 @@ Regras OPA em repositório, output de execução, logs de bloqueios, exceções 
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
 |---|---|---|---|
-| CI/CD | Recurso com permissões amplas validado em OPA ou `conftest` | AppSec Engineers + DevOps / SRE | Rejeição automática com mensagem clara |
-| Deploy / Operação | Execução de política no pipeline | AppSec Engineers + DevOps / SRE | Bloqueio do `apply` se a política não for cumprida |
-| Governação | Registo de exceção justificada | AppSec Engineers + DevOps / SRE | Auditada e contabilizada em métricas; revisão trimestral em L3 |
+| CI/CD | Recurso com permissões amplas validado em OPA ou `conftest` | AppSec Engineer + DevOps / SRE | Rejeição automática com mensagem clara |
+| Deploy / Operação | Execução de política no pipeline | AppSec Engineer + DevOps / SRE | Bloqueio do `apply` se a política não for cumprida |
+| Governação | Registo de exceção justificada | AppSec Engineer + DevOps / SRE | Auditada e contabilizada em métricas; revisão trimestral em L3 |
 
 ---
 
 ### US-09 - Assinatura e Proveniência de artefactos IaC {#us-09---assinatura-e-proveniência-de-artefactos-iac}
 
 **Contexto.**  
-Sem proveniência verificável, *plans* e *applies* podem ser adulterados. Assinaturas e **attestations** devem ser verificadas **antes da promoção**.
+Sem proveniência verificável, *plans* e *applies* podem ser adulterados. A integridade do `plan` deve ser verificada **antes da promoção**: por hash em L2 (`IAC-010`), por assinatura e **attestation** em L3 (Política 22 §6).
 
 :::userstory
 **História.**  
-Como **DevOps / SRE** e **AppSec Engineers**, quero **assinar *plans* e registar *attestations* de *pipeline***, para garantir integridade ponta-a-ponta até ao *apply* em ambiente crítico.
+Como **DevOps / SRE** e **AppSec Engineer**, quero **garantir a integridade dos *plans*** (hash em L2, assinatura e *attestation* de *pipeline* em L3), para garantir integridade ponta-a-ponta até ao *apply* em ambiente crítico.
 
 **Critérios de aceitação (BDD).**
-- **Dado** um `terraform plan` gerado  
+- **Dado** um `terraform plan` gerado numa aplicação L2/L3  
   **Quando** é submetido a revisão  
-  **Então** deve estar **assinado** e possuir **attestation** do *pipeline*.  
-- **Dado** uma promoção para `prod`  
+  **Então** tem hash verificável (L2) ou está **assinado** e possui **attestation** do *pipeline* (L3).  
+- **Dado** uma promoção para `prod` numa aplicação L2/L3  
   **Quando** o *gate* valida artefactos  
-  **Então** rejeita *plan/apply* **sem assinatura válida** ou **attestation**.
+  **Então** rejeita *plan/apply* sem integridade confirmada (L2) ou **sem assinatura válida** e **attestation** (L3).
 - **Dado** um `plan` gerado, com hash ou assinatura, para o ambiente X de uma aplicação L2/L3  
   **Quando** se tenta aplicá-lo noutro ambiente  
   **Então** o *gate* rejeita o `apply` (IAC-010).
 
 **Checklist.**
-- [ ] Assinatura de `plan` e *apply logs*  
-- [ ] **Attestation** (SLSA-like) do *pipeline*  
-- [ ] Gate de verificação antes de `prod`  
+- [ ] Em L3: assinatura de `plan` e *apply logs* (recomendada em L1/L2)  
+- [ ] Em L3: **attestation** (SLSA-like) do *pipeline*  
+- [ ] Em L2/L3: gate de verificação antes de `prod`  
 - [ ] Em L2/L3: integridade do `plan` (hash ou assinatura) confirmada antes de qualquer `apply`, em todos os ambientes (IAC-010)  
 - [ ] Em L2/L3: `plan` não reutilizável entre ambientes distintos (IAC-010)  
 :::
@@ -503,16 +503,16 @@ Ficheiros de assinatura; `attestation.json`; *logs* de *gate*; trilha de aprova�
 **⚖️ Proporcionalidade.**
 | Nível | Obrigatório? | Ajustes |
 |---|---:|---|
-| L1 | Recomendado | Assinatura de `plan` |
-| L2 | Sim | Assinatura + verificação automática antes de qualquer `apply`; `plan` não reutilizável entre ambientes |
-| L3 | Sim | Assinatura + **attestation** e *gate* bloqueante |
+| L1 | Recomendado | Hash ou assinatura do `plan` |
+| L2 | Sim | Hash do `plan` verificado automaticamente antes de qualquer `apply`; `plan` não reutilizável entre ambientes; assinatura recomendada |
+| L3 | Sim | Assinatura + **attestation** e *gate* bloqueante (Política 22 §6) |
 
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
 |---|---|---|---|
-| Desenvolvimento / Revisão | Submissão de `terraform plan` a revisão | DevOps / SRE + AppSec Engineers | `plan` assinado e com attestation do pipeline |
-| Deploy / Operação | Promoção para `prod` avaliada pelo gate | DevOps / SRE + AppSec Engineers | Rejeição de `plan`/`apply` sem assinatura válida ou attestation, antes da promoção |
-| Deploy / Operação | `apply` de um `plan` gerado para outro ambiente, ou sem integridade confirmada | DevOps / SRE + AppSec Engineers | Em L2/L3: rejeição pelo gate antes do `apply` |
+| Desenvolvimento / Revisão | Submissão de `terraform plan` a revisão | DevOps / SRE + AppSec Engineer | Em L2, `plan` com hash; em L3, `plan` assinado e com attestation do pipeline |
+| Deploy / Operação | Promoção para `prod` avaliada pelo gate | DevOps / SRE + AppSec Engineer | Rejeição, antes da promoção, de `plan`/`apply` sem integridade confirmada (L2) ou sem assinatura válida e attestation (L3) |
+| Deploy / Operação | `apply` de um `plan` gerado para outro ambiente, ou sem integridade confirmada | DevOps / SRE + AppSec Engineer | Em L2/L3: rejeição pelo gate antes do `apply` |
 
 > **Padrão Comum:** Assinatura e verificação de proveniência ocorrem em **múltiplos contextos** (CI/CD, IaC, imagens, deploy).
 > Este US foca o contexto de **módulos e *plans* de IaC**; ver também **Cap 07-US-06** (CI/CD),
@@ -527,7 +527,7 @@ Chaves estáticas em *providers* ou *runners* representam risco elevado. Preferi
 
 :::userstory
 **História.**  
-Como **DevOps / SRE** e **AppSec Engineers**, quero **emitir credenciais temporárias via OIDC/workload identity** com **permissões mínimas**, para eliminar chaves long-lived e reduzir abuso.
+Como **DevOps / SRE** e **AppSec Engineer**, quero **emitir credenciais temporárias via OIDC/workload identity** com **permissões mínimas**, para eliminar chaves long-lived e reduzir abuso.
 
 **Critérios de aceitação (BDD).**
 - **Dado** um *commit* ou *pipeline* de IaC  
@@ -560,9 +560,9 @@ Política de segredos; configuração OIDC; *logs* de emissão/expiração.
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
 |---|---|---|---|
-| CI/CD | Commit ou execução de pipeline de IaC | DevOps / SRE + AppSec Engineers | Scan de segredos a cada execução; um finding bloqueia o merge |
-| CI/CD | Pipeline de IaC que necessita aceder ao provider | DevOps / SRE + AppSec Engineers | Em L2/L3: token efémero via OIDC com scope mínimo e TTL ≤ 1h (em L2, onde a plataforma não suporta OIDC/workload identity, segredo de vida curta com rotação) |
-| Operação | Expiração do token | DevOps / SRE + AppSec Engineers | Em L2/L3: sem reutilização nem escalada após a expiração |
+| CI/CD | Commit ou execução de pipeline de IaC | DevOps / SRE + AppSec Engineer | Scan de segredos a cada execução; um finding bloqueia o merge |
+| CI/CD | Pipeline de IaC que necessita aceder ao provider | DevOps / SRE + AppSec Engineer | Em L2/L3: token efémero via OIDC com scope mínimo e TTL ≤ 1h (em L2, onde a plataforma não suporta OIDC/workload identity, segredo de vida curta com rotação) |
+| Operação | Expiração do token | DevOps / SRE + AppSec Engineer | Em L2/L3: sem reutilização nem escalada após a expiração |
 
 ---
 
@@ -573,7 +573,7 @@ Mudanças manuais no *runtime* criam **desalinhamento** (*drift*) com o IaC. É 
 
 :::userstory
 **História.**  
-Como **AppSec Engineers** e **DevOps / SRE**, quero **auditorias periódicas de *drift*** e **correção controlada**, para manter coerência entre IaC e infraestrutura.
+Como **AppSec Engineer** e **DevOps / SRE**, quero **auditorias periódicas de *drift*** e **correção controlada**, para manter coerência entre IaC e infraestrutura.
 
 **Critérios de aceitação (BDD).**
 - **Dado** o ciclo agendado (mensal em L1, quinzenal em L2, semanal em L3; Política 21 §8)  
@@ -602,8 +602,8 @@ Relatórios de *drift*; PRs de correção; aprovações.
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
 |---|---|---|---|
-| Governação | Ciclo agendado de `terraform plan -refresh-only` | AppSec Engineers + DevOps / SRE | Mensal (L1, recomendado), quinzenal (L2), semanal (L3) |
-| Operação | Drift crítico confirmado em `prod` | AppSec Engineers + DevOps / SRE | Tarefa de correção com aprovação antes do `apply` |
+| Governação | Ciclo agendado de `terraform plan -refresh-only` | AppSec Engineer + DevOps / SRE | Mensal (L1, recomendado), quinzenal (L2), semanal (L3) |
+| Operação | Drift crítico confirmado em `prod` | AppSec Engineer + DevOps / SRE | Tarefa de correção com aprovação antes do `apply` |
 
 ---
 
@@ -622,7 +622,7 @@ Como **DevOps / SRE**, quero **pontos de restauração**, **confirmações expl�
   **Então** recursos críticos regressam ao estado anterior.  
 - **Dado** uma operação `destroy`  
   **Quando** corre em `prod`  
-  **Então** requer **dupla confirmação** e **janela de mudança**.
+  **Então** requer **dupla confirmação** e, em L3, execução numa **janela de mudança** (Política 22 §7).
 
 **Checklist.**
 - [ ] *Snapshots* de estado/recursos críticos  
@@ -644,7 +644,7 @@ Procedimento `rollback.md`; *snapshots*; *logs* de confirmação dupla.
 | Fase | Trigger | Responsável | SLA |
 |---|---|---|---|
 | Operação | Rollback acionado após um `apply` falhado | DevOps / SRE | Recursos críticos repostos no estado anterior |
-| Deploy / Operação | Operação `destroy` em `prod` | DevOps / SRE | Dupla confirmação e janela de mudança antes da execução |
+| Deploy / Operação | Operação `destroy` em `prod` | DevOps / SRE | Dupla confirmação antes da execução; em L3, dentro da janela de mudança |
 
 ---
 
@@ -655,7 +655,7 @@ Alterações em ambientes críticos exigem **janela de mudança** e **aprovaçã
 
 :::userstory
 **História.**  
-Como **GRC / Compliance**, **AppSec Engineers** e **Auditores Internos**, quero **janelas de mudança definidas** e **aprovações por papel** antes do *apply* em `prod`, para reduzir risco operacional.
+Como **GRC / Compliance**, **AppSec Engineer** e **Auditores Internos**, quero **janelas de mudança definidas** e **aprovações por papel** antes do *apply* em `prod`, para reduzir risco operacional.
 
 **Critérios de aceitação (BDD).**
 - **Dado** uma alteração a `prod`  
@@ -677,7 +677,7 @@ Calendário de mudança; registos de aprovação; *logs* de *apply*.
 **⚖️ Proporcionalidade.**
 | Nível | Obrigatório? | Ajustes |
 |---|---:|---|
-| L1 | Sim (produção) | Aprov. Tech Lead ou DevOps / SRE (um aprovador, distinto do autor) |
+| L1 | Sim | Em produção: aprov. Tech Lead ou DevOps / SRE (um aprovador, distinto do autor) |
 | L2 | Sim | Aprov. DevOps / SRE + AppSec Engineer |
 | L3 | Sim | Dupla aprov. DevOps / SRE + AppSec Engineer + janela de mudança (Política 22 §4.2 e §7) |
 
@@ -695,7 +695,7 @@ Nem todas as políticas podem ser cumpridas em todas as circunstâncias. Exceç�
 
 :::userstory
 **História.**  
-Como **GRC / Compliance** e **AppSec Engineers**, quero **exceções registadas** com **prazo** e **contramedidas**, para evitar dívida estrutural.
+Como **GRC / Compliance** e **AppSec Engineer**, quero **exceções registadas** com **prazo** e **contramedidas**, para evitar dívida estrutural.
 
 **Critérios de aceitação (BDD).**
 - **Dado** um pedido de exceção  
@@ -728,13 +728,294 @@ Especificidades: [Exceções em IaC](/sbd-toe/sbd-manual/iac-infraestrutura/addo
 |---|---:|---|
 | L1 | Sim | Exceção por regra e por recurso, nunca desativando a regra |
 | L2 | Sim | Igual a L1 + aprovação dupla (AppSec + Product Owner) de Low a High |
-| L3 | Sim | Igual a L1 + aprovação de AppSec + GRC no mínimo (em High, CISO) + *review* por sprint |
+| L3 | Sim | Igual a L2 (aprovação AppSec + Product Owner) + GRC no mínimo (em High, CISO) + *review* por sprint |
 
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
 |---|---|---|---|
-| Governação | Pedido de exceção submetido a análise | GRC / Compliance + AppSec Engineers | Aprovação só com prazo e compensações; review por sprint em L3 |
-| Exceção | Exceção expirada | GRC / Compliance + AppSec Engineers | Revogação e restauro da política na expiração |
+| Governação | Pedido de exceção submetido a análise | GRC / Compliance + AppSec Engineer | Aprovação só com prazo e compensações; review por sprint em L3 |
+| Exceção | Exceção expirada | GRC / Compliance + AppSec Engineer | Revogação e restauro da política na expiração |
+
+---
+
+## 🆕 User Stories adicionais (processo automatizado e assistido) {#-user-stories-adicionais-processo-automatizado-e-assistido}
+
+### US-15 - Separação de funções (SoD) e controlo de execução de `apply` {#us-15---separação-de-funções-sod-e-controlo-de-execução-de-apply}
+
+**Contexto.**  
+Em IaC, `apply` é a ação de maior impacto: cria, altera ou destrói recursos reais. Para reduzir risco operacional e evitar abuso (incluindo por automatismos), é necessário aplicar **separação de funções** e controlo explícito de quem pode executar.  
+Com apetite AP2 ou AP3 declarado, a aprovação pode ser a das regras de política como código ao abrigo das quais o pipeline aplica (Política 22 §2); a separação mantém-se: quem aprova as regras não é o autor nem o executor, e um agente nunca aprova ([«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-invariantes)).
+
+:::userstory
+**História.**  
+Como **GRC / Compliance** e **DevOps / SRE**, quero **impor separação de funções e controlo de execução de `apply`**, para garantir que nenhuma alteração chega a ambientes críticos sem aprovação e rastreabilidade.
+
+**Critérios de aceitação (BDD).**
+- **Dado** um `apply` para ambiente `prod` numa aplicação L2/L3  
+  **Quando** é solicitado  
+  **Então** requer **aprovação explícita** de dois papéis (DevOps / SRE + AppSec Engineer) e, em L3, execução numa **janela de mudança** (Política 22 §4.2 e §7).
+- **Dado** um `apply` para ambiente `staging` numa aplicação L2/L3  
+  **Quando** é solicitado  
+  **Então** requer aprovação de um revisor distinto do autor (DevOps / SRE; em L3, com AppSec Engineer).  
+- **Dado** um utilizador sem permissão de execução  
+  **Quando** tenta acionar `apply`  
+  **Então** é bloqueado pelo pipeline (RBAC / environment protection).
+
+**Checklist.**
+- [ ] Proteção de ambientes configurada (RBAC + approvals)  
+- [ ] Aprovação exigida antes de `apply` em ambientes críticos  
+- [ ] SoD documentado (quem propõe ≠ quem executa, quando aplicável)  
+- [ ] Evidência de execução associada a aprovações  
+:::
+
+**🧾 Artefactos & evidências.**  
+Políticas de environment protection, logs de aprovações, registos de execução, auditoria de RBAC.
+
+**⚖️ Proporcionalidade.**
+| Nível | Obrigatório? | Ajustes |
+|---|---:|---|
+| L1 | Recomendado | Separação de funções recomendada; a aprovação em produção é obrigatória pela US-06 |
+| L2 | Sim | Aprovação por DevOps / SRE + AppSec Engineer em produção e por DevOps / SRE em staging + RBAC |
+| L3 | Sim | SoD + dupla aprovação + janela de mudança + auditoria reforçada |
+
+**Integração no SDLC.**
+| Fase | Trigger | Responsável | SLA |
+|---|---|---|---|
+| Deploy / Operação | `apply` solicitado para ambiente `prod` | GRC / Compliance + DevOps / SRE | Em L2/L3, aprovação de dois papéis; em L3, execução em janela de mudança |
+| Deploy / Operação | `apply` solicitado para ambiente `staging` | GRC / Compliance + DevOps / SRE | Em L2/L3, aprovação de um revisor distinto do autor |
+| Operação | Tentativa de `apply` por utilizador sem permissão | GRC / Compliance + DevOps / SRE | Bloqueio pelo pipeline (RBAC / environment protection) |
+
+---
+
+### US-16 - Minimização de contexto e proteção de informação sensível em IaC {#us-16---minimização-de-contexto-e-proteção-de-informação-sensível-em-iac}
+
+**Contexto.**  
+Planos, logs de pipeline, outputs e diffs podem revelar segredos e informação sensível (IDs, naming, topologias, permissões, endpoints). Este risco aumenta quando existe automação assistida, integrações externas ou exportação de artefactos.
+
+:::userstory
+**História.**  
+Como **AppSec Engineer** e **DevOps / SRE**, quero **impor minimização de contexto e redaction automática de informação sensível** em artefactos e logs de IaC, para reduzir risco de exfiltração e exposição involuntária.
+
+**Critérios de aceitação (BDD).**
+- **Dado** um `plan` e logs de pipeline  
+  **Quando** são publicados em PR, storage ou sistemas de observabilidade  
+  **Então** segredos e campos sensíveis são **mascarados** (redaction) e nunca ficam em claro.  
+- **Dado** um PR que inclui outputs sensíveis (ex.: access keys, tokens, endpoints privados)  
+  **Quando** é analisado pelo pipeline  
+  **Então** é bloqueado por **secret scanning** e políticas de exposição mínima.  
+- **Dado** integração com sistemas externos (tickets, chatops, assistentes, etc.)  
+  **Quando** ocorre exportação de logs/plan  
+  **Então** apenas é enviado o **mínimo necessário**, sem topologia detalhada nem segredos.
+
+**Checklist.**
+- [ ] Redaction configurada para logs e artefactos  
+- [ ] Secret scanning antes de publicar artefactos  
+- [ ] Política de “mínimo necessário” para integrações externas  
+- [ ] Exceções rastreáveis e temporárias  
+:::
+
+**🧾 Artefactos & evidências.**  
+Config de redaction, relatórios de secret scanning, evidência de bloqueios, registo de exceções.
+
+**⚖️ Proporcionalidade.**
+| Nível | Obrigatório? | Ajustes |
+|---|---:|---|
+| L1 | Sim | Secret scanning + boas práticas |
+| L2 | Sim | Redaction automática + políticas de publicação |
+| L3 | Sim | Redaction + classificação de outputs + controlos reforçados em integrações |
+
+**Integração no SDLC.**
+| Fase | Trigger | Responsável | SLA |
+|---|---|---|---|
+| CI/CD | Publicação de `plan` e logs em PR, storage ou observabilidade | AppSec Engineer + DevOps / SRE | Redaction de segredos e campos sensíveis na publicação |
+| PR/MR | PR com outputs sensíveis analisado pelo pipeline | AppSec Engineer + DevOps / SRE | Bloqueio por secret scanning e política de exposição mínima |
+| Operação | Exportação de logs ou `plan` para sistemas externos | AppSec Engineer + DevOps / SRE | Apenas o mínimo necessário, sem topologia detalhada nem segredos |
+
+---
+
+### US-17 - Determinismo e reprodutibilidade do `plan` {#us-17---determinismo-e-reprodutibilidade-do-plan}
+
+**Contexto.**  
+Sem determinismo, o `plan` pode variar consoante versões de provider, módulos, ambiente de runner ou dependências transitivas, tornando auditoria e controlo de mudança frágeis. Em ambientes críticos, a organização deve conseguir reproduzir o `plan` e explicar diferenças.
+
+:::userstory
+**História.**  
+Como **DevOps / SRE** e **AppSec Engineer**, quero **garantir determinismo e reprodutibilidade do `plan`**, para que cada alteração possa ser reproduzida, auditada e analisada retrospetivamente.
+
+**Critérios de aceitação (BDD).**
+- **Dado** um repositório IaC  
+  **Quando** é executado `plan` em CI  
+  **Então** providers e módulos estão **pinados** (sem ranges) e o ambiente de execução é conhecido e versionado.  
+- **Dado** um `plan` aprovado  
+  **Quando** é reexecutado para validação  
+  **Então** o resultado é funcionalmente equivalente, ou diferenças são justificadas e registadas.  
+- **Dado** uma alteração de versão de provider/módulo  
+  **Quando** é proposta  
+  **Então** é tratada como mudança de risco (revisão reforçada e evidência adicional).
+
+**Checklist.**
+- [ ] Pinning de versões (providers e módulos)  
+- [ ] Ambiente de runner versionado e rastreável  
+- [ ] Registo de versões efetivas usadas no `plan`  
+- [ ] Reexecução/verificação de consistência quando aplicável  
+:::
+
+**🧾 Artefactos & evidências.**  
+Lockfiles, manifests de versões, logs de execução, registo de diffs justificadas.
+
+**⚖️ Proporcionalidade.**
+| Nível | Obrigatório? | Ajustes |
+|---|---:|---|
+| L1 | Sim | Pinning básico |
+| L2 | Sim | Pinning + registo de versões efetivas |
+| L3 | Sim | Pinning + reexecução/verificação + revisão reforçada de upgrades |
+
+**Integração no SDLC.**
+| Fase | Trigger | Responsável | SLA |
+|---|---|---|---|
+| CI/CD | Execução de `plan` em CI | DevOps / SRE + AppSec Engineer | Providers e módulos pinados; ambiente de execução conhecido e versionado |
+| Desenvolvimento / Revisão | Reexecução de um `plan` aprovado para validação | DevOps / SRE + AppSec Engineer | Resultado funcionalmente equivalente, ou diferenças justificadas e registadas |
+| PR/MR | Proposta de alteração de versão de provider ou módulo | DevOps / SRE + AppSec Engineer | Tratada como mudança de risco: revisão reforçada e evidência adicional |
+
+---
+
+### US-18 - Proibição de `apply` manual/local fora do pipeline {#us-18---proibição-de-apply-manuallocal-fora-do-pipeline}
+
+**Contexto.** Só o pipeline autorizado pode alterar infraestrutura real, e a estação de trabalho não é um ponto de execução. Um `apply` executado localmente ou fora do pipeline contorna validações bloqueantes, enforcement de policy, assinatura de artefactos e a trilha de aprovação. Mesmo com SoD e RBAC definidos (US-15), persiste o risco de alguém com credenciais de provider correr `terraform apply` a partir da estação de trabalho, deixando o estado real divergente do baseline aprovado e sem evidência auditável. A prescrição é explícita no addon/01 ("Proibir execuções locais manuais fora de contexto validado"; "Nunca executar `terraform apply` localmente em ambientes de produção") e no item `IAC-007` do checklist ("sem `apply` manual fora do pipeline").  
+
+:::userstory
+**História.**   
+Como **DevOps / SRE** e **AppSec Engineer**, quero **garantir que todo o `apply` ocorre exclusivamente no pipeline autorizado, com bloqueio técnico de execução local/manual**, para que nenhuma alteração chegue a ambientes reais sem passar por validações, enforcement e aprovação rastreável.  
+
+**Critérios de aceitação (BDD).**  
+- **Dado** as credenciais/identidade de execução do provider  
+  **Quando** são emitidas  
+  **Então** só são obteníveis pelo runner do pipeline (OIDC/workload identity), não por utilizadores em estações de trabalho  
+- **Dado** uma tentativa de `apply` fora do pipeline autorizado  
+  **Quando** é acionada  
+  **Então** é bloqueada por ausência de credenciais válidas e/ou por environment protection, e o evento é registado  
+- **Dado** um `apply` legítimo  
+  **Quando** é executado  
+  **Então** corre no pipeline sobre um `plan` aprovado, deixando log de execução associado ao PR/aprovação  
+
+**Checklist.**  
+- [ ] Credenciais de provider para `apply` indisponíveis a utilizadores fora do runner (OIDC/JIT)  
+- [ ] Environment protection / branch protection impede `apply` fora do pipeline  
+- [ ] Política organizacional que proíbe explicitamente `apply` manual/local em ambientes reais  
+- [ ] Logs de execução de `apply` sempre rastreáveis ao pipeline e à aprovação  
+
+:::
+
+**Artefactos & evidências.** Configuração OIDC/environment protection, política de execução controlada, logs de `apply` com origem (pipeline run ID), evidência de bloqueio de tentativas fora do pipeline.  
+
+**Proporcionalidade L1–L3.**  
+| L1 | L2 | L3 |
+|----|----|----|
+| Política documentada + `apply` via pipeline em prod | Bloqueio técnico (sem credenciais locais) em staging/prod | Bloqueio técnico em todos os ambientes + auditoria de tentativas e break-glass registado |
+
+**Integração no SDLC.**  
+| Fase | Trigger | Responsável | SLA |
+|------|---------|-------------|-----|
+| Deploy / Operação | Pedido de `apply` | DevOps / SRE | Execução só em pipeline; bloqueio imediato fora dele |
+| Governação | Auditoria periódica | GRC / Compliance | Revisão trimestral de tentativas e exceções |
+
+**Ligações úteis.** [Planeamento e Controlo da Aplicação de IaC](/sbd-toe/sbd-manual/iac-infraestrutura/addon/planeamento-e-controle) · [Catálogo IAC-007](/sbd-toe/sbd-manual/iac-infraestrutura/addon/catalogo-requisitos-iac)
+
+---
+
+### US-19 - Reabertura da revisão de hardening por integridade do baseline {#us-19---reabertura-da-revisão-de-hardening-por-integridade-do-baseline}
+
+**Contexto.** Uma alteração ao que define a baseline reabre a revisão da postura de segurança antes do próximo `apply`. Em IaC o objeto a proteger não é só o recurso final, mas o **baseline versionado** que define como esse recurso nasce e pode mudar. Quando um módulo, provider, política bloqueante ou template é alterado — ou quando o *drift detection* revela divergência — a postura de hardening aprovada pode ter sido erodida silenciosamente sem que qualquer validação por recurso o detete. A prescrição vive no princípio "Integridade do baseline" (addon/04), na Nota Operacional e na "Regra de integridade do baseline" do próprio lifecycle, e no intro ("qualquer desvio material deve ser bloqueado, revisto ou explicitamente aceite"). Falta uma US que torne a reabertura desta revisão um evento operacional com gate, owner e registo.  
+
+:::userstory
+**História.**   
+Como **AppSec Engineer** e **DevOps / SRE**, quero **tratar a alteração de módulos, providers, políticas ou templates (e o drift confirmado) como evento que reabre obrigatoriamente a revisão de hardening antes do próximo `apply`**, para impedir erosão silenciosa do baseline aprovado.  
+
+**Critérios de aceitação (BDD).**  
+- **Dado** um PR que altera módulo, provider, política bloqueante ou template base  
+  **Quando** é submetido  
+  **Então** o pipeline marca-o como **evento de revisão de baseline** e exige confirmação registada de que a postura de hardening continua segura antes de permitir `apply`  
+- **Dado** um resultado de *drift detection* que revela divergência face ao baseline  
+  **Quando** é confirmado  
+  **Então** é aberta revisão com *owner* atribuído, e o `apply` de reconciliação só prossegue após decisão registada  
+- **Dado** uma revisão de baseline concluída  
+  **Quando** é aprovada  
+  **Então** mantém-se rastreabilidade entre módulo/template alterado, `plan`, evidência de validação e exceções aplicáveis  
+
+**Checklist.**  
+- [ ] Pipeline deteta alterações a módulos/providers/políticas/templates e marca-as como evento de baseline  
+- [ ] Gate que exige revisão de hardening registada antes do `apply` nesses eventos  
+- [ ] *Owner* atribuído e decisão de revisão registada (incl. drift confirmado)  
+- [ ] Rastreabilidade módulo/template → `plan` → evidência de validação → exceções  
+- [ ] Em L3: ciclo de revisão periódica de módulos e templates definido, com registo de data, responsável e findings (IAC-013)  
+- [ ] Em L3: módulos obsoletos ou com vulnerabilidades conhecidas retirados de serviço, com registo (IAC-013)  
+
+:::
+
+**Artefactos & evidências.** Registo de revisão de baseline (data, *owner*, findings), output de `plan` associado, relatórios de validação/policy pós-alteração, relatórios de drift e respetivas decisões, registo de exceções aplicáveis.  
+
+**Proporcionalidade L1–L3.**  
+| L1 | L2 | L3 |
+|----|----|----|
+| Revisão manual registada quando módulo/policy/template muda | Gate no pipeline marca eventos de baseline + revisão obrigatória antes de `apply` | Revisão formal com owner + revisão periódica de templates/módulos + retirada de módulos obsoletos ou vulneráveis + drift confirmado como falha de segurança bloqueante |
+
+**Integração no SDLC.**  
+| Fase | Trigger | Responsável | SLA |
+|------|---------|-------------|-----|
+| Desenvolvimento / Revisão | PR altera módulo/provider/policy/template | AppSec Engineer | Revisão antes do merge/`apply` |
+| Operação | Drift confirmado | DevOps / SRE | Abertura de revisão e correção via PR |
+| Governação | Revisão periódica de baseline | GRC / Compliance | Cadência L3 (semanal/trimestral conforme criticidade) |
+| Governação | Módulo obsoleto ou com vulnerabilidade conhecida identificado na revisão | AppSec Engineer | Em L3: retirada de serviço, com registo |
+
+**Ligações úteis.** [Princípios SbD para IaC — Integridade do baseline](/sbd-toe/sbd-manual/iac-infraestrutura/addon/principios-sbd-iac) · [Catálogo IAC-013](/sbd-toe/sbd-manual/iac-infraestrutura/addon/catalogo-requisitos-iac)
+
+---
+
+### US-20 - Agente que aplica IaC (`plan` e `apply`) {#us-20}
+
+**Contexto.** Um `apply` cria, altera ou destrói infraestrutura real, e, quando é um agente a pedi-lo, é preciso saber quem aprovou a alteração e com base em quê. Um agente pode escrever IaC, gerar o `plan` e pedir o `apply`. As regras do `apply` não mudam por isso: o `apply` só corre no pipeline ([US-18](#us-18---proibição-de-apply-manuallocal-fora-do-pipeline)), sobre o `plan` aprovado ([US-06](#us-06---revisão-formal-de-plan-antes-de-apply)), com separação de funções ([US-15](#us-15---separação-de-funções-sod-e-controlo-de-execução-de-apply)). O agente pode ocupar o papel de autor ou de quem pede; nunca o de quem aprova. Em apetite AP1, uma pessoa aprova cada `plan`; em AP2 e AP3, declarados com a preparação exigida, um `plan` fora das classes sensíveis que passa a política como código aplica-se sem aprovação por `plan` ([Política 22 §2](/sbd-toe/assets/policies/policy-aprovacao-plan-iac#2-âmbito-e-obrigatoriedade)). Os `plan` que tocam identidades e permissões, rede, ou que destroem recursos ficam sempre com aprovação humana.
+
+:::userstory
+**História.**
+Como **DevOps / SRE**, quero que um agente que trabalha com IaC só consiga aplicar alterações pelo pipeline, sobre um `plan` aprovado por uma pessoa ou pelas regras de política aprovadas, com as classes sensíveis sempre aprovadas por uma pessoa, para que a infraestrutura não mude por iniciativa de um agente sem alguém que responda por isso.
+
+**Critérios de aceitação (BDD).**
+- **Dado** um agente com mandato para IaC
+  **Quando** pede um `apply`
+  **Então** declara a intenção antes (`REQ-AGN-004`), o `apply` corre no pipeline e a identidade do agente não tem permissão para o executar fora dele
+- **Dado** um `plan` gerado por um agente em apetite AP1
+  **Quando** é submetido
+  **Então** é aprovado por uma pessoa distinta do agente e do seu *owner*, pelos aprovadores da Política 22
+- **Dado** um `plan` em apetite AP2 ou AP3 declarado, que só toca recursos fora das classes sensíveis
+  **Quando** passa todas as regras de política como código
+  **Então** aplica-se sem aprovação por `plan`, e o registo identifica a versão das regras e quem as aprovou
+- **Dado** um `plan` que altera identidades e permissões, rede, ou que destrói recursos
+  **Quando** é submetido
+  **Então** exige aprovação humana, seja qual for o apetite declarado
+
+**Checklist.**
+- [ ] Mandato do agente com os ambientes e as acções de IaC permitidas
+- [ ] Identidade do agente sem permissão de `apply` fora do pipeline
+- [ ] Declaração de intenção antes de cada `apply`; *kill-switch* que revoga as credenciais do agente
+- [ ] Aprovação humana em AP1 e sempre nas classes sensíveis
+- [ ] Em AP2/AP3: política como código activa, versionada e aprovada; registo da versão das regras em cada `apply`
+
+:::
+
+**Artefactos & evidências.** Mandato do agente; `plan` e logs do `apply` no pipeline; registo de aprovação (pessoa ou versão das regras); eventos de intenção; exercício do *kill-switch*.
+
+**Proporcionalidade L1–L3.**
+| L1 | L2 | L3 |
+|----|----|----|
+| Obrigatório quando um agente pede `apply`: só pelo pipeline, com aprovação humana do `plan` em produção (ou regras de política em AP2/AP3) | Idem em staging e produção, com separação de funções | Idem + dupla aprovação nas classes sensíveis + `plan` assinado |
+
+**Integração no SDLC.**
+| Fase | Trigger | Responsável | SLA |
+|------|---------|-------------|-----|
+| Build | Agente gera um `plan` | DevOps / SRE | Antes do `apply` |
+| Release | `apply` pedido por um agente | DevOps / SRE + AppSec Engineer | Aprovação (ou regras) antes do `apply` |
+
+**Ligações úteis.** [Política 22 — Aprovação de `plan` IaC](/sbd-toe/assets/policies/policy-aprovacao-plan-iac) · [Graus de agentificação (playbook)](/sbd-toe/cross-check-normativo/exemplo-playbook/exemplo-agentic-sdlc#graus-de-agentificacao)
 
 ---
 
@@ -800,7 +1081,7 @@ Sem evidência, não há conformidade. A tabela abaixo resume os outputs esperad
 | Metadata em `locals` e tags por equipa/aplicação | US-07 | Suporte a rastreabilidade automática |
 | Regras OPA/Rego/Sentinel versionadas | US-08 | Enforcement policy-as-code |
 | Logs de bloqueios, métricas e exceções | US-08 | Exceções ativas, % conformidade |
-| Assinaturas + `attestation.json` | US-09 | Gate obrigatório em L2/L3 |
+| Hash do `plan` (L2); assinaturas + `attestation.json` (L3) | US-09 | Gate obrigatório em L2/L3 |
 | Logs de verificação de proveniência antes de `prod` | US-09 | Rejeição automática quando inválido |
 | Configuração OIDC/workload identity | US-10 | Tokens efémeros, TTL curto |
 | Relatórios de drift e correção | US-11 | Auditorias periódicas por ambiente |
@@ -829,7 +1110,12 @@ A proporcionalidade permite equilibrar custo, risco e controlo.
 | Gestão de segredos IaC | Obrigatório (sem *hardcoding*; cofre + scan de segredos); OIDC/workload identity recomendado | Obrigatório (OIDC/workload identity onde a plataforma o suporta; caso contrário, segredo de vida curta com rotação) | Obrigatório (OIDC/workload identity) + JIT + auditoria |
 | Drift detection | Recomendado | Obrigatório (quinzenal) | Obrigatório (semanal) + alertas |
 | Rollback e guardrails | Obrigatório (*rollback* manual documentado e testado) | Obrigatório (snapshots) | Obrigatório + rollback automatizado |
-| Assinatura + proveniência | Recomendado | Obrigatório (gate críticos) | Obrigatório + rejeição automática |
+| Integridade + proveniência do `plan` | Recomendado | Obrigatório: hash verificado antes do `apply` | Obrigatório: assinatura + attestation e rejeição automática |
+| Separação de funções no `apply` (US-15) | Recomendado; aprovação em produção pela US-06 | Aprovação por papéis distintos + RBAC | SoD + dupla aprovação + janela de mudança |
+| Minimização de contexto (US-16) | Secret scanning + boas práticas | Redaction automática + políticas de publicação | + classificação de outputs e controlos em integrações |
+| Determinismo do `plan` (US-17) | Pinning básico | + registo de versões efetivas | + reexecução/verificação e revisão de upgrades |
+| `apply` só pelo pipeline (US-18) | Política documentada + `apply` via pipeline em produção | Bloqueio técnico em staging/produção | Bloqueio técnico em todos os ambientes + auditoria de tentativas |
+| Integridade do baseline (US-19) | Revisão manual registada quando módulo/policy/template muda | Gate no pipeline + revisão antes do `apply` | Revisão formal com owner + revisão periódica + retirada de módulos obsoletos |
 | Agente que aplica IaC (US-20) | `apply` só pelo pipeline; aprovação humana em produção (ou regras em AP2/AP3) | + staging e separação de funções | + dupla aprovação nas classes sensíveis |
 
 ---
@@ -847,290 +1133,3 @@ Não basta aplicar controlos isolados: é preciso garantir que todos se reforça
 - **Rever exceções periodicamente**, garantindo que não se eternizam como riscos ocultos.
 
 Em síntese, **IaC é software** - e deve ser tratado com o mesmo rigor, visibilidade e proporcionalidade que qualquer outra peça crítica do ciclo de vida.
-
----
-
-## 🆕 User Stories adicionais (processo automatizado e assistido) {#-user-stories-adicionais-processo-automatizado-e-assistido}
-
-### US-15 - Separação de funções (SoD) e controlo de execução de `apply` {#us-15---separação-de-funções-sod-e-controlo-de-execução-de-apply}
-
-**Contexto.**  
-Em IaC, `apply` é a ação de maior impacto: cria, altera ou destrói recursos reais. Para reduzir risco operacional e evitar abuso (incluindo por automatismos), é necessário aplicar **separação de funções** e controlo explícito de quem pode executar.  
-Com apetite AP2 ou AP3 declarado, a aprovação pode ser a das regras de política como código ao abrigo das quais o pipeline aplica (Política 22 §2); a separação mantém-se: quem aprova as regras não é o autor nem o executor, e um agente nunca aprova ([«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-invariantes)).
-
-:::userstory
-**História.**  
-Como **GRC / Compliance** e **DevOps / SRE**, quero **impor separação de funções e controlo de execução de `apply`**, para garantir que nenhuma alteração chega a ambientes críticos sem aprovação e rastreabilidade.
-
-**Critérios de aceitação (BDD).**
-- **Dado** um `apply` para ambiente `prod`  
-  **Quando** é solicitado  
-  **Então** requer **aprovação explícita** de pelo menos dois papéis (DevOps + AppSec/GRC) e execução numa **janela de mudança**.
-- **Dado** um `apply` para ambiente `staging`  
-  **Quando** é solicitado  
-  **Então** requer aprovação de pelo menos um segundo revisor independente.  
-- **Dado** um utilizador sem permissão de execução  
-  **Quando** tenta acionar `apply`  
-  **Então** é bloqueado pelo pipeline (RBAC / environment protection).
-
-**Checklist.**
-- [ ] Proteção de ambientes configurada (RBAC + approvals)  
-- [ ] Aprovação exigida antes de `apply` em ambientes críticos  
-- [ ] SoD documentado (quem propõe ≠ quem executa, quando aplicável)  
-- [ ] Evidência de execução associada a aprovações  
-:::
-
-**🧾 Artefactos & evidências.**  
-Políticas de environment protection, logs de aprovações, registos de execução, auditoria de RBAC.
-
-**⚖️ Proporcionalidade.**
-| Nível | Obrigatório? | Ajustes |
-|---|---:|---|
-| L1 | Recomendado | Separação de funções recomendada; a aprovação em produção é obrigatória pela US-06 |
-| L2 | Sim | Aprovação 2nd reviewer + RBAC |
-| L3 | Sim | SoD + dupla aprovação + janela de mudança + auditoria reforçada |
-
-**Integração no SDLC.**
-| Fase | Trigger | Responsável | SLA |
-|---|---|---|---|
-| Deploy / Operação | `apply` solicitado para ambiente `prod` | GRC / Compliance + DevOps / SRE | Aprovação de pelo menos dois papéis e execução em janela de mudança |
-| Deploy / Operação | `apply` solicitado para ambiente `staging` | GRC / Compliance + DevOps / SRE | Aprovação de um segundo revisor independente |
-| Operação | Tentativa de `apply` por utilizador sem permissão | GRC / Compliance + DevOps / SRE | Bloqueio pelo pipeline (RBAC / environment protection) |
-
----
-
-### US-16 - Minimização de contexto e proteção de informação sensível em IaC {#us-16---minimização-de-contexto-e-proteção-de-informação-sensível-em-iac}
-
-**Contexto.**  
-Planos, logs de pipeline, outputs e diffs podem revelar segredos e informação sensível (IDs, naming, topologias, permissões, endpoints). Este risco aumenta quando existe automação assistida, integrações externas ou exportação de artefactos.
-
-:::userstory
-**História.**  
-Como **AppSec Engineers** e **DevOps / SRE**, quero **impor minimização de contexto e redaction automática de informação sensível** em artefactos e logs de IaC, para reduzir risco de exfiltração e exposição involuntária.
-
-**Critérios de aceitação (BDD).**
-- **Dado** um `plan` e logs de pipeline  
-  **Quando** são publicados em PR, storage ou sistemas de observabilidade  
-  **Então** segredos e campos sensíveis são **mascarados** (redaction) e nunca ficam em claro.  
-- **Dado** um PR que inclui outputs sensíveis (ex.: access keys, tokens, endpoints privados)  
-  **Quando** é analisado pelo pipeline  
-  **Então** é bloqueado por **secret scanning** e políticas de exposição mínima.  
-- **Dado** integração com sistemas externos (tickets, chatops, assistentes, etc.)  
-  **Quando** ocorre exportação de logs/plan  
-  **Então** apenas é enviado o **mínimo necessário**, sem topologia detalhada nem segredos.
-
-**Checklist.**
-- [ ] Redaction configurada para logs e artefactos  
-- [ ] Secret scanning antes de publicar artefactos  
-- [ ] Política de “mínimo necessário” para integrações externas  
-- [ ] Exceções rastreáveis e temporárias  
-:::
-
-**🧾 Artefactos & evidências.**  
-Config de redaction, relatórios de secret scanning, evidência de bloqueios, registo de exceções.
-
-**⚖️ Proporcionalidade.**
-| Nível | Obrigatório? | Ajustes |
-|---|---:|---|
-| L1 | Sim | Secret scanning + boas práticas |
-| L2 | Sim | Redaction automática + políticas de publicação |
-| L3 | Sim | Redaction + classificação de outputs + controlos reforçados em integrações |
-
-**Integração no SDLC.**
-| Fase | Trigger | Responsável | SLA |
-|---|---|---|---|
-| CI/CD | Publicação de `plan` e logs em PR, storage ou observabilidade | AppSec Engineers + DevOps / SRE | Redaction de segredos e campos sensíveis na publicação |
-| PR/MR | PR com outputs sensíveis analisado pelo pipeline | AppSec Engineers + DevOps / SRE | Bloqueio por secret scanning e política de exposição mínima |
-| Operação | Exportação de logs ou `plan` para sistemas externos | AppSec Engineers + DevOps / SRE | Apenas o mínimo necessário, sem topologia detalhada nem segredos |
-
----
-
-### US-17 - Determinismo e reprodutibilidade do `plan` {#us-17---determinismo-e-reprodutibilidade-do-plan}
-
-**Contexto.**  
-Sem determinismo, o `plan` pode variar consoante versões de provider, módulos, ambiente de runner ou dependências transitivas, tornando auditoria e controlo de mudança frágeis. Em ambientes críticos, a organização deve conseguir reproduzir o `plan` e explicar diferenças.
-
-:::userstory
-**História.**  
-Como **DevOps / SRE** e **AppSec Engineers**, quero **garantir determinismo e reprodutibilidade do `plan`**, para que cada alteração possa ser reproduzida, auditada e analisada retrospetivamente.
-
-**Critérios de aceitação (BDD).**
-- **Dado** um repositório IaC  
-  **Quando** é executado `plan` em CI  
-  **Então** providers e módulos estão **pinados** (sem ranges) e o ambiente de execução é conhecido e versionado.  
-- **Dado** um `plan` aprovado  
-  **Quando** é reexecutado para validação  
-  **Então** o resultado é funcionalmente equivalente, ou diferenças são justificadas e registadas.  
-- **Dado** uma alteração de versão de provider/módulo  
-  **Quando** é proposta  
-  **Então** é tratada como mudança de risco (revisão reforçada e evidência adicional).
-
-**Checklist.**
-- [ ] Pinning de versões (providers e módulos)  
-- [ ] Ambiente de runner versionado e rastreável  
-- [ ] Registo de versões efetivas usadas no `plan`  
-- [ ] Reexecução/verificação de consistência quando aplicável  
-:::
-
-**🧾 Artefactos & evidências.**  
-Lockfiles, manifests de versões, logs de execução, registo de diffs justificadas.
-
-**⚖️ Proporcionalidade.**
-| Nível | Obrigatório? | Ajustes |
-|---|---:|---|
-| L1 | Sim | Pinning básico |
-| L2 | Sim | Pinning + registo de versões efetivas |
-| L3 | Sim | Pinning + reexecução/verificação + revisão reforçada de upgrades |
-
-**Integração no SDLC.**
-| Fase | Trigger | Responsável | SLA |
-|---|---|---|---|
-| CI/CD | Execução de `plan` em CI | DevOps / SRE + AppSec Engineers | Providers e módulos pinados; ambiente de execução conhecido e versionado |
-| Desenvolvimento / Revisão | Reexecução de um `plan` aprovado para validação | DevOps / SRE + AppSec Engineers | Resultado funcionalmente equivalente, ou diferenças justificadas e registadas |
-| PR/MR | Proposta de alteração de versão de provider ou módulo | DevOps / SRE + AppSec Engineers | Tratada como mudança de risco: revisão reforçada e evidência adicional |
-
----
-
-### US-18 - Proibição de `apply` manual/local fora do pipeline {#us-18---proibição-de-apply-manuallocal-fora-do-pipeline}
-
-Só o pipeline autorizado pode tocar em infraestrutura real; a estação de trabalho não é um plano de execução.  
-
-**Contexto.** Um `apply` executado localmente ou fora do pipeline contorna validações bloqueantes, enforcement de policy, assinatura de artefactos e a trilha de aprovação. Mesmo com SoD e RBAC definidos (US-15), persiste o risco de alguém com credenciais de provider correr `terraform apply` a partir da estação de trabalho, deixando o estado real divergente do baseline aprovado e sem evidência auditável. A prescrição é explícita no addon/01 ("Proibir execuções locais manuais fora de contexto validado"; "Nunca executar `terraform apply` localmente") e no item `IAC-007` do checklist ("sem `apply` manual fora do pipeline").  
-
-:::userstory
-**História.**   
-Como **DevOps / SRE** e **AppSec Engineers**, quero **garantir que todo o `apply` ocorre exclusivamente no pipeline autorizado, com bloqueio técnico de execução local/manual**, para que nenhuma alteração chegue a ambientes reais sem passar por validações, enforcement e aprovação rastreável.  
-
-**Critérios de aceitação (BDD).**  
-- **Dado** as credenciais/identidade de execução do provider  
-  **Quando** são emitidas  
-  **Então** só são obteníveis pelo runner do pipeline (OIDC/workload identity), não por utilizadores em estações de trabalho  
-- **Dado** uma tentativa de `apply` fora do pipeline autorizado  
-  **Quando** é acionada  
-  **Então** é bloqueada por ausência de credenciais válidas e/ou por environment protection, e o evento é registado  
-- **Dado** um `apply` legítimo  
-  **Quando** é executado  
-  **Então** corre no pipeline sobre um `plan` aprovado, deixando log de execução associado ao PR/aprovação  
-
-**Checklist.**  
-- [ ] Credenciais de provider para `apply` indisponíveis a utilizadores fora do runner (OIDC/JIT)  
-- [ ] Environment protection / branch protection impede `apply` fora do pipeline  
-- [ ] Política organizacional que proíbe explicitamente `apply` manual/local em ambientes reais  
-- [ ] Logs de execução de `apply` sempre rastreáveis ao pipeline e à aprovação  
-
-:::
-
-**Artefactos & evidências.** Configuração OIDC/environment protection, política de execução controlada, logs de `apply` com origem (pipeline run ID), evidência de bloqueio de tentativas fora do pipeline.  
-
-**Proporcionalidade L1–L3.**  
-| L1 | L2 | L3 |
-|----|----|----|
-| Política documentada + `apply` via pipeline em prod | Bloqueio técnico (sem credenciais locais) em staging/prod | Bloqueio técnico em todos os ambientes + auditoria de tentativas e break-glass registado |
-
-**Integração no SDLC.**  
-| Fase | Trigger | Responsável | SLA |
-|------|---------|-------------|-----|
-| Deploy / Operação | Pedido de `apply` | DevOps / SRE | Execução só em pipeline; bloqueio imediato fora dele |
-| Governação | Auditoria periódica | GRC / Compliance | Revisão trimestral de tentativas e exceções |
-
-**Ligações úteis.** [Planeamento e Controlo da Aplicação de IaC](/sbd-toe/sbd-manual/iac-infraestrutura/addon/planeamento-e-controle) · [Catálogo IAC-007](/sbd-toe/sbd-manual/iac-infraestrutura/addon/catalogo-requisitos-iac)
-
----
-
-### US-19 - Reabertura da revisão de hardening por integridade do baseline {#us-19---reabertura-da-revisão-de-hardening-por-integridade-do-baseline}
-
-Mexer no que define a baseline reabre a revisão da postura de segurança antes do próximo `apply`.  
-
-**Contexto.** Em IaC o objeto a proteger não é só o recurso final, mas o **baseline versionado** que define como esse recurso nasce e pode mudar. Quando um módulo, provider, política bloqueante ou template é alterado — ou quando o *drift detection* revela divergência — a postura de hardening aprovada pode ter sido erodida silenciosamente sem que qualquer validação por recurso o detete. A prescrição vive no princípio "Integridade do baseline" (addon/04), na Nota Operacional e na "Regra de integridade do baseline" do próprio lifecycle, e no intro ("qualquer desvio material deve ser bloqueado, revisto ou explicitamente aceite"). Falta uma US que torne a reabertura desta revisão um evento operacional com gate, owner e registo.  
-
-:::userstory
-**História.**   
-Como **AppSec Engineers** e **DevOps / SRE**, quero **tratar a alteração de módulos, providers, políticas ou templates (e o drift confirmado) como evento que reabre obrigatoriamente a revisão de hardening antes do próximo `apply`**, para impedir erosão silenciosa do baseline aprovado.  
-
-**Critérios de aceitação (BDD).**  
-- **Dado** um PR que altera módulo, provider, política bloqueante ou template base  
-  **Quando** é submetido  
-  **Então** o pipeline marca-o como **evento de revisão de baseline** e exige confirmação registada de que a postura de hardening continua segura antes de permitir `apply`  
-- **Dado** um resultado de *drift detection* que revela divergência face ao baseline  
-  **Quando** é confirmado  
-  **Então** é aberta revisão com *owner* atribuído, e o `apply` de reconciliação só prossegue após decisão registada  
-- **Dado** uma revisão de baseline concluída  
-  **Quando** é aprovada  
-  **Então** mantém-se rastreabilidade entre módulo/template alterado, `plan`, evidência de validação e exceções aplicáveis  
-
-**Checklist.**  
-- [ ] Pipeline deteta alterações a módulos/providers/políticas/templates e marca-as como evento de baseline  
-- [ ] Gate que exige revisão de hardening registada antes do `apply` nesses eventos  
-- [ ] *Owner* atribuído e decisão de revisão registada (incl. drift confirmado)  
-- [ ] Rastreabilidade módulo/template → `plan` → evidência de validação → exceções  
-- [ ] Em L3: ciclo de revisão periódica de módulos e templates definido, com registo de data, responsável e findings (IAC-013)  
-- [ ] Em L3: módulos obsoletos ou com vulnerabilidades conhecidas retirados de serviço, com registo (IAC-013)  
-
-:::
-
-**Artefactos & evidências.** Registo de revisão de baseline (data, *owner*, findings), output de `plan` associado, relatórios de validação/policy pós-alteração, relatórios de drift e respetivas decisões, registo de exceções aplicáveis.  
-
-**Proporcionalidade L1–L3.**  
-| L1 | L2 | L3 |
-|----|----|----|
-| Revisão manual registada quando módulo/policy/template muda | Gate no pipeline marca eventos de baseline + revisão obrigatória antes de `apply` | Revisão formal com owner + revisão periódica de templates/módulos + retirada de módulos obsoletos ou vulneráveis + drift confirmado como falha de segurança bloqueante |
-
-**Integração no SDLC.**  
-| Fase | Trigger | Responsável | SLA |
-|------|---------|-------------|-----|
-| Desenvolvimento / Revisão | PR altera módulo/provider/policy/template | AppSec Engineers | Revisão antes do merge/`apply` |
-| Operação | Drift confirmado | DevOps / SRE | Abertura de revisão e correção via PR |
-| Governação | Revisão periódica de baseline | GRC / Compliance | Cadência L3 (semanal/trimestral conforme criticidade) |
-| Governação | Módulo obsoleto ou com vulnerabilidade conhecida identificado na revisão | AppSec Engineers | Em L3: retirada de serviço, com registo |
-
-**Ligações úteis.** [Princípios SbD para IaC — Integridade do baseline](/sbd-toe/sbd-manual/iac-infraestrutura/addon/principios-sbd-iac) · [Catálogo IAC-013](/sbd-toe/sbd-manual/iac-infraestrutura/addon/catalogo-requisitos-iac)
-
----
-
-### US-20 - Agente que aplica IaC (`plan` e `apply`) {#us-20}
-
-Um `apply` cria, altera ou destrói infraestrutura real. Quando é um agente a pedi-lo, é preciso saber quem aprovou a alteração e com base em quê.
-
-**Contexto.** Um agente pode escrever IaC, gerar o `plan` e pedir o `apply`. As regras do `apply` não mudam por isso: o `apply` só corre no pipeline ([US-18](#us-18---proibição-de-apply-manuallocal-fora-do-pipeline)), sobre o `plan` aprovado ([US-06](#us-06---revisão-formal-de-plan-antes-de-apply)), com separação de funções ([US-15](#us-15---separação-de-funções-sod-e-controlo-de-execução-de-apply)). O agente pode ocupar o papel de autor ou de quem pede; nunca o de quem aprova. Em apetite AP1, uma pessoa aprova cada `plan`; em AP2 e AP3, declarados com a preparação exigida, um `plan` fora das classes sensíveis que passa a política como código aplica-se sem aprovação por `plan` ([Política 22 §2](/sbd-toe/assets/policies/policy-aprovacao-plan-iac#2-âmbito-e-obrigatoriedade)). Os `plan` que tocam identidades e permissões, rede, ou que destroem recursos ficam sempre com aprovação humana.
-
-:::userstory
-**História.**
-Como **DevOps / SRE**, quero que um agente que trabalha com IaC só consiga aplicar alterações pelo pipeline, sobre um `plan` aprovado por uma pessoa ou pelas regras de política aprovadas, com as classes sensíveis sempre aprovadas por uma pessoa, para que a infraestrutura não mude por iniciativa de um agente sem alguém que responda por isso.
-
-**Critérios de aceitação (BDD).**
-- **Dado** um agente com mandato para IaC
-  **Quando** pede um `apply`
-  **Então** declara a intenção antes (`REQ-AGN-004`), o `apply` corre no pipeline e a identidade do agente não tem permissão para o executar fora dele
-- **Dado** um `plan` gerado por um agente em apetite AP1
-  **Quando** é submetido
-  **Então** é aprovado por uma pessoa distinta do agente e do seu *owner*, pelos aprovadores da Política 22
-- **Dado** um `plan` em apetite AP2 ou AP3 declarado, que só toca recursos fora das classes sensíveis
-  **Quando** passa todas as regras de política como código
-  **Então** aplica-se sem aprovação por `plan`, e o registo identifica a versão das regras e quem as aprovou
-- **Dado** um `plan` que altera identidades e permissões, rede, ou que destrói recursos
-  **Quando** é submetido
-  **Então** exige aprovação humana, seja qual for o apetite declarado
-
-**Checklist.**
-- [ ] Mandato do agente com os ambientes e as acções de IaC permitidas
-- [ ] Identidade do agente sem permissão de `apply` fora do pipeline
-- [ ] Declaração de intenção antes de cada `apply`; *kill-switch* que revoga as credenciais do agente
-- [ ] Aprovação humana em AP1 e sempre nas classes sensíveis
-- [ ] Em AP2/AP3: política como código activa, versionada e aprovada; registo da versão das regras em cada `apply`
-
-:::
-
-**Artefactos & evidências.** Mandato do agente; `plan` e logs do `apply` no pipeline; registo de aprovação (pessoa ou versão das regras); eventos de intenção; exercício do *kill-switch*.
-
-**Proporcionalidade L1–L3.**
-| L1 | L2 | L3 |
-|----|----|----|
-| Obrigatório quando um agente pede `apply`: só pelo pipeline, com aprovação humana do `plan` em produção (ou regras de política em AP2/AP3) | Idem em staging e produção, com separação de funções | Idem + dupla aprovação nas classes sensíveis + `plan` assinado |
-
-**Integração no SDLC.**
-| Fase | Trigger | Responsável | SLA |
-|------|---------|-------------|-----|
-| Build | Agente gera um `plan` | DevOps / SRE | Antes do `apply` |
-| Release | `apply` pedido por um agente | DevOps / SRE + AppSec Engineer | Aprovação (ou regras) antes do `apply` |
-
-**Ligações úteis.** [Política 22 — Aprovação de `plan` IaC](/sbd-toe/assets/policies/policy-aprovacao-plan-iac) · [Graus de agentificação (playbook)](/sbd-toe/cross-check-normativo/exemplo-playbook/exemplo-agentic-sdlc#graus-de-agentificacao)

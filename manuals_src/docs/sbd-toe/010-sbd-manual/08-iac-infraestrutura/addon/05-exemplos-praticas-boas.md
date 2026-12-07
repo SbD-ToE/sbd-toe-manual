@@ -185,11 +185,11 @@ repos:
 
 | Exemplo aplicado                 | Requisitos relacionados   |
 | -------------------------------- | ------------------------- |
-| Estrutura modular de repositório | IAC-002, IAC-005, REQ-004 |
-| Tagging obrigatório              | IAC-002, IAC-008, REQ-006 |
-| Uso de módulos versionados       | IAC-004, REQ-007          |
-| Workflow CI com scanners         | IAC-003, REQ-005, REQ-006 |
-| Pre-commit hooks                 | IAC-003, REQ-006          |
+| Estrutura modular de repositório | IAC-002, IAC-005          |
+| Tagging obrigatório              | IAC-006, IAC-008          |
+| Uso de módulos versionados       | IAC-004                   |
+| Workflow CI com scanners         | IAC-003                   |
+| Pre-commit hooks                 | IAC-003                   |
 
 ---
 
@@ -202,4 +202,4 @@ repos:
 
 ---
 
-> 🔗 Estes exemplos estão alinhados com as práticas de **SSDF (PW.6)**, **SLSA (Build L2)** e **OWASP SAMM (AA2.1, CM1.1)**, funcionando como material de referência operacional para equipas técnicas.
+> 🔗 Estes exemplos estão alinhados com as práticas de **SSDF (PW.6)**, **SLSA (Build L2)** e **OWASP SAMM** (função *Implementation*, prática *Secure Build*), funcionando como material de referência operacional para equipas técnicas.

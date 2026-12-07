@@ -137,11 +137,10 @@ Políticas formais garantem que as práticas não dependem apenas da disciplina 
 
 | Política organizacional           | Obrigatória | Aplicação                     | Conteúdo mínimo |
 |----------------------------------|-------------|-------------------------------|-----------------|
-| [Política de IaC Seguro](/sbd-toe/assets/policies/policy-iac-seguro)            | Sim         | Todos os projetos IaC         | Padrões técnicos, segregação de ambientes, pipelines obrigatórios, enforcement de policies |
-| [Política de Gestão de Módulos IaC](/sbd-toe/assets/policies/policy-iac-seguro) | Recomendado | DevOps / SRE, Arquitetos de Software     | Uso de módulos verificados, pinagem de versão, auditoria de origem |
-| [Política de Rastreabilidade IaC](/sbd-toe/assets/policies/policy-rastreabilidade)   | Sim         | DevOps / SRE, GRC / Compliance                   | Mapeamento ficheiro → recurso → ambiente, histórico auditável |
+| [Política de IaC Seguro](/sbd-toe/assets/policies/policy-iac-seguro)            | Sim         | Todos os projetos IaC         | Padrões técnicos, segregação de ambientes, pipelines obrigatórios, enforcement de policies; gestão de módulos (módulos verificados, pinagem de versão, auditoria de origem, `IAC-004`) |
+| [Política de Rastreabilidade e Auditoria](/sbd-toe/assets/policies/policy-rastreabilidade)   | Sim         | DevOps / SRE, GRC / Compliance                   | Mapeamento ficheiro → recurso → ambiente, histórico auditável |
 | [Política de Aprovação de `plan` IaC](/sbd-toe/assets/policies/policy-aprovacao-plan-iac)   | Sim         | DevOps / SRE, AppSec Engineer                | Revisão humana obrigatória, critérios de impacto, rollback e SoD |
 | [Política de Gestão de Segredos](/sbd-toe/assets/policies/policy-gestao-segredos) | Sim | DevOps / SRE, AppSec Engineer | OIDC/TTL curto, proibição de segredos em código IaC, rotação periódica |
-| [Política de Rollback e Recuperação](/sbd-toe/assets/policies/policy-rollback) | ⚠️ Reforçada | Ambientes críticos | Reversão automatizada, testes periódicos de restauração de estado |
+| [Política de Rollback](/sbd-toe/assets/policies/policy-rollback) | Sim | Ambientes de produção | Reversão automatizada, testes periódicos de restauração de estado |
 
 Na versão impressa, consultar o **Anexo de Políticas Organizacionais do Manual**, onde estas políticas estão consolidadas transversalmente.

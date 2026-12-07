@@ -114,11 +114,11 @@ Cada requisito de IaC transforma-se numa **user story própria**, porque isso:
 
 | Domínio | L1 (baixo) | L2 (médio) | L3 (crítico) |
 |---------|------------|------------|--------------|
-| Validações automáticas | Bloqueio (falha bloqueia o `apply`) | Bloqueio High/Critical | Bloqueio Medium+ |
+| Validações automáticas | Bloqueio High/Critical (Política 21 §4.2) | Bloqueio High/Critical | Bloqueio Medium+ |
 | Aprovação de `plan` (apetite AP1; em AP2/AP3, [Política 22 §2](/sbd-toe/assets/policies/policy-aprovacao-plan-iac#2-âmbito-e-obrigatoriedade), com amostra de plans e, em L3, regras aprovadas por duas pessoas) | Obrigatório em produção; recomendado nos restantes ambientes | Obrigatório | Obrigatório + dupla aprovação |
 | Backend remoto/estado | Recomendado | Remoto com locking | Remoto + monitorização e break-glass |
 | Origem de módulos | Pinagem obrigatória (Política 21 §6.1) | Pinagem obrigatória | Allowlist + revisão formal + SBOM |
-| Assinatura/proveniência | Recomendado | Obrigatório | Obrigatório + rejeição automática |
+| Integridade/proveniência do `plan` | Recomendado | Obrigatório (hash verificado, `IAC-010`) | Obrigatório: assinatura + attestation e rejeição automática |
 
 ---
 

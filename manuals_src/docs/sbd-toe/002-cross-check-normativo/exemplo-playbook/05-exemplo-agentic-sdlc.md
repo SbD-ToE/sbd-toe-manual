@@ -174,7 +174,7 @@ As paragens acima seguem um agente concreto. Esta secção parte da pergunta que
 | **A0–A4** | A autonomia de **um agente** no seu mandato | [Níveis de autonomia](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#niveis-autonomia) |
 | **AP1–AP3** | **Onde está o humano** no processo de alteração da aplicação: em cada alteração (AP1), por amostragem e por excepção (AP2), ou nos critérios e no mandato (AP3) | [Apetite ao risco](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite) |
 
-Uma aplicação L2 pode ter um agente A2 a abrir PRs e declarar AP1, como hoje; ou declarar AP2 para a lógica de negócio e manter AP1 nas classes sensíveis. O apetite não muda o nível, e o mandato de cada agente não pode exceder o apetite.
+Uma aplicação L2 pode ter um agente A2 a abrir PRs e declarar AP1, ou declarar AP2 para a lógica de negócio e manter AP1 nas classes sensíveis. O apetite não muda o nível, e o mandato de cada agente não pode exceder o apetite.
 
 **Agentes no SDLC e agentes no produto.** Os agentes que constroem o software (abrem PRs, operam o pipeline) e os agentes que fazem parte do produto (actuam em sistemas por instrução de um utilizador) seguem o mesmo modelo: A0–A4, mandato, `REQ-AGN`, *kill-switch*. O apetite trata do processo de alteração da aplicação. Os agentes do produto têm, além disso, os requisitos próprios dos componentes de IA (`THR-008`, `ARC-014`, `OPS-011`) e, num sistema de IA de risco elevado, a supervisão humana do AI Act, que nenhum apetite retira.
 
@@ -189,11 +189,11 @@ Uma aplicação L2 pode ter um agente A2 a abrir PRs e declarar AP1, como hoje; 
 | **(v) Vários agentes, humano na release** | Agentes escrevem, verificam e integram; uma pessoa aprova a release | A2/A3 | **AP2** | Preparação de AP2: verificação independente, amostragem, escalada, *rollback* testado, *kill-switch* |
 | **(vi) Fábrica sem intervenção humana por alteração** | Agentes escrevem, verificam, integram e promovem ao abrigo de critérios aprovados | A3/A4 | **AP3** | Preparação de AP3 (secção seguinte) |
 
-Até ao grau (iv), o Manual de sempre chega: um humano em cada alteração. Os graus (v) e (vi) só existem com o apetite declarado e a sua preparação. Sem ela, a aplicação volta a AP1, e esses graus deixam de ser admitidos.
+Até ao grau (iv), basta o apetite AP1, com uma pessoa em cada alteração. Os graus (v) e (vi) exigem o apetite declarado e a sua preparação. Sem ela, a aplicação volta a AP1, e esses graus deixam de ser admitidos.
 
 ### A fábrica sem intervenção humana por alteração {#fabrica-sem-intervencao}
 
-O Manual admite-a, com condições. O humano não desaparece: muda de sítio, do acto para os critérios, e responde por eles.
+O Manual admite-a com as condições desta secção. Nela, a pessoa responsável aprova e revê os critérios e o mandato em vez de cada alteração, e responde por eles.
 
 **Preparação.** Tudo o que o [AP3 pede](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-preparacao), e só com isso:
 - **verificação independente:** quem escreve nunca verifica. Gates determinísticos (SAST, SCA, testes, política como código) e um verificador distinto do autor, que pode ser outro agente ou outro modelo;

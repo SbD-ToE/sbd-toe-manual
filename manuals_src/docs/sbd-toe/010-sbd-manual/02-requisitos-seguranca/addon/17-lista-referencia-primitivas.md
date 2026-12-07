@@ -54,7 +54,7 @@ As primitivas marcadas «vulnerável a computação quântica» são seguras hoj
 
 Por isso a lista não manda trocá-las já. Quando a informação que protegem tem de valer para lá do horizonte de planeamento, aplica-se o [`ENC-010`](#exposição-temporal-e-horizonte-de-planeamento), que pede a avaliação e o plano.
 
-**Onde as fontes divergem.** Para Diffie-Hellman e RSA, o NIST aceita 2048 bits (112 bits de segurança) e o BSI pede pelo menos 3000. A lista segue o NIST como mínimo e pede 3072 bits em desenho novo, o que cumpre também o BSI. Para o SHA-1, a lista é mais estrita do que o NIST: proíbe-o como função de resumo em qualquer função de segurança, como o Manual já fazia. Para o AES em CBC ou CTR, segue o BSI e o NIST, que os aceitam com autenticação.
+**Onde as fontes divergem.** Para Diffie-Hellman e RSA, o NIST aceita 2048 bits (112 bits de segurança) e o BSI pede pelo menos 3000. A lista segue o NIST como mínimo e pede 3072 bits em desenho novo, o que cumpre também o BSI. Para o SHA-1, a lista é mais estrita do que o NIST: proíbe-o como função de resumo em qualquer função de segurança. Para o AES em CBC ou CTR, segue o BSI e o NIST, que os aceitam com autenticação.
 
 ## Uso sem função de segurança {#uso-sem-função-de-segurança}
 

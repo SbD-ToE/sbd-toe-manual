@@ -170,12 +170,11 @@ Convenções: ✔ requisito obrigatório para este nível; rec. recomendado para
 
 ## ⚖️ Apetite ao risco: onde está o humano {#apetite}
 
-A IA permite entregar a agentes partes cada vez maiores da construção e da entrega de software. O Manual acompanha essa possibilidade com uma condição: o humano só sai de um passo quando o que o substitui está preparado. Quem decide quanto se entrega é a organização, aplicação a aplicação, e não uma regra única. O Manual já tinha o princípio em três sítios:
-- a nota do [`CIC-011`](/sbd-toe/sbd-manual/cicd-seguro/addon/catalogo-requisitos-cicd#catálogo-cic---cicd-seguro): a promoção tem de ser atribuível, não precisa de um humano em cada promoção, e o nível de autonomia declara o apetite ao risco;
-- a [baseline](/sbd-toe/sbd-manual/fundamentos/baseline): a validação automática substitui a aprovação humana quando o dono dessa aprovação a aceitou como suficiente e determinística;
-- a nota do [`DPL-001`](/sbd-toe/sbd-manual/deploy-seguro/addon/catalogo-requisitos-deploy#catálogo-dpl---deploy-seguro): a aprovação pode ser um gate de release, não uma aprovação por deploy.
+A IA é hoje usada em todo o ciclo de vida do software. Escreve código que chega a produção, revê *pull requests*, faz a triagem de vulnerabilidades e executa acções sobre sistemas reais. O Manual trata-a como qualquer outro instrumento de engenharia: exige que a escolha seja adequada à tarefa e que o resultado seja verificado. Uma ferramenta determinística, um modelo de linguagem e um agente com acesso a ferramentas servem tarefas diferentes, e cada um deve ser avaliado na tarefa para que é usado.
 
-Esta secção aplica o princípio a todas as regras que põem um humano em cada acto. É a única definição: as regras do Manual que falam de apetite remetem para aqui.
+Um agente pode comportar-se de forma diferente perante o mesmo pedido, pode fazer mais do que lhe foi pedido e decide com a informação que tem no momento. Uma parte significativa do que produz está correcta e outra parte não está. As *skills* e as instruções orientam o agente, e os *guardrails* limitam o que ele pode fazer, mas nenhum destes mecanismos garante que o resultado esteja certo. Por isso, a verificação não deve depender de um único agente nem de uma única ferramenta, tal como uma organização não depende de uma única pessoa para escrever, rever e aprovar o mesmo trabalho.
+
+A organização decide, para cada aplicação e para cada classe de alteração, em que pontos intervém uma pessoa. Essa decisão é o apetite ao risco, descrito nesta secção. O grau de apetite que conta é o que a equipa pratica. Se a revisão humana existe no processo mas não é efectiva, por exemplo porque as alterações são aprovadas sem tempo para as ler, a aplicação está de facto a operar com autonomia sem a preparação que essa autonomia exige, e deve ser tratada como tal ([revisão humana efectiva](#apetite-registo)).
 
 ### Três escalas diferentes {#apetite-tres-escalas}
 
@@ -227,7 +226,7 @@ Três regras completam a classificação:
 
 O apetite declarado sem a preparação correspondente **não vale**. As condições são cumulativas: o AP3 exige tudo o que o AP2 exige, e mais.
 
-| Condição | AP2 | AP3 | Onde o Manual já a tem |
+| Condição | AP2 | AP3 | Referências |
 |---|---|---|---|
 | **Verificação independente.** Quem escreve não verifica. A verificação é feita por gates determinísticos (SAST, SCA, testes, política como código) e por um verificador distinto do autor: outro agente ou modelo, ou uma pessoa na amostra | ✔ | ✔ | `CIC-004`; incompatibilidade «quem escreve não aprova» dos [papéis](/sbd-toe/sbd-manual/fundamentos/roles-responsabilidades/intro); [Política 17](/sbd-toe/assets/policies/policy-cicd-seguro) (o pipeline não aprova PRs) |
 | **Critérios determinísticos, versionados e pré-aprovados.** Nunca uma saída probabilística | Para a verificação | Também para a promoção | `CIC-011` |
@@ -240,7 +239,7 @@ O apetite declarado sem a preparação correspondente **não vale**. As condiç�
 | ***Kill-switch*** documentado e exercitado | ✔, se algum agente age sem humano no passo | ✔ | `REQ-AGN-003` |
 | **Avaliação dos agentes** (*eval suite*) e revisão periódica dos critérios | Recomendada | ✔ | [10-US-21](/sbd-toe/sbd-manual/testes-seguranca/aplicacao-lifecycle#us-21---governação-do-uso-de-ia-em-testes-e-eval-suites-para-agentes) |
 
-**Regresso automático a AP1.** Quando uma condição falha, a aplicação volta a AP1 até a condição ser reposta. Exemplos: o *kill-switch* não foi exercitado no prazo, a amostragem não correu, um critério expirou, uma alteração sensível passou fora de AP1 por má classificação. O regresso regista-se e trata-se como excepção ([Política 05](/sbd-toe/assets/policies/policy-gestao-excecoes)).
+**Regresso automático a AP1.** Quando uma condição falha, a aplicação volta a AP1 até a condição ser reposta. Exemplos: o *kill-switch* não foi exercitado no prazo, a amostragem não correu, um critério expirou, uma alteração sensível passou fora de AP1 por má classificação, ou a revisão humana de AP1 existe no processo mas não é efectiva. O regresso regista-se e trata-se como excepção ([Política 05](/sbd-toe/assets/policies/policy-gestao-excecoes)).
 
 ### Quem declara e o registo de apetite {#apetite-registo}
 
@@ -254,7 +253,7 @@ O dono da aplicação declara o apetite com o AppSec Engineer. Em L3, a aprovaç
 
 O registo revê-se em cada reclassificação, em cada incidente causado pela automação e quando falha uma condição de preparação.
 
-**Revisão humana efectiva.** Quando o Manual pede «revisão humana efectiva» de uma acção automatizada, conta uma de duas coisas: a revisão do acto (AP1), ou a revisão humana dos critérios e da amostra, com a preparação do apetite declarado verificada (AP2, AP3). O que não tem nenhuma das duas continua a não ter revisão humana efectiva.
+**Revisão humana efectiva.** Quando o Manual pede «revisão humana efectiva» de uma acção automatizada, conta uma de duas coisas: a revisão do acto (AP1), ou a revisão humana dos critérios e da amostra, com a preparação do apetite declarado verificada (AP2, AP3). Uma revisão do acto que existe no processo mas não é feita de facto, por exemplo porque as alterações são aprovadas sem tempo para as ler, não conta: a aplicação está a operar com a autonomia de AP2 ou AP3 sem a preparação correspondente, e trata-se como uma condição de preparação em falta, com a revisão do acto reposta. O que não tem nenhuma das duas não tem revisão humana efectiva.
 
 ### Invariantes {#apetite-invariantes}
 
@@ -297,6 +296,12 @@ Uma regra que põe um humano em cada acto descreve o AP1. Em AP2 e AP3 lê-se co
 | Acções irreversíveis e acções que tocam classes sensíveis, como identidades e permissões, rede ou configuração de segurança (11-US-16, 12-US-18) | Irreversível de facto e classes sensíveis: AP1. O resto: como a promoção | Igual |
 
 Ficam fora do apetite, porque são decisões sobre critérios e desenho e não actos de alteração: aceitação de risco e excepções, aprovação de desenho e de go-live, e em L3 a das releases que mudam a arquitectura (`THR-007`, `ARC-012`, [Política 08](/sbd-toe/assets/policies/policy-threat-modeling)).
+
+### Referências {#apetite-referencias}
+
+- Nota do [`CIC-011`](/sbd-toe/sbd-manual/cicd-seguro/addon/catalogo-requisitos-cicd#catálogo-cic---cicd-seguro): promoção atribuível a quem aprovou os critérios; o nível de autonomia declarado.
+- [Baseline](/sbd-toe/sbd-manual/fundamentos/baseline): validação automática aceite pelo dono da aprovação como suficiente e determinística.
+- Nota do [`DPL-001`](/sbd-toe/sbd-manual/deploy-seguro/addon/catalogo-requisitos-deploy#catálogo-dpl---deploy-seguro): aprovação por gate de release.
 
 ---
 

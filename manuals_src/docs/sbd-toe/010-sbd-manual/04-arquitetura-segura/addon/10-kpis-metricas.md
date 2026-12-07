@@ -55,12 +55,14 @@ Os valores-alvo dos indicadores deste addon são escolha do Manual: não vêm de
 
 | ID | Indicador | Tipo | L1 | L2 | L3 | Dim. T | Período |
 |----|-----------|:----:|:--:|:--:|:--:|:------:|---------|
-| ARC-K01 | % aplicações com threat model documentado, revisto e actualizado no último ciclo de avaliação | Q% | - | ≥ 80% | 100% | T-01 | Anual (L2) / semestral (L3), e por release major |
-| ARC-K02 | % decisões de arquitectura de segurança com ADR registado e rastreável a requisito ARC canónico | Q% | - | ≥ 70% | ≥ 95% | T-01 | Por release |
+| ARC-K01 | % aplicações com threat model documentado, revisto e actualizado no último ciclo de avaliação | Q% | - | 100% | 100% | T-01 | Anual (L2) / semestral (L3), e por release major |
+| ARC-K02 | % decisões de arquitectura de segurança com ADR registado e rastreável a requisito ARC canónico | Q% | - | ≥ 70% (meta de adopção) | ≥ 95% (meta de adopção) | T-01 | Por release |
 | ARC-K03 | % fluxos de comunicação entre zonas de confiança distintas sem cifra em trânsito (deve tender a zero) | Q% ↓ | = 0% | = 0% | = 0% | T-01 | Trimestral |
-| ARC-K04 | % revisões de arquitectura com participação formal de AppSec antes de entrada em produção | Q% | - | ≥ 80% | 100% | T-01, T-04 | Por release |
+| ARC-K04 | % revisões de arquitectura com participação formal de AppSec antes de entrada em produção | Q% | - | 100% | 100% | T-01, T-04 | Por release |
 | ARC-K05 | Nível de implementação de defence-in-depth por aplicação (múltiplas camadas de controlo independentes) | Ord | nível 1 | nível 2 | nível 3 | T-06 | Anual |
-| ARC-K06 | % componentes críticos sem isolamento de blast radius documentado e verificado | Q% ↓ | - | ≤ 20% | = 0% | T-01 | Semestral |
+| ARC-K06 | % componentes críticos sem isolamento de blast radius documentado e verificado | Q% ↓ | - | ≤ 20% (meta de adopção) | = 0% | T-01 | Semestral |
+
+Os indicadores que medem um requisito obrigatório no nível têm alvo de 100 % (ou 0 % nos indicadores descendentes), isto é, nenhum desvio sem excepção formal: `ARC-K01` (`ARC-005`), `ARC-K03` (`ARC-008`, `INT-003`) e `ARC-K04` (`ARC-003`). O `ARC-K02` mede a ligação a requisitos canónicos, que vai além do registo de decisões exigido pelo `ARC-004`, e o `ARC-K06` mede a documentação do *blast radius*, que vai além do isolamento exigido pelo `ARC-006`; os dois ficam como metas de adopção.
 
 ---
 

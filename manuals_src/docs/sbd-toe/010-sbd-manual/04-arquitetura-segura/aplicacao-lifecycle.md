@@ -61,7 +61,7 @@ Como **Arquitetos de Software**, quero definir e versionar princípios de arquit
 
 **Critérios de aceitação (BDD).**
 - **Dado** que um projeto inicia ou um épico estrutural é criado  
-  **Quando** documento princípios e baseline inicial  
+  **Quando** os princípios e a baseline inicial são documentados  
   **Então** os princípios ficam versionados, aprovados e referenciáveis por release
 
 **Checklist.**
@@ -104,7 +104,7 @@ Como **Arquitetos de Software**, quero produzir uma ficha de arquitetura com con
 
 **Critérios de aceitação (BDD).**
 - **Dado** que o design está em definição  
-  **Quando** documento a solução  
+  **Quando** a solução é documentada  
   **Então** a ficha inclui trust boundaries, exposição externa justificada, controlos arquiteturais e referências a requisitos e ameaças relevantes
 
 **Checklist.**
@@ -155,7 +155,7 @@ Como **AppSec Engineer**, quero rever formalmente o design arquitetural, para ga
 
 **Critérios de aceitação (BDD).**
 - **Dado** que existe uma ficha de solução candidata  
-  **Quando** executo a revisão  
+  **Quando** a revisão é executada  
   **Então** o design é aprovado, ou é devolvido com ações corretivas rastreáveis
 
 **Checklist.**
@@ -171,7 +171,7 @@ Como **AppSec Engineer**, quero rever formalmente o design arquitetural, para ga
 **Proporcionalidade por risco.**
 | Nível | Obrigatório? | Ajustes |
 |---|---|---|
-| L1 | Opcional | Revisão simplificada |
+| L1 | Não | Opcional: revisão simplificada |
 | L2 | Sim | Revisão formal |
 | L3 | Sim | Revisão formal + segregação de funções (revisão independente) |
 
@@ -196,7 +196,7 @@ Como **Arquitetos de Software**, quero registar decisões arquiteturais (ADR) co
 
 **Critérios de aceitação (BDD).**
 - **Dado** que é tomada uma decisão arquitetural relevante  
-  **Quando** crio uma ADR com template aprovado  
+  **Quando** é criada uma ADR com o template aprovado  
   **Então** ficam registados contexto, alternativas, decisão, trade-offs, impacto e revisão por AppSec
 
 **Checklist.**
@@ -214,7 +214,7 @@ Como **Arquitetos de Software**, quero registar decisões arquiteturais (ADR) co
 **Proporcionalidade por risco.**
 | Nível | Obrigatório? | Ajustes |
 |---|---|---|
-| L1 | Opcional | Apenas ADR de alto impacto |
+| L1 | Não | Opcional: apenas ADR de alto impacto |
 | L2 | Sim | ADR para decisões significativas |
 | L3 | Sim | ADR para todas as decisões relevantes + revisão independente |
 
@@ -239,8 +239,8 @@ Como **Arquitetos de Software + AppSec Engineer**, quero rever trust boundaries 
 
 **Critérios de aceitação (BDD).**
 - **Dado** que existe uma integração nova ou alterada  
-  **Quando** avalio trust boundaries e controlos  
-  **Então** documento decisões, riscos residuais e controlos mitigadores, com rastreabilidade
+  **Quando** as trust boundaries e os controlos são avaliados  
+  **Então** as decisões, os riscos residuais e os controlos mitigadores ficam documentados, com rastreabilidade
 
 **Checklist.**
 - [ ] Inventário de integrações atualizado
@@ -285,7 +285,7 @@ Como **Developer**, quero atualizar a baseline arquitetural quando ocorrem alter
 
 **Critérios de aceitação (BDD).**
 - **Dado** que ocorre uma alteração arquitetural significativa  
-  **Quando** atualizo a documentação e decisões afetadas  
+  **Quando** a documentação e as decisões afetadas são atualizadas  
   **Então** a baseline fica consistente, e as revisões necessárias são desencadeadas
 
 **Checklist.**
@@ -304,7 +304,7 @@ Como **Developer**, quero atualizar a baseline arquitetural quando ocorrem alter
 **Proporcionalidade por risco.**
 | Nível | Obrigatório? | Ajustes |
 |---|---|---|
-| L1 | Sim (só o diagrama) | Obrigatório apenas o diagrama de arquitetura atualizado (ARC-010); o resto é recomendado, nas alterações estruturais relevantes |
+| L1 | Sim | Obrigatório apenas o diagrama de arquitetura atualizado (ARC-010); o resto é recomendado, nas alterações estruturais relevantes |
 | L2 | Sim | Todas as alterações significativas |
 | L3 | Sim | Todas + revisão independente quando aplicável |
 
@@ -336,7 +336,7 @@ Como **DevOps/SRE + AppSec Engineer**, quero integrar validações automatizáve
 - [ ] Critérios de quando executar a validação definidos (paths/labels/condições)
 - [ ] Verificações automatizáveis implementadas (ex.: políticas, configurações, invariantes arquiteturais, requisitos verificáveis)
 - [ ] Evidência produzida como artefacto (`ci-architecture-report.*`)
-- [ ] Regras de bloqueio por risco definidas (ex.: L2 bloqueia falhas críticas; L3 bloqueia falhas de severidade elevada e acima)
+- [ ] Regras por risco definidas: em L2, gate não bloqueante, com alerta e obrigação de revisão; em L3, gate bloqueante para falhas de severidade elevada e acima
 - [ ] SLA de remediação definido e rastreável
 :::
 
@@ -348,9 +348,9 @@ Como **DevOps/SRE + AppSec Engineer**, quero integrar validações automatizáve
 **Proporcionalidade por risco.**
 | Nível | Obrigatório? | Ajustes |
 |---|---|---|
-| L1 | Opcional | Alertas e evidência básica |
-| L2 | Sim | Evidência formal + bloqueio de desconformidades críticas |
-| L3 | Sim | Evidência completa + regras de bloqueio reforçadas + auditoria centralizada |
+| L1 | Não | Opcional: alertas e evidência básica |
+| L2 | Sim | Evidência formal; gate não bloqueante, com alerta e obrigação de revisão das desconformidades |
+| L3 | Sim | Evidência completa; gate bloqueante com regras reforçadas + auditoria centralizada |
 
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
@@ -373,7 +373,7 @@ Como **Product Owner**, quero avaliar impacto no negócio de requisitos e decis�
 
 **Critérios de aceitação (BDD).**
 - **Dado** que existem requisitos/decisões com impacto em custo/prazo/UX  
-  **Quando** avalio impacto e priorizo  
+  **Quando** o impacto é avaliado e priorizado  
   **Então** a decisão fica documentada e ligada ao backlog e às decisões técnicas
 
 **Checklist.**
@@ -389,7 +389,7 @@ Como **Product Owner**, quero avaliar impacto no negócio de requisitos e decis�
 **Proporcionalidade por risco.**
 | Nível | Obrigatório? | Ajustes |
 |---|---|---|
-| L1 | Opcional | Apenas impactos críticos |
+| L1 | Não | Opcional: apenas impactos críticos |
 | L2 | Sim | Avaliação formal |
 | L3 | Sim | Avaliação formal + validação executiva quando aplicável |
 
@@ -414,8 +414,8 @@ Como **Arquitetos de Software + AppSec Engineer**, quero sincronizar arquitetura
 
 **Critérios de aceitação (BDD).**
 - **Dado** que existe decisão ou alteração arquitetural significativa  
-  **Quando** verifico impacto no modelo de ameaças  
-  **Então** atualizo os artefactos necessários e mantenho rastreabilidade decisão ↔ ameaça ↔ controlo ↔ requisito
+  **Quando** se verifica o impacto no modelo de ameaças  
+  **Então** os artefactos necessários são atualizados e mantém-se a rastreabilidade decisão ↔ ameaça ↔ controlo ↔ requisito
 
 **Checklist.**
 - [ ] Impacto da alteração avaliado
@@ -457,7 +457,7 @@ Como **Product Owner + AppSec Engineer**, quero gerir exceções arquiteturais c
 
 **Critérios de aceitação (BDD).**
 - **Dado** que é solicitada uma exceção arquitetural  
-  **Quando** avalio impacto, compensações e prazo  
+  **Quando** o impacto, as compensações e o prazo são avaliados  
   **Então** a exceção é aprovada/rejeitada, com evidência, *owner* e data de revisão (*sunset*)
 
 **Checklist.**
@@ -514,8 +514,8 @@ Como **Arquitetos de Software + DevOps/SRE**, quero manter uma lista de triggers
 
 **Critérios de aceitação (BDD).**
 - **Dado** que ocorre um trigger definido (ex.: nova integração, alteração de dados sensíveis, mudança de fronteira de confiança, mudança estrutural de infraestrutura/pipeline)  
-  **Quando** executo a revisão associada  
-  **Então** atualizo baseline, ADR afetadas e evidência necessária, com registo verificável
+  **Quando** a revisão associada é executada  
+  **Então** a baseline, as ADR afetadas e a evidência necessária são atualizadas, com registo verificável
 
 **Checklist.**
 - [ ] `arquitetura-triggers.md` publicado e versionado
@@ -558,8 +558,8 @@ Como **QA + AppSec Engineer + Arquitetos de Software**, quero executar um gate a
 
 **Critérios de aceitação (BDD).**
 - **Dado** que a aplicação está pronta para release  
-  **Quando** executo a checklist de validação arquitetural  
-  **Então** confirmo conformidade, ou bloqueio o go-live com desvios rastreáveis
+  **Quando** se executa a checklist de validação arquitetural  
+  **Então** a conformidade é confirmada, ou o go-live é bloqueado com desvios rastreáveis
 
 **Checklist.**
 - [ ] `checklist-arquitetura.md` preenchido e versionado
@@ -577,7 +577,7 @@ Como **QA + AppSec Engineer + Arquitetos de Software**, quero executar um gate a
 **Proporcionalidade por risco.**
 | Nível | Obrigatório? | Ajustes |
 |---|---|---|
-| L1 | Opcional | Checklist simplificada |
+| L1 | Não | Opcional: checklist simplificada |
 | L2 | Sim | Checklist formal |
 | L3 | Sim | Checklist completa + revisão independente quando aplicável |
 
@@ -602,7 +602,7 @@ Como **Arquitetos de Software**, quero manter um catálogo versionado de padrõe
 
 **Critérios de aceitação (BDD).**
 - **Dado** que um novo projeto inicia  
-  **Quando** seleciono um padrão do catálogo  
+  **Quando** se seleciona um padrão do catálogo  
   **Então** o padrão fornece baseline, requisitos aplicáveis, ameaças cobertas e checklist verificável
 
 **Checklist.**
@@ -620,7 +620,7 @@ Como **Arquitetos de Software**, quero manter um catálogo versionado de padrõe
 **Proporcionalidade por risco.**
 | Nível | Obrigatório? | Ajustes |
 |---|---|---|
-| L1 | Opcional | Catálogo reduzido |
+| L1 | Não | Opcional: catálogo reduzido |
 | L2 | Sim | Catálogo formal com padrões principais |
 | L3 | Sim | Catálogo completo e evolução contínua |
 
@@ -690,7 +690,7 @@ Como **Arquitetos de Software + AppSec Engineer**, quero identificar e governar 
 
 **Critérios de aceitação (BDD).**
 - **Dado** que a solução inclui um componente cujo comportamento não é totalmente determinístico  
-  **Quando** desenho ou revejo a arquitetura  
+  **Quando** a arquitetura é desenhada ou revista  
   **Então** o componente é explicitamente identificado e classificado  
 - **E** o impacto em segurança, auditoria e controlo é documentado  
 - **E** são definidos controlos arquiteturais adequados (isolamento, supervisão, *fallback*, logging)  
@@ -719,7 +719,7 @@ Como **Arquitetos de Software + AppSec Engineer**, quero identificar e governar 
 **Proporcionalidade por risco.**
 | Nível | Obrigatório? | Ajustes |
 |---|---|---|
-| L1 | Opcional | Identificação simples e nota de impacto |
+| L1 | Não | Opcional: identificação simples e nota de impacto |
 | L2 | Sim | Identificação formal e controlos definidos |
 | L3 | Sim | Governação completa, isolamento explícito e validação independente |
 
@@ -775,9 +775,9 @@ Como **Arquitetos de Software** e **AppSec Engineer**, quero validar que a arqui
 **Proporcionalidade por risco.**
 | Nível | Obrigatório? | Ajustes |
 |---|---|---|
-| L1 | Sim, só quando um agente A2+ opera em produção com apetite AP2 ou AP3 declarado; fora disso, recomendado | Revisão simplificada; checklist [`ARC-015`](/sbd-toe/sbd-manual/arquitetura-segura/addon/catalogo-requisitos-arquitetura#arc-015) essencial; *kill-switch* exercitado anualmente, recomendado; obrigatório quando um agente A2+ age em produção com apetite AP2 ou AP3 ([invariante 3](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-invariantes)) |
-| L2 | Sim (A2+) | Checklist [`ARC-015`](/sbd-toe/sbd-manual/arquitetura-segura/addon/catalogo-requisitos-arquitetura#arc-015) completa; *kill-switch* exercitado trimestralmente (A3) |
-| L3 | Sim (A2+) | Checklist [`ARC-015`](/sbd-toe/sbd-manual/arquitetura-segura/addon/catalogo-requisitos-arquitetura#arc-015) completa; A3/A4 com revisão independente do AppSec Engineer; A4 com assinatura formal do `CISO` no *mandate*; *kill-switch* exercitado mensalmente (A4) |
+| L1 | Recomendado | Em L1, um agente A2+ não opera em produção, salvo apetite AP2 ou AP3 declarado com a preparação; nesse caso a revisão é obrigatória, e o *kill-switch* também ([invariante 3](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-invariantes)). Revisão simplificada; checklist [`ARC-015`](/sbd-toe/sbd-manual/arquitetura-segura/addon/catalogo-requisitos-arquitetura#arc-015) essencial; *kill-switch* exercitado anualmente, recomendado fora de produção. A4 não é permitido em L1 |
+| L2 | Sim | Para agentes A2+: checklist [`ARC-015`](/sbd-toe/sbd-manual/arquitetura-segura/addon/catalogo-requisitos-arquitetura#arc-015) completa; *kill-switch* exercitado trimestralmente (A3) |
+| L3 | Sim | Para agentes A2+: checklist [`ARC-015`](/sbd-toe/sbd-manual/arquitetura-segura/addon/catalogo-requisitos-arquitetura#arc-015) completa; A3/A4 com revisão independente do AppSec Engineer; A4 com assinatura formal do `CISO` no *mandate*; *kill-switch* exercitado mensalmente (A4) |
 
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
@@ -793,7 +793,7 @@ Como **Arquitetos de Software** e **AppSec Engineer**, quero validar que a arqui
 - 🔗 [Padrões arquitectónicos para agentes (recomendações avançadas)](./recomendacoes-avancadas#agentes-principals)
 - 🔗 [Catálogo `REQ-AGN-*` (Cap. 02)](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#req-agn)
 - 🔗 [Playbook agentic de Threat Modeling (Cap. 03)](/sbd-toe/sbd-manual/threat-modeling/addon/metodologias-e-ferramentas#playbook-agentic)
-- 🔗 [Policy 38 — Mandates de Agentes AI](/sbd-toe/assets/policies/policy-mandates-agentes)
+- 🔗 [Política 38 — Mandates de Agentes AI](/sbd-toe/assets/policies/policy-mandates-agentes)
 
 ---
 
@@ -825,10 +825,12 @@ Como **DevOps/SRE** e **AppSec Engineer**, quero validar automaticamente, em CI/
 
 **Artefactos & evidências.** Configuração do job de validação de topologia (`ci-pipeline.*`); `ci-architecture-report.*` com output de segregação e topologia; evidência IaC de segregação de rede/identidade; registo de bloqueio/remediação (PR/issue).  
 
-**Proporcionalidade L1–L3.**  
-| L1 | L2 | L3 |
-|----|----|----|
-| Não obrigatório | Recomendado: segregação documentada de ambientes | Obrigatório: segregação de rede/permissões/identidade verificável + validação de topologia como código em CI/CD com bloqueio de promoção (`ARC-011`, `ARC-013`) |
+**Proporcionalidade por risco.**
+| Nível | Obrigatório? | Ajustes |
+|---|---|---|
+| L1 | Não | - |
+| L2 | Recomendado | Segregação documentada de ambientes |
+| L3 | Sim | Segregação de rede/permissões/identidade verificável + validação de topologia como código em CI/CD com bloqueio de promoção (`ARC-011`, `ARC-013`) |
 
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
@@ -851,13 +853,13 @@ Como **Arquitetos de Software** e **AppSec Engineer**, quero aplicar padrões ar
 
 **Critérios de aceitação (BDD).**  
 - **Dado** que a solução integra um componente AI/ML que produz *output* sem invocar *tools* (LLM conversacional, modelo preditivo, RAG)  
-  **Quando** desenho ou revejo a arquitetura  
+  **Quando** a arquitetura é desenhada ou revista  
   **Então** o DFD marca as trust boundaries de *training-time* e *inference-time*, com a IA como participante distinto, e os controlos de fronteira ficam documentados  
 - **Dado** que existe entrada de utilizador ou conteúdo externo no contexto do modelo  
-  **Quando** especifico os controlos arquitetónicos  
+  **Quando** se especificam os controlos arquitetónicos  
   **Então** há *input sanitization* e *output filtering* contra prompt injection direta e indireta, *rate limiting* e isolamento das chamadas ao modelo  
 - **Dado** que o sistema usa modelos e datasets  
-  **Quando** registo a proveniência  
+  **Quando** a proveniência é registada  
   **Então** origem e versão de modelos e datasets ficam documentadas, com consideração explícita de *model theft* e *training data poisoning*  
 
 **Checklist.**  
@@ -872,10 +874,12 @@ Como **Arquitetos de Software** e **AppSec Engineer**, quero aplicar padrões ar
 
 **Artefactos & evidências.** Atualização da `solution-architecture.md` com trust boundaries AI/ML; DFD versionado com a IA como participante distinto; registo de proveniência de modelos/datasets; ligação ao modelo de ameaças AI/ML (Cap. 3).  
 
-**Proporcionalidade L1–L3.**  
-| L1 | L2 | L3 |
-|----|----|----|
-| Identificação simples do componente AI/ML e nota de impacto | Obrigatório: trust boundaries, controlos anti-prompt-injection e proveniência documentados (`ARC-014`) | Obrigatório + isolamento reforçado das chamadas ao modelo e revisão independente da arquitetura AI/ML |
+**Proporcionalidade por risco.**
+| Nível | Obrigatório? | Ajustes |
+|---|---|---|
+| L1 | Não | Opcional: identificação simples do componente AI/ML e nota de impacto |
+| L2 | Sim | Trust boundaries, controlos anti-prompt-injection e proveniência documentados (`ARC-014`) |
+| L3 | Sim | Como em L2, mais isolamento reforçado das chamadas ao modelo e revisão independente da arquitetura AI/ML |
 
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
@@ -919,10 +923,12 @@ Como **Arquitetos de Software**, com o **Developer**, quero que cada função cr
 
 **Artefactos & evidências.** ADR com o ponto de troca; resultado do teste de troca (L3); formatos de dados com identificador de mecanismo (L3).
 
-**Proporcionalidade L1–L3.**
-| L1 | L2 | L3 |
-|----|----|----|
-| Recomendado: evitar presunções de tamanho fixo | Ponto de troca identificado em ADR | Troca demonstrada por teste; formatos versionados |
+**Proporcionalidade por risco.**
+| Nível | Obrigatório? | Ajustes |
+|---|---|---|
+| L1 | Recomendado | Evitar presunções de tamanho fixo |
+| L2 | Sim | Ponto de troca identificado em ADR |
+| L3 | Sim | Troca demonstrada por teste; formatos versionados |
 
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
@@ -969,10 +975,12 @@ Como **Arquitetos de Software**, com o **AppSec Engineer**, quero que todas as f
 
 **Artefactos & evidências.** Diagrama ou ficha de solução com as fontes de conhecimento e a fronteira de confiança; regras de escrita, isolamento e retenção da memória; casos da *eval suite* por tipo de fonte; *threat model* revisto.
 
-**Proporcionalidade L1–L3.**
-| L1 | L2 | L3 |
-|----|----|----|
-| Recomendado | Obrigatório quando o sistema tem componentes de IA que recuperam conteúdo ou guardam memória entre sessões (`ARC-014`) | Idem |
+**Proporcionalidade por risco.**
+| Nível | Obrigatório? | Ajustes |
+|---|---|---|
+| L1 | Recomendado | - |
+| L2 | Sim | Quando o sistema tem componentes de IA que recuperam conteúdo ou guardam memória entre sessões (`ARC-014`) |
+| L3 | Sim | Como em L2 |
 
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
@@ -1016,8 +1024,8 @@ Como **Arquitetos de Software**, com o **AppSec Engineer**, quero que todas as f
 | Nível | Aplicação de práticas de Arquitetura Segura |
 |---|---|
 | L1 | Zonas de confiança, exposição externa justificada, isolamento de domínios sensíveis e controlos nas fronteiras (ficha simplificada); diagramas versionados; princípios mínimos; decisões (ADR) apenas para alto impacto; gate simplificado quando aplicável; triggers mínimos recomendados, com o diagrama sempre atualizado (ARC-010); fontes de conhecimento e memória dos agentes recomendadas (US-20) |
-| L2 | Princípios completos; ficha detalhada; revisão formal; ADR para decisões significativas; exceções formais; validações automatizáveis quando aplicável; sincronização com threat modeling; ponto de troca de cada função criptográfica material em ADR; fontes de conhecimento dos agentes numa fronteira de confiança única, e memória entre sessões governada como armazém de dados (US-20) |
-| L3 | Cobertura integral; segregação de funções; evidência reforçada; governação formal; gates rigorosos; revisão independente quando aplicável; disciplina de “arquitetura viva”; troca de algoritmo demonstrada por teste; fontes de conhecimento e memória dos agentes como em L2 (US-20) |
+| L2 | Princípios completos; ficha detalhada; revisão formal; ADR para decisões significativas; exceções formais; validações automatizáveis quando aplicável, em gate não bloqueante com alerta e obrigação de revisão; sincronização com threat modeling; ponto de troca de cada função criptográfica material em ADR; fontes de conhecimento dos agentes numa fronteira de confiança única, e memória entre sessões governada como armazém de dados (US-20) |
+| L3 | Cobertura integral; segregação de funções; evidência reforçada; governação formal; gates bloqueantes; revisão independente quando aplicável; disciplina de “arquitetura viva”; troca de algoritmo demonstrada por teste; fontes de conhecimento e memória dos agentes como em L2 (US-20) |
 
 ---
 

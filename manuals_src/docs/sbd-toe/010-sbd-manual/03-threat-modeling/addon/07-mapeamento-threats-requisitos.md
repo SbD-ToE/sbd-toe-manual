@@ -50,7 +50,7 @@ O mapeamento deve ser feito com base em identificadores únicos e formatos consi
 
 ## 🔐 Ameaças criptográficas e os requisitos que as tratam {#-ameaças-criptográficas}
 
-Algumas ameaças à criptografia não se vêem num diagrama de fluxo de dados, porque dependem do tempo ou de decisões tomadas fora da aplicação. Vale a pena percorrê-las sempre que o modelo inclui dados cifrados ou assinados:
+Algumas ameaças à criptografia não se vêem num diagrama de fluxo de dados, porque dependem do tempo ou de decisões tomadas fora da aplicação. Convém percorrê-las sempre que o modelo inclui dados cifrados ou assinados:
 
 | Ameaça | O que acontece | Requisitos |
 |---|---|---|

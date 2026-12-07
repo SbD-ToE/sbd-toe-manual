@@ -75,7 +75,7 @@ devem ser aplicados **controlos equivalentes ao nível imediatamente superior**,
 
 Esta regra aplica-se a qualquer tecnologia ou prática de desenvolvimento e **não depende da presença explícita de IA**.
 
-A execução automática com impacto real **não desencadeia o reforço** quando a aplicação declarou apetite AP2 ou AP3 com a preparação exigida ([anexo de automatismos, «Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-preparacao)): essa preparação (verificação independente, critérios pré-aprovados, raio de dano limitado, observação contínua, *kill-switch*) é o controlo que o reforço pediria. Se a preparação falha, a aplicação volta a AP1 e a regra aplica-se. Os níveis não mudam, e os outros atributos continuam a desencadear o reforço.
+A execução automática com impacto real não desencadeia o reforço quando a aplicação declarou apetite AP2 ou AP3 com a preparação exigida ([anexo de automatismos, «Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-preparacao)): essa preparação (verificação independente, critérios pré-aprovados, raio de dano limitado, observação contínua, *kill-switch*) é o controlo que o reforço pediria. Se a preparação falha, a aplicação volta a AP1 e a regra aplica-se. Os níveis não mudam, e os outros atributos continuam a desencadear o reforço.
 
 ---
 

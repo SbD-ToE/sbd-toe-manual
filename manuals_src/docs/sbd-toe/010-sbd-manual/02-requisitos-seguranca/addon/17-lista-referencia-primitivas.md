@@ -16,11 +16,11 @@ tags: [criptografia, ENC-003, ENC-010, primitivas, algoritmos, pós-quântica, a
 
 O [`ENC-003`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc) pede uma lista de primitivas aprovadas, documentada. Muitas organizações não têm uma, e uma equipa não deve ter de a inventar. Esta página dá um ponto de partida: a organização adopta-a tal como está, ou substitui-a pela sua, e diz qual das duas usa.
 
-O Manual não é autoridade sobre algoritmos. Esta lista resume, numa data, o que dizem as fontes de referência no fim da página. Quando divergirem desta página, prevalecem as fontes. A lista é revista pelo menos uma vez por ano e sempre que um aviso de criptoanálise a afecte, como o `ENC-003` pede.
+O Manual não é autoridade sobre algoritmos: esta lista resume, numa data, o que dizem as fontes de referência indicadas no fim da página, e quando as fontes divergirem dela são as fontes que prevalecem. A lista é revista pelo menos uma vez por ano e sempre que um aviso de criptoanálise a afecte, como o `ENC-003` pede.
 
 ## Classificar por função, não só por algoritmo {#classificar-por-função}
 
-A mesma primitiva pode ser proibida numa função e aceitável noutra. O MD5 não serve para verificar se um ficheiro foi adulterado por alguém, mas serve como chave de uma *cache*. A lista diz, para cada função de segurança, o que é aprovado, o que está a ser abandonado e o que é proibido.
+A mesma primitiva pode ser proibida numa função e aceitável noutra: por exemplo, o MD5 não serve para verificar se um ficheiro foi adulterado por alguém, mas serve como chave de uma *cache*. A lista diz, para cada função de segurança, o que é aprovado, o que está a ser abandonado e o que é proibido.
 
 Uma **função de segurança** é uma destas:
 - confidencialidade;
@@ -58,18 +58,11 @@ Por isso a lista não manda trocá-las já. Quando a informação que protegem t
 
 ## Uso sem função de segurança {#uso-sem-função-de-segurança}
 
-Fora de uma função de segurança, a proibição não se aplica. Os casos comuns são:
-- *checksum* contra corrupção acidental (transferência, disco);
-- chave de *cache*;
-- deduplicação;
-- ETag;
-- identificadores de conteúdo usados por ferramentas.
+Fora de uma função de segurança, a proibição não se aplica. Os casos comuns são o *checksum* contra corrupção acidental (transferência, disco), a chave de *cache*, a deduplicação, o ETag e os identificadores de conteúdo usados por ferramentas.
 
-Para que a revisão e o SAST o distingam do erro, o uso fica marcado no código:
-- **Onde a biblioteca o permite, por parâmetro.** Por exemplo, o argumento que algumas bibliotecas oferecem para declarar que o *hash* não tem uso de segurança.
-- **Nos outros casos, por um comentário** junto à chamada, com a razão.
+Para que a revisão e o SAST o distingam de um erro, o uso fica marcado no código: por parâmetro, onde a biblioteca o permite (por exemplo, o argumento que algumas bibliotecas oferecem para declarar que o *hash* não tem uso de segurança), e nos outros casos por um comentário junto à chamada, com a razão.
 
-O SAST trata a marca como falso positivo aprovado. Não é preciso excepção formal pela [Política 05](/sbd-toe/assets/policies/policy-gestao-excecoes): a marca é uma declaração verificável na revisão de código.
+O SAST trata a marca como falso positivo aprovado, sem ser preciso uma excepção formal pela [Política 05](/sbd-toe/assets/policies/policy-gestao-excecoes), porque a marca é uma declaração verificável na revisão de código.
 
 **Quando o uso muda de natureza.** Um uso marcado como sem função de segurança perde essa condição no momento em que passa a sustentar uma decisão de segurança. O caso típico é um *checksum* MD5 publicado ao lado de um ficheiro para detectar downloads corrompidos. Se o código passar a usar esse *checksum* para decidir se o ficheiro é de confiança antes de o executar, o MD5 está agora a proteger contra um adversário, e cai na proibição. A revisão de código pergunta, em cada uso marcado, se ainda é assim.
 
@@ -80,14 +73,11 @@ A transição pós-quântica é o caso mais visível, mas não é a única razã
 - **Agilidade criptográfica.** Quanto custa trocar um algoritmo ou um parâmetro, seja qual for a razão. É o ponto de troca do [`ENC-003`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc) e do padrão [«Ponto de troca criptográfico»](/sbd-toe/sbd-manual/arquitetura-segura/recomendacoes-avancadas#ponto-de-troca-criptografico).
 - **Resiliência criptográfica.** O que a aplicação faz no dia em que um mecanismo em uso cai sem aviso: um algoritmo partido, uma falha numa biblioteca, um gerador de valores aleatórios fraco. Inclui tratar a exposição que já aconteceu. É o incidente da [Política 32 §5.1](/sbd-toe/assets/policies/policy-irp#51-mecanismo-criptográfico-comprometido).
 
-As três ligam-se. A preparação trata de uma ameaça conhecida, com tempo para planear. A agilidade é o que permite responder depressa quando não há esse tempo: uma aplicação que troca o algoritmo por configuração responde num incidente em horas, e uma que o tem espalhado pelo código precisa de um projecto. Nenhuma das duas desfaz a exposição passada. A criptografia pós-quântica não protege o que já foi capturado, nem protege contra a próxima descoberta. Por isso a resiliência inclui avaliar o que ficou exposto e rever as decisões de confiança tomadas com o mecanismo que caiu.
+As três ligam-se entre si. A preparação trata de uma ameaça conhecida, com tempo para planear, e a agilidade é o que permite responder depressa quando não há esse tempo: uma aplicação que troca o algoritmo por configuração responde num incidente em horas, e uma que o tem espalhado pelo código precisa de um projecto. Nenhuma das duas desfaz a exposição passada, porque a criptografia pós-quântica não protege o que já foi capturado nem protege contra a próxima descoberta. Por isso a resiliência inclui avaliar o que ficou exposto e rever as decisões de confiança tomadas com o mecanismo que caiu.
 
 ## Exposição temporal e horizonte de planeamento {#exposição-temporal-e-horizonte-de-planeamento}
 
-Uma parte da informação que uma aplicação protege hoje tem de continuar protegida durante muitos anos. Exemplos:
-- dados de saúde;
-- segredos comerciais;
-- documentos assinados que têm de ser verificáveis no futuro.
+Uma parte da informação que uma aplicação protege hoje tem de continuar protegida durante muitos anos, como os dados de saúde, os segredos comerciais ou os documentos assinados que têm de ser verificáveis no futuro.
 
 Quem intercepta hoje tráfego cifrado com troca de chaves clássica pode guardá-lo e decifrá-lo quando houver um computador quântico capaz de o fazer. É o risco de «recolher agora, decifrar depois». O tempo durante o qual a confidencialidade tem de valer não é o prazo de retenção: os dados podem ser apagados da aplicação ao fim de um ano e continuar sensíveis, na cópia de quem os interceptou, durante décadas.
 
@@ -99,9 +89,9 @@ Um modelo simples ajuda a pensar nisto, a desigualdade de Mosca:
 - **Y** é o tempo que a migração demora;
 - **Z** é o tempo até a ameaça se tornar prática.
 
-Se a soma passar de Z, a aplicação já está atrasada. O Z é incerto e ninguém o conhece. Por isso o Manual não o fixa: usa-o só para explicar porque é que a migração começa antes de a ameaça existir.
+Se a soma passar de Z, a aplicação já está atrasada. Como ninguém sabe ao certo o valor de Z, o Manual não o fixa e usa-o só para explicar porque é que a migração começa antes de a ameaça existir.
 
-Para que a decisão seja praticável, o [`ENC-010`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc) usa um **horizonte de planeamento** em vez do Z. A organização declara o seu. Se não o declarou, vale o fim de 2030. É a data que o roteiro coordenado da UE fixa para concluir a transição nos casos de uso de risco elevado.
+Para que a decisão seja praticável, o [`ENC-010`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc) usa um **horizonte de planeamento** em vez do Z. A organização declara o seu e, se não o declarou, vale o fim de 2030, a data que o roteiro coordenado da UE fixa para concluir a transição nos casos de uso de risco elevado.
 
 Os marcos públicos conhecidos, à data desta revisão:
 
@@ -111,7 +101,7 @@ Os marcos públicos conhecidos, à data desta revisão:
 | NCSC (Reino Unido, Março de 2025) | Até 2028, objectivos, levantamento completo e plano inicial; até 2031, migrações prioritárias; até 2035, migração concluída em todos os sistemas |
 | NIST IR 8547 (versão final, Outubro de 2026) | Algoritmos de chave pública vulneráveis a computação quântica descontinuados depois de 2030 e proibidos nas normas do NIST depois de 2035 |
 
-Estes marcos são factos de planeamento, não previsões da ameaça. Usar RSA ou curvas elípticas não sobe, por si, o nível da aplicação: o que activa o `ENC-010` é a informação protegida ter de valer para lá do horizonte.
+Estes marcos servem para planear e não dizem quando a ameaça se torna prática. Usar RSA ou curvas elípticas não sobe, por si, o nível da aplicação: o que activa o `ENC-010` é a informação protegida ter de valer para lá do horizonte.
 
 ## Fontes de referência {#fontes-de-referência}
 

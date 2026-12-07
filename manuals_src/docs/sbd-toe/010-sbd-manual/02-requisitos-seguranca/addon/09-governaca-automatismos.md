@@ -28,7 +28,7 @@ Este anexo aplica-se sempre que, no processo de desenvolvimento, sejam utilizado
 - Ferramentas de geração automática de código, configurações ou testes;
 - Automatismos que produzam *artefactos executáveis* ou logicamente relevantes.
 
-Aplica-se também aos **agentes que executam acções**, no SDLC ou no produto: o modelo de autonomia A0–A4 e os `REQ-AGN` valem para os dois, e o mandato de cada agente segue a [Política 38](/sbd-toe/assets/policies/policy-mandates-agentes). O apetite ao risco ([abaixo](#apetite)) trata do processo de alteração da aplicação. Os requisitos próprios dos componentes de IA do produto continuam onde estão: `THR-008`, `ARC-014` (US-18 do Cap. 04), `ARC-015` (US-16 do Cap. 04), `DEP-011` a `DEP-014` e `OPS-011` a `OPS-014`; quando o sistema é regulado pelo AI Act, também pelo overlay regulatório (contexto CTX-AIA-RE).
+Aplica-se também aos agentes que executam acções, no SDLC ou no produto: o modelo de autonomia A0–A4 e os `REQ-AGN` valem para os dois, e o mandato de cada agente segue a [Política 38](/sbd-toe/assets/policies/policy-mandates-agentes). O apetite ao risco ([abaixo](#apetite)) trata do processo de alteração da aplicação. Os componentes de IA do produto regem-se também pelos seus requisitos próprios, `THR-008`, `ARC-014` (US-18 do Cap. 04), `ARC-015` (US-16 do Cap. 04), `DEP-011` a `DEP-014` e `OPS-011` a `OPS-014`, e, quando o sistema é regulado pelo AI Act, também pelo overlay regulatório (contexto CTX-AIA-RE).
 
 Não se aplica:
 - aos componentes de IA do produto que não executam acções (modelos sem uso de ferramentas), que se regem só pelos requisitos acima;
@@ -41,7 +41,7 @@ Não se aplica:
 As regras seguintes são **invariantes** no modelo SbD-ToE:
 
 1. **A responsabilidade é sempre humana**  
-   Nenhuma decisão técnica ou de segurança pode ser atribuída a uma ferramenta. A responsabilidade por cada decisão é sempre de uma pessoa identificada: uma ferramenta pode executar actos, nunca responder por eles. Onde a pessoa está no processo é o apetite ao risco declarado ([abaixo](#apetite)).
+   Nenhuma decisão técnica ou de segurança pode ser atribuída a uma ferramenta. A responsabilidade por cada decisão é sempre de uma pessoa identificada e nunca passa para a ferramenta que executa os actos. O ponto do processo em que essa pessoa intervém é definido pelo apetite ao risco declarado ([abaixo](#apetite)).
 
 2. **Output automatizado não é evidência**  
    Código, testes ou configurações geradas automaticamente **não constituem evidência de cumprimento** de requisitos.
@@ -194,25 +194,25 @@ O apetite não muda o nível da aplicação, nem os controlos que o nível exige
 | **AP2 — humano por amostragem e por excepção** | Revê uma amostra das alterações, todas as que caem numa classe sensível e todas as que falham um gate ou saem do mandato. Aprova a release | A revisão humana de cada alteração fora das classes sensíveis |
 | **AP3 — humano nos critérios e no mandato** | Aprova e revê periodicamente os critérios de verificação e de promoção, o mandato dos agentes e as classes sensíveis. Trata as excepções e os incidentes. Revê depois uma amostra | A revisão de cada alteração e a aprovação de cada release. A promoção faz-se por critérios determinísticos pré-aprovados, como na nota do `CIC-011` |
 
-O apetite declara-se **por aplicação e por classe de alteração**. Uma aplicação pode ter AP3 na lógica de negócio e AP1 em tudo o que é classe sensível.
+O apetite declara-se por aplicação e por classe de alteração. Uma aplicação pode ter AP3 na lógica de negócio e AP1 em tudo o que é classe sensível.
 
 ### Classes sensíveis {#apetite-classes-sensiveis}
 
-As alterações destas classes ficam **sempre em AP1**, seja qual for o apetite declarado:
+As alterações destas classes ficam sempre em AP1, seja qual for o apetite declarado:
 1. autenticação e autorização;
 2. criptografia;
 3. configuração de segurança, incluindo credenciais e segredos;
-4. dados pessoais, **quando a alteração muda o tratamento**: finalidade nova, categoria ou campo novo de dados pessoais, destinatário ou partilha nova, prazo de conservação, transferência. Uma alteração que só lê ou usa dados já tratados, nos termos já definidos, não entra nesta classe;
+4. dados pessoais, quando a alteração muda o tratamento: finalidade nova, categoria ou campo novo de dados pessoais, destinatário ou partilha nova, prazo de conservação, transferência. Uma alteração que só lê ou usa dados já tratados, nos termos já definidos, não entra nesta classe;
 5. infraestrutura como código com impacto em segurança: identidades e permissões (IAM), rede, e a destruição de recursos (`destroy`);
 6. integração externa nova ou fronteira de confiança nova, e cada nova versão da arquitectura;
-7. dependência nova, nunca antes aprovada, e actualização *major* de uma dependência. As actualizações *patch* e *minor* de dependências já aprovadas não entram aqui; seguem o apetite e a [Política 13](/sbd-toe/assets/policies/policy-atualizacao-automatica). A razão é concreta: os agentes propõem pacotes que não existem, e há quem os registe com código malicioso;
+7. dependência nova, nunca antes aprovada, e actualização *major* de uma dependência. As actualizações *patch* e *minor* de dependências já aprovadas não entram aqui; seguem o apetite e a [Política 13](/sbd-toe/assets/policies/policy-atualizacao-automatica). As dependências novas ficam nesta classe porque os agentes propõem pacotes que não existem, e há quem os registe com código malicioso;
 8. publicação de uma versão de um módulo de infraestrutura como código partilhado;
 9. os próprios critérios, gates e pipeline, e o mandato e os *guardrails* dos agentes;
 10. acções irreversíveis de facto: purga ou destruição de dados, publicação pública, destruição de recursos sem cópia. Uma acção que o *rollback* automático testado desfaz não é irreversível para este efeito.
 
 Na [Política 15 §2](/sbd-toe/assets/policies/policy-revisao-codigo#2-âmbito-e-obrigatoriedade), entram nas classes sensíveis as linhas da autenticação, autorização e sessões, dos dados (nos termos do ponto 4), da configuração de segurança, da infraestrutura como código com impacto em segurança, da integração externa nova, e as do pipeline, dos prompts e ficheiros de agente, da `tools_allowlist` e dos mandatos (ponto 9). A criptografia não tem linha própria nessa tabela; é classe sensível pelo ponto 2. A linha da lógica de negócio não entra. O `DEV-004` (revisão com checklist formal das alterações a componentes de segurança, autenticação, autorização ou dados sensíveis) aplica-se às classes sensíveis tal como aqui definidas.
 
-**Quem decide que uma alteração é sensível.** A classificação de cada alteração nas classes sensíveis é **determinística e feita pelo pipeline, nunca pela declaração do agente** que a escreveu. Um agente que se engana, ou que é manipulado, não pode pôr uma alteração de autenticação fora do AP1 só por dizer que é lógica de negócio. A regra usa sinais verificáveis, por exemplo:
+**Quem decide que uma alteração é sensível.** A classificação de cada alteração nas classes sensíveis é determinística e feita pelo pipeline, nunca pela declaração do agente que a escreveu. Um agente que se engana, ou que é manipulado, não pode pôr uma alteração de autenticação fora do AP1 só por dizer que é lógica de negócio. A regra usa sinais verificáveis, por exemplo:
 - os caminhos e os donos do código (um ficheiro de donos, como *code owners*, ou equivalente);
 - detectores no diff: ficheiros e símbolos de autenticação e autorização, de criptografia, de configuração de segurança, de IAM e rede; manifestos de dependências; módulos de IaC partilhados;
 - a ligação da alteração aos requisitos que afecta.
@@ -224,7 +224,7 @@ Três regras completam a classificação:
 
 ### Preparação exigida {#apetite-preparacao}
 
-O apetite declarado sem a preparação correspondente **não vale**. As condições são cumulativas: o AP3 exige tudo o que o AP2 exige, e mais.
+O apetite declarado sem a preparação correspondente não vale. As condições são cumulativas: o AP3 exige tudo o que o AP2 exige, e mais.
 
 | Condição | AP2 | AP3 | Referências |
 |---|---|---|---|
@@ -258,7 +258,7 @@ O registo revê-se em cada reclassificação, em cada incidente causado pela aut
 ### Invariantes {#apetite-invariantes}
 
 Nenhum grau de apetite altera o seguinte:
-1. **Há sempre uma pessoa responsável e identificável.** Os actos podem ser delegados numa ferramenta; a responsabilidade não.
+1. **Há sempre uma pessoa responsável e identificável.** Os actos podem ser delegados numa ferramenta, mas a responsabilidade fica com essa pessoa.
 2. **Os pisos regulatórios limitam o apetite.** Onde um regime exige um humano, o apetite não o retira. A supervisão humana do AI Act (art. 14.º) aplica-se aos sistemas de IA de risco elevado em utilização, isto é, ao produto; os agentes do produto continuam sujeitos a ela, em qualquer grau de apetite.
 3. **Há *kill-switch* sempre que um agente age sem humano no passo.** Obrigatório em AP2 e AP3, em qualquer nível, sempre que um agente age em produção ou promove sem humano. Em L1, recomendado só quando o agente corre fora de produção.
 4. **Aceitar risco, aprovar excepções e decidir incidentes são decisões humanas.** A automação nunca aceita risco por si.
@@ -276,13 +276,13 @@ Por isso, em todas as aplicações de entidades sujeitas ao DORA, o grau por omi
   - que quem aprova os critérios é independente de quem pede e de quem aplica a alteração, isto é, do agente e do seu *owner* (art. 17.º, n.º 1, al. b));
   - que os critérios pré-aprovados cumprem o teste e a aprovação dos sistemas antes da utilização e depois de manutenção (art. 16.º, n.º 2, do mesmo regulamento) e, no quadro simplificado, antes da primeira utilização e antes da introdução de alterações no ambiente de produção (art. 37.º, al. b)).
 
-Nas entidades do quadro simplificado (art. 16.º, n.º 1, do DORA), o art. 5.º do DORA e o art. 17.º do Regulamento Delegado (UE) 2024/1774 não se aplicam. O Manual aplica-lhes a mesma exigência **por escolha própria**, com base no art. 38.º, n.º 2, do mesmo regulamento, e a avaliação mostra então que os critérios cumprem o art. 37.º, al. b).
+Nas entidades do quadro simplificado (art. 16.º, n.º 1, do DORA), o art. 5.º do DORA e o art. 17.º do Regulamento Delegado (UE) 2024/1774 não se aplicam. O Manual aplica-lhes a mesma exigência por escolha própria, com base no art. 38.º, n.º 2, do mesmo regulamento, e a avaliação mostra então que os critérios cumprem o art. 37.º, al. b).
 
-É apetite, não proibição, e a responsabilidade fica onde o DORA a põe.
+O AP3 continua possível nestas entidades, com a avaliação, e a responsabilidade fica onde o DORA a põe.
 
 ### Como as regras do Manual se lêem com o apetite {#apetite-regras}
 
-Uma regra que põe um humano em cada acto descreve o AP1. Em AP2 e AP3 lê-se como diz este quadro. As classes sensíveis ficam sempre na regra de AP1. Em L3, onde a regra de AP1 pede dupla aprovação do acto, a aprovação dos critérios que o substituem em AP2 ou AP3 exige as mesmas duas pessoas.
+Uma regra que põe um humano em cada acto descreve o AP1; em AP2 e AP3 lê-se como indica o quadro seguinte, excepto nas classes sensíveis, que ficam sempre na regra de AP1. Em L3, onde a regra de AP1 pede dupla aprovação do acto, a aprovação dos critérios que o substituem em AP2 ou AP3 exige as mesmas duas pessoas.
 
 | Regra | Em AP2 | Em AP3 |
 |---|---|---|

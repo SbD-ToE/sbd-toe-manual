@@ -1002,11 +1002,11 @@ Como **Tech Lead**, com o **AppSec Engineer**, quero **que a equipa use só IDEs
 
 Uma parte do que a aplicação cifra ou assina hoje tem de continuar protegida durante muitos anos. Quem interceptar agora tráfego cifrado com troca de chaves clássica pode guardá-lo e decifrá-lo mais tarde, quando a computação quântica o permitir.
 
-**Contexto.** O [`ENC-010`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc) aplica-se em qualquer nível, por condição de facto: quando a aplicação usa troca de chaves ou assinaturas de chave pública vulneráveis a computação quântica para proteger informação que tem de valer para lá do horizonte de planeamento da organização (por omissão, o fim de 2030). Não sobe o nível da aplicação; pede uma avaliação registada e um plano. O tempo durante o qual a protecção tem de valer não é o prazo de retenção: dados apagados ao fim de um ano podem continuar sensíveis durante décadas na cópia de quem os interceptou ([modelo explicativo](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-referencia-primitivas#exposição-temporal-e-horizonte-de-planeamento)).
+**Contexto.** O [`ENC-010`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc) aplica-se em qualquer nível, por condição de facto: quando a aplicação usa troca de chaves ou assinaturas de chave pública vulneráveis a computação quântica para proteger informação que tem de valer para lá do horizonte de planeamento da organização (por omissão, o fim de 2030). Quando a condição se verifica, o requisito pede uma avaliação registada e um plano, sem alterar o nível da aplicação. O tempo durante o qual a protecção tem de valer não é o prazo de retenção: dados apagados ao fim de um ano podem continuar sensíveis durante décadas na cópia de quem os interceptou ([modelo explicativo](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-referencia-primitivas#exposição-temporal-e-horizonte-de-planeamento)).
 
 :::userstory
 **História.**
-Como **AppSec Engineer**, com o **Software Architect**, quero avaliar, com a informação da própria aplicação, se a criptografia que ela usa protege informação para lá do horizonte de planeamento e, se proteger, registar a avaliação e um plano de transição com dono e prazo, para que a migração comece a tempo e não por surpresa.
+Como **AppSec Engineer**, com o **Software Architect**, quero avaliar, com a informação da própria aplicação, se a criptografia que ela usa protege informação para lá do horizonte de planeamento e, se proteger, registar a avaliação e um plano de transição com dono e prazo, para que a migração comece a tempo.
 
 **Critérios de aceitação (BDD).**
 - **Dado** a classificação da aplicação ou a sua revisão

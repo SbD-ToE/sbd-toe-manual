@@ -885,13 +885,13 @@ Como **Arquitetos de Software** e **AppSec Engineer**, quero aplicar padrões ar
 
 ### US-19 - Troca delimitada de mecanismos criptográficos {#us-19}
 
-Um algoritmo que hoje é seguro vai um dia deixar de o ser. A pergunta de arquitectura é quanto custa trocá-lo: uma alteração num sítio, ou uma procura por todo o código.
+Um algoritmo que hoje é seguro vai um dia deixar de o ser, e a pergunta de arquitectura é quanto custa trocá-lo: se basta uma alteração num sítio ou se é preciso procurá-lo por todo o código.
 
-**Contexto.** O [`ENC-003`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc) pede, em L2 e L3, o ponto de troca de cada função criptográfica material identificado num ADR (`ARC-004`) e, em L3, a troca de algoritmo como alteração delimitada, demonstrada por teste. Trocar para uma troca de chaves ou uma assinatura pós-quântica não é só mudar um nome: mudam os tamanhos das chaves, das assinaturas e dos certificados, e às vezes o protocolo. O desenho que presume tamanhos fixos (colunas, cabeçalhos, *frames*, campos de *token*) é o que torna a troca cara.
+**Contexto.** O [`ENC-003`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc) pede, em L2 e L3, o ponto de troca de cada função criptográfica material identificado num ADR (`ARC-004`) e, em L3, a troca de algoritmo como alteração delimitada, demonstrada por teste. Passar para uma troca de chaves ou uma assinatura pós-quântica muda os tamanhos das chaves, das assinaturas e dos certificados, e às vezes o protocolo, por isso um desenho que presume tamanhos fixos (colunas, cabeçalhos, *frames*, campos de *token*) torna a troca cara.
 
 :::userstory
 **História.**
-Como **Software Architect**, com o **Developer**, quero que cada função criptográfica material tenha um ponto de troca identificado e, em L3, que a troca de algoritmo seja demonstrada por teste, incluindo as interfaces e os dados guardados que dependem dele, para que trocar um mecanismo seja uma alteração delimitada e não um projecto.
+Como **Software Architect**, com o **Developer**, quero que cada função criptográfica material tenha um ponto de troca identificado e, em L3, que a troca de algoritmo seja demonstrada por teste, incluindo as interfaces e os dados guardados que dependem dele, para que trocar um mecanismo seja uma alteração delimitada.
 
 **Critérios de aceitação (BDD).**
 - **Dado** uma aplicação L2 ou L3

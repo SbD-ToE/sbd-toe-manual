@@ -19,8 +19,8 @@ Garantir que cada vulnerabilidade identificada em componentes de terceiros tem u
 
 | Elemento                 | Exemplo                                      |
 |--------------------------|----------------------------------------------|
-| **Componente**           | `log4j:log4j-core@2.14.1`                     |
-| **Identificador SBOM**   | `purl:maven/log4j/log4j-core@2.14.1`         |
+| **Componente**           | `org.apache.logging.log4j:log4j-core@2.14.1`  |
+| **Identificador SBOM**   | `pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1` |
 | **Finding / CVE**        | `CVE-2021-44228`                             |
 | **Scanner / Relatório**  | `grype`, `snyk`, `OWASP DC`, etc.            |
 | **Artefacto afetado**    | `app-backend-1.2.5.jar`                      |
@@ -81,10 +81,10 @@ Garantir que cada vulnerabilidade identificada em componentes de terceiros tem u
 
 | Documento                   | Função na rastreabilidade                          |
 |-----------------------------|---------------------------------------------------------|
-| `01-inventario-sbom.md`     | Fonte de componentes por versão                        |
-| `02-analise-sca.md`         | Gera findings com referência a CVEs                   |
-| `04-integracao-ci-cd.md`    | Conecta findings ao artefacto e release                 |
-| `09-excecoes-e-aceitacao-risco.md` | Formaliza aceitação de findings se não forem corrigidos |
+| [`01-inventario-sbom.md`](./inventario-sbom) | Fonte de componentes por versão                        |
+| [`02-analise-sca.md`](./analise-sca) | Gera findings com referência a CVEs                   |
+| [`04-integracao-ci-cd.md`](./integracao-ci-cd) | Conecta findings ao artefacto e release                 |
+| [`09-excecoes-e-aceitacao-risco.md`](./excecoes-e-aceitacao-risco) | Formaliza aceitação de findings se não forem corrigidos |
 
 ---
 

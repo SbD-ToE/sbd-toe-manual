@@ -44,7 +44,7 @@ Um repositório é considerado confiável quando:
 3. O pacote é **cacheado localmente** para builds futuros.
 4. Todos os acessos são **auditados e rastreados**.
 
-> Esta abordagem reduz drasticamente a exposição a pacotes comprometidos.
+> Esta abordagem reduz a exposição a pacotes comprometidos, porque nenhum pacote entra no build sem passar pela fonte controlada.
 
 ---
 
@@ -70,10 +70,10 @@ Um repositório é considerado confiável quando:
 
 | Documento                   | Ligação com registos de origem                      |
 |-----------------------------|-----------------------------------------------------------|
-| `06-risco-supply-chain.md`  | Mitiga typosquatting e downloads de origem desconhecida  |
-| `04-integracao-ci-cd.md`    | Pipelines devem usar registos confiáveis apenas           |
-| `03-governanca-libs-terceiros.md` | Define quem aprova pacotes e quais podem ser replicados |
+| [`06-risco-supply-chain.md`](./risco-supply-chain) | Mitiga typosquatting e downloads de origem desconhecida  |
+| [`04-integracao-ci-cd.md`](./integracao-ci-cd) | Pipelines devem usar registos confiáveis apenas           |
+| [`03-governanca-libs-terceiros.md`](./governanca-libs-terceiros) | Define quem aprova pacotes e quais podem ser replicados |
 
 ---
 
-> 🔒 O uso de repositórios internos com fallback controlado é uma medida de segurança **estrutural**, não opcional. Deve ser parte da baseline de qualquer pipeline seguro.
+> 🔒 O uso de repositórios internos com fallback controlado é obrigatório a partir de L2 (`DEP-005`) e recomendado em L1.

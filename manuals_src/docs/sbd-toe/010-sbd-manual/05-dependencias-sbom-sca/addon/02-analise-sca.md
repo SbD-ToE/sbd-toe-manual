@@ -75,7 +75,7 @@ Assegurar que todas as dependências externas (diretas e transitivas) são anali
 
 Os findings devem ser triados com base em:
 
-- **Severidade**: CVSS > 7.0 = Crítico
+- **Severidade**: escala da [Política 19 §4.3](/sbd-toe/assets/policies/policy-estrategia-testes#43-slas-de-triagem-e-resolução): Crítico = CVSS ≥ 9,0; Elevado = CVSS 7,0–8,9; Médio = 4,0–6,9
 - **Exposição**: A aplicação é pública? A função afetada está acessível?
 - **Impacto**: Dados sensíveis ou ações críticas estão envolvidos?
 - **Mitigação alternativa**: Existe controle compensatório documentado?
@@ -102,9 +102,9 @@ Os findings devem ser triados com base em:
 
 | Documento                   | Ligação com SCA                                |
 |-----------------------------|-----------------------------------------------|
-| `01-inventario-sbom.md`     | Fonte de componentes a analisar               |
-| `04-integracao-ci-cd.md`    | Execução automatizada no pipeline              |
-| `08-rastreabilidade-vulnerabilidades.md` | Mapping entre finding, ação e release |
+| [`01-inventario-sbom.md`](./inventario-sbom) | Fonte de componentes a analisar               |
+| [`04-integracao-ci-cd.md`](./integracao-ci-cd) | Execução automatizada no pipeline              |
+| [`08-rastreabilidade-vulnerabilidades.md`](./rastreabilidade-vulnerabilidades) | Mapping entre finding, ação e release |
 
 ---
 

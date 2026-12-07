@@ -63,7 +63,7 @@ Localização sugerida: `/security/excecoes-sca.yaml` no repositório, ou sistem
 
 | Documento | Relação |
 |---|---|
-| `02-analise-sca.md` | Origem dos findings que podem originar excepção |
-| `04-integracao-ci-cd.md` | Verificação de validade das excepções no pipeline |
-| `08-rastreabilidade-vulnerabilidades.md` | Registo da decisão de aceitação de risco como estado final |
+| [`02-analise-sca.md`](./analise-sca) | Origem dos findings que podem originar excepção |
+| [`04-integracao-ci-cd.md`](./integracao-ci-cd) | Verificação de validade das excepções no pipeline |
+| [`08-rastreabilidade-vulnerabilidades.md`](./rastreabilidade-vulnerabilidades) | Registo da decisão de aceitação de risco como estado final |
 | Cap. 14 - `addon/12-processo-excecoes.md` | Processo canónico de gestão de excepções |

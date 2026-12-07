@@ -11,7 +11,7 @@ sidebar_position: 30
 
 Este anexo apresenta práticas de segurança reforçadas aplicáveis a contextos com requisitos elevados de maturidade, conformidade regulatória exigente (ex: NIS2, CRA, ISO 27001) ou aplicações críticas (ex: finanças, infraestruturas, defesa).
 
-> 📌 Estas recomendações não substituem os controlos principais, mas aumentam significativamente a visibilidade, confiabilidade e resiliência da cadeia de fornecimento.
+> 📌 Estas recomendações não substituem os controlos principais, mas aumentam a visibilidade, a confiabilidade e a resiliência da cadeia de fornecimento.
 
 ---
 
@@ -57,7 +57,7 @@ Este anexo apresenta práticas de segurança reforçadas aplicáveis a contextos
 
 ## 🧼 5. Remoção sistemática de código não utilizado (dependency hygiene) {#-5-remoção-sistemática-de-código-não-utilizado-dependency-hygiene}
 
-- Verificação periódica de pacotes não utilizados (ex: `depcheck`, `pip-check`, `npm-prune`)
+- Verificação periódica de pacotes não utilizados (ex: `depcheck`, `pip-check`, `npm prune`)
 - Foco em reduzir a superfície de ataque associada a código morto
 - Processo de aprovação reversa: tudo o que não for explicitamente necessário é removido
 

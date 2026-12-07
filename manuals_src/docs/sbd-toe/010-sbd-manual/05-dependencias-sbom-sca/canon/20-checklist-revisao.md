@@ -53,7 +53,7 @@ Serve como instrumento de verificação binária e auditável da **adoção prá
 * Os resultados podem ser rastreados por commit, por release ou por artefacto.
 * Cada item deve ser validado com **evidência objetiva** (ex: ficheiros `.sbom.json`, relatórios, comentários de PR, issues).
 
-> ⚠️ Em caso de resposta negativa, deve existir exceção formal aprovada e documentada conforme o modelo de exceções do capítulo.
+> ⚠️ Em caso de resposta negativa num item que o nível da aplicação exige, deve existir exceção formal aprovada e documentada conforme o modelo de exceções do capítulo.
 
 ---
 

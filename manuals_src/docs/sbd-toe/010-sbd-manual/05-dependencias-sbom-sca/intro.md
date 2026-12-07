@@ -43,7 +43,7 @@ Focam-se em assegurar que:
 > Este capítulo prescreve práticas explícitas para **definir fronteiras de inventário, detetar desvios e governar dependências não-intencionais**, assegurando controlo efetivo da cadeia de fornecimento de software.
 
 Ligação a outros capítulos:
-- **Cap. 02 - Requisitos de Segurança** (REQ-DEP-xxx),
+- **Cap. 02 - Requisitos de Segurança** (catálogo base; os requisitos `DEP-*` são deste capítulo),
 - **Cap. 07 - CI/CD Seguro** (pipelines e gates),
 - **Cap. 09 - Containers** (imagens como artefactos de supply chain),
 - **Cap. 14 - Governança** (exigências a fornecedores).
@@ -80,7 +80,7 @@ Ligação a outros capítulos:
 
 - Configurar *package managers* para usarem **apenas** repositórios internos.  
 - Gerar **SBOM** em cada build (CycloneDX/SPDX); arquivar.  
-- Integrar **SCA** com bloqueio automático para CVEs críticos (limiares por Lx).  
+- Integrar **SCA** com bloqueio automático para CVEs de severidade crítica e elevada em todos os níveis, e também média em L3 (`DEP-002`).  
 - Formalizar **exceções** (ex.: `excecoes.yaml`) e rever periodicamente.  
 - Ativar **bots de atualização** com:
   - análise de *semver*, *release notes* e *diffs*,
@@ -135,7 +135,7 @@ Ligação a outros capítulos:
 | Exceções                      | Simples                    | Formais + revisão periódica                 | Formais + validação executiva                    |
 | Repositório interno           | Recomendado                | Obrigatório                                 | Obrigatório + assinatura/verificação              |
 | Bibliotecas copiadas locais   | Proibidas (política)       | Auditoria periódica                         | Enforcement em CI/CD                              |
-| **Bots de atualização**       | Opcional                   | Ativos com auto‑PR e *no‑impact merge*      | Ativos + *impact analysis* + *canary* + *gates*  |
+| **Bots de atualização**       | Recomendado                | Ativos com auto‑PR e *no‑impact merge*      | Ativos + *impact analysis* + *canary* + *gates*  |
 
 ---
 
@@ -143,11 +143,11 @@ Ligação a outros capítulos:
 
 | Política                          | Obrigatória | Aplicação              | Conteúdo mínimo esperado                                  |
 |----------------------------------|-------------|------------------------|-----------------------------------------------------------|
-| [Política de Dependências](/sbd-toe/assets/policies/policy-dependencias)         | Sim         | Todos os projetos      | Critérios de aprovação, *pinning*, bloqueio externo       |
+| [Política de Gestão de Dependências](/sbd-toe/assets/policies/policy-dependencias)         | Sim         | Todos os projetos      | Critérios de aprovação, *pinning*, bloqueio externo       |
 | [Política de SBOM](/sbd-toe/assets/policies/policy-sbom)                 | Sim         | Todos os builds        | CycloneDX/SPDX, versionamento, retenção                   |
-| [Política de Exceções a CVEs](/sbd-toe/assets/policies/policy-excecoes-cve)      | Sim         | Projetos críticos      | Justificação, prazo, mitigação compensatória              |
-| [Política de Dependências — Bibliotecas Locais](/sbd-toe/assets/policies/policy-dependencias)   | Sim         | Todos os repositórios  | Proibição de JS/PHP/DLL/JAR locais fora de *package manager* |
+| [Política de Exceções a CVEs](/sbd-toe/assets/policies/policy-excecoes-cve)      | Sim         | Todos os projetos, com alçadas por nível desde L1 | Justificação, prazo, mitigação compensatória              |
+| [Política de Gestão de Dependências, §5 — Proibição de bibliotecas locais](/sbd-toe/assets/policies/policy-dependencias#5-proibição-de-bibliotecas-locais)   | Sim         | Todos os repositórios  | Proibição de JS/PHP/DLL/JAR locais fora de *package manager* |
 | [Política de Atualização Automática de Dependências](/sbd-toe/assets/policies/policy-atualizacao-automatica) | Sim   | L2–L3                   | Bots ativos, *impact analysis*, critérios de *auto‑merge*, *handoff* humano |
-| [Política de Gestão de Exceções](/sbd-toe/assets/policies/policy-gestao-excecoes) | ⚠️ Opcional | Todos os projetos | Processo formal de exceção a requisitos de supply chain: justificação, prazo e aprovação |
+| [Política de Gestão de Exceções de Segurança](/sbd-toe/assets/policies/policy-gestao-excecoes) | Sim | Todos os projetos, sempre que há exceção | Processo formal de exceção a requisitos de supply chain: justificação, prazo e aprovação |
 
 Na versão impressa, consultar o **Anexo de Políticas do Manual**, onde estas políticas estão consolidadas transversalmente.

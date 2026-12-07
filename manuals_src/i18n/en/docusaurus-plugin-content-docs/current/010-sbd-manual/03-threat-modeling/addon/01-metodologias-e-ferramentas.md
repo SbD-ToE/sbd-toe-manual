@@ -6,16 +6,16 @@ tags: [stride, pasta, linddun, ferramentas, tooling, metodologias]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/03-threat-modeling/addon/01-metodologias-e-ferramentas.md
-  source_sha256: ca3597a3d65993cb3dd391d9f4e3f07e1e7cf8e782332101a0259317250079af
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
-  target_sha256: 2dc51c9be5b2b616f3b9014787c7aaabd86f4e1e7dccadd143c606aef1b570da
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
+  source_sha256: 927847d3917898616dd6b866deee544f625a6d226f7c58950521ca49318b4f42
+  source_commit: 4f2546416206eca7f725f6aa11413bd5cbd8e8b8
+  target_sha256: 5060ba5027cec45708c9f91d32f40304c8966b83d66bd1d21d1c4c84de54787b
+  engine: claude-opus-5-5
+  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [atlas_defense_evasion, avaliacao, chapter_role, eu_ai_training_data, framework_source_corpus, llm, maturity, mcp, microsoft_threat_modeling_tool, owasp_threat_modeling_cheat_sheet, plain_rag, practitioner_manual, slug_threat_modeling, threat, traceability, validation_evaluation]
   glossary_sha256: 396bd172c31ec160bc4b803ed4a776cd8ab5f9837eee69897f1cf1ee0b8c58be
-  translated_at: 2026-09-25T20:17:26Z
-  stamped_at: 2026-09-26T18:33:16Z
+  translated_at: 2026-12-07T13:20:34Z
+  stamped_at: 2026-12-07T13:20:34Z
   reviewed_by: null
 ---
 
@@ -130,7 +130,7 @@ MITRE ATLAS organises adversarial threats to AI systems into **tactics** (attack
 - **Prompt Injection** (`AML.T0051.001` Indirect / `AML.T0093` via Public-Facing App) — the adversary injects prompts through data channels ingested by the LLM (websites, databases, files) to manipulate the model's behaviour
 - **AI Model Manipulation** (`AML.T0018` Manipulate AI Model / `AML.T0018.000` Poison AI Model) — direct modification of the model's weights or architecture
 - **Training Data Poisoning** (`AML.T0019` Publish Poisoned Datasets / `AML.T0020` Poison Training Data) — corrupting training data to induce malicious behaviour or degrade accuracy
-- **AI Supply Chain Compromise** (`AML.T0109` AI Supply Chain Rug Pull / `AML.T0110` AI Agent Tool Poisoning) — distributing malicious AI artefacts through legitimate channels (model registries, MCP tools)
+- **Supply Chain Compromise** (`AML.T0010`, with `AML.T0109` AI Supply Chain Rug Pull and `AML.T0110` AI Agent Tool Poisoning) — distributing malicious AI artefacts through legitimate channels (model registries, MCP tools, agent *skills*)
 - **Exfiltration via AI Agent Tool Invocation** (`AML.T0086`) — using the AI agent's write capabilities to exfiltrate data
 
 The ATLAS IDs (`AML.*`) referenced above are canonical, navigable identifiers for technical analysis; each corresponds to a traceable item in this chapter's [Chapter 25 — Traceability](../canon/25-rastreabilidade.md).
@@ -154,7 +154,7 @@ In any architecture with agent + tool use, at least five distinct participants a
 
 ```mermaid
 flowchart LR
-    H["👤 Humano<br/>(operador)"] -->|"objectivo / prompt"| C["🖥️ Cliente AI<br/>(Claude Code, Cursor, IDE)"]
+    H["👤 Humano<br/>(operador)"] -->|"objectivo / prompt"| C["🖥️ Cliente AI<br/>(assistente de código, IDE)"]
     C -->|"context + history"| M["🧠 Modelo LLM<br/>(provider externo)"]
     M -->|"tool call request"| MS["🔌 MCP Server / Tool Runtime"]
     MS -->|"executa"| T["🛠️ Tool<br/>(gh, kubectl, fs, db, …)"]
@@ -189,6 +189,9 @@ The IDs used are MITRE ATLAS (`AML.*`) and OWASP LLM Top 10 2025 (`LLM*-2025`); 
 | LLM meta-prompt extraction | `AML.T0061` · LLM07-2025 | Inference | Ch. 04 — output filtering against system prompt exfiltration; assume the system prompt is public |
 | LLM jailbreak (multi-turn social) | `AML.T0054` | Inference | Ch. 10 — regression eval suites; continuous red-teaming |
 | AI supply chain "rug pull" (model/tool changes silently) | `AML.T0109` | Agentic · (Tool) | Ch. 05 — provider pinning + AI BOM; Ch. 12 — drift detection |
+| Poisoning of the agent's memory or context (malicious content stored in memory across sessions or in a conversation, which comes back into the context later) | `AML.T0080` (`.000` Memory, `.001` Thread) · OWASP ASI06 | Inference · memory | Ch. 04 — [agent knowledge sources](/sbd-toe/sbd-manual/arquitetura-segura/recomendacoes-avancadas#rag-patterns); [`ARC-014`](/sbd-toe/sbd-manual/arquitetura-segura/addon/catalogo-requisitos-arquitetura#arc-014) (memory across sessions) |
+| Third-party *skill* or MCP server that is malicious or altered after approval | `AML.T0110` · `AML.T0115.002` · OWASP ASI04 | Agentic | Ch. 02 — `IDE-004`/`IDE-005` and [Policy 16 §5.1](/sbd-toe/assets/policies/policy-uso-ferramentas-apoio#51-servidores-mcp-e-skills-no-posto-do-programador) (developer workstation); Ch. 05 — `DEP-011` and Policy 39 (product agents) |
+| Poisoning of an index or a knowledge graph used in retrieval, including injected relations that change answers about untouched entities | `AML.T0070` · LLM04-2025 · LLM08-2025 | Inference (via retrieval) | Ch. 04 — [agent knowledge sources](/sbd-toe/sbd-manual/arquitetura-segura/recomendacoes-avancadas#rag-patterns) |
 
 > 💡 When the agent is part of the product shipped to the customer (and not merely an internal operator), the AI Act requirements additionally apply — see the [AI Act cross-check](/sbd-toe/cross-check-normativo/ai-act/intro) and the [convergence with the CRA](/sbd-toe/cross-check-normativo/ai-act/convergencia-cra).
 

@@ -1218,9 +1218,21 @@
   "paineis.capitulo.vazio": {
     "message": "No in-scope obligation in the cross-check matrices cites this chapter."
   },
-  "paineis.capitulo.lead": {
-    "message": "In-scope obligations in the cross-check matrices that cite a requirement, user story or page of this chapter ({diretas}), and those that only reach this chapter through a policy listed under “Relevant policies” ({via}). Each name opens the regulation page already filtered by this chapter.",
-    "description": "Intro de capítulo, bloco das obrigações regulatórias: o parágrafo de abertura, com os totais"
+  "paineis.capitulo.leadDiretas": {
+    "message": "{n} in-scope obligation in the cross-check matrices directly cites a requirement, user story or page of this chapter|{n} in-scope obligations in the cross-check matrices directly cite a requirement, user story or page of this chapter",
+    "description": "Intro de capítulo, bloco das obrigações regulatórias: as obrigações directas (singular|plural), sem ponto final"
+  },
+  "paineis.capitulo.leadSemDiretas": {
+    "message": "No in-scope obligation in the cross-check matrices directly cites this chapter",
+    "description": "Intro de capítulo, bloco das obrigações regulatórias: quando não há obrigações directas, sem ponto final"
+  },
+  "paineis.capitulo.leadVia": {
+    "message": "{n} reaches it only through a policy listed under “Relevant policies”|{n} reach it only through a policy listed under “Relevant policies”",
+    "description": "Intro de capítulo, bloco das obrigações regulatórias: as obrigações via política (singular|plural), a seguir a «;»"
+  },
+  "paineis.capitulo.leadFiltro": {
+    "message": "Each name opens the regulation page already filtered by this chapter.",
+    "description": "Intro de capítulo, bloco das obrigações regulatórias: a frase final do parágrafo de abertura"
   },
   "paineis.capitulo.regulamento": {
     "message": "Regulation"

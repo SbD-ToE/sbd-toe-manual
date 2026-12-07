@@ -7,16 +7,16 @@ genia: us-format-normalization
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/06-desenvolvimento-seguro/aplicacao-lifecycle.md
-  source_sha256: 25e3b6bac7ad382f3cf51fecc7cd5143c77222654ab259bec13be778755587c9
-  source_commit: 1859b923f6fcd88feceb1d91d9e3b07fed66d6e5
-  target_sha256: 3fd9b0993fbc9b45b31d2aa437b9bbda5e8980ecd1c911ed15ed44e0d08ece26
+  source_sha256: d136e140ca12221d36fade9dbb3767043f3afe099eb32d79a0abb9de7a59308f
+  source_commit: 81ac233344eb044723fc8f3b84dd0c47b4b3028e
+  target_sha256: 9947f2826efd590f37111515a86678ee5011de6da36b458f6e47f6d14371825c
   engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, audit_trail, chapter_role, como_fazer, cra_support_period, cycle_iteration, discipline, eu_placing_on_market, eu_startups, framework_source_corpus, lifecycle_phase, mapping, practitioner_manual, provenance, requirement_runtime, risk_level, role_tech_lead, sbdtoe_sbd, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 02780acf6c9375a5023b945133fc0a158f822c2702f3cdbd93b5718e67e49a3a
-  translated_at: 2026-12-07T11:27:40Z
-  stamped_at: 2026-12-07T11:27:40Z
+  translated_at: 2026-12-07T13:20:40Z
+  stamped_at: 2026-12-07T13:20:40Z
   reviewed_by: null
 ---
 
@@ -721,7 +721,7 @@ As a **Scrum Master / Team Lead** and an **AppSec Engineer**, I want to **view a
 
 The files that configure assistants and the outputs they return are treated as code: versioned, reviewed and validated.  
 
-**Context.** The *system prompts*, *skill files* (`.claude/skills/*.md`), *agent files*, `.cursorrules` and `.github/copilot-instructions.md` decide what the assistant knows and which *tools* it may invoke; if they change without review, the operational behaviour changes without a trace. Symmetrically, when a model's structured output feeds a *tool call*, a record or an automated decision, its format and semantics have to be validated server-side before being consumed. Both artefacts frequently escape the discipline of *secure development*.  
+**Context.** The *system prompts*, *skill files*, *agent files* and the assistants' rules and instructions files (for example, `.claude/skills/*.md`, `.cursorrules` or `.github/copilot-instructions.md`) decide what the assistant knows and which *tools* it may invoke; if they change without review, the operational behaviour changes without a trace. Symmetrically, when a model's structured output feeds a *tool call*, a record or an automated decision, its format and semantics have to be validated server-side before being consumed. Both artefacts frequently escape the discipline of *secure development*.  
 
 :::userstory
 **Story.**   

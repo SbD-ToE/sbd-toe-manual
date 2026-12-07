@@ -10,6 +10,7 @@ import Link from '@docusaurus/Link';
 import {translate} from '@docusaurus/Translate';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import {usePluginData} from '@docusaurus/useGlobalData';
+import {usePluralForm} from '@docusaurus/theme-common';
 import {useDoc, useDocsSidebar} from '@docusaurus/plugin-content-docs/client';
 
 type Bilingue = {pt: string; en: string};
@@ -303,6 +304,7 @@ export function ObrigacoesCapitulo({cap}: {cap: string}): ReactNode {
     .filter((l) => l.diretas + l.via > 0);
   const diretas = linhas.reduce((s, l) => s + l.diretas, 0);
   const via = linhas.reduce((s, l) => s + l.via, 0);
+  const {selectMessage} = usePluralForm();
   if (!linhas.length) {
     return (
       <p className="sl-capb-vazio">
@@ -313,15 +315,45 @@ export function ObrigacoesCapitulo({cap}: {cap: string}): ReactNode {
   return (
     <>
       <p>
-        {translate(
-          {
-            id: 'paineis.capitulo.lead',
-            message:
-              'Obrigações dentro do âmbito das matrizes do cross-check que citam um requisito, uma user story ou uma página deste capítulo ({diretas}), e as que só chegam a este capítulo por uma política das «Políticas relevantes» ({via}). Cada nome abre a página do regulamento já filtrada por este capítulo.',
-            description: 'Intro de capítulo, bloco das obrigações regulatórias: o parágrafo de abertura, com os totais',
-          },
-          {diretas: num(diretas), via: num(via)},
-        )}
+        {/* os totais vão no texto, por extenso, e a parte da política sai quando é 0 (a coluna também) */}
+        {diretas > 0
+          ? selectMessage(
+              diretas,
+              translate(
+                {
+                  id: 'paineis.capitulo.leadDiretas',
+                  message:
+                    '{n} obrigação dentro do âmbito das matrizes do cross-check cita directamente um requisito, uma user story ou uma página deste capítulo|{n} obrigações dentro do âmbito das matrizes do cross-check citam directamente um requisito, uma user story ou uma página deste capítulo',
+                  description: 'Intro de capítulo, bloco das obrigações regulatórias: as obrigações directas (singular|plural), sem ponto final',
+                },
+                {n: num(diretas)},
+              ),
+            )
+          : translate({
+              id: 'paineis.capitulo.leadSemDiretas',
+              message: 'Nenhuma obrigação dentro do âmbito das matrizes do cross-check cita directamente este capítulo',
+              description: 'Intro de capítulo, bloco das obrigações regulatórias: quando não há obrigações directas, sem ponto final',
+            })}
+        {via > 0 &&
+          '; ' +
+            selectMessage(
+              via,
+              translate(
+                {
+                  id: 'paineis.capitulo.leadVia',
+                  message:
+                    '{n} chega-lhe só através de uma política das «Políticas relevantes»|{n} chegam-lhe só através de uma política das «Políticas relevantes»',
+                  description: 'Intro de capítulo, bloco das obrigações regulatórias: as obrigações via política (singular|plural), a seguir a «;»',
+                },
+                {n: num(via)},
+              ),
+            )}
+        {'. '}
+        {translate({
+          id: 'paineis.capitulo.leadFiltro',
+          message: 'Cada nome abre a página do regulamento já filtrada por este capítulo.',
+          description: 'Intro de capítulo, bloco das obrigações regulatórias: a frase final do parágrafo de abertura',
+        })}
       </p>
       <div className="sl-capb-tabw">
         <table className="sl-capb-tab" role="table">
@@ -330,7 +362,7 @@ export function ObrigacoesCapitulo({cap}: {cap: string}): ReactNode {
               <th scope="col" role="columnheader">{translate({id: 'paineis.capitulo.regulamento', message: 'Regulamento'})}</th>
               <th scope="col" role="columnheader" className="sl-capb-forca">{translate({id: 'paineis.capitulo.porForca', message: 'Por força (diretas)'})}</th>
               <th scope="col" role="columnheader" className="sl-capb-n">{translate({id: 'paineis.capitulo.diretas', message: 'Diretas'})}</th>
-              <th scope="col" role="columnheader" className="sl-capb-n">{translate({id: 'paineis.capitulo.via', message: 'Via política'})}</th>
+              {via > 0 && <th scope="col" role="columnheader" className="sl-capb-n">{translate({id: 'paineis.capitulo.via', message: 'Via política'})}</th>}
             </tr>
           </thead>
           <tbody role="rowgroup">
@@ -348,7 +380,7 @@ export function ObrigacoesCapitulo({cap}: {cap: string}): ReactNode {
                     <span className="sl-capb-nums" aria-hidden={n > 0 ? 'true' : undefined}>{n > 0 ? resumo : '—'}</span>
                   </td>
                   <td role="cell" className="sl-capb-n">{num(n)}</td>
-                  <td role="cell" className="sl-capb-n">{num(v)}</td>
+                  {via > 0 && <td role="cell" className="sl-capb-n">{num(v)}</td>}
                 </tr>
               );
             })}

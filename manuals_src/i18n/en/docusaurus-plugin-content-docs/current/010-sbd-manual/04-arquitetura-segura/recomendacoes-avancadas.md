@@ -7,16 +7,16 @@ sidebar_position: 30
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/04-arquitetura-segura/recomendacoes-avancadas.md
-  source_sha256: b0e09c55da9294d18e3060e57a86f4ea44dc2360f4cb6a9e48b4acfce5f1e173
-  source_commit: 1859b923f6fcd88feceb1d91d9e3b07fed66d6e5
-  target_sha256: af9a5650afa84437502296ba21375a9cda816b3877232044fe28b47838bbf903
+  source_sha256: a8e8240ea6270d7d1b86cda64322f8715cdaa11e63390c176f697880fcc76997
+  source_commit: 69b545bf05499687ff04cb21eb4e2760af095055
+  target_sha256: 9befe52d61c13333f41fd09198a39d68c25e511c10ca1adbd9d04551ec730d75
   engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
-  glossary_keys: [avaliacao, chapter_role, cycle_iteration, esquema_regime, eu_ai_high_risk_system, eu_ai_system, framework_source_corpus, layer, llm, maturity, mcp, plain_rag, practitioner_manual, provenance, requirement_runtime, slug_threat_modeling, threat, validation_evaluation, verificacao_check, verification_taxonomy]
-  glossary_sha256: 509a7198cb2df34ed91b1b1d0966a36ee5ef814620e1619860155eeaf6d060b8
-  translated_at: 2026-12-07T11:27:36Z
-  stamped_at: 2026-12-07T11:27:36Z
+  glossary_keys: [avaliacao, chapter_role, cycle_iteration, esquema_regime, eu_ai_high_risk_system, eu_ai_system, framework_source_corpus, layer, llm, maturity, mcp, plain_rag, practitioner_manual, provenance, requirement_runtime, schema, slug_threat_modeling, threat, validation_evaluation, verificacao_check, verification_taxonomy]
+  glossary_sha256: 5e1cd5bb85d7742096213f539eec1686878bba7fae44fbe28d10e5d987ea1f14
+  translated_at: 2026-12-07T14:12:09Z
+  stamped_at: 2026-12-07T14:12:09Z
   reviewed_by: null
 ---
 
@@ -162,11 +162,56 @@ These events feed directly into the Ch. 12 observability (landing in v1.6.0 — 
 
 > 🧭 Everything described in this section is a specialisation of what is already practised for traditional non-human identities. If the team already has maturity in OIDC + minimum scope + audit per invocation, all it lacks is to recognise the agent as one more *principal* passing through the same sieve — and to add *intent declaration* and an exercised *kill-switch*, which are the two genuinely new pieces.
 
-### Patterns for RAG systems (*Retrieval-Augmented Generation*) {#rag-patterns}
+### Agent knowledge sources {#rag-patterns}
 
-RAG is today the dominant architecture in production LLM applications — the model receives, in addition to the user's *prompt*, content retrieved from an external source (document base, vector DB, corporate *knowledge base*) that enriches the context. The operational advantage is clear: answers based on the organisation's current information without retraining the model. The price is that **the `inference-time` boundary ceases to be a single one** — there are now two distinct entries into the model context, with very different degrees of trust, and both deserve treatment as *user-untrusted*.
+A model receives in its context, besides the user's request and the *system prompt*, content that comes from other sources: documents retrieved from a vector index (RAG), facts and relations from a knowledge graph, the memory the agent itself stored in earlier sessions, the instructions and files of a *skill*, and the responses of the tools it invokes. Any of these sources can change the model's behaviour as much as the user's text, and it arrives through a channel that looks internal. That is why the Manual treats them all with a single trust boundary, that of retrieved content (`retrieved_context`), and with the same controls, to which each type of source adds what is specific to it. External sources group the threat in the same way: the OWASP as *Memory & Context Poisoning* (ASI06) and MITRE ATLAS as `AML.T0080` AI Agent Context Poisoning.
 
-This section complements what has already been said about [trust zones in AI/ML architectures](#ai-ml) and [boundary controls for prompt injection](#boundary-controls-para-prompt-injection), with the operational specialisation for RAG.
+This section complements the [trust zones in AI/ML architectures](#ai-ml) and the [boundary controls for prompt injection](#boundary-controls-para-prompt-injection).
+
+The diagram shows the single boundary: the request and the instructions enter the context through their own channel, and everything that comes from the knowledge sources passes through the same boundary, with provenance, integrity and authorisation at retrieval, and enters as untrusted content. The agent itself writes to memory and receives the responses of the tools it invokes, which is why those sources also pass through the boundary.
+
+```mermaid
+flowchart LR
+  subgraph F["Fontes de conhecimento"]
+    direction TB
+    f1["Índice vectorial (RAG)"]
+    f2["Grafo de conhecimento"]
+    f3["Memória entre sessões"]
+    f4["Skills e ficheiros de instruções"]
+    f5["Respostas de ferramentas"]
+  end
+  F --> B{{"Fronteira única:<br/>proveniência, integridade,<br/>autorização na recuperação"}}
+  B --> C["Contexto do modelo:<br/>conteúdo não confiável,<br/>separado das instruções"]
+  U["Pedido do utilizador"] --> C
+  S["System prompt e instruções"] --> C
+  C --> A["Agente"]
+  A -->|"escreve"| f3
+  A -->|"invoca ferramentas"| f5
+```
+
+#### The controls common to all sources {#fontes-conhecimento-controlos}
+
+- **Untrusted content by design.** What comes from a knowledge source enters the context separate from the instructions (`system` / `user` / `retrieved_context`), never concatenated with them, and cannot widen what the agent is authorised to do.
+- **Provenance.** Each part of the context has an identifiable origin, which is recorded for audit and makes it possible to tell instruction from data.
+- **Integrity of what enters the source.** Ingestion is curated, who may write to each source is defined, and the integrity of the content is verified (for example, by a *hash* over the original).
+- **Authorisation at the point of retrieval.** Retrieval respects the permissions of whoever is asking, and a context does not carry data from another task, another user or another customer.
+- **Adversarial evaluation.** The *eval suite* includes, for each type of source in use, cases with poisoned content that the system must neutralise ([Ch. 10 §C5](/sbd-toe/sbd-manual/testes-seguranca/addon/ia-nos-testes#c5-eval-suites)).
+
+#### What each source adds {#fontes-conhecimento-por-tipo}
+
+| Source | What is specific to it | Specific controls |
+|---|---|---|
+| **Vector index (RAG)** | Ingested documents that may carry hidden instructions; *embeddings* and *retriever* as new components | The following subsections |
+| **Knowledge graph** | Poisoning can be relational: an injected relation changes the answers about entities that were never touched. Entity and relation extraction done by a model is a new source of error and manipulation | Authorisation per node and per relation, not only per document; provenance of each relation; validation of the extraction; questions about neighbouring entities in the *eval suite*. Graph security in retrieval is not yet mature practice, so these controls stand as guidance |
+| **Memory across sessions** | The agent itself writes to memory, often from untrusted content, and what is stored there comes back into the context in other sessions | Memory as a data store (`ARC-014`): controlled writing with recorded origin, isolation per user, task and customer, defined retention and deletion, personal data handled as in the application |
+| ***Skills* and instruction files** | Instructions the agent follows and, often, *scripts* it runs | Reviewed as code and with a pinned version ([Ch. 06 §prompts-como-codigo](/sbd-toe/sbd-manual/desenvolvimento-seguro/addon/genia-e-seguranca#prompts-como-codigo)); those of the product in the AI inventory (`DEP-011`, [Policy 39](/sbd-toe/assets/policies/policy-ai-bom-supply-chain)) |
+| **Tool responses and descriptions** | What an MCP server or a tool returns, and the tool's own description, is controlled by whoever provides it | Descriptions and results treated as untrusted, unless from a trusted server, as the MCP specification requires; validation of the response schema; tools on the mandate's *allowlist* ([`ARC-015`](/sbd-toe/sbd-manual/arquitetura-segura/addon/catalogo-requisitos-arquitetura#arc-015)) |
+
+#### Context management {#gestao-contexto}
+
+What enters the context should be what the task needs. Personal and confidential data follow the minimisation in [Policy 18 §10](/sbd-toe/assets/policies/policy-gestao-segredos). An agent session does not carry data from one task, user or customer to another, and in a multi-customer system that isolation is the application's access control applied to the context. The same holds for inference *caches* shared across requests, which must not serve one customer's data to another ([*self-hosted* inference](/sbd-toe/sbd-manual/containers-imagens/addon/self-hosted-inference)). The provenance of each part of the context, above, is what makes it possible to reconstruct later what the model saw when it decided.
+
+Vector RAG is the most common and most studied case. The following subsections detail it.
 
 #### What changes in RAG {#o-que-muda-em-rag}
 
@@ -180,7 +225,7 @@ This section complements what has already been said about [trust zones in AI/ML 
 
 #### Architectural patterns for secure RAG {#padrões-arquitectónicos-para-rag-seguro}
 
-- **Treat *retrieved content* as *user-untrusted* by design** — in RAG, the retrieved document enters the model context as if it were user text. The control from the [boundary controls for prompt injection](#boundary-controls-para-prompt-injection) section applies literally: canonical `system` / `user` / `retrieved_context` separation when the model supports it (Anthropic *documents* parameter, OpenAI *tool messages*) — no *string concatenation*. Where the model does not distinguish structurally, isolate with *delimiters* + *prompt hardening* in the *system prompt*.
+- **Treat *retrieved content* as *user-untrusted* by design** — in RAG, the retrieved document enters the model context as if it were user text. The control from the [boundary controls for prompt injection](#boundary-controls-para-prompt-injection) section applies literally: canonical `system` / `user` / `retrieved_context` separation when the model supports it (for example, a dedicated field for documents or for tool messages in the model's API) — no *string concatenation*. Where the model does not distinguish structurally, isolate with *delimiters* + *prompt hardening* in the *system prompt*.
 - **Ingestion curation** — documents ingested into the corpus go through a curation *pipeline*: origin validation, *content scanning* for known adversarial patterns (LLM01-2025 *indirect prompt injection* patterns), sensitivity classification. Do not treat ingestion as *trusted by default*.
 - **Vector DB as a critical asset** — access control (authentication + per-namespace authorisation), *audit log* of reads and writes, encryption *at-rest* and *in-transit*, integrity of the *embeddings* (hash over the original content that originated each *embedding*).
 - ***Embedding model* pinned** — explicit fixed version (cross-link [`DEP-013`](../dependencias-sbom-sca/addon/catalogo-requisitos-dependencias#dep-013)). A major version change of the *embedding model* requires re-indexing the entire corpus and re-running the RAG *eval suite* (see below) — *embedding spaces* are not compatible across major versions.
@@ -213,11 +258,19 @@ For A2+ systems that invoke *tools* from a RAG context, this layer of the *eval 
 
 > 🧭 RAG is often seen as "just adding context to the prompt". Technically it is more than that: it introduces a new trust boundary (`retrieved_context`) that has the same power to manipulate the model as user input, but arrives through a channel that seems internal. It is this asymmetry that makes secure RAG a distinct architectural problem.
 
+#### References {#fontes-conhecimento-referencias}
+
+- OWASP, *Top 10 for LLM Applications 2025*: LLM01 Prompt Injection, LLM04 Data and Model Poisoning, LLM08 Vector and Embedding Weaknesses.
+- OWASP GenAI Security Project, *Top 10 for Agentic Applications for 2026* (9 December 2025): ASI04 Agentic Supply Chain Vulnerabilities, ASI06 Memory & Context Poisoning.
+- MITRE ATLAS, release v2026.11: `AML.T0080` AI Agent Context Poisoning (`.000` Memory, `.001` Thread), `AML.T0070` RAG Poisoning, `AML.T0110` AI Agent Tool Poisoning.
+- *Model Context Protocol*, specification 2026-07-28, “Security Best Practices”.
+- J. Liang et al., “GraphRAG under Fire”, arXiv:2501.14050: knowledge graph poisoning by relation injection.
+
 ### Note on multi-agent systems {#nota-sobre-sistemas-multi-agente}
 
 A multi-agent system splits the work between an orchestrator, executor agents and verifiers, which delegate tasks to one another. Communication between agents, trust delegation and hierarchical supervision do not yet have a stable pattern, and so the Manual does not set one. The operational principles are, however, stable:
 
-- **Each agent in the system is a distinct *principal*** ([`ARC-015`](./addon/catalogo-requisitos-arquitetura#arc-015)) with its own identity, *mandate* (Policy 38) and A0–A4 level. An orchestrator does not "lend" its credentials to a sub-agent.
+- **Each agent in the system is a distinct *principal*** ([`ARC-015`](/sbd-toe/sbd-manual/arquitetura-segura/addon/catalogo-requisitos-arquitetura#arc-015)) with its own identity, *mandate* (Policy 38) and A0–A4 level. An orchestrator does not "lend" its credentials to a sub-agent.
 - **Explicit *trust delegation*** — when one agent invokes another, the call is treated as a *tool call* (audited by [`OPS-012`](../monitorizacao-operacoes/addon/catalogo-requisitos-operacoes#ops-012)), with `intent` declared when destructive.
 - ***Out-of-band approval* at the executing agent**, not at the orchestrator — human approval is required at the point where the destructive action happens, not at the point where it was decided.
 
@@ -309,9 +362,9 @@ At purchase, the supplier declares how the root-of-trust mechanism is swapped ([
 - Stories: [04-US-19 — Bounded swap](./aplicacao-lifecycle#us-19), [12-US-22 — Migration of protected data](/sbd-toe/sbd-manual/monitorizacao-operacoes/aplicacao-lifecycle#us-22), [05-US-17 — CBOM](/sbd-toe/sbd-manual/dependencias-sbom-sca/aplicacao-lifecycle#us-17).
 - Which algorithms to choose: [reference list of primitives](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-referencia-primitivas).
 
-### Practical case: smart meter fleet {#caso-pratico-contadores-inteligentes}
+### An example: smart meter fleet {#caso-pratico-contadores-inteligentes}
 
-An energy distribution company has a fleet of smart meters, and each meter stays in the field for 15 to 20 years. The example shows the [`ENC-010`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc) assessment and the three capabilities, readiness, agility and resilience ([explained here](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-referencia-primitivas#preparação-agilidade-e-resiliência)).
+The problem in this example recurs in many sectors, and the [other situations](#outras-situacoes-mesmo-problema) come right after it. An energy distribution company has a fleet of smart meters, and each meter stays in the field for 15 to 20 years. The example shows the [`ENC-010`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc) assessment and the three capabilities, readiness, agility and resilience ([explained here](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-referencia-primitivas#preparação-agilidade-e-resiliência)).
 
 In scope are the applications that manage the equipment (the central metering system, the *firmware* update server and the SCADA applications) and the signed *firmware*, as a software artefact. The OT network and the organisation's PKI are outside the Manual's scope. The sector's protocol standards, such as IEC 62351 (security of protocols such as IEC 61850 and DNP3), and OCPP and ISO 15118 for electric vehicle chargers, say how each protocol uses cryptography, and the Manual adds no obligations to them.
 
@@ -339,6 +392,18 @@ For new meters, the tender specification asks for a dual root or *hash*-based *f
 5. Communication: notifications follow [Policy 32 §6](/sbd-toe/assets/policies/policy-irp#6-notificação-regulatória). Electricity distribution is among the sectors in Annex I of NIS2.
 
 In this case the three capabilities are linked: readiness provided the plan, the agility bought with the new meters is what makes it possible to respond to the incident and, on the old meters, which lack it, the response is to contain and replace.
+
+### Other situations with the same problem {#outras-situacoes-mesmo-problema}
+
+The meters are one example among several. The problem is the same whenever a piece of equipment or a piece of data has to remain valid for many years after the algorithm ages, and what changes from case to case is how long it takes to replace the mechanism and who can replace it:
+- **Connected medical devices:** they stay in use for many years, and a *firmware* update goes through validation and, often, a new assessment of the device, which makes replacing the algorithm slow.
+- **Payment terminals:** keys and certificates follow the payment schemes' rules, replacement is coordinated with the acquiring bank and the manufacturer, and the terminals are spread across retailers.
+- **Vehicles and automotive components:** signed *firmware* and the communications between control units have to remain valid for the life of the vehicle, and updates depend on the manufacturer, the workshop or over-the-air updates, when the vehicle supports them.
+- **Railway signalling and industrial controllers:** these are equipment certified for functional safety, with rare maintenance windows, and any change to the *firmware* requires the equipment to be verified again.
+- **Identity cards and documents:** the *chip* is issued with fixed algorithms, which only change when the document is reissued.
+- **Long-term archives and signatures:** signed contracts, records and documents have to be verifiable for decades, which requires renewing the signatures or timestamps before the algorithm stops being secure.
+
+In all of them, the [`ENC-010`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc) assessment and the three capabilities read as in the meter example.
 
 ---
 

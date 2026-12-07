@@ -930,6 +930,56 @@ Como **Software Architect**, com o **Developer**, quero que cada função cripto
 
 ---
 
+### US-20 - Fontes de conhecimento e memória de um agente {#us-20}
+
+Tudo o que entra no contexto de um modelo pode mudar o que ele faz, venha do utilizador, de um documento recuperado ou da memória que o próprio agente guardou na semana anterior.
+
+**Contexto.** Um componente de IA do produto recebe, além do pedido, conteúdo de índices vectoriais, de grafos de conhecimento, da memória que guarda entre sessões, de *skills* e das respostas das ferramentas que invoca. O Manual trata todas estas fontes com uma só fronteira de confiança e os mesmos controlos ([fontes de conhecimento do agente](./recomendacoes-avancadas#rag-patterns)). A memória entre sessões tem uma particularidade: é escrita pelo próprio agente, muitas vezes a partir de conteúdo não confiável, e volta a entrar no contexto noutras sessões e às vezes para outros utilizadores. Por isso, quando existe, é tratada como um armazém de dados do sistema (`ARC-014`), e o seu envenenamento entra no *threat model* (`AML.T0080`; [Cap. 03, US-11](/sbd-toe/sbd-manual/threat-modeling/aplicacao-lifecycle#us-11)).
+
+:::userstory
+**História.**
+Como **Software Architect**, com o **AppSec Engineer**, quero que todas as fontes de conhecimento de um agente ou de um componente de IA entrem no contexto pela mesma fronteira de confiança, e que a memória entre sessões seja governada como um armazém de dados, para que nenhuma fonte dê a conteúdo de terceiros a autoridade de uma instrução.
+
+**Critérios de aceitação (BDD).**
+- **Dado** um sistema com um componente de IA que recupera conteúdo ou invoca ferramentas
+  **Quando** a arquitectura é revista
+  **Então** cada fonte de conhecimento está identificada, com a sua origem, quem escreve nela e quem a lê, e o seu conteúdo entra no contexto separado das instruções e tratado como não confiável
+- **Dado** um agente que guarda memória entre sessões
+  **Quando** a arquitectura é revista
+  **Então** está definido quem pode escrever na memória e o quê, cada entrada guarda a sua origem, o acesso está isolado por utilizador, por tarefa e por cliente, e a retenção e o apagamento estão definidos, com os dados pessoais tratados como no resto da aplicação
+- **Dado** um sistema que serve vários clientes
+  **Quando** o agente recupera conteúdo ou lê a memória
+  **Então** só obtém o que pertence a quem fez o pedido
+- **Dado** uma fonte de conhecimento nova, por exemplo um grafo de conhecimento ou a memória
+  **Quando** entra em uso
+  **Então** o *threat model* é revisto e a *eval suite* ganha casos com conteúdo envenenado para esse tipo de fonte
+
+**Checklist.**
+- [ ] Fontes de conhecimento identificadas, com origem, escrita e leitura
+- [ ] Conteúdo das fontes separado das instruções no contexto
+- [ ] Autorização aplicada no ponto de recuperação
+- [ ] Memória entre sessões, quando existe: escrita controlada e com origem, isolamento, retenção e apagamento (`ARC-014`)
+- [ ] Casos envenenados por tipo de fonte na *eval suite*
+
+:::
+
+**Artefactos & evidências.** Diagrama ou ficha de solução com as fontes de conhecimento e a fronteira de confiança; regras de escrita, isolamento e retenção da memória; casos da *eval suite* por tipo de fonte; *threat model* revisto.
+
+**Proporcionalidade L1–L3.**
+| L1 | L2 | L3 |
+|----|----|----|
+| Recomendado | Obrigatório quando o sistema tem componentes de IA que recuperam conteúdo ou guardam memória entre sessões (`ARC-014`) | Idem |
+
+**Integração no SDLC.**
+| Fase | Trigger | Responsável | SLA |
+|------|---------|-------------|-----|
+| Design | Componente de IA novo, ou fonte de conhecimento nova | Software Architect | Antes da implementação |
+| Alteração | Mudança numa fonte de conhecimento ou na memória do agente | AppSec Engineer | Antes de entrar em produção |
+
+**Ligações úteis.** [Fontes de conhecimento do agente](./recomendacoes-avancadas#rag-patterns) · [`ARC-014`](./addon/catalogo-requisitos-arquitetura#arc-014) · [Cap. 10, *eval suites*](/sbd-toe/sbd-manual/testes-seguranca/addon/ia-nos-testes#c5-eval-suites)
+
+---
+
 ## 📑 Artefactos esperados {#-artefactos-esperados}
 
 | Artefacto | Origem / US | Evidência associada |
@@ -955,9 +1005,9 @@ Como **Software Architect**, com o **Developer**, quero que cada função cripto
 
 | Nível | Aplicação de práticas de Arquitetura Segura |
 |---|---|
-| L1 | Zonas de confiança, exposição externa justificada, isolamento de domínios sensíveis e controlos nas fronteiras (ficha simplificada); diagramas versionados; princípios mínimos; decisões (ADR) apenas para alto impacto; gate simplificado quando aplicável; triggers mínimos |
-| L2 | Princípios completos; ficha detalhada; revisão formal; ADR para decisões significativas; exceções formais; validações automatizáveis quando aplicável; sincronização com threat modeling; ponto de troca de cada função criptográfica material em ADR |
-| L3 | Cobertura integral; segregação de funções; evidência reforçada; governação formal; gates rigorosos; revisão independente quando aplicável; disciplina de “arquitetura viva”; troca de algoritmo demonstrada por teste |
+| L1 | Zonas de confiança, exposição externa justificada, isolamento de domínios sensíveis e controlos nas fronteiras (ficha simplificada); diagramas versionados; princípios mínimos; decisões (ADR) apenas para alto impacto; gate simplificado quando aplicável; triggers mínimos; fontes de conhecimento e memória dos agentes recomendadas (US-20) |
+| L2 | Princípios completos; ficha detalhada; revisão formal; ADR para decisões significativas; exceções formais; validações automatizáveis quando aplicável; sincronização com threat modeling; ponto de troca de cada função criptográfica material em ADR; fontes de conhecimento dos agentes numa fronteira de confiança única, e memória entre sessões governada como armazém de dados (US-20) |
+| L3 | Cobertura integral; segregação de funções; evidência reforçada; governação formal; gates rigorosos; revisão independente quando aplicável; disciplina de “arquitetura viva”; troca de algoritmo demonstrada por teste; fontes de conhecimento e memória dos agentes como em L2 (US-20) |
 
 ---
 

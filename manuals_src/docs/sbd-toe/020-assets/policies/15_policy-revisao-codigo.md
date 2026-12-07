@@ -35,7 +35,7 @@ O objetivo desta política é garantir que:
 | IaC com impacto em segurança | Recomendado | Obrigatório + DevOps | Obrigatório + DevOps + AppSec |
 | Integração externa nova | Recomendado | Obrigatório | Obrigatório + AppSec |
 | Alteração de pipeline CI/CD | Recomendado | Obrigatório | Obrigatório + AppSec |
-| **Prompts, *skill files*, *agent files* e *rules*** (`.claude/skills/*`, `.claude/agents/*`, `.cursorrules`, `.github/copilot-instructions.md`, `AGENTS.md`) | Recomendado | Obrigatório | Obrigatório + AppSec |
+| **Prompts, *skill files*, *agent files* e *rules*** (os ficheiros de instruções, *skills* e agentes dos assistentes; por exemplo, `.claude/skills/*`, `.claude/agents/*`, `.cursorrules`, `.github/copilot-instructions.md`, `AGENTS.md`) | Recomendado | Obrigatório | Obrigatório + AppSec |
 | **Alteração de `tools_allowlist` ou *scopes* de agente AI** | Obrigatório + AppSec | Obrigatório + AppSec | Obrigatório + AppSec + GRC |
 | **Mandate de agente AI** (Policy 38) | Aprovação Tech Lead | Aprovação Tech Lead + AppSec | Aprovação Tech Lead + AppSec + GRC; A4 com `CISO` |
 

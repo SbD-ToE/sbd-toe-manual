@@ -509,7 +509,7 @@ _PROGRAM_SOFTWARE_NEXT = {
     "counter", "listing", "output", "loads", "loaded", "compiles", "compiled", "text", "memory", "logic", "flow",
 }
 _PROGRAM_SOFTWARE_PREV = {
-    "computer", "software", "executable", "compiled", "running", "python", "javascript", "typescript", "java",
+    "computer", "software", "executable", "compiled", "running", "python", "javascript", "typescript", "java", "haskell",
     "source", "sample", "example", "test", "main", "host", "target", "user", "client", "server", "calling",
     "malicious", "untrusted", "compiler", "interpreter", "console", "command-line", "cli",
 }

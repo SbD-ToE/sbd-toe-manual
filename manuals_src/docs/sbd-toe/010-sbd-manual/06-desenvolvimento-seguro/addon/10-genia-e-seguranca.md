@@ -9,7 +9,7 @@ tags: [genia, ai, código gerado, validação, segurança, revisão]
 
 # Uso de GenIA no Desenvolvimento Seguro
 
-A integração de ferramentas de inteligência artificial generativa (GenIA) como **GitHub Copilot**, **ChatGPT**, **Claude**, **CodeWhisperer**, entre outras, tornou-se uma realidade no dia a dia do desenvolvimento - independentemente da existência de políticas formais.
+A integração de ferramentas de inteligência artificial generativa (GenIA) como os assistentes de código integrados no IDE e os assistentes de conversa, entre outras, tornou-se uma realidade no dia a dia do desenvolvimento - independentemente da existência de políticas formais.
 
 Estas ferramentas passaram a atuar como **assistentes contínuos**, não apenas de produtividade, mas também de qualidade e segurança. Mesmo sem instruções explícitas, a sua presença **influencia a forma como código é escrito, estruturado e comentado**.
 
@@ -88,7 +88,7 @@ O tema “IA aplicada ao Security by Design” será explorado de forma mais est
 
 ## ✍️ Prompts e *skill files* como código {#prompts-como-codigo}
 
-Há uma classe de artefactos que costuma escapar à disciplina de *secure development*: os ficheiros que *configuram* o comportamento dos assistentes e agentes — *system prompts*, *skill files* (`.claude/skills/*.md`), *agent files* (`.claude/agents/*.md`), `.cursorrules`, `.github/copilot-instructions.md`, `AGENTS.md`. Trata-se estes ficheiros como **código**, com as mesmas garantias.
+Há uma classe de artefactos que costuma escapar à disciplina de *secure development*: os ficheiros que *configuram* o comportamento dos assistentes e agentes — *system prompts*, *skill files*, *agent files* e ficheiros de regras e instruções (por exemplo, `.claude/skills/*.md`, `.claude/agents/*.md`, `.cursorrules`, `.github/copilot-instructions.md`, `AGENTS.md`). Trata-se estes ficheiros como **código**, com as mesmas garantias.
 
 A razão prática é simples: estes ficheiros decidem **o que o assistente sabe**, **que ferramentas pode invocar**, **como deve interagir com o utilizador e com os recursos da organização**. Se mudam silenciosamente — por *commit* sem revisão, por geração automática desatualizada, por sugestão aceite sem leitura — mudam o comportamento operacional sem rasto. Esse é exactamente o tipo de mudança que o processo de *code review* foi feito para impedir noutros contextos; aplica-se a mesma disciplina aqui.
 
@@ -105,7 +105,7 @@ A razão prática é simples: estes ficheiros decidem **o que o assistente sabe*
 | Controlo | O que verifica | Onde corre |
 |---|---|---|
 | **Code review obrigatório** | *Diff* lido por reviewer humano, com atenção a escalation de privilégios e *tool surface* | PR/MR antes do merge |
-| **Secret scanning** estendido | Padrões de URL interna, *tokens*, *connection strings*, IDs de cliente — sobre `.claude/`, `.cursorrules`, `.github/copilot-instructions.md`, `AGENTS.md` | CI/CD; ver [Cap. 07 — Gates](/sbd-toe/sbd-manual/cicd-seguro/addon/politicas-gates-pipeline) |
+| **Secret scanning** estendido | Padrões de URL interna, *tokens*, *connection strings*, IDs de cliente — sobre os ficheiros de configuração dos assistentes (por exemplo, `.claude/`, `.cursorrules`, `.github/copilot-instructions.md`, `AGENTS.md`) | CI/CD; ver [Cap. 07 — Gates](/sbd-toe/sbd-manual/cicd-seguro/addon/politicas-gates-pipeline) |
 | **Diff review específico** | Mudanças em `tools_allowlist`, *scopes*, *system prompts* tratadas com a mesma seriedade que mudanças em IAM policies | PR/MR antes do merge |
 | **Drift detection** | Skills geradas vs versão actual da fonte canónica; alerta quando divergência > N dias ou após *bump* da fonte | Job periódico em CI |
 | **Inventário versionado** | Lista de *skill files* + *agent files* + *rules* activos por projecto, com *owner* e cadência de re-revisão | Repositório de governança |
@@ -131,12 +131,12 @@ A razão prática é simples: estes ficheiros decidem **o que o assistente sabe*
 
 ## 🧱 *Structured outputs* — validação do que o modelo devolve {#structured-outputs}
 
-Quando o output do modelo alimenta lógica aplicacional — *tool call* com argumentos, registo numa BD, decisão automatizada — o seu *formato* importa tanto como o seu *conteúdo*. Em 2026 os principais *providers* expõem mecanismos nativos para forçar o modelo a devolver output que adere a um *schema* declarado (Anthropic *tool use* + *structured outputs*, OpenAI *Structured Outputs* / *function calling*, Google *constrained generation*). Adopta-se estes mecanismos sempre que viável e, em qualquer caso, **validamos o output no servidor antes de o consumir**.
+Quando o output do modelo alimenta lógica aplicacional — *tool call* com argumentos, registo numa BD, decisão automatizada — o seu *formato* importa tanto como o seu *conteúdo*. Muitos fornecedores de modelos oferecem mecanismos nativos para obrigar o modelo a devolver output que adere a um *schema* declarado (por exemplo, invocação de ferramentas com *schema*, *structured outputs* ou geração restringida). Adopta-se estes mecanismos sempre que viável e, em qualquer caso, **validamos o output no servidor antes de o consumir**.
 
 ### 🧭 Princípios {#-princípios-1}
 
 1. **Schema declarado lado-servidor.** Não se confia no modelo para "lembrar" o formato; declaramos o *schema* (JSON Schema, *Pydantic*, *Zod*, equivalente) no servidor que faz a chamada. O *schema* é parte do código revisto — versionado, testado, *type-checked*.
-2. **Mecanismos nativos do *provider* quando existem.** Anthropic *tool use* + *structured outputs* e OpenAI *Structured Outputs* garantem (com restrições) aderência sintática ao *schema* declarado. Prefere-se isto a *parsing* permissivo do texto bruto.
+2. **Mecanismos nativos do *provider* quando existem.** Os mecanismos de *structured outputs* e de invocação de ferramentas com *schema* garantem, com restrições, a aderência sintáctica ao *schema* declarado. Prefere-se isto a *parsing* permissivo do texto bruto.
 3. **Validação dupla — sintáctica e semântica.** Aderir ao *schema* não basta. Tipos correctos, *ranges* dentro do esperado, IDs que existem na base, *side effects* dentro do *scope* do *mandate* (Policy 38). O modelo pode obedecer ao *schema* e ainda assim devolver `{"action": "delete_database"}` num contexto em que isso é proibido.
 4. **Falha fechada, com *fallback* declarado.** Quando o output não valida, o sistema **não consome o output** e segue *fallback* declarado (perguntar ao utilizador, escalar para humano, retornar erro tratado). Nunca *"try to parse anyway"*.
 

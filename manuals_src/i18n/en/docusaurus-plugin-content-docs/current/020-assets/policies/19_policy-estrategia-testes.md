@@ -8,16 +8,16 @@ sidebar_position: 19
 translation:
   source_locale: pt
   source_path: 020-assets/policies/19_policy-estrategia-testes.md
-  source_sha256: cd7406fddb3090f12734be8dbc46ad348c08ea909643661badbf018bfeef4018
-  source_commit: 16831f2c52c544ae8cdfcb2f95fa54bd315e280d
-  target_sha256: 2924f3eaaee6fca6f3cba4a5fb2f53d55c151c2e824c4c6890bdb17582d1b736
-  engine: claude-fable-5-2
+  source_sha256: 6f55fecdc8dec862df6faa0e125e4d2a2fcdb32ed95ff230f1f5c9be8968082d
+  source_commit: 4f2546416206eca7f725f6aa11413bd5cbd8e8b8
+  target_sha256: 4e704bef0efd7f1a9b8fba32dc89ffe6c16099fd093d2abd7c88e8e00cef486d
+  engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, audit_trail, avaliacao, cycle_iteration, eu_startups, framework_source_corpus, lifecycle_phase, llm, practitioner_manual, requirement_runtime, role_tech_lead, sbdtoe_sbd, traceability, validation_evaluation]
   glossary_sha256: 975e97931120386632d22f097370842e78b27660ed35854118e01c8315fdb260
-  translated_at: 2026-11-30T16:05:01Z
-  stamped_at: 2026-11-30T16:05:01Z
+  translated_at: 2026-12-07T13:20:47Z
+  stamped_at: 2026-12-07T13:20:47Z
   reviewed_by: null
 ---
 
@@ -176,6 +176,7 @@ For each AI agent at level A1+ in the project:
 ### 7.2 Operation {#72-operação}
 
 - *Eval suite* versioned in VCS, with the `eval_run_id` archived at each release and linked to the `mandate_ref` (Policy 38).
+- Adding cases to the *eval suite* is unrestricted. Changing or removing existing cases, or relaxing a case's declared tolerance, is a criteria change, which stays at AP1 at any appetite level and is never approved by the agent being assessed ([automation annex, sensitive classes](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis)).
 - Runs in CI before the *merge* of changes to *system prompts* / *skill files* / *agent files*, and after a *bump* of the model version (cross-link Ch. 07 US-19 and Ch. 06 §prompts-as-code).
 - An *eval failure* blocks the *merge* or forces a drop in autonomy level until it is resolved.
 - Coverage must be proportional to the declared autonomy level — raising the level without a matching suite is prohibited.

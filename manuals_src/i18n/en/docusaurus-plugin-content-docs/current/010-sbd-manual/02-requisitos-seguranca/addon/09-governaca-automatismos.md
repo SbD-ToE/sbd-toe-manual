@@ -6,16 +6,16 @@ tags: [governanca, automatizacao, ia, sdlc, requisitos, validacao, rastreabilida
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/02-requisitos-seguranca/addon/09-governaca-automatismos.md
-  source_sha256: b8156fb90a73b84c228fe4e3312f55e17b30b428c7ebddd577605e8b0e6929ee
-  source_commit: 1859b923f6fcd88feceb1d91d9e3b07fed66d6e5
-  target_sha256: a13075ce8ef14ee71a62adf7c8266a3b0ed4525dfcd530e4b7f9ddf87d7cffa1
+  source_sha256: 087c913757be7ba167ccc1c0445e8b3f1730f662b24dab2684a4d56f23df45ac
+  source_commit: 209531bfb05af0d2933516ec470d40b3adef04dd
+  target_sha256: 660e96f854b0105f8ed8407e6f6f3478aad279849ba3eaf24a3f8f524bee1749
   engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
-  glossary_keys: [audit_trail, avaliacao, chapter_role, cycle_iteration, deterministic, dora_digital_operational_resilience, dora_financial_entity, dora_ict_risk, eu_ai_high_risk_system, eu_ai_human_oversight, eu_ai_system, eu_management_body, framework_source_corpus, instrument, layer, lifecycle_phase, normative_empirical, piso_limiar, practitioner_manual, requirement_runtime, risk_level, sbdtoe_sbd, slug_threat_modeling, traceability, transversal, validation_evaluation, verificacao_check, verification_taxonomy]
-  glossary_sha256: 087d208c40d49e9cb3d2695a85c1710c421420baa5c6564905bbe9cc08522208
-  translated_at: 2026-12-07T11:45:53Z
-  stamped_at: 2026-12-07T11:45:53Z
+  glossary_keys: [audit_trail, avaliacao, chapter_role, cycle_iteration, deterministic, dora_digital_operational_resilience, dora_financial_entity, dora_ict_risk, eu_ai_high_risk_system, eu_ai_human_oversight, eu_ai_system, eu_management_body, framework_source_corpus, instrument, layer, lifecycle_phase, mcp, mirror_osf, normative_empirical, oracle, piso_limiar, practitioner_manual, requirement_runtime, risk_level, sbdtoe_sbd, slug_threat_modeling, traceability, transversal, validation_evaluation, verificacao_check, verification_taxonomy]
+  glossary_sha256: d491f88466504e4134a15b7f0150dcbbcea2bbc4eacc84de81978efeaef5f9dc
+  translated_at: 2026-12-07T14:31:21Z
+  stamped_at: 2026-12-07T14:31:21Z
   reviewed_by: null
 ---
 
@@ -40,13 +40,14 @@ This annex applies whenever the development process uses:
 - AI-based code assistants (e.g. *code assistants*, *copilots*);
 - *Low-code / no-code* platforms;
 - Tools for automatic generation of code, configurations or tests;
-- Automation that produces *executable artefacts* or logically relevant ones.
+- Automation that produces *executable artefacts* or logically relevant ones;
+- Any AI tool, inside or outside the IDE (for example, a chat assistant), in which the people in the lifecycle use the software's material: code, specifications, architecture documents, *logs* and application data.
 
 It also applies to agents that execute actions, in the SDLC or in the product: the A0–A4 autonomy model and the `REQ-AGN` apply to both, and each agent's mandate follows [Policy 38](/sbd-toe/assets/policies/policy-mandates-agentes). Risk appetite ([below](#apetite)) deals with the application's change process. The product's AI components are also governed by their own requirements, `THR-008`, `ARC-014` (US-18 of Ch. 04), `ARC-015` (US-16 of Ch. 04), `DEP-011` to `DEP-014` and `OPS-011` to `OPS-014`, and, when the system is regulated by the AI Act, also by the regulatory overlay (context CTX-AIA-RE).
 
 It does not apply:
 - to the product's AI components that do not execute actions (models without tool use), which are governed only by the requirements above;
-- to purely informational tools with no impact on code, configuration or logic.
+- to purely informational tools with no impact on code, configuration or logic, except for the lifecycle material used in them, which follows rules 1 and 2 below.
 
 ---
 
@@ -91,7 +92,8 @@ The use of automation **reinforces** (does not replace) the obligations in the f
 
 ### 1. Authorised and known use {#1-uso-autorizado-e-conhecido}
 - The organisation **must know** which tools are used;
-- Use must be covered by internal policy (see Ch. 14).
+- Use must be covered by internal policy (see Ch. 14);
+- The list of authorised tools (`IDE-001`) includes the AI tools used with lifecycle material outside the IDE, under the terms of [Policy 16 §4](/sbd-toe/assets/policies/policy-uso-ferramentas-apoio#4-regras-de-uso-por-nível), and the MCP servers and *skills* installed on the developer workstation follow the rules for extensions (`IDE-004`, `IDE-005`; [Policy 16 §5.1](/sbd-toe/assets/policies/policy-uso-ferramentas-apoio#51-servidores-mcp-e-skills-no-posto-do-programador)).
 
 ### 2. Information protection {#2-proteção-de-informação}
 - It is **forbidden** to enter secrets, keys, sensitive data or confidential information into prompts;
@@ -221,7 +223,7 @@ Changes in these classes always stay in AP1, whatever the declared appetite:
 6. a new external integration or a new trust boundary, and each new version of the architecture;
 7. a new dependency, never approved before, and a *major* update of a dependency. *Patch* and *minor* updates to dependencies already approved do not fall here; they follow the appetite and [Policy 13](/sbd-toe/assets/policies/policy-atualizacao-automatica). New dependencies are in this class because agents suggest packages that do not exist, and some people register them with malicious code;
 8. publication of a version of a shared infrastructure as code module;
-9. the criteria, gates and pipeline themselves, and the agents' mandates and *guardrails*;
+9. the criteria, gates and pipeline themselves, including the existing tests, the *eval suite* and the acceptance criteria of an already approved specification, and the agents' mandates and *guardrails*;
 10. actions that are irreversible in fact: purging or destroying data, public release, destroying resources without a copy. An action that the tested automatic *rollback* undoes is not irreversible for this purpose.
 
 In [Policy 15 §2](/sbd-toe/assets/policies/policy-revisao-codigo#2-âmbito-e-obrigatoriedade), the sensitive classes include the rows for authentication, authorisation and sessions, for data (under the terms of point 4), for security configuration, for infrastructure as code with security impact, for new external integration, and those for the pipeline, for agent prompts and files, for `tools_allowlist` and for mandates (point 9). Cryptography has no row of its own in that table; it is a sensitive class under point 2. The business logic row is not included. `DEV-004` (review with a formal checklist of changes to security, authentication, authorisation or sensitive-data components) applies to the sensitive classes as defined here.
@@ -233,13 +235,15 @@ Each change is classified into the sensitive classes deterministically, by the p
 
 A change that the rule cannot classify with confidence goes to a person, as in AP1. When it is found, in the sample, an audit or an incident, that a sensitive change went through outside AP1, preparation has failed: the application returns to AP1 until the rule is corrected and reviewed, and deliberate manipulation is handled as an incident. The classification rule itself is a criterion and belongs to class 9, so no agent changes or approves it ([invariant 7](#apetite-invariantes)).
 
+Existing tests are part of the criteria. Adding new tests is free and follows the appetite of the change. Changing or removing an existing test, marking it to be skipped, weakening an assertion or replacing with a *mock* the behaviour the test was meant to exercise is a criteria change, in class 9, and stays in AP1; the same holds for the cases in the agents' *eval suite*. An agent that knows the test that evaluates it can make it pass without the code being right, and there are published records of models that change the tests or return the expected values directly instead of solving the problem ([references](#apetite-referencias)). The pipeline detects these changes from the diff of the test files and the reference files (including *snapshots* and *golden files*) and from the variation in the number of tests and assertions, and classifies them in class 9. An agent that changes, removes or weakens existing tests so that its change passes is outside its mandate, at any level. If the pipeline detects it before integration, the control worked: the change stops and goes to a person, the case is recorded as leaving the mandate, which is an agent incident ([Policy 16 §11.4](/sbd-toe/assets/policies/policy-uso-ferramentas-apoio#114-reporte-de-incidentes-específicos-a-agentes)), and the application keeps its level. If it is only discovered later, in the sample, in an audit or in production, it is an incident and also a preparation failure, and the application returns to AP1 until detection is fixed and reviewed. Under AP3, this takes away from the factory the refactorings and updates that require changing existing tests, which go to a person; that is the price of keeping the criteria out of reach of whoever is evaluated by them. For the same reason, a change to an already approved specification that changes the acceptance criteria, the change class or the appetite is also a criteria change.
+
 ### Preparation required {#apetite-preparacao}
 
 Declared appetite without the corresponding preparation does not count. The conditions are cumulative: AP3 requires everything AP2 requires, and more.
 
 | Condition | AP2 | AP3 | References |
 |---|---|---|---|
-| **Independent verification.** Whoever writes does not verify: verification is done by deterministic gates (SAST, SCA, tests, policy as code) and by a verifier distinct from the author: another agent or model, or a person in the sample | ✔ | ✔ | `CIC-004`; the «whoever writes does not approve» incompatibility in the [roles](/sbd-toe/sbd-manual/fundamentos/roles-responsabilidades/intro); [Policy 17](/sbd-toe/assets/policies/policy-cicd-seguro) (the pipeline does not approve PRs) |
+| **Independent verification.** Whoever writes does not verify: verification is done by deterministic gates (SAST, SCA, tests, policy as code) and by a verifier distinct from the author: a model different from the one that wrote, a tool of a different nature, or a person in the sample. Two agents on the same model do not count as independent verifiers of each other, because a model's errors tend to repeat themselves | ✔ | ✔ | `CIC-004`; the «whoever writes does not approve» incompatibility in the [roles](/sbd-toe/sbd-manual/fundamentos/roles-responsabilidades/intro); [Policy 17](/sbd-toe/assets/policies/policy-cicd-seguro) (the pipeline does not approve PRs) |
 | **Deterministic, versioned and pre-approved criteria**, and never a probabilistic output | For verification | For promotion as well | `CIC-011` |
 | **Attributable accountability.** A named person answers for the criteria, the mandate and the appetite register | ✔ | ✔ | `CIC-011`; `REQ-AGN-001`; Policy 38 |
 | **Defined sampling.** Rate, random and risk-based selection, and deadline for reviewing the sample | ✔ (before the *merge* or the release) | ✔ (afterwards) | — |
@@ -247,10 +251,17 @@ Declared appetite without the corresponding preparation does not count. The cond
 | **Limited blast radius.** Reversibility and tested automatic *rollback*; no production data outside production | Tested *rollback* | Also progressive *deploy* and automatic lowering of autonomy | `DPL-009`, `DPL-011`; Policy 27 |
 | **Continuous observation.** Per-action logging, intent declaration, deviation detection | ✔ | ✔ | `OPS-012`, `OPS-013`, `REQ-AGN-004` |
 | **Deterministic classification of changes** into the sensitive classes, done by the pipeline ([above](#apetite-classes-sensiveis)), versioned and tested with known cases of each class | ✔ | ✔ | — |
+| **Versioned specification.** Each change made by an agent starts from a versioned specification linked to the change, with the applicable requirements, the abuse cases, the change class and the acceptance criteria ([02-US-23](/sbd-toe/sbd-manual/requisitos-seguranca/aplicacao-lifecycle#us-23)) | ✔ | ✔, and reviewed by a person before implementation | `REQ-001`, `REQ-002`, `REQ-004` |
+| **Protected existing tests.** The pipeline detects the change, removal or weakening of existing tests, also in the *eval suite*, and treats them as a criteria change ([above](#apetite-classes-sensiveis)) | ✔ | ✔ | [10-US-24](/sbd-toe/sbd-manual/testes-seguranca/aplicacao-lifecycle#us-24); [Policy 19 §7](/sbd-toe/assets/policies/policy-estrategia-testes#eval-suites-agentes) |
+| **Measured test strength.** The strength of the tests used as a promotion criterion is measured by mutation testing or an equivalent technique, with no fixed threshold, and the trend is tracked across releases | Recommended | ✔ | [10-US-24](/sbd-toe/sbd-manual/testes-seguranca/aplicacao-lifecycle#us-24); [cross-cutting verification matrix](/sbd-toe/sbd-manual/testes-seguranca/addon/matriz-verificacao-transversal#a-taxonomia-de-oráculos) |
 | ***Kill-switch*** documented and exercised | ✔, if any agent acts with no human in the step | ✔ | `REQ-AGN-003` |
 | **Agent evaluation** (*eval suite*) and periodic review of the criteria | Recommended | ✔ | [10-US-21](/sbd-toe/sbd-manual/testes-seguranca/aplicacao-lifecycle#us-21---governação-do-uso-de-ia-em-testes-e-eval-suites-para-agentes) |
 
-When a condition fails, the application automatically returns to AP1 until the condition is restored. This happens, for example, when the *kill-switch* was not exercised within the deadline, sampling did not run, a criterion expired, a sensitive change went through outside AP1 because it was misclassified, or AP1 human review exists in the process but is not effective. The return is recorded and handled as an exception ([Policy 05](/sbd-toe/assets/policies/policy-gestao-excecoes)).
+When a condition fails, the application automatically returns to AP1 until the condition is restored. This happens, for example, when the *kill-switch* was not exercised within the deadline, sampling did not run, a criterion expired, a sensitive change went through outside AP1 because it was misclassified, an existing test was changed or weakened without the pipeline detecting it before integration, or AP1 human review exists in the process but is not effective. The return is recorded and handled as an exception ([Policy 05](/sbd-toe/assets/policies/policy-gestao-excecoes)).
+
+Test strength answers a question that coverage leaves open. Coverage says which lines ran during the tests; a mutation test changes the code on purpose and checks whether any test fails, and so measures whether the tests detect an error. The threshold is left to the team, because the useful value depends on the language, the code and the cost of measuring, but a drop in strength between releases is treated as a deviation found in the sample and leads to a review of the criteria. Knowing the correct result of each criterion, the so-called oracle problem, is solved as in the rest of verification: the oracle comes from the requirements and from the [taxonomy of oracles](/sbd-toe/sbd-manual/testes-seguranca/addon/matriz-verificacao-transversal#a-taxonomia-de-oráculos), and a model cannot serve as the oracle for another model's work or for its own.
+
+Under AP2 and AP3 it is recommended to record, per change, the *skills*, rules and requirements the agent loaded, and to test that activation with known cases, for example confirming that an authentication change loads the authentication *skill* and requirements. These cases are added to the *skill* regression tests of [Policy 19 §7](/sbd-toe/assets/policies/policy-estrategia-testes#eval-suites-agentes). There is not yet a common format for this record, so it remains guidance. The classification of the change is still done by the pipeline, and not by what the agent says it loaded.
 
 ### Who declares, and the appetite register {#apetite-registo}
 
@@ -307,6 +318,10 @@ Outside appetite, because they are decisions about criteria and design and not a
 - Note on [`CIC-011`](/sbd-toe/sbd-manual/cicd-seguro/addon/catalogo-requisitos-cicd#catálogo-cic---cicd-seguro): promotion attributable to whoever approved the criteria; the declared autonomy level.
 - [Baseline](/sbd-toe/sbd-manual/fundamentos/baseline): automatic validation accepted by the owner of the approval as sufficient and deterministic.
 - Note on [`DPL-001`](/sbd-toe/sbd-manual/deploy-seguro/addon/catalogo-requisitos-deploy#catálogo-dpl---deploy-seguro): approval by release gate.
+- Mutation testing: Y. Jia and M. Harman, “An Analysis and Survey of the Development of Mutation Testing”, *IEEE Transactions on Software Engineering* 37(5), 2011, doi:10.1109/TSE.2010.62.
+- Property-based testing: K. Claessen and J. Hughes, “QuickCheck: A Lightweight Tool for Random Testing of Haskell Programs”, ICFP 2000, doi:10.1145/351240.351266.
+- The oracle problem: E. T. Barr et al., “The Oracle Problem in Software Testing: A Survey”, *IEEE Transactions on Software Engineering* 41(5), 2015, doi:10.1109/TSE.2014.2372785.
+- Agents that change the tests or the evaluation code in order to pass: METR, “Recent Frontier Models Are Reward Hacking”, 5 June 2025.
 
 ---
 
@@ -318,7 +333,8 @@ The evidence **is not the use of the tool**, but rather:
 - CI/CD pipeline logs;
 - Documented human approvals;
 - Traceability between:
-  - risk → requirement → control → validation.
+  - risk → requirement → control → validation;
+- Under AP2 and AP3, the versioned specification of each change made by an agent and, under AP3, the record of its review; the changes to existing tests sent to a person; under AP3, the test strength measured at each release.
 
 Where relevant, there must be an explicit reference that **automation was used**, without any need to detail prompts or models.
 

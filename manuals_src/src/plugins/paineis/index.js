@@ -41,10 +41,10 @@
 //   que conta como um passo do trilho (P-04, em CSS).
 // - Exemplo-playbook do cross-check (002-cross-check-normativo/exemplo-playbook/*.md): <IndiceSeccoes> a seguir ao H1.
 // Cobertura por capítulo (fatia n77; proposta do n74 §3.3, decisão d69: D7 a, D8 b):
-// - Intros dos 15 capítulos (010-sbd-manual/NN-…/intro.md, também a do Cap. 00): uma secção nova, «Obrigações
-//   regulatórias a que este capítulo responde» (#obrigacoes-regulatorias, o mesmo id no PT e no EN), com o <hr>, o H2 e
-//   <ObrigacoesCapitulo cap="NN" />, antes de #-políticas-organizacionais-relevantes; o Cap. 00 não tem essa secção e
-//   o bloco fica no fim da página. O H2 entra no TOC, antes das políticas, e no índice de secções (P-10).
+// - Intros dos capítulos 01–14 (010-sbd-manual/NN-…/intro.md; o Cap. 00 fica de fora, tema 3, Emenda 3): uma secção nova,
+//   «Obrigações regulatórias a que este capítulo responde» (#obrigacoes-regulatorias, o mesmo id no PT e no EN), com o
+//   <hr>, o H2 e <ObrigacoesCapitulo cap="NN" />, antes de #-políticas-organizacionais-relevantes; sem essa secção, o
+//   bloco fica no fim da página. O H2 entra no TOC, antes das políticas, e no índice de secções (P-10).
 // - Catálogos de requisitos (010-sbd-manual/NN-…/addon/*.md): cada linha de tabela cuja 1.ª célula é um id de requisito
 //   («AUT-001», «REQ-AGN-003») ganha id="req-<id em minúsculas>", na primeira vez que o id aparece na página, para que
 //   as etiquetas da secção #cobertura liguem à linha (src/plugins/cobertura/dados.js); um id que já exista na página
@@ -327,8 +327,8 @@ function cartaoCapitulo(n, nome, desc) {
 }
 
 function intro(filhos, r, ficheiro, tree, lingua) {
+  if (!r.leitura) return; // o Cap. 00 não recebe nada: nem a leitura longa do n64 nem o bloco das obrigações (tema 3, Emenda 3)
   obrigacoesCapitulo(filhos, r.cap, tree, lingua);
-  if (!r.leitura) return; // o Cap. 00 só recebe o bloco das obrigações (a leitura longa do n64 é só nos Caps. 01–14)
   indiceAposH1(filhos, ficheiro);
 
   // P-05 · as teses: blockquote com um parágrafo só, todo em itálico

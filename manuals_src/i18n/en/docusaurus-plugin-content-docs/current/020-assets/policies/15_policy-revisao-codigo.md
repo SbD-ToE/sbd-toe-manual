@@ -8,16 +8,16 @@ sidebar_position: 15
 translation:
   source_locale: pt
   source_path: 020-assets/policies/15_policy-revisao-codigo.md
-  source_sha256: 7d51345011d491ca9262ebb72ff2bb2264f4e36c7016e1c199a836fd985f39a5
-  source_commit: 1859b923f6fcd88feceb1d91d9e3b07fed66d6e5
-  target_sha256: ea4fdc1005b9d3d58ccb2c41997bfe3c8b4baf0d8b996e6c99e970ce9790a4b3
+  source_sha256: 9cfd3d43ebdd0e896c5a5555715a7c574751489a9e542628a181c0b5b67cc5e9
+  source_commit: 81ac233344eb044723fc8f3b84dd0c47b4b3028e
+  target_sha256: 0858c709a8b4760195d9c0cc0dab55f53fe8d36314bd139bd13f0799cc757dc2
   engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, discipline, provenance, role_tech_lead, sbdtoe_sbd, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 1242300918c450ee45119d249cdb72a718ed02c0fb103efc0f0427408fc75e6a
-  translated_at: 2026-12-07T11:28:02Z
-  stamped_at: 2026-12-07T11:28:02Z
+  translated_at: 2026-12-07T13:20:46Z
+  stamped_at: 2026-12-07T13:20:46Z
   reviewed_by: null
 ---
 
@@ -49,7 +49,7 @@ The objective of this policy is to ensure that:
 | IaC with a security impact | Recommended | Mandatory + DevOps | Mandatory + DevOps + AppSec |
 | New external integration | Recommended | Mandatory | Mandatory + AppSec |
 | Change to the CI/CD pipeline | Recommended | Mandatory | Mandatory + AppSec |
-| **Prompts, *skill files*, *agent files* and *rules*** (`.claude/skills/*`, `.claude/agents/*`, `.cursorrules`, `.github/copilot-instructions.md`, `AGENTS.md`) | Recommended | Mandatory | Mandatory + AppSec |
+| **Prompts, *skill files*, *agent files* and *rules*** (the assistants' instruction, *skill* and agent files; for example, `.claude/skills/*`, `.claude/agents/*`, `.cursorrules`, `.github/copilot-instructions.md`, `AGENTS.md`) | Recommended | Mandatory | Mandatory + AppSec |
 | **Change to the `tools_allowlist` or *scopes* of an AI agent** | Mandatory + AppSec | Mandatory + AppSec | Mandatory + AppSec + GRC |
 | **AI agent mandate** (Policy 38) | Tech Lead approval | Tech Lead + AppSec approval | Tech Lead + AppSec + GRC approval; A4 with `CISO` |
 

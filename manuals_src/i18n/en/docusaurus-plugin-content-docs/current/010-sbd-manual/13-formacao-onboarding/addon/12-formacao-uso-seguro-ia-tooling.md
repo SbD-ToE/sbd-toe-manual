@@ -6,16 +6,16 @@ tags: [formacao, ia, tooling, copilot, code-generation, llm, automacao, guardrai
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/13-formacao-onboarding/addon/12-formacao-uso-seguro-ia-tooling.md
-  source_sha256: 26dbcbb1f0730151ff5a48d492a876532342117b1d2da35179b368bd543e0a70
-  source_commit: 1859b923f6fcd88feceb1d91d9e3b07fed66d6e5
-  target_sha256: 6ee9e38f0f44c5cb6e8ded7017ff731dee3710bf2728e27e2b2e6d85e3dbfa16
+  source_sha256: 6cf2f8c3af28da7c2411f23d743da4a3adf4d7e3d6982bb43ae5f0c2bcf87130
+  source_commit: 81ac233344eb044723fc8f3b84dd0c47b4b3028e
+  target_sha256: e42e79964462a75a34cfd0306f90155ce4b182adfe13b0e00a50d474cce91e6d
   engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [chapter_role, instrument, llm, practitioner_manual, requirement_runtime, sbdtoe_sbd, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: bb4095710c2c3853925a6370bfa28820bce56f5ab52c0b8c658efb211be1cdc5
-  translated_at: 2026-12-07T11:27:58Z
-  stamped_at: 2026-12-07T11:27:58Z
+  translated_at: 2026-12-07T13:20:44Z
+  stamped_at: 2026-12-07T13:20:44Z
   reviewed_by: null
 ---
 
@@ -23,7 +23,7 @@ translation:
 
 ## 🎯 Objective {#-objetivo}
 
-With the pervasive adoption of automated tools (SAST, DAST, SCA, GitHub Copilot, code generators, LLMs, SOAR, monitoring), it is critical that **training covers when to trust vs. when to validate**.
+With the pervasive adoption of automated tools (SAST, DAST, SCA, code assistants, code generators, LLMs, SOAR, monitoring), it is critical that **training covers when to trust vs. when to validate**.
 
 This addon defines the essential training content for each technical chapter of SbD-ToE, ensuring that members of staff understand:
 - **When automation is deterministic** (it can be trusted)
@@ -96,7 +96,7 @@ EX-AUTH-001: "Autenticação via OAuth 2.0 + PKCE com MFA obrigatório para role
 
 ### Ch. 03 - Threat Modelling {#cap-03---threat-modeling}
 
-**Tools**: LLMs for threat analysis (ChatGPT, GitHub Copilot for threat lists)
+**Tools**: LLMs for threat analysis (chat and code assistants for threat lists)
 
 **What to train**:
 - ❌ **Anti-pattern**: Accepting a generated threat model without AppSec validation
@@ -182,7 +182,7 @@ Evidência: "PR-123 com testes + validação staging"
 
 ### Ch. 06 - Secure Development {#cap-06---desenvolvimento-seguro}
 
-**Tools**: GitHub Copilot, ChatGPT, code generators, Cursor, Tabnine
+**Tools**: code assistants integrated into the IDE, chat assistants, code generators
 
 **What to train**:
 - ❌ **Anti-pattern**: Accepting generated code without reading/testing it
@@ -194,9 +194,9 @@ Evidência: "PR-123 com testes + validação staging"
 **Practical example**:
 ```python
 # Identificadores ilustrativos (EX-…); não correspondem ao Catálogo de Requisitos do Cap. 02.
-# ❌ MAU: Código gerado por Copilot aceito sem revisão
+# ❌ MAU: Código gerado pelo assistente aceite sem revisão
 def authenticate_user(username, password):
-    # Copilot gerou isto:
+    # O assistente gerou isto:
     query = f"SELECT * FROM users WHERE username='{username}' AND password='{password}'"
     # ❌ SQL Injection! Mas dev não leu, só aceitou
 
@@ -226,7 +226,7 @@ password strength validation."
 
 ### Ch. 07 - Secure CI/CD {#cap-07---cicd-seguro}
 
-**Tools**: Pipeline automation (GitHub Actions, GitLab CI, Jenkins)
+**Tools**: Pipeline automation (CI/CD platforms)
 
 **What to train**:
 - ❌ **Anti-pattern**: Blindly trusting automatic gates without understanding the criteria
@@ -273,7 +273,7 @@ Aprovação: "O SAST trata a marca como falso positivo aprovado, sem excepção 
 # Identificadores ilustrativos (EX-…); não correspondem ao Catálogo de Requisitos do Cap. 02.
 # ❌ MAU: Template gerado com permissões excessivas
 resource "aws_iam_role" "app_role" {
-  # Copilot gerou isto:
+  # O assistente gerou isto:
   policy = "*"  # ❌ Wildcard! Permite tudo
 }
 
@@ -328,7 +328,7 @@ USER nonroot:nonroot  # ✅ Non-root user
 
 ### Ch. 10 - Security Testing {#cap-10---testes-de-segurança}
 
-**Tools**: Test generators (Copilot for tests, ChatGPT, test automation)
+**Tools**: Test generators (code and chat assistants, test automation)
 
 **What to train**:
 - ❌ **Critical anti-pattern**: Generated tests that merely "prove" the implemented code (tautology)
@@ -350,7 +350,7 @@ def calculate_discount(price, user_role):
     else:
         return price
 
-# Teste gerado por Copilot (aceitou o bug!)
+# Teste gerado pelo assistente (aceitou o bug!)
 def test_calculate_discount():
     # ❌ Teste apenas "prova" que código funciona como implementado
     assert calculate_discount(100, "admin") == 50  # ✓ passa, mas valida BUG!
@@ -384,7 +384,7 @@ def test_calculate_discount_against_requirements():
 # Identificadores ilustrativos (EX-…); não correspondem ao Catálogo de Requisitos do Cap. 02.
 # ❌ MAU: Teste gerado que não testa segurança real
 def test_authentication():
-    # Copilot gerou:
+    # O assistente gerou:
     response = login("user", "password")
     assert response.status_code == 200  # ❌ Só testa se funciona, não se é seguro!
 
@@ -542,7 +542,7 @@ Training in the secure use of AI is effective when:
 ### Developer {#developer}
 
 **Mandatory modules**:
-- ✅ Secure use of GitHub Copilot and code assistants
+- ✅ Secure use of code assistants
 - ✅ Secure prompt engineering (explicit requirements)
 - ✅ Validation of generated code (read + test + requirements)
 - ✅ Tests against requirements (no tautology!)

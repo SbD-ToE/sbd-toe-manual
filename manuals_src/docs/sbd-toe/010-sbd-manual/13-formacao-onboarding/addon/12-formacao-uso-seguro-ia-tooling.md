@@ -9,7 +9,7 @@ tags: [formacao, ia, tooling, copilot, code-generation, llm, automacao, guardrai
 
 ## 🎯 Objetivo {#-objetivo}
 
-Com a adoção pervasiva de ferramentas automatizadas (SAST, DAST, SCA, GitHub Copilot, code generators, LLMs, SOAR, monitoring), é crítico que **a formação cubra quando confiar vs. quando validar**.
+Com a adoção pervasiva de ferramentas automatizadas (SAST, DAST, SCA, assistentes de código, code generators, LLMs, SOAR, monitoring), é crítico que **a formação cubra quando confiar vs. quando validar**.
 
 Este addon define conteúdos formativos essenciais para cada capítulo técnico do SbD-ToE, assegurando que colaboradores compreendem:
 - **Quando automação é determinística** (pode confiar)
@@ -82,7 +82,7 @@ EX-AUTH-001: "Autenticação via OAuth 2.0 + PKCE com MFA obrigatório para role
 
 ### Cap 03 - Threat Modeling {#cap-03---threat-modeling}
 
-**Ferramentas**: LLMs para threat analysis (ChatGPT, GitHub Copilot para threat lists)
+**Ferramentas**: LLMs para threat analysis (assistentes de conversa e de código para listas de ameaças)
 
 **O que formar**:
 - ❌ **Antipadrão**: Aceitar threat model gerado sem validação de AppSec
@@ -168,7 +168,7 @@ Evidência: "PR-123 com testes + validação staging"
 
 ### Cap 06 - Desenvolvimento Seguro {#cap-06---desenvolvimento-seguro}
 
-**Ferramentas**: GitHub Copilot, ChatGPT, code generators, Cursor, Tabnine
+**Ferramentas**: assistentes de código integrados no IDE, assistentes de conversa, code generators
 
 **O que formar**:
 - ❌ **Antipadrão**: Aceitar código gerado sem ler/testar
@@ -180,9 +180,9 @@ Evidência: "PR-123 com testes + validação staging"
 **Exemplo prático**:
 ```python
 # Identificadores ilustrativos (EX-…); não correspondem ao Catálogo de Requisitos do Cap. 02.
-# ❌ MAU: Código gerado por Copilot aceito sem revisão
+# ❌ MAU: Código gerado pelo assistente aceite sem revisão
 def authenticate_user(username, password):
-    # Copilot gerou isto:
+    # O assistente gerou isto:
     query = f"SELECT * FROM users WHERE username='{username}' AND password='{password}'"
     # ❌ SQL Injection! Mas dev não leu, só aceitou
 
@@ -212,7 +212,7 @@ password strength validation."
 
 ### Cap 07 - CI/CD Seguro {#cap-07---cicd-seguro}
 
-**Ferramentas**: Pipeline automation (GitHub Actions, GitLab CI, Jenkins)
+**Ferramentas**: Pipeline automation (plataformas de CI/CD)
 
 **O que formar**:
 - ❌ **Antipadrão**: Confiar cegamente em gates automáticos sem entender critérios
@@ -259,7 +259,7 @@ Aprovação: "O SAST trata a marca como falso positivo aprovado, sem excepção 
 # Identificadores ilustrativos (EX-…); não correspondem ao Catálogo de Requisitos do Cap. 02.
 # ❌ MAU: Template gerado com permissões excessivas
 resource "aws_iam_role" "app_role" {
-  # Copilot gerou isto:
+  # O assistente gerou isto:
   policy = "*"  # ❌ Wildcard! Permite tudo
 }
 
@@ -314,7 +314,7 @@ USER nonroot:nonroot  # ✅ Non-root user
 
 ### Cap 10 - Testes de Segurança {#cap-10---testes-de-segurança}
 
-**Ferramentas**: Test generators (Copilot for tests, ChatGPT, test automation)
+**Ferramentas**: Test generators (assistentes de código e de conversa, test automation)
 
 **O que formar**:
 - ❌ **Antipadrão crítico**: Testes gerados que apenas "provam" o código implementado (tautologia)
@@ -336,7 +336,7 @@ def calculate_discount(price, user_role):
     else:
         return price
 
-# Teste gerado por Copilot (aceitou o bug!)
+# Teste gerado pelo assistente (aceitou o bug!)
 def test_calculate_discount():
     # ❌ Teste apenas "prova" que código funciona como implementado
     assert calculate_discount(100, "admin") == 50  # ✓ passa, mas valida BUG!
@@ -370,7 +370,7 @@ def test_calculate_discount_against_requirements():
 # Identificadores ilustrativos (EX-…); não correspondem ao Catálogo de Requisitos do Cap. 02.
 # ❌ MAU: Teste gerado que não testa segurança real
 def test_authentication():
-    # Copilot gerou:
+    # O assistente gerou:
     response = login("user", "password")
     assert response.status_code == 200  # ❌ Só testa se funciona, não se é seguro!
 
@@ -528,7 +528,7 @@ A formação em uso seguro de IA é eficaz quando:
 ### Developer {#developer}
 
 **Módulos obrigatórios**:
-- ✅ Uso seguro de GitHub Copilot e code assistants
+- ✅ Uso seguro de assistentes de código
 - ✅ Prompt engineering seguro (requisitos explícitos)
 - ✅ Validação de código gerado (ler + testar + requisitos)
 - ✅ Testes contra requisitos (não tautologia!)

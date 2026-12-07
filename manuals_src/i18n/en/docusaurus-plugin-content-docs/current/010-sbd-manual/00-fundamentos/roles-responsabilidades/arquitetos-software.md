@@ -8,16 +8,16 @@ sidebar_position: 6
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/00-fundamentos/roles-responsabilidades/arquitetos-software.md
-  source_sha256: f5657c1b02cf946c219e81122bbc79ece48f04f44c3f91556048a0763c1a2072
-  source_commit: 8fd561507400432022e064af48db50e98cdef1d8
-  target_sha256: e02ee9711613666ae646dc594ed72c93e1961cca81063177d9f9d076f11aa344
+  source_sha256: b736672fbb156a06353b8a9b996383accc85420ed5ac12aaa5714e48a9968621
+  source_commit: 4f2546416206eca7f725f6aa11413bd5cbd8e8b8
+  target_sha256: 54c8fb17ad9e792128916fa7d91d5b0c1b9dd4a989bb65bddf7b6d2b9aaaf7e8
   engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [avaliacao, chapter_role, discipline, eu_ai_high_risk_system, eu_ai_system, sbdtoe_sbd, slug_threat_modeling, threat, traceability, validation_evaluation]
   glossary_sha256: e2942acbd2b2edf3c869b771d45c241ac7d1bcec155cc8c92f4137310549f312
-  translated_at: 2026-12-06T16:36:20Z
-  stamped_at: 2026-12-06T16:36:20Z
+  translated_at: 2026-12-07T13:20:27Z
+  stamped_at: 2026-12-07T13:20:27Z
   reviewed_by: null
 ---
 
@@ -78,6 +78,7 @@ Define **secure architecture principles**, produce the architecture sheet with c
 - [US-02: Solution sheet with controls and architectural traceability](/sbd-toe/sbd-manual/arquitetura-segura/aplicacao-lifecycle#us-02---ficha-de-solução-com-controlos-e-rastreabilidade-arquitetural) - Resilience to overload and failures
 - [US-15: Identifying and governing non-deterministic components](/sbd-toe/sbd-manual/arquitetura-segura/aplicacao-lifecycle#us-15---identificação-e-governação-de-componentes-não-determinísticos) - Specify proportionate controls
 - [US-19: Bounded swap of cryptographic mechanisms](/sbd-toe/sbd-manual/arquitetura-segura/aplicacao-lifecycle#us-19) - Swap point in an ADR (L2) and swap demonstrated by a test (L3)
+- [US-20: Knowledge sources and memory of an agent](/sbd-toe/sbd-manual/arquitetura-segura/aplicacao-lifecycle#us-20) - A single trust boundary for knowledge sources, and governed memory across sessions (with AppSec Engineer)
 
 ### Ch. 08 - IaC and Infrastructure {#cap-08---iac-e-infraestrutura}
 Collaborate on **environment segregation** with tagging and least-privilege permissions, govern IaC modules from trusted origins.

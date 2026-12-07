@@ -205,7 +205,7 @@ A auditoria deve cobrir:
 
 ## 12. Anexo — Fornecedores de serviços de IA como dependência de fornecimento {#12-anexo--provedores-ai-como-dependência-de-fornecimento}
 
-Modelos AI consumidos via fornecedor de serviços de IA externo (Anthropic, OpenAI, Google, Mistral, Cohere, etc.) ou *self-hosted* (HuggingFace, vLLM, Ollama) são **dependências de fornecimento** com particularidades — versão pode mudar comportamento sem mudar tag visível, artefacto é opaco, ataque típico tem nome próprio (`AML.T0109` Supply Chain Rug Pull). Aplicam-se aqui:
+Modelos AI consumidos via fornecedor de serviços de IA externo (fornecedores comerciais de modelos) ou *self-hosted* (modelos de repositórios públicos servidos num *runtime* de inferência próprio) são **dependências de fornecimento** com particularidades — versão pode mudar comportamento sem mudar tag visível, artefacto é opaco, ataque típico tem nome próprio (`AML.T0109` Supply Chain Rug Pull). Aplicam-se aqui:
 
 - **Critérios de aprovação** (secção 3 alargada): adicionalmente avaliamos *data retention*, *training opt-out*, localização de processamento (RGPD Art. 44–49 quando aplicável), AI Act art. 53.º (e art. 55.º, se o modelo tiver risco sistémico) quando GPAI, SLA de notificação de mudanças de versão, *audit rights* contratualizados.
 - **Pinning de versões** (secção 4 alargada): proibido `latest`/range/alias dinâmico em modelos AI; cross-link `DEP-013`.

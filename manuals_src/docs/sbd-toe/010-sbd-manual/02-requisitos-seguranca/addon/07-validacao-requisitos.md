@@ -276,7 +276,7 @@ Para cada requisito do catálogo canónico são indicados: a tag operacional de 
 |----|-----------------|:-----:|---------------------|-------------------|
 | IDE-001 | SEC-Lx-IDE-AUTH | L1+ | Verificar lista de ferramentas e IDEs autorizadas e se está actualizada. | Lista mantida. Evidência de aprovação das ferramentas em uso. |
 | IDE-002 | SEC-Lx-IDE-UPD | L1+ | Verificar versões de IDEs e ferramentas em uso. Confirmar actualizações aplicadas. | Histórico de actualizações. Versões actuais documentadas. |
-| IDE-003 | SEC-Lx-IDE-GEN | L2+ | Rever amostras de código gerado. Confirmar existência de processo de revisão antes de integração. | Evidência de revisão de código gerado. Pull request com revisão documentada. |
+| IDE-003 | SEC-Lx-IDE-GEN | L2+ | Rever amostras de código gerado. Confirmar existência de processo de revisão antes de integração; com apetite AP2 ou AP3, confirmar a preparação do apetite e o registo da amostra revista. | Evidência de revisão de código gerado. Pull request com revisão documentada; em AP2 e AP3, registo da amostra e da verificação independente. |
 | IDE-004 | SEC-Lx-IDE-EXT | L1+ | Verificar lista de extensões instaladas. Confirmar que são de fontes reconhecidas. | Lista de extensões com origem documentada. |
 | IDE-005 | SEC-Lx-IDE-PERM | L2+ | Verificar permissões concedidas a extensões. Confirmar que apenas as necessárias estão activas. | Permissões revistas. Execução sandboxed confirmada. |
 | IDE-006 | SEC-Lx-IDE-LOCAL | L2+ | Verificar controlo sobre uso de ambientes locais. Confirmar existência de logs ou proxy quando aplicável. | Política de uso de ambientes locais. Logs de rede ou proxy. |

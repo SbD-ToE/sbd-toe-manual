@@ -6,16 +6,16 @@ tags: [genai, ia, testes, seguranca, triagem, regressao, fuzzing, evidencias, go
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/10-testes-seguranca/addon/13-ia-nos-testes.md
-  source_sha256: 45c3b723eee9677862886806ca014c38361536310f5e4ebd1b0121b8c923a9a1
-  source_commit: 1859b923f6fcd88feceb1d91d9e3b07fed66d6e5
-  target_sha256: 14855905d69c79efe6cbcd0fd88044291da925b240975df246381ea0d5bc0ed2
+  source_sha256: 7025fb0a27d6b0ab61d88b91969a5fa73bf26c8c95291aee20931dfc6d4336c1
+  source_commit: 4f2546416206eca7f725f6aa11413bd5cbd8e8b8
+  target_sha256: 93cf2a95fb2b56d8e0110637ef55e089d0a6c33f9c34b38e468e050ace5c60b7
   engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [avaliacao, chapter_role, como_fazer, deterministic, framework_source_corpus, llm, oracle, plain_rag, practitioner_manual, provenance, requirement_runtime, traceability, transversal, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: c83981e90c460e821c0004addaf4b641e082e51e5d41506cd57ff763194cf332
-  translated_at: 2026-12-07T11:27:51Z
-  stamped_at: 2026-12-07T11:27:51Z
+  translated_at: 2026-12-07T13:20:41Z
+  stamped_at: 2026-12-07T13:20:41Z
   reviewed_by: null
 ---
 
@@ -232,7 +232,7 @@ The same applies to an **AI/ML component in production without an autonomy level
 
 #### Operational landing {#aterragem-operacional}
 
-- **The eval suite lives in VCS** alongside the code that operates the agent. Changes to the suite go through the same *code review* as changes to the code.
+- **The eval suite lives in VCS** alongside the code that operates the agent. Changes to the suite go through the same *code review* as changes to the code. Adding cases is unrestricted; changing or removing existing cases, or relaxing a case's tolerance, is a criteria change and stays at AP1 at any appetite level, because the *eval suite* is a promotion criterion (`DPL-010`) and the agent being assessed cannot touch what assesses it ([«Appetite», sensitive classes](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis)).
 - **Runs in CI** before the *merge* of changes to *system prompts*, *skill files*, *agent files*, or after a *bump* of the model version. Failure blocks the *merge* (or lowers the autonomy level until resolved).
 - **Results archived** with `eval_run_id` linked to `mandate_ref` — an audit can reconstruct which version of the suite confirmed which autonomy level.
 - **Coverage proportional to the autonomy level** declared in the *mandate*. Raising the level without a matching *eval suite* is prohibited (Policy 19 §7.2).

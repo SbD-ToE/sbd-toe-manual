@@ -951,7 +951,7 @@ Como **DevOps / SRE** e **AppSec Engineer**, quero **remover prontamente a vers�
 
 O ambiente onde o código é escrito também faz parte da cadeia de fornecimento.  
 
-**Contexto.** Os requisitos `IDE-*` tratam o ambiente de desenvolvimento: ferramentas e IDEs aprovadas (`IDE-001`), atualizadas (`IDE-002`), extensões de fontes confiáveis (`IDE-004`) e, a partir de L2, permissões de extensões controladas (`IDE-005`) e ambientes locais sob controlo (`IDE-006`). A revisão do código gerado por ferramentas (`IDE-003`) é a da US-14. Uma extensão de origem desconhecida ou um IDE desatualizado corre com o acesso do developer ao código e às credenciais.  
+**Contexto.** Os requisitos `IDE-*` tratam o ambiente de desenvolvimento: ferramentas e IDEs aprovadas (`IDE-001`), atualizadas (`IDE-002`), extensões de fontes confiáveis (`IDE-004`) e, a partir de L2, permissões de extensões controladas (`IDE-005`) e ambientes locais sob controlo (`IDE-006`). A revisão do código gerado por ferramentas (`IDE-003`) é a da US-14. Uma extensão de origem desconhecida ou um IDE desatualizado corre com o acesso do developer ao código e às credenciais. Os servidores MCP locais e as *skills* instaladas num assistente de código contam como extensões: dão ao agente instruções e ferramentas e trazem muitas vezes código que corre com as permissões de quem os instalou ([Política 16 §5.1](/sbd-toe/assets/policies/policy-uso-ferramentas-apoio#51-servidores-mcp-e-skills-no-posto-do-programador)). A lista de ferramentas aprovadas abrange também as ferramentas de IA usadas fora do IDE, como os assistentes de conversa, quando se trabalha nelas com código, especificações, arquitectura, registos ou dados da aplicação.  
 
 :::userstory
 **História.**   
@@ -964,6 +964,9 @@ Como **Tech Lead**, com o **AppSec Engineer**, quero **que a equipa use só IDEs
 - **Dado** um pedido para usar uma ferramenta, IDE ou extensão fora da lista  
   **Quando** é avaliado  
   **Então** só entra em uso depois de aprovado e registado na lista  
+- **Dado** um servidor MCP ou uma *skill* de terceiros a instalar no posto do programador  
+  **Quando** é avaliado  
+  **Então** vem de uma fonte aceite, é revisto antes de instalar, com os *scripts* que traz, e fica com versão fixada  
 - **Dado** uma extensão a instalar, em L2/L3  
   **Quando** é avaliada  
   **Então** as permissões são revistas, só as necessárias são concedidas e a execução é *sandboxed*  
@@ -972,6 +975,7 @@ Como **Tech Lead**, com o **AppSec Engineer**, quero **que a equipa use só IDEs
 - [ ] Lista de ferramentas e IDEs aprovadas publicada e mantida pela organização, com a aprovação de cada uma registada (IDE-001); a lista das ferramentas de apoio ao desenvolvimento é definida pelo AppSec Engineer (Política 16 §10)  
 - [ ] IDEs e ferramentas em uso atualizadas, com histórico de atualizações disponível (IDE-002)  
 - [ ] Só extensões e plugins de fontes reconhecidas e verificadas, com logs de instalação (IDE-004)  
+- [ ] Servidores MCP e *skills* de terceiros revistos antes de instalar, incluindo os *scripts*, e com versão fixada (IDE-004; Política 16 §5.1)  
 - [ ] Em L1, os itens das ferramentas aprovadas e das extensões não abrangem os assistentes de IA generativa: usar só os aprovados é recomendado em L1 e obrigatório em L2/L3 (Política 16 §4)  
 - [ ] Em L2/L3: permissões das extensões revistas, só as necessárias concedidas, com execução *sandboxed* (IDE-005)  
 - [ ] Em L2/L3: uso de ambientes locais controlado, com logs de rede ou de *proxy* quando aplicável (IDE-006)  
@@ -1048,6 +1052,60 @@ Como **AppSec Engineer**, com o **Software Architect**, quero avaliar, com a inf
 
 ---
 
+### US-23 - Especificação de segurança para implementação por agente {#us-23}
+
+Um agente implementa o que lhe pedem e às vezes mais do que isso. O que lhe pedem tem de estar escrito de forma que o resultado se possa verificar contra o pedido.
+
+**Contexto.** Quando a implementação é entregue a um agente, a especificação é o que o agente lê e aquilo contra que o seu trabalho é verificado. Em AP3 é também o último ponto em que uma pessoa lê o que vai ser feito antes de chegar a produção, e por isso a revisão da especificação ocupa o lugar que a revisão de código tem em AP1 ([anexo de automatismos, «Apetite»](./addon/governanca-automatismos#apetite-preparacao)). A forma fica com a equipa, porque ainda não há um formato comum para especificações dirigidas a agentes; o conteúdo mínimo e a ligação à alteração são exigidos. A especificação é informação para o agente e não lhe dá autoridade: o agente não a alarga, e mudar os critérios de aceitação, a classe da alteração ou o apetite de uma especificação já aprovada é uma alteração de critérios, que fica em AP1.
+
+:::userstory
+**História.**
+Como **Product Owner**, com o **Tech Lead**, quero que cada alteração entregue a um agente parta de uma especificação versionada, com os requisitos de segurança aplicáveis e critérios de aceitação verificáveis, para que o trabalho do agente seja verificado contra algo que uma pessoa aprovou.
+
+**Critérios de aceitação (BDD).**
+- **Dado** uma alteração a entregar a um agente
+  **Quando** a especificação é escrita
+  **Então** identifica os requisitos aplicáveis pelo identificador do catálogo, os casos de abuso relevantes ([Cap. 03, US-13](/sbd-toe/sbd-manual/threat-modeling/aplicacao-lifecycle#us-13---derivação-de-abusemisuse-cases-para-o-backlog)), a classe da alteração e o apetite que se lhe aplica, os critérios de aceitação e o que fica fora do âmbito
+- **Dado** que a especificação é escrita com a ajuda de um assistente de IA
+  **Quando** se escolhem os requisitos de segurança
+  **Então** os requisitos vêm do catálogo do Manual para o nível da aplicação e o papel de quem escreve, e o assistente não inventa requisitos nem identificadores
+- **Dado** uma especificação aprovada
+  **Quando** o agente abre o PR
+  **Então** o PR liga à versão da especificação que implementa
+- **Dado** uma aplicação com apetite AP3 para a classe da alteração
+  **Quando** a especificação está pronta
+  **Então** uma pessoa que não a pediu revê-a antes da implementação e confirma que os requisitos aplicáveis estão completos, que os casos de abuso estão lá e que a classe e o apetite estão certos (`REQ-002`)
+- **Dado** uma especificação já aprovada
+  **Quando** alguém, pessoa ou agente, muda os critérios de aceitação, a classe da alteração ou o apetite
+  **Então** a mudança é tratada como alteração de critérios e vai a uma pessoa, em AP1
+
+**Checklist.**
+- [ ] Especificação versionada, com histórico, no repositório ou no gestor de *backlog* (`REQ-004`)
+- [ ] Requisitos aplicáveis por identificador, retirados do catálogo para o nível da aplicação (`REQ-001`)
+- [ ] Casos de abuso, classe da alteração e apetite indicados
+- [ ] Critérios de aceitação verificáveis, cada um com a forma de o provar
+- [ ] PR ligado à versão da especificação
+- [ ] Em AP3: revisão da especificação por uma pessoa, registada antes da implementação
+
+:::
+
+**Artefactos & evidências.** Especificação versionada, com o histórico e a ligação aos PRs que a implementam; em AP3, o registo da revisão da especificação, com o revisor e a data; registo das alterações de critérios e de quem as aprovou.
+
+**Proporcionalidade L1–L3.**
+| L1 | L2 | L3 |
+|----|----|----|
+| Recomendado em AP1. Em AP2, especificação versionada e ligada ao PR; em AP3, também revista por uma pessoa antes da implementação | Idem, com os requisitos ligados às ameaças e aos testes (`REQ-006`) e nova análise de ameaças quando a especificação muda requisitos (`REQ-005`) | Idem |
+
+**Integração no SDLC.**
+| Fase | Trigger | Responsável | SLA |
+|------|---------|-------------|-----|
+| Planeamento | História entregue a um agente para implementação | Product Owner | Antes de a implementação começar |
+| Revisão | Especificação pronta, em AP3 | Tech Lead | Antes de a implementação começar |
+
+**Ligações úteis.** [Requisitos `REQ-*`](./addon/lista-requisitos-base#req) · [Anexo de automatismos, preparação do apetite](./addon/governanca-automatismos#apetite-preparacao) · [Um sprint com agentes (playbook)](/sbd-toe/cross-check-normativo/exemplo-playbook/exemplo-sprint-com-agentes)
+
+---
+
 ## ⚖️ Aplicação proporcional por nível de risco (L1–L2–L3) {#️-aplicação-proporcional-por-nível-de-risco-l1l2l3}
 
 | Prática                    | L1 (baixo risco)               | L2 (médio risco)                          | L3 (alto risco)                                      |
@@ -1062,7 +1120,8 @@ Como **AppSec Engineer**, com o **Software Architect**, quero avaliar, com a inf
 | Política e formação (US-13) | Formação básica de onboarding e awareness | Formação por perfil e onboarding estruturado | Trilhos completos com exercícios práticos |
 | Revogação de artefacto comprometido (US-20) | Obrigatória | Obrigatória | Obrigatória |
 | Avaliação da exposição criptográfica (US-22) | Obrigatória quando a condição do `ENC-010` se verifica | Idem | Idem, ligada ao teste de troca de algoritmo |
-| Ambiente de desenvolvimento governado (US-21) | Ferramentas aprovadas, atualizadas e extensões de fontes verificadas; assistentes de IA generativa aprovados recomendados | L1 + permissões de extensões e ambientes locais controlados; assistentes de IA generativa aprovados | Como L2 |
+| Especificação para implementação por agente (US-23) | Recomendada em AP1; versionada e ligada ao PR em AP2; também revista por uma pessoa em AP3 | Idem + rastreabilidade a ameaças e testes | Idem |
+| Ambiente de desenvolvimento governado (US-21) | Ferramentas aprovadas, atualizadas e extensões de fontes verificadas, incluindo servidores MCP e *skills*; assistentes de IA generativa aprovados recomendados | L1 + permissões de extensões e ambientes locais controlados; assistentes de IA generativa aprovados | Como L2 |
 
 ---
 

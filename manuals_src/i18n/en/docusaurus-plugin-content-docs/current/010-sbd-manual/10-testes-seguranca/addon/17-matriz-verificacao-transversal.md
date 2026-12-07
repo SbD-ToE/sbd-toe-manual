@@ -7,16 +7,16 @@ tags: [verificacao, matriz, testes, sca, sast, dast, iac, oraculo, transversal, 
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/10-testes-seguranca/addon/17-matriz-verificacao-transversal.md
-  source_sha256: 119c264756cea1390377b583f9272f83aa9a4e978a5a9920801d543abec4c1df
-  source_commit: e91b90635896a30c7ee908329855f5310de4d2cd
-  target_sha256: 0c5a4d5108104b3fff5b4f0e6e8347cb49b4b6e9ddefdcb56824cc5aae41a225
+  source_sha256: 3dae91f8ffd1d69c87538fb1118979030f92d18417d440d804293a83db7430b7
+  source_commit: 4f2546416206eca7f725f6aa11413bd5cbd8e8b8
+  target_sha256: 213fb16fb2bb2eb664d5b5a4fbaeb70009671df0dee9d8b6d2657a4f0acc6ec2
   engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [avaliacao, chapter_role, cycle_iteration, framework_source_corpus, lifecycle_phase, oracle, provenance, requirement_runtime, risk_level, sbdtoe_sbd, slug_threat_modeling, threat, traceability, transversal, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 88f2db26bb2c68e540bfea1e104c9c626266493f7e26b7fefd57aaaffab745c3
-  translated_at: 2026-12-06T16:36:36Z
-  stamped_at: 2026-12-06T16:36:36Z
+  translated_at: 2026-12-07T13:20:42Z
+  stamped_at: 2026-12-07T13:20:42Z
   reviewed_by: null
 ---
 
@@ -102,6 +102,8 @@ Each row is a verification activity prescribed in a chapter. The L1/L2/L3 column
 ### Behavioural — the tests proper {#comportamental--os-testes-propriamente-ditos}
 
 They confront observed behaviour with expected behaviour. SAST (`DEV-003`/`TST-002`) on the static code; DAST (`TST-005`) on the running application; IAST (`TST-010`) instrumented at runtime; fuzzing (`TST-009`) with adversarial input; PenTesting (`TST-008`) with real exploitation. It is the slice that lives in Ch. 10 — and almost the only one that lives there: the *eval suite* as a release gate for agentic systems (`DPL-010`) is also a behavioural oracle, but it is executed at *deploy* (Ch. 11), because that is where the model/*prompt* change enters production.
+
+When tests serve as acceptance or promotion criteria for an agent's work, the oracle has to stay out of that agent's reach. Changing or weakening existing tests is therefore a criteria change, which goes to a person, and under AP3 test strength is measured, by mutation or an equivalent technique, to know whether the behavioural oracle actually detects an error ([Ch. 10, US-24](/sbd-toe/sbd-manual/testes-seguranca/aplicacao-lifecycle#us-24); [automation annex, appetite preparation](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-preparacao)). A model cannot serve as the oracle for its own work.
 
 ### Lookup — confrontation with a CVE database {#lookup--confronto-com-base-de-cve}
 

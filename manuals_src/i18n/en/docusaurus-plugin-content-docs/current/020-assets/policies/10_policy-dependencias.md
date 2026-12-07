@@ -8,16 +8,16 @@ sidebar_position: 10
 translation:
   source_locale: pt
   source_path: 020-assets/policies/10_policy-dependencias.md
-  source_sha256: 4bf0c06a4ffcf975356f1fc62abc9e1c8da7c6b6b9106f28842e342e87442088
-  source_commit: 669654884169f1058b227d223ba42a39de00e399
-  target_sha256: b580ba62a715976d62537dc022c994cfe974de4402b372440d502fe31aaf25db
-  engine: claude-fable-5-2
+  source_sha256: dc5c6c1bad3d15ef0995f7fbaa4c2416fe14668979dbe90945b3405e24c93ba6
+  source_commit: 81ac233344eb044723fc8f3b84dd0c47b4b3028e
+  target_sha256: 7ab38b6fa424315f42a383642bf2472b44305f3327964e993f4f20ddb2ab624c
+  engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [ai_service_vendor, framework_source_corpus, llm, mcp, mirror_osf, provenance, requirement_runtime, risk_level, role_tech_lead, sbdtoe_sbd, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: c4a5dc988eb18558948a8787872ca650b4201a15571961c26cb014e9cbd7dc30
-  translated_at: 2026-12-06T12:30:18Z
-  stamped_at: 2026-12-06T12:30:18Z
+  translated_at: 2026-12-07T13:20:45Z
+  stamped_at: 2026-12-07T13:20:45Z
   reviewed_by: null
 ---
 
@@ -219,7 +219,7 @@ The audit must cover:
 
 ## 12. Annex — AI service vendors as a supply dependency {#12-anexo--provedores-ai-como-dependência-de-fornecimento}
 
-AI models consumed via an external AI service vendor (Anthropic, OpenAI, Google, Mistral, Cohere, etc.) or *self-hosted* (HuggingFace, vLLM, Ollama) are **supply dependencies** with particular characteristics — the version can change behaviour without changing a visible tag, the artefact is opaque, and the typical attack has a name of its own (`AML.T0109` Supply Chain Rug Pull). The following apply here:
+AI models consumed via an external AI service vendor (commercial model vendors) or *self-hosted* (models from public repositories served on an inference *runtime* of one's own) are **supply dependencies** with particular characteristics — the version can change behaviour without changing a visible tag, the artefact is opaque, and the typical attack has a name of its own (`AML.T0109` Supply Chain Rug Pull). The following apply here:
 
 - **Approval criteria** (section 3 extended): *data retention*, *training opt-out*, processing location (GDPR Art. 44–49 where applicable), AI Act Article 53 (and Article 55, if the model has systemic risk) when GPAI, the SLA for notification of version changes and contractually agreed *audit rights* are additionally assessed.
 - **Version pinning** (section 4 extended): `latest`/range/dynamic alias is prohibited for AI models; cross-link `DEP-013`.

@@ -8,16 +8,16 @@ sidebar_position: 4
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/00-fundamentos/roles-responsabilidades/devops-sre.md
-  source_sha256: e4897fed8427dac221ee68d4edeaad9af52f69ea28b9ecb49e91aa4222e96d34
-  source_commit: 7684f5b2b21f033cd7595572e2ecc00cab926d6d
-  target_sha256: 8951025993b95cb610d65feb19ed3530f19019b878cc2184b194e7506f3ea7dd
+  source_sha256: 89b498d7ff6ce5adc8c925d424e1864aa63aec67d8aef7c3757d1d4a7ae6cefc
+  source_commit: 4f2546416206eca7f725f6aa11413bd5cbd8e8b8
+  target_sha256: 5889130e7c0c48a696a2bba59487e4acd224ffe373a8770345305399451b2d95
   engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [avaliacao, chapter_role, deterministic, dora_digital_operational_resilience, framework_source_corpus, provenance, sbdtoe_sbd, slug_threat_modeling, threat, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 1ce65131643e0be4e56099c48d55ad06c2a0a39e64a8127677af165e69fa281b
-  translated_at: 2026-12-07T09:36:21Z
-  stamped_at: 2026-12-07T09:36:21Z
+  translated_at: 2026-12-07T13:20:27Z
+  stamped_at: 2026-12-07T13:20:27Z
   reviewed_by: null
 ---
 
@@ -140,6 +140,7 @@ Integrate **automatic gates into the pipeline** (SAST/SCA/IAST) with thresholds 
 - [US-04: Security gates in CI/CD](/sbd-toe/sbd-manual/testes-seguranca/aplicacao-lifecycle#us-04---gates-de-segurança-no-cicd) - Thresholds per criticality level
 - [US-10: Centralised Findings Management with Triage and SLA](/sbd-toe/sbd-manual/testes-seguranca/aplicacao-lifecycle#us-10---gestão-centralizada-de-findings-com-triagem-e-sla) - Unified platform
 - [US-11: Automatic Feedback of Findings to Teams](/sbd-toe/sbd-manual/testes-seguranca/aplicacao-lifecycle#us-11---feedback-automático-de-findings-às-equipas) - Contextualised delivery
+- [US-24: Criteria an agent cannot get around](/sbd-toe/sbd-manual/testes-seguranca/aplicacao-lifecycle#us-24) - Detection in the pipeline of altered or weakened tests (with QA)
 
 ### Ch. 11 - Secure Deployment {#cap-11---deploy-seguro}
 Deploy **only signed, versioned artefacts**. Implement fast rollback tested periodically, enable post-deploy monitoring, implement feature flags with metadata, ensure that secrets are never embedded, implement progressive deployment (canary/blue-green).

@@ -21,7 +21,7 @@ Operacionaliza directamente o requisito [`REQ-AGN-001`](/sbd-toe/sbd-manual/requ
 
 Esta política aplica-se a **qualquer agente AI** em uso operacional na organização que opere em **nível A1 ou superior**, incluindo (sem carácter exclusivo):
 
-- Clientes AI com capacidade de tool-use que actuam em recursos da organização (Claude Code, Cursor agent mode, Copilot Workspace, Devin, agentes construídos sobre Anthropic SDK ou OpenAI Assistants API)
+- Clientes AI com capacidade de tool-use que actuam em recursos da organização (por exemplo, assistentes de código em modo de agente, agentes de desenvolvimento autónomos e agentes construídos sobre os SDK ou as APIs de agentes dos fornecedores de modelos)
 - Agentes integrados em CI/CD (auto-fix de findings SAST, geração e merge de PRs, atualização de dependências assistida)
 - Agentes de operação (remediação de alertas, *moderation*, manutenção automatizada)
 - Agentes de produto que actuam em sistemas internos por instrução de utilizador final
@@ -49,7 +49,7 @@ Cada *mandate* é um documento versionado em VCS (formato Markdown ou YAML, à e
 | Campo | Conteúdo | Notas |
 |---|---|---|
 | `agent_id` | Identificador único do agente | Distinto por agente e por ambiente (e.g. `sbd-toe-pr-auditor@staging`) |
-| `agent_runtime` | Cliente AI e versão; modelo subjacente e versão pinned | E.g. *Claude Code 1.x + claude-opus-4-7*; `latest` proibido |
+| `agent_runtime` | Cliente AI e versão; modelo subjacente e versão pinned | Por exemplo, o assistente de código com a sua versão e o modelo com a versão fixada; `latest` proibido |
 | `autonomy_level` | A0 / A1 / A2 / A3 / A4 | Conforme [Cap. 02](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#niveis-autonomia) |
 | `scope` | Repositórios, *namespaces*, sistemas, dados sobre os quais opera | Lista positiva; sem wildcards desnecessários |
 | `tools_allowlist` | Tools permitidas com argumentos máximos e *destrutividade* | Cada *tool* etiquetada como `read` / `write` / `destructive` / `external` |

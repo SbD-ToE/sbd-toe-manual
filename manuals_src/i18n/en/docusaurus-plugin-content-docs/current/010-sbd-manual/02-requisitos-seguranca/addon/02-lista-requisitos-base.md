@@ -32,16 +32,16 @@ sbdtoe_sources:
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/02-requisitos-seguranca/addon/02-lista-requisitos-base.md
-  source_sha256: 981afd1c4874fbd195c0dfa788a49ad8b64355fbee2e7dff90cf8b5ad88a5549
-  source_commit: 6e087d5f24eb39bcca2c4fc0042c2259a9e51e51
-  target_sha256: 0ad1310d8c8e396c4bc89985963323a08bb1bd666f48ee72d946f3b5a6faf713
+  source_sha256: 4e919b4872a2f90cc5897f1e474f5e5ec35b58f515c4b8895b4f2e404c45e4b5
+  source_commit: 69b545bf05499687ff04cb21eb4e2760af095055
+  target_sha256: bbba58ff4fc9ab9e880cc231d8666999aaa6a1164b9c0818eff1a7a04064ed21
   engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
-  glossary_keys: [audit_trail, avaliacao, capacitacao, chapter_role, cycle_iteration, esquema_regime, framework_source_corpus, lifecycle_phase, mapping, maturity, mcp_reading_programa, normative_empirical, practitioner_manual, programme_line, requirement_runtime, risk_level, role_tech_lead, sbdtoe_sbd, schema, threat, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
-  glossary_sha256: b5b719bdacb01d3e004a1446e0d542ec14541a3d0bda952c9470360d990c028a
-  translated_at: 2026-12-07T11:27:29Z
-  stamped_at: 2026-12-07T11:27:29Z
+  glossary_keys: [audit_trail, avaliacao, capacitacao, chapter_role, cycle_iteration, esquema_regime, framework_source_corpus, lifecycle_phase, mapping, maturity, mcp, mcp_reading_programa, normative_empirical, practitioner_manual, programme_line, requirement_runtime, risk_level, role_tech_lead, sbdtoe_sbd, schema, threat, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
+  glossary_sha256: f31bc79f474cda005f7819a8227dc4d8b8b00ebfbe77b1efc783ee2ebec3ae11
+  translated_at: 2026-12-07T14:12:07Z
+  stamped_at: 2026-12-07T14:12:07Z
   reviewed_by: null
 ---
 
@@ -281,7 +281,7 @@ Requirements that guarantee the protection of sensitive data in transit and at r
 | ENC-009 | Verifiable integrity of critical data | - | - | ✔ | Critical data with an integrity verification mechanism (MACs, signatures, checksums); tampering detected and logged; coverage applied to data with business or regulatory impact. |
 | ENC-010 | Cryptographic exposure assessment and transition plan | ✔ | ✔ | ✔ | When the application uses quantum-vulnerable key exchange or public-key signatures (RSA, elliptic curves, Diffie-Hellman) to protect information whose confidentiality or authenticity must hold beyond the planning horizon declared by the organisation (if it has not declared one, the end of 2030, the date of the EU coordinated roadmap for high-risk cases): there is a record of the assessment with the cryptographic functions affected, the period during which the protection must hold, the estimated migration time, the external dependencies involved and their owners, and the decision taken (migrate, mitigate, or accept the risk under [Policy 05](/sbd-toe/assets/policies/policy-gestao-excecoes)); and there is a transition plan with an owner and a deadline, reviewed together with the list of primitives (`ENC-003`). The condition is decided with the application's own information: what data or signatures it protects, for how long they must hold, and with which mechanisms. The assessment is carried out at classification and repeated when the information handled or the cryptography used changes. Using RSA or elliptic curves does not, by itself, raise the application's level or trigger this requirement ([explanatory model](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-referencia-primitivas#exposição-temporal-e-horizonte-de-planeamento)). |
 
-> **Note to `ENC-010` — field equipment.** When the cryptography is in equipment installed in the field (meters, sensors, controllers), the migration time is the replacement cycle of the equipment, much longer than that of a release. If the mechanism that verifies signatures is burnt into the hardware, it only changes when the equipment is replaced, which can take 15 to 20 years, and the assessment counts that time. See the [practical case of the smart meter fleet](/sbd-toe/sbd-manual/arquitetura-segura/recomendacoes-avancadas#caso-pratico-contadores-inteligentes).
+> **Note to `ENC-010` — field equipment.** When the cryptography is in equipment installed in the field (meters, sensors, controllers), the migration time is the replacement cycle of the equipment, much longer than that of a release. If the mechanism that verifies signatures is burnt into the hardware, it only changes when the equipment is replaced, which can take 15 to 20 years, and the assessment counts that time. See the [smart meter fleet example](/sbd-toe/sbd-manual/arquitetura-segura/recomendacoes-avancadas#caso-pratico-contadores-inteligentes) and the [other situations with the same problem](/sbd-toe/sbd-manual/arquitetura-segura/recomendacoes-avancadas#outras-situacoes-mesmo-problema).
 
 ---
 
@@ -352,8 +352,8 @@ Requirements that ensure the systematic incorporation of security into the lifec
 
 | ID | Name | L1 | L2 | L3 | Acceptance criterion |
 |----|------|:--:|:--:|:--:|----------------------|
-| REQ-001 | Inclusion of security requirements | ✔ | ✔ | ✔ | Explicit security requirements in the backlog/documentation; tagged and traceable. |
-| REQ-002 | Formal security review of requirements | ✔ | ✔ | ✔ | Review process documented and evidenced; owner identified. |
+| REQ-001 | Inclusion of security requirements | ✔ | ✔ | ✔ | Explicit security requirements in the backlog/documentation; tagged and traceable. When implementation is done by an agent, the specification it receives identifies the applicable requirements by their identifier ([US-23](/sbd-toe/sbd-manual/requisitos-seguranca/aplicacao-lifecycle#us-23)). |
+| REQ-002 | Formal security review of requirements | ✔ | ✔ | ✔ | Review process documented and evidenced; owner identified. With appetite AP3, the specification of each change made by an agent is reviewed by a person before implementation ([automation annex](./governanca-automatismos#apetite-preparacao)). |
 | REQ-003 | Alignment with risk classification | ✔ | ✔ | ✔ | Mapping between requirements and criticality level available and up to date. |
 | REQ-004 | Versioning and management of requirements | ✔ | ✔ | ✔ | Change history available; version control applied to the project's catalogue. |
 | REQ-005 | Renewed threat analysis after a requirement change | - | ✔ | ✔ | Relevant changes trigger a threat modelling review; record of the decision available. |
@@ -384,11 +384,11 @@ Requirements that control the development environment as a risk surface, prevent
 
 | ID | Name | L1 | L2 | L3 | Acceptance criterion |
 |----|------|:--:|:--:|:--:|----------------------|
-| IDE-001 | Authorised tools and IDEs | ✔ | ✔ | ✔ | Only approved tools are used; list maintained and kept up to date by the organisation. |
+| IDE-001 | Authorised tools and IDEs | ✔ | ✔ | ✔ | Only approved tools are used; list maintained and kept up to date by the organisation. The list includes the AI tools in which lifecycle material is used (the application's code, specifications, architecture, logs and data), inside or outside the IDE, under Policy 16 §4 (at L1, for generative AI assistants, the list is recommended). |
 | IDE-002 | Updates and vulnerability management | ✔ | ✔ | ✔ | IDEs and tools kept up to date; update history available. |
-| IDE-003 | Audit of tool-generated code | - | ✔ | ✔ | Code generated by tools or assistants is reviewed before integration into production. |
-| IDE-004 | Extensions and plugins from trusted sources | ✔ | ✔ | ✔ | Only extensions from recognised and verified sources are installed; installation logs. |
-| IDE-005 | Control of extension permissions | - | ✔ | ✔ | Extension permissions reviewed; only the necessary ones granted; sandboxed execution. |
+| IDE-003 | Audit of tool-generated code | - | ✔ | ✔ | Code generated by tools or assistants is reviewed before integration into production. This review applies under appetite AP1; with declared appetite AP2 or AP3 and its preparation, review is done by sampling and by exception (AP2) or by independent verification with a sample reviewed afterwards (AP3), and the sensitive classes always stay in AP1 ([automation annex](./governanca-automatismos#apetite-regras)). |
+| IDE-004 | Extensions and plugins from trusted sources | ✔ | ✔ | ✔ | Only extensions from recognised and verified sources are installed; installation logs. Local MCP servers and *skills* installed on the developer workstation or in its code agents count as extensions; a third-party *skill* is reviewed before it is installed, including the *scripts* it brings, and gets a pinned version. |
+| IDE-005 | Control of extension permissions | - | ✔ | ✔ | Extension permissions reviewed; only the necessary ones granted; sandboxed execution. This includes the tools and the access that an MCP server or a *skill* gives the agent. |
 | IDE-006 | Limitation of uncontrolled local environments | - | ✔ | ✔ | Use of local environments controlled; network or proxy logs available where applicable. |
 
 ---

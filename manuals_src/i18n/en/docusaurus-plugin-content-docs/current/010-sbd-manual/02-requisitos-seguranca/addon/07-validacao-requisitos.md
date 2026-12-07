@@ -7,16 +7,16 @@ sidebar_position: 7
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/02-requisitos-seguranca/addon/07-validacao-requisitos.md
-  source_sha256: d1b390da9274b8bd783a3104d151888eea19910a92455092af8c2b09e9cbfdd9
-  source_commit: 69dcc3578b0650f2d999604b2be62f387ef1c78d
-  target_sha256: 28d5e1519e1f358a5bb09d405fabb2bf99c43034e48170b4978e303a8a12389f
+  source_sha256: ad5c9ba714fb969c8c040ba218c90eac592b76e80ec15b77127e360ad05ad89f
+  source_commit: 81ac233344eb044723fc8f3b84dd0c47b4b3028e
+  target_sha256: b2ccd553093510b1bf91325c969f7eb13c63402382855a94ef25b2775cc9a528
   engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, avaliacao, cycle_iteration, esquema_regime, eu_startups, gap_family, lifecycle_phase, mapping, practitioner_manual, requirement_runtime, risk_level, sbdtoe_sbd, schema, threat, traceability, transversal, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 7beaad0698ebe261bca42ad993794bd334b5bc87f8de82556890e2cf7216aa6e
-  translated_at: 2026-12-06T16:36:26Z
-  stamped_at: 2026-12-06T16:36:26Z
+  translated_at: 2026-12-07T13:20:31Z
+  stamped_at: 2026-12-07T13:20:31Z
   reviewed_by: null
 ---
 
@@ -290,7 +290,7 @@ For each requirement of the canonical catalogue the following are given: the ref
 |----|-----------------|:-----:|---------------------|-------------------|
 | IDE-001 | SEC-Lx-IDE-AUTH | L1+ | Verify the list of authorised tools and IDEs and whether it is up to date. | Maintained list. Evidence of approval of the tools in use. |
 | IDE-002 | SEC-Lx-IDE-UPD | L1+ | Verify the versions of IDEs and tools in use. Confirm that updates have been applied. | Update history. Current versions documented. |
-| IDE-003 | SEC-Lx-IDE-GEN | L2+ | Review samples of generated code. Confirm the existence of a review process before integration. | Evidence of review of generated code. Pull request with documented review. |
+| IDE-003 | SEC-Lx-IDE-GEN | L2+ | Review samples of generated code. Confirm the existence of a review process before integration; with appetite AP2 or AP3, confirm the preparation for the appetite and the record of the reviewed sample. | Evidence of review of generated code. Pull request with documented review; under AP2 and AP3, record of the sample and of the independent verification. |
 | IDE-004 | SEC-Lx-IDE-EXT | L1+ | Verify the list of installed extensions. Confirm that they come from recognised sources. | List of extensions with documented origin. |
 | IDE-005 | SEC-Lx-IDE-PERM | L2+ | Verify the permissions granted to extensions. Confirm that only the necessary ones are active. | Reviewed permissions. Sandboxed execution confirmed. |
 | IDE-006 | SEC-Lx-IDE-LOCAL | L2+ | Verify control over the use of local environments. Confirm the existence of logs or a proxy where applicable. | Policy on the use of local environments. Network or proxy logs. |

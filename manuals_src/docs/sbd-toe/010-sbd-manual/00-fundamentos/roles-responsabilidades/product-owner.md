@@ -42,6 +42,7 @@ Selecionar **requisitos aplicáveis ao projeto** proporcionais ao risco. Garanti
 **User Stories:**
 - [US-01: Seleção de requisitos por criticidade](/sbd-toe/sbd-manual/requisitos-seguranca/aplicacao-lifecycle#us-01---seleção-de-requisitos-por-criticidade) - Segurança proporcional ao risco
 - [US-05: Definição de critérios de validação](/sbd-toe/sbd-manual/requisitos-seguranca/aplicacao-lifecycle#us-05---definição-de-critérios-de-validação) - Validação consistente
+- [US-23: Especificação de segurança para implementação por agente](/sbd-toe/sbd-manual/requisitos-seguranca/aplicacao-lifecycle#us-23) - Especificação versionada, com os requisitos aplicáveis, para cada alteração entregue a um agente (com Tech Lead)
 
 ### Cap. 03 - Threat Modeling {#cap-03---threat-modeling}
 Priorizar **ameaças identificadas** de acordo com impacto no negócio, otimizando mitigação e investimento.

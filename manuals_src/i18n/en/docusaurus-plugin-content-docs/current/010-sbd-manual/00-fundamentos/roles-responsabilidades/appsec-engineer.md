@@ -8,16 +8,16 @@ sidebar_position: 5
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/00-fundamentos/roles-responsabilidades/appsec-engineer.md
-  source_sha256: 43c61674ed42dcd43f48ba7e28bb90e6542a0c3e2582675c80b7195c4ab42712
-  source_commit: 7684f5b2b21f033cd7595572e2ecc00cab926d6d
-  target_sha256: fc9434b7d57d7cc48b6dd7e6656f818a0b0fa037d90075ddfcbcd744065c9e7a
+  source_sha256: a27d88aa8234d45f0f4125e4246ccb73d0b41572d95759f21d09d3e2ba950896
+  source_commit: 4f2546416206eca7f725f6aa11413bd5cbd8e8b8
+  target_sha256: eb32521d89e0ee2d9fd235032df0881fa5f3ae7490128c7a2f75906b4710e005
   engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, audit_trail, avaliacao, chapter_role, cycle_iteration, framework_source_corpus, lifecycle_phase, mapping, provenance, risk_level, sbdtoe_sbd, slug_threat_modeling, traceability, trilho_formativo, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: abeb937c29bf97f98717dc68883846b85170bb5a4944c1d028c4af0accb5b180
-  translated_at: 2026-12-07T09:36:20Z
-  stamped_at: 2026-12-07T09:36:20Z
+  translated_at: 2026-12-07T13:20:26Z
+  stamped_at: 2026-12-07T13:20:26Z
   reviewed_by: null
 ---
 
@@ -74,6 +74,7 @@ Review **architecture designs** to ensure compliance with established security p
 
 **User Stories:**
 - [US-03: Formal review of the architectural design](/sbd-toe/sbd-manual/arquitetura-segura/aplicacao-lifecycle#us-03---revisão-formal-do-design-arquitetural) - Validate technical compliance
+- [US-20: Knowledge sources and memory of an agent](/sbd-toe/sbd-manual/arquitetura-segura/aplicacao-lifecycle#us-20) - Knowledge sources and memory of agents in the *threat model* and in the *eval suite* (with Software Architects)
 
 ### Ch. 05 - Dependencies and SBOM {#cap-05---dependências-e-sbom}
 Run **automatic SCA in pipelines** and formalise CVE exceptions with explicit governance. Audit manually copied libraries.

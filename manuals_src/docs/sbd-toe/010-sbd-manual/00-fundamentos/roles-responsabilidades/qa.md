@@ -73,6 +73,7 @@ Executar testes dinâmicos autenticados, fuzzing em endpoints críticos e instru
 - [US-03: DAST autenticado em Staging](/sbd-toe/sbd-manual/testes-seguranca/aplicacao-lifecycle#us-03---dast-autenticado-em-staging) - Detetar vulnerabilidades exploráveis em runtime
 - [US-06: Fuzzing dirigido a APIs críticas](/sbd-toe/sbd-manual/testes-seguranca/aplicacao-lifecycle#us-06---fuzzing-dirigido-a-apis-críticas) - Detetar falhas invisíveis em testes convencionais
 - [US-09: IAST com Instrumentação em Staging](/sbd-toe/sbd-manual/testes-seguranca/aplicacao-lifecycle#us-09---iast-com-instrumentação-em-staging) - Observar chamadas inseguras em runtime
+- [US-24: Critérios que um agente não consegue contornar](/sbd-toe/sbd-manual/testes-seguranca/aplicacao-lifecycle#us-24) - Testes existentes protegidos e força dos testes medida em AP3 (com DevOps / SRE)
 
 ### Cap. 11 - Deploy Seguro {#cap-11---deploy-seguro}
 Validar releases em **staging com ambiente segregado**, dados controlados e testes funcionais + segurança. Executar validações técnicas com gates condicionais por risco.

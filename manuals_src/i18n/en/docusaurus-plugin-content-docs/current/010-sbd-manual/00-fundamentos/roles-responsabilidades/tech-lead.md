@@ -8,16 +8,16 @@ sidebar_position: 9.5
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/00-fundamentos/roles-responsabilidades/tech-lead.md
-  source_sha256: 81a000bc56c3bb99bbc9cf848b9a4c0c22e68b95eb513c8953dade0c3dfec7c8
-  source_commit: 7684f5b2b21f033cd7595572e2ecc00cab926d6d
-  target_sha256: 3b2a36f948bb2c112e71466b8da7409a3b817e485627f36f69d0813aa38c48be
+  source_sha256: 48063237f49fd90e354174f7d45414a39a0b1c4bf11cc1737ae84aeb3cc40045
+  source_commit: 4f2546416206eca7f725f6aa11413bd5cbd8e8b8
+  target_sha256: f964541d83b01a75bb50f3da63d5b990187fd38b5fe41848a347688011f52629
   engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, chapter_role, eu_ai_high_risk_system, eu_ai_human_oversight, eu_ai_system, practitioner_manual, risk_level, role_tech_lead, sbdtoe_sbd, slug_threat_modeling, validation_evaluation]
   glossary_sha256: fc77abda3d9d86a9a686f62fa3a5dfda02f550a366030af49b8a260ad27bd97f
-  translated_at: 2026-12-07T09:36:22Z
-  stamped_at: 2026-12-07T09:36:22Z
+  translated_at: 2026-12-07T13:20:30Z
+  stamped_at: 2026-12-07T13:20:30Z
   reviewed_by: null
 ---
 
@@ -61,6 +61,7 @@ Review requirements on critical changes, answer for code generated with assistan
 - [US-15: Classification and recording of the AI agent mandate](/sbd-toe/sbd-manual/requisitos-seguranca/aplicacao-lifecycle#us-15) - Approver for A1; co-approver for A2 and A3 (with AppSec Engineer)
 - [US-18: Intent declaration per destructive tool-call of an AI agent](/sbd-toe/sbd-manual/requisitos-seguranca/aplicacao-lifecycle#us-18---intent-declaration-por-tool-call-destrutivo-de-agente-ai) - Risky actions preceded by recorded intent (with AppSec Engineer)
 - [US-21: Governed development environment](/sbd-toe/sbd-manual/requisitos-seguranca/aplicacao-lifecycle#us-21---ambiente-de-desenvolvimento-governado) - Approved and up-to-date IDEs, tools and extensions (with AppSec Engineer)
+- [US-23: Security specification for implementation by an agent](/sbd-toe/sbd-manual/requisitos-seguranca/aplicacao-lifecycle#us-23) - Review of the specification before implementation, under AP3 (with Product Owner)
 
 ### Ch. 03 - Threat Modelling {#cap-03---threat-modeling}
 Take the **final decision on the model** in the team's context and formally approve the baseline and the revisions.

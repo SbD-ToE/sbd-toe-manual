@@ -33,12 +33,9 @@ Estas políticas:
 
 | Nome da Política                              | Obrigatória? | Aplicação                                | Resumo do conteúdo necessário |
 |-----------------------------------------------|--------------|-------------------------------------------|-------------------------------|
-| [Política de Execução Segura de Pipelines](/sbd-toe/assets/policies/policy-cicd-seguro)      | ✅ Sim       | Todas as pipelines de CI/CD               | Regras de execução autorizada; runners permitidos; controlo por branch/contexto; eventos que disparam builds. |
-| [Política de Segregação de Ambientes e Runners](/sbd-toe/assets/policies/policy-cicd-seguro) | ✅ Sim       | Equipas DevOps, Segurança, Cloud          | Regras de isolamento por projeto/confiança; runners dedicados; proibição de execução cruzada sem aprovação. |
-| [Política de Injeção e Proteção de Segredos](/sbd-toe/assets/policies/policy-gestao-segredos)    | ✅ Sim       | Toda a organização                        | Origem e gestão de segredos; proibição de hardcoded; mascaramento em logs; integração com vaults. |
-| [Política de Validação de Artefactos e Proveniência](/sbd-toe/assets/policies/policy-cicd-seguro) | ✅ Sim   | Repositórios, pipelines, ambientes de staging/prod | Geração e verificação de proveniência; hash e assinatura; regras para promoção entre ambientes. |
-| [Política de Revisão de Pipelines](/sbd-toe/assets/policies/policy-cicd-seguro)              | ⚠️ Opcional | Organizações com pipelines partilhadas    | Peer review obrigatória; controlo de alterações; aprovação técnica de templates. |
-| [Política de Aplicação Proporcional por Risco](/sbd-toe/assets/policies/policy-classificacao-risco)  | ⚠️ Opcional | Organizações com classificação formal     | Mapeamento entre nível de risco e controlos mínimos exigidos no pipeline. |
+| [Política de CI/CD Seguro](/sbd-toe/assets/policies/policy-cicd-seguro)      | ✅ Sim       | Todas as pipelines de CI/CD               | Execução autorizada (runners permitidos, controlo por branch/contexto, eventos que disparam builds); segregação de ambientes e runners; validação de artefactos e proveniência (hash e assinatura, regras de promoção); revisão das alterações ao pipeline por PR (`CIC-001`) e aprovação técnica de templates. |
+| [Política de Gestão de Segredos](/sbd-toe/assets/policies/policy-gestao-segredos)    | ✅ Sim       | Toda a organização                        | Origem e gestão de segredos; proibição de hardcoded; mascaramento em logs; integração com cofres. |
+| [Política de Classificação de Risco Aplicacional](/sbd-toe/assets/policies/policy-classificacao-risco)  | ✅ Sim       | Todas as aplicações classificadas (`CLA-001`) | Mapeamento entre nível de risco e controlos mínimos exigidos no pipeline. |
 
 ---
 
@@ -61,4 +58,4 @@ Cada política organizacional deve conter, no mínimo:
 - A sua existência é **condição necessária para garantir maturidade e auditabilidade do ciclo CI/CD**;
 - A sua aplicação deve ser visível nas práticas definidas neste capítulo, com **ligação direta a controlos e validações no pipeline**.
 
-> 📌 Templates para estas políticas poderão ser disponibilizados como ficheiros `60-*.md` em futuras versões do manual.
+> 📌 As políticas referidas estão publicadas na secção «Políticas Organizacionais» do Manual e servem de base à versão adaptada por cada organização.

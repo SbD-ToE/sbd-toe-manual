@@ -50,7 +50,7 @@ Os runners (ou agentes de execução) são os ambientes onde os pipelines CI/CD 
 
 | Nível | Requisitos obrigatórios                                   | Requisitos reforçados                                       |
 |-------|------------------------------------------------------------|--------------------------------------------------------------|
-| **L1** | Runners atualizados; isolamento básico por job             | -                                                            |
+| **L1** | Runners atualizados                                        | Isolamento básico por job (`CIC-006` obrigatório a partir de L2) |
 | **L2** | Runners dedicados por projeto; imagem hardened             | Verificação periódica de integridade                         |
 | **L3** | Runners efémeros, segregados por criticidade; imagens assinadas | Hardening formal; sem root; auditoria contínua         |
 

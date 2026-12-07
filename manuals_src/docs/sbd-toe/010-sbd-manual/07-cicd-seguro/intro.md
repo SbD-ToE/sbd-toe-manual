@@ -55,8 +55,8 @@ Para que os pipelines CI/CD sejam confiáveis e auditáveis, a organização dev
 
 1. **Endurecer e isolar runners** por projeto, aplicação ou nível de risco.  
 2. **Integrar scanners automáticos** em fases proporcionais ao impacto esperado, garantindo que os resultados correspondem a execução real e observável.  
-3. **Proibir segredos estáticos** e substituir por OIDC, tokens de curta duração e logs mascarados.  
-4. **Assinar e registar proveniência** de todos os artefactos e releases, com validação obrigatória antes de promoção.  
+3. **Proibir segredos estáticos** no código e no pipeline, com injeção a partir de cofre e logs mascarados; OIDC e tokens de curta duração por nível, conforme a Política 18.  
+4. **Verificar a integridade e registar a proveniência** dos artefactos e releases antes da promoção: hash verificado em L1, assinatura obrigatória a partir de L2 (Política 17 §4.2).  
 5. **Impor gates de promoção** configurados por classificação de risco (L1, L2, L3), mantendo separação explícita entre *sinal automático* e *decisão de promoção*.  
 6. **Registar exceções** de forma formal, temporária e auditável, com dono, prazo e compensações definidas.  
 7. **Garantir rastreabilidade completa** para suportar auditorias e resposta a incidentes (commit → execução do pipeline → artefacto → release).  
@@ -120,9 +120,9 @@ A segurança de CI/CD depende de papéis distintos, mas complementares:
 |---------------------------------|-------------|-----------|-----------------|
 | [Política de CI/CD Seguro](/sbd-toe/assets/policies/policy-cicd-seguro)        | Sim         | Todos os projetos | Revisão por PR, runners seguros, scanners obrigatórios, gestão de segredos, assinatura/proveniência |
 | [Política de Gestão de Segredos](/sbd-toe/assets/policies/policy-gestao-segredos)  | Sim         | DevOps / SRE, AppSec Engineer | OIDC/TTL curto, proibição de segredos estáticos, rotação periódica |
-| [Política de Rastreabilidade](/sbd-toe/assets/policies/policy-rastreabilidade)     | Recomendado | GRC / Compliance, Auditores | Logs correlacionados commit→pipeline→release, retenção mínima, export imutável |
-| [Política de Gestão de Exceções CI/CD](/sbd-toe/assets/policies/policy-gestao-excecoes)      | Sim         | AppSec Engineer, GRC / Compliance | Registo formal, aprovações, prazo e compensações |
-| [Política de Aplicação Proporcional por Risco](/sbd-toe/assets/policies/policy-classificacao-risco) | ⚠️ Opcional | Organizações com classificação formal | Mapeamento entre nível de risco e controlos mínimos exigidos no pipeline |
+| [Política de Rastreabilidade e Auditoria](/sbd-toe/assets/policies/policy-rastreabilidade)     | Sim         | GRC / Compliance, Auditores | Logs correlacionados commit→pipeline→release, retenção mínima, export imutável |
+| [Política de Gestão de Exceções de Segurança](/sbd-toe/assets/policies/policy-gestao-excecoes)      | Sim         | AppSec Engineer, GRC / Compliance | Registo formal, aprovações, prazo e compensações |
+| [Política de Classificação de Risco Aplicacional](/sbd-toe/assets/policies/policy-classificacao-risco) | Sim         | Todas as aplicações classificadas (`CLA-001`) | Mapeamento entre nível de risco e controlos mínimos exigidos no pipeline |
 
 As políticas organizacionais relevantes encontram-se descritas no **Anexo de Políticas do Manual**, incluindo: CI/CD Seguro, Gestão de Segredos, Rastreabilidade e Exceções.
 

@@ -19,7 +19,7 @@ A abordagem seguiu todas as fases do ciclo de vida descritas no manual - desde o
 
 ## 🧭 Contexto e decisão {#-contexto-e-decisão}
 
-A organização opera múltiplas aplicações em ambientes regulados. Após uma avaliação baseada no Capítulo 01 - Gestão de Risco, foi identificado que:
+A organização opera múltiplas aplicações em ambientes regulados. Após uma avaliação baseada no Capítulo 01 - Classificação da Criticidade Aplicacional, foi identificado que:
 
 - O pipeline CI/CD tem acesso privilegiado a código, artefactos, segredos e infraestrutura;
 - É o ponto de entrada para todo o ciclo de vida de software;
@@ -116,7 +116,7 @@ Com base no Cap. 10:
 Este caso demonstra a **aplicação transversal e coerente do manual SbD-ToE a um sistema crítico de CI/CD**. 
 
 > Tratar o pipeline como um produto de software, com risco L3, permitiu:
-> - Reduzir drasticamente riscos de supply chain;
+> - Reduzir riscos de supply chain;
 > - Ganhar visibilidade e rastreabilidade fim-a-fim;
 > - Automatizar decisões de segurança no ciclo de vida de desenvolvimento e operação.
 

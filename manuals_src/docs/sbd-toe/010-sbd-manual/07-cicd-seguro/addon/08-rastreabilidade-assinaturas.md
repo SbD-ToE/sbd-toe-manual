@@ -54,7 +54,7 @@ Esta prática define os mecanismos necessários para assegurar que **cada execu�
 | Nível | Registos obrigatórios                                 | Requisitos reforçados                                      |
 |-------|--------------------------------------------------------|-------------------------------------------------------------|
 | **L1** | Logs de execução e hash de build                      | -                                                           |
-| **L2** | Registo de pipeline, artefacto e deploy               | Proveniência simples; assinatura de release                 |
+| **L2** | Registo de pipeline, artefacto e deploy; assinatura de release (Política 17 §4.2) | Proveniência simples                                        |
 | **L3** | Proveniência SLSA completa; deploy auditável          | Cadeia ponta-a-ponta; logs invioláveis; verificação periódica |
 
 ---

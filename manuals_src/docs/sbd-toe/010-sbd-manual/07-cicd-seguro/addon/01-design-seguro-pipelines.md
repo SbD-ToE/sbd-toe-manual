@@ -52,9 +52,9 @@ O design seguro dos pipelines CI/CD é um controlo fundamental para garantir que
 
 | Nível | Requisitos obrigatórios                         | Requisitos reforçados                                 |
 |-------|--------------------------------------------------|--------------------------------------------------------|
-| **L1** | Pipelines versionados; triggers controlados      | -                                                      |
-| **L2** | Revisão obrigatória; CI/CD separados             | Templates reutilizáveis; validação automática          |
-| **L3** | Revisão por segurança; pipelines isolados        | Aprovação formal de alterações ao pipeline             |
+| **L1** | Pipelines versionados; alterações por PR com revisão (`CIC-001`); triggers controlados | -                                                      |
+| **L2** | Como L1; CI/CD separados                         | Templates reutilizáveis; validação automática          |
+| **L3** | Revisão com AppSec (Política 15 §2); pipelines isolados | Aprovação formal de alterações ao pipeline             |
 
 ---
 

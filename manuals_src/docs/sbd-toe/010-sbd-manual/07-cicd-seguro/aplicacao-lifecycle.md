@@ -27,13 +27,13 @@ Sempre que se cria, altera, executa ou promove um pipeline, existem *triggers* q
 
 | Momento *trigger*                                                   | Objetivo de segurança                                                                 | Papéis principais                               |
 |--------------------------------------------------------------------|----------------------------------------------------------------------------------------|------------------------------------------------|
-| Criação ou refactor do pipeline                                    | Introduzir controlos base, garantir auditabilidade e evitar alterações “fora do PR”    | Developers, DevOps / SRE                       |
-| Alteração de regras de decisão (gates/thresholds)                  | Garantir separação entre sinal automático e decisão; evitar bypass implícito           | AppSec Engineers, DevOps / SRE, GRC / Compliance |
-| Alteração de tooling/infra (runners, permissões, segredos)         | Rever isolamento, injeção de segredos, blast radius e não-repúdio                      | DevOps / SRE, AppSec Engineers                 |
-| Introdução/atualização de validadores (scanners, testes, policies) | Aumentar cobertura e gates proporcionais ao risco; garantir evidência de execução real | Developers, AppSec Engineers, DevOps / SRE     |
-| Integração de serviços externos no pipeline                        | Tratar como dependência; minimizar contexto; mitigar risco de exfiltração              | DevOps / SRE, AppSec Engineers, GRC / Compliance |
-| Preparação de release / promoção a produção                        | Validar assinatura, proveniência, rastreabilidade e responsabilidade humana            | DevOps / SRE, AppSec Engineers                 |
-| Registo de exceção (*bypass* de gate)                              | Aprovação formal, prazos, compensações e reversão automática                            | GRC / Compliance, Auditores Internos, AppSec Engineers |
+| Criação ou refactor do pipeline                                    | Introduzir controlos base, garantir auditabilidade e evitar alterações “fora do PR”    | Developer, DevOps / SRE                       |
+| Alteração de regras de decisão (gates/thresholds)                  | Garantir separação entre sinal automático e decisão; evitar bypass implícito           | AppSec Engineer, DevOps / SRE, GRC / Compliance |
+| Alteração de tooling/infra (runners, permissões, segredos)         | Rever isolamento, injeção de segredos, blast radius e não-repúdio                      | DevOps / SRE, AppSec Engineer                 |
+| Introdução/atualização de validadores (scanners, testes, policies) | Aumentar cobertura e gates proporcionais ao risco; garantir evidência de execução real | Developer, AppSec Engineer, DevOps / SRE     |
+| Integração de serviços externos no pipeline                        | Tratar como dependência; minimizar contexto; mitigar risco de exfiltração              | DevOps / SRE, AppSec Engineer, GRC / Compliance |
+| Preparação de release / promoção a produção                        | Validar assinatura, proveniência, rastreabilidade e responsabilidade humana            | DevOps / SRE, AppSec Engineer                 |
+| Registo de exceção (*bypass* de gate)                              | Aprovação formal, prazos, compensações e reversão automática                            | GRC / Compliance, Auditores Internos, AppSec Engineer |
 | Auditoria ou revisão periódica                                     | Demonstrar rastreabilidade ponta-a-ponta e reprodutibilidade                            | GRC / Compliance, Auditores Internos, DevOps / SRE |
 
 ---
@@ -45,16 +45,16 @@ Um pipeline seguro resulta da soma de esforços: do programador que submete cód
 
 | Ação operacional                                                                 | Responsável                 | Apoio                                  | Evidência/Artefactos |
 |----------------------------------------------------------------------------------|-----------------------------|----------------------------------------|----------------------|
-| Definir/alterar pipeline versionado via PR                                        | Developers                  | DevOps / SRE                           | `ci-pipeline.yml`, histórico de revisão |
-| Definir regras de decisão (gates/thresholds) explícitas e binárias por risco      | AppSec Engineers            | DevOps / SRE, GRC / Compliance         | Regras de gates, critérios publicados, registos de alteração |
-| Endurecer runners (ephemerais, não-privilegiados, segregados)                     | DevOps / SRE                | AppSec Engineers                       | Configuração de runners, imagens base, evidência de isolamento |
-| Integrar validadores (SAST, secrets, IaC, containers, SBOM, DAST quando aplicável)| Developers                  | AppSec Engineers, DevOps / SRE         | Relatórios + logs de execução + *exit codes* |
-| Injeção segura de segredos (OIDC, TTL curto, masked logs)                         | DevOps / SRE                | AppSec Engineers                       | Políticas de segredos, logs de acesso, evidência de rotação/TTL |
-| Assinar artefactos e gerar proveniência                                           | DevOps / SRE                | AppSec Engineers                       | Assinaturas, proveniência, logs de verificação antes de promoção |
-| Aprovar promoção/deploy (ações irreversíveis) com owner explícito                 | DevOps / SRE                | AppSec Engineers (L2/L3), GRC (L3)     | Registo nominal de aprovação, contexto e evidência associada |
-| Registar exceções e encaminhá-las para a alçada da Política 05 §6 (com prazo e compensações) | GRC / Compliance | AppSec Engineers                   | Registo formal de exceções e aprovações, TTL, plano compensatório |
+| Definir/alterar pipeline versionado via PR                                        | Developer                  | DevOps / SRE                           | `ci-pipeline.yml`, histórico de revisão |
+| Definir regras de decisão (gates/thresholds) explícitas e binárias por risco      | AppSec Engineer            | DevOps / SRE, GRC / Compliance         | Regras de gates, critérios publicados, registos de alteração |
+| Endurecer runners (ephemerais, não-privilegiados, segregados)                     | DevOps / SRE                | AppSec Engineer                       | Configuração de runners, imagens base, evidência de isolamento |
+| Integrar validadores (SAST, secrets, IaC, containers, SBOM, DAST quando aplicável)| Developer                  | AppSec Engineer, DevOps / SRE         | Relatórios + logs de execução + *exit codes* |
+| Injeção segura de segredos (OIDC, TTL curto, masked logs)                         | DevOps / SRE                | AppSec Engineer                       | Políticas de segredos, logs de acesso, evidência de rotação/TTL |
+| Assinar artefactos e gerar proveniência                                           | DevOps / SRE                | AppSec Engineer                       | Assinaturas, proveniência, logs de verificação antes de promoção |
+| Aprovar promoção/deploy (ações irreversíveis) com owner explícito                 | DevOps / SRE                | AppSec Engineer (L2/L3), GRC (L3)     | Registo nominal de aprovação, contexto e evidência associada |
+| Registar exceções e encaminhá-las para a alçada da Política 05 §6 (com prazo e compensações) | GRC / Compliance | AppSec Engineer                   | Registo formal de exceções e aprovações, TTL, plano compensatório |
 | Garantir rastreabilidade commit→pipeline→release                                  | DevOps / SRE                | GRC / Compliance, Auditores Internos   | Logs correlacionados, IDs, export imutável (quando aplicável) |
-| Garantir higiene de logs/outputs (minimização de contexto sensível)               | DevOps / SRE                | AppSec Engineers                       | Política de logging, evidência de mascaramento/redação, revisão periódica |
+| Garantir higiene de logs/outputs (minimização de contexto sensível)               | DevOps / SRE                | AppSec Engineer                       | Política de logging, evidência de mascaramento/redação, revisão periódica |
 
 ---
 
@@ -74,7 +74,7 @@ Sem controlo sobre o repositório, qualquer pipeline é vulnerável.
 
 :::userstory
 **História.**  
-Como **Developers**, quero que todas as alterações ao repositório sejam protegidas por PR e revisão obrigatória, para garantir integridade.
+Como **Developer**, quero que todas as alterações ao repositório sejam protegidas por PR e revisão obrigatória, para garantir integridade.
 
 **Critérios de aceitação (BDD).**
 - **Dado** que existe um repositório protegido  
@@ -99,13 +99,13 @@ Políticas de branch protection; logs de revisão; histórico Git; auditoria de 
 |-------|---------------|----------|
 | L1 | Sim | Revisão simples e *build check* obrigatório |
 | L2 | Sim | Revisor técnico + validação de segurança ativa |
-| L3 | Sim | Revisão dupla (code owner + AppSec) e bloqueio em falhas High |
+| L3 | Sim | Revisão dupla (code owner + AppSec) e bloqueio em falhas Medium+ (Política 17 §4.1) |
 
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
 |---|---|---|---|
-| PR/MR | Submissão de PR para `main` | Developers | Antes do *merge* |
-| Revisão por alteração | Conflito ou alteração relevante da superfície de ataque num *merge* | Developers | Antes do *merge* |
+| PR/MR | Submissão de PR para `main` | Developer | Antes do *merge* |
+| Revisão por alteração | Conflito ou alteração relevante da superfície de ataque num *merge* | Developer | Antes do *merge* |
 
 ---
 
@@ -121,7 +121,7 @@ Como **DevOps / SRE**, quero pipelines versionados e aprovados por PR, com compo
 **Critérios de aceitação (BDD).**
 - **Dado** que altero a definição do pipeline  
   **Quando** submeto PR  
-  **Então** só é aceite após revisão por DevOps e AppSec (em L2/L3).  
+  **Então** só é aceite após revisão por DevOps, com AppSec em L3 (Política 15 §2).  
 - **Dado** que o pipeline depende de configuração ou parâmetros  
   **Quando** é executado  
   **Então** a configuração efetiva usada é registada como evidência (sem dados sensíveis).  
@@ -167,7 +167,7 @@ Detetar cedo é mais barato e eficaz - mas só conta se houver execução real.
 
 :::userstory
 **História.**  
-Como **Developers**, quero que o pipeline execute validadores de segurança com execução observável, para impedir falhas graves em produção.
+Como **Developer**, quero que o pipeline execute validadores de segurança com execução observável, para impedir falhas graves em produção.
 
 **Critérios de aceitação (BDD).**
 - **Dado** que submeto código  
@@ -185,7 +185,7 @@ Como **Developers**, quero que o pipeline execute validadores de segurança com 
 - [ ] Secrets scanning ativo  
 - [ ] IaC scanning (quando aplicável)  
 - [ ] Logs/artefactos de execução guardados  
-- [ ] Falhas High/Critical bloqueiam merge (L1–L3)
+- [ ] Falhas High/Critical bloqueiam merge (L1–L3); em L3, também Medium (Política 17 §4.1)
 :::
 
 **🧾 Artefactos & evidências.**  
@@ -201,8 +201,8 @@ Relatórios de scanners; logs CI/CD; *exit codes*; registos de bloqueio; dashboa
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
 |---|---|---|---|
-| CI/CD | Submissão de código e execução do pipeline | Developers | A cada execução do pipeline |
-| Pré-promoção | Avaliação de resultados com falhas críticas | Developers | Bloqueio do *merge*/promoção no *gate* |
+| CI/CD | Submissão de código e execução do pipeline | Developer | A cada execução do pipeline |
+| Pré-promoção | Avaliação de resultados com falhas críticas | Developer | Bloqueio do *merge*/promoção no *gate* |
 | Revisão por alteração | Novo tipo de artefacto não coberto pela validação atual | AppSec | Na aprovação da regra adicional versionada |
 
 ---
@@ -344,11 +344,11 @@ Nem todas as apps exigem o mesmo rigor - mas em nenhuma app um “sinal” subst
 
 :::userstory
 **História.**  
-Como **AppSec Engineers**, quero gates distintos por L1–L3 e explicitamente binários, para aplicar segurança proporcional e evitar bypass implícito.
+Como **AppSec Engineer**, quero gates distintos por L1–L3 e explicitamente binários, para aplicar segurança proporcional e evitar bypass implícito.
 
 **Critérios de aceitação (BDD).**
 - **Dado** que uma aplicação é L3  
-  **Quando** há falha High ou Critical  
+  **Quando** há falha Medium, High ou Critical  
   **Então** o gate bloqueia a promoção e exige decisão humana formal para qualquer exceção.  
 - **Dado** que uma aplicação é L1  
   **Quando** há falha Medium  
@@ -372,14 +372,14 @@ Políticas de gates; logs de bloqueio; registos de alteração de thresholds; ev
 |---|---|---|
 | L1 | Sim | Bloqueio High/Critical |
 | L2 | Sim | Bloqueio High/Critical + exceções pela alçada da Política 05 §6 |
-| L3 | Sim | Bloqueio automático + governança reforçada (exceções pela alçada da Política 05 §6) |
+| L3 | Sim | Bloqueio automático Medium+ + governança reforçada (exceções pela alçada da Política 05 §6) |
 
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
 |---|---|---|---|
-| Pré-promoção | Falha High ou Critical em aplicação L3 | AppSec Engineers | Bloqueio no *gate*, antes da promoção |
-| Pré-promoção | Falha Medium em aplicação L1 | AppSec Engineers | Alerta no *gate*, sem bloqueio |
-| Promoção | Apresentação de *score*/recomendação automática | AppSec Engineers | Na decisão de promoção |
+| Pré-promoção | Falha Medium, High ou Critical em aplicação L3 | AppSec Engineer | Bloqueio no *gate*, antes da promoção |
+| Pré-promoção | Falha Medium em aplicação L1 | AppSec Engineer | Alerta no *gate*, sem bloqueio |
+| Promoção | Apresentação de *score*/recomendação automática | AppSec Engineer | Na decisão de promoção |
 
 ---
 
@@ -390,7 +390,7 @@ Cobertura limitada cria pontos cegos e fragiliza supply chain.
 
 :::userstory
 **História.**  
-Como **AppSec Engineers**, quero validação de containers e SBOM em pipelines, para cobrir supply chain e permitir rastreabilidade de componentes.
+Como **AppSec Engineer**, quero validação de containers e SBOM em pipelines, para cobrir supply chain e permitir rastreabilidade de componentes.
 
 **Critérios de aceitação (BDD).**
 - **Dado** que uma imagem é construída  
@@ -420,8 +420,8 @@ Relatórios de scanning; SBOM; auditoria de imagens; logs de builds.
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
 |---|---|---|---|
-| Build | Construção de imagem | AppSec Engineers | A cada *build*, com SBOM anexado ao artefacto |
-| Operação | Vulnerabilidade detetada em imagem base em uso | AppSec Engineers + SecOps (acionamento do patch) + DevOps / SRE (execução) | Na deteção, com rastreio ao *release* afetado |
+| Build | Construção de imagem | AppSec Engineer | A cada *build*, com SBOM anexado ao artefacto |
+| Operação | Vulnerabilidade detetada em imagem base em uso | AppSec Engineer + SecOps (acionamento do patch) + DevOps / SRE (execução) | Na deteção, com rastreio ao *release* afetado |
 
 ---
 
@@ -531,7 +531,7 @@ Testes estáticos apenas cobrem parcialmente; DAST em staging valida comportamen
 
 :::userstory
 **História.**  
-Como **AppSec Engineers**, quero executar DAST em staging após deployment, para validar vulnerabilidades comportamentais antes de produção.
+Como **AppSec Engineer**, quero executar DAST em staging após deployment, para validar vulnerabilidades comportamentais antes de produção.
 
 **Critérios de aceitação (BDD).**
 - **Dado** que uma build é promovida a staging  
@@ -561,8 +561,8 @@ Relatórios DAST; logs de execução; evidências de correção; rastreabilidade
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
 |---|---|---|---|
-| Staging | Promoção de *build* para *staging* | AppSec Engineers | A cada promoção para *staging* |
-| Pré-promoção | Falha High/Critical reportada pelo DAST (L2/L3) | AppSec Engineers | Bloqueio da promoção a produção até correção validada |
+| Staging | Promoção de *build* para *staging* | AppSec Engineer | A cada promoção para *staging* |
+| Pré-promoção | Falha High/Critical reportada pelo DAST (L2/L3) | AppSec Engineer | Bloqueio da promoção a produção até correção validada |
 
 ---
 
@@ -705,7 +705,7 @@ Um “score verde” não é uma decisão; uma decisão exige owner e evidência
 
 :::userstory
 **História.**  
-Como **AppSec Engineers**, quero que qualquer recomendação/score/flag seja formalmente classificada como *sinal*, e que a promoção exija decisão humana explícita, para evitar aprovação implícita.
+Como **AppSec Engineer**, quero que qualquer recomendação/score/flag seja formalmente classificada como *sinal*, e que a promoção exija decisão humana explícita, para evitar aprovação implícita.
 
 **Critérios de aceitação (BDD).**
 - **Dado** que o pipeline produz sinais (scores/recomendações)  
@@ -735,13 +735,13 @@ Registo de aprovação; evidência associada; logs de bloqueio; política public
 |---|---|---|
 | L1 | Sim | Aprovação nominal para produção |
 | L2 | Sim | Aprovação nominal + regra de separação de funções |
-| L3 | Sim | Aprovação nominal + auditoria reforçada + regra estrACI (approval control integrity) |
+| L3 | Sim | Aprovação nominal + auditoria reforçada + verificação da integridade do controlo de aprovação |
 
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
 |---|---|---|---|
-| Promoção | Promoção considerada a partir de sinais (*scores*, recomendações) | AppSec Engineers | Decisão nominal registada antes da promoção |
-| Promoção | Tentativa de promoção sem decisão formal | AppSec Engineers | Bloqueio até registo nominal de aprovação |
+| Promoção | Promoção considerada a partir de sinais (*scores*, recomendações) | AppSec Engineer | Decisão nominal registada antes da promoção |
+| Promoção | Tentativa de promoção sem decisão formal | AppSec Engineer | Bloqueio até registo nominal de aprovação |
 
 ---
 
@@ -917,9 +917,11 @@ Como **DevOps / SRE** e **AppSec**, quero que os agentes AI que operam o pipelin
 **⚖️ Proporcionalidade.**
 | Nível | Obrigatório? | Ajustes |
 |---|---|---|
-| L1 | Sim para A1+ | OIDC obrigatório; A2+ tipicamente fora de produção |
-| L2 | Sim para A1+ | OIDC + audit completo + *intent events* em A2+; *kill-switch* exercitado trimestralmente em A3 |
-| L3 | Sim para A1+ | OIDC + audit completo + *intent events* em A2+ + *kill-switch* exercitado mensalmente em A4; revisão independente do AppSec Engineer |
+| L1 | Sim | OIDC obrigatório; A2+ tipicamente fora de produção |
+| L2 | Sim | OIDC + audit completo + *intent events* em A2+; *kill-switch* exercitado trimestralmente em A3 |
+| L3 | Sim | OIDC + audit completo + *intent events* em A2+ + *kill-switch* exercitado mensalmente em A4; revisão independente do AppSec Engineer |
+
+A história aplica-se às aplicações com agentes AI em grau A1 ou superior na pipeline.
 
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
@@ -941,13 +943,11 @@ Como **DevOps / SRE** e **AppSec**, quero que os agentes AI que operam o pipelin
 
 ### US-20 - Identidade empresarial no SCM e assinatura de commits/tags {#us-20}
 
-Quem escreve no repositório tem de ser identificável, autorizado e não-repudiável.  
-
-**Contexto.** O `CIC-001` exige pipelines como código sujeitos a revisão e o `CIC-002` restringe os *triggers* a fontes autorizadas (*branches* protegidas, *tags* assinadas, *merges* aprovados). Sem acesso de escrita granular ancorado em identidade empresarial (SSO/RBAC) e sem assinatura criptográfica de *commits*/*tags*, a proteção de *branch* da US-01 protege o fluxo mas não garante **quem** o originou — e a autorização de *trigger* por *tag* perde valor se a *tag* não for verificável.  
+**Contexto.** Quem escreve no repositório tem de ser identificável, autorizado e não-repudiável. O `CIC-001` exige pipelines como código sujeitos a revisão e o `CIC-002` restringe os *triggers* a fontes autorizadas (*branches* protegidas, *tags* assinadas, *merges* aprovados). Sem acesso de escrita granular ancorado em identidade empresarial (SSO/RBAC) e sem assinatura criptográfica de *commits*/*tags*, a proteção de *branch* da US-01 protege o fluxo mas não garante **quem** o originou — e a autorização de *trigger* por *tag* perde valor se a *tag* não for verificável.  
 
 :::userstory
 **História.**   
-Como **DevOps / SRE** e **AppSec Engineers**, quero que o acesso de escrita ao SCM seja granular por *branch*/projeto através de identidade empresarial (SSO/RBAC) e que aplicações L3 exijam assinatura verificada de *commits* e *tags*, para garantir autorização mínima e não-repúdio na origem do pipeline.  
+Como **DevOps / SRE** e **AppSec Engineer**, quero que o acesso de escrita ao SCM seja granular por *branch*/projeto através de identidade empresarial (SSO/RBAC) e que aplicações L3 exijam assinatura verificada de *commits* e *tags*, para garantir autorização mínima e não-repúdio na origem do pipeline.  
 
 **Critérios de aceitação (BDD).**  
 - **Dado** que um colaborador necessita de escrever num *branch* protegido  
@@ -991,9 +991,7 @@ Como **DevOps / SRE** e **AppSec Engineers**, quero que o acesso de escrita ao S
 
 ### US-21 - Separação CI/CD, build/test/deploy e templates versionados {#us-21}
 
-Cada fase do pipeline tem privilégios próprios; cruzá-los é convidar o escalonamento.  
-
-**Contexto.** O `CIC-008` exige *jobs* distintos para *build*, *test* e *deploy*, sem permissões cruzadas e com âmbito de credenciais por *stage*. O checklist acrescenta a separação funcional entre **CI** e **CD** e a reutilização de **templates de pipeline versionados**. A US-02 garante o pipeline como código versionado, mas não impõe a fronteira de privilégios entre fases — um *job* de *test* com credenciais de *deploy* anula a separação na prática.  
+**Contexto.** Cada fase do pipeline tem privilégios próprios, e cruzá-los abre caminho ao escalonamento. O `CIC-008` exige *jobs* distintos para *build*, *test* e *deploy*, sem permissões cruzadas e com âmbito de credenciais por *stage*. O checklist acrescenta a separação funcional entre **CI** e **CD** e a reutilização de **templates de pipeline versionados**. A US-02 garante o pipeline como código versionado, mas não impõe a fronteira de privilégios entre fases — um *job* de *test* com credenciais de *deploy* anula a separação na prática.  
 
 :::userstory
 **História.**   
@@ -1041,16 +1039,14 @@ Como **DevOps / SRE**, quero pipelines com CI e CD separados por função, fases
 
 ### US-22 - Proteção contra escalonamento de privilégios em runners {#us-22}
 
-Um *job* com acesso ao Docker socket tem controlo efetivo do *host*.  
-
-**Contexto.** O `CIC-010` (L3) exige isolamento forte de *runners* — *containers* efémeros ou VMs descartáveis — **sem acesso ao Docker socket** por *jobs* não privilegiados, sem capacidades de escalonamento de privilégios e com logs de tentativas bloqueadas. A US-05 (isolamento de *runners*) cobre efemeridade e segmentação, mas não explicita a interdição de *privesc* nem a evidência de bloqueio, que o checklist trata como controlo próprio.  
+**Contexto.** Um *job* com acesso ao Docker socket tem controlo efetivo do *host*. O `CIC-010` (L3) exige isolamento forte de *runners* — *containers* efémeros ou VMs descartáveis — **sem acesso ao Docker socket** por *jobs* não privilegiados, sem capacidades de escalonamento de privilégios e com logs de tentativas bloqueadas. A US-05 (isolamento de *runners*) cobre efemeridade e segmentação, mas não explicita a interdição de *privesc* nem a evidência de bloqueio, que o checklist trata como controlo próprio.  
 
 :::userstory
 **História.**   
 Como **DevOps / SRE**, quero que os *runners* não exponham o Docker socket a *jobs* não privilegiados nem permitam escalonamento de privilégios, com registo das tentativas bloqueadas, para impedir comprometimento do *host* a partir de um *job* do pipeline.  
 
 **Critérios de aceitação (BDD).**  
-- **Dado** que um *job* não privilegiado é executado  
+- **Dado** que um *job* não privilegiado é executado num *runner* de uma aplicação L3  
   **Quando** tenta aceder ao Docker socket ou a capacidades privilegiadas  
   **Então** o acesso é negado e a tentativa é registada.  
 - **Dado** que uma aplicação é L3  
@@ -1061,7 +1057,7 @@ Como **DevOps / SRE**, quero que os *runners* não exponham o Docker socket a *j
   **Então** gera evidência auditável e alerta para resposta.  
 
 **Checklist.**  
-- [ ] Sem acesso ao Docker socket por *jobs* não privilegiados  
+- [ ] Sem acesso ao Docker socket por *jobs* não privilegiados (L3; recomendado em L2)  
 - [ ] Sem capacidades de escalonamento de privilégios nos *runners*  
 - [ ] Isolamento forte (efémero/descartável) em L3  
 - [ ] Logs de tentativas bloqueadas disponíveis  
@@ -1073,7 +1069,7 @@ Como **DevOps / SRE**, quero que os *runners* não exponham o Docker socket a *j
 **⚖️ Proporcionalidade.**  
 | L1 | L2 | L3 |
 |----|----|----|
-| *Hardening* base; sem privilégios desnecessários | *Runners* segregados sem socket exposto a *jobs* não privilegiados | Isolamento forte (efémero/descartável) + interdição de *privesc* + logs de bloqueio verificados |
+| *Hardening* base; sem privilégios desnecessários | *Runners* segregados (`CIC-006`); socket não exposto a *jobs* não privilegiados recomendado | Isolamento forte (efémero/descartável) + interdição de *privesc* + logs de bloqueio verificados |
 
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
@@ -1091,13 +1087,11 @@ Como **DevOps / SRE**, quero que os *runners* não exponham o Docker socket a *j
 
 ### US-23 - Custódia de artefactos, visibilidade de exceção e integrações externas {#us-23}
 
-O que se guarda, por onde transita e o que se liga ao pipeline é tudo superfície de ataque.  
-
-**Contexto.** Três prescrições convergem na fronteira do pipeline: o `CIC-007` exige armazenamento e transporte seguros de artefactos com proveniência verificável e deteção de manipulação; o checklist exige que as **exceções** a controlos sejam **sinalizadas visivelmente** no pipeline (não apenas registadas — US-10); e o `intro` trata qualquer sistema externo (scanners, *registries*, serviços) como **dependência de supply chain** e potencial canal de exfiltração. A US-06 cobre assinatura/proveniência, mas não a custódia segura nem a integração externa minimizada.  
+**Contexto.** Os artefactos guardados, os canais por onde transitam e os sistemas ligados ao pipeline fazem parte da superfície de ataque. Três prescrições convergem na fronteira do pipeline: o `CIC-007` exige armazenamento e transporte seguros de artefactos com proveniência verificável e deteção de manipulação; o checklist exige que as **exceções** a controlos sejam **sinalizadas visivelmente** no pipeline (não apenas registadas — US-10); e o `intro` trata qualquer sistema externo (scanners, *registries*, serviços) como **dependência de supply chain** e potencial canal de exfiltração. A US-06 cobre assinatura/proveniência, mas não a custódia segura nem a integração externa minimizada.  
 
 :::userstory
 **História.**   
-Como **DevOps / SRE** e **AppSec Engineers**, quero artefactos armazenados e transportados de forma segura com deteção de manipulação, exceções sinalizadas visivelmente no pipeline, e integrações externas tratadas como dependências de supply chain com contexto minimizado, para preservar integridade na cadeia de entrega e impedir exfiltração silenciosa.  
+Como **DevOps / SRE** e **AppSec Engineer**, quero artefactos armazenados e transportados de forma segura com deteção de manipulação, exceções sinalizadas visivelmente no pipeline, e integrações externas tratadas como dependências de supply chain com contexto minimizado, para preservar integridade na cadeia de entrega e impedir exfiltração silenciosa.  
 
 **Critérios de aceitação (BDD).**  
 - **Dado** que um artefacto assinado é armazenado ou transportado  
@@ -1143,9 +1137,7 @@ Como **DevOps / SRE** e **AppSec Engineers**, quero artefactos armazenados e tra
 
 ### US-24 - Agente que altera o pipeline ou os próprios *guardrails* {#us-24}
 
-Um agente com permissão para mudar o pipeline pode mudar os gates que o verificam, e essa é a forma mais curta de um agente se dar a si próprio mais autonomia.
-
-**Contexto.** O pipeline, a configuração dos gates, as regras de política como código, os ficheiros de agente e de *skills*, a `tools_allowlist` e os mandatos são os critérios e os *guardrails* ao abrigo dos quais os agentes trabalham. O `CIC-001` pede o pipeline como código; a [Política 15 §2](/sbd-toe/assets/policies/policy-revisao-codigo#2-âmbito-e-obrigatoriedade) pede revisão das alterações ao pipeline, aos ficheiros de agente e à `tools_allowlist`. Estas alterações são classe sensível do apetite: ficam sempre com revisão humana, em qualquer grau, e um agente nunca aprova alterações aos seus próprios critérios, gates, pipeline, mandato ou *guardrails* ([invariante 7](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-invariantes)). Um agente pode propor estas alterações, mas não as aplica sozinho.
+**Contexto.** Um agente com permissão para mudar o pipeline pode mudar os gates que o verificam e, por essa via, dar-se a si próprio mais autonomia. O pipeline, a configuração dos gates, as regras de política como código, os ficheiros de agente e de *skills*, a `tools_allowlist` e os mandatos são os critérios e os *guardrails* ao abrigo dos quais os agentes trabalham. O `CIC-001` pede o pipeline como código; a [Política 15 §2](/sbd-toe/assets/policies/policy-revisao-codigo#2-âmbito-e-obrigatoriedade) pede revisão das alterações ao pipeline, aos ficheiros de agente e à `tools_allowlist`. Estas alterações são classe sensível do apetite: ficam sempre com revisão humana, em qualquer grau, e um agente nunca aprova alterações aos seus próprios critérios, gates, pipeline, mandato ou *guardrails* ([invariante 7](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-invariantes)). Um agente pode propor estas alterações, mas não as aplica sozinho.
 
 :::userstory
 **História.**
@@ -1197,13 +1189,13 @@ Cada prática deixa pegadas técnicas. Sem elas, não há prova de conformidade:
 
 | Artefacto / Evidência                              | Dono                         | Observações |
 |---------------------------------------------------|------------------------------|------------|
-| `ci-pipeline.yml`                                 | Developers                   | Versionado via PR (US-01, US-02) |
+| `ci-pipeline.yml`                                 | Developer                   | Versionado via PR (US-01, US-02) |
 | Registo de configuração efetiva (sem segredos)     | DevOps / SRE                 | Suporta reprodutibilidade (US-02, US-14) |
-| Regras de gates/thresholds publicadas              | AppSec Engineers             | Separação sinal/decisão (US-07, US-15) |
+| Regras de gates/thresholds publicadas              | AppSec Engineer             | Separação sinal/decisão (US-07, US-15) |
 | Logs + *exit codes* + artefactos de execução       | DevOps / SRE                 | Evidência empírica (US-03, US-16) |
 | Assinaturas + proveniência                         | DevOps / SRE                 | Verificação antes de promoção (US-06) |
-| Relatórios de validadores (SAST, secrets, etc.)    | Developers / AppSec Engineers| Sempre ligados a execução real (US-03, US-16) |
-| SBOM por build                                     | AppSec Engineers             | Anexado ao artefacto (US-08) |
+| Relatórios de validadores (SAST, secrets, etc.)    | Developer / AppSec Engineer| Sempre ligados a execução real (US-03, US-16) |
+| SBOM por build                                     | AppSec Engineer             | Anexado ao artefacto (US-08) |
 | Registo de exceções (TTL, compensações, approvals) | GRC / Compliance             | Governação de bypass (US-10) |
 | Logs correlacionados commit→pipeline→release        | DevOps / SRE                 | Rastreabilidade auditável (US-09) |
 | Política e evidência de higiene de logs            | DevOps / SRE                 | Minimização de contexto (US-17) |
@@ -1219,11 +1211,11 @@ A matriz assegura que o esforço é proporcional ao risco **sem nunca compromete
 
 | Categoria           | L1 (baixo)                        | L2 (médio)                                 | L3 (crítico) |
 |--------------------|-----------------------------------|--------------------------------------------|--------------|
-| Branches/PR         | 1 reviewer + build check          | Reviewer + validação de segurança           | ≥2 reviewers + code owners + AppSec |
+| Branches/PR         | 1 reviewer + build check          | Reviewer + validação de segurança           | ≥2 reviewers + code owners; AppSec nas classes sensíveis e nas alterações ao pipeline (Política 15 §2) |
 | Determinismo        | Logging suficiente                 | Reprodutibilidade como requisito            | Reprodutibilidade + auditoria reforçada |
 | Sinal vs decisão    | Aprovação nominal para produção    | Aprovação nominal + separação de funções    | Aprovação nominal + controlo reforçado + auditoria |
 | Evidência empírica  | Logs básicos + artefactos chave    | Logs + *exit codes* + retenção reforçada    | Evidência completa + export imutável (quando exigido) |
-| Scanners            | SAST + SCA + secrets + SBOM (+ imagens, se existirem) | + IaC                                        | + cobertura alargada |
+| Scanners            | SAST + SCA + secrets + SBOM (+ imagens, se existirem) | + IaC                                        | + cobertura alargada; bloqueio Medium+ (Política 17 §4.1) |
 | Segredos            | Masking + armazenamento seguro; OIDC/workload identity recomendado | OIDC/workload identity obrigatório onde a plataforma o suporta (caso contrário, segredo de vida curta com rotação) + TTL controlado | OIDC/workload identity obrigatório + TTL curto + rotação frequente |
 | Runners             | Partilhados com hardening          | Segregados por projeto                       | Efémeros + segmentação de rede + destruição automática |
 | Artefactos          | Hash verificado antes da promoção + rejeição em falha; assinatura recomendada | Assinatura + verificação obrigatória        | Bloqueio automático em falha + proveniência reforçada |
@@ -1231,6 +1223,11 @@ A matriz assegura que o esforço é proporcional ao risco **sem nunca compromete
 | Rastreabilidade     | Logs 30 dias                       | Logs 90 dias + correlação commit-build        | ≥1 ano + export imutável + dashboards |
 | DAST                | Manual periódico                   | Em staging pré-release + bloqueio High/Critical | Contínuo + bloqueio automático |
 | Métricas            | Relatórios manuais                 | Dashboard diário                              | Quase tempo real + alertas |
+| Agentes como *principals* (US-19) | OIDC; A2+ tipicamente fora de produção | + audit completo e *intent events* em A2+; *kill-switch* exercitado em A3 | + *kill-switch* exercitado em A4; revisão independente do AppSec Engineer |
+| Identidade e assinatura no SCM (US-20) | Identidade empresarial; RBAC básico | RBAC por *branch*; assinatura de *tags* recomendada | Assinatura de *commits* e *tags* verificada no pipeline |
+| Separação de fases (US-21) | Fases distintas; *templates* versionados | CI/CD separados; credenciais por *stage* | Identidades dedicadas por *stage* |
+| Privilégios em runners (US-22) | *Hardening* base | *Runners* segregados; socket não exposto recomendado | Isolamento forte; interdição de *privesc* e Docker socket |
+| Custódia de artefactos e integrações (US-23) | Armazenamento controlado; exceção registada | Transporte seguro; deteção de manipulação; exceção sinalizada | Custódia reforçada; verificação downstream; integrações auditadas |
 | Agente e *guardrails* (US-24) | Revisão humana; agente sem escrita directa | + donos por caminho; comparação periódica dos gates | + AppSec; comparação contínua |
 
 ---

@@ -57,14 +57,16 @@ Para mitigar riscos de execução maliciosa ou persistência de agentes externos
 
 | ID         | Descrição                                                           | Aplicável | Fonte       |
 | ---------- | ------------------------------------------------------------------- | --------- | ----------- |
-| REQ-L3-001 | O pipeline deve ter SBOM versionado por build                       | ✔         | Cap. 05, 07 |
-| REQ-L3-014 | O runner usado deve ser segregado por função                        | ✔         | Cap. 09     |
-| REQ-L3-019 | As tasks do pipeline devem ser analisadas quanto a vulnerabilidades | ✔         | Cap. 05, 07 |
-| REQ-L3-027 | Toda alteração ao pipeline deve passar por revisão                  | ✔         | Cap. 06     |
-| REQ-L3-038 | O pipeline deve ser sujeito a threat modeling explícito             | ✔         | Cap. 03, 07 |
-| REQ-L3-045 | O pipeline deve passar por testes de segurança automatizados        | ✔         | Cap. 07, 10 |
-| REQ-L3-048 | Deve existir logging e rastreabilidade de execuções                 | ✔         | Cap. 12     |
-| REQ-L3-052 | Formação de equipas sobre segurança de CI/CD                        | ✔         | Cap. 13     |
+| EX-REQ-L3-001 | O pipeline deve ter SBOM versionado por build                       | ✔         | Cap. 05, 07 |
+| EX-REQ-L3-014 | O runner usado deve ser segregado por função                        | ✔         | Cap. 07     |
+| EX-REQ-L3-019 | As tasks do pipeline devem ser analisadas quanto a vulnerabilidades | ✔         | Cap. 05, 07 |
+| EX-REQ-L3-027 | Toda alteração ao pipeline deve passar por revisão                  | ✔         | Cap. 07     |
+| EX-REQ-L3-038 | O pipeline deve ser sujeito a threat modeling explícito             | ✔         | Cap. 03, 07 |
+| EX-REQ-L3-045 | O pipeline deve passar por testes de segurança automatizados        | ✔         | Cap. 07, 10 |
+| EX-REQ-L3-048 | Deve existir logging e rastreabilidade de execuções                 | ✔         | Cap. 12     |
+| EX-REQ-L3-052 | Formação de equipas sobre segurança de CI/CD                        | ✔         | Cap. 13     |
+
+Os identificadores `EX-REQ-L3-*` são ilustrativos deste caso e não correspondem a requisitos dos catálogos do Manual; os requisitos canónicos equivalentes são, por exemplo, o `CIC-006` (segregação de runners) e o `CIC-001` (revisão de alterações ao pipeline).
 
 ---
 

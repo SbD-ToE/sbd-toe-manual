@@ -198,29 +198,6 @@ O apetite não muda o nível da aplicação, nem os controlos que o nível exige
 
 O apetite declara-se por aplicação e por classe de alteração. Uma aplicação pode ter AP3 na lógica de negócio e AP1 em tudo o que é classe sensível.
 
-O diagrama mostra o mesmo que o quadro: em AP1 a pessoa revê cada alteração e aprova cada promoção; em AP2 revê a amostra, as classes sensíveis e as excepções, e aprova a release; em AP3 aprova os critérios e o mandato antes, e revê a amostra depois. As classes sensíveis vão a uma pessoa em qualquer grau.
-
-```mermaid
-flowchart TB
-  classDef pessoa fill:#fde68a,stroke:#b45309,color:#1f2937
-  subgraph G1["AP1: humano em cada alteração"]
-    direction LR
-    g1a["Agente escreve"] --> g1b["Gates e verificador"] --> g1c["Pessoa revê cada alteração"]:::pessoa --> g1d["Pessoa aprova a promoção"]:::pessoa --> g1e["Produção"]
-  end
-  subgraph G2["AP2: humano por amostragem e por excepção"]
-    direction LR
-    g2a["Agente escreve"] --> g2b["Gates e verificador"] --> g2c{"Amostra, classe sensível<br/>ou excepção?"}
-    g2c -->|sim| g2d["Pessoa revê"]:::pessoa --> g2e["Integração"]
-    g2c -->|não| g2e
-    g2e --> g2f["Pessoa aprova a release"]:::pessoa --> g2g["Produção"]
-  end
-  subgraph G3["AP3: humano nos critérios e no mandato"]
-    direction LR
-    g3p["Pessoa aprova critérios e mandato"]:::pessoa -.-> g3b
-    g3a["Agente escreve"] --> g3b["Gates, verificador e critérios aprovados"] --> g3c["Promoção pelos critérios"] --> g3d["Produção"] --> g3e["Pessoa revê a amostra depois"]:::pessoa
-  end
-```
-
 ### Classes sensíveis {#apetite-classes-sensiveis}
 
 As alterações destas classes ficam sempre em AP1, seja qual for o apetite declarado:

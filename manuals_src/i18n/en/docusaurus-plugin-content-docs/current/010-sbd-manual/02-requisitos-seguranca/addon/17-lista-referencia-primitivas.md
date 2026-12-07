@@ -7,16 +7,16 @@ tags: [criptografia, ENC-003, ENC-010, primitivas, algoritmos, pós-quântica, a
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/02-requisitos-seguranca/addon/17-lista-referencia-primitivas.md
-  source_sha256: 2c5aa499b762baa916666d6e5528630f5dd5ca87b5256dee4460497ad7ee36b9
-  source_commit: 23039fc3a6de752c4dd4fe83bd1e03261cfe9e58
-  target_sha256: 0060fe636d679809983ca85ad37f2fab01f5f4f9760d4bad08ead558b4e64ba5
+  source_sha256: afdf7dbdbc63ef7eb6fe2198384e7a36eabca0c3349c6322ac5ffa5a596cb1eb
+  source_commit: fd88dedf83403286e47167a08bfc2e24b406e6a2
+  target_sha256: d4d795c6b8841fbf8d75432414d1bb2f912d2529856402da17fc90f9d7b40c82
   engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [avaliacao, framework_source_corpus, practitioner_manual, threat]
   glossary_sha256: c733945675c639721793fc7b5bb558606441e3f92459e16c1b6baf6e2bb2e09c
-  translated_at: 2026-12-06T21:07:22Z
-  stamped_at: 2026-12-06T21:07:22Z
+  translated_at: 2026-12-07T09:36:33Z
+  stamped_at: 2026-12-07T09:36:33Z
   reviewed_by: null
 ---
 
@@ -54,7 +54,7 @@ A **security function** is one of the following:
 | Symmetric encryption | AES (128, 192 or 256 bits) in an authenticated mode (GCM, CCM) or ChaCha20-Poly1305, preferred; AES in CBC or CTR mode with authentication after encryption (*encrypt-then-MAC*); AES-256 when confidentiality must last many years | — | DES, 3DES, RC4, Blowfish; ECB mode; encryption without authentication |
 | *Hash* with a security function | SHA-256, SHA-384, SHA-512, SHA-3 family | — | MD5, SHA-1 |
 | Message authentication code | HMAC with SHA-256 or stronger; KMAC | HMAC-SHA-1, accepted where interoperability requires it, in new design as well (for example, TOTP one-time codes, RFC 6238, whose default algorithm is HMAC-SHA-1 and which authenticator apps expect) | MAC over MD5 |
-| Digital signature | ML-DSA (FIPS 204), SLH-DSA (FIPS 205); LMS and XMSS (NIST SP 800-208), for *firmware* signing and similar cases, with signing in a hardware module; ECDSA (P-256 or stronger), EdDSA (Ed25519, Ed448), RSA with 2048 bits or more (3072 in new design) — these three quantum-vulnerable: see `ENC-010` | — | RSA with fewer than 2048 bits, DSA, signatures over MD5 or SHA-1 |
+| Digital signature | ML-DSA (FIPS 204), SLH-DSA (FIPS 205); LMS and XMSS (NIST SP 800-208), for *firmware* signing and similar cases — stateful signatures: each one-time key signs only once, and the state is managed in the hardware module; not suitable for general use; ECDSA (P-256 or stronger), EdDSA (Ed25519, Ed448), RSA with 2048 bits or more (3072 in new design) — these three quantum-vulnerable: see `ENC-010` | — | RSA with fewer than 2048 bits, DSA, signatures over MD5 or SHA-1 |
 | Key exchange and establishment | ML-KEM (FIPS 203), preferably combined with ECDH in a hybrid exchange; ECDH (P-256 or stronger, X25519), Diffie-Hellman with 2048 bits or more (3072 in new design), RSA key transport — these three quantum-vulnerable: see `ENC-010` | — | Diffie-Hellman or RSA with fewer than 2048 bits; exchanges without forward secrecy in new protocols |
 | Key derivation | HKDF; derivation functions from the reference recommendations | — | Deriving keys with a plain *hash* of a password |
 | Password *hashing* | See [`ENC-004`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc): Argon2id, bcrypt, scrypt, PBKDF2 with adequate cost | — | Fast *hash* (MD5, SHA-1, plain SHA-256), with or without *salt*; reversible encryption |

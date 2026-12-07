@@ -6,16 +6,16 @@ tags: [tipo:modelo, tema:criticidade, eixo, risco]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/01-classificacao-aplicacoes/addon/01-modelo-classificacao-eixos.md
-  source_sha256: a39a83ec57e3f0b190e833a1d320b849e4ffe19b08dfa82391ef12a74a5257a9
-  source_commit: e91b90635896a30c7ee908329855f5310de4d2cd
-  target_sha256: a55ff19db76bb5894027684da1685efe07153b160aa118dedcd4e872194ac7b0
+  source_sha256: c4e6b33b8c141cf328362bca95a7f2078a4be1fbc4d826d5901ad9181f9710ac
+  source_commit: 45fc43c4547c3db5c6e91dfaaa442d3e14a78e89
+  target_sha256: 5708cc1f513f1723c6bdd0bca0f1fb3512bafdaf1e3a3bccfc8c37b7fbd955fe
   engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [avaliacao, chapter_role, cycle_iteration, empirico_generico, evidenciabilidade, lifecycle_phase, normative_empirical, prescriptive, risk_level, sbdtoe_sbd, traceability, validation_evaluation]
   glossary_sha256: c07cc0e4301d60903285f449cb18ccb63c2923f51a6cdb75d64b582f9f1fbf58
-  translated_at: 2026-12-06T16:36:23Z
-  stamped_at: 2026-12-06T16:36:23Z
+  translated_at: 2026-12-07T09:36:23Z
+  stamped_at: 2026-12-07T09:36:23Z
   reviewed_by: null
 ---
 <!--template: sbdtoe-core -->
@@ -140,10 +140,12 @@ For the same reason, the cryptography the application uses is not an axis. Using
 |-----------------------------------------------------------------------------------|-----------------|
 | Integration with external automation or AI services                                | Assess E       |
 | Sending personal or regulated data or IP in prompts, context or artefacts        | D ≥ 2           |
-| Automatic execution of code, infrastructure or decisions without human review       | I = 3           |
+| Automatic execution of code, infrastructure or decisions without human review or the preparation for the declared appetite | I = 3 |
 | Non-deterministic results accepted as final evidence                        | I = 3           |
 
 > 📌 This guidance is prescriptive as to the need for assessment, not as to the final outcome, which must always be contextual and documented.
+
+> An application that has declared AP2 or AP3 appetite, with the required preparation ([automation annex, «Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite)), does not move up to I = 3 for that reason alone: the preparation is the review that automatic execution lacks. The classification still reflects the application's real impact.
 
 ---
 

@@ -8,16 +8,16 @@ tags: [checklist, validação, revisão, iac, infraestrutura como código, contr
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/08-iac-infraestrutura/canon/20-checklist-revisao.md
-  source_sha256: da7e614c341073430618edf0784e4f7ed0df13a0a6b7a4b6768a97580d75389c
-  source_commit: 16831f2c52c544ae8cdfcb2f95fa54bd315e280d
-  target_sha256: 9ff7bc9a8022a078c678a0414a968db662b96e723cec417070446831b387f41a
-  engine: claude-fable-5-2
+  source_sha256: 1c6ab4420981e457779ab93236432b602e47bb9a8a0240230a3eb0bb4775fb6b
+  source_commit: a3f8983ca887174c391f28ec3edb9a79cd239613
+  target_sha256: cd92dc7afd27b68ffccca92e3916142e7e2a3008def79d314734f900b6ae2ef6
+  engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, chapter_role, instrument, maturity, practitioner_manual, provenance, sbdtoe_sbd, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: b542f955091e886d540c4d5161aa4c8b83138043b41c25a508b852e6b4a16713
-  translated_at: 2026-11-30T16:05:20Z
-  stamped_at: 2026-11-30T16:05:20Z
+  translated_at: 2026-12-07T09:37:16Z
+  stamped_at: 2026-12-07T09:37:16Z
   reviewed_by: null
 ---
 
@@ -44,7 +44,7 @@ This checklist applies to all **Infrastructure as Code (IaC)** projects develope
 | Do modules use a fixed version or hash (no `latest`/`main`), from allowlisted sources (L2–L3; recommended at L1), with verified provenance/integrity? (`IAC-004`) | ☐           |
 | Is there a versioned history with semantic tags and notes per release? (`IAC-005`) | ☐           |
 | Are naming/tagging/layout conventions validated automatically, and are resources without mandatory tags rejected? (`IAC-006`) | ☐           |
-| Does each `apply` occur only after recorded human approval of the `plan` attached to the PR, with no manual `apply` outside the pipeline? (`IAC-007`) | ☐           |
+| Does each `apply` occur only after recorded human approval of the `plan` attached to the PR, with no manual `apply` outside the pipeline? (`IAC-007`; under appetite AP2/AP3, or under the approved policy rules, Policy 22 §2) | ☐           |
 | Is it possible to trace, for any resource, the originating IaC file, environment and pipeline? (`IAC-008`) | ☐           |
 | Is policy-as-code enforcement blocking at pre-merge and pre-apply, with versioned policy and blocking logs? (`IAC-009`) | ☐           |
 | Are `plan`/manifest artefacts versioned with a hash, with integrity confirmed before the `apply` and without reuse across environments? (`IAC-010`) | ☐           |

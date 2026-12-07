@@ -7,16 +7,16 @@ genia: us-format-normalization
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/07-cicd-seguro/aplicacao-lifecycle.md
-  source_sha256: 9b57489d8bee145c40acd9d60318e424ddf018592d9c564f9ff432912d55840d
-  source_commit: 47de65cc40f594cc7001975900e1e36853ad3674
-  target_sha256: 8a3273a887a097429c64ae09503db1877a905b27f3d482828ace90d8db9d6899
-  engine: claude-fable-5-2
+  source_sha256: add7877de260c7eefd6d4d59c9e33bca8b2109709ef3f95dbc52488a97dcd87e
+  source_commit: 7684f5b2b21f033cd7595572e2ecc00cab926d6d
+  target_sha256: 7ae85ff5d89eb0da219198781513dbde27be7410ab8394fb0883cf8032eabb50
+  engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, audit_trail, avaliacao, como_fazer, cycle_iteration, deterministic, eu_startups, framework_source_corpus, lifecycle_phase, practitioner_manual, provenance, requirement_runtime, risk_level, segregacao_de_funcoes, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: c0d53d398b68de4364bfded685ae5bd266620b5607771d4eaa0e3319911d71de
-  translated_at: 2026-11-30T15:40:19Z
-  stamped_at: 2026-11-30T15:40:19Z
+  translated_at: 2026-12-07T09:37:01Z
+  stamped_at: 2026-12-07T09:37:01Z
   reviewed_by: null
 ---
 
@@ -77,7 +77,7 @@ A secure pipeline results from the sum of efforts: from the developer who submit
 Each practice is expressed as a **reusable user story**, with verifiable criteria, concrete artefacts and proportionality by risk level.
 
 > Editorial note: these user stories explicitly assume that **“pretty output” is not evidence** and that **suggestions never amount to a decision**.  
-> Whenever there are automatic signals (scores, recommendations, flags), they are treated as *inputs* to a formal human decision.
+> Whenever there are automatic signals (scores, recommendations, flags), they are treated as *inputs* to a formal human decision. With declared appetite AP3, a signal only decides when it is a deterministic criterion pre-approved by an identified person (`CIC-011`; [«Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite)).
 
 ---
 
@@ -737,7 +737,7 @@ As **AppSec Engineers**, I want any recommendation/score/flag to be formally cla
 - [ ] Promotion requires named approval  
 - [ ] Record includes referenced evidence  
 - [ ] Automatic blocking of “ownerless” promotions
-- [ ] At L2/L3: automatic promotion only to development and, when the gates pass and staging holds no production data, to staging (Policy 25 §4.1); promotion to production always requires a named human decision (Policy 26 §3)
+- [ ] At L2/L3: automatic promotion only to development and, when the gates pass and staging holds no production data, to staging (Policy 25 §4.1); promotion to production always requires a named human decision (Policy 26 §3), which under appetite AP3 is the named approval of the criteria
 - [ ] At L2/L3: automatic promotion criteria deterministic, versioned and pre-approved by an identified person; the output of a probabilistic model is not a criterion; when an agent executes the promotion, the autonomy level is declared (CIC-011)
 :::
 
@@ -851,6 +851,8 @@ If nobody “signs” the promotion, nobody answers for the incident.
 :::userstory
 **Story.**  
 As **DevOps / SRE**, I want any promotion to production to have an explicit human owner and a decision record, so that non-repudiation and accountability are ensured.
+
+> **Appetite.** With declared appetite AP3, the human *owner* of the promotion is whoever approved the criteria under which the pipeline promotes, as in the note on `CIC-011`; the record of each promotion identifies that person. A promotion with no one to whom it can be imputed remains blocked ([«Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite)).
 
 **Acceptance criteria (BDD).**
 - **Given** that a promotion to production is requested  
@@ -1153,6 +1155,56 @@ As **DevOps / SRE** and **AppSec Engineers**, I want artefacts stored and transp
 
 ---
 
+### US-24 - Agent that changes the pipeline or its own *guardrails* {#us-24}
+
+An agent with permission to change the pipeline can change the gates that verify it. It is the shortest route for an agent to give itself more autonomy.
+
+**Context.** The pipeline, the gate configuration, the policy as code rules, the agent and *skills* files, the `tools_allowlist` and the mandates are the criteria and the *guardrails* under which agents work. `CIC-001` requires the pipeline as code; [Policy 15 §2](/sbd-toe/assets/policies/policy-revisao-codigo#2-âmbito-e-obrigatoriedade) requires review of changes to the pipeline, to agent files and to the `tools_allowlist`. These changes are a sensitive class of the appetite: they always keep human review, at any level, and an agent never approves changes to its own criteria, gates, pipeline, mandate or *guardrails* ([invariant 7](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-invariantes)). An agent may propose these changes; it does not apply them on its own.
+
+:::userstory
+**Story.**
+As **DevOps / SRE**, with the **AppSec Engineer**, I want any change by an agent to the pipeline, the gates, the policy rules, the agent files, the `tools_allowlist` or the mandates to go through independent human review and never be applied by the agent itself, so that no agent can widen its own autonomy.
+
+**Acceptance criteria (BDD).**
+- **Given** a PR from an agent that changes the pipeline definition, the configuration of a gate, a policy as code rule, an agent or *skills* file, the `tools_allowlist` or a mandate
+  **When** it is submitted
+  **Then** it requires human review by a designated owner of those paths, distinct from the agent and its *owner*, whatever the declared appetite
+- **Given** an agent's identity
+  **When** it tries to write directly to those paths, or to change the gate configuration outside the repository
+  **Then** it has no permission, and the attempt is recorded
+- **Given** a change to the gates or the rules applied without that review
+  **When** it is detected (comparison of the configuration in force with the versioned one)
+  **Then** it is treated as an agent incident (Policy 16 §11.4) and the application returns to AP1 appetite until the configuration is restored
+
+**Checklist.**
+- [ ] Paths of the pipeline, the gates, the rules, the agent files, the `tools_allowlist` and the mandates with designated owners (for example, *code owners*)
+- [ ] The agents' identity does not write to those paths or to the gate configuration
+- [ ] Human review independent of the agent and its *owner*
+- [ ] Gate configuration in force compared with the versioned one; drift treated as an incident
+- [ ] Changes to the mandate approved as Policy 38 requires
+
+:::
+
+**Artefacts & evidence.** Owners file for the protected paths; permissions of the agents' identity; PRs with the designated owner's review; record of the gate configuration comparison; agent incident log.
+
+**Proportionality L1–L3.**
+| L1 | L2 | L3 |
+|----|----|----|
+| Mandatory when an agent can change these paths: human review and agent identity without direct write permission | Same + designated owners per path + periodic comparison of the gate configuration | Same + review with AppSec + continuous comparison in the pipeline |
+
+**Integration into the SDLC.**
+| Phase | Trigger | Responsible | SLA |
+|------|---------|-------------|-----|
+| Build | Agent proposes a change to the pipeline, the gates or the *guardrails* | DevOps / SRE + AppSec Engineer | Before the *merge* |
+| Operations | Drift between the gate configuration in force and the versioned one | DevOps / SRE | Handling as an incident |
+
+**Useful links.**
+- 🔗 [`CIC-001` catalogue (Ch. 07)](/sbd-toe/sbd-manual/cicd-seguro/addon/catalogo-requisitos-cicd)
+- 🔗 [US-19 — AI agents as *principals* in the pipeline](#us-19)
+- 🔗 [Policy 38 — AI Agent Mandates](/sbd-toe/assets/policies/policy-mandates-agentes)
+
+---
+
 ## 📦 Expected Artefacts {#-artefactos-esperados}
 
 Each practice leaves technical footprints. Without them, there is no proof of compliance:
@@ -1193,6 +1245,7 @@ The matrix ensures that effort is proportional to risk **without ever compromisi
 | Traceability     | Logs 30 days                       | Logs 90 days + commit-build correlation        | ≥1 year + immutable export + dashboards |
 | DAST                | Periodic manual                   | In pre-release staging + High/Critical blocking | Continuous + automatic blocking |
 | Metrics            | Manual reports                 | Daily dashboard                              | Near real time + alerts |
+| Agent and *guardrails* (US-24) | Human review; agent without direct write access | + owners per path; periodic comparison of the gates | + AppSec; continuous comparison |
 
 ---
 

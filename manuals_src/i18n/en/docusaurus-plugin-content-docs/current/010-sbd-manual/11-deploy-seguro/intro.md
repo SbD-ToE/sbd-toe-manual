@@ -7,16 +7,16 @@ sidebar_position: 0
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/11-deploy-seguro/intro.md
-  source_sha256: 2396d0dba2f1f9974b150b6325938ffdc236b46946541f62e535adfddb1e06a7
-  source_commit: 318466f4e6db73a037757cfc136780ce86b22f9b
-  target_sha256: 68586fdd760eab275f5dbc0f066e33862b53f3ca201176ddbdb9dad177bf378d
+  source_sha256: 462e48fbc539ab798db634bb90b471785618d5dac359cee4fb966c24a7a43527
+  source_commit: a3f8983ca887174c391f28ec3edb9a79cd239613
+  target_sha256: 56591ef9e4dca80dc46e50ca1eda6cf11e48e5ee01e2ef439b04688df475f0b0
   engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, audit_trail, basilar, chapter_role, como_fazer, cycle_iteration, eu_startups, lifecycle_phase, papel_suporte, practitioner_manual, provenance, role_tech_lead, sbdtoe_sbd, traceability, transversal, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: e0a6c1d492810b553190f8597b9a0207baca2ffd224ca76085238e2d81c8b310
-  translated_at: 2026-11-27T22:28:06Z
-  stamped_at: 2026-11-27T22:28:06Z
+  translated_at: 2026-12-07T09:37:35Z
+  stamped_at: 2026-12-07T09:37:35Z
   reviewed_by: null
 ---
 
@@ -109,6 +109,8 @@ Even automated decisions have **explicit limits** for irreversible actions:
 | Secret injection | Approved environments only | Prevent leakage |
 
 **Principle**: Automation **MUST NOT** execute irreversible actions or actions with critical lateral impact without human intervention. Even in deterministic contexts, high-risk actions require approval.
+
+The boundary is that of the [sensitive classes of the appetite](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis): irreversible in fact (purge, destruction, public release), identities and permissions, network, security configuration. These always keep human intervention, at any level of appetite. A promotion or a *deploy* that the tested automatic *rollback* undoes is not irreversible for this purpose: with appetite AP3 declared and its preparation, it follows the pre-approved criteria.
 
 ---
 

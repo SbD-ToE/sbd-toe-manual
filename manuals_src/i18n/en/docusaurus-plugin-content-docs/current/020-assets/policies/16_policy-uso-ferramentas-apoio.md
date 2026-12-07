@@ -8,16 +8,16 @@ sidebar_position: 16
 translation:
   source_locale: pt
   source_path: 020-assets/policies/16_policy-uso-ferramentas-apoio.md
-  source_sha256: 3f3045d1cb240dcbc3905fd05c369f2ac27e8fe1432c3e80aa9d0f924dba51d3
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
-  target_sha256: 0f51d1585e0a09e45354e053b55c43f2af3c07c54ea2d8b3bebd14bf478087be
+  source_sha256: f742e249e40a5a027b810a8557f52618b06052f8f17558dbd64f7fc277e5de4a
+  source_commit: 45fc43c4547c3db5c6e91dfaaa442d3e14a78e89
+  target_sha256: 3a7aee67bbb233dd703b0db6f1c370661fe1174a8bc7d9fe6e07e041aab2f217
   engine: claude-opus-5-5
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
-  glossary_keys: [avaliacao, eu_ai_human_oversight, eu_ai_system, framework_source_corpus, github_copilot_trust_center, llm, requirement_runtime, role_tech_lead, sbdtoe_sbd, traceability, validation_evaluation]
-  glossary_sha256: 4d0e2a61968979ad6778d12948f913618eb13e4c9888c6b8003555932afa1c39
-  translated_at: 2026-09-26T17:45:14Z
-  stamped_at: 2026-09-26T18:36:53Z
+  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
+  glossary_keys: [avaliacao, eu_ai_human_oversight, eu_ai_system, framework_source_corpus, github_copilot_trust_center, llm, requirement_runtime, role_tech_lead, sbdtoe_sbd, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
+  glossary_sha256: 10e02b581ede9e663c25117b2eb90b1170ea76c16149abe14a27a8de53231497
+  translated_at: 2026-12-07T09:37:45Z
+  stamped_at: 2026-12-07T09:37:45Z
   reviewed_by: null
 ---
 
@@ -72,6 +72,8 @@ Accepting automatic suggestions without reading and understanding the generated 
 | Code review focused on GenAI output | Recommended | Mandatory | Mandatory + AppSec |
 | Tools approved by the organisation | Recommended | Mandatory | Mandatory |
 | Prohibition on sending confidential code to external tools | Mandatory | Mandatory | Mandatory |
+
+**With declared appetite.** Review before submitting remains at every level: whoever submits reviews what they submit. When the author is an agent, it is the verification that runs before the agent submits (gates and a verifier distinct from the author). Code review focused on GenAI output is the rule of appetite AP1, the default level. With appetite AP2 or AP3 declared, together with its preparation, it is done by sampling and by exception (AP2) or by independent verification with a sample reviewed afterwards (AP3), outside the sensitive classes ([automation annex, «Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-regras)).
 
 ---
 
@@ -180,6 +182,8 @@ Sections 1–10 cover the general case: the tool **suggests** and the developer 
 | **Kill-switch exercised** with a recorded cadence | Annual | Quarterly | Monthly |
 | **Mandate signed by `CISO`** (not just recorded) | — | — | ✔ |
 | **Periodic audit of the mandate** | Annual | Half-yearly | Quarterly |
+
+**By level.** The *kill-switch* and the intent declaration (`REQ-AGN-003` and `REQ-AGN-004`) are mandatory at L2 and L3, and at any level whenever an agent acts in production with no human in the step. At L1, an A2+ agent only runs outside production, and there they are recommended; in production, only with appetite AP2 or AP3 declared, together with its preparation, which makes them mandatory ([automation annex, «Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-invariantes)).
 
 ### 11.3 Specific prohibitions at A2+ {#113-proibições-específicas-em-a2}
 

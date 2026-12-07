@@ -7,16 +7,16 @@ sidebar_position: 30
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/06-desenvolvimento-seguro/recomendacoes-avancadas.md
-  source_sha256: afe54226ab2d42d0a572aaa75d38f26a10afc53a5fd84cacefc9364f47533881
-  source_commit: e4315eb4636c995590f46546bba694f557fef83f
-  target_sha256: ce933e0e46280ca2e5fc7d41497e496d14dc4c25ecae364073d37893d837e9b3
+  source_sha256: bccac02d85c8c508cc731b21e32f25e3f62342e814949ec191a2537cb1aafa97
+  source_commit: a3f8983ca887174c391f28ec3edb9a79cd239613
+  target_sha256: eafc7f6f3c8be830549e15afb4d700f5cd9e3f0ff613d410d7c25fde949c0b0c
   engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [chapter_role, esquema_regime, llm, maturity, plain_rag, traceability, validation_evaluation]
   glossary_sha256: 03c7b61a3e74ea0069e874396a01d4c63ff82254a856e72c97ade0a1707d33fc
-  translated_at: 2026-12-06T16:36:35Z
-  stamped_at: 2026-12-06T16:36:35Z
+  translated_at: 2026-12-07T09:36:55Z
+  stamped_at: 2026-12-07T09:36:55Z
   reviewed_by: null
 ---
 
@@ -152,7 +152,7 @@ Applications that **integrate LLMs** (conversational interfaces, RAG, agents wit
 - **Output sanitisation for the rendering destination** — LLM outputs placed in HTML are a vector for persistent XSS; apply VAL-008 (contextual encoding; see Ch. 02 §VAL) to the model's output as if it were untrusted user input.
 - **Aggressive per-session rate limiting** — prompt injection requires multiple iterations in many cases; thresholds must distinguish normal use from exploitation attempts.
 - **Complete logging of model inputs and outputs** — with PII sanitisation; see Ch. 12 §OPS-011 for the observability framing.
-- **Out-of-band human approval for tool calls with critical impact** — in autonomous agents, any write/mutating action (delete, transfer, send, deploy) must require explicit confirmation; the associated architecture is in Ch. 04 §AI/ML.
+- **Out-of-band human approval for tool calls with critical impact** — in autonomous agents, any write/mutating action (delete, transfer, send, deploy) must require explicit confirmation, according to the autonomy level (at A3, automatic *revert* and notification; at A4, periodic audit; [Policy 16 §11.2](/sbd-toe/assets/policies/policy-uso-ferramentas-apoio#112-regras-operacionais-para-a2)); the associated architecture is in Ch. 04 §AI/ML.
 
 ### Relevant catalogues {#catálogos-relevantes}
 

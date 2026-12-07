@@ -8,16 +8,16 @@ sidebar_position: 38
 translation:
   source_locale: pt
   source_path: 020-assets/policies/38_policy-mandates-agentes.md
-  source_sha256: 1e2b5f79982747ee8719585f368e9a32c6935a843ab6f78b40f05df9ecc83c2b
-  source_commit: fae8897094a36c3dd4296383ae5b0d690cc5b9c1
-  target_sha256: 12745c2822b11760f6fc13d7a712a01e902d346f3b51efe6bd9106d4e99820ab
+  source_sha256: 3d02418b4cb64e261c5ab715eaa0d7574f904a6350d8393ff799e5089e90a19b
+  source_commit: 7684f5b2b21f033cd7595572e2ecc00cab926d6d
+  target_sha256: 0e9f3962efd4314b098117a7af5d65a1ed56bf687f5ce2dd3ae7da4cf81e1d4a
   engine: claude-opus-5-5
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
+  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [ai_service_vendor, avaliacao, cycle_iteration, esquema_regime, eu_ai_deployer, eu_ai_high_risk_system, eu_ai_system, framework_source_corpus, lifecycle_phase, llm, mcp, requirement_runtime, risk_level, role_tech_lead, sbdtoe_sbd, schema]
   glossary_sha256: d97e883ef6d84f02314edd476b91df971c2176fad6b6a558febc4e5234329223
-  translated_at: 2026-09-28T09:12:29Z
-  stamped_at: 2026-09-28T09:12:29Z
+  translated_at: 2026-12-07T09:37:54Z
+  stamped_at: 2026-12-07T09:37:54Z
   reviewed_by: null
 ---
 
@@ -39,6 +39,8 @@ This policy applies to **any AI agent** in operational use in the organisation t
 - Agents integrated into CI/CD (auto-fix of SAST findings, generation and merge of PRs, assisted dependency updates)
 - Operations agents (alert remediation, *moderation*, automated maintenance)
 - Product agents that act on internal systems at the instruction of an end user
+
+The scope is that of the [automation annex](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#-âmbito-e-enquadramento): agents that execute actions, in the SDLC or in the product. An agent's mandate cannot exceed the risk appetite declared for the application in which it acts ([«Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite)).
 
 Out of scope:
 - A0 use (consultation without execution), which remains covered by Policy 16 sections 1–10
@@ -69,8 +71,8 @@ Each *mandate* is a versioned document in VCS (Markdown or YAML format, at the o
 | `identity_ref` | Workload identity / *service account* / OIDC subject | No reuse of human credentials |
 | `owner` | Human responsible for the operation | Necessarily human; with a named *backup* |
 | `approver` | Who approved the mandate | `tech lead` (L1), `appsec + tech lead` (L2), `CISO + appsec + grc` (L3 or A4) |
-| `kill_switch` | Procedure + responsible party + maximum time to effect | Documented and exercisable ([`REQ-AGN-003`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#req-agn)) |
-| `intent_audit_sink` | Where the *intent events* land ([`REQ-AGN-004`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#req-agn)) | Observable system (Ch. 12) |
+| `kill_switch` | Procedure + responsible party + maximum time to effect | Documented and exercisable ([`REQ-AGN-003`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#req-agn)). At A2+: mandatory at L2 and L3 and whenever the agent acts in production with no human in the step; recommended at L1 outside production |
+| `intent_audit_sink` | Where the *intent events* land ([`REQ-AGN-004`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#req-agn)) | Observable system (Ch. 12). At A2+: mandatory at L2 and L3 and whenever the agent acts in production with no human in the step; recommended at L1 outside production |
 | `review_cadence` | When the question is asked again | A1: annual · A2: annual · A3: half-yearly · A4: quarterly |
 | `effective_from` / `effective_until` | Validity window of the mandate | `effective_until` mandatory; no "forever" mandates |
 | `risk_residual` | What this authorisation does not cover / accepts | Honest about limits |
@@ -114,8 +116,8 @@ On activation, the following operational prior requirements are verified:
 
 - [ ] Ephemeral agent identity created (`identity_ref` resolves to the real workload identity)
 - [ ] *Scope* and *tools_allowlist* configured in the infrastructure (not merely declared in the document)
-- [ ] *Kill-switch* tested in sandbox/staging with the timing recorded
-- [ ] *Intent events* sink receiving test events
+- [ ] *Kill-switch* tested in sandbox/staging with the timing recorded (when the `kill_switch` field is mandatory, §4)
+- [ ] *Intent events* sink receiving test events (when the `intent_audit_sink` field is mandatory, §4)
 - [ ] Notification to the *owner* + *backup* configured
 
 Without all the prior requirements, the agent remains at A1; it does not operate at the requested level.

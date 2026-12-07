@@ -7,16 +7,16 @@ sidebar_position: 0
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/10-testes-seguranca/intro.md
-  source_sha256: 9622cf45d149f0bde18f01249d1700cf75403d82f6b00bfa9ca88c7a26c464eb
-  source_commit: 41e694f743ba76790374bbeb114bd85b8dbf540f
-  target_sha256: 6e672cb4487017ea2123cbb2af390ebfbd8a041178a2bf7933a914db8171b765
-  engine: claude-fable-5-2
+  source_sha256: bba24b68125a6cf28c27664699a064d5c7cf2b4180bd13b1ed134411456a8fe4
+  source_commit: a3f8983ca887174c391f28ec3edb9a79cd239613
+  target_sha256: 2979e1fb939e58c6c2c6f1a2638e2f3ab08abe2bf499df100f56406ca119b142
+  engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
-  glossary_keys: [alcada, audit_trail, basilar, chapter_role, como_fazer, cycle_iteration, eu_startups, lifecycle_phase, mapping, oracle, papel_suporte, practitioner_manual, role_tech_lead, sbdtoe_sbd, transversal, validation_evaluation, verificacao_check, verification_taxonomy]
-  glossary_sha256: 86a2058f42edbbdb3291cc54d53ef84bfe1b057473714731caf8c3e1d1212bcf
-  translated_at: 2026-11-30T15:21:20Z
-  stamped_at: 2026-11-30T15:21:20Z
+  glossary_keys: [alcada, audit_trail, basilar, chapter_role, como_fazer, cycle_iteration, deterministic, eu_startups, lifecycle_phase, mapping, oracle, papel_suporte, practitioner_manual, role_tech_lead, sbdtoe_sbd, transversal, validation_evaluation, verificacao_check, verification_taxonomy]
+  glossary_sha256: 4d84644a661f34362c6a77d17ef769d81965cc4fb16a003b5e51e6875971d32f
+  translated_at: 2026-12-07T09:37:28Z
+  stamped_at: 2026-12-07T09:37:28Z
   reviewed_by: null
 ---
 
@@ -50,7 +50,7 @@ In the context of security testing, the SbD-ToE explicitly assumes that:
 - Tools **may detect, prioritise and correlate**,  
   but **do not take final decisions**.
 - Automated results **do not constitute sufficient evidence on their own**.
-- The *pass/fail* decision, the acceptance of exceptions or of residual risk is **always human**, assigned to an explicit role.
+- The *pass/fail* decision, the acceptance of exceptions or of residual risk is **always human**, assigned to an explicit role. With declared appetite AP2 or AP3, the *pass/fail* of a deterministic gate is a criterion pre-approved by that role, and a failing gate goes to a human; accepting exceptions and residual risk always remains human ([«Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-regras)).
 - A test only “counts” when it produces **verifiable, reproducible and auditable evidence**.
 - The testing process itself introduces risks (e.g. exposure of data, credentials, telemetry) that must be **explicitly controlled**.
 

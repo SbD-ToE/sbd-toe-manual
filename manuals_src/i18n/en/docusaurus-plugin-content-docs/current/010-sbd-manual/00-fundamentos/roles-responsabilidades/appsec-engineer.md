@@ -8,16 +8,16 @@ sidebar_position: 5
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/00-fundamentos/roles-responsabilidades/appsec-engineer.md
-  source_sha256: 2129e9b2a2882cc1cc76fb5673fa141d1a152cadb52bd0110df23b4c1ce309df
-  source_commit: 8fd561507400432022e064af48db50e98cdef1d8
-  target_sha256: 484e41e134f26db1db324760ae544c5432ddb512fde01a2544ac649eaa2b035c
+  source_sha256: 43c61674ed42dcd43f48ba7e28bb90e6542a0c3e2582675c80b7195c4ab42712
+  source_commit: 7684f5b2b21f033cd7595572e2ecc00cab926d6d
+  target_sha256: fc9434b7d57d7cc48b6dd7e6656f818a0b0fa037d90075ddfcbcd744065c9e7a
   engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, audit_trail, avaliacao, chapter_role, cycle_iteration, framework_source_corpus, lifecycle_phase, mapping, provenance, risk_level, sbdtoe_sbd, slug_threat_modeling, traceability, trilho_formativo, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: abeb937c29bf97f98717dc68883846b85170bb5a4944c1d028c4af0accb5b180
-  translated_at: 2026-12-06T16:36:19Z
-  stamped_at: 2026-12-06T16:36:19Z
+  translated_at: 2026-12-07T09:36:20Z
+  stamped_at: 2026-12-07T09:36:20Z
   reviewed_by: null
 ---
 
@@ -100,6 +100,7 @@ Apply **distinct gates per L1-L3** and ensure container/SBOM scanners in pipelin
 - [US-07: Gates by risk (signal/decision separation)](/sbd-toe/sbd-manual/cicd-seguro/aplicacao-lifecycle#us-07---gates-por-risco-separação-sinaldecisão) - Proportionate security
 - [US-08: Extended coverage (containers and SBOM)](/sbd-toe/sbd-manual/cicd-seguro/aplicacao-lifecycle#us-08---cobertura-ampliada-containers-e-sbom) - Containers and SBOM
 - [US-11: Dynamic security testing (DAST)](/sbd-toe/sbd-manual/cicd-seguro/aplicacao-lifecycle#us-11---testes-de-segurança-dinâmicos-dast) - Behavioural validation
+- [US-24: Agent that changes the pipeline or its own *guardrails*](/sbd-toe/sbd-manual/cicd-seguro/aplicacao-lifecycle#us-24) - Sensitive class: human review; agent without direct write access
 
 ### Ch. 08 - IaC and Infrastructure {#cap-08---iac-e-infraestrutura}
 Govern **IaC modules from trusted origins**, apply automatic policy enforcement, audit drift periodically.

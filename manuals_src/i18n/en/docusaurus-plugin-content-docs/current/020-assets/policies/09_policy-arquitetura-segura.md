@@ -8,16 +8,16 @@ sidebar_position: 9
 translation:
   source_locale: pt
   source_path: 020-assets/policies/09_policy-arquitetura-segura.md
-  source_sha256: 47a6a3f72cb7663d231bd7f953e283d4832e1da0e2b0f69059768c2d84f01c03
-  source_commit: 32978973a6e4e01d6abcfe36fb0e33a8192cb20d
-  target_sha256: b9b654e28f9ac37a33d9c4139e8d0a2bf4d1d7d52c2f8a4098324edf5c237370
+  source_sha256: bd21fb04c658f561d6ac247617d884a30d760bb9f490b395938416fea4976fe0
+  source_commit: 45fc43c4547c3db5c6e91dfaaa442d3e14a78e89
+  target_sha256: 61c06ab3da1b722d8cfbf263cca8eb9563f224340bf7ccc22ccf8d01c29cca55
   engine: claude-opus-5-5
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
+  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [cycle_iteration, lifecycle_phase, requirement_runtime, role_tech_lead, sbdtoe_sbd, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 78233c3946ccd27e8c8124db05e2c58f170d75b66e73da40e5de0359a56b532e
-  translated_at: 2026-09-27T15:08:14Z
-  stamped_at: 2026-09-27T15:08:14Z
+  translated_at: 2026-12-07T09:37:42Z
+  stamped_at: 2026-12-07T09:37:42Z
   reviewed_by: null
 ---
 
@@ -146,7 +146,7 @@ Whenever a new external integration or a new trust boundary is added, an `integr
 - [ ] Data flows involved and classification of the data
 - [ ] Controls applied to the integration
 - [ ] Change to the threat model (if applicable)
-- [ ] Formal approval before promotion to production
+- [ ] Formal approval before promotion to production; a new external integration or a new trust boundary is a sensitive class and always stays under appetite AP1 ([«Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis))
 
 ---
 
@@ -158,7 +158,7 @@ The architecture document must be updated **before promotion to production** whe
 - [ ] Affected artefacts (`solution-architecture.md`, `trust-boundaries.md`) updated
 - [ ] ADR created if the decision warrants it
 - [ ] Threat model updated if the change introduces new surfaces or flows
-- [ ] New version formally approved
+- [ ] New version formally approved (sensitive class: always under appetite AP1, [«Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis))
 - [ ] Link to the commit or PR that gave rise to the change
 
 :::warning

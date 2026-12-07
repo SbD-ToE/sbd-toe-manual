@@ -7,16 +7,16 @@ genia: us-format-normalization
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/05-dependencias-sbom-sca/aplicacao-lifecycle.md
-  source_sha256: af71bbc6295c197f101e69396981444b5c279e8f6ae62999d30355e82f6799d4
-  source_commit: 8fd561507400432022e064af48db50e98cdef1d8
-  target_sha256: ae3e7f5ca83d8bb07099e70a4f1057db2f3b16e334b3540a5d016763ff13a14b
+  source_sha256: c8318f551433d32ca8f20d56fb605e723e09bd7732e7ffd2d0f2e86e6dab2909
+  source_commit: a3f8983ca887174c391f28ec3edb9a79cd239613
+  target_sha256: 6984afc8518631c0eb260846d1cec7854751a0d31be93a94db004c06b8581220
   engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, avaliacao, chapter_role, como_fazer, cra_pde, cycle_iteration, eu_startups, framework_source_corpus, lifecycle_phase, mcp, papel_suporte, practitioner_manual, provenance, role_juridico, role_tech_lead, spdx_license_list, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: d5598748aa1cd99854b69ede4512d3a9da39947642fa65e01f378dd818897a77
-  translated_at: 2026-12-06T16:36:33Z
-  stamped_at: 2026-12-06T16:36:33Z
+  translated_at: 2026-12-07T09:36:43Z
+  stamped_at: 2026-12-07T09:36:43Z
   reviewed_by: null
 ---
 
@@ -252,7 +252,7 @@ Specifics: [Exceptions and risk acceptance](/sbd-toe/sbd-manual/dependencias-sbo
 ### US-05 - Release validation (*go/no-go*) {#us-05---validação-de-release-gono-go}
 
 **Context.**  
-Each release is a risk decision that must be **explicit and traceable**.
+Each release is a risk decision that must be **explicit and traceable**. With AP3 appetite declared, the *go/no-go* decision is the approval of the criteria under which the pipeline promotes; exceptions and residual risk are still decided by people ([«Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-regras)).
 
 :::userstory
 **Story.**   
@@ -419,6 +419,8 @@ As **DevOps/Developer**, I want **update bots with impact assessment**, so that 
 | L1 | Optional bots; *auto‑PR* for *patch/minor* |
 | L2 | Mandatory bots; *auto‑merge* only for *patch* or security updates, with all mandatory *gates* green, a traceable record and declared in the policy; *minor/major* requires human review |
 | L3 | Mandatory bots; *impact analysis* + *canary*; no *auto‑merge*: *patch* and security updates with human review (expedited for CVEs, Policy 13 §4.1); *minor/major* requires human approval and staged promotion |
+
+With AP2 or AP3 appetite declared for dependency updates, the human review in this table reads as set out in [Policy 13 §4](/sbd-toe/assets/policies/policy-atualizacao-automatica#4-critérios-de-auto-merge), at any level. A new dependency is always a sensitive class.
 
 **Integration into the SDLC.**
 | Phase | Trigger | Responsible | SLA |

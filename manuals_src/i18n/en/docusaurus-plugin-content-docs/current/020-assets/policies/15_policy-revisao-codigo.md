@@ -8,16 +8,16 @@ sidebar_position: 15
 translation:
   source_locale: pt
   source_path: 020-assets/policies/15_policy-revisao-codigo.md
-  source_sha256: b4ca0ea8cbe77490ca66c00f4c918d50e50a20f5456f63e3f702edc0fec39c6b
-  source_commit: 7fe631372690ed8137978ff56620f3227043d45a
-  target_sha256: 1ae4b4dc905a5ee3b3f96d0605a586118d1ef6c878f55ba2ce426e68bd77a4a0
+  source_sha256: 94c365486aa7a94bf31370d3279722940724b5152271f5bef5bac15be01dcbdb
+  source_commit: 9b9e7d3efc165af0d8cfc1ae654e0635e39e8f44
+  target_sha256: f5c8b7453dacd9f0119eccae4089824a9c2c9b751bed549193523c80b56bc1c5
   engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, discipline, provenance, role_tech_lead, sbdtoe_sbd, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 1242300918c450ee45119d249cdb72a718ed02c0fb103efc0f0427408fc75e6a
-  translated_at: 2026-12-06T18:05:04Z
-  stamped_at: 2026-12-06T18:05:04Z
+  translated_at: 2026-12-07T09:37:44Z
+  stamped_at: 2026-12-07T09:37:44Z
   reviewed_by: null
 ---
 
@@ -52,6 +52,16 @@ The objective of this policy is to ensure that:
 | **Prompts, *skill files*, *agent files* and *rules*** (`.claude/skills/*`, `.claude/agents/*`, `.cursorrules`, `.github/copilot-instructions.md`, `AGENTS.md`) | Recommended | Mandatory | Mandatory + AppSec |
 | **Change to the `tools_allowlist` or *scopes* of an AI agent** | Mandatory + AppSec | Mandatory + AppSec | Mandatory + AppSec + GRC |
 | **AI agent mandate** (Policy 38) | Tech Lead approval | Tech Lead + AppSec approval | Tech Lead + AppSec + GRC approval; A4 with `CISO` |
+
+**With declared appetite.** This table and the following sections describe AP1 appetite, the default level: each change reviewed by the reviewers in the table. The sensitive classes always stay here, and they are defined in a single place, the [automation annex](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis). From this table, the following fall within them:
+- authentication, authorisation and sessions;
+- handling of sensitive data or PII, when the change changes the processing of personal data; credentials and secrets come in through security configuration;
+- security configuration;
+- IaC with security impact;
+- new external integration;
+- changes to the pipeline, to prompts and agent files, to `tools_allowlist` or *scopes* and to mandates, which are the criteria, the pipeline and the *guardrails*.
+
+Business logic does not fall within them. When the application has declared AP2 or AP3 appetite for it, with the required preparation, the review of each PR is done as the annex says: a human reviews the sample and the exceptions (AP2), or independent verification decides with approved criteria and a human reviews the sample afterwards (AP3). The prohibition of self-review (§5.2) remains: whoever writes never verifies, whether a person or an agent.
 
 > 📌 **On prompts and *skill files* as code.** These artefacts decide what the assistant knows, which *tools* it can invoke and how it interacts with the organisation. They are treated with the same review discipline that applies to code — including *secret scanning* and heightened attention to changes to `tools_allowlist`/*scopes*. See the operational detail in [Ch. 06 — Prompts as code](/sbd-toe/sbd-manual/desenvolvimento-seguro/addon/genia-e-seguranca#prompts-como-codigo) and in [Policy 38 — AI Agent Mandates](./policy-mandates-agentes).
 

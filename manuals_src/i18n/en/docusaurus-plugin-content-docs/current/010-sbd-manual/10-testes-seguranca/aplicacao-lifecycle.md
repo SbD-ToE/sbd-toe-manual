@@ -7,16 +7,16 @@ genia: us-format-normalization
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/10-testes-seguranca/aplicacao-lifecycle.md
-  source_sha256: 7d3cb02d4a0ab616dd8e61ec65e314ff41daeebe4f0d19d98137ba56acf2005c
-  source_commit: 5c1e6ce0b18b152b962eda73d12db974f911df6e
-  target_sha256: a8e51dbc258a7f26f4f766c569662c0c606b32c8a9739effce0b85db4fab76eb
-  engine: claude-fable-5-2
+  source_sha256: e94b369374ca9569446ff73a809e7eba206de0675a4c17540392bbc43943a70b
+  source_commit: a3f8983ca887174c391f28ec3edb9a79cd239613
+  target_sha256: e163584e9f3d11fa478da60b53b6a5253633ec58fd8056bc9d00e60e1fc6be4a
+  engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, audit_trail, avaliacao, candidate, chapter_role, como_fazer, cycle_iteration, deterministic, eu_startups, framework_source_corpus, gap_family, lifecycle_phase, mapping, maturity, mcp_reading_programa, oracle, papel_suporte, plain_rag, practitioner_manual, programme_line, requirement_runtime, risk_level, role_tech_lead, sbdtoe_sbd, traceability, transversal, validation_evaluation]
   glossary_sha256: 1c1e6b03d78b97279963fb0a47586a44d77b675e8c4126422ea4f0862273511d
-  translated_at: 2026-12-06T11:30:37Z
-  stamped_at: 2026-12-06T11:30:37Z
+  translated_at: 2026-12-07T09:37:25Z
+  stamped_at: 2026-12-07T09:37:25Z
   reviewed_by: null
 ---
 
@@ -725,6 +725,8 @@ As an **AppSec Engineer + DevOps / SRE**, I want **an empirical validation frame
 
 Tools can correlate, prioritise and suggest severity - but **they do not replace human validation**.  
 This US ensures that the team does not take decisions (merge/release/acceptance) based solely on automated scoring or aggregation of results.
+
+> **Appetite.** With appetite AP2 or AP3 declared and its preparation, the *pass/fail* of a deterministic gate is a pre-approved criterion, and the human validation in this story is the escalation: a gate that fails goes to a human, who triages the *findings* above the threshold. Accepting exceptions and residual risk is always human ([«Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-regras)).
 
 **Context.**  
 “Plausible” or well-prioritised results may be wrong, incomplete or out of context. Without human validation, the risk of false positives/negatives and of non-auditable decisions increases.

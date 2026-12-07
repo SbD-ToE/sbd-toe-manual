@@ -7,16 +7,16 @@ genia: us-format-normalization
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/02-requisitos-seguranca/aplicacao-lifecycle.md
-  source_sha256: b76cf4f36e5be2b733ca2ab615ef903a5b20f451fd2dafc805239bf50c6fb0cd
-  source_commit: 5e70deb97f4166ca1ecdad0754a3e65c264c5704
-  target_sha256: 1570203f8553b4df6be514bf44466c7a40f83369a44e38fd93c752c7577a7cfa
+  source_sha256: 656b7c4d20e9f28d660451c22bcbe001e379651bd21ebbf32150696680e7e413
+  source_commit: acfed186513e76d9dff6ea9cfda94810e3c8f577
+  target_sha256: f9a27e7bac6a12a7f941f916b256e5b279895f7ad628c7f8afa05e0f8e368a64
   engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, audit_trail, avaliacao, chapter_role, como_fazer, cycle_iteration, discipline, esquema_regime, eu_startups, framework_source_corpus, layer, lifecycle_phase, mapping, maturity, papel_suporte, provenance, requirement_runtime, risk_level, role_tech_lead, schema, slug_threat_modeling, threat, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: ddd3171eddc8fe4f32074d42f73a51607e62bb6a39f4aa37bc7ed2667e40328f
-  translated_at: 2026-12-06T21:07:23Z
-  stamped_at: 2026-12-06T21:07:23Z
+  translated_at: 2026-12-07T09:36:34Z
+  stamped_at: 2026-12-07T09:36:34Z
   reviewed_by: null
 ---
 
@@ -866,7 +866,7 @@ As an **AppSec Engineer** and **Tech Lead**, I want each A2+ AI agent to declare
 **Proportionality L1–L3.**  
 | L1 | L2 | L3 |
 |----|----|----|
-| Recommended (A2+ only outside production) | Intent declaration mandatory at A2+ | Intent declaration mandatory + reconciliation audited per release |
+| Recommended (A2+ only outside production); mandatory when an A2+ agent acts in production with AP2 or AP3 appetite ([invariant 3](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-invariantes)) | Intent declaration mandatory at A2+ | Intent declaration mandatory + reconciliation audited per release |
 
 **Integration into the SDLC.**  
 | Phase | Trigger | Responsible | SLA |

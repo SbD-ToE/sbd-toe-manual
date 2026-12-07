@@ -8,16 +8,16 @@ sidebar_position: 21
 translation:
   source_locale: pt
   source_path: 020-assets/policies/21_policy-iac-seguro.md
-  source_sha256: 47f4efd788cddd38dd3f5d20b8a8b525c0c9e46faa56e8c5aeb6eeee6ffee949
-  source_commit: 5c1e6ce0b18b152b962eda73d12db974f911df6e
-  target_sha256: 15084ed1af4d5560eed090194149207574cbf4ffa26a124436069ea74c833940
-  engine: claude-fable-5-2
+  source_sha256: 3ca23560a01519595405137a036bd8a2532ec7b44884ba90c35606e8f4411ad9
+  source_commit: 45fc43c4547c3db5c6e91dfaaa442d3e14a78e89
+  target_sha256: 1c8ae87ad9dd6952ad0d125569e8cc10aaecedb1d71702a795b6d166290ed292
+  engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [avaliacao, cycle_iteration, framework_source_corpus, lifecycle_phase, practitioner_manual, requirement_runtime, sbdtoe_sbd, traceability, validation_evaluation]
   glossary_sha256: ecd53498f823c203ba2d1f1bbc6d567b9d66ef95eca0b82734cae6f66172431d
-  translated_at: 2026-12-06T11:30:55Z
-  stamped_at: 2026-12-06T11:30:55Z
+  translated_at: 2026-12-07T09:37:48Z
+  stamped_at: 2026-12-07T09:37:48Z
   reviewed_by: null
 ---
 
@@ -118,7 +118,7 @@ At L2/L3, the organisation must maintain a catalogue of approved internal IaC mo
 
 - [ ] Modules versioned with a changelog
 - [ ] Modules with documented and typed outputs
-- [ ] Formal approval before publication (AppSec Engineer + DevOps/SRE)
+- [ ] Formal approval before publication (AppSec Engineer + DevOps/SRE); publishing a version of a shared module is a sensitive class and always stays under appetite AP1 ([«Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis))
 - [ ] New or changed modules subject to review and scanning before publication
 - [ ] Projects reference modules from the internal catalogue - not local copies
 

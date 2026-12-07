@@ -7,16 +7,16 @@ genia: us-format-normalization
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/08-iac-infraestrutura/aplicacao-lifecycle.md
-  source_sha256: f4e580be4138318ed83edda1fc06d7a3f8f6a989756808d773079fb0f9f0f901
-  source_commit: 5c1e6ce0b18b152b962eda73d12db974f911df6e
-  target_sha256: 3b2f8624fb44b80246d3fe9faf25bca52584232bf8550b9cb018160c65c2c2e8
-  engine: claude-fable-5-2
+  source_sha256: 2eb79c31bef08e86712b98a3e756073b2a78c2d2640409aa78e3da9b90d70a1c
+  source_commit: 7684f5b2b21f033cd7595572e2ecc00cab926d6d
+  target_sha256: 4c8e23d82853644100a6e0482bcd9b5eefa33fe61ec29020d4ba5193e6f832ae
+  engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, audit_trail, avaliacao, chapter_role, como_fazer, cycle_iteration, deterministic, discipline, eu_startups, lifecycle_phase, mapping, papel_suporte, practitioner_manual, provenance, requirement_runtime, risk_level, role_tech_lead, segregacao_de_funcoes, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: c681314cc21e882175e3ec8e899671d24168b7595d049d2826ba67cab3ff61d6
-  translated_at: 2026-12-06T11:30:32Z
-  stamped_at: 2026-12-06T11:30:32Z
+  translated_at: 2026-12-07T09:37:14Z
+  stamped_at: 2026-12-07T09:37:14Z
   reviewed_by: null
 ---
 
@@ -347,7 +347,8 @@ As **DevOps / SRE** and **GRC / Compliance**, I want **a complete history of cha
 ### US-06 - Formal plan review before apply {#us-06---revisão-formal-de-plan-antes-de-apply}
 
 **Context.**  
-The `terraform plan` (or equivalent) must be reviewed and approved before any application. This makes it possible to validate impact, detect unexpected changes and associate the change with a change request.
+The `terraform plan` (or equivalent) must be reviewed and approved before any application. This makes it possible to validate impact, detect unexpected changes and associate the change with a change request.  
+Human approval of each plan is the rule of AP1 appetite. With declared appetite AP2 or AP3 and its preparation, a plan outside the sensitive classes that passes the policy as code is applied without per-plan approval; IAM, network, `destroy` and shared modules always stay here ([Policy 22 §2](/sbd-toe/assets/policies/policy-aprovacao-plan-iac#2-âmbito-e-obrigatoriedade); [«Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-regras)).
 
 :::userstory
 **Story.**  
@@ -843,6 +844,7 @@ Proportionality makes it possible to balance cost, risk and control.
 | Drift detection | Recommended | Mandatory (fortnightly) | Mandatory (weekly) + alerts |
 | Rollback and guardrails | Mandatory (documented and tested manual *rollback*) | Mandatory (snapshots) | Mandatory + automated rollback |
 | Signing + provenance | Recommended | Mandatory (gate for critical environments) | Mandatory + automatic rejection |
+| Agent that applies IaC (US-20) | `apply` only through the pipeline; human approval in production (or rules at AP2/AP3) | + staging and segregation of duties | + dual approval for sensitive classes |
 
 ---
 
@@ -867,7 +869,8 @@ In summary, **IaC is software** - and must be treated with the same rigour, visi
 ### US-15 - Segregation of duties (SoD) and control of `apply` execution {#us-15---separação-de-funções-sod-e-controlo-de-execução-de-apply}
 
 **Context.**  
-In IaC, `apply` is the action with the greatest impact: it creates, changes or destroys real resources. To reduce operational risk and prevent abuse (including by automated mechanisms), **segregation of duties** and explicit control over who may execute must be applied.
+In IaC, `apply` is the action with the greatest impact: it creates, changes or destroys real resources. To reduce operational risk and prevent abuse (including by automated mechanisms), **segregation of duties** and explicit control over who may execute must be applied.  
+With declared appetite AP2 or AP3, the approval may be that of the policy as code rules under which the pipeline applies (Policy 22 §2); segregation remains: whoever approves the rules is neither the author nor the executor, and an agent never approves ([«Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-invariantes)).
 
 :::userstory
 **Story.**  
@@ -1095,3 +1098,53 @@ As **AppSec Engineers** and **DevOps / SRE**, I want **to treat changes to modul
 | Governance | Obsolete module or module with a known vulnerability identified in the review | AppSec Engineers | At L3: withdrawal from service, with a record |
 
 **Useful links.** [SbD principles for IaC — Baseline integrity](/sbd-toe/sbd-manual/iac-infraestrutura/addon/principios-sbd-iac) · [Catalogue IAC-013](/sbd-toe/sbd-manual/iac-infraestrutura/addon/catalogo-requisitos-iac)
+
+---
+
+### US-20 - Agent that applies IaC (`plan` and `apply`) {#us-20}
+
+An `apply` creates, changes or destroys real infrastructure. When it is an agent asking for it, the question is the same as ever: who approved it, and on what basis.
+
+**Context.** An agent can write IaC, generate the `plan` and request the `apply`. The rules of the `apply` do not change because of that: the `apply` only runs in the pipeline ([US-18](#us-18---proibição-de-apply-manuallocal-fora-do-pipeline)), on the approved `plan` ([US-06](#us-06---revisão-formal-de-plan-antes-de-apply)), with segregation of duties ([US-15](#us-15---separação-de-funções-sod-e-controlo-de-execução-de-apply)). The agent can take the role of author or of requester; never that of approver. Under appetite AP1, a person approves each `plan`. At AP2 and AP3, declared with the required preparation, a `plan` outside the sensitive classes that passes the policy as code is applied without per-`plan` approval ([Policy 22 §2](/sbd-toe/assets/policies/policy-aprovacao-plan-iac#2-âmbito-e-obrigatoriedade)). `plan`s that touch identities and permissions or network, or that destroy resources, always keep human approval.
+
+:::userstory
+**Story.**
+As **DevOps / SRE**, I want an agent working with IaC to be able to apply changes only through the pipeline, on a `plan` approved by a person or by the approved policy rules, with the sensitive classes always approved by a person, so that the infrastructure does not change on an agent's initiative without someone who answers for it.
+
+**Acceptance criteria (BDD).**
+- **Given** an agent with a mandate for IaC
+  **When** it requests an `apply`
+  **Then** it declares the intent beforehand (`REQ-AGN-004`), the `apply` runs in the pipeline and the agent's identity has no permission to execute it outside the pipeline
+- **Given** a `plan` generated by an agent under appetite AP1
+  **When** it is submitted
+  **Then** it is approved by a person distinct from the agent and its *owner*, by the approvers of Policy 22
+- **Given** a `plan` under a declared AP2 or AP3 appetite that only touches resources outside the sensitive classes
+  **When** it passes all the policy as code rules
+  **Then** it is applied without per-`plan` approval, and the record identifies the version of the rules and who approved them
+- **Given** a `plan` that changes identities and permissions or network, or that destroys resources
+  **When** it is submitted
+  **Then** it requires human approval, whatever the declared appetite
+
+**Checklist.**
+- [ ] Agent mandate with the environments and the permitted IaC actions
+- [ ] Agent identity without `apply` permission outside the pipeline
+- [ ] Intent declaration before each `apply`; *kill-switch* that revokes the agent's credentials
+- [ ] Human approval at AP1 and always for sensitive classes
+- [ ] At AP2/AP3: policy as code active, versioned and approved; record of the rules version in each `apply`
+
+:::
+
+**Artefacts & evidence.** Agent mandate; `plan` and `apply` logs in the pipeline; approval record (person or rules version); intent events; *kill-switch* exercise.
+
+**Proportionality L1–L3.**
+| L1 | L2 | L3 |
+|----|----|----|
+| Mandatory when an agent requests `apply`: only through the pipeline, with human approval of the `plan` in production (or policy rules at AP2/AP3) | Same in staging and production, with segregation of duties | Same + dual approval for sensitive classes + signed `plan` |
+
+**Integration into the SDLC.**
+| Phase | Trigger | Responsible | SLA |
+|------|---------|-------------|-----|
+| Build | Agent generates a `plan` | DevOps / SRE | Before the `apply` |
+| Release | `apply` requested by an agent | DevOps / SRE + AppSec Engineer | Approval (or rules) before the `apply` |
+
+**Useful links.** [Policy 22 — Approval of IaC `plan`](/sbd-toe/assets/policies/policy-aprovacao-plan-iac) · [Degrees of agentification (playbook)](/sbd-toe/cross-check-normativo/exemplo-playbook/exemplo-agentic-sdlc#graus-de-agentificacao)

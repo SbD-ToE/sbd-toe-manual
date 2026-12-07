@@ -7,16 +7,16 @@ genia: us-format-normalization
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/06-desenvolvimento-seguro/aplicacao-lifecycle.md
-  source_sha256: 7bd7725b174f9b4a5e9f3a6e79ac8212ba4916b71deb1d35d9943269f6a4f8bc
-  source_commit: ac9af6b12ee224a4772bc3c8d8dec48518230869
-  target_sha256: dba888f7f58ea93172880d8ad502079309a84b617da796e94ba695a9f09209ab
-  engine: claude-fable-5-2
+  source_sha256: 66c084e92722fc6cfd92d8975008174c3d0a91cf94e2f4b6f369a7bf409dbb28
+  source_commit: 7684f5b2b21f033cd7595572e2ecc00cab926d6d
+  target_sha256: 902cb840754aec50ae51f082e4f297bbbf02f46c62d5c505bf53f78ae716b30b
+  engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, audit_trail, chapter_role, como_fazer, cra_support_period, cycle_iteration, discipline, eu_placing_on_market, eu_startups, framework_source_corpus, lifecycle_phase, mapping, practitioner_manual, provenance, requirement_runtime, risk_level, role_tech_lead, sbdtoe_sbd, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 02780acf6c9375a5023b945133fc0a158f822c2702f3cdbd93b5718e67e49a3a
-  translated_at: 2026-11-30T16:05:09Z
-  stamped_at: 2026-11-30T16:05:09Z
+  translated_at: 2026-12-07T09:36:52Z
+  stamped_at: 2026-12-07T09:36:52Z
   reviewed_by: null
 ---
 
@@ -66,6 +66,8 @@ These states are not “bureaucracy”; they are practical mechanisms for reduci
 
 > Failing a gate implies correction or rejection.  
 > A PR must not be “accepted” without passing through G1–G3 with evidence.
+
+> **Appetite.** G1 with human review of every PR is the rule of appetite AP1, the default level. With appetite AP2 or AP3 declared for the change class, and its preparation, G1 is done by sampling and by exception (AP2), or by independent verification with a sample reviewed afterwards (AP3), and G3 is decided by the criteria approved under AP3. Sensitive classes always stay at AP1, and exceptions are always human ([«Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-regras)).
 
 ---
 
@@ -157,7 +159,7 @@ As a **Scrum Master / Team Lead**, I want to ensure that every PR is reviewed wi
 - [ ] Security comments recorded when applicable  
 - [ ] Security events of the changed flow recorded in accordance with the catalogue of critical events (Ch. 12, OPS-002), with the minimum fields of Policy 29 §4  
 - [ ] **PR automatically rejected if the checklist is not complete**  
-- [ ] The PR only progresses when there is recorded human approval (“reviewed” state)
+- [ ] The PR only progresses when there is recorded human approval (“reviewed” state) or, with appetite AP2 or AP3 declared, under the terms of G1 above
 :::
 
 **Artefacts & evidence.**  
@@ -322,6 +324,7 @@ Specifics: [Exceptions and justifications](/sbd-toe/sbd-manual/desenvolvimento-s
 **Context.**  
 Generative AI tools (GenAI) speed up code writing, but they can introduce **vulnerabilities, licence violations and misalignment with mandatory technical rules**.  
 Their use must be traceable, validated and always subject to human technical review.  
+Review of every PR is the rule of appetite AP1; with appetite AP2 or AP3 declared and its preparation, it is done by sampling and by exception or by independent verification, outside the sensitive classes ([«Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-regras)).  
 The review belongs to the Tech Lead, to whom Policy 16 §10 assigns the review of PRs with GenAI output. 02-US-14 (Ch. 02) refers here.
 
 :::userstory
@@ -776,7 +779,7 @@ As an **AppSec Engineer**, I want the provenance of all incorporated code to be 
 
 **Checklist.**  
 - [ ] Provenance of incorporated code (internal, reused, adapted or GenAI) identified before incorporation, with a documented provenance policy  
-- [ ] Human review per PR recorded for code of non-internal provenance  
+- [ ] Human review per PR recorded for code of non-internal provenance (under appetite AP2/AP3, by sampling and by exception or by independent verification; `DEV-006`)  
 - [ ] SAST false-positive *baseline* versioned and approved by **AppSec Engineer**  
 - [ ] Quality profiles with security *thresholds* per risk level versioned; deviations block the pipeline or require explicit documented approval  
 
@@ -843,6 +846,56 @@ As a **Scrum Master / Team Lead**, I want **the team's Definition of Done to inc
 
 ---
 
+### US-18 - Independent review of a PR written by an agent {#us-18}
+
+An agent writes fast, and a PR written by an agent always looks well written. The risk is that no one is, in fact, independent of whoever wrote it.
+
+**Context.** When an agent opens PRs (level A1 or A2), the code review rules still apply: self-review is prohibited ([Policy 15 §5.2](/sbd-toe/assets/policies/policy-revisao-codigo#52-self-review)) and whoever writes does not approve (incompatibility INC-01 of the [roles](/sbd-toe/sbd-manual/fundamentos/roles-responsabilidades/intro)). With agents, this has three practical consequences. First: the agent that wrote the PR neither approves nor *merges* it, and its identity does not have that permission on the protected branch. Second: the agent's *owner* is not an independent reviewer of their agent's PRs when they are the one who requested the work. Third: a second agent can verify, but it does not replace the human review of appetite AP1. The volume of PRs that agents generate tires reviewers; the answer is not to review less without a rule, it is to declare appetite AP2 or AP3 with the preparation that sustains it ([automation annex, «Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite)).
+
+:::userstory
+**Story.**
+As **Tech Lead**, I want every PR written by an agent to be reviewed by someone independent of the author, with the protected branch guarded against approval and *merge* by the agent itself, so that review remains a control and not a rubber stamp.
+
+**Acceptance criteria (BDD).**
+- **Given** a PR opened by an agent
+  **When** it is submitted for *merge*
+  **Then** it is marked as written by an agent (agent identity and mandate), and the approval comes from a person who is neither the agent nor whoever requested the work from it
+- **Given** an agent's identity
+  **When** it tries to approve or *merge* a PR on the protected branch
+  **Then** the platform refuses, because the agent's identity does not have that permission
+- **Given** an application with appetite AP2 or AP3 declared for the change class, with the preparation verified
+  **When** the agent's PR touches no sensitive class and passes the gates and the independent verifier
+  **Then** it follows the appetite rule: it enters the sample for human review (AP2) or is *merged* under the approved criteria, with the sample reviewed afterwards (AP3)
+- **Given** an agent's PR that touches a sensitive class
+  **When** it is submitted
+  **Then** it has human review, whatever the declared appetite
+
+**Checklist.**
+- [ ] Agent PRs identified (agent identity, reference to the mandate)
+- [ ] Branch protection: the agent's identity neither approves nor *merges*
+- [ ] Reviewer independent of the agent and of whoever requested the work
+- [ ] Automatic verifier distinct from the authoring agent, when used
+- [ ] Sensitive classes always with human review
+- [ ] Under AP2/AP3: sampling defined and record of the sample reviewed
+
+:::
+
+**Artefacts & evidence.** Configuration of branch protection and of the agent identity's permissions; PRs carrying the agent authorship mark; review record with the reviewer; under AP2/AP3, record of the sample.
+
+**Proportionality L1–L3.**
+| L1 | L2 | L3 |
+|----|----|----|
+| Mandatory when agents open PRs: branch protection and a reviewer distinct from the agent | Same + reviewer independent of whoever requested the work; verifier distinct from the author | Same + review with AppSec for the sensitive classes (Policy 15 §2) |
+
+**Integration into the SDLC.**
+| Phase | Trigger | Responsible | SLA |
+|------|---------|-------------|-----|
+| Development | Agent opens a PR | Tech Lead | Before the *merge* |
+
+**Useful links.** [Policy 15 — Code review](/sbd-toe/assets/policies/policy-revisao-codigo) · [`DEV-004`, `DEV-006`](/sbd-toe/sbd-manual/desenvolvimento-seguro/addon/catalogo-requisitos-desenvolvimento#catálogo-dev---desenvolvimento-seguro) · [Degrees of agentification (playbook)](/sbd-toe/cross-check-normativo/exemplo-playbook/exemplo-agentic-sdlc#graus-de-agentificacao)
+
+---
+
 ## 📦 Expected Artefacts {#-artefactos-esperados}
 
 | Artefact                  | Auditable evidence                                      |
@@ -883,6 +936,7 @@ As a **Scrum Master / Team Lead**, I want **the team's Definition of Done to inc
 | Dangerous Patterns (US-13) | Critical + High | Critical + High | Complete + education |
 | Metrics & Compliance (US-14) | Recommended | With alerts | Continuous + SLA |
 | Definition of Done (US-17) | Recommended: minimum requirements of the level (Ch. 02) | Recommended: minimum requirements of the level (Ch. 02) | Recommended: minimum requirements of the level (Ch. 02) |
+| PR written by an agent (US-18) | Branch protection; reviewer distinct from the agent | + reviewer independent of whoever requested the work; distinct verifier | + AppSec for the sensitive classes |
 
 ---
 

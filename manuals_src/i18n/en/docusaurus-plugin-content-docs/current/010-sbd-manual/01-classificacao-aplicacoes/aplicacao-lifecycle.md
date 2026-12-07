@@ -6,16 +6,16 @@ tags: [tipo:aplicacao, ciclo-vida, classificacao, risco, user-stories, genia:us-
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/01-classificacao-aplicacoes/aplicacao-lifecycle.md
-  source_sha256: 8948580566d34865b7992d2284e366b54252f72dfcdd7e0864dde490c82e67b7
-  source_commit: 669654884169f1058b227d223ba42a39de00e399
-  target_sha256: 5c9ba4c48f904009165559a9b3d5fba4743b7b37edce8a016390c5b4640a5dc5
-  engine: claude-fable-5-2
+  source_sha256: c3cd59d93f5aa4aa1f84f003288b1fe5444e70339deb4a990985eedee7ef6349
+  source_commit: 45fc43c4547c3db5c6e91dfaaa442d3e14a78e89
+  target_sha256: f73a81451bf912e133cfedf6de7667cf1e68eebcd28946d3068d2f79be99548d
+  engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, audit_trail, avaliacao, chapter_role, como_fazer, cycle_iteration, deterministic, eu_startups, evidenciabilidade, framework_source_corpus, lifecycle_phase, mapping, maturity, normative_empirical, papel_suporte, practitioner_manual, provenance, requirement_runtime, risk_level, role_tech_lead, slug_threat_modeling, threat, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 1032e74773b044fac4877008ce8a2f6c7fec5f9ec44f42086b72780d211a1238
-  translated_at: 2026-12-06T12:30:12Z
-  stamped_at: 2026-12-06T12:30:12Z
+  translated_at: 2026-12-07T09:36:27Z
+  stamped_at: 2026-12-07T09:36:27Z
   reviewed_by: null
 ---
 
@@ -667,7 +667,7 @@ As **Executive Management/CISO**, I want **4 formal, approved organisational pol
 
 The L1–L3 classification is a simplified projection (E/D/I); certain internal attributes of the risk require the controls of the next level up, regardless of the level assigned.  
 
-**Context.** An L1 or L2 application with low detectability, low evidentiability, non-deterministic behaviour or automatic delegation/execution with real impact is under-protected if the controls follow only the nominal level.  
+**Context.** An L1 or L2 application with low detectability, low evidentiability, non-deterministic behaviour or automatic delegation/execution with real impact is under-protected if the controls follow only the nominal level. Automatic execution does not trigger the reinforcement when the application has declared AP2 or AP3 appetite with the required preparation ([matrix, reinforcement rule](/sbd-toe/sbd-manual/classificacao-aplicacoes/addon/matriz-controlos-por-risco#️-regra-de-reforço-obrigatório-de-controlos); [«Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite)).  
 
 :::userstory
 **Story.**   
@@ -683,6 +683,7 @@ As an **AppSec Engineer**, I want **to assess the risk attributes (detectability
 - [ ] Reinforcement decision (yes/no) documented with a technical rationale per triggering attribute  
 - [ ] When reinforcement is applied: controls of the higher level associated with the application and traceable to the pipeline/backlog  
 - [ ] Reinforcement applied regardless of the explicit presence of AI (technology-neutral rule)  
+- [ ] Automatic execution covered by the declared appetite and by its verified preparation does not count as a triggering attribute; failing preparation does  
 
 :::
 
@@ -706,7 +707,7 @@ As an **AppSec Engineer**, I want **to assess the risk attributes (detectability
 
 There are situations in which risk acceptance (including residual risk) is categorically prohibited, regardless of urgency, cost or the application's level.  
 
-**Context.** Without an explicit prohibition gate, automated decisions/actions with real impact may be accepted without effective human review, or with non-reproducible results, bypassing the formal acceptance criteria.  
+**Context.** Without an explicit prohibition gate, automated decisions/actions with real impact may be accepted without effective human review, or with non-reproducible results, bypassing the formal acceptance criteria. Effective human review is review of the act or, with declared appetite AP2 or AP3, review of the criteria and of the sample with the preparation verified ([«Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-registo)).  
 
 :::userstory
 **Story.**   

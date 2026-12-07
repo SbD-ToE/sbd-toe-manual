@@ -7,16 +7,16 @@ sidebar_position: 10
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/10-testes-seguranca/addon/10-evidencia-reprodutibilidade.md
-  source_sha256: 12e7b5d87c1c0935a7637e18b5fcf54fe659381f203278daa9a09700fbbf0831
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
-  target_sha256: b57c17f0f3284da5dc286047e77a9ad0019ec5e5aeb48ca56f96c2c4d637b31a
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
+  source_sha256: 5a42b1325a5dadd348249aa17194b3ae6551e29580da5ff31126508faf010e18
+  source_commit: a3f8983ca887174c391f28ec3edb9a79cd239613
+  target_sha256: 56507decece0cb4adb57d04636901904f7064689d8926bf3fcdd137bba3b6ace
+  engine: claude-opus-5-5
+  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [cycle_iteration, framework_source_corpus, practitioner_manual, role_tech_lead, traceability, validation_evaluation]
   glossary_sha256: 66a0fb672785c885e4d4630480d9cafc87fe72699081721ad0cf7def69397b7e
-  translated_at: 2026-09-26T10:31:31Z
-  stamped_at: 2026-09-26T18:35:10Z
+  translated_at: 2026-12-07T09:37:23Z
+  stamped_at: 2026-12-07T09:37:23Z
   reviewed_by: null
 ---
 
@@ -49,7 +49,7 @@ But they **may not**:
 - accept residual risk.
 
 ### Prescription {#prescrição}
-- Each security *gate* (pass/fail) must have an **explicit human owner** (e.g. Tech Lead, AppSec, QA Lead, Release Manager).
+- Each security *gate* (pass/fail) must have an **explicit human owner** (e.g. Tech Lead, AppSec, QA Lead, Release Manager). With AP2 or AP3 appetite, it is whoever approved the gate's criteria.
 - “It passed the scanner” **is not** an accepted argument without:
   - evidence of execution (logs/artefacts),
   - execution conditions (config/versions),

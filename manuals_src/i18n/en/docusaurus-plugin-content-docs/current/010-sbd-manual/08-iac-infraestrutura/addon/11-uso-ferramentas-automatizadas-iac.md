@@ -6,16 +6,16 @@ tags: [tipo:addon, iac, automacao, assistencia, validacao, evidencias, supply-ch
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/08-iac-infraestrutura/addon/11-uso-ferramentas-automatizadas-iac.md
-  source_sha256: a57bee54e292712744d7c889309df89b928bc5926184a95448f5bf3c1b317ee5
-  source_commit: 8c37aface9444e69cebb46642452fce7912a8fce
-  target_sha256: a54a02e42bda2fedad3b3a07fe11bd5710c98fd43b407549a8dd9cdd80f572f1
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
+  source_sha256: bf981c3ee091eafd1972bb10225cc0fa6a23135eff379ed904cf1be08e3eab4c
+  source_commit: a3f8983ca887174c391f28ec3edb9a79cd239613
+  target_sha256: 0cc61d742d5c9f9bf7714dbbc5f51b80707274ab869e0d5ec16b48fca4b9febf
+  engine: claude-opus-5-5
+  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, risk_level, traceability, validation_evaluation]
   glossary_sha256: 1beb8e92eccab3f807589439992a37a2a36a1bd2b707fd4f3e568694d990f56b
-  translated_at: 2026-09-27T15:08:31Z
-  stamped_at: 2026-09-27T15:08:31Z
+  translated_at: 2026-12-07T09:37:13Z
+  stamped_at: 2026-12-07T09:37:13Z
   reviewed_by: null
 ---
 
@@ -31,7 +31,7 @@ This document defines **what is acceptable**, **what is prohibited**, and **whic
 ## 1) Base principle: suggestion ≠ decision {#1-princípio-base-sugestão--decisão}
 
 Regardless of its origin, **the proposed IaC is always treated as untrusted input**.  
-The decision to execute (`apply`) is always human and formalised by gates and approvals (proportional to risk).
+The decision to execute (`apply`) is always human and formalised by gates and approvals (proportional to risk). With appetite AP2 or AP3 declared, the human decision may be the approval of the policy-as-code rules under which the pipeline applies, outside the sensitive classes ([Policy 22 §2](/sbd-toe/assets/policies/policy-aprovacao-plan-iac#2-âmbito-e-obrigatoriedade)).
 
 ---
 

@@ -8,16 +8,16 @@ tags: [princípios, security by design, iac, fundamentos, arquitetura segura]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/08-iac-infraestrutura/addon/04-principios-sbd-iac.md
-  source_sha256: 78aa075498a9bb4a9856ac4dd65636ed06bcd67f03684b543bf78144b69249b2
-  source_commit: 112711064196b71c545672fe3fb3ae412b36575e
-  target_sha256: 096626757ee53ca45479a197704062f025e9a095ac468c9f362efc435edc5847
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
-  glossary_keys: [audit_trail, cycle_iteration, lifecycle_phase, provenance, sbdtoe_sbd, traceability, validation_evaluation]
-  glossary_sha256: a9ddc5e389cdb97f06a3ada03a34df5e98ddf5f50387c37319ee6c366b33184c
-  translated_at: 2026-09-26T17:23:48Z
-  stamped_at: 2026-09-26T18:34:34Z
+  source_sha256: e165869466d4d30c1d85411ef816b3963e08855e0ae0f3857cb24f89ef4c5f9a
+  source_commit: 9b9e7d3efc165af0d8cfc1ae654e0635e39e8f44
+  target_sha256: 83a5f96d9e5395fd281953e1b2c785dbc08d22c90ee76ec509597468701895c3
+  engine: claude-opus-5-5
+  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
+  glossary_keys: [audit_trail, cycle_iteration, eu_startups, lifecycle_phase, provenance, sbdtoe_sbd, traceability, validation_evaluation]
+  glossary_sha256: 46767002c07e981007842a5a6e1fd3d0a55bd0556eb116bf21aa2206f1cee218
+  translated_at: 2026-12-07T09:37:11Z
+  stamped_at: 2026-12-07T09:37:11Z
   reviewed_by: null
 ---
 
@@ -62,7 +62,7 @@ Any IaC code that is:
 Trust results exclusively from:
 
 * automated technical validation;
-* qualified human review;
+* qualified human review (with appetite AP2 or AP3 declared, that of the policy-as-code rules under which the `plan` passes, outside the sensitive classes; [Policy 22 §2](/sbd-toe/assets/policies/policy-aprovacao-plan-iac#2-âmbito-e-obrigatoriedade));
 * explicit evidence of approval;
 * controlled execution in authorised pipelines.
 

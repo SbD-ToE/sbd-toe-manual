@@ -8,16 +8,16 @@ sidebar_label: Review Checklist
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/10-testes-seguranca/canon/20-checklist-revisao.md
-  source_sha256: d487231e053426cdae1b83c91694351131e57a425e91e3daf484c8d405b6d617
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
-  target_sha256: aa704493f0873234335abeea3454ecc90b741d2ee872559500efb58de1a95043
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
+  source_sha256: 54e84ba6046d9709ffb23a6cc76b15ebaccb7000fd5cda0191c5f28eef8145d6
+  source_commit: a3f8983ca887174c391f28ec3edb9a79cd239613
+  target_sha256: 9479b588dad5d3573086314fe9204752f39c9d5ec575c9e39434e9653fff726b
+  engine: claude-opus-5-5
+  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, chapter_role, cycle_iteration, framework_source_corpus, instrument, lifecycle_phase, maturity, mcp_reading_programa, programme_line, risk_level, sbdtoe_sbd, traceability, transversal, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 56b338e390116ac26ed0cc0e611d63195b613f448ad9d677fbc70522e29b7b03
-  translated_at: 2026-09-26T10:31:37Z
-  stamped_at: 2026-09-26T18:35:18Z
+  translated_at: 2026-12-07T09:37:26Z
+  stamped_at: 2026-12-07T09:37:26Z
   reviewed_by: null
 ---
 
@@ -49,7 +49,7 @@ This checklist applies to all applications that require security validation in t
 | Are findings triaged, classified and managed with a lifecycle and a remediation SLA by severity, centralised on a management platform? (`TST-003`) | ☐           |
 | Are security exceptions formally approved, with justification, deadline and retest plan, and are expired ones revalidated? | ☐           |
 | Is test evidence reproducible and auditable from the same code state, linked to the commit or release? (`TST-004`) | ☐           |
-| Does each pass/fail decision and each override have an explicit human owner recorded?                        | ☐           |
+| Does each pass/fail decision and each override have an explicit human owner recorded (under appetite AP2/AP3, whoever approved the gate criteria)?                        | ☐           |
 | Are the assets of the testing process protected (real data forbidden by default, segregated least-privilege credentials, masking of secrets in logs)? | ☐           |
 | Has PenTesting been carried out with a defined scope, documented methodology and rules of engagement, with retesting of fixes and integration of findings (where applicable)? (`TST-008`) | ☐           |
 | Is the programme's effectiveness measured with KPIs (coverage, resolution SLA, regression, noise) and are findings automatically communicated to the teams? | ☐           |

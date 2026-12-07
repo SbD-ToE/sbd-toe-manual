@@ -8,16 +8,16 @@ sidebar_position: 6
 translation:
   source_locale: pt
   source_path: 020-assets/policies/06_policy-rastreabilidade.md
-  source_sha256: b9cfa6f730d3decce0a6cebf11fc856462d088e75b9468e089809bc7dff07851
-  source_commit: 16831f2c52c544ae8cdfcb2f95fa54bd315e280d
-  target_sha256: b5335a3b96985dec2641a2c0a24d0569c6daf392be1fa3431c152caaa9a097f5
-  engine: claude-fable-5-2
+  source_sha256: 468193c7cc83c2bd92c5e9277714b1db704d888e51f4b0be16bded270753d27a
+  source_commit: a3f8983ca887174c391f28ec3edb9a79cd239613
+  target_sha256: c6145ef88e2365244b399f85918c9fe9b545ca0239ea4301092f8f8892d76ffe
+  engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, avaliacao, cra_support_period, cycle_iteration, eu_ai_high_risk_system, eu_ai_system, eu_placing_on_market, lifecycle_phase, mapping, mcp_reading_programa, practitioner_manual, programme_line, provenance, requirement_runtime, risk_level, role_tech_lead, sbdtoe_sbd, traceability, transversal, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: b183d2d6ee23f991ad14e34618f4436c326893efc7aea162fcb536c9790b6c9c
-  translated_at: 2026-11-30T16:04:58Z
-  stamped_at: 2026-11-30T16:04:58Z
+  translated_at: 2026-12-07T09:37:41Z
+  stamped_at: 2026-12-07T09:37:41Z
   reviewed_by: null
 ---
 
@@ -112,7 +112,7 @@ commit SHA → execução de pipeline → artefacto produzido → release tag �
 - [ ] Unique correlation ID per pipeline execution
 - [ ] Security reports (SAST, DAST, SCA) archived as pipeline artefacts with a reference to the commit
 - [ ] Pipeline logs retained as per the table above
-- [ ] Promotions to production associated with traceable human approval (name, timestamp, context)
+- [ ] Promotions to production associated with traceable human approval (name, timestamp, context); under appetite AP3, with the approval of the criteria under which the pipeline promotes, with the criterion applied recorded for each promotion
 
 ---
 

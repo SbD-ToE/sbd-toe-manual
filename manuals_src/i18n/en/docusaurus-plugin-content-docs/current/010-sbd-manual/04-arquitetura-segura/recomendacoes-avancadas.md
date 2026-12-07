@@ -7,16 +7,16 @@ sidebar_position: 30
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/04-arquitetura-segura/recomendacoes-avancadas.md
-  source_sha256: 9f0a674fe6928757dc14437063f4bceaa03a2998b1fe88046f98d5fb7d349dec
-  source_commit: 23039fc3a6de752c4dd4fe83bd1e03261cfe9e58
-  target_sha256: f109a90a9e5449c90e553a1029baca8829bf33796cede5fbf8a1822ddd25e820
+  source_sha256: dc9af061df0b326c4cc30dd636f470133499e4eb6b6120f16318a13ebee4aa29
+  source_commit: 7684f5b2b21f033cd7595572e2ecc00cab926d6d
+  target_sha256: 259f27309dc77c61ce75b22e07aecd66ca67847b8a00dc8d99e9b58374b6df4b
   engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
-  glossary_keys: [avaliacao, chapter_role, cycle_iteration, esquema_regime, framework_source_corpus, layer, llm, maturity, mcp, plain_rag, practitioner_manual, provenance, requirement_runtime, slug_threat_modeling, threat, validation_evaluation, verificacao_check, verification_taxonomy]
-  glossary_sha256: a3ca8577d2a0474158ef9ddc30437629962c2b661b521fa453fa415144f1eca1
-  translated_at: 2026-12-06T21:07:24Z
-  stamped_at: 2026-12-06T21:07:24Z
+  glossary_keys: [avaliacao, chapter_role, cycle_iteration, esquema_regime, eu_ai_high_risk_system, eu_ai_system, framework_source_corpus, layer, llm, maturity, mcp, plain_rag, practitioner_manual, provenance, requirement_runtime, slug_threat_modeling, threat, validation_evaluation, verificacao_check, verification_taxonomy]
+  glossary_sha256: 509a7198cb2df34ed91b1b1d0966a36ee5ef814620e1619860155eeaf6d060b8
+  translated_at: 2026-12-07T09:36:41Z
+  stamped_at: 2026-12-07T09:36:41Z
   reviewed_by: null
 ---
 
@@ -135,7 +135,7 @@ This design does not ask the agent to *ask permission* at every step — it asks
 
 #### Out-of-band human approval {#aprovação-humana-out-of-band}
 
-For actions with a critical effect (delete, transfer, send, deploy, rotate-secrets, contacting sensitive external systems), approval **outside the agent's channel** is required — Slack approval, GitHub review with 2FA, signed webhook, *push notification* to an on-call human. The reason is simple: if the approval channel is the same one in which the agent acts, the approval is subject to the same set of adversaries as the main channel (prompt injection included). Out-of-band forces a *real human, in an independent channel*, to confirm.
+For actions with a critical effect (delete, transfer, send, deploy, rotate-secrets, contacting sensitive external systems), approval **outside the agent's channel** is required — Slack approval, GitHub review with 2FA, signed webhook, *push notification* to an on-call human. The reason is simple: if the approval channel is the same one in which the agent acts, the approval is subject to the same set of adversaries as the main channel (prompt injection included). Out-of-band forces a *real human, in an independent channel*, to confirm. Per-action approval follows the autonomy level: at A3, it is replaced by automatic *revert* and notification; at A4, by periodic audit ([Policy 16 §11.2](/sbd-toe/assets/policies/policy-uso-ferramentas-apoio#112-regras-operacionais-para-a2)). Actions that are irreversible in fact and those of agents of high-risk AI systems keep it ([«Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-invariantes)).
 
 #### Operational kill-switch {#kill-switch-operacional}
 
@@ -215,13 +215,13 @@ For A2+ systems that invoke *tools* from a RAG context, this layer of the *eval 
 
 ### Note on multi-agent systems {#nota-sobre-sistemas-multi-agente}
 
-Multi-agent orchestration *frameworks* (*LangGraph*, *CrewAI*, *AutoGen*, *orchestrator → executor → reviewer* built on their own SDKs) became common during 2024–2025 and continue to evolve rapidly. No dedicated section is written because the solution space **has not yet stabilised** — conventions for *agent-to-agent communication*, *trust delegation* between agents and hierarchical supervision vary significantly between *frameworks*. The operational principle is, however, stable:
+A multi-agent system splits the work between an orchestrator, executor agents and verifiers, which delegate tasks to one another. Communication between agents, trust delegation and hierarchical supervision do not yet have a stable pattern, and so the Manual does not set one. The operational principles are, however, stable:
 
 - **Each agent in the system is a distinct *principal*** ([`ARC-015`](./addon/catalogo-requisitos-arquitetura#arc-015)) with its own identity, *mandate* (Policy 38) and A0–A4 level. An orchestrator does not "lend" its credentials to a sub-agent.
 - **Explicit *trust delegation*** — when one agent invokes another, the call is treated as a *tool call* (audited by [`OPS-012`](../monitorizacao-operacoes/addon/catalogo-requisitos-operacoes#ops-012)), with `intent` declared when destructive.
 - ***Out-of-band approval* at the executing agent**, not at the orchestrator — human approval is required at the point where the destructive action happens, not at the point where it was decided.
 
-When multi-agent patterns stabilise (probably 2026–2027), this will be revisited to extract a dedicated section based on accumulated operational practice.
+The complete guidance, with trust between agents, the independence of the verifier and the place of the human at each degree of agentification, is in the [*Agentic SDLC* playbook example](/sbd-toe/cross-check-normativo/exemplo-playbook/exemplo-agentic-sdlc#orquestracao-varios-agentes).
 
 ---
 

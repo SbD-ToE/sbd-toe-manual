@@ -8,16 +8,16 @@ sidebar_position: 0
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/05-dependencias-sbom-sca/addon/00-catalogo-requisitos.md
-  source_sha256: 59dc022e18592a5db99f25efb1087933628b899f0c14d66cccb00d7dc42bdc19
-  source_commit: 69dcc3578b0650f2d999604b2be62f387ef1c78d
-  target_sha256: 053070d8ed86cc53c44e0898fcf1f2fd81a1404348e60a90b726cc7bfa0c575e
+  source_sha256: a74d5a1dd5c9c33a88106377093be42276b9684a5e870dd599008d79569f3909
+  source_commit: 45fc43c4547c3db5c6e91dfaaa442d3e14a78e89
+  target_sha256: 89706c9c4916d61d187d7e3bd0e234be7679798a508f49d51b138926225a4ea1
   engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, cycle_iteration, esquema_regime, framework_source_corpus, lifecycle_phase, mapping, mcp, plain_rag, practitioner_manual, provenance, requirement_runtime, risk_level, sbdtoe_sbd, traceability, verificacao_check, verification_taxonomy]
   glossary_sha256: e7ba97c1aa6ad5aceda3c6fc13a15a3a4be183c2b0fc6b9a8929cf71d8b88c14
-  translated_at: 2026-12-06T16:36:32Z
-  stamped_at: 2026-12-06T16:36:32Z
+  translated_at: 2026-12-07T09:36:42Z
+  stamped_at: 2026-12-07T09:36:42Z
   reviewed_by: null
 ---
 
@@ -62,9 +62,9 @@ Requirements that guarantee that all third-party dependencies are known, analyse
 | DEP-003 | Dependency versions pinned and auditable | ✔ | ✔ | ✔ | Lockfile present, versioned and up to date; no unversioned references (`*`, `latest`, unbounded ranges); integrity verifiable by hash (e.g. the `integrity` field in npm, `--hash` in pip). |
 | DEP-004 | Prohibition of dependencies introduced by manual copying | ✔ | ✔ | ✔ | No third-party libraries copied directly into the repository outside the package manager; verifiable by a structure scan; documented process that explicitly prohibits it. |
 | DEP-005 | Controlled registries and source repositories | - | ✔ | ✔ | List of permitted registries and repositories defined and enforced; downloads from unapproved sources blocked in the pipeline or by network policy; evidence of active enforcement. |
-| DEP-006 | Formal approval for the introduction of new dependencies | - | ✔ | ✔ | Documented approval process for new libraries with minimum criteria: maintenance activity, compatible licence, no active CVEs, verified popularity; approval record available per dependency. |
+| DEP-006 | Formal approval for the introduction of new dependencies | - | ✔ | ✔ | Documented approval process for new libraries with minimum criteria: maintenance activity, compatible licence, no active CVEs, verified popularity; approval record available per dependency. A new dependency is a sensitive class: approval is human at any level of appetite, and the agent that proposes it does not approve it ([«Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis)). |
 | DEP-007 | Update policy with an SLA defined by severity | ✔ | ✔ | ✔ | Update SLA defined by CVE severity level (in line with Policy 19 §4.3: e.g. critical 30 / 7 / 3 days and high 90 / 30 / 15 days at L1 / L2 / L3; with an indication of active exploitation, the time limit is brought forward); evidence of compliance in the most recent cycles; exceptions formalised where applicable. |
-| DEP-008 | Automated updates with impact analysis | - | ✔ | ✔ | Update bot active (e.g. Dependabot, Renovate); PRs generated automatically with semver impact information, changelogs and tests; human intervention mandatory for breaking changes; automatic integration (*auto-merge*) allowed only for *patch* or security updates, with all mandatory gates green, a traceable record and declared in the update policy; *minor* and *major* updates require human review. |
+| DEP-008 | Automated updates with impact analysis | - | ✔ | ✔ | Update bot active (e.g. Dependabot, Renovate); PRs generated automatically with semver impact information, changelogs and tests; human intervention mandatory for breaking changes; automatic integration (*auto-merge*) allowed only for *patch* or security updates, with all mandatory gates green, a traceable record and declared in the update policy; *minor* and *major* updates require human review. With appetite AP2 or AP3 declared, human review is read through [Policy 13 §4](/sbd-toe/assets/policies/policy-atualizacao-automatica#4-critérios-de-auto-merge). |
 | DEP-009 | Detection of unintended or emergent dependencies | - | - | ✔ | Defined process to detect dependencies introduced via tooling, code generation, pipelines or runtime loading; inventory boundaries documented; deviations detected and handled. |
 | DEP-010 | SBOM → vulnerability → fix traceability | - | ✔ | ✔ | Traceable evidence from the component identified in the SBOM to the associated CVE and to the action taken (fix PR, version update or formalised exception with justification and review date); sources of vulnerability information defined (public databases, supplier advisories, CSIRTs) and reviewed at planned intervals. |
 | DEP-011 | Inventory and provenance of AI/ML dependencies | ✔ | ✔ | ✔ | Systems with AI/ML components have a dedicated inventory of AI dependencies: (1) base models with version, artefact hash and source (model registry, fine-tuning provenance); (2) training and fine-tuning datasets with version, source and curation process; (3) MCP servers and tools exposed to agents with identifier, version and scope (`AML.T0110` AI Agent Tool Poisoning); (4) embedded prompts relevant to behaviour (system prompts, RAG templates) with version and owner. The inventory is generated per build and integrated into the main SBOM (DEP-001); upstream incidents in models, datasets or MCP servers (LLM03-2025 Supply Chain, `AML.T0010` AI Supply Chain Compromise) trigger the same triage process as DEP-002/DEP-007. At L1, when there are AI/ML components, a declared list, versioned in the repository, of the models, vendors and MCP servers, with version, is enough; embedded prompts, the hash, dataset curation and generation per build apply from L2 onwards. |

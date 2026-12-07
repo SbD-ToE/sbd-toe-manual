@@ -7,16 +7,16 @@ sidebar_position: 0
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/12-monitorizacao-operacoes/intro.md
-  source_sha256: 95e9292315352a3f41ceb3e2cbeab785b50db8d10ec0d3a6fe29ce2a34bc6f56
-  source_commit: 036d74010f423f247be988e4a417375c74edb9d9
-  target_sha256: ce4e8fc97c1c0f22e43d0bc2d860f06a7f9b41fe36399e859239d2ccde003b42
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: 740bf440657434f2680e8b3e2e5b7f069a9b07bceba4d9fc3fab698ab88c4a2f
+  source_sha256: 45a171493f04ef4a609b81194a63a9d350fea0e8e57af5d841b1fc893e8a1aea
+  source_commit: a3f8983ca887174c391f28ec3edb9a79cd239613
+  target_sha256: d8a763a68d2a3447aacda4b926b2de7598c622ecb0e0feca553558534b962186
+  engine: claude-opus-5-5
+  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [basilar, capacitacao, chapter_role, cycle_iteration, lifecycle_phase, practitioner_manual, sbdtoe_sbd, traceability, validation_evaluation]
   glossary_sha256: 4e4c8a329c7550f5284f312e7fe7b7b5197dee9c019258792f558e2fc096478c
-  translated_at: 2026-09-27T07:53:57Z
-  stamped_at: 2026-09-27T07:53:57Z
+  translated_at: 2026-12-07T09:37:37Z
+  stamped_at: 2026-12-07T09:37:37Z
   reviewed_by: null
 ---
 
@@ -103,6 +103,8 @@ Even automated playbooks have **explicit limits**:
 | Baseline changes | Always manual + approval | Lateral impact on correlation |
 
 **Principle**: Automation **MUST NOT** execute irreversible actions or actions with critical operational impact without human intervention. Even in deterministic contexts, high-risk actions require approval.
+
+The boundary is the same as that of the [sensitive classes of the appetite](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis) and of Ch. 11: what is irreversible in fact and critical lateral impact always keep human intervention, at any level of appetite.
 
 ---
 

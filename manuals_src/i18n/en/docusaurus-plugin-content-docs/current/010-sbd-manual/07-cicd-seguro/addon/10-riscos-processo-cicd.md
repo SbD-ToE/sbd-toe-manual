@@ -7,16 +7,16 @@ genia: process-risk-normalization
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/07-cicd-seguro/addon/10-riscos-processo-cicd.md
-  source_sha256: 1aa03164a176d5353299dab9a079595a3968c9f2ff36f205a613e63fea8af75e
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
-  target_sha256: 351863572ea20abb056b796f6ee16f548868d7ed9e03fd0ae4b271a0a0eddbb9
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
+  source_sha256: bd0faa858c3a283d8997f4a7d3c0903224e3c4b54eb56438c2b8aefde30fea7e
+  source_commit: a3f8983ca887174c391f28ec3edb9a79cd239613
+  target_sha256: 587bbc8aace654c7e8f676ffe37ed5e3d286f40fe045d7b9731619c6b89ecd0d
+  engine: claude-opus-5-5
+  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, chapter_role, cycle_iteration, deterministic, framework_source_corpus, instrument, lifecycle_phase, papel_suporte, validation_evaluation]
   glossary_sha256: 379763cfac5d9ff124988350338622c24d04dbd96d819069bf95f80fb3eab1ee
-  translated_at: 2026-09-26T09:09:17Z
-  stamped_at: 2026-09-26T18:34:22Z
+  translated_at: 2026-12-07T09:36:58Z
+  stamped_at: 2026-12-07T09:36:58Z
   reviewed_by: null
 ---
 
@@ -55,7 +55,7 @@ CI/CD **may execute actions**,
 
 But it **cannot take responsibility**.
 
-The final decision on any irreversible action - promotion, deploy, rollback, exposure to users - is always human, assigned to an explicit role and supported by verifiable evidence.
+The final decision on any irreversible action - promotion, deploy, rollback, exposure to users - is always human, assigned to an explicit role and supported by verifiable evidence. With appetite AP3 declared, the promotion and the deploy that the tested automatic *rollback* undoes are not irreversible for this purpose: the pre-approved criterion decides them, and whoever approved it is accountable ([«Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis)).
 
 ---
 
@@ -147,7 +147,7 @@ a poorly defined *soft gate* turns into a *hard bypass*.
 ### Prescribed mitigations {#mitigações-prescritas-1}
 
 - Gates must be **explicit, binary and unambiguous**;
-- The final decision must require **named human approval**;
+- The final decision must require **named human approval**; under AP3, the named approval is that of the criteria;
 - There must be a formal distinction between:
   - automatic signal;
   - promotion decision.
@@ -270,7 +270,7 @@ The absence of an explicit human owner destroys the notion of non-repudiation an
 
 ### Prescribed mitigations {#mitigações-prescritas-4}
 
-- Each promotion must have an **explicit human owner**;
+- Each promotion must have an **explicit human owner**; under AP3, whoever approved the criteria under which it promotes;
 - Responsibilities must be associated with clear roles;
 - Irreversible actions require a named decision.
 
@@ -289,7 +289,7 @@ The absence of an explicit human owner destroys the notion of non-repudiation an
 | Risk | Where it occurs | Key mitigation | Evidence required |
 |-----|------------|----------------|------------------|
 | R1 | Pipeline definition | Explicit versioning | YAML + logs |
-| R2 | Decision gates | Human approval | Named record |
+| R2 | Decision gates | Human approval (under appetite AP3, of the criteria) | Named record |
 | R3 | Outputs | Observable execution | Artefacts |
 | R4 | Execution | Context containment | Policies |
 | R5 | Promotion | Clear accountability | Audit trail |

@@ -6,16 +6,16 @@ tags: [formacao, ia, tooling, copilot, code-generation, llm, automacao, guardrai
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/13-formacao-onboarding/addon/12-formacao-uso-seguro-ia-tooling.md
-  source_sha256: 1120f679e3fe0f41744c818d810e5354f4f19db0345f6dd632be8eb0ab1d96ff
-  source_commit: d17eefb23a568084f422fdf640733e8892bb0880
-  target_sha256: 09464dc6aebbbb2d2c6823cd55415363a78e67ed77d9a1dbe3ae5371b9723a11
+  source_sha256: a397f6fa29fe98a158e74f7c533cd139097858052bc6aa16f95a78c3fff67c09
+  source_commit: a3f8983ca887174c391f28ec3edb9a79cd239613
+  target_sha256: 3ffa70ead51c95df85ce9ac66b3734b65d2eeead38b8c3a72860159f89fab34a
   engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
-  glossary_keys: [chapter_role, instrument, llm, practitioner_manual, requirement_runtime, sbdtoe_sbd, validation_evaluation]
-  glossary_sha256: f98282a1ba8014d288c86a12a7a44f2075dbdbe1b77036c829eb632a30dbca5b
-  translated_at: 2026-12-06T16:36:38Z
-  stamped_at: 2026-12-06T16:36:38Z
+  glossary_keys: [chapter_role, instrument, llm, practitioner_manual, requirement_runtime, sbdtoe_sbd, validation_evaluation, verificacao_check, verification_taxonomy]
+  glossary_sha256: bb4095710c2c3853925a6370bfa28820bce56f5ab52c0b8c658efb211be1cdc5
+  translated_at: 2026-12-07T09:37:38Z
+  stamped_at: 2026-12-07T09:37:38Z
   reviewed_by: null
 ---
 
@@ -475,12 +475,14 @@ alert: "Padrão de comportamento suspeito: User X downloads 10GB em 1h"
 | Generate security requirements | ⚠️ Assist | A human validates completeness and applicability |
 | Create threat models | ⚠️ Assist | AppSec validates that the threats are realistic for the architecture |
 | Accept CVEs without analysis | ❌ NO | May be a false positive or not applicable |
-| Generate code without review | ❌ NO | May contain vulnerabilities or logic bugs |
+| Generate code without review | ❌ NO, except under the declared appetite | May contain vulnerabilities or logic bugs; with AP2 or AP3 appetite and its preparation, review is by sampling or by independent verification, never none |
 | Generate tests that "prove" the code | ❌ NO | Tests must validate requirements, not the implementation |
 | Approve exceptions to findings | ❌ NO | Requires formal justification + human approval |
 | Purge logs automatically | ❌ NO | Evidence is irreversible |
 | Roll back a DB automatically | ❌ NO | May cause data loss |
 | Block users by correlation | ❌ NO | Behavioural correlation is heuristic (false positive) |
+
+> **Risk appetite.** These rows describe the default level, AP1: a human in every change. An application may declare a higher appetite (AP2, human by sampling and by exception; AP3, human in the criteria and the mandate), but only with the preparation that replaces it: independent verification, deterministic pre-approved criteria, limited blast radius, continuous observation, *kill-switch*. The decisions in this table that are governance decisions (classifying, approving exceptions, accepting risk) and irreversible actions always remain human. Training teaches the difference ([automation annex, «Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite)).
 
 ---
 
@@ -636,7 +638,7 @@ Training in the secure use of AI is effective when:
 - ❌ Automated decisions without governance in critical contexts
 - ❌ Blind trust in heuristic alerts/correlations
 
-**Fundamental principle**: Tools **assist**, humans **decide**. Automation is an instrument, not a substitute for human judgement in non-deterministic contexts.
+**Fundamental principle**: Tools **assist**, humans **decide**. Automation is an instrument, not a substitute for human judgement in non-deterministic contexts. Where the organisation has declared AP2 or AP3 appetite, humans decide the criteria and answer for them, and automation applies them.
 
 ---
 

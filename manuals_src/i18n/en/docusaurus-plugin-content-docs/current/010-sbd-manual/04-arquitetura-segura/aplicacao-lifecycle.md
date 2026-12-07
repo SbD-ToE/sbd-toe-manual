@@ -7,16 +7,16 @@ genia: us-format-normalization
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/04-arquitetura-segura/aplicacao-lifecycle.md
-  source_sha256: c9094058a87c1d3e53eb2711d14b1819d33694ed169f0ebfe21e8ce3208df82a
-  source_commit: e4315eb4636c995590f46546bba694f557fef83f
-  target_sha256: efdb458719a4bbd877bed536eb2434d465a873076a0b8d6750b68a8a840d2478
+  source_sha256: 39aaf32f5f1e1ae88ecf8be01b61258448f2028613c7e79ea812bd6614c829ea
+  source_commit: a3f8983ca887174c391f28ec3edb9a79cd239613
+  target_sha256: 98bd6e874cffdc060af87cfc37be606680481c8c84ce2082c98317d1814b2818
   engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, audit_trail, avaliacao, candidate, chapter_role, como_fazer, cycle_iteration, deterministic, discipline, eu_ai_human_oversight, eu_startups, layer, lifecycle_phase, llm, papel_suporte, plain_rag, provenance, requirement_runtime, risk_level, segregacao_de_funcoes, slug_threat_modeling, threat, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 17a4622d4883e5f0a25d93eb3473799ef8f643d8031da4ccd3e46e5cbb4dd744
-  translated_at: 2026-12-06T16:36:31Z
-  stamped_at: 2026-12-06T16:36:31Z
+  translated_at: 2026-12-07T09:36:38Z
+  stamped_at: 2026-12-07T09:36:38Z
   reviewed_by: null
 ---
 
@@ -768,7 +768,7 @@ As a **Software Architect** and **AppSec Engineer**, I want to validate that the
 - [ ] **Dedicated identity** — the agent has an ephemeral *workload identity* (OIDC) per environment; no reuse of human credentials; TTL ≤ 1h
 - [ ] **Minimum per-tool scope** — each *tool* on the *allowlist* with arguments limited to what is necessary; labelled `read`/`write`/`destructive`/`external`
 - [ ] **Intent declaration** — mechanism ([`REQ-AGN-004`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#req-agn)) emits a structured *intent event* before each destructive *tool call*, with the minimum schema: `agent_id`, `mandate_ref`, `tool`, `args`, `intent`, `expected_outcome`, `risk_self_assessment`
-- [ ] **Out-of-band approval** — channel independent of the agent's channel (Slack approval with 2FA, GitHub review, signed webhook, *push notification*); *prompt injection* attacks on the main channel cannot approve
+- [ ] **Out-of-band approval** — channel independent of the agent's channel (Slack approval with 2FA, GitHub review, signed webhook, *push notification*); *prompt injection* attacks on the main channel cannot approve; at A3 and A4, per-action approval is replaced as in [Policy 16 §11.2](/sbd-toe/assets/policies/policy-uso-ferramentas-apoio#112-regras-operacionais-para-a2)
 - [ ] **Operational kill-switch** — credential revocation + *runtime* termination + *namespace* isolation + on-call alert; exercised in sandbox/staging with a recorded cadence (quarterly A3; monthly A4)
 - [ ] **Full per-tool audit** — structured *event* with `timestamp`, `agent_id`, `session_id`, `mandate_ref`, `autonomy_level`, `tool`, `tool_version`, `args` (PII and secrets redacted), `intent_event_ref`, `outcome`, `external_effect`; integrated with the observability of Ch. 12
 - [ ] The agent's *threat model* (US-11 of Ch. 03) referenced and *mitigations* mapped to this checklist
@@ -785,7 +785,7 @@ As a **Software Architect** and **AppSec Engineer**, I want to validate that the
 **Proportionality by risk.**
 | Level | Mandatory? | Adjustments |
 |---|---|---|
-| L1 | A2+ typically outside production; simplified review where applicable | Essential [`ARC-015`](/sbd-toe/sbd-manual/arquitetura-segura/addon/catalogo-requisitos-arquitetura#arc-015) checklist; *kill-switch* exercised annually |
+| L1 | A2+ typically outside production; simplified review where applicable | Essential [`ARC-015`](/sbd-toe/sbd-manual/arquitetura-segura/addon/catalogo-requisitos-arquitetura#arc-015) checklist; *kill-switch* exercised annually, recommended; mandatory when an A2+ agent acts in production with AP2 or AP3 appetite ([invariant 3](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-invariantes)) |
 | L2 | Mandatory for A2+ | Full [`ARC-015`](/sbd-toe/sbd-manual/arquitetura-segura/addon/catalogo-requisitos-arquitetura#arc-015) checklist; *kill-switch* exercised quarterly (A3) |
 | L3 | Mandatory for A2+; A3/A4 with independent review by the AppSec Engineer | Full [`ARC-015`](/sbd-toe/sbd-manual/arquitetura-segura/addon/catalogo-requisitos-arquitetura#arc-015) checklist + independent review; A4 with formal signature of the `CISO` on the *mandate*; *kill-switch* exercised monthly (A4) |
 

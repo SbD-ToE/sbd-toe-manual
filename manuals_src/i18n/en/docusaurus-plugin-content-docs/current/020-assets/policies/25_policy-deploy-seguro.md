@@ -8,16 +8,16 @@ sidebar_position: 25
 translation:
   source_locale: pt
   source_path: 020-assets/policies/25_policy-deploy-seguro.md
-  source_sha256: 17fc3522caa400b0526f005819e1a2709a316f7cff8b84321bd3aafa7923ff23
-  source_commit: 669654884169f1058b227d223ba42a39de00e399
-  target_sha256: 1118e9db8fc0f54dc76800d07ec6f4154c8e4543d733b148b52577149d7edc4c
-  engine: claude-fable-5-2
+  source_sha256: 1561b171e5378a513fdfc62e3bb1ee7229406825dbed82f9652213ed92dfd6ff
+  source_commit: 45fc43c4547c3db5c6e91dfaaa442d3e14a78e89
+  target_sha256: 7c35daecba5648c1c5a8b2a8e211e7b66c4bf99bfebc39630f7645b3e5d2405f
+  engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [framework_source_corpus, practitioner_manual, provenance, requirement_runtime, role_tech_lead, sbdtoe_sbd, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: cc6c16c1fc2e8d029e0492c0faeee4892fc31cdf4a17185a21a9c95e0a9a324b
-  translated_at: 2026-12-06T12:30:20Z
-  stamped_at: 2026-12-06T12:30:20Z
+  translated_at: 2026-12-07T09:37:51Z
+  stamped_at: 2026-12-07T09:37:51Z
   reviewed_by: null
 ---
 
@@ -82,6 +82,8 @@ The approval must reference:
 - [ ] Result of the pre-release security gate
 - [ ] Target environment
 
+**With declared appetite.** Per-deploy approval is the rule of AP1 appetite. At AP2, the approval is that of the release, at a release gate. At AP3, declared with the required preparation, the pipeline promotes under pre-approved criteria, and the recorded human approval is that of those criteria, with the version, the digest and the gate results in the record of each promotion ([automation annex, «Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-regras)). Actions that are irreversible in fact (§4.1) are excluded: they are a sensitive class and follow this section.
+
 ### 4.1 Separation between automation and irreversible authorisation {#41-separação-entre-automação-e-autorização-irreversível}
 
 Automation tools may execute deploys, but may not authorise irreversible actions without prior recorded human approval:
@@ -89,6 +91,7 @@ Automation tools may execute deploys, but may not authorise irreversible actions
 - The pipeline mechanically executes what has been approved - it does not decide
 - Approval must always precede execution in production; in staging, it is waived only under the conditions of the next point
 - Automatic deploys without human approval are permitted in development environments and, when the gates pass and staging holds no production data, in staging as well
+- A deploy that a tested automatic *rollback* undoes is not irreversible for this purpose; under appetite AP3, it follows §4 ([«Appetite», sensitive classes](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis))
 
 ---
 

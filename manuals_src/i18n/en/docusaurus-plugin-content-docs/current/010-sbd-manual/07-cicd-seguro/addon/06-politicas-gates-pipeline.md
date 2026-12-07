@@ -7,16 +7,16 @@ tags: [cicd, gates, políticas, risco, segurança, validações]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/07-cicd-seguro/addon/06-politicas-gates-pipeline.md
-  source_sha256: 9cf0c0c3b8700bba9cf6506a83871efb3e5fe1e020a8195b0e3329171736b901
-  source_commit: 16831f2c52c544ae8cdfcb2f95fa54bd315e280d
-  target_sha256: 12e19cdae416886896401c5d273c42ce4d8dcbe150e1ef1742172ecb90dd658f
-  engine: claude-fable-5-2
+  source_sha256: 733eec59a9123ab54b985d4c708ff0b29bfbcc46b2da4492f17333a90c29b07b
+  source_commit: 9b9e7d3efc165af0d8cfc1ae654e0635e39e8f44
+  target_sha256: 8d201fb9e44c5b6eb5fcd9ec6c9329f8459a93e049723ee77e16aa4f6e548a73
+  engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, provenance, risk_level, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 75429002251f7e051589f83b2f184b39c69e6564fd5732033e10448f2a9d644d
-  translated_at: 2026-11-30T16:05:21Z
-  stamped_at: 2026-11-30T16:05:21Z
+  translated_at: 2026-12-07T09:36:57Z
+  stamped_at: 2026-12-07T09:36:57Z
   reviewed_by: null
 ---
 
@@ -70,7 +70,7 @@ Not all applications require the same level of security, but **all must comply w
 |-------|-------------------------------------------------------------|----------------------------------------------------------|
 | **L1** | Basic rules: clean build, SAST and SCA, basic SBOM per build, image scanning where containers exist | High/Critical findings from SAST and SCA block; image scanning blocks Critical |
 | **L2** | Validated findings; minimum coverage; secrets checked; full and signed SBOM | High-severity findings prevent promotion             |
-| **L3** | Complete gates: SAST, DAST, IaC, SBOM, provenance        | Advances only with formal security approval              |
+| **L3** | Complete gates: SAST, DAST, IaC, SBOM, provenance        | Advances only with formal security approval (under appetite AP3, that of the promotion criteria; [«Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-regras)) |
 
 ---
 

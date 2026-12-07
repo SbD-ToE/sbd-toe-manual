@@ -6,16 +6,16 @@ tags: [tipo:anexo, grupo:execucao, tema:release, segurança, staging]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/11-deploy-seguro/addon/02-praticas-release-management.md
-  source_sha256: a445d5f604c674d08941d599d7078956ce9ce6b979e9cd73e16493d1a765325b
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
-  target_sha256: adee05b906e82da89a759e7c7474809e74eeeed19ba2236c80649e1ad26fed00
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
+  source_sha256: b9dec6ef8618a4dc6fee3787940029b390c9c9356086a2bdb7c25c15fdf6fa19
+  source_commit: a3f8983ca887174c391f28ec3edb9a79cd239613
+  target_sha256: ff817c34a2997e74f28b903fd1baf3f681b4e76e24d4ebb889bb640cf2fd660c
+  engine: claude-opus-5-5
+  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [chapter_role, provenance, requirement_runtime, risk_level, traceability, validation_evaluation]
   glossary_sha256: 609bf2407bd8070b8387762399b1e46a13b08a19057cb77c5202c2f2ba7164b1
-  translated_at: 2026-09-26T11:00:47Z
-  stamped_at: 2026-09-26T18:35:24Z
+  translated_at: 2026-12-07T09:37:30Z
+  stamped_at: 2026-12-07T09:37:30Z
   reviewed_by: null
 ---
 
@@ -131,7 +131,7 @@ Release Management is the process of **preparing, approving, distributing and mo
 ## ✅ Good practices {#-boas-práticas}
 
 - Integrate security into the release process (shift-left + shift-right);
-- Require explicit approval for releases to production;
+- Require explicit approval for releases to production; under appetite AP3, the approval is that of the promotion criteria ([«Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-regras));
 - Avoid manual releases outside the documented process;
 - Document every step, change and decision;
 - Ensure rollback and fallback tests before go-live;

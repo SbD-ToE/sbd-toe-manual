@@ -8,16 +8,16 @@ sidebar_position: 13
 translation:
   source_locale: pt
   source_path: 020-assets/policies/13_policy-atualizacao-automatica.md
-  source_sha256: 9be0861040b5d9e27937440e717fbaab32316e4fee7f68b5c99d99d20795c894
-  source_commit: 32978973a6e4e01d6abcfe36fb0e33a8192cb20d
-  target_sha256: 6f084e2ea966ef377e6524ebbd521babebb3c7563837480cd5df380108134212
+  source_sha256: 40c3b3abda90eff51f48fe9df5dbf11caeb8dd8fbb1a09fde3962d1bbb431f1c
+  source_commit: 45fc43c4547c3db5c6e91dfaaa442d3e14a78e89
+  target_sha256: fac26d3a2470c3d986ab85596c910c61daa78c37190f037e76b0ed303f4f3901
   engine: claude-opus-5-5
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
+  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
-  glossary_keys: [framework_source_corpus, mirror_osf, practitioner_manual, requirement_runtime, role_tech_lead, sbdtoe_sbd]
-  glossary_sha256: d28cee49fed70ce111a4e88cb69e29b3a9dc847756e51a3c97cc20e5e2e9e1a9
-  translated_at: 2026-09-27T15:08:13Z
-  stamped_at: 2026-09-27T15:08:13Z
+  glossary_keys: [framework_source_corpus, mirror_osf, practitioner_manual, requirement_runtime, role_tech_lead, sbdtoe_sbd, verificacao_check, verification_taxonomy]
+  glossary_sha256: e5a57e5832a474f39f6016e5861f6232a196e12ce2c7391f13b0de246fd9db11
+  translated_at: 2026-12-07T09:37:43Z
+  stamped_at: 2026-12-07T09:37:43Z
   reviewed_by: null
 ---
 
@@ -44,7 +44,7 @@ The objective of this policy is to ensure that:
 |---|---|
 | L1 | Recommended; minimal configuration without auto-merge |
 | L2 | Mandatory; active bot with conditional auto-merge |
-| L3 | Mandatory; active bot without auto-merge and human handoff for all updates (expedited review for *security patches*) |
+| L3 | Mandatory; active bot without auto-merge and human handoff for all updates (expedited review for *security patches*); with appetite AP2 or AP3 declared, see §4 |
 
 ---
 
@@ -75,6 +75,12 @@ Automatic auto-merge of update PRs is only permitted at the levels and for the u
 :::warning
 Minor and major updates always require human review, at any level, even if CI passes. At L3 there is no auto-merge: patches and *security patches* follow human review (expedited in the case of a CVE), as per section 4.1.
 :::
+
+**With declared appetite.** The human review in this section and in 4.1 is the rule of appetite AP1, the default level. When the application has declared appetite AP2 or AP3 for dependency updates, with the required preparation ([automation annex, «Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-regras)), it reads as follows, at any level:
+- **AP2:** patch, *security patch* and minor go in by auto-merge, with the criteria in the table above and independent verification; the major goes to a human, as an exception;
+- **AP3:** the major too, under the approved criteria, with regression tests; a human reviews a sample afterwards.
+
+A new dependency, never approved before, is not an update: it is a sensitive class and always stays at AP1 (`DEP-006`).
 
 ### 4.1 Proportionality of auto-merge {#41-proporcionalidade-do-auto-merge}
 

@@ -8,16 +8,16 @@ sidebar_label: Review Checklist
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/04-arquitetura-segura/canon/20-checklist-revisao.md
-  source_sha256: b9cb3f76e79e0c4b45f9bf531351d7cd9c2209fac60139c32e735d56f5261ef0
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
-  target_sha256: 8c1e3e9fd13385ea6a00cab5473a64e494f65047a4a4f7d912438e6a25b277c6
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
+  source_sha256: a2c57174e4cf9fa6036c59a610a71889c471269718b50ee9bc7b8030e7a13a9c
+  source_commit: a3f8983ca887174c391f28ec3edb9a79cd239613
+  target_sha256: cdca830cb8a8193db90cb46ce588710677a6140d94071bc07a94b7a5834c786b
+  engine: claude-opus-5-5
+  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, chapter_role, cycle_iteration, instrument, lifecycle_phase, maturity, provenance, requirement_runtime, sbdtoe_sbd, threat, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 6161bd4c7772c32efc82252c5c742b4bbf0effea5bb6179baee6bf15164687d4
-  translated_at: 2026-09-26T08:32:09Z
-  stamped_at: 2026-09-26T18:33:39Z
+  translated_at: 2026-12-07T09:36:40Z
+  stamped_at: 2026-12-07T09:36:40Z
   reviewed_by: null
 ---
 
@@ -53,7 +53,7 @@ It serves as a binary, auditable verification instrument of the **practical adop
 | For L3 applications, is the topology validated automatically in CI/CD, with promotion blocked on failure? (`ARC-013`)        | ☐           |
 | Do systems with AI/ML components have explicit trust boundaries (training/inference/agentic), anti-prompt-injection controls (input/output) and provenance of models/datasets, with the AI figuring as a distinct participant? (`ARC-014`) | ☐           |
 | Does each AI agent with tool use operate with a dedicated ephemeral identity and minimum scope per tool and environment, without reusing human credentials? (`ARC-015`) | ☐           |
-| At autonomy A2+, is there an intent declaration in the audit before a destructive tool-call, out-of-band human approval, an exercised kill-switch and an audit per tool invocation integrated with Ch. 12? (`ARC-015`) | ☐           |
+| At autonomy A2+, is there an intent declaration in the audit before a destructive tool-call, out-of-band human approval (according to the autonomy level, Policy 16 §11.2), an exercised kill-switch and an audit per tool invocation integrated with Ch. 12? (`ARC-015`) | ☐           |
 | Is there ARC requirement → threat → decision/ADR → control → evidence traceability, with approved exceptions (compensation, owner, sunset)? | ☐           |
 
 ---

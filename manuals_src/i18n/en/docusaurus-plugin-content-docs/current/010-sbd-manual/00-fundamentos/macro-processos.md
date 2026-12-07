@@ -8,16 +8,16 @@ sidebar_position: 5
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/00-fundamentos/macro-processos.md
-  source_sha256: 9f1253a124f073e9a960a8cbe444a0847e0952dd502ce71737df793f3a6954e5
-  source_commit: eb8480eaa295ffc913d1585164c9408cdb42e26b
-  target_sha256: 5fe38d8b9866d3a8222a170a1ccef827a7fa584012c9fbd342e8b3eb92698178
+  source_sha256: b32548bc6b02ba2ba41cf02663278abb079441de87b8514a144090cae40398a6
+  source_commit: a3f8983ca887174c391f28ec3edb9a79cd239613
+  target_sha256: 210d7102c08b30a755819bea0ea50158a3f503b9e9bec831d1a9e1363164f575
   engine: claude-opus-5-5
   prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, audit_trail, avaliacao, capacitacao, chapter_role, como_fazer, cycle_iteration, deterministic, discipline, esquema_regime, eu_ai_training_data, evidenciabilidade, framework_source_corpus, gap_family, layer, lifecycle_phase, macro_processo, macroprocess_entity, mapping, maturity, mcp, mcp_reading_programa, oracle, papel_suporte, piso_limiar, piso_relacao, practitioner_manual, programme_line, provenance, requirement_runtime, risk_level, role_procurement, sbdtoe_sbd, schema, slug_threat_modeling, threat, traceability, transversal, travessia_relacao, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: f170aa9185d54dbe6f0e30426beaa60241d5132ee314f06b6fe843d414fd03fc
-  translated_at: 2026-12-06T16:36:17Z
-  stamped_at: 2026-12-06T16:36:17Z
+  translated_at: 2026-12-07T09:36:19Z
+  stamped_at: 2026-12-07T09:36:19Z
   reviewed_by: null
 ---
 
@@ -302,7 +302,7 @@ It applies to the **released version** (*build* → artefact → image → *depl
 3. **Run the *pipeline* as code**, with *triggers* restricted to authorised sources and isolated *runners* — Secure CI/CD, `CIC-001`, `CIC-002`, `CIC-006`.
 4. **Sign and record provenance** of the artefact and the image: *commit* SHA, *run ID*, signature verified before promotion — Secure CI/CD, `CIC-007`; Containers and Images, `CNT-007`, `CNT-008`.
 5. **Apply *policy-as-code* and *admission control***: IaC validated before *apply* (`IAC-003`, `IAC-007`), *containers* admitted only by policy (`CNT-009`) — Infrastructure as Code, Containers and Images.
-6. **Promote only with verified provenance, passed *gates* and human approval** — Secure Deployment, `DPL-002`, `DPL-003`, `DPL-001`; the separation between the automated signal and the promotion decision is explicit (Secure CI/CD, US-15; Secure Deployment, US-16).
+6. **Promote only with verified provenance, passed *gates* and human approval** — Secure Deployment, `DPL-002`, `DPL-003`, `DPL-001`; the separation between the automated signal and the promotion decision is explicit (Secure CI/CD, US-15; Secure Deployment, US-16). With appetite AP3 declared, together with its preparation, the human approval is that of the criteria under which the pipeline promotes ([«Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite)).
 7. **Record the *deploy*** with *end-to-end* traceability and evidence (Secure Deployment, `DPL-004`, US-17) and validate in *staging* before production (`DPL-007`).
 8. **Observe at *runtime***: structured and centralised *logging*, critical events, alerts, health signals, *drift* detection — Monitoring and Operations, `OPS-001`, `OPS-002`, `OPS-004`, `OPS-005`, `OPS-015`; Infrastructure as Code, `IAC-012`.
 9. **Close the loop** on vulnerabilities and incidents: SBOM → CVE → fix (`DEP-010`); tested *rollback* with an SLA (`DPL-005`); reproducibility of incidents at *runtime* (Secure Deployment, US-15).
@@ -323,7 +323,7 @@ It applies to the **released version** (*build* → artefact → image → *depl
 - **SCA *gate*** with blocking by severity (`DEP-002`) and **blocking *pipeline* *gates*** before promotion (`CIC-004`).
 - **Signature and provenance verification** before promotion (`CIC-007`, `CNT-007`, `DPL-002`): an artefact without verifiable provenance is rejected.
 - ***Admission control*** (`CNT-009`) and ***plan* approved before *apply*** (`IAC-007`).
-- **Human approval of the *deploy*** for irreversible actions (`DPL-001`; `CIC-004`), with no automated *bypass*; *gate* *bypass* only with a recorded formal approval (`CIC-K02`).
+- **Human approval of the *deploy*** for irreversible actions (`DPL-001`; `CIC-004`), with no automated *bypass* (under appetite AP3, the approval of the criteria, except for what is irreversible in fact); *gate* *bypass* only with a recorded formal approval (`CIC-K02`).
 - **Post-*deploy* observation window** (`DPL-008`) and **detection of log ingestion failure** (`OPS-004`): monitoring that stops receiving is a signal, not silence.
 
 ### Expected evidence {#evidência-esperada-2}

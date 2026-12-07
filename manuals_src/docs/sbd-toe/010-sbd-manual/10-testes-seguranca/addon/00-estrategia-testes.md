@@ -52,8 +52,8 @@ Uma estratégia de testes de segurança define:
 1. **Classifica o risco da aplicação (L1–L2–L3)** conforme o Capítulo 01;
 2. **Seleciona os tipos de teste apropriados** para o nível de risco:
    - L1: Linters + SAST + testes manuais básicos;
-   - L2: Adição de DAST, regressão de segurança, IAST;
-   - L3: Full pipeline com fuzzing, cobertura por tipo de API, testes diferenciais;
+   - L2: Adição de DAST, regressão de segurança e PenTesting anual; IAST recomendado;
+   - L3: Full pipeline com fuzzing, IAST, cobertura por tipo de API, testes diferenciais e PenTesting;
 3. **Integra testes no pipeline** com gates, thresholds e artefactos rastreáveis;
 4. **Documenta a estratégia de testes** no repositório/projeto (ex: ficheiro `SECURITY-TESTS.md`);
 5. **Avalia regularmente a eficácia dos testes** com base em findings reais e incidentes.
@@ -78,7 +78,7 @@ Uma estratégia de testes de segurança define:
 | `02-dast.md`                     | Validação dinâmica - depende do contexto       |
 | `06-cobertura-e-priorizacao.md` | Define alvos e profundidade dos testes         |
 | `07-integracao-pipeline.md`     | Onde e como ligar a estratégia ao CI/CD        |
-| Capítulo 01 - Gestão de Risco   | Define o nível de criticidade da aplicação     |
+| Capítulo 01 - Classificação da Criticidade Aplicacional   | Define o nível de criticidade da aplicação     |
 | Capítulo 02 - Requisitos        | Define o quê deve ser testado (REQs)           |
 | Capítulo 06 - Desenvolvimento   | Define práticas seguras a validar              |
 | Capítulo 07 - CI/CD Seguro      | Define como os testes se integram na entrega   |

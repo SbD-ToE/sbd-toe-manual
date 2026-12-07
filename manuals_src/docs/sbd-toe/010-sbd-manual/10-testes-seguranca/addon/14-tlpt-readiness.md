@@ -59,7 +59,7 @@ O TLPT previsto no DORA é compatível com o **framework TIBER-EU** (Threat Inte
 | **Confidencialidade** | Processo documentado normalmente | 📜 **Need-to-know restrito** - um número muito limitado de pessoas sabe que o exercício está a decorrer |
 | **Terceiros fornecedores** | Fora de âmbito | 📜 Podem ser incluídos via **pooled testing** com consentimento (Art. 26 DORA) |
 | **Resultado** | Relatório interno + remediação | 📜 Relatório + **attestation formal pela autoridade TLPT designada** (Art. 26(7) DORA) |
-| **Frequência** | Recomendada (L3: anual) | 📜 Obrigatória - mínimo cada 3 anos |
+| **Frequência** | Obrigatória em L2 e L3: anual, mais os gatilhos da Política 36 §9 | 📜 Obrigatória - mínimo cada 3 anos |
 | **Base regulatória** | Boa prática / requisito interno | 📜 Obrigação legal (DORA) |
 
 ---
@@ -100,7 +100,7 @@ Compreender o que cada técnica de teste cobre - e o que não cobre - ajuda a in
 
 ### 3.4 Framework contratual com terceiros → Cap. 14 {#34-framework-contratual-com-terceiros--cap-14}
 
-📜 O TLPT envolve testers qualificados externos e, potencialmente, fornecedores ICT via pooled testing. Os RTS estabelecem requisitos de independência e qualificação para os executores (Art. 27 DORA).
+📜 O TLPT envolve testers qualificados (externos, ou internos nas condições do Art. 27 DORA) e, potencialmente, fornecedores ICT via pooled testing. Os RTS estabelecem requisitos de independência e qualificação para os executores (Art. 27 DORA).
 
 🛠️ O framework de governança contratual do Cap. 14 pode suportar a preparação de:
 

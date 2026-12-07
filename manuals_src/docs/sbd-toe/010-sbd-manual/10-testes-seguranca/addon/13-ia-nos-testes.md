@@ -233,9 +233,9 @@ O mesmo vale para um **componente AI/ML em produção sem nível de autonomia** 
 #### Onde aterra no resto do manual {#onde-aterra-no-resto-do-manual}
 
 - **Cap. 02** — [`REQ-AGN-002`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#req-agn) exige nível de autonomia justificado; a *eval suite* é a evidência de que o nível é defensável.
-- **Cap. 07** — *eval run* obrigatório como *gate* antes de *merge* de mudanças a skill/prompt (cross-link US-19).
+- **Cap. 07** — o *eval run* corre no pipeline como *gate* antes de *merge* de mudanças a skill/prompt, conforme a [US-21 deste capítulo](/sbd-toe/sbd-manual/testes-seguranca/aplicacao-lifecycle#us-21---governação-do-uso-de-ia-em-testes-e-eval-suites-para-agentes); a identidade do agente na pipeline está na [07-US-19](/sbd-toe/sbd-manual/cicd-seguro/aplicacao-lifecycle#us-19).
 - **Cap. 12** — sinais agentic em produção (jailbreaks reais, off-policy actions) realimentam a *eval suite* offline.
-- **Policy 19 — Estratégia de Testes** acrescenta o capítulo `eval suites` ao escopo de testes obrigatórios.
+- **Política 19 — Estratégia de Testes** acrescenta o capítulo `eval suites` ao escopo de testes obrigatórios.
 
 > 🧭 Em curto: testar o agente é testar um componente do sistema. A *eval suite* não é trabalho extra — é o trabalho de teste normal aplicado à fatia que opera por linguagem. Sem ela, não há como sustentar uma classificação A2+ ao longo do tempo.
 

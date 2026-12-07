@@ -46,7 +46,7 @@ Definir **quais componentes, funcionalidades e interfaces devem ser testadas**, 
 
 1. **Mapear superfícies de ataque e interfaces expostas** (ex: APIs públicas, painéis de gestão);
 2. **Classificar áreas por criticidade funcional e impacto de segurança**;
-3. **Definir frequência mínima de testes por categoria de risco** (ex: mensal para L3, semestral para L1);
+3. **Definir frequência mínima de testes por categoria de risco** conforme a estratégia de testes (`TST-001`) e a matriz de obrigatoriedade da Política 19 §2.1;
 4. **Assinalar gaps de cobertura** (ex: endpoints não testados, código não instrumentado);
 5. **Ajustar profundidade de testes conforme o tipo** (ex: fuzzing para parsers, DAST para interfaces externas);
 6. **Rever mapa de cobertura periodicamente com equipas técnicas e segurança**.
@@ -68,7 +68,7 @@ Definir **quais componentes, funcionalidades e interfaces devem ser testadas**, 
 
 | Documento                       | Relevância estratégica                          |
 |--------------------------------|--------------------------------------------------|
-| Capítulo 01 - Gestão de Risco  | Define critérios de classificação e criticidade |
+| Capítulo 01 - Classificação da Criticidade Aplicacional  | Define critérios de classificação e criticidade |
 | Capítulo 02 - Requisitos       | Define o que deve ser validado e porquê         |
 | `01-sast.md` a `04-fuzzing.md` | Tipos de teste aplicáveis a zonas priorizadas   |
 | `05-validacao-regressao.md`    | Ajuda a definir targets persistentes            |

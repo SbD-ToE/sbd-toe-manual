@@ -107,10 +107,11 @@ Testes de segurança frequentemente envolvem:
 - **Credenciais de teste**:
   - devem ser segregadas por ambiente,
   - mínimas (least privilege),
-  - com rotação e expiração.
+  - a partir de L2, em contas técnicas dedicadas com rotação e expiração (US-19).
 - **Egress e telemetria**:
   - qualquer envio de outputs para fora do perímetro deve ser tratado como dependência de supply chain;
-  - exigir aprovação explícita, classificação do dado e controlo contratual/técnico.
+  - exigir aprovação explícita, classificação do dado e controlo contratual/técnico;
+  - a partir de L2, o egress dos ambientes de teste é restrito ao âmbito do teste (US-19).
 - **Logs**:
   - aplicar regras de mascaramento;
   - garantir que outputs preservados não expõem segredos.

@@ -8,8 +8,8 @@ sidebar_position: 12
 
 # Aplicacao Prática das Prescrições SbD-ToE numa Aplicação L3
 
-O exemplo refere-se a um sistema de pagamento online para retalho e serviços públicos. 
-A aplicação foi classificada como **nível L3** no Capítulo 01 - Gestão de Risco, devido à sua criticidade funcional e exposição a dados financeiros e pessoais. O processo de desenvolvimento e entrega segue integralmente o modelo prescrito no manual SbD-ToE, e aqui focamos como os processos de teste em particular, e outras areas do SbD-ToE são orquestradas.
+Este é um exemplo entre vários possíveis: um sistema de pagamento online para retalho e serviços públicos. O mesmo encadeamento aplica-se a outras aplicações L3, como sistemas de saúde ou de infraestrutura crítica. 
+A aplicação foi classificada como **nível L3** no Capítulo 01 - Classificação da Criticidade Aplicacional, devido à sua criticidade funcional e exposição a dados financeiros e pessoais. O processo de desenvolvimento e entrega segue integralmente o modelo prescrito no manual SbD-ToE, e aqui focamos como os processos de teste em particular, e outras areas do SbD-ToE são orquestradas.
 
 ---
 
@@ -37,8 +37,8 @@ No momento do PR, são ativados:
 
 Critérios de bloqueio configurados (Cap. 10 `addon/01`, `addon/02`, `addon/04`):
 
-* Nenhum finding crítico pode estar "aberto";
-* Qualquer finding alto obriga à **triagem ou exceção justificada** (Cap. 10 `addon/08`);
+* Findings Critical e High bloqueiam o merge ou a promoção, e em SAST e SCA também os Medium, conforme os *gates* L3 da Política 19 §3, salvo exceção formal (Política 05);
+* Cada finding é triado antes da decisão (Cap. 10 `addon/08`);
 * O plano de testes por risco (Cap. 10 `addon/00`) valida se a matriz L3 está a ser cumprida.
 
 ---

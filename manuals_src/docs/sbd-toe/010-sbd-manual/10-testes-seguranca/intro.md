@@ -54,8 +54,8 @@ A aplicação prática deve ser entendida como um **ciclo contínuo**, não como
 
 - **Como fazer (proporcional ao risco):**  
   - **L1**: testes essenciais (SAST + checklist manual).  
-  - **L2**: testes automatizados integrados (DAST, regressões, *gates*).  
-  - **L3**: testes avançados (fuzzing sistemático, IAST, PenTesting pré-produção).
+  - **L2**: testes automatizados integrados (DAST, regressões, *gates*) e PenTesting anual.  
+  - **L3**: testes avançados (fuzzing sistemático, IAST) e PenTesting anual, antes da primeira colocação em produção e em cada release major.
 
 - **Quando aplicar:**  
   - Início de cada projeto (estratégia formal).  
@@ -63,7 +63,7 @@ A aplicação prática deve ser entendida como um **ciclo contínuo**, não como
   - Builds CI/CD (SCA, IAST).  
   - Staging antes de *go-live* (DAST, fuzzing).  
   - Cada release (*gates* + aceitação formal de risco).  
-  - Ciclos de auditoria e validação independente (PenTesting).
+  - Ciclos de auditoria e validação independente (PenTesting anual em L2/L3, mais os gatilhos da Política 36 §9).
 
 - **Porquê:**  
   Porque a validação é a única forma de garantir que segurança não é promessa, mas **realidade comprovada**.  
@@ -84,7 +84,7 @@ A responsabilidade pelos testes é **coletiva**, mas cada papel tem responsabili
 - **AppSec Engineer** → define estratégia, afina regras e gere exceções e evidência.  
 - **DevOps / SRE** → integra scanners, *gates* e preservação de artefactos no CI/CD.  
 - **Product Owner** → define os critérios de aceitação da release; o *go/no-go* é aprovado pelos papéis da Política 26 §4.1 e o risco residual pela alçada da Política 03 §7.  
-- **AppSec Engineer** → conduz validações ofensivas e fornece evidência técnica independente.
+- **AppSec Engineer (Pentest)** → conduz validações ofensivas e fornece evidência técnica independente.
 
 👉 Estas responsabilidades são operacionalizadas através de histórias de utilizador no `aplicacao-lifecycle.md`.
 
@@ -94,12 +94,11 @@ A responsabilidade pelos testes é **coletiva**, mas cada papel tem responsabili
 
 | Política | Obrigatória? | Aplicação | Conteúdo mínimo |
 |--------|--------------|-----------|-----------------|
-| [Política de Estratégia de Testes](/sbd-toe/assets/policies/policy-estrategia-testes) | Sim | AppSec Engineer | Documento versionado com mapeamento Cap. 2 ⇄ testes |
-| [Política de SAST em PR](/sbd-toe/assets/policies/policy-estrategia-testes) | Sim | Developer + DevOps / SRE | Execução automática em PRs, thresholds L1–L3 |
-| [Política de DAST e Fuzzing](/sbd-toe/assets/policies/policy-dast-fuzzing) | Recomendado | QA | DAST autenticado, fuzzing em endpoints críticos |
-| [Política de Gates CI/CD](/sbd-toe/assets/policies/policy-cicd-seguro) | Sim | DevOps / SRE + AppSec Engineer | Critérios formais, logs preservados, exceções registadas |
+| [Política de Estratégia de Testes de Segurança](/sbd-toe/assets/policies/policy-estrategia-testes) | Sim | AppSec Engineer, Developer + DevOps / SRE | Estratégia versionada com mapeamento Cap. 2 ⇄ testes; SAST em cada PR e *gates* por nível (L1–L3) |
+| [Política de DAST e Fuzzing](/sbd-toe/assets/policies/policy-dast-fuzzing) | Sim (DAST a partir de L2; fuzzing obrigatório em L3, recomendado em L2) | QA | DAST autenticado, fuzzing em endpoints críticos |
+| [Política de CI/CD Seguro](/sbd-toe/assets/policies/policy-cicd-seguro) | Sim | DevOps / SRE + AppSec Engineer | Critérios formais, logs preservados, exceções registadas |
 | [Política de Release Seguro](/sbd-toe/assets/policies/policy-release-seguro) | Sim | Tech Lead + AppSec Engineer (aprovação); Product Owner (critérios) | Checklist de release e aceitação de risco documentada |
-| [Política de PenTesting Ofensivo](/sbd-toe/assets/policies/policy-pentesting) | Recomendado (L2), Obrigatório (L3) | AppSec Engineer | Âmbito por risco, relatórios técnicos e retests |
+| [Política de PenTesting Ofensivo](/sbd-toe/assets/policies/policy-pentesting) | Sim (L2 e L3, anual, mais os gatilhos da §9) | AppSec Engineer (Pentest) | Âmbito por risco, relatórios técnicos e retests |
 
 Na versão impressa, consultar o **Anexo de Políticas Organizacionais do manual**.
 

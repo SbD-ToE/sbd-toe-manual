@@ -25,7 +25,7 @@ A matriz define, por capítulo técnico do Manual:
 
 - os tópicos a ensinar;
 - o público-alvo (funções);
-- o nível de risco mínimo aplicável;
+- a profundidade sugerida, indicada pelo nível de risco a partir do qual o tópico se aprofunda (a obrigação de formação segue o catálogo `TRN`);
 - o formato de aprendizagem sugerido.
 
 > 📌 Serve como referência para trilhos, formação por contexto (ex: incidente), e como base para o manual expandido de formação.
@@ -34,7 +34,7 @@ A matriz define, por capítulo técnico do Manual:
 
 ## 📘 Mapa por Capítulo {#-mapa-por-capítulo}
 
-| Capítulo | Tópico a ensinar                              | Público-alvo       | Nível mínimo | Formato sugerido                    |
+| Capítulo | Tópico a ensinar                              | Público-alvo       | Profundidade sugerida | Formato sugerido                    |
 |----------|-----------------------------------------------|---------------------|--------|-------------------------------------|
 | 1. Classificação da Criticidade Aplicacional | Classificação de aplicações             | PO, Dev, QA         | L1 | Exercício prático + template       |
 |                            | Avaliação de risco técnico              | PO, AppSec          | L3 | Workshop + simulação               |

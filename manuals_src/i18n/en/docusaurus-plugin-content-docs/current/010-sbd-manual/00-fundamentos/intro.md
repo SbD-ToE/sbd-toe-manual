@@ -8,16 +8,16 @@ sidebar_position: 0
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/00-fundamentos/intro.md
-  source_sha256: ed47ccb46205290423f446e11899f95f7215d8825bb3376d5bcf1bb65594c4a1
-  source_commit: 0658b1136140a7e38ba20db6be14263e6337c0fd
-  target_sha256: a04089f2ac6944570f282a06e8d65ebe1601c5e950eb82e4019caddd457875e9
+  source_sha256: 12688954a401ae47a61ece5eb85aaa9b1a86b63f7d3302841f39a66ee0cbdec4
+  source_commit: 493ea79cf8d2998ff84684af84a5cb225e9d4f6e
+  target_sha256: 0e90ca7073a2e9d5e5a92d3c37e73cf2acb00941fec0ae1fe90a8d9754f64b63
   engine: claude-opus-5-5
   prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, chapter_role, como_fazer, cycle_iteration, deterministic, eu_ai_system, eu_ai_training_data, instrument, lifecycle_phase, mcp, practitioner_manual, prescriptive, role_procurement, sbdtoe_sbd, slug_threat_modeling, threat, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 1e53da3b2d1564d7a2e6bbe69e64a59e30a9c1868b4c934e24167912c31482da
-  translated_at: 2026-12-08T12:44:16Z
-  stamped_at: 2026-12-08T12:44:16Z
+  translated_at: 2026-12-08T16:50:39Z
+  stamped_at: 2026-12-08T16:50:39Z
   reviewed_by: null
 ---
 
@@ -115,5 +115,5 @@ Outside construction, [Ch. 13](/sbd-toe/sbd-manual/formacao-onboarding/addon/for
 
 The Manual assumes that the organisation has an AI use policy, as part of its information security and AI governance (for example, in the ISO/IEC 27001 and ISO/IEC 42001 management systems), and covers the part of that policy that touches the software lifecycle: the AI tools in which the people in the lifecycle work with code, specifications, architecture documents, logs or application data, inside or outside the IDE ([Policy 16](/sbd-toe/assets/policies/policy-uso-ferramentas-apoio#2-âmbito)). The organisation's general use of AI is outside the scope of the Manual.
 
-AI used by attackers falls outside these three uses, because it is a change in the threat, and it enters *threat modelling* like any other attacker capability ([Ch. 03](/sbd-toe/sbd-manual/threat-modeling/addon/metodologias-e-ferramentas#playbook-agentic)). When AI shortens the time between the disclosure of a vulnerability and its exploitation, the answer lies in the remediation deadlines: the Manual already treats an indication of active exploitation as a reason to bring remediation forward ([Policy 19 §4.3](/sbd-toe/assets/policies/policy-estrategia-testes#43-slas-de-triagem-e-resolução)), and their adequacy is reviewed along with the policy itself.
+AI used by attackers falls outside these three uses, because it is a change in the threat, and it enters *threat modelling* like any other attacker capability ([Ch. 03](/sbd-toe/sbd-manual/threat-modeling/addon/metodologias-e-ferramentas#atacante-com-ia)). When AI shortens the time between the disclosure of a vulnerability and its exploitation, the answer lies in the remediation deadlines: the Manual already treats an indication of active exploitation as a reason to bring remediation forward ([Policy 19 §4.3](/sbd-toe/assets/policies/policy-estrategia-testes#43-slas-de-triagem-e-resolução)), and their adequacy is reviewed along with the policy itself.
 

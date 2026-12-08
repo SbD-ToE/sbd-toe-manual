@@ -2,22 +2,22 @@
 id: policy-uso-ferramentas-apoio
 title: Development Support Tools Usage Policy
 description: Organisational policy that defines the requirements for the controlled use of development support tools, including generative AI assistants (GenAI) and autonomous agents with tool-use (A0–A4), with a focus on mandatory review of output, traceability, licence validation, autonomy mandates and the maintenance of human responsibility, proportional to the criticality level (L1, L2, L3).
-tags: [policy, GenAI, Copilot, ferramentas, assistentes IA, revisão, licenças, rastreabilidade, desenvolvimento seguro, cap06, L1, L2, L3, governance, agentic, autonomy]
+tags: [policy, GenAI, assistentes de código, ferramentas, assistentes IA, revisão, licenças, rastreabilidade, desenvolvimento seguro, cap06, L1, L2, L3, governance, agentic, autonomy]
 grupo: desenvolvimento
 sidebar_position: 16
 translation:
   source_locale: pt
   source_path: 020-assets/policies/16_policy-uso-ferramentas-apoio.md
-  source_sha256: fb9aae28437e43fcb6e33a268806bca04d47e1fdd6d2bd3271c559df71e707f5
-  source_commit: 76b41b458ff18814915b56b482c37af2ae6465b7
-  target_sha256: 8b4b0a40ae465f00e76974b52a500acda98b1e5646e34fc8a4cecb33ee1d9dae
+  source_sha256: c3a42777af558dcb4f4fdcb99cb0930f6b46a6a7da957f4008eefe3b68c9a291
+  source_commit: adbf5dd2aa755058af948a502f145db11099d82c
+  target_sha256: 63fefea98ae4191474039e0ffe7f4ff74663b169148c5b69f77058aa309bc2e6
   engine: claude-opus-5-5
   prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [avaliacao, cycle_iteration, eu_ai_human_oversight, eu_ai_system, framework_source_corpus, lifecycle_phase, llm, mcp, practitioner_manual, requirement_runtime, role_tech_lead, sbdtoe_sbd, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: baedfe8d400ae2bc1f139a383493bbc402a4683db470a877f9fee869c391c0e9
-  translated_at: 2026-12-08T12:48:54Z
-  stamped_at: 2026-12-08T12:48:54Z
+  translated_at: 2026-12-08T16:50:52Z
+  stamped_at: 2026-12-08T16:50:52Z
   reviewed_by: null
 ---
 

@@ -6,16 +6,16 @@ tags: [threat-modeling, risco-processo, decisao, validacao]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/03-threat-modeling/addon/02-riscos-processo-threat-modeling.md
-  source_sha256: 18b641e7a439daf929ce8722f25b423ea3a83bc38155c0a3a015acc1f2852956
-  source_commit: e69edcf81cd074f557eeaaf85eae2d925bdbc058
-  target_sha256: 73c8aecf11a3cea8f6b424b4621ebd32757f9bba86bb72682904a5772360cb44
+  source_sha256: dc92c2eccb084a5bae4ad68a45ffc8d83f19af0e264c2f0b22e1a926cdce17cb
+  source_commit: 493ea79cf8d2998ff84684af84a5cb225e9d4f6e
+  target_sha256: c1a98e81282f2fbef0025c1f0afa0ccb71b2f81494b804c828a3101c7a0f91d7
   engine: claude-opus-5-5
   prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
-  glossary_keys: [chapter_role, requirement_runtime, sbdtoe_sbd, threat, validation_evaluation]
-  glossary_sha256: 4e45e4a3856e347ddafee8ea81fcbbcb8a07fa6c89059b8ec8673aeeb43fa7a5
-  translated_at: 2026-12-08T12:45:20Z
-  stamped_at: 2026-12-08T12:45:20Z
+  glossary_keys: [chapter_role, framework_source_corpus, instrument, requirement_runtime, sbdtoe_sbd, threat, validation_evaluation]
+  glossary_sha256: 557603a0a0b1c8a320dacf5398ec9b1ac938fe3976a91e93a0ad8cf43b0324e6
+  translated_at: 2026-12-08T16:50:46Z
+  stamped_at: 2026-12-08T16:50:46Z
   reviewed_by: null
 ---
 
@@ -115,6 +115,14 @@ These artefacts are **high-value assets**, subject to confidentiality, access co
 A threat model may look coherent, complete and technically well articulated and still be incorrect or incomplete. For that reason, the plausibility of a model does not dispense with validation, review and evidence.
 
 **Relates to.** Violates `THR-007`; materialises `MT-045`.
+
+### 6.1 When the model is made with AI assistance {#61-quando-o-modelo-é-feito-com-ajuda-de-ia}
+
+An AI assistant helps to go through threat categories, suggest abuse cases and draft the artefact, and it is a normal instrument of the exercise. The risk is the one of this section, more pronounced: the assistant quickly produces a list that looks coherent and complete, but it does not know the system, the real flows or the decisions already taken. Therefore:
+- the assistance is declared in the artefact, with the tool and the sources used, like any other source of the model;
+- the flows, boundaries and assumptions are confirmed by someone who knows the system, before the review;
+- a threat only enters the model when it is linked to an element or a real flow of the diagram; generic threats without that link remain as supporting material;
+- the tool used is on the approved list, because the diagrams and mitigation decisions are sensitive information (section 5; [Policy 16 §9](/sbd-toe/assets/policies/policy-uso-ferramentas-apoio#9-proibição-de-envio-de-informação-confidencial)).
 
 ---
 

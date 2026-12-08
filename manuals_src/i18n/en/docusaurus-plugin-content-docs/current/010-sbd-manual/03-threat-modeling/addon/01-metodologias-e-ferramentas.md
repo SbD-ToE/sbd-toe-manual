@@ -6,16 +6,16 @@ tags: [stride, pasta, linddun, ferramentas, tooling, metodologias]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/03-threat-modeling/addon/01-metodologias-e-ferramentas.md
-  source_sha256: 6434617892096068604f9278c620e676e9a76d19b149d6bfcac5b4c06e21d59d
-  source_commit: 49cc00e9ef1910f2a097a789898bb96ec7b30f99
-  target_sha256: 40441bb9c14fca2b811d33aa88854e033aa59a1843890649309abd9398d064f0
+  source_sha256: a992a2f7df314192c1205aa040473a54bf09d2c5b3d5667d94dfe45ff2ac4363
+  source_commit: 493ea79cf8d2998ff84684af84a5cb225e9d4f6e
+  target_sha256: f858b0a89015d0c0b2b238438838b8c9796cb3feca6affdc870805fce88f5a69
   engine: claude-opus-5-5
   prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
-  glossary_keys: [atlas_defense_evasion, avaliacao, chapter_role, eu_ai_training_data, framework_source_corpus, llm, maturity, mcp, microsoft_threat_modeling_tool, owasp_threat_modeling_cheat_sheet, plain_rag, practitioner_manual, slug_threat_modeling, threat, traceability, validation_evaluation]
-  glossary_sha256: 396bd172c31ec160bc4b803ed4a776cd8ab5f9837eee69897f1cf1ee0b8c58be
-  translated_at: 2026-12-08T12:45:19Z
-  stamped_at: 2026-12-08T12:45:19Z
+  glossary_keys: [atlas_defense_evasion, avaliacao, chapter_role, cycle_iteration, eu_ai_training_data, framework_source_corpus, lifecycle_phase, llm, maturity, mcp, microsoft_threat_modeling_tool, owasp_threat_modeling_cheat_sheet, plain_rag, practitioner_manual, slug_threat_modeling, threat, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
+  glossary_sha256: 1836446f55f7e23a18aa7a9b1930d741eebdcd359e0abc12885cb41cd3e75b01
+  translated_at: 2026-12-08T16:50:45Z
+  stamped_at: 2026-12-08T16:50:45Z
   reviewed_by: null
 ---
 
@@ -205,6 +205,53 @@ The library uses MITRE ATLAS IDs (`AML.*`) and OWASP LLM Top 10 2025 IDs (`LLM*-
 6. **Couple to the organisational register**: cross-check with the agent's *mandate* (Policy 38); while a mitigation is not implemented, the agent does not operate at that level.
 
 > 🧭 The exercise is repeated whenever the A level changes, whenever a *tool* is added to the allowlist and whenever the model provider changes major version (see [`DEP-013`](/sbd-toe/sbd-manual/dependencias-sbom-sca/addon/catalogo-requisitos-dependencias#dep-013)).
+
+### The development lifecycle with agents as a system to model {#fabrica}
+
+The previous playbook models an agent and the tools it uses. When agents write, verify and promote the software, the development lifecycle itself is a system with trust boundaries, and threats to that system reach the product without passing through any application flow. This is the «using AI in the lifecycle» use among the [three uses of AI](/sbd-toe/sbd-manual/fundamentos/intro#tres-usos-ia). The model is done once per factory, that is, per shared platform and pipeline, and serves the applications that use it; it is a preparation condition for the AP2 and AP3 appetites ([automation annex](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-preparacao)) and recommended at AP1 when there are A2+ agents in the lifecycle ([US-16](/sbd-toe/sbd-manual/threat-modeling/aplicacao-lifecycle#us-16)).
+
+The diagram shows the participants and the four boundaries: from the specification to the agent, from the knowledge sources to the agent, from the agent to the repository, and from the pipeline to production.
+
+```mermaid
+flowchart TB
+  P["Person who specifies and person who reviews"] --> S["Versioned specification"]
+  S -->|"boundary: specification → agent"| A["Implementing agent"]
+  K["Knowledge sources: skills, rules, memory, MCP servers"] -->|"boundary: sources → agent"| A
+  A -->|"boundary: agent → repository"| R["Repository and PR"]
+  R --> G["Pipeline: gates, classification, verifier"]
+  G -->|"boundary: pipeline → production"| D["Promotion and production"]
+  D --> M["Sample reviewed by a person"]
+```
+
+| Threat | Boundary | Mitigation in the Manual | Preparation condition (AP2/AP3) |
+|---|---|---|---|
+| Poisoning of the agent's sources: a tampered or outdated *skill*, rule, memory or MCP server, including the server that serves the Manual's requirements | Sources → agent | [Policy 16 §5.1](/sbd-toe/assets/policies/policy-uso-ferramentas-apoio#51-servidores-mcp-e-skills-no-posto-do-programador) (origin, pinned version, review); [the agent's knowledge sources](/sbd-toe/sbd-manual/arquitetura-segura/recomendacoes-avancadas#rag-patterns); `ARC-014` (memory); review of the specification against the catalogue ([Ch. 02, US-23](/sbd-toe/sbd-manual/requisitos-seguranca/aplicacao-lifecycle#us-23)) | Reviewed specification (AP3); independent verification |
+| Manipulated specification, for example with instructions hidden in the text of a ticket opened by third parties, or approved without being read | Specification → agent | Ch. 02, US-23: the agent implements the approved version; human review must be effective ([«Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-registo)); changing the criteria of an approved specification is class 9 | Versioned specification; reviewed at AP3 |
+| The agent changes or weakens tests so that its change passes | Agent → repository | Class 9; [Ch. 10, US-24](/sbd-toe/sbd-manual/testes-seguranca/aplicacao-lifecycle#us-24) | Existing tests protected; test strength (AP3) |
+| The verifier fails in the same way as the implementer, because it uses the same model or the same sources | Pipeline | Independent verification: a different model or a tool of another kind ([«Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-preparacao)) | Independent verification |
+| The classification is bypassed, for example with authentication code moved outside the detected paths | Pipeline | Classification rule tested with known cases; when in doubt, the change goes to a person; the rule itself is class 9 ([sensitive classes](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis)) | Deterministic classification |
+| A *gate* is bypassed, or the criteria change without review | Pipeline | Class 9; invariant 7; [Ch. 07, US-24](/sbd-toe/sbd-manual/cicd-seguro/aplicacao-lifecycle#us-24) | Versioned and pre-approved criteria |
+| Excessive credentials or scope of the agent in the pipeline | Agent → repository; pipeline → production | [Ch. 07, US-19](/sbd-toe/sbd-manual/cicd-seguro/aplicacao-lifecycle#us-19); [`ARC-015`](/sbd-toe/sbd-manual/arquitetura-segura/addon/catalogo-requisitos-arquitetura#arc-015); the agent's identity neither approves nor *merges* ([Ch. 06, US-18](/sbd-toe/sbd-manual/desenvolvimento-seguro/aplicacao-lifecycle#us-18)) | Attributable accountability; limited blast radius |
+| Human sampling stops happening | Pipeline → production | Preparation condition with automatic return to AP1 | Defined sampling |
+| The model or the provider changes and the factory's behaviour changes with it | Sources → agent | [`DEP-013`](/sbd-toe/sbd-manual/dependencias-sbom-sca/addon/catalogo-requisitos-dependencias#dep-013); *eval suite* | Agent evaluation (AP3) |
+| Secrets or data leaving through the agent's context | Agent | [Policy 16 §9](/sbd-toe/assets/policies/policy-uso-ferramentas-apoio#9-proibição-de-envio-de-informação-confidencial); `ARC-014` | — |
+
+Two threats call for care that the table does not settle on its own. The first is the verifier that reads the same *skills*, the same rules and the same MCP server as the implementer: even with another model, it inherits the same blind spots, so at least part of the verification should not depend on those sources. The second is text that comes from outside, in a ticket opened by a customer or generated by another system: it is treated as data, not as instruction, and the agent implements the version of the specification that was approved, not the comments that arrive afterwards.
+
+The steps of the exercise are those of the playbook, applied to the factory:
+1. **Inventory of the factory:** which agents write, verify and promote, with which models, which knowledge sources they load, and which appetite is declared for each change class.
+2. **Draw the diagram** above with the real components, and mark the four boundaries.
+3. **Go through the table**, eliminate the threats that do not apply with a short justification, and add the ones the specific factory brings.
+4. **Link each threat to the mitigation and the preparation condition** that address it. A threat without an implemented mitigation blocks the appetite that depends on it.
+5. **Review the model** with the appetite register and whenever the factory changes: a new agent, verifier, knowledge source or criterion.
+
+### The attacker who uses AI {#atacante-com-ia}
+
+AI used by attackers is a change in the attacker's capability, and it enters the step of the exercise where the attacker profiles are defined and the likelihood of each threat is assessed ([Policy 08 §5.1](/sbd-toe/assets/policies/policy-threat-modeling#51-passos-obrigatórios)). The controls are the same, but some usual assumptions of the exercise should be revisited:
+- **The time between the disclosure of a flaw and its exploitation shortens**, because writing an *exploit* from an advisory or a *patch* has become faster. This weighs on the prioritisation of threats; the remediation deadlines remain those of [Policy 19 §4.3](/sbd-toe/assets/policies/policy-estrategia-testes#43-slas-de-triagem-e-resolução).
+- **“Hard to exploit” carries less weight as a justification.** A risk accepted because exploitation required rare knowledge should be reviewed, because that knowledge is now within reach of more attackers (`THR-006`).
+- **Impersonation of people has become credible**, in writing, by voice and by video. Approvals made through a person-to-person channel, such as the emergency approval of a *deploy* ([Ch. 11](/sbd-toe/sbd-manual/deploy-seguro/addon/excecoes-deploy)) or of an exception, should be confirmed through a second channel registered in advance, not through the same channel the request arrived on.
+- **The search for flaws in code, configuration and public repositories is automatic** and continuous, and whatever is public should be modelled as already known to the attacker.
 
 ---
 

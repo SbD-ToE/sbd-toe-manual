@@ -1,29 +1,29 @@
 ---
 id: integracao-iriusrisk
-title: Integration with IriusRisk and Automated Tools
-description: How to replace the manual threat → requirement mapping using platforms such as IriusRisk, while maintaining traceability with Chapter 2
-tags: [iriusrisk, integração, ameaças, requisitos, rastreabilidade, capitulo2]
+title: Threat Modelling Platforms and Traceability with Chapter 2
+description: How to replace the manual threat → requirement mapping with a threat modelling platform, while maintaining traceability with Chapter 2
+tags: [plataformas, integração, ameaças, requisitos, rastreabilidade, capitulo2]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/03-threat-modeling/addon/10-integracao-iriusrisk.md
-  source_sha256: 7fae28a25e0d8ad3ea4dd8889b14c37c07030b8845dc45c346d991467d3ac68d
-  source_commit: e69edcf81cd074f557eeaaf85eae2d925bdbc058
-  target_sha256: 211d97fba6ed864da03bea5798aede18da4cc7220fcdbece92a937221c0d907f
+  source_sha256: 9a8514f86878898094a6c46a1b50fee1a373e152b8e0e18d6aa6cac642f06244
+  source_commit: 493ea79cf8d2998ff84684af84a5cb225e9d4f6e
+  target_sha256: 6f83bdea85a590bd7e670b4f6c527af7e0f3b48b826d5134a61e01ea66df1731
   engine: claude-opus-5-5
   prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [chapter_role, cycle_iteration, lifecycle_phase, mapping, practitioner_manual, requirement_runtime, sbdtoe_sbd, slug_threat_modeling, threat, traceability, validation_evaluation]
   glossary_sha256: 56a493b25f3fb8fa5859175ddaedd2683fdfed3d454477f88ed3277477a73aba
-  translated_at: 2026-12-08T12:45:24Z
-  stamped_at: 2026-12-08T12:45:24Z
+  translated_at: 2026-12-08T16:50:48Z
+  stamped_at: 2026-12-08T16:50:48Z
   reviewed_by: null
 ---
 
-# Integration with IriusRisk and Automated Tools
+# Threat Modelling Platforms and Traceability with Chapter 2
 
 ## Objective {#-objetivo}
 
-Demonstrate how to apply the normative principles of this chapter using **automated Threat Modelling platforms**, such as **IriusRisk**, replacing the manual files and maintaining traceability with the requirements defined in **Chapter 2 - Security Requirements**.
+Demonstrate how to apply the normative principles of this chapter using **automated Threat Modelling platforms**, for example IriusRisk, replacing the manual files and maintaining traceability with the requirements defined in **Chapter 2 - Security Requirements**.
 
 This integration aims to:
 

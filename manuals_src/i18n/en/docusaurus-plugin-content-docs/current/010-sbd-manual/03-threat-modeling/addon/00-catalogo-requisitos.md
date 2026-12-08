@@ -8,16 +8,16 @@ sidebar_position: 0
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/03-threat-modeling/addon/00-catalogo-requisitos.md
-  source_sha256: 9dada8eda11fd4422e6be68420a8fcae50eb8b0b5878ed3af002e5e7026c8729
-  source_commit: d3af9de2c4fc36fc711ec1ea1dd5a07e04f0ded6
-  target_sha256: ab6d2e9a73f534dd3d69513dbd6be655912f2ee84bfbd7d148e579aed76c0258
+  source_sha256: ff34b3d3a9a4b3f85e527cec448c3007c35b964b48ae0d18d45092760afb33a7
+  source_commit: 493ea79cf8d2998ff84684af84a5cb225e9d4f6e
+  target_sha256: 3db75668867cfc82e38a64cd01f831dea0081b174b7d495d41efe44812173950
   engine: claude-opus-5-5
   prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [cycle_iteration, eu_reasonably_foreseeable_misuse, framework_source_corpus, gap_family, mapping, plain_rag, practitioner_manual, requirement_runtime, risk_level, sbdtoe_sbd, slug_threat_modeling, threat, traceability, validation_evaluation]
   glossary_sha256: c6b37791095aec6c34b1e369e8a0f5e411b498498bd7b9b16fe3235438ad2c96
-  translated_at: 2026-12-08T12:45:18Z
-  stamped_at: 2026-12-08T12:45:18Z
+  translated_at: 2026-12-08T16:50:44Z
+  stamped_at: 2026-12-08T16:50:44Z
   reviewed_by: null
 ---
 
@@ -63,7 +63,7 @@ Requirements that ensure the threat modelling process is conducted with methodol
 | THR-003 | Structured methodology applied with guaranteed minimum coverage | ✔ | ✔ | ✔ | At L1, when the application processes personal data, only the LINDDUN strand is required, in lightweight form: the seven categories worked through over the personal-data flows, with the threats linked to the `PRI-*` requirements. At L2 and L3, the process uses a structured methodology — STRIDE as the baseline; LINDDUN in applications with personal-data flows or a privacy context; PASTA or equivalent for high-risk contexts; the chosen methodology is declared in the artefact, applied consistently and covers at least the critical elements identified in the DFDs. |
 | THR-004 | Formal disposition of each identified threat, with an owner | - | ✔ | ✔ | Each identified threat has an explicit, documented disposition — mitigated, accepted, transferred or excluded — with a rationale, an associated control or compensation and a named owner; threats without a declared disposition are treated as an active control gap; the threat list is part of the evidence artefact. |
 | THR-005 | Traceability threat → requirement → backlog → validation | - | ✔ | ✔ | Identified threats with a mitigation disposition generate traceable security requirements; those requirements are recorded in the backlog with a reference to the originating threat ID; validation of the requirement in test or review references the corresponding threat ID; the chain is verifiable without manual reconstruction. |
-| THR-006 | Threat model versioned and updated within the cycle or after a trigger | - | ✔ | ✔ | The threat model is under explicit version control; it is reviewed and updated at least every significant release cycle or within 30 days of a change trigger (new integration, trust boundary change, security incident or new threat with relevant impact); the threat model version is referenced in the architecture artefacts and in the go-live process. |
+| THR-006 | Threat model versioned and updated within the cycle or after a trigger | - | ✔ | ✔ | The threat model is under explicit version control; it is reviewed and updated at least every significant release cycle or within 30 days of a change trigger (new integration, trust boundary change, security incident or new threat with relevant impact); the threat model version is referenced in the architecture artefacts and in the go-live process. Accepted risks whose justification rests on the difficulty of exploitation are reviewed at every review of the model ([the attacker who uses AI](/sbd-toe/sbd-manual/threat-modeling/addon/metodologias-e-ferramentas#atacante-com-ia)). |
 | THR-007 | Independent review by AppSec before go-live in L2 and L3 | - | ✔ | ✔ | Before go-live of new L2+ applications or of architectural changes with material impact on an L2+ system, the threat model is reviewed by AppSec or by someone with equivalent competence who is independent of the team; the review produces evidence (record, approval or list of deviations with a plan); absence of review blocks the go-live. |
 | THR-008 | Threat modelling extended to systems with AI/ML components | - | ✔ | ✔ | Systems that integrate artificial intelligence or machine learning components (predictive models, LLMs behind a conversational interface, RAG systems, autonomous agents with tool invocation) have an extended threat model covering specific adversarial threats — model poisoning, direct and indirect prompt injection, training data poisoning, model theft, evasion attacks, AI supply chain compromise — referenced to established catalogues (MITRE ATLAS, NIST AI 100-2 e2025); the model identifies additional trust boundaries for training data, model artefacts, inference endpoints and tool invocations; STRIDE or LINDDUN are complemented (not replaced) with AI/ML framing as applicable. In systems that generate or manipulate realistic images, video or audio, the model also covers the reasonably foreseeable misuse of the generated content (non-consensual intimate images, child sexual abuse material, deepfakes of real people), and the safeguards are assessed with *red-teaming* and content-safety tests before each release. |
 

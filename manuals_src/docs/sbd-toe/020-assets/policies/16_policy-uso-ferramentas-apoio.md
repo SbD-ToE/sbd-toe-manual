@@ -13,7 +13,7 @@ sidebar_position: 16
 
 Esta política define os requisitos para o **uso controlado de ferramentas de apoio ao desenvolvimento**, com particular enfoque em assistentes de inteligência artificial generativa (GenAI), ferramentas de geração de código, autocompletion assistido e sistemas de sugestão automática.
 
-A adoção de ferramentas GenAI no desenvolvimento de software é uma realidade crescente e, quando bem governada, pode aumentar a produtividade sem comprometer a segurança. O risco não está na ferramenta em si, mas na ausência de revisão e validação do output gerado - que pode conter vulnerabilidades conhecidas, violações de licença, ou desalinhamento com requisitos técnicos e de segurança que o modelo de linguagem desconhece.
+Quando bem governadas, as ferramentas GenAI podem aumentar a produtividade no desenvolvimento de software sem comprometer a segurança. O risco está na falta de revisão e validação do output gerado, que pode conter vulnerabilidades conhecidas, violações de licença, ou desalinhamento com requisitos técnicos e de segurança que o modelo de linguagem desconhece.
 
 O objetivo desta política é garantir que:
 
@@ -44,7 +44,7 @@ Não está no âmbito desta política o uso de ferramentas determinísticas de s
 
 ## 3. Princípio fundamental: a responsabilidade é sempre humana {#3-princípio-fundamental-a-responsabilidade-é-sempre-humana}
 
-O uso de ferramentas GenAI não transfere nem dilui a responsabilidade do developer pelo código produzido. O código gerado por IA é tratado como **código de terceiros não auditado** - deve ser lido, compreendido, validado e assumido pelo developer antes de ser incluído numa base de código.
+O uso de ferramentas GenAI não transfere nem dilui a responsabilidade do developer pelo código produzido. O código gerado por IA é tratado como **código de terceiros não auditado**: deve ser lido, compreendido, validado e assumido pelo developer antes de ser incluído numa base de código.
 
 :::warning
 A aceitação de sugestões automáticas sem leitura e compreensão do código gerado é equivalente a copiar código de uma fonte desconhecida sem revisão. Esta prática é proibida em qualquer nível de criticidade.
@@ -119,7 +119,7 @@ Em L2/L3, os PRs que incluam código gerado ou significativamente assistido por 
 - [ ] Constrangimentos aplicados documentados ou referenciados
 - [ ] Registo em `uso-genia.md` (ou equivalente) quando aplicável ao projeto
 
-O objetivo não é criar burocracia, mas assegurar que os reviewers sabem que o código foi gerado automaticamente e devem dar atenção redobrada à sua revisão.
+O objetivo é que os reviewers saibam que o código foi gerado automaticamente e lhe deem atenção redobrada na revisão.
 
 ---
 
@@ -162,7 +162,7 @@ Em L3, antes de usar qualquer ferramenta GenAI em contexto do projeto, deve ser 
 
 ## 11. Agentes autónomos (A2+) com tool-use {#11-agentes-autónomos-a2-com-tool-use}
 
-As secções 1–10 cobrem o caso geral: a ferramenta **sugere** e o developer **decide**. Quando o que a ferramenta faz passa a ser **executar acções com efeito real** — abrir PRs, ler segredos, fazer deploys, escrever em sistemas externos — entramos em território de **agentes autónomos**, com graus variáveis de supervisão humana. O modelo de cinco níveis de autonomia (A0–A4) está definido no [Cap. 02 — Modelo de níveis de autonomia](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#niveis-autonomia); aplicam-se aqui sem reformulação.
+As secções 1–10 cobrem o caso geral, em que a ferramenta sugere e o developer decide. Quando a ferramenta executa acções com efeito real (abrir PRs, ler segredos, fazer deploys, escrever em sistemas externos), trata-se de um **agente autónomo**, com graus variáveis de supervisão humana. O modelo de cinco níveis de autonomia (A0–A4) está definido no [Cap. 02 — Modelo de níveis de autonomia](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#niveis-autonomia); aplicam-se aqui sem reformulação.
 
 ### 11.1 Onde esta política se aplica vs. Política 38 {#111-onde-esta-política-se-aplica-vs-policy-38}
 
@@ -172,7 +172,7 @@ As secções 1–10 cobrem o caso geral: a ferramenta **sugere** e o developer *
 | Agente A1 — prepara alterações que um humano aprova (por exemplo, abre PRs) | Secções 1–10 desta política + *mandate* na forma curta ([Política 38 §4](./policy-mandates-agentes#4-conteúdo-mínimo-de-um-mandate)) |
 | Uso autónomo (A2–A4) — agente executa acções reais | **Esta secção 11** (regras operacionais) + [Política 38 — Mandates de agentes AI](./policy-mandates-agentes) (mandate, ownership, revisão) |
 
-> 📌 **A separação importa.** As secções 1–10 são suficientes para um assistente de código em modo *sugere*. A partir do momento em que o agente executa (`gh pr create`, `kubectl apply`, `terraform apply`, `npm publish`, qualquer ação fora do IDE), passa a aplicar-se a Política 38 *além desta*.
+> As secções 1–10 bastam para um assistente de código em modo *sugere*. Quando o agente executa (`gh pr create`, `kubectl apply`, `terraform apply`, `npm publish`, qualquer ação fora do IDE), aplica-se também a Política 38.
 
 ### 11.2 Regras operacionais para A2+ {#112-regras-operacionais-para-a2}
 
@@ -194,10 +194,10 @@ O *kill-switch* e a declaração de intenção (`REQ-AGN-003` e `REQ-AGN-004`) s
 ### 11.3 Proibições específicas em A2+ {#113-proibições-específicas-em-a2}
 
 - ❌ **Reutilizar credenciais humanas** para autenticar o agente. Cada agente é um *principal* distinto.
-- ❌ **Aprovar acções destrutivas dentro do canal do agente** (e.g. pedir confirmação no chat onde o agente opera) — viola o princípio out-of-band; resposta a prompt injection torna-se trivialmente aprovável.
+- ❌ **Aprovar acções destrutivas dentro do canal do agente** (e.g. pedir confirmação no chat onde o agente opera), o que viola o princípio out-of-band e torna trivial aprovar a resposta a uma prompt injection.
 - ❌ **Subir nível de autonomia (A1 → A2, A2 → A3, …) sem revisão e actualização do mandate.** Subida exige evidência operacional dos pré-requisitos.
-- ❌ **Operar em produção em A3/A4 sem revert automático demonstrado em ambiente de teste.** Se não foi exercitado, é decorativo.
-- ❌ **A4 em qualquer projecto sem mandate assinado pelo `CISO`.** Sem excepções.
+- ❌ **Operar em produção em A3/A4 sem revert automático demonstrado em ambiente de teste.**
+- ❌ **A4 em qualquer projecto sem mandate assinado pelo `CISO`**, sem excepção.
 
 ### 11.4 Reporte de incidentes específicos a agentes {#114-reporte-de-incidentes-específicos-a-agentes}
 
@@ -213,7 +213,7 @@ Constituem incidentes de segurança que devem ser reportados via processo IR (Ca
 
 ## 12. Revisão e auditoria desta política {#12-revisão-e-auditoria-desta-política}
 
-Esta política deve ser **revista semestralmente** dada a rápida evolução das ferramentas GenAI, ou após qualquer um dos seguintes eventos:
+Esta política deve ser revista semestralmente, dada a rápida evolução das ferramentas GenAI, ou após qualquer um dos seguintes eventos:
 
 - Identificação de vulnerabilidade com origem em output GenAI não revisto
 - Alteração significativa nas capacidades ou modelo de dados de uma ferramenta aprovada

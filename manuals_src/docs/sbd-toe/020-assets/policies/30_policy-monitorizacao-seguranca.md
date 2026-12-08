@@ -13,7 +13,7 @@ sidebar_position: 30
 
 Esta política define os requisitos para a **monitorização contínua de segurança em sistemas em produção**, cobrindo a definição de eventos críticos, a integração com SIEM, a correlação comportamental e a revisão periódica das regras de detecção.
 
-A monitorização de segurança transforma logs em inteligência operacional. Sem monitorização activa, ataques em curso, compromissos de credenciais e exfiltrações de dados podem persistir durante semanas ou meses sem serem detectados. A monitorização de segurança não é uma funcionalidade opcional de compliance - é o mecanismo primário de detecção de incidentes que não foram prevenidos pelos controlos de segurança anteriores.
+A monitorização de segurança transforma logs em inteligência operacional. Sem monitorização activa, ataques em curso, compromissos de credenciais e exfiltrações de dados podem persistir durante semanas ou meses sem serem detectados. A monitorização de segurança é o mecanismo primário de detecção dos incidentes que os controlos anteriores não preveniram.
 
 O objetivo desta política é garantir que:
 
@@ -121,7 +121,7 @@ As regras de correlação devem ser:
 
 ## 7. Validação e tuning de regras de detecção {#7-validação-e-tuning-de-regras-de-detecção}
 
-Alertas mal calibrados geram fadiga de alertas - que é o equivalente funcional a não ter alertas. A manutenção das regras de detecção é trabalho contínuo:
+Alertas mal calibrados geram fadiga de alertas, e os alertas que ninguém lê deixam de proteger. A manutenção das regras de detecção é trabalho contínuo:
 
 - [ ] Cada alerta tem um runbook associado que define o que fazer quando é activado
 - [ ] Simulação periódica de eventos que devem activar o alerta (em staging)
@@ -149,7 +149,7 @@ A revisão deve cobrir:
 
 ## 9. Sinais agentic em produção {#sinais-agentic}
 
-Quando o sistema inclui agentes AI a operar em nível A1 ou superior (Política 38), três classes de sinais entram no escopo desta política — para além dos sinais clássicos descritos nas secções 3 e 6. Não substituem os existentes; complementam-nos para a fatia agentic.
+Quando o sistema inclui agentes AI a operar em nível A1 ou superior (Política 38), entram no âmbito desta política três classes de sinais, além dos sinais clássicos descritos nas secções 3 e 6, que complementam para os agentes.
 
 ### 9.1 *Audit events* de *tool invocation* {#91-audit-events-de-tool-invocation}
 
@@ -157,11 +157,11 @@ Cada invocação de *tool* por um agente AI emite *audit event* estruturado com:
 
 - `timestamp` · `agent_id` · `session_id` · `mandate_ref` (Política 38) · `autonomy_level`
 - `tool` · `tool_version` · `args` (PII redactada)
-- `intent_event_ref` (obrigatório em A2+; declarado pelo agente antes da acção — [`REQ-AGN-004`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#req-agn))
+- `intent_event_ref` (obrigatório em A2+; declarado pelo agente antes da acção, [`REQ-AGN-004`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#req-agn))
 - `outcome` (success / failure / timeout / rejected_by_gate)
 - `external_effect` (URL, recurso, mudança de estado em sistema externo)
 
-Estes eventos integram-se no SIEM como qualquer outro *audit log* — não vivem num *silo* separado. Cobertura operacional: ver [`OPS-012`](/sbd-toe/sbd-manual/monitorizacao-operacoes/addon/catalogo-requisitos-operacoes#ops-012).
+Estes eventos integram-se no SIEM como qualquer outro *audit log*, e não ficam num repositório separado. Cobertura operacional: ver [`OPS-012`](/sbd-toe/sbd-manual/monitorizacao-operacoes/addon/catalogo-requisitos-operacoes#ops-012).
 
 ### 9.2 *Token spend* / *runaway* detection {#92-token-spend--runaway-detection}
 
@@ -176,10 +176,10 @@ Detecta *loops* descontrolados, abuso, regressões de eficiência do modelo apó
 
 Para agentes A2+, mecanismo activo que cruza sinais para detectar comportamento adversarial ou fora do *mandate*:
 
-- **Divergência `intent` ↔ acção real** (cruzando 9.1) — o agente declarou ir fazer X, fez Y
+- **Divergência `intent` ↔ acção real** (cruzando 9.1): o agente declarou que ia fazer X e fez Y
 - **Padrões adversariais conhecidos** no input do utilizador (LLM01-2025 prompt injection patterns)
 - **Argumentos materialmente diferentes do esperado** na *tool call*
-- **Recusas seguidas de re-tentativa diferente** — sinal de pressão multi-turn
+- **Recusas seguidas de re-tentativa diferente**, sinal de pressão multi-turn
 
 Sinais accionáveis alimentam IR ([Política 32](/sbd-toe/assets/policies/policy-irp) + Cap. 12 US-04) e a *eval suite* offline (Cap. 10 §C5). Cobertura operacional: ver [`OPS-014`](/sbd-toe/sbd-manual/monitorizacao-operacoes/addon/catalogo-requisitos-operacoes#ops-014).
 
@@ -193,10 +193,10 @@ Sinais accionáveis alimentam IR ([Política 32](/sbd-toe/assets/policies/policy
 
 ### 9.5 Anti-padrões {#95-anti-padrões}
 
-- ❌ *Tool invocation log* genérico (sem `agent_id`/`session_id`/`mandate_ref`) — perde-se a capacidade de auditar o *mandate*.
-- ❌ *Budget* sem *kill-switch* operacional — alerta sem acção é teatro.
-- ❌ Detector de *jailbreak* não actualizado — adversários adaptam-se; corpus tem de evoluir.
-- ❌ Sinais 9.3 que ficam apenas em dashboards sem aterrar em IR — incidente não é dashboard.
+- ❌ *Tool invocation log* genérico (sem `agent_id`/`session_id`/`mandate_ref`), que impede auditar o *mandate*.
+- ❌ *Budget* sem *kill-switch* operacional, que deixa o alerta sem consequência.
+- ❌ Detector de *jailbreak* não actualizado: os adversários adaptam-se, e o corpus tem de acompanhar.
+- ❌ Sinais 9.3 que ficam apenas em dashboards, sem chegar ao processo de resposta a incidentes.
 
 ---
 
@@ -214,7 +214,7 @@ Sinais accionáveis alimentam IR ([Política 32](/sbd-toe/assets/policies/policy
 
 ## 11. Revisão e auditoria desta política {#11-revisão-e-auditoria-desta-política}
 
-Esta política deve ser **revista anualmente** ou após qualquer um dos seguintes eventos:
+Esta política deve ser revista anualmente ou após qualquer um dos seguintes eventos:
 
 - Incidente em que a monitorização não detectou a actividade maliciosa em tempo útil
 - Alteração significativa da arquitectura que introduza novos componentes ou fluxos

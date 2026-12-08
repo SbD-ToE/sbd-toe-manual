@@ -13,7 +13,7 @@ sidebar_position: 33
 
 Esta política define os **requisitos de segurança aplicáveis ao ciclo de vida contratual com fornecedores, parceiros e contractors** que acedem a sistemas, dados ou infraestrutura da organização.
 
-A externalização de competências técnicas e o recurso a serviços de terceiros são práticas operacionais correntes. No entanto, cada fornecedor ou contractor com acesso técnico representa um vector de risco adicional: pode introduzir vulnerabilidades, ter acesso a dados sensíveis sem enquadramento adequado, ou manter acesso residual após o términus do contrato. A gestão deste risco não pode ser relegada para uma cláusula genérica de confidencialidade - exige um processo estruturado que começa antes da assinatura do contrato e termina apenas com o offboarding verificado.
+A externalização de competências técnicas e o recurso a serviços de terceiros são práticas operacionais correntes. No entanto, cada fornecedor ou contractor com acesso técnico representa um vector de risco adicional: pode introduzir vulnerabilidades, ter acesso a dados sensíveis sem enquadramento adequado, ou manter acesso residual depois do termo do contrato. A gestão deste risco exige mais do que uma cláusula genérica de confidencialidade: exige um processo estruturado, que começa antes da assinatura do contrato e só termina com o offboarding verificado.
 
 O objetivo desta política é garantir que:
 
@@ -96,7 +96,7 @@ Todos os contratos que impliquem acesso técnico devem incluir cláusulas de seg
 
 ### 4.3 Modelo contratual de referência {#43-modelo-contratual-de-referência}
 
-A organização deve manter um modelo contratual padrão com cláusulas de segurança validadas juridicamente, actualizado anualmente ou após alterações regulatórias relevantes. O modelo deve ser disponibilizado a Procurement e Jurídico como referência de negociação - as cláusulas de segurança são requisitos mínimos, não pontos de negociação em contratos L2/L3.
+A organização deve manter um modelo contratual padrão com cláusulas de segurança validadas juridicamente, actualizado anualmente ou após alterações regulatórias relevantes. O modelo deve ser disponibilizado a Procurement e Jurídico como referência de negociação; nos contratos L2/L3, as cláusulas de segurança são requisitos mínimos e não se negoceiam.
 
 ### 4.4 Subcontratantes de dados pessoais (RGPD, art. 28.º) {#44-subcontratantes-de-dados-pessoais-rgpd-art-28}
 
@@ -136,7 +136,7 @@ O acesso a sistemas da organização é **bloqueado até conclusão de todas as 
 
 ## 6. Monitorização de conformidade de fornecedores activos {#6-monitorização-de-conformidade-de-fornecedores-activos}
 
-A relação contratual não termina com a assinatura - os fornecedores activos com acesso técnico devem ser monitorizados continuamente:
+Depois da assinatura, os fornecedores activos com acesso técnico devem ser monitorizados continuamente:
 
 ### 6.1 Indicadores de conformidade a monitorizar {#61-indicadores-de-conformidade-a-monitorizar}
 
@@ -180,7 +180,7 @@ O offboarding de um contractor ou a rescisão de um contrato com fornecedor deve
 
 | Tipo de saída | Prazo máximo para revogação de acessos |
 |---|---|
-| Saída planeada (fim de contrato) | No próprio dia de terminus |
+| Saída planeada (fim de contrato) | No próprio dia do termo |
 | Saída não planeada (rescisão imediata) | ≤ 2 horas após decisão |
 | Rescisão por causa de segurança | Imediato - revogação prioritária antes de qualquer outro procedimento |
 
@@ -221,23 +221,23 @@ Estes prazos de retenção são escolha do Manual; prevalece o regime aplicável
 
 ## 10. Anexo — Cláusulas específicas para fornecedores de serviços de IA {#anexo-ai-providers}
 
-Quando o fornecedor é um **fornecedor de serviços de IA** — fornecedor de modelos de IA (fornecedor comercial de modelos, repositório público de modelos ou o equivalente *self-hosted*), o conjunto de cláusulas contratuais previstas na secção 4 é estendido com seis cláusulas específicas. Não substituem nenhuma das anteriores — adicionam disciplina à fatia AI.
+Quando o fornecedor é um **fornecedor de serviços de IA**, isto é, de modelos de IA (fornecedor comercial de modelos, repositório público de modelos ou o equivalente *self-hosted*), as cláusulas contratuais da secção 4 são estendidas com seis cláusulas específicas, que se somam às anteriores.
 
 ### 10.1 *Data retention* e *training opt-out* {#101-data-retention-e-training-opt-out}
 
 - Política de retenção do fornecedor de serviços de IA explicitada: durante quanto tempo dados enviados são retidos; em que sistemas; com que controlos de acesso.
-- *Training opt-out* contratualizado quando aplicável — preferência por **zero retention** para dados sensíveis (PII, código proprietário, segredos potencialmente expostos em prompts).
+- *Training opt-out* contratualizado quando aplicável, com preferência por **zero retention** para dados sensíveis (PII, código proprietário, segredos potencialmente expostos em prompts).
 - Quando o fornecedor de serviços de IA tem *training* "opt-out por defeito", essa garantia é declarada na ficha de aprovação (cross-link [`DEP-014`](/sbd-toe/sbd-manual/dependencias-sbom-sca/addon/catalogo-requisitos-dependencias#dep-014)).
 
 ### 10.2 Localização de processamento {#102-localização-de-processamento}
 
 - Documentar onde os dados são processados (região, centro de dados, jurisdição).
-- Conformidade com **RGPD Art. 44–49** quando há dados pessoais — *Standard Contractual Clauses* (SCCs), *Adequacy Decision*, ou outro mecanismo válido.
+- Conformidade com **RGPD Art. 44–49** quando há dados pessoais: *Standard Contractual Clauses* (SCCs), *Adequacy Decision*, ou outro mecanismo válido.
 - Cláusulas específicas para *international transfers* quando os dados saem do EEA.
 
 ### 10.3 *Audit rights* {#103-audit-rights}
 
-- Direito contratual a aceder a *logs* de inferência ou equivalente quando exigido (típico em L3 e em sistemas regulados — DORA Art. 30(3)(e), AI Act, art. 26.º, n.º 6).
+- Direito contratual a aceder a *logs* de inferência ou equivalente quando exigido (típico em L3 e em sistemas regulados: DORA Art. 30(3)(e), AI Act, art. 26.º, n.º 6).
 - Em alternativa, *audit reports* periódicos (SOC 2 Type II, certificação ISO/IEC 42001, declaração UE de conformidade do Art. 47 quando o sistema fornecido é de risco elevado, ou documentação do Art. 53/Anexo XII quando GPAI).
 
 ### 10.4 SLA de notificação prévia {#104-sla-de-notificação-prévia}
@@ -261,7 +261,7 @@ Quando o fornecedor é um **fornecedor de serviços de IA** — fornecedor de mo
 ### 10.7 Operacionalização {#107-operacionalização}
 
 - O fornecedor de serviços de IA entra na **lista aprovada [`DEP-014`](/sbd-toe/sbd-manual/dependencias-sbom-sca/addon/catalogo-requisitos-dependencias#dep-014)** apenas após validação das cláusulas 10.1 a 10.6 (proporcional ao nível de risco).
-- Cláusulas críticas registadas na ficha do fornecedor de serviços de IA; revisão calendarizada das cláusulas do fornecedor de serviços de IA — objecto distinto da reavaliação geral de fornecedores (secção 6) — conforme o nível de risco (L1 anual; L2 semestral; L3 trimestral).
+- Cláusulas críticas registadas na ficha do fornecedor de serviços de IA; revisão calendarizada das cláusulas do fornecedor de serviços de IA (objecto distinto da reavaliação geral de fornecedores, secção 6), conforme o nível de risco (L1 anual; L2 semestral; L3 trimestral).
 - Detalhe operacional completo em [Política 39 — AI BOM e Supply Chain](./policy-ai-bom-supply-chain) e no Cap. 14 US "Contratação de provedores AI".
 
 | Cláusula | L1 | L2 | L3 |
@@ -277,7 +277,7 @@ Quando o fornecedor é um **fornecedor de serviços de IA** — fornecedor de mo
 
 ## 11. Revisão e auditoria desta política {#11-revisão-e-auditoria-desta-política}
 
-Esta política deve ser **revista anualmente** ou após qualquer um dos seguintes eventos:
+Esta política deve ser revista anualmente ou após qualquer um dos seguintes eventos:
 
 - Incidente de segurança envolvendo um fornecedor ou contractor
 - Alteração regulatória que modifique obrigações de due diligence ou notificação (ex: DORA, NIS2, RGPD)

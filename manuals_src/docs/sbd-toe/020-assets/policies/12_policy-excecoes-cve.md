@@ -13,14 +13,14 @@ sidebar_position: 12
 
 Esta política define os requisitos para a **formalização, aprovação, controlo e reavaliação de exceções a vulnerabilidades conhecidas (CVEs)** detetadas em dependências de software.
 
-A existência de um CVE num componente utilizado não implica necessariamente exploitabilidade imediata - pode tratar-se de uma vulnerabilidade sem vetor de ataque acessível no contexto da aplicação, de um componente que não está exposto, ou de uma situação em que o fix disponível introduz regressões que inviabilizam a atualização imediata. Contudo, a ausência de exploitabilidade direta não dispensa a formalização: exceções não registadas são risco invisível.
+A existência de um CVE num componente utilizado não implica que a vulnerabilidade seja explorável de imediato: pode tratar-se de uma vulnerabilidade sem vetor de ataque acessível no contexto da aplicação, de um componente que não está exposto, ou de uma situação em que o fix disponível introduz regressões que inviabilizam a atualização imediata. Contudo, a ausência de exploitabilidade direta não dispensa a formalização: exceções não registadas são risco invisível.
 
 O objetivo desta política é garantir que:
 
 - Toda a exceção a um CVE é formalizada, aprovada por alçada adequada e rastreável
 - O controlo compensatório que justifica a aceitação é verificável e monitorizado
 - Os prazos de reavaliação são definidos por severidade e nível de criticidade da aplicação
-- Exceções expiradas ou inválidas são detetadas automaticamente e não persistem silenciosamente
+- Exceções expiradas ou inválidas são detetadas automaticamente e deixam de produzir efeito
 
 ---
 
@@ -32,7 +32,7 @@ Esta política aplica-se a todas as vulnerabilidades conhecidas (CVEs, GHSA, OSV
 - Componentes presentes em imagens de container
 - Módulos e providers em artefactos IaC quando sujeitos a SCA
 
-Não se aplica a vulnerabilidades de código próprio (SAST findings) - essas são cobertas pela Política de Gestão de Exceções de Segurança.
+Não se aplica a vulnerabilidades de código próprio (SAST findings), que são cobertas pela Política de Gestão de Exceções de Segurança.
 
 ---
 
@@ -48,7 +48,7 @@ Uma **exceção a CVE** é o registo formal que documenta a decisão de manter u
 A ausência de exploit público conhecido não é, por si só, justificação suficiente para uma exceção. É necessário demonstrar que o vetor de ataque não está acessível no contexto da aplicação, com evidência técnica verificável.
 :::
 
-Uma exceção não é uma dispensa permanente. É uma aceitação temporária de risco residual, com prazo e controlo compensatório.
+Uma exceção é uma aceitação temporária de risco residual, com prazo e controlo compensatório.
 
 ---
 
@@ -140,7 +140,7 @@ Quando o tipo de exceção é "Risk accepted", deve ser definido e verificado um
 | Runtime protection | RASP ou eBPF-based monitoring com deteção de tentativas de exploração |
 | Acesso restrito | Componente acessível apenas por utilizadores autenticados e autorizados, com MFA ativo |
 
-Os controlos compensatórios devem ser verificáveis - a sua eficácia deve poder ser demonstrada em auditoria.
+Os controlos compensatórios devem ser verificáveis, de forma que a sua eficácia possa ser demonstrada em auditoria.
 
 ---
 
@@ -183,7 +183,7 @@ O pipeline CI/CD deve verificar o estado das exceções ativas em cada build:
 
 ## 11. Revisão e auditoria desta política {#11-revisão-e-auditoria-desta-política}
 
-Esta política deve ser **revista anualmente** ou após qualquer um dos seguintes eventos:
+Esta política deve ser revista anualmente ou após qualquer um dos seguintes eventos:
 
 - Incidente com origem em CVE com exceção ativa (independentemente de expiração)
 - Alteração regulatória que imponha prazos mais restritivos

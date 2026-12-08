@@ -13,7 +13,7 @@ sidebar_position: 29
 
 Esta política define os requisitos para a **produção, formatação, centralização, retenção e protecção de logs** em aplicações e sistemas da organização.
 
-Logs são o registo primário do comportamento de um sistema - são a base de toda a investigação de incidentes, auditoria de conformidade e detecção de anomalias de segurança. Logs descentralizados, não normalizados ou sem garantias de integridade não cumprem este papel: são ruído, não evidência. A transição de logging ad-hoc para logging estruturado centralizado é uma mudança de paradigma - não de ferramenta.
+Os logs são o registo primário do comportamento de um sistema e a base da investigação de incidentes, da auditoria de conformidade e da detecção de anomalias de segurança. Logs descentralizados, não normalizados ou sem garantias de integridade não servem de evidência. Passar de logging ad-hoc a logging estruturado e centralizado muda a forma de trabalhar da equipa, e não apenas a ferramenta.
 
 O objetivo desta política é garantir que:
 
@@ -41,7 +41,7 @@ Esta política aplica-se a todos os sistemas em execução que produzam eventos 
 
 ### 3.1 Formato obrigatório {#31-formato-obrigatório}
 
-Em L2/L3, todos os logs devem ser produzidos em formato **JSON** (ou compatível com Elastic Common Schema - ECS), legível por máquina e processável sem parsing personalizado:
+Em L2/L3, todos os logs devem ser produzidos em formato **JSON** (ou compatível com o Elastic Common Schema, ECS), legível por máquina e processável sem parsing personalizado:
 
 - Sem logs em texto livre não estruturado em componentes críticos
 - Sem múltiplos formatos de log no mesmo sistema sem normalização na ingestão
@@ -107,7 +107,7 @@ O registo de dados sensíveis em logs de debug ou de erro expõe PII em sistemas
 
 | Requisito | L1 | L2 | L3 |
 |---|---|---|---|
-| Logs centralizados em sistema de logging (ELK, Loki, Splunk, etc.) | Recomendado | Obrigatório | Obrigatório |
+| Logs centralizados num sistema de logging | Recomendado | Obrigatório | Obrigatório |
 | Pipeline de ingestão com normalização de schema | Recomendado | Obrigatório | Obrigatório |
 | Correlação possível por `trace.id` entre serviços | Recomendado | Obrigatório | Obrigatório |
 | Integração com SIEM ou sistema central equivalente (`OPS-004`) | Não aplicável | Obrigatório | Obrigatório |
@@ -178,7 +178,7 @@ Se a destruição da chave vale juridicamente como apagamento é matéria do DPO
 
 ## 10. Revisão e auditoria desta política {#10-revisão-e-auditoria-desta-política}
 
-Esta política deve ser **revista anualmente** ou após qualquer um dos seguintes eventos:
+Esta política deve ser revista anualmente ou após qualquer um dos seguintes eventos:
 
 - Incidente em que logs insuficientes ou ausentes dificultaram a investigação
 - Exposição de PII ou dados sensíveis em logs

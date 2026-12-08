@@ -13,7 +13,7 @@ sidebar_position: 17
 
 Esta política define os requisitos de segurança aplicáveis ao **design, configuração e operação de pipelines de integração e entrega contínua (CI/CD)** para aplicações classificadas como L1, L2 ou L3.
 
-O pipeline CI/CD é um componente crítico da postura de segurança de uma organização: é o caminho pelo qual o código chega a produção. Um pipeline comprometido, mal configurado ou sem controlos adequados é equivalente a uma porta de serviço sem cadeado - pode ser usado para introduzir código malicioso, escalar privilégios, ou exfiltrar segredos sem que o processo de revisão de código seja relevante.
+O pipeline CI/CD é um componente crítico da postura de segurança de uma organização: é o caminho pelo qual o código chega a produção. Um pipeline comprometido, mal configurado ou sem controlos adequados pode ser usado para introduzir código malicioso, escalar privilégios ou exfiltrar segredos, contornando por completo a revisão de código.
 
 O objetivo desta política é garantir que:
 
@@ -103,7 +103,7 @@ O pipeline deve implementar separação física ou lógica entre ambientes (dese
 | Promoção a produção usa artefacto imutável do build (não rebuild) | Recomendado (o digest verificado é obrigatório: Política 25 §3) | Obrigatório | Obrigatório |
 | Rollback automático disponível em caso de falha de health check | Recomendado | Obrigatório | Obrigatório |
 
-A identidade que executa o deploy em produção deve ter permissões mínimas - o pipeline nunca deve ter acesso de escrita em infraestrutura de desenvolvimento e produção simultaneamente.
+A identidade que executa o deploy em produção deve ter permissões mínimas, e o pipeline nunca deve ter acesso de escrita em infraestrutura de desenvolvimento e produção simultaneamente.
 
 ---
 
@@ -133,7 +133,7 @@ Cada execução de pipeline deve ser rastreável:
 
 ## 9. Integridade do pipeline {#9-integridade-do-pipeline}
 
-O próprio pipeline é um vector de ataque - deve ser tratado com o mesmo rigor que o código de aplicação:
+O próprio pipeline é um vector de ataque e deve ser tratado com o mesmo rigor que o código de aplicação:
 
 - [ ] Dependências do pipeline (actions, plugins, steps externos) fixadas: em L1, a uma versão específica, sem `latest`; em L2/L3, por hash (ex: `uses: actions/checkout@<sha-do-commit>`)
 - [ ] Actions ou plugins externos avaliados antes de adoção (origem, manutenção, permissões requeridas)
@@ -168,7 +168,7 @@ O próprio pipeline é um vector de ataque - deve ser tratado com o mesmo rigor 
 
 ## 12. Revisão e auditoria desta política {#12-revisão-e-auditoria-desta-política}
 
-Esta política deve ser **revista anualmente** ou após qualquer um dos seguintes eventos:
+Esta política deve ser revista anualmente ou após qualquer um dos seguintes eventos:
 
 - Incidente com origem no pipeline (comprometimento, promoção de código vulnerável)
 - Adoção de nova plataforma de CI/CD

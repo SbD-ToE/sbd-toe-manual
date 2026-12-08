@@ -11,9 +11,9 @@ sidebar_position: 31
 
 ## 1. Objetivo {#1-objetivo}
 
-Esta política define os requisitos para a **gestão do ciclo de vida completo de alertas** - desde a configuração e classificação, passando pelo SLA de resposta e escalonamento, até à calibração e eliminação de alertas que não cumprem o seu propósito.
+Esta política define os requisitos para a **gestão do ciclo de vida completo de alertas**, desde a configuração e classificação, passando pelo SLA de resposta e escalonamento, até à calibração e eliminação de alertas que não cumprem o seu propósito.
 
-Um alerta sem prazo de resposta é apenas ruído. Um sistema com centenas de alertas activos que ninguém responde está pior do que um sistema sem alertas - criou a ilusão de monitorização sem a substância. A fadiga de alertas (alert fatigue) contribui para que incidentes passem sem deteção, porque os alertas relevantes se perdem entre os restantes. A gestão eficaz de alertas é uma prática disciplinada de signal/noise ratio, não de acumulação de regras.
+Um alerta precisa de um prazo de resposta para ter efeito. Um sistema com centenas de alertas activos a que ninguém responde dá a aparência de monitorização sem a garantir. A fadiga de alertas (alert fatigue) contribui para que incidentes passem sem deteção, porque os alertas relevantes se perdem entre os restantes. A gestão de alertas procura manter alta a proporção entre sinal e ruído, em vez de acumular regras.
 
 O objetivo desta política é garantir que:
 
@@ -47,9 +47,9 @@ Todos os alertas devem ser classificados por severidade, que determina o SLA de 
 
 | Severidade | Critério | SLA de primeira resposta | Canal |
 |---|---|---|---|
-| **P1 - Critical** | Impacto imediato em produção ou comprometimento de segurança confirmado | ≤ 5 minutos | PagerDuty/OpsGenie (ligação) + Slack |
-| **P2 - High** | Impacto significativo em produção ou anomalia de segurança de alta severidade | ≤ 15 minutos | PagerDuty/OpsGenie + Slack |
-| **P3 - Medium** | Degradação de serviço ou anomalia que requer atenção mas não causa impacto imediato | ≤ 60 minutos | Slack + ticket |
+| **P1 - Critical** | Impacto imediato em produção ou comprometimento de segurança confirmado | ≤ 5 minutos | Ferramenta de on-call (chamada) + canal de chat |
+| **P2 - High** | Impacto significativo em produção ou anomalia de segurança de alta severidade | ≤ 15 minutos | Ferramenta de on-call + canal de chat |
+| **P3 - Medium** | Degradação de serviço ou anomalia que requer atenção mas não causa impacto imediato | ≤ 60 minutos | Canal de chat + ticket |
 | **P4 - Low** | Evento informativo com potencial de degradação se ignorado | ≤ 4 horas (horário laboral) | Ticket |
 
 A classificação por severidade é obrigatória em todos os níveis. Os SLAs desta tabela são obrigatórios em L2/L3, onde existe on-call (§7). Em L1, sem on-call, a equipa define o seu SLA de primeira resposta em horário laboral e regista-o.
@@ -111,7 +111,7 @@ Se as métricas de qualidade piorarem sistematicamente:
 
 - [ ] Revisão de thresholds dos alertas com maior taxa de falsos positivos
 - [ ] Suspensão de alertas com TVP < 30% até recalibração
-- [ ] Aggregation de alertas correlacionados num único evento
+- [ ] Agregação de alertas correlacionados num único evento
 - [ ] Remoção de alertas que nunca originaram acção em 90 dias
 
 ---
@@ -156,7 +156,7 @@ A revisão deve resultar em:
 
 ## 10. Revisão e auditoria desta política {#10-revisão-e-auditoria-desta-política}
 
-Esta política deve ser **revista anualmente** ou após qualquer um dos seguintes eventos:
+Esta política deve ser revista anualmente ou após qualquer um dos seguintes eventos:
 
 - Incidente em que o alerta não foi respondido dentro do SLA
 - Período com fadiga de alertas documentada (TVP < 50% durante > 30 dias)

@@ -13,11 +13,11 @@ sidebar_position: 21
 
 Esta política define os requisitos de segurança aplicáveis ao **design, validação, execução e manutenção de Infraestrutura como Código (IaC)** em todos os ambientes geridos pela organização.
 
-O IaC define a base onde o software corre - um erro de configuração em IaC não é um bug de aplicação: é uma vulnerabilidade de infraestrutura com potencial impacto em todos os sistemas que a partilham. Grupos de segurança permissivos, IAM roles com acesso excessivo, buckets públicos, encriptação desactivada - todos estes erros são recorrentes em IaC não revisada e têm consequências proporcionalmente mais graves do que a maioria das vulnerabilidades de código.
+O IaC define a base onde o software corre, e um erro de configuração em IaC é uma vulnerabilidade de infraestrutura com potencial impacto em todos os sistemas que a partilham. Grupos de segurança permissivos, IAM roles com acesso excessivo, buckets públicos e encriptação desactivada são erros recorrentes em IaC sem revisão.
 
 O objetivo desta política é garantir que:
 
-- O IaC é tratado como software crítico: revisado, testado, assinado e auditado
+- O IaC é tratado como software crítico: revisto, testado, assinado e auditado
 - Configurações inseguras são detetadas automaticamente antes de qualquer apply
 - Policy-as-code impõe guardrails que não dependem de revisão humana individual
 - Alterações manuais ao estado real da infraestrutura (drift) são detetadas e corrigidas
@@ -37,7 +37,7 @@ Esta política aplica-se a toda a infraestrutura definida como código, independ
 |---|---|
 | **IaC como código** | Versionado, revisto, testado e auditado com o mesmo rigor que código de aplicação |
 | **Princípio do mínimo privilégio** | IAM roles e políticas com permissões mínimas para a função; sem wildcards em prod |
-| **Separação de ambientes** | Environments segregados com estado separado e credenciais distintas; sem referências cruzadas entre backends |
+| **Separação de ambientes** | Ambientes segregados, com estado separado e credenciais distintas; sem referências cruzadas entre backends |
 | **Imutabilidade de infraestrutura** | Alterações via pipeline - não manual; alterações manuais são drift e devem ser revertidas |
 | **Fail secure** | Configurações por defeito são as mais restritivas; permissões explícitas para o necessário |
 | **Sem hardcodes** | Segredos, IPs e referências sensíveis nunca hardcoded; passados como variáveis ou via cofre |
@@ -96,7 +96,7 @@ Módulos IaC de fontes externas (ex: Terraform Registry, GitHub público) devem 
 - [ ] Origem verificada (maintainer reconhecido, repositório activo)
 - [ ] Sem vulnerabilidades conhecidas na versão a adoptar
 - [ ] Licença compatível
-- [ ] Versão fixada (pinning) - sem uso de `latest` ou ranges em prod
+- [ ] Versão fixada (pinning), sem `latest` nem ranges em produção
 
 ### 6.2 Catálogo interno de módulos aprovados {#62-catálogo-interno-de-módulos-aprovados}
 
@@ -106,7 +106,7 @@ Em L2/L3, a organização deve manter um catálogo de módulos IaC internos apro
 - [ ] Módulos com outputs documentados e tipados
 - [ ] Aprovação formal antes de publicação (AppSec Engineer + DevOps/SRE); a publicação de uma versão de um módulo partilhado é classe sensível e fica sempre em apetite AP1 ([«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis))
 - [ ] Módulos novos ou alterados sujeitos a revisão e scanning antes de publicação
-- [ ] Projetos referenciam módulos do catálogo interno - não cópias locais
+- [ ] Os projetos referenciam módulos do catálogo interno, e não cópias locais
 - [ ] Em L3, revisão periódica formal dos módulos e templates, com data, responsável e findings, e retirada dos módulos obsoletos ou vulneráveis (`IAC-013`)
 
 ---
@@ -192,10 +192,10 @@ Em L2 e L3, para qualquer recurso provisionado deve ser possível identificar o 
 
 ## 12. Revisão e auditoria desta política {#12-revisão-e-auditoria-desta-política}
 
-Esta política deve ser **revista anualmente** ou após qualquer um dos seguintes eventos:
+Esta política deve ser revista anualmente ou após qualquer um dos seguintes eventos:
 
 - Incidente com origem em configuração IaC insegura ou drift não detectado
-- Adoção de nova ferramenta IaC ou nova cloud provider
+- Adoção de nova ferramenta IaC ou de novo fornecedor de cloud
 - Alteração das ferramentas de scanning ou policy-as-code
 
 ---

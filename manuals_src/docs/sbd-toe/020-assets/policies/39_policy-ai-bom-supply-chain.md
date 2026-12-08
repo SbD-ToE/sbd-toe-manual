@@ -11,13 +11,13 @@ sidebar_position: 39
 
 ## 1. Objetivo {#1-objetivo}
 
-Esta política define como **modelos AI**, **datasets**, **MCP servers/tools** e **prompts embebidos** são tratados como cadeia de fornecimento auditável — com inventário versionado, formato standardizado (preferencialmente CycloneDX 1.6 `ml-bom`), versão fixa por *build*, lista de fornecedores de serviços de IA aprovados, e processo de resposta a incidentes *upstream*.
+Esta política define como **modelos AI**, **datasets**, **MCP servers/tools** e **prompts embebidos** são tratados como cadeia de fornecimento auditável, com inventário versionado, formato standardizado (preferencialmente CycloneDX 1.6 `ml-bom`), versão fixa por *build*, lista de fornecedores de serviços de IA aprovados, e processo de resposta a incidentes *upstream*.
 
-Operacionaliza os requisitos [`DEP-011`](/sbd-toe/sbd-manual/dependencias-sbom-sca/addon/catalogo-requisitos-dependencias#dep-011), [`DEP-012`](/sbd-toe/sbd-manual/dependencias-sbom-sca/addon/catalogo-requisitos-dependencias#dep-012), [`DEP-013`](/sbd-toe/sbd-manual/dependencias-sbom-sca/addon/catalogo-requisitos-dependencias#dep-013) e [`DEP-014`](/sbd-toe/sbd-manual/dependencias-sbom-sca/addon/catalogo-requisitos-dependencias#dep-014) do Cap. 05 e complementa a [Política 10 — Dependências](./policy-dependencias) (anexo *Fornecedores de serviços de IA*) e a [Política 11 — SBOM](./policy-sbom) (anexo *AI BOM*). Existe como política autónoma — em vez de secção de uma das anteriores — porque o ciclo de vida e os riscos são suficientemente distintos para justificar tratamento próprio, à imagem do que o NIST faz separando o AI RMF do CSF.
+Operacionaliza os requisitos [`DEP-011`](/sbd-toe/sbd-manual/dependencias-sbom-sca/addon/catalogo-requisitos-dependencias#dep-011), [`DEP-012`](/sbd-toe/sbd-manual/dependencias-sbom-sca/addon/catalogo-requisitos-dependencias#dep-012), [`DEP-013`](/sbd-toe/sbd-manual/dependencias-sbom-sca/addon/catalogo-requisitos-dependencias#dep-013) e [`DEP-014`](/sbd-toe/sbd-manual/dependencias-sbom-sca/addon/catalogo-requisitos-dependencias#dep-014) do Cap. 05 e complementa a [Política 10 — Dependências](./policy-dependencias) (anexo *Fornecedores de serviços de IA*) e a [Política 11 — SBOM](./policy-sbom) (anexo *AI BOM*). É uma política autónoma porque o ciclo de vida e os riscos destes componentes são suficientemente distintos para justificar tratamento próprio, à semelhança da separação que o NIST faz entre o AI RMF e o CSF.
 
 ## 2. Âmbito {#2-âmbito}
 
-Esta política aplica-se a **qualquer sistema** que use componentes AI em desenvolvimento, *staging* ou produção, incluindo:
+Esta política aplica-se a qualquer sistema que use componentes AI em desenvolvimento, *staging* ou produção, incluindo:
 
 - Modelos AI consumidos via fornecedor de serviços de IA externo (Anthropic, OpenAI, Google, Mistral, Cohere) ou *self-hosted* (HuggingFace, vLLM, Ollama)
 - Datasets usados para *training*, *fine-tuning* ou avaliação
@@ -30,10 +30,10 @@ Não está no âmbito:
 
 ## 3. Princípio fundamental: AI é supply chain {#3-princípio-fundamental-ai-é-supply-chain}
 
-Tudo o que aprende-se nos últimos quinze anos sobre cadeia de fornecimento de software aplica-se às dependências AI — com especialização. Versão *pinned*, hash auditável, fornecedor de serviços de IA aprovado, mecanismo de actualização visível, plano de resposta a incidentes *upstream*. A diferença é que os *attack vectors* têm nomes distintos (`AML.T0019` Publish Poisoned Datasets, `AML.T0109` Supply Chain Rug Pull, `AML.T0110` AI Agent Tool Poisoning) e os artefactos são opacos (não conseguimos `npm audit` sobre um modelo).
+O que se aprendeu nos últimos quinze anos sobre a cadeia de fornecimento de software aplica-se às dependências AI, com adaptações: versão *pinned*, hash auditável, fornecedor de serviços de IA aprovado, mecanismo de actualização visível e plano de resposta a incidentes *upstream*. A diferença está nos *attack vectors*, que têm nomes próprios (`AML.T0019` Publish Poisoned Datasets, `AML.T0109` Supply Chain Rug Pull, `AML.T0110` AI Agent Tool Poisoning) e na opacidade dos artefactos (não há um `npm audit` para um modelo).
 
 :::warning
-Operar em produção com modelo AI referenciado por `latest` (ou range, ou alias dinâmico) é o equivalente a operar com `npm install` sem *lockfile* — apenas com superfície de impacto maior e janela de detecção menor. Esta prática é proibida em qualquer nível de criticidade.
+Operar em produção com modelo AI referenciado por `latest` (ou range, ou alias dinâmico) é o equivalente a operar com `npm install` sem *lockfile*, com uma superfície de impacto maior e uma janela de detecção menor. Esta prática é proibida em qualquer nível de criticidade.
 :::
 
 ## 4. AI BOM — formato e conteúdo mínimo {#4-ai-bom--formato-e-conteúdo-mínimo}
@@ -53,7 +53,7 @@ Em L1, quando o sistema tem componentes AI, basta uma lista declarada e versiona
 
 ## 5. Version *pinning* — regras operacionais {#5-version-pinning--regras-operacionais}
 
-- **Modelos AI**: versão fixa explícita com hash quando o fornecedor de serviços de IA o exponha — ex.: `claude-opus-4-7@2026-05-20#sha:…`. Ranges semver, *aliases* dinâmicos (`latest`, `stable`, `production`) e referências sem versão são **proibidos** em qualquer ambiente além de exploratório ([`DEP-013`](/sbd-toe/sbd-manual/dependencias-sbom-sca/addon/catalogo-requisitos-dependencias#dep-013)).
+- **Modelos AI**: versão fixa explícita com hash quando o fornecedor de serviços de IA o exponha — ex.: `claude-opus-4-7@2026-05-20#sha:…`. Ranges semver, *aliases* dinâmicos (`latest`, `stable`, `production`) e referências sem versão são proibidos em qualquer ambiente além de exploratório ([`DEP-013`](/sbd-toe/sbd-manual/dependencias-sbom-sca/addon/catalogo-requisitos-dependencias#dep-013)).
 - **Datasets**: versão imutável, ou snapshot referenciado por hash. Datasets que evoluem continuamente exigem snapshot por *release*.
 - **MCP servers/tools**: versão fixa do pacote npm/pip/binary. Tools dinamicamente descobertas em runtime só são aceites em A0-A1 e fora de produção.
 - **Prompts**: versão = commit SHA do repositório onde vivem.
@@ -72,7 +72,7 @@ A organização mantém em VCS uma **lista versionada de fornecedores de serviç
 - `contract_ref` (referência ao contrato vigente; ver Cap. 14)
 - Cláusulas críticas declaradas: *data retention*, *training opt-out*, *localização*, *audit rights*, *notification of breaking changes*
 - Conformidade declarada: AI Act art. 53.º (e art. 55.º, se o modelo tiver risco sistémico) quando GPAI; RGPD Art. 28 + 44–49 (quando dados pessoais)
-- `effective_until` — sem aprovações "para sempre"
+- `effective_until`, sem aprovações por tempo indeterminado
 
 Adicionar um fornecedor de serviços de IA exige avaliação técnica (`appsec`), revisão contratual (`grc` + Legal) e aprovação, com a profundidade e a obrigatoriedade do nível de risco (§8): em L1, onde a lista aprovada é recomendada (`DEP-014`), esta avaliação é também recomendada. Remover um fornecedor de serviços de IA da lista exige plano de migração documentado quando o fornecedor de serviços de IA está em uso operacional.
 
@@ -111,12 +111,12 @@ Os mesmos *runbooks* IR que usa-se para CVE em dependências aplicam-se a incide
 
 ## 10. Anti-padrões {#10-anti-padrões}
 
-- ❌ `model: latest` em qualquer ambiente não-exploratório — viola DEP-013 e abre porta a `AML.T0109`.
-- ❌ AI BOM em formato proprietário ilegível para o *pipeline* de governança — perde-se a portabilidade que é o valor do BOM.
-- ❌ Fornecedor de serviços de IA em uso sem entrada na lista aprovada — *shadow AI*; incidente operacional.
-- ❌ Mudança de versão maior sem nova *eval* nem *threat review* — perde-se a evidência que sustentava o nível de autonomia declarado.
-- ❌ Dataset "público" usado sem snapshot — ataque típico `AML.T0019` (dataset alterado entre uso e auditoria).
-- ❌ Lista de fornecedores de serviços de IA que cresce mas nunca encolhe — fornecedores de serviços de IA descontinuados acumulam-se como *cruft* contratual.
+- ❌ `model: latest` em qualquer ambiente não-exploratório, o que viola o DEP-013 e abre a porta a `AML.T0109`.
+- ❌ AI BOM em formato proprietário ilegível para o *pipeline* de governação, o que faz perder a portabilidade que dá valor ao BOM.
+- ❌ Fornecedor de serviços de IA em uso sem entrada na lista aprovada: é *shadow AI* e trata-se como incidente operacional.
+- ❌ Mudança de versão maior sem nova *eval* nem *threat review*, o que faz perder a evidência que sustentava o nível de autonomia declarado.
+- ❌ Dataset "público" usado sem snapshot, exposto ao ataque típico `AML.T0019` (dataset alterado entre o uso e a auditoria).
+- ❌ Lista de fornecedores de serviços de IA que cresce mas nunca encolhe, em que os fornecedores descontinuados se acumulam como compromissos contratuais sem uso.
 
 ## 11. Gestão de excepções {#11-gestão-de-excepções}
 
@@ -128,7 +128,7 @@ Excepções a esta política seguem o processo formal do Cap. 14 e da [Política
 
 ## 12. Revisão e auditoria desta política {#12-revisão-e-auditoria-desta-política}
 
-Esta política deve ser **revista semestralmente** dada a rápida evolução do ecossistema de modelos e fornecedores de serviços de IA, ou após qualquer um dos seguintes eventos:
+Esta política deve ser revista semestralmente, dada a rápida evolução do ecossistema de modelos e fornecedores de serviços de IA, ou após qualquer um dos seguintes eventos:
 
 - Incidente em supply chain AI (qualquer classe da secção 7)
 - Publicação de nova versão da especificação CycloneDX `ml-bom` ou SPDX AI

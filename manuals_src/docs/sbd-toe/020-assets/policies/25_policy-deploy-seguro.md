@@ -18,7 +18,7 @@ O deploy é o momento em que o risco acumulado durante o desenvolvimento chega a
 O objetivo desta política é garantir que:
 
 - Apenas artefactos assinados ou com hash verificado (§3) são promovidos a produção
-- O deploy é um acto deliberado com aprovação registada, não uma promoção automática implícita
+- O deploy é um acto deliberado, com aprovação registada
 - Estratégias de rollout progressivo reduzem o raio de impacto de regressões não detetadas
 - O rollback é automatizado ou pode ser executado em tempo mínimo
 - A rastreabilidade commit→pipeline→artefacto→deploy é verificável em auditoria
@@ -48,7 +48,7 @@ Antes de iniciar qualquer deploy em staging ou produção, o pipeline deve verif
 | Gate de segurança pré-release com resultado APROVADO | Obrigatório | Obrigatório | Obrigatório |
 
 :::warning
-Um artefacto reconstruído a partir do mesmo código não é equivalente ao artefacto que passou pelos testes - dependências podem ter mudado, variáveis de ambiente de build podem diferir. O deploy identifica sempre o artefacto pelo seu digest; em L2 e L3 usa obrigatoriamente o artefacto original testado, e em L1 isso é recomendado (tabela acima).
+Um artefacto reconstruído a partir do mesmo código não é equivalente ao artefacto que passou pelos testes, porque as dependências podem ter mudado e as variáveis de ambiente de build podem diferir. O deploy identifica sempre o artefacto pelo seu digest; em L2 e L3 usa obrigatoriamente o artefacto original testado, e em L1 isso é recomendado (tabela acima).
 :::
 
 ---
@@ -76,7 +76,7 @@ A aprovação por deploy aplica-se no apetite AP1. Em AP2, a aprovação é a da
 
 Ferramentas de automação podem executar deploys, mas não podem autorizar acções irreversíveis sem aprovação humana prévia registada:
 
-- O pipeline executa mecanicamente o que foi aprovado - não decide
+- O pipeline executa o que foi aprovado e não toma a decisão
 - A aprovação deve preceder sempre a execução em produção; em staging, só é dispensada nas condições do ponto seguinte
 - Deploys automáticos sem aprovação humana são permitidos em ambientes de desenvolvimento e, quando os gates passam e o staging não tem dados de produção, também em staging
 - Um deploy que o *rollback* automático testado desfaz não é irreversível para este efeito; em apetite AP3, segue a §4 ([«Apetite», classes sensíveis](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis))
@@ -118,7 +118,7 @@ Se um critério de promoção falhar durante o rollout:
 
 O ambiente de produção deve estar estritamente separado dos ambientes de teste e staging:
 
-- [ ] Credenciais de produção distintas das de staging - sem partilha de service accounts
+- [ ] Credenciais de produção distintas das de staging, sem partilha de service accounts
 - [ ] Dados de produção nunca copiados para staging sem anonimização
 - [ ] Testes funcionais em staging com dados sintéticos ou anonimizados
 - [ ] Sem acesso de escrita ao ambiente de produção a partir de jobs de teste
@@ -180,10 +180,10 @@ Em L2/L3, funcionalidades de risco podem ser activadas de forma controlada via f
 
 ## 11. Revisão e auditoria desta política {#11-revisão-e-auditoria-desta-política}
 
-Esta política deve ser **revista anualmente** ou após qualquer um dos seguintes eventos:
+Esta política deve ser revista anualmente ou após qualquer um dos seguintes eventos:
 
 - Incidente causado por deploy de artefacto não verificado ou sem aprovação formal
-- Alteração da plataforma de orchestração ou da estratégia de rollout
+- Alteração da plataforma de orquestração ou da estratégia de rollout
 - Incidente de exposição de segredos durante o processo de deploy
 
 ---

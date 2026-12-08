@@ -13,7 +13,7 @@ sidebar_position: 10
 
 Esta política define os requisitos para a **gestão segura de dependências externas** em projetos de software desenvolvidos ou operados pela organização.
 
-Toda a dependência externa é uma extensão da superfície de ataque da aplicação. Componentes de terceiros podem introduzir vulnerabilidades conhecidas, licenças incompatíveis, origens não verificadas ou código abandonado. Sem uma política de gestão formal, as dependências acumulam-se sem auditoria, os CVEs propagam-se silenciosamente e o risco de supply chain cresce de forma invisível.
+Toda a dependência externa é uma extensão da superfície de ataque da aplicação. Componentes de terceiros podem introduzir vulnerabilidades conhecidas, licenças incompatíveis, origens não verificadas ou código abandonado. Sem uma política de gestão formal, as dependências acumulam-se sem auditoria e os CVEs propagam-se sem que a equipa dê por eles.
 
 O objetivo desta política é garantir que:
 
@@ -93,7 +93,7 @@ Todas as dependências devem ser fixadas a versões específicas (pinning) de fo
 
 ## 5. Proibição de bibliotecas locais {#5-proibição-de-bibliotecas-locais}
 
-A cópia de bibliotecas diretamente para o repositório (fora de package manager) é **proibida** sem exceção formal aprovada. Inclui:
+A cópia de bibliotecas diretamente para o repositório (fora de package manager) é proibida sem exceção formal aprovada. Inclui:
 
 - Ficheiros `.js`, `.min.js` copiados para `vendor/`, `static/` ou equivalente
 - Arquivos `.jar`, `.dll`, `.so`, `.dylib` incluídos diretamente no repositório
@@ -209,20 +209,20 @@ A auditoria deve cobrir:
 
 ## 12. Anexo — Fornecedores de serviços de IA como dependência de fornecimento {#12-anexo--fornecedores-de-serviços-de-ia-como-dependência-de-fornecimento}
 
-Modelos AI consumidos via fornecedor de serviços de IA externo (fornecedores comerciais de modelos) ou *self-hosted* (modelos de repositórios públicos servidos num *runtime* de inferência próprio) são **dependências de fornecimento** com particularidades — versão pode mudar comportamento sem mudar tag visível, artefacto é opaco, ataque típico tem nome próprio (`AML.T0109` Supply Chain Rug Pull). Aplicam-se aqui:
+Modelos AI consumidos via fornecedor de serviços de IA externo (fornecedores comerciais de modelos) ou *self-hosted* (modelos de repositórios públicos servidos num *runtime* de inferência próprio) são dependências de fornecimento com particularidades: a versão pode mudar o comportamento sem mudar a tag visível, o artefacto é opaco e o ataque típico tem nome próprio (`AML.T0109` Supply Chain Rug Pull). Aplicam-se aqui:
 
-- **Critérios de aprovação** (secção 3 alargada): adicionalmente avaliamos *data retention*, *training opt-out*, localização de processamento (RGPD Art. 44–49 quando aplicável), AI Act art. 53.º (e art. 55.º, se o modelo tiver risco sistémico) quando GPAI, SLA de notificação de mudanças de versão, *audit rights* contratualizados.
+- **Critérios de aprovação** (secção 3 alargada): avaliam-se também *data retention*, *training opt-out*, localização de processamento (RGPD Art. 44–49 quando aplicável), AI Act art. 53.º (e art. 55.º, se o modelo tiver risco sistémico) quando GPAI, SLA de notificação de mudanças de versão, *audit rights* contratualizados.
 - **Pinning de versões** (secção 4 alargada): proibido `latest`/range/alias dinâmico em modelos AI; cross-link `DEP-013`.
-- **SCA estendido** (secção 7 alargada): para componentes AI usamos AI BOM (CycloneDX 1.6 `ml-bom`) gerado por *build* — ver [Política 11 §11](./policy-sbom#11-anexo--ai-bom-bill-of-materials-para-componentes-ai) e [Política 39 — AI BOM e Supply Chain](./policy-ai-bom-supply-chain).
+- **SCA estendido** (secção 7 alargada): para componentes AI, usa-se um AI BOM (CycloneDX 1.6 `ml-bom`) gerado por *build* (ver [Política 11 §11](./policy-sbom#11-anexo--ai-bom-bill-of-materials-para-componentes-ai) e [Política 39 — AI BOM e Supply Chain](./policy-ai-bom-supply-chain)).
 - **Resposta a incidentes *upstream***: mesma triagem da secção 8 alargada com classes `AML.T0010` / `AML.T0019` / `AML.T0109` / `AML.T0110` e LLM03-2025.
 
-A operacionalização detalhada destes pontos vive em [Política 39 — AI BOM e Supply Chain](./policy-ai-bom-supply-chain). Esta política mantém-se como referência para o caso geral; a Política 39 especializa-se na fatia AI.
+A operacionalização detalhada destes pontos está na [Política 39 — AI BOM e Supply Chain](./policy-ai-bom-supply-chain). Esta política é a referência para o caso geral, e a Política 39 trata das particularidades dos componentes AI.
 
 ---
 
 ## 13. Revisão e auditoria desta política {#13-revisão-e-auditoria-desta-política}
 
-Esta política deve ser **revista anualmente** ou após qualquer um dos seguintes eventos:
+Esta política deve ser revista anualmente ou após qualquer um dos seguintes eventos:
 
 - Incidente com origem em dependência vulnerável não detetada
 - Alteração significativa no ecossistema de package managers utilizado

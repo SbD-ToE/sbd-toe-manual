@@ -13,7 +13,7 @@ sidebar_position: 37
 
 Esta política define os requisitos para o **programa de formação e capacitação em segurança** da organização, cobrindo o onboarding de novos colaboradores, os trilhos formativos contínuos por perfil e nível de risco, o programa de Security Champions, os exercícios práticos e os mecanismos de avaliação de eficácia.
 
-Políticas, ferramentas e processos de segurança são ineficazes sem as pessoas que os operam. A formação em segurança não é um exercício de compliance anual - é o mecanismo que transforma prescrições técnicas em prática operacional diária. Um developer que compreende as implicações de segurança das decisões de código toma melhores decisões em cada pull request. Um DevOps que compreende o modelo de ameaça da sua infraestrutura configura-a de forma mais segura. Um Security Champion que tem autoridade, conhecimento e suporte institucional consegue disseminar e sustentar a cultura de segurança na sua equipa. Sem investimento deliberado em capacitação, o risco humano permanece o vector mais difícil de mitigar.
+As políticas, as ferramentas e os processos de segurança dependem das pessoas que os operam, e é a formação que leva as prescrições técnicas à prática de todos os dias. Um developer que compreende as implicações de segurança das suas decisões de código decide melhor em cada pull request, tal como um DevOps que conhece o modelo de ameaça da sua infraestrutura a configura de forma mais segura. Um Security Champion com autoridade, conhecimento e apoio institucional consegue difundir e manter a cultura de segurança na equipa.
 
 O objetivo desta política é garantir que:
 
@@ -82,9 +82,9 @@ Os trilhos formativos são o conjunto de módulos obrigatórios e opcionais reco
 
 Cada trilho formativo deve identificar explicitamente:
 
-- **Módulos obrigatórios**: condição de acesso a sistemas (onboarding) ou de manutenção de acesso (renovação anual)
-- **Módulos recomendados**: aprofundamento proporcional ao nível de risco e à função
-- **Módulos opcionais**: capacitação avançada voluntária ou para progressão para Security Champion
+- **Módulos obrigatórios:** condição de acesso a sistemas (onboarding) ou de manutenção de acesso (renovação anual)
+- **Módulos recomendados:** aprofundamento proporcional ao nível de risco e à função
+- **Módulos opcionais:** capacitação avançada voluntária ou para progressão para Security Champion
 
 ### 4.3 Formação contínua {#43-formação-contínua}
 
@@ -130,7 +130,7 @@ Os resultados dos exercícios devem ser registados com data, participantes, tipo
 
 ## 7. Actualização de conteúdos formativos {#7-actualização-de-conteúdos-formativos}
 
-Os trilhos formativos reflectem o estado da arte em determinado momento - sem actualização, tornam-se obsoletos e criam falsa confiança. Os conteúdos devem ser revistos:
+Os trilhos formativos reflectem o estado da arte de um dado momento e, sem actualização, ficam obsoletos e dão uma confiança infundada. Os conteúdos devem ser revistos:
 
 | Cadência | Âmbito |
 |---|---|
@@ -187,7 +187,7 @@ Em L3, a participação activa no programa de segurança deve ser reconhecida fo
 
 ## 11. Formação em agentes AI e tooling pervasivo (módulo obrigatório) {#11-formação-em-agentes-ai-e-tooling-pervasivo-módulo-obrigatório}
 
-Quando a organização adopta agentes AI com *tool-use* no SDLC (Política 38), todos os *roles* directamente envolvidos passam a ter formação mínima obrigatória sobre o tema. Não é formação optativa — é parte do *baseline* de competências, ao nível do que exige-se sobre OWASP Top 10 ou *secure coding* básico.
+Quando a organização adopta agentes AI com *tool-use* no SDLC (Política 38), todos os *roles* directamente envolvidos passam a ter formação mínima obrigatória sobre o tema. Esta formação faz parte das competências de base, ao mesmo nível do que se exige sobre o OWASP Top 10 ou o *secure coding* básico.
 
 ### 11.1 Cobertura mínima por *role* {#111-cobertura-mínima-por-role}
 
@@ -205,14 +205,14 @@ A cadência de actualização é a da [13-US-19](/sbd-toe/sbd-manual/formacao-on
 
 ### 11.2 Exercícios práticos recomendados {#112-exercícios-práticos-recomendados}
 
-- **Tabletop**: simulação de *off-policy action* em produção — quem dispara *kill-switch*, quem comunica, quem escala (cross-link Cap. 12 IRP).
-- **Hands-on**: exercício de revisão de PR com output GenAI — identificar padrões problemáticos.
-- **Red team**: tentar *prompt injection* contra um agente em sandbox; observar deteção em OPS-014.
-- **Exercício de mandate**: receber escopo realista, classificar nível A0–A4, escrever mandate.
+- **Tabletop:** simulação de uma *off-policy action* em produção, para treinar quem dispara o *kill-switch*, quem comunica e quem escala (ver o IRP do Cap. 12).
+- **Hands-on:** exercício de revisão de um PR com output GenAI, para identificar padrões problemáticos.
+- **Red team:** tentativa de *prompt injection* contra um agente em sandbox, observando a deteção em OPS-014.
+- **Exercício de mandate:** a partir de um âmbito realista, classificar o nível A0–A4 e escrever o mandate.
 
 ### 11.3 Onde aterra {#113-onde-aterra}
 
-Esta formação é parte do trilho do Cap. 13 ([addon 12 — Formação em Uso Seguro de IA e Tooling Pervasivo](/sbd-toe/sbd-manual/formacao-onboarding/addon/formacao-uso-seguro-ia-tooling)). Esta política torna-a **obrigatória** (em vez de recomendada) quando há agentes AI em A1+ no SDLC da organização.
+Esta formação é parte do trilho do Cap. 13 ([addon 12 — Formação em Uso Seguro de IA e Tooling Pervasivo](/sbd-toe/sbd-manual/formacao-onboarding/addon/formacao-uso-seguro-ia-tooling)). Esta política torna-a obrigatória quando há agentes AI em A1+ no SDLC da organização.
 
 ### 11.4 Proporcionalidade {#114-proporcionalidade}
 
@@ -226,7 +226,7 @@ Esta formação é parte do trilho do Cap. 13 ([addon 12 — Formação em Uso S
 
 ## 12. Revisão e auditoria desta política {#12-revisão-e-auditoria-desta-política}
 
-Esta política deve ser **revista anualmente** ou após qualquer um dos seguintes eventos:
+Esta política deve ser revista anualmente ou após qualquer um dos seguintes eventos:
 
 - Incidente de segurança em que uma causa raiz foi lacuna de conhecimento ou prática inadequada de um colaborador
 - Alteração significativa do portfólio tecnológico que introduza novos requisitos de competência

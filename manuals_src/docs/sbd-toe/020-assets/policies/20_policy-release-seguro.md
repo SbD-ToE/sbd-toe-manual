@@ -13,14 +13,14 @@ sidebar_position: 20
 
 Esta política define os requisitos para a **aprovação formal de releases de software**, garantindo que nenhuma versão é promovida a produção sem evidência documentada de conformidade com os requisitos de segurança aplicáveis.
 
-Uma release é uma decisão de risco - não apenas uma operação técnica. Sem critérios de go/no-go explícitos, a decisão de promover a produção é tomada implicitamente, por omissão, sem visibilidade sobre o estado real de segurança. Esta política formaliza esse processo: a promoção a produção é um ato deliberado, com evidência agregada, aprovação registada e responsabilidade atribuída.
+Uma release é uma decisão de risco, além de uma operação técnica. Sem critérios de go/no-go explícitos, a decisão de promover a produção é tomada por omissão, sem visibilidade sobre o estado real de segurança. Esta política formaliza esse processo, para que a promoção a produção assente em evidência agregada, numa aprovação registada e num responsável identificado.
 
 O objetivo desta política é garantir que:
 
 - Cada release tem uma checklist de segurança verificada e registada
 - O gate de segurança pré-release é automático e produz um resultado binário (Aprovado/Rejeitado)
 - A decisão de go/no-go é tomada por pessoa com autoridade adequada e registada com identidade e timestamp
-- O artefacto promovido a produção é imutável - é o mesmo que passou pelos testes, não uma nova build (obrigatório em L2 e L3; recomendado em L1, onde o digest verificado é obrigatório: §6)
+- O artefacto promovido a produção é imutável: é o mesmo que passou pelos testes, sem nova build (obrigatório em L2 e L3; recomendado em L1, onde o digest verificado é obrigatório: §6)
 - A rastreabilidade commit→pipeline→release é verificável em qualquer momento
 
 ---
@@ -119,7 +119,7 @@ A aprovação deve ser registada com:
 
 ## 6. Imutabilidade do artefacto {#6-imutabilidade-do-artefacto}
 
-O artefacto promovido a produção deve ser exatamente o mesmo que passou por todos os testes - não uma nova build do mesmo código (obrigatório em L2 e L3; recomendado em L1, onde a identificação por digest é obrigatória: Política 25 §3):
+O artefacto promovido a produção deve ser exatamente o mesmo que passou por todos os testes, sem nova build do mesmo código (obrigatório em L2 e L3; recomendado em L1, onde a identificação por digest é obrigatória: Política 25 §3):
 
 - [ ] A promoção consiste em mover o artefacto já construído e testado para produção, não em reconstruir (L2/L3; recomendado em L1)
 - [ ] O artefacto é identificado por digest ou hash imutável, não apenas por tag
@@ -181,7 +181,7 @@ Para cada release, deve ser mantido um registo em `releases.md` (ou sistema equi
 
 ## 10. Revisão e auditoria desta política {#10-revisão-e-auditoria-desta-política}
 
-Esta política deve ser **revista anualmente** ou após qualquer um dos seguintes eventos:
+Esta política deve ser revista anualmente ou após qualquer um dos seguintes eventos:
 
 - Incidente originado em release aprovada com findings conhecidos não documentados
 - Alteração do processo de deploy que afete a imutabilidade do artefacto

@@ -13,16 +13,11 @@ sidebar_position: 6
 
 Esta política define os requisitos transversais de **rastreabilidade e auditoria** que devem ser satisfeitos ao longo de todo o ciclo de vida de cada aplicação.
 
-Rastreabilidade é a capacidade de reconstituir, a qualquer momento, a cadeia de decisões, evidências e artefactos que suportam a postura de segurança de uma aplicação - desde os requisitos definidos até ao código em produção, passando pelas validações executadas, as exceções aprovadas e os eventos operacionais registados.
+Rastreabilidade é a capacidade de reconstituir, a qualquer momento, a cadeia de decisões, evidências e artefactos que suportam a postura de segurança de uma aplicação, desde os requisitos definidos até ao código em produção, passando pelas validações executadas, as exceções aprovadas e os eventos operacionais registados.
 
-Sem rastreabilidade efetiva:
+Sem rastreabilidade efetiva, as auditorias de segurança ficam dependentes de reconstruções a posteriori, a investigação de incidentes perde rigor e alcance, a conformidade regulatória não pode ser demonstrada de forma objetiva e as decisões de risco ficam sem evidência associada.
 
-- Auditorias de segurança tornam-se exercícios de reconstrução especulativa
-- A investigação de incidentes perde rigor e alcance
-- A conformidade regulatória não pode ser demonstrada de forma objetiva
-- Decisões de risco ficam sem evidência associada
-
-Esta política é **transversal** - aplica-se a todos os domínios do manual SbD-ToE onde exista produção de evidências, aprovações, artefactos ou eventos auditáveis.
+Esta política é transversal e aplica-se a todos os domínios do manual SbD-ToE onde exista produção de evidências, aprovações, artefactos ou eventos auditáveis.
 
 ---
 
@@ -45,11 +40,11 @@ Esta política cobre as seguintes dimensões de rastreabilidade:
 
 ## 3. Princípios fundamentais {#3-princípios-fundamentais}
 
-- **Rastreabilidade bidirecional** - deve ser possível navegar do requisito ao código e do código ao requisito
-- **Evidência executável** - relatórios produzidos por execução real, nunca por declaração manual sem suporte técnico
-- **Imutabilidade** - evidências de auditoria não devem ser alteráveis após produção; armazenamento WORM recomendado em L2 e obrigatório em L3
-- **Correlação** - eventos de fontes distintas (commit, pipeline, log, incidente) devem ser correlacionáveis por identificadores comuns
-- **Proporcionalidade** - o nível de detalhe e formalismo escala com o nível de criticidade da aplicação
+- **Rastreabilidade bidirecional:** deve ser possível navegar do requisito ao código e do código ao requisito
+- **Evidência executável:** relatórios produzidos por execução real, nunca por declaração manual sem suporte técnico
+- **Imutabilidade:** evidências de auditoria não devem ser alteráveis após produção; armazenamento WORM recomendado em L2 e obrigatório em L3
+- **Correlação:** eventos de fontes distintas (commit, pipeline, log, incidente) devem ser correlacionáveis por identificadores comuns
+- **Proporcionalidade:** o nível de detalhe e formalismo escala com o nível de criticidade da aplicação
 
 ---
 
@@ -162,7 +157,7 @@ commit SHA → execução de pipeline → artefacto produzido → release tag �
 - [ ] Logs em formato estruturado (JSON ou equivalente) com campos mínimos: timestamp, nível, evento, origem, contexto
 - [ ] Identificador de correlação (`request_id` ou equivalente) propagado em todos os logs do mesmo fluxo
 - [ ] Logs enviados para sistema centralizado (L2/L3)
-- [ ] Acesso a logs restrito e auditado - sem acesso direto por funções de produção
+- [ ] Acesso a logs restrito e auditado, sem acesso direto por funções de produção
 - [ ] Integridade de logs verificável (hash ou assinatura) em L2/L3
 - [ ] Retenção WORM ativada no armazenamento em L3
 
@@ -221,7 +216,7 @@ As seguintes decisões devem ser sempre registadas com rastreabilidade completa:
 
 ## 13. Revisão e auditoria desta política {#13-revisão-e-auditoria-desta-política}
 
-Esta política deve ser **revista anualmente** ou após qualquer um dos seguintes eventos:
+Esta política deve ser revista anualmente ou após qualquer um dos seguintes eventos:
 
 - Incidente em que a ausência de rastreabilidade dificultou a investigação
 - Alteração regulatória com impacto nos prazos de retenção ou requisitos de evidência

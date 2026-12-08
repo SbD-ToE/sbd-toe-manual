@@ -11,9 +11,9 @@ sidebar_position: 8
 
 ## 1. Objetivo {#1-objetivo}
 
-Esta política define os requisitos para a realização de **threat modeling** - modelação sistemática de ameaças - em aplicações classificadas como L2 ou L3. Em L1, quando a aplicação trata dados pessoais, aplica-se a vertente LINDDUN em forma leve (§3).
+Esta política define os requisitos para a realização de **threat modeling** (modelação sistemática de ameaças) em aplicações classificadas como L2 ou L3. Em L1, quando a aplicação trata dados pessoais, aplica-se a vertente LINDDUN em forma leve (§3).
 
-O threat modeling é o elo entre a classificação de risco, os requisitos de segurança e os controlos aplicados. Sem modelação de ameaças, os requisitos de segurança perdem contexto e os controlos aplicados deixam de ter origem justificada: são aplicados por hábito ou convenção, não por análise de risco real.
+O threat modeling é o elo entre a classificação de risco, os requisitos de segurança e os controlos aplicados. Sem modelação de ameaças, os requisitos de segurança perdem contexto e os controlos aplicados deixam de ter origem justificada e ficam a ser aplicados por hábito ou convenção, sem análise de risco que os sustente.
 
 O objetivo desta política é garantir que:
 
@@ -79,14 +79,14 @@ Em complemento aos triggers, o modelo de ameaças deve ser revisto com cadência
 
 ### 5.1 Passos obrigatórios {#51-passos-obrigatórios}
 
-1. **Definir âmbito e assunções** - fronteiras do sistema, componentes incluídos, assunções de confiança, perfis de atacante
-2. **Criar ou atualizar o diagrama de arquitetura** - DFD (Data Flow Diagram) ou equivalente, com trust boundaries explícitas
-3. **Identificar ameaças** - usando a metodologia selecionada (STRIDE, LINDDUN, PASTA)
-4. **Avaliar e priorizar** - impacto, probabilidade, severidade por ameaça
-5. **Decidir por ameaça** - mitigar / aceitar / transferir / rejeitar - com justificação documentada
-6. **Mapear para requisitos e controlos** - ligar cada ameaça mitigada ao requisito ou controlo correspondente
-7. **Aprovar formalmente** - pela alçada adequada ao nível de risco
-8. **Arquivar** - versão aprovada com metadados de rastreabilidade
+1. **Definir âmbito e assunções:** fronteiras do sistema, componentes incluídos, assunções de confiança, perfis de atacante
+2. **Criar ou atualizar o diagrama de arquitetura:** DFD (Data Flow Diagram) ou equivalente, com trust boundaries explícitas
+3. **Identificar ameaças:** usando a metodologia selecionada (STRIDE, LINDDUN, PASTA)
+4. **Avaliar e priorizar:** impacto, probabilidade, severidade por ameaça
+5. **Decidir por ameaça:** mitigar, aceitar, transferir ou rejeitar, com justificação documentada
+6. **Mapear para requisitos e controlos:** ligar cada ameaça mitigada ao requisito ou controlo correspondente
+7. **Aprovar formalmente:** pela alçada adequada ao nível de risco
+8. **Arquivar:** versão aprovada com metadados de rastreabilidade
 
 ### 5.2 Checklist de conteúdo mínimo do modelo {#52-checklist-de-conteúdo-mínimo-do-modelo}
 
@@ -103,7 +103,7 @@ Em complemento aos triggers, o modelo de ameaças deve ser revisto com cadência
 
 ## 6. Aprovação formal {#6-aprovação-formal}
 
-O modelo de ameaças só é válido como controlo de segurança quando existe **aprovação formal** documentada.
+O modelo de ameaças só é válido como controlo de segurança quando existe aprovação formal documentada.
 
 | Nível | Aprovação mínima requerida |
 |---|---|
@@ -119,7 +119,7 @@ A aprovação deve incluir:
 
 ## 7. Atualização por alteração técnica {#7-atualização-por-alteração-técnica}
 
-Sempre que ocorra uma alteração significativa, o modelo de ameaças deve ser atualizado **antes da promoção a produção** e, no máximo, 30 dias após o trigger (`THR-006`):
+Sempre que ocorra uma alteração significativa, o modelo de ameaças deve ser atualizado antes da promoção a produção e, no máximo, 30 dias após o trigger (`THR-006`):
 
 - [ ] Alteração significativa identificada e documentada
 - [ ] Ameaças novas ou alteradas registadas
@@ -143,7 +143,7 @@ O threat modeling e a arquitetura segura devem estar sincronizados de forma bidi
 
 ## 9. Proteção e retenção dos artefactos {#9-proteção-e-retenção-dos-artefactos}
 
-Os artefactos de threat modeling (diagramas, modelos, decisões) são **ativos sensíveis** - contêm informação sobre a arquitetura interna, fluxos de dados e vulnerabilidades identificadas.
+Os artefactos de threat modeling (diagramas, modelos, decisões) são ativos sensíveis, porque contêm informação sobre a arquitetura interna, fluxos de dados e vulnerabilidades identificadas.
 
 ### 9.1 Controlo de acesso {#91-controlo-de-acesso}
 
@@ -178,7 +178,7 @@ A reutilização de um modelo de ameaças anterior como base para um novo projet
 - [ ] Decisões críticas herdadas sejam revalidadas explicitamente
 - [ ] A reutilização seja registada com o responsável pela revisão
 
-A reutilização sem revisão explícita é equivalente a não ter threat modeling - o modelo original não é válido para um contexto diferente.
+Um modelo reutilizado sem revisão explícita não conta como threat modeling, porque o modelo original não vale para um contexto diferente.
 
 ---
 
@@ -210,7 +210,7 @@ A reutilização sem revisão explícita é equivalente a não ter threat modeli
 
 ## 13. Revisão e auditoria desta política {#13-revisão-e-auditoria-desta-política}
 
-Esta política deve ser **revista anualmente** ou após qualquer um dos seguintes eventos:
+Esta política deve ser revista anualmente ou após qualquer um dos seguintes eventos:
 
 - Incidente originado em ameaça não modelada
 - Atualização das metodologias de referência (STRIDE, LINDDUN, PASTA)

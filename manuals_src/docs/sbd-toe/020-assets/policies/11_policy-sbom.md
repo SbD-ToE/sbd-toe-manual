@@ -13,7 +13,7 @@ sidebar_position: 11
 
 Esta política define os requisitos para a **geração, assinatura, arquivamento e retenção de Software Bills of Materials (SBOM)** em todos os builds de software produzidos ou operados pela organização.
 
-Um SBOM é o inventário completo e verificável dos componentes que compõem um artefacto de software - dependências diretas, transitivas, versões, licenças e hashes. Sem SBOM, a resposta a um CVE requer pesquisa manual, a auditoria de supply chain é especulativa e a demonstração de conformidade regulatória fica sem evidência.
+Um SBOM é o inventário completo e verificável dos componentes que compõem um artefacto de software: dependências diretas e transitivas, versões, licenças e hashes. Sem SBOM, a resposta a um CVE requer pesquisa manual, a auditoria de supply chain é especulativa e a demonstração de conformidade regulatória fica sem evidência.
 
 O objetivo desta política é garantir que:
 
@@ -72,7 +72,7 @@ Os SBOMs devem ser produzidos em formato JSON ou XML. Formatos proprietários n�
 | SBOM para imagens de container | Obrigatório (básico) quando o artefacto entregue é a imagem | Obrigatório | Obrigatório |
 | SBOM arquivado como artefacto do pipeline | Obrigatório | Obrigatório | Obrigatório |
 
-A geração do SBOM deve ser automatizada no pipeline - não é aceitável geração manual ou ad-hoc como substituto do SBOM de build.
+A geração do SBOM deve ser automatizada no pipeline, e a geração manual ou ad-hoc não é aceite como substituto do SBOM de build.
 
 ---
 
@@ -183,11 +183,11 @@ A organização pode adotar ferramentas alternativas desde que suportem os forma
 
 ## 11. Anexo — AI BOM (Bill of Materials para componentes AI) {#11-anexo--ai-bom-bill-of-materials-para-componentes-ai}
 
-Quando o sistema inclui componentes AI — modelos, datasets, MCP servers/tools, prompts embebidos — gera-se um **AI BOM** em formato standardizado por *build*, ligado ao SBOM principal. Não é um inventário separado em paralelo; é uma extensão do SBOM principal com campos próprios para componentes opacos da supply chain AI.
+Quando o sistema inclui componentes AI (modelos, datasets, MCP servers/tools, prompts embebidos), gera-se por *build* um **AI BOM** em formato standardizado, ligado ao SBOM principal. O AI BOM é uma extensão do SBOM principal, com campos próprios para os componentes opacos da supply chain AI.
 
 ### 11.1 Formato preferido {#111-formato-preferido}
 
-**CycloneDX 1.6 com extensão `ml-bom`** (publicada em 2024 pela OWASP). Alternativas reconhecidas: SPDX 3.0 AI Profile; formatos proprietários do fornecedor de serviços de IA quando consumíveis pelo *pipeline* de governança da organização.
+**CycloneDX 1.6 com extensão `ml-bom`** (publicada em 2024 pela OWASP). Alternativas reconhecidas: SPDX 3.0 AI Profile; formatos proprietários do fornecedor de serviços de IA quando consumíveis pelo *pipeline* de governação da organização.
 
 ### 11.2 Conteúdo mínimo {#112-conteúdo-mínimo}
 
@@ -209,9 +209,9 @@ Para além dos campos comuns a todos os componentes:
 
 ### 11.4 Operação detalhada {#114-operação-detalhada}
 
-A operação completa do AI BOM — geração, *pinning*, lista de fornecedores de serviços de IA aprovados, resposta a incidentes *upstream* — vive em [Política 39 — AI BOM e Supply Chain](./policy-ai-bom-supply-chain). Esta política mantém-se como referência da disciplina SBOM em geral; a Política 39 especializa-se na fatia AI.
+A operação completa do AI BOM (geração, *pinning*, lista de fornecedores de serviços de IA aprovados e resposta a incidentes *upstream*) está na [Política 39 — AI BOM e Supply Chain](./policy-ai-bom-supply-chain). Esta política é a referência da disciplina SBOM em geral, e a Política 39 trata das particularidades dos componentes AI.
 
-> 📌 Em curto: SBOM cobre o que vem do *package manager*; AI BOM cobre o que vem de *model registries*, *dataset hubs* e MCP servers. Disciplina equivalente, formato compatível, processo coerente.
+> O SBOM cobre o que vem do *package manager*, e o AI BOM o que vem de *model registries*, *dataset hubs* e MCP servers, com disciplina equivalente e formato compatível.
 
 ---
 
@@ -268,7 +268,7 @@ O CBOM e a avaliação do `ENC-010` são o contributo da aplicação para o prog
 
 ## 13. Revisão e auditoria desta política {#13-revisão-e-auditoria-desta-política}
 
-Esta política deve ser **revista anualmente** ou após qualquer um dos seguintes eventos:
+Esta política deve ser revista anualmente ou após qualquer um dos seguintes eventos:
 
 - Publicação de nova versão major do formato CycloneDX ou SPDX
 - Publicação de nova versão da especificação CycloneDX `ml-bom` ou SPDX AI Profile

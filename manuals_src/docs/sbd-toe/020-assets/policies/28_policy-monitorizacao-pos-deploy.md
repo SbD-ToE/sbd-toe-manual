@@ -15,7 +15,7 @@ Esta política define os requisitos de **monitorização activa após cada deplo
 
 Esta política usa, durante a janela pós-deploy, os sinais contínuos de saúde/prontidão/disponibilidade definidos em [`OPS-015`](/sbd-toe/sbd-manual/monitorizacao-operacoes/addon/catalogo-requisitos-operacoes#ops-015); não substitui a obrigação de monitorização contínua em produção fora da janela de deploy.
 
-Um deploy não termina com a promoção bem-sucedida do artefacto - termina quando a versão está estável em produção e o seu comportamento foi verificado. Sem monitorização activa pós-deploy, anomalias podem desenvolver-se silenciosamente durante horas antes de serem detectadas por utilizadores ou por sistemas externos. A janela pós-deploy é um dos períodos de maior risco de uma release, porque é quando comportamentos inesperados sob carga real de produção se manifestam.
+Um deploy só termina quando a versão está estável em produção e o seu comportamento foi verificado. Sem monitorização activa pós-deploy, as anomalias podem desenvolver-se durante horas até serem detectadas por utilizadores ou por sistemas externos. A janela pós-deploy é um dos períodos de maior risco de uma release, porque é quando comportamentos inesperados sob carga real de produção se manifestam.
 
 O objetivo desta política é garantir que:
 
@@ -69,7 +69,7 @@ Os thresholds específicos devem ser calibrados por serviço com base no comport
 
 ## 5. Alertas e encaminhamento {#5-alertas-e-encaminhamento}
 
-Em L2/L3, os alertas de pós-deploy devem estar configurados antes de qualquer deploy em produção - não configurados após deteção de problema:
+Em L2/L3, os alertas de pós-deploy devem estar configurados antes de qualquer deploy em produção, e não depois de detetado um problema:
 
 - [ ] Alertas associados ao deployment para o período de janela de observação
 - [ ] Alertas encaminhados para canal de on-call activo (não apenas email)
@@ -160,7 +160,7 @@ Cada evento relevante durante a janela de observação deve ser registado:
 
 ## 12. Revisão e auditoria desta política {#12-revisão-e-auditoria-desta-política}
 
-Esta política deve ser **revista anualmente** ou após qualquer um dos seguintes eventos:
+Esta política deve ser revista anualmente ou após qualquer um dos seguintes eventos:
 
 - Incidente em que uma anomalia pós-deploy não foi detectada dentro da janela de observação
 - Alteração da plataforma de monitorização que afecte os dashboards ou alertas

@@ -13,11 +13,11 @@ sidebar_position: 5
 
 Esta política define o processo formal e transversal para a gestão de **exceções a controlos de segurança obrigatórios** definidos no modelo SbD-ToE.
 
-Uma exceção ocorre sempre que um controlo obrigatório para o nível de criticidade da aplicação **não pode ser aplicado** dentro do prazo esperado, ou quando existe um desvio deliberado e justificado a uma prática ou requisito de segurança.
+Uma exceção ocorre sempre que um controlo obrigatório para o nível de criticidade da aplicação não pode ser aplicado dentro do prazo esperado, ou quando existe um desvio deliberado e justificado a uma prática ou requisito de segurança.
 
-A existência de exceções é inevitável em qualquer programa de segurança maduro. O problema não é a exceção em si - é a exceção **informal, não registada, sem prazo e sem mitigação**. Exceções não geridas tornam-se dívida de risco permanente, com controlos em falta de que ninguém acompanha o efeito.
+Qualquer programa de segurança tem exceções, e o risco está nas que ficam informais: sem registo, sem prazo e sem mitigação. Exceções não geridas tornam-se dívida de risco permanente, com controlos em falta de que ninguém acompanha o efeito.
 
-Esta política é **transversal** - aplica-se a todos os domínios e capítulos do manual SbD-ToE onde existam controlos com obrigatoriedade formal.
+Esta política é transversal e aplica-se a todos os domínios e capítulos do manual SbD-ToE onde existam controlos com obrigatoriedade formal.
 
 ---
 
@@ -63,14 +63,14 @@ Esta política aplica-se a toda a organização e cobre exceções originadas em
 
 ### 5.1 Passos obrigatórios {#51-passos-obrigatórios}
 
-1. **Identificar o controlo excecionado** - qual o requisito, controlo ou prática que não está a ser cumprido
-2. **Justificar tecnicamente** - por que razão o controlo não pode ser aplicado (constrangimento técnico, dependência externa, prazo, custo de implementação)
-3. **Avaliar o impacto** - qual o risco adicional introduzido pela exceção no contexto da aplicação
-4. **Definir mitigação compensatória** - que controlo alternativo fica ativo durante o período de exceção
-5. **Definir prazo de expiração (TTL)** - data até à qual a exceção é válida; não existe renovação automática
-6. **Submeter para aprovação** - pela alçada adequada ao nível de risco (ver secção 6)
-7. **Registar formalmente** - no repositório de exceções da aplicação ou plataforma GRC
-8. **Comunicar** - ao Security Champion e à equipa responsável
+1. **Identificar o controlo excecionado:** qual o requisito, controlo ou prática que não está a ser cumprido
+2. **Justificar tecnicamente:** por que razão o controlo não pode ser aplicado (constrangimento técnico, dependência externa, prazo, custo de implementação)
+3. **Avaliar o impacto:** qual o risco adicional introduzido pela exceção no contexto da aplicação
+4. **Definir mitigação compensatória:** que controlo alternativo fica ativo durante o período de exceção
+5. **Definir prazo de expiração (TTL):** data até à qual a exceção é válida; não existe renovação automática
+6. **Submeter para aprovação:** pela alçada adequada ao nível de risco (ver secção 6)
+7. **Registar formalmente:** no repositório de exceções da aplicação ou plataforma GRC
+8. **Comunicar:** ao Security Champion e à equipa responsável
 
 ### 5.2 Checklist por registo de exceção {#52-checklist-por-registo-de-exceção}
 
@@ -121,9 +121,9 @@ Exceções a controlos com impacto de risco **Critical** não são aceitáveis e
 | L2 | Critical | 7 dias (aprovação de CISO e plano de remediação obrigatório) |
 | L3 | Critical | Não aceitável |
 
-Esta tabela é a master dos prazos de validade de exceções: as Políticas 03 e 12 e os capítulos remetem para ela, e 90 dias é o tecto absoluto. A revalidação faz-se na data de expiração, com alerta ao owner 15 dias antes (ou a meio do TTL, se este for inferior a 30 dias).
+Esta tabela é a referência única dos prazos de validade de exceções: as Políticas 03 e 12 e os capítulos remetem para ela, e 90 dias é o tecto absoluto. A revalidação faz-se na data de expiração, com alerta ao owner 15 dias antes (ou a meio do TTL, se este for inferior a 30 dias).
 
-A renovação de uma exceção exige **nova aprovação explícita** com reavaliação documentada. A renovação por omissão ou por timeout não é válida.
+A renovação de uma exceção exige nova aprovação explícita, com reavaliação documentada. A renovação por omissão ou por timeout não é válida.
 
 ---
 
@@ -131,8 +131,8 @@ A renovação de uma exceção exige **nova aprovação explícita** com reavali
 
 Cada exceção deve ser reavaliada na data de expiração. A equipa responsável deve:
 
-1. **Reavaliar o risco** - o contexto mudou? A mitigação compensatória continua eficaz?
-2. **Verificar se o controlo pode agora ser aplicado**
+1. **Reavaliar o risco:** o contexto mudou? A mitigação compensatória continua eficaz?
+2. **Verificar se o controlo já pode ser aplicado**
 3. **Decidir**: encerrar (controlo aplicado) / renovar (nova aprovação) / escalar
 
 Exceções expiradas sem reavaliação são tratadas como **incumprimento ativo** e devem ser escaladas para AppSec Engineer.
@@ -192,7 +192,7 @@ O pipeline CI/CD e os processos de release devem, sempre que possível, impedir 
 
 ## 13. Revisão e auditoria desta política {#13-revisão-e-auditoria-desta-política}
 
-Esta política deve ser **revista anualmente** ou após qualquer um dos seguintes eventos:
+Esta política deve ser revista anualmente ou após qualquer um dos seguintes eventos:
 
 - Incidente de segurança originado numa exceção mal gerida ou não registada
 - Alteração dos limiares de tolerância ao risco da organização

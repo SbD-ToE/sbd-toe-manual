@@ -13,7 +13,7 @@ sidebar_position: 9
 
 Esta política define os requisitos para a aplicação sistemática de **arquitetura segura** ao longo do ciclo de vida de aplicações classificadas como L2 ou L3, e a baseline simplificada que se exige em L1 (§2).
 
-Arquitetura segura não é um documento - é um conjunto de decisões técnicas deliberadas, documentadas, aprovadas e mantidas atualizadas. Sem uma baseline arquitetural explícita, os controlos aplicados carecem de fundamento estrutural, os riscos de design passam despercebidos, e a rastreabilidade entre ameaças, requisitos e implementação torna-se impossível.
+A arquitetura segura é um conjunto de decisões técnicas documentadas, aprovadas e mantidas atualizadas. Sem uma baseline arquitetural explícita, os controlos aplicados ficam sem fundamento estrutural, os riscos de design passam despercebidos e deixa de ser possível rastrear a relação entre ameaças, requisitos e implementação.
 
 O objetivo desta política é garantir que:
 
@@ -138,7 +138,7 @@ Sempre que é adicionada uma nova integração externa ou uma nova fronteira de 
 
 ## 7. Atualização por alteração arquitetural {#7-atualização-por-alteração-arquitetural}
 
-O documento de arquitetura deve ser atualizado **antes da promoção a produção** sempre que ocorra uma alteração significativa:
+O documento de arquitetura deve ser atualizado antes da promoção a produção sempre que ocorra uma alteração significativa:
 
 - [ ] Alteração significativa identificada e documentada em `architecture-update.md`
 - [ ] Artefactos afetados (`solution-architecture.md`, `trust-boundaries.md`) atualizados
@@ -236,7 +236,7 @@ A configuração do gate deve ser feita pelo DevOps/SRE, em coordenação com Ap
 
 ## 14. Revisão e auditoria desta política {#14-revisão-e-auditoria-desta-política}
 
-Esta política deve ser **revista anualmente** ou após qualquer um dos seguintes eventos:
+Esta política deve ser revista anualmente ou após qualquer um dos seguintes eventos:
 
 - Incidente com origem em decisão arquitetural não documentada ou não aprovada
 - Alteração significativa dos princípios de referência da organização

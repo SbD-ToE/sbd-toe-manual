@@ -11,15 +11,15 @@ sidebar_position: 38
 
 ## 1. Objetivo {#1-objetivo}
 
-Esta política define o **ciclo de vida do *mandate*** de cada agente AI em uso operacional na organização: como se regista, quem é o *owner*, que nível de autonomia (A0–A4) lhe atribuímos, que *tools* pode invocar, em que ambientes opera, e com que cadência revemos.
+Esta política define o **ciclo de vida do *mandate*** de cada agente AI em uso operacional na organização: como se regista, quem é o *owner*, que nível de autonomia (A0–A4) lhe é atribuído, que *tools* pode invocar, em que ambientes opera e com que cadência é revisto.
 
 Operacionaliza directamente o requisito [`REQ-AGN-001`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#req-agn) do Cap. 02 e suporta o requisito arquitectónico [`ARC-015`](/sbd-toe/sbd-manual/arquitetura-segura/addon/catalogo-requisitos-arquitetura#arc-015) do Cap. 04. A [Política 16 — Uso de Ferramentas de Apoio ao Desenvolvimento](./policy-uso-ferramentas-apoio) (secção 11) cobre as regras operacionais para agentes A2+; esta Política 38 cobre o *contrato* sob o qual o agente opera.
 
-> 🧭 **Em duas frases:** a Política 16 diz *o que* o agente pode e não pode fazer; esta Política 38 diz *quem decidiu*, *com que autoridade*, *durante quanto tempo*, e *quando voltamos a perguntar*.
+> A Política 16 diz o que o agente pode e não pode fazer; esta política diz quem o decidiu, com que autoridade, durante quanto tempo e quando a decisão volta a ser revista.
 
 ## 2. Âmbito {#2-âmbito}
 
-Esta política aplica-se a **qualquer agente AI** em uso operacional na organização que opere em **nível A1 ou superior**, incluindo (sem carácter exclusivo):
+Esta política aplica-se a qualquer agente AI em uso operacional na organização que opere em nível A1 ou superior, incluindo (sem carácter exclusivo):
 
 - Clientes AI com capacidade de tool-use que actuam em recursos da organização (por exemplo, assistentes de código em modo de agente, agentes de desenvolvimento autónomos e agentes construídos sobre os SDK ou as APIs de agentes dos fornecedores de modelos)
 - Agentes integrados em CI/CD (auto-fix de findings SAST, geração e merge de PRs, atualização de dependências assistida)
@@ -34,7 +34,7 @@ Não está no âmbito:
 
 ## 3. Princípio fundamental: o mandate é um acto formal de autorização {#3-princípio-fundamental-o-mandate-é-um-acto-formal-de-autorização}
 
-Um *mandate* é a forma como a organização declara, por escrito e versionada, que **autoriza este agente, com este nível de autonomia, a actuar neste escopo, durante este período, sob este *owner*, com este *kill-switch***. Não é metadado — é um contrato interno entre quem opera o agente e quem responde pelo seu efeito.
+Um *mandate* é a forma como a organização declara, por escrito e versionada, que **autoriza este agente, com este nível de autonomia, a actuar neste escopo, durante este período, sob este *owner*, com este *kill-switch***. Funciona como um contrato interno entre quem opera o agente e quem responde pelo seu efeito.
 
 :::warning
 Operar um agente A1+ sem *mandate* válido é o equivalente a dar acesso *production* a uma identidade não-humana sem revisão IAM. Esta prática é proibida em qualquer nível de criticidade.
@@ -44,7 +44,7 @@ A4 exige adicionalmente **mandate assinado pelo `CISO`** (ou equivalente); sem e
 
 ## 4. Conteúdo mínimo de um mandate {#4-conteúdo-mínimo-de-um-mandate}
 
-Cada *mandate* é um documento versionado em VCS (formato Markdown ou YAML, à escolha da organização — o conteúdo é que importa) com, no mínimo:
+Cada *mandate* é um documento versionado em VCS (em Markdown ou YAML, à escolha da organização) com, no mínimo:
 
 | Campo | Conteúdo | Notas |
 |---|---|---|
@@ -59,7 +59,7 @@ Cada *mandate* é um documento versionado em VCS (formato Markdown ou YAML, à e
 | `approver` | Quem aprovou o mandate | Conforme o nível de autonomia ([§5.3](#53-aprovação)); o `CISO` assina só em A4 |
 | `kill_switch` | Procedimento + responsável + tempo máximo de efeito | Documentado e exercitável ([`REQ-AGN-003`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#req-agn)). Em A2+: obrigatório em L2 e L3 e sempre que o agente age em produção sem humano no passo; recomendado em L1 fora de produção |
 | `intent_audit_sink` | Onde aterram os *intent events* ([`REQ-AGN-004`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#req-agn)) | Sistema observável (Cap. 12). Em A2+: obrigatório em L2 e L3 e sempre que o agente age em produção sem humano no passo; recomendado em L1 fora de produção |
-| `review_cadence` | Quando voltamos a perguntar | A1: anual · A2: anual · A3: semestral · A4: trimestral |
+| `review_cadence` | Quando a decisão é revista | A1: anual · A2: anual · A3: semestral · A4: trimestral |
 | `effective_from` / `effective_until` | Janela de validade do mandate | `effective_until` obrigatório; sem mandates "para sempre" |
 | `risk_residual` | O que esta autorização não cobre / aceita | Honesto sobre limites |
 
@@ -73,7 +73,7 @@ Em A1, o *mandate* pode ter a forma curta: os campos que o [`REQ-AGN-001`](/sbd-
 
 ### 5.1 Proposta {#51-proposta}
 
-Quem quer operar um agente em A1+ submete proposta de *mandate* contendo todos os campos da secção 4 e justificação do nível de autonomia escolhido. A justificação responde a *"porquê A2 e não A1?"* — não basta declarar; é preciso fundamentar.
+Quem quer operar um agente em A1+ submete proposta de *mandate* contendo todos os campos da secção 4 e justificação do nível de autonomia escolhido. A justificação responde à pergunta *«porquê A2 e não A1?»* com fundamentos, e não apenas com a declaração do nível.
 
 ### 5.2 Avaliação {#52-avaliação}
 
@@ -98,7 +98,7 @@ A aprovação é registada no próprio *mandate* (campo `approver` + commit assi
 
 ### 5.4 Activação {#54-activação}
 
-Ao activar, verificamos pré-requisitos operacionais:
+Na activação, verificam-se os pré-requisitos operacionais:
 
 - [ ] Identidade efémera do agente criada (`identity_ref` resolve a workload identity real)
 - [ ] *Scope* e *tools_allowlist* configurados na infraestrutura (não apenas declarados no doc)
@@ -110,7 +110,7 @@ Sem todos os pré-requisitos, o agente fica em A1; não opera no nível pedido.
 
 ### 5.5 Operação {#55-operação}
 
-Durante a operação o *mandate* é a fonte da verdade do que o agente pode fazer. Qualquer alteração de *scope*, *tools_allowlist* ou *autonomy_level* obriga a **novo ciclo Proposta → Aprovação** — não há *amendments* informais.
+Durante a operação o *mandate* é a fonte da verdade do que o agente pode fazer. Qualquer alteração de *scope*, *tools_allowlist* ou *autonomy_level* obriga a um novo ciclo Proposta → Aprovação, sem emendas informais.
 
 ### 5.6 Revisão / Renovação {#56-revisão--renovação}
 
@@ -126,19 +126,19 @@ Resultado: renovação (com ou sem alterações), descida de nível, ou revogaç
 
 ### 5.7 Revogação {#57-revogação}
 
-Revogação é executada **imediatamente** pelo *kill-switch* nas situações:
+A revogação é executada imediatamente pelo *kill-switch* nas situações:
 
 - *Off-policy action* com efeito material
 - *Prompt injection* bem-sucedida resultando em tool call não autorizada
 - *Credential exposure* da identidade do agente
-- Falha de *kill-switch* (mesmo sem incidente material — quebra de confiança operacional)
+- Falha de *kill-switch* (mesmo sem incidente material, por quebra de confiança operacional)
 - Alteração silenciosa do modelo pelo fornecedor de serviços de IA (e.g. *AI supply chain "rug pull"*, `AML.T0109`)
 
-Revogação não é sinónimo de extinção definitiva — pode haver re-emissão após análise *post-mortem* e *mandate* novo.
+A revogação pode não ser definitiva: depois da análise *post-mortem*, pode ser emitido um *mandate* novo.
 
 ## 6. Revisão periódica obrigatória do registo organizacional {#6-revisão-periódica-obrigatória-do-registo-organizacional}
 
-Independentemente das revisões por *mandate*, a organização revê **o conjunto** dos *mandates* activos com cadência:
+Independentemente das revisões por *mandate*, a organização revê o conjunto dos *mandates* activos com cadência:
 
 | Nível de risco | Cadência da revisão organizacional |
 |---|---|
@@ -181,7 +181,7 @@ Excepções a esta política seguem o processo formal definido no Cap. 14 e na [
 
 ## 10. Revisão e auditoria desta política {#10-revisão-e-auditoria-desta-política}
 
-Esta política deve ser **revista semestralmente** dada a rápida evolução das capacidades de agentes AI, ou após qualquer um dos seguintes eventos:
+Esta política deve ser revista semestralmente, dada a rápida evolução das capacidades de agentes AI, ou após qualquer um dos seguintes eventos:
 
 - Incidente envolvendo *off-policy action*, *intent-action divergence* ou *prompt injection* bem-sucedida em agente A1+
 - Alteração regulatória aplicável (AI Act, NIS2, DORA, RGPD) com impacto em autonomia de agentes

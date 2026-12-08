@@ -11,9 +11,9 @@ sidebar_position: 34
 
 ## 1. Objetivo {#1-objetivo}
 
-Esta política define os requisitos para a **rastreabilidade das práticas de segurança ao nível organizacional** - o conjunto de mecanismos que permitem demonstrar, a qualquer momento, o estado de conformidade de cada aplicação com os requisitos do SbD-ToE, identificar os responsáveis por cada decisão de segurança, e apresentar evidência auditável a auditores internos, externos ou reguladores.
+Esta política define os requisitos para a **rastreabilidade das práticas de segurança ao nível organizacional**, isto é, o conjunto de mecanismos que permitem demonstrar, a qualquer momento, o estado de conformidade de cada aplicação com os requisitos do SbD-ToE, identificar os responsáveis por cada decisão de segurança, e apresentar evidência auditável a auditores internos, externos ou reguladores.
 
-Conformidade sem rastreabilidade é uma declaração de intenção, não uma postura de segurança verificável. A rastreabilidade transforma práticas dispersas em evidência estruturada: permite detetar desvios antes de incidentes, suportar decisões de risco com dados históricos, e demonstrar maturidade de forma objectiva. Sem um mecanismo de rastreabilidade organizacional, o estado real de segurança das aplicações fica invisível para a gestão e para a auditoria.
+A rastreabilidade é o que torna a conformidade verificável. Reúne práticas dispersas em evidência estruturada, com a qual se detetam desvios antes de incidentes, se apoiam decisões de risco em dados históricos e se demonstra a maturidade de forma objectiva. Sem ela, a gestão e a auditoria não conseguem ver o estado real de segurança das aplicações.
 
 O objetivo desta política é garantir que:
 
@@ -37,11 +37,11 @@ O objetivo desta política é garantir que:
 
 ## 3. Repositório de conformidade por aplicação {#3-repositório-de-conformidade-por-aplicação}
 
-Cada aplicação deve ter um repositório de conformidade - um artefacto estruturado, versionado e auditável que consolida o estado de conformidade com todos os capítulos do SbD-ToE aplicáveis.
+Cada aplicação deve ter um repositório de conformidade: um artefacto estruturado, versionado e auditável que consolida o estado de conformidade com todos os capítulos do SbD-ToE aplicáveis.
 
 ### 3.1 Formato e conteúdo mínimo {#31-formato-e-conteúdo-mínimo}
 
-O repositório pode ser implementado como ficheiro YAML ou Markdown versionado em repositório de código, ferramenta GRC, ou sistema de gestão de conformidade. O formato específico não é prescrito - a auditabilidade e a acessibilidade são os requisitos determinantes.
+O repositório pode ser implementado como ficheiro YAML ou Markdown versionado em repositório de código, ferramenta GRC, ou sistema de gestão de conformidade. O formato não é prescrito; os requisitos que contam são a auditabilidade e a acessibilidade.
 
 | Campo | Descrição | Obrigatoriedade |
 |---|---|---|
@@ -85,7 +85,7 @@ Para cada aplicação deve existir um **owner de segurança formalmente designad
 A organização deve manter um registo centralizado de todos os owners de segurança e Security Champions activos, com identificação da aplicação, identidade, data de designação e estado de formação. Este registo é a fonte de verdade para escalamento, comunicação de risco e auditoria.
 
 :::note
-A designação de Security Champion não exime os restantes membros da equipa das responsabilidades de segurança que lhes cabem nos termos das políticas aplicáveis. O Security Champion é o ponto de coordenação e de responsabilização - não o único responsável pela segurança da aplicação.
+A designação de Security Champion não exime os restantes membros da equipa das responsabilidades de segurança que lhes cabem nos termos das políticas aplicáveis. O Security Champion é o ponto de coordenação e de responsabilização, mas não o único responsável pela segurança da aplicação.
 :::
 
 ---
@@ -138,7 +138,7 @@ A organização deve manter visibilidade agregada do estado de conformidade do s
 | Alertas automáticos para desvios críticos | Não aplicável | Recomendado | Obrigatório |
 | Relatórios periódicos para gestão executiva | Não aplicável | Semestral | Trimestral |
 
-O dashboard não substitui o repositório de conformidade por aplicação - é uma vista agregada para gestão e decisão executiva. Os dados devem ser derivados dos repositórios de conformidade individuais para manter consistência.
+O dashboard é uma vista agregada para gestão e decisão executiva e não substitui o repositório de conformidade de cada aplicação. Os dados devem ser derivados dos repositórios de conformidade individuais para manter consistência.
 
 ---
 
@@ -196,7 +196,7 @@ Os prazos desta tabela são o mínimo recomendado pelo Manual (escolha do Manual
 
 ## 10. Revisão e auditoria desta política {#10-revisão-e-auditoria-desta-política}
 
-Esta política deve ser **revista anualmente** ou após qualquer um dos seguintes eventos:
+Esta política deve ser revista anualmente ou após qualquer um dos seguintes eventos:
 
 - Auditoria que identifique lacunas no estado de rastreabilidade de uma ou mais aplicações
 - Alteração da estrutura de capítulos do SbD-ToE que requeira actualização dos repositórios de conformidade

@@ -13,7 +13,7 @@ sidebar_position: 35
 
 Esta política define os requisitos para a **definição, recolha, análise e reporte de indicadores-chave de desempenho (KPIs) do programa de governação de segurança** da organização.
 
-Um programa de segurança sem métricas é um programa sem feedback loop - não é possível determinar se está a funcionar, se está a melhorar ou se os recursos estão a ser aplicados nos problemas certos. KPIs de governação de segurança transformam actividade técnica em evidência de desempenho: permitem à gestão executiva tomar decisões estratégicas fundamentadas, identificar desvios sistémicos antes de se tornarem incidentes, e demonstrar maturidade a reguladores e auditores. Métricas mal definidas ou recolhidas sem rigor são tão prejudiciais quanto a ausência de métricas - criam confiança falsa e desviam atenção dos riscos reais.
+Sem métricas, não é possível saber se um programa de segurança funciona, se melhora ou se os recursos estão aplicados nos problemas certos. Os KPIs de governação de segurança convertem a actividade técnica em evidência de desempenho, o que permite à gestão executiva tomar decisões estratégicas fundamentadas, identificar desvios sistémicos antes de se tornarem incidentes, e demonstrar maturidade a reguladores e auditores. Métricas mal definidas ou recolhidas sem rigor criam uma confiança infundada e desviam a atenção dos riscos reais.
 
 O objetivo desta política é garantir que:
 
@@ -155,7 +155,7 @@ O resultado da avaliação de maturidade deve:
 - Ser apresentado à gestão executiva como parte do relatório anual de segurança
 
 :::note
-A avaliação de maturidade não substitui os KPIs operacionais - são perspectivas complementares. Os KPIs medem desempenho corrente; a avaliação de maturidade mede a capacidade instalada para manter esse desempenho ao longo do tempo.
+A avaliação de maturidade e os KPIs operacionais são perspectivas complementares. Os KPIs medem desempenho corrente; a avaliação de maturidade mede a capacidade instalada para manter esse desempenho ao longo do tempo.
 :::
 
 ---

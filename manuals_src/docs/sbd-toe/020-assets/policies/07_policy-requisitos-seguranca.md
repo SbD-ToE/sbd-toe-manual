@@ -13,7 +13,7 @@ sidebar_position: 7
 
 Esta política define como os **requisitos de segurança** devem ser selecionados, documentados, rastreados, validados e mantidos ao longo de todo o ciclo de vida de cada aplicação desenvolvida ou operada pela organização.
 
-A inclusão de requisitos de segurança no processo de desenvolvimento não é opcional - é a base que garante que a segurança é considerada por design e não corrigida a posteriori. Sem requisitos formais, a equipa desenvolve sem critérios explícitos de segurança, o que torna a validação impossível e a conformidade não demonstrável.
+Os requisitos de segurança fazem obrigatoriamente parte do processo de desenvolvimento, para que a segurança seja tratada desde o desenho. Sem requisitos formais, a equipa desenvolve sem critérios explícitos de segurança, o que torna a validação impossível e a conformidade não demonstrável.
 
 ---
 
@@ -48,7 +48,7 @@ No arranque de cada projeto (ou na integração de uma aplicação existente no 
 
 ## 4. Seleção proporcional de requisitos {#4-seleção-proporcional-de-requisitos}
 
-A seleção de requisitos deve ser **proporcional ao nível de risco** da aplicação:
+A seleção de requisitos deve ser proporcional ao nível de risco da aplicação:
 
 | Prática | L1 | L2 | L3 |
 |---|---|---|---|
@@ -85,9 +85,9 @@ SEC-Lx-DOMINIO-CODIGO
 ```
 
 Onde:
-- `Lx` - nível de criticidade (L1, L2, L3)
-- `DOMINIO` - prefixo do domínio no catálogo (AUT, ACC, LOG, SES, VAL, FIL, ERR, CFG, ENC, PRI, API, INT, REQ, DST, IDE)
-- `CODIGO` - código semântico abreviado do requisito (ex: `SEC-L2-AUT-MFA`)
+- `Lx`: nível de criticidade (L1, L2, L3)
+- `DOMINIO`: prefixo do domínio no catálogo (AUT, ACC, LOG, SES, VAL, FIL, ERR, CFG, ENC, PRI, API, INT, REQ, DST, IDE)
+- `CODIGO`: código semântico abreviado do requisito (ex: `SEC-L2-AUT-MFA`)
 
 Cada requisito canónico tem um só código, e a correspondência entre o ID do catálogo e a tag é a da [taxonomia de rastreabilidade do Cap. 02](/sbd-toe/sbd-manual/requisitos-seguranca/addon/taxonomia-rastreabilidade).
 
@@ -97,7 +97,7 @@ A validação automática da presença de tags `SEC-Lx-*` nos PRs relevantes dev
 
 ## 7. Critérios de validação {#7-critérios-de-validação}
 
-Cada requisito selecionado deve ter **critérios de aceitação explícitos e verificáveis**, definidos antes do início do desenvolvimento:
+Cada requisito selecionado deve ter critérios de aceitação explícitos e verificáveis, definidos antes do início do desenvolvimento:
 
 - [ ] Critérios de aceitação formais definidos no cartão ou documento de requisito
 - [ ] Alinhamento com o catálogo de requisitos do projeto
@@ -127,7 +127,7 @@ A revisão deve ser documentada com referência ao trigger, aos requisitos atual
 
 ## 9. Gestão de exceções a requisitos {#9-gestão-de-exceções-a-requisitos}
 
-Quando um requisito obrigatório para o nível não pode ser implementado, aplica-se o processo definido na **Política de Gestão de Exceções de Segurança** (`05_policy-gestao-excecoes`):
+Quando um requisito obrigatório para o nível não pode ser implementado, aplica-se o processo definido na Política de Gestão de Exceções de Segurança (`05_policy-gestao-excecoes`):
 
 - Justificação técnica obrigatória
 - Mitigação compensatória definida
@@ -179,7 +179,7 @@ Quando um requisito obrigatório para o nível não pode ser implementado, aplic
 
 ## 13. Revisão e auditoria desta política {#13-revisão-e-auditoria-desta-política}
 
-Esta política deve ser **revista anualmente** ou após qualquer um dos seguintes eventos:
+Esta política deve ser revista anualmente ou após qualquer um dos seguintes eventos:
 
 - Atualização do catálogo baseline SbD-ToE Cap. 02
 - Incidente que evidencie lacuna no processo de seleção ou validação de requisitos

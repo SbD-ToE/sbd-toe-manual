@@ -11,9 +11,9 @@ sidebar_position: 22
 
 ## 1. Objetivo {#1-objetivo}
 
-Esta política define o processo formal de **revisão e aprovação de planos de execução de Infraestrutura como Código (IaC)** - `terraform plan`, `pulumi preview`, `cdk diff` ou equivalente - antes de qualquer operação de apply em ambientes de staging ou produção.
+Esta política define o processo formal de **revisão e aprovação de planos de execução de Infraestrutura como Código (IaC)** (`terraform plan`, `pulumi preview`, `cdk diff` ou equivalente) antes de qualquer operação de apply em ambientes de staging ou produção.
 
-O `apply` é a operação de maior impacto em IaC: cria, altera ou destrói recursos reais de infraestrutura. Um apply não revisto pode eliminar bases de dados, expor recursos à internet, remover grupos de segurança ou reconfigurabilidade políticas de acesso de forma irreversível no curto prazo. A aprovação formal do plan não é burocracia - é o mecanismo de controlo que separa automação eficiente de automação descontrolada.
+O `apply` é a operação de maior impacto em IaC: cria, altera ou destrói recursos reais de infraestrutura. Um apply não revisto pode eliminar bases de dados, expor recursos à internet, remover grupos de segurança ou reconfigurar políticas de acesso de forma irreversível no curto prazo. A aprovação formal do plan é o controlo que mantém essa automação sob decisão humana.
 
 O objetivo desta política é garantir que:
 
@@ -39,7 +39,7 @@ A aprovação humana de cada plan aplica-se no apetite AP1, o grau por omissão.
 
 ### 3.1 Origem do plan {#31-origem-do-plan}
 
-O plan deve ser gerado exclusivamente pelo pipeline CI/CD - não por execução manual local:
+O plan deve ser gerado exclusivamente pelo pipeline CI/CD, e nunca por execução manual local:
 
 - [ ] Job de plan executado a partir do commit revisto no PR
 - [ ] Credenciais de acesso ao provider injectadas pelo pipeline (OIDC/workload identity)
@@ -51,7 +51,7 @@ A geração local de plans para fins de revisão prévia é aceite durante o des
 
 O output do plan deve ser apresentado de forma legível no PR (comentário automático ou link para artefacto), incluindo:
 
-- [ ] Recursos a criar, alterar e destruir - com contagem e identificação
+- [ ] Recursos a criar, alterar e destruir, com contagem e identificação
 - [ ] Detalhes das alterações em recursos de segurança (grupos de segurança, IAM, políticas, encriptação)
 - [ ] Alertas de alterações destrutivas (recursos a ser eliminados ou substituídos)
 - [ ] Metadados: timestamp, autor do PR, commit SHA, ambiente alvo
@@ -64,7 +64,7 @@ O output do plan deve ser apresentado de forma legível no PR (comentário autom
 
 Antes de aprovar um plan, o reviewer deve verificar:
 
-- [ ] As alterações correspondem ao âmbito do PR - sem alterações não previstas
+- [ ] As alterações correspondem ao âmbito do PR, sem alterações não previstas
 - [ ] Nenhum recurso crítico é destruído ou substituído inesperadamente
 - [ ] Sem alterações a grupos de segurança, IAM roles ou políticas não documentadas no PR
 - [ ] Sem recursos expostos ao exterior sem justificação
@@ -93,7 +93,7 @@ Em L2/L3, o processo de apply deve implementar separação de funções:
 | Rever e aprovar o plan | Os reviewers da §4.2, por ambiente e nível | Ser o autor do PR |
 | Executar o apply em produção | Pipeline (automatizado) | Ser o mesmo que aprovou |
 
-Em L3, nenhuma pessoa individual deve ter permissão de executar unilateralmente um apply em produção - a execução deve ser feita pelo pipeline, condicionada à aprovação registada de pelo menos dois papéis distintos.
+Em L3, nenhuma pessoa individual deve ter permissão de executar unilateralmente um apply em produção: a execução deve ser feita pelo pipeline, condicionada à aprovação registada de pelo menos dois papéis distintos.
 
 Em apetite AP2 ou AP3, a separação mantém-se: quem aprova as regras de política ao abrigo das quais o pipeline aplica não é o autor do IaC nem o executor, e um agente nunca ocupa o papel de quem aprova.
 
@@ -105,7 +105,7 @@ Em L2, o plan aprovado é guardado com hash, a integridade é verificada antes d
 
 - [ ] Plan serializado e assinado com chave gerida pelo pipeline (ex: Cosign, GPG)
 - [ ] Attestation do pipeline associada ao plan (proveniência: quem gerou, quando, a partir de que commit)
-- [ ] O job de apply verifica a assinatura antes de executar - rejeita plans sem assinatura válida ou com assinatura de plan diferente do aprovado
+- [ ] O job de apply verifica a assinatura antes de executar e rejeita plans sem assinatura válida ou com assinatura de plan diferente do aprovado
 - [ ] Logs de verificação de assinatura arquivados como evidência
 
 ---
@@ -160,7 +160,7 @@ O apply manual directo ao provider (fora do pipeline) em produção é proibido 
 
 ## 11. Revisão e auditoria desta política {#11-revisão-e-auditoria-desta-política}
 
-Esta política deve ser **revista anualmente** ou após qualquer um dos seguintes eventos:
+Esta política deve ser revista anualmente ou após qualquer um dos seguintes eventos:
 
 - Incidente com origem em apply não revisto ou não aprovado
 - Alteração das ferramentas IaC com impacto no processo de geração e assinatura de plans

@@ -13,7 +13,7 @@ sidebar_position: 23
 
 Esta política define os requisitos de segurança para o **ciclo de vida completo de containers**: desde a escolha da imagem base, passando pela construção, scanning e assinatura, até à configuração de runtime e monitorização em produção.
 
-Containers oferecem isolamento lógico - não isolamento de segurança por defeito. Um container sem restrições de execução (a correr como root, com capabilities excessivas, sem read-only filesystem, sem NetworkPolicy) tem potencial de impacto no nó hospedeiro e em outros workloads que compromete as vantagens de isolamento que a tecnologia poderia oferecer. A segurança em containers não é automática - é o resultado de configuração deliberada e verificação sistemática.
+Os containers oferecem isolamento lógico, que por defeito não é isolamento de segurança. Um container sem restrições de execução (a correr como root, com capabilities excessivas, sem read-only filesystem, sem NetworkPolicy) pode afetar o nó hospedeiro e outros workloads, o que anula o isolamento que a tecnologia poderia oferecer. A segurança em containers resulta de configuração deliberada e de verificação sistemática.
 
 O objetivo desta política é garantir que:
 
@@ -48,7 +48,7 @@ O Dockerfile deve seguir as seguintes práticas obrigatórias:
 
 - [ ] Multi-stage build quando aplicável: separação entre build environment e runtime image
 - [ ] `USER` definido como utilizador não-root na instrução final antes de `CMD`/`ENTRYPOINT`
-- [ ] Sem `ADD` com URLs remotas (use `COPY` de contexto local)
+- [ ] Sem `ADD` com URLs remotas (usa-se `COPY` a partir do contexto local)
 - [ ] Sem `--privileged` ou `--cap-add` em instruções de build
 - [ ] Sem segredos em `ARG`, `ENV` ou `RUN` (incluindo variáveis exportadas)
 - [ ] Linter de Dockerfile (`hadolint` ou equivalente) sem findings bloqueantes
@@ -58,11 +58,11 @@ O Dockerfile deve seguir as seguintes práticas obrigatórias:
 Em todos os níveis:
 
 - [ ] Allowlist de registos externos autorizados (para imagens base), com rejeição em pipeline das imagens de origem não aprovada (`CNT-001`)
-- [ ] Acesso ao registo controlado por autenticação - sem acesso anónimo (`CNT-011`)
+- [ ] Acesso ao registo controlado por autenticação, sem acesso anónimo (`CNT-011`)
 
 Em L2/L3, imagens devem ser produzidas e armazenadas em registos internos controlados:
 
-- [ ] Registo interno como fonte de imagens em produção (não pulls directos de Docker Hub)
+- [ ] Registo interno como fonte de imagens em produção (sem pulls directos de registos públicos)
 
 ---
 
@@ -148,7 +148,7 @@ Segredos não devem ser incluídos em imagens de container em nenhuma circunstâ
 - [ ] Sem segredos em variáveis `ENV` no Dockerfile
 - [ ] Sem segredos em `ARG` de build (persistem nas camadas da imagem)
 - [ ] Segredos injectados em runtime via Kubernetes Secrets (com encriptação em repouso) ou cofre externo (Vault, AWS Secrets Manager, etc.)
-- [ ] Alternativa preferida em L3: workload identity (IRSA, GKE Workload Identity, Vault Agent) - sem segredos persistidos
+- [ ] Alternativa preferida em L3: workload identity (por exemplo, IRSA, GKE Workload Identity, Vault Agent), sem segredos persistidos
 
 ---
 
@@ -188,7 +188,7 @@ Segredos não devem ser incluídos em imagens de container em nenhuma circunstâ
 
 ## 12. Revisão e auditoria desta política {#12-revisão-e-auditoria-desta-política}
 
-Esta política deve ser **revista anualmente** ou após qualquer um dos seguintes eventos:
+Esta política deve ser revista anualmente ou após qualquer um dos seguintes eventos:
 
 - Incidente com origem em vulnerabilidade de imagem ou misconfiguration de runtime
 - Alteração do orquestrador de containers ou do admission controller

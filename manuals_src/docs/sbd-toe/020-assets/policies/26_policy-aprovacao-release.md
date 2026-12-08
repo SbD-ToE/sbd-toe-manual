@@ -13,7 +13,7 @@ sidebar_position: 26
 
 Esta política define o processo formal de **decisão de go/no-go para releases de software**, clarificando as alçadas de aprovação, os critérios de aceitação, a separação entre sinal automático e decisão humana, e o registo de evidências.
 
-A aprovação de uma release é uma decisão de risco - não uma formalidade. O resultado dos gates automáticos (SAST, DAST, SCA) é um sinal que informa a decisão, mas não a substitui. A decisão requer um owner humano identificado, que aceita explicitamente o risco residual e o risco operacional de promover a versão, com base na evidência disponível.
+A aprovação de uma release é uma decisão de risco. O resultado dos gates automáticos (SAST, DAST, SCA) é um sinal que informa a decisão, sem a substituir. A decisão requer um owner humano identificado, que aceita explicitamente o risco residual e o risco operacional de promover a versão, com base na evidência disponível.
 
 O objetivo desta política é garantir que:
 
@@ -36,7 +36,7 @@ O objetivo desta política é garantir que:
 
 ## 3. Distinção entre sinal automático e decisão humana {#3-distinção-entre-sinal-automático-e-decisão-humana}
 
-O pipeline produz **sinais** - resultados de gates automáticos que informam o estado de segurança da release. Estes sinais não são decisões:
+O pipeline produz **sinais**, isto é, resultados de gates automáticos que informam o estado de segurança da release. Estes sinais não são decisões:
 
 | Sinal (automático) | O que indica | Não decide |
 |---|---|---|
@@ -44,7 +44,7 @@ O pipeline produz **sinais** - resultados de gates automáticos que informam o e
 | Gate pré-release REJEITADO | Critérios mínimos não cumpridos | Bloqueio automático mas a decisão de resolver/excecionar é humana |
 | Score de qualidade (ex: SonarQube quality gate) | Nível de qualidade do código | Aprovação da release |
 
-A promoção a produção requer sempre uma decisão humana nominalmente registada, mesmo quando o gate automático retorna APROVADO. Um "score verde" não é uma aprovação.
+A promoção a produção requer sempre uma decisão humana nominalmente registada, mesmo quando o gate automático retorna APROVADO, e um "score verde" não conta como aprovação.
 
 A decisão por release aplica-se nos apetites AP1 e AP2. Em AP3, declarado com a preparação exigida ([anexo de automatismos, «Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-regras)), a decisão humana nominalmente registada é a aprovação dos critérios ao abrigo dos quais a pipeline promove, nos termos da nota do [`CIC-011`](/sbd-toe/sbd-manual/cicd-seguro/addon/catalogo-requisitos-cicd#catálogo-cic---cicd-seguro). Um score verde que não seja um critério pré-aprovado não é aprovação. Nas entidades sujeitas ao DORA, o apetite máximo sem avaliação de conformidade documentada é AP2 ([«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-dora)). A aceitação de risco residual e as releases de emergência (§7) são sempre decisões humanas.
 
@@ -71,7 +71,7 @@ Quando o gate automático retorna REJEITADO mas existe justificação de negóci
 | L3 | Justificação técnica e de negócio; exceção formal; plano de correção com data; notificação ao GRC |
 
 :::warning
-O override de um gate rejeitado não elimina o risco - adia a sua resolução. Toda a aprovação com override deve ser tratada como aceitação de risco residual com TTL máximo igual ao prazo do plano de correção.
+O override de um gate rejeitado adia a resolução do risco, que continua presente. Toda a aprovação com override deve ser tratada como aceitação de risco residual com TTL máximo igual ao prazo do plano de correção.
 :::
 
 ---
@@ -87,7 +87,7 @@ Quando uma release é aprovada com findings em aberto (com exceções formais), 
 - [ ] Prazo de resolução com owner definido
 - [ ] Identidade do aprovador e timestamp
 
-A aceitação de risco residual é uma declaração formal - não um campo optativo da checklist.
+A aceitação de risco residual é uma declaração formal e obrigatória, registada à parte da checklist.
 
 ---
 
@@ -115,7 +115,7 @@ Em L3, o registo deve ser imutável (WORM ou equivalente) e retido conforme a Po
 Situações de incidente activo em produção podem requerer uma release de correcção urgente fora do processo normal. Nestes casos:
 
 - [ ] Aprovação de emergência obtida antes do deploy, que pode ser dada por um só aprovador pelo canal de emergência, mesmo informal (deve ser formalizada a posteriori no prazo máximo de 24h; medido pelo KPI `DPL-K02` do Cap. 11)
-- [ ] Gates de segurança executados mesmo em modo acelerado - sem bypass completo de SAST e secret detection
+- [ ] Gates de segurança executados mesmo em modo acelerado, sem bypass completo de SAST e secret detection
 - [ ] A release de emergência é marcada como tal no registo com justificação
 - [ ] Post-mortem realizado após a resolução com análise ao processo e medidas preventivas
 

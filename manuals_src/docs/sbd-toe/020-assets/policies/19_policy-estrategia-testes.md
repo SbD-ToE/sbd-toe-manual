@@ -13,7 +13,7 @@ sidebar_position: 19
 
 Esta política define os requisitos para a **estratégia de testes de segurança** ao longo do ciclo de vida de aplicações classificadas como L1, L2 ou L3.
 
-Testes de segurança não são uma fase - são um conjunto de práticas complementares que devem ser integradas em cada etapa do SDLC, desde a revisão de código até à validação em produção. Cada técnica tem âmbito e limitações distintas: o SAST encontra padrões no código estático mas não vê comportamento em runtime; o DAST valida a aplicação em execução mas não cobre todos os caminhos de código; o fuzzing descobre condições inesperadas que nenhuma das anteriores encontra de forma sistemática. A cobertura eficaz requer uma estratégia composta e proporcional ao risco.
+Os testes de segurança são práticas complementares que devem ser integradas em cada etapa do SDLC, desde a revisão de código até à validação em produção. Cada técnica tem âmbito e limitações distintas: o SAST encontra padrões no código estático mas não vê comportamento em runtime; o DAST valida a aplicação em execução mas não cobre todos os caminhos de código; o fuzzing descobre condições inesperadas que nenhuma das anteriores encontra de forma sistemática. A cobertura eficaz requer uma estratégia composta e proporcional ao risco.
 
 O objetivo desta política é garantir que:
 
@@ -146,7 +146,7 @@ Métricas de FP por ferramenta devem ser acompanhadas para calibrar as configura
 
 ## 7. *Eval suites* para agentes AI {#eval-suites-agentes}
 
-Quando o sistema inclui um agente AI em operação (ou quando um agente é parte do processo de teste — e.g. auditor de PR automatizado), incluímos **eval suites** entre as técnicas de teste obrigatórias. Não substituem SAST/DAST/SCA — cobrem a fatia agentic, que essas ferramentas não vêem.
+Quando o sistema inclui um agente AI em operação (ou quando um agente faz parte do processo de teste, por exemplo um auditor de PR automatizado), as **eval suites** contam-se entre as técnicas de teste obrigatórias. Complementam o SAST, o DAST e o SCA, e cobrem o comportamento do agente, que essas ferramentas não analisam.
 
 ### 7.1 Composição mínima {#71-composição-mínima}
 
@@ -166,16 +166,16 @@ Por cada agente AI em nível A1+ no projecto:
 - Acrescentar casos à *eval suite* é livre. Alterar ou remover casos existentes, ou relaxar a tolerância declarada de um caso, é uma alteração de critérios, que fica em AP1 em qualquer grau de apetite e nunca é aprovada pelo agente avaliado ([anexo de automatismos, classes sensíveis](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis)).
 - Corre em CI antes do *merge* de mudanças a *system prompts* / *skill files* / *agent files*, e após *bump* da versão do modelo; o gate antes do *merge* é o da [10-US-21](/sbd-toe/sbd-manual/testes-seguranca/aplicacao-lifecycle#us-21---governação-do-uso-de-ia-em-testes-e-eval-suites-para-agentes) e o gate de release o da [11-US-18](/sbd-toe/sbd-manual/deploy-seguro/aplicacao-lifecycle#us-18), e os prompts tratam-se como código conforme o [Cap. 06](/sbd-toe/sbd-manual/desenvolvimento-seguro/addon/genia-e-seguranca#prompts-como-codigo).
 - *Eval failure* bloqueia *merge* ou força descida de nível de autonomia até estar resolvido.
-- Cobertura tem de ser proporcional ao nível de autonomia declarado — subir nível sem suite à medida é proibido.
+- Cobertura tem de ser proporcional ao nível de autonomia declarado, e é proibido subir de nível sem uma suite à medida.
 
 ### 7.3 Anti-padrões {#73-anti-padrões}
 
-- ❌ "*Vibe checks*" como única validação.
-- ❌ Suite que nunca falha — falta cobertura adversarial.
+- ❌ Validação apenas por impressão informal (*vibe checks*).
+- ❌ Suite que nunca falha, sinal de que falta cobertura adversarial.
 - ❌ Métricas agregadas sem inspecção dos casos críticos.
-- ❌ Suite num repositório separado da skill/prompt — *drift* silencioso.
+- ❌ Suite num repositório separado da skill/prompt, o que a deixa divergir sem que se note.
 
-> 📌 Detalhe operacional em [Cap. 10 — IA nos testes §C5](/sbd-toe/sbd-manual/testes-seguranca/addon/ia-nos-testes#c5-eval-suites).
+> O detalhe operacional está em [Cap. 10 — IA nos testes §C5](/sbd-toe/sbd-manual/testes-seguranca/addon/ia-nos-testes#c5-eval-suites).
 
 ---
 
@@ -193,7 +193,7 @@ Por cada agente AI em nível A1+ no projecto:
 
 ## 9. Revisão e auditoria desta política {#9-revisão-e-auditoria-desta-política}
 
-Esta política deve ser **revista anualmente** ou após qualquer um dos seguintes eventos:
+Esta política deve ser revista anualmente ou após qualquer um dos seguintes eventos:
 
 - Vulnerabilidade introduzida em produção que deveria ter sido detetada por uma das técnicas cobertas
 - Adoção de nova técnica de teste ou ferramenta com impacto na estratégia

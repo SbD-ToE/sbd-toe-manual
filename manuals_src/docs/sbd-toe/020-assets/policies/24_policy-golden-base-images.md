@@ -11,9 +11,9 @@ sidebar_position: 24
 
 ## 1. Objetivo {#1-objetivo}
 
-Esta política define os requisitos para a **gestão do ciclo de vida de imagens base de container aprovadas pela organização** - as designadas Golden Base Images (GBI).
+Esta política define os requisitos para a **gestão do ciclo de vida de imagens base de container aprovadas pela organização**, as designadas Golden Base Images (GBI).
 
-Toda a imagem de container construída pela organização herda as características de segurança da sua imagem base. Uma imagem base não auditada, desactualizada ou de origem não verificada é uma vulnerabilidade estrutural que se propaga a todos os serviços que a utilizam. A centralização e governação das imagens base é, portanto, um controlo multiplicador: uma atualização de base bem gerida corrige vulnerabilidades em todos os serviços simultaneamente; uma base comprometida compromete todos.
+Toda a imagem de container construída pela organização herda as características de segurança da sua imagem base. Uma imagem base não auditada, desactualizada ou de origem não verificada é uma vulnerabilidade estrutural que se propaga a todos os serviços que a utilizam. Por isso, a governação centralizada das imagens base tem efeito em todos os serviços: uma atualização de base bem gerida corrige vulnerabilidades em todos ao mesmo tempo, e uma base comprometida afeta-os a todos.
 
 O objetivo desta política é garantir que:
 
@@ -57,7 +57,7 @@ O catálogo é revisto com a cadência da [09-US-11](/sbd-toe/sbd-manual/contain
 
 As GBIs são armazenadas no registo interno de imagens da organização (Artifactory, Harbor, ECR, GCR ou equivalente), com:
 
-- [ ] Acesso controlado por autenticação - sem pull anónimo
+- [ ] Acesso controlado por autenticação, sem pull anónimo
 - [ ] Imutabilidade dos digests (uma vez publicado, o digest não pode ser alterado)
 - [ ] Tags semânticas associadas a digests imutáveis (sem redefinição de tags existentes)
 - [ ] Em L2 e L3, GBIs assinadas na publicação, com a assinatura verificada no pull pelos pipelines de build (`CNT-007`)
@@ -70,7 +70,7 @@ Antes de uma nova imagem base ser adicionada ao catálogo, deve ser realizada um
 
 | Critério de avaliação | Descrição |
 |---|---|
-| Origem e manutenção | Imagem de repositório oficial ou provedor confiável com histórico de respostas a CVEs |
+| Origem e manutenção | Imagem de repositório oficial ou de fornecedor confiável com histórico de respostas a CVEs |
 | Minimalismo | Contém apenas o necessário para o caso de uso; sem ferramentas de diagnóstico desnecessárias |
 | CVEs activos | Sem CVEs Critical ou High activos na versão candidata |
 | EOL da upstream | Data de EOL conhecida e não iminente (mínimo 12 meses de suporte restante, escolha do Manual) |
@@ -114,7 +114,7 @@ O patching consiste em:
 2. Executar o pipeline de build e scanning da nova versão
 3. Publicar no registo interno após passagem nos gates (CI verde) + revisão manual quando aplicável
 4. Notificar as equipas com builds que referenciam a versão afectada
-5. Deprecar a versão anterior (ver secção 7)
+5. Marcar a versão anterior como obsoleta (ver secção 7)
 
 ---
 
@@ -182,7 +182,7 @@ O pipeline de build de qualquer serviço deve verificar a GBI utilizada:
 
 ## 11. Revisão e auditoria desta política {#11-revisão-e-auditoria-desta-política}
 
-Esta política deve ser **revista anualmente** ou após qualquer um dos seguintes eventos:
+Esta política deve ser revista anualmente ou após qualquer um dos seguintes eventos:
 
 - Incidente com origem em GBI comprometida ou desactualizada
 - Adoção de nova plataforma de container (ex: migração de orquestrador)

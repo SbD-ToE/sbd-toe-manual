@@ -11,9 +11,9 @@ sidebar_position: 18
 
 ## 1. Objetivo {#1-objetivo}
 
-Esta política define os requisitos para a **gestão do ciclo de vida completo de segredos** - chaves de API, tokens de acesso, passwords, certificados, credenciais de base de dados e quaisquer outros valores que, se expostos, permitam acesso não autorizado a sistemas, dados ou infraestrutura.
+Esta política define os requisitos para a **gestão do ciclo de vida completo de segredos**: chaves de API, tokens de acesso, passwords, certificados, credenciais de base de dados e quaisquer outros valores que, se expostos, permitam acesso não autorizado a sistemas, dados ou infraestrutura.
 
-Segredos são um dos vectores de comprometimento mais frequentes e impactantes: expostos em repositórios, logs, imagens de container ou pipelines, persistem muitas vezes durante meses sem serem rotacionados, transformando uma exposição temporária num risco permanente. A gestão eficaz de segredos não é apenas uma prática de higiene técnica - é um controlo de segurança fundamental cuja falha pode comprometer toda a postura de segurança da organização.
+Segredos são um dos vectores de comprometimento mais frequentes e impactantes: expostos em repositórios, logs, imagens de container ou pipelines, persistem muitas vezes durante meses sem serem rotacionados, transformando uma exposição temporária num risco permanente. Por isso, a gestão de segredos é tratada como um controlo de segurança, cuja falha pode comprometer toda a postura de segurança da organização.
 
 O objetivo desta política é garantir que:
 
@@ -41,7 +41,7 @@ Esta política cobre todos os segredos usados no contexto de desenvolvimento, pi
 
 ## 3. Proibições absolutas {#3-proibições-absolutas}
 
-As seguintes práticas são **proibidas** independentemente do nível de criticidade ou contexto:
+As seguintes práticas são proibidas, independentemente do nível de criticidade ou contexto:
 
 | Prática proibida | Justificação |
 |---|---|
@@ -77,7 +77,7 @@ Ferramentas de referência: HashiCorp Vault, AWS Secrets Manager, Azure Key Vaul
 
 ## 5. Injeção em runtime {#5-injeção-em-runtime}
 
-Segredos devem ser injetados nas aplicações e pipelines exclusivamente em tempo de execução - nunca persistidos no sistema de ficheiros ou em variáveis de ambiente de forma permanente:
+Segredos devem ser injetados nas aplicações e pipelines exclusivamente em tempo de execução, e nunca persistidos no sistema de ficheiros ou em variáveis de ambiente de forma permanente:
 
 ### 5.1 Aplicações {#51-aplicações}
 
@@ -89,7 +89,7 @@ Segredos devem ser injetados nas aplicações e pipelines exclusivamente em temp
 
 - [ ] Segredos referenciados via mecanismo nativo do sistema de CI (`secrets.*`, `CI/CD Variables masked`, `Variable Groups`)
 - [ ] Output de comandos que acedam a segredos mascarado nos logs
-- [ ] Credenciais de cloud via OIDC/workload identity (token efémero, TTL ≤ 1h) - elimina chaves estáticas de longa duração. L1: recomendado; L2: obrigatório onde a plataforma o suporta (caso contrário, segredo de vida curta com rotação); L3: obrigatório
+- [ ] Credenciais de cloud via OIDC/workload identity (token efémero, TTL ≤ 1h), o que elimina chaves estáticas de longa duração. L1: recomendado; L2: obrigatório onde a plataforma o suporta (caso contrário, segredo de vida curta com rotação); L3: obrigatório
 
 ### 5.3 Containers {#53-containers}
 
@@ -167,7 +167,7 @@ Segredos recebidos de terceiros (ex: chaves de API de fornecedores) devem ser:
 
 | Role | Responsabilidade |
 |---|---|
-| Developer | Nunca hardcodar segredos; usar mecanismos de injeção aprovados; reportar segredos acidentalmente expostos |
+| Developer | Nunca escrever segredos no código (*hardcoded*); usar mecanismos de injeção aprovados; reportar segredos acidentalmente expostos |
 | DevOps / SRE | Gerir cofre de segredos; configurar rotação; implementar OIDC/workload identity; monitorizar acessos |
 | AppSec Engineer | Definir TTLs e política de rotação; configurar secret detection no pipeline; auditar acessos ao cofre |
 | Tech Lead | Garantir que a equipa conhece e segue esta política; não aprovar PRs com segredos hardcoded |
@@ -177,23 +177,23 @@ Segredos recebidos de terceiros (ex: chaves de API de fornecedores) devem ser:
 
 ## 9. Agentes AI como *principals* não-humanos {#9-agentes-ai-como-principals-não-humanos}
 
-O capítulo anterior descreve segredos para identidades CI tradicionais (*runners*, *workloads*). Quando um agente AI passa a operar o pipeline ou recursos da organização — `Claude Code` a executar *tool calls*, `Copilot Workspace` a actuar em PRs, agentes próprios via SDK — esse agente é **mais um *principal* não-humano** sujeito aos mesmos princípios desta política, com três especializações.
+As secções anteriores tratam dos segredos de identidades CI tradicionais (*runners*, *workloads*). Quando um agente AI opera o pipeline ou recursos da organização (um assistente de código a executar *tool calls*, um agente a actuar em PRs, agentes próprios via SDK), esse agente é **mais um *principal* não-humano** sujeito aos mesmos princípios desta política, com três especializações.
 
 ### 9.1 Identidade dedicada por agente e por ambiente {#91-identidade-dedicada-por-agente-e-por-ambiente}
 
-- Cada agente AI tem **identidade *workload* efémera** (OIDC) distinta — sem reuso de credenciais humanas, sem reuso entre ambientes (dev / staging / prod) nem entre agentes.
+- Cada agente AI tem **identidade *workload* efémera** (OIDC) distinta, sem reutilização de credenciais humanas, nem entre ambientes (dev / staging / prod), nem entre agentes.
 - TTL ≤ 1h (mesma regra das outras *workload identities*).
 - A identidade está declarada no *mandate* do agente (campo `identity_ref` — ver [Política 38 — Mandates de Agentes AI](./policy-mandates-agentes)).
 
 ### 9.2 *Scoping* per-tool {#92-scoping-per-tool}
 
-A identidade do agente recebe **apenas os *scopes* necessários para as *tools* declaradas na `tools_allowlist`** do *mandate* — não os *scopes* máximos suportados pelo runtime. Exemplos práticos:
+A identidade do agente recebe **apenas os *scopes* necessários para as *tools* declaradas na `tools_allowlist`** do *mandate*, e nunca os *scopes* máximos suportados pelo runtime. Exemplos práticos:
 
-- Agente que abre PRs: `gh:pr:write`, `gh:repo:read`. **Não** `gh:repo:write` nem `gh:repo:delete`.
-- Agente que aplica manifests Kubernetes em *staging*: `k8s:deploy:staging:apply`. **Não** `cluster-admin`.
-- Agente que publica pacotes: `npm:publish:scoped-package`. **Não** `npm:publish:*`.
+- Agente que abre PRs: `gh:pr:write`, `gh:repo:read`, e não `gh:repo:write` nem `gh:repo:delete`.
+- Agente que aplica manifests Kubernetes em *staging*: `k8s:deploy:staging:apply`, e não `cluster-admin`.
+- Agente que publica pacotes: `npm:publish:scoped-package`, e não `npm:publish:*`.
 
-Alterar `tools_allowlist` ou *scopes* é uma alteração estruturalmente equivalente a alterar uma IAM policy — exige novo ciclo de aprovação do *mandate* (ver Política 38 §5).
+Alterar `tools_allowlist` ou *scopes* é uma alteração estruturalmente equivalente a alterar uma IAM policy e exige um novo ciclo de aprovação do *mandate* (ver Política 38 §5).
 
 ### 9.3 *Kill-switch* operacional {#93-kill-switch-operacional}
 
@@ -209,29 +209,29 @@ O exercício mede tempo total entre accionamento e revogação efectiva (revoga�
 
 ### 9.4 Proibições específicas {#94-proibições-específicas}
 
-- ❌ **Reutilizar credenciais humanas** para autenticar o agente — viola o princípio fundamental desta política aplicado a *principals* AI.
-- ❌ **Token *long-lived* (>1h)** em qualquer identidade de agente AI — mesma regra que se aplica a runners CI.
-- ❌ **`scope` que excede a `tools_allowlist`** do *mandate* — *over-privilege* silencioso é incidente operacional.
-- ❌ **Partilha de identidade** entre dois agentes ou entre agente e humano — quebra o *audit trail*.
-- ❌ **Operação em A3/A4 sem *kill-switch* exercitado** dentro da cadência exigida — o *kill-switch* é decorativo se nunca foi medido.
+- ❌ **Reutilizar credenciais humanas** para autenticar o agente, o que viola o princípio fundamental desta política aplicado a *principals* AI.
+- ❌ **Token *long-lived* (>1h)** em qualquer identidade de agente AI, a mesma regra que se aplica aos runners CI.
+- ❌ **`scope` que excede a `tools_allowlist`** do *mandate*: o excesso de privilégio é tratado como incidente operacional.
+- ❌ **Partilha de identidade** entre dois agentes ou entre agente e humano, porque quebra o *audit trail*.
+- ❌ **Operação em A3/A4 sem *kill-switch* exercitado** dentro da cadência exigida.
 
-> 📌 Tudo o resto desta política (proibições absolutas §3, armazenamento centralizado §4, injeção em runtime §5, TTL/rotação §6) aplica-se sem reformulação ao caso dos agentes AI.
+> O resto desta política (proibições absolutas §3, armazenamento centralizado §4, injeção em runtime §5, TTL/rotação §6) aplica-se sem reformulação ao caso dos agentes AI.
 
 ---
 
 ## 10. PII e dados sensíveis em *prompts* (cross-link RGPD) {#10-pii-e-dados-sensíveis-em-prompts-cross-link-rgpd}
 
-Os capítulos anteriores cobrem segredos clássicos — *tokens*, chaves, credenciais. Quando um agente AI recebe input de utilizador (chat, *document upload*, *form*), os **dados pessoais** entram no *prompt* e, por arrastamento, podem viajar até ao fornecedor de serviços de IA do modelo. A categoria do problema é parecida — informação sensível a fluir por canal não controlado — mas o regime jurídico aplicável é o do **RGPD**, não o desta política. Esta secção articula explicitamente os dois para que a coerência operacional não se perca na fronteira.
+As secções anteriores cobrem os segredos clássicos (*tokens*, chaves, credenciais). Quando um agente AI recebe input de utilizador (chat, *document upload*, *form*), os **dados pessoais** entram no *prompt* e, por arrastamento, podem viajar até ao fornecedor de serviços de IA do modelo. O problema é parecido, porque há informação sensível a fluir por um canal não controlado, mas o regime jurídico aplicável é o do **RGPD**. Esta secção articula explicitamente os dois para que a coerência operacional não se perca na fronteira.
 
 ### 10.1 Princípio de minimização {#101-princípio-de-minimização}
 
 - O *prompt* enviado ao modelo deve conter **apenas os dados pessoais estritamente necessários** para a tarefa. Aplica-se directamente o princípio da minimização do RGPD Art. 5.º, n.º 1, al. c).
-- **Redacção / pseudonimização antes do envio** quando viável — substituir nomes, e-mails, IDs por *placeholders* (`<USER_X>`, `<EMAIL_REDACTED>`) e remapear no output.
+- **Redacção / pseudonimização antes do envio**, quando viável: substituir nomes, e-mails, IDs por *placeholders* (`<USER_X>`, `<EMAIL_REDACTED>`) e remapear no output.
 - Quando a redacção não é viável (ex.: tarefas que exigem o conteúdo literal), a decisão é registada e revista com cadência do *mandate* (Política 38).
 
 ### 10.2 Base legal explícita {#102-base-legal-explícita}
 
-Cada uso operacional em que o agente vê PII tem **base legal RGPD declarada** — Art. 6.º (consentimento, contrato, obrigação legal, interesse legítimo, etc.) e, quando categorias especiais (Art. 9.º), base legal reforçada. A base legal regista-se na ficha de tratamento do projecto, para a qual o *mandate* do agente remete, e é revisitada nas revisões periódicas.
+Cada uso operacional em que o agente vê PII tem **base legal RGPD declarada**: art. 6.º (consentimento, contrato, obrigação legal, interesse legítimo, etc.) e, quando categorias especiais (Art. 9.º), base legal reforçada. A base legal regista-se na ficha de tratamento do projecto, para a qual o *mandate* do agente remete, e é revisitada nas revisões periódicas.
 
 ### 10.3 Subcontratantes {#103-sub-processadores}
 
@@ -254,7 +254,7 @@ Os logs de inferência sob controlo da organização (AI Act, art. 19.º, n.º 1
 Quando a interacção do utilizador com o agente gera dados pessoais, aplicam-se os direitos do RGPD (acesso Art. 15.º, rectificação Art. 16.º, apagamento Art. 17.º, oposição Art. 21.º). Em particular:
 
 - **Apagamento dos *audit events*** sob controlo do *deployer* quando o titular exerce direito ao esquecimento (sujeito a obrigações legais de retenção concorrentes).
-- **Não-retenção pelo fornecedor de serviços de IA** — verificado contratualmente. Quando a retenção pelo fornecedor de serviços de IA existe, o titular tem de poder accionar o direito também aí.
+- **Não-retenção pelo fornecedor de serviços de IA**, verificada contratualmente. Quando a retenção pelo fornecedor de serviços de IA existe, o titular tem de poder accionar o direito também aí.
 
 ### 10.7 Proporcionalidade {#107-proporcionalidade}
 
@@ -270,11 +270,11 @@ Quando a interacção do utilizador com o agente gera dados pessoais, aplicam-se
 
 ### 10.8 Anti-padrões {#108-anti-padrões}
 
-- ❌ Enviar PII a fornecedor de serviços de IA fora da lista aprovada — *shadow AI* com risco RGPD.
-- ❌ Logar *prompts* com PII sem redacção em [`OPS-012`](/sbd-toe/sbd-manual/monitorizacao-operacoes/addon/catalogo-requisitos-operacoes#ops-012) — `audit trail` torna-se ele próprio repositório de dados pessoais sem base legal específica.
-- ❌ Confiar que o fornecedor de serviços de IA "não usa para treino" sem cláusula contratual — declarações operacionais não substituem o Art. 28.º.
+- ❌ Enviar PII a fornecedor de serviços de IA fora da lista aprovada, o que constitui *shadow AI* com risco RGPD.
+- ❌ Logar *prompts* com PII sem redacção em [`OPS-012`](/sbd-toe/sbd-manual/monitorizacao-operacoes/addon/catalogo-requisitos-operacoes#ops-012), o que torna o próprio `audit trail` um repositório de dados pessoais sem base legal específica.
+- ❌ Confiar que o fornecedor de serviços de IA "não usa para treino" sem cláusula contratual, porque as declarações operacionais não substituem o art. 28.º.
 - ❌ Ignorar categorias especiais (art. 9.º RGPD) no prompt — saúde, dados biométricos para identificação inequívoca, origem racial ou étnica, etc. — ou dados de crianças (art. 8.º), que exigem condições reforçadas que muitos casos de uso de chatbots não satisfazem.
-- ❌ Tratar redacção como ofuscação suficiente — *pseudonimização* (RGPD) não é anonimização; PII pseudonimizada continua a ser dado pessoal.
+- ❌ Tratar a redacção como ofuscação suficiente: pela definição do RGPD, dados pseudonimizados continuam a ser dados pessoais.
 
 ### 10.9 Cruzamento com cross-check RGPD {#109-cruzamento-com-cross-check-rgpd}
 

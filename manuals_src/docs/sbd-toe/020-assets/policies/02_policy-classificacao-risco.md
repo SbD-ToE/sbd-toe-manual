@@ -13,7 +13,7 @@ sidebar_position: 2
 
 Esta política define o modelo obrigatório de classificação de risco aplicacional adotado pela organização, com base no modelo SbD-ToE.
 
-A classificação de risco é o **ponto de entrada para a aplicação proporcional de controlos de segurança**. Sem uma classificação formal, validada e rastreável, não é possível garantir que os controlos aplicados são adequados ao contexto técnico e de negócio de cada aplicação.
+A classificação de risco é o ponto de entrada para a aplicação proporcional de controlos de segurança. Sem uma classificação registada e aprovada, não é possível garantir que os controlos aplicados são adequados ao contexto técnico e de negócio de cada aplicação.
 
 A política estabelece:
 
@@ -26,9 +26,9 @@ A política estabelece:
 
 ## 2. Âmbito {#2-âmbito}
 
-Esta política aplica-se a **todas as aplicações desenvolvidas, operadas ou contratadas** pela organização, independentemente da sua natureza (interna, externa, pública, API, serviço de backend, produto), tecnologia ou modelo de entrega.
+Esta política aplica-se a todas as aplicações desenvolvidas, operadas ou contratadas pela organização, independentemente da sua natureza (interna, externa, pública, API, serviço de backend, produto), tecnologia ou modelo de entrega.
 
-A classificação deve ser realizada **antes do início do desenvolvimento** ou, em aplicações existentes sem classificação prévia, no primeiro ciclo de revisão após adoção do modelo SbD-ToE.
+A classificação deve ser realizada antes do início do desenvolvimento ou, em aplicações existentes sem classificação prévia, no primeiro ciclo de revisão após adoção do modelo SbD-ToE.
 
 ---
 
@@ -82,7 +82,7 @@ Cada eixo pontua de 1 a 3, e a pontuação combinada é a soma R = E + D + I: de
 
 ### 3.3 Contextos de automação e apoio à decisão {#33-contextos-de-automação-e-apoio-à-decisão}
 
-A utilização de mecanismos de automação ou apoio à decisão (incluindo sistemas de IA) **não cria novos eixos de risco**, mas deve ser considerada quando modifica atributos relevantes do risco existente, nomeadamente:
+A utilização de mecanismos de automação ou apoio à decisão (incluindo sistemas de IA) não cria eixos de risco novos, e deve ser considerada quando modifica atributos relevantes do risco existente, nomeadamente:
 
 - Introdução de nova superfície de exposição ou integração externa;
 - Tratamento adicional de dados pessoais, regulados, segredos ou informação confidencial;
@@ -131,12 +131,12 @@ Cada reavaliação deve documentar:
 
 ### 6.1 Passos obrigatórios {#61-passos-obrigatórios}
 
-1. **Aplicar o modelo E+D+I** - avaliar cada eixo com base nos critérios definidos na secção 3
-2. **Determinar o nível global** - L1, L2 ou L3, com base na pontuação combinada
-3. **Documentar o racional** - registar os critérios que determinaram cada eixo e o nível final
-4. **Obter validação** - revisão e aprovação pela alçada da §6.2
-5. **Registar formalmente** - documento de classificação versionado, com data e responsável
-6. **Comunicar às equipas** - o nível determina os controlos obrigatórios a aplicar em todos os capítulos SbD-ToE
+1. **Aplicar o modelo E+D+I:** avaliar cada eixo com base nos critérios definidos na secção 3
+2. **Determinar o nível global:** L1, L2 ou L3, com base na pontuação combinada
+3. **Documentar o racional:** registar os critérios que determinaram cada eixo e o nível final
+4. **Obter validação:** revisão e aprovação pela alçada da §6.2
+5. **Registar formalmente:** documento de classificação versionado, com data e responsável
+6. **Comunicar às equipas:** o nível determina os controlos obrigatórios a aplicar em todos os capítulos SbD-ToE
 
 ### 6.2 Aprovações por nível {#62-aprovações-por-nível}
 
@@ -165,14 +165,14 @@ Toda a classificação e respetiva reavaliação deve ser:
 
 O nível de risco atribuído determina diretamente:
 
-- Os **capítulos SbD-ToE ativos** e os controlos obrigatórios a aplicar
-- As **políticas organizacionais aplicáveis** e o seu grau de obrigatoriedade
-- Os **artefactos de segurança** que devem ser produzidos e mantidos
-- As **cadências de revisão e testes de segurança** exigidas
-- As **alçadas de aprovação** para exceções, deploys e alterações de risco
+- Os capítulos SbD-ToE ativos e os controlos obrigatórios a aplicar
+- As políticas organizacionais aplicáveis e o seu grau de obrigatoriedade
+- Os artefactos de segurança que devem ser produzidos e mantidos
+- As cadências de revisão e de testes de segurança exigidas
+- As alçadas de aprovação para exceções, deploys e alterações de risco
 
 :::warning
-Uma classificação incorreta ou desatualizada invalida a proporcionalidade de todos os controlos aplicados. A manutenção ativa da classificação é uma responsabilidade contínua da equipa, não um ato pontual de onboarding.
+Uma classificação incorreta ou desatualizada invalida a proporcionalidade de todos os controlos aplicados. Cabe à equipa manter a classificação atualizada ao longo de todo o ciclo de vida da aplicação.
 :::
 
 ---
@@ -192,7 +192,7 @@ Uma classificação incorreta ou desatualizada invalida a proporcionalidade de t
 
 ## 10. Revisão e auditoria desta política {#10-revisão-e-auditoria-desta-política}
 
-Esta política deve ser **revista anualmente** ou após qualquer um dos seguintes eventos:
+Esta política deve ser revista anualmente ou após qualquer um dos seguintes eventos:
 
 - Alteração do modelo de classificação SbD-ToE
 - Alteração regulatória que introduza novos critérios de risco

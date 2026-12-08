@@ -13,7 +13,7 @@ sidebar_position: 13
 
 Esta política define os requisitos para a **operação controlada de bots de atualização automática de dependências** em repositórios de software classificados como L2 ou L3.
 
-Dependências desatualizadas acumulam vulnerabilidades e derivam do estado seguro aprovado. A atualização manual sistemática é ineficiente e propensa a omissões. Ferramentas de automação como Renovate ou Dependabot permitem detetar e propor atualizações de forma contínua - mas, sem critérios de governação claros, podem introduzir alterações breaking sem revisão humana adequada ou, inversamente, criar ruído que leva à desativação dos bots por frustração operacional.
+Dependências desatualizadas acumulam vulnerabilidades e derivam do estado seguro aprovado. A atualização manual sistemática é ineficiente e propensa a omissões. Ferramentas de automação como Renovate ou Dependabot permitem detetar e propor atualizações de forma contínua. Sem critérios de governação claros, porém, podem introduzir alterações incompatíveis sem revisão humana adequada ou, no extremo oposto, gerar tanto ruído que as equipas acabam por desativar os bots.
 
 O objetivo desta política é garantir que:
 
@@ -48,7 +48,7 @@ A organização aceita as seguintes ferramentas para automação de atualizaçã
 
 ## 4. Critérios de auto-merge {#4-critérios-de-auto-merge}
 
-O auto-merge automático de PRs de atualização só é permitido nos níveis e tipos de atualização declarados na secção 4.1, quando **todos** os seguintes critérios são satisfeitos e cada merge automático fica registado de forma rastreável (PR, versão anterior e nova, resultado dos gates):
+O auto-merge automático de PRs de atualização só é permitido nos níveis e tipos de atualização declarados na secção 4.1, quando todos os critérios seguintes são satisfeitos e cada merge automático fica registado de forma rastreável (PR, versão anterior e nova, resultado dos gates):
 
 | Critério | Requisito |
 |---|---|
@@ -56,7 +56,7 @@ O auto-merge automático de PRs de atualização só é permitido nos níveis e 
 | Análise de impacto | Bot confirma: sem alteração de API pública, sem major semver, sem flags de breaking change em release notes |
 | Pipeline CI | Todos os jobs e gates obrigatórios passam (testes, SAST, SCA, linters) |
 | Gates de segurança | Nenhum CVE novo introduzido pela atualização |
-| Licença | Licença da nova versão idêntica ou equivalente à anterior; sem licença nova adicionada que não esteja na whitelist |
+| Licença | Licença da nova versão idêntica ou equivalente à anterior; sem licença nova que não esteja na lista de licenças aprovadas |
 
 :::warning
 Atualizações minor e major requerem sempre revisão humana, em qualquer nível, mesmo que o CI passe. Em L3 não há auto-merge: patches e *security patches* seguem revisão humana (acelerada no caso de CVE), conforme a secção 4.1.
@@ -128,7 +128,7 @@ A atualização automática não dispensa a análise SCA:
 
 ---
 
-## 8. Freeze periods e exceções {#8-freeze-periods-e-exceções}
+## 8. Períodos de *freeze* e exceções {#8-freeze-periods-e-exceções}
 
 Durante períodos de freeze de releases (ex: pré-release, janelas de manutenção regulamentada), os bots devem:
 
@@ -165,7 +165,7 @@ Os seguintes indicadores devem ser monitorizados para avaliar a saúde do proces
 
 ## 11. Revisão e auditoria desta política {#11-revisão-e-auditoria-desta-política}
 
-Esta política deve ser **revista anualmente** ou após qualquer um dos seguintes eventos:
+Esta política deve ser revista anualmente ou após qualquer um dos seguintes eventos:
 
 - Incidente causado por atualização automática que introduziu regressão ou vulnerabilidade
 - Alteração significativa nas capacidades das ferramentas de automação utilizadas

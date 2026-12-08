@@ -19,28 +19,26 @@ Os capítulos operacionais implementam o SbD-ToE em contextos técnicos específ
 
 # Dependências, SBOM e SCA
 
-O uso de **Open Source Software (OSS)** e bibliotecas de terceiros é comum e recomendado: acelera a entrega e evita reinventar a roda.  
-Contudo, sem governação, surgem riscos materiais: componentes abandonados, CVEs conhecidos, pacotes maliciosos e falta de visibilidade da **cadeia de fornecimento**.
+O uso de **Open Source Software (OSS)** e de bibliotecas de terceiros é comum e recomendado, porque acelera a entrega e evita reescrever o que já existe. Sem governação, porém, surgem riscos materiais: componentes abandonados, CVEs conhecidos, pacotes maliciosos e falta de visibilidade da **cadeia de fornecimento**.
 
-Este capítulo estabelece bases operacionais para uma gestão **segura, rastreável e auditável** de dependências, incluindo:
+Este capítulo estabelece as bases operacionais para uma gestão segura, rastreável e auditável de dependências, incluindo:
 - SBOM atualizado por build,
 - SCA integrado no CI/CD com *gates*,
 - governação de exceções,
-- **proibição de bibliotecas copiadas manualmente para o repositório**, e
-- **automação de atualização com avaliação de impacto** (bots que abrem PRs quando a mudança é segura e solicitam intervenção humana quando há impacto no código).
+- proibição de bibliotecas copiadas manualmente para o repositório, e
+- automação de atualização com avaliação de impacto (bots que abrem PRs quando a mudança é segura e solicitam intervenção humana quando há impacto no código).
 
-Os requisitos aqui descritos aplicam-se a qualquer stack/língua.  
-Focam-se em assegurar que:
+Os requisitos aqui descritos aplicam-se a qualquer stack ou linguagem e asseguram que:
 - cada dependência é conhecida, aprovada e rastreável,
 - cada build produz SBOM completo,
 - vulnerabilidades são detetadas e triadas,
-- **atualizações são automatizadas com análise de impacto** (semver, *release notes*, *changelogs*, testes e *static call graphs*),  
+- as atualizações são automatizadas com análise de impacto (semver, *release notes*, *changelogs*, testes e *static call graphs*),  
 - nenhuma biblioteca entra “por cópia manual” fora do *package manager*.
 
 > ⚠️ **Nota normativa - Limites do inventário de dependências**  
-> O SBOM representa a melhor aproximação possível à composição de um sistema num dado momento, mas **não constitui uma verdade absoluta**.  
+> O SBOM é a melhor aproximação possível à composição de um sistema num dado momento, e não um retrato completo dela.  
 > Dependências podem ser introduzidas de forma indireta ou emergente (ex.: tooling, pipelines, code generation, runtime loading).  
-> Este capítulo prescreve práticas explícitas para **definir fronteiras de inventário, detetar desvios e governar dependências não-intencionais**, assegurando controlo efetivo da cadeia de fornecimento de software.
+> Este capítulo prescreve práticas explícitas para definir fronteiras de inventário, detetar desvios e governar dependências não-intencionais, assegurando controlo efetivo da cadeia de fornecimento de software.
 
 Ligação a outros capítulos:
 - **Cap. 02 - Requisitos de Segurança** (catálogo base; os requisitos `DEP-*` são deste capítulo),
@@ -119,9 +117,9 @@ Ligação a outros capítulos:
 
 - Reduzir risco de componentes vulneráveis/abandonados.  
 - Garantir rastreabilidade e resposta rápida a CVEs.  
-- **Acelerar *time‑to‑fix*** com bots que **avaliam impacto**, automatizam PRs seguros e solicitam intervenção humana quando necessário.  
+- Acelerar o *time‑to‑fix* com bots que avaliam o impacto, automatizam PRs seguros e solicitam intervenção humana quando necessário.  
 - Evitar riscos ocultos (bibliotecas copiadas manualmente).  
-- Cumprir SSDF, SLSA, NIS2 e boas práticas de mercado.
+- Cumprir o SSDF, o SLSA e a NIS2.
 
 ---
 

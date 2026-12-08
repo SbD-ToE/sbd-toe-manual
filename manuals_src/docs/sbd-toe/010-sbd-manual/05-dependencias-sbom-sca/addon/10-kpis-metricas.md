@@ -14,7 +14,7 @@ tags: [kpi, metricas, DEP, sbom, sca, dependencias, cve, supply-chain, L1, L2, L
 
 Os indicadores deste domínio avaliam a **capacidade de uma organização conhecer, controlar e reagir ao risco introduzido pelas dependências de software**. A gestão de dependências é um domínio altamente quantificável: o SBOM é um artefacto estruturado, as CVEs têm pontuações CVSS normalizadas, e os prazos de remediação são rastreáveis com precisão temporal.
 
-A ausência de visibilidade sobre dependências não é uma posição neutra - é a aceitação implícita de risco não quantificado. Estes indicadores transformam esse risco em dados accionáveis.
+Não ter visibilidade sobre as dependências equivale a aceitar, sem o dizer, um risco que não está quantificado. Estes indicadores transformam esse risco em dados accionáveis.
 
 Os indicadores DEP alimentam as dimensões transversais **T-01 (Cobertura de controlos)**, **T-03 (Velocidade de resolução)** e **T-05 (Cadeia de fornecimento)**.
 

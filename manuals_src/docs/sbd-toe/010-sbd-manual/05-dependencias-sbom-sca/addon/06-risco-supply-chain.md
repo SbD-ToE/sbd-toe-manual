@@ -7,7 +7,7 @@ tags: [dependencias, sbom, sca, supply-chain, risks]
 
 # Ameaças à Cadeia de Fornecimento (Supply Chain)
 
-## 🌟 Objetivo {#-objetivo}
+## Objetivo {#-objetivo}
 
 Identificar os principais vetores de ataque na cadeia de fornecimento de software, com ênfase em dependências externas, e estabelecer contramedidas técnicas e organizacionais eficazes.
 
@@ -94,4 +94,4 @@ Identificar os principais vetores de ataque na cadeia de fornecimento de softwar
 
 ---
 
-> 🚫 O controlo da cadeia de fornecimento é inseparável da segurança moderna. Ignorá-la é confiar cegamente em código executado fora do teu controlo.
+> 🚫 Ignorar a cadeia de fornecimento é confiar em código executado fora do controlo da organização.

@@ -7,11 +7,11 @@ tags: [dependencias, sbom, sca, supply-chai, invetario]
 
 # Controlo de Registos e Origem de Pacotes
 
-## 🌟 Objetivo {#-objetivo}
+## Objetivo {#-objetivo}
 
 Assegurar que todas as dependências de terceiros são obtidas a partir de **origens controladas, auditadas e confiáveis**, minimizando o risco de ataques via registos públicos ou fontes não verificadas.
 
-> ⚠️ O simples ato de instalar um pacote de um repositório público pode executar código malicioso sem qualquer alerta. Este controlo é crítico.
+> ⚠️ Instalar um pacote de um repositório público pode executar código malicioso sem qualquer alerta, e é esse risco que este controlo trata.
 
 ---
 

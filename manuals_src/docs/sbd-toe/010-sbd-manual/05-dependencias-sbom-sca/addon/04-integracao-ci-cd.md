@@ -7,9 +7,9 @@ tags: [dependencias, sbom, sca, supply-chain, ci-cd]
 
 # Integração com Pipelines CI/CD
 
-## 🌟 Objetivo {#-objetivo}
+## Objetivo {#-objetivo}
 
-Garantir que as práticas de SBOM, SCA e governaça de dependências são aplicadas de forma **automatizada e rastreável** nos pipelines de build, teste e release das aplicações.
+Garantir que as práticas de SBOM, SCA e governação de dependências são aplicadas de forma automatizada e rastreável nos pipelines de build, teste e release das aplicações.
 
 > 🚀 A automação destas práticas assegura aplicação consistente, deteção precoce de riscos e bloqueio controlado de releases com findings graves.
 
@@ -88,4 +88,4 @@ steps:
 
 ---
 
-> 🚀 A integração de SBOM e SCA em pipelines é a ponte entre teoria e execução. Assegura que as políticas definidas pela equipa de segurança são efetivamente aplicadas, auditáveis e repetíveis.
+> 🚀 Com o SBOM e o SCA integrados nos pipelines, as políticas definidas pela equipa de segurança são aplicadas de forma repetível e auditável.

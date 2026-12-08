@@ -7,7 +7,7 @@ tags: [dependencias, sbom, sca, supply-chain, policies]
 
 # Políticas de Atualização de Dependências
 
-## 🌟 Objetivo {#-objetivo}
+## Objetivo {#-objetivo}
 
 Estabelecer práticas sistemáticas para a **atualização proativa de bibliotecas e dependências de terceiros**, evitando acumulação de dívida técnica e exposição prolongada a riscos conhecidos.
 
@@ -34,7 +34,7 @@ Estabelecer práticas sistemáticas para a **atualização proativa de bibliotec
 | .NET        | `packages.lock.json`, `*.csproj`| `dotnet outdated`, NuKeeper        |
 | Go          | `go.sum`, `go.mod`              | `go get -u`, Dependabot            |
 
-> 🔐 O uso de lockfiles é essencial para reproduzibilidade e rastreabilidade.
+> 🔐 Os lockfiles garantem a reprodutibilidade e a rastreabilidade das versões instaladas.
 
 ---
 
@@ -81,4 +81,4 @@ Estabelecer práticas sistemáticas para a **atualização proativa de bibliotec
 
 ---
 
-> ✅ A atualização de dependências é um processo técnico e de gestão de risco. Não deve ser adiado indefinidamente, nem feito sem validação e rastreabilidade adequada.
+> ✅ A atualização de dependências é um processo técnico e de gestão de risco, que não deve ser adiado indefinidamente nem feito sem validação e rastreabilidade.

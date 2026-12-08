@@ -1,13 +1,13 @@
 ---
 id: governanca-libs-terceiros
-title: Governaça de Bibliotecas e Componentes de Terceiros
+title: Governação de Bibliotecas e Componentes de Terceiros
 description: Práticas de controlo, aprovação e rastreabilidade de bibliotecas externas e pacotes de terceiros
 tags: [dependencias, sbom, sca, supply-chain, governance]
 ---
 
-# Governaça de Bibliotecas e Componentes de Terceiros
+# Governação de Bibliotecas e Componentes de Terceiros
 
-## 🌟 Objetivo {#-objetivo}
+## Objetivo {#-objetivo}
 
 Estabelecer regras claras e verificáveis para a **utilização, aprovação, substituição e rastreabilidade** de bibliotecas e componentes de terceiros em aplicações desenvolvidas internamente.
 
@@ -15,7 +15,7 @@ Estabelecer regras claras e verificáveis para a **utilização, aprovação, su
 
 ---
 
-## 🔢 Princípios de governaça {#-princípios-de-governaça}
+## 🔢 Princípios de governação {#-princípios-de-governaça}
 
 1. **Repositórios permitidos** devem ser explicitamente definidos e controlados.
 2. Toda biblioteca deve ter:
@@ -70,12 +70,9 @@ Cada biblioteca deve poder ser rastreada até uma decisão de aprovação. Suger
 
 ## 📎 Referências cruzadas {#-referências-cruzadas}
 
-| Documento                   | Relação com a governaça                            |
+| Documento                   | Relação com a governação                           |
 |-----------------------------|---------------------------------------------------------|
 | [`01-inventario-sbom.md`](./inventario-sbom) | Controlo do que está a ser utilizado                   |
 | [`02-analise-sca.md`](./analise-sca) | Base para aceitação ou bloqueio                      |
 | [`09-excecoes-e-aceitacao-risco.md`](./excecoes-e-aceitacao-risco) | Justificações formais para desvios               |
 
----
-
-> 🔍 A governaça de dependências é um dos pilares da segurança moderna, especialmente em ambientes expostos ou com obrigações regulatórias (NIS2, CRA, ISO 27001).

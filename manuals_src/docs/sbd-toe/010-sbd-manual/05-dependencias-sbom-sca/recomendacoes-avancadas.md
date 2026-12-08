@@ -11,7 +11,7 @@ sidebar_position: 30
 
 Este anexo apresenta práticas de segurança reforçadas aplicáveis a contextos com requisitos elevados de maturidade, conformidade regulatória exigente (ex: NIS2, CRA, ISO 27001) ou aplicações críticas (ex: finanças, infraestruturas, defesa).
 
-> 📌 Estas recomendações não substituem os controlos principais, mas aumentam a visibilidade, a confiabilidade e a resiliência da cadeia de fornecimento.
+> 📌 Estas recomendações acrescentam aos controlos principais, sem os substituir, e aumentam a visibilidade, a fiabilidade e a resiliência da cadeia de fornecimento.
 
 ---
 
@@ -119,7 +119,7 @@ Este anexo apresenta práticas de segurança reforçadas aplicáveis a contextos
 - Automatizar bloqueios baseados em `exploit-in-the-wild` ou `CVSS > threshold`
 - Integrar enriquecimento no pipeline CI/CD antes de aprovação de build
 
-> Aumenta a capacidade de **resposta proativa a exploits em circulação**, complementando o SCA tradicional.
+> O enriquecimento complementa o SCA tradicional e permite responder antes a exploits em circulação.
 
 ---
 
@@ -135,7 +135,7 @@ Este anexo apresenta práticas de segurança reforçadas aplicáveis a contextos
   - Verificação multi-equipa
   - Atualização prioritária forçada
 
-> Permite gerir risco não só por vulnerabilidade, mas pelo **impacto sistémico de cada dependência**.
+> Esta análise permite gerir o risco também pelo impacto sistémico de cada dependência, além da vulnerabilidade individual.
 
 ## 🔗 Ligações com outras práticas reforçadas {#-ligações-com-outras-práticas-reforçadas}
 

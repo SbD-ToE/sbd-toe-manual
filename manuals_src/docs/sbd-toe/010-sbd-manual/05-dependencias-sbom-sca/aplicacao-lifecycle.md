@@ -188,14 +188,14 @@ Como **AppSec Engineer**, quero **formalizar exceções a CVEs**, para **manter 
 **Critérios de aceitação (BDD).**
 - **Dado** que existe um CVE não resolvido
   **Quando** é solicitada uma exceção
-  **Então** a exceção é formalizada em `excecoes.yaml` com justificativa técnica e de negócio, aprovador e prazo
+  **Então** a exceção é formalizada em `excecoes.yaml` com justificação técnica e de negócio, aprovador e prazo
 
 - **Dado** uma exceção com prazo definido
   **Quando** passa o prazo
   **Então** é acionada revisão periódica com reavaliação do risco
 
 **Checklist.**
-- [ ] `excecoes.yaml` com justificativa técnica e de negócio  
+- [ ] `excecoes.yaml` com justificação técnica e de negócio  
 - [ ] Aprovador e prazo definidos  
 - [ ] Controlo compensatório especificado  
 - [ ] Revisão periódica agendada
@@ -286,7 +286,7 @@ Sem repositórios internos, dependências podem ser resolvidas de fontes não co
 
 :::userstory
 **História.**   
-Como **DevOps / SRE**, quero ***enforce* repositórios internos aprovados**, para **garantir proveniência e consistência**.
+Como **DevOps / SRE**, quero impor o uso de repositórios internos aprovados, para garantir proveniência e consistência.
 
 **Critérios de aceitação (BDD).**
 - **Dado** que o *package manager* resolve dependências
@@ -428,7 +428,7 @@ A tabela aplica-se ao apetite AP1. Com apetite AP2 ou AP3 declarado para as actu
 ### US-09 - Auditoria Periódica de Bibliotecas Copiadas Manualmente {#us-09---auditoria-periódica-de-bibliotecas-copiadas-manualmente}
 
 **Contexto.**  
-Bibliotecas copiadas manualmente escapam ao SBOM e ao SCA. É necessário **automação periódica** para detetar estas dependências ocultas e ***enforce* substituição** via package manager ou bloqueio em CI/CD.
+Bibliotecas copiadas manualmente escapam ao SBOM e ao SCA. É necessária automação periódica para detetar estas dependências ocultas e impor a sua substituição via package manager, ou o bloqueio em CI/CD.
 
 :::userstory
 **História.**   
@@ -561,7 +561,7 @@ Como **Gestor de Aplicação** e **AppSec**, quero **receber alertas correlacion
 - **Dado** um alerta com SLA L2/L3  
   **Quando** passa o tempo de triagem sem ação  
   **Então** é **escalado automaticamente** (Cap. 12) e criado incidente no sistema de ITSM.  
-- **Dado** uma exceção de risco aceite (VEX/justificativa)  
+- **Dado** uma exceção de risco aceite (VEX/justificação)  
   **Quando** passa a existir *exploit ativo*  
   **Então** a exceção é reavaliada e o alerta reativado.  
 - **Dado** o ciclo de vida de patch management  
@@ -748,7 +748,7 @@ Como **AppSec / DevOps**, quero que cada *release* do sistema gere um **AI BOM e
 - [ ] Em L2/L3: lista de *providers* AI aprovados versionada em VCS, com classificação de risco (`DEP-014`; recomendada em L1)
 - [ ] Em L2/L3: cada *provider* aprovado cumpre os critérios mínimos do DEP-014: zero retention para dados sensíveis quando aplicável; localização do processamento conforme o RGPD (art. 44.º–49.º); auditoria contratualizada; SLA de notificação prévia de mudanças de versão; conformidade declarada com o AI Act art. 53.º (e art. 55.º, se o modelo tiver risco sistémico) quando fornece GPAI
 - [ ] Lista de *providers* revista com a cadência da Política 39 §8 (anual em L1, quando a lista existe; semestral em L2; trimestral em L3), com registo da revisão
-- [ ] Cláusulas contratuais aplicáveis registadas por *provider* (cross-link Cap. 14, Policy 33)
+- [ ] Cláusulas contratuais aplicáveis registadas por *provider* (cross-link Cap. 14, Política 33)
 - [ ] Em L2/L3: *gate* de CI que falha se: (a) AI BOM não foi gerado, (b) componente usa `latest`/range, (c) *provider* não está na lista aprovada
 - [ ] Processo de triagem `DEP-007` estendido a incidentes em modelos/datasets/MCP/prompts (`AML.T0010`, `AML.T0019`, `AML.T0109`, `AML.T0110`, LLM03-2025)
 - [ ] *Eval suite* corrida em cada mudança de versão maior, em todos os níveis (`DEP-013`), e *threat model* revisto onde existe
@@ -782,9 +782,9 @@ Como **AppSec / DevOps**, quero que cada *release* do sistema gere um **AI BOM e
 - 🔗 [US-10 — Deteção de drift dos componentes do AI BOM](#us-10---inventário-e-sbom-por-build)
 - 🔗 [US-11 — Alertas e SLA para incidentes upstream nos componentes do AI BOM](#us-11---alertas-sobre-vulnerabilidades-em-componentes-usados)
 - 🔗 [US-12 — Validação das licenças de modelos e datasets](#us-12---validação-automática-de-compatibilidade-de-licenças)
-- 🔗 [Policy 39 — AI BOM e Supply Chain](/sbd-toe/assets/policies/policy-ai-bom-supply-chain)
-- 🔗 [Policy 10 — Dependências (anexo provedores AI)](/sbd-toe/assets/policies/policy-dependencias)
-- 🔗 [Policy 11 — SBOM (anexo AI BOM)](/sbd-toe/assets/policies/policy-sbom)
+- 🔗 [Política 39 — AI BOM e Supply Chain](/sbd-toe/assets/policies/policy-ai-bom-supply-chain)
+- 🔗 [Política 10 — Dependências (anexo fornecedores AI)](/sbd-toe/assets/policies/policy-dependencias)
+- 🔗 [Política 11 — SBOM (anexo AI BOM)](/sbd-toe/assets/policies/policy-sbom)
 - 🔗 [Cap. 14 — Contratação de provedores de modelos AI (14-US-21)](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-21)
 - 🔗 [Cross-check AI Act](/sbd-toe/cross-check-normativo/ai-act/intro)
 
@@ -792,9 +792,9 @@ Como **AppSec / DevOps**, quero que cada *release* do sistema gere um **AI BOM e
 
 ### US-15 - Pinning de versões e integridade por hash {#us-15---pinning-de-versões-e-integridade-por-hash}
 
-Uma dependência sem versão fixa e sem hash verificável é uma porta aberta a substituição silenciosa na cadeia de fornecimento.  
+Uma dependência sem versão fixa e sem hash verificável pode ser substituída sem aviso na cadeia de fornecimento.  
 
-**Contexto.** `DEP-003` exige *lockfile* versionado, sem referências `latest`/`*`/ranges não limitados, e integridade verificável por hash (`integrity` em npm, `--hash` em pip). Nenhuma US operacionaliza este controlo de forma direta — US-01 trata aprovação e US-13 trata *delta* de inventário, mas o *pinning* e a verificação de hash ficavam sem backlog próprio. Sem versão fixa, o mesmo manifesto resolve artefactos diferentes entre builds; sem hash, um artefacto adulterado *upstream* (typosquatting, *registry* comprometido) passa despercebido.  
+**Contexto.** `DEP-003` exige *lockfile* versionado, sem referências `latest`/`*`/ranges não limitados, e integridade verificável por hash (`integrity` em npm, `--hash` em pip). A US-01 trata a aprovação e a US-13 o *delta* de inventário; o *pinning* e a verificação de hash são operacionalizados nesta história. Sem versão fixa, o mesmo manifesto resolve artefactos diferentes entre builds; sem hash, um artefacto adulterado *upstream* (typosquatting, *registry* comprometido) passa despercebido.  
 
 :::userstory
 **História.**   
@@ -839,7 +839,7 @@ Como **Developer/Lead**, quero **fixar todas as dependências a versões exactas
 
 Controlos de supply chain só são auditáveis quando a regra que distingue bloquear-de-alertar, a origem permitida e o registo de quem aprovou o quê estão escritos e versionados.  
 
-**Contexto.** Três prescrições do catálogo ficavam só parcialmente operacionalizadas. `DEP-002` exige **política de severidade documentada** que distinga findings que bloqueiam dos que apenas alertam (US-03 aplica *gates* mas não exige a política escrita). `DEP-005` exige *allowlist* de *registries* enforced **com fallback para fontes externas controlado e auditado** (US-06 enforça a *allowlist* mas não trata o *fallback*). `DEP-006` exige registo de aprovação rastreável **com versão, hash, responsável e data** (US-01 aprova mas não fixa os campos do registo). Consolidam-se por serem todos artefactos de governação documentada que tornam os *gates* já existentes auditáveis.  
+**Contexto.** Três prescrições do catálogo precisam de uma operacionalização própria. `DEP-002` exige **política de severidade documentada** que distinga findings que bloqueiam dos que apenas alertam (US-03 aplica *gates* mas não exige a política escrita). `DEP-005` exige *allowlist* de *registries* enforced **com fallback para fontes externas controlado e auditado** (US-06 enforça a *allowlist* mas não trata o *fallback*). `DEP-006` exige registo de aprovação rastreável **com versão, hash, responsável e data** (US-01 aprova mas não fixa os campos do registo). Juntam-se nesta história por serem todas artefactos de governação documentada, que tornam auditáveis os *gates* já existentes.  
 
 :::userstory
 **História.**   
@@ -957,8 +957,7 @@ Isto complementa o SCA no pipeline ao:
 
 **Integração com Cap. 12 - Monitorização & Operação Segura.**
 
-Os user stories 10 e 11 estão muito relacionados com o exposto no **Cap. 12 - Monitorização & Operação Segura.**, evidenciando o aspeto critico de monitorização além da execução de um qualquer pipeline de build. É fácil implementar medidas de segurança durante o build, mas, depois de entrar em produção uma aplicação pode estar um longo periodo de tempo sem voltar ao pipeline de desenvolvimento, é portanto essencial rever periodicamente, ou espontaneamente, o SBOM das aplicações em produção. É mais grave uma nova vulnerabilidade ser encontrada numa aplicação em produção do que durante o processo de desenvolvimento, principalmente sem medidas de alarmistica ou periodicas de deteção.
-Ums dos aspetos fundamentais no  **Cap. 12 - Monitorização & Operação Segura.** é exatamente esse controlo, definindo:
+As US-10 e US-11 ligam-se de perto ao **Cap. 12 - Monitorização & Operação Segura**, porque a monitorização tem de continuar depois do pipeline de build. Uma aplicação pode ficar muito tempo em produção sem voltar ao pipeline de desenvolvimento, e por isso o SBOM das aplicações em produção deve ser revisto de forma periódica e também pontualmente, quando se justifica. Uma vulnerabilidade nova encontrada numa aplicação em produção é mais grave do que uma encontrada durante o desenvolvimento, sobretudo quando não há alertas nem deteção periódica. O Cap. 12 trata este controlo e define:
 
 - Eventos: criação/fecho de alerta, mudança de exploitability, violação de SLA, drift.  
 - Métricas: MTTA, MTTR, ativos afetados, % exceções ativas, *patch latency*.  
@@ -1009,7 +1008,7 @@ Ums dos aspetos fundamentais no  **Cap. 12 - Monitorização & Operação Segura
 
 ---
 
-## 🏁 Recomendações finais {#-recomendações-finais}
+## Recomendações finais {#-recomendações-finais}
 
 - **SBOM** deve ser tratado como documento vivo, com assinatura e proveniência verificável por build e por ambiente.  
 - **Inventário contínuo** em produção é essencial: deteta *drift* e vulnerabilidades em versões efetivamente implantadas.  
@@ -1019,7 +1018,7 @@ Ums dos aspetos fundamentais no  **Cap. 12 - Monitorização & Operação Segura
 - **Eliminar bibliotecas copiadas manualmente** (US-07) com **auditoria periódica automatizada** (US-09) e bloqueio em CI/CD para L2–L3.  
 - **Validar compatibilidade de licenças** (US-12) contra lista branca, bloqueando ou alertando conforme criticidade.  
 - **Bots com avaliação de impacto** (US-08):  
-  - PRs de *patches triviais* → *auto-merge*;  
+  - PRs de *patches triviais* → *auto-merge* em L2; em L3 com apetite AP1, revisão humana acelerada antes do merge (`DEP-008`); com apetite declarado, *patch* e *minor* seguem o apetite e *major* fica sempre em AP1;  
   - PRs com impacto → revisão humana, *canary* e promoção por estágios (sobretudo em L3).  
 - **Integração com Cap. 12** deve garantir visibilidade total, alertas em tempo real e métricas operacionais de resposta (MTTA/MTTR) por severidade e ambiente.
 

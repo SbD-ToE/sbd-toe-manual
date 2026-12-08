@@ -7,7 +7,7 @@ tags: [dependencias, sbom, sca, supply-chain, rastreabilidade]
 
 # Rastreabilidade entre Vulnerabilidades, Componentes e Ações
 
-## 🌟 Objetivo {#-objetivo}
+## Objetivo {#-objetivo}
 
 Garantir que cada vulnerabilidade identificada em componentes de terceiros tem uma **rastreabilidade completa** desde a origem (SBOM + SCA), passando por análise, até à correção ou aceitação documentada.
 
@@ -88,4 +88,4 @@ Garantir que cada vulnerabilidade identificada em componentes de terceiros tem u
 
 ---
 
-> 🔒 A rastreabilidade é um fator crítico em auditorias, resposta a incidentes e governança de segurança. Deve ser sistematizada, versionada e acessível.
+> 🔒 Para servir as auditorias, a resposta a incidentes e a governação de segurança, a rastreabilidade deve ser sistematizada, versionada e acessível.

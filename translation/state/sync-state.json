@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T12:57:54Z",
+  "generated_at": "2026-12-08T16:21:42Z",
   "source_locale": "pt",
   "target_locale": "en",
   "terms_sha256": "153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99",
@@ -4015,8 +4015,8 @@
       "pending_blocks": 0
     },
     "020-assets/policies/16_policy-uso-ferramentas-apoio.md": {
-      "state": "synced",
-      "source_sha256": "fb9aae28437e43fcb6e33a268806bca04d47e1fdd6d2bd3271c559df71e707f5",
+      "state": "pt-ahead",
+      "source_sha256": "c3a42777af558dcb4f4fdcb99cb0930f6b46a6a7da957f4008eefe3b68c9a291",
       "translated_source_sha256": "fb9aae28437e43fcb6e33a268806bca04d47e1fdd6d2bd3271c559df71e707f5",
       "target_sha256": "8b4b0a40ae465f00e76974b52a500acda98b1e5646e34fc8a4cecb33ee1d9dae",
       "terms_sha256_at_translation": "153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99",
@@ -4267,9 +4267,9 @@
   },
   "totals": {
     "untranslated": 0,
-    "synced": 426,
+    "synced": 425,
     "partial": 0,
-    "pt-ahead": 0,
+    "pt-ahead": 1,
     "en-ahead": 0,
     "drift": 0,
     "stale-terms": 0

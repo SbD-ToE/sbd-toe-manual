@@ -71,7 +71,7 @@ Os thresholds são cumulativos: L3 inclui todas as obrigações de L1 e L2.
 
 **DEV-K04 - Excepção de SAST rastreável:** uma excepção é considerada rastreável se incluir: ID do finding, justificação técnica, responsável pela aprovação, e prazo de validade. Anotações sem aprovador registado não satisfazem este critério.
 
-**Alvos de 100 %:** o DEV-K03, o DEV-K04 e o DEV-K06 medem requisitos obrigatórios no nível da coluna (`DEV-004` e Política 15 §2 em L2/L3; `DEV-005` e Política 05; `DEV-003`), e por isso o alvo é 100 %. Um valor abaixo disso é um desvio, a tratar como excepção.
+**Alvos de 100 %:** o DEV-K03, o DEV-K04 e o DEV-K06 medem requisitos obrigatórios no nível da coluna (`DEV-004` e Política 15 §2 em L2/L3; `DEV-005` e Política 05; `DEV-003`), e por isso o alvo é 100 %. Um valor abaixo disso é um desvio, a tratar como excepção. No DEV-K03, isto vale no apetite AP1; com apetite AP2 ou AP3 declarado (Política 15 §2), o denominador são os PRs das classes sensíveis e a amostra declarada da restante lógica de negócio.
 
 **DEV-K05 - Regressão:** um finding é classificado como regressão se tiver sido marcado como resolvido e reaparecer na mesma localização (ficheiro + linha ± 10 linhas) dentro de 90 dias. Ferramentas como DefectDojo suportam rastreamento automático de regressões.
 

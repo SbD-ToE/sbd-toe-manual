@@ -6,7 +6,7 @@ description: Porque a validação de código é um mecanismo central de controlo
 
 # Validação de Código como Controlo de Risco de Processo
 
-Além da complexidade do código, o risco está também na forma como o código é introduzido no sistema. Com reutilização extensiva, automação, geração assistida e refatorações frequentes, escrever código é muitas vezes um processo mediado e acelerado, e não um acto inteiramente deliberado. Neste contexto, a validação de código tem um papel central: controlar o risco do processo de desenvolvimento.
+Além da complexidade do código, o risco está também na forma como o código é introduzido no sistema. Com reutilização extensiva, automação, geração assistida e refatorações frequentes, escrever código é muitas vezes um processo mediado e acelerado, em que nem todas as escolhas são deliberadas. Neste contexto, a validação de código tem um papel central: controlar o risco do processo de desenvolvimento.
 
 ---
 
@@ -40,7 +40,7 @@ Saltar qualquer uma destas transições deixa risco por mitigar.
 
 ## Erro plausível {#erro-plausível-o-maior-inimigo-do-desenvolvimento-seguro}
 
-Muitas vulnerabilidades resultam de erro plausível, e não de código obviamente incorreto:
+Muitas vulnerabilidades resultam de erro plausível, em código que não parece incorreto:
 - lógica que “faz sentido” mas falha em casos limite;
 - suposições implícitas não documentadas;
 - uso incorreto de APIs seguras;

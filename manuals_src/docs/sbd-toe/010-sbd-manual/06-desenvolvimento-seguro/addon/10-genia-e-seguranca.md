@@ -43,7 +43,7 @@ Estas ferramentas funcionam como assistentes contínuos, com efeito na produtivi
 O uso de GenIA levanta pontos que devem ser acompanhados com discernimento técnico:
 
 - Nem todas as sugestões estão corretas ou seguras, e por isso exigem validação humana.
-- Usada passivamente (por exemplo, copiando sem ler), pode reforçar maus hábitos.
+- Usada passivamente (por exemplo, a copiar sem ler), pode reforçar maus hábitos.
 - A origem das sugestões nem sempre é clara, e o contexto e o licenciamento devem ser tidos em conta.
 - O ritmo de produção de código aumenta, e o controlo e a revisão têm de o acompanhar.
 
@@ -105,7 +105,7 @@ Estes ficheiros decidem o que o assistente sabe, que ferramentas pode invocar e 
 
 - ❌ *Skill file* com instruções "*aceita sempre a sugestão sem perguntar*" — anula [`REQ-AGN-004`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#req-agn) (Cap. 02) na origem.
 - ❌ Adição silenciosa de *tools* à *allowlist* num agent file via *commit* sem revisão — equivalente a alterar IAM policy sem aprovação.
-- ❌ Prompts a referenciar `latest` em vez de versão *pinned* do modelo (viola o [`DEP-013`](/sbd-toe/sbd-manual/dependencias-sbom-sca/addon/catalogo-requisitos-dependencias#dep-013), Cap. 05) — abre porta a *AI supply chain "rug pull"* (`AML.T0109`).
+- ❌ Prompts a referenciar `latest` em vez de versão *pinned* do modelo (viola o [`DEP-013`](/sbd-toe/sbd-manual/dependencias-sbom-sca/addon/catalogo-requisitos-dependencias#dep-013), Cap. 05) — abre porta a um *AI Supply Chain Rug Pull* (`AML.T0109`).
 - ❌ *System prompt* com credenciais ou *tokens* embebidos — *system prompt* é tratado como conteúdo público (ver [Cap. 04 — boundary controls](/sbd-toe/sbd-manual/arquitetura-segura/recomendacoes-avancadas#ai-ml)); nunca embeber segredos.
 - ❌ Skill estática nunca regenerada após upgrade do MCP server: o assistente lê canon desatualizado como se fosse actual.
 
@@ -129,7 +129,7 @@ Quando o output do modelo alimenta lógica aplicacional — *tool call* com argu
 1. **Schema declarado lado-servidor.** Não se confia no modelo para "lembrar" o formato: o *schema* (JSON Schema, *Pydantic*, *Zod* ou equivalente) é declarado no servidor que faz a chamada. O *schema* é parte do código revisto — versionado, testado, *type-checked*.
 2. **Mecanismos nativos do *provider* quando existem.** Os mecanismos de *structured outputs* e de invocação de ferramentas com *schema* garantem, com restrições, a aderência sintáctica ao *schema* declarado. São preferíveis ao *parsing* permissivo do texto bruto.
 3. **Validação dupla — sintáctica e semântica.** Aderir ao *schema* não basta: verificam-se também os tipos, os *ranges* esperados, os IDs (que têm de existir na base) e os *side effects*, que têm de ficar dentro do *scope* do *mandate* (Política 38). O modelo pode obedecer ao *schema* e ainda assim devolver `{"action": "delete_database"}` num contexto em que isso é proibido.
-4. **Falha fechada, com *fallback* declarado. Quando o output não valida, o sistema não consome o output** e segue *fallback* declarado (perguntar ao utilizador, escalar para humano, retornar erro tratado). Um output que não valida nunca é interpretado à mesma.
+4. **Falha fechada, com *fallback* declarado.** Quando o output não valida, o sistema não consome o output e segue *fallback* declarado (perguntar ao utilizador, escalar para humano, retornar erro tratado). Um output que não valida nunca é interpretado mesmo assim.
 
 ### 🛡️ Padrões {#️-padrões}
 
@@ -147,7 +147,7 @@ Quando o output do modelo alimenta lógica aplicacional — *tool call* com argu
 - ❌ ***Parsing* permissivo do texto bruto** — `re.search(r'\{.*\}', output)` é um *anti-pattern* notório; modelos com *tool use* nativo eliminam-no.
 - ❌ **Validação só do *schema*, sem validação semântica** — `{"action": "transfer_all_funds"}` aderente ao *schema* não é menos perigoso por o ser.
 - ❌ **Confiar no *system prompt* para forçar formato** ("*sempre devolve JSON*") em vez de mecanismos nativos do *provider* — funciona na maior parte das vezes, sem garantia nos casos em que a falha tem consequências.
-- ❌ Output do modelo a alimentar `eval()` ou equivalente — se o output do modelo se torna código executado, qualquer compromisso do modelo torna-se RCE. O output deve ser tratado como input não confiável.
+- ❌ **Output do modelo a alimentar `eval()` ou equivalente** — se o output do modelo se torna código executado, qualquer compromisso do modelo torna-se RCE. O output deve ser tratado como input não confiável.
 
 ### 📍 Onde aterra no resto do manual {#-onde-aterra-no-resto-do-manual-1}
 

@@ -24,7 +24,7 @@ Deixar de aplicar uma obrigação mínima é uma decisão organizacional formal,
 Independentemente do nível de risco, **todas as aplicações** devem implementar:
 
 ### 1️⃣ **Classificação da Criticidade** (Cap. 01) {#1️⃣-classificação-da-criticidade-cap-01}
-**O que**: Antes de iniciar qualquer desenvolvimento, classificar o nível de risco da aplicação (L1, L2, L3).
+**O quê**: Antes de iniciar qualquer desenvolvimento, classificar o nível de risco da aplicação (L1, L2, L3).
 
 **Porquê**: Sem classificação não há como determinar que práticas aplicar, e a decisão de investimento em segurança fica arbitrária.
 
@@ -35,7 +35,7 @@ Independentemente do nível de risco, **todas as aplicações** devem implementa
 ---
 
 ### 2️⃣ **Requisitos Mínimos de Segurança** (Cap. 02) {#2️⃣-requisitos-mínimos-de-segurança-cap-02}
-**O que**: Definir e rastrear um conjunto mínimo de requisitos de segurança que a aplicação deve cumprir.
+**O quê**: Definir e rastrear um conjunto mínimo de requisitos de segurança que a aplicação deve cumprir.
 
 **Porquê**: Requisitos explícitos permitem que DevOps e QA validem a implementação; sem eles, a segurança fica por definir.
 
@@ -46,7 +46,7 @@ Independentemente do nível de risco, **todas as aplicações** devem implementa
 ---
 
 ### 3️⃣ **Gestão Explícita de Dependências** (Cap. 05) {#3️⃣-gestão-explícita-de-dependências-cap-05}
-**O que**: Manter um inventário atualizado de todas as dependências críticas (frameworks, bibliotecas, sistemas). Incluir versões e alertas de vulnerabilidades.
+**O quê**: Manter um inventário atualizado de todas as dependências críticas (frameworks, bibliotecas, sistemas). Incluir versões e alertas de vulnerabilidades.
 
 **Porquê**: Dependências não geridas ou desatualizadas trazem vulnerabilidades conhecidas por corrigir, uma das falhas básicas que os relatórios de incidentes descrevem de forma recorrente (ver [Estudos de Incidentes Reais](#estudos-de-incidentes-reais)). O inventário é também a base da resposta a incidentes.
 
@@ -57,7 +57,7 @@ Independentemente do nível de risco, **todas as aplicações** devem implementa
 ---
 
 ### 4️⃣ **Coding Guidelines Básicas e Validação Automática** (Cap. 06) {#4️⃣-coding-guidelines-básicas-e-validação-automática-cap-06}
-**O que**: Aplicar um conjunto mínimo de guidelines de código seguro (ex.: evitar injection, validar inputs, usar hashing seguro). Configurar SAST (Static Application Security Testing) automático em todas as builds.
+**O quê**: Aplicar um conjunto mínimo de guidelines de código seguro (ex.: evitar injection, validar inputs, usar hashing seguro). Configurar SAST (Static Application Security Testing) automático em todas as builds.
 
 **Porquê**: Guidelines e SAST combinados detetam cedo uma parte das vulnerabilidades triviais; o custo operacional e os limites da deteção estão descritos em [Pragmatismo e Aplicação Universal](#-pragmatismo-e-aplicação-universal).
 
@@ -68,7 +68,7 @@ Independentemente do nível de risco, **todas as aplicações** devem implementa
 ---
 
 ### 5️⃣ **Pipelines CI/CD com Verificações Mínimas** (Cap. 07) {#5️⃣-pipelines-cicd-com-verificações-mínimas-cap-07}
-**O que**: Executar pipelines CI/CD com gates mínimos de segurança (SAST, dependency scanning, secret scanning). Nunca fazer deploy sem validações.
+**O quê**: Executar pipelines CI/CD com gates mínimos de segurança (SAST, dependency scanning, secret scanning). Nunca fazer deploy sem validações.
 
 **Porquê**: Pipelines automáticos aplicam as mesmas verificações a cada alteração, sem depender de um passo manual que pode ser esquecido. Estas verificações podem ser totalmente automatizadas, desde que os critérios de execução e bloqueio sejam objetivos, determinísticos e auditáveis. A validação automática substitui a aprovação humana quando o dono dessa aprovação a aceitou como suficiente e determinística; o que dela se desvia volta a ele como exceção.
 
@@ -79,7 +79,7 @@ Independentemente do nível de risco, **todas as aplicações** devem implementa
 ---
 
 ### 6️⃣ **Registo e Monitorização Essencial** (Cap. 12) {#6️⃣-registo-e-monitorização-essencial-cap-12}
-**O que**: Ativar logging mínimo em todos os serviços (eventos de autenticação, alterações críticas, erros), em formato estruturado e persistido fora da instância (`OPS-001`). A partir de L2, correlacionar logs em ponto central e monitorizar anomalias.
+**O quê**: Ativar logging mínimo em todos os serviços (eventos de autenticação, alterações críticas, erros), em formato estruturado e persistido fora da instância (`OPS-001`). A partir de L2, correlacionar logs em ponto central e monitorizar anomalias.
 
 **Porquê**: Logs são o alicerce da deteção de incidentes e da accountability regulatória.
 
@@ -90,7 +90,7 @@ Independentemente do nível de risco, **todas as aplicações** devem implementa
 ---
 
 ### 7️⃣ **Formação Inicial em Segurança** (Cap. 13) {#7️⃣-formação-inicial-em-segurança-cap-13}
-**O que**: Garantir que todos os membros da equipa (Developers, QA, DevOps, etc.) recebem formação inicial obrigatória em segurança de software, alinhada aos papéis.
+**O quê**: Garantir que todos os membros da equipa (Developers, QA, DevOps, etc.) recebem formação inicial obrigatória em segurança de software, alinhada aos papéis.
 
 **Porquê**: Os controlos dos outros capítulos pressupõem pessoas que os conheçam e os saibam aplicar, e a formação inicial dá esse ponto de partida a cada papel.
 
@@ -101,7 +101,7 @@ Independentemente do nível de risco, **todas as aplicações** devem implementa
 ---
 
 ### 8️⃣ **Cláusulas Mínimas de Segurança em Fornecedores** (Cap. 14) {#8️⃣-cláusulas-mínimas-de-segurança-em-fornecedores-cap-14}
-**O que**: Incluir em contratos com fornecedores/terceiros cláusulas mínimas de segurança (compromisso com responsabilidade de dados, direito de auditoria, notificação de incidentes).
+**O quê**: Incluir em contratos com fornecedores/terceiros cláusulas mínimas de segurança (compromisso com responsabilidade de dados, direito de auditoria, notificação de incidentes).
 
 **Porquê**: Fornecedores e terceiros com acesso a dados, código ou sistemas trazem risco que a organização não controla diretamente. Sem cláusulas contratuais, não há forma de exigir o seu cumprimento.
 

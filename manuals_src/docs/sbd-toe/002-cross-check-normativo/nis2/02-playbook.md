@@ -98,40 +98,40 @@ Onde necessário, o texto distingue explicitamente:
 **NIS2 Art. 21** - Implementar medidas técnicas e organizacionais
 
 #### 3.1 Políticas de Análise de Risco {#31-políticas-de-análise-de-risco}
-- **O que:** Identificar e avaliar riscos de cibersegurança
+- **O quê:** Identificar e avaliar riscos de cibersegurança
 - **Como:** threat modeling em L2 e L3 (THR-001); em L1, só a vertente LINDDUN leve quando há dados pessoais (THR-003). A tolerância ao risco da entidade e a análise de impacto na atividade (BIA) não são prescritas pelo Manual: são lacunas declaradas.
 - **Trilho:** Documentar riscos, decisões, mitigações
 - **Referência:** [Cap. 03 - Threat Modeling](/sbd-toe/sbd-manual/threat-modeling/intro)
 
 #### 3.2 Tratamento e divulgação de vulnerabilidades {#32-gestão-de-vulnerabilidades-e-patching}
-- **O que:** SBOM e SCA, e um processo de divulgação coordenada que recebe e trata as comunicações externas (GOV-015, obrigatório em qualquer nível no contexto NIS2: CTX-NIS2-P14; nas entidades pertinentes, segundo a política nacional de divulgação coordenada: CTX-NIS2-P15)
-- **Por quê:** o art. 21.º, n.º 2, al. e), pede o tratamento e a divulgação de vulnerabilidades
+- **O quê:** SBOM e SCA, e um processo de divulgação coordenada que recebe e trata as comunicações externas (GOV-015, obrigatório em qualquer nível no contexto NIS2: CTX-NIS2-P14; nas entidades pertinentes, segundo a política nacional de divulgação coordenada: CTX-NIS2-P15)
+- **Porquê:** o art. 21.º, n.º 2, al. e), pede o tratamento e a divulgação de vulnerabilidades
 - **Como:** Gerar SBOM; scan contínuo; atualizar dependências; publicar o canal de receção de relatos externos
 - **Trilho:** Manter SBOM atualizado, vulnerabilidades documentadas
 - **Fora do âmbito:** a correção de sistemas operativos, equipamentos de rede e software de prateleira (segurança da entidade).
 - **Referência:** [Cap. 05 - Dependências & SBOM](/sbd-toe/sbd-manual/dependencias-sbom-sca/intro), [Cap. 14 - Governança e Contratação](/sbd-toe/sbd-manual/governanca-contratacao/intro)
 
 #### 3.3 Segurança em Desenvolvimento e Manutenção {#33-segurança-em-desenvolvimento-e-manutenção}
-- **O que:** Gates de segurança no pipeline
+- **O quê:** Gates de segurança no pipeline
 - **Como:** SAST/SCA antes de merge; bloqueio de secrets; validação pré-deploy
 - **Trilho:** Logs auditados de quem fez o quê, quando
 - **Referência:** [Cap. 06 - Desenvolvimento Seguro](/sbd-toe/sbd-manual/desenvolvimento-seguro/intro), [Cap. 07 - CI/CD Seguro](/sbd-toe/sbd-manual/cicd-seguro/intro)
 
 #### 3.4 IAM e Controlo de Acessos {#34-iam-e-controlo-de-acessos}
-- **O que:** Autenticação forte, gestão de privilégios
+- **O quê:** Autenticação forte, gestão de privilégios
 - **Como:** MFA (AUT-001); menor privilégio; revisão de acessos a intervalos planeados (ACC-010, GOV-014); contas privilegiadas e de administração com autenticação forte e ciclo de vida documentado (GOV-016, GOV-017), obrigatórias nas entidades pertinentes (CTX-NIS2-P12, P13, P18, P19).
 - **Lacunas declaradas:** uso exclusivo e separação dos sistemas de administração (ponto 11.4.2) e revisão periódica das tecnologias de autenticação (ponto 11.6.4).
 - **Trilho:** Logs de acessos, aprovações, revogações
 - **Referência:** [Cap. 02 - Requisitos de Segurança](/sbd-toe/sbd-manual/requisitos-seguranca/intro), [Cap. 04 - Arquitetura Segura](/sbd-toe/sbd-manual/arquitetura-segura/intro)
 
 #### 3.5 Criptografia {#35-criptografia}
-- **O que:** Proteção de dados em trânsito e em repouso
+- **O quê:** Proteção de dados em trânsito e em repouso
 - **Como:** TLS 1.2+; encryption at rest; key management
 - **Trilho:** Inventário de certificados, rotação de chaves
 - **Referência:** [Cap. 02 - Requisitos de Segurança](/sbd-toe/sbd-manual/requisitos-seguranca/intro), [Cap. 04 - Arquitetura Segura](/sbd-toe/sbd-manual/arquitetura-segura/intro)
 
 #### 3.6 Higiene Cibernética e Formação {#36-higiene-cibernética-e-formação}
-- **O que:** formação de funções técnicas e de terceiros com acesso (TRN-001, TRN-002, TRN-007; para terceiros, recomendada em L1)
+- **O quê:** formação de funções técnicas e de terceiros com acesso (TRN-001, TRN-002, TRN-007; para terceiros, recomendada em L1)
 - **Como:** Programa de formação contínua, simulações
 - **Lacuna declarada:** sensibilização calendarizada e práticas de ciber-higiene para todo o pessoal não técnico e para o órgão de direção.
 - **Trilho:** Presenças, materiais, avaliações
@@ -146,7 +146,7 @@ Onde necessário, o texto distingue explicitamente:
 **Já em Fase 3.2** - [Cap. 05](/sbd-toe/sbd-manual/dependencias-sbom-sca/intro) cobre isto com SCA + SBOM
 
 #### 4.2 Fornecedores Contratuais {#42-fornecedores-contratuais}
-- **O que:** Pessoas/empresas contratadas (contractors, outsourcing)
+- **O quê:** Pessoas/empresas contratadas (contractors, outsourcing)
 - **Ciclo de Vida:**
   - **Onboarding:** Validação, formação SbD, sandbox
   - **Operação:** Acesso controlado, revisão periódica
@@ -154,7 +154,7 @@ Onde necessário, o texto distingue explicitamente:
 - **Referência:** [Cap. 14 - Governança e Contratação](/sbd-toe/sbd-manual/governanca-contratacao/intro)
 
 #### 4.3 Registo de Fornecedores Críticos {#43-registo-de-fornecedores-críticos}
-- **O que:** Inventário de fornecedores TIC críticos
+- **O quê:** Inventário de fornecedores TIC críticos
 - **Como:** Campos conforme autoridade nacional (seguir guias/portais locais)
 - **Estado no Manual:** política de contratação segura (Política 33), cláusulas de segurança (GOV-006) e validação de fornecedores (GOV-007); nas entidades pertinentes, em qualquer nível (CTX-NIS2-P07 a P09). Os campos do registo que a autoridade nacional peça são da organização.
 - **Trilho:** Atualizações periódicas, avaliações de risco
@@ -166,19 +166,19 @@ Onde necessário, o texto distingue explicitamente:
 **NIS2 Art. 23** - Reporte de incidentes significativos
 
 #### 5.1 Monitorização Centralizada {#51-monitorização-centralizada}
-- **O que:** logs centralizados da aplicação e dos acessos (LOG-001, OPS-001); nas entidades pertinentes, análise regular, alarmes com limiares e cópia de segurança dos registos (CTX-NIS2-P03 a P06). O tráfego de rede e a execução de utilitários de sistema são segurança da entidade, fora do Manual.
+- **O quê:** logs centralizados da aplicação e dos acessos (LOG-001, OPS-001); nas entidades pertinentes, análise regular, alarmes com limiares e cópia de segurança dos registos (CTX-NIS2-P03 a P06). O tráfego de rede e a execução de utilitários de sistema são segurança da entidade, fora do Manual.
 - **Retenção:** período definido por tipo de registo (LOG-005; Política 29 §7, escolha do Manual); prevalece o prazo mais exigente da lei, da transposição nacional ou do supervisor
 - **Proteção:** Imutabilidade (impedir alteração)
 - **Referência:** [Cap. 12 - Monitorização e Operações](/sbd-toe/sbd-manual/monitorizacao-operacoes/intro)
 
 #### 5.2 Deteção e Classificação de Incidentes {#52-deteção-e-classificação-de-incidentes}
-- **O que:** Identificar eventos anómalos; classificar por severidade
+- **O quê:** Identificar eventos anómalos; classificar por severidade
 - **Escalação:** Conforme plano (criticidade)
 - **Documentação:** O quê, quando, ações, impacto
 - **Referência:** [Cap. 12 - Monitorização e Operações](/sbd-toe/sbd-manual/monitorizacao-operacoes/intro)
 
 #### 5.3 Reporte de Incidentes Significativos {#53-reporte-de-incidentes-significativos}
-- **O que:** Submeter incidentes significativos à CSIRT ou, se aplicável, à autoridade competente (art. 23.º, n.º 4)
+- **O quê:** Submeter incidentes significativos à CSIRT ou, se aplicável, à autoridade competente (art. 23.º, n.º 4)
 - **Prazos:**
   - **Alerta rápido:** ≤ 24h após o conhecimento
   - **Notificação de incidente:** ≤ 72h após o conhecimento, com avaliação inicial
@@ -194,14 +194,14 @@ Onde necessário, o texto distingue explicitamente:
 **NIS2 Art. 21** - Garantir continuidade operacional
 
 #### 6.1 Backups e Disaster Recovery {#61-backups-e-disaster-recovery}
-- **O que:** Backups regulares, testados, off-site
+- **O quê:** Backups regulares, testados, off-site
 - **Como:** Automatização, testes de restauração periódicos
 - **Trilho:** Logs de backups, testes, resultados
 - **Estado no Manual:** cópias de segurança com restauro testado em OPS-016 e objectivos e procedimento de recuperação em OPS-017 (Cap. 12); a redundância é requisito do contexto NIS2 para as entidades pertinentes.
 - **Referência:** [Cap. 12 - Monitorização e Operações](/sbd-toe/sbd-manual/monitorizacao-operacoes/intro)
 
 #### 6.2 Resposta a incidentes graves (a gestão de crises fica fora) {#62-gestão-de-crise}
-- **O que:** IRP com playbooks, war room P1 e post-mortem com revisão dos artefactos afetados (Política 32 §4.6; obrigatório em qualquer nível no contexto NIS2: CTX-NIS2-P01)
+- **O quê:** IRP com playbooks, war room P1 e post-mortem com revisão dos artefactos afetados (Política 32 §4.6; obrigatório em qualquer nível no contexto NIS2: CTX-NIS2-P01)
 - **Como:** Runbooks, exercícios, roles definidos
 - **Trilho:** Exercícios documentados, lições aprendidas
 - **Fora do âmbito:** a gestão de crises da entidade (Reg. de Execução (UE) 2024/2690, ponto 4.3) e o plano de continuidade do negócio.
@@ -219,13 +219,13 @@ Onde necessário, o texto distingue explicitamente:
 - **Referência:** [Cap. 10 - Testes de Segurança](/sbd-toe/sbd-manual/testes-seguranca/intro)
 
 #### 7.2 Validação Pré-Deploy {#72-validação-pré-deploy}
-- **O que:** Checklist de segurança antes de produção
+- **O quê:** Checklist de segurança antes de produção
 - **Confirmação:** Todos requisitos L1–L3 cobertos
 - **Aprovação:** Formal (AppSec + Gestão para L3)
 - **Referência:** [Cap. 11 - Deploy Seguro](/sbd-toe/sbd-manual/deploy-seguro/intro)
 
 #### 7.3 Avaliação da Eficácia {#73-avaliação-da-eficácia}
-- **O que:** Revisão periódica dos controlos implementados
+- **O quê:** Revisão periódica dos controlos implementados
 - **Como:** Auditorias internas, métricas de segurança, testes
 - **Trilho:** Relatórios de auditoria, planos de remediação
 - **Lacuna declarada:** análise independente da abordagem de segurança como um todo e independência hierárquica dos revisores (pontos 2.3.1 e 2.3.2).

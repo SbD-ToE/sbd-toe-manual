@@ -11,29 +11,28 @@ sidebar_position: 12
 
 ## Visão Geral {#visão-geral}
 
-Security Champions são **catalisadores locais de segurança**.  
-Não substituem AppSec, mas tornam a segurança **próxima do quotidiano da equipa**, assegurando que boas práticas são seguidas e histórias de segurança não são ignoradas.
+Os Security Champions levam a segurança para o quotidiano da equipa. Trabalham com AppSec, sem o substituir, e asseguram que as boas práticas são seguidas e que as histórias de segurança não ficam esquecidas.
 
 ### Responsabilidades Principais {#responsabilidades-principais}
-- São catalisadores de boas práticas em cada equipa
+- Promovem as boas práticas em cada equipa
 - Reforçam a adoção das prescrições de forma próxima do quotidiano
 - Garantem que a segurança não é ignorada em sprint planning
 - Mentoram e evangelizam a equipa
 
 ### Contexto Organizacional {#contexto-organizacional}
-Facilitam a criação de uma **cultura de segurança** - elemento previsto tanto em **NIS2** como em **DORA**, que pedem demonstração de formação e sensibilização.
+Facilitam a criação de uma cultura de segurança - elemento previsto tanto em NIS2 como em DORA, que pedem demonstração de formação e sensibilização.
 
 ## Enquadramento Regulatório {#enquadramento-regulatório}
 
 Apoiam a criação de cultura de segurança exigida em:
-- **NIS2** e **DORA**: Awareness e capacitação técnica contínua
+- **NIS2** e DORA: Awareness e capacitação técnica contínua
 
 ---
 
 ## Atividades por Capítulo {#atividades-por-capítulo}
 
 ### Transversal - Todos os Capítulos {#transversal---todos-os-capítulos}
-Ajudar **Developers e QA** no dia-a-dia, garantir que **checklists de segurança** são seguidos, assegurar que **histórias de segurança** (requisitos, threat modeling, correções) não são ignoradas no backlog.
+Ajudar Developers e QA no dia-a-dia, garantir que checklists de segurança são seguidos, assegurar que histórias de segurança (requisitos, threat modeling, correções) não são ignoradas no backlog.
 
 ### Cap. 13 - Formação e Onboarding {#cap-13---formação-e-onboarding}
 **Mentorar e evangelizar** a equipa em práticas de segurança. Liderar sessões de threat modeling por feature, épico ou refactor.
@@ -42,7 +41,7 @@ Ajudar **Developers e QA** no dia-a-dia, garantir que **checklists de segurança
 - [US-07: Threat Modeling Peer-led e Rotativo](/sbd-toe/sbd-manual/formacao-onboarding/aplicacao-lifecycle#us-07---threat-modeling-peer-led-e-rotativo) - Security Champion lidera análise de ameaças (referenciada como Developer no lifecycle)
 
 ### Cap. 14 - Governança e Contratação {#cap-14---governança-e-contratação}
-Ser **owner de segurança designado** para aplicações críticas. Executar processo estruturado de preparação de contractors, executar offboarding seguro, rever periodicamente o acesso (semestral em L1, trimestral em L2/L3), recolher feedback pós-projeto.
+Ser owner de segurança designado para aplicações críticas. Executar processo estruturado de preparação de contractors, executar offboarding seguro, rever periodicamente o acesso (semestral em L1, trimestral em L2/L3), recolher feedback pós-projeto.
 
 **User Stories:**
 - [US-09: Designação formal de owners de segurança por aplicação](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-09---designação-formal-de-owners-de-segurança-por-aplicação) - Responsabilização clara (com Gestão Executiva)

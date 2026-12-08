@@ -12,9 +12,7 @@ import Link from '@docusaurus/Link';
 
 # Como Usar Este Manual
 
-Este manual foi concebido para apoiar **equipas técnicas, gestores e decisores** na implementação prática de **Security by Design** no desenvolvimento de software.  
-O seu objetivo é transformar **boas intenções em ações concretas e sustentáveis**, adaptadas ao risco real e à maturidade de cada organização, desmistificando qualquer ideia de complexidade e dificuldade associada.
-O Security by Design é um caminho, "faz-se andando", e este manual ensina os passos a seguir para que todos possam aplicar as práticas. 
+Este manual apoia equipas técnicas, gestores e decisores na implementação prática de Security by Design no desenvolvimento de software. Descreve ações concretas, proporcionais ao risco real e à maturidade de cada organização, e mostra os passos para as pôr em prática de forma gradual.
 
 ---
 
@@ -118,31 +116,31 @@ O manual está dividido em 14 capítulos, com aplicação independente, mas que 
 
 Cada capítulo (01–14) segue o mesmo padrão:
 
-- **Resumo** — Propósito e contexto 
-- **Como Fazer** — O que fazer e quando por quem sob a forma de _user stories_ normalizadas
-- **Policies** — descreve que policies têm que ser instituidas para fazer _enforce_ das praticas na organização
-- **Complemento Técnico** — Explicação com detalhe sobre as praticas prescritas com exemplos, ferramentas, cenários
-- **Recomendações Avançadas** — Em alguns casos e para contextos especializados
+- **Resumo**: propósito e contexto.
+- **Como Fazer**: o que fazer, quando e por quem, sob a forma de _user stories_ normalizadas.
+- **Políticas**: as políticas a instituir na organização para fazer cumprir as práticas.
+- **Complemento Técnico**: explicação detalhada das práticas prescritas, com exemplos, ferramentas e cenários.
+- **Recomendações Avançadas**: práticas para contextos especializados, em alguns capítulos.
 
-Leitura por processo: os [cinco macro-processos](/sbd-toe/sbd-manual/fundamentos/macro-processos) descrevem o que tem de permanecer ligado entre capítulos — percursos transversais, com pontos de controlo e indicadores.
+Leitura por processo: os [cinco macro-processos](/sbd-toe/sbd-manual/fundamentos/macro-processos) descrevem o que tem de permanecer ligado entre capítulos, em percursos transversais com pontos de controlo e indicadores.
 
 ### 🏷️ Símbolos e Ícones {#️-símbolos-e-ícones}
 
-- **⭐** — Basilar (obrigatório em todos os níveis)
-- **⚙️** — Operacional (depende do nível e do contexto)
-- **🏛️** — Organizacional (governance e compliance)
-- **📚** — Complemento Técnico (aprofundamento opcional)
-- **US** — User Story (activity para um role específico)
+- **⭐** Basilar: obrigatório em todos os níveis.
+- **⚙️** Operacional: depende do nível e do contexto.
+- **🏛️** Organizacional: governação e conformidade.
+- **📚** Complemento Técnico: aprofundamento opcional.
+- **US** User Story: atividade de um papel específico.
 
 ### 🔄 Proporcionalidade (L1–L3) {#-proporcionalidade-l1l3}
 
 O SbD-ToE adapta-se ao risco:
 
-- **L1** — Baixo risco (protótipos, sistemas internos)
-- **L2** — Risco moderado
-- **L3** — Crítico (dados sensíveis, infraestrutura crítica)
+- **L1**: baixo risco (protótipos, sistemas internos).
+- **L2**: risco moderado.
+- **L3**: risco crítico (dados sensíveis, infraestrutura crítica).
 
-Cada capítulo considera para cada nivel o que prescreve, assegurando a porpocionalidade da prescrição ao "risco" da aplicação.
+Cada capítulo indica, para cada nível, o que prescreve, de modo que a prescrição seja proporcional ao risco da aplicação.
 
 
 ---
@@ -152,7 +150,7 @@ Cada capítulo considera para cada nivel o que prescreve, assegurando a porpocio
 ### 📘 Leitura linear {#-leitura-linear}
 
 Recomendada para equipas a estruturar processos ou auditorias:  
-Segue a ordem natural dos capítulos (1 a 14), começando pela gestão de risco.
+Segue a ordem dos capítulos (01 a 14), a começar pela classificação das aplicações.
 
 ### 🧩 Leitura modular {#-leitura-modular}
 
@@ -171,13 +169,13 @@ Permite leitura capítulo a capítulo, com aplicação independente.
 
 ## 📊 Em avaliação de maturidade {#-em-avaliação-de-maturidade}
 
-- Os conteúdos estão alinhados com frameworks reconhecidas:
+- Os conteúdos estão alinhados com referenciais reconhecidos:
   - **OWASP SAMM** - Domínios de Design, Implementation, Verification
   - **NIST SSDF** - práticas dos grupos PO, PS, PW e RV
   - **SLSA** - proveniência e integridade de artefactos na cadeia de fornecimento (CI/CD Seguro e Containers e Imagens)
 
-- Indexam a resolução de ameaças comuns (ASVS, CAPEC, OSC&R, et al)
-- Respondem, no contexto do desenvolvimento aplicaional, aos requisitos emergente de:
+- Indexam a mitigação de ameaças comuns (ASVS, CAPEC, OSC&R, entre outros).
+- Respondem, no contexto do desenvolvimento aplicacional, aos requisitos de:
   - NIS2
   - DORA
   - CRA

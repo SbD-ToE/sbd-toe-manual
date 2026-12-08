@@ -13,10 +13,9 @@ import UseCaseGrid from '@site/src/components/UseCaseGrid';
 # Fundamentos do Manual Técnico
 
 Este capítulo estabelece os **fundamentos conceptuais e operacionais** do *Security by Design – Theory of Everything (SbD-ToE)*.  
-Define como o manual deve ser lido, aplicado e governado, e clarifica os **princípios não negociáveis** que orientam todos os capítulos.
+Define como o manual deve ser lido, aplicado e governado, e enuncia os princípios que orientam todos os capítulos.
 
-O SbD-ToE **não é um catálogo de boas práticas** nem um guia opcional.  
-É um **modelo prescritivo**, proporcional ao risco, baseado em evidência e suportado por mecanismos formais de governação organizacional.
+O SbD-ToE é um modelo prescritivo, proporcional ao risco, baseado em evidência e suportado por mecanismos formais de governação organizacional.
 
 ---
 
@@ -53,11 +52,11 @@ Este capítulo funciona como ponto de entrada para os fundamentos do manual:
 
 Ao longo de todo o manual, aplicam-se os seguintes princípios:
 
-- **A segurança não é opcional nem local**: práticas não aplicadas requerem decisão formal.
-- **A automação executa, a governação autoriza**: pipelines, ferramentas e processos não substituem responsabilidade organizacional.
+- **Decisão formal sobre o que não se aplica**: uma prática que não se aplica requer decisão formal e registada.
+- **Autorização organizacional**: pipelines, ferramentas e processos executam, mas a responsabilidade pela decisão continua a ser da organização.
 - **Toda a exceção é explícita, temporária e rastreável**.
 - **O ciclo de vida é completo**: formação, onboarding, execução, validação contínua e offboarding fazem parte do modelo.
-- **O manual prescreve a quem opera dentro do seu processo**: no seu domínio diz como fazer; noutros domínios da organização diz o que tem de existir, não como trabalham; a quem entrega de fora pede alinhamento demonstrável — a obrigação de um fornecedor nasce do contrato, não deste manual.
+- **O manual prescreve a quem opera dentro do seu processo**: no seu domínio diz como fazer; noutros domínios da organização diz o que tem de existir, não como trabalham; a quem entrega de fora pede alinhamento demonstrável, e a obrigação de um fornecedor vem do contrato.
 
 Estes princípios são operacionalizados nos capítulos organizacionais e técnicos do manual.
 

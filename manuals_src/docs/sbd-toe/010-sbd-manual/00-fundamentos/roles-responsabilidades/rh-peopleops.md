@@ -11,7 +11,7 @@ sidebar_position: 11.3
 
 ## Visão Geral {#visão-geral}
 
-RH / PeopleOps é **outro domínio da organização**. O Manual não diz como RH trabalha; diz o que tem de existir do seu lado para que a segurança funcione: formação registada, onboarding antes do acesso, offboarding a tempo.
+RH / PeopleOps é outro domínio da organização. O Manual não diz como RH trabalha; diz o que tem de existir do seu lado para que a segurança funcione: formação registada, onboarding antes do acesso, offboarding a tempo.
 
 ### Responsabilidades Principais {#responsabilidades-principais}
 - Operam o LMS, gerem o onboarding e integram a formação de segurança nos planos individuais
@@ -19,10 +19,10 @@ RH / PeopleOps é **outro domínio da organização**. O Manual não diz como RH
 - Coordenam a preparação e o offboarding de contractors, com os prazos que o Manual fixa
 - Mantêm o registo de formação que sustenta as auditorias
 
-**Especializações:** RH (Formação) — o *Training Manager*, que coordena os trilhos formativos; RH (Recrutamento) — o *Recruiter*, que faz a triagem de contractors.
+**Especializações:** RH (Formação), o *Training Manager*, que coordena os trilhos formativos; RH (Recrutamento), o *Recruiter*, que faz a triagem de contractors.
 
 ### Contexto Organizacional {#contexto-organizacional}
-A formação registada é evidência em **NIS2** (formação em cibersegurança) e **DORA** (competência do pessoal). O offboarding a tempo fecha acessos que, de outro modo, sobrevivem ao contrato.
+A formação registada é evidência em NIS2 (formação em cibersegurança) e DORA (competência do pessoal). O offboarding a tempo fecha acessos que, de outro modo, sobrevivem ao contrato.
 
 ## Enquadramento Regulatório {#enquadramento-regulatório}
 
@@ -36,7 +36,7 @@ Suporta:
 ## Atividades por Capítulo {#atividades-por-capítulo}
 
 ### Cap. 13 - Formação e Onboarding {#cap-13---formação-e-onboarding}
-Garantir **formação obrigatória de onboarding** antes do acesso técnico, ciclos de formação contínua com prazos comunicados, e remediação quando o resultado fica abaixo do limiar.
+Garantir formação obrigatória de onboarding antes do acesso técnico, ciclos de formação contínua com prazos comunicados, e remediação quando o resultado fica abaixo do limiar.
 
 **User Stories:**
 - [US-01: Onboarding seguro obrigatório](/sbd-toe/sbd-manual/formacao-onboarding/aplicacao-lifecycle#us-01---onboarding-seguro-obrigatório) - Todos iniciam alinhados com as práticas
@@ -47,7 +47,7 @@ Garantir **formação obrigatória de onboarding** antes do acesso técnico, cic
 - [US-19: Formação em Uso Seguro de IA e Tooling](/sbd-toe/sbd-manual/formacao-onboarding/aplicacao-lifecycle#us-19---formação-em-uso-seguro-de-ia-e-tooling) - Formação antes do uso autónomo de IA (com AppSec Engineer)
 
 ### Cap. 14 - Governança e Contratação {#cap-14---governança-e-contratação}
-Coordenar a **preparação de contractors** antes do acesso, o trilho de formação obrigatória e o **offboarding seguro** quando o contrato termina.
+Coordenar a preparação de contractors antes do acesso, o trilho de formação obrigatória e o offboarding seguro quando o contrato termina.
 
 **User Stories:**
 - [US-15: Preparação Técnica e Validação de Contractors pré-Acesso](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-15---preparação-técnica-e-validação-de-contractors-pré-acesso) - Contractors preparados antes do acesso (com Security Champion)

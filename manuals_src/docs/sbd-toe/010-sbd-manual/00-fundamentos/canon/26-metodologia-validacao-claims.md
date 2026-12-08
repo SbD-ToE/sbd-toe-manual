@@ -36,17 +36,17 @@ Esta nota descreve o método comum usado para sustentar os documentos canónicos
 - `achievable-maturity`
 - `50-ameacas-mitigadas`
 
-O objetivo não é substituir o juízo técnico dos autores, mas tornar **explícito e auditável** como as claims destes documentos foram revistas, validadas, limitadas quando necessário e corrigidas.
+O método torna explícito e auditável como as claims destes documentos foram revistas, validadas, limitadas quando necessário e corrigidas, sem substituir o juízo técnico dos autores.
 
 ---
 
 ## 1. Baseline empírica dos autores {#1-baseline-empírica-dos-autores}
 
-O ponto de partida do manual é uma baseline **empírica e construída pelos autores**.
+O ponto de partida do manual é uma baseline empírica, construída pelos autores.
 
 Isto significa que:
 
-- a estrutura dos capítulos foi construída pelos autores com base em prática real de AppSec, DevSecOps, governance e operações
+- a estrutura dos capítulos foi construída pelos autores com base em prática real de AppSec, DevSecOps, governação e operações
 - os controlos, exemplos, addons e fluxos de aplicação não foram gerados automaticamente a partir de frameworks externos
 - a semântica base do manual precede e orienta o mapeamento externo, e não o contrário
 
@@ -72,7 +72,7 @@ Na prática, isto permite:
 
 As claims do manual foram ainda confrontadas com um inventário normalizado de fontes externas (frameworks de prática, catálogos de ameaça e regulamentos), com a cobertura classificada por entidade nos dois sentidos, do Manual para as fontes e das fontes para o Manual. Entram também comparações de superfícies de ameaça e os overlays regulatórios publicados (DORA, NIS2, CRA e RGPD).
 
-Este passo não serve para "fazer o manual igual às fontes", mas para:
+O confronto com as fontes serve para:
 
 - validar se a claim editorial é materialmente suportada
 - identificar `claim gaps`
@@ -128,7 +128,7 @@ A leitura deve ser feita sobretudo com base em:
 
 ## 5. O que o método evita {#5-o-que-o-método-evita}
 
-Este método existe precisamente para evitar quatro erros editoriais frequentes:
+O método evita quatro erros editoriais frequentes:
 
 1. promover presença semântica fraca a cobertura completa
 2. confundir alinhamento regulatório com maturidade
@@ -162,7 +162,7 @@ Sempre que um documento `25-rastreabilidade`, `achievable-maturity` ou
 
 ## 8. Conclusão {#8-conclusão}
 
-Os documentos `25-rastreabilidade`, `achievable-maturity` e `50-ameacas-mitigadas` devem ser lidos como **artefactos editoriais validados**, não como tabelas geradas automaticamente.
+Os documentos `25-rastreabilidade`, `achievable-maturity` e `50-ameacas-mitigadas` devem ser lidos como artefactos editoriais validados por este método.
 
 O método combina:
 

@@ -11,18 +11,18 @@ sidebar_position: 11.5
 
 ## Visão Geral {#visão-geral}
 
-Procurement é **outro domínio da organização**. O Manual não diz como Procurement negoceia; diz o que tem de existir antes de um fornecedor entrar: validação de segurança, cláusulas no contrato, reavaliação periódica.
+Procurement é outro domínio da organização. O Manual não diz como Procurement negoceia; diz o que tem de existir antes de um fornecedor entrar: validação de segurança, cláusulas no contrato, reavaliação periódica.
 
 ### Responsabilidades Principais {#responsabilidades-principais}
 - Executam o fluxo formal de validação de fornecedores (questionário → análise AppSec → aprovação)
 - Garantem, com o Jurídico, que os contratos incluem as cláusulas de segurança
 - Coordenam a reavaliação periódica de fornecedores e a escalação de incidentes críticos
-- Participam na contratação de provedores de modelos AI, com GRC / Compliance
+- Participam na contratação de fornecedores de modelos AI, com GRC / Compliance
 
 **Especialização:** *Procurement Officer*, quem executa o fluxo de validação.
 
 ### Contexto Organizacional {#contexto-organizacional}
-A gestão do risco de terceiros é obrigação expressa em **DORA** (risco de terceiros TIC) e **NIS2** (segurança da cadeia de abastecimento). A decisão e o registo ficam com GRC / Compliance; a execução do fluxo de compra é de Procurement.
+A gestão do risco de terceiros é obrigação expressa em DORA (risco de terceiros TIC) e NIS2 (segurança da cadeia de abastecimento). A decisão e o registo ficam com GRC / Compliance; a execução do fluxo de compra é de Procurement.
 
 ## Enquadramento Regulatório {#enquadramento-regulatório}
 
@@ -36,7 +36,7 @@ Suporta:
 ## Atividades por Capítulo {#atividades-por-capítulo}
 
 ### Cap. 14 - Governança e Contratação {#cap-14---governança-e-contratação}
-Executar a **validação de fornecedores** antes do onboarding, incluir cláusulas SbD-ToE nos contratos e **reavaliar fornecedores** com a cadência do nível de risco.
+Executar a validação de fornecedores antes do onboarding, incluir cláusulas SbD-ToE nos contratos e reavaliar fornecedores com a cadência do nível de risco.
 
 **User Stories:**
 - [US-02: Cláusulas contratuais de segurança](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-02---cláusulas-contratuais-de-segurança) - Conformidade de fornecedores (com Jurídico)

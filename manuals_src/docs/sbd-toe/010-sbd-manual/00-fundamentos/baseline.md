@@ -9,15 +9,13 @@ sidebar_position: 4
 
 # Obrigações Mínimas Transversais
 
-A segurança de software não pode depender da criticidade de cada aplicação para garantir a existência de um **piso mínimo comum**.  
-Sem esse alicerce, a organização fragmenta-se: algumas equipas aplicam práticas robustas, outras não aplicam nenhuma, e o resultado é um ecossistema inconsistente, vulnerável e difícil de auditar.
+A segurança de software precisa de um piso mínimo comum que não dependa da criticidade de cada aplicação. Sem ele, cada equipa decide por si: algumas aplicam práticas robustas, outras nenhuma, e o conjunto fica inconsistente e difícil de auditar.
 
-As **obrigações mínimas transversais** são, por isso, a base do SbD-ToE.  
-Não pretendem substituir a proporcionalidade L1–L3, mas antes criar uma camada uniforme que garante que, seja qual for a aplicação, existe sempre um conjunto de controlos elementares implementados.
+As **obrigações mínimas transversais** são, por isso, a base do SbD-ToE. Somam-se à proporcionalidade L1–L3 como uma camada uniforme: seja qual for a aplicação, existe sempre um conjunto de controlos elementares implementados.
 
-Estas obrigações não se aplicam apenas ao código ou à aplicação em si. Aplicam-se igualmente a **processos, pipelines, ambientes, automações e integrações externas** que participem no ciclo de vida do software.
+Estas obrigações aplicam-se ao código e à aplicação, e também aos processos, pipelines, ambientes, automações e integrações externas que participem no ciclo de vida do software.
 
-A não aplicação de qualquer obrigação mínima **não é uma escolha técnica**, mas uma **decisão organizacional formal**, que deve ser explicitamente justificada, aprovada e rastreável conforme o modelo de governação do SbD-ToE (Cap. 14).
+Deixar de aplicar uma obrigação mínima é uma decisão organizacional formal, que deve ser explicitamente justificada, aprovada e rastreável conforme o modelo de governação do SbD-ToE (Cap. 14).
 
 ---
 
@@ -28,7 +26,7 @@ Independentemente do nível de risco, **todas as aplicações** devem implementa
 ### 1️⃣ **Classificação da Criticidade** (Cap. 01) {#1️⃣-classificação-da-criticidade-cap-01}
 **O que**: Antes de iniciar qualquer desenvolvimento, classificar o nível de risco da aplicação (L1, L2, L3).
 
-**Por quê**: Sem classificação, é impossível determinar que práticas aplicar. Torna a decisão de investimento em segurança arbitrária.
+**Porquê**: Sem classificação não há como determinar que práticas aplicar, e a decisão de investimento em segurança fica arbitrária.
 
 **Responsável**: Product Owner, Arquiteto, CISO
 
@@ -39,7 +37,7 @@ Independentemente do nível de risco, **todas as aplicações** devem implementa
 ### 2️⃣ **Requisitos Mínimos de Segurança** (Cap. 02) {#2️⃣-requisitos-mínimos-de-segurança-cap-02}
 **O que**: Definir e rastrear um conjunto mínimo de requisitos de segurança que a aplicação deve cumprir.
 
-**Por quê**: Requisitos explícitos permitem que DevOps e QA validem implementação; sem eles, segurança fica vaga.
+**Porquê**: Requisitos explícitos permitem que DevOps e QA validem a implementação; sem eles, a segurança fica por definir.
 
 **Responsável**: Product Owner, AppSec, QA
 
@@ -48,9 +46,9 @@ Independentemente do nível de risco, **todas as aplicações** devem implementa
 ---
 
 ### 3️⃣ **Gestão Explícita de Dependências** (Cap. 05) {#3️⃣-gestão-explícita-de-dependências-cap-05}
-**O what**: Manter um inventário atualizado de todas as dependências críticas (frameworks, bibliotecas, sistemas). Incluir versões e alertas de vulnerabilidades.
+**O que**: Manter um inventário atualizado de todas as dependências críticas (frameworks, bibliotecas, sistemas). Incluir versões e alertas de vulnerabilidades.
 
-**Por quê**: Dependências não geridas ou desatualizadas trazem vulnerabilidades conhecidas por corrigir, uma das falhas básicas que os relatórios de incidentes descrevem de forma recorrente (ver [Estudos de Incidentes Reais](#estudos-de-incidentes-reais)). Um inventário é fundamental para incident response.
+**Porquê**: Dependências não geridas ou desatualizadas trazem vulnerabilidades conhecidas por corrigir, uma das falhas básicas que os relatórios de incidentes descrevem de forma recorrente (ver [Estudos de Incidentes Reais](#estudos-de-incidentes-reais)). O inventário é também a base da resposta a incidentes.
 
 **Responsável**: DevOps, Developers, AppSec
 
@@ -61,7 +59,7 @@ Independentemente do nível de risco, **todas as aplicações** devem implementa
 ### 4️⃣ **Coding Guidelines Básicas e Validação Automática** (Cap. 06) {#4️⃣-coding-guidelines-básicas-e-validação-automática-cap-06}
 **O que**: Aplicar um conjunto mínimo de guidelines de código seguro (ex.: evitar injection, validar inputs, usar hashing seguro). Configurar SAST (Static Application Security Testing) automático em todas as builds.
 
-**Por quê**: Guidelines e SAST combinados detetam cedo uma parte das vulnerabilidades triviais; o custo operacional e os limites da deteção estão descritos em [Pragmatismo e Aplicação Universal](#-pragmatismo-e-aplicação-universal).
+**Porquê**: Guidelines e SAST combinados detetam cedo uma parte das vulnerabilidades triviais; o custo operacional e os limites da deteção estão descritos em [Pragmatismo e Aplicação Universal](#-pragmatismo-e-aplicação-universal).
 
 **Responsável**: Developers, AppSec, DevOps
 
@@ -70,9 +68,9 @@ Independentemente do nível de risco, **todas as aplicações** devem implementa
 ---
 
 ### 5️⃣ **Pipelines CI/CD com Verificações Mínimas** (Cap. 07) {#5️⃣-pipelines-cicd-com-verificações-mínimas-cap-07}
-**O what**: Executar pipelines CI/CD com gates mínimos de segurança (SAST, dependency scanning, secret scanning). Nunca fazer deploy sem validações.
+**O que**: Executar pipelines CI/CD com gates mínimos de segurança (SAST, dependency scanning, secret scanning). Nunca fazer deploy sem validações.
 
-**Por quê**: Pipelines automáticos aplicam as mesmas verificações a cada alteração, sem depender de um passo manual que pode ser esquecido. Estas verificações podem ser totalmente automatizadas, desde que os critérios de execução e bloqueio sejam objetivos, determinísticos e auditáveis. A validação automática substitui a aprovação humana quando o dono dessa aprovação a aceitou como suficiente e determinística; o que dela se desvia volta a ele como exceção.
+**Porquê**: Pipelines automáticos aplicam as mesmas verificações a cada alteração, sem depender de um passo manual que pode ser esquecido. Estas verificações podem ser totalmente automatizadas, desde que os critérios de execução e bloqueio sejam objetivos, determinísticos e auditáveis. A validação automática substitui a aprovação humana quando o dono dessa aprovação a aceitou como suficiente e determinística; o que dela se desvia volta a ele como exceção.
 
 **Responsável**: DevOps, AppSec
 
@@ -83,7 +81,7 @@ Independentemente do nível de risco, **todas as aplicações** devem implementa
 ### 6️⃣ **Registo e Monitorização Essencial** (Cap. 12) {#6️⃣-registo-e-monitorização-essencial-cap-12}
 **O que**: Ativar logging mínimo em todos os serviços (eventos de autenticação, alterações críticas, erros), em formato estruturado e persistido fora da instância (`OPS-001`). A partir de L2, correlacionar logs em ponto central e monitorizar anomalias.
 
-**Por quê**: Logs são o alicerce da deteção de incidentes e da accountability regulatória.
+**Porquê**: Logs são o alicerce da deteção de incidentes e da accountability regulatória.
 
 **Responsável**: DevOps, Ops, CISO
 
@@ -94,7 +92,7 @@ Independentemente do nível de risco, **todas as aplicações** devem implementa
 ### 7️⃣ **Formação Inicial em Segurança** (Cap. 13) {#7️⃣-formação-inicial-em-segurança-cap-13}
 **O que**: Garantir que todos os membros da equipa (Developers, QA, DevOps, etc.) recebem formação inicial obrigatória em segurança de software, alinhada aos papéis.
 
-**Por quê**: Os controlos dos outros capítulos pressupõem pessoas que os conheçam e os saibam aplicar, e a formação inicial dá esse ponto de partida a cada papel.
+**Porquê**: Os controlos dos outros capítulos pressupõem pessoas que os conheçam e os saibam aplicar, e a formação inicial dá esse ponto de partida a cada papel.
 
 **Responsável**: CISO, Security Champion, Gestão
 
@@ -105,7 +103,7 @@ Independentemente do nível de risco, **todas as aplicações** devem implementa
 ### 8️⃣ **Cláusulas Mínimas de Segurança em Fornecedores** (Cap. 14) {#8️⃣-cláusulas-mínimas-de-segurança-em-fornecedores-cap-14}
 **O que**: Incluir em contratos com fornecedores/terceiros cláusulas mínimas de segurança (compromisso com responsabilidade de dados, direito de auditoria, notificação de incidentes).
 
-**Por quê**: Fornecedores e terceiros com acesso a dados, código ou sistemas trazem risco que a organização não controla diretamente. Sem cláusulas contratuais, não há forma de exigir compliance.
+**Porquê**: Fornecedores e terceiros com acesso a dados, código ou sistemas trazem risco que a organização não controla diretamente. Sem cláusulas contratuais, não há forma de exigir o seu cumprimento.
 
 **Responsável**: GRC, CISO, Jurídico
 
@@ -119,12 +117,12 @@ Independentemente do nível de risco, **todas as aplicações** devem implementa
 |-----------|----------|-------------|-----------|
 | 1. Classificação | 01 | Product Owner / Arquiteto | Aprovador por nível (`CLA-002`) |
 | 2. Requisitos | 02 | AppSec / Product Owner | QA / GRC |
-| 3. Dependências | 05 | DevOps / Developers | SCA Tools / AppSec |
-| 4. Coding Guidelines | 06 | Developers | SAST Tools / Code Review |
-| 5. CI/CD Gates | 07 | DevOps | Automated Pipelines |
-| 6. Logging | 12 | DevOps / Ops | Monitoring Tools / Auditores |
-| 7. Formação | 13 | CISO / Security Champion | Attendance Tracking |
-| 8. Contratos | 14 | GRC / Jurídico | Contract Review / Auditores |
+| 3. Dependências | 05 | DevOps / Developers | Ferramentas SCA / AppSec |
+| 4. Coding Guidelines | 06 | Developers | Ferramentas SAST / Code review |
+| 5. CI/CD Gates | 07 | DevOps | Pipelines automáticos |
+| 6. Logging | 12 | DevOps / Ops | Ferramentas de monitorização / Auditores |
+| 7. Formação | 13 | CISO / Security Champion | Registo de presenças |
+| 8. Contratos | 14 | GRC / Jurídico | Revisão de contratos / Auditores |
 
 ---
 
@@ -132,11 +130,11 @@ Independentemente do nível de risco, **todas as aplicações** devem implementa
 
 A definição destas obrigações mínimas baseia-se em:
 
-### **Estudos de Incidentes Reais** {#estudos-de-incidentes-reais}
+### Estudos de Incidentes Reais {#estudos-de-incidentes-reais}
 Os relatórios de incidentes publicados, como o Verizon DBIR e o ENISA Threat Landscape, descrevem de forma recorrente incidentes com origem em falhas básicas: credenciais comprometidas, vulnerabilidades conhecidas por corrigir, falta de registo. São contexto para a escolha destas obrigações, não prova da sua eficácia; os números de cada edição aplicam-se à população e ao período que essa edição estuda.
 
-### **OWASP Top 10** {#owasp-top-10}
-As obrigações mínimas endereçam as categorias do OWASP Top 10 (edição de 2021), sem garantir que as previnem:
+### OWASP Top 10 {#owasp-top-10}
+As obrigações mínimas tratam as categorias do OWASP Top 10 (edição de 2021), sem garantir que as previnem:
 - **A01 Broken Access Control** → Requisitos claros (obrigação 2)
 - **A02 Cryptographic Failures** → Requisitos e guidelines de código (2, 4)
 - **A03 Injection** → Guidelines de código e SAST no pipeline (4, 5)
@@ -148,14 +146,14 @@ As obrigações mínimas endereçam as categorias do OWASP Top 10 (edição de 2
 - **A09 Security Logging and Monitoring Failures** → Registo e monitorização (6)
 - **A10 SSRF** → Requisitos e guidelines (2, 4); o threat modeling (Cap. 03) aprofunda
 
-### **Modelos de Maturidade** {#modelos-de-maturidade}
+### Modelos de Maturidade {#modelos-de-maturidade}
 As práticas destas obrigações correspondem a práticas de base dos modelos de maturidade usados como referência (OWASP SAMM, BSIMM). É uma correspondência de conteúdo, não uma medição: o Manual não afirma que todas as organizações maduras as partilham.
 
 ---
 
 ## ⚖️ Baseline vs. Proporcionalidade (L1–L3) {#️-baseline-vs-proporcionalidade-l1l3}
 
-**Importante**: As obrigações mínimas **não substituem** a proporcionalidade L1–L3.
+As obrigações mínimas não substituem a proporcionalidade L1–L3; somam-se a ela.
 
 ```
 ┌──────────────────────────────────────┐
@@ -174,14 +172,13 @@ As práticas destas obrigações correspondem a práticas de base dos modelos de
 └──────────────────────────────────────┘
 ```
 
-O que muda entre níveis é a **intensidade, profundidade e formalização**.  
-Mas o baseline é transversal e **nunca é negociável**.
+O que muda entre níveis é a intensidade, a profundidade e a formalização; o baseline é transversal e aplica-se em todos.
 
 ---
 
 ## 🔄 Pragmatismo e Aplicação Universal {#-pragmatismo-e-aplicação-universal}
 
-Um aspeto essencial é a eficiência: em muitos casos, aplicar **determinadas práticas a todas as aplicações** é mais prático do que discussões caso a caso.
+Há também uma razão de eficiência: em muitos casos, aplicar certas práticas a todas as aplicações dá menos trabalho do que discuti-las caso a caso.
 
 ### Exemplos Práticos {#exemplos-práticos}
 
@@ -190,16 +187,15 @@ Um aspeto essencial é a eficiência: em muitos casos, aplicar **determinadas pr
 → Detecta cedo uma parte dos defeitos triviais; a taxa de falsos positivos depende da ferramenta, da configuração e do código.
 
 **Dependency scanning automático em pipelines**  
-→ Um job padrão em todos os projetos simplifica política.  
-→ Evita debates sobre "será que este lib é crítico?"
+→ Um job padrão em todos os projetos simplifica a política.  
+→ Evita a discussão, biblioteca a biblioteca, sobre se cada uma é crítica.
 
 **Logging e monitorização por defeito**  
 → Ativar collectors em todos os serviços facilita auditorias.  
 → Dá a base para detectar incidentes; a rapidez da detecção depende da monitorização e da resposta.
 
 **Templates contratuais mínimos**  
-→ Aplicar cláusulas iguais a todos os fornecedores reduz negociação.  
-→ Legal fica consistente.
+→ Aplicar cláusulas iguais a todos os fornecedores reduz a negociação e mantém a posição jurídica consistente.
 
 ---
 
@@ -217,24 +213,24 @@ Para cada aplicação, validar:
 - [ ] **Logging mínimo** implementado, estruturado e persistido fora da instância (centralizado a partir de L2)
 - [ ] **Monitorização essencial** ativa (alertas críticos; deteção de anomalias a partir de L2)
 - [ ] **Formação de segurança** completada por todos
-- [ ] **Cláusulas contratuais** em lugar com fornecedores
+- [ ] **Cláusulas contratuais** em vigor com os fornecedores
 
 ---
 
 ## 🔗 Alinhamento Regulatório {#-alinhamento-regulatório}
 
-As 8 obrigações **contribuem** para vários regimes; não equivalem a conformidade com nenhum deles. A cobertura obrigação a obrigação, com o que o Manual cobre, as lacunas declaradas e o que fica fora de âmbito, está nas páginas do [cross-check normativo](/sbd-toe/cross-check-normativo/intro).
+As 8 obrigações contribuem para vários regimes; não equivalem a conformidade com nenhum deles. A cobertura obrigação a obrigação, com o que o Manual cobre, as lacunas declaradas e o que fica fora de âmbito, está nas páginas do [cross-check normativo](/sbd-toe/cross-check-normativo/intro).
 
-### **NIS2 (Directive on Network and Information Security)** {#nis2-directive-on-network-and-information-security}
+### NIS2 (Directive on Network and Information Security) {#nis2-directive-on-network-and-information-security}
 - Contribuem para as medidas técnicas do art. 21.º (registo, monitorização, gestão de vulnerabilidades, avaliação de risco). Ver o [cross-check NIS2](/sbd-toe/cross-check-normativo/nis2/intro).
 
-### **DORA (Digital Operational Resilience Act)** {#dora-digital-operational-resilience-act}
+### DORA (Digital Operational Resilience Act) {#dora-digital-operational-resilience-act}
 - Contribuem sobretudo as obrigações 5 a 8 (pipeline, registo, formação, fornecedores). Ver o [cross-check DORA](/sbd-toe/cross-check-normativo/dora/intro).
 
-### **GDPR (General Data Protection Regulation)** {#gdpr-general-data-protection-regulation}
+### GDPR (General Data Protection Regulation) {#gdpr-general-data-protection-regulation}
 - Contribuem sobretudo as obrigações 2, 4 e 6 para a proteção de dados desde a conceção e a segurança do tratamento. Ver o [cross-check RGPD](/sbd-toe/cross-check-normativo/gdpr/intro).
 
-### **PCI-DSS (Payment Card Industry)** {#pci-dss-payment-card-industry}
+### PCI-DSS (Payment Card Industry) {#pci-dss-payment-card-industry}
 - Referência usada, sem cross-check publicado nem mapeamento requisito a requisito. Há sobreposição temática com vários requisitos da norma; isso não é conformidade.
 
 ### **ISO/IEC 27001** {#isoiec-27001}
@@ -259,11 +255,11 @@ Com as 8 obrigações implementadas, esperam-se efeitos nesta direcção. São *
 
 ## 🎯 Próximos Passos {#-próximos-passos}
 
-1. **Audita o estado atual**: Qual destas 8 obrigações estão já implementadas?
-2. **Prioriza gaps**: Qual é mais urgente? (Recomendação: começar com 1, 2, 5, 7)
-3. **Aloca recursos**: Cada obrigação tem um "dono" - Define responsabilidades
-4. **Define timeline**: Qual é o prazo para implementar as 8 obrigações?
-5. **Mede**: Estabelece KPIs para cada obrigação
+1. **Avaliar o estado atual**: que obrigações estão implementadas e quais faltam.
+2. **Priorizar as lacunas**, começando, como recomendação, pelas obrigações 1, 2, 5 e 7.
+3. **Atribuir responsáveis**: cada obrigação tem um dono.
+4. **Fixar o prazo** para implementar as oito obrigações.
+5. **Medir** cada obrigação com os KPIs do capítulo correspondente.
 
 ---
 
@@ -274,7 +270,4 @@ Com as 8 obrigações implementadas, esperam-se efeitos nesta direcção. São *
 
 ---
 
-**Nota Final**: O baseline é não-negociável, mas a sua implementação é flexível.  
-Uma pequena startup pode aplicar os 8 com ferramentas open source e esforço mínimo.  
-Uma enterprise aplicará com frameworks, conformidade regulatória e processos formalizados.  
-Mas a essência é sempre a mesma: **nada fica sem segurança básica**.
+**Nota final**: o baseline aplica-se sempre, e a forma de o implementar varia com a organização. Uma organização pequena pode cumprir as oito obrigações com ferramentas open source; uma grande organização fá-lo-á com processos formalizados e com a conformidade regulatória que lhe é exigida.

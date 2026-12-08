@@ -9,29 +9,25 @@ import ChapterTypeCallout from '@site/src/components/ChapterTypeCallout';
 
 <ChapterTypeCallout kind="basilar" title="Capítulo Basilar">
 
-Este capítulo é considerado **basilar** no modelo *Security by Design – Theory of Everything (SbD-ToE)*.
-A sua aplicação é **obrigatória** para garantir a coerência, rastreabilidade e eficácia das restantes práticas de segurança.
+Este capítulo é considerado basilar no modelo *Security by Design – Theory of Everything (SbD-ToE)*.
+A sua aplicação é obrigatória para garantir a coerência, rastreabilidade e eficácia das restantes práticas de segurança.
 
-Os capítulos basilares constituem a **fundação técnica e metodológica** do modelo.
-A ausência ou aplicação parcial de qualquer um destes compromete a **integridade global** do SbD-ToE, tornando inviável a adoção coerente das práticas operacionais e de governação.
+Os capítulos basilares constituem a fundação técnica e metodológica do modelo.
+A ausência ou aplicação parcial de qualquer um destes compromete a integridade global do SbD-ToE, tornando inviável a adoção coerente das práticas operacionais e de governação.
 
 </ChapterTypeCallout>
 
 # Classificação da Criticidade Aplicacional
 
-Este capítulo define e prescreve **como classificar aplicações segundo a sua criticidade**, de forma a permitir a **aplicação proporcional de requisitos, controlos, validações e evidência de segurança** ao longo de todo o ciclo de vida.
+Este capítulo define como classificar aplicações segundo a sua criticidade, para que requisitos, controlos, validações e evidência de segurança se apliquem de forma proporcional ao longo de todo o ciclo de vida.
 
-No SbD-ToE, a classificação **não visa rotular tecnologias ou ferramentas**, mas sim **caracterizar o risco aplicacional de forma suficiente para suportar decisões técnicas e organizacionais consistentes**.
+No SbD-ToE, a classificação caracteriza o risco aplicacional o suficiente para suportar decisões técnicas e organizacionais consistentes; as tecnologias e as ferramentas usadas não são, por si, o objeto da classificação.
 
-Ferramentas de automação e de apoio à decisão (incluindo IA) são tratadas como **parte normal do SDLC moderno** e devem ser consideradas na classificação **sempre que alterem exposição, dados, impacto ou a forma como decisões e validações são realizadas**.  
-A sua presença **não cria novas categorias de risco**, mas influencia os **atributos internos do risco** e, consequentemente, os controlos necessários.
+As ferramentas de automação e de apoio à decisão (incluindo IA) fazem parte do SDLC e entram na classificação sempre que alterem a exposição, os dados, o impacto ou a forma como as decisões e as validações são feitas. A sua presença não cria categorias de risco novas; influencia os atributos internos do risco e, por isso, os controlos necessários.
 
-Neste capítulo é sugerido um **modelo de classificação simples, direto e economicamente viável**, adequado à maioria dos contextos aplicacionais.  
-A organização pode, contudo, optar por um modelo alternativo já existente (por exemplo DRP/BIA ou outro método formal de análise de risco), desde que seja possível **mapear os seus resultados para o contexto do desenvolvimento aplicacional**.
+O capítulo propõe um modelo de classificação simples e de baixo custo, adequado à maioria dos contextos aplicacionais. A organização pode, contudo, optar por um modelo alternativo já existente (por exemplo DRP/BIA ou outro método formal de análise de risco), desde que consiga mapear os seus resultados para o contexto do desenvolvimento aplicacional.
 
-O objetivo central do manual é:
-1. **Classificar aplicações de forma consistente**, para assegurar proporcionalidade adequada;  
-2. **Disponibilizar mecanismos claros, rápidos e rastreáveis** para o fazer, sem dependência excessiva de processos pesados ou ferramentas específicas.
+O capítulo tem dois objetivos: classificar as aplicações de forma consistente, para que a proporcionalidade seja adequada, e dar mecanismos claros e rastreáveis para o fazer, sem depender de processos pesados nem de ferramentas específicas.
 
 > 📌 A classificação da criticidade é o ponto de entrada para os capítulos:  
 > [Capítulo 02 – Requisitos](/sbd-toe/sbd-manual/requisitos-seguranca/intro),  
@@ -43,8 +39,8 @@ O objetivo central do manual é:
 
 ## 🧠 Nota conceptual: risco e atributos {#-nota-conceptual-risco-e-atributos}
 
-O SbD-ToE trata o **risco como um conceito único**, independentemente da sua origem técnica ou processual.  
-O que varia são os **atributos do risco** - como origem, mecanismo, detetabilidade, reprodutibilidade e evidenciabilidade - que influenciam diretamente os requisitos e controlos aplicáveis.
+O SbD-ToE trata o risco como um conceito único, independentemente da sua origem técnica ou processual.  
+O que varia são os atributos do risco - como origem, mecanismo, detetabilidade, reprodutibilidade e evidenciabilidade - que influenciam diretamente os requisitos e controlos aplicáveis.
 
 > 📌 Ver: [Atributos do Risco](/sbd-toe/sbd-manual/classificacao-aplicacoes/addon/atributos-risco)
 
@@ -52,7 +48,7 @@ O que varia são os **atributos do risco** - como origem, mecanismo, detetabilid
 
 ## 🧭 Nota: contexto regulatório {#-nota-contexto-regulatório}
 
-O nível L1–L3 mede o risco próprio da aplicação. Independentemente dele, a aplicação pode estar sob um regime que torne obrigatórios alguns requisitos em qualquer nível: uma entidade financeira sob o DORA, um produto com elementos digitais sob o CRA ou um sistema de IA de risco elevado sob o AI Act, por exemplo. Por isso, o registo de classificação declara também os **contextos regulatórios** aplicáveis, com a evidência que os fundamenta, e revê-os nos mesmos momentos em que revê a classificação.
+O nível L1–L3 mede o risco próprio da aplicação. Independentemente dele, a aplicação pode estar sob um regime que torne obrigatórios alguns requisitos em qualquer nível: uma entidade financeira sob o DORA, um produto com elementos digitais sob o CRA ou um sistema de IA de risco elevado sob o AI Act, por exemplo. Por isso, o registo de classificação declara também os contextos regulatórios aplicáveis, com a evidência que os fundamenta, e revê-os nos mesmos momentos em que revê a classificação.
 
 Os catálogos de requisitos não mudam com o regime. O que cada contexto exige acima do nível (os pisos, cada um com o artigo que o fundamenta) está no cross-check normativo, na página «Requisitos aplicáveis» de cada regulação.
 
@@ -64,8 +60,8 @@ Os catálogos de requisitos não mudam com o regime. O que cada contexto exige a
 
 ### 📌 O que deve ser feito {#-o-que-deve-ser-feito}
 
-1. Classificar a aplicação segundo **exposição, dados sensíveis e impacto**, conforme proposto no manual, ou adotar outro modelo equivalente;
-2. Considerar explicitamente como **automação e apoio à decisão (incl. IA)** influenciam os **atributos do risco** relevantes;
+1. Classificar a aplicação segundo exposição, dados sensíveis e impacto, conforme proposto no manual, ou adotar outro modelo equivalente;
+2. Considerar explicitamente como automação e apoio à decisão (incl. IA) influenciam os atributos do risco relevantes;
 3. Documentar a classificação, pressupostos e evidência utilizada;
 4. Aplicar controlos mínimos com base no nível atribuído;
 5. Rever a classificação em pontos-chave do ciclo de vida;
@@ -77,7 +73,7 @@ Os catálogos de requisitos não mudam com o regime. O que cada contexto exige a
 
 - Usar o [Modelo de Classificação](/sbd-toe/sbd-manual/classificacao-aplicacoes/addon/modelo-classificacao-eixos);  
 - Ou um modelo alternativo adotado pela organização (ex.: [Adoção de DRP/BIA](/sbd-toe/sbd-manual/classificacao-aplicacoes/addon/adopcao-drp-bia));  
-- Quando existir tooling automatizado/assistivo (incl. IA), **avaliar o seu impacto nos atributos do risco** e calibrar E/D/I em conformidade;  
+- Quando existir tooling automatizado/assistivo (incl. IA), avaliar o seu impacto nos atributos do risco e calibrar E/D/I em conformidade;  
 - Incorporar o [Ciclo de Vida da Classificação de Risco](/sbd-toe/sbd-manual/classificacao-aplicacoes/addon/ciclo-vida-risco);  
 - Aplicar os [Critérios para Aceitação de Risco](/sbd-toe/sbd-manual/classificacao-aplicacoes/addon/criterios-aceitacao-risco);  
 - Considerar ameaças reais através do [Mapeamento de Ameaças por Nível de Risco](/sbd-toe/sbd-manual/classificacao-aplicacoes/addon/mapeamento-ameacas-risco);  
@@ -92,7 +88,7 @@ Os catálogos de requisitos não mudam com o regime. O que cada contexto exige a
 - Quando se introduzam ou alterem mecanismos de automação/assistência (incl. IA) com impacto nos atributos do risco;
 - Em releases principais ou milestones críticos (ex.: produção);
 - Após incidentes de segurança relevantes;
-- Periodicamente, conforme a Política 04 (**anual** em L1, **semestral** em L2, **trimestral** em L3), e **em cada revisão de arquitetura ou roadmap de segurança**.
+- Periodicamente, conforme a Política 04 (anual em L1, semestral em L2, trimestral em L3), e em cada revisão de arquitetura ou roadmap de segurança.
 
 ---
 
@@ -126,11 +122,11 @@ Os catálogos de requisitos não mudam com o regime. O que cada contexto exige a
 
 ## 🧪 Ciclo de Vida da Classificação de Risco {#-ciclo-de-vida-da-classificação-de-risco}
 
-A classificação de risco **não é um evento único**, mas um processo contínuo. Deve ser revista:
+A classificação de risco é um processo contínuo e deve ser revista:
 
 - Em alterações de arquitetura, exposição, dados ou automação/assistência;
 - Antes de releases críticos;
-- Periodicamente (anual em L1, semestral em L2, trimestral em L3 — Política 04);
+- Periodicamente (anual em L1, semestral em L2, trimestral em L3, pela Política 04);
 - Após incidentes ou deteções relevantes.
 
 > 📌 Ver: [Ciclo de Vida da Classificação de Risco](/sbd-toe/sbd-manual/classificacao-aplicacoes/addon/ciclo-vida-risco)
@@ -141,7 +137,7 @@ Esta reavaliação contínua assegura que os controlos aplicados se mantêm prop
 
 ## ✅ Critérios para Aceitação de Risco {#-critérios-para-aceitação-de-risco}
 
-Nem todos os riscos identificados requerem mitigação adicional. Alguns podem ser **aceites formalmente**, desde que respeitem critérios claros:
+Nem todos os riscos identificados requerem mitigação adicional. Alguns podem ser aceites formalmente, desde que respeitem critérios claros:
 
 - Compatibilidade com o nível L1–L3 da aplicação;
 - Valor residual dentro dos limiares definidos;

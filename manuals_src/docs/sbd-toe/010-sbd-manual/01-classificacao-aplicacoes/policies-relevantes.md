@@ -6,7 +6,7 @@ tags: [canon, politicas, risco, classificacao, excecao]
 
 # Políticas Organizacionais - Gestão de Risco
 
-A adoção eficaz do Capítulo 01 - Classificação da Criticidade Aplicacional - exige a existência de **políticas organizacionais formais** que **enquadrem, legitimem e sustentem a aplicação das práticas descritas neste capítulo**.
+A adoção eficaz do Capítulo 01 - Classificação da Criticidade Aplicacional - exige a existência de políticas organizacionais formais que enquadrem, legitimem e sustentem a aplicação das práticas descritas neste capítulo.
 
 ---
 
@@ -16,9 +16,9 @@ A adoção eficaz do Capítulo 01 - Classificação da Criticidade Aplicacional 
 
 Estas políticas:
 
-- Tornam **visível e vinculativa** a prática da gestão de risco aplicacional dentro da organização;
+- Tornam visível e vinculativa a prática da gestão de risco aplicacional dentro da organização;
 - Permitem que as decisões de segurança deixem de depender de iniciativa individual;
-- Servem de base normativa para **auditorias internas e externas**.
+- Servem de base normativa para auditorias internas e externas.
 
 > 🧩 Este capítulo **implementa, na prática, o que as políticas definem** - a política aprova, o capítulo operacionaliza.
 
@@ -64,8 +64,8 @@ Cada política organizacional deve conter, no mínimo:
 
 ## ✅ Recomendações finais {#-recomendações-finais}
 
-- Estas políticas devem ser **oficialmente aprovadas** pela gestão de segurança e da organização;
-- Devem estar **publicadas e acessíveis** a todas as equipas;
-- A sua existência é uma **pré-condição para garantir coerência, auditabilidade e maturidade real da segurança by design**;
+- Estas políticas devem ser oficialmente aprovadas pela gestão de segurança e da organização;
+- Devem estar publicadas e acessíveis a todas as equipas;
+- A sua existência é uma pré-condição para garantir coerência, auditabilidade e maturidade real da segurança by design;
 - A sua aplicação deve estar alinhada com as práticas descritas neste capítulo.
 

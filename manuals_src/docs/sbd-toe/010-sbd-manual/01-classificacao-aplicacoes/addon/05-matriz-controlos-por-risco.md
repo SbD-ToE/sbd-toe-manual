@@ -17,15 +17,15 @@ Os requisitos marcados como obrigatórios num nível são mínimos exigíveis, e
 
 ## 🧠 Enquadramento normativo {#-enquadramento-normativo}
 
-No *Security by Design – Theory of Everything (SbD-ToE)*, o nível de risco da aplicação determina **o grau mínimo de rigor** esperado na aplicação de controlos de segurança.
+No *Security by Design – Theory of Everything (SbD-ToE)*, o nível de risco da aplicação determina o grau mínimo de rigor esperado na aplicação de controlos de segurança.
 
 Contudo:
 
-- o nível **L1–L3** resulta de uma **projeção simplificada** do risco (modelo E/D/I);
-- os **atributos do risco** (detetabilidade, evidenciabilidade, reprodutibilidade, delegação, impacto real) podem exigir **reforços adicionais**;
-- a ausência de evidência adequada **invalida a aplicação efetiva do controlo**, mesmo que este esteja “previsto”.
+- o nível L1–L3 resulta de uma projeção simplificada do risco (modelo E/D/I);
+- os atributos do risco (detetabilidade, evidenciabilidade, reprodutibilidade, delegação, impacto real) podem exigir reforços adicionais;
+- a ausência de evidência adequada invalida a aplicação efetiva do controlo, mesmo que este esteja “previsto”.
 
-Esta matriz deve, por isso, ser aplicada **em conjunto** com:
+Esta matriz deve, por isso, ser aplicada em conjunto com:
 - o modelo de classificação de risco;
 - os critérios de aceitação;
 - a análise de risco residual;
@@ -43,17 +43,17 @@ Os controlos exigidos em cada nível não se repetem aqui numa tabela própria, 
 
 > ⚠️ **Nota normativa essencial**
 
-Sempre que os **atributos do risco** indiquem:
+Sempre que os atributos do risco indiquem:
 - baixa detetabilidade;
 - baixa evidenciabilidade;
 - comportamento não determinístico;
 - elevada delegação ou execução automática com impacto real  
   (incluindo automação avançada ou apoio à decisão),
 
-devem ser aplicados **controlos equivalentes ao nível imediatamente superior**,  
-**independentemente** da classificação L1–L3 inicialmente atribuída.
+devem ser aplicados controlos equivalentes ao nível imediatamente superior,  
+independentemente da classificação L1–L3 inicialmente atribuída.
 
-Esta regra aplica-se a qualquer tecnologia ou prática de desenvolvimento e **não depende da presença explícita de IA**.
+Esta regra aplica-se a qualquer tecnologia ou prática de desenvolvimento e não depende da presença explícita de IA.
 
 A execução automática com impacto real não desencadeia o reforço quando a aplicação declarou apetite AP2 ou AP3 com a preparação exigida ([anexo de automatismos, «Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-preparacao)): essa preparação (verificação independente, critérios pré-aprovados, raio de dano limitado, observação contínua, *kill-switch*) é o controlo que o reforço pediria. Se a preparação falha, a aplicação volta a AP1 e a regra aplica-se. Os níveis não mudam, e os outros atributos continuam a desencadear o reforço.
 

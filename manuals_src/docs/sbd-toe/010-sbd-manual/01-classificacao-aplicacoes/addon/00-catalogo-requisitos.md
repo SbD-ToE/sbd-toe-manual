@@ -13,11 +13,11 @@ sidebar_position: 0
 
 ## Âmbito: a classificação como controlo fundacional de proporcionalidade {#âmbito-a-classificação-como-controlo-fundacional-de-proporcionalidade}
 
-Este catálogo cobre os **requisitos de classificação de criticidade aplicacional** — os controlos que determinam com que rigor, frequência e profundidade a segurança é aplicada em cada projecto ou aplicação.
+Este catálogo cobre os requisitos de classificação de criticidade aplicacional, os controlos que determinam com que rigor, frequência e profundidade a segurança é aplicada em cada projecto ou aplicação.
 
-A classificação não é uma etiqueta administrativa: é o mecanismo que activa o conjunto de controlos proporcionais ao risco real. Uma aplicação mal classificada tem os controlos errados — tipicamente insuficientes — e essa lacuna é invisível até ao incidente.
+A classificação é o mecanismo que activa o conjunto de controlos proporcionais ao risco real. Uma aplicação mal classificada fica com os controlos errados, em regra insuficientes, e a lacuna só se vê quando há um incidente.
 
-Os requisitos CLA são verificáveis: a existência de uma classificação aprovada, de critérios de reclassificação documentados, de um ciclo de revisão activo e de risco residual com TTL são factos auditáveis. A ausência de evidência equivale a ausência de controlo.
+Os requisitos CLA são verificáveis: a existência de uma classificação aprovada, de critérios de reclassificação documentados, de um ciclo de revisão activo e de risco residual com TTL são factos auditáveis. Sem evidência, o controlo considera-se ausente.
 
 Para o mapeamento completo de todos os catálogos de requisitos do SbD-ToE por domínio técnico, prefixo canónico e responsável, consultar [Cap. 02 - Mapeamento de Catálogos](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#mapeamento-de-catalogos).
 
@@ -58,8 +58,8 @@ Requisitos que garantem que cada aplicação tem uma classificação de criticid
 ## Notas explicativas {#notas-explicativas}
 
 - **CLA-001**: A classificação multi-eixo (exposição, dados, impacto) previne a subestimação de risco de aplicações que parecem simples à superfície mas têm dados sensíveis ou impacto crítico em caso de comprometimento. Um único eixo de classificação é invariavelmente incompleto.
-- **CLA-002**: A proporcionalidade na aprovação não é burocracia — é o mecanismo que confere autoridade à classificação. Uma classificação aprovada apenas pelo developer que a criou não tem força para impor controlos onerosos e não é defensável em auditoria.
-- **CLA-003**: Sem activação explícita de controlos proporcional à classificação, o nível atribuído é meramente decorativo. Este requisito fecha a ligação entre a decisão de classificação e as consequências operacionais que dela decorrem.
+- **CLA-002**: A aprovação proporcional é o que dá autoridade à classificação. Uma classificação aprovada apenas pelo developer que a criou não tem força para impor controlos onerosos e não é defensável em auditoria.
+- **CLA-003**: Sem activação explícita dos controlos proporcionais à classificação, o nível atribuído não tem efeito. Este requisito fecha a ligação entre a decisão de classificação e as consequências operacionais que dela decorrem.
 - **CLA-004 e CLA-005**: A distinção é operacionalmente relevante: CLA-004 verifica que existem gatilhos de reclassificação activos (classificação responde a eventos); CLA-005 verifica que existe um ciclo proactivo independente de eventos (classificação é revisitada mesmo em ausência de incidentes ou mudanças). Ambos são necessários.
 - **CLA-006**: O prazo de 30 dias para reavaliação após evento significativo é uma escolha do Manual, suficiente para uma avaliação rigorosa, mas curto o bastante para prevenir classificações desactualizadas em aplicações que mudaram de perfil de risco. Para L3, o prazo pode ser mais restritivo por política organizacional.
 - **CLA-007**: O risco residual documentado com TTL serve dois propósitos: informa o owner da lacuna existente e cria um compromisso de resolução com data. A ausência de TTL converte uma excepção temporária num desvio permanente invisível.

@@ -9,9 +9,9 @@ tags: [tipo:mapeamento, ameacas, risco, validacao, controlo]
 
 # Mapeamento de Ameaças para Validação do Risco
 
-O mapeamento de ameaças conhecidas é um **mecanismo essencial de validação da análise de risco**, garantindo que os riscos identificados refletem **vetores de ataque reais, plausíveis e documentados**.
+O mapeamento de ameaças conhecidas é um mecanismo essencial de validação da análise de risco, garantindo que os riscos identificados refletem vetores de ataque reais, plausíveis e documentados.
 
-No *Security by Design – Theory of Everything (SbD-ToE)*, as ameaças **não determinam o nível de risco da aplicação**, mas são usadas para:
+No *Security by Design – Theory of Everything (SbD-ToE)*, as ameaças não determinam o nível de risco da aplicação; são usadas para:
 
 - validar a classificação de risco efetuada (E/D/I);
 - identificar lacunas na análise ou nos controlos aplicados;
@@ -22,9 +22,9 @@ No *Security by Design – Theory of Everything (SbD-ToE)*, as ameaças **não d
 
 ## 🧠 Enquadramento no modelo SbD-ToE {#-enquadramento-no-modelo-sbd-toe}
 
-O papel do mapeamento de ameaças no SbD-ToE é **complementar e validatório**:
+O papel do mapeamento de ameaças no SbD-ToE é complementar e validatório:
 
-1. A aplicação é classificada segundo o modelo **E/D/I**.
+1. A aplicação é classificada segundo o modelo E/D/I.
 2. São identificados riscos relevantes e respetivos atributos.
 3. As ameaças conhecidas são mapeadas para esses riscos.
 4. Os controlos são definidos ou ajustados.
@@ -39,7 +39,7 @@ O papel do mapeamento de ameaças no SbD-ToE é **complementar e validatório**:
 
 O mapeamento sistemático de ameaças permite:
 
-- confirmar que os riscos analisados **correspondem a cenários reais**;
+- confirmar que os riscos analisados correspondem a cenários reais;
 - reduzir subjetividade na avaliação de risco;
 - aumentar rastreabilidade entre risco, ameaça e controlo;
 - suportar auditorias, revisões de arquitetura e decisões de exceção.
@@ -71,7 +71,7 @@ Os seguintes modelos são reconhecidos no SbD-ToE como fontes válidas de ameaç
 | Information Disclosure | Exfiltração de dados             | Violação de confidencialidade        | Encriptação, RBAC                  |
 | Denial of Service      | Saturação de recursos            | Indisponibilidade                    | Rate limiting, proteção perimetral |
 
-Este mapeamento confirma que os riscos identificados **têm correspondência direta com vetores de ataque conhecidos**.
+Este mapeamento confirma que os riscos identificados têm correspondência direta com vetores de ataque conhecidos.
 
 ---
 
@@ -84,7 +84,7 @@ Este mapeamento confirma que os riscos identificados **têm correspondência dir
 | Discovery: Cloud Services | Enumeração de recursos         | Exposição excessiva              | IAM restritivo, logging          |
 | Impact: Data Destruction  | Sabotagem de dados             | Perda de integridade             | Backups, controlo de alterações  |
 
-ATT&CK é particularmente útil para validar se **a exposição assumida no modelo E/D/I é realista**.
+ATT&CK é particularmente útil para validar se a exposição assumida no modelo E/D/I é realista.
 
 ---
 
@@ -92,21 +92,21 @@ ATT&CK é particularmente útil para validar se **a exposição assumida no mode
 
 Cada ameaça mapeada deve resultar em:
 
-- um ou mais **riscos associados**;
-- definição de **controlos mitigadores**;
-- avaliação do **risco residual** após controlo.
+- um ou mais riscos associados;
+- definição de controlos mitigadores;
+- avaliação do risco residual após controlo.
 
-Quando uma ameaça relevante **não tem controlo eficaz**, o risco residual:
+Quando uma ameaça relevante não tem controlo eficaz, o risco residual:
 - aumenta,
-- ou torna-se **não aceitável**, especialmente em aplicações L3.
+- ou torna-se não aceitável, especialmente em aplicações L3.
 
 ---
 
 ## ⚠️ Regras normativas {#️-regras-normativas}
 
-- Em aplicações L2 e L3, todo o risco identificado **deve ser validável** por pelo menos uma ameaça conhecida; em L1, o mapeamento é opcional (US-06).
-- A aceitação de risco **não é válida** se ameaças plausíveis permanecerem sem controlo eficaz.
-- Em aplicações L3, ameaças mapeadas em catálogos reconhecidos **exigem mitigação explícita ou justificação formal de exceção**.
+- Em aplicações L2 e L3, todo o risco identificado deve ser validável por pelo menos uma ameaça conhecida; em L1, o mapeamento é opcional (US-06).
+- A aceitação de risco não é válida se ameaças plausíveis permanecerem sem controlo eficaz.
+- Em aplicações L3, ameaças mapeadas em catálogos reconhecidos exigem mitigação explícita ou justificação formal de exceção.
 
 ---
 
@@ -124,7 +124,7 @@ O mapeamento de ameaças deve ser revisto:
 ## 📌 Nota final {#-nota-final}
 
 O mapeamento de ameaças não serve para “listar ataques”,  
-serve para **ancorar a análise de risco na realidade técnica**.
+serve para ancorar a análise de risco na realidade técnica.
 
-No SbD-ToE, ameaças são **instrumentos de validação**,  
+No SbD-ToE, ameaças são instrumentos de validação,  
 não mecanismos de classificação automática de risco.

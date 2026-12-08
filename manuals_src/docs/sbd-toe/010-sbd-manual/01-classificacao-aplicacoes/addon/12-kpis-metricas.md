@@ -12,17 +12,17 @@ tags: [kpi, metricas, CLA, classificacao, risco, L1, L2, L3]
 
 ## Âmbito e propósito {#âmbito-e-propósito}
 
-Os indicadores deste domínio avaliam a **qualidade, cobertura e actualidade do processo de classificação de risco de aplicações**. A classificação é o ponto de partida de todo o modelo SbD-ToE: sem uma classificação correcta, os requisitos aplicados são os errados, as excepções têm alçadas inadequadas, e os controlos não são proporcionais ao risco real.
+Os indicadores deste domínio avaliam a qualidade, cobertura e actualidade do processo de classificação de risco de aplicações. A classificação é o ponto de partida de todo o modelo SbD-ToE: sem uma classificação correcta, os requisitos aplicados são os errados, as excepções têm alçadas inadequadas, e os controlos não são proporcionais ao risco real.
 
-A classificação não é um evento único - é um processo contínuo que deve reflectir alterações arquitecturais, regulatórias ou funcionais. Um sistema classificado como L1 que evoluiu para processar dados pessoais de grande escala e nunca foi reclassificado não é um sistema L1: é um sistema L3 com controlos de L1.
+A classificação é um processo contínuo, que deve reflectir alterações arquitecturais, regulatórias ou funcionais. Um sistema classificado como L1 que passou a tratar dados pessoais em grande escala sem ser reclassificado fica, na prática, com controlos de L1 num risco de L3.
 
-Os indicadores CLA alimentam as dimensões transversais **T-01 (Cobertura de controlos)** e **T-06 (Maturidade SbD-ToE)**.
+Os indicadores CLA alimentam as dimensões transversais T-01 (Cobertura de controlos) e T-06 (Maturidade SbD-ToE).
 
 ---
 
 ## Denominador e fundação de portfólio {#denominador-e-fundação-de-portfólio}
 
-Os indicadores CLA são a **origem do denominador** de todos os KPIs de domínio do programa SbD-ToE. CLA-K01 estabelece F-02 - o inventário de aplicações classificadas por nível de risco que serve de denominador partilhado a todos os capítulos. Sem CLA-K01 completo e actualizado, as percentagens dos outros capítulos não têm base interpretável.
+Os indicadores CLA são a origem do denominador de todos os KPIs de domínio do programa SbD-ToE. CLA-K01 estabelece F-02 - o inventário de aplicações classificadas por nível de risco que serve de denominador partilhado a todos os capítulos. Sem CLA-K01 completo e actualizado, as percentagens dos outros capítulos não têm base interpretável.
 
 A relação é directa: F-01 (inventário total) e F-02 (classificadas por nível) são métricas absolutas que precedem qualquer percentagem de domínio. Ver `kpis-governanca.md` - secção "Fundação de portfólio".
 

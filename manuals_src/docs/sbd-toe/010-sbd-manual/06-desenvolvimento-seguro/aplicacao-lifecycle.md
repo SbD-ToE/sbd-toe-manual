@@ -463,7 +463,7 @@ Como **DevOps / SRE**, quero executar um gate de segurança pré-release que agr
 |-------|---------------|---------|
 | L1 | Sim | Gate básico (SAST + SBOM + checklist) |
 | L2 | Sim | Gate reforçado com política de exceções |
-| L3 | Sim | *Policy-as-code* e dupla aprovação formal |
+| L3 | Sim | *Policy-as-code* e aprovação por três papéis (Política 26 §4.1) |
 
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |

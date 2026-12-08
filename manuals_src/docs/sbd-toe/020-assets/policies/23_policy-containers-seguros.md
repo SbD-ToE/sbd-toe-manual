@@ -125,7 +125,7 @@ Em L1, o `runAsNonRoot` é verificado no pipeline ou no admission, e a verifica�
 
 ### 6.4 Sandbox de kernel dedicada {#64-sandbox-de-kernel-dedicada}
 
-Workloads que executam código não confiável (por exemplo, código submetido por utilizadores ou gerado por agentes) correm numa sandbox de kernel dedicada (por exemplo, gVisor ou Kata Containers), em qualquer nível. Nos restantes workloads L3, a sandbox é recomendada.
+Em L3, os workloads que executam código não confiável (por exemplo, código submetido por utilizadores ou gerado por agentes) correm numa sandbox de kernel dedicada (por exemplo, gVisor ou Kata Containers). Em L2, a sandbox é recomendada para esses workloads, e nos restantes workloads L3 também é recomendada.
 
 ---
 

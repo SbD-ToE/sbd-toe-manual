@@ -469,7 +469,7 @@ Como **DevOps / SRE / Gestão Executiva**, quero **implementar *deploy* progress
 
 **Artefactos & evidências.** Configuração de *rollout*, métricas baseline vs *canary*, logs de eventos, *dashboard* com estado.
 
-> **Nota de IA:** Esta história aplica-se também à mudança de versão maior de um modelo AI: mudança de provider, novo fine-tune ou novo system prompt com impacto material. Uma mudança destas altera o comportamento do sistema sem que o binário aplicacional mude. A prática é o mesmo deploy progressivo: fração controlada de tráfego para a nova versão, durante uma janela observável, com critérios objetivos de promoção ou de rollback; em L2, o canary de modelo é obrigatório (DPL-011), ainda que, nas outras releases, o rollout gradual com health checks seja apenas recomendado em L2. A [US-18](#us-18) acrescenta os critérios próprios da IA, como os off-policy events, e remete para esta história.
+> **Nota de IA:** Esta história aplica-se também à mudança de versão maior de um modelo AI: mudança de provider, novo fine-tune ou novo system prompt com impacto material. Uma mudança destas altera o comportamento do sistema sem que o binário aplicacional mude. A prática é o mesmo deploy progressivo: fração controlada de tráfego para a nova versão, durante uma janela observável, com critérios objetivos de promoção ou de rollback; em sistemas com agentes AI, o canary de modelo é obrigatório a partir de L2 (DPL-011), ainda que, nas outras releases, o rollout gradual com health checks seja apenas recomendado nesse nível. A [US-18](#us-18) acrescenta os critérios próprios da IA, como os off-policy events, e remete para esta história.
 
 **⚖️ Proporcionalidade.**  
 | Nível | Obrigatório? | Ajustes |
@@ -827,7 +827,7 @@ Como **DevOps / SRE** e **AppSec**, quero que o *release* de sistemas com agente
 - [ ] Procedimento de *rollback* de modelo independente documentado (revogar *deployment* do modelo no *artifact registry* / *model registry*, sem tocar no binário aplicacional)
 - [ ] Procedimento de *rollback* de *system prompt* / *skill file* independente (revert do *commit* dos *skill files* não obriga a redeploy aplicacional se o *runtime* lê dinamicamente do *registry*)
 - [ ] *System prompts* e *skill files* lidos em *runtime* têm versão (commit SHA, Política 39 §5) e *hash* fixados na *release*
-- [ ] Em L2/L3: estratégia *canary* configurada para promoções de modelo: fração inicial definida (ex.: 5–10%, escolha do Manual), critérios de promoção e de *rollback* automático com os sinais que o nível produz: em L2, taxa de erro, latência, resultados da avaliação e *user satisfaction* quando disponível; em L3, também *off-policy events* (`OPS-014`, `DPL-011`)
+- [ ] Em L2/L3, em sistemas com agentes AI (`DPL-011`): estratégia *canary* configurada para promoções de modelo: fração inicial definida (ex.: 5–10%, escolha do Manual), critérios de promoção e de *rollback* automático com os sinais que o nível produz: em L2, taxa de erro, latência, resultados da avaliação e *user satisfaction* quando disponível; em L3, também *off-policy events* (`OPS-014`, `DPL-011`)
 - [ ] Em L3: *gate* automático que desce o `autonomy_level` quando a *eval suite* não confirma o nível pretendido (cross-link [Política 38](/sbd-toe/assets/policies/policy-mandates-agentes))
 - [ ] *Release notes* incluem versão de modelo, versão de *skill files*, *eval suite* version, `mandate_ref`
 

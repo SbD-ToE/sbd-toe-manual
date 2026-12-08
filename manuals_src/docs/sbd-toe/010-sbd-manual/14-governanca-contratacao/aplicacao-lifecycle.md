@@ -323,7 +323,7 @@ Como **AppSec Engineer**, quero reavaliar as exceções quando um evento muda o 
 | Fase | Trigger | Responsável | SLA |
 |---|---|---|---|
 | Operação | Expiração (TTL da Política 05 §7), Incidente crítico, Mudança arquitetura | AppSec Engineer + GRC / Compliance | Reavaliação em 5 dias úteis |
-| Validação | Calendário (trimestral/semestral), Incidente crítico, Mudança arquitetura | AppSec Engineer + GRC / Compliance | Reavaliação em 5 dias úteis |
+| Validação | Renovação da exceção (Política 05 §7), Incidente crítico, Mudança arquitetura | AppSec Engineer + GRC / Compliance | Reavaliação em 5 dias úteis |
 
 **Ligações úteis.**  
 - [Validação Continuada](./addon/validacao-continuada)

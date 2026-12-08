@@ -11,7 +11,7 @@ sidebar_position: 30
 
 Este documento apresenta recomendações avançadas que complementam as práticas mínimas do Capítulo 13. Aplicam-se a organizações com maior maturidade em segurança e cultura DevSecOps consolidada, que procuram dar escala à formação técnica em segurança, automatizá-la e melhorá-la de forma contínua.
 
-> 🔍 Estas práticas apoiam os níveis mais altos das práticas de formação do OWASP SAMM v2 (Education & Guidance), do NIST SSDF (PO.2) e do OWASP DSOMM (Culture and Organization › Education and Guidance).
+> 🔍 Estas práticas apoiam os níveis mais altos das práticas de formação do OWASP SAMM v2 (Education & Guidance) e do OWASP DSOMM (Culture and Organization › Education and Guidance), e a prática PO.2 do NIST SSDF, que não tem níveis.
 
 ---
 

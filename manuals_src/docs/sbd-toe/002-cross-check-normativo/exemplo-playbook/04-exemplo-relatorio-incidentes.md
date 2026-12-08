@@ -128,7 +128,7 @@ What went well:
 What could improve:
 - Should have had rate limiting from start (code review gap)
 - CAPTCHA should be standard (not opt-in)
-- Post-incident review should happen faster (within 24h, well inside the 5 working days of Política 32)
+- Post-incident review should happen faster (within 24h, well inside the 5 working days of Policy 32)
 
 Action Items:
 1. Add rate limiting to security checklist (Dev team)

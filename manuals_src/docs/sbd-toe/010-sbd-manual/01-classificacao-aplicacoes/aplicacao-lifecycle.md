@@ -111,7 +111,7 @@ Os catálogos de requisitos definem que controlos se aplicam em função do nív
 
 :::userstory
 **História.**  
-Como **Developer / Scrum Master / Team Lead**, quero aplicar a matriz de controlos e mapear cada requisito para o do Capítulo 02, para garantir que apenas os requisitos necessários são exigidos e rastreáveis.
+Como **Developer / Scrum Master / Team Lead**, quero identificar nos catálogos de requisitos os controlos que o nível da aplicação exige e mapear cada um para o requisito do Capítulo 02, para garantir que apenas os requisitos necessários são exigidos e rastreáveis.
 
 **Critérios de aceitação (BDD).**
 - **Dado** uma aplicação já classificada (L1, L2 ou L3)  

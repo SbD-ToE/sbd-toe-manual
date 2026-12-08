@@ -132,7 +132,7 @@ A revogação é executada imediatamente pelo *kill-switch* nas situações:
 - *Prompt injection* bem-sucedida resultando em tool call não autorizada
 - *Credential exposure* da identidade do agente
 - Falha de *kill-switch* (mesmo sem incidente material, por quebra de confiança operacional)
-- Alteração silenciosa do modelo pelo fornecedor de serviços de IA (e.g. *AI Supply Chain Rug Pull*, `AML.T0109`)
+- Versão maliciosa do modelo distribuída pelo fornecedor de serviços de IA depois de o modelo ganhar adopção (*AI Supply Chain Rug Pull*, `AML.T0109`); uma alteração silenciosa do modelo que degrade a segurança trata-se da mesma forma
 
 A revogação pode não ser definitiva: depois da análise *post-mortem*, pode ser emitido um *mandate* novo.
 

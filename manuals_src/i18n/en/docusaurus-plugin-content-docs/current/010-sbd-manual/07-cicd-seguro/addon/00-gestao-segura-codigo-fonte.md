@@ -7,31 +7,31 @@ tags: [cicd, código-fonte, scm, revisão, branches, pipelines]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/07-cicd-seguro/addon/00-gestao-segura-codigo-fonte.md
-  source_sha256: 336629349f66b32436eafffa3beb9c1f79016229980f00cb6bc40e3ce612d64f
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
-  target_sha256: c3a9528269f16bbacf516c2ff3ef05f41568c3df765c088c21c2eaed7f1ef39e
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
+  source_sha256: affd9f149e16a73f8bba17aea333dbd2e4c2e6d90049c44f549451ad9fe70b11
+  source_commit: 7e2b1ec9109dd2e63c0d02942af5d107d73504b1
+  target_sha256: 0b9dd163f39efcf953b89d75a25893676fe24a79ea3c96b3f07f3ed5e648f444
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, cycle_iteration, framework_source_corpus, lifecycle_phase, risk_level, traceability, validation_evaluation]
   glossary_sha256: 71ee0813bc90d1dc2c8f20c325043a65311d6fdccb66855357c0a53e921d948c
-  translated_at: 2026-09-26T09:09:11Z
-  stamped_at: 2026-09-26T18:34:14Z
+  translated_at: 2026-12-08T12:46:18Z
+  stamped_at: 2026-12-08T12:46:18Z
   reviewed_by: null
 ---
 
 
 # Secure source code management
 
-Pipeline security begins **before automated execution** - it begins in the repository. Secure source code management is the **first link in the CI/CD chain**, and ensures that only legitimate, reviewed and traceable code reaches the build.
+Pipeline security begins in the repository, before automated execution. Secure source code management is the first link in the CI/CD chain, and ensures that only legitimate, reviewed and traceable code reaches the build.
 
-> A well-protected pipeline is of no use if the repository can be manipulated directly, silently or without validation.
+> Protecting the pipeline loses its effect if the repository can be manipulated directly, silently or without validation.
 
 ---
 
 ## 🎯 Objectives {#-objetivos}
 
-- Ensure that **all code included in the pipeline is legitimate and authorised**;
+- Ensure that all code included in the pipeline is legitimate and authorised;
 - Prevent malicious or accidental changes to production branches;
 - Ensure traceability, review and integrity of the history of commits and tags.
 
@@ -75,7 +75,7 @@ Pipeline security begins **before automated execution** - it begins in the repos
 
 ---
 
-## 📌 Practical examples {#-exemplos-práticos}
+## 📝 Practical examples {#-exemplos-práticos}
 
 - **GitHub**  
   - Branch protection rules: prevent `force push`, require a PR with approval;

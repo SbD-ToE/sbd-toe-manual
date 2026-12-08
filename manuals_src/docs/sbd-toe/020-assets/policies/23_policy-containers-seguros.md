@@ -13,7 +13,7 @@ sidebar_position: 23
 
 Esta política define os requisitos de segurança para o **ciclo de vida completo de containers**: desde a escolha da imagem base, passando pela construção, scanning e assinatura, até à configuração de runtime e monitorização em produção.
 
-Containers oferecem isolamento lógico - não isolamento de segurança por defeito. Um container sem restrições de execução (a correr como root, com capabilities excessivas, sem read-only filesystem, sem NetworkPolicy) tem potencial de impacto no nó hospedeiro e em outros workloads que compromete as vantagens de isolamento que a tecnologia poderia oferecer. A segurança em containers não é automática - é o resultado de configuração deliberada e verificação sistemática.
+Os containers oferecem isolamento lógico, que por defeito não é isolamento de segurança. Um container sem restrições de execução (a correr como root, com capabilities excessivas, sem read-only filesystem, sem NetworkPolicy) pode afetar o nó hospedeiro e outros workloads, o que anula o isolamento que a tecnologia poderia oferecer. A segurança em containers resulta de configuração deliberada e de verificação sistemática.
 
 O objetivo desta política é garantir que:
 
@@ -39,8 +39,8 @@ Esta política aplica-se a todos os containers utilizados em ambientes de desenv
 |---|---|---|---|
 | Imagem base de origem verificada (repositório oficial ou catálogo interno) | Obrigatório | Obrigatório | Obrigatório |
 | Versão fixada por digest SHA256 (não por tag flutuante) | Recomendado | Obrigatório | Obrigatório |
-| Imagem base minimalista (distroless, alpine, slim) | Recomendado | Obrigatório | Obrigatório |
-| Sem ferramentas de debug desnecessárias na imagem final (curl, bash, wget) | Recomendado | Obrigatório | Obrigatório |
+| Imagem base minimalista (distroless, alpine, slim) sempre que possível (`CNT-003`) | Obrigatório | Obrigatório | Obrigatório |
+| Sem ferramentas de debug desnecessárias na imagem final (curl, bash, wget) | Obrigatório | Obrigatório | Obrigatório |
 
 ### 3.2 Dockerfile seguro {#32-dockerfile-seguro}
 
@@ -48,18 +48,21 @@ O Dockerfile deve seguir as seguintes práticas obrigatórias:
 
 - [ ] Multi-stage build quando aplicável: separação entre build environment e runtime image
 - [ ] `USER` definido como utilizador não-root na instrução final antes de `CMD`/`ENTRYPOINT`
-- [ ] Sem `ADD` com URLs remotas (use `COPY` de contexto local)
+- [ ] Sem `ADD` com URLs remotas (usa-se `COPY` a partir do contexto local)
 - [ ] Sem `--privileged` ou `--cap-add` em instruções de build
 - [ ] Sem segredos em `ARG`, `ENV` ou `RUN` (incluindo variáveis exportadas)
 - [ ] Linter de Dockerfile (`hadolint` ou equivalente) sem findings bloqueantes
 
 ### 3.3 Registos de imagens {#33-registos-de-imagens}
 
+Em todos os níveis:
+
+- [ ] Allowlist de registos externos autorizados (para imagens base), com rejeição em pipeline das imagens de origem não aprovada (`CNT-001`)
+- [ ] Acesso ao registo controlado por autenticação, sem acesso anónimo (`CNT-011`)
+
 Em L2/L3, imagens devem ser produzidas e armazenadas em registos internos controlados:
 
-- [ ] Registo interno como fonte de imagens em produção (não pulls directos de Docker Hub)
-- [ ] Allowlist de registos externos autorizados (para imagens base)
-- [ ] Acesso ao registo controlado por autenticação - sem acesso anónimo
+- [ ] Registo interno como fonte de imagens em produção (sem pulls directos de registos públicos)
 
 ---
 
@@ -70,7 +73,7 @@ O pipeline deve incluir scanning de vulnerabilidades da imagem produzida:
 | Gate | L1 | L2 | L3 |
 |---|---|---|---|
 | Scanner de imagens (Trivy, Grype, Clair) | Bloqueia Critical | Bloqueia High/Critical | Bloqueia Medium+ |
-| SBOM gerado por imagem | Recomendado | Obrigatório | Obrigatório |
+| SBOM gerado por imagem | Obrigatório (básico) quando o artefacto entregue é a imagem | Obrigatório | Obrigatório |
 | Scan de configurações do Dockerfile (hadolint) | Recomendado | Obrigatório | Obrigatório |
 | Scan de segredos embebidos em camadas | Obrigatório | Obrigatório | Obrigatório |
 
@@ -82,12 +85,12 @@ O relatório de scanning deve ser arquivado como artefacto do pipeline, associad
 
 | Requisito | L1 | L2 | L3 |
 |---|---|---|---|
-| Imagem assinada após build (Cosign ou equivalente) | Opcional | Recomendado | Obrigatório |
-| Assinatura verificada antes de deploy | Opcional | Recomendado | Obrigatório |
+| Imagem assinada após build (Cosign ou equivalente) | Recomendado | Obrigatório | Obrigatório |
+| Assinatura verificada antes de deploy | Recomendado | Obrigatório | Obrigatório |
 | Attestation de proveniência (SLSA-like) | Não aplicável | Recomendado | Obrigatório |
-| Deploy bloqueado se assinatura ausente ou inválida | Não aplicável | Recomendado | Obrigatório |
+| Deploy bloqueado se assinatura ausente ou inválida | Não aplicável | Obrigatório | Obrigatório |
 
-Em L3, apenas imagens assinadas pelo pipeline da organização devem ser admitidas em produção. Imagens não assinadas ou com assinatura de origem desconhecida devem ser rejeitadas pelo admission controller.
+Em L2 e L3, apenas imagens assinadas pelo pipeline da organização devem ser admitidas em produção (`CNT-007`). Imagens não assinadas ou com assinatura de origem desconhecida devem ser rejeitadas pelo admission controller.
 
 ---
 
@@ -114,19 +117,27 @@ Todos os containers em execução devem ter o seguinte `securityContext` configu
 
 ### 6.3 Policies de admissão (Kubernetes) {#63-policies-de-admissão-kubernetes}
 
-Em L2/L3 com Kubernetes, políticas de admissão devem ser impostas por admission controller (OPA/Gatekeeper, Kyverno, ou PSA):
+Em L1, o `runAsNonRoot` é verificado no pipeline ou no admission, e a verificação bloqueia a imagem ou o workload que o viole (`CNT-004`). Em L2/L3 com Kubernetes, políticas de admissão devem ser impostas por admission controller (OPA/Gatekeeper, Kyverno, ou PSA):
 
 - [ ] Políticas que enforcem `securityContext` mínimo em todos os namespaces de produção
 - [ ] Violações bloqueadas e auditadas com timestamp, actor e detalhes do pod
 - [ ] Políticas versionadas e aprovadas por AppSec Engineer
 
+### 6.4 Sandbox de kernel dedicada {#64-sandbox-de-kernel-dedicada}
+
+Em L3, os workloads que executam código não confiável (por exemplo, código submetido por utilizadores ou gerado por agentes) correm numa sandbox de kernel dedicada (por exemplo, gVisor ou Kata Containers). Em L2, a sandbox é recomendada para esses workloads, e nos restantes workloads L3 também é recomendada.
+
 ---
 
 ## 7. Isolamento de rede {#7-isolamento-de-rede}
 
-- [ ] NetworkPolicy definida para cada namespace/workload (deny-all por defeito, permit explícito)
-- [ ] Sem comunicação irrestrita entre namespaces ou entre pods sem política explícita
-- [ ] Egress controlado para serviços externos necessários (whitelist de destinos)
+| Controlo | L1 | L2 | L3 |
+|---|---|---|---|
+| NetworkPolicy deny-all por defeito em cada namespace, com ingress explícito ([`CNT-012`](/sbd-toe/sbd-manual/containers-imagens/addon/catalogo-requisitos-containers)) | Recomendado | Obrigatório | Obrigatório |
+| Microssegmentação por workload e namespaces dedicados por aplicação | Recomendado | Recomendado | Obrigatório |
+| Egress controlado para os serviços externos necessários (lista de destinos permitidos) | Recomendado | Recomendado | Obrigatório |
+
+Num cluster partilhado, o movimento lateral entre workloads é o risco principal, e uma política deny-all por namespace trava-o com pouco custo. Por isso é obrigatória desde L2.
 
 ---
 
@@ -137,7 +148,7 @@ Segredos não devem ser incluídos em imagens de container em nenhuma circunstâ
 - [ ] Sem segredos em variáveis `ENV` no Dockerfile
 - [ ] Sem segredos em `ARG` de build (persistem nas camadas da imagem)
 - [ ] Segredos injectados em runtime via Kubernetes Secrets (com encriptação em repouso) ou cofre externo (Vault, AWS Secrets Manager, etc.)
-- [ ] Alternativa preferida em L3: workload identity (IRSA, GKE Workload Identity, Vault Agent) - sem segredos persistidos
+- [ ] Alternativa preferida em L3: workload identity (por exemplo, IRSA, GKE Workload Identity, Vault Agent), sem segredos persistidos
 
 ---
 
@@ -145,10 +156,10 @@ Segredos não devem ser incluídos em imagens de container em nenhuma circunstâ
 
 | Requisito | L1 | L2 | L3 |
 |---|---|---|---|
-| Logging de eventos de runtime (início, paragem, erros) | Básico | Obrigatório | Obrigatório |
+| Logging de eventos de runtime (início, paragem, erros) | Obrigatório (básico) | Obrigatório | Obrigatório |
 | Deteção de anomalias de runtime (Falco, eBPF-based) | Não aplicável | Recomendado | Obrigatório |
 | Alertas em caso de violação de política de runtime | Não aplicável | Obrigatório | Obrigatório |
-| Resposta automática a anomalias críticas (kill container) | Não aplicável | Recomendado | Recomendado |
+| Resposta automática a anomalias críticas (kill container) | Não aplicável | Recomendado | Recomendado, com guardrails (âmbito limitado, registo e reversão manual) |
 
 ---
 
@@ -177,7 +188,7 @@ Segredos não devem ser incluídos em imagens de container em nenhuma circunstâ
 
 ## 12. Revisão e auditoria desta política {#12-revisão-e-auditoria-desta-política}
 
-Esta política deve ser **revista anualmente** ou após qualquer um dos seguintes eventos:
+Esta política deve ser revista anualmente ou após qualquer um dos seguintes eventos:
 
 - Incidente com origem em vulnerabilidade de imagem ou misconfiguration de runtime
 - Alteração do orquestrador de containers ou do admission controller
@@ -193,7 +204,7 @@ Esta política deve ser **revista anualmente** ou após qualquer um dos seguinte
 | Política de Golden Base Images (`24_policy-golden-base-images.md`) | Catálogo de imagens base aprovadas |
 | Política de SBOM (`11_policy-sbom.md`) | SBOM por imagem |
 | Política de Gestão de Segredos (`18_policy-gestao-segredos.md`) | Segredos em containers |
-| CIS Docker Benchmark v1.6 | Controlos de referência para Docker |
+| CIS Docker Benchmark (versão em vigor; v1.9.0 em novembro de 2026) | Controlos de referência para Docker |
 | CIS Kubernetes Benchmark | Controlos de referência para Kubernetes |
 | NIST SP 800-190 | Application Container Security Guide |
 | ENISA Cloud Baseline | Segurança em containers - baseline europeu |

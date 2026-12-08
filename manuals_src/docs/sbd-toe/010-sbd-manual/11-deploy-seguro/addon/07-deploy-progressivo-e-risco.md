@@ -8,7 +8,7 @@ tags: [tipo:anexo, grupo:execucao, tema:deploy-progressivo, risco, staging]
 
 # Deploy Progressivo e Avaliação de Risco
 
-O deploy progressivo é uma prática essencial para mitigar riscos durante a entrega de novas versões de software. Permite uma **exposição gradual e controlada** de funcionalidades, com a capacidade de **medir impacto, recolher feedback e interromper rapidamente** em caso de erro.
+O deploy progressivo reduz o risco na entrega de novas versões de software. Expõe as funcionalidades de forma gradual e controlada, o que permite medir o impacto, recolher feedback e interromper rapidamente em caso de erro.
 
 ---
 
@@ -25,7 +25,7 @@ O deploy progressivo é uma prática essencial para mitigar riscos durante a ent
 
 ## 🚨 Avaliação de risco em releases progressivas {#-avaliação-de-risco-em-releases-progressivas}
 
-Antes de iniciar um rollout progressivo, deve ser feita uma **avaliação formal do risco da release**, com base em:
+Antes de iniciar um rollout progressivo, deve ser feita uma avaliação formal do risco da release, com base em:
 
 - Severidade de alterações (breaking changes, novos fluxos)
 - Histórico da componente / equipa
@@ -33,13 +33,13 @@ Antes de iniciar um rollout progressivo, deve ser feita uma **avaliação formal
 - Maturidade dos testes automatizados
 - Nível de exposição e impacto potencial
 
-> 📊 Releases de risco elevado devem **começar em ambientes canary + gated**.
+As releases de risco elevado devem começar em ambientes canary com gate.
 
 ---
 
 ## 🌐 Controlo do rollout {#-controlo-do-rollout}
 
-- **âmbitos comuns**:
+- **Âmbitos comuns**:
   - Percentagem de utilizadores (ex: 1%, 5%, 20%)
   - Segmentos por geo / tenant / perfil / device
   - Período temporal (ex: ativa por 3 horas)
@@ -79,5 +79,3 @@ Antes de iniciar um rollout progressivo, deve ser feita uma **avaliação formal
 - [ ] Existe documentação do âmbito inicial e critérios de promoção?
 - [ ] Os toggles estão visíveis e controlados por owner?
 - [ ] As equipas responsáveis estão identificadas para cada estágio?
-
-> 🌟 Um bom rollout é um processo técnico + organizacional, não apenas uma configuração no pipeline.

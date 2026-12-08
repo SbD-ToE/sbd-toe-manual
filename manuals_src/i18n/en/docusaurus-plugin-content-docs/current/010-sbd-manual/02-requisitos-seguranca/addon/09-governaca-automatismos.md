@@ -6,16 +6,16 @@ tags: [governanca, automatizacao, ia, sdlc, requisitos, validacao, rastreabilida
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/02-requisitos-seguranca/addon/09-governaca-automatismos.md
-  source_sha256: b20053ffbf788059843cc6a5416b320619823c2c85db0e0c586546ea838f7d4b
-  source_commit: 3ca2f17766a01f5bfa45052c0e7b615047f82375
-  target_sha256: 2161bf7b41fa78651c957bd98cedfa1af194261742d40be15ea506d984b13f52
+  source_sha256: 8bea8add27499978af16b99b22f62a63f9de1a33b0033c45cc0ec970cdf5b909
+  source_commit: 00e749901bf045184297c3009e0122b7a3958e27
+  target_sha256: 4e810c95758accff7d6f27f96e233b58c0c4c9f2eff08ca082929bbfabbe7ef3
   engine: claude-opus-5-5
   prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, avaliacao, chapter_role, cycle_iteration, deterministic, dora_digital_operational_resilience, dora_financial_entity, dora_ict_risk, eu_ai_high_risk_system, eu_ai_human_oversight, eu_ai_system, eu_management_body, framework_source_corpus, instrument, layer, lifecycle_phase, mcp, mirror_osf, normative_empirical, oracle, piso_limiar, practitioner_manual, requirement_runtime, risk_level, sbdtoe_sbd, slug_threat_modeling, traceability, transversal, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: d491f88466504e4134a15b7f0150dcbbcea2bbc4eacc84de81978efeaef5f9dc
-  translated_at: 2026-12-07T21:09:44Z
-  stamped_at: 2026-12-07T21:09:44Z
+  translated_at: 2026-12-08T12:45:08Z
+  stamped_at: 2026-12-08T12:45:08Z
   reviewed_by: null
 ---
 
@@ -23,14 +23,14 @@ import FiguraApetiteGraus from '@site/src/components/Figuras/ApetiteGraus';
 
 # Governance of the Use of Automation in Development
 
-This annex defines **minimum principles, rules and obligations** for the use of **automation and assisted-generation tools** (including AI-based assistants, low-code/no-code and automatic code generation) in the context of the *Secure Software Development Lifecycle* (SSDLC).
+This annex defines minimum principles, rules and obligations for the use of automation and assisted-generation tools (including AI-based assistants, low-code/no-code and automatic code generation) in the context of the *Secure Software Development Lifecycle* (SSDLC).
 
-Its objective is to **ensure that the adoption of these tools does not compromise**:
-- the validity of the **security requirements** defined in Chapter 2;
-- the **traceability** between risk, requirement, control and evidence;
-- practical **verifiability** and human accountability.
+Its objective is to ensure that the adoption of these tools does not compromise:
+- the validity of the security requirements defined in Chapter 2;
+- the traceability between risk, requirement, control and evidence;
+- practical verifiability and human accountability.
 
-> ⚠️ This annex **does not define new application requirements** nor does it change the T01–T20 catalogue.  
+> ⚠️ This annex **does not define new application requirements** nor does it change the requirements catalogue.  
 > It only defines **governance and validation conditions** for the correct application of the existing requirements when automation is used.
 
 ---
@@ -55,13 +55,13 @@ It does not apply:
 
 ## 🧠 Fundamental principles (normative) {#-princípios-fundamentais-normativos}
 
-The following rules are **invariants** in the SbD-ToE model:
+The following rules are invariants in the SbD-ToE model:
 
 1. **Accountability is always human**  
    No technical or security decision may be attributed to a tool. Accountability for each decision always lies with an identified person and never passes to the tool that performs the acts. The point in the process at which that person intervenes is set by the declared risk appetite ([below](#apetite)).
 
 2. **Automated output is not evidence**  
-   Automatically generated code, tests or configurations **do not constitute evidence of compliance** with requirements.
+   Automatically generated code, tests or configurations do not constitute evidence of compliance with requirements.
 
 3. **Generated code is treated as third-party code**  
    It is subject to the same validations, reviews and controls.
@@ -70,21 +70,21 @@ The following rules are **invariants** in the SbD-ToE model:
    All relevant output must be validated by human and/or automated mechanisms.
 
 5. **Traceability is not optional**  
-   The use of automation **neither breaks nor simplifies** the traceability requirements.
+   The use of automation neither breaks nor simplifies the traceability requirements.
 
 ---
 
 ## 🔗 Impact on the existing requirement themes {#-impacto-nos-temas-de-requisitos-existentes}
 
-The use of automation **reinforces** (does not replace) the obligations in the following catalogue themes:
+The use of automation reinforces (does not replace) the obligations in the following domains:
 
-| Theme | Specific impact |
+| Domain (catalogue) | Specific impact |
 |---|---|
-| **T11 – Code and Build Security** | Mandatory human review of generated code |
-| **T12 – Dependencies and SBOM** | Identification of implicit dependencies introduced |
-| **T13 – Secure CI/CD** | Automated gates become critical |
-| **T17 – Security Testing** | Tests cannot assume implicit trust |
-| **T20 – Governance and Compliance** | Use must be known, authorised and auditable |
+| **Secure development (`DEV`, Ch. 06) and development tools (`IDE`)** | Mandatory human review of generated code |
+| **Dependencies and SBOM (`DEP`, Ch. 05)** | Identification of implicit dependencies introduced |
+| **Secure CI/CD (`CIC`, Ch. 07)** | Automated gates become critical |
+| **Security testing (`TST`, Ch. 10)** | Tests cannot assume implicit trust |
+| **Governance (`GOV`, Ch. 14)** | Use must be known, authorised and auditable |
 
 > These impacts are operationalised in the file `aplicacao-lifecycle.md` through specific user stories and gates.
 
@@ -93,25 +93,24 @@ The use of automation **reinforces** (does not replace) the obligations in the f
 ## ⚙️ Minimum governance rules {#️-regras-mínimas-de-governação}
 
 ### 1. Authorised and known use {#1-uso-autorizado-e-conhecido}
-- The organisation **must know** which tools are used;
+- The organisation must know which tools are used;
 - Use must be covered by internal policy (see Ch. 14);
 - The list of authorised tools (`IDE-001`) includes the AI tools used with lifecycle material outside the IDE, under the terms of [Policy 16 §4](/sbd-toe/assets/policies/policy-uso-ferramentas-apoio#4-regras-de-uso-por-nível), and the MCP servers and *skills* installed on the developer workstation follow the rules for extensions (`IDE-004`, `IDE-005`; [Policy 16 §5.1](/sbd-toe/assets/policies/policy-uso-ferramentas-apoio#51-servidores-mcp-e-skills-no-posto-do-programador)).
 
 ### 2. Information protection {#2-proteção-de-informação}
-- It is **forbidden** to enter secrets, keys, sensitive data or confidential information into prompts;
+- It is forbidden to enter secrets, keys, sensitive data or confidential information into prompts;
 - A violation constitutes a security incident.
 
 ### 3. Mandatory human review {#3-revisão-humana-obrigatória}
-- All generated code/configuration must be:
-  - reviewed by a qualified developer;
-  - subject to the same *code review* criteria.
-- This is the rule of appetite AP1, the default level, at every level. With AP2 or AP3 appetite declared and its preparation in place, review is carried out under the terms of the [«Appetite» section](#apetite-regras): by sampling and by exception (AP2), or by independent verification with approved criteria and a sample reviewed afterwards (AP3). Sensitive classes always stay in AP1.
+- All generated code, configuration or tests are reviewed by whoever submits them, with the same *code review* criteria as hand-written code. This is the rule of appetite AP1, the default level, at every level.
+- At L2 and L3, generated code is also reviewed by another person before it reaches production (`IDE-003`).
+- With AP2 or AP3 appetite declared and its preparation in place, review is carried out under the terms of the [«Appetite» section](#apetite-regras): by sampling and by exception (AP2), or by independent verification with approved criteria and a sample reviewed afterwards (AP3). Sensitive classes always stay in AP1.
 
 ### 4. Independent technical validation {#4-validação-técnica-independente}
-- SAST, SCA, tests and validations **cannot be disabled** on grounds of “trust in the tool”.
+- SAST, SCA, tests and validations cannot be disabled on grounds of “trust in the tool”.
 
 ### 5. Exception management {#5-gestão-de-exceções}
-- Any shortcut or non-application of a control follows the **formal exception process** of Chapter 14, with a TTL.
+- Any shortcut or non-application of a control follows the formal exception process of Chapter 14, with a TTL.
 
 ---
 
@@ -119,9 +118,9 @@ The use of automation **reinforces** (does not replace) the obligations in the f
 
 ## 🤖 Autonomy level model for AI agents {#niveis-autonomia}
 
-Up to this point the subject has been **assisted automation** — tools that suggest, but where decision and execution are human. A different class of tool has emerged: **agents** that receive an objective, decide which steps to take, invoke real *tools* (create a PR, run tests, read secrets, deploy), and can do so with varying degrees of human oversight. *Copilot Workspace*, *Claude Code*, *Cursor agent mode*, *Devin*, agents built on proprietary SDKs — all fit here.
+Up to this point the subject has been assisted automation — tools that suggest, but where decision and execution are human. A different class of tool has emerged: agents that receive an objective, decide which steps to take, invoke real *tools* (create a PR, run tests, read secrets, deploy), and can do so with varying degrees of human oversight. *Copilot Workspace*, *Claude Code*, *Cursor agent mode*, *Devin*, agents built on proprietary SDKs — all fit here.
 
-When moving from a "tool that suggests" to an "agent that executes", the question is no longer *"was it reviewed?"* but *"was it authorised to do this, in this context, with this reach?"*. A **five-level autonomy model (A0–A4)** is therefore adopted, which makes that authorisation explicit, classifiable and auditable.
+When moving from a "tool that suggests" to an "agent that executes", the question "was it reviewed?" gives way to "was it authorised to do this, in this context, with this reach?". A five-level autonomy model (A0–A4) is therefore adopted, which makes that authorisation explicit, classifiable and auditable.
 
 > 📌 The A0–A4 levels **do not replace** the fundamental principles (human accountability, output is not evidence, generated code is third-party code). They specialise them for the case in which the agent *executes* rather than merely *suggests*.
 
@@ -139,10 +138,10 @@ When moving from a "tool that suggests" to an "agent that executes", the questio
 
 ### Criteria for choosing the right level {#critérios-para-escolher-o-nível-certo}
 
-Moving up a level **adds** obligations, never removes them. The practical rule is the most conservative level compatible with the actual work:
+Moving up a level adds obligations, never removes them. The practical rule is the most conservative level compatible with the actual work:
 
-1. The starting point is **A1** whenever the agent is still new to the project or the team.
-2. **A2** is reached when there is reliable operational auditing of *tool invocations* and per-tool *guardrails*.
+1. The starting point is A1 whenever the agent is still new to the project or the team.
+2. A2 is reached when there is reliable operational auditing of *tool invocations* and per-tool *guardrails*.
 3. **A3** requires *automatic revert* demonstrated in a test environment and test coverage that detects the kind of failure the agent may introduce.
 4. **A4** requires a *mandate* signed by the `CISO` (or equivalent), an exercised *kill-switch*, and a scheduled periodic audit.
 
@@ -152,7 +151,7 @@ Moving down a level (e.g. A2 → A1) is always legitimate and requires no formal
 
 ## 📋 REQ-AGN requirements — AI agents in the SDLC {#req-agn}
 
-These requirements are **cross-cutting** across chapters 03 (Threat Modelling), 04 (Architecture), 06 (Development), 07 (CI/CD), 10 (Testing), 12 (Monitoring) and 14 (Governance). They do not replace existing requirements — they add the specific agentic layer.
+These requirements are cross-cutting across chapters 03 (Threat Modelling), 04 (Architecture), 06 (Development), 07 (CI/CD), 10 (Testing), 12 (Monitoring) and 14 (Governance). They do not replace existing requirements — they add the specific agentic layer.
 
 Conventions: ✔ requirement mandatory for this level; rec. recommended for this level, not mandatory; - not applicable or not mandatory at this level.
 
@@ -269,7 +268,7 @@ Under AP2 and AP3 it is recommended to record, per change, the *skills*, rules a
 
 ### Who declares, and the appetite register {#apetite-registo}
 
-The application owner declares the appetite with the AppSec Engineer. In L3, approval lies with the CISO, as for A4. The declaration is kept in an **appetite register**, alongside the application's classification, with:
+The application owner declares the appetite with the AppSec Engineer. In L3, approval lies with the CISO, as for A4. The declaration is kept in an appetite register, alongside the application's classification, with:
 - the level per change class;
 - the evidence for each preparation condition;
 - the version of the criteria in force;
@@ -279,7 +278,7 @@ The application owner declares the appetite with the AppSec Engineer. In L3, app
 
 The register is reviewed at each reclassification, at each incident caused by automation and whenever a preparation condition fails.
 
-When the Manual asks for **effective human review** of an automated action, one of two things counts: review of the act (AP1), or human review of the criteria and the sample, with the preparation for the declared appetite verified (AP2, AP3). A review of the act that exists in the process but is not actually done, for example because changes are approved without time to read them, does not count: the application is operating with the autonomy of AP2 or AP3 without the corresponding preparation, and this is handled as a missing preparation condition, with review of the act restored. Anything that has neither has no effective human review.
+When the Manual asks for effective human review of an automated action, one of two things counts: review of the act (AP1), or human review of the criteria and the sample, with the preparation for the declared appetite verified (AP2, AP3). A review of the act that exists in the process but is not actually done, for example because changes are approved without time to read them, does not count: the application is operating with the autonomy of AP2 or AP3 without the corresponding preparation, and this is handled as a missing preparation condition, with review of the act restored. Anything that has neither has no effective human review.
 
 ### Invariants {#apetite-invariantes}
 
@@ -331,7 +330,7 @@ Outside appetite, because they are decisions about criteria and design and not a
 
 ## 🧪 Evidence and audit {#-evidência-e-auditoria}
 
-The evidence **is not the use of the tool**, but rather:
+Using the tool is not, in itself, evidence. The evidence is:
 
 - Test results;
 - CI/CD pipeline logs;
@@ -340,7 +339,7 @@ The evidence **is not the use of the tool**, but rather:
   - risk → requirement → control → validation;
 - Under AP2 and AP3, the versioned specification of each change made by an agent and, under AP3, the record of its review; the changes to existing tests sent to a person; under AP3, the test strength measured at each release.
 
-Where relevant, there must be an explicit reference that **automation was used**, without any need to detail prompts or models.
+Where relevant, there must be an explicit reference that automation was used, without any need to detail prompts or models.
 
 ---
 
@@ -353,13 +352,13 @@ This annex is aligned with the following references:
 - **ISO/IEC 42001:2023** - AI Management System  
 - **OpenSSF – Secure Use of AI Code Assistants**
 
-These references **do not create new application requirements**, but reinforce governance, accountability and validation principles already present in the SbD-ToE.
+These references reinforce governance, accountability and validation principles that SbD-ToE already has, without creating new application requirements.
 
 ---
 
 ## 🧭 Relationship with other chapters {#-relação-com-outros-capítulos}
 
-- Chapter 1 - Risk classification: the use of automation **does not change L1–L3**;
+- Chapter 1 - Risk classification: the use of automation does not change L1–L3;
 - Chapter 2 - Security Requirements: requirements remain unchanged;
 - Chapter 7 - Secure CI/CD: automated gates become critical;
 - Chapter 14 - Governance and Exceptions: policies, training and formal control.
@@ -368,10 +367,10 @@ These references **do not create new application requirements**, but reinforce g
 
 ## ✅ Conclusion {#-conclusão}
 
-The SbD-ToE **understands and accepts AI as a powerful tool**, but rejects any model in which:
+SbD-ToE understands and accepts AI as a powerful tool, but rejects any model in which:
 - trust replaces validation;
 - automation replaces accountability;
 - convenience compromises evidence.
 
-This annex ensures that the adoption of automation **reinforces** - and never weakens - the rigorous application of the security requirements defined in this manual.
+This annex ensures that the adoption of automation reinforces - and never weakens - the rigorous application of the security requirements defined in this manual.
 

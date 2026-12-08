@@ -7,24 +7,24 @@ tags: [planeamento, controlo, iac, segurança, adoção, governação]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/08-iac-infraestrutura/addon/01-planeamento-e-controle.md
-  source_sha256: 642701368b5bd293a909ed20dddefe0589156d4a28ec5ab88d3076cf198bc88d
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
-  target_sha256: a9eb0f8fb46943bf07e2dd92f09d94ff151d5a588af616596b7df2ceb5eecaf2
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
+  source_sha256: aa8dcb34e268e95c324e12734eb109e02194edb9ca579fbeaa0487930903f8bc
+  source_commit: 171167c28dc2ffd12b4ddeb24a7e389c440c64c1
+  target_sha256: 564aa758406238f19636730e2149436372af5e013acdbad197d91cd4443e0ea3
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, chapter_role, cycle_iteration, lifecycle_phase, maturity, papel_suporte, practitioner_manual, sbdtoe_sbd, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 0cfcedee5995a836a86fbb9a4853e6100e3ecf67898f4fcefdca08594af72b77
-  translated_at: 2026-09-26T09:25:33Z
-  stamped_at: 2026-09-26T18:34:32Z
+  translated_at: 2026-12-08T12:46:33Z
+  stamped_at: 2026-12-08T12:46:33Z
   reviewed_by: null
 ---
 
 # Execution Planning and State Control
 
-## 🌟 Objective {#-objetivo}
+## 🎯 Objective {#-objetivo}
 
-Ensure that all Infrastructure as Code (IaC) projects maintain **consistent, secure and traceable control** of the **infrastructure state** and of the **execution plans** (`plan`) generated before any change.
+Ensure that all Infrastructure as Code (IaC) projects maintain consistent, secure and traceable control of the infrastructure state and of the execution plans (`plan`) generated before any change.
 
 This practice makes it possible to:
 
@@ -97,7 +97,7 @@ This practice makes it possible to:
 - Never execute `terraform apply` locally in production environments;
 - Validate and record `plan` before any significant change;
 - Use artefacts with integrity hashes and cross-traceability with the PR or release;
-- Periodically monitor divergences between the actual and the expected state (**drift detection**);
+- Periodically monitor divergences between the actual and the expected state (drift detection);
 - Establish a formal organisational policy on controlled infrastructure execution.
 
 ---
@@ -113,4 +113,4 @@ This practice makes it possible to:
 
 ---
 
-> 🔐 This control is essential to ensure integrity, traceability and compliance in the lifecycle of infrastructure as code - being one of the pillars of maturity in secure IaC according to the SbD-ToE model.
+> 🔐 This control ensures integrity, traceability and compliance in the lifecycle of infrastructure as code, and is one of the foundations of maturity in secure IaC in the SbD-ToE model.

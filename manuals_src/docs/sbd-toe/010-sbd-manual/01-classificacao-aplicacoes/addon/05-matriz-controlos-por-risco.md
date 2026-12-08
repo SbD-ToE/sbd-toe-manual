@@ -1,37 +1,31 @@
 ---
 id: matriz-controlos-por-risco
-title: Matriz de Controlos Mínimos por Nível de Risco
+title: Controlos Mínimos por Nível de Risco
 sidebar_position: 5
 tags: [tipo:matriz, risco, controlos, proporcionalidade]
 ---
 
 <!--template: sbdtoe-core -->
 
-# Matriz de Controlos Mínimos por Nível de Risco
+# Controlos Mínimos por Nível de Risco
 
-Esta matriz define o **patamar mínimo de controlos de segurança esperados**, por domínio técnico, em função do **nível de risco da aplicação (L1–L3)**, conforme determinado no Capítulo 01.
+O nível de risco da aplicação (L1–L3), determinado neste capítulo, fixa o patamar mínimo de controlos de segurança. Esse patamar está nos catálogos de requisitos: cada requisito tem a sua obrigatoriedade em L1, L2 e L3, na [lista de requisitos base](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base) do Capítulo 02 e nos catálogos de cada capítulo técnico. O [mapeamento de catálogos](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#mapeamento-de-catalogos) indica, por domínio técnico, o prefixo e o capítulo de cada catálogo.
 
-Os controlos aqui indicados constituem uma **baseline obrigatória** para cada nível de risco e devem ser entendidos como **mínimos exigíveis**, não como um limite máximo de aplicação.
-
-A matriz pode ser usada:
-- como referência técnica independente;
-- como base para critérios de release;
-- como input para modelos de aceitação de risco;
-- como instrumento de controlo, auditoria ou KPI organizacional.
+Os requisitos marcados como obrigatórios num nível são mínimos exigíveis, e não um limite máximo de aplicação. Esta página explica como esse patamar se lê em conjunto com os atributos do risco e quando deve ser reforçado.
 
 ---
 
 ## 🧠 Enquadramento normativo {#-enquadramento-normativo}
 
-No *Security by Design – Theory of Everything (SbD-ToE)*, o nível de risco da aplicação determina **o grau mínimo de rigor** esperado na aplicação de controlos de segurança.
+No *Security by Design – Theory of Everything (SbD-ToE)*, o nível de risco da aplicação determina o grau mínimo de rigor esperado na aplicação de controlos de segurança.
 
 Contudo:
 
-- o nível **L1–L3** resulta de uma **projeção simplificada** do risco (modelo E/D/I);
-- os **atributos do risco** (detetabilidade, evidenciabilidade, reprodutibilidade, delegação, impacto real) podem exigir **reforços adicionais**;
-- a ausência de evidência adequada **invalida a aplicação efetiva do controlo**, mesmo que este esteja “previsto”.
+- o nível L1–L3 resulta de uma projeção simplificada do risco (modelo E/D/I);
+- os atributos do risco (detetabilidade, evidenciabilidade, reprodutibilidade, delegação, impacto real) podem exigir reforços adicionais;
+- a ausência de evidência adequada invalida a aplicação efetiva do controlo, mesmo que este esteja “previsto”.
 
-Esta matriz deve, por isso, ser aplicada **em conjunto** com:
+Os controlos mínimos do nível devem, por isso, ser aplicados em conjunto com:
 - o modelo de classificação de risco;
 - os critérios de aceitação;
 - a análise de risco residual;
@@ -39,23 +33,9 @@ Esta matriz deve, por isso, ser aplicada **em conjunto** com:
 
 ---
 
-## 🛠️ Matriz de Controlos por Nível de Risco {#️-matriz-de-controlos-por-nível-de-risco}
+## 🛠️ Controlos por nível de risco {#️-matriz-de-controlos-por-nível-de-risco}
 
-| Domínio                          | Risco Baixo (L1)                              | Risco Médio (L2)                                           | Risco Elevado (L3)                                                      |
-|----------------------------------|-----------------------------------------------|-------------------------------------------------------------|-------------------------------------------------------------------------|
-| Requisitos (Cap. 2)              | ASVS N1 (adaptado)                            | ASVS N2 + critérios formais                                 | ASVS N2/N3 completo + validação por segurança                            |
-| Threat Modeling (Cap. 3)         | Informal ou omitido                           | Sessões colaborativas regulares                             | Formal com DFDs + STRIDE e registo                                       |
-| Arquitetura Segura (Cap. 4)      | Padrões mínimos                               | Revisão técnica + zonas de confiança                        | Revisão formal + documentação de mitigação                               |
-| Dependências (Cap. 5)            | `npm audit` / `dotnet list`                   | SCA com política de severidade                              | SCA automatizado + SBOM + alertas                                        |
-| Desenvolvimento (Cap. 6)         | Linters + revisão básica                      | Guias + regras de PR específicas                            | Revisão obrigatória + práticas reforçadas de revisão segura              |
-| CI/CD (Cap. 7)                   | Credenciais protegidas                        | Validação de ambientes e segredos                           | Proveniência, SLSA + controlos de integridade                            |
-| IaC (Cap. 8)                     | Scripts revistos manualmente                  | Scanners (ex.: tfsec)                                       | Policies formais + enforcement obrigatório no pipeline                  |
-| Containers (Cap. 9)              | Imagens fiáveis + updates                     | Hardening + scanning de imagem                              | Assinatura, política formal, proteção em runtime                          |
-| Testes de Segurança (Cap. 10)    | Checklists manuais                            | SAST + DAST pontuais                                        | Fuzzing, regressão, DAST contínuo                                         |
-| Deploy Seguro (Cap. 11)          | Checklist + reversibilidade básica            | Aprovação dupla + controlo de versões                       | Processo formal de validação de segurança                                 |
-| Operações (Cap. 12)              | Logging local                                 | Alertas básicos + SIEM leve                                 | Integração com IRP + deteção em tempo real                                |
-| Formação (Cap. 13)               | Sessão de onboarding breve                    | Formação anual + sessões práticas                           | Treino formal + avaliações periódicas                                    |
-| Governança (Cap. 14)             | Cláusulas simples de segurança                | Templates com conformidade                                  | Requisitos por risco + validação antes do onboarding                     |
+Os controlos exigidos em cada nível não se repetem aqui numa tabela própria, para não divergirem dos catálogos. Para saber o que uma aplicação de um dado nível tem de cumprir num domínio, consulta-se o catálogo desse domínio (pelo [mapeamento de catálogos](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#mapeamento-de-catalogos)) e lê-se a coluna do nível: «✔» é obrigatório, «rec.» é recomendado e «-» não se exige nesse nível. Os pisos regulatórios, quando um regulamento se aplica, sobem esse mínimo.
 
 ---
 
@@ -63,43 +43,25 @@ Esta matriz deve, por isso, ser aplicada **em conjunto** com:
 
 > ⚠️ **Nota normativa essencial**
 
-Sempre que os **atributos do risco** indiquem:
+Sempre que os atributos do risco indiquem:
 - baixa detetabilidade;
 - baixa evidenciabilidade;
 - comportamento não determinístico;
 - elevada delegação ou execução automática com impacto real  
   (incluindo automação avançada ou apoio à decisão),
 
-devem ser aplicados **controlos equivalentes ao nível imediatamente superior**,  
-**independentemente** da classificação L1–L3 inicialmente atribuída.
+devem ser aplicados controlos equivalentes ao nível imediatamente superior,  
+independentemente da classificação L1–L3 inicialmente atribuída.
 
-Esta regra aplica-se a qualquer tecnologia ou prática de desenvolvimento e **não depende da presença explícita de IA**.
+Esta regra aplica-se a qualquer tecnologia ou prática de desenvolvimento e não depende da presença explícita de IA.
 
 A execução automática com impacto real não desencadeia o reforço quando a aplicação declarou apetite AP2 ou AP3 com a preparação exigida ([anexo de automatismos, «Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-preparacao)): essa preparação (verificação independente, critérios pré-aprovados, raio de dano limitado, observação contínua, *kill-switch*) é o controlo que o reforço pediria. Se a preparação falha, a aplicação volta a AP1 e a regra aplica-se. Os níveis não mudam, e os outros atributos continuam a desencadear o reforço.
 
 ---
 
-## 🔄 Atualização e manutenção da matriz {#-atualização-e-manutenção-da-matriz}
+## 🔄 Aplicação {#-atualização-e-manutenção-da-matriz}
 
-Esta matriz deve ser:
-- revista sempre que ocorram alterações relevantes no manual;
-- ajustada ao contexto regulatório e organizacional;
-- mantida coerente com as políticas internas de segurança e risco.
-
-A sua utilização não dispensa:
-- análise contextual;
-- produção de evidência;
-- registo formal das decisões tomadas.
-
----
-
-## 📌 Nota final {#-nota-final}
-
-Esta matriz **não define “o máximo a fazer”**,  
-define **o mínimo aceitável** para cada nível de risco.
-
-A segurança efetiva resulta da **aplicação consciente, evidenciável e proporcional** dos controlos -  
-não da mera conformidade com uma tabela.
+A leitura dos catálogos por nível não dispensa a análise contextual, a produção de evidência nem o registo formal das decisões tomadas.
 
 ---
 

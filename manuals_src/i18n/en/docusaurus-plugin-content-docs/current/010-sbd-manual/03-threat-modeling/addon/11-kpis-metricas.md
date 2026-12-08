@@ -7,16 +7,16 @@ tags: [kpi, metricas, THR, threat-modeling, ameacas, L1, L2, L3]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/03-threat-modeling/addon/11-kpis-metricas.md
-  source_sha256: 80db15bdd6932964d1d3ed2ed8278bafe04194342a054b7cb573716261423235
-  source_commit: 0866ff96fdef02aa75e70c17c9ea0a919e437310
-  target_sha256: 4781945a6512071c54e160e7503b75da86efbb71c5266ecbd5d0c3ee498872d3
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
+  source_sha256: b7e12daff61471e9cfa89edb32e5b05bbe8aaeb95c6f8872d66082ffec7931d5
+  source_commit: d3af9de2c4fc36fc711ec1ea1dd5a07e04f0ded6
+  target_sha256: 365a19f78ec2142a0b403196ebfbeb3976ba1bb1d51da3eb82d946fe45b4231a
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [avaliacao, chapter_role, cycle_iteration, framework_source_corpus, gap_family, mapping, maturity, microsoft_threat_modeling_tool, practitioner_manual, requirement_runtime, risk_level, sbdtoe_sbd, slug_threat_modeling, threat, traceability, transversal, validation_evaluation]
   glossary_sha256: b693488b75dc299ec246f0ca37d0312199fe3e353d22bf04e28e31c275e34783
-  translated_at: 2026-09-26T12:48:41Z
-  stamped_at: 2026-09-26T18:33:21Z
+  translated_at: 2026-12-08T12:45:25Z
+  stamped_at: 2026-12-08T12:45:25Z
   reviewed_by: null
 ---
 
@@ -26,7 +26,7 @@ translation:
 
 ## Scope and purpose {#âmbito-e-propósito}
 
-The indicators of this domain assess the **coverage, currency and operational quality of the threat modelling process** in the software development cycle. Threat modelling is the mechanism by which threats are identified before they become exploitable vulnerabilities - it is structured risk analysis applied to the architecture, before implementation.
+The indicators of this domain assess the **coverage, currency and operational quality of the threat modelling process** in the software development cycle. Threat modelling is the mechanism by which threats are identified before they become exploitable vulnerabilities, through a structured risk analysis applied to the architecture before implementation.
 
 Measuring threat modelling faces a specific challenge: the quality of a threat model is not directly observable through simple quantitative metrics. An extensive threat model may be superficial; a concise threat model may be exhaustive. The THR indicators combine coverage metrics (quantitative) with process quality indicators (ordinal and binary) that are observable without requiring subjective line-by-line assessment.
 
@@ -67,12 +67,14 @@ Thresholds are cumulative: L3 includes all the obligations of L1 and L2.
 
 | ID | Indicator | Type | L1 | L2 | L3 | Dim. T | Period |
 |----|-----------|:----:|:--:|:--:|:--:|:------:|---------|
-| THR-K01 | % of L2/L3 applications with a documented, up-to-date and accessible threat model | Q% | - | ≥ 85% | 100% | T-01 | Half-yearly |
-| THR-K02 | % of threats identified in the threat model with an associated control or formally accepted risk | Q% | - | ≥ 90% | 100% | T-01 | Per threat model |
-| THR-K03 | % of threat models of L2/L3 systems reviewed by AppSec before going into production | Q% | - | ≥ 80% | 100% | T-01 | Per major release |
-| THR-K04 | % of threat models updated within ≤ 30 days after a significant architectural change | Q% | - | ≥ 85% | 100% | T-01 | Per event |
-| THR-K05 | % of threats identified in the threat model mapped to canonical SbD-ToE requirements | Q% | - | ≥ 70% | ≥ 90% | T-01 | Per threat model |
+| THR-K01 | % of L2/L3 applications with a documented, up-to-date and accessible threat model | Q% | - | 100% | 100% | T-01 | Half-yearly |
+| THR-K02 | % of threats identified in the threat model with an associated control or formally accepted risk | Q% | - | 100% | 100% | T-01 | Per threat model |
+| THR-K03 | % of threat models of L2/L3 systems reviewed by AppSec before going into production | Q% | - | 100% | 100% | T-01 | Per major release |
+| THR-K04 | % of threat models updated within ≤ 30 days after a significant architectural change | Q% | - | 100% | 100% | T-01 | Per event |
+| THR-K05 | % of threats identified in the threat model mapped to canonical SbD-ToE requirements | Q% | - | ≥ 70% (adoption target, the Manual's choice) | ≥ 90% (adoption target, the Manual's choice) | T-01 | Per threat model |
 | THR-K06 | Maturity level of the threat modelling process (methodology, integration, tools) | Ord | level 1 | level 2 | level 3 | T-06 | Annual |
+
+Indicators that measure a requirement mandatory at the level have a target of 100 %, that is, no deviation without a formal exception: `THR-K01` (`THR-001`), `THR-K02` (`THR-004`), `THR-K03` (`THR-007`) and `THR-K04` (`THR-006`). A lower target would read as a waiver of part of the obligation. `THR-K05` measures the mapping to the Manual's canonical identifiers, which goes beyond the traceability required by `THR-005`, and remains an adoption target.
 
 ---
 
@@ -80,7 +82,7 @@ Thresholds are cumulative: L3 includes all the obligations of L1 and L2.
 
 **THR-K01 - Up-to-date threat model:** a threat model is considered up to date when it reflects the current architecture and has been reviewed after the last significant architectural change or within the maximum period of the defined cycle. The tool is free (manual STRIDE, IriusRisk, Threat Dragon, Microsoft Threat Modeling Tool); the evidence of review is mandatory.
 
-**THR-K02 - Associated control or accepted risk:** each threat must have an explicit disposition - (a) control implemented with a reference to the requirement; (b) mitigation in progress with a deadline; or (c) risk formally accepted with an owner and a record. Threats without a disposition are process gaps, not conscious risk positions.
+**THR-K02 - Associated control or accepted risk:** each threat must have an explicit `THR-004` disposition (mitigated, accepted, transferred or excluded). For this KPI, a mitigated threat counts when the control is implemented with a reference to the requirement or when the mitigation is in progress with a deadline; an accepted threat counts when the risk has been formally accepted with an owner and a record; transferred and excluded count when the justification is recorded. Threats without a disposition are process gaps, not conscious risk positions.
 
 **THR-K03 - Review by AppSec:** the review may be carried out as part of a security design review, an ADR review, or a formal threat model review process. The criterion is the existence of a reviewer with security competence who is independent of the team that produced the threat model.
 

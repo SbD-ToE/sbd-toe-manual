@@ -24,13 +24,9 @@ DAST e fuzzing são técnicas complementares:
 
 ## 2. Âmbito e proporcionalidade {#2-âmbito-e-proporcionalidade}
 
-| Técnica | L1 | L2 | L3 |
-|---|---|---|---|
-| DAST | Manual/exploratório (opcional) | Automático autenticado | Automático + cobertura ampliada |
-| Fuzzing | Opcional | Endpoints prioritários | Endpoints críticos obrigatórios |
-| IAST | Não aplicável | Recomendado | Obrigatório |
+A obrigatoriedade de cada técnica por nível é a da matriz da [Política 19 §2.1](/sbd-toe/assets/policies/policy-estrategia-testes#21-matriz-de-obrigatoriedade-por-nível), e esta política define como se executam. Nessa matriz, o DAST é recomendado em L1 e obrigatório em staging em L2 e L3, o fuzzing é opcional em L1, recomendado em L2 nos endpoints prioritários e obrigatório em L3, e o IAST é opcional em L1, recomendado em L2 e obrigatório em staging em L3.
 
-Esta política é **obrigatória para L2 e L3**. Para L1, as práticas aqui descritas são recomendadas mas não obrigatórias.
+Esta política é obrigatória para L2 e L3. Em L1, as práticas aqui descritas são recomendadas.
 
 ---
 
@@ -43,25 +39,25 @@ Esta política é **obrigatória para L2 e L3**. Para L1, as práticas aqui desc
 | Promoção de build para staging | Obrigatório |
 | Antes de qualquer release para produção | Obrigatório |
 | Após alteração de arquitetura ou superfície de exposição | Obrigatório |
-| Execução periódica sobre versão em produção | Recomendado (trimestral) |
+| Execução periódica, em staging, sobre a versão que está em produção | Recomendado (trimestral) |
 
 ### 3.2 Pré-requisitos de ambiente {#32-pré-requisitos-de-ambiente}
 
-- O ambiente de execução deve ser **isolado** - DAST nunca deve ser executado em produção;
-- Os dados do ambiente de teste devem ser **fictícios ou mascarados** - nunca dados reais de utilizadores;
-- O ambiente deve ser **equivalente a produção** em termos de versões, configurações e dependências;
-- O ambiente não deve ser **partilhado** com outros projetos durante a execução do scan.
+- O ambiente de execução deve ser isolado, e o DAST não deve ser executado em produção;
+- Os dados do ambiente de teste devem ser fictícios ou mascarados, e nunca dados reais de utilizadores;
+- O ambiente deve ser equivalente a produção em versões, configurações e dependências;
+- O ambiente não deve ser partilhado com outros projetos durante a execução do scan.
 
 ### 3.3 Configuração obrigatória {#33-configuração-obrigatória}
 
 **Autenticação:**
 
 - [ ] Login flow configurado na ferramenta com sessão autenticada válida
-- [ ] Credenciais de teste segregadas - conta dedicada, nunca conta de utilizador real
-- [ ] Credenciais armazenadas como secrets no pipeline - nunca em texto simples ou repositório
+- [ ] Credenciais de teste segregadas, numa conta dedicada e nunca na conta de um utilizador real
+- [ ] Credenciais armazenadas como secrets no pipeline, nunca em texto simples nem no repositório
 - [ ] Sessão com token de curta duração (TTL adequado à duração do scan)
 
-**Scope:**
+**Âmbito do scan:**
 
 - [ ] Lista de URLs/endpoints incluídos definida e versionada
 - [ ] Lista de exclusões explícita e justificada (ex: endpoints de logout, reset de password, envio de notificações externas, operações destrutivas irreversíveis)
@@ -69,7 +65,7 @@ Esta política é **obrigatória para L2 e L3**. Para L1, as práticas aqui desc
 
 **Integração no pipeline:**
 
-- [ ] Job DAST executado **após** deploy em staging e **antes** de promoção a produção
+- [ ] Job DAST executado depois do deploy em staging e antes da promoção a produção
 - [ ] Relatório correlacionado com commit SHA e release tag
 - [ ] Relatório arquivado como artefacto do pipeline com retenção mínima de 30 dias (L1), 90 dias (L2) ou 1 ano (L3)
 - [ ] Resultado do DAST rastreável no registo de release
@@ -84,7 +80,7 @@ Esta política é **obrigatória para L2 e L3**. Para L1, as práticas aqui desc
 | Low / Info | Não bloqueia; registo; revisão trimestral |
 
 :::note Separação entre sinal automático e decisão humana
-O pipeline reporta o resultado (sinal automático). A decisão de override ou exceção é sempre **humana e documentada** - nunca implícita ou por timeout. Todo o override requer aprovação explícita de AppSec Engineer com registo de rationale e prazo de validade máximo.
+O pipeline reporta o resultado (sinal automático). A decisão de override ou exceção é sempre humana e documentada, e nunca implícita nem resultado de um timeout. Todo o override é uma exceção e requer aprovação explícita pela alçada da [Política 05 §6](/sbd-toe/assets/policies/policy-gestao-excecoes#6-alçadas-de-aprovação-por-nível-e-severidade), com registo de rationale e prazo de validade máximo.
 :::
 
 ### 3.5 Artefactos produzidos {#35-artefactos-produzidos}
@@ -102,16 +98,16 @@ O pipeline reporta o resultado (sinal automático). A decisão de override ou ex
 
 ### 4.1 Quando executar {#41-quando-executar}
 
-| Evento | Obrigatoriedade (L2) |
-|---|:---:|
-| Por release major | Obrigatório |
-| Periodicidade regular | Obrigatório (trimestral) |
-| Após adição de novo endpoint com parsing de input | Obrigatório |
-| Após alteração de lógica de validação ou deserialização | Recomendado |
+| Evento | L1 | L2 | L3 |
+|---|:---:|:---:|:---:|
+| Por release major | Opcional | Recomendado | Obrigatório |
+| Periodicidade regular | Opcional | Recomendado (trimestral) | Obrigatório (trimestral) |
+| Após adição de novo endpoint com parsing de input | Opcional | Recomendado | Obrigatório |
+| Após alteração de lógica de validação ou deserialização | Opcional | Recomendado | Recomendado |
 
 ### 4.2 Seleção de targets {#42-seleção-de-targets}
 
-**Targets obrigatórios para L2:**
+**Targets prioritários** (obrigatórios em L3; em L2, quando se executa fuzzing, são os primeiros a cobrir):
 
 - Endpoints que recebem input externo não estruturado (formulários, JSON livre, query params)
 - APIs com parsing de formatos de dados (JSON, XML, multipart, CSV, binário)
@@ -129,7 +125,7 @@ O pipeline reporta o resultado (sinal automático). A decisão de override ou ex
 
 **Ambiente:**
 
-- [ ] Instância da aplicação **isolada** para fuzzing - sem ligação a sistemas externos reais
+- [ ] Instância da aplicação isolada para fuzzing, sem ligação a sistemas externos reais
 - [ ] Monitorização ativa durante execução: CPU, memória, crashes, logs de erro
 - [ ] Mecanismo de deteção de crashes e respostas anómalas configurado
 
@@ -148,7 +144,7 @@ O pipeline reporta o resultado (sinal automático). A decisão de override ou ex
 
 | Resultado | Severidade | Ação |
 |---|---|---|
-| Crash da aplicação / Out-of-Memory | Critical | Bloqueia release; escala AppSec |
+| Crash da aplicação / Out-of-Memory | Critical | Em L3, bloqueia a release; em L2, alerta e triagem obrigatória; escala AppSec |
 | Exposição de dados internos ou stack trace | High | Bloqueia release |
 | Comportamento anómalo controlado | Medium | Registo e triagem |
 | Timeout ou degradação de performance | Low | Registo; análise posterior |
@@ -197,30 +193,30 @@ Conforme a escada única da Política 19 §4.3 (triagem: Critical 24 horas, High
 
 Quando um finding bloqueia o pipeline e a equipa avalia override ou exceção, a decisão deve ser documentada com os seguintes critérios:
 
-- [ ] **Exploitabilidade** - o finding é exploitável no contexto atual? De que forma?
-- [ ] **Mitigações existentes** - existem controlos compensatórios ativos?
-- [ ] **Impacto de negócio** - qual o impacto real se o finding for explorado?
-- [ ] **Remediação** - quando e como será corrigido?
-- [ ] **Decisão** - CORRIGIR / ACEITAR COM PRAZO / SUPRIMIR (com justificação)
-- [ ] **Aprovação** - AppSec Engineer (obrigatório para High e Critical)
+- [ ] **Explorabilidade:** o finding é explorável no contexto atual? De que forma?
+- [ ] **Mitigações existentes:** existem controlos compensatórios ativos?
+- [ ] **Impacto de negócio:** qual o impacto real se o finding for explorado?
+- [ ] **Remediação:** quando e como será corrigido?
+- [ ] **Decisão:** corrigir, aceitar com prazo ou suprimir (com justificação)
+- [ ] **Aprovação:** pela alçada da Política 05 §6, por nível e severidade
 
 :::warning
-A decisão de suprimir um finding Critical requer aprovação adicional do responsável de segurança (CISO ou equivalente) e prazo máximo de 7 dias.
+Em L1 e L2, a decisão de suprimir um finding Critical requer aprovação adicional do responsável de segurança (CISO ou equivalente) e prazo máximo de 7 dias. Em L3 não é aceitável (Política 05 §6).
 :::
 
 ---
 
 ## 7. Exceções a esta política {#7-exceções-a-esta-política}
 
-Toda exceção à presente política requer:
+Toda a exceção a esta política requer:
 
 1. Justificação técnica documentada
-2. Aprovação de AppSec Engineer
+2. Aprovação pela alçada da Política 05 §6, por nível e severidade
 3. Mitigação compensatória definida e ativa
 4. Prazo de validade máximo conforme a Política 05 §7, por nível e severidade (L1 90 dias; L2 60 / 30 dias; L3 30 / 14 dias; Critical 7 dias com plano, não aceitável em L3), renovável com nova aprovação explícita
 5. Registo formal no repositório de exceções do projeto
 
-Exceções a findings de severidade Critical têm prazo máximo de **7 dias** e requerem aprovação adicional do responsável de segurança.
+Em L1 e L2, exceções a findings de severidade Critical têm prazo máximo de 7 dias e requerem a aprovação do CISO (em L1, com o AppSec Engineer); em L3 não são aceitáveis.
 
 ---
 
@@ -238,14 +234,14 @@ Exceções a findings de severidade Critical têm prazo máximo de **7 dias** e 
 
 ## 9. Revisão e auditoria {#9-revisão-e-auditoria}
 
-Esta política deve ser **revista anualmente** ou após qualquer um dos seguintes eventos:
+Esta política deve ser revista anualmente ou após qualquer um dos seguintes eventos:
 
 - Alteração significativa de arquitetura ou superfície de exposição da aplicação
 - Incidente de segurança relacionado com inputs ou comportamento em runtime
 - Alteração do nível de risco classificado da aplicação
 - Alteração regulatória ou normativa relevante
 
-A evidência de execução desta política (relatórios, logs de gate, registos de exceção) deve ser **auditável** por funções de GRC e por auditores externos.
+A evidência de execução desta política (relatórios, logs de gate, registos de exceção) deve ser auditável pelas funções de GRC e por auditores externos.
 
 ---
 
@@ -260,4 +256,4 @@ A evidência de execução desta política (relatórios, logs de gate, registos 
 | OWASP Web Security Testing Guide (WSTG) | Cobertura de categorias de vulnerabilidades |
 | NIST SP 800-115 | Technical Guide to Information Security Testing |
 | CWE Top 25 | Categorização de weaknesses |
-| SSDF PW.8 | Práticas de testes de segurança no SDLC |
+| SSDF PW.8 | Test Executable Code to Identify Vulnerabilities and Verify Compliance with Security Requirements |

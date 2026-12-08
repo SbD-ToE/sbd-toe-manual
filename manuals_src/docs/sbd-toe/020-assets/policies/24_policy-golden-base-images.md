@@ -11,9 +11,9 @@ sidebar_position: 24
 
 ## 1. Objetivo {#1-objetivo}
 
-Esta política define os requisitos para a **gestão do ciclo de vida de imagens base de container aprovadas pela organização** - as designadas Golden Base Images (GBI).
+Esta política define os requisitos para a **gestão do ciclo de vida de imagens base de container aprovadas pela organização**, as designadas Golden Base Images (GBI).
 
-Toda a imagem de container construída pela organização herda as características de segurança da sua imagem base. Uma imagem base não auditada, desactualizada ou de origem não verificada é uma vulnerabilidade estrutural que se propaga a todos os serviços que a utilizam. A centralização e governação das imagens base é, portanto, um controlo multiplicador: uma atualização de base bem gerida corrige vulnerabilidades em todos os serviços simultaneamente; uma base comprometida compromete todos.
+Toda a imagem de container construída pela organização herda as características de segurança da sua imagem base. Uma imagem base não auditada, desactualizada ou de origem não verificada é uma vulnerabilidade estrutural que se propaga a todos os serviços que a utilizam. Por isso, a governação centralizada das imagens base tem efeito em todos os serviços: uma atualização de base bem gerida corrige vulnerabilidades em todos ao mesmo tempo, e uma base comprometida afeta-os a todos.
 
 O objetivo desta política é garantir que:
 
@@ -29,7 +29,7 @@ O objetivo desta política é garantir que:
 
 | Nível | Obrigatoriedade |
 |---|---|
-| L1 | Recomendado; uso de imagens base de fontes oficiais com versão fixada |
+| L1 | Obrigatório na forma simples: lista mantida de imagens base de origem aprovada, com decisão de seleção documentada (`CNT-001`), e política de renovação periódica definida e cumprida (`CNT-010`); o catálogo formal de GBIs e o bloqueio de builds com bases fora do catálogo são recomendados |
 | L2 | Obrigatório; catálogo de GBIs mantido; builds com bases fora do catálogo bloqueadas |
 | L3 | Obrigatório; catálogo com aprovação formal, changelog, SLA de patching e revogação imediata |
 
@@ -51,13 +51,16 @@ O catálogo de GBIs (`golden-base-images.yaml` ou equivalente) é o inventário 
 - [ ] Data de End-of-Life (EOL) da upstream (quando aplicável)
 - [ ] Changelog das versões anteriores
 
+O catálogo é revisto com a cadência da [09-US-11](/sbd-toe/sbd-manual/containers-imagens/aplicacao-lifecycle): anual em L1, semestral em L2 e mensal em L3.
+
 ### 3.2 Localização {#32-localização}
 
 As GBIs são armazenadas no registo interno de imagens da organização (Artifactory, Harbor, ECR, GCR ou equivalente), com:
 
-- [ ] Acesso controlado por autenticação - sem pull anónimo
+- [ ] Acesso controlado por autenticação, sem pull anónimo
 - [ ] Imutabilidade dos digests (uma vez publicado, o digest não pode ser alterado)
 - [ ] Tags semânticas associadas a digests imutáveis (sem redefinição de tags existentes)
+- [ ] Em L2 e L3, GBIs assinadas na publicação, com a assinatura verificada no pull pelos pipelines de build (`CNT-007`)
 
 ---
 
@@ -67,10 +70,10 @@ Antes de uma nova imagem base ser adicionada ao catálogo, deve ser realizada um
 
 | Critério de avaliação | Descrição |
 |---|---|
-| Origem e manutenção | Imagem de repositório oficial ou provedor confiável com histórico de respostas a CVEs |
+| Origem e manutenção | Imagem de repositório oficial ou de fornecedor confiável com histórico de respostas a CVEs |
 | Minimalismo | Contém apenas o necessário para o caso de uso; sem ferramentas de diagnóstico desnecessárias |
 | CVEs activos | Sem CVEs Critical ou High activos na versão candidata |
-| EOL da upstream | Data de EOL conhecida e não iminente (mínimo 12 meses de suporte restante) |
+| EOL da upstream | Data de EOL conhecida e não iminente (mínimo 12 meses de suporte restante, escolha do Manual) |
 | Licença | Licença compatível com a política da organização |
 | Compatibilidade | Testada com as stacks e frameworks utilizadas pela organização |
 
@@ -98,12 +101,12 @@ As GBIs devem seguir versionamento semântico (`MAJOR.MINOR.PATCH`):
 
 Quando é publicado um CVE que afecta uma GBI activa, o prazo para publicar uma nova versão corrigida é:
 
-| Severidade CVE | L2 | L3 |
-|---|---|---|
-| Critical (CVSS ≥ 9.0) | 7 dias | 3 dias |
-| High (CVSS 7.0–8.9) | 30 dias | 15 dias |
-| Medium (CVSS 4.0–6.9) | 90 dias | 45 dias |
-| Low | 180 dias | 90 dias |
+| Severidade CVE | L1 | L2 | L3 |
+|---|---|---|---|
+| Critical (CVSS ≥ 9.0) | Conforme a política de renovação definida (`CNT-010`) | 7 dias | 3 dias |
+| High (CVSS 7.0–8.9) | Conforme a política de renovação definida | 30 dias | 15 dias |
+| Medium (CVSS 4.0–6.9) | Conforme a política de renovação definida | 90 dias | 45 dias |
+| Low | Conforme a política de renovação definida | 180 dias | 90 dias |
 
 O patching consiste em:
 
@@ -111,7 +114,7 @@ O patching consiste em:
 2. Executar o pipeline de build e scanning da nova versão
 3. Publicar no registo interno após passagem nos gates (CI verde) + revisão manual quando aplicável
 4. Notificar as equipas com builds que referenciam a versão afectada
-5. Deprecar a versão anterior (ver secção 7)
+5. Marcar a versão anterior como obsoleta (ver secção 7)
 
 ---
 
@@ -127,7 +130,7 @@ Uma GBI deprecated:
 
 - [ ] Permanece acessível no registo para builds existentes em transição
 - [ ] Não deve ser referenciada em novos Dockerfiles
-- [ ] O pipeline emite aviso (warning) quando uma build usa uma GBI deprecated
+- [ ] O pipeline emite aviso (warning) quando uma build usa uma GBI deprecated, em todos os níveis; em L2/L3, depois do prazo de remoção, a build é bloqueada
 - [ ] Tem um prazo de remoção definido (máximo 60 dias após depreciação em L2/L3)
 
 ---
@@ -161,7 +164,7 @@ O pipeline de build de qualquer serviço deve verificar a GBI utilizada:
 |---|---|---|---|
 | GBI referenciada por digest SHA256 (não por tag) | Recomendado | Obrigatório | Obrigatório |
 | GBI no catálogo com estado `active` | Recomendado | Obrigatório | Obrigatório |
-| Aviso se GBI `deprecated` | Aviso | Aviso bloqueante | Bloqueante |
+| GBI `deprecated` | Aviso | Aviso; bloqueio após o prazo de remoção (§7) | Aviso; bloqueio após o prazo de remoção (§7) |
 | Bloqueio se GBI `revoked` | Bloqueio | Bloqueio | Bloqueio |
 
 ---
@@ -179,7 +182,7 @@ O pipeline de build de qualquer serviço deve verificar a GBI utilizada:
 
 ## 11. Revisão e auditoria desta política {#11-revisão-e-auditoria-desta-política}
 
-Esta política deve ser **revista anualmente** ou após qualquer um dos seguintes eventos:
+Esta política deve ser revista anualmente ou após qualquer um dos seguintes eventos:
 
 - Incidente com origem em GBI comprometida ou desactualizada
 - Adoção de nova plataforma de container (ex: migração de orquestrador)
@@ -194,7 +197,7 @@ Esta política deve ser **revista anualmente** ou após qualquer um dos seguinte
 | SbD-ToE Cap. 09 - Containers e Execução Isolada | US-01, US-11, US-15: bases seguras, patching, catálogo |
 | Política de Containers Seguros (`23_policy-containers-seguros.md`) | Uso de GBIs em builds e runtime |
 | Política de SBOM (`11_policy-sbom.md`) | SBOM por imagem base e rastreabilidade em runtime |
-| CIS Docker Benchmark v1.6 | Critérios de segurança de imagens base |
+| CIS Docker Benchmark (versão em vigor; v1.9.0 em novembro de 2026), Secção 4 (imagens e ficheiro de build) | Critérios de segurança de imagens base |
 | NIST SP 800-190 | Application Container Security - imagens base |
 | Cosign / Sigstore | Assinatura e verificação de GBIs |
 | Harbor / Artifactory | Registos internos de referência para gestão de GBIs |

@@ -6,7 +6,7 @@ tags: [canon, politicas, risco, classificacao, excecao]
 
 # Políticas Organizacionais - Gestão de Risco
 
-A adoção eficaz do Capítulo 01 - Gestão de Risco - exige a existência de **políticas organizacionais formais** que **enquadrem, legitimem e sustentem a aplicação das práticas descritas neste capítulo**.
+A adoção eficaz do Capítulo 01 - Classificação da Criticidade Aplicacional - exige a existência de políticas organizacionais formais que enquadrem, legitimem e sustentem a aplicação das práticas descritas neste capítulo.
 
 ---
 
@@ -16,11 +16,9 @@ A adoção eficaz do Capítulo 01 - Gestão de Risco - exige a existência de **
 
 Estas políticas:
 
-- Tornam **visível e vinculativa** a prática da gestão de risco aplicacional dentro da organização;
+- Tornam visível e vinculativa a prática da gestão de risco aplicacional dentro da organização;
 - Permitem que as decisões de segurança deixem de depender de iniciativa individual;
-- Servem de base normativa para **auditorias internas e externas**.
-
-> 📎 A exigência de políticas formais de classificação e aceitação de risco é uma **expectativa explícita** em normas como **ISO/IEC 27005**, **ENISA Risk Management**, **NIST SSDF** e **CIS Controls v8**.
+- Servem de base normativa para auditorias internas e externas.
 
 > 🧩 Este capítulo **implementa, na prática, o que as políticas definem** - a política aprova, o capítulo operacionaliza.
 
@@ -33,7 +31,7 @@ Estas políticas:
 | [Política de Classificação de Risco Aplicacional](/sbd-toe/assets/policies/policy-classificacao-risco)    | ✅ Sim       | Todos os projetos e equipas de produto | Modelo de classificação obrigatório (exposição, dados, impacto); momentos de aplicação; registo e rastreio. |
 | [Política de Aceitação de Risco Residual](/sbd-toe/assets/policies/policy-aceitacao-risco)            | ✅ Sim       | Segurança, gestão, donos de produto    | Critérios formais para aceitação; responsáveis; validade temporal; registo e rastreabilidade.               |
 | [Política de Revisão Periódica de Risco](/sbd-toe/assets/policies/policy-revisao-periodica-risco)             | ✅ Sim       | Toda a organização                     | Frequência mínima por nível (12 / 6 / 3 meses); triggers obrigatórios; evidência exigida.                                   |
-| [Política de Rastreabilidade de Decisões de Segurança](/sbd-toe/assets/policies/policy-rastreabilidade) | ⚠️ Opcional | Organizações sujeitas a auditoria      | Versionamento de classificações; ligação com arquitetura, requisitos e controlos.                           |
+| [Política de Rastreabilidade e Auditoria](/sbd-toe/assets/policies/policy-rastreabilidade) | ✅ Sim       | Todos os projetos (inventário em todos os níveis, `CLA-008`) | Versionamento de classificações; ligação com arquitetura, requisitos e controlos.                           |
 
 ---
 
@@ -43,7 +41,7 @@ Estas políticas:
 |------------------------|----------------------------------------------------------------------------------|
 | **ISO/IEC 27005**      | Identificação (8.2), Avaliação (8.3), Aceitação (8.5)                            |
 | **NIST SP 800-30**     | Etapas 1–4 (Caracterização, Ameaças, Vulnerabilidades, Impacto)                 |
-| **NIST SSDF**          | RM.1 (Categorize SW), RM.2 (Assess Risk), RM.3 (Manage Risk)                    |
+| **NIST SSDF**          | PO.1 (definir requisitos de segurança), PW.1 (desenhar o software para cumprir os requisitos e mitigar o risco, incluindo a modelação de risco de PW.1.1) |
 | **ENISA Risk Management** | Sec. 2.3, 3.1 - definição formal de políticas de avaliação e aceitação de risco |
 | **CIS Controls v8**    | Control 2, 4 - políticas para inventário, avaliação e aceitação de risco         |
 | **OWASP SAMM**         | Governance > Risk Management (níveis 1 e 2)                                      |
@@ -66,9 +64,8 @@ Cada política organizacional deve conter, no mínimo:
 
 ## ✅ Recomendações finais {#-recomendações-finais}
 
-- Estas políticas devem ser **oficialmente aprovadas** pela gestão de segurança e da organização;
-- Devem estar **publicadas e acessíveis** a todas as equipas;
-- A sua existência é uma **pré-condição para garantir coerência, auditabilidade e maturidade real da segurança by design**;
+- Estas políticas devem ser oficialmente aprovadas pela gestão de segurança e da organização;
+- Devem estar publicadas e acessíveis a todas as equipas;
+- A sua existência é uma pré-condição para garantir coerência, auditabilidade e maturidade real da segurança by design;
 - A sua aplicação deve estar alinhada com as práticas descritas neste capítulo.
 
-> 📌 Templates para estas políticas poderão ser disponibilizados como ficheiros `60-*.md` complementares em futuras versões do manual.

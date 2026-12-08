@@ -7,7 +7,7 @@ tags: [ci, cd, devsecops, threat modeling, automação, validação, iriusrisk]
 
 # Threat Modeling em CI/CD
 
-## 🌟 Objetivo {#-objetivo}
+## Objetivo {#-objetivo}
 
 Definir como garantir - de forma testável e automatizável - que a atividade de *threat modeling*:
 
@@ -15,21 +15,21 @@ Definir como garantir - de forma testável e automatizável - que a atividade de
 - Produziu artefactos rastreáveis e úteis para o projeto;
 - Influenciou decisões reais e controlos de segurança;
 - Está integrada no ciclo de vida via CI/CD;
-- Cumpre requisitos de frameworks como NIST SSDF, SAMM ou SLSA.
+- Cumpre requisitos de frameworks como NIST SSDF ou SAMM.
 
 ---
 
 ## 📌 Requisitos mínimos por projeto {#-requisitos-mínimos-por-projeto}
 
-A presença de threat modeling não pode ser apenas simbólica: deve resultar em **artefactos rastreáveis, controlos efetivos e validações mensuráveis**.
+O threat modeling tem de produzir artefactos rastreáveis, controlos efetivos e validações mensuráveis. Os elementos abaixo são obrigatórios em L2 e L3, onde o threat model formal é exigido (`THR-001`). Em L1 não há threat model formal; quando a aplicação trata dados pessoais, a análise LINDDUN leve (`THR-003`) guarda-se no mesmo repositório.
 
 | Elemento obrigatório                           | Descrição                                                                 |
 | ---------------------------------------------- | ------------------------------------------------------------------------- |
 | Modelo de ameaça versionado                    | Diagrama DFD (`dfd.drawio`, `dfd.mmd`), lista de ameaças (`threats.yaml`) |
 | Mapeamento threat → requisito → controlo       | Ficheiro `mitigations.md` com status e referência cruzada                 |
 | Justificações documentadas para riscos aceites | Ficheiro `decisions.md` com data, autor, razão de aceitação               |
-| Rastreabilidade no backlog ou código           | Identificadores como `TM-001` ou `ACC-003` referenciados em PRs/issues |
-| Data da última revisão                         | Campo `last_reviewed` num ficheiro `threat-model.yml`                     |
+| Rastreabilidade no backlog ou código           | Identificadores como `THREAT-001` ou `ACC-003` referenciados em PRs/issues |
+| Data da última revisão                         | Campos `last_reviewed` e `last_trigger` num ficheiro `threat-model.yml`   |
 
 ---
 
@@ -58,7 +58,7 @@ A pipeline de CI/CD deve verificar não apenas a presença de ficheiros, mas tam
 | Ficheiros principais existem (`dfd`, `threats.yaml`, `mitigations`) | ☑️         |
 | Ficheiro `mitigations.md` ou `yaml` tem estado definido por threat  | ☑️         |
 | `decisions.md` documenta riscos aceites com data + justificação     | ☑️         |
-| Commits ou issues referenciam ameaças (`TM-001`, etc.)              | ☑️         |
+| Commits ou issues referenciam ameaças (`THREAT-001`, etc.)          | ☑️         |
 | Modelo revisto dentro da cadência da Política 08 e ≤ 30 dias após a última alteração arquitectural | ☑️         |
 
 ---
@@ -89,7 +89,7 @@ A pipeline de CI/CD deve verificar não apenas a presença de ficheiros, mas tam
 ### Validação de referências cruzadas: {#validação-de-referências-cruzadas}
 
 ```bash
-grep -E 'TM-[0-9]{3}' threat-model/mitigations.md \
+grep -oE 'THREAT-[0-9]{3}' threat-model/mitigations.md | sort -u \
   | while read threat_id; do
     git log --oneline | grep "$threat_id" || echo "❌ Threat $threat_id sem commit associado"
   done
@@ -98,9 +98,13 @@ grep -E 'TM-[0-9]{3}' threat-model/mitigations.md \
 ### Verificar última revisão: {#verificar-última-revisão}
 
 ```bash
+# Datas em formato ISO (AAAA-MM-DD), que se comparam como texto.
 REVIEWED=$(yq '.last_reviewed' threat-model/threat-model.yml)
-if [ "$REVIEWED" < "$(date -d '30 days ago' +%F)" ]; then
-  echo "❌ Threat model desatualizado"; exit 1;
+TRIGGER=$(yq '.last_trigger' threat-model/threat-model.yml)   # último trigger de mudança (THR-006)
+LIMITE=$(date -d '30 days ago' +%F)
+# Falha se o último trigger tem mais de 30 dias e o modelo não foi revisto depois dele.
+if [[ "$REVIEWED" < "$TRIGGER" && "$TRIGGER" < "$LIMITE" ]]; then
+  echo "❌ Threat model não revisto nos 30 dias após o último trigger"; exit 1;
 fi
 ```
 
@@ -117,12 +121,12 @@ fi
 | Exportar dados via API                  | JSON/YAML para integração com CI/CD                   |
 | Criar tickets em Jira / ADO             | Integração com fluxos de backlog                      |
 
-### 🧲 O que ainda precisa ser verificado no CI/CD: {#-o-que-ainda-precisa-ser-verificado-no-cicd}
+### 🧲 O que ainda tem de ser verificado no CI/CD {#-o-que-ainda-precisa-ser-verificado-no-cicd}
 
 | Validação necessária                         | Como fazer                                                 |
 | -------------------------------------------- | ---------------------------------------------------------- |
 | As ameaças exportadas têm controlo aplicado? | Scripts cruzam IDs com código, PRs ou testes               |
-| As justificativas estão documentadas?        | `decisions.md` extraído do IriusRisk ou mantido localmente |
+| As justificações estão documentadas?         | `decisions.md` extraído do IriusRisk ou mantido localmente |
 | A revisão foi recente?                       | Verificar metadados ou sincronização com API               |
 
 ---
@@ -141,7 +145,7 @@ fi
 
 ## ✅ Boas práticas {#-boas-práticas}
 
-- Tratar threat modeling como **artefacto obrigatório e verificável**;
+- Tratar o threat modeling, em L2 e L3, como **artefacto obrigatório e verificável**;
 - Garantir rastreabilidade entre ameaça, controlo, requisito e backlog;
 - Automatizar validações de frescura e cobertura na pipeline;
 - Integrar resultados com ferramentas de gestão de risco (ex: IriusRisk);
@@ -149,14 +153,6 @@ fi
 
 ---
 
-## 🛍️ Considerações finais {#️-considerações-finais}
+## Considerações finais {#️-considerações-finais}
 
-O objetivo do CI/CD não é apenas **detetar a presença do modelo**, mas **confirmar o seu impacto real no projeto**.
-Este impacto manifesta-se em:
-
-- Decisões documentadas;
-- Mitigações implementadas;
-- Requisitos derivados;
-- Riscos aceites com responsabilidade.
-
-> Esta abordagem reforça a rastreabilidade e dá evidência concreta do cumprimento de *Security by Design* com Threat Modeling.
+Além de detetar a presença do modelo, o CI/CD verifica o efeito que ele teve no projeto: decisões documentadas, mitigações implementadas, requisitos derivados e riscos aceites com responsável identificado.

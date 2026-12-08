@@ -11,7 +11,7 @@ sidebar_position: 30
 
 Este anexo apresenta práticas de segurança reforçadas aplicáveis a contextos com requisitos elevados de maturidade, conformidade regulatória exigente (ex: NIS2, CRA, ISO 27001) ou aplicações críticas (ex: finanças, infraestruturas, defesa).
 
-> 📌 Estas recomendações não substituem os controlos principais, mas aumentam significativamente a visibilidade, confiabilidade e resiliência da cadeia de fornecimento.
+> 📌 Estas recomendações complementam os controlos principais, sem os substituir, e aumentam a visibilidade, a fiabilidade e a resiliência da cadeia de fornecimento.
 
 ---
 
@@ -57,7 +57,7 @@ Este anexo apresenta práticas de segurança reforçadas aplicáveis a contextos
 
 ## 🧼 5. Remoção sistemática de código não utilizado (dependency hygiene) {#-5-remoção-sistemática-de-código-não-utilizado-dependency-hygiene}
 
-- Verificação periódica de pacotes não utilizados (ex: `depcheck`, `pip-check`, `npm-prune`)
+- Verificação periódica de pacotes não utilizados (ex: `depcheck`, `pip-check`, `npm prune`)
 - Foco em reduzir a superfície de ataque associada a código morto
 - Processo de aprovação reversa: tudo o que não for explicitamente necessário é removido
 
@@ -119,7 +119,7 @@ Este anexo apresenta práticas de segurança reforçadas aplicáveis a contextos
 - Automatizar bloqueios baseados em `exploit-in-the-wild` ou `CVSS > threshold`
 - Integrar enriquecimento no pipeline CI/CD antes de aprovação de build
 
-> Aumenta a capacidade de **resposta proativa a exploits em circulação**, complementando o SCA tradicional.
+> O enriquecimento complementa o SCA tradicional e permite responder antes a exploits em circulação.
 
 ---
 
@@ -135,7 +135,7 @@ Este anexo apresenta práticas de segurança reforçadas aplicáveis a contextos
   - Verificação multi-equipa
   - Atualização prioritária forçada
 
-> Permite gerir risco não só por vulnerabilidade, mas pelo **impacto sistémico de cada dependência**.
+> Esta análise permite gerir o risco também pelo impacto sistémico de cada dependência, além da vulnerabilidade individual.
 
 ## 🔗 Ligações com outras práticas reforçadas {#-ligações-com-outras-práticas-reforçadas}
 
@@ -147,4 +147,4 @@ Este anexo apresenta práticas de segurança reforçadas aplicáveis a contextos
 
 ---
 
-> 🧭 Estas recomendações devem ser aplicadas de forma gradual e proporcional à criticidade do sistema. Em ambientes L3, pelo menos 2 destas práticas devem ser adotadas como baseline de maturidade elevada.
+> 🧭 Estas recomendações aplicam-se de forma gradual e proporcional à criticidade do sistema. São facultativas em todos os níveis; o mínimo de cada nível está no catálogo de requisitos do capítulo.

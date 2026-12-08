@@ -8,20 +8,20 @@ tags: [tipo:anexo, grupo:execucao, tema:feature-flags, toggles, deploy, rastreab
 
 # Utilização Segura de Feature Flags e Toggles
 
-## 🌟 Objetivo {#-objetivo}
+## Objetivo {#-objetivo}
 
-Estabelecer boas práticas para a utilização segura de **feature flags** (ou toggles), com foco em:
+Estabelecer boas práticas para a utilização segura de feature flags (ou toggles), com foco em:
 
 - Minimizar risco de falhas em produção;
 - Permitir entregas progressivas e reversíveis;
-- Reforçar a rastreabilidade, governança e validação formal;
+- Reforçar a rastreabilidade, a governação e a validação formal;
 - Prevenir abusos ou comportamentos não controlados no runtime.
 
 ---
 
 ## 🧬 O que são Feature Flags {#-o-que-são-feature-flags}
 
-Feature flags são mecanismos que permitem ativar ou desativar funcionalidades **sem novo deploy**, com base em regras de configuração. São amplamente usados para:
+Feature flags são mecanismos que permitem ativar ou desativar funcionalidades sem novo deploy, com base em regras de configuração. Usam-se para:
 
 - Progressive delivery;
 - Canary releases;
@@ -46,8 +46,8 @@ Feature flags são mecanismos que permitem ativar ou desativar funcionalidades *
 ### 🔐 Segurança e isolamento {#-segurança-e-isolamento}
 
 - Nunca usar toggles como substituto de controlo de acesso;
-- Avaliar toggles no **backend** - não apenas no frontend;
-- Evitar **toggles client-side** para lógica sensível;
+- Avaliar toggles no backend, e não só no frontend;
+- Evitar toggles client-side para lógica sensível;
 - Garantir que todos os caminhos lógicos associados são testáveis.
 
 ### 🛡️ Rastreabilidade e metadata {#️-rastreabilidade-e-metadata}
@@ -76,7 +76,7 @@ description: Ativa logging estendido para debugging
 owner: equipa-devsecops
 enabled_by_default: false
 scope: ["staging", "grupo-beta"]
-expires_after: 2025-12-01
+expires_after: 2027-03-01
 justification: Necessário para investigação de comportamento anómalo
 ```
 
@@ -96,7 +96,7 @@ justification: Necessário para investigação de comportamento anómalo
 
 ## ✅ Boas práticas {#-boas-práticas}
 
-- Definir **SLA de revisão periódica** (ex: todos os toggles revistos mensalmente);
+- Definir um SLA de revisão periódica (ex: todos os toggles revistos mensalmente);
 - Alertar para toggles ativos há mais de 60 dias;
 - Bloquear merges de código com toggles sem metadata;
 - Validar caminhos alternativos (com e sem toggle ativo);
@@ -106,7 +106,7 @@ justification: Necessário para investigação de comportamento anómalo
 
 ## 🧰 Ferramentas de suporte {#-ferramentas-de-suporte}
 
-| Ferramenta         | Tipo                  | Notas                                     |
+| Exemplo de ferramenta | Tipo               | Notas                                     |
 |--------------------|-----------------------|-------------------------------------------|
 | **LaunchDarkly**   | SaaS                  | Dashboards, SDKs multi-linguagem          |
 | **Unleash**        | Open Source / SaaS    | Self-hosted, estratégia de rollout        |
@@ -119,13 +119,12 @@ justification: Necessário para investigação de comportamento anómalo
 
 | Documento / Capítulo              | Relação com este tema                             |
 |-----------------------------------|---------------------------------------------------|
-| Cap. 01 - Gestão de Risco         | Avaliação de risco associada a toggles            |
+| Cap. 01 - Classificação da Criticidade Aplicacional | Avaliação de risco associada a toggles            |
 | Cap. 06 - Desenvolvimento Seguro  | Testabilidade de caminhos condicionais            |
 | Cap. 10 - Testes de Segurança     | Testes A/B, falhas induzidas e fallback           |
-| Cap. 11 - Deploy Seguro           | Toggles como mecanismo de controle de execução    |
+| Cap. 11 - Deploy Seguro           | Toggles como mecanismo de controlo de execução    |
 | Cap. 12 - Monitorização           | Observação ativa de comportamentos com toggles    |
 
 ---
 
-> 🌟 Toggles são poderosos - mas só quando usados com disciplina, controlo e rastreabilidade.  
-> Devem ser tratados como **ativos críticos de runtime**, com implicações diretas na segurança e no risco operacional.
+Os toggles devem ser tratados como ativos críticos de runtime, porque têm implicações diretas na segurança e no risco operacional.

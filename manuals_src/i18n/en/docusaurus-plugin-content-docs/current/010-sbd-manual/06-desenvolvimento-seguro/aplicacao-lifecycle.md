@@ -7,31 +7,28 @@ genia: us-format-normalization
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/06-desenvolvimento-seguro/aplicacao-lifecycle.md
-  source_sha256: d136e140ca12221d36fade9dbb3767043f3afe099eb32d79a0abb9de7a59308f
-  source_commit: 81ac233344eb044723fc8f3b84dd0c47b4b3028e
-  target_sha256: 9947f2826efd590f37111515a86678ee5011de6da36b458f6e47f6d14371825c
+  source_sha256: fabbf41addad729ddade8172179e7b0f83b000ec289f9abee905547d717330ae
+  source_commit: 49cc00e9ef1910f2a097a789898bb96ec7b30f99
+  target_sha256: 004d2bb6ed0108761baae1028a4d9b4ee3c890967332e239a0ad07c11bb248bf
   engine: claude-opus-5-5
-  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, audit_trail, chapter_role, como_fazer, cra_support_period, cycle_iteration, discipline, eu_placing_on_market, eu_startups, framework_source_corpus, lifecycle_phase, mapping, practitioner_manual, provenance, requirement_runtime, risk_level, role_tech_lead, sbdtoe_sbd, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 02780acf6c9375a5023b945133fc0a158f822c2702f3cdbd93b5718e67e49a3a
-  translated_at: 2026-12-07T13:20:40Z
-  stamped_at: 2026-12-07T13:20:40Z
+  translated_at: 2026-12-08T12:46:11Z
+  stamped_at: 2026-12-08T12:46:11Z
   reviewed_by: null
 ---
 
 # Applying in the Lifecycle - Secure Development
 
-Secure development is neither a theoretical exercise nor a vague “good practice”: it requires consistent application in every phase of the software lifecycle.  
-This document shows **how to turn the chapter's prescriptions into daily practice**, detailing when to apply them, who carries them out, which user stories must enter the backlog and which evidence enables audit and governance.  
-The goal is simple but ambitious: to make secure development a measurable, traceable habit and an intrinsic part of product quality.
+Secure development requires consistent application in every phase of the software lifecycle. This document shows how the chapter's prescriptions translate into daily practice: when to apply them, who carries them out, which user stories enter the backlog and which evidence enables audit and governance. The goal is for secure development to be a measurable and traceable habit, part of product quality.
 
 ---
 
 ## 🧭 When to apply {#-quando-aplicar}
 
-Security accompanies the project from the outset and cannot be relegated to the final phases.  
-The following table shows **at which concrete moments of the SDLC** each practice must be applied and the action expected at each of them.
+Security accompanies the project from the outset, and not only in the final phases. The following table shows at which moments of the SDLC each practice must be applied and the action expected at each of them.
 
 | SDLC Phase          | Specific moment                          | Expected action                                       |
 |-----------------------|----------------------------------------------|-----------------------------------------------------|
@@ -46,8 +43,7 @@ The following table shows **at which concrete moments of the SDLC** each practic
 
 ## 🧱 Secure development gates (proposed → reviewed → validated → accepted) {#-gates-de-desenvolvimento-seguro-proposto--revisto--validado--aceite}
 
-To scale in delivery frequency and diversity of contributions, secure development cannot depend on “trust” in the origin of the code.  
-SbD-ToE assumes that **all code is untrusted input** until there is sufficient validation and verifiable evidence.
+With frequent deliveries and contributions from diverse origins, secure development cannot depend on “trust” in the origin of the code. SbD-ToE treats all code as untrusted input until there is sufficient validation and verifiable evidence.
 
 For this reason, code acceptance must be treated as a process with explicit states:
 
@@ -56,13 +52,13 @@ For this reason, code acceptance must be treated as a process with explicit stat
 - **Validated**: empirical validation completed (tests + relevant automated validations).  
 - **Accepted**: explicit decision to incorporate, assigned to an identifiable role, with recorded evidence.
 
-These states are not “bureaucracy”; they are practical mechanisms for reducing the risk introduced by the development process.
+These states are practical mechanisms for reducing the risk introduced by the development process.
 
 | Gate | Entry state | Mandatory action | Minimum evidence | Responsible role |
 |-----|-------------------|------------------|------------------|------------------|
 | G1 | Proposed | Structured human review with a checklist | Approval recorded in the PR + checklist | **Scrum Master / Team Lead** (with execution by **Developer** / **Quality Assurance (QA)**) |
 | G2 | Reviewed | Automated technical validation | CI/CD reports + logs + tests | **DevOps / SRE** + **Developer** |
-| G3 | Validated | Final acceptance decision | Final approval + reference to exceptions | **Scrum Master / Team Lead** (L1) · **AppSec Engineer** (L2/L3) · **Executive Management** (L3 when applicable) |
+| G3 | Validated | Final acceptance decision | Final approval + reference to exceptions | **Tech Lead** (L1) · **AppSec Engineer** (L2/L3) · **Executive Management** (L3 when applicable) |
 
 > Failing a gate implies correction or rejection.  
 > A PR must not be “accepted” without passing through G1–G3 with evidence.
@@ -73,21 +69,20 @@ These states are not “bureaucracy”; they are practical mechanisms for reduci
 
 ## 👥 Who carries out each action {#-quem-executa-cada-ação}
 
-Security in development is a **collective effort**: different roles contribute in complementary ways, forming a chain of trust.  
-The following table sets out these responsibilities, using **only the roles defined in SbD-ToE**.
+Several roles contribute to security in development, in complementary ways. The following table sets out these responsibilities, using only the roles defined in SbD-ToE.
 
 | Role (SbD-ToE) | Key responsibilities |
 |---|---|
 | **Developer** | Apply guidelines, linters and local validations; record deviations and propose *tailoring* when necessary |
 | **Quality Assurance (QA)** | Validate quality and security criteria in PRs; confirm criteria and exceptions; support evidence and traceability |
-| **Scrum Master / Team Lead** | Ensure execution of G1/G3; confirm checklists; ensure integration into the agile cycle; block merges without evidence |
+| **Scrum Master / Team Lead** | Ensure that G1 and G3 are carried out; confirm checklists; ensure integration into the agile cycle; block merges without evidence |
+| **Tech Lead** | Give final PR acceptance at L1 (G3); review PRs with GenAI output (Policy 16 §10); validate new dependencies; give final release approval at L1 (Policy 26 §4.1); ensure the independent review of PRs written by agents (US-18) |
 | **DevOps / SRE** | Automate linters/SAST; version and distribute organisational *rulesets*; apply enforcement and *quality gates* in pipelines |
 | **AppSec Engineer** | Define minimum criteria; approve exceptions; validate critical dependencies; map requirements and findings to OWASP/ASVS/CWE; define L1–L3 profiles |
 | **Software Architects** | Define standards per stack, structural decisions and baseline guidelines; approve the technical curation of guidelines/rulesets; ensure architectural consistency |
 | **Product Owner (PO)** | Prioritise work (including debt and exceptions); ensure that security requirements enter the backlog and are accepted with objective criteria |
 
-> Note: tools may support and automate, but **they do not assume responsibility**.  
-> Responsibility for accepting code is always assigned to identifiable human roles.
+> Note: tools may support and automate, and responsibility for accepting code is always assigned to identifiable human roles.
 
 ---
 
@@ -96,16 +91,16 @@ The following table sets out these responsibilities, using **only the roles defi
 ### US-01 - Secure Development Guidelines {#us-01---guidelines-de-desenvolvimento-seguro}
 
 **Context.**  
-Clear guidelines, versioned per *stack*, avoid ad-hoc decisions and ensure consistency. More than a static document, they are a **living mechanism** of governance: updated, reviewed and applied daily. The existence of *rulesets* derived from linters and automated analysers, with documented *tailoring*, significantly reduces the risks of subjective interpretation.
+Clear guidelines, versioned per *stack*, avoid ad-hoc decisions and ensure consistency. They work as a governance mechanism, updated, reviewed and applied day to day. The existence of *rulesets* derived from linters and automated analysers, with documented *tailoring*, significantly reduces the risks of subjective interpretation.
 
 :::userstory
 **Story.**   
 As a **Developer**, I want to apply the approved secure code guidelines, so that consistency is ensured and vulnerabilities are reduced from the start.
 
 **Acceptance criteria (BDD).**
-- **Given** that I start development on a defined *stack*  
-  **When** I consult the approved guidelines  
-  **Then** I apply the mandatory minimum rules and record any justified deviation
+- **Given** that the team starts development on a defined *stack*  
+  **When** the Developer consults the approved guidelines  
+  **Then** they apply the mandatory minimum rules and record any justified deviation
 
 **Checklist.**
 - [ ] `guidelines-stack.md` referenced in the project README  
@@ -140,11 +135,11 @@ As a **Developer**, I want to apply the approved secure code guidelines, so that
 ### US-02 - Secure Code Review {#us-02---revisão-de-código-segura}
 
 **Context.**  
-Code reviews are not only a quality practice but a **security control point**. When systematised with a checklist, they prevent vulnerabilities, promote knowledge sharing and create a formal record of compliance.
+Code review is also a security control point. When systematised with a checklist, reviews prevent vulnerabilities, promote knowledge sharing and create a formal record of compliance.
 
 :::userstory
 **Story.**   
-As a **Scrum Master / Team Lead**, I want to ensure that every PR is reviewed with a mandatory security checklist, so that vulnerabilities are prevented and a record of compliance is kept.
+As a **Scrum Master / Team Lead**, I want to ensure that every PR covered by Policy 15 §2 is reviewed with a security checklist, so that vulnerabilities are prevented and a record of compliance is kept.
 
 *(Carried out by: **Developer** / **Quality Assurance (QA)** under the governance of the **Scrum Master / Team Lead**)*
 
@@ -168,9 +163,9 @@ As a **Scrum Master / Team Lead**, I want to ensure that every PR is reviewed wi
 **Proportionality by risk.**
 | Level | Mandatory? | Adjustments |
 |-------|--------------|---------|
-| L1    | Yes          | Basic checklist |
-| L2    | Yes          | Complete checklist + dual review |
-| L3    | Yes          | Dedicated security-focused review (includes **AppSec Engineer** when applicable) |
+| L1    | Yes          | Checklist mandatory for changes in the sensitive classes (`DEV-004`); for the remaining business logic, review recommended (Policy 15 §2) |
+| L2    | Yes          | Complete checklist and one reviewer on every PR; **AppSec Engineer** for the sensitive classes |
+| L3    | Yes          | Two reviewers, with a review dedicated to security; **AppSec Engineer** for the sensitive classes |
 
 **Integration into the SDLC.**
 | Phase              | Trigger  | Responsible                                                     | SLA          |
@@ -225,7 +220,7 @@ The approval of the dependency follows [05-US-01](/sbd-toe/sbd-manual/dependenci
 ### US-04 - Automation in CI/CD (Linters & SAST) {#us-04---automatização-em-cicd-linters--sast}
 
 **Context.**  
-Automating validations in CI/CD pipelines ensures consistency, speeds up the detection of flaws and creates continuous evidence. Automating means **removing the human factor of distraction or forgetfulness** from repetitive controls.
+Automating validations in CI/CD pipelines ensures consistency, speeds up the detection of flaws and creates continuous evidence. Automation removes distraction and forgetfulness from repetitive controls.
 
 :::userstory
 **Story.**   
@@ -268,16 +263,16 @@ As **DevOps / SRE**, I want to integrate linters and SAST into the pipeline, so 
 ### US-05 - Management of Technical Exceptions {#us-05---gestão-de-exceções-técnicas}
 
 **Context.**  
-Not every control can always be applied in good time. Dealing with technical exceptions is inevitable - but if they are not **formally recorded, approved and temporary**, they become risk debt and create persistent vulnerabilities.
+Not every control can always be applied in good time, and so there are technical exceptions. If they are not formally recorded, approved and temporary, they become risk debt and create persistent vulnerabilities.
 
 :::userstory
 **Story.**   
-As an **AppSec Engineer**, I want to record and approve technical exceptions, so that traceability, mitigation and future review are ensured.
+As an **AppSec Engineer**, I want technical exceptions to be recorded and approved by the approval authority of Policy 05 §6, so that traceability, mitigation and future review are ensured.
 
 **Acceptance criteria (BDD).**
 - **Given** that an exception is requested  
-  **When** I assess the proposed justification and mitigation  
-  **Then** I approve or reject it and set an expiry date
+  **When** the approver at the authority level of Policy 05 §6 assesses the proposed justification and mitigation  
+  **Then** they approve or reject the exception and set the expiry date, within the TTL of Policy 05 §7
 
 **Checklist.**
 - [ ] Exception recorded in `excecoes-seguranca.md`  
@@ -305,7 +300,7 @@ Specifics: [Exceptions and justifications](/sbd-toe/sbd-manual/desenvolvimento-s
 **Proportionality by risk.**
 | Level | Mandatory? | Adjustments |
 |-------|--------------|---------|
-| L1    | Yes          | Simple and rare exceptions |
+| L1    | Yes          | One-line record with owner, justification, a deadline of at most 90 days and the approver at the authority level of Policy 05 §6 (`DEV-005`) |
 | L2    | Yes          | Revalidation per sprint |
 | L3    | Yes          | Executive approval + compensating plan |
 
@@ -322,26 +317,25 @@ Specifics: [Exceptions and justifications](/sbd-toe/sbd-manual/desenvolvimento-s
 ### US-06 - Validated Use of GenAI {#us-06---uso-validado-de-genia}
 
 **Context.**  
-Generative AI tools (GenAI) speed up code writing, but they can introduce **vulnerabilities, licence violations and misalignment with mandatory technical rules**.  
-Their use must be traceable, validated and always subject to human technical review.  
+Generative AI tools (GenAI) speed up code writing, but they can introduce vulnerabilities, licence violations and misalignment with mandatory technical rules. Their use must be traceable, validated and always subject to human technical review.  
 Review of every PR applies under appetite AP1; with appetite AP2 or AP3 declared and its preparation, it is done by sampling and by exception or by independent verification, outside the sensitive classes ([«Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-regras)).  
-The review belongs to the Tech Lead, to whom Policy 16 §10 assigns the review of PRs with GenAI output. 02-US-14 (Ch. 02) refers here.
+Whoever submits always reviews the output before submitting, at any level. Code review focused on GenAI output belongs to the Tech Lead, to whom Policy 16 §10 assigns it, and Policy 16 §4 makes it recommended at L1, mandatory at L2 and mandatory with AppSec at L3. 02-US-14 (Ch. 02) refers here.
 
 :::userstory
 **Story.**   
 As a **Developer**, with review by the **Tech Lead**, I want to use generative AI with mandatory human review, SAST/SCA gates and explicit technical constraints, so that productivity is accelerated without compromising security.
 
 **Acceptance criteria (BDD).**
-- **Given** that I generate code, configuration or tests with an automated assistant (including GenAI)  
-  **When** I submit the PR  
-  **Then** it is only accepted after recorded human review and the SAST/SCA gates, from L1 onwards
-- **Given** that I generate code with GenAI  
-  **When** I submit it for review  
-  **Then** it is only accepted if it complies with the guidelines, the project's technical constraints and licensing
+- **Given** that a Developer generates code, configuration or tests with an automated assistant (including GenAI)  
+  **When** they submit the PR  
+  **Then** the PR is only accepted after the recorded review by whoever submits it, at any level, and the SAST/SCA gates; at L2 and L3, also after review by another person (`IDE-003`)
+- **Given** that a Developer generates code with GenAI  
+  **When** they submit it for review  
+  **Then** the code is only accepted if it complies with the guidelines, the project's technical constraints and licensing
 - And the PR does not progress without evidence of human review (G1) and validation (G2)
 
 **Checklist.**
-- [ ] Human technical review applied and approved before the merge (by **Developer**, with review by the **Tech Lead** and escalation to **AppSec Engineer** when applicable), from L1 onwards  
+- [ ] Human technical review of the output by the **Developer** who submits it, from L1 onwards; review focused on GenAI output by the **Tech Lead**, recommended at L1 and mandatory from L2 onwards, with the **AppSec Engineer** at L3 (Policy 16 §4)  
 - [ ] SAST/SCA gates executed, in accordance with Policy 17 §4.1, from L1 onwards  
 - [ ] Use recorded in `uso-genia.md` or in the PR (optional at L1; mandatory from L2 onwards)  
 - [ ] Technical constraints versioned and applicable to the project (`constrangimentos-dev.md`) (recommended at L1; mandatory from L2 onwards)  
@@ -359,8 +353,8 @@ As a **Developer**, with review by the **Tech Lead**, I want to use generative A
 **Proportionality by risk.**
 | Level | Mandatory? | Adjustments |
 |-------|--------------|---------|
-| L1    | Yes          | Human review + SAST/SCA gates; recording of use optional; licence and constraints recommended |
-| L2    | Yes          | Same as L1 + recording of use, licence check and constraints mandatory |
+| L1    | Yes          | Review by whoever submits + SAST/SCA gates; recording of use optional; licence and constraints recommended |
+| L2    | Yes          | Same as L1 + review by another person (`IDE-003`), recording of use, licence check and constraints mandatory |
 | L3    | Yes          | Same as L2 + formal review with AppSec Engineer + additional validations + reinforced evidence |
 
 **Integration into the SDLC.**
@@ -376,8 +370,7 @@ As a **Developer**, with review by the **Tech Lead**, I want to use generative A
 ### US-07 - Governance and Curation of Guidelines {#us-07---governação-e-curadoria-de-guidelines}
 
 **Context.**  
-Active governance of the guidelines ensures that they evolve with technologies and with emerging vulnerabilities.  
-Formal publication and periodic review are mechanisms of control and compliance.
+Active governance of the guidelines ensures that they evolve with technologies and with emerging vulnerabilities. Formal publication and periodic review are mechanisms of control and compliance.
 
 :::userstory
 **Story.**  
@@ -418,15 +411,15 @@ As an **AppSec Engineer**, I want to review and publish curated guidelines at th
 ### US-08 - Traceability with Security Annotations {#us-08---rastreabilidade-com-anotações-de-segurança}
 
 **Context.**  
-Security validations must be traceable back to the original requirements. Standardised annotations (`@sec:*`) in code and tests make it possible to **link implementation, requirements and audit evidence** unambiguously.
+Security validations must be traceable back to the original requirements. Standardised annotations (`@sec:*`) in code and tests make it possible to link implementation, requirements and audit evidence unambiguously.
 
 :::userstory
 **Story.**   
 As a **Developer**, I want to annotate security validations with `@sec:*`, so that end-to-end traceability up to the backlog is ensured.
 
 **Acceptance criteria (BDD).**
-- **Given** that I implement a security requirement  
-  **When** I add the `@sec:*` annotation  
+- **Given** that a Developer implements a security requirement  
+  **When** they add the `@sec:*` annotation  
   **Then** the requirement becomes traceable up to the backlog and the CI/CD reports
 
 **Checklist.**
@@ -443,8 +436,8 @@ As a **Developer**, I want to annotate security validations with `@sec:*`, so th
 **Proportionality by risk.**
 | Level | Mandatory? | Adjustments |
 |-------|--------------|---------|
-| L1    | Optional     | Only in critical modules |
-| L2    | Yes          | All security validations |
+| L1    | No          | May be applied in critical modules (`DEV-009` only at L3) |
+| L2    | Recommended  | All security validations |
 | L3    | Yes          | Annotations + automated validation |
 
 **Integration into the SDLC.**
@@ -461,7 +454,7 @@ Before each *release* there must be an objective control point that consolidates
 
 :::userstory
 **Story.**  
-As **DevOps / SRE**, I want to execute a **pre-release security gate** that aggregates all the validation evidence, so that only publications compliant with the security requirements are allowed.
+As **DevOps / SRE**, I want to execute a pre-release security gate that aggregates all the validation evidence, so that only publications compliant with the security requirements are allowed.
 
 **Acceptance criteria (BDD).**
 - **Given** that there is a candidate *release*  
@@ -474,7 +467,7 @@ As **DevOps / SRE**, I want to execute a **pre-release security gate** that aggr
 - [ ] Aggregated report attached to the *tag/release*  
 - [ ] Links to SAST, SBOM, exceptions and PR checklist  
 - [ ] Automatic blocking in the event of failure  
-- [ ] Final approval by the approval authority of Policy 26 §4.1: **Tech Lead** at L1; **Tech Lead** + **AppSec Engineer** at L2; at L3, dual approval with **Tech Lead**, **AppSec Engineer** and **Executive Management / CISO** (Security Officer or delegated CISO)
+- [ ] Final approval by the approval authority of Policy 26 §4.1: **Tech Lead** at L1; **Tech Lead** + **AppSec Engineer** at L2; at L3, approval by three roles: **Tech Lead**, **AppSec Engineer** and **CISO** (or Security Officer by delegation from the CISO)
 :::
 
 **Artefacts & evidence.** `gate-relatorio.md`, CI/CD attachments, signed *tag/release*
@@ -484,7 +477,7 @@ As **DevOps / SRE**, I want to execute a **pre-release security gate** that aggr
 |-------|---------------|---------|
 | L1 | Yes | Basic gate (SAST + SBOM + checklist) |
 | L2 | Yes | Reinforced gate with exceptions policy |
-| L3 | Yes | *Policy-as-code* and formal dual approval |
+| L3 | Yes | *Policy-as-code* and three-role approval (Policy 26 §4.1) |
 
 **Integration into the SDLC.**
 | Phase | Trigger | Responsible | SLA |
@@ -496,12 +489,11 @@ As **DevOps / SRE**, I want to execute a **pre-release security gate** that aggr
 ### US-10 - Validation Profiles by Risk Level (L1–L3) {#us-10---perfis-de-validação-por-nível-de-risco-l1l3}
 
 **Context.**  
-Proportional application of controls is essential to ensure efficiency and consistency.  
-Each application must inherit a technical validation profile compatible with its risk classification.
+Proportional application of controls ensures efficiency and consistency. Each application must inherit a technical validation profile compatible with its risk classification.
 
 :::userstory
 **Story.**  
-As an **AppSec Engineer**, I want to define and apply **L1–L3 validation profiles** that determine rules, limits and *quality gates* appropriate to the risk, so that execution and audit are standardised.
+As an **AppSec Engineer**, I want to define and apply L1–L3 validation profiles that determine rules, limits and *quality gates* appropriate to the risk, so that execution and audit are standardised.
 
 **Acceptance criteria (BDD).**
 - **Given** that the application has an L1/L2/L3 classification  
@@ -521,8 +513,8 @@ As an **AppSec Engineer**, I want to define and apply **L1–L3 validation profi
 **Proportionality.**
 | Level | Mandatory? | Adjustments |
 |-------|---------------|---------|
-| L1 | Yes | Profile with linters + light SAST + basic checklist |
-| L2 | Yes | Profile with full SAST + thresholds + dual review when applicable |
+| L1 | Yes | Profile with linters + SAST with High/Critical blocking (`DEV-003`) + checklist for the sensitive classes |
+| L2 | Yes | Profile with full SAST + thresholds + review by one reviewer (Policy 15 §2) |
 | L3 | Yes | Profile with *policy-as-code* + reinforced gates + auditable retention |
 
 **Integration into the SDLC.**
@@ -535,12 +527,11 @@ As an **AppSec Engineer**, I want to define and apply **L1–L3 validation profi
 ### US-11 - Central Archive of Validation Evidence {#us-11---arquivo-central-de-evidências-de-validação}
 
 **Context.**  
-Controlled retention of evidence is an audit and compliance requirement.  
-Proof of the execution of controls must be exported and archived in a secure, immutable and auditable way.
+Controlled retention of evidence is an audit and compliance requirement. Proof of the execution of controls must be exported and archived in a secure, immutable and auditable way.
 
 :::userstory
 **Story.**  
-As **Quality Assurance (QA)** and **DevOps / SRE**, I want to **centrally archive all validation evidence** (SAST reports, SBOM, exceptions, `@sec:*`), so that traceability and compliance with audit requirements are ensured.
+As **Quality Assurance (QA)** and **DevOps / SRE**, I want to centrally archive all validation evidence (SAST reports, SBOM, exceptions, `@sec:*`), so that traceability and compliance with audit requirements are ensured.
 
 **Acceptance criteria (BDD).**
 - **Given** that the pipeline executes validations  
@@ -577,16 +568,16 @@ As **Quality Assurance (QA)** and **DevOps / SRE**, I want to **centrally archiv
 ### US-12 - Mandatory Local Validations (Pre-commit) {#us-12---validações-locais-obrigatórias-pre-commit}
 
 **Context.**  
-Validations executed locally before any push shorten feedback cycles, increase code consistency and reduce the load on the pipeline. Git hooks and local linters are the first line of defence.
+Validations executed locally before any push shorten feedback cycles, increase code consistency and reduce the load on the pipeline. Git hooks and local linters are the first controls to run.
 
 :::userstory
 **Story.**  
-As a **Developer**, I want to run **linters and security validations locally** before committing, so that trivial errors and easily correctable vulnerabilities are detected without depending on the CI/CD pipeline.
+As a **Developer**, I want to run linters and security validations locally before committing, so that trivial errors and easily correctable vulnerabilities are detected without depending on the CI/CD pipeline.
 
 **Acceptance criteria (BDD).**
-- **Given** that I use an IDE or terminal in the project  
-  **When** I run `make lint` or the pre-commit hook (automatic)  
-  **Then** I receive immediate feedback on linting errors and locally detectable vulnerabilities  
+- **Given** that a Developer uses an IDE or terminal in the project  
+  **When** they run `make lint` or the pre-commit hook runs automatically  
+  **Then** they receive immediate feedback on linting errors and locally detectable vulnerabilities  
 - And critical failures block the commit
 
 **Checklist.**
@@ -628,7 +619,7 @@ Insecure code patterns (eval, SQL concatenation, *hardcoded secrets*, XSS, etc.)
 
 :::userstory
 **Story.**  
-As an **AppSec Engineer**, I want the pipeline to **automatically detect dangerous patterns** (eval, innerHTML without sanitisation, SQL concatenation, secrets, etc.) and block the build, with an educational message and a link to fix it.
+As an **AppSec Engineer**, I want the pipeline to automatically detect dangerous patterns (eval, innerHTML without sanitisation, SQL concatenation, secrets, etc.) and block the build, with an educational message and a link to fix it.
 
 **Acceptance criteria (BDD).**
 - **Given** that a PR introduces a dangerous code pattern  
@@ -640,7 +631,7 @@ As an **AppSec Engineer**, I want the pipeline to **automatically detect dangero
 - [ ] SAST/Semgrep rules configured for dangerous patterns per stack (Python, JS, Java, etc.)  
 - [ ] Educational error messages with insecure vs. secure examples  
 - [ ] Cross-reference with Ch. 06, addon 01 (Good Practices) and with OWASP/CWE  
-- [ ] Clear severity scale: **critical** (eval, exec), **high** (SQL concat, XSS), **medium** (hardcoded secrets)  
+- [ ] Clear severity scale: **critical** (eval, exec), **high** (SQL concat, XSS); *hardcoded* secrets always block, whatever the severity (Policy 17 §4.1)  
 - [ ] PR template with "How to fix this pattern" per category  
 - [ ] Metrics of detections and resolutions reported on a dashboard
 :::
@@ -652,14 +643,14 @@ As an **AppSec Engineer**, I want the pipeline to **automatically detect dangero
 **Proportionality.**
 | Level | Mandatory? | Adjustments |
 |-------|---------------|---------|
-| L1 | Yes | Detection of **critical** and **high** patterns (eval, exec, SQL, XSS) |
-| L2 | Yes | Expanded detection (**critical** + **high**: SQL, XSS) |
-| L3 | Yes | Complete detection + context and educational reinforcement |
+| L1 | Yes | Detection and blocking of critical and high patterns (eval, exec, SQL, XSS) and of any *hardcoded* secret |
+| L2 | Yes | As L1, with rules expanded per stack |
+| L3 | Yes | Complete detection, with blocking from medium upwards (Policy 17 §4.1), context and educational reinforcement |
 
 **Integration into the SDLC.**
 | Phase              | Trigger                  | Responsible                         | SLA |
 |-------------------|--------------------------|--------------------------------------|-----|
-| CI/CD (Analysis)  | PR opened or commit on dev | **DevOps / SRE** + **AppSec Engineer** | Every build (~5–10 min) |
+| CI/CD (Analysis)  | PR opened or commit on dev | **DevOps / SRE** + **AppSec Engineer** | On every build |
 
 **Useful links.**
 - US-01, addon 01 (Code Good Practices)
@@ -676,12 +667,12 @@ Continuous security metrics (linter coverage, active exceptions, resolved findin
 
 :::userstory
 **Story.**  
-As a **Scrum Master / Team Lead** and an **AppSec Engineer**, I want to **view a dashboard of security metrics** (SAST coverage, active/expired exceptions, resolved findings, compliance per level L1–L3) for informed decision-making and rapid corrective action.
+As a **Scrum Master / Team Lead** and an **AppSec Engineer**, I want to view a dashboard of security metrics (SAST coverage, active/expired exceptions, resolved findings, compliance per level L1–L3) for informed decision-making and rapid corrective action.
 
 **Acceptance criteria (BDD).**
 - **Given** that multiple releases and sprints are under way  
-  **When** I access the compliance dashboard  
-  **Then** I view: the compliance trend, pending exceptions, recommended actions  
+  **When** the team accesses the compliance dashboard  
+  **Then** the dashboard shows the compliance trend, the pending exceptions and the recommended actions  
 - And I receive automatic alerts for critical deviations (e.g.: an expired exception without reassessment)
 
 **Checklist.**
@@ -719,9 +710,7 @@ As a **Scrum Master / Team Lead** and an **AppSec Engineer**, I want to **view a
 
 ### US-15 - GenAI Prompts and Outputs under Code Discipline {#us-15---prompts-e-outputs-de-genai-sob-disciplina-de-código}
 
-The files that configure assistants and the outputs they return are treated as code: versioned, reviewed and validated.  
-
-**Context.** The *system prompts*, *skill files*, *agent files* and the assistants' rules and instructions files (for example, `.claude/skills/*.md`, `.cursorrules` or `.github/copilot-instructions.md`) decide what the assistant knows and which *tools* it may invoke; if they change without review, the operational behaviour changes without a trace. Symmetrically, when a model's structured output feeds a *tool call*, a record or an automated decision, its format and semantics have to be validated server-side before being consumed. Both artefacts frequently escape the discipline of *secure development*.  
+**Context.** The files that configure assistants and the outputs they return are treated as code: versioned, reviewed and validated. The *system prompts*, *skill files*, *agent files* and the assistants' rules and instructions files (for example, `.claude/skills/*.md`, `.cursorrules` or `.github/copilot-instructions.md`) decide what the assistant knows and which *tools* it may invoke; if they change without review, the operational behaviour changes without a trace. Symmetrically, when a model's structured output feeds a *tool call*, a record or an automated decision, its format and semantics have to be validated server-side before being consumed. Both artefacts frequently escape the discipline of *secure development*.  
 
 :::userstory
 **Story.**   
@@ -745,10 +734,12 @@ As an **AppSec Engineer**, I want the *prompts*, *skill files*, *agent files* an
 
 **Artefacts & evidence.** Inventory of *skill files*/*agent files*/*rules*; versioned *schemas* in the repository; *code review*, *secret scanning* and *drift detection* reports; logs with the *schema version* of failed validations.  
 
-**Proportionality L1–L3.**  
-| L1 | L2 | L3 |
-|----|----|----|
-| Versioned *prompts*/*rules* + *code review*; *schema* declared and validated server-side | + extended *secret scanning*, inventory with an *owner*, per-action semantic validation | + automatic *drift detection*, canonical *tool definitions* and schema telemetry for *post-mortem* |
+**Proportionality by risk.**
+| Level | Mandatory? | Adjustments |
+|-------|--------------|---------|
+| L1    | Yes          | Versioned *prompts*/*rules* + *code review*; *schema* declared and validated server-side |
+| L2    | Yes          | Same as L1 + extended *secret scanning*, inventory with an *owner*, per-action semantic validation |
+| L3    | Yes          | Same as L2 + automatic *drift detection*, canonical *tool definitions* and *schema* telemetry for *post-mortem* |
 
 **Integration into the SDLC.**  
 | Phase | Trigger | Responsible | SLA |
@@ -761,9 +752,7 @@ As an **AppSec Engineer**, I want the *prompts*, *skill files*, *agent files* an
 
 ### US-16 - Provenance and Quality Gate with an Approved Baseline {#us-16---proveniência-e-quality-gate-com-baseline-aprovada}
 
-The provenance of all incorporated code is identified and integration is governed by a *quality gate* with an approved *baseline* and *thresholds*.  
-
-**Context.** The risk of a contribution does not depend on its origin (human, reused or generated by GenAI), but on its understanding, validation and accountability. Code reused or adapted from an external, non-internal origin requires the same provenance identification and human review as code generated by GenAI. In parallel, the SAST gate can only be operationalised with a false-positive *baseline* approved by AppSec — without it, the noise of findings creates pressure to disable it — and integration must be governed by quality profiles with security *thresholds* versioned per risk level.  
+**Context.** The provenance of all incorporated code is identified, and integration is governed by a *quality gate* with an approved *baseline* and *thresholds*. The risk of a contribution does not depend on its origin (human, reused or generated by GenAI), but on its understanding, validation and accountability. Code reused or adapted from an external, non-internal origin requires the same provenance identification and human review as code generated by GenAI. In parallel, the SAST gate can only be operationalised with a false-positive *baseline* approved by AppSec — without it, the noise of findings creates pressure to disable it — and integration must be governed by quality profiles with security *thresholds* versioned per risk level.  
 
 :::userstory
 **Story.**   
@@ -787,10 +776,12 @@ As an **AppSec Engineer**, I want the provenance of all incorporated code to be 
 
 **Artefacts & evidence.** Provenance policy; provenance record per component; versioned false-positive *baseline*; versioned quality profiles (e.g.: *Quality Gates*); SAST reports and deviation approvals.  
 
-**Proportionality L1–L3.**  
-| L1 | L2 | L3 |
-|----|----|----|
-| Provenance flagged; SAST with an AppSec-approved baseline and High/Critical blocking | Provenance identified + human review for non-internal origin; baseline approved by AppSec + thresholds per profile | + *policy-as-code* for the gate, periodic audit of the baseline and profiles, auditable retention of deviations |
+**Proportionality by risk.**
+| Level | Mandatory? | Adjustments |
+|-------|--------------|---------|
+| L1    | Yes          | SAST with a *baseline* approved by AppSec and High/Critical blocking (`DEV-003`); flagging of provenance recommended (`DEV-006` mandatory from L2 onwards) |
+| L2    | Yes          | Provenance identified + human review for non-internal origin; *baseline* approved by AppSec + *thresholds* per profile |
+| L3    | Yes          | Same as L2 + *policy-as-code* for the gate, periodic audit of the *baseline* and of the profiles, auditable retention of deviations |
 
 **Integration into the SDLC.**  
 | Phase | Trigger | Responsible | SLA |
@@ -808,7 +799,7 @@ The security acceptance criteria of each card ([Ch. 02, US-05](/sbd-toe/sbd-manu
 
 :::userstory
 **Story.**
-As a **Scrum Master / Team Lead**, I want **the team's Definition of Done to include verifiable security criteria**, so that no item is considered done without the minimum requirements of its risk level.
+As a **Scrum Master / Team Lead**, I want the team's Definition of Done to include verifiable security criteria, so that no item is considered done without the minimum requirements of its risk level.
 
 **Acceptance criteria (BDD).**
 - **Given** that the team defines or reviews its Definition of Done
@@ -848,9 +839,7 @@ As a **Scrum Master / Team Lead**, I want **the team's Definition of Done to inc
 
 ### US-18 - Independent review of a PR written by an agent {#us-18}
 
-An agent writes fast, and a PR written by an agent always looks well written. The risk is that no one is, in fact, independent of whoever wrote it.
-
-**Context.** When an agent opens PRs (level A1 or A2), the code review rules still apply: self-review is prohibited ([Policy 15 §5.2](/sbd-toe/assets/policies/policy-revisao-codigo#52-self-review)) and whoever writes does not approve (incompatibility INC-01 of the [roles](/sbd-toe/sbd-manual/fundamentos/roles-responsabilidades/intro)). With agents, this has three practical consequences: the agent that wrote the PR neither approves nor *merges* it, and its identity does not have that permission on the protected branch; the agent's *owner* is not an independent reviewer of their agent's PRs when they are the one who requested the work; and a second agent can verify, but it does not replace the human review of appetite AP1. The volume of PRs that agents generate tires reviewers, and, to review less without losing control, the application declares appetite AP2 or AP3 with the preparation that sustains it ([automation annex, «Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite)).
+**Context.** A PR written by an agent arrives fast and tends to look well written, and the risk is that no one is, in fact, independent of whoever wrote it. When an agent opens PRs (level A1 or A2), the code review rules still apply: self-review is prohibited ([Policy 15 §5.2](/sbd-toe/assets/policies/policy-revisao-codigo#52-self-review)) and whoever writes does not approve (incompatibility INC-01 of the [roles](/sbd-toe/sbd-manual/fundamentos/roles-responsabilidades/intro)). With agents, this has three practical consequences: the agent that wrote the PR neither approves nor *merges* it, and its identity does not have that permission on the protected branch; the agent's *owner* is not an independent reviewer of their agent's PRs when they are the one who requested the work; and a second agent can verify, but it does not replace the human review of appetite AP1. The volume of PRs that agents generate tires reviewers, and, to review less without losing control, the application declares appetite AP2 or AP3 with the preparation that sustains it ([automation annex, «Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite)).
 
 :::userstory
 **Story.**
@@ -882,10 +871,12 @@ As **Tech Lead**, I want every PR written by an agent to be reviewed by someone 
 
 **Artefacts & evidence.** Configuration of branch protection and of the agent identity's permissions; PRs carrying the agent authorship mark; review record with the reviewer; under AP2/AP3, record of the sample.
 
-**Proportionality L1–L3.**
-| L1 | L2 | L3 |
-|----|----|----|
-| Mandatory when agents open PRs: branch protection and a reviewer distinct from the agent | Same + reviewer independent of whoever requested the work; verifier distinct from the author | Same + review with AppSec for the sensitive classes (Policy 15 §2) |
+**Proportionality by risk.**
+| Level | Mandatory? | Adjustments |
+|-------|--------------|---------|
+| L1    | Yes          | When agents open PRs: branch protection and a reviewer distinct from the agent |
+| L2    | Yes          | Same as L1 + reviewer independent of whoever requested the work; verifier distinct from the author |
+| L3    | Yes          | Same as L2 + review with AppSec for the sensitive classes (Policy 15 §2) |
 
 **Integration into the SDLC.**
 | Phase | Trigger | Responsible | SLA |
@@ -924,27 +915,24 @@ As **Tech Lead**, I want every PR written by an agent to be reviewed by someone 
 | Practice / Control | L1 (low) | L2 (medium) | L3 (critical) |
 |--------------------|------------|-------------|--------------|
 | Guidelines | Upstream rules | Curated per stack | Audited and *policy-as-code* |
-| Code review | Basic checklist | Dual review | Dedicated review (includes AppSec when applicable) |
+| Code review | Checklist for the sensitive classes | One reviewer (AppSec for the sensitive classes) | Two reviewers (AppSec for the sensitive classes) |
 | Dependencies | Simple validation | Formal validation | Traceable SBOM |
 | CI/CD | Security linters + SAST (High/Critical blocking) | Mandatory SAST (High/Critical blocking) | SAST + IaC/DAST + policies |
-| Exceptions | Simple record | Revalidation per sprint | Dual approval |
-| GenAI | Human review + SAST/SCA gates; optional record | + record, licences and constraints mandatory | Formal review with AppSec, licences and reinforced evidence |
+| Exceptions | One-line record, ≤ 90 days, approval authority of Policy 05 §6 | Revalidation per sprint | Executive approval + compensating plan |
+| GenAI | Review by whoever submits + SAST/SCA gates; optional record | + review by another person (`IDE-003`), record, licences and constraints mandatory | Formal review with AppSec, licences and reinforced evidence |
 | Governance | Annual curation | Quarterly | Continuous and automated |
 | Evidence | Manual export | Automatic export | Immutable and audited archive |
 | Security Gate | Basic | Complete | Reinforced and automated |
 | Local Validations (US-12) | Mandatory (local security linter) | Mandatory | Mandatory + light SAST |
-| Dangerous Patterns (US-13) | Critical + High | Critical + High | Complete + education |
+| Dangerous Patterns (US-13) | Critical + High + secrets | Critical + High + secrets | Complete (Medium+ blocking) + education |
 | Metrics & Compliance (US-14) | Recommended | With alerts | Continuous + SLA |
+| GenAI prompts and outputs (US-15) | Versioned + *code review*; *schema* validated server-side | + extended *secret scanning*, inventory with an *owner* | + *drift detection* and *schema* telemetry |
+| Provenance and quality gate (US-16) | Provenance flagged (recommended); SAST with an approved baseline | Provenance identified + human review; *thresholds* per profile | + *policy-as-code* for the gate and periodic audit |
 | Definition of Done (US-17) | Recommended: minimum requirements of the level (Ch. 02) | Recommended: minimum requirements of the level (Ch. 02) | Recommended: minimum requirements of the level (Ch. 02) |
 | PR written by an agent (US-18) | Branch protection; reviewer distinct from the agent | + reviewer independent of whoever requested the work; distinct verifier | + AppSec for the sensitive classes |
 
 ---
 
-## 🏁 Final Recommendations {#-recomendações-finais}
+## 📌 Final Recommendations {#-recomendações-finais}
 
-Secure development must be treated as a **continuous and measurable process**.  
-The *user stories* in this chapter operationalise the normative prescriptions, ensuring that each practice leaves a verifiable trail and that the degree of application is proportional to risk.  
-Integrating these actions into the backlog and the pipeline turns software security into a daily, auditable discipline.
-
-In summary: the chapter demonstrates that **secure development is the foundation on which the rest of the lifecycle rests**.  
-Without it, no subsequent practice - whether CI/CD, IaC or runtime - can offer full confidence.
+Secure development must be treated as a continuous and measurable process. The *user stories* in this chapter operationalise the normative prescriptions, so that each practice leaves a verifiable trail and the degree of application is proportional to risk. Integrated into the backlog and the pipeline, these actions turn software security into a daily, auditable discipline.

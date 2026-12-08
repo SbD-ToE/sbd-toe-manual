@@ -7,16 +7,16 @@ tags: [criptografia, ENC-003, ENC-010, primitivas, algoritmos, pós-quântica, a
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/02-requisitos-seguranca/addon/17-lista-referencia-primitivas.md
-  source_sha256: 435cf298bce4881e1e9a34c7cc33043ed37c2ca7bcdbc92de612b736ec62a42e
-  source_commit: 1859b923f6fcd88feceb1d91d9e3b07fed66d6e5
-  target_sha256: 5a6b50a58d66c87f51b4596159d6913bb8d58b63f859ff9eac199fe895d14109
+  source_sha256: a9236a75209b895340ebdb99ab96be0d48316c723c23172b6e74b9babadac049
+  source_commit: 367eca29aa7bbc98e0ff4b7997ee53696da22eb9
+  target_sha256: 8309c3ed321c2ac20dabc328874e33c90b263924ad74f75f30e6f310983b9408
   engine: claude-opus-5-5
-  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [avaliacao, framework_source_corpus, practitioner_manual, threat]
   glossary_sha256: c733945675c639721793fc7b5bb558606441e3f92459e16c1b6baf6e2bb2e09c
-  translated_at: 2026-12-07T11:27:31Z
-  stamped_at: 2026-12-07T11:27:31Z
+  translated_at: 2026-12-08T12:45:12Z
+  stamped_at: 2026-12-08T12:45:12Z
   reviewed_by: null
 ---
 
@@ -36,7 +36,7 @@ The Manual is not an authority on algorithms: this list summarises, at a given d
 
 The same primitive can be prohibited in one function and acceptable in another: for example, MD5 is no good for checking whether a file has been tampered with by someone, but it serves as a *cache* key. For each security function, the list states what is approved, what is being phased out and what is prohibited.
 
-A **security function** is one of the following:
+A security function is one of the following:
 - confidentiality;
 - integrity against an adversary;
 - authentication;
@@ -105,7 +105,7 @@ A simple model helps to think about this, Mosca's inequality:
 
 If the sum exceeds Z, the application is already late. Since nobody knows the value of Z for certain, the Manual does not fix it and uses it only to explain why migration begins before the threat exists.
 
-To make the decision workable, [`ENC-010`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc) uses a **planning horizon** instead of Z. The organisation declares its own and, if it has not declared one, the end of 2030 applies, the date the EU coordinated roadmap sets for completing the transition in high-risk use cases.
+To make the decision workable, [`ENC-010`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc) uses a planning horizon instead of Z. The organisation declares its own and, if it has not declared one, the end of 2030 applies, the date the EU coordinated roadmap sets for completing the transition in high-risk use cases.
 
 The known public milestones, as of this review:
 

@@ -21,35 +21,30 @@ Os capítulos operacionais implementam o SbD-ToE em contextos técnicos específ
 
 ## ⚠️ Nota Canónica - Infraestrutura como Processo Automatizado {#️-nota-canónica---infraestrutura-como-processo-automatizado}
 
-A infraestrutura moderna é definida, validada e aplicada através de **processos altamente automatizados**, frequentemente apoiados por mecanismos de **geração, sugestão ou normalização automática de código e configuração**.
+A infraestrutura é definida, validada e aplicada através de processos muito automatizados, frequentemente apoiados por mecanismos de geração, sugestão ou normalização automática de código e configuração. No contexto de IaC, isto introduz riscos específicos que devem ser explicitamente controlados:
 
-No contexto de IaC, esta realidade introduz riscos específicos que devem ser explicitamente controlados:
+- **Sugestão e decisão**: mecanismos automáticos podem propor alterações, e a decisão de impacto (`plan` e sobretudo `apply`) é sempre humana, rastreável e formalmente aprovada.
+- **Plausibilidade e evidência**: código aparentemente correto ou “bem explicado” não substitui evidência de execução real, nomeadamente o `plan` efetivo, diffs auditáveis e artefactos versionados.
+- **Reprodutibilidade**: a segurança do IaC exige determinismo; versões de providers, módulos, políticas e ambientes de execução devem permitir reconstrução fiel e análise retrospetiva.
+- **O contexto de infraestrutura é um ativo crítico**: templates, topologias, permissões, naming e parâmetros operacionais constituem informação sensível; qualquer dependência externa ao controlo direto da organização deve ser tratada como dependência de supply chain, com risco potencial de exfiltração.
 
-- **Sugestão não equivale a decisão**: mecanismos automáticos podem propor alterações, mas a decisão de impacto (`plan` e sobretudo `apply`) é sempre **humana, rastreável e formalmente aprovada**.
-- **Plausibilidade não equivale a evidência**: código aparentemente correto ou “bem explicado” não substitui **evidência de execução real**, nomeadamente `plan` efetivo, diffs auditáveis e artefactos versionados.
-- **Reprodutibilidade é obrigatória**: a segurança do IaC exige determinismo - versões de providers, módulos, políticas e ambientes de execução devem permitir reconstrução fiel e análise retrospetiva.
-- **O contexto de infraestrutura é um ativo crítico**: templates, topologias, permissões, naming e parâmetros operacionais constituem informação sensível; qualquer dependência externa ao controlo direto da organização deve ser tratada como **dependência de supply chain**, com risco potencial de exfiltração.
-
-Estas premissas são estruturais e aplicam-se **independentemente das ferramentas utilizadas**.
+Estas premissas aplicam-se independentemente das ferramentas utilizadas.
 
 ---
 
 # Segurança em Infraestrutura como Código (IaC)
 
-A definição de infraestruturas através de código (Terraform, Pulumi, CloudFormation, etc.) tornou-se prática comum.  
-Esta abordagem trouxe ganhos claros de rapidez, consistência e escalabilidade. Mas, como qualquer tecnologia transformadora, trouxe também **novos riscos**: erros de configuração, permissões excessivas, uso de módulos maliciosos ou ambientes mal segregados.
+A definição de infraestruturas através de código é prática comum, com ganhos de rapidez, consistência e escalabilidade, e traz também riscos próprios: erros de configuração, permissões excessivas, uso de módulos maliciosos ou ambientes mal segregados.
 
-Este capítulo prescreve como **tratar o IaC como software crítico** - com requisitos, testes, ciclo de vida e auditoria.  
-A ideia central é simples: se o IaC define a base onde o software corre, então **a sua segurança determina a segurança de tudo o resto**.
+Este capítulo prescreve como tratar o IaC como software crítico, com requisitos, testes, ciclo de vida e auditoria. Como o IaC define a base onde o software corre, a sua segurança condiciona a de tudo o resto.
 
-Neste contexto, o capítulo funciona também como **centro operacional de baseline segura de configuração e hardening**: a infraestrutura deve partir de uma postura aprovada, versionada e validada, e qualquer desvio material deve ser bloqueado, revisto ou explicitamente aceite antes de chegar a ambientes reais.
+O capítulo funciona também como centro operacional da baseline segura de configuração e hardening: a infraestrutura deve partir de uma postura aprovada, versionada e validada, e qualquer desvio material deve ser bloqueado, revisto ou explicitamente aceite antes de chegar a ambientes reais.
 
 ---
 
 ## 🧭 O que cobre tecnicamente {#-o-que-cobre-tecnicamente}
 
-Na prática, falar em segurança de IaC significa proteger cada camada, desde o primeiro ficheiro até ao último recurso aplicado em produção.  
-As áreas cobertas incluem:
+A segurança de IaC protege cada camada, desde o primeiro ficheiro até ao último recurso aplicado em produção. As áreas cobertas incluem:
 
 - Templates e scripts de provisionamento (Terraform, Pulumi, CloudFormation, etc.)  
 - Automatização de ambientes via pipelines CI/CD  
@@ -65,15 +60,15 @@ As áreas cobertas incluem:
 
 ## 📌 O que deve ser feito {#-o-que-deve-ser-feito}
 
-Para transformar recomendações em práticas de engenharia aplicáveis, a organização deve garantir, no mínimo:
+A organização deve garantir, no mínimo:
 
 1. Utilização de ferramentas declarativas, determinísticas e reprodutíveis  
-2. **Segregação rigorosa e versionamento** de ambientes  
-3. **Validações automáticas e bloqueantes** (lint, segurança, policies) antes de qualquer `apply`  
+2. Segregação rigorosa e versionamento de ambientes  
+3. Validações automáticas e bloqueantes (lint, segurança, policies) antes de qualquer `apply`  
 4. Controlo estrito da origem, integridade e versão dos módulos utilizados  
-5. **Revisão formal e humana do `plan`**, com critérios de impacto claramente definidos  
-6. Garantia de **rastreabilidade completa** entre código, recursos e ambientes  
-7. **Enforcement automático** de políticas de segurança no pipeline  
+5. Revisão formal e humana do `plan`, com critérios de impacto claramente definidos  
+6. Rastreabilidade completa entre código, recursos e ambientes  
+7. Enforcement automático de políticas de segurança no pipeline  
 8. Versionamento, retenção e, quando aplicável, assinatura de todos os artefactos relevantes (`plan`, relatórios, manifests)  
 9. Revisão periódica de templates, módulos, políticas e exceções para detetar erosão do baseline, *drift* ou desvio silencioso da postura de hardening pretendida
 
@@ -81,11 +76,10 @@ Para transformar recomendações em práticas de engenharia aplicáveis, a organ
 
 ## ⚙️ Como deve ser feito {#️-como-deve-ser-feito}
 
-A execução depende de ferramentas práticas e da sua integração disciplinada em pipelines controlados.  
-Não basta confiar na experiência individual - é necessário **automatizar, restringir e auditar**:
+A execução depende de ferramentas integradas com disciplina em pipelines controlados, em vez da experiência individual:
 
-- Ferramentas de scanning: `tfsec`, `checkov`, `kics`, `terrascan`  
-- Enforcement de políticas: `OPA`, `Sentinel`, `Conftest`  
+- Scanners de segurança de IaC  
+- Enforcement de políticas como código  
 - Pipelines CI/CD obrigatórios para validação antes de qualquer alteração efetiva  
 - Catálogo de módulos internos certificados, pinados por versão e com origem auditável  
 - Dashboards de validação automatizada por ambiente  
@@ -95,8 +89,7 @@ Não basta confiar na experiência individual - é necessário **automatizar, re
 
 ## 📆 Quando aplicar {#-quando-aplicar}
 
-Os controlos devem ser aplicados ao longo de todo o ciclo de vida do IaC.  
-Ignorar um momento crítico significa permitir acumulação silenciosa de risco:
+Os controlos aplicam-se ao longo de todo o ciclo de vida do IaC, porque cada momento ignorado deixa o risco acumular-se em silêncio:
 
 - Sempre que existam alterações a templates ou scripts IaC  
 - Durante code review e pull/merge requests de infraestrutura  
@@ -108,7 +101,7 @@ Ignorar um momento crítico significa permitir acumulação silenciosa de risco:
 
 ## 👥 Quem está envolvido {#-quem-está-envolvido}
 
-A proteção de IaC é uma responsabilidade partilhada, exigindo coordenação entre funções técnicas e de governação:
+A proteção de IaC é uma responsabilidade partilhada entre funções técnicas e de governação:
 
 | Papel/Função      | Contributo principal |
 |-------------------|----------------------|
@@ -121,8 +114,7 @@ A proteção de IaC é uma responsabilidade partilhada, exigindo coordenação e
 
 ## 🎯 Para quê {#-para-quê}
 
-Investir na segurança de IaC é investir na **confiabilidade da fundação onde todas as aplicações assentam**.  
-Os objetivos são claros:
+A segurança de IaC protege a base em que todas as aplicações assentam. Os objetivos são:
 
 - Prevenir configurações inseguras ou permissões excessivas  
 - Assegurar consistência, reprodutibilidade e rastreabilidade das infraestruturas  
@@ -133,15 +125,14 @@ Os objetivos são claros:
 
 ## 📜 Políticas Organizacionais Relevantes {#-políticas-organizacionais-relevantes}
 
-Políticas formais garantem que as práticas não dependem apenas da disciplina individual, mas de regras coletivas, claras e auditáveis.
+As políticas formais apoiam as práticas em regras coletivas, claras e auditáveis, além da disciplina individual.
 
 | Política organizacional           | Obrigatória | Aplicação                     | Conteúdo mínimo |
 |----------------------------------|-------------|-------------------------------|-----------------|
-| [Política de IaC Seguro](/sbd-toe/assets/policies/policy-iac-seguro)            | Sim         | Todos os projetos IaC         | Padrões técnicos, segregação de ambientes, pipelines obrigatórios, enforcement de policies |
-| [Política de Gestão de Módulos IaC](/sbd-toe/assets/policies/policy-iac-seguro) | Recomendado | DevOps / SRE, Arquitetos de Software     | Uso de módulos verificados, pinagem de versão, auditoria de origem |
-| [Política de Rastreabilidade IaC](/sbd-toe/assets/policies/policy-rastreabilidade)   | Sim         | DevOps / SRE, GRC / Compliance                   | Mapeamento ficheiro → recurso → ambiente, histórico auditável |
+| [Política de IaC Seguro](/sbd-toe/assets/policies/policy-iac-seguro)            | Sim         | Todos os projetos IaC         | Padrões técnicos, segregação de ambientes, pipelines obrigatórios, enforcement de policies; gestão de módulos (módulos verificados, pinagem de versão, auditoria de origem, `IAC-004`) |
+| [Política de Rastreabilidade e Auditoria](/sbd-toe/assets/policies/policy-rastreabilidade)   | Sim         | DevOps / SRE, GRC / Compliance                   | Mapeamento ficheiro → recurso → ambiente, histórico auditável |
 | [Política de Aprovação de `plan` IaC](/sbd-toe/assets/policies/policy-aprovacao-plan-iac)   | Sim         | DevOps / SRE, AppSec Engineer                | Revisão humana obrigatória, critérios de impacto, rollback e SoD |
 | [Política de Gestão de Segredos](/sbd-toe/assets/policies/policy-gestao-segredos) | Sim | DevOps / SRE, AppSec Engineer | OIDC/TTL curto, proibição de segredos em código IaC, rotação periódica |
-| [Política de Rollback e Recuperação](/sbd-toe/assets/policies/policy-rollback) | ⚠️ Reforçada | Ambientes críticos | Reversão automatizada, testes periódicos de restauração de estado |
+| [Política de Rollback](/sbd-toe/assets/policies/policy-rollback) | Sim | Ambientes de produção | Reversão automatizada, testes periódicos de restauração de estado |
 
-Na versão impressa, consultar o **Anexo de Políticas Organizacionais do Manual**, onde estas políticas estão consolidadas transversalmente.
+Na versão impressa, consultar o Anexo de Políticas Organizacionais do Manual, onde estas políticas estão consolidadas transversalmente.

@@ -9,10 +9,8 @@ tags: [equipa, guidelines, alinhamento, práticas seguras, segurança]
 
 # Guidelines de Equipa e Práticas Partilhadas
 
-> 💡 **Nota prática**:  
-> A disseminação de práticas seguras de desenvolvimento depende não só de regras técnicas, mas também de **cultura, exemplos práticos e partilha ativa entre elementos da equipa**.  
-> Plataformas como **Confluence, GitHub Wiki, Notion, Google Docs** ou mesmo ficheiros Markdown versionados no repositório podem ser usadas para manter guidelines acessíveis e contextualizadas.  
-> Estas guidelines devem evoluir com o tempo e refletir tanto a política organizacional como os erros e melhorias reais observados nos projetos.
+> 💡 Nota prática:  
+> A disseminação de práticas seguras de desenvolvimento depende das regras técnicas e também da cultura, de exemplos práticos e da partilha ativa entre elementos da equipa. Uma wiki, uma base de conhecimento ou ficheiros Markdown versionados no repositório servem para manter as guidelines acessíveis e contextualizadas. As guidelines devem evoluir com o tempo e refletir a política organizacional e os erros e melhorias observados nos projetos.
 
 ---
 
@@ -21,7 +19,7 @@ tags: [equipa, guidelines, alinhamento, práticas seguras, segurança]
 - Consolidar e difundir as práticas seguras de desenvolvimento entre os elementos da equipa.
 - Reduzir a dependência de validações manuais repetitivas.
 - Tornar explícitas as decisões de segurança recorrentes e os critérios de validação técnica.
-- Apoiar o onboarding técnico de novos programadores.
+- Apoiar o onboarding técnico de novos developers.
 - Promover melhoria contínua e documentação viva.
 
 ---
@@ -29,7 +27,7 @@ tags: [equipa, guidelines, alinhamento, práticas seguras, segurança]
 ## 👥 Quem deve aplicar {#-quem-deve-aplicar}
 
 - **Toda a equipa de desenvolvimento**: contribui para a melhoria e adoção das guidelines.
-- **Responsáveis técnicos (tech leads, senior devs)**: curadoria, validação e atualização regular.
+- **Responsáveis técnicos (Tech Lead, developers seniores)**: curadoria, validação e atualização regular.
 - **Segurança / AppSec**: garante alinhamento com políticas organizacionais.
 
 ---
@@ -91,5 +89,4 @@ tags: [equipa, guidelines, alinhamento, práticas seguras, segurança]
 
 ---
 
-> 📌 As guidelines são o elo entre a política organizacional e a prática concreta da equipa.  
-> Devem ser úteis, vivas e continuamente melhoradas com base na realidade técnica dos projetos.
+> 📌 As guidelines ligam a política organizacional à prática concreta da equipa, e devem ser melhoradas continuamente com base na realidade técnica dos projetos.

@@ -13,14 +13,14 @@ sidebar_position: 12
 
 Esta política define os requisitos para a **formalização, aprovação, controlo e reavaliação de exceções a vulnerabilidades conhecidas (CVEs)** detetadas em dependências de software.
 
-A existência de um CVE num componente utilizado não implica necessariamente exploitabilidade imediata - pode tratar-se de uma vulnerabilidade sem vetor de ataque acessível no contexto da aplicação, de um componente que não está exposto, ou de uma situação em que o fix disponível introduz regressões que inviabilizam a atualização imediata. Contudo, a ausência de exploitabilidade direta não dispensa a formalização: exceções não registadas são risco invisível.
+A existência de um CVE num componente utilizado não implica que a vulnerabilidade seja explorável de imediato: pode tratar-se de uma vulnerabilidade sem vetor de ataque acessível no contexto da aplicação, de um componente que não está exposto, ou de uma situação em que o fix disponível introduz regressões que inviabilizam a atualização imediata. Contudo, a ausência de explorabilidade direta não dispensa a formalização: exceções não registadas são risco invisível.
 
 O objetivo desta política é garantir que:
 
 - Toda a exceção a um CVE é formalizada, aprovada por alçada adequada e rastreável
 - O controlo compensatório que justifica a aceitação é verificável e monitorizado
 - Os prazos de reavaliação são definidos por severidade e nível de criticidade da aplicação
-- Exceções expiradas ou inválidas são detetadas automaticamente e não persistem silenciosamente
+- Exceções expiradas ou inválidas são detetadas automaticamente e deixam de produzir efeito
 
 ---
 
@@ -32,7 +32,7 @@ Esta política aplica-se a todas as vulnerabilidades conhecidas (CVEs, GHSA, OSV
 - Componentes presentes em imagens de container
 - Módulos e providers em artefactos IaC quando sujeitos a SCA
 
-Não se aplica a vulnerabilidades de código próprio (SAST findings) - essas são cobertas pela Política de Gestão de Exceções de Segurança.
+Não se aplica a vulnerabilidades de código próprio (SAST findings), que são cobertas pela Política de Gestão de Exceções de Segurança.
 
 ---
 
@@ -40,7 +40,7 @@ Não se aplica a vulnerabilidades de código próprio (SAST findings) - essas s�
 
 Uma **exceção a CVE** é o registo formal que documenta a decisão de manter um componente com uma vulnerabilidade conhecida em produção durante um período limitado, com base em:
 
-- Análise de impacto que demonstra não-exploitabilidade no contexto específico da aplicação, ou
+- Análise de impacto que demonstra não-explorabilidade no contexto específico da aplicação, ou
 - Inexistência de fix disponível (upstream ainda não corrigiu), ou
 - Fix disponível que introduz regressões inaceitáveis com plano de resolução temporal definido
 
@@ -48,7 +48,7 @@ Uma **exceção a CVE** é o registo formal que documenta a decisão de manter u
 A ausência de exploit público conhecido não é, por si só, justificação suficiente para uma exceção. É necessário demonstrar que o vetor de ataque não está acessível no contexto da aplicação, com evidência técnica verificável.
 :::
 
-Uma exceção não é uma dispensa permanente. É uma aceitação temporária de risco residual, com prazo e controlo compensatório.
+Uma exceção é uma aceitação temporária de risco residual, com prazo e controlo compensatório.
 
 ---
 
@@ -56,12 +56,12 @@ Uma exceção não é uma dispensa permanente. É uma aceitação temporária de
 
 | Tipo | Situação | Requisito adicional |
 |---|---|---|
-| **Not affected** | CVE existe mas o componente vulnerável não é utilizado no caminho de código acessível | Evidência técnica de code path analysis |
+| **Not affected** (declaração VEX) | CVE existe mas o componente vulnerável não é utilizado no caminho de código acessível | Evidência técnica de code path analysis, validada pelo AppSec Engineer e registada em `vex.yaml`; não é uma exceção (ver §6.1) |
 | **Fix not available** | Upstream não disponibilizou patch; sem versão alternativa | Plano de monitorização e prazo de reavaliação obrigatório |
 | **Fix deferred** | Fix disponível mas a atualização requer trabalho de compatibilidade | Plano de atualização com data e owner definidos |
-| **Risk accepted** | CVE exploitável mas risco mitigado por controlo compensatório | Controlo compensatório verificável e documentado |
+| **Risk accepted** | CVE explorável, mas com risco mitigado por controlo compensatório | Controlo compensatório verificável e documentado |
 
-Cada tipo tem requisitos distintos de aprovação e prazo máximo (ver secções 5 e 6).
+Os tipos Fix not available, Fix deferred e Risk accepted são exceções e seguem a aprovação e os prazos das secções 5 e 6. O tipo Not affected é uma declaração VEX: não aceita risco, e por isso fica fora do regime de exceção, mas é revisto por evento (§6.1).
 
 ---
 
@@ -72,21 +72,14 @@ Cada tipo tem requisitos distintos de aprovação e prazo máximo (ver secções
 | Etapa | Responsável | Artefacto |
 |---|---|---|
 | Identificação do finding | Scanner SCA (automatizado) | CVE + componente + severidade |
-| Análise de impacto e exploitabilidade | Developer + AppSec Engineer | Justificação técnica documentada |
+| Análise de impacto e explorabilidade | Developer + AppSec Engineer | Justificação técnica documentada |
 | Definição de controlo compensatório | AppSec Engineer / Arquiteto | Evidência do controlo alternativo |
 | Aprovação formal | Alçada conforme secção 5.2 | Registo em `excecoes.yaml` ou `vex.yaml` |
 | Agendamento de reavaliação | AppSec Engineer | Calendário de revisão com alertas |
 
 ### 5.2 Alçadas de aprovação {#52-alçadas-de-aprovação}
 
-| Nível da aplicação | Severidade CVE | Aprovador mínimo |
-|---|---|---|
-| L1 | Low / Medium | Tech Lead |
-| L1 | High / Critical | Tech Lead + AppSec Engineer |
-| L2 | Low / Medium | AppSec Engineer |
-| L2 | High | AppSec Engineer + gestor de aplicação |
-| L2 | Critical | AppSec Engineer + gestor de aplicação + Security Officer |
-| L3 | Qualquer | AppSec Engineer + Security Officer + CISO (ou delegado) |
+As alçadas de aprovação de exceções a CVE são as da [Política 05 §6](/sbd-toe/assets/policies/policy-gestao-excecoes#6-alçadas-de-aprovação-por-nível-e-severidade), com a severidade do CVE como severidade do risco introduzido. Em L3, uma exceção a um CVE Critical não é aceitável (§6.1).
 
 ### 5.3 Conteúdo mínimo do registo de exceção {#53-conteúdo-mínimo-do-registo-de-exceção}
 
@@ -95,7 +88,7 @@ Cada exceção deve ser registada em `excecoes.yaml` (ou equivalente, ex: `vex.y
 - [ ] Identificador CVE (ex: `CVE-2024-XXXXX`) ou GHSA equivalente
 - [ ] Componente afetado, versão e ecossistema
 - [ ] Tipo de exceção (conforme secção 4)
-- [ ] Justificação técnica (exploitabilidade no contexto da aplicação)
+- [ ] Justificação técnica (explorabilidade no contexto da aplicação)
 - [ ] Controlo compensatório aplicado (se tipo "Risk accepted")
 - [ ] Aprovador e data de aprovação
 - [ ] Data de expiração da exceção
@@ -116,11 +109,10 @@ Cada exceção deve ser registada em `excecoes.yaml` (ou equivalente, ex: `vex.y
 | Medium | Qualquer | 90 dias | 60 dias | 30 dias |
 | Low | Qualquer | 90 dias | 60 dias | 30 dias |
 | Fix not available | Qualquer | Tecto da severidade (acima) | Tecto da severidade (acima) | Tecto da severidade (acima) |
-| Not affected | - | Sem TTL* | Sem TTL* | Sem TTL* |
 
 Os tectos seguem a Política 05 §7, que é a master dos prazos de validade de exceções.
 
-*Exceções do tipo "Not affected" devem ser reavaliadas sempre que o componente é atualizado ou quando é publicada nova informação sobre o CVE que altere o contexto de exploitabilidade.
+As declarações "Not affected" não são exceções e não têm TTL de exceção. São revistas por evento: sempre que o componente é atualizado e quando é publicada nova informação sobre o CVE que altere o contexto de explorabilidade.
 
 ### 6.2 Reavaliação {#62-reavaliação}
 
@@ -148,7 +140,7 @@ Quando o tipo de exceção é "Risk accepted", deve ser definido e verificado um
 | Runtime protection | RASP ou eBPF-based monitoring com deteção de tentativas de exploração |
 | Acesso restrito | Componente acessível apenas por utilizadores autenticados e autorizados, com MFA ativo |
 
-Os controlos compensatórios devem ser verificáveis - a sua eficácia deve poder ser demonstrada em auditoria.
+Os controlos compensatórios devem ser verificáveis, de forma que a sua eficácia possa ser demonstrada em auditoria.
 
 ---
 
@@ -159,6 +151,7 @@ O pipeline CI/CD deve verificar o estado das exceções ativas em cada build:
 | Gate | L1 | L2 | L3 |
 |---|---|---|---|
 | Bloquear build se CVE Critical/High sem exceção aprovada | Sim | Sim | Sim |
+| Bloquear build se CVE Medium sem exceção aprovada | Não | Não | Sim |
 | Bloquear build se exceção expirada sem reavaliação | Não | Sim | Sim |
 | Alertar 15 dias antes da expiração (ou a meio do TTL, se inferior a 30 dias — Política 05 §7) | Obrigatório | Obrigatório | Obrigatório |
 | Gerar relatório de exceções ativas por build | Recomendado | Obrigatório | Obrigatório |
@@ -170,8 +163,8 @@ O pipeline CI/CD deve verificar o estado das exceções ativas em cada build:
 | Artefacto | Descrição | Retenção |
 |---|---|---|
 | `excecoes.yaml` / `vex.yaml` | Registo de exceções ativas com aprovações e prazos | Enquanto a exceção estiver ativa + 1 ano (L1), 2 anos (L2), 3 anos (L3) |
-| `sca-report.*` | Relatório SCA com findings e estado de exceções | 90 dias (L2), 1 ano (L3) |
-| Histórico de reavaliações | Registos de reavaliações anteriores com decisões | 2 anos (L2), 3 anos (L3) após encerramento da exceção |
+| `sca-report.*` | Relatório SCA com findings e estado de exceções | 30 dias (L1), 90 dias (L2), 1 ano (L3) |
+| Histórico de reavaliações | Registos de reavaliações anteriores com decisões | 1 ano (L1), 2 anos (L2), 3 anos (L3) após encerramento da exceção |
 
 ---
 
@@ -180,9 +173,9 @@ O pipeline CI/CD deve verificar o estado das exceções ativas em cada build:
 | Role | Responsabilidade |
 |---|---|
 | Developer | Identificar e comunicar CVEs sem fix imediato; propor justificação e tipo de exceção |
-| AppSec Engineer | Analisar impacto e exploitabilidade; validar controlos compensatórios; aprovar/rejeitar exceções; gerir calendário de reavaliação |
+| AppSec Engineer | Analisar impacto e explorabilidade; validar controlos compensatórios; aprovar/rejeitar exceções; gerir calendário de reavaliação |
 | Tech Lead | Definir plano de atualização para "Fix deferred"; garantir reavaliação dentro do prazo |
-| Security Officer / CISO | Aprovar exceções Critical em L2/L3; ser notificado de exceções expiradas sem resolução |
+| CISO | Aprovar exceções conforme a Política 05 §6 (Critical em L1, com AppSec Engineer, e em L2; em L3 não são aceitáveis); ser notificado de exceções expiradas sem resolução |
 | DevOps / SRE | Configurar gate de exceções no pipeline; integrar alertas de expiração |
 | GRC / Compliance | Auditar registo de exceções; verificar conformidade com prazos; reportar exceções persistentes |
 
@@ -190,7 +183,7 @@ O pipeline CI/CD deve verificar o estado das exceções ativas em cada build:
 
 ## 11. Revisão e auditoria desta política {#11-revisão-e-auditoria-desta-política}
 
-Esta política deve ser **revista anualmente** ou após qualquer um dos seguintes eventos:
+Esta política deve ser revista anualmente ou após qualquer um dos seguintes eventos:
 
 - Incidente com origem em CVE com exceção ativa (independentemente de expiração)
 - Alteração regulatória que imponha prazos mais restritivos
@@ -207,9 +200,9 @@ Esta política deve ser **revista anualmente** ou após qualquer um dos seguinte
 | Política de Dependências (`10_policy-dependencias.md`) | SCA gates e bloqueios por severidade |
 | Política de SBOM (`11_policy-sbom.md`) | Inventário de componentes e correlação CVE-runtime |
 | Política de Gestão de Exceções (`05_policy-gestao-excecoes.md`) | Framework transversal de exceções de segurança |
-| CycloneDX VEX | Formato de declaração de exploitabilidade |
+| CycloneDX VEX | Formato de declaração de explorabilidade |
 | CVSS v3.1 / v4.0 | Sistema de pontuação de severidade de vulnerabilidades |
 | EPSS (Exploit Prediction Scoring System) | Complemento ao CVSS para avaliação de probabilidade de exploração |
 | NIST NVD | Base de dados de referência para CVEs |
 | OSV (Open Source Vulnerabilities) | Base de dados alternativa para vulnerabilidades em OSS |
-| SSDF PW.4.2 | Review software for vulnerabilities and remediate |
+| SSDF RV.2 | Assess, prioritize, and remediate vulnerabilities |

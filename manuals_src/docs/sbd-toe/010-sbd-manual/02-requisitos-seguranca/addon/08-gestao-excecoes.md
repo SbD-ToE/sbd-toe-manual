@@ -13,7 +13,7 @@ tags: [exceções, requisitos, risco, validação, aplicacional]
 
 ## Âmbito {#âmbito}
 
-Excepções a requisitos do catálogo aplicacional: `AUT`, `ACC`, `LOG`, `SES`, `VAL`, `ERR`, `CFG`, `ENC`, `API`, `INT`.
+Excepções a requisitos do catálogo aplicacional: `AUT`, `ACC`, `LOG`, `SES`, `VAL`, `FIL`, `ERR`, `CFG`, `ENC`, `PRI`, `API`, `INT`, `REQ`, `DST`, `IDE`.
 
 ---
 
@@ -21,7 +21,7 @@ Excepções a requisitos do catálogo aplicacional: `AUT`, `ACC`, `LOG`, `SES`, 
 
 - framework ou biblioteca sem suporte nativo ao controlo (ex: ausência de MFA, limitação de validação de input);
 - componente de terceiro integrado sem possibilidade de modificação no âmbito do projecto;
-- contexto de MVP ou prova de conceito com escopo de risco L1 explicitamente delimitado;
+- contexto de MVP ou prova de conceito com âmbito de risco L1 explicitamente delimitado;
 - conflito com requisito funcional ou contratual com evidência documentada;
 - migração progressiva de sistema legado com janela de não-conformidade conhecida e temporalmente delimitada.
 
@@ -32,7 +32,7 @@ Excepções a requisitos do catálogo aplicacional: `AUT`, `ACC`, `LOG`, `SES`, 
 O campo "Requisito afectado" deve identificar:
 
 - ID canónico do catálogo aplicacional (ex: `AUT-003`, `VAL-002`, `ENC-005`);
-- tag operacional do projecto (ex: `SEC-L2-AUT-003`).
+- tag operacional do projecto (ex: `SEC-L2-AUT-BRUTE`).
 
 ---
 

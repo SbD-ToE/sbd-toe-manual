@@ -7,16 +7,16 @@ tags: [fornecedores, validacao, terceiros, contratacao]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/14-governanca-contratacao/addon/03-modelo-validacao-fornecedores.md
-  source_sha256: 358665153db1b88c7617af642f112f5f6a84904d788922d00e4945d925966eda
-  source_commit: b1fdde955a9dd6b69fb09cb4eaaa4c452460b2ea
-  target_sha256: f7b2bfd307c42e75c682dd6e24d76f697fc1a22248cdf0e47b7ac7869c10e3a3
+  source_sha256: 12eb550d775d70fbfcf7969ac7a98c6017633388798c8d3049c41a8a2e1c86f8
+  source_commit: 00e749901bf045184297c3009e0122b7a3958e27
+  target_sha256: 63a3f29095db5464ae8d0f4c1677cd317c1afbf23da36bf58a7c43f66f7847ea
   engine: claude-opus-5-5
   prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, audit_trail, chapter_role, eu_startups, lifecycle_phase, risk_level, role_procurement, traceability, validation_evaluation]
   glossary_sha256: 430c4ca7f78590c5af54de62de720fbbb6fb82545f24569a19f2f6c1e140bdb4
-  translated_at: 2026-12-07T21:09:49Z
-  stamped_at: 2026-12-07T21:09:49Z
+  translated_at: 2026-12-08T12:48:20Z
+  stamped_at: 2026-12-08T12:48:20Z
   reviewed_by: null
 ---
 
@@ -24,7 +24,7 @@ translation:
 
 # Supplier and Third-Party Validation Model
 
-## 🌟 Objective {#-objetivo}
+## Objective {#-objetivo}
 
 To establish a formal, proportional and auditable process to:
 
@@ -53,7 +53,7 @@ flowchart TD
   I --> Z
 ```
 
-> This flow integrates with chapters 01 (classification), 02 (requirements) and 14.1 (governance).
+> This flow integrates with chapters 01 (classification), 02 (requirements) and 14 (governance).
 
 ---
 
@@ -66,7 +66,8 @@ flowchart TD
 | Validation by the AppSec team               |     |  ✔️ |  ✔️ |
 | Technical evidence (reports, policies) |     |  ✔️ |  ✔️ |
 | SBOM or component inventory         |     |     |  ✔️ |
-| Incident response SLA (`<`24h)       |     |     |  ✔️ |
+| CBOM or cryptographic declaration (`GOV-007`) |     |     |  ✔️ |
+| Incident notification to the organisation (≤ 24h; Policy 33 §4.1) |  ✔️ |  ✔️ |  ✔️ |
 | Right to audit                      |     |     |  ✔️ |
 
 > The criticality matrix of Ch. 01 must be used as the basis for assigning the risk level.
@@ -128,6 +129,6 @@ When part of the validation process is supported by automated mechanisms, it mus
 | Ch. 02 - Security requirements | Determines what to validate by type of risk   |
 | addon/02-clausulas-contratuais.md | Clauses by type of contract and risk      |
 | addon/01-modelo-governancao.md     | Roles and approval authorities for the approval of exceptions |
-| addon/05-exemplos-praticos.md     | Real cases of application of the model          |
+| addon/05-exemplos-praticos.md     | Examples of application of the model             |
 
 ---

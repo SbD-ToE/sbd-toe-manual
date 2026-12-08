@@ -6,24 +6,23 @@ tags: [avancado, deteccao, resposta, correlação, observabilidade, maturidade]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/12-monitorizacao-operacoes/recomendacoes-avancadas.md
-  source_sha256: ac15d9a84c79b31096e5bb373f141ca146b5034dbbf343a8a6baab6f251bc536
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
-  target_sha256: 1e2f9970e8d50b10d020e77ff5cc1f9576d41d3ad0c97dd73e70cca980b3c264
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
-  glossary_keys: [chapter_role, layer, maturity, traceability, validation_evaluation]
-  glossary_sha256: 45e00ffea24810e7832d72acef3fade00920ae897c355438b724b6dce0ee139c
-  translated_at: 2026-09-26T11:17:39Z
-  stamped_at: 2026-09-26T18:35:51Z
+  source_sha256: 7ec2af876932437e5e284fdd054ac49aeb77f4818dd4dff90d69b55c30730982
+  source_commit: a644d0dbb11adb8e90a49f47e65c4ed87267e9c6
+  target_sha256: e0450eeeb58ca823374a081ebd0f6a8659a675ce22c6e590964ac347727d9799
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
+  glossary_keys: [chapter_role, layer, maturity, traceability]
+  glossary_sha256: 984b72b0a4bc4d2202e043be88c7aba89b5fe510243b437fc2df6a9774b54cb5
+  translated_at: 2026-12-08T12:47:56Z
+  stamped_at: 2026-12-08T12:47:56Z
   reviewed_by: null
 ---
 
 
 # Advanced Recommendations for Monitoring and Operations
 
-This document presents a set of **advanced recommendations** that go beyond the minimum requirements defined in Chapter 12 - Monitoring and Operations.  
-The practices described here aim to **increase the coverage, precision and maturity of the detection, response and correlation mechanisms**.
+This document brings together advanced recommendations that go beyond the minimum requirements of Chapter 12 and increase the coverage and precision of the detection, correlation and response mechanisms.
 
 ---
 
@@ -88,7 +87,7 @@ The practices described here aim to **increase the coverage, precision and matur
 * Ensure the persistence of identifiers along the chain (CI → CD → runtime → SIEM → IRP);
 * Use these identifiers for incident reconstruction and retroactive impact analysis.
 
-> 🎯 This practice facilitates advanced correlation, forensic investigation and behavioural cross-analysis across heterogeneous systems.
+> This practice facilitates advanced correlation, forensic investigation and behavioural analysis across heterogeneous systems.
 
 ---
 
@@ -99,9 +98,8 @@ The practices described here aim to **increase the coverage, precision and matur
 * Assess detection time (MTTD) and coverage on the basis of controlled simulations;
 * Integrate these checks into the security Definition of Done.
 
-> ✅ These practices raise confidence in runtime detection, bringing observability closer to the logic of control and continuous validation.
+> These tests verify, before production, that the expected events do in fact generate the expected alerts.
 
 ---
 
-> 📌 These recommendations aim to reach the **highest level of maturity (L3)** in the domains of detection, correlation and response.  
-> They must be applied **in high-risk contexts**, regulated environments, or organisations with an ambition for **operational resilience and automation**.
+> These recommendations correspond to the most demanding level (L3) in the detection, correlation and response domains and apply in high-risk contexts, in regulated environments or in organisations that want to automate operations.

@@ -542,7 +542,7 @@ itens:
     pt: Art. 21.º, n.º 2, al. f)
     en: Article 21(2), point (f)
   classe: organizacional
-  forca: cobre
+  forca: parcial
   contexto: null
   resposta:
   - tipo: politica
@@ -579,7 +579,9 @@ itens:
     citacao:
       pt: Plano de acção para desvios identificados (owner, prazo, prioridade)
       en: Action plan for identified deviations (owner, deadline, priority)
-  falta: null
+  falta:
+    pt: A avaliação periódica de maturidade do programa (Política 35 §7) só é obrigatória na organização que tem aplicações L3; nas restantes é recomendada, e os KPIs de governação (GOV-011) medem o desempenho, mas não avaliam a eficácia das medidas.
+    en: The periodic maturity assessment of the programme (Policy 35 §7) is mandatory only for an organisation that has L3 applications; for the others it is recommended, and the governance KPIs (GOV-011) measure performance but do not assess the effectiveness of the measures.
   razao_fora_de_ambito: null
   conflito: false
   explicacao_conflito: null
@@ -1771,8 +1773,8 @@ itens:
     ficheiro: 020-assets/policies/05_policy-gestao-excecoes.md
     ancora: 3-princípios-fundamentais
     citacao:
-      pt: sem registo formal, não existe exceção; existe incumprimento
-      en: without a formal record, there is no exception; there is non-compliance
+      pt: um desvio sem registo formal é tratado como incumprimento
+      en: a deviation without a formal record is treated as non-compliance
   - tipo: requisito
     alvo: CLA-003
     niveis: [L1, L2, L3]
@@ -3343,8 +3345,8 @@ itens:
     ficheiro: 010-sbd-manual/00-fundamentos/baseline.md
     ancora: 6️⃣-registo-e-monitorização-essencial-cap-12
     citacao:
-      pt: Correlacionar logs em ponto central e monitorizar anomalias.
-      en: Correlate logs at a central point and monitor for anomalies.
+      pt: A partir de L2, correlacionar logs em ponto central e monitorizar anomalias.
+      en: From L2, correlate logs at a central point and monitor for anomalies.
   falta:
     pt: Análise regular de registos e alarmes automáticos com limiares só obrigatórios em L2/L3.
     en: Regular analysis of logs and automatic alarms with thresholds mandatory only at L2/L3.
@@ -3807,7 +3809,7 @@ itens:
     ficheiro: 020-assets/policies/32_policy-irp.md
     ancora: 42-contenção-t1---início-imediato-após-confirmação
     citacao:
-      pt: Sem destruição de evidências durante contenção
+      pt: Sem destruição de evidências durante a contenção
       en: No destruction of evidence during containment
   - tipo: requisito
     alvo: DPL-004
@@ -5358,8 +5360,8 @@ itens:
     ficheiro: 020-assets/policies/26_policy-aprovacao-release.md
     ancora: 9-revisão-e-auditoria-desta-política
     citacao:
-      pt: Esta política deve ser **revista anualmente**
-      en: This policy must be **reviewed annually**
+      pt: Esta política deve ser revista anualmente
+      en: This policy must be reviewed annually
   falta: null
   razao_fora_de_ambito: null
   conflito: false
@@ -5523,8 +5525,8 @@ itens:
     ficheiro: 020-assets/policies/12_policy-excecoes-cve.md
     ancora: 4-tipos-de-exceção
     citacao:
-      pt: CVE exploitável mas risco mitigado por controlo compensatório
-      en: Exploitable CVE but risk mitigated by a compensating control
+      pt: CVE explorável, mas com risco mitigado por controlo compensatório
+      en: Exploitable CVE, but with the risk mitigated by a compensating control
   - tipo: politica
     rotulo:
       pt: Política 24 §6
@@ -5562,8 +5564,8 @@ itens:
     ficheiro: 020-assets/policies/12_policy-excecoes-cve.md
     ancora: 4-tipos-de-exceção
     citacao:
-      pt: CVE exploitável mas risco mitigado por controlo compensatório
-      en: Exploitable CVE but risk mitigated by a compensating control
+      pt: CVE explorável, mas com risco mitigado por controlo compensatório
+      en: Exploitable CVE, but with the risk mitigated by a compensating control
   - tipo: requisito
     alvo: GOV-004
     niveis: [L1, L2, L3]
@@ -5833,7 +5835,7 @@ itens:
       en: Evidence of network, permission and identity segregation between dev, staging and prod
   - tipo: requisito
     alvo: CNT-012
-    niveis: [L3]
+    niveis: [L2, L3]
     ficheiro: 010-sbd-manual/09-containers-imagens/addon/00-catalogo-requisitos.md
     ancora: catálogo-cnt---containers-e-imagens
     citacao:
@@ -6135,8 +6137,8 @@ itens:
     ficheiro: 020-assets/policies/12_policy-excecoes-cve.md
     ancora: 4-tipos-de-exceção
     citacao:
-      pt: CVE exploitável mas risco mitigado por controlo compensatório
-      en: Exploitable CVE but risk mitigated by a compensating control
+      pt: CVE explorável, mas com risco mitigado por controlo compensatório
+      en: Exploitable CVE, but with the risk mitigated by a compensating control
   - tipo: requisito
     alvo: DEP-010
     niveis: [L2, L3]
@@ -6198,7 +6200,7 @@ itens:
     pt: Reg. Exec. (UE) 2024/2690, anexo, ponto 7.1 (artigo 21.o, n.o 2, alínea f), da Diretiva (UE) 2022/2555)
     en: Implementing Regulation (EU) 2024/2690, Annex, point 7.1 (Article 21(2), point (f), of Directive (EU) 2022/2555)
   classe: organizacional
-  forca: cobre
+  forca: parcial
   contexto: null
   resposta:
   - tipo: politica
@@ -6226,7 +6228,9 @@ itens:
     citacao:
       pt: KPIs de governação estão definidos, são recolhidos periodicamente e reportados à gestão
       en: Governance KPIs are defined, collected periodically and reported to management
-  falta: null
+  falta:
+    pt: A avaliação periódica de maturidade do programa (Política 35 §7) só é obrigatória na organização que tem aplicações L3; nas restantes é recomendada, e os KPIs de governação (GOV-011) medem o desempenho, mas não avaliam a eficácia das medidas.
+    en: The periodic maturity assessment of the programme (Policy 35 §7) is mandatory only for an organisation that has L3 applications; for the others it is recommended, and the governance KPIs (GOV-011) measure performance but do not assess the effectiveness of the measures.
   razao_fora_de_ambito: null
   conflito: false
   explicacao_conflito: null
@@ -6298,8 +6302,8 @@ itens:
     ficheiro: 020-assets/policies/35_policy-kpis-governacao.md
     ancora: 10-revisão-e-auditoria-desta-política
     citacao:
-      pt: Esta política deve ser **revista anualmente**
-      en: This policy must be **reviewed annually**
+      pt: Esta política deve ser revista anualmente
+      en: This policy must be reviewed annually
   falta: null
   razao_fora_de_ambito: null
   conflito: false
@@ -6775,8 +6779,8 @@ itens:
     ficheiro: 020-assets/policies/18_policy-gestao-segredos.md
     ancora: 11-revisão-e-auditoria-desta-política
     citacao:
-      pt: Esta política deve ser **revista anualmente**
-      en: This policy must be **reviewed annually**
+      pt: Esta política deve ser revista anualmente
+      en: This policy must be reviewed annually
   falta: null
   razao_fora_de_ambito: null
   conflito: false

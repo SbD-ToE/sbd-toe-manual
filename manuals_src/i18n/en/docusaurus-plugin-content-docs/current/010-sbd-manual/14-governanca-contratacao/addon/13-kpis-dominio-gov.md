@@ -7,16 +7,16 @@ tags: [kpi, metricas, GOV, governanca, excecoes, ownership, contratos, fornecedo
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/14-governanca-contratacao/addon/13-kpis-dominio-gov.md
-  source_sha256: d45e002475775f4de0dcb0108f8c13908b932e59344b16b6c1ace90ee07717a3
-  source_commit: 036d74010f423f247be988e4a417375c74edb9d9
-  target_sha256: ce8ad86e9032ed05c186cef33f5cbc4e1523843a98c7f1068b9eaa513dfc9b52
+  source_sha256: 63e5ad8946c3b5fbe6fb503e5d83d58d3e54e38b5cd8e73edb26a1d7c63f4290
+  source_commit: 02aea7f6ff55f70a09fa10c72be5593f9cffc223
+  target_sha256: a4ef8063c712ed4ff2703e6a6019399ffdf277faba01bec3908b88ac9913ba42
   engine: claude-opus-5-5
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: 740bf440657434f2680e8b3e2e5b7f069a9b07bceba4d9fc3fab698ab88c4a2f
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, avaliacao, cycle_iteration, discipline, framework_source_corpus, mapping, mcp_reading_programa, programme_line, risk_level, sbdtoe_sbd, traceability, transversal, validation_evaluation]
   glossary_sha256: 3efa6fa839d580c9ac40b4e89b64a6cddc53b840ca91a9439e8e17615bc664c8
-  translated_at: 2026-09-27T07:54:02Z
-  stamped_at: 2026-09-27T07:54:02Z
+  translated_at: 2026-12-08T12:48:27Z
+  stamped_at: 2026-12-08T12:48:27Z
   reviewed_by: null
 ---
 
@@ -70,7 +70,7 @@ Thresholds are cumulative: L3 includes all the obligations of L1 and L2.
 | GOV-K02 | % of active exceptions with a complete chain of authority (who requested, who assessed, who approved) | Q% | 100% | 100% | 100% | T-02 | Monthly |
 | GOV-K03 | % of active exceptions with a defined expiry date and a scheduled reassessment date | Q% | ≥ 80% | 100% | 100% | T-02 | Monthly |
 | GOV-K04 | # of expired exceptions without formal renewal (must be treated as active non-compliance) | Q# ↓ | = 0 | = 0 | = 0 | T-02 | Weekly |
-| GOV-K05 | % of contracts with suppliers of L2/L3 systems with signed security clauses proportional to the risk | Q% | ≥ 80% | 100% | 100% | T-05 | Half-yearly |
+| GOV-K05 | % of contracts with suppliers of L2/L3 systems with signed security clauses proportional to the risk | Q% | - | 100% | 100% | T-05 | Half-yearly |
 | GOV-K06 | % of L3 suppliers with half-yearly security validation completed and documented | Q% | - | - | 100% | T-05 | Half-yearly |
 | GOV-K07 | % of applications with complete and up-to-date organisational traceability (risk → requirements → exceptions → owner) | Q% | - | ≥ 80% | 100% | T-04 | Quarterly |
 | GOV-K08 | % of deviations identified in continuous validation cycles with a corrective action assigned to an owner with a deadline | Q% | ≥ 80% | 100% | 100% | T-02 | Per cycle |
@@ -114,9 +114,9 @@ Thresholds are cumulative: L3 includes all the obligations of L1 and L2.
 
 | Document | Relation |
 |-----------|---------|
-| `addon/00-catalogo-requisitos.md` | Requirements GOV-001..012 on which the indicators are based |
+| `addon/00-catalogo-requisitos.md` | Requirements GOV-001..017 on which the indicators are based |
 | `addon/12-processo-excecoes.md` | Canonical exception process (GOV-K02/K03/K04) |
 | `addon/02-clausulas-contratuais.md` | Contractual proportionality criteria (GOV-K05) |
-| `addon/03-modelo-validacao-fornecedores.md` | Annual supplier validation (GOV-K06) |
+| `addon/03-modelo-validacao-fornecedores.md` | Half-yearly validation of L3 suppliers (GOV-K06) |
 | `addon/06-validacao-continuada.md` | Review cycles that produce deviations (GOV-K08) |
 | `kpis-governanca.md` | Cross-cutting dimensions T-02, T-04, T-05 |

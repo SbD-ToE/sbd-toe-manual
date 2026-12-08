@@ -8,16 +8,16 @@ sidebar_position: 17
 translation:
   source_locale: pt
   source_path: 020-assets/policies/17_policy-cicd-seguro.md
-  source_sha256: ca654a3e038f8ae023b9ee3ec5ca081d51552c0619561fcf4dc2b46e7d7e52aa
-  source_commit: de4c87781ec54cf49f7bdaca681857af955e36f8
-  target_sha256: a52023d2335b455d3a75ec8e6d7c3c178a9aa6b120fe6b8551f49d02ac7d77ae
+  source_sha256: c6f3b3c9e6aaced4713f762f15f2598bf1f84edfc0abec652d3a057a22f75758
+  source_commit: 37adfc9828a049bef2ed6ba6c3da02d82adfacb3
+  target_sha256: 40a26ea08a8e59b702e719b7af9b8777ea44ae2c30b201a32d97e2328fd146aa
   engine: claude-opus-5-5
-  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [framework_source_corpus, practitioner_manual, requirement_runtime, role_tech_lead, sbdtoe_sbd, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 3ab65579479763a74a25d09c08b15d3e952c3cfb3c97e236360972fe1b2e559c
-  translated_at: 2026-12-07T10:02:16Z
-  stamped_at: 2026-12-07T10:02:16Z
+  translated_at: 2026-12-08T12:48:55Z
+  stamped_at: 2026-12-08T12:48:55Z
   reviewed_by: null
 ---
 
@@ -27,7 +27,7 @@ translation:
 
 This policy defines the security requirements applicable to the **design, configuration and operation of continuous integration and delivery (CI/CD) pipelines** for applications classified as L1, L2 or L3.
 
-The CI/CD pipeline is a critical component of an organisation's security posture: it is the path by which code reaches production. A compromised, misconfigured pipeline, or one without adequate controls, is equivalent to a service door without a lock - it can be used to introduce malicious code, escalate privileges or exfiltrate secrets without the code review process being of any relevance.
+The CI/CD pipeline is a critical component of an organisation's security posture: it is the path by which code reaches production. A compromised, misconfigured pipeline, or one without adequate controls, can be used to introduce malicious code, escalate privileges or exfiltrate secrets, bypassing code review entirely.
 
 The objective of this policy is to ensure that:
 
@@ -52,7 +52,7 @@ The pipeline must be defined as code, versioned in the application's repository,
 | Requirement | L1 | L2 | L3 |
 |---|---|---|---|
 | Pipeline defined as code (`ci-pipeline.yml` or equivalent) | Mandatory | Mandatory | Mandatory |
-| Changes to the pipeline subject to code review and approval | Recommended | Mandatory | Mandatory + AppSec |
+| Changes to the pipeline subject to code review and approval | Mandatory (PR with 1 reviewer, `CIC-001`) | Mandatory | Mandatory + AppSec |
 | Pipeline versioned in the same repository as the application (or a controlled monorepo) | Mandatory | Mandatory | Mandatory |
 | No direct editing of the pipeline in the execution environment (no manual override) | Recommended | Mandatory | Mandatory |
 
@@ -66,10 +66,10 @@ The following gates must be configured in the pipeline, with documented threshol
 
 | Gate | L1 | L2 | L3 |
 |---|---|---|---|
-| **Secret detection** (TruffleHog, Gitleaks, detect-secrets) | Blocks any finding | Blocks any finding | Blocks any finding |
-| **SAST** (Semgrep, CodeQL, SonarQube, Bandit) | Blocks High/Critical | Blocks High/Critical | Blocks Medium+ |
+| **Secret detection** (for example, TruffleHog, Gitleaks, detect-secrets) | Blocks any finding | Blocks any finding | Blocks any finding |
+| **SAST** (for example, Semgrep, CodeQL, SonarQube, Bandit) | Blocks High/Critical | Blocks High/Critical | Blocks Medium+ |
 | **Security linters** per stack | Mandatory | Mandatory | Mandatory |
-| **SCA** (Dependency-Check, Trivy, Grype) | Blocks High/Critical | Blocks High/Critical | Blocks Medium+ |
+| **SCA** (for example, Dependency-Check, Trivy, Grype) | Blocks High/Critical | Blocks High/Critical | Blocks Medium+ |
 | **Licence validation** | Recommended | Mandatory | Mandatory |
 
 ### 4.2 Build and artefact gates {#42-gates-de-build-e-artefactos}
@@ -77,7 +77,7 @@ The following gates must be configured in the pipeline, with documented threshol
 | Gate | L1 | L2 | L3 |
 |---|---|---|---|
 | **SBOM generation** per build | Mandatory (basic) | Mandatory (complete + signed) | Mandatory (complete + signed) |
-| **Artefact signing** (Cosign or equivalent) | Recommended | Mandatory | Mandatory |
+| **Artefact signing** (for example, Cosign) | Recommended | Mandatory | Mandatory |
 | **Signature verification** before promotion | Mandatory: verified artefact hash (signing recommended; DPL-002) | Mandatory | Mandatory |
 | **Vulnerability scan of container images** | Blocks Critical | Blocks High/Critical | Blocks Medium+ |
 
@@ -117,7 +117,7 @@ The pipeline must implement physical or logical separation between environments 
 | Promotion to production uses the immutable build artefact (no rebuild) | Recommended (the verified digest is mandatory: Policy 25 §3) | Mandatory | Mandatory |
 | Automatic rollback available in the event of a health check failure | Recommended | Mandatory | Mandatory |
 
-The identity that performs the deploy to production must have minimum permissions - the pipeline must never have write access to development and production infrastructure simultaneously.
+The identity that performs the deploy to production must have minimum permissions, and the pipeline must never have write access to development and production infrastructure simultaneously.
 
 ---
 
@@ -127,7 +127,7 @@ The CI/CD system operates with its own identities (service accounts, CI tokens),
 
 - [ ] Each pipeline has a dedicated identity; no use of developers' personal credentials
 - [ ] Pipeline permissions limited to what is necessary for each job (reading code, writing to the image registry, deploying to a specific environment)
-- [ ] CI tokens with a short TTL; automated rotation
+- [ ] CI tokens with a short TTL; automated rotation (L2/L3)
 - [ ] Auditing of pipeline access active at L3
 - [ ] No PR approval permission for the pipeline identity (prevents automated self-merge)
 
@@ -137,7 +137,7 @@ The CI/CD system operates with its own identities (service accounts, CI tokens),
 
 Each pipeline execution must be traceable:
 
-- [ ] Execution logs retained in accordance with the Traceability Policy (minimum 90 days at L2, 1 year at L3)
+- [ ] Execution logs retained in accordance with the Traceability Policy (minimum 30 days at L1, 90 days at L2, 1 year at L3; Policy 06 §10)
 - [ ] Build artefacts associated with the commit SHA that originated them
 - [ ] SBOM associated with the artefact produced
 - [ ] Scanner results archived as artefacts of the execution
@@ -147,10 +147,9 @@ Each pipeline execution must be traceable:
 
 ## 9. Pipeline integrity {#9-integridade-do-pipeline}
 
-The pipeline itself is an attack vector - it must be treated with the same rigour as application code:
+The pipeline itself is an attack vector and must be treated with the same rigour as application code:
 
-- [ ] Pipeline dependencies (actions, plugins, external steps) pinned to specific versions with a hash (e.g. `uses: actions/checkout@sha256:abc...`)
-- [ ] No use of `latest` in pipeline steps at L2/L3
+- [ ] Pipeline dependencies (actions, plugins, external steps) pinned: at L1, to a specific version, without `latest`; at L2/L3, by hash (e.g. `uses: actions/checkout@<sha-do-commit>`)
 - [ ] External actions or plugins assessed before adoption (origin, maintenance, permissions required)
 - [ ] The pipeline does not execute arbitrary code from the input of external PRs without an adequate sandbox
 
@@ -161,10 +160,10 @@ The pipeline itself is an attack vector - it must be treated with the same rigou
 | Artefact | Description | Retention |
 |---|---|---|
 | `ci-pipeline.yml` | Versioned pipeline definition | Version history |
-| Execution logs | Complete output of each run | 90 days (L2), 1 year (L3) |
-| Scanner reports (SAST, SCA, secrets) | Results per run, linked to the commit | 90 days (L2), 1 year (L3) |
+| Execution logs | Complete output of each run | 30 days (L1), 90 days (L2), 1 year (L3) |
+| Scanner reports (SAST, SCA, secrets) | Results per run, linked to the commit | 30 days (L1), 90 days (L2), 1 year (L3) |
 | SBOM per build | See SBOM Policy | See SBOM Policy |
-| Promotion approval records | Identity, timestamp, approved artefact | 2 years (L2), 3 years (L3) |
+| Promotion approval records | Identity, timestamp, approved artefact | 1 year (L1), 2 years (L2), 3 years (L3) |
 | Gate/threshold configuration | Documented and versioned thresholds | Version history |
 
 ---
@@ -183,7 +182,7 @@ The pipeline itself is an attack vector - it must be treated with the same rigou
 
 ## 12. Review and audit of this policy {#12-revisão-e-auditoria-desta-política}
 
-This policy must be **reviewed annually** or after any of the following events:
+This policy must be reviewed annually or after any of the following events:
 
 - Incident originating in the pipeline (compromise, promotion of vulnerable code)
 - Adoption of a new CI/CD platform
@@ -203,4 +202,4 @@ This policy must be **reviewed annually** or after any of the following events:
 | SLSA Framework | Pipeline supply chain integrity levels |
 | OWASP CI/CD Security Top 10 | Security risks in CI/CD pipelines |
 | CIS Software Supply Chain Security Guide | Reference controls for secure pipelines |
-| NIST SP 800-218 (SSDF) | PO.3, PW.8: secure infrastructure and protection of builds |
+| NIST SP 800-218 (SSDF) | PO.3, PO.5, PS.1–PS.2: secure toolchains and environments, protection of code and integrity of releases |

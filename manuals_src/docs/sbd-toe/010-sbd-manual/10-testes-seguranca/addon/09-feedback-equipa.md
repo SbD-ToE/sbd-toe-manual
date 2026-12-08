@@ -9,16 +9,16 @@ sidebar_position: 10
 
 # Feedback à Equipa sobre Resultados de Segurança
 
-## 🌟 Objetivo {#-objetivo}
+## Objetivo {#-objetivo}
 
-Assegurar que os resultados dos testes de segurança são **entregues às equipas de forma clara, contextualizada e acionável**, promovendo:
+Assegurar que os resultados dos testes de segurança são entregues às equipas de forma clara, contextualizada e acionável, promovendo:
 
 - Compreensão técnica e funcional dos findings;
 - Responsabilização pelas correções e melhorias;
 - Integração de segurança no fluxo de trabalho e cultura da equipa;
 - Redução do tempo de resposta e da fricção entre AppSec e Dev.
 
-> Um finding só é tratado quando é **compreendido, aceite e priorizado** pela equipa responsável.
+Um finding só fica tratado quando a equipa responsável o compreende, o aceita e o prioriza.
 
 ---
 
@@ -26,33 +26,31 @@ Assegurar que os resultados dos testes de segurança são **entregues às equipa
 
 Dar feedback à equipa envolve:
 
-- **Disponibilizar findings com contexto e impacto**, não apenas IDs de ferramentas;
-- **Evitar ruído**, falsos positivos e redundâncias;
-- **Comunicar em canais onde a equipa já opera** (ex: PR, backlog, Slack);
-- **Estabelecer mecanismos de melhoria contínua e visibilidade**;
-- **Fomentar ownership e cultura construtiva**.
-
-> 💡 Feedback de segurança deve ser uma extensão do processo de qualidade, não um canal paralelo.
+- Disponibilizar findings com contexto e impacto, não apenas IDs de ferramentas;
+- Evitar ruído, falsos positivos e redundâncias;
+- Comunicar em canais onde a equipa já opera (ex: PR, backlog, Slack);
+- Estabelecer mecanismos de melhoria contínua e visibilidade;
+- Fomentar ownership e cultura construtiva.
 
 ---
 
 ## ⚙️ Como aplicar {#️-como-aplicar}
 
-1. **Automatizar a entrega de findings nos pontos de contacto da equipa**:
+1. Automatizar a entrega de findings nos pontos de contacto da equipa:
    - Comentários automáticos em pull requests (ex: via Semgrep, SonarQube, GitHub Actions);
    - Alertas contextuais (Slack, Teams, notificações IDE);
    - Dashboards de segurança por projeto ou release;
-2. **Classificar findings por severidade e ação esperada** (ex: “Corrigir agora”, “Aceitar com justificação”);
-3. **Incluir contexto técnico e funcional** na comunicação (ex: CWE, stack trace, código afetado);
-4. **Integrar findings no backlog técnico com tags e responsáveis definidos**;
-5. **Realizar sessões regulares de triagem colaborativa com AppSec e Dev**;
-6. **Solicitar feedback das equipas sobre clareza e utilidade dos relatórios**.
+2. Classificar findings por severidade e ação esperada (ex: “Corrigir agora”, “Aceitar com justificação”);
+3. Incluir contexto técnico e funcional na comunicação (ex: CWE, stack trace, código afetado);
+4. Integrar findings no backlog técnico com tags e responsáveis definidos;
+5. Realizar sessões regulares de triagem colaborativa com AppSec e Dev;
+6. Solicitar feedback das equipas sobre clareza e utilidade dos relatórios.
 
 ---
 
 ## ✅ Boas práticas {#-boas-práticas}
 
-- Utilizar **comentários inline em PRs** para findings de SAST com contexto claro;
+- Utilizar comentários inline em PRs para findings de SAST com contexto claro;
 - Evitar relatórios PDF ou exportações manuais - usar canais vivos e integrados;
 - Incorporar segurança em reuniões de sprint review ou refinement;
 - Estabelecer convenções de tagging no backlog (ex: `#security`, `#review-required`);
@@ -69,7 +67,3 @@ Dar feedback à equipa envolve:
 | Capítulo 06 - Desenvolvimento  | Aproxima segurança dos ciclos ágeis e ownership do código |
 | Capítulo 07 - CI/CD Seguro     | Entrega de feedback integrada no pipeline         |
 | Capítulo 14 - Governança       | KPIs de gestão e maturidade                      |
-
----
-
-> 🧠 O feedback eficaz transforma findings em decisões. **É na forma como comunicamos riscos que construímos confiança e maturidade de segurança.**

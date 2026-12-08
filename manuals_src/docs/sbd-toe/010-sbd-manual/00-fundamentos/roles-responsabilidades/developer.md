@@ -11,17 +11,16 @@ sidebar_position: 2
 
 ## Visão Geral {#visão-geral}
 
-Developers são a **linha da frente da implementação prática de *security by design***.  
-É no ato de escrever código que se materializam grande parte das práticas de segurança prescritas no SbD-ToE.
+Os developers implementam na prática o *security by design*: é ao escrever código que se concretiza grande parte das práticas de segurança prescritas no SbD-ToE.
 
 ### Responsabilidades Principais {#responsabilidades-principais}
 - Escrevem código em conformidade com guidelines de segurança (Cap. 06)
 - Corrigem vulnerabilidades identificadas em revisões e scans
 - Contribuem para o threat modeling e fornecem informação técnica sobre fluxos de dados (Cap. 03)
-- Garantem que o software cumpre requisitos funcionais **e de segurança** de forma robusta e rastreável
+- Garantem que o software cumpre requisitos funcionais e de segurança de forma robusta e rastreável
 
 ### Contexto Organizacional {#contexto-organizacional}
-O papel do Developer é **transversal a quase todo o manual**. A responsabilidade é dupla: entregar funcionalidade e garantir segurança. Sem a colaboração ativa dos developers, nenhuma política de segurança se concretiza.
+O papel do Developer é transversal a quase todo o manual. A responsabilidade é dupla: entregar funcionalidade e garantir segurança. Sem a colaboração ativa dos developers, nenhuma política de segurança se concretiza.
 
 ## Enquadramento Regulatório {#enquadramento-regulatório}
 
@@ -36,35 +35,35 @@ O trabalho do Developer concretiza obrigações de:
 ## Atividades por Capítulo {#atividades-por-capítulo}
 
 ### Cap. 01 - Classificação da Criticidade {#cap-01---classificação-da-criticidade}
-Fornecer informação técnica sobre **dependências, integrações e impacto operacional** da aplicação, contribuindo para a avaliação de risco e determinação do nível de criticidade (L1/L2/L3).
+Fornecer informação técnica sobre dependências, integrações e impacto operacional da aplicação, contribuindo para a avaliação de risco e determinação do nível de criticidade (L1/L2/L3).
 
 **User Stories:**
 - [US-01: Classificação inicial da aplicação](/sbd-toe/sbd-manual/classificacao-aplicacoes/aplicacao-lifecycle#us-01---classificação-inicial-da-aplicação) - Aplicar modelo E+D+I para determinar nível L1–L3
 - [US-02: Aplicação da matriz de controlo](/sbd-toe/sbd-manual/classificacao-aplicacoes/aplicacao-lifecycle#us-02---aplicação-da-matriz-de-controlo) - Mapear requisitos para os requisitos do Cap. 02 do Cap. 02
 
 ### Cap. 02 - Requisitos de Segurança {#cap-02---requisitos-de-segurança}
-Implementar **requisitos mínimos de segurança** derivados da classificação, integrando-os no *definition of done* e garantindo conformidade em cada entrega.
+Implementar requisitos mínimos de segurança derivados da classificação, integrando-os no *definition of done* e garantindo conformidade em cada entrega.
 
 **User Stories:**
-- [US-03: Exceção a requisito, rastreada na matriz de requisitos](/sbd-toe/sbd-manual/requisitos-seguranca/aplicacao-lifecycle#us-03---gestão-de-exceções-com-ttl-e-revalidação-obrigatória) - Registar exceções formais com TTL e aprovação por AppSec
+- [US-03: Exceção a requisito, rastreada na matriz de requisitos](/sbd-toe/sbd-manual/requisitos-seguranca/aplicacao-lifecycle#us-03---gestão-de-exceções-com-ttl-e-revalidação-obrigatória) - Registar exceções formais com TTL e aprovação pela alçada da [Política 05 §6](/sbd-toe/assets/policies/policy-gestao-excecoes#6-alçadas-de-aprovação-por-nível-e-severidade)
 - [US-11: Geração de SBOM e assinatura de artefactos de build](/sbd-toe/sbd-manual/requisitos-seguranca/aplicacao-lifecycle#us-11---geração-de-sbom-e-assinatura-de-artefactos-de-build) - SBOM automático e assinatura de artefactos
 - [US-12: Validação de tags `SEC-Lx-*` e requisitos no pipeline](/sbd-toe/sbd-manual/requisitos-seguranca/aplicacao-lifecycle#us-12---validação-de-tags-sec-lx--e-requisitos-no-pipeline) - Rastreabilidade automática de requisitos
 
 ### Cap. 03 - Threat Modeling {#cap-03---threat-modeling}
-Participar ativamente em **sessões de threat modeling**, traduzindo diagramas e cenários de ameaças em controlos práticos implementados no código.
+Participar ativamente em sessões de threat modeling, traduzindo diagramas e cenários de ameaças em controlos práticos implementados no código.
 
 **User Stories:**
 - [US-01: Criação do modelo de ameaça](/sbd-toe/sbd-manual/threat-modeling/aplicacao-lifecycle#us-01---criação-do-modelo-de-ameaça) - DFDs e STRIDE/LINDDUN no início do projeto
 
 ### Cap. 04 - Arquitetura Segura {#cap-04---arquitetura-segura}
-Garantir que a implementação respeita os **padrões arquiteturais** definidos. Manter a ficha de arquitetura atualizada quando ocorrem alterações críticas.
+Garantir que a implementação respeita os padrões arquiteturais definidos. Manter a ficha de arquitetura atualizada quando ocorrem alterações críticas.
 
 **User Stories:**
 - [US-06: Atualização da baseline após alteração arquitetural significativa](/sbd-toe/sbd-manual/arquitetura-segura/aplicacao-lifecycle#us-06---atualização-da-baseline-após-alteração-arquitetural-significativa) - Atualizar ficha de arquitetura quando surgem mudanças estruturais
 - [US-19: Troca delimitada de mecanismos criptográficos](/sbd-toe/sbd-manual/arquitetura-segura/aplicacao-lifecycle#us-19) - Ponto de troca em ADR (L2) e troca demonstrada por teste (L3)
 
 ### Cap. 05 - Dependências e SBOM {#cap-05---dependências-e-sbom}
-Declarar explicitamente todas as **bibliotecas e dependências** utilizadas, suportando a criação de inventários auditáveis (SBOM) essenciais para gestão de vulnerabilidades.
+Declarar explicitamente todas as bibliotecas e dependências utilizadas, suportando a criação de inventários auditáveis (SBOM) essenciais para gestão de vulnerabilidades.
 
 **User Stories:**
 - [US-01: Gestão de dependências seguras](/sbd-toe/sbd-manual/dependencias-sbom-sca/aplicacao-lifecycle#us-01---gestão-de-dependências-seguras) - Usar apenas dependências aprovadas
@@ -73,7 +72,7 @@ Declarar explicitamente todas as **bibliotecas e dependências** utilizadas, sup
 - [US-17: Dependências criptográficas identificadas e CBOM por versão](/sbd-toe/sbd-manual/dependencias-sbom-sca/aplicacao-lifecycle#us-17) - Bibliotecas e serviços criptográficos identificados; CBOM ligado ao SBOM a partir de L2
 
 ### Cap. 06 - Desenvolvimento Seguro {#cap-06---desenvolvimento-seguro}
-Seguir **guidelines de código seguro**, utilizar linters e validações automáticas, corrigir findings de SAST. Prevenir vulnerabilidades triviais através de ferramentas integradas no workflow de desenvolvimento.
+Seguir guidelines de código seguro, utilizar linters e validações automáticas, corrigir findings de SAST. Prevenir vulnerabilidades triviais através de ferramentas integradas no workflow de desenvolvimento.
 
 **User Stories:**
 - [US-01: Guidelines de Desenvolvimento Seguro](/sbd-toe/sbd-manual/desenvolvimento-seguro/aplicacao-lifecycle#us-01---guidelines-de-desenvolvimento-seguro) - Aplicar guidelines aprovadas por stack
@@ -82,52 +81,52 @@ Seguir **guidelines de código seguro**, utilizar linters e validações automá
 - [US-12: Validações Locais Obrigatórias (Pre-commit)](/sbd-toe/sbd-manual/desenvolvimento-seguro/aplicacao-lifecycle#us-12---validações-locais-obrigatórias-pre-commit) - Linters e validações pré-commit
 
 ### Cap. 07 - CI/CD Seguro {#cap-07---cicd-seguro}
-Colaborar com DevOps na **configuração de pipelines seguros**, garantindo que o código passa por gates de segurança (SAST, dependency check) antes de ser merged ou deployed.
+Colaborar com DevOps na configuração de pipelines seguros, garantindo que o código passa por gates de segurança (SAST, dependency check) antes de ser merged ou deployed.
 
 **User Stories:**
 - [US-01: Gestão segura de código fonte](/sbd-toe/sbd-manual/cicd-seguro/aplicacao-lifecycle#us-01---gestão-segura-de-código-fonte) - PRs com revisão obrigatória e branch protection
 - [US-03: Scanners integrados (validação empírica obrigatória)](/sbd-toe/sbd-manual/cicd-seguro/aplicacao-lifecycle#us-03---scanners-integrados-validação-empírica-obrigatória) - SAST, secrets scanning e bloqueio de falhas críticas
 
 ### Cap. 08 - IaC (Infraestrutura como Código) {#cap-08---iac-infraestrutura-como-código}
-Colaborar na escrita e **validação de templates IaC seguros**, garantindo que infraestrutura é versionada e auditável.
+Colaborar na escrita e validação de templates IaC seguros, garantindo que infraestrutura é versionada e auditável.
 
 **User Stories:**
 - [US-03: Validações automáticas integradas](/sbd-toe/sbd-manual/iac-infraestrutura/aplicacao-lifecycle#us-03---validações-automáticas-integradas) - Linters, scanners e policy-as-code obrigatórios
 
 ### Cap. 09 - Containers e Imagens {#cap-09---containers-e-imagens}
-Construir imagens a partir de **bases confiáveis e versionadas** (digest SHA256). Garantir que Dockerfiles seguem melhores práticas de segurança.
+Construir imagens a partir de bases confiáveis e versionadas (digest SHA256). Garantir que Dockerfiles seguem melhores práticas de segurança.
 
 **User Stories:**
 - [US-01: Construção de imagens a partir de bases seguras, minimalistas e pinned por digest](/sbd-toe/sbd-manual/containers-imagens/aplicacao-lifecycle#us-01---construção-de-imagens-a-partir-de-bases-seguras-minimalistas-e-pinned-por-digest) - Usar apenas imagens oficiais com digest SHA256
 
 ### Cap. 10 - Testes de Segurança {#cap-10---testes-de-segurança}
-Executar **SAST automático no PR** com comentários inline, corrigindo vulnerabilidades antes do merge. Criar testes de regressão para findings corrigidos.
+Executar SAST automático no PR com comentários inline, corrigindo vulnerabilidades antes do merge. Criar testes de regressão para findings corrigidos.
 
 **User Stories:**
 - [US-02: SAST obrigatório em Pull Request](/sbd-toe/sbd-manual/testes-seguranca/aplicacao-lifecycle#us-02---sast-obrigatório-em-pull-request) - Análise estática com feedback contextual
 - [US-05: Regressões de segurança automatizadas](/sbd-toe/sbd-manual/testes-seguranca/aplicacao-lifecycle#us-05---regressões-de-segurança-automatizadas) - Prevenir reintrodução de vulnerabilidades
 
 ### Cap. 11 - Deploy Seguro {#cap-11---deploy-seguro}
-Manter **versionamento semântico** com changelog técnico e de segurança. Garantir que apenas artefactos validados são promovidos entre ambientes.
+Manter versionamento semântico com changelog técnico e de segurança. Garantir que apenas artefactos validados são promovidos entre ambientes.
 
 **User Stories:**
 - [US-09: Versionamento semântico e changelog técnico](/sbd-toe/sbd-manual/deploy-seguro/aplicacao-lifecycle#us-09---versionamento-semântico-e-changelog-técnico) - Rastreabilidade completa de alterações
 
 ### Cap. 12 - Monitorização e Operações {#cap-12---monitorização-e-operações}
-Implementar **logging estruturado e centralizado**, gerando eventos com contexto suficiente para deteção e investigação de incidentes.
+Implementar logging estruturado e centralizado, gerando eventos com contexto suficiente para deteção e investigação de incidentes.
 
 **User Stories:**
 - [US-01: Logging estruturado e centralizado](/sbd-toe/sbd-manual/monitorizacao-operacoes/aplicacao-lifecycle#us-01---logging-estruturado-e-centralizado) - Assegurar visibilidade completa em incidentes
 - [US-22: Migração de dados protegidos por criptografia](/sbd-toe/sbd-manual/monitorizacao-operacoes/aplicacao-lifecycle#us-22) - Plano para os dados guardados quando muda o algoritmo, incluindo cópias de segurança
 
 ### Cap. 13 - Formação e Onboarding {#cap-13---formação-e-onboarding}
-Participar em **programas de capacitação contínua** e, como Security Champion, liderar sessões de threat modeling por feature, épico ou refactor.
+Participar em programas de capacitação contínua e, como Security Champion, liderar sessões de threat modeling por feature, épico ou refactor.
 
 **User Stories:**
 - [US-07: Threat Modeling Peer-led e Rotativo](/sbd-toe/sbd-manual/formacao-onboarding/aplicacao-lifecycle#us-07---threat-modeling-peer-led-e-rotativo) - Security Champion lidera análise de ameaças
 
 ### Cap. 14 - Governança e Contratação {#cap-14---governança-e-contratação}
-Submeter **exceções de segurança** em fluxo formal com roteamento automático por nível de risco. Manter repositório estruturado de conformidade para cada aplicação (com Scrum Master / Team Lead).
+Submeter exceções de segurança em fluxo formal com roteamento automático por nível de risco. Manter repositório estruturado de conformidade para cada aplicação (com Scrum Master / Team Lead).
 
 **User Stories:**
 - [US-01: Processo formal de exceções com alçadas por nível de risco](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-01---processo-formal-de-exceções-com-alçadas-por-nível-de-risco) - Gestão formal de exceções

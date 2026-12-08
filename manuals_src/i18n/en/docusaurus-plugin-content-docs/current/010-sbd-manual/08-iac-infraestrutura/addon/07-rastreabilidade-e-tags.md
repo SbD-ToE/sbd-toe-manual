@@ -7,24 +7,25 @@ tags: [rastreabilidade, versionamento, tags, iac, git, segurança]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/08-iac-infraestrutura/addon/07-rastreabilidade-e-tags.md
-  source_sha256: 9105d367c24ae92aaa1d02d10f17e9420a3760babba0bfad247526b428a715f5
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
-  target_sha256: 2d2d6e3311375603bff381613f6091eac1afaa7fb0b81943763794153347142a
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: 056f81fc0221610254c3eefaa182065e249abe5f887f679635bef5554d85ef95
+  source_sha256: 58777938a1da7019cc11f92bb673f729945db81263701c911778541aa2f0d0bd
+  source_commit: 171167c28dc2ffd12b4ddeb24a7e389c440c64c1
+  target_sha256: 678ae22c3e928da26a0f21a8b84228dd674e78a1c16bf4d0a9e89ddb7c0e5511
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [traceability]
   glossary_sha256: f2f188ebb3928e3a4139a39f31496c2554909ce8ad65b7f289e6c6f9380aa34d
-  translated_at: 2026-09-26T09:25:37Z
+  translated_at: 2026-12-08T12:46:38Z
+  stamped_at: 2026-12-08T12:46:38Z
   reviewed_by: null
 ---
 
 
 # Traceability and Use of Tags in IaC Projects
 
-## 🌟 Objective {#-objetivo}
+## 🎯 Objective {#-objetivo}
 
-Ensure that all changes, resources and environments defined via Infrastructure as Code (IaC) are **traceable, auditable and identifiable**, through tagging conventions, metadata and control of versioned changes.
+Ensure that all changes, resources and environments defined via Infrastructure as Code (IaC) are traceable, auditable and identifiable, through tagging conventions, metadata and control of versioned changes.
 
 > Traceability is a pillar of organisational security: it makes it possible to understand "who changed what, when, with what justification, and with what impact".
 
@@ -111,4 +112,4 @@ locals {
 
 ---
 
-> 🔗 Aligned with requirements `IAC-002`, `IAC-005`, `IAC-008`, `REQ-004`, `REQ-006`, SSDF (CM.5), SAMM (AA2.1), CIS Controls (8.3, 4.6).
+> 🔗 Aligned with requirements `IAC-002`, `IAC-005`, `IAC-006`, `IAC-008` and with the CIS Controls (8.3, 4.6).

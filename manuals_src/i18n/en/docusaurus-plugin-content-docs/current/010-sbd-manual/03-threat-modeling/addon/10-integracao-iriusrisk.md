@@ -6,22 +6,22 @@ tags: [iriusrisk, integração, ameaças, requisitos, rastreabilidade, capitulo2
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/03-threat-modeling/addon/10-integracao-iriusrisk.md
-  source_sha256: 24cdd7aefc36d1125ce429ec3ea90ca957b10fcc4674b1aa148039a3c9f1496a
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
-  target_sha256: b9cea7630b67f0ae5660152038e069f8dee40894c47917cd3af21ab36e6964d5
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
+  source_sha256: 7fae28a25e0d8ad3ea4dd8889b14c37c07030b8845dc45c346d991467d3ac68d
+  source_commit: e69edcf81cd074f557eeaaf85eae2d925bdbc058
+  target_sha256: 211d97fba6ed864da03bea5798aede18da4cc7220fcdbece92a937221c0d907f
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [chapter_role, cycle_iteration, lifecycle_phase, mapping, practitioner_manual, requirement_runtime, sbdtoe_sbd, slug_threat_modeling, threat, traceability, validation_evaluation]
   glossary_sha256: 56a493b25f3fb8fa5859175ddaedd2683fdfed3d454477f88ed3277477a73aba
-  translated_at: 2026-09-25T20:17:00Z
-  stamped_at: 2026-09-26T18:33:20Z
+  translated_at: 2026-12-08T12:45:24Z
+  stamped_at: 2026-12-08T12:45:24Z
   reviewed_by: null
 ---
 
 # Integration with IriusRisk and Automated Tools
 
-## 🌟 Objective {#-objetivo}
+## Objective {#-objetivo}
 
 Demonstrate how to apply the normative principles of this chapter using **automated Threat Modelling platforms**, such as **IriusRisk**, replacing the manual files and maintaining traceability with the requirements defined in **Chapter 2 - Security Requirements**.
 
@@ -136,8 +136,8 @@ cat threats.json | jq '.[] | select(.criticality == "High")' |
 | `addon/07-mapeamento-threats-requisitos.md` | Manual alternative to the mapping between threats and requirements |
 | `addon/06-threat-modeling-ci.md` | Validation of threat modelling in CI/CD pipelines           |
 | `25-rastreabilidade.md`    | Formal traceability with frameworks and requirements         |
-| `15-aplicacao-lifecycle.md`| Integration with the project lifecycle                 |
+| [Application in the lifecycle](../aplicacao-lifecycle) | Integration with the project lifecycle                 |
 
 ---
 
-> The adoption of tools such as IriusRisk must be accompanied by processes that guarantee coherence with the taxonomy and security requirements defined in the SbD-ToE manual. The tool **does not replace** the responsibility for traceability - it only systematises and automates it.
+> The adoption of tools such as IriusRisk must be accompanied by processes that guarantee coherence with the taxonomy and security requirements defined in the SbD-ToE manual. The tool systematises and automates traceability, and responsibility for it remains with the team.

@@ -7,7 +7,7 @@ tags: [mapeamento, requisitos, threats, stride, capitulo2, rastreabilidade]
 
 # Mapeamento de Ameaças para Requisitos de Segurança
 
-## 🌟 Objetivo {#-objetivo}
+## Objetivo {#-objetivo}
 
 Estabelecer uma abordagem sistemática para mapear ameaças identificadas no *Threat Modeling* com os **requisitos de segurança** definidos no Capítulo 2 do manual SbD-ToE, assegurando que:
 
@@ -23,10 +23,10 @@ O mapeamento deve ser feito com base em identificadores únicos e formatos consi
 
 | Threat ID | Descrição da Ameaça                                | Requisito Gerado                             | Categoria Cap. 2       | Estado       |
 | --------- | -------------------------------------------------- | -------------------------------------------- | ---------------------- | ------------ |
-| TM-001    | JWT com `alg: none` permite falsificação de sessão | EX-AUT-003: Assinatura JWT obrigatória      | Autenticação e Sessões | Mitigado     |
-| TM-002    | Endpoint `/admin/config` acessível a todos         | EX-AC-010: RBAC obrigatório por endpoint    | Controlo de Acesso     | Em validação |
-| TM-003    | Claims excessivos no JWT expõem dados sensíveis    | EX-DAT-005: Minimizar claims por contexto   | Privacidade e Dados    | Justificado  |
-| TM-004    | Falta de logging de ações administrativas          | EX-LOG-001: Logging estruturado obrigatório | Logging e Auditoria    | Em curso     |
+| THREAT-001 | JWT com `alg: none` permite falsificação de sessão | EX-AUT-003: Assinatura JWT obrigatória      | Autenticação e Sessões | Mitigado     |
+| THREAT-002 | Endpoint `/admin/config` acessível a todos         | EX-AC-010: RBAC obrigatório por endpoint    | Controlo de Acesso     | Em validação |
+| THREAT-003 | Claims excessivos no JWT expõem dados sensíveis    | EX-DAT-005: Minimizar claims por contexto   | Privacidade e Dados    | Justificado  |
+| THREAT-004 | Falta de logging de ações administrativas          | EX-LOG-001: Logging estruturado obrigatório | Logging e Auditoria    | Em curso     |
 
 *Identificadores ilustrativos (`EX-…`); não correspondem ao Catálogo de Requisitos do Cap. 02.*
 
@@ -86,7 +86,7 @@ Durante a fase de validação de segurança de cada projeto, este mapeamento dev
 
 ## ✅ Boas práticas {#-boas-práticas}
 
-- Utilizar sempre identificadores únicos e rastreáveis (ex: `TM-001`, `EX-AC-010` — identificadores ilustrativos; não correspondem ao Catálogo de Requisitos do Cap. 02);
+- Utilizar sempre identificadores únicos e rastreáveis (ex: `THREAT-001`, `EX-AC-010` — identificadores ilustrativos; não correspondem ao Catálogo de Requisitos do Cap. 02);
 - Garantir consistência entre os ficheiros `threats.yaml`, `requisitos.yaml` e `mitigations.md`;
 - Atualizar o mapeamento sempre que novas ameaças forem introduzidas ou requisitos alterados;
 - Usar o mapeamento como input obrigatório em validações de segurança e auditorias técnicas;
@@ -101,6 +101,3 @@ Durante a fase de validação de segurança de cada projeto, este mapeamento dev
 | [threat-modeling-ci](./threat-modeling-ci) | Validação automatizada do modelo em pipelines CI/CD |
 | [metodo base](./metodologias-e-ferramentas)  | Princípios gerais de threat modeling no SbD-ToE     |
 
----
-
-> Este mapeamento permite consolidar a ligação entre *análise de ameaças* e *exigências formais de segurança*, tornando o processo verificável, justificável e auditável.

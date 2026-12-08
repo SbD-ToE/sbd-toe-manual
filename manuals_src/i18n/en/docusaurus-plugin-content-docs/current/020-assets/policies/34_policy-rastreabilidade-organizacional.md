@@ -8,16 +8,16 @@ sidebar_position: 34
 translation:
   source_locale: pt
   source_path: 020-assets/policies/34_policy-rastreabilidade-organizacional.md
-  source_sha256: e0c6f2903373abb5fbcd3ac2bf7e4fbed0d0648ac368b3e694b5ad25636a89d0
-  source_commit: ebf462b7f3a4272103adfe1b228ff31ae5fca3c8
-  target_sha256: fcfa24d53385ce4ebc2daf2c61bafa818e84dba3c30b80ae61c8026ae6314f22
+  source_sha256: b23ca56cbdadc4c8d1d041397c38c71f1ea13fd8eacb54d5c3ef970139ffa30f
+  source_commit: 76b41b458ff18814915b56b482c37af2ae6465b7
+  target_sha256: e25229c728a456fb35b39e6c753694030e872981d5a2d912d529665584b9eb1e
   engine: claude-opus-5-5
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, chapter_role, cycle_iteration, framework_source_corpus, lifecycle_phase, maturity, practitioner_manual, requirement_runtime, risk_level, role_tech_lead, sbdtoe_sbd, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 6a45f03776d0d7dc8233e119ee2b076ccefb2386a76f8e3fc3ea28809b4bf843
-  translated_at: 2026-09-27T07:09:02Z
-  stamped_at: 2026-09-27T07:09:02Z
+  translated_at: 2026-12-08T12:49:11Z
+  stamped_at: 2026-12-08T12:49:11Z
   reviewed_by: null
 ---
 
@@ -25,14 +25,14 @@ translation:
 
 ## 1. Objective {#1-objetivo}
 
-This policy defines the requirements for the **traceability of security practices at organisational level** - the set of mechanisms that make it possible to demonstrate, at any moment, the compliance status of each application with the requirements of SbD-ToE, to identify those responsible for each security decision, and to present auditable evidence to internal auditors, external auditors or regulators.
+This policy defines the requirements for the **traceability of security practices at organisational level**, that is, the set of mechanisms that make it possible to demonstrate, at any moment, the compliance status of each application with the requirements of SbD-ToE, to identify those responsible for each security decision, and to present auditable evidence to internal auditors, external auditors or regulators.
 
-Compliance without traceability is a statement of intent, not a verifiable security posture. Traceability turns scattered practices into structured evidence: it makes it possible to detect deviations before incidents, to support risk decisions with historical data, and to demonstrate maturity objectively. Without an organisational traceability mechanism, the real security status of applications remains invisible to management and to audit.
+Traceability is what makes compliance verifiable. It gathers scattered practices into structured evidence, with which deviations are detected before incidents, risk decisions are supported by historical data and maturity is demonstrated objectively. Without it, management and audit cannot see the real security status of applications.
 
 The objective of this policy is to ensure that:
 
 - Each application has a compliance repository that reflects the real status of SbD-ToE practices
-- Each application classified as L2/L3 has a formally designated security owner
+- Each application has a formally designated security owner (at L1 this may be the Tech Lead)
 - Periodic compliance validations are run with a cadence proportionate to the risk level
 - All compliance evidence is auditable, versioned and linked to the decision that originated it
 - The organisation has aggregated visibility of the security status of its portfolio
@@ -43,25 +43,26 @@ The objective of this policy is to ensure that:
 
 | Level | Applicability |
 |---|---|
-| L1 | Basic; classification record and technical owner; annual review |
-| L2 | Mandatory; compliance repository per application; designated Security Champion; half-yearly validation; dashboard recommended |
+| L1 | Basic; classification record and formally designated security owner (may be the Tech Lead); validation per event, annual recommended (§5.1) |
+| L2 | Mandatory; compliance repository per application; designated security owner; Security Champion recommended; half-yearly validation; dashboard recommended |
 | L3 | Mandatory; complete versioned repository; trained Security Champion; quarterly validation; dashboard mandatory; formal evidence for audit |
 
 ---
 
 ## 3. Compliance repository per application {#3-repositório-de-conformidade-por-aplicação}
 
-Each application must have a compliance repository - a structured, versioned and auditable artefact that consolidates the compliance status with all applicable SbD-ToE chapters.
+Each application must have a compliance repository: a structured, versioned and auditable artefact that consolidates the compliance status with all applicable SbD-ToE chapters.
 
 ### 3.1 Format and minimum content {#31-formato-e-conteúdo-mínimo}
 
-The repository may be implemented as a versioned YAML or Markdown file in a code repository, a GRC tool, or a compliance management system. The specific format is not prescribed - auditability and accessibility are the determining requirements.
+The repository may be implemented as a versioned YAML or Markdown file in a code repository, a GRC tool, or a compliance management system. The format is not prescribed; the requirements that count are auditability and accessibility.
 
 | Field | Description | Applicability |
 |---|---|---|
 | `application.id` | Unique identifier of the application | Mandatory |
 | `application.level` | Criticality level (L1/L2/L3) and date of last classification | Mandatory |
-| `owner.security_champion` | Identity of the designated Security Champion | L2/L3 |
+| `owner.security_owner` | Identity of the designated security owner (`GOV-002`) | Mandatory |
+| `owner.security_champion` | Identity of the designated Security Champion | L3 (recommended at L2) |
 | `owner.tech_lead` | Identity of the responsible Tech Lead | Mandatory |
 | `compliance.chapters[]` | Status per SbD-ToE chapter (Ch. 02–13): `Sim / Não / Exceção` | Mandatory |
 | `compliance.evidence[]` | Links to evidence per chapter (reports, scans, reviews) | L2/L3 |
@@ -82,7 +83,7 @@ The repository must be updated:
 
 ## 4. Formal designation of security owners {#4-designação-formal-de-owners-de-segurança}
 
-For each application classified as L2 or L3, there must be a **formally designated Security Champion**, with documented and recorded security responsibilities.
+For each application there must be a **formally designated security owner** (`GOV-002`), with documented and recorded security responsibilities; at L1 and L2 the owner may be the Tech Lead. At L3, the team also has a **formally designated Security Champion** (`TRN-008`), who may be the owner; at L2, the designation of a Security Champion is recommended. The following requirements apply to the owner and, where there is one, to the Security Champion.
 
 ### 4.1 Designation requirements {#41-requisitos-de-designação}
 
@@ -90,15 +91,15 @@ For each application classified as L2 or L3, there must be a **formally designat
 |---|---|
 | Formal designation | In writing - official e-mail, HR system, or document signed by a manager |
 | Documented responsibilities | Submission of exceptions, periodic validations, risk communication, maintenance of the compliance repository |
-| Minimum training completed | The Security Champion must have completed the mandatory security training track for their function |
+| Minimum training completed | The owner and the Security Champion must have completed the mandatory security training track for their function |
 | Designated substitute | For continuity during prolonged absences (mandatory for L3) |
 
 ### 4.2 Centralised register {#42-registo-centralizado}
 
-The organisation must maintain a centralised register of all active Security Champions, with identification of the application, identity, date of designation and training status. This register is the source of truth for escalation, risk communication and audit.
+The organisation must maintain a centralised register of all active security owners and Security Champions, with identification of the application, identity, date of designation and training status. This register is the source of truth for escalation, risk communication and audit.
 
 :::note
-The designation of a Security Champion does not exempt the other team members from the security responsibilities that fall to them under the applicable policies. The Security Champion is the point of coordination and accountability - not the only person responsible for the security of the application.
+The designation of a Security Champion does not exempt the other team members from the security responsibilities that fall to them under the applicable policies. The Security Champion is the point of coordination and accountability, but not the only person responsible for the security of the application.
 :::
 
 ---
@@ -111,9 +112,11 @@ Periodic compliance validations are intended to verify whether the requirements 
 
 | Level | Cadence | Additional triggers |
 |---|---|---|
-| L1 | Annual | Significant architecture change |
+| L1 | Per event (annual recommended) | Major release; security incident; change of level; significant architecture change |
 | L2 | Half-yearly | Major release; security incident; change of level |
 | L3 | Quarterly | Major release; incident; change of owner; external audit |
+
+At L1 there is no mandatory periodic cycle (`GOV-010` applies to L2/L3): validation is done when one of the triggers occurs, and an annual validation is recommended.
 
 ### 5.2 Validation process {#52-processo-de-validação}
 
@@ -149,7 +152,7 @@ The organisation must maintain aggregated visibility of the compliance status of
 | Automatic alerts for critical deviations | Not applicable | Recommended | Mandatory |
 | Periodic reports for executive management | Not applicable | Half-yearly | Quarterly |
 
-The dashboard does not replace the compliance repository per application - it is an aggregated view for management and executive decision-making. The data must be derived from the individual compliance repositories to maintain consistency.
+The dashboard is an aggregated view for management and executive decision-making and does not replace the compliance repository of each application. The data must be derived from the individual compliance repositories to maintain consistency.
 
 ---
 
@@ -207,7 +210,7 @@ The periods in this table are the minimum recommended by the Manual (the Manual'
 
 ## 10. Review and audit of this policy {#10-revisão-e-auditoria-desta-política}
 
-This policy must be **reviewed annually** or after any of the following events:
+This policy must be reviewed annually or after any of the following events:
 
 - An audit that identifies gaps in the traceability status of one or more applications
 - A change to the chapter structure of SbD-ToE that requires the compliance repositories to be updated
@@ -222,8 +225,8 @@ This policy must be **reviewed annually** or after any of the following events:
 | SbD-ToE Ch. 14 - Governance and Contracting | US-04: organisational traceability; US-08: compliance repository; US-09: designation of owners; US-10: periodic validation; US-13: systematic control per chapter |
 | Security Governance KPIs Policy (`35_policy-kpis-governacao.md`) | Metrics derived from the traceability data |
 | Secure Contracting Policy (`33_policy-contratacao-segura.md`) | Traceability of suppliers and contractors |
-| NIST SSDF - PO.3, PO.7 | Implementation of security practices and traceability |
-| OWASP SAMM - PO2, PO3 | Organisational security maturity |
-| ISO/IEC 27001 - A.18 | Compliance and information security reviews |
+| NIST SSDF - PO.2 | Roles and responsibilities, including training |
+| OWASP SAMM - Governance (Strategy & Metrics; Policy & Compliance) | Organisational security maturity |
+| ISO/IEC 27001:2022 - A.5.31–A.5.36 | Compliance and information security reviews |
 | DORA - Art. 6(5) | ICT risk management documentation and evidence |
 | NIS2 - Art. 21 | Cybersecurity measures and accountability |

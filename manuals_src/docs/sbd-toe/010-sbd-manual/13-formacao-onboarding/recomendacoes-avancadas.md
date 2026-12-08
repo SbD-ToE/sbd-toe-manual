@@ -9,9 +9,9 @@ sidebar_position: 30
 
 # Recomendações Avançadas - Formação e Onboarding Seguro
 
-Este documento apresenta recomendações avançadas que **complementam as práticas mínimas descritas no Capítulo 13**, aplicáveis a organizações com maior maturidade em segurança, cultura DevSecOps consolidada e foco na **escala, automação e melhoria contínua** da formação técnica em segurança.
+Este documento apresenta recomendações avançadas que complementam as práticas mínimas do Capítulo 13. Aplicam-se a organizações com maior maturidade em segurança e cultura DevSecOps consolidada, que procuram dar escala à formação técnica em segurança, automatizá-la e melhorá-la de forma contínua.
 
-> 🔍 Estas práticas permitem atingir níveis elevados de maturidade definidos por **SAMM EDU.3**, **SSDF PO.4** e **DSOMM Training & Awareness L4**.
+> 🔍 Estas práticas apoiam os níveis mais altos das práticas de formação do OWASP SAMM v2 (Education & Guidance) e do OWASP DSOMM (Culture and Organization › Education and Guidance), e a prática PO.2 do NIST SSDF, que não tem níveis.
 
 ---
 
@@ -55,26 +55,26 @@ Este documento apresenta recomendações avançadas que **complementam as práti
 
 ## 🧭 Integração com frameworks de maturidade {#-integração-com-frameworks-de-maturidade}
 
-### 📘 OWASP DSOMM - `Training & Awareness` {#-owasp-dsomm---training--awareness}
+### 📘 OWASP DSOMM - `Culture and Organization › Education and Guidance` {#-owasp-dsomm---training--awareness}
 
-| Nível | Prática esperada no DSOMM                                                                             | Coberto pelas recomendações |
-|-------|--------------------------------------------------------------------------------------------------------|------------------------------|
-| L1    | Formação básica inicial (ex: OWASP Top 10)                                                             | ✅                            |
-| L2    | Formação contínua e por perfil técnico                                                                 | ✅                            |
-| L3    | Integração com processos técnicos (CI/CD, permissões, deploys)                                         | ✅                            |
-| L4    | Formação adaptativa, uso de dados reais, métricas de eficácia, feedback contínuo                       | ✅                            |
+A tabela resume algumas actividades de cada nível da subdimensão, tal como o modelo de dados do DSOMM as nomeia. O modelo vai até ao nível 5.
 
-> ✅ As recomendações aqui descritas permitem atingir **DSOMM nível 4** no domínio `Training & Awareness`.
+| Nível | Actividades do DSOMM (exemplos) | Relação com este capítulo |
+|-------|---------------------------------|---------------------------|
+| 1 | *Ad-Hoc Security trainings for software developers*; *Security consulting on request* | Onboarding seguro e apoio da AppSec |
+| 2 | *Regular security training for all*; *Each team has a security champion* | Formação contínua e programa de Security Champions |
+| 3 | *Office Hours*; *Security Coaching*; *Simple mob hacking* | Code clinics e sessões práticas por equipa |
+| 4 | *Aligning security in teams*; *Conduction of collaborative team security checks*; *Conduction of war games*; *Regular security training for externals* | Formação de terceiros e exercícios colaborativos recomendados neste documento |
 
-### 📘 SAMM v2.1 - `Education & Guidance` {#-samm-v21---education--guidance}
 
-- **EDU.3 - Automated, role-specific training**: Os trilhos por perfil, gating via CI/CD e dashboards suportam integralmente este nível.
-- A integração com onboarding técnico, conteúdo por capítulo e métricas são exemplos de **aplicação contínua da EDU.3**.
+### 📘 SAMM v2 - `Education & Guidance` (Governance) {#-samm-v21---education--guidance}
 
-### 📘 NIST SSDF v1.1 - `PO.4` {#-nist-ssdf-v11---po4}
+- **Nível 2, fluxo A:** orientação específica por tecnologia e por papel. Os trilhos por perfil deste capítulo correspondem a este nível.
+- **Nível 3:** orientação interna normalizada sobre os padrões de desenvolvimento seguro da organização (fluxo A) e uma comunidade de software seguro (fluxo B). O conteúdo por capítulo e o programa de Security Champions apoiam este nível.
 
-- **PO.4.1 / PO.4.2**: Definem que a formação deve ser atualizada com base em incidentes e centrada em papéis.
-- **PO.4.3 / PO.4.4**: Apoiam a medição e revisão contínua - tal como recomendado com os dashboards e KPIs.
+### 📘 NIST SSDF v1.1 - `PO.2` {#-nist-ssdf-v11---po4}
+
+- **PO.2.2**: Pede formação por papel para todas as pessoas com responsabilidades no desenvolvimento seguro, com revisão periódica da proficiência e da formação, e actualização quando necessário. Os trilhos por perfil, os dashboards e os KPIs deste documento são formas de o cumprir.
 
 ---
 
@@ -90,10 +90,4 @@ Este documento apresenta recomendações avançadas que **complementam as práti
 
 ## ✅ Conclusão {#-conclusão}
 
-Estas práticas avançadas tornam a formação:
-
-- **Mais eficaz, contínua e mensurável**
-- **Integrada no ciclo de vida e nas permissões técnicas**
-- **Baseada em evidência, feedback e personalização**
-
-> 📈 A verdadeira maturidade em segurança reflete-se na capacidade de **formar, reter e capacitar equipas de forma contínua e adaptada ao risco e à função.**
+Com estas práticas, a formação fica ligada ao ciclo de vida e às permissões técnicas, e a sua eficácia passa a ser medida e ajustada com base em evidência e no feedback de cada pessoa.

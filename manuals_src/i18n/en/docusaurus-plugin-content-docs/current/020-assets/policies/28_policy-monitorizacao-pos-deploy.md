@@ -8,16 +8,16 @@ sidebar_position: 28
 translation:
   source_locale: pt
   source_path: 020-assets/policies/28_policy-monitorizacao-pos-deploy.md
-  source_sha256: 4a12d2df1f6b489104887afab2dd055e31bddacc2a565c6c1aeb8d527187fb20
-  source_commit: 1859b923f6fcd88feceb1d91d9e3b07fed66d6e5
-  target_sha256: a8b89df0c9c3897de6d174dc1acf2944d512f5c4167625a1899c25a14c0e7796
+  source_sha256: 05c4718d2bcbc430290e2d384df86444e38ed98e16bbc364a3a42a5f9e222711
+  source_commit: 76b41b458ff18814915b56b482c37af2ae6465b7
+  target_sha256: 775ddd4924f81b64c174133ac918963131686fe9f0a849546a062298d98af25b
   engine: claude-opus-5-5
-  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [cycle_iteration, practitioner_manual, role_tech_lead, sbdtoe_sbd, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 8cffe845be6307038066bcc761212789b25a9da31de36f5c73c5a7f5ab88c746
-  translated_at: 2026-12-07T11:28:08Z
-  stamped_at: 2026-12-07T11:28:08Z
+  translated_at: 2026-12-08T12:49:06Z
+  stamped_at: 2026-12-08T12:49:06Z
   reviewed_by: null
 ---
 
@@ -29,7 +29,7 @@ This policy defines the requirements for **active monitoring after each deploy t
 
 During the post-deploy window, this policy uses the continuous health/readiness/availability signals defined in [`OPS-015`](/sbd-toe/sbd-manual/monitorizacao-operacoes/addon/catalogo-requisitos-operacoes#ops-015); it does not replace the obligation of continuous monitoring in production outside the deploy window.
 
-A deploy does not end with the successful promotion of the artefact - it ends when the version is stable in production and its behaviour has been verified. Without active post-deploy monitoring, anomalies can develop silently for hours before being detected by users or by external systems. The post-deploy window is the period of highest risk of a release: it is when unexpected behaviours under real production load manifest themselves.
+A deploy only ends when the version is stable in production and its behaviour has been verified. Without active post-deploy monitoring, anomalies can develop for hours before being detected by users or by external systems. The post-deploy window is one of the highest-risk periods of a release, because it is when unexpected behaviours under real production load manifest themselves.
 
 The objective of this policy is to ensure that:
 
@@ -46,7 +46,7 @@ The objective of this policy is to ensure that:
 |---|---|
 | L1 | Recommended; basic health check monitoring |
 | L2 | Mandatory; defined observation window; automatic alerts; human validation |
-| L3 | Mandatory; complete monitoring; automatic response to critical anomalies; formal human validation |
+| L3 | Mandatory; complete monitoring; automatic response to critical anomalies; formal human validation with dual approval (§7) |
 
 ---
 
@@ -56,7 +56,7 @@ After each deploy to production, there must be an active observation window duri
 
 | Level | Minimum observation window | Activity during the window |
 |---|---|---|
-| L1 | 15 minutes | Manual verification of health checks |
+| L1 (if adopted) | 15 minutes | Manual verification of health checks |
 | L2 | 30 minutes | Dashboard monitoring; alerts configured; on-call available |
 | L3 | 60 minutes (or until the first complete rollout cycle in progressive deploys) | Active monitoring; automatic rollback criteria active; on-call available |
 
@@ -83,7 +83,7 @@ The specific thresholds must be calibrated per service on the basis of historica
 
 ## 5. Alerts and routing {#5-alertas-e-encaminhamento}
 
-Post-deploy alerts must be configured before any deploy to production - not configured after a problem is detected:
+At L2/L3, post-deploy alerts must be configured before any deploy to production, and not after a problem has been detected:
 
 - [ ] Alerts associated with the deployment for the period of the observation window
 - [ ] Alerts routed to an active on-call channel (not only email)
@@ -103,8 +103,8 @@ The automatic rollback criteria must be predefined and configured for the observ
 |---|---|
 | 5xx error rate > threshold during a defined window | Automatic rollback (L2/L3) or alert for human decision (L1) |
 | P99 latency > 2x baseline during a defined window | Immediate alert; rollback if it persists after 10 minutes |
-| Health check with persistent failure | Automatic rollback |
-| Crash loop in instances/pods | Automatic rollback |
+| Health check with persistent failure | Automatic rollback (L2/L3); alert for human decision (L1) |
+| Crash loop in instances/pods | Automatic rollback (L2/L3); alert for human decision (L1) |
 | Active security alert (runtime anomaly) | Immediate alert; human rollback decision |
 
 Automatic rollback must be accompanied by immediate notification to the on-call and a record of the automated decision.
@@ -117,6 +117,7 @@ At L2/L3, the deploy is only considered complete after explicit human validation
 
 - [ ] The on-call owner checks dashboards and confirms normal status
 - [ ] Documented verification (timestamp, identity, observed status)
+- [ ] At L3, the validation is approved by two distinct people (dual approval), recorded with identity and timestamp
 - [ ] If anomalies are detected but do not reach automatic rollback thresholds, the decision to keep or revert is human and recorded
 - [ ] Release marked as "complete" only after positive validation
 
@@ -173,7 +174,7 @@ Each relevant event during the observation window must be recorded:
 
 ## 12. Review and audit of this policy {#12-revisão-e-auditoria-desta-política}
 
-This policy must be **reviewed annually** or after any of the following events:
+This policy must be reviewed annually or after any of the following events:
 
 - Incident in which a post-deploy anomaly was not detected within the observation window
 - Change of the monitoring platform that affects the dashboards or alerts

@@ -7,9 +7,9 @@ tags: [dependencias, sbom, sca, supply-chain, ci-cd]
 
 # Integração com Pipelines CI/CD
 
-## 🌟 Objetivo {#-objetivo}
+## Objetivo {#-objetivo}
 
-Garantir que as práticas de SBOM, SCA e governaça de dependências são aplicadas de forma **automatizada e rastreável** nos pipelines de build, teste e release das aplicações.
+Garantir que as práticas de SBOM, SCA e governação de dependências são aplicadas de forma automatizada e rastreável nos pipelines de build, teste e release das aplicações.
 
 > 🚀 A automação destas práticas assegura aplicação consistente, deteção precoce de riscos e bloqueio controlado de releases com findings graves.
 
@@ -48,9 +48,10 @@ steps:
 
 | Critério                              | Ação              |
 |----------------------------------------|----------------------|
-| CVSS >= 9.0 e não mitigado             | Bloqueia pipeline    |
+| Severidade crítica ou elevada (CVSS ≥ 7,0) não mitigada, em qualquer nível | Bloqueia pipeline (`DEP-002`) |
+| Severidade média (CVSS 4,0–6,9) não mitigada, em L3 | Bloqueia pipeline (`DEP-002`) |
 | Vulnerabilidade com exploit conhecido | Requer aprovação formal |
-| Finding "medium" com patch disponível | Gera aviso + tarefa  |
+| Finding "medium" com patch disponível, em L1/L2 | Gera aviso + tarefa  |
 
 > As regras podem ser mantidas num ficheiro versionado (`policy.yaml`) ou num sistema central.
 
@@ -73,7 +74,7 @@ steps:
 |---------------------|-------------------------------------------------------------|
 | L1 (baixo)          | Geração de SBOM + SCA leve (ex: `npm audit`), com bloqueio de findings High/Critical |
 | L2 (médio)          | SCA formal + bloqueio de findings High/Critical            |
-| L3 (elevado)        | SBOM completo, SCA automatizado, registo e aprovação de exceções |
+| L3 (elevado)        | SBOM completo, SCA automatizado com bloqueio de findings Medium/High/Critical, registo e aprovação de exceções |
 
 ---
 
@@ -81,10 +82,10 @@ steps:
 
 | Documento                   | Relação com o pipeline                              |
 |-----------------------------|---------------------------------------------------------|
-| `01-inventario-sbom.md`     | Fonte de input obrigatória                            |
-| `02-analise-sca.md`         | Scanner e validação integrados                       |
-| `09-excecoes-e-aceitacao-risco.md` | Controlo de findings com justificação documentada |
+| [`01-inventario-sbom.md`](./inventario-sbom) | Fonte de input obrigatória                            |
+| [`02-analise-sca.md`](./analise-sca) | Scanner e validação integrados                       |
+| [`09-excecoes-e-aceitacao-risco.md`](./excecoes-e-aceitacao-risco) | Controlo de findings com justificação documentada |
 
 ---
 
-> 🚀 A integração de SBOM e SCA em pipelines é a ponte entre teoria e execução. Assegura que as políticas definidas pela equipa de segurança são efetivamente aplicadas, auditáveis e repetíveis.
+> 🚀 Com o SBOM e o SCA integrados nos pipelines, as políticas definidas pela equipa de segurança são aplicadas de forma repetível e auditável.

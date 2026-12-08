@@ -7,16 +7,16 @@ sidebar_position: 5
 translation:
   source_locale: pt
   source_path: 002-cross-check-normativo/exemplo-playbook/05-exemplo-agentic-sdlc.md
-  source_sha256: 4cd4665d69c6f3dcf914bca3de0a9376909468b8fc4999e20bdbef69267446b1
-  source_commit: b1fdde955a9dd6b69fb09cb4eaaa4c452460b2ea
+  source_sha256: 07490e1584033248decc64bafb8ae127d3a9ee2f665be7058ecbf29d7addeeb1
+  source_commit: e3f4c09a936478942dae5016870d3b556dbde0b4
   target_sha256: 7848b79cf355152182c1551c329f66acee4270f44ddac88ec50441b5fccdda4e
   engine: claude-opus-5-5
   prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [avaliacao, chapter_role, cycle_iteration, eu_ai_deployer, eu_ai_high_risk_system, eu_ai_human_oversight, eu_ai_post_market_monitoring, eu_ai_system, eu_management_body, eu_startups, framework_source_corpus, layer, lifecycle_phase, llm, mapping, mcp, mcp_reading_programa, plain_rag, practitioner_manual, programme_line, requirement_runtime, sbdtoe_sbd, slug_threat_modeling, transversal, trilho_formativo, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 3fc8c968827f01fa7d1bdcb0d9c4a3460ed01d910268154f9ac48ea27d2a2e2c
-  translated_at: 2026-12-07T21:09:38Z
-  stamped_at: 2026-12-07T21:09:38Z
+  translated_at: 2026-12-08T12:44:10Z
+  stamped_at: 2026-12-08T12:44:10Z
   reviewed_by: null
 ---
 

@@ -7,28 +7,28 @@ sidebar_position: 60
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/09-containers-imagens/policies-relevantes.md
-  source_sha256: ca77b02bd3b5f8bd3b8d079dc8f8651c34b768ff4b8b59698f989e0f9c751fae
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
-  target_sha256: 6dd6732a6df88d7d1cd705d16c76a5a295757cbaca3c124858a6f1b52f74ca84
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
-  glossary_keys: [chapter_role, cycle_iteration, lifecycle_phase, maturity, practitioner_manual, provenance, segregacao_de_funcoes, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
-  glossary_sha256: 8db0150ad2d832afe85d5ba1f77735072b8131b8d9a2cbbabfdf8709d20a0182
-  translated_at: 2026-09-26T09:58:25Z
-  stamped_at: 2026-09-26T18:35:01Z
+  source_sha256: 0d524f47a2fb83a87386e40a049cf78253bd0a11350bb969fe8b6e6a86e74dfa
+  source_commit: 94f492f5fbb143d7d84cbfa5a80c47faf8e5bff0
+  target_sha256: d1222b63a4a8a797192529581575cac25952ca89f6c00c3d9e1f74db65d22892
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
+  glossary_keys: [chapter_role, cycle_iteration, lifecycle_phase, maturity, provenance, segregacao_de_funcoes, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
+  glossary_sha256: 0e943b6d3c866a30658ceddf38502008cb18eb73ace5c3e152eda2b0a6c9769c
+  translated_at: 2026-12-08T12:47:07Z
+  stamped_at: 2026-12-08T12:47:07Z
   reviewed_by: null
 ---
 
 # Organisational Policies - Containers and Images
 
-The effective application of **Chapter 09 - Containers and Images** requires the existence of **formal organisational policies** that frame and reinforce the practices of building, validation, signing, governance and execution of containers and images.
+The effective application of Chapter 09 - Containers and Images requires formal organisational policies that frame and reinforce the practices of building, validation, signing, governance and execution of containers and images.
 
 These policies ensure that:
 
-- Images are built in a **secure, traceable and reproducible** way, with verifiable provenance;  
-- The execution of containers takes place in **protected, auditable and controlled** environments;  
-- There is **clear governance over the registries and pipelines** that handle containerisation artefacts.
+- Images are built in a secure, traceable and reproducible way, with verifiable provenance;  
+- The execution of containers takes place in protected, auditable and controlled environments;  
+- There is clear governance over the registries and pipelines that handle containerisation artefacts.
 
 ---
 
@@ -36,14 +36,11 @@ These policies ensure that:
 
 | Policy Name | Mandatory? | Application | Summary of the Required Content |
 |------------------|--------------|------------|--------------------------------|
-| [**Secure Image Building Policy**](/sbd-toe/assets/policies/policy-golden-base-images) | ✅ Yes | All build pipelines | Defines requirements for a secure base, _digest pinning_, fixed versions, _linting_ and automatic validation of Dockerfiles; mandates review and approval before publication. |
-| [**Image Vulnerability Management Policy**](/sbd-toe/assets/policies/policy-containers-seguros) | ✅ Yes | CI/CD registries and pipelines | Mandates automated _scanning_ (SCA, CVE, licences); defines severity criteria and remediation deadlines; blocking on critical vulnerabilities. |
-| [**Image Signing and Provenance Policy**](/sbd-toe/assets/policies/policy-containers-seguros) | ✅ Yes | Internal and external registries | Requires digital signing (Sigstore/Cosign), SLSA _attestations_ and integrity verification before execution. |
-| [**Container Registry and Repository Governance Policy**](/sbd-toe/assets/policies/policy-containers-seguros) | ✅ Yes | All internal registries and repositories | Defines _ownership_, access control, _RBAC_, retention, periodic cleanup, audit and _access logs_. |
-| [**Container Hardening and Secure Execution Policy**](/sbd-toe/assets/policies/policy-containers-seguros) | ⚠️ Reinforced | Execution environments (Docker, Kubernetes, etc.) | Defines minimum isolation parameters (seccomp, AppArmor, SELinux), _network policies_, _least privilege_ and _read-only rootfs_. |
-| [**Obsolete Image Management and Cleanup Policy**](/sbd-toe/assets/policies/policy-containers-seguros) | ⚠️ Recommended | Repositories and pipelines | Establishes retention periods, _rebuild_ policies and the removal of vulnerable or unused images. |
-| [**Deploy Manifest Validation and Approval Policy**](/sbd-toe/assets/policies/policy-containers-seguros) | ⚠️ Reinforced | Kubernetes, Compose, Helm | Mandates automated validation of manifests with _policy-as-code_ (OPA, Conftest) and security _admission controllers_. |
-| [**Container Execution Observability and Audit Policy**](/sbd-toe/assets/policies/policy-containers-seguros) | ⚠️ Reinforced | Production environments | Determines the collection of metrics, _runtime logs_, commit-digest-deploy correlation and automatic alerts for _shadow containers_. |
+| [**Secure Containers Policy**](/sbd-toe/assets/policies/policy-containers-seguros) | ✅ Yes | All build pipelines and container execution environments | Base image of verified origin (digest from L2), secure Dockerfile, authenticated registries, _scanning_ with blocking by severity and level, signing and provenance verification from L2, _securityContext_, _admission control_, network isolation, secrets kept out of the image and runtime monitoring. |
+| [**Golden Base Images Policy**](/sbd-toe/assets/policies/policy-golden-base-images) | ✅ Yes | Build pipelines and base image catalogue | Periodic renewal of base images at every level; formal catalogue of _golden base images_ from L2, with approval, versioning, _patching_ SLA, deprecation and revocation. |
+| [**Secrets Management Policy**](/sbd-toe/assets/policies/policy-gestao-segredos) | ✅ Yes | Pipelines, images and runtime | Prohibition of secrets in the image, injection at runtime, OIDC and short TTL, rotation and revocation. |
+| [**Traceability and Audit Policy**](/sbd-toe/assets/policies/policy-rastreabilidade) | ✅ Yes | Build artefacts and registries | SBOM per build, signing and provenance from L2, commit → pipeline → digest → deploy correlation, retention of evidence. |
+| [**Secure CI/CD Policy**](/sbd-toe/assets/policies/policy-cicd-seguro) | ✅ Yes | Image build pipelines | Pipeline as code, security gates, dedicated pipeline identity, artefact signing (L2/L3, §4.2) and pinned pipeline dependencies (§9). Runner isolation follows the `CIC-006` (Ch. 07). |
 
 ---
 
@@ -51,21 +48,19 @@ These policies ensure that:
 
 Each policy must contain:
 
-- **Objective and scope** (artefacts, pipelines, environments covered);  
-- **Roles and responsibilities** (DevOps, Cloud Ops, AppSec, Audit);  
-- **Mandatory technical controls** (automatic validations, gates, segregation of duties);  
-- **CI/CD integration** (control points and automatic blocks);  
-- **Evidence and metrics** (_scan_ reports, logs, _attestations_, audits);  
-- **Review frequency** and the policy update procedure.
+- Objective and scope (artefacts, pipelines, environments covered);  
+- Roles and responsibilities (DevOps, Cloud Ops, AppSec, Audit);  
+- Mandatory technical controls (automatic validations, gates, segregation of duties);  
+- CI/CD integration (control points and automatic blocks);  
+- Evidence and metrics (_scan_ reports, logs, _attestations_, audits);  
+- Review frequency and the policy update procedure.
 
 ---
 
 ## ✅ Final recommendations {#-recomendações-finais}
 
-- All policies must be **published and approved by security and engineering management**, and integrated into *DevSecOps* processes.  
-- Compliance must be **validated periodically** through _checklists_, technical audits and maturity metrics.  
-- The policies must align with the practices of **Dependency Management** (Ch. 05) and **IaC** (Ch. 08) to guarantee the coherence of the supply chain.  
-- Automating compliance verification via **_policy-as-code_** is recommended, integrating the rules into the build and deploy _pipelines_.  
-- The application of these policies constitutes direct evidence of compliance with **SSDF, SLSA, CIS, ENISA and SAMM** in the context of **software supply chain security**.
-
-> 📁 Templates and practical examples may be included in future versions of the manual as complementary `60-*.md` files.
+- All policies must be published and approved by security and engineering management, and integrated into *DevSecOps* processes.  
+- Compliance must be validated periodically through _checklists_, technical audits and maturity metrics.  
+- The policies must be aligned with the Dependency Management (Ch. 05) and IaC (Ch. 08) practices to ensure the coherence of the supply chain.  
+- Automating compliance verification via _policy-as-code_, integrating the rules into the build and deploy _pipelines_, is recommended.  
+- The application of these policies produces evidence that can be used to demonstrate alignment with _software supply chain security_ frameworks such as SSDF, SLSA and the CIS Benchmarks.

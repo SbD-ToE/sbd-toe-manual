@@ -8,9 +8,9 @@ tags: [planeamento, controlo, iac, segurança, adoção, governação]
 
 # Planeamento de Execução e Controlo de Estado
 
-## 🌟 Objetivo {#-objetivo}
+## 🎯 Objetivo {#-objetivo}
 
-Garantir que todos os projetos de Infraestrutura como Código (IaC) mantêm um **controlo consistente, seguro e rastreável** do **estado da infraestrutura** e dos **planos de execução** (`plan`) gerados antes de qualquer alteração.
+Garantir que todos os projetos de Infraestrutura como Código (IaC) mantêm um controlo consistente, seguro e rastreável do estado da infraestrutura e dos planos de execução (`plan`) gerados antes de qualquer alteração.
 
 Esta prática permite:
 
@@ -83,7 +83,7 @@ Esta prática permite:
 - Nunca executar `terraform apply` localmente em ambientes de produção;
 - Validar e registar `plan` antes de qualquer alteração significativa;
 - Usar artefactos com hashes de integridade e rastreabilidade cruzada com PR ou release;
-- Monitorizar divergências entre o estado real e o esperado (**drift detection**) periodicamente;
+- Monitorizar divergências entre o estado real e o esperado (drift detection) periodicamente;
 - Estabelecer uma política organizacional formal sobre execução controlada de infraestrutura.
 
 ---
@@ -99,4 +99,4 @@ Esta prática permite:
 
 ---
 
-> 🔐 Este controlo é essencial para garantir integridade, rastreabilidade e conformidade no ciclo de vida de infraestrutura como código - sendo um dos pilares de maturidade em IaC seguro segundo o modelo SbD-ToE.
+> 🔐 Este controlo garante a integridade, a rastreabilidade e a conformidade no ciclo de vida da infraestrutura como código, e é uma das bases de maturidade em IaC seguro no modelo SbD-ToE.

@@ -9,11 +9,11 @@ tags: [avancado, governance, excecoes, contratos, auditoria, rastreabilidade]
 
 # Recomendações Avançadas - Governança e Contratação
 
-Este ficheiro inclui práticas que reforçam a governança da segurança aplicacional em contextos organizacionais com maior maturidade, complexidade contratual ou exigência regulatória.
+Esta página reúne práticas que reforçam a governação da segurança aplicacional em organizações com maior maturidade, complexidade contratual ou exigência regulatória.
 
 ---
 
-## 🏢 1. Governança distribuída com controlo central {#-1-governaça-distribuída-com-controlo-central}
+## 🏢 1. Governança distribuída com controlo central {#-1-governança-distribuída-com-controlo-central}
 
 * Definição de *owners* de segurança por domínio ou unidade organizacional;
 * Modelo federado de exceções, com revisão central (GRC ou AppSec board);
@@ -54,11 +54,7 @@ Este ficheiro inclui práticas que reforçam a governança da segurança aplicac
 
 ---
 
-> ❗ Estas recomendações são aplicáveis a organizações com:
->
-> * Modelos DevSecOps maduros;
-> * Responsabilidade regulatória significativa (financeiro, saúde, administração pública);
-> * Necessidade de visibilidade contínua e governança auditável.
+> Estas recomendações aplicam-se a organizações com modelos DevSecOps maduros, com responsabilidade regulatória significativa (por exemplo, no setor financeiro, na saúde ou na administração pública) ou que precisam de visibilidade contínua e de uma governação auditável.
 
 ---
 
@@ -66,6 +62,6 @@ Este ficheiro inclui práticas que reforçam a governança da segurança aplicac
 
 * Cap. 1 - Modelo de risco e ownership
 * Cap. 2 - Requisitos aplicacionais
-* Cap. 5 - Rastreabilidade e exceções
+* Cap. 5 - Dependências: rastreabilidade de vulnerabilidades e exceções a CVE
 * Cap. 13 - Formação e onboarding
 * `addon/01` a `addon/07` - Processos de governança e contratação

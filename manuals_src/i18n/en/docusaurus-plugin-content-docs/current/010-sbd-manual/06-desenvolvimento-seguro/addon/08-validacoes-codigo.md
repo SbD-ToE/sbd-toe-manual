@@ -7,26 +7,24 @@ tags: [validação, código, segurança, automação, integração contínua]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/06-desenvolvimento-seguro/addon/08-validacoes-codigo.md
-  source_sha256: c3b100cef6e2c56a908fa332ae846419e0b803a6ddfc1d1d1b524717d876bf5d
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
-  target_sha256: 46fce18ad4172ee0eb324b439c10ea68bb9fa007148d245d222de4aeece3edc8
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
+  source_sha256: d44410d3b17c7d2a81792ebea5fc0854a99dedb1aa1d8aeca46761d36ceeb735
+  source_commit: e85d42be15ef0d0cdba7a2f557e7e72ce3fa28d6
+  target_sha256: b2b13201c334b73b77cd8c5b6a84424a972bcebdc7ad766fa38f948e61102cb0
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [framework_source_corpus, maturity, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 9f2a705f81cf410ba517be8c6bb8e64012374df307900f4fcdfec6b689810dcd
-  translated_at: 2026-09-26T08:57:12Z
-  stamped_at: 2026-09-26T18:34:04Z
+  translated_at: 2026-12-08T12:46:08Z
+  stamped_at: 2026-12-08T12:46:08Z
   reviewed_by: null
 ---
 
 
 # Security Validations in Code
 
-> 💡 **Practical note**:  
-> Tools such as **SonarQube**, **Checkmarx**, **Kiuwan**, **Semgrep**, **Xygeni**, **Fortify** and others make it possible to run security validations directly on the code, during development, in PRs or in CI/CD pipelines.  
-> These automated validations complement human review and must be **configured with mandatory minimum criteria per project**.  
-> Their effectiveness depends on **integration with review practices, technical onboarding and exception control**.
+> 💡 Practical note:  
+> SAST tools make it possible to run security validations directly on the code, during development, in PRs or in CI/CD pipelines. These validations complement human review and must be configured with mandatory minimum criteria per project. Their effectiveness depends on integration with review practices, technical onboarding and exception control.
 
 ---
 
@@ -81,7 +79,7 @@ translation:
 - Reports generated automatically in the CI/CD or in PRs.
 - Review checklists with reference to findings and their resolution.
 - Explicit marking in affected files or comments in the PR.
-- Links to scan evidence (e.g. Semgrep output, Kiuwan report, SonarQube dashboard).
+- Links to scan evidence (e.g. tool output, scanner report or dashboard).
 
 ---
 
@@ -105,5 +103,4 @@ translation:
 
 ---
 
-> 📌 Automated code validation is one of the pillars of technical maturity in secure development.  
-> It must be treated as a mandatory stage of the SDLC, with clear criteria, objective evidence and integration with review processes.
+> 📌 Automated code validation is a mandatory stage of the SDLC, with clear criteria, objective evidence and integration with the review processes.

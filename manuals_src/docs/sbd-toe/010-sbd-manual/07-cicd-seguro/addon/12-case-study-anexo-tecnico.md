@@ -57,14 +57,16 @@ Para mitigar riscos de execução maliciosa ou persistência de agentes externos
 
 | ID         | Descrição                                                           | Aplicável | Fonte       |
 | ---------- | ------------------------------------------------------------------- | --------- | ----------- |
-| REQ-L3-001 | O pipeline deve ter SBOM versionado por build                       | ✔         | Cap. 05, 07 |
-| REQ-L3-014 | O runner usado deve ser segregado por função                        | ✔         | Cap. 09     |
-| REQ-L3-019 | As tasks do pipeline devem ser analisadas quanto a vulnerabilidades | ✔         | Cap. 05, 07 |
-| REQ-L3-027 | Toda alteração ao pipeline deve passar por revisão                  | ✔         | Cap. 06     |
-| REQ-L3-038 | O pipeline deve ser sujeito a threat modeling explícito             | ✔         | Cap. 03, 07 |
-| REQ-L3-045 | O pipeline deve passar por testes de segurança automatizados        | ✔         | Cap. 07, 10 |
-| REQ-L3-048 | Deve existir logging e rastreabilidade de execuções                 | ✔         | Cap. 12     |
-| REQ-L3-052 | Formação de equipas sobre segurança de CI/CD                        | ✔         | Cap. 13     |
+| EX-REQ-L3-001 | O pipeline deve ter SBOM versionado por build                       | ✔         | Cap. 05, 07 |
+| EX-REQ-L3-014 | O runner usado deve ser segregado por função                        | ✔         | Cap. 07     |
+| EX-REQ-L3-019 | As tasks do pipeline devem ser analisadas quanto a vulnerabilidades | ✔         | Cap. 05, 07 |
+| EX-REQ-L3-027 | Toda alteração ao pipeline deve passar por revisão                  | ✔         | Cap. 07     |
+| EX-REQ-L3-038 | O pipeline deve ser sujeito a threat modeling explícito             | ✔         | Cap. 03, 07 |
+| EX-REQ-L3-045 | O pipeline deve passar por testes de segurança automatizados        | ✔         | Cap. 07, 10 |
+| EX-REQ-L3-048 | Deve existir logging e rastreabilidade de execuções                 | ✔         | Cap. 12     |
+| EX-REQ-L3-052 | Formação de equipas sobre segurança de CI/CD                        | ✔         | Cap. 13     |
+
+Os identificadores `EX-REQ-L3-*` são ilustrativos deste caso e não correspondem a requisitos dos catálogos do Manual; os requisitos canónicos equivalentes são, por exemplo, o `CIC-006` (segregação de runners) e o `CIC-001` (revisão de alterações ao pipeline).
 
 ---
 
@@ -89,6 +91,6 @@ Para mitigar riscos de execução maliciosa ou persistência de agentes externos
 
 ## ✅ Considerações Finais {#-considerações-finais}
 
-Este anexo traduz a prescrição narrativa do estudo de caso em elementos técnicos concretos e auditáveis, promovendo a **adoção eficaz e rastreável** do SbD-ToE no ciclo de vida dos próprios pipelines.
+Este anexo traduz o estudo de caso em elementos técnicos concretos e auditáveis, para que o SbD-ToE se aplique de forma rastreável ao ciclo de vida dos próprios pipelines.
 
-> 📌 O pipeline é um ativo crítico. Tratar o seu ciclo de vida como o de qualquer outro produto L3 é um passo fundamental para a maturidade em segurança da supply chain.
+> 📌 O pipeline é um ativo crítico, e o seu ciclo de vida deve ser gerido como o de qualquer outro produto L3.

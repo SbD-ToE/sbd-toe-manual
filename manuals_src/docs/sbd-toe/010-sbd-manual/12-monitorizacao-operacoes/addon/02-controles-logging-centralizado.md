@@ -1,6 +1,6 @@
 ---
 id: controles-logging-centralizado
-title: Controles de Logging Estruturado e Centralizado
+title: Controlos de Logging Estruturado e Centralizado
 sidebar_position: 2
 description: Práticas para garantir logging estruturado, transporte seguro e centralização de eventos operacionais.
 tags: [logging, estruturação, centralização, ECS, transporte seguro]
@@ -9,7 +9,7 @@ tags: [logging, estruturação, centralização, ECS, transporte seguro]
 
 # Logging Estruturado e Centralizado
 
-## 🌟 Objetivo {#-objetivo}
+## Objetivo {#-objetivo}
 
 Garantir que todas as aplicações registam eventos de forma estruturada, segura, rastreável e auditável, permitindo a deteção de anomalias, correlação entre sistemas e suporte à resposta a incidentes.
 
@@ -65,7 +65,7 @@ Adotar uma convenção como o Elastic Common Schema (ECS) ou formato próprio ba
 | **Assinatura ou hash**            | Verificação de integridade por lote ou ficheiro                  |
 | **Isolamento de função**          | Logging separado da aplicação (ex: forwarder, sidecar, service)  |
 
-> ⚠️ Logs apenas locais são aceitáveis apenas para aplicações L1 - com recolha periódica e justificação documentada.
+> ⚠️ Logs apenas locais não satisfazem o `OPS-001` em nenhum nível: mesmo em L1, os logs persistem fora da instância (por exemplo, por envio periódico para armazenamento central), e a retenção segue a [Política 29 §7](/sbd-toe/assets/policies/policy-logging-estruturado#7-retenção-de-logs).
 
 ---
 
@@ -99,8 +99,4 @@ O logging estruturado serve como **base para os mecanismos de deteção** defini
 |--------------------------------|----------------------------------------------|
 | `03-alertas-eventos-criticos.md` | Geração de alertas a partir de eventos      |
 | `06-correlacao-anomalias.md`    | Correlação entre eventos para deteção       |
-| `08-matriz-controles-por-risco.md` | Requisitos de logging por nível L1–L3     |
-
----
-
-> 🔐 Um sistema de logging bem estruturado e centralizado é pré-requisito para deteção eficaz, resposta a incidentes, e conformidade com frameworks como SSDF, SLSA, ISO 27001.
+| `00-catalogo-requisitos.md` | Requisitos de logging por nível L1–L3 (`OPS-001`, `OPS-003`, `OPS-004`)     |

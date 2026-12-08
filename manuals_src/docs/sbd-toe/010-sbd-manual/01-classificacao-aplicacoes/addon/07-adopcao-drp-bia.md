@@ -11,20 +11,20 @@ tags: [tipo:ligacao, tema:drp, bia, classificacao, risco]
 
 ## 🎯 Objetivo {#-objetivo}
 
-Orientar a reutilização de classificações já existentes - nomeadamente **DRP (Disaster Recovery Plan)** e **BIA (Business Impact Analysis)** - como base para a **classificação de risco aplicacional**, evitando duplicação de esforço e promovendo consistência na avaliação de criticidade.
+Orientar a reutilização de classificações já existentes - nomeadamente DRP (Disaster Recovery Plan) e BIA (Business Impact Analysis) - como base para a classificação de risco aplicacional, evitando duplicação de esforço e promovendo consistência na avaliação de criticidade.
 
 ---
 
 ## 📘 Contexto {#-contexto}
 
-Muitas organizações já realizam uma **classificação de impacto** com base na continuidade do negócio, no âmbito de processos como o DRP ou BIA, ou outras. Essas classificações incluem geralmente atributos como:
+Muitas organizações já realizam uma classificação de impacto com base na continuidade do negócio, no âmbito de processos como o DRP ou BIA, ou outras. Essas classificações incluem geralmente atributos como:
 
 - RTO (Recovery Time Objective)
 - RPO (Recovery Point Objective)
 - Impacto financeiro, reputacional ou operacional
 - Prioridade de recuperação
 
-Embora não tenham foco direto na segurança, estes dados são **fortemente correlacionáveis** com o risco aplicacional e podem ser utilizados como **input inicial ou justificação** da classificação de risco prescrita no SbD-ToE.
+Embora não tenham foco direto na segurança, estes dados são fortemente correlacionáveis com o risco aplicacional e podem ser utilizados como input inicial ou justificação da classificação de risco prescrita no SbD-ToE.
 
 ---
 
@@ -42,7 +42,7 @@ Embora não tenham foco direto na segurança, estes dados são **fortemente corr
 
 ## 📝 Exemplo prático {#-exemplo-prático}
 
-Um sistema classificado como **Crítico** no DRP, com os seguintes parâmetros:
+Um sistema classificado como Crítico no DRP, com os seguintes parâmetros:
 
 - **RTO:** < 4h  
 - **RPO:** < 1h  
@@ -50,7 +50,7 @@ Um sistema classificado como **Crítico** no DRP, com os seguintes parâmetros:
 - Integração com terceiros  
 - Exposto à internet
 
-→ Deve ser automaticamente classificado como **Risco Elevado**, exigindo:
+→ O mapeamento indica Risco Elevado, que deve ser confirmado por análise de segurança; confirmado, exige:
 
 - Threat Modeling formal  
 - Requisitos de segurança completos  
@@ -63,7 +63,7 @@ Um sistema classificado como **Crítico** no DRP, com os seguintes parâmetros:
 
 - Validar se a classificação DRP/BIA está atualizada e corresponde ao âmbito da aplicação atual
 - Anexar ou referenciar a classificação de impacto no repositório onde for documentada a classificação de risco
-- Se a aplicação for composta por múltiplos módulos, considerar a classificação **por componente**, não apenas global
+- Se a aplicação for composta por múltiplos módulos, considerar a classificação por componente, não apenas global
 - Em caso de divergência entre a classificação DRP e a observada em segurança, registar ambos os racionales e discutir com as equipas envolvidas
 
 ---

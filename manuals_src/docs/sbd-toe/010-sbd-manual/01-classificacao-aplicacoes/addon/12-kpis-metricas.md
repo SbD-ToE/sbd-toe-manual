@@ -12,17 +12,17 @@ tags: [kpi, metricas, CLA, classificacao, risco, L1, L2, L3]
 
 ## Âmbito e propósito {#âmbito-e-propósito}
 
-Os indicadores deste domínio avaliam a **qualidade, cobertura e actualidade do processo de classificação de risco de aplicações**. A classificação é o ponto de partida de todo o modelo SbD-ToE: sem uma classificação correcta, os requisitos aplicados são os errados, as excepções têm alçadas inadequadas, e os controlos não são proporcionais ao risco real.
+Os indicadores deste domínio avaliam a qualidade, cobertura e actualidade do processo de classificação de risco de aplicações. A classificação é o ponto de partida de todo o modelo SbD-ToE: sem uma classificação correcta, os requisitos aplicados são os errados, as excepções têm alçadas inadequadas, e os controlos não são proporcionais ao risco real.
 
-A classificação não é um evento único - é um processo contínuo que deve reflectir alterações arquitecturais, regulatórias ou funcionais. Um sistema classificado como L1 que evoluiu para processar dados pessoais de grande escala e nunca foi reclassificado não é um sistema L1: é um sistema L3 com controlos de L1.
+A classificação é um processo contínuo, que deve reflectir alterações arquitecturais, regulatórias ou funcionais. Um sistema classificado como L1 que passou a tratar dados pessoais em grande escala sem ser reclassificado fica, na prática, com controlos de L1 num risco de L3.
 
-Os indicadores CLA alimentam as dimensões transversais **T-01 (Cobertura de controlos)** e **T-06 (Maturidade SbD-ToE)**.
+Os indicadores CLA alimentam as dimensões transversais T-01 (Cobertura de controlos) e T-06 (Maturidade SbD-ToE).
 
 ---
 
 ## Denominador e fundação de portfólio {#denominador-e-fundação-de-portfólio}
 
-Os indicadores CLA são a **origem do denominador** de todos os KPIs de domínio do programa SbD-ToE. CLA-K01 estabelece F-02 - o inventário de aplicações classificadas por nível de risco que serve de denominador partilhado a todos os capítulos. Sem CLA-K01 completo e actualizado, as percentagens dos outros capítulos não têm base interpretável.
+Os indicadores CLA são a origem do denominador de todos os KPIs de domínio do programa SbD-ToE. CLA-K01 estabelece F-02 - o inventário de aplicações classificadas por nível de risco que serve de denominador partilhado a todos os capítulos. Sem CLA-K01 completo e actualizado, as percentagens dos outros capítulos não têm base interpretável.
 
 A relação é directa: F-01 (inventário total) e F-02 (classificadas por nível) são métricas absolutas que precedem qualquer percentagem de domínio. Ver `kpis-governanca.md` - secção "Fundação de portfólio".
 
@@ -32,11 +32,11 @@ A relação é directa: F-01 (inventário total) e F-02 (classificadas por níve
 
 | Símbolo | Significado |
 |---------|-------------|
-| ✔ | Threshold obrigatório para este nível |
+| Valor (ex.: ≥ 90%, = 0) | Threshold obrigatório para este nível |
 | - | Não aplicável ou não obrigatório a este nível |
 | ↓ | Indicador inverso - valor menor indica melhor desempenho |
 
-Os thresholds são cumulativos: L3 inclui todas as obrigações de L1 e L2.
+Os thresholds são cumulativos: L3 inclui todas as obrigações de L1 e L2. Um indicador que mede um requisito obrigatório no nível tem meta de 100% (ou «= 0» nos indicadores inversos); um valor abaixo de 100% significaria aceitar incumprimento sem excepção registada.
 
 **Tipos de indicador:**
 
@@ -54,10 +54,10 @@ Os thresholds são cumulativos: L3 inclui todas as obrigações de L1 e L2.
 | ID | Indicador | Tipo | L1 | L2 | L3 | Dim. T | Período |
 |----|-----------|:----:|:--:|:--:|:--:|:------:|---------|
 | CLA-K01 | % aplicações do portfólio com classificação de risco formal documentada e acessível | Q% | 100% | 100% | 100% | T-01 | Trimestral |
-| CLA-K02 | % classificações revistas dentro do ciclo definido por nível (L3: trimestral; L2: semestral; L1: anual) | Q% | ≥ 90% | ≥ 95% | 100% | T-01 | Por ciclo |
-| CLA-K03 | % aplicações com alteração significativa (arquitectura, dados, regulação) cuja classificação foi actualizada em ≤ 30 dias | Q% | ≥ 80% | ≥ 95% | 100% | T-01 | Por evento |
-| CLA-K04 | % classificações de sistemas L2/L3 validadas por AppSec ou GRC (não apenas auto-avaliação do owner) | Q% | - | ≥ 90% | 100% | T-01 | Semestral |
-| CLA-K05 | % aplicações com risco residual formalmente documentado e aceite pelo owner com autoridade proporcional | Q% | - | ≥ 85% | 100% | T-01 | Semestral |
+| CLA-K02 | % classificações revistas dentro do ciclo definido por nível (L3: trimestral; L2: semestral; L1: anual) | Q% | 100% | 100% | 100% | T-01 | Por ciclo |
+| CLA-K03 | % aplicações com alteração significativa (arquitectura, dados, regulação) cuja classificação foi actualizada em ≤ 30 dias | Q% | 100% | 100% | 100% | T-01 | Por evento |
+| CLA-K04 | % classificações de sistemas L2/L3 validadas por AppSec ou GRC (não apenas auto-avaliação do owner) | Q% | - | 100% | 100% | T-01 | Semestral |
+| CLA-K05 | % aplicações com risco residual formalmente documentado e aceite pelo owner com autoridade proporcional | Q% | 100% (registo simplificado) | 100% | 100% | T-01 | Semestral |
 | CLA-K06 | # aplicações classificadas como L1 sem revisão nos últimos 12 meses e com mudança funcional significativa registada | Q# ↓ | = 0 | = 0 | = 0 | T-01 | Semestral |
 
 ---

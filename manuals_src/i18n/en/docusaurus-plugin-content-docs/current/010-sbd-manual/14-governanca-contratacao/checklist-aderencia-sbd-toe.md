@@ -7,16 +7,16 @@ tags: [checklist, aderencia, auditoria, governacao, L1, L2, L3, conformidade]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/14-governanca-contratacao/checklist-aderencia-sbd-toe.md
-  source_sha256: 506611fc0588819d8cf8f519c971c994950bf8c6cec2c8e024c88a23c6822db6
-  source_commit: a3f8983ca887174c391f28ec3edb9a79cd239613
-  target_sha256: 4f6cda806356032792621be1df8874d4999a317d47ebdfcfc4d7ad0b16135d69
+  source_sha256: d4cdac41d607a595989dbab940fcf2a412d72ce491e1c1f112f54a9d19c7013c
+  source_commit: 5ade7bf81ea87f1699b9b2780752b84bdded072d
+  target_sha256: 4576605ef10118e996c3721d6bf96c06ebca0ec22a4bda91ef51ca72286aaeeb
   engine: claude-opus-5-5
-  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [avaliacao, eu_ai_widespread_infringement, instrument, mcp_reading_programa, nis2_early_warning, practitioner_manual, programme_line, provenance, requirement_runtime, risk_level, role_tech_lead, sbdtoe_sbd, segregacao_de_funcoes, slug_threat_modeling, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 43f90696a284282a7b1d89684a1d3c5ee4b4cc7324f459439575225913a5c354
-  translated_at: 2026-12-07T09:37:40Z
-  stamped_at: 2026-12-07T09:37:40Z
+  translated_at: 2026-12-08T12:48:31Z
+  stamped_at: 2026-12-08T12:48:31Z
   reviewed_by: null
 ---
 
@@ -244,7 +244,7 @@ The levels are cumulative: L3 includes all L2+ items, which include all L1+ item
 | 9.04 | There is a security training programme with training tracks defined per profile (developer, QA, DevOps, PO, Tech Lead) | **L1+** | pol-37 |
 | 9.05 | Onboarding of new people includes security training with a minimum assessment score of 80% | **L1+** | pol-37 |
 | 9.06 | There is a set of security KPIs defined with data sources, owners and collection cadence (at L1, minimum compliance KPIs and annual reporting) | **L1+** | pol-35 |
-| 9.07 | Suppliers and third parties undergo security due diligence before contract (security policy, vulnerability management, incidents in the last 12 months) | **L1+** | pol-33 |
+| 9.07 | Suppliers and third parties undergo security due diligence before contract (security policy, vulnerability management, incidents in the last 12 months) | **L2+** | pol-33 |
 | 9.08 | Contracts with suppliers include SbD-ToE clauses (incident notification, prohibition of subcontracting without approval, termination for non-compliance) | **L1+** | pol-33 |
 | 9.09 | Offboarding of suppliers and employees includes revocation of all access on the same day for planned departures, within ≤ 2 hours for unplanned departures and immediately for security reasons | **S** | pol-33 |
 | 9.10 | L3 suppliers deliver SBOM per release, with CBOM or cryptographic declaration, and periodic security testing reports | **L3** | pol-33 |

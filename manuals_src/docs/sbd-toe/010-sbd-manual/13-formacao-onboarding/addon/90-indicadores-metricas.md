@@ -17,10 +17,10 @@ Estes indicadores ajudam a avaliar se o programa de formação está a ser efica
 
 | Métrica                                                      | Objetivo mínimo sugerido     |
 |--------------------------------------------------------------|------------------------------|
-| % de novos colaboradores que completam onboarding técnico    | ≥ 95% em 7 dias              |
+| % de novos colaboradores que completam onboarding técnico    | Conforme `TRN-K01`: ≥ 90% (L1), ≥ 95% (L2), 100% (L3), em ≤ 7 dias úteis |
 | % de fornecedores com registo de formação concluída          | ≥ 90%                        |
 | Nº de atualizações ao conteúdo de formação por ano           | ≥ 2                          |
-| % de PRs que seguem padrões após onboarding                  | ≥ 80%                        |
+| % de PRs que seguem padrões após onboarding                  | Conforme `TRN-K06`: ≥ 75% (L2), ≥ 90% (L3) |
 | Nº de sessões de awareness ou labs por trimestre             | ≥ 1 / equipa                 |
 | Nº de incidentes com causa ligada a falta de formação        | 0 (meta ideal)              |
 
@@ -35,4 +35,4 @@ Estes indicadores ajudam a avaliar se o programa de formação está a ser efica
 
 ---
 
-> 📌 Estas métricas devem ser monitorizadas com o apoio de RH, AppSec e gestão técnica.
+> Estas métricas devem ser monitorizadas com o apoio de RH, AppSec e gestão técnica.

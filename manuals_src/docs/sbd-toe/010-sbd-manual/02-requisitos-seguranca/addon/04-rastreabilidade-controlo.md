@@ -15,8 +15,8 @@ Ao longo do ciclo de vida do software, garantir que um requisito de segurança f
 
 Este modelo descreve como construir essa cadeia de rastreabilidade, articulando os dois sistemas de identificação do SbD-ToE:
 
-- O **ID canónico** (`AUT-001`, `LOG-003`) - referência normativa estável proveniente do catálogo;
-- A **tag operacional** (`SEC-L2-AUT-MFA`) - instância contextualizada adoptada pelo projecto.
+- O ID canónico (`AUT-001`, `LOG-003`) - referência normativa estável proveniente do catálogo;
+- A tag operacional (`SEC-L2-AUT-MFA`) - instância contextualizada adoptada pelo projecto.
 
 A distinção e a relação entre ambos estão detalhadas em [Taxonomia e Rastreabilidade](./taxonomia-rastreabilidade).
 
@@ -52,22 +52,22 @@ O seguinte é um exemplo de instanciação do catálogo de requisitos a um proje
 | Risco | ID Canónico | Tag Operacional | Tipo de Controlo | Validação | Evidência |
 |-------|-------------|-----------------|------------------|-----------|-----------|
 | Acesso não autorizado por ausência de 2.º factor | `AUT-001` | `SEC-L2-AUT-MFA` | Preventivo | Teste funcional - login sem MFA falhado | Log de autenticação falhada; captura de ecrã |
-| Registo insuficiente para resposta a incidentes | `LOG-002` | `SEC-L2-LOG-DETALHE` | Detetivo | Revisão de logs em runtime | Exemplo de log com campos quem/quando/o quê/onde |
+| Registo insuficiente para resposta a incidentes | `LOG-002` | `SEC-L2-LOG-ATTRS` | Detetivo | Revisão de logs em runtime | Exemplo de log com campos quem/quando/o quê/onde |
 | Injecção SQL por ausência de validação de input | `VAL-004` | `SEC-L2-VAL-SQLI` | Preventivo | Testes SAST + teste funcional com payload | Relatório de scanner; código com prepared statements |
-| Passwords armazenadas em claro | `AUT-006` | `SEC-L1-AUT-PLAIN` | Preventivo | Auditoria de configuração + scan | Evidência de hashing; ausência de credenciais em texto claro |
+| Passwords armazenadas em claro | `AUT-006` | `SEC-L1-AUT-CRED` | Preventivo | Auditoria de configuração + scan | Evidência de hashing; ausência de credenciais em texto claro |
 
 ---
 
 ## Exemplos por Domínio Técnico {#exemplos-por-domínio-técnico}
 
-| Domínio | ID Canónico | Tag Operacional (exemplo L2) | Tipo de Controlo | Validação | Evidência |
+| Domínio | ID Canónico | Tag Operacional (exemplo) | Tipo de Controlo | Validação | Evidência |
 |---------|-------------|------------------------------|------------------|-----------|-----------|
 | Autenticação | `AUT-005` | `SEC-L2-AUT-IDLE` | Preventivo | Teste de timeout por inactividade | Log de sessão expirada; configuração do servidor |
-| Controlo de Acesso | `ACC-002` | `SEC-L2-ACC-LEASTPRIV` | Preventivo | Revisão de roles + teste com utilizador restrito | Matriz de permissões; log de acesso negado |
-| Logging | `LOG-003` | `SEC-L2-LOG-INTEGRIDADE` | Detetivo | Tentativa de alteração de log; verificação de permissões | Evidência de protecção (read-only, syslog remoto, WORM) |
-| Gestão de Erros | `ERR-001` | `SEC-L1-ERR-EXPOSICAO` | Preventivo | Induzir erro; verificar resposta ao cliente | Mensagem genérica no cliente; stack trace apenas em log interno |
-| Configuração Segura | `CFG-003` | `SEC-L1-CFG-HARDCODE` | Preventivo | Análise estática + revisão do repositório | Ausência de segredos no código fonte; uso de cofre |
-| Dependências e SDKs | `API-006` | `SEC-L2-API-SDK` | Preventivo/Corretivo | Scan SCA; verificação de SBOM | SBOM gerado; relatório de dependências auditado |
+| Controlo de Acesso | `ACC-002` | `SEC-L2-ACC-PRIV` | Preventivo | Revisão de roles + teste com utilizador restrito | Matriz de permissões; log de acesso negado |
+| Logging | `LOG-003` | `SEC-L2-LOG-INTEG` | Detetivo | Tentativa de alteração de log; verificação de permissões | Evidência de protecção (read-only, syslog remoto, WORM) |
+| Gestão de Erros | `ERR-001` | `SEC-L1-ERR-LEAK` | Preventivo | Induzir erro; verificar resposta ao cliente | Mensagem genérica no cliente; stack trace apenas em log interno |
+| Configuração Segura | `CFG-003` | `SEC-L1-CFG-HARD` | Preventivo | Análise estática + revisão do repositório | Ausência de segredos no código fonte; uso de cofre |
+| Dependências e SDKs | `API-006` | `SEC-L2-API-DEPS` | Preventivo/Corretivo | Scan SCA; verificação de SBOM | SBOM gerado; relatório de dependências auditado |
 | Dados sensíveis | `ENC-002` | `SEC-L2-ENC-REST` | Preventivo | Revisão de configuração de base de dados e storage | Screenshot de políticas de encriptação; output de KMS/Vault |
 | Comunicação segura | `INT-003` | `SEC-L1-INT-TLS` | Preventivo | Teste de TLS; scanner de certificados | TLS 1.2+ activo; certificado válido; `Strict-Transport-Security` |
 
@@ -75,11 +75,11 @@ O seguinte é um exemplo de instanciação do catálogo de requisitos a um proje
 
 ## Como aplicar este modelo {#como-aplicar-este-modelo}
 
-- Cada linha representa a ligação entre um **risco identificado** e o **requisito canónico** que o endereça;
-- A **tag operacional** é o identificador que transita para o backlog, o código e o pipeline - é ela que torna o requisito rastreável ao artefacto de ciclo de vida;
-- O **tipo de controlo** classifica a natureza da medida: `Preventivo` (impede o incidente), `Detetivo` (detecta quando ocorre) ou `Corretivo` (mitiga as consequências);
-- A **validação** deve ser objectiva e reproduzível - teste automatizado, análise estática, revisão manual documentada;
-- A **evidência** é o artefacto que comprova, num contexto de auditoria, que o controlo está activo e efectivo.
+- Cada linha representa a ligação entre um risco identificado e o requisito canónico que o endereça;
+- A tag operacional é o identificador que transita para o backlog, o código e o pipeline - é ela que torna o requisito rastreável ao artefacto de ciclo de vida;
+- O tipo de controlo classifica a natureza da medida: `Preventivo` (impede o incidente), `Detetivo` (detecta quando ocorre) ou `Corretivo` (mitiga as consequências);
+- A validação deve ser objectiva e reproduzível - teste automatizado, análise estática, revisão manual documentada;
+- A evidência é o artefacto que comprova, num contexto de auditoria, que o controlo está activo e efectivo.
 
 ---
 
@@ -105,9 +105,9 @@ Cada projecto deve manter a sua própria matriz de rastreabilidade, organizada p
 
 A matriz deve ser revisitada:
 
-- Em **revisões de requisitos** no início de cada ciclo;
-- Durante **gates de release** e processos de go/no-go;
-- Como suporte à **aceitação formal de risco** e documentação de excepções;
+- Em revisões de requisitos no início de cada ciclo;
+- Durante gates de release e processos de go/no-go;
+- Como suporte à aceitação formal de risco e documentação de excepções;
 - Em checkpoints de auditoria - ISO 27001, PCI-DSS, DORA, ou equivalentes.
 
 ---
@@ -129,11 +129,11 @@ A matriz deve ser revisitada:
 
 ## Boas práticas {#boas-práticas}
 
-- Manter **uma matriz por aplicação ou sistema crítico**, não uma única matriz global;
-- Usar a matriz como **trilho de auditoria interno** - actualizá-la em cada release;
+- Manter uma matriz por aplicação ou sistema crítico, não uma única matriz global;
+- Usar a matriz como trilho de auditoria interno - actualizá-la em cada release;
 - **Versionar todas as alterações** à matriz e à evidência associada;
-- Referenciar sempre o **ID canónico** (`AUT-001`) e a **tag operacional** (`SEC-L2-AUT-MFA`) - o primeiro para rastreabilidade normativa, o segundo para rastreabilidade operacional;
-- Documentar **excepções** com justificação e aprovação formal; ver [Gestão de Excepções](./gestao-excecoes).
+- Referenciar sempre o ID canónico (`AUT-001`) e a tag operacional (`SEC-L2-AUT-MFA`) - o primeiro para rastreabilidade normativa, o segundo para rastreabilidade operacional;
+- Documentar excepções com justificação e aprovação formal; ver [Gestão de Excepções](./gestao-excecoes).
 
 ---
 

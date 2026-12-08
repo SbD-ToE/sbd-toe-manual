@@ -7,9 +7,9 @@ tags: [dependencias, sbom, sca, supply-chain]
 
 # Inventário de Dependências e SBOM
 
-## 🌟 Objetivo {#-objetivo}
+## Objetivo {#-objetivo}
 
-Garantir que todas as aplicações têm um **inventário completo, rastreável e versionado** das bibliotecas e componentes utilizados - conhecido como **SBOM (Software Bill of Materials)** - como medida fundamental para:
+Garantir que todas as aplicações têm um **inventário completo, rastreável e versionado** das bibliotecas e componentes utilizados - conhecido como **SBOM (Software Bill of Materials)**, como base para:
 
 - Mitigar riscos de terceiros e da cadeia de fornecimento;
 - Acelerar a resposta a vulnerabilidades públicas (ex: CVE);
@@ -29,7 +29,7 @@ Um **SBOM** é um ficheiro estruturado que descreve todos os componentes de soft
 - Dependências transitivas
 - Relacionamentos (ex: runtime, dev, optional)
 
-> ⚠️ Um SBOM **não é um lockfile** - é um artefacto formal, estandardizado e processável por ferramentas de segurança.
+> ⚠️ Um SBOM é um artefacto formal, estandardizado e processável por ferramentas de segurança, distinto do lockfile.
 
 ---
 
@@ -39,9 +39,8 @@ Um **SBOM** é um ficheiro estruturado que descreve todos os componentes de soft
 |-------------|-----------------------------------------------------|-------------------------------------------|
 | **CycloneDX** | Formato leve, extensível e amplamente suportado    | Syft, Trivy, OWASP tools, GitHub, Snyk    |
 | **SPDX**     | Formato normativo mantido pela Linux Foundation     | SPDX tools, FOSSology, Black Duck         |
-| **SWID**     | Usado em ambientes regulados (ex: fed. gov.)        | Requer tooling especializado              |
 
-> 🌟 Recomendado pelo SbD-ToE: **CycloneDX**, em formato `JSON` ou `XML`, com suporte a múltiplas linguagens.
+> 📌 Recomendado pelo SbD-ToE: **CycloneDX**, em formato `JSON` ou `XML`, com suporte a múltiplas linguagens. Só CycloneDX e SPDX são aceites como formato de SBOM (`DEP-001`, Política 11 §3.1); as etiquetas SWID podem existir como complemento, mas não substituem o SBOM.
 
 ---
 
@@ -93,9 +92,9 @@ Um **SBOM** é um ficheiro estruturado que descreve todos os componentes de soft
 
 ## ✅ Boas práticas {#-boas-práticas}
 
-- Gerar SBOM **em todos os builds de produção**
+- Gerar SBOM **em cada build** (`DEP-001`)
 - Incluir dependências **transitivas**, não apenas diretas
-- Versão e reter cada SBOM junto ao artefacto correspondente
+- Versionar e reter cada SBOM junto ao artefacto correspondente
 - Automatizar comparação de SBOMs entre versões (detetar introdução de risco)
 - Integrar SBOM com scanners SCA e sistemas de gestão de vulnerabilidades
 
@@ -105,10 +104,7 @@ Um **SBOM** é um ficheiro estruturado que descreve todos os componentes de soft
 
 | Documento                   | Relação com SBOM                                 |
 |-----------------------------|--------------------------------------------------|
-| `02-analise-sca.md`         | Usa o SBOM como input para análise de vulnerabilidades |
-| `04-integracao-ci-cd.md`    | Integração da geração de SBOM no pipeline        |
-| `08-rastreabilidade-vulnerabilidades.md` | Mapeamento entre findings e componentes de SBOM |
+| [`02-analise-sca.md`](./analise-sca) | Usa o SBOM como input para análise de vulnerabilidades |
+| [`04-integracao-ci-cd.md`](./integracao-ci-cd) | Integração da geração de SBOM no pipeline        |
+| [`08-rastreabilidade-vulnerabilidades.md`](./rastreabilidade-vulnerabilidades) | Mapeamento entre findings e componentes de SBOM |
 
----
-
-> 🔒 O SBOM é um **pré-requisito técnico e documental** para a detecção eficaz de riscos, cumprimento de frameworks (SSDF, SLSA) e resposta célere a incidentes de segurança.

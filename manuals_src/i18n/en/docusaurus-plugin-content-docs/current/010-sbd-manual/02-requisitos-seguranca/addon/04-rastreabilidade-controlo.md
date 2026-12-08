@@ -6,16 +6,16 @@ tags: [tipo:modelo, tema:rastreabilidade, requisitos, controlos, evidencia, ALM,
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/02-requisitos-seguranca/addon/04-rastreabilidade-controlo.md
-  source_sha256: 6cdbfec253f116a0a61d75685b9fee4539ea5ae03bae3a83b2a2b1e821722ba0
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
-  target_sha256: 408b6ab5ef64c13f3415f46d4c540e13b3bccad9ffc7fe4cbbe7fde1697bc961
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
+  source_sha256: dbc59cd9ac0ce255a6ebcaaabc2f41a885bf25c4d6ebfe24ac0bae4de22651ba
+  source_commit: 367eca29aa7bbc98e0ff4b7997ee53696da22eb9
+  target_sha256: 0549acb43b61dbaabcf9bdf976df6762cde8a5a10d9510641dc0fbf5a1defc31
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, cycle_iteration, framework_source_corpus, lifecycle_phase, mapping, practitioner_manual, requirement_runtime, risk_level, sbdtoe_sbd, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: a0daff0626a68ac5353a69d123776da0cf9c25e9135fa2aac643ecff1626c8ff
-  translated_at: 2026-09-25T20:20:08Z
-  stamped_at: 2026-09-26T18:33:01Z
+  translated_at: 2026-12-08T12:45:05Z
+  stamped_at: 2026-12-08T12:45:05Z
   reviewed_by: null
 ---
 
@@ -29,8 +29,8 @@ Throughout the software lifecycle, ensuring that a security requirement has actu
 
 This model describes how to build that traceability chain, articulating the two identification systems of the SbD-ToE:
 
-- The **canonical ID** (`AUT-001`, `LOG-003`) - stable normative reference originating in the catalogue;
-- The **operational tag** (`SEC-L2-AUT-MFA`) - contextualised instance adopted by the project.
+- The canonical ID (`AUT-001`, `LOG-003`) - stable normative reference originating in the catalogue;
+- The operational tag (`SEC-L2-AUT-MFA`) - contextualised instance adopted by the project.
 
 The distinction and the relationship between the two are detailed in [Taxonomy and Traceability](./taxonomia-rastreabilidade).
 
@@ -66,22 +66,22 @@ The following is an example of instantiating the requirements catalogue for a co
 | Risk | Canonical ID | Operational Tag | Control Type | Validation | Evidence |
 |-------|-------------|-----------------|------------------|-----------|-----------|
 | Unauthorised access due to absence of a second factor | `AUT-001` | `SEC-L2-AUT-MFA` | Preventive | Functional test - login without MFA fails | Failed authentication log; screenshot |
-| Insufficient logging for incident response | `LOG-002` | `SEC-L2-LOG-DETALHE` | Detective | Review of logs at runtime | Sample log with who/when/what/where fields |
+| Insufficient logging for incident response | `LOG-002` | `SEC-L2-LOG-ATTRS` | Detective | Review of logs at runtime | Sample log with who/when/what/where fields |
 | SQL injection due to absence of input validation | `VAL-004` | `SEC-L2-VAL-SQLI` | Preventive | SAST tests + functional test with payload | Scanner report; code with prepared statements |
-| Passwords stored in clear text | `AUT-006` | `SEC-L1-AUT-PLAIN` | Preventive | Configuration audit + scan | Evidence of hashing; absence of clear-text credentials |
+| Passwords stored in clear text | `AUT-006` | `SEC-L1-AUT-CRED` | Preventive | Configuration audit + scan | Evidence of hashing; absence of clear-text credentials |
 
 ---
 
 ## Examples by Technical Domain {#exemplos-por-domínio-técnico}
 
-| Domain | Canonical ID | Operational Tag (L2 example) | Control Type | Validation | Evidence |
+| Domain | Canonical ID | Operational Tag (example) | Control Type | Validation | Evidence |
 |---------|-------------|------------------------------|------------------|-----------|-----------|
 | Authentication | `AUT-005` | `SEC-L2-AUT-IDLE` | Preventive | Idle timeout test | Expired session log; server configuration |
-| Access Control | `ACC-002` | `SEC-L2-ACC-LEASTPRIV` | Preventive | Role review + test with restricted user | Permissions matrix; access denied log |
-| Logging | `LOG-003` | `SEC-L2-LOG-INTEGRIDADE` | Detective | Attempted log modification; permissions check | Evidence of protection (read-only, remote syslog, WORM) |
-| Error Handling | `ERR-001` | `SEC-L1-ERR-EXPOSICAO` | Preventive | Induce an error; check the response to the client | Generic message on the client; stack trace only in the internal log |
-| Secure Configuration | `CFG-003` | `SEC-L1-CFG-HARDCODE` | Preventive | Static analysis + repository review | Absence of secrets in the source code; use of a vault |
-| Dependencies and SDKs | `API-006` | `SEC-L2-API-SDK` | Preventive/Corrective | SCA scan; SBOM verification | SBOM generated; audited dependency report |
+| Access Control | `ACC-002` | `SEC-L2-ACC-PRIV` | Preventive | Role review + test with restricted user | Permissions matrix; access denied log |
+| Logging | `LOG-003` | `SEC-L2-LOG-INTEG` | Detective | Attempted log modification; permissions check | Evidence of protection (read-only, remote syslog, WORM) |
+| Error Handling | `ERR-001` | `SEC-L1-ERR-LEAK` | Preventive | Induce an error; check the response to the client | Generic message on the client; stack trace only in the internal log |
+| Secure Configuration | `CFG-003` | `SEC-L1-CFG-HARD` | Preventive | Static analysis + repository review | Absence of secrets in the source code; use of a vault |
+| Dependencies and SDKs | `API-006` | `SEC-L2-API-DEPS` | Preventive/Corrective | SCA scan; SBOM verification | SBOM generated; audited dependency report |
 | Sensitive data | `ENC-002` | `SEC-L2-ENC-REST` | Preventive | Review of database and storage configuration | Screenshot of encryption policies; KMS/Vault output |
 | Secure communication | `INT-003` | `SEC-L1-INT-TLS` | Preventive | TLS test; certificate scanner | TLS 1.2+ active; valid certificate; `Strict-Transport-Security` |
 
@@ -89,11 +89,11 @@ The following is an example of instantiating the requirements catalogue for a co
 
 ## How to apply this model {#como-aplicar-este-modelo}
 
-- Each row represents the link between an **identified risk** and the **canonical requirement** that addresses it;
-- The **operational tag** is the identifier that travels into the backlog, the code and the pipeline - it is what makes the requirement traceable to the lifecycle artefact;
-- The **control type** classifies the nature of the measure: `Preventivo` (prevents the incident), `Detetivo` (detects it when it occurs) or `Corretivo` (mitigates the consequences);
-- **Validation** must be objective and reproducible - automated test, static analysis, documented manual review;
-- **Evidence** is the artefact that proves, in an audit context, that the control is active and effective.
+- Each row represents the link between an identified risk and the canonical requirement that addresses it;
+- The operational tag is the identifier that travels into the backlog, the code and the pipeline - it is what makes the requirement traceable to the lifecycle artefact;
+- The control type classifies the nature of the measure: `Preventivo` (prevents the incident), `Detetivo` (detects it when it occurs) or `Corretivo` (mitigates the consequences);
+- Validation must be objective and reproducible - automated test, static analysis, documented manual review;
+- Evidence is the artefact that proves, in an audit context, that the control is active and effective.
 
 ---
 
@@ -119,9 +119,9 @@ Each project must maintain its own traceability matrix, organised by:
 
 The matrix must be revisited:
 
-- In **requirements reviews** at the start of each cycle;
-- During **release gates** and go/no-go processes;
-- As support for **formal risk acceptance** and exception documentation;
+- In requirements reviews at the start of each cycle;
+- During release gates and go/no-go processes;
+- As support for formal risk acceptance and exception documentation;
 - At audit checkpoints - ISO 27001, PCI-DSS, DORA, or equivalents.
 
 ---
@@ -143,11 +143,11 @@ The matrix must be revisited:
 
 ## Good practices {#boas-práticas}
 
-- Keep **one matrix per application or critical system**, not a single global matrix;
-- Use the matrix as an **internal audit trail** - update it at every release;
+- Keep one matrix per application or critical system, not a single global matrix;
+- Use the matrix as an internal audit trail - update it at every release;
 - **Version every change** to the matrix and to the associated evidence;
-- Always reference the **canonical ID** (`AUT-001`) and the **operational tag** (`SEC-L2-AUT-MFA`) - the first for normative traceability, the second for operational traceability;
-- Document **exceptions** with justification and formal approval; see [Exception Management](./gestao-excecoes).
+- Always reference the canonical ID (`AUT-001`) and the operational tag (`SEC-L2-AUT-MFA`) - the first for normative traceability, the second for operational traceability;
+- Document exceptions with justification and formal approval; see [Exception Management](./gestao-excecoes).
 
 ---
 

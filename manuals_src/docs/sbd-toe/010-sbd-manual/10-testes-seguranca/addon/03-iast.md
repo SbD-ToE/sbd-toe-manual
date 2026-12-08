@@ -9,22 +9,22 @@ sidebar_position: 4
 
 # Testes Interativos de Segurança (IAST)
 
-## 🌟 Objetivo {#-objetivo}
+## Objetivo {#-objetivo}
 
-Aproveitar a execução normal da aplicação para realizar testes de segurança **com instrumentação ativa**, combinando:
+Aproveitar a execução normal da aplicação para realizar testes de segurança com instrumentação ativa, combinando:
 
 - A precisão do SAST com o contexto real do DAST;
 - A monitorização contínua de chamadas inseguras, uso indevido de bibliotecas, variáveis mal validadas e outros riscos;
 - A geração de findings diretamente relacionados com o comportamento da aplicação em runtime;
 - A melhoria da cobertura sem duplicar esforço de testes manuais ou automáticos.
 
-> O IAST é ideal para validar segurança **sem esforço adicional de criação de casos de teste ou scanners dedicados**.
+O IAST valida a segurança sem exigir casos de teste ou scanners dedicados, porque aproveita os testes que já correm.
 
 ---
 
 ## 🔍 O que é IAST {#-o-que-é-iast}
 
-IAST (Interactive Application Security Testing) é uma abordagem de testes de segurança que usa **instrumentação no servidor da aplicação** para observar chamadas, fluxos e execuções em tempo real - enquanto a aplicação é usada em testes funcionais, manuais ou automáticos.
+IAST (Interactive Application Security Testing) é uma abordagem de testes de segurança que usa instrumentação no servidor da aplicação para observar chamadas, fluxos e execuções em tempo real - enquanto a aplicação é usada em testes funcionais, manuais ou automáticos.
 
 Permite:
 
@@ -33,20 +33,20 @@ Permite:
 - Detetar execuções vulneráveis em tempo real com visibilidade total do stack;
 - Associar findings a utilizadores, chamadas, rotas e parâmetros concretos.
 
-> 💡 O IAST requer integração com o runtime da aplicação, sendo mais fácil em stacks como Java, .NET, Python, Node.
+O IAST requer integração com o runtime da aplicação, sendo mais fácil em stacks como Java, .NET, Python, Node.
 
 ---
 
 ## ⚙️ Como aplicar {#️-como-aplicar}
 
-1. **Selecionar ferramenta IAST compatível com o stack da aplicação**;
-2. **Instrumentar o servidor de staging com agentes IAST** (ou containers configurados);
-3. **Executar testes funcionais, manuais ou automáticos enquanto o IAST está ativo**;
-4. **Analisar os findings gerados em contexto real - por fluxo, rota, user ID**;
-5. **Triar os resultados e priorizar com base na execução e impacto**;
-6. **Integrar resultados nos ciclos de melhoria contínua (ex: backlog de segurança)**.
+1. Selecionar ferramenta IAST compatível com o stack da aplicação;
+2. Instrumentar o servidor de staging com agentes IAST (ou containers configurados);
+3. Executar testes funcionais, manuais ou automáticos enquanto o IAST está ativo;
+4. Analisar os findings gerados em contexto real - por fluxo, rota, user ID;
+5. Triar os resultados e priorizar com base na execução e impacto;
+6. Integrar resultados nos ciclos de melhoria contínua (ex: backlog de segurança).
 
-> ⚠️ IAST não substitui DAST nem SAST - atua de forma complementar para maximizar visibilidade.
+O IAST complementa o DAST e o SAST, sem os substituir.
 
 ---
 
@@ -55,7 +55,7 @@ Permite:
 - Usar IAST em ambientes de staging ou teste integrado;
 - Validar cobertura (ex: endpoints executados durante o teste);
 - Priorizar findings com base em impacto real (executado vs potencial);
-- Revisar permissões e impacto de performance da instrumentação;
+- Rever as permissões e o impacto de performance da instrumentação;
 - Usar IAST como observador passivo em testes de QA e integração.
 
 ---
@@ -72,7 +72,3 @@ Permite:
 | `08-gestao-findings.md`        | Findings do IAST são altamente rastreáveis  |
 
 *Identificadores ilustrativos (`EX-…`); não correspondem ao Catálogo de Requisitos do Cap. 02.*
-
----
-
-> 🧠 O IAST combina visibilidade de código com execução real - tornando os testes de segurança **mais relevantes, precisos e contextualizados**, sem dependência de falsos positivos ou suposições.

@@ -7,16 +7,16 @@ sidebar_position: 7
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/02-requisitos-seguranca/addon/07-validacao-requisitos.md
-  source_sha256: ad5c9ba714fb969c8c040ba218c90eac592b76e80ec15b77127e360ad05ad89f
-  source_commit: 81ac233344eb044723fc8f3b84dd0c47b4b3028e
-  target_sha256: b2ccd553093510b1bf91325c969f7eb13c63402382855a94ef25b2775cc9a528
+  source_sha256: 58e4cc0b0ef7647019f151a45d8ec6120ea5b12039cd9f2d1fb9302b51dfa751
+  source_commit: 27d18222b138d5a7d609f32184cf5ed8579dd853
+  target_sha256: b4efc0477a0b07579ad5234b464d269db8de2ed315d0f7b358f1a071042adb88
   engine: claude-opus-5-5
-  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, avaliacao, cycle_iteration, esquema_regime, eu_startups, gap_family, lifecycle_phase, mapping, practitioner_manual, requirement_runtime, risk_level, sbdtoe_sbd, schema, threat, traceability, transversal, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 7beaad0698ebe261bca42ad993794bd334b5bc87f8de82556890e2cf7216aa6e
-  translated_at: 2026-12-07T13:20:31Z
-  stamped_at: 2026-12-07T13:20:31Z
+  translated_at: 2026-12-08T12:45:06Z
+  stamped_at: 2026-12-08T12:45:06Z
   reviewed_by: null
 ---
 
@@ -190,6 +190,21 @@ For each requirement of the canonical catalogue the following are given: the ref
 
 ---
 
+### FIL - File Handling {#fil---tratamento-de-ficheiros}
+
+| ID | Operational tag | Level | Validation method | Expected evidence |
+|----|-----------------|:-----:|---------------------|-------------------|
+| FIL-001 | SEC-Lx-FIL-SIZE | L1+ | Submit a file above the feature's limit. Confirm rejection before any processing. | Limit documented per feature. Log of the rejection. |
+| FIL-002 | SEC-Lx-FIL-TYPE | L1+ | Submit a file with a permitted extension and content of another type. Confirm rejection by content verification. | Test with a disguised file rejected. Configuration of the content validation. |
+| FIL-003 | SEC-Lx-FIL-ARCHIVE | L2+ | Submit archives with excessive decompressed size, too many files, *symlinks* and relative paths (*zip slip*). Confirm rejection before decompression. | Tests with malicious archives rejected. Limits configured. |
+| FIL-004 | SEC-Lx-FIL-QUOTA | L2+ | Exceed a user's storage quota or number of files. Confirm rejection and logging. | Quota configured. Log of the rejected attempt. |
+| FIL-005 | SEC-Lx-FIL-STORE | L1+ | Upload a file with executable code and request it over HTTP. Confirm that it is not executed and that the stored name is generated internally. | File served without execution. Storage path outside the served tree. |
+| FIL-006 | SEC-Lx-FIL-SERVE | L2+ | Request a user file with HTML or script content. Confirm `Content-Disposition` and that the content is not interpreted in the application's domain. | Response headers. Test of active content not interpreted. |
+| FIL-007 | SEC-Lx-FIL-MALWARE | L2+ | Submit an anti-malware test file. Confirm that it is not made available and that the event is logged. | Log of the detection. File not made available. |
+| FIL-008 | SEC-Lx-FIL-PIXEL | L2+ | Submit an image with pixel dimensions above the maximum. Confirm rejection. | Maximum defined. Log of the rejection. |
+
+---
+
 ### ERR - Error Handling {#err---gestão-de-erros}
 
 | ID | Operational tag | Level | Validation method | Expected evidence |
@@ -218,11 +233,19 @@ For each requirement of the canonical catalogue the following are given: the ref
 
 ---
 
-### ENC - Cryptography {#enc---criptografia}
+### ENC - Sensitive Data and Cryptography {#enc---criptografia}
 
 | ID | Operational tag | Level | Validation method | Expected evidence |
 |----|-----------------|:-----:|---------------------|-------------------|
+| ENC-001 | SEC-Lx-ENC-TRANSIT | L1+ | Check the TLS configuration between client and server and between internal services. Confirm the minimum version and that insecure versions are disabled. | TLS scanner result. Configuration with minimum version. |
+| ENC-002 | SEC-Lx-ENC-REST | L2+ | Review the configuration of each *datastore* with sensitive data and the key management. At L3, confirm that new or revised formats identify the mechanism and the key. | Encryption configuration per *datastore*. Keys managed separately from the data. |
 | ENC-003 | SEC-Lx-ENC-ALG | L1+ | Run SAST with rules for prohibited algorithms and review each use marked as having no security function. Send a *token* with a different `alg` and confirm the rejection. Compare the list of cryptographic libraries and services with the SBOM. At L2/L3, confirm that the CBOM matches the version and declares the boundary; at L3, run the algorithm swap test. | SAST report with no prohibited uses; list of cryptographic dependencies (L1) or CBOM (L2/L3); ADR with the swap point (L2/L3); result of the swap test (L3). |
+| ENC-004 | SEC-Lx-ENC-PWDHASH | L1+ | Review *password* storage. Confirm an adaptive algorithm and a configured cost factor. | *Hashing* configuration. No static or reversible *hash*. |
+| ENC-005 | SEC-Lx-ENC-MASK | L1+ | Trigger operations and errors with sensitive data. Confirm that it does not appear in clear in logs, error responses or *debugging* *outputs*. | Sample of logs and responses without sensitive data in clear. |
+| ENC-006 | SEC-Lx-ENC-SECRETS | L1+ | Confirm that secret detection is active in the *pipeline* and make a test *commit* with a dummy secret. | Detection report. *Commit* blocked or flagged. History without secrets in clear. |
+| ENC-007 | SEC-Lx-ENC-KEYLIFE | L2+ | Review the rotation policy, the key lifecycle and the certificate inventory. Confirm rotations within the deadlines and alerts before expiry. | Rotation records. Certificate inventory with owner and validity. |
+| ENC-008 | SEC-Lx-ENC-NOCACHE | L2+ | Analyse the headers of responses with sensitive data in a test environment. | Headers that inhibit *caching* (`Cache-Control: no-store`). |
+| ENC-009 | SEC-Lx-ENC-INTEG | L3 | Change a critical data item outside the normal flow. Confirm that the tampering is detected and logged. | Integrity mechanism configured. Log of the detected tampering. |
 | ENC-010 | SEC-Lx-ENC-EXPO | L1+ (if applicable) | Review the condition with the application's information: what data or signatures it protects, for how long they must hold, with which mechanisms. If it holds, confirm the assessment record and the plan with an owner and a deadline. | Assessment record (or record of the observation that the condition does not hold); transition plan with owner, deadline and date of the last review. |
 
 ---
@@ -253,6 +276,10 @@ For each requirement of the canonical catalogue the following are given: the ref
 | INT-006 | SEC-Lx-INT-ORIGIN | L2+ | Send a message from an unauthorised origin. Confirm rejection. | Rejection log with the origin identified. List of authorised origins. |
 | INT-007 | SEC-Lx-INT-ANOMALY | L3 | Simulate an anomalous communication pattern. Confirm the alert. | Alert fired. Log with the context of the detected pattern. |
 | INT-008 | SEC-Lx-INT-REVIEW | L3 | Verify the integration documentation and the security clauses in the contracts. | Integration documentation. Contractual security clauses. |
+| INT-009 | SEC-Lx-INT-IDEMP | L2+ | Resend the same message to the consumer. Confirm that there are no duplicate effects. | Idempotency test. |
+| INT-010 | SEC-Lx-INT-DLQ | L2+ | Send an unprocessable message. Confirm routing to the DLQ, the defined handling and the alarm. | Message in the DLQ. Alarm triggered. |
+| INT-011 | SEC-Lx-INT-REPLAY | L2+ | Reinject a duplicate message or one outside the validity window. Confirm rejection and logging. | Log of the rejection with the message identifier. |
+| INT-012 | SEC-Lx-INT-ORDER | L3 | Where ordering is required, send messages out of order. Confirm that processing guarantees it or that the violation is detected. | Ordering test. Log of the detected violation. |
 
 ---
 
@@ -337,6 +364,6 @@ Validation must be incorporated into a continuous improvement cycle, with the me
 |-----------|---------|
 | [Base Requirements Catalogue](./lista-requisitos-base) | Defines the requirements and acceptance criteria to validate |
 | [Taxonomy and Traceability](./taxonomia-rastreabilidade) | Defines the canonical IDs and operational tags used in this document |
-| [Controls Matrix by Risk](./matriz-controlos-por-risco) | Indicates applicability by domain and risk level |
+| [Application of Requirements by Risk Level](./matriz-controlos-por-risco) | Explains how to read the mandatory status by level in the catalogues |
 | [Traceability and Controls](./rastreabilidade-controlo) | Matrix model risk → requirement → control → evidence |
 | [Exception Management](./gestao-excecoes) | Process for requirements that cannot be validated or met |

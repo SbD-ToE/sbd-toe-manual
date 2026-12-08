@@ -8,16 +8,16 @@ sidebar_position: 27
 translation:
   source_locale: pt
   source_path: 020-assets/policies/27_policy-rollback.md
-  source_sha256: a67c3281cb8dc39a43bcde66136443e6fe8153e24f06044f5739889747bb34ec
-  source_commit: 16831f2c52c544ae8cdfcb2f95fa54bd315e280d
-  target_sha256: 119b8538a66b3b548251c53860b5820a73d9592cf0bab394dcb6d46e96eb462a
-  engine: claude-fable-5-2
-  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  source_sha256: e5ae60cb7d657f1dbbb6c1044b14c3e7f0dccacb8e78383fcda68bd3f35ad6b5
+  source_commit: 76b41b458ff18814915b56b482c37af2ae6465b7
+  target_sha256: b76e273f124c335891e2100d9a03ea7d76081d9f56a2b2ae3c08e02119dc6a5c
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, eu_startups, lifecycle_phase, practitioner_manual, requirement_runtime, role_tech_lead, sbdtoe_sbd, traceability, verificacao_check, verification_taxonomy]
   glossary_sha256: 74a38c24c4790aaa83130fb9f1e479d5ca48c3505635cb5bb0e5e1f95f285f11
-  translated_at: 2026-11-30T16:05:05Z
-  stamped_at: 2026-11-30T16:05:05Z
+  translated_at: 2026-12-08T12:49:05Z
+  stamped_at: 2026-12-08T12:49:05Z
   reviewed_by: null
 ---
 
@@ -25,9 +25,9 @@ translation:
 
 ## 1. Objective {#1-objetivo}
 
-This policy defines the requirements for the **rollback capability of deploys in production** - the capability to revert, in a controlled and verifiable manner, a version of software or infrastructure to the previous state in the event of an incident, regression or anomaly detected post-deploy.
+This policy defines the requirements for the **rollback capability of deploys in production**, that is, the capability to revert, in a controlled and verifiable manner, a version of software or infrastructure to the previous state in the event of an incident, regression or anomaly detected post-deploy.
 
-Rollback is not a last-resort contingency plan - it is a resilience requirement that must be planned, implemented and tested before it is needed. The difference between a crisis and a controlled resolution often lies in the capability to revert in minutes rather than hours. Without tested rollback, every deploy in production accumulates operational risk that only materialises at the worst possible moment.
+Rollback is a resilience requirement that must be planned, implemented and tested before it is needed. Reverting in minutes, rather than hours, is often what makes it possible to bring an incident under control, and without tested rollback every deploy in production accumulates operational risk.
 
 The objective of this policy is to ensure that:
 
@@ -52,7 +52,7 @@ The objective of this policy is to ensure that:
 
 ### 3.1 Binary rollback (application/image) {#31-rollback-de-binário-aplicaçãoimagem}
 
-The most frequent and generally the simplest type - reverting to the previous version of the artefact:
+The most frequent and generally the simplest type consists of reverting to the previous version of the artefact:
 
 | Requirement | L1 | L2 | L3 |
 |---|---|---|---|
@@ -81,7 +81,7 @@ Rollback of database changes is the most complex and the one with the greatest r
 | Documented plan for destructive changes (where no down migration is possible) | Recommended | Mandatory | Mandatory |
 
 :::warning
-Destructive DB changes (removal of columns, tables, changes of type) are irreversible without data loss. They must be planned in multiple phases: first deprecate/ignore, then remove in a later release. Direct removal without a transition phase precludes rollback without data loss.
+Destructive DB changes (removal of columns, tables, changes of type) are irreversible without data loss. They must be planned in multiple phases: first deprecate/ignore, then remove in a later release. Direct removal, without a transition phase, prevents rollback without data loss.
 :::
 
 ### 3.4 Infrastructure rollback (IaC) {#34-rollback-de-infraestrutura-iac}
@@ -90,7 +90,7 @@ The reversal of infrastructure changes (IaC) must follow the same approval proce
 
 - [ ] Previous IaC state available in the version history
 - [ ] Rollback plan generated and reviewed before the reverse apply
-- [ ] IaC rollback executed via pipeline, not manually
+- [ ] IaC rollback executed via pipeline, not manually (mandatory at L2/L3; recommended at L1)
 - [ ] Snapshot of the real pre-change infrastructure state available at L3
 
 ---
@@ -130,7 +130,7 @@ When rollback is started by human decision (outside the automatic window or for 
 
 1. Documented decision (who decided, when, on what basis)
 2. Target version identified
-3. Rollback executed via pipeline (not directly on the platform)
+3. Rollback executed via pipeline, not directly on the platform (mandatory at L2/L3; recommended at L1)
 4. Post-rollback health verification
 5. Record of the execution with evidence
 
@@ -150,7 +150,7 @@ RTO must be measured from the detection of the problem until the service is avai
 
 ## 7. Periodic rollback testing {#7-teste-periódico-de-rollback}
 
-Rollback capability must be tested periodically - an untested rollback is a theoretical capability, not an operational one:
+Rollback capability must be tested periodically, because only a tested rollback provides operational guarantees:
 
 | Level | Minimum cadence | Scope of the test |
 |---|---|---|
@@ -194,7 +194,7 @@ Each rollback executed in production must produce auditable evidence:
 
 ## 10. Review and audit of this policy {#10-revisão-e-auditoria-desta-política}
 
-This policy must be **reviewed annually** or after any of the following events:
+This policy must be reviewed annually or after any of the following events:
 
 - Incident in which rollback failed or exceeded the target RTO
 - Change of the deploy platform that affects rollback capability

@@ -1,21 +1,21 @@
 ---
 id: governanca-libs-terceiros
-title: Governaça de Bibliotecas e Componentes de Terceiros
+title: Governação de Bibliotecas e Componentes de Terceiros
 description: Práticas de controlo, aprovação e rastreabilidade de bibliotecas externas e pacotes de terceiros
 tags: [dependencias, sbom, sca, supply-chain, governance]
 ---
 
-# Governaça de Bibliotecas e Componentes de Terceiros
+# Governação de Bibliotecas e Componentes de Terceiros
 
-## 🌟 Objetivo {#-objetivo}
+## Objetivo {#-objetivo}
 
 Estabelecer regras claras e verificáveis para a **utilização, aprovação, substituição e rastreabilidade** de bibliotecas e componentes de terceiros em aplicações desenvolvidas internamente.
 
-> 🚨 Muitos incidentes de supply chain têm origem em bibliotecas maliciosas, abandonadas ou não verificadas. Este controlo é fundamental.
+> 🚨 Há incidentes públicos de supply chain com origem em bibliotecas maliciosas, abandonadas ou não verificadas (ver os casos em [risco de supply chain](./risco-supply-chain)); este controlo atua sobre essa origem.
 
 ---
 
-## 🔢 Princípios de governaça {#-princípios-de-governaça}
+## 🔢 Princípios de governação {#-princípios-de-governaça}
 
 1. **Repositórios permitidos** devem ser explicitamente definidos e controlados.
 2. Toda biblioteca deve ter:
@@ -33,7 +33,7 @@ Estabelecer regras claras e verificáveis para a **utilização, aprovação, su
 |--------------------------|-----------------------------------------------------------|-----------------------------|
 | Solicitação de nova lib   | Dev submete nome, versão, função, origem             | Formulário / issue          |
 | Análise de segurança       | AppSec ou revisor verifica: CVEs, origem, histórico      | Comentário com aprovação ou veto |
-| Validação legal           | (opcional) Verifica compatibilidade de licença          | Lista de licenças aprovadas |
+| Validação de licença      | Verifica compatibilidade de licença: obrigatória em L2/L3 (`DEP-006`, Política 10 §3.3), recomendada em L1 | Lista de licenças aprovadas |
 | Aprovação formal          | Registo da decisão e prazo de validade (se aplicável)    | Repositório de aprovações     |
 
 > Este processo pode ser ligeiro (via Pull Request) ou formalizado (via ferramenta de registo).
@@ -42,15 +42,15 @@ Estabelecer regras claras e verificáveis para a **utilização, aprovação, su
 
 ## 🔎 Critérios de aceitação {#-critérios-de-aceitação}
 
-| Critério                         | Recomendado? | Justificativa                                   |
+| Critério                         | Exigência    | Justificação                                    |
 |----------------------------------|--------------|--------------------------------------------------|
-| Licença open source permissiva   | Sim          | Ex: MIT, Apache 2.0                             |
-| Manteído ativamente (>1 ano)    | Sim          | Commits recentes e versões atualizadas          |
-| Comunidade ativa (issues/PRs)   | Sim          | Evita bibliotecas abandonadas                   |
-| Utilização em outros projetos   | Sim          | Reforça confiança e estabilidade                |
-| Presença de testes ou CI         | Sim          | Indica maturidade do projeto                    |
-| Código obfuscado ou minificado   | Não          | Evitar dependências opacas                      |
-| Origem desconhecida ou suspeita  | Não          | Excluir fontes não verificadas                   |
+| Licença compatível com a política da organização | Obrigatório em L2/L3 (`DEP-006`); recomendado em L1 | Ex.: licenças permissivas como MIT ou Apache 2.0 |
+| Mantido ativamente (>1 ano)     | Recomendado  | Commits recentes e versões atualizadas          |
+| Comunidade ativa (issues/PRs)   | Recomendado  | Evita bibliotecas abandonadas                   |
+| Utilização em outros projetos   | Recomendado  | Reforça confiança e estabilidade                |
+| Presença de testes ou CI         | Recomendado  | Indica maturidade do projeto                    |
+| Código obfuscado ou minificado   | A evitar     | Evitar dependências opacas                      |
+| Origem desconhecida ou suspeita  | A evitar     | Excluir fontes não verificadas                   |
 
 ---
 
@@ -70,12 +70,9 @@ Cada biblioteca deve poder ser rastreada até uma decisão de aprovação. Suger
 
 ## 📎 Referências cruzadas {#-referências-cruzadas}
 
-| Documento                   | Relação com a governaça                            |
+| Documento                   | Relação com a governação                           |
 |-----------------------------|---------------------------------------------------------|
-| `01-inventario-sbom.md`     | Controlo do que está a ser utilizado                   |
-| `02-analise-sca.md`         | Base para aceitação ou bloqueio                      |
-| `09-excecoes-e-aceitacao-risco.md` | Justificações formais para desvios               |
+| [`01-inventario-sbom.md`](./inventario-sbom) | Controlo do que está a ser utilizado                   |
+| [`02-analise-sca.md`](./analise-sca) | Base para aceitação ou bloqueio                      |
+| [`09-excecoes-e-aceitacao-risco.md`](./excecoes-e-aceitacao-risco) | Justificações formais para desvios               |
 
----
-
-> 🔍 A governaça de dependências é um dos pilares da segurança moderna, especialmente em ambientes expostos ou com obrigações regulatórias (NIS2, CRA, ISO 27001).

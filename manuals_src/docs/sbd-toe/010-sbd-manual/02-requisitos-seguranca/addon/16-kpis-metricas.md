@@ -12,17 +12,17 @@ tags: [kpi, metricas, RQS, requisitos, rastreabilidade, cobertura, L1, L2, L3]
 
 ## Âmbito e propósito {#âmbito-e-propósito}
 
-Os indicadores deste domínio avaliam a **aplicação efectiva, rastreabilidade e validação dos requisitos de segurança** definidos no catálogo SbD-ToE. O catálogo de requisitos é o elo entre a classificação de risco (Cap. 01) e os controlos técnicos implementados nos capítulos de domínio (Cap. 04–12). Sem este elo, os domínios técnicos funcionam sem referência normativa, e a governação não tem base para avaliar conformidade.
+Os indicadores deste domínio avaliam a aplicação efectiva, rastreabilidade e validação dos requisitos de segurança definidos no catálogo SbD-ToE. O catálogo de requisitos é o elo entre a classificação de risco (Cap. 01) e os controlos técnicos implementados nos capítulos de domínio (Cap. 04–12). Sem este elo, os domínios técnicos funcionam sem referência normativa, e a governação não tem base para avaliar conformidade.
 
 O risco específico deste domínio é a conformidade declarativa: uma aplicação pode listar os requisitos aplicados sem que estes estejam efectivamente implementados ou validados. Os indicadores RQS medem não apenas a declaração, mas a evidência de validação.
 
-Os indicadores RQS alimentam as dimensões transversais **T-01 (Cobertura de controlos)** e **T-06 (Maturidade SbD-ToE)**.
+Os indicadores RQS alimentam as dimensões transversais T-01 (Cobertura de controlos) e T-06 (Maturidade SbD-ToE).
 
 ---
 
 ## Denominador e fundação de portfólio {#denominador-e-fundação-de-portfólio}
 
-Os indicadores RQS usam como denominador **F-02 - aplicações com classificação de risco formal**, definido em Cap. 01 (`addon/12-kpis-metricas.md`, CLA-K01). RQS-K01 estabelece F-03 - aplicações com requisitos mapeados - que por sua vez é o denominador da camada seguinte do funil de adoptabilidade SbD-ToE.
+Os indicadores RQS usam como denominador F-02 - aplicações com classificação de risco formal, definido em Cap. 01 (`addon/12-kpis-metricas.md`, CLA-K01). RQS-K01 estabelece F-03 - aplicações com requisitos mapeados - que por sua vez é o denominador da camada seguinte do funil de adoptabilidade SbD-ToE.
 
 A interpretação de qualquer percentagem RQS pressupõe que F-02 está completo para o nível de risco em questão. Ver `kpis-governanca.md` - secção "Fundação de portfólio".
 
@@ -37,6 +37,8 @@ A interpretação de qualquer percentagem RQS pressupõe que F-02 está completo
 | ↓ | Indicador inverso - valor menor indica melhor desempenho |
 
 Os thresholds são cumulativos: L3 inclui todas as obrigações de L1 e L2.
+
+Os valores-alvo dos indicadores deste addon são escolha do Manual: não vêm de uma norma, e um regime aplicável ou a própria organização pode fixar valores mais exigentes.
 
 **Tipos de indicador:**
 

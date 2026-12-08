@@ -25,19 +25,22 @@ Este checklist aplica-se a **projetos, aplicações ou contratos** com impacto t
 | O nível de criticidade (L1–L3) está documentado e justificado?                                                         | ☐           |
 | As alçadas de aprovação por nível de risco estão documentadas e conhecidas pelos decisores, com escalonamento rastreável? (`GOV-003`) | ☐           |
 | Os requisitos mínimos proporcionais ao risco estão identificados e aplicados?                                         | ☐           |
-| Existe processo formal de gestão de exceções, registando cada exceção com owner, medida compensatória, evidência referenciável, data de expiração (TTL da Política 05 §7) e alerta de revalidação 15 dias antes (ou a meio do TTL, se inferior a 30 dias)? (`GOV-004`/`GOV-005`) | ☐           |
+| Existe processo formal de gestão de exceções, registando cada exceção com owner, medida compensatória, evidência referenciável, data de expiração (TTL da Política 05 §7) e alerta de revalidação 15 dias antes (ou a meio do TTL, se inferior a 30 dias), bastando em L1 a forma simples (uma linha com dono, prazo de no máximo 90 dias e aprovador da Política 05 §6)? (`GOV-004`/`GOV-005`) | ☐           |
 | Os contratos com terceiros incluem cláusulas de segurança proporcionais ao risco? (`GOV-006`)                         | ☐           |
 | Os fornecedores com acesso técnico foram validados (questionário/checklist; L3: SBOM, CBOM ou declaração criptográfica, SLA de incidentes, direito de auditoria) antes de onboarding? (`GOV-007`) | ☐           |
 | Existe rastreabilidade organizacional por aplicação ligando risco → requisitos → exceções → fornecedores → owner? (`GOV-008`) | ☐           |
 | A cadeia de autoridade de cada decisão de risco (quem pediu, avaliou, aprovou) é verificável, com evidência referenciável e retida? (`GOV-009`) | ☐           |
-| Existe ciclo de revisão periódica de conformidade por tipo de ativo (L3 trimestral, L2 semestral, L1 anual; fornecedores anual, semestral em L3), com ações corretivas (owner e prazo)? (`GOV-010`) | ☐           |
+| Existe ciclo de revisão periódica de conformidade por tipo de ativo (L3 trimestral, L2 semestral; fornecedores anual, semestral em L3; em L1, revisão por evento da Política 34 §5.1, com ciclo anual recomendado), com ações corretivas (owner e prazo)? (`GOV-010`) | ☐           |
 | Existem KPIs de governação definidos, recolhidos e reportados à gestão, com thresholds que despoletam ação corretiva? (`GOV-011`) | ☐           |
 | Existe avaliação de maturidade ativa (SAMM/DSOMM ou equivalente) há ≤12 meses, com plano de evolução (L3)? (`GOV-012`) | ☐           |
 | A aplicação consta da matriz de controlo das práticas SbD-ToE e as políticas organizacionais relevantes estão formalmente aprovadas e auditadas? | ☐           |
-| Os contratos com provedores de modelos de IA incluem data retention, training opt-out, localização RGPD (Art. 44–49), audit rights, SLA de notificação de mudanças e conformidade com o AI Act art. 53.º (e art. 55.º, se o modelo tiver risco sistémico) quando GPAI, constando o provedor da lista aprovada (`DEP-014`)? | ☐           |
+| Os contratos com fornecedores de modelos de IA incluem data retention, training opt-out, localização RGPD (Art. 44–49), audit rights, SLA de notificação de mudanças e conformidade com o AI Act art. 53.º (e art. 55.º, se o modelo tiver risco sistémico) quando GPAI, constando o fornecedor da lista aprovada (`DEP-014`)? | ☐           |
 | Existe processo formal de offboarding seguro (revogação de acesso, recuperação de ativos, rotação de segredos) e os decisores têm formação SbD válida nos últimos 12 meses (Cap. 13)? | ☐           |
-| Os terceiros completam onboarding técnico e formação obrigatória (por perfil, com quiz e sandbox) com *sign-off* registado **antes** de acesso a sistemas, sendo o registo rastreável e retido conforme regulação (`GOV-013`)? | ☐           |
+| Os terceiros completam onboarding técnico e formação obrigatória (por perfil, com quiz de 80% e sandbox de prática, que pode ser partilhado) com *sign-off* registado **antes** de acesso a sistemas, sendo o registo rastreável e retido conforme regulação (`GOV-013`, L2/L3; em L1 recomendado, com o termo de responsabilidade obrigatório)? | ☐           |
 | O acesso de contractors ativos é revisto periodicamente (semestral L1 / trimestral L2–L3) com validação de necessidade, remoção de acesso excessivo no próprio dia, revisão assinada e mudanças em *audit trail* (`GOV-014`)? | ☐           |
+| Existe política de divulgação coordenada de vulnerabilidades publicada, com canal de receção de relatos externos e prazos de acusação e avaliação definidos? (`GOV-015`) | ☐           |
+| O acesso privilegiado e de administração aos sistemas de suporte usa contas dedicadas e individuais, com autenticação multifator e registo das ações, e com os reforços do nível (just-in-time e break-glass em L2; PAM em L3)? (`GOV-016`) | ☐           |
+| Cada identidade com acesso é única e associada a uma pessoa ou responsável, com concessão, alteração e retirada registadas e a retirada nos prazos da Política 33 §7.2? (`GOV-017`) | ☐           |
 
 ---
 
@@ -69,5 +72,3 @@ Este checklist aplica-se a **projetos, aplicações ou contratos** com impacto t
 - **Cap. 10** - Testes de segurança (validação prática de controlos)
 - **Cap. 13** - Formação (validação obrigatória de funções críticas)
 - **Cap. 14** `addon/11-controlos-praticas-sbd` - Controlo consolidado das práticas SbD-ToE
-
-> ✅ Este checklist é um mecanismo central de controlo contínuo, proporcional e rastreável da adoção do modelo SbD-ToE em contextos reais de governação e contratação.

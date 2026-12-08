@@ -8,16 +8,16 @@ sidebar_position: 0
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/09-containers-imagens/addon/00-catalogo-requisitos.md
-  source_sha256: 98c24c2fdd7e43843bfc9e7a0cba781e227210fe3dc4b3df97ba85b397573b94
-  source_commit: 036d74010f423f247be988e4a417375c74edb9d9
-  target_sha256: 67797e57bf6a23ea7a956ece08107bf4988e7c449fe40bde19cea9f8e5acf5de
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: 740bf440657434f2680e8b3e2e5b7f069a9b07bceba4d9fc3fab698ab88c4a2f
+  source_sha256: d024faebb2e06cf92f2b77fe5fb1a32066b65f71551e4b10c21e656d4638c272
+  source_commit: 4c92d953839c57ebe1d33f1fb1e14fff92e0ca14
+  target_sha256: f45f1f00b406da7e65d44bde857fc4b0bd2a6d30c8b233fd6951b872efc87f30
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, cycle_iteration, lifecycle_phase, mapping, provenance, requirement_runtime, risk_level, sbdtoe_sbd, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: bcb250f3a75280ac3f789b6ddd45cca571eb93db76926e8cc69e33e12d4a5730
-  translated_at: 2026-09-27T07:53:46Z
-  stamped_at: 2026-09-27T07:53:46Z
+  translated_at: 2026-12-08T12:46:48Z
+  stamped_at: 2026-12-08T12:46:48Z
   reviewed_by: null
 ---
 
@@ -27,7 +27,7 @@ translation:
 
 ## Scope: the container as a software artefact subject to governance {#âmbito-o-container-como-artefacto-de-software-sujeito-a-governação}
 
-This catalogue covers **security requirements that apply to the lifecycle of containers and images** - from the selection of the base image, through hardening and scanning, to signing, provenance verification, runtime policies and access to registries.
+This catalogue covers the security requirements that apply to the lifecycle of containers and images, from the selection of the base image, through hardening and scanning, to signing, provenance verification, runtime policies and access to registries.
 
 Containers are complete software artefacts that encapsulate code, dependencies and runtime configuration. Their ubiquity in pipelines and in production introduces specific risk vectors: vulnerable base images, permissive configurations, lack of verifiable provenance and absence of execution policies. These requirements establish the minimum controls for containers to be **built, promoted and executed in a trustworthy and auditable way**.
 
@@ -67,7 +67,7 @@ Requirements that guarantee that containers are built, validated, promoted and e
 | CNT-009 | Active admission control policies | - | ✔ | ✔ | Admission controller active (OPA/Gatekeeper, Kyverno or equivalent); policies that block privileged containers, containers without a defined user, with host networking or with unauthorised sensitive volumes; admission and rejection logs available. |
 | CNT-010 | Periodic renewal of base images | ✔ | ✔ | ✔ | Periodic rebuild or automatic trigger on update of the base image to incorporate security patches; images more than X days without a rebuild flagged; renewal policy defined, documented and complied with. |
 | CNT-011 | Access to the registry with authentication and traceability | ✔ | ✔ | ✔ | Push and pull require authentication; access logs retained for the defined period; publication in public registries requires explicit approval; registry credentials with minimum scope and defined rotation. |
-| CNT-012 | Namespace isolation and network policies in Kubernetes | - | - | ✔ | Network policies active per namespace; no inter-namespace access by default; critical workloads in dedicated namespaces with explicit network policies; evidence of active enforcement. |
+| CNT-012 | Namespace isolation and network policies in Kubernetes | rec. | ✔ | ✔ | Network policies active per namespace; no inter-namespace access by default: a deny-all policy by default in each namespace, with the permitted ingress traffic declared explicitly; evidence of active enforcement. At L3, also micro-segmentation between workloads within the namespace and critical workloads in dedicated namespaces, with explicit network policies. |
 
 ---
 
@@ -79,6 +79,7 @@ Requirements that guarantee that containers are built, validated, promoted and e
 - **CNT-007**: The signing chain of trust must be verified downstream at the point of deploy - generating the signature without verifying it before execution does not constitute an effective control.
 - **CNT-009**: The admission controller must be configured in `Enforce` mode, not only `Audit`, to be considered an effective control. Audit mode without enforcement is only observability, not protection.
 - **CNT-010**: The renewal interval must be proportional to risk: for L3 workloads, a maximum cycle of 30 days; for L2, 60 days; for L1, 90 days. The relevant criterion is coverage of critical patches, not just the calendar.
+- **CNT-012**: Per-namespace deny-all is required from L2 because, in a shared cluster, lateral movement between workloads is the main risk after a container is compromised, and a per-namespace policy costs little to maintain. Micro-segmentation within the namespace and dedicated namespaces take more engineering and are left to L3.
 
 ---
 

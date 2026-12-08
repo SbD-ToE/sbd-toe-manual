@@ -8,16 +8,16 @@ sidebar_position: 0
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/12-monitorizacao-operacoes/addon/00-catalogo-requisitos.md
-  source_sha256: 5a1b04c92b36445640d52f0dc9035653c170e330b1d58dc399ecd4ce0ceda626
-  source_commit: 340729d3c6203de3d943929de2e7a3d81bcfc89f
-  target_sha256: db6953d94b17bca744cd4b39fd766bb772a2d57581dcf3c52b10e88007acab81
+  source_sha256: 0b87e16be410a198bf412877c315f126d95c88a90445e85b04085817d675610a
+  source_commit: a644d0dbb11adb8e90a49f47e65c4ed87267e9c6
+  target_sha256: 92ef9cec62b5408166d8512d1964cf9cef1b334b1be96169bf0ba144654316a7
   engine: claude-opus-5-5
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, cycle_iteration, eu_ai_high_risk_system, eu_ai_system, framework_source_corpus, mapping, maturity, mcp, mcp_reading_programa, plain_rag, practitioner_manual, programme_line, requirement_runtime, risk_level, sbdtoe_sbd, traceability, verificacao_check, verification_taxonomy]
   glossary_sha256: 38584c37cce6d237f532c1a0bdbf873a8e846b217eec9800145592a052bfccdc
-  translated_at: 2026-09-27T14:46:12Z
-  stamped_at: 2026-09-27T14:46:12Z
+  translated_at: 2026-12-08T12:47:42Z
+  stamped_at: 2026-12-08T12:47:42Z
   reviewed_by: null
 ---
 
@@ -29,7 +29,7 @@ translation:
 
 This catalogue covers **requirements of the security monitoring and operations programme** - the controls that guarantee continuous visibility over the security state in production, the capacity to detect anomalous events and integration with formal incident response processes.
 
-It is important to distinguish this catalogue from the `LOG-` domain of Ch. 02: `LOG-` defines the **properties of logging as a software requirement** (what the application must record, how to protect log integrity); `OPS-` defines the **controls of the operational programme** that receives, processes, correlates and acts on those logs - SIEM, alerts, IRP, metrics. Both are necessary and complementary.
+This catalogue is distinct from the `LOG-` domain of Ch. 02: `LOG-` defines the **properties of logging as a software requirement** (what the application must record, how to protect log integrity); `OPS-` defines the **controls of the operational programme** that receives, processes, correlates and acts on those logs - SIEM, alerts, IRP, metrics. Both are necessary and complementary.
 
 For the complete mapping of all SbD-ToE requirements catalogues by technical domain, canonical prefix and owner, see [Ch. 02 - Catalogue Mapping](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#mapeamento-de-catalogos).
 
@@ -113,4 +113,4 @@ OPS-015 separates the continuous obligation in production from the post-deployme
 > For integration with SIEM, see [SIEM Integration](./integracao-siem).
 > For correlation and anomalies, see [Correlation and Anomalies](./correlacao-anomalias).
 > For metrics and indicators, see [Metrics and Indicators](./metricas-indicadores).
-> For the matrix of controls by risk level, see [Controls Matrix by Risk](./matriz-controles-por-risco).
+> The level of each control is the one given in this catalogue; the [Minimum Controls by Risk Level](./matriz-controles-por-risco) refers back to it.

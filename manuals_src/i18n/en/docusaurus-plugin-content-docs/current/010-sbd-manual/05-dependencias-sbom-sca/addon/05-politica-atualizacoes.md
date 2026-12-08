@@ -6,32 +6,32 @@ tags: [dependencias, sbom, sca, supply-chain, policies]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/05-dependencias-sbom-sca/addon/05-politica-atualizacoes.md
-  source_sha256: 170b7409b566b28280f17485bd0d0c8028eb3bf9d155dde2e47f0b71728fab88
-  source_commit: 036d74010f423f247be988e4a417375c74edb9d9
-  target_sha256: ecc17e2606d21e8e86d59ff3e4f2c82b5b9479308b20c236f0d40dffa6aa95ec
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: 740bf440657434f2680e8b3e2e5b7f069a9b07bceba4d9fc3fab698ab88c4a2f
-  glossary_keys: [cycle_iteration, practitioner_manual, traceability, validation_evaluation]
-  glossary_sha256: 0890addb66b0a1785ebe537d8e6194079c88936b2aab252a8d2f0cc8b5426c0b
-  translated_at: 2026-09-27T07:53:41Z
-  stamped_at: 2026-09-27T07:53:41Z
+  source_sha256: a8f87640f32af118c61ad2b8f3f4db8f0927e96df8e190cc67a99c7ce5119f82
+  source_commit: faeb8a1a6b24265468ba8aaad1a93acf6565cd3d
+  target_sha256: ff6be7bbe4a2be1d067d66dbfe630d127ab680925dfdc752c734bec905a3293a
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
+  glossary_keys: [cycle_iteration, practitioner_manual, requirement_runtime, traceability, validation_evaluation]
+  glossary_sha256: a136dadccddf58fa1cef09284fb83be6323820d0f7b9dea77fc70012acfdcfb0
+  translated_at: 2026-12-08T12:45:48Z
+  stamped_at: 2026-12-08T12:45:48Z
   reviewed_by: null
 ---
 
 # Dependency Update Policies
 
-## 🌟 Objective {#-objetivo}
+## Objective {#-objetivo}
 
 Establish systematic practices for the **proactive updating of third-party libraries and dependencies**, avoiding the accumulation of technical debt and prolonged exposure to known risks.
 
-> ⚠️ Many vulnerability exploits occur in libraries that already have a patch available but have not been updated. The update policy is an essential defence.
+> ⚠️ A vulnerability with a patch available remains exploitable for as long as the library is not updated; the update policy shortens that window.
 
 ---
 
 ## ⏲ Principles of secure updating {#-princípios-de-atualização-segura}
 
-1. Every dependency must have a defined **TTL (Time To Live)**: the maximum period before it is reviewed.
+1. A **TTL (Time To Live)** may be defined per dependency: the maximum period before it is reviewed (a recommended practice, with no requirement in the catalogue).
 2. Mechanisms for **explicit version locking** must be used, to avoid unaudited updates.
 3. Updates must be **automated where possible**, but always **validated** before deploy.
 4. Periodic updating must be treated as **part of the development cycle**, not as an exception.
@@ -48,7 +48,7 @@ Establish systematic practices for the **proactive updating of third-party libra
 | .NET        | `packages.lock.json`, `*.csproj`| `dotnet outdated`, NuKeeper        |
 | Go          | `go.sum`, `go.mod`              | `go get -u`, Dependabot            |
 
-> 🔐 The use of lockfiles is essential for reproducibility and traceability.
+> 🔐 Lockfiles guarantee the reproducibility and traceability of the installed versions.
 
 ---
 
@@ -69,7 +69,7 @@ Establish systematic practices for the **proactive updating of third-party libra
 - **Automated proactive**: bots that open update PRs with tests
 - **Grouped per sprint**: a periodic "library update" task
 - **Semantic control**: defined `^` and `~` limits and ranges
-- **Pinning of critical versions**: e.g. `express@4.18.2` vs `express@latest`
+- **Pinning of all versions**, with a *lockfile* and hash integrity (`DEP-003`): e.g. `express@4.18.2` instead of `express@latest`
 
 ---
 
@@ -77,11 +77,11 @@ Establish systematic practices for the **proactive updating of third-party libra
 
 | Item                                                           | Verified? |
 |----------------------------------------------------------------|-------------|
-| Is there a lockfile and is it versioned?                              | ☑         |
-| Are periodic updates carried out traceably? | ☑         |
-| Do all updates go through CI/CD with tests?           | ☑         |
-| Are the versions audited by SCA after an update?                 | ☑         |
-| Are critical updates triaged within ≤ 24h and fixed within the level SLA (Policy 19 §4.3)? | ☑         |
+| Is there a lockfile and is it versioned?                              | ☐         |
+| Are periodic updates carried out traceably? | ☐         |
+| Do all updates go through CI/CD with tests?           | ☐         |
+| Are the versions audited by SCA after an update?                 | ☐         |
+| Are critical updates triaged within ≤ 24h and fixed within the level SLA (Policy 19 §4.3)? | ☐         |
 
 ---
 
@@ -89,10 +89,10 @@ Establish systematic practices for the **proactive updating of third-party libra
 
 | Document                   | Link with updates                            |
 |-----------------------------|-------------------------------------------------------------|
-| `02-analise-sca.md`         | Detects vulnerabilities that may require an update      |
-| `04-integracao-ci-cd.md`    | Automates updates and applies validators in the pipeline         |
-| `03-governanca-libs-terceiros.md` | Defines which dependencies may or may not be updated |
+| [`02-analise-sca.md`](./analise-sca) | Detects vulnerabilities that may require an update      |
+| [`04-integracao-ci-cd.md`](./integracao-ci-cd) | Automates updates and applies validators in the pipeline         |
+| [`03-governanca-libs-terceiros.md`](./governanca-libs-terceiros) | Defines which dependencies may or may not be updated |
 
 ---
 
-> ✅ Updating dependencies is a technical and risk management process. It must not be postponed indefinitely, nor carried out without adequate validation and traceability.
+> ✅ Updating dependencies is a technical and risk management process, which must not be postponed indefinitely nor carried out without validation and traceability.

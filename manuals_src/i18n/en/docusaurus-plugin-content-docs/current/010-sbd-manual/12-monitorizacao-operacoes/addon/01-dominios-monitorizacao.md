@@ -7,22 +7,22 @@ tags: [monitorização, observabilidade, logging, segurança, runtime, infraestr
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/12-monitorizacao-operacoes/addon/01-dominios-monitorizacao.md
-  source_sha256: f9c11fa3390f1d70f6e68a9d67550b62c232bd92110b905a90fa781794c70257
-  source_commit: 5e4b3eab6144ef4347232513856d6d9cb86a487c
-  target_sha256: a2ca5d1c3eee3eeb74e8c743952e4d9678e257e2d1977b862d9ff7126407e1df
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
+  source_sha256: 7573633eed2f968f944eb86f1eadb83b44224013fe4c500f6cfd14bf6e6d3856
+  source_commit: a644d0dbb11adb8e90a49f47e65c4ed87267e9c6
+  target_sha256: d7f9b8b7e68dcaed71adb6e3f7cf6271c4d899d85a635ac4cb537cd2413bb535
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
-  glossary_keys: [audit_trail, risk_level, traceability]
-  glossary_sha256: e9dc350fc47e063712862528255aba4899b0f8b9ae0a25ac913c0a4b6bf3a623
-  translated_at: 2026-09-27T15:08:29Z
-  stamped_at: 2026-09-27T15:08:29Z
+  glossary_keys: [risk_level, traceability]
+  glossary_sha256: 7cd87bfa2e20c507120f7db2649e559a9734c9bbe25a6dd5f9d949370a039837
+  translated_at: 2026-12-08T12:47:43Z
+  stamped_at: 2026-12-08T12:47:43Z
   reviewed_by: null
 ---
 
 # Monitoring Domains and Coverage
 
-## 🌟 Objective {#-objetivo}
+## Objective {#-objetivo}
 
 Define a practical taxonomy of the **monitoring domains** applicable to applications and systems, allowing detection, operation, traceability and security controls to be structured, with proportionality to the risk level and to the critical flows.
 
@@ -78,7 +78,7 @@ The selection of domains and the depth of monitoring must be proportional to the
 - **L2 applications**: focus on runtime, infrastructure and security; centralised logging mandatory.
 - **L1 applications**: structured, persistent *logging* and a catalogue of critical security events are mandatory; the remaining coverage may be limited to technical metrics, provided that this is justified and accepted by security.
 
-> 📌 The `addon/08-matriz-controles-por-risco.md` details the minimums per risk level.
+> 📌 The minimums per risk level are in the [operations requirements catalogue](./catalogo-requisitos-operacoes).
 
 ---
 
@@ -96,11 +96,7 @@ The selection of domains and the depth of monitoring must be proportional to the
 
 | Document                           | Relation to this topic                         |
 |-------------------------------------|--------------------------------------------------|
-| `08-matriz-controles-por-risco.md` | Defines minimums per domain and per criticality     |
+| `00-catalogo-requisitos.md` | Defines the minimums per risk level (`OPS-*`)     |
 | `04-integracao-siem.md`            | Integration of events with detection platforms |
 | `05-monitorizacao-operacoes.md`     | Response to events and alerts                     |
 | `06-correlacao-anomalias.md`       | Strategies for correlation across domains         |
-
----
-
-> 🔍 Clear classification of the monitoring domains is essential for an approach that is effective, auditable and proportional to the detection of anomalies and to the secure operation of modern systems.

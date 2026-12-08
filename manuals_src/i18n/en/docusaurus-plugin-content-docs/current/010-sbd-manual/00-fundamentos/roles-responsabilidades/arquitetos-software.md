@@ -8,16 +8,16 @@ sidebar_position: 6
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/00-fundamentos/roles-responsabilidades/arquitetos-software.md
-  source_sha256: b736672fbb156a06353b8a9b996383accc85420ed5ac12aaa5714e48a9968621
-  source_commit: 4f2546416206eca7f725f6aa11413bd5cbd8e8b8
-  target_sha256: 54c8fb17ad9e792128916fa7d91d5b0c1b9dd4a989bb65bddf7b6d2b9aaaf7e8
+  source_sha256: 4a1bafa62769c47fdc6a2a6924a64299347c0e2e05305fbdeb457bbc183d1b7a
+  source_commit: dbaccf6fe3efa1e60f5b249fa18bee06847c4eb5
+  target_sha256: da47e88b684c905552d47b40e405e16ec1e146d92d31b7a4789324cf2608d110
   engine: claude-opus-5-5
-  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [avaliacao, chapter_role, discipline, eu_ai_high_risk_system, eu_ai_system, sbdtoe_sbd, slug_threat_modeling, threat, traceability, validation_evaluation]
   glossary_sha256: e2942acbd2b2edf3c869b771d45c241ac7d1bcec155cc8c92f4137310549f312
-  translated_at: 2026-12-07T13:20:27Z
-  stamped_at: 2026-12-07T13:20:27Z
+  translated_at: 2026-12-08T12:44:20Z
+  stamped_at: 2026-12-08T12:44:20Z
   reviewed_by: null
 ---
 
@@ -25,8 +25,7 @@ translation:
 
 ## Overview {#visão-geral}
 
-Architects design solutions that **withstand time and threats**.  
-They ensure that security principles are embedded in structural decisions from the outset. They apply **secure patterns from the foundation up**.
+Software Architects ensure that security principles enter structural decisions from the outset, with secure patterns applied right from the design of the solution.
 
 ### Key Responsibilities {#responsabilidades-principais}
 - Design solutions with secure patterns (Ch. 04)
@@ -36,7 +35,7 @@ They ensure that security principles are embedded in structural decisions from t
 - Own the design rules: they accept the *policies* that check them automatically and approve the exceptions to those rules
 
 ### Organisational Context {#contexto-organizacional}
-The architects' work supports the *security by design* principles set out in **GDPR** and the **AI Act**, as well as **NIS2** obligations related to planning appropriate technical measures. Without secure architecture, later fixes are costly and ineffective.
+The architects' work supports the *security by design* principles set out in GDPR and the AI Act, as well as NIS2 obligations related to planning appropriate technical measures. Without secure architecture, later fixes are costly and ineffective.
 
 ## Regulatory Framework {#enquadramento-regulatório}
 
@@ -49,23 +48,23 @@ They give effect to:
 ## Activities by Chapter {#atividades-por-capítulo}
 
 ### Ch. 02 - Security Requirements {#cap-02---requisitos-de-segurança}
-Review **classification and requirements** whenever a critical integration or relevant structural change occurs.
+Review classification and requirements whenever a critical integration or relevant structural change occurs.
 
 **User Stories:**
 - [US-02: Review upon relevant change](/sbd-toe/sbd-manual/requisitos-seguranca/aplicacao-lifecycle#us-02---revisão-por-alteração-relevante) - Update controls and traceability
 - [US-22: Assessment of cryptographic exposure](/sbd-toe/sbd-manual/requisitos-seguranca/aplicacao-lifecycle#us-22) - Record and transition plan when protection must hold beyond the horizon (`ENC-010`)
 
 ### Ch. 03 - Threat Modelling {#cap-03---threat-modeling}
-Create the **initial threat model** with DFDs and STRIDE/LINDDUN, validate the architecture by identifying critical threats before design, update the model on significant changes, apply LINDDUN when personal data is processed.
+Create the initial threat model with DFDs and STRIDE/LINDDUN, validate the architecture by identifying critical threats before design, update the model on significant changes, apply LINDDUN when personal data is processed.
 
 **User Stories:**
 - [US-01: Creating the threat model](/sbd-toe/sbd-manual/threat-modeling/aplicacao-lifecycle#us-01---criação-do-modelo-de-ameaça) - Risks visible from the outset
 - [US-02: Architecture validation with threat modelling](/sbd-toe/sbd-manual/threat-modeling/aplicacao-lifecycle#us-02---validação-de-arquitetura-com-threat-modeling) - Identify threats before design
 - [US-03: Updating the model after a technical change](/sbd-toe/sbd-manual/threat-modeling/aplicacao-lifecycle#us-03---atualização-do-modelo-após-alteração-técnica) - Keep the model valid
-- [US-08: Applying LINDDUN when personal data is processed (new)](/sbd-toe/sbd-manual/threat-modeling/aplicacao-lifecycle#us-08---aplicação-linddun-quando-existir-tratamento-de-dados-pessoais--novo) - Coverage of GDPR threats
+- [US-08: Applying LINDDUN when personal data is processed](/sbd-toe/sbd-manual/threat-modeling/aplicacao-lifecycle#us-08---aplicação-linddun-quando-existir-tratamento-de-dados-pessoais) - Coverage of GDPR threats
 
 ### Ch. 04 - Secure Architecture {#cap-04---arquitetura-segura}
-Define **secure architecture principles**, produce the architecture sheet with controls, record decisions (ADR) with their security rationale, review trust boundaries and integrations, synchronise the threat model with decisions, maintain review triggers and the catalogue of secure patterns, specify isolation controls, run threat modelling in the initial design for L2-L3.
+Define secure architecture principles, produce the architecture sheet with controls, record decisions (ADR) with their security rationale, review trust boundaries and integrations, synchronise the threat model with decisions, maintain review triggers and the catalogue of secure patterns, specify isolation controls, run threat modelling in the initial design for L2-L3.
 
 **User Stories:**
 - [US-01: Defining secure architecture principles and baseline](/sbd-toe/sbd-manual/arquitetura-segura/aplicacao-lifecycle#us-01---definição-de-princípios-e-baseline-de-arquitetura-segura) - Guide technical decisions
@@ -81,14 +80,14 @@ Define **secure architecture principles**, produce the architecture sheet with c
 - [US-20: Knowledge sources and memory of an agent](/sbd-toe/sbd-manual/arquitetura-segura/aplicacao-lifecycle#us-20) - A single trust boundary for knowledge sources, and governed memory across sessions (with AppSec Engineer)
 
 ### Ch. 08 - IaC and Infrastructure {#cap-08---iac-e-infraestrutura}
-Collaborate on **environment segregation** with tagging and least-privilege permissions, govern IaC modules from trusted origins.
+Collaborate on environment segregation with tagging and least-privilege permissions, govern IaC modules from trusted origins.
 
 **User Stories:**
 - [US-02: Environment segregation, tagging and minimum permissions](/sbd-toe/sbd-manual/iac-infraestrutura/aplicacao-lifecycle#us-02---segregação-de-ambientes-tagging-e-permissões-mínimas) - Isolation and traceability
 - [US-04: Governance and trusted origin of modules](/sbd-toe/sbd-manual/iac-infraestrutura/aplicacao-lifecycle#us-04---governança-e-origem-confiável-de-módulos) - Prevent the spread of bad practices
 
 ### Ch. 11-12 - Deployment and Operations {#cap-11-12---deploy-e-operações}
-Support the **resilient design of production environments** with availability and recovery patterns.
+Support the resilient design of production environments with availability and recovery patterns.
 
 ---
 

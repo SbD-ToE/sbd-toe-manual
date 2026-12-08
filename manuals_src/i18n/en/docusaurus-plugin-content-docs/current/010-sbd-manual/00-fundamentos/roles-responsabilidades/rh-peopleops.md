@@ -8,16 +8,16 @@ sidebar_position: 11.3
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/00-fundamentos/roles-responsabilidades/rh-peopleops.md
-  source_sha256: 91a6203258ac86665251388434c7553aacb64b034aee693f2e4fd2422df8c8ad
-  source_commit: ab0e9e052026b460346119034c613ffca94c4259
-  target_sha256: 99c60ee0a7c11a4ed3aa449295c753a5d55a66e5d32e7c4740d1745d905f78f8
+  source_sha256: cd56779b603d5f4d2d72b5428f22ad2775f4c61dc79fe6c360da0cd779fc2604
+  source_commit: 36f7e8b138b448a52466485cd98a89ff1e128440
+  target_sha256: 56cc1997090246605d839eb0b17d9533b38fafd13f6192af27e56fc23e4d4b8c
   engine: claude-opus-5-5
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, chapter_role, dora_ict_risk, practitioner_manual, role_rh_formacao, role_rh_peopleops, role_rh_recrutamento, sbdtoe_sbd, trilho_formativo, validation_evaluation]
   glossary_sha256: 37dda1941f888484dfcb369739cc1248517800399d9240af881449a5ab0dfb63
-  translated_at: 2026-11-27T19:36:49Z
-  stamped_at: 2026-11-27T19:36:49Z
+  translated_at: 2026-12-08T12:44:35Z
+  stamped_at: 2026-12-08T12:44:35Z
   reviewed_by: null
 ---
 
@@ -25,7 +25,7 @@ translation:
 
 ## Overview {#visão-geral}
 
-HR / People Operations is **another domain of the organisation**. The Manual does not say how HR works; it says what must exist on its side for security to work: recorded training, onboarding before access, timely offboarding.
+HR / People Operations is another domain of the organisation. The Manual does not say how HR works; it says what must exist on its side for security to work: recorded training, onboarding before access, timely offboarding.
 
 ### Key Responsibilities {#responsabilidades-principais}
 - Run the LMS, manage onboarding and integrate security training into individual plans
@@ -33,10 +33,10 @@ HR / People Operations is **another domain of the organisation**. The Manual doe
 - Coordinate the preparation and offboarding of contractors, within the deadlines the Manual sets
 - Keep the training record that supports audits
 
-**Specialisations:** HR (Learning & Development) — the *Training Manager*, who coordinates the training tracks; HR (Recruiting) — the *Recruiter*, who screens contractors.
+**Specialisations:** HR (Learning & Development), the *Training Manager*, who coordinates the training tracks; HR (Recruiting), the *Recruiter*, who screens contractors.
 
 ### Organisational Context {#contexto-organizacional}
-Recorded training is evidence under **NIS2** (cybersecurity training) and **DORA** (staff competence). Timely offboarding closes access that would otherwise outlive the contract.
+Recorded training is evidence under NIS2 (cybersecurity training) and DORA (staff competence). Timely offboarding closes access that would otherwise outlive the contract.
 
 ## Regulatory Framework {#enquadramento-regulatório}
 
@@ -50,7 +50,7 @@ Supports:
 ## Activities by Chapter {#atividades-por-capítulo}
 
 ### Ch. 13 - Training and Onboarding {#cap-13---formação-e-onboarding}
-Ensure **mandatory onboarding training** before technical access, continuous training cycles with communicated deadlines, and remediation when the result falls below the threshold.
+Ensure mandatory onboarding training before technical access, continuous training cycles with communicated deadlines, and remediation when the result falls below the threshold.
 
 **User Stories:**
 - [US-01: Mandatory secure onboarding](/sbd-toe/sbd-manual/formacao-onboarding/aplicacao-lifecycle#us-01---onboarding-seguro-obrigatório) - Everyone starts out aligned with the practices
@@ -61,7 +61,7 @@ Ensure **mandatory onboarding training** before technical access, continuous tra
 - [US-19: Training in the Secure Use of AI and Tooling](/sbd-toe/sbd-manual/formacao-onboarding/aplicacao-lifecycle#us-19---formação-em-uso-seguro-de-ia-e-tooling) - Training before autonomous use of AI (with AppSec Engineer)
 
 ### Ch. 14 - Governance and Contracting {#cap-14---governança-e-contratação}
-Coordinate the **preparation of contractors** before access, the mandatory training track and **secure offboarding** when the contract ends.
+Coordinate the preparation of contractors before access, the mandatory training track and secure offboarding when the contract ends.
 
 **User Stories:**
 - [US-15: Technical Preparation and Validation of Contractors Before Access](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-15---preparação-técnica-e-validação-de-contractors-pré-acesso) - Contractors prepared before access (with Security Champion)

@@ -8,20 +8,20 @@ tags: [policy, organizacional, monitorizacao, deteccao, resposta, operacoes]
 
 # Políticas Organizacionais - Monitorização e Operações
 
-A adoção eficaz do **Capítulo 12 - Monitorização e Operações** exige a existência de **políticas organizacionais formais** que regulem e sustentem a **deteção, correlação e resposta a eventos de segurança em tempo real**.
+A adoção do Capítulo 12 exige políticas organizacionais formais que regulem e sustentem a deteção, a correlação e a resposta a eventos de segurança em tempo real.
 
 ---
 
 ## 📌 Nota fundamental {#-nota-fundamental}
 
-> ⚠️ As práticas descritas neste capítulo - logging estruturado, regras de alerta, correlação de eventos, integração com IRP, medição de MTTD/MTTR - **devem ser sustentadas por políticas organizacionais claras, auditáveis e aplicáveis a todos os ambientes operacionais**.
+> ⚠️ As práticas descritas neste capítulo - logging estruturado, regras de alerta, correlação de eventos, integração com IRP, medição de MTTD/MTTR - devem ser sustentadas por políticas organizacionais claras, auditáveis e aplicáveis a todos os ambientes operacionais.
 
 Estas políticas:
 
-- Tornam **obrigatória e mensurável** a aplicação técnica das práticas de monitorização;
-- Estabelecem **responsabilidades de triagem, escalonamento e resposta a incidentes**;
-- Garantem que a **visibilidade operacional é coerente e eficaz em todos os sistemas e pipelines**;
-- Servem de referência para **auditorias, análises pós-incidente e melhoria contínua da maturidade operacional**.
+- tornam obrigatória e mensurável a aplicação técnica das práticas de monitorização;
+- estabelecem as responsabilidades de triagem, escalonamento e resposta a incidentes;
+- garantem uma visibilidade operacional coerente em todos os sistemas e pipelines;
+- servem de referência para auditorias, análises pós-incidente e melhoria contínua.
 
 ---
 
@@ -29,12 +29,10 @@ Estas políticas:
 
 | Nome da Política                                 | Obrigatória? | Aplicação                                 | Resumo do Conteúdo Necessário                                                  |
 |--------------------------------------------------|--------------|--------------------------------------------|---------------------------------------------------------------------------------|
-| [Política de Monitorização e Logging](/sbd-toe/assets/policies/policy-logging-estruturado)              | ✅ Sim        | Todos os serviços e aplicações             | Definição de eventos, níveis de logging, formatos estruturados, destinos centralizados. |
-| [Política de Alertas e Deteção de Comportamentos](/sbd-toe/assets/policies/policy-gestao-alertas)  | ✅ Sim        | Sistemas críticos e ambientes de produção  | Tipos de eventos sensíveis, thresholds, tolerância a falso-positivos, resposta. |
-| [Política de Observabilidade de Serviços](/sbd-toe/assets/policies/policy-monitorizacao-seguranca)          | ⚠️ Opcional  | Microserviços e arquiteturas distribuídas  | Métricas mínimas, dashboards obrigatórios, correlação com logs.                |
-| [Política de Retenção e Acesso a Registos](/sbd-toe/assets/policies/policy-logging-estruturado)         | ✅ Sim        | Todos os logs de segurança e operação      | Retenção por tipo de log e nível (Política 29 §7), ACL, cifragem, registo de acessos.                          |
-| [Política de Resposta a Incidentes Operacionais](/sbd-toe/assets/policies/policy-irp)   | ✅ Sim        | Todos os domínios com deteção ativa        | Canais de resposta, playbooks, reporte, owners de domínio.                     |
-| [Política de Cobertura de Agentes e Instrumentação](/sbd-toe/assets/policies/policy-monitorizacao-seguranca)| ⚠️ Opcional  | Infraestrutura, cloud, endpoints           | Tipos de agentes obrigatórios, cobertura mínima, manutenção de visibilidade.   |
+| [Política de Logging Estruturado](/sbd-toe/assets/policies/policy-logging-estruturado) (Política 29) | ✅ Sim | Todos os serviços e aplicações | Eventos de segurança, formato estruturado, persistência fora da instância, centralização, retenção por tipo de log e nível (§7), integridade e acesso aos logs (§8). |
+| [Política de Monitorização de Segurança](/sbd-toe/assets/policies/policy-monitorizacao-seguranca) (Política 30) | ✅ Sim | Sistemas em produção | Eventos críticos, domínios de monitorização, integração com SIEM, correlação, sinais de agentes em produção. |
+| [Política de Gestão de Alertas](/sbd-toe/assets/policies/policy-gestao-alertas) (Política 31) | ✅ Sim | Sistemas críticos e ambientes de produção | Classificação de alertas por severidade (todos os níveis), SLAs e on-call (L2/L3), runbooks, escalonamento, prevenção de fadiga, revisão do inventário de alertas. |
+| [Política de Integração com IRP](/sbd-toe/assets/policies/policy-irp) (Política 32) | ✅ Sim em L2/L3; recomendada em L1 | Todos os domínios com deteção ativa | Critérios de ativação, fases de resposta, playbooks, notificação regulatória (obrigatória sempre que aplicável), testes periódicos. |
 
 ---
 
@@ -58,5 +56,3 @@ Cada política organizacional deve conter:
 - Devem estar **acessíveis e compreendidas por todas as equipas técnicas e operacionais**;
 - Devem ser **refletidas nas práticas de CI/CD, em ambientes de produção e nos requisitos de release**;
 - Devem ser **validadas por auditorias internas e suportadas por evidência contínua (dashboards, alertas testados, logs visíveis)**.
-
-> 📌 Políticas bem definidas são a base para **observabilidade e reação operacionais eficazes** - sem elas, mesmo os sistemas mais instrumentados ficam vulneráveis a falhas silenciosas.

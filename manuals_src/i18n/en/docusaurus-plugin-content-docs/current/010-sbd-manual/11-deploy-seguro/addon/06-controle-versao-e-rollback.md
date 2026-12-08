@@ -6,29 +6,29 @@ tags: [tipo:anexo, grupo:execucao, tema:rollback, versionamento, reversibilidade
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/11-deploy-seguro/addon/06-controle-versao-e-rollback.md
-  source_sha256: b60966715c070634ea20cd876e8fb3d3fd501c7bd7c2cbb43dc1e0af67026b33
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
-  target_sha256: b99a719c8e757767f0030131690579d9080f6c5db8d8d343b446a3fcf37b4bbc
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
+  source_sha256: 1b3c2c109caa044a0f0f94697fc3dc22aea12a7d0e4c8909821ebbd0627df2f0
+  source_commit: fa24962dcc95222de19014372a11fc4d0a11beeb
+  target_sha256: 1c8301ac711707af42fc3acdbf9ac3af5ca41164ab33eebff34cc6363cc1f8e5
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [cycle_iteration, lifecycle_phase, practitioner_manual, traceability, validation_evaluation]
   glossary_sha256: 8bacff6396ee2088bf1d5604723cf57ba605518fde4499e0aac769826974d9a7
-  translated_at: 2026-09-26T11:00:50Z
-  stamped_at: 2026-09-26T18:35:27Z
+  translated_at: 2026-12-08T12:47:33Z
+  stamped_at: 2026-12-08T12:47:33Z
   reviewed_by: null
 ---
 
 
 # Version Control and Secure Rollback
 
-Ensuring reversibility and traceability is essential to reduce the impact of failures in production. This document defines the recommended practices for version control, reliable rollback and the preparation of secure releases.
+Reversibility and traceability reduce the impact of failures in production. This document defines the recommended practices for version control, reliable rollback and the preparation of secure releases.
 
 ---
 
 ## 📂 Versioning as a pillar of security {#-versionamento-como-pilar-de-segurança}
 
-- Use **semantic versioning** (`vX.Y.Z`) with a clear meaning:
+- Use semantic versioning (`vX.Y.Z`) with a clear meaning:
   - `X` = breaking change
   - `Y` = new functionality
   - `Z` = fixes / hotfixes
@@ -38,11 +38,11 @@ Ensuring reversibility and traceability is essential to reduce the impact of fai
   - Environment and scope
   - Release owner
 
-> 🔗 There must be a 1:1 relationship between version, binary and validation documentation
+There must be a 1:1 relationship between version, binary and validation documentation.
 
 ---
 
-## 🔄 Rollback: not an exception, a plan {#-rollback-não-é-exceção-é-plano}
+## 🔄 Rollback as part of the release plan {#-rollback-não-é-exceção-é-plano}
 
 Rollback must be planned as part of each release.
 
@@ -55,7 +55,7 @@ Rollback must be planned as part of each release.
 
 ### Requirements: {#requisitos}
 
-- Rollback must be **automatic or documented**
+- Rollback must be documented at all levels and automatic at L2/L3 (Policy 27 §5.1); at L1, documented manual rollback is accepted
 - Tested in staging before go-live
 - Linked to rollback events in the logging system
 
@@ -65,7 +65,7 @@ Rollback must be planned as part of each release.
 
 - Releases without a Git tag or verifiable hash
 - Multiple artefacts with the same version number
-- Untested / manual rollback
+- Untested rollback, or manual at L2/L3
 - Migrations with no possible reversal
 - Changing production configuration manually and without a record
 
@@ -73,7 +73,7 @@ Rollback must be planned as part of each release.
 
 ## 🌐 Tools and good practices {#-ferramentas-e-boas-práticas}
 
-| Objective               | Tool / Practice                                     |
+| Objective               | Example tool or practice                         |
 |------------------------|-----------------------------------------------------------|
 | Git versioning      | `git tag`, `git describe`, `git hash-object`              |
 | Idempotent build      | Hash included in the artefact, via the pipeline                 |
@@ -100,5 +100,3 @@ Rollback must be planned as part of each release.
 - [ ] Can the migrations be reverted automatically?
 - [ ] Was the rollback validated before go-live?
 - [ ] Are the configuration changes versioned?
-
-> 📊 These points are essential to maintain **resilience and confidence** in sensitive execution environments.

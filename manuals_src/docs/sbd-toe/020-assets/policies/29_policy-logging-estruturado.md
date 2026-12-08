@@ -13,7 +13,7 @@ sidebar_position: 29
 
 Esta política define os requisitos para a **produção, formatação, centralização, retenção e protecção de logs** em aplicações e sistemas da organização.
 
-Logs são o registo primário do comportamento de um sistema - são a base de toda a investigação de incidentes, auditoria de conformidade e detecção de anomalias de segurança. Logs descentralizados, não normalizados ou sem garantias de integridade não cumprem este papel: são ruído, não evidência. A transição de logging ad-hoc para logging estruturado centralizado é uma mudança de paradigma - não de ferramenta.
+Os logs são o registo primário do comportamento de um sistema e a base da investigação de incidentes, da auditoria de conformidade e da detecção de anomalias de segurança. Logs descentralizados, não normalizados ou sem garantias de integridade não servem de evidência. Passar de logging ad-hoc a logging estruturado e centralizado muda a forma de trabalhar da equipa, e não apenas a ferramenta.
 
 O objetivo desta política é garantir que:
 
@@ -41,7 +41,7 @@ Esta política aplica-se a todos os sistemas em execução que produzam eventos 
 
 ### 3.1 Formato obrigatório {#31-formato-obrigatório}
 
-Em L2/L3, todos os logs devem ser produzidos em formato **JSON** (ou compatível com Elastic Common Schema - ECS), legível por máquina e processável sem parsing personalizado:
+Em L2/L3, todos os logs devem ser produzidos em formato **JSON** (ou compatível com o Elastic Common Schema, ECS), legível por máquina e processável sem parsing personalizado:
 
 - Sem logs em texto livre não estruturado em componentes críticos
 - Sem múltiplos formatos de log no mesmo sistema sem normalização na ingestão
@@ -98,7 +98,7 @@ Os seguintes dados nunca devem aparecer em logs, independentemente do nível:
 | Segredos, chaves privadas, certificados | Nunca |
 
 :::warning
-O registo de dados sensíveis em logs de debug ou de erro é uma das fontes mais comuns de exposição de PII em sistemas em produção. Os logs de nível DEBUG devem ser desactivados em produção ou filtrados antes da ingestão centralizada.
+O registo de dados sensíveis em logs de debug ou de erro expõe PII em sistemas em produção. Os logs de nível DEBUG devem ser desactivados em produção ou filtrados antes da ingestão centralizada.
 :::
 
 ---
@@ -107,10 +107,10 @@ O registo de dados sensíveis em logs de debug ou de erro é uma das fontes mais
 
 | Requisito | L1 | L2 | L3 |
 |---|---|---|---|
-| Logs centralizados em sistema de logging (ELK, Loki, Splunk, etc.) | Recomendado | Obrigatório | Obrigatório |
+| Logs centralizados num sistema de logging | Recomendado | Obrigatório | Obrigatório |
 | Pipeline de ingestão com normalização de schema | Recomendado | Obrigatório | Obrigatório |
 | Correlação possível por `trace.id` entre serviços | Recomendado | Obrigatório | Obrigatório |
-| Integração com SIEM | Não aplicável | Recomendado | Obrigatório |
+| Integração com SIEM ou sistema central equivalente (`OPS-004`) | Não aplicável | Obrigatório | Obrigatório |
 | Logs de pipeline CI/CD centralizados | Recomendado | Obrigatório | Obrigatório |
 
 ---
@@ -149,6 +149,7 @@ O Manual não reproduz os prazos dos regimes (b) a (d): a organização mapeia o
 | Hash ou assinatura periódica de logs | Não aplicável | Recomendado | Obrigatório |
 | Acesso a logs restrito e auditado | Obrigatório (acesso restrito); auditoria do acesso recomendada | Obrigatório | Obrigatório |
 | Alertas em caso de tentativa de alteração ou eliminação | Não aplicável | Recomendado | Obrigatório |
+| Alerta em falha de ingestão ou ausência de logs (`LOG-008`) | Não aplicável | Obrigatório | Obrigatório |
 
 ### 8.1 Imutabilidade e apagamento de dados pessoais {#81-imutabilidade-e-apagamento-de-dados-pessoais}
 
@@ -177,7 +178,7 @@ Se a destruição da chave vale juridicamente como apagamento é matéria do DPO
 
 ## 10. Revisão e auditoria desta política {#10-revisão-e-auditoria-desta-política}
 
-Esta política deve ser **revista anualmente** ou após qualquer um dos seguintes eventos:
+Esta política deve ser revista anualmente ou após qualquer um dos seguintes eventos:
 
 - Incidente em que logs insuficientes ou ausentes dificultaram a investigação
 - Exposição de PII ou dados sensíveis em logs
@@ -195,4 +196,4 @@ Esta política deve ser **revista anualmente** ou após qualquer um dos seguinte
 | GDPR / RGPD - Art. 5(1)(e) | Limitação de conservação de dados pessoais |
 | DORA (art. 9.º) — Reg. Delegado (UE) 2024/1774, art. 12.º (quadro simplificado: art. 34.º, al. f)) | Requisitos de logging para entidades financeiras |
 | NIST SP 800-92 | Guide to Computer Security Log Management |
-| ISO/IEC 27001 - A.12.4 | Logging and monitoring |
+| ISO/IEC 27001:2022 - A.8.15, A.8.16 | Logging; monitoring activities |

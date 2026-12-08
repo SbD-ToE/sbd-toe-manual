@@ -7,16 +7,16 @@ tags: [exceções, deploy, emergency, break-glass, gates, aprovacao, rollback]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/11-deploy-seguro/addon/09-excecoes-deploy.md
-  source_sha256: cff4809c093852f868305d18dad54ef8ffd307b54db61e6b008e39ef58aa2e06
-  source_commit: f764b73b1c264eb2cd608933ab269c4ec81be6a9
-  target_sha256: 8362bbe0fdfaa2889fff41226cce22ad9ac81e3934d8373206eb5d2e518d2fcd
+  source_sha256: 6ce2420383a8e382ca35200383ecc5222e084a200d1a2c90c78337c07dd4a918
+  source_commit: d44ded9ef1cf581ef11683cbbbeb8315b2d3cdf0
+  target_sha256: ff30bc4b68ace9c567468bbda8a61e1d28cf6fb89a2d541220c684acaa52d273
   engine: claude-opus-5-5
-  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, provenance, validation_evaluation]
   glossary_sha256: eb5d40cea34081fe65eca08010d3048ec0704af947e3e5f070d727bc0061cf5e
-  translated_at: 2026-11-27T22:28:04Z
-  stamped_at: 2026-11-27T22:28:04Z
+  translated_at: 2026-12-08T12:47:36Z
+  stamped_at: 2026-12-08T12:47:36Z
   reviewed_by: null
 ---
 
@@ -28,7 +28,7 @@ translation:
 
 ## Scope {#âmbito}
 
-Exceptions to requirements of the secure deployment catalogue: `DPL-001` to `DPL-009`. This includes the emergency deploy (break glass) scenario as a case of immediate exception with post-facto evidence.
+Exceptions to requirements of the secure deployment catalogue: `DPL-001` to `DPL-011`. This includes the emergency deploy (break glass) scenario as a case of immediate exception, formalised after the fact.
 
 ---
 
@@ -44,20 +44,22 @@ Exceptions to requirements of the secure deployment catalogue: `DPL-001` to `DPL
 
 ## Emergency deploy - break glass {#emergency-deploy---break-glass}
 
-The emergency deploy is the only scenario in which the exception may be approved *post-facto*, immediately after the deployment and before the end of the deployment window. It is not a permanent bypass - it is a one-off, traceable exception.
+The emergency deploy is the only scenario in which the exception is formalised *post-facto*. The emergency approval is obtained before the deployment, and may be given by a single approver through the emergency channel; the formalisation follows within a maximum of 24h (Policy 26 §7). It is a one-off, traceable exception, which does not open a permanent bypass.
 
 Specific requirements:
 
 | Element | Mandatory |
 |---|---|
 | Reference to the incident or emergency reason | Yes |
-| Notification to the CISO or equivalent before or during the deployment | Yes |
+| Emergency approval obtained before the deployment (one approver is enough, through the emergency channel) | Yes |
+| Notification to the CISO or equivalent before or during the deployment | Yes at L2/L3; recommended at L1 |
 | Emergency change record in the change management system | Yes |
-| Post-facto approval within a maximum of 24h after the deployment | Yes |
+| Security gates executed in accelerated mode, without a complete bypass of SAST and of secret detection (Policy 26 §7) | Yes |
+| Formalisation of the approval within a maximum of 24h after the deployment | Yes |
 | Documented post-mortem with cause analysis and corrective actions | Yes |
 | Process review to prevent recurrence | Recommended |
 
-The absence of an emergency change record or of the notification to the CISO invalidates the emergency deploy as an exception - it becomes an unauthorised deployment.
+The absence of prior emergency approval, of an emergency change record or, at L2/L3, of the notification to the CISO invalidates the emergency deploy as an exception - it becomes an unauthorised deployment.
 
 ---
 
@@ -77,7 +79,7 @@ The absence of an emergency change record or of the notification to the CISO inv
 
 | Document | Relation |
 |---|---|
-| `00-catalogo-requisitos.md` | DPL-001..009 catalogue - requirements that may have exceptions |
+| `00-catalogo-requisitos.md` | DPL-001..011 catalogue - requirements that may have exceptions |
 | `04-validacoes-pre-deploy.md` | Security gates that may be the object of an exception |
 | `06-controle-versao-e-rollback.md` | Rollback as compensation in deployment exceptions |
 | Ch. 07 - `addon/09-controle-excecoes-visibilidade.md` | Bypass of CI/CD gates - distinct from the emergency deploy to production |

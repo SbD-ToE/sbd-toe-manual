@@ -10,14 +10,14 @@ tags: [governanca, ownership, excecoes, validacao]
 
 # Modelo de Governação para Security by Design
 
-## 🌟 Objetivo {#-objetivo}
+## Objetivo {#-objetivo}
 
 Estabelecer uma **estrutura formal de decisão, validação e responsabilização**, que permita aplicar de forma coerente e sustentada as práticas definidas no modelo SbD-ToE em toda a organização.
 
 Este modelo assegura que:
 
 - A classificação de risco orienta decisões formais;
-- A aplicação de requisitos é exigida, não opcional;
+- A aplicação dos requisitos é obrigatória;
 - A aceitação de risco, exceções e compensações é rastreável;
 - Existe uma cadeia clara de **responsabilização técnica, funcional e executiva**.
 
@@ -61,7 +61,7 @@ Cada decisão deve incluir:
 - Identificação da aplicação, risco e controlos;
 - Justificação técnica e organizacional;
 - Responsável pela decisão (nome e função);
-- Validade (temporária ou permanente);
+- Validade, com data de expiração dentro do TTL da [Política 05 §7](/sbd-toe/assets/policies/policy-gestao-excecoes#7-prazos-máximos-de-validade-ttl) (90 dias é o tecto absoluto);
 - Referência à evidência (scanner, revisão, formulário de exceção).
 - Identificação de processos ou mecanismos técnicos envolvidos na execução da decisão, quando aplicável.
 
@@ -105,7 +105,7 @@ Cada decisão deve incluir:
 
 | Documento / Capítulo         | Relação com este modelo                             |
 |------------------------------|-----------------------------------------------------|
-| Capítulo 01 - Gestão de Risco | Ponto de partida: classificação de risco           |
+| Capítulo 01 - Classificação da Criticidade Aplicacional | Ponto de partida: classificação de risco           |
 | Capítulo 02 - Requisitos     | Define os requisitos aplicáveis por nível           |
 | Capítulo 06 - Desenvolvimento Seguro | Implica validações formais                     |
 | addon/06-validacao-continuada.md | Aplica a lógica de reavaliação e exceções        |

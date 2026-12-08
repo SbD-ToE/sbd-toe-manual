@@ -13,7 +13,7 @@ Este documento aborda a aplicação proporcional e adaptada do modelo SbD-ToE a 
 
 ---
 
-## 🌟 Objetivo {#-objetivo}
+## Objetivo {#-objetivo}
 
 * Permitir que projetos legados sejam enquadrados num modelo de governança estruturado;
 * Garantir visibilidade, rastreabilidade e compensações mesmo quando não é possível aplicar todos os requisitos;
@@ -55,7 +55,7 @@ Este documento aborda a aplicação proporcional e adaptada do modelo SbD-ToE a 
 | Justificação             | Sistema core dependente de arquitetura pré-existente |
 | Compensações             | Monitorização por SIEM externo + controlo de acesso  |
 | Owner                    | joana.sousa\@empresa                                 |
-| Reavaliação agendada     | 6 meses (integração futura com novo projeto)         |
+| Reavaliação agendada     | 30 dias (tecto da Política 05 §7 em L3, Low/Medium), renovada com nova aprovação até à integração com o novo projeto |
 
 *Identificadores ilustrativos (`EX-…`); não correspondem ao Catálogo de Requisitos do Cap. 02.*
 

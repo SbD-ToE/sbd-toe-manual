@@ -7,16 +7,16 @@ sidebar_position: 0
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/13-formacao-onboarding/intro.md
-  source_sha256: 92dcd54cc5d42da75cb36d644a1ba031bbce89f9f37128b92c6fe0a0d3f2214c
-  source_commit: 112711064196b71c545672fe3fb3ae412b36575e
-  target_sha256: 8fa7afebb205c75c5335b04262af6219dd90137ffe605caf16b1fe904c7c2fe0
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
-  glossary_keys: [basilar, capacitacao, chapter_role, cycle_iteration, lifecycle_phase, mapping, maturity, mcp_reading_programa, practitioner_manual, programme_line, role_rh_peopleops, sbdtoe_sbd, traceability, validation_evaluation]
-  glossary_sha256: 9a4e6fd2ebe3addf09706ddc062968511308d81acf4467b597f98af2c619b444
-  translated_at: 2026-09-26T17:58:14Z
-  stamped_at: 2026-09-26T18:36:07Z
+  source_sha256: f99d105e53e4deb1d9a438a398cb490d25e49aff78bfbd19dabf9c781d04df04
+  source_commit: bf8c3ab09096e5c5dfe1c6ff9ce18f872952d82a
+  target_sha256: a97fbc45688fae4c7dd507f7aaaaa95c21961784c707eedec6938d180d88be7b
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
+  glossary_keys: [basilar, capacitacao, chapter_role, cycle_iteration, lifecycle_phase, mapping, maturity, mcp_reading_programa, papel_suporte, practitioner_manual, programme_line, role_rh_peopleops, sbdtoe_sbd, traceability, validation_evaluation]
+  glossary_sha256: 05fba642a2ee8f3339b32c58ae5a0b081072397b196d336110a9be04492bd513
+  translated_at: 2026-12-08T12:48:15Z
+  stamped_at: 2026-12-08T12:48:15Z
   reviewed_by: null
 ---
 
@@ -35,11 +35,9 @@ Without these elements, security by design becomes ad hoc and dependent on indiv
 
 # Training and Upskilling
 
-**Security training** is the link that turns technical prescriptions into operational practice, for example:  
-- **Ch. 12 - Monitoring and Operations** guarantees visibility at runtime, but depends on trained teams to interpret alerts and react.  
-- **Ch. 14 - Governance and Contracting** defines organisational commitments, but is only effective if the teams have the knowledge to meet them.  
+Security training is what takes the technical prescriptions into operational practice. Ch. 12 (Monitoring and Operations), for example, provides visibility at runtime, but depends on trained teams to interpret alerts and react; Ch. 14 (Governance and Contracting) defines organisational commitments that are only met if the teams have the necessary knowledge.  
 
-To ensure that "security is lived and breathed" and is part of the organisation's DNA, it is essential to cultivate that body. This chapter defines how Security becomes something intrinsic to the organisation through:
+This chapter defines how security becomes part of the organisation's everyday work, through:
 
 - Onboarding programmes for new members.  
 - Continuous training for Dev, QA, DevOps, AppSec, Management.  
@@ -48,15 +46,9 @@ To ensure that "security is lived and breathed" and is part of the organisation'
 - Training effectiveness KPIs.  
 - Integration into backlog and individual development plans.  
 
-👉 What makes this chapter exceptional is that it places **people** as the vector of resilience: an organisation may have secure pipelines and defined requirements, but if the engineers, testers, DevOps or managers have no training, security, in practice, degrades.
+This chapter treats people as a resilience factor: an organisation may have secure pipelines and defined requirements and still see security degrade in practice if its engineers, testers, DevOps or managers are not trained.
 
-The extensive use of automated tools throughout the lifecycle
-does not reduce the need for human understanding of the processes,
-their limits and the associated responsibilities.
-
-The training defined in this chapter ensures that all the parties involved
-understand how the adopted operating model really works,
-regardless of the degree of automation in place.
+The extensive use of automated tools throughout the lifecycle does not remove the need for human understanding of the processes, their limits and the associated responsibilities. The training defined in this chapter ensures that all the parties involved understand how the adopted operating model really works, whatever the degree of automation.
 
 ---
 
@@ -91,7 +83,7 @@ Upskilling must be present throughout the cycle:
 - **Operations:** incident simulations for response training.  
 - **Audit:** collection of effectiveness metrics (KPIs, internal audits).  
 
-👉 In this way, training stops being an “extra” and becomes an **intrinsic part of the SDLC**.
+In this way, training is integrated into the SDLC.
 
 ---
 
@@ -100,19 +92,13 @@ Upskilling must be present throughout the cycle:
 - **Upskilling KPIs**: completion rate, knowledge retention, practical application in audits.  
 - **Effectiveness metrics**: reduction of repeated findings in code, decrease in incidents attributed to human error.  
 - **Governance**: periodic reports to GRC and integration into individual performance objectives.  
-- **Compliance**: direct mapping to SSDF PO.3/PO.7 and SAMM PO2/PO3, guaranteeing normative coverage.  
+- **Compliance**: direct mapping to SSDF PO.2 (roles and responsibilities, including role-based training, PO.2.2) and to the SAMM Education & Guidance practice (Governance function).  
 
 ---
 
-## 🏁 Conclusion {#-conclusão}
+## Conclusion {#-conclusão}
 
-Training is what **turns processes into culture**.  
-- Without secure onboarding, the organisation accumulates basic failures.  
-- Without continuous training, practices become obsolete.  
-- Without champions, teams are left without security leadership.  
-- Without metrics, there is no continuous improvement.  
-
-👉 That is why this chapter is considered **foundational**: it is here that it is guaranteed that the SbD-ToE is not merely documentation, but living practice.
+Each component of the chapter addresses a concrete failure: secure onboarding prevents the organisation from accumulating basic failures, continuous training keeps practices up to date, champions give teams a nearby security reference and metrics make it possible to demonstrate improvement. This chapter is organisational: it is here that the practices of the SbD-ToE move from the document into the teams' work.
 
 ---
 
@@ -120,11 +106,11 @@ Training is what **turns processes into culture**.
 
 | Policy | Mandatory? | Application | Minimum content |
 |----------|--------------|-----------|-----------------|
-| [Security Training and Upskilling Policy](/sbd-toe/assets/policies/policy-formacao-seguranca) | Yes | HR / People Operations + AppSec Engineer | Annual plan, LMS, periodic review |
-| [Security Training and Upskilling Policy — Onboarding](/sbd-toe/assets/policies/policy-formacao-seguranca) | Yes | HR / People Operations + Executive Management | Mandatory training at the start |
-| [Training and Upskilling Policy — Security Champions](/sbd-toe/assets/policies/policy-formacao-seguranca) | Recommended | AppSec Engineer + Developer | Formal programme with clear roles |
-| [Security Governance KPIs Policy](/sbd-toe/assets/policies/policy-kpis-governacao) | Yes | GRC / Compliance | KPIs, effectiveness, audit reports |
-| [Training and Upskilling Policy — Practical Exercises](/sbd-toe/assets/policies/policy-formacao-seguranca) | Recommended | AppSec Engineer + QA + Developer | Labs, CTFs, simulations |
+| [Security Training and Upskilling Policy](/sbd-toe/assets/policies/policy-formacao-seguranca) (Policy 37) | Yes | HR / People Operations + AppSec Engineer | Tracks by profile and level, content updates, annual plan, periodic review |
+| [Policy 37 §3 — Onboarding](/sbd-toe/assets/policies/policy-formacao-seguranca#3-onboarding-de-novos-colaboradores) | Yes | HR / People Operations + Executive Management | Mandatory training at the start, with validation before access |
+| [Policy 37 §5 — Security Champions](/sbd-toe/assets/policies/policy-formacao-seguranca#5-programa-de-security-champions) | Mandatory at L3; recommended at L2 (`TRN-008`) | AppSec Engineer + Developer | Formal programme with clear roles |
+| [Security Governance KPIs Policy](/sbd-toe/assets/policies/policy-kpis-governacao) (Policy 35) | Yes (at L1, basic form: minimum KPIs and annual reporting, `GOV-011`); training KPIs mandatory at L2/L3 (`TRN-009`) | GRC / Compliance | KPIs, effectiveness, audit reports |
+| [Policy 37 §6 — Practical exercises and simulations](/sbd-toe/assets/policies/policy-formacao-seguranca#6-exercícios-práticos-e-simulações) | Mandatory at L3; recommended at L2 | AppSec Engineer + QA + Developer | Labs, CTFs, simulations |
 
 In the printed version, consult the **Manual's Organisational Policies Annex**, where these policies are consolidated on a cross-cutting basis.
 

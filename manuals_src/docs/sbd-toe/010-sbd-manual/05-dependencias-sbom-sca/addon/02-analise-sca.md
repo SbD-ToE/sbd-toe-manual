@@ -7,16 +7,14 @@ tags: [dependencias, sbom, sca, supply-chain]
 
 # Análise de Vulnerabilidades em Dependências (SCA)
 
-## 🌟 Objetivo {#-objetivo}
+## Objetivo {#-objetivo}
 
 Assegurar que todas as dependências externas (diretas e transitivas) são analisadas automaticamente e de forma recorrente quanto a **vulnerabilidades conhecidas**, com rastreabilidade entre:
 
 - Componente identificado no SBOM
 - Vulnerabilidade associada (CVE)
 - Artefacto e versão afetados
-- Tarefa de correção, exceção ou mitigacão
-
-> O processo de SCA é essencial para reduzir o risco associado à reutilização de bibliotecas e pacotes de terceiros.
+- Tarefa de correção, exceção ou mitigação
 
 ---
 
@@ -41,8 +39,6 @@ Assegurar que todas as dependências externas (diretas e transitivas) são anali
 | **Trivy**      | Apps, containers, IaC          | SCA + SAST + secret scanning               |
 | **OWASP DC**   | Java/Maven/Gradle              | OWASP Dependency-Check, bem suportado      |
 | **OSV-Scanner**| Node, Go, Rust, Python         | Usa base OSV.dev, integra com GitHub       |
-
-> 💡 Syft + Grype é uma combinação particularmente eficaz para pipelines modernos.
 
 ---
 
@@ -75,13 +71,13 @@ Assegurar que todas as dependências externas (diretas e transitivas) são anali
 
 Os findings devem ser triados com base em:
 
-- **Severidade**: CVSS > 7.0 = Crítico
+- **Severidade**: escala da [Política 19 §4.3](/sbd-toe/assets/policies/policy-estrategia-testes#43-slas-de-triagem-e-resolução): Crítico = CVSS ≥ 9,0; Elevado = CVSS 7,0–8,9; Médio = 4,0–6,9
 - **Exposição**: A aplicação é pública? A função afetada está acessível?
 - **Impacto**: Dados sensíveis ou ações críticas estão envolvidos?
-- **Mitigação alternativa**: Existe controle compensatório documentado?
+- **Mitigação alternativa**: Existe controlo compensatório documentado?
 - **Fix disponível?**: Versão corrigida existe?
 
-> Findings sem exploração plausível **não devem ser ignorados**, mas classificados como "aceite" com base em risco justificado.
+> Um finding sem exploração plausível classifica-se como "aceite", com base num risco justificado, e fica registado.
 
 ---
 
@@ -102,10 +98,7 @@ Os findings devem ser triados com base em:
 
 | Documento                   | Ligação com SCA                                |
 |-----------------------------|-----------------------------------------------|
-| `01-inventario-sbom.md`     | Fonte de componentes a analisar               |
-| `04-integracao-ci-cd.md`    | Execução automatizada no pipeline              |
-| `08-rastreabilidade-vulnerabilidades.md` | Mapping entre finding, ação e release |
+| [`01-inventario-sbom.md`](./inventario-sbom) | Fonte de componentes a analisar               |
+| [`04-integracao-ci-cd.md`](./integracao-ci-cd) | Execução automatizada no pipeline              |
+| [`08-rastreabilidade-vulnerabilidades.md`](./rastreabilidade-vulnerabilidades) | Mapping entre finding, ação e release |
 
----
-
-> 🔎 A análise SCA deve ser **documentada, automatizada e priorizada**, integrando-se com ferramentas de backlog, repositórios de código e artefactos de release.

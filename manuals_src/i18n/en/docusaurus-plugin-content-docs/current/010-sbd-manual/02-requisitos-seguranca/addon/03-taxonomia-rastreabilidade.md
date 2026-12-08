@@ -6,22 +6,22 @@ tags: [taxonomia, rastreabilidade, requisitos, domínios, ALM]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/02-requisitos-seguranca/addon/03-taxonomia-rastreabilidade.md
-  source_sha256: d0148ebe92120a2ee23329bc54866e7b05276c026c34fd65310e64f59f71741b
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
-  target_sha256: f212e5100a738eb331ec3db6ddd59073e3a93cbec8c71275b2dd9ec2fef57081
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
+  source_sha256: f7152d80bcb536c20a5b38dfef833bf49e13e54654ae18d3d394fd34ff330a19
+  source_commit: 367eca29aa7bbc98e0ff4b7997ee53696da22eb9
+  target_sha256: 464400f13bca31fd8ff963dbe984e93b7ae27a1e899b35c0e060a3dbbcdae2ff
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, cycle_iteration, framework_source_corpus, lifecycle_phase, normative_empirical, practitioner_manual, requirement_runtime, risk_level, sbdtoe_sbd, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 2d7fb0237e48d1c2e3a7b41c46353ea53bbcc10e7c6b1b9e4d59642563705529
-  translated_at: 2026-09-25T20:20:07Z
-  stamped_at: 2026-09-26T18:33:00Z
+  translated_at: 2026-12-08T12:45:04Z
+  stamped_at: 2026-12-08T12:45:04Z
   reviewed_by: null
 ---
 
 # Security Requirements Taxonomy and Traceability
 
-SbD-ToE operates with **two complementary identification systems**, each with a distinct purpose. Understanding the difference and the relationship between them is a precondition for effective traceability - without it, the requirements catalogue becomes disconnected from the real development work.
+SbD-ToE operates with two complementary identification systems, each with a distinct purpose. Understanding the difference and the relationship between them is a precondition for effective traceability - without it, the requirements catalogue becomes disconnected from the real development work.
 
 ---
 
@@ -29,7 +29,7 @@ SbD-ToE operates with **two complementary identification systems**, each with a 
 
 ### Canonical ID (SbD-ToE catalogue) {#id-canónico-catálogo-sbd-toe}
 
-The Ch. 02 requirements catalogue assigns each requirement a **stable canonical identifier**:
+The Ch. 02 requirements catalogue assigns each requirement a stable canonical identifier:
 
 ```
 CATEGORIA-NNN
@@ -40,15 +40,15 @@ CATEGORIA-NNN
 | `CATEGORIA` | 2–3 upper-case letters, identifies the security domain | `AUT`, `LOG`, `VAL` |
 | `NNN` | 3-digit sequential number | `001`, `003`, `012` |
 
-**Examples:** `AUT-001` (mandatory MFA), `LOG-003` (log integrity protection), `VAL-002` (input parameter validation)
+**Examples:** `AUT-001` (mandatory MFA), `LOG-003` (log integrity protection), `VAL-002` (use of *whitelists* instead of *blacklists*)
 
-This ID is the **permanent normative reference** - it identifies the requirement in the manual, in regulatory cross-checks, in control matrices and in architecture documentation. It is independent of any specific project.
+This ID is the permanent normative reference - it identifies the requirement in the manual, in regulatory cross-checks, in control matrices and in architecture documentation. It is independent of any specific project.
 
 ---
 
 ### Operational tag (per-project instantiation) {#tag-operacional-instanciação-por-projecto}
 
-When a canonical requirement is adopted by a concrete project, it is **instantiated** with that project's context - notably the risk level - giving rise to a traceable operational tag:
+When a canonical requirement is adopted by a concrete project, it is instantiated with that project's context - notably the risk level - giving rise to a traceable operational tag:
 
 ```
 SEC-Lx-DOMINIO-CODIGO
@@ -69,18 +69,19 @@ This tag is the identifier used in the project's lifecycle artefacts - backlog, 
 
 ## 2) The relationship between the two systems {#2-a-relação-entre-os-dois-sistemas}
 
-The canonical ID is the **source**; the operational tag is the **contextualised instance**. The flow is always downward:
+The canonical ID is the source; the operational tag is the contextualised instance. The flow is always downward:
 
 ```
 Catálogo SbD-ToE          Projecto concreto
 ─────────────────          ────────────────────────────────
 AUT-001                →   SEC-L2-AUT-MFA   (aplicação pública, risco L2)
-AUT-001                →   SEC-L1-AUT-MFA   (ferramenta interna, risco L1)
+AUT-003                →   SEC-L2-AUT-BRUTE (aplicação pública, risco L2)
+AUT-003                →   SEC-L1-AUT-BRUTE (ferramenta interna, risco L1)
 LOG-003                →   SEC-L2-LOG-INTEG
-VAL-002                →   SEC-L3-VAL-SQLI  (app com dados regulados, risco L3)
+VAL-004                →   SEC-L3-VAL-SQLI  (app com dados regulados, risco L3)
 ```
 
-The same canonical requirement can give rise to different tags in different projects, reflecting different risk contexts. This is intentional: **proportionality is a property of the project, not of the requirement**.
+The same canonical requirement can give rise to different tags in different projects, because the `Lx` in the tag is the application's level. What each project is required to do comes from crossing that level with the requirement's column in the catalogue: a requirement marked «✔» at L1 applies to any application, and a requirement marked «-» at L1 only applies from the level at which the catalogue marks it.
 
 More importantly: traceability does not end at the operational tag. The tag is the project's visible identifier, but the minimum expected chain must continue upstream and downstream:
 
@@ -102,6 +103,7 @@ Without this chain, the requirement is “present” in the project but ceases t
 | `LOG` | Logging, auditing and monitoring |
 | `SES` | Sessions and state management |
 | `VAL` | Data validation and sanitisation |
+| `FIL` | File handling |
 | `ERR` | Error and message handling |
 | `CFG` | Secure configuration and parameter management |
 | `API` | Security of APIs and external services |
@@ -110,6 +112,7 @@ Without this chain, the requirement is “present” in the project but ceases t
 | `DST` | Artefact distribution |
 | `IDE` | Development tools and environments |
 | `ENC` | Sensitive data and cryptography |
+| `PRI` | Personal data (engineering) |
 
 ---
 
@@ -130,11 +133,11 @@ The presence of the canonical ID in reports and evidence is what links the proje
 
 ## 5) Verification and maintenance {#5-verificação-e-manutenção}
 
-Operational tags must be **validated periodically** against:
+Operational tags must be validated periodically against:
 - The [canonical catalogue](./catalogo-requisitos) - to guarantee that the referenced IDs exist and are up to date;
-- The [controls matrix by risk](./matriz-controlos-por-risco) - to confirm that the tag's `Lx` level is consistent with the application's current classification.
+- The level column in the catalogue ([application of requirements by risk level](./matriz-controlos-por-risco)) - to confirm that the tag's `Lx` level is consistent with the application's current classification.
 
-Whenever there is a material change of risk, architecture, integration, data processed or form of validation, this verification must be treated as a **requirement review event**. In such cases, the organisation must confirm whether:
+Whenever there is a material change of risk, architecture, integration, data processed or form of validation, this verification must be treated as a requirement review event. In such cases, the organisation must confirm whether:
 
 - the requirement remains applicable as it stands;
 - the operational tag remains consistent with the project's `Lx` level;

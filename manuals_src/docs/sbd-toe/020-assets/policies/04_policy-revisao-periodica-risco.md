@@ -13,18 +13,18 @@ sidebar_position: 4
 
 Esta política define os mecanismos obrigatórios de revisão da classificação de risco aplicacional e dos controlos de segurança associados, ao longo de todo o ciclo de vida de cada aplicação.
 
-A classificação de risco não é um ato pontual de onboarding - é um estado dinâmico que deve ser mantido atualizado. Alterações técnicas, de negócio ou regulatórias podem modificar a exposição, os dados tratados ou o impacto potencial de um incidente, sem que isso seja imediatamente visível. Sem revisão estruturada, a classificação envelhece silenciosamente e os controlos aplicados deixam de ser proporcionais ao risco real.
+A classificação de risco deve ser mantida atualizada ao longo de todo o ciclo de vida da aplicação. Alterações técnicas, de negócio ou regulatórias podem modificar a exposição, os dados tratados ou o impacto potencial de um incidente, sem que isso seja imediatamente visível. Sem revisão estruturada, a classificação fica desatualizada sem que ninguém o note, e os controlos aplicados deixam de ser proporcionais ao risco real.
 
 Esta política estabelece dois mecanismos complementares de revisão:
 
-- **Time-based** - revisão com cadência periódica fixa, independente de alterações
-- **Event-based** - revisão despoletada por eventos técnicos ou de negócio relevantes
+- **Time-based:** revisão com cadência periódica fixa, independente de alterações
+- **Event-based:** revisão despoletada por eventos técnicos ou de negócio relevantes
 
 ---
 
 ## 2. Âmbito {#2-âmbito}
 
-Esta política aplica-se a **todas as aplicações com classificação de risco ativa** (L1, L2 ou L3), independentemente do estado de desenvolvimento (em construção, em produção, em manutenção ou em descontinuação).
+Esta política aplica-se a todas as aplicações com classificação de risco ativa (L1, L2 ou L3), independentemente do estado de desenvolvimento (em construção, em produção, em manutenção ou em descontinuação).
 
 Aplicações em processo de descomissionamento mantêm a obrigação de revisão até à sua desativação formal e registo de encerramento.
 
@@ -58,10 +58,10 @@ A data da próxima revisão deve ser registada no documento de classificação n
 |---|---|
 | Nível mantido | Registar reavaliação com data, responsável e justificação; agendar próxima revisão |
 | Nível elevado | Atualizar classificação; rever controlos obrigatórios; comunicar às equipas; obter aprovação |
-| Nível reduzido | Atualizar classificação com justificação técnica detalhada; obter aprovação AppSec |
+| Nível reduzido | Atualizar classificação com justificação técnica detalhada; obter aprovação pela alçada do nível de partida ([Política 02 §6.2](/sbd-toe/assets/policies/policy-classificacao-risco)) |
 
 :::warning
-A redução de nível de criticidade requer justificação técnica rigorosa e aprovação de AppSec Engineer. Não é aceitável reduzir o nível com base apenas em razões de conveniência operacional ou para reduzir o esforço de conformidade.
+A redução de nível de criticidade requer justificação técnica rigorosa e a aprovação exigida para o nível de partida: a descida a partir de L2 é aprovada pelo AppSec Engineer, e a descida a partir de L3 é validada pelo AppSec Engineer e aprovada pelo CISO. Não é aceitável reduzir o nível com base apenas em razões de conveniência operacional ou para reduzir o esforço de conformidade.
 :::
 
 ---
@@ -70,7 +70,7 @@ A redução de nível de criticidade requer justificação técnica rigorosa e a
 
 ### 4.1 Triggers que obrigam a revisão imediata {#41-triggers-que-obrigam-a-revisão-imediata}
 
-A revisão da classificação deve ser despoletada **imediatamente** — iniciada no prazo máximo de 5 dias úteis e concluída em 30 dias — quando ocorra qualquer um dos seguintes eventos:
+A revisão da classificação deve ser iniciada no prazo máximo de 5 dias úteis e concluída em 30 dias quando ocorra qualquer um dos seguintes eventos:
 
 | Trigger | Descrição |
 |---|---|
@@ -94,7 +94,7 @@ Os seguintes eventos não obrigam a revisão imediata, mas devem ser avaliados p
 
 ### 4.3 Processo de revisão event-based {#43-processo-de-revisão-event-based}
 
-1. **Identificar o trigger** - documentar o evento que originou a revisão
+1. **Identificar o trigger:** documentar o evento que originou a revisão
 2. **Avaliar o impacto** nos eixos E, D e I
 3. **Determinar se o nível deve ser alterado**
 4. **Documentar a decisão** com justificação técnica clara
@@ -111,9 +111,9 @@ A organização pode utilizar ferramentas automatizadas para deteção de evento
 Quando uma ferramenta propõe reclassificação ou alerta para uma potencial alteração relevante:
 
 - O alerta deve ser avaliado por um AppSec Engineer antes de qualquer decisão
-- Atualizações de patch em dependências **não constituem**, por si só, trigger de revisão
-- Alterações minor/major em dependências críticas **devem ser avaliadas**
-- A decisão final é sempre **humana** - a ferramenta sinaliza, não decide
+- Atualizações de patch em dependências não constituem, por si só, trigger de revisão
+- Alterações minor/major em dependências críticas devem ser avaliadas
+- A decisão final é sempre humana; a ferramenta limita-se a sinalizar
 
 ---
 
@@ -170,7 +170,7 @@ A ausência de revisão dentro da cadência definida para o nível constitui inc
 
 ## 10. Revisão e auditoria desta política {#10-revisão-e-auditoria-desta-política}
 
-Esta política deve ser **revista anualmente** ou após qualquer um dos seguintes eventos:
+Esta política deve ser revista anualmente ou após qualquer um dos seguintes eventos:
 
 - Alteração do modelo de classificação SbD-ToE
 - Incidente originado em classificação desatualizada

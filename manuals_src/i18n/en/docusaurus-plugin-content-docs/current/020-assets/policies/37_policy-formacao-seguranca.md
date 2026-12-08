@@ -8,16 +8,16 @@ sidebar_position: 37
 translation:
   source_locale: pt
   source_path: 020-assets/policies/37_policy-formacao-seguranca.md
-  source_sha256: 09a172b6a99b298c33191a63f1e6f0c11dfbf363c309dc31b60bc03c36d11207
-  source_commit: 5caf1bb9d128df1f7fb0b1e5b2a5603db3e6127f
-  target_sha256: 44bcda4508f2573549e4bd7b84823adb365de6373f1d6940dd948093870b5e65
+  source_sha256: e165515639afd4c9cbc394f3404ae129686345780d74902b9a0f26577c6a54cf
+  source_commit: 55bf92594d7de870c826a6afceefa34e7cfd6074
+  target_sha256: 259700e03a8a18664b159385d5c08d53e9b5beb4ea8d38e15d3ea549ccffc2ec
   engine: claude-opus-5-5
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: 740bf440657434f2680e8b3e2e5b7f069a9b07bceba4d9fc3fab698ab88c4a2f
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [avaliacao, capacitacao, chapter_role, eu_ai_deployer, eu_ai_literacy, framework_source_corpus, gap_family, llm, maturity, mcp_reading_programa, papel_suporte, practitioner_manual, programme_line, provenance, requirement_runtime, risk_level, role_tech_lead, sbdtoe_sbd, threat, traceability, trilho_formativo, validation_evaluation]
   glossary_sha256: 87768844743d61be242731bbc49002197ed38d006846bd7c658dd3f46b56902f
-  translated_at: 2026-09-27T08:34:27Z
-  stamped_at: 2026-09-27T08:34:27Z
+  translated_at: 2026-12-08T12:49:15Z
+  stamped_at: 2026-12-08T12:49:15Z
   reviewed_by: null
 ---
 
@@ -27,7 +27,7 @@ translation:
 
 This policy defines the requirements for the organisation's **security training and upskilling programme**, covering the onboarding of new staff, continuous training tracks by profile and risk level, the Security Champions programme, practical exercises and the mechanisms for effectiveness assessment.
 
-Security policies, tools and processes are ineffective without the people who operate them. Security training is not an annual compliance exercise - it is the mechanism that turns technical prescriptions into daily operational practice. A developer who understands the security implications of code decisions makes better decisions in every pull request. A DevOps engineer who understands the threat model of their infrastructure configures it more securely. A Security Champion who has authority, knowledge and institutional support is able to disseminate and sustain the security culture in their team. Without deliberate investment in upskilling, human risk remains the hardest vector to mitigate.
+Security policies, tools and processes depend on the people who operate them, and it is training that brings technical prescriptions into everyday practice. A developer who understands the security implications of their code decisions decides better in every pull request, just as a DevOps engineer who knows the threat model of their infrastructure configures it more securely. A Security Champion with authority, knowledge and institutional support is able to spread and sustain the security culture in the team.
 
 The objective of this policy is to ensure that:
 
@@ -47,8 +47,8 @@ This policy applies to all staff with technical functions who take part in the d
 | Level | Applicability |
 |---|---|
 | L1 | Basic onboarding training; security awareness; access to training resources |
-| L2 | Mandatory; training tracks by profile; structured onboarding; designated Security Champion; annual content review |
-| L3 | Mandatory; complete tracks with mandatory practical exercises; Security Champion with advanced training; periodic simulations; effectiveness KPIs monitored |
+| L2 | Mandatory; training tracks by profile; structured onboarding; half-yearly continuous training; Security Champion recommended; annual content review; effectiveness KPIs monitored (`TRN-009`) |
+| L3 | Mandatory; complete tracks with mandatory practical exercises; quarterly continuous training; designated Security Champion, with advanced training (`TRN-008`); periodic simulations; effectiveness KPIs monitored |
 
 ---
 
@@ -64,15 +64,15 @@ Every new staff member with technical functions must complete the security onboa
 | Secure credential management | Use of a vault, prohibition of hardcoding, rotation of personal credentials | All levels |
 | Data classification and minimum access | Principle of least privilege; data categories; what may and may not be shared | L2/L3 |
 | Reporting of incidents and anomalies | Reporting channel, what to report, individual responsibility | All levels |
-| Secure development practices (baseline) | Fundamentals relevant to the function | L2/L3 |
+| Secure development practices (baseline) | Fundamentals relevant to the function; at L1, the basic controls of secure development or secure operations (`TRN-002`) | All levels |
 | The organisation's security tools and process | SAST, SCA, secrets management, security pipeline | L2/L3 |
 
 ### 3.2 Onboarding validation {#32-validação-de-onboarding}
 
 - [ ] Completion documented in the LMS or HR system
-- [ ] Quiz or assessment with a minimum score of 80%
+- [ ] Quiz or assessment with a minimum score of 80% (the Manual's choice)
 - [ ] Record archived and associated with the staff member's identity
-- [ ] Full technical access conditional on completion of onboarding (L2/L3)
+- [ ] Access to repositories and to production pipelines conditional on completion of onboarding, at every level; access to environments classified as L2+ as well (`TRN-004`)
 
 ---
 
@@ -96,9 +96,13 @@ The training tracks are the set of mandatory and optional modules recommended fo
 
 Each training track must explicitly identify:
 
-- **Mandatory modules**: a condition for access to systems (onboarding) or for keeping access (annual renewal)
-- **Recommended modules**: deepening proportionate to the risk level and to the function
-- **Optional modules**: voluntary advanced upskilling or upskilling for progression to Security Champion
+- **Mandatory modules:** condition for access to systems (onboarding) or for keeping access (annual renewal)
+- **Recommended modules:** further depth proportional to the risk level and the function
+- **Optional modules:** voluntary advanced upskilling or for progression to Security Champion
+
+### 4.3 Continuous training {#43-formação-contínua}
+
+Staff on L2 and L3 projects receive continuous security training, with at least one relevant session or module per half-year at L2 and per quarter at L3, on the evolution of threats, attack techniques relevant to the context and policy updates; participation is recorded (`TRN-005`). At L1, annual continuous training is recommended.
 
 ---
 
@@ -110,7 +114,7 @@ The Security Champions programme aims to distribute security competences across 
 
 | Requirement | Description |
 |---|---|
-| Formal designation | Security Champion designated per L2/L3 application (see Organisational Traceability Policy) |
+| Formal designation | Security Champion designated per L3 application and recommended at L2 (see Organisational Traceability Policy) |
 | Specific training track | Additional training beyond the function's base track - threat modelling, exception management, leading exercises |
 | Documented responsibilities | Mentoring the team; taking part in code reviews; coordination with AppSec; submission of exceptions; maintenance of the compliance repository |
 | Champions community | Regular meetings among all active Champions (at least monthly at L3); dedicated communication channel; sharing of good practices and anti-patterns |
@@ -118,13 +122,13 @@ The Security Champions programme aims to distribute security competences across 
 
 ### 5.2 Renewal and updating {#52-renovação-e-actualização}
 
-Security Champion training must be renewed annually. A Security Champion with expired training must complete the renewal within 60 days, during which the responsibilities may be shared with the AppSec Engineer while the update is completed.
+Security Champion training must be renewed annually. A Security Champion with expired training must complete the renewal within 60 days (the Manual's choice), during which the responsibilities may be shared with the AppSec Engineer while the update is completed.
 
 ---
 
 ## 6. Practical exercises and simulations {#6-exercícios-práticos-e-simulações}
 
-Purely theoretical training has a low retention rate and does not develop the capacity to respond in real scenarios. Practical exercises are a mandatory component of the L3 tracks and recommended at L2:
+Purely theoretical training does not exercise the response in real scenarios. Practical exercises are a mandatory component of the L3 tracks and recommended at L2, with one exception: the incident response tabletop is also mandatory at L2 (Policy 32 §8).
 
 | Exercise type | Description | L2 | L3 |
 |---|---|---|---|
@@ -140,7 +144,7 @@ The results of the exercises must be recorded with date, participants, exercise 
 
 ## 7. Updating of training content {#7-actualização-de-conteúdos-formativos}
 
-Training tracks reflect the state of the art at a given moment - without updating, they become obsolete and create false confidence. The content must be reviewed:
+Training tracks reflect the state of the art at a given moment and, without updating, become obsolete and give unfounded confidence. The content must be reviewed:
 
 | Cadence | Scope |
 |---|---|
@@ -155,7 +159,7 @@ The content review must be coordinated by the AppSec Engineer with input from th
 
 ## 8. Training effectiveness KPIs {#8-kpis-de-eficácia-formativa}
 
-The effectiveness of training must be measured on the basis of indicators that go beyond the completion rate:
+The effectiveness of training must be measured on the basis of indicators that go beyond the completion rate (mandatory at L2 and L3, `TRN-009`; recommended at L1). The targets in this table are the Manual's choice:
 
 | KPI | Description | Target |
 |---|---|---|
@@ -167,7 +171,7 @@ The effectiveness of training must be measured on the basis of indicators that g
 | Average resolution time in exercises | MTTR in incident simulations - improvement over time | Downward trend |
 | % of topics failed in the quiz | Identification of the knowledge areas with the largest gap - informs content review | Downward trend per topic |
 
-Training KPIs must be reported quarterly to GRC and integrated into the security governance reports.
+Training KPIs must be collected and reported to GRC quarterly at L2 and L3 and annually at L1, and integrated into the security governance reports. Reporting to executive management follows the cadence of [Policy 35 §5](/sbd-toe/assets/policies/policy-kpis-governacao#5-cadência-de-recolha-e-reporte).
 
 ---
 
@@ -197,30 +201,32 @@ At L3, active participation in the security programme must be formally recognise
 
 ## 11. Training on AI agents and pervasive tooling (mandatory module) {#11-formação-em-agentes-ai-e-tooling-pervasivo-módulo-obrigatório}
 
-When the organisation adopts AI agents with *tool-use* in the SDLC (Policy 38), all directly involved *roles* are subject to mandatory minimum training on the subject. It is not optional training — it is part of the competence *baseline*, on a par with what is required on OWASP Top 10 or basic *secure coding*.
+When the organisation adopts AI agents with *tool-use* in the SDLC (Policy 38), all directly involved roles have mandatory minimum training on the subject. This training is part of the baseline competences, on a par with what is required on the OWASP Top 10 or basic *secure coding*.
 
 ### 11.1 Minimum coverage per *role* {#111-cobertura-mínima-por-role}
 
-| Role | Minimum content | Cadence |
-|---|---|---|
-| **Developer** | Secure assisted use (mandatory review of the output, *secret scanning*, licences); prompts and *skill files* as code; anti-patterns; when to escalate to `appsec` | Onboarding + annual update |
-| **AppSec Engineer** | A0–A4 model + `REQ-AGN-*`; agentic threat modelling (Ch. 03 playbook); MITRE ATLAS + OWASP LLM Top 10; eval suites; response to *off-policy actions* and *intent-action divergence* | Onboarding + half-yearly update |
-| **DevOps / SRE** | *Workload* identity for agents (OIDC); per-tool *scoping*; operational *kill-switch* + exercises; agentic telemetry (OPS-012/013/014) | Onboarding + half-yearly update |
-| **GRC / Compliance** | Policy 38 (mandates); AI contractual clauses (Policy 33 §10); AI Act Art. 14 + 26 + 53 + 55; organisational review of mandates | Onboarding + half-yearly update |
-| **Tech Lead / Software Architect** | [`ARC-015`](/sbd-toe/sbd-manual/arquitetura-segura/addon/catalogo-requisitos-arquitetura#arc-015) patterns; agentic architecture (intent declaration, out-of-band approval, kill-switch); AI supply chain (`DEP-011..014`) | Onboarding + annual update |
-| **Product Owner / Scrum Master** | Implications of the A0–A4 levels for requirements and *acceptance criteria*; when a feature requires a new *mandate* | Onboarding + annual update |
-| **CISO / Executive Management** | Operational and regulatory risk of agents; A4 approval; periodic review of the mandate register | Annual |
+| Role | Minimum content |
+|---|---|
+| **Developer** | Secure assisted use (mandatory review of the output, *secret scanning*, licences); prompts and *skill files* as code; anti-patterns; when to escalate to `appsec` |
+| **AppSec Engineer** | A0–A4 model + `REQ-AGN-*`; agentic threat modelling (Ch. 03 playbook); MITRE ATLAS + OWASP LLM Top 10; eval suites; response to *off-policy actions* and *intent-action divergence* |
+| **DevOps / SRE** | *Workload* identity for agents (OIDC); per-tool *scoping*; operational *kill-switch* + exercises; agentic telemetry (OPS-012/013/014) |
+| **GRC / Compliance** | Policy 38 (mandates); AI contractual clauses (Policy 33 §10); AI Act Art. 14 + 26 + 53 + 55; organisational review of mandates |
+| **Tech Lead / Software Architect** | [`ARC-015`](/sbd-toe/sbd-manual/arquitetura-segura/addon/catalogo-requisitos-arquitetura#arc-015) patterns; agentic architecture (intent declaration, out-of-band approval, kill-switch); AI supply chain (`DEP-011..014`) |
+| **Product Owner / Scrum Master** | Implications of the A0–A4 levels for requirements and *acceptance criteria*; when a feature requires a new *mandate* |
+| **CISO / Executive Management** | Operational and regulatory risk of agents; A4 approval; periodic review of the mandate register |
+
+The update cadence is that of [13-US-19](/sbd-toe/sbd-manual/formacao-onboarding/aplicacao-lifecycle#us-19---formação-em-uso-seguro-de-ia-e-tooling), according to the level of the application (L1, microlearning; L2, at least half-yearly; L3, at least quarterly). This module adds the content in the table, mandatory at any level when there are A1+ agents in the SDLC.
 
 ### 11.2 Recommended practical exercises {#112-exercícios-práticos-recomendados}
 
-- **Tabletop**: simulation of an *off-policy action* in production — who triggers the *kill-switch*, who communicates, who escalates (cross-link Ch. 12 Monitoring and Operations, IRP).
-- **Hands-on**: PR review exercise with GenAI output — identify problematic patterns.
-- **Red team**: attempt *prompt injection* against an agent in a sandbox; observe detection in OPS-014.
-- **Mandate exercise**: receive a realistic scope, classify the A0–A4 level, write the mandate.
+- **Tabletop:** simulation of an *off-policy action* in production, to train who triggers the *kill-switch*, who communicates and who escalates (see the IRP of Ch. 12).
+- **Hands-on:** PR review exercise with GenAI output, to identify problematic patterns.
+- **Red team:** *prompt injection* attempt against an agent in a sandbox, observing the detection in OPS-014.
+- **Mandate exercise:** starting from a realistic scope, classify the A0–A4 level and write the mandate.
 
 ### 11.3 Where it lands {#113-onde-aterra}
 
-This training is part of the Ch. 13 track ([addon 12 — Training in the Secure Use of AI and Pervasive Tooling](/sbd-toe/sbd-manual/formacao-onboarding/addon/formacao-uso-seguro-ia-tooling)). This policy makes it **mandatory** (instead of recommended) when there are AI agents at A1+ in the organisation's SDLC.
+This training is part of the Ch. 13 track ([addon 12 — Training in the Secure Use of AI and Pervasive Tooling](/sbd-toe/sbd-manual/formacao-onboarding/addon/formacao-uso-seguro-ia-tooling)). This policy makes it mandatory when there are AI agents at A1+ in the organisation's SDLC.
 
 ### 11.4 Proportionality {#114-proporcionalidade}
 
@@ -234,7 +240,7 @@ This training is part of the Ch. 13 track ([addon 12 — Training in the Secure 
 
 ## 12. Review and audit of this policy {#12-revisão-e-auditoria-desta-política}
 
-This policy must be **reviewed annually** or after any of the following events:
+This policy must be reviewed annually or after any of the following events:
 
 - A security incident in which a root cause was a knowledge gap or an inadequate practice by a staff member
 - A significant change in the technology portfolio that introduces new competence requirements
@@ -255,7 +261,7 @@ This policy must be **reviewed annually** or after any of the following events:
 | Organisational Traceability Policy (`34_policy-rastreabilidade-organizacional.md`) | Formal designation of Security Champions |
 | Secure Contracting Policy (`33_policy-contratacao-segura.md`) | Minimum training for contractors and suppliers |
 | IRP Policy (`32_policy-irp.md`) | Incident response tabletops and simulations |
-| NIST SSDF - PO.3, PO.7 | Training requirements for secure software development |
+| NIST SSDF - PO.2 | Roles and responsibilities, including training |
 | NIST AI RMF 1.0 — GOVERN-3.x | AI workforce education |
 | OWASP SAMM - Education and Guidance | Security training and awareness practices |
 | OWASP Top 10 for LLM Applications (2025) | Syllabus content for AppSec |
@@ -263,6 +269,6 @@ This policy must be **reviewed annually** or after any of the following events:
 | OWASP WebGoat / Juice Shop / DVWA | Reference platforms for labs on vulnerable applications |
 | DORA - Art. 13(6) | ICT-related training requirements for financial entities |
 | NIS2 - Art. 21 | Cybersecurity training obligations |
-| ISO/IEC 27001 - A.7.2.2 | Information security awareness, education and training |
+| ISO/IEC 27001:2022 - A.6.3 | Information security awareness, education and training |
 | ISO/IEC 42001:2023 | AI Management System — workforce competence |
 | EU AI Act (Regulation (EU) 2024/1689) - Art. 4 (AI literacy), as worded by Regulation (EU) 2026/1744 | Providers and deployers «shall take measures to support the development of AI literacy» of their staff, without an obligation to guarantee «any specific level of AI literacy»; the mandatory training in §11 is the Manual's choice |

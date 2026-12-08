@@ -7,7 +7,7 @@ tags: [iriusrisk, integração, ameaças, requisitos, rastreabilidade, capitulo2
 
 # Integração com IriusRisk e Ferramentas Automatizadas
 
-## 🌟 Objetivo {#-objetivo}
+## Objetivo {#-objetivo}
 
 Demonstrar como aplicar os princípios normativos deste capítulo utilizando **plataformas automatizadas de Threat Modeling**, como o **IriusRisk**, substituindo os ficheiros manuais e mantendo a rastreabilidade com os requisitos definidos no **Capítulo 2 - Requisitos de Segurança**.
 
@@ -122,8 +122,8 @@ cat threats.json | jq '.[] | select(.criticality == "High")' |
 | `addon/07-mapeamento-threats-requisitos.md` | Alternativa manual ao mapeamento entre ameaças e requisitos |
 | `addon/06-threat-modeling-ci.md` | Validação de threat modeling em pipelines CI/CD           |
 | `25-rastreabilidade.md`    | Rastreabilidade formal com frameworks e requisitos         |
-| `15-aplicacao-lifecycle.md`| Integração com o ciclo de vida do projeto                 |
+| [Aplicação no ciclo de vida](../aplicacao-lifecycle) | Integração com o ciclo de vida do projeto                 |
 
 ---
 
-> A adoção de ferramentas como IriusRisk deve ser acompanhada de processos que garantam coerência com a taxonomia e requisitos de segurança definidos no manual SbD-ToE. A ferramenta **não substitui** a responsabilidade pela rastreabilidade - apenas a sistematiza e automatiza.
+> A adoção de ferramentas como IriusRisk deve ser acompanhada de processos que garantam coerência com a taxonomia e requisitos de segurança definidos no manual SbD-ToE. A ferramenta sistematiza e automatiza a rastreabilidade, e a responsabilidade por ela continua a ser da equipa.

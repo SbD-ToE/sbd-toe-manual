@@ -7,16 +7,16 @@ sidebar_position: 6
 translation:
   source_locale: pt
   source_path: 002-cross-check-normativo/ai-act/01-intro.md
-  source_sha256: 4064ab9435c67d5b74af8fa2e163a5d4e5af359b37734b855b7d7a1ba859ea34
-  source_commit: cd59ce0074d2e282eb290ceeaea128a60266b266
-  target_sha256: e256b700da06912e0fcffa39cb8fcced643b4beaf5cc3e7c5a33f53727f60cfe
+  source_sha256: c1cb0325cc178e3edf92f58749fb1aac8ed38ee16e3a4a7ad5959543d8098c9e
+  source_commit: e3f4c09a936478942dae5016870d3b556dbde0b4
+  target_sha256: 07bf1996e88604dabc157de2810bacc7603fe90a415a5c463dd5893265178650
   engine: claude-opus-5-5
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [ai_service_vendor, appsec_core, audit_trail, avaliacao, capacitacao, chapter_role, cycle_iteration, discipline, esquema_regime, eu_ai_deployer, eu_ai_fria, eu_ai_gpai_model, eu_ai_high_risk_system, eu_ai_human_oversight, eu_ai_instructions_for_use, eu_ai_literacy, eu_ai_post_market_monitoring, eu_ai_qms, eu_ai_risk_management_system, eu_ai_system, eu_ai_training_data, eu_ai_widespread_infringement, eu_biometric_identification, eu_ce_marking, eu_market_surveillance_authority, eu_notified_body, eu_placing_on_market, eu_reasonably_foreseeable_misuse, eu_startups, framework_source_corpus, gap_family, gdpr_pseudonymisation, layer, lifecycle_phase, llm, mcp, mcp_reading_programa, normative_empirical, papel_suporte, piso_limiar, piso_relacao, practitioner_manual, programme_line, provenance, requirement_runtime, role_juridico, role_tech_lead, sbdtoe_sbd, schema, slug_threat_modeling, traceability, trilho_formativo, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 687f80aa0544aa71e211cfe59e5efb5638ebf1d29fb833664cd4d8142c656575
-  translated_at: 2026-09-28T09:11:46Z
-  stamped_at: 2026-09-28T09:11:46Z
+  translated_at: 2026-12-08T12:44:03Z
+  stamped_at: 2026-12-08T12:44:03Z
   reviewed_by: null
 ---
 
@@ -395,7 +395,7 @@ Art. 15 requires high-risk AI systems to achieve an appropriate level of **accur
 
 - **Threat modelling** (Ch. 03), with the **agentic playbook** (DFD + MITRE ATLAS threat library + OWASP LLM Top 10 2025) already included as an active catalogue — not merely extensible.
 - **Defensive architecture** (Ch. 04): trust boundaries (including the *agentic boundary* in [`ARC-014`](/sbd-toe/sbd-manual/arquitetura-segura/addon/catalogo-requisitos-arquitetura#arc-014) and the agent as a *principal* in [`ARC-015`](/sbd-toe/sbd-manual/arquitetura-segura/addon/catalogo-requisitos-arquitetura#arc-015)), segregation, input validation, limitation of the exposure of the inference service.
-- **Supply chain integrity** (Ch. 05 `DEP-011..014`): provenance, AI BOM ([`DEP-012`](/sbd-toe/sbd-manual/dependencias-sbom-sca/addon/catalogo-requisitos-dependencias#dep-012) CycloneDX 1.6 *ml-bom*), version *pinning* ([`DEP-013`](/sbd-toe/sbd-manual/dependencias-sbom-sca/addon/catalogo-requisitos-dependencias#dep-013) — mitigates `AML.T0109` *Supply Chain Rug Pull*), list of approved AI service vendors ([`DEP-014`](/sbd-toe/sbd-manual/dependencias-sbom-sca/addon/catalogo-requisitos-dependencias#dep-014)).
+- **Supply chain integrity** (Ch. 05 `DEP-011..014`): provenance, AI BOM ([`DEP-012`](/sbd-toe/sbd-manual/dependencias-sbom-sca/addon/catalogo-requisitos-dependencias#dep-012) CycloneDX 1.6 *ml-bom*), version *pinning* ([`DEP-013`](/sbd-toe/sbd-manual/dependencias-sbom-sca/addon/catalogo-requisitos-dependencias#dep-013) — mitigates `AML.T0109` *AI Supply Chain Rug Pull*), list of approved AI service vendors ([`DEP-014`](/sbd-toe/sbd-manual/dependencias-sbom-sca/addon/catalogo-requisitos-dependencias#dep-014)).
 - **Security testing** (Ch. 10 §C5 *eval suites*): prompt/skill regression tests, *abuse* / *red-team corpus* (LLM01-2025 prompt injection, LLM06-2025 excessive agency), *drift detection*, *A/B testing*.
 - **Runtime monitoring** (Ch. 12 + `OPS-011..014`): anomaly detection, *model drift*, *audit per tool invocation* ([`OPS-012`](/sbd-toe/sbd-manual/monitorizacao-operacoes/addon/catalogo-requisitos-operacoes#ops-012)), *budget / runaway* ([`OPS-013`](/sbd-toe/sbd-manual/monitorizacao-operacoes/addon/catalogo-requisitos-operacoes#ops-013)), *jailbreak* / *off-policy actions* ([`OPS-014`](/sbd-toe/sbd-manual/monitorizacao-operacoes/addon/catalogo-requisitos-operacoes#ops-014)).
 - **Runtime hardening** (Ch. 09 + [`ARC-015`](/sbd-toe/sbd-manual/arquitetura-segura/addon/catalogo-requisitos-arquitetura#arc-015)): isolation of the inference service in containers; AI agent with ephemeral OIDC *workload identity* + minimum *scope* per *tool*.
@@ -601,7 +601,7 @@ Art. 53 requires providers of **general-purpose AI models** (GPAI) to provide te
 
 - **Continuous AI red teaming** made concrete (Ch. 10 §C5 + Policy 19 §7) — not merely as a recommendation. *Eval suites* include an *abuse corpus* (LLM01-2025 *prompt injection*, LLM06-2025 *excessive agency*) with a monthly cadence at A4 (the Manual's choice).
 - **Cybersecurity of the infrastructure** that serves the model (Ch. 04 incl. [`ARC-015`](/sbd-toe/sbd-manual/arquitetura-segura/addon/catalogo-requisitos-arquitetura#arc-015), Ch. 08, Ch. 09).
-- **Integrity and access protection** for weights, *checkpoints* and *datasets* — now with an auditable AI BOM and required *pinning* (`DEP-012/013`, Policy 39). Response to `AML.T0109` *Supply Chain Rug Pull* documented in Policy 39 §7.
+- **Integrity and access protection** for weights, *checkpoints* and *datasets* — now with an auditable AI BOM and required *pinning* (`DEP-012/013`, Policy 39). Response to `AML.T0109` *AI Supply Chain Rug Pull* documented in Policy 39 §7.
 - **Monitoring and response** (Ch. 12 + [`OPS-014`](/sbd-toe/sbd-manual/monitorizacao-operacoes/addon/catalogo-requisitos-operacoes#ops-014)) — active detection of *jailbreak* (LLM01-2025) and *off-policy actions* in production; detection corpus updated according to the cadence of the *mandate*.
 - **Contractual compliance declared by GPAI service vendors** ([`DEP-014`](/sbd-toe/sbd-manual/dependencias-sbom-sca/addon/catalogo-requisitos-dependencias#dep-014), Ch. 14 US-21, Policy 33 §10) — required in the AI service vendor approval process.
 

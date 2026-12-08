@@ -6,24 +6,24 @@ tags: [tlpt, dora, pentest, threat-intelligence, resiliência, regulatório, att
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/10-testes-seguranca/addon/14-tlpt-readiness.md
-  source_sha256: db72b8100a21d9fd8204c1adc8d3f616909149ee410da333f1bc7193a9bc0b9b
-  source_commit: be49273442123786a27c269d98751832652acabb
-  target_sha256: 1c18af70f611b696765e3680b488ad67a27425e8b491d64344f27e89513aa3ff
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
-  glossary_keys: [audit_trail, avaliacao, chapter_role, cycle_iteration, dora_financial_entity, framework_source_corpus, gap_family, layer, lifecycle_phase, mapping, maturity, mcp_reading_programa, normative_empirical, papel_suporte, practitioner_manual, programme_line, requirement_runtime, sbdtoe_sbd, threat, traceability, transversal, validation_evaluation, verificacao_check, verification_taxonomy]
-  glossary_sha256: 8cad1e1713526ba736fd6262a3c297ec235d99a2b203d1671bff4746c75b8195
-  translated_at: 2026-09-26T23:27:26Z
-  stamped_at: 2026-09-26T23:27:26Z
+  source_sha256: acab1baeb4dbbb02e1f0dd59ae944b7a6981cbf17d05a2c01146850c72e85d9b
+  source_commit: 90fcfb3d9068dcd36ee0e1b9cb15c9c2baae5136
+  target_sha256: 05f46c2a18a1f9e150a5a0b1239e1ef7034c8ca92fea8f87301d51aeb1efe986
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
+  glossary_keys: [audit_trail, avaliacao, chapter_role, dora_financial_entity, eu_startups, framework_source_corpus, gap_family, layer, lifecycle_phase, mapping, maturity, mcp_reading_programa, normative_empirical, papel_suporte, practitioner_manual, programme_line, requirement_runtime, sbdtoe_sbd, threat, traceability, transversal, validation_evaluation, verificacao_check, verification_taxonomy]
+  glossary_sha256: f64c152a47b6329e7bb5f5a80bd1e78f452b49c45f1ff433225ab7672178595b
+  translated_at: 2026-12-08T12:47:21Z
+  stamped_at: 2026-12-08T12:47:21Z
   reviewed_by: null
 ---
 
 # TLPT - Readiness and Regulatory Framework (DORA)
 
-**Threat-Led Penetration Testing (TLPT)** is the most demanding level of offensive validation provided for in the European regulatory framework. Unlike conventional PenTest - described in [addon 11](./pen-testing) -, TLPT is not an optional maturity practice: it is a **regulatory obligation** for entities identified by the competent authority, with specific requirements on scope, methodology, qualification of the executors and formal attestation by the designated TLPT authority.
+**Threat-Led Penetration Testing (TLPT)** is the most demanding level of offensive validation provided for in the European regulatory framework. Unlike conventional PenTest, described in [addon 11](./pen-testing), TLPT is a regulatory obligation for the entities identified by the competent authority, with specific requirements on scope, methodology, qualification of the executors and formal attestation by the designated TLPT authority.
 
-This addon defines what TLPT is, what SbD-ToE already covers as a preparation baseline, and what is **explicitly outside the scope of the Manual** - being the responsibility of the legal, compliance and supervisor-relations teams.
+This addon defines what TLPT is, what SbD-ToE already covers as a preparation baseline, and what is explicitly outside the scope of the Manual, because it is the responsibility of the legal, compliance and supervisor-relations teams.
 
 > **Convention used in this document:**
 > - 📜 **Regulatory** - requirement or provision directly provided for in DORA or in the RTS
@@ -48,7 +48,7 @@ The regulatory technical standards (RTS) that detail the TLPT methodology were p
 
 The TLPT provided for in DORA is compatible with the **TIBER-EU framework** (Threat Intelligence-Based Ethical Red Teaming), published by the European Central Bank (ECB, 2018). Several national central banks have published national variants (e.g. TIBER-PT, TIBER-NL, TIBER-DE).
 
-> TIBER-EU is not replaced by DORA - it is the baseline methodological reference that the RTS formalise. Entities that have already conducted TIBER exercises may use those results as input to the DORA process, **provided that the exercises are recognised as aligned with Delegated Reg. (EU) 2025/1190 and accepted by the designated TLPT authority**. This equivalence is not automatic.
+> DORA does not replace TIBER-EU, which is the baseline methodological reference that the RTS formalise. Entities that have already conducted TIBER exercises may use those results as input to the DORA process, **provided that the exercises are recognised as aligned with Delegated Reg. (EU) 2025/1190 and accepted by the designated TLPT authority**. This equivalence is not automatic.
 
 ### Who is subject to TLPT {#quem-está-sujeito-a-tlpt}
 
@@ -73,7 +73,7 @@ The TLPT provided for in DORA is compatible with the **TIBER-EU framework** (Thr
 | **Confidentiality** | Normally documented process | 📜 **Restricted need-to-know** - a very limited number of people know that the exercise is under way |
 | **Third-party suppliers** | Out of scope | 📜 May be included via **pooled testing** with consent (Art. 26 DORA) |
 | **Outcome** | Internal report + remediation | 📜 Report + **formal attestation by the designated TLPT authority** (Art. 26(7) DORA) |
-| **Frequency** | Recommended (L3: annual) | 📜 Mandatory - at least every 3 years |
+| **Frequency** | Mandatory at L2 and L3: annual, plus the triggers of Policy 36 §9 | 📜 Mandatory - at least every 3 years |
 | **Regulatory basis** | Good practice / internal requirement | 📜 Legal obligation (DORA) |
 
 ---
@@ -114,7 +114,7 @@ Understanding what each testing technique covers - and what it does not cover - 
 
 ### 3.4 Contractual framework with third parties → Ch. 14 {#34-framework-contratual-com-terceiros--cap-14}
 
-📜 TLPT involves qualified external testers and, potentially, ICT suppliers via pooled testing. The RTS establish independence and qualification requirements for the executors (Art. 27 DORA).
+📜 TLPT involves qualified testers (external, or internal under the conditions of Art. 27 DORA) and, potentially, ICT suppliers via pooled testing. The RTS establish independence and qualification requirements for the executors (Art. 27 DORA).
 
 🛠️ The contractual governance framework of Ch. 14 can support the preparation of:
 
@@ -177,8 +177,6 @@ This addon articulates with the rest of Ch. 10 as follows:
 
 ## ✅ Conclusion {#-conclusão}
 
-TLPT is the most demanding expression of the principle *"test the way the adversary attacks"*. The regulatory dimension - identification by the authority, qualification of testers and providers, attestation - is strictly the remit of the supervisor and of the compliance teams, and is outside the scope of SbD-ToE.
+TLPT is the most demanding way of testing how the adversary attacks. The regulatory dimension (identification by the authority, qualification of testers and providers, attestation) is strictly the remit of the supervisor and of the compliance teams, and is outside the scope of SbD-ToE.
 
-The role of SbD-ToE is different but complementary: **to build and document the technical base** that gives a TLPT exercise substance - more realistic scenarios, more targeted coverage, better-founded remediation.
-
-> 📌 The reports and evidence produced throughout the SbD-ToE cycle (approved threat model, tracked findings, release gates, remediation plans) are adequate to support the context documentation in the DORA attestation process. Maintaining traceability from the start is not overhead - it is what makes TLPT auditable and remediation credible.
+The role of SbD-ToE is complementary: to build and document the technical base that gives a TLPT exercise substance, with more realistic scenarios, more targeted coverage and better-founded remediation.

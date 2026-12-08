@@ -7,16 +7,16 @@ sidebar_position: 4
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/04-arquitetura-segura/intro.md
-  source_sha256: b23aa316ea41e2ce007a0d4cdc51f695a30d4c1f407d0550357a4d3a07667416
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
-  target_sha256: c869c88a98eeb0b7ecefca035e997c10b650004441ff9aa2bde54873afef4b78
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
+  source_sha256: 1e40172cfbd391c6056be554196d92a5016d0f849d9334861a54d3fb2c1344c2
+  source_commit: 37adfc9828a049bef2ed6ba6c3da02d82adfacb3
+  target_sha256: 6e1e6ab9547ce983074f5915bf3df1f78e4102d48763761aaf780768addbc97c
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [basilar, chapter_role, cycle_iteration, lifecycle_phase, papel_suporte, plain_rag, practitioner_manual, requirement_runtime, risk_level, sbdtoe_sbd, slug_threat_modeling, traceability, validation_evaluation]
   glossary_sha256: 3a83e68a45e7b5fe9241f1c1622050557d5c485d8660abca9ab35709e5b2a87f
-  translated_at: 2026-09-26T08:32:11Z
-  stamped_at: 2026-09-26T18:33:41Z
+  translated_at: 2026-12-08T12:45:41Z
+  stamped_at: 2026-12-08T12:45:41Z
   reviewed_by: null
 ---
 
@@ -34,10 +34,9 @@ The foundational chapters constitute the **technical and methodological foundati
 
 # Secure Architecture
 
-In SbD-ToE, Secure Architecture is treated as an **explicit technical decision process**, proportional to the application's risk (L1–L3).  
-Architectural decisions materialise the response to identified threats and condition requirements, development, testing and operation, and must be validated, versioned and supported by verifiable evidence.
+In SbD-ToE, Secure Architecture is treated as an explicit technical decision process, proportional to the application's risk (L1–L3). Architectural decisions materialise the response to identified threats and condition requirements, development, testing and operation, and must be validated, versioned and supported by verifiable evidence.
 
-This chapter defines the practices that guarantee that an application's architecture **acts as containment and mitigation of structural risk**, through:
+This chapter defines the practices that guarantee that an application's architecture contains and mitigates structural risk, through:
 
 - Delimitation of **trust zones** and their respective boundaries
 - **Logical and physical segmentation** of components and data
@@ -56,17 +55,17 @@ It covers different architecture styles:
 
 ## 🧭 Secure architecture and non-deterministic components {#-arquitetura-segura-e-componentes-não-determinísticos}
 
-Secure Architecture, in the context of SbD-ToE, **does not assume that every component of the system is deterministic**. Modern architectures may integrate components whose behaviour depends on probabilistic, heuristic or inferential processes, introducing variability in results and additional challenges in terms of security, audit and control.
+Secure Architecture, in the context of SbD-ToE, does not assume that every component of the system is deterministic. Modern architectures may integrate components whose behaviour depends on probabilistic, heuristic or inferential processes, introducing variability in results and additional challenges in terms of security, audit and control.
 
-These components **are not treated as exceptions**, but as **first-order architectural elements**, and must be explicitly identified, isolated and governed. Their presence implies conscious decisions at the architecture level, including the definition of trust boundaries, supervision mechanisms, operational *fallbacks*, decision evidence and traceability against threats and security requirements.
+These components are first-order architectural elements and must be explicitly identified, isolated and governed. Their presence implies conscious decisions at the architecture level, including the definition of trust boundaries, supervision mechanisms, operational *fallbacks*, decision evidence and traceability against threats and security requirements.
 
-This framing applies regardless of the concrete technology used. The focus of the chapter remains on the **architectural governance of risk**, ensuring that non-deterministic decisions remain controllable, auditable and proportional to the application's criticality level.
+This framing applies regardless of the concrete technology used. The focus of the chapter remains on the architectural governance of risk, ensuring that non-deterministic decisions remain controllable, auditable and proportional to the application's criticality level.
 
 The operationalisation of this framing for systems with AI/ML components — LLMs, predictive models, RAG, autonomous agents — is defined in [Advanced Recommendations — §AI/ML](./recomendacoes-avancadas#ai-ml) and in requirement [ARC-014](./addon/catalogo-requisitos-arquitetura#arc-014). It includes specific trust boundaries (training-time / inference-time / agentic), architectural controls against prompt injection (LLM01-2025), and isolation of agentic tool invocations (`AML.T0086`).
 
 ---
 
-## 🧪 2. Practical prescription: what, who, how, when, why and to what end {#-2-prescrição-prática-o-quê-quem-como-quando-porquê-e-para-quê}
+## 🧪 Practical prescription: what, who, how, when, why and to what end {#-2-prescrição-prática-o-quê-quem-como-quando-porquê-e-para-quê}
 
 ### 📌 What must be done {#-o-que-deve-ser-feito}
 
@@ -79,18 +78,18 @@ The operationalisation of this framing for systems with AI/ML components — LLM
 ### ⚙️ How it must be done {#️-como-deve-ser-feito}
 
 - Apply **Threat Modelling** techniques (e.g. DFD, STRIDE)
-- Use **reusable reference models** (`04-diagramas-referencia.md`)
+- Use **reusable reference models** ([reference diagrams](./addon/diagramas-referencia))
 - Implement controls such as:
   - API Gateway with mutual authentication
   - Traffic segmentation (e.g. ACLs, namespaces, subnets)
   - Containment mechanisms (rate limiting, circuit breakers)
-- Validate the architecture on the basis of the criteria in `05-validacao.md`
+- Validate the architecture on the basis of the criteria in the [architectural validation](./addon/validacao-arquitetural)
 
 ### 📆 When to apply {#-quando-aplicar}
 
 | Moment                              | Expected action                                         |
 |--------------------------------------|-------------------------------------------------------|
-| Project start                    | Define the ZTCs and the architecture pattern                    |
+| Project start                    | Define the trust zones and the architecture pattern      |
 | New feature or service       | Review boundaries and inter-zone controls              |
 | Integration with third parties             | Analyse the trust and exposure implications         |
 | Refactoring or technology migration  | Assess the risk of additional exposure                  |
@@ -107,7 +106,7 @@ The operationalisation of this framing for systems with AI/ML components — LLM
 | **Product Owner**          | Assess the impact on deadlines and cost                                   |
 | **DevOps / SRE**           | Automate the verification of architecture controls                 |
 
-> ✅ Every architecture exception must be **recorded, justified and validated** with a compensating plan.
+> ✅ Every architecture exception must be recorded, justified and validated, with a compensating plan.
 
 ### 🎯 Why / What for {#-porquê--para-quê}
 
@@ -118,16 +117,16 @@ The operationalisation of this framing for systems with AI/ML components — LLM
 
 ---
 
-## ⚠️ 3. Caveats or limitations of the prescription {#️-3-caveats-ou-limitações-da-prescrição}
+## ⚠️ Caveats or limitations of the prescription {#️-3-caveats-ou-limitações-da-prescrição}
 
 - Not every control can be applied to every architecture - the model must be adapted.
-- Inconsistent, incomplete or outdated models **generate untraceable risk**. **Relates to.** Violates `ARC-010`; materialises `MT-059`.
-- Threat modelling without a clear architecture **is ineffective**. **Relates to.** Violates `ARC-005`; materialises `MT-046`.
-- Undocumented exceptions **invalidate traceability and the control of residual risk**. **Relates to.** Violates `CLA-007`; materialises `MT-066`.
+- Inconsistent, incomplete or outdated models generate untraceable risk. **Relates to.** Violates `ARC-010`; materialises `MT-059`.
+- Threat modelling does not produce useful results without a clear architecture. **Relates to.** Violates `ARC-005`; materialises `MT-046`.
+- Undocumented exceptions invalidate traceability and the control of residual risk. **Relates to.** Violates `CLA-007`; materialises `MT-066`.
 
 ---
 
-## 💡 4. Examples of application {#-4-exemplos-de-aplicação}
+## 💡 Examples of application {#-4-exemplos-de-aplicação}
 
 In an L3 system with microservices and exposure to third parties:
 
@@ -135,7 +134,7 @@ In an L3 system with microservices and exposure to third parties:
 - Each inter-zone flow is validated with authentication, access control and logging.
 - The versioned diagram is kept in the repository and validated before each release.
 - A justified exception was approved for a circular dependency between two services, mitigated with timeouts and circuit breakers.
-- The architecture review was carried out on the basis of the `05-validacao.md` checklist, with evidence of threat modelling and ADRs.
+- The architecture review was carried out on the basis of the checklist in the [architectural validation](./addon/validacao-arquitetural), with evidence of threat modelling and ADRs.
 
 ---
 
@@ -143,11 +142,11 @@ In an L3 system with microservices and exposure to third parties:
 
 | Chapter                      | Technical and process relationship                                       |
 |-------------------------------|---------------------------------------------------------------------|
-| `01-gestao-risco`             | The risk level defines the rigour and depth of the architecture     |
-| `02-requisitos-seguranca`     | Defines the technical requirements of type `ARC-00x`                     |
-| `03-threat-modeling`          | Uses the architecture as the basis for modelling threats                    |
-| `06-desenvolvimento-seguro`   | Applies controls defined by the architecture (e.g. validations, filters)|
-| `09-containers-imagens`       | Defines execution and isolation patterns consistent with the architecture |
+| [Ch. 01 – Application Criticality Classification](/sbd-toe/sbd-manual/classificacao-aplicacoes/intro) | The risk level defines the rigour and depth of the architecture     |
+| [Ch. 02 – Security Requirements](/sbd-toe/sbd-manual/requisitos-seguranca/intro) | Defines the application requirements; the `ARC-*` belong to this chapter ([catalogue](./addon/catalogo-requisitos-arquitetura)) |
+| [Ch. 03 – Threat Modelling](/sbd-toe/sbd-manual/threat-modeling/intro) | Uses the architecture as the basis for modelling threats                    |
+| [Ch. 06 – Secure Development](/sbd-toe/sbd-manual/desenvolvimento-seguro/intro) | Applies controls defined by the architecture (e.g. validations, filters)|
+| [Ch. 09 – Containers and Images](/sbd-toe/sbd-manual/containers-imagens/intro) | Defines execution and isolation patterns consistent with the architecture |
 
 ---
 
@@ -155,13 +154,13 @@ In an L3 system with microservices and exposure to third parties:
 
 | Policy | Mandatory | Application | Minimum content |
 |----------|-------------|-----------|-----------------|
-| [Secure Architecture Policy](/sbd-toe/assets/policies/policy-arquitetura-segura) | Yes | All projects | Definition of principles, patterns and minimum architecture controls |
-| [Architecture Review Policy](/sbd-toe/assets/policies/policy-arquitetura-segura) | Recommended | L2–L3 projects | Formal criteria for AppSec review and approval |
-| [Pipeline Automation Policy](/sbd-toe/assets/policies/policy-cicd-seguro) | Recommended | Projects with CI/CD | Rules for the automated validation of architecture controls |
-| [Architecture Decision Traceability Policy](/sbd-toe/assets/policies/policy-rastreabilidade) | Recommended | GRC, Architecture | Traceability of ADRs, evidence and architectural decisions |
-| [Exception Management Policy](/sbd-toe/assets/policies/policy-gestao-excecoes) | Recommended | AppSec, Management | Technical architecture exceptions: justification, deadline and approval |
+| [Secure Architecture Policy](/sbd-toe/assets/policies/policy-arquitetura-segura) | Yes | All projects; at L1 in simplified form (trust zones, exposure, boundaries and versioned diagram) | Definition of principles, patterns and minimum architecture controls |
+| [Secure Architecture Policy, §9 — Formal approval](/sbd-toe/assets/policies/policy-arquitetura-segura#9-aprovação-formal) | Yes (L2–L3) | L2–L3 projects (`ARC-003`) | Formal criteria for AppSec review and approval |
+| [Secure CI/CD Policy](/sbd-toe/assets/policies/policy-cicd-seguro) | Yes at L3; recommended at L2 | Projects with CI/CD | Automated validation of the topology in the pipeline (`ARC-013`) |
+| [Traceability and Audit Policy](/sbd-toe/assets/policies/policy-rastreabilidade) | Yes (L2–L3) | GRC, Architecture | Traceability of ADRs, evidence and architectural decisions (`ARC-004`) |
+| [Security Exception Management Policy](/sbd-toe/assets/policies/policy-gestao-excecoes) | Yes, whenever there is an exception | AppSec, Management | Technical architecture exceptions: justification, deadline and approval |
 
-In the printed version, the relevant policies can be found in the **manual's policies annex**, including: Secure Architecture Policy, Architecture Review Policy and Pipeline Automation Policy.
+In the printed version, the relevant policies can be found in the **manual's policies annex**, including the Secure Architecture Policy, the Secure CI/CD Policy, the Traceability and Audit Policy and the Security Exception Management Policy.
 
 ---
 

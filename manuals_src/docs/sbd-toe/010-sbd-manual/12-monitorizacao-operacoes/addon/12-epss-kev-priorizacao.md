@@ -21,7 +21,7 @@ Este addon integra duas fontes que acrescentam essa dimensão em falta:
 
 EPSS e KEV entram como **camada de priorização sobre o CVSS**, não como substituição. Os SLAs de patching por severidade definidos no programa mantêm-se como **piso obrigatório**: EPSS e KEV podem **antecipar** a remediação de um item, nunca **adiá-la** para além do prazo que a severidade já impõe.
 
-Aplicabilidade: **L2 e L3**. Sistemas L1 mantêm a priorização por severidade; a camada EPSS/KEV é recomendada onde o volume de vulnerabilidades excede a capacidade de remediação imediata e exige ordenação criteriosa.
+Aplicabilidade: o **KEV** aplica-se em todos os níveis, porque um indício de exploração ativa faz do prazo do nível um tecto ([Política 19 §4.3](/sbd-toe/assets/policies/policy-estrategia-testes#43-slas-de-triagem-e-resolução)), e consultar um catálogo público é exequível em L1. O **EPSS** aplica-se em L2 e L3; em L1 é recomendado onde o volume de vulnerabilidades excede a capacidade de remediação imediata e exige ordenação criteriosa.
 
 > Esta integração segue o princípio de **referência ancorada**: EPSS e KEV são instrumentos de ordenação de risco, não uma autoridade que se sobrepõe ao CVSS, ao SLA contratual ou à decisão formal de aceitação de risco. Nenhum dos dois converte severidade em prioridade de forma automática.
 

@@ -8,26 +8,18 @@ tags: [formacao, tecnicas, pedagogia, segurança aplicada, exemplos]
 
 # Técnicas Formativas Avançadas
 
-## 🌟 Objetivo {#-objetivo}
+## Objetivo {#-objetivo}
 
-Reforçar a aprendizagem prática em segurança através de **métodos formativos ativos**, aplicáveis no contexto real das equipas técnicas.
+Esta página reúne métodos formativos ativos que reforçam a aprendizagem prática em segurança no contexto real das equipas técnicas. São especialmente úteis em organizações com equipas distribuídas ou com maturidade crescente, onde a formação tradicional não chega.
 
-Estas técnicas são especialmente úteis em organizações com equipas distribuídas ou com maturidade crescente, onde a formação tradicional não é suficiente.
-
-As técnicas formativas descritas visam reforçar a compreensão e a capacidade crítica das pessoas,
-complementando - e não substituindo - os mecanismos automatizados existentes.
+As técnicas descritas reforçam a compreensão e a capacidade crítica das pessoas e complementam os mecanismos automatizados existentes, sem os substituir.
 
 
 ---
 
 ## 🧬 O que são técnicas formativas avançadas {#-o-que-são-técnicas-formativas-avançadas}
 
-São abordagens centradas na **experiência prática**, que ligam conhecimento à execução:
-
-- Contextualizadas: com base em riscos ou erros reais
-- Iterativas: incorporadas em sprints, reviews, incidentes
-- Envolventes: labs, simulações, clinics, sessões peer-led
-- Facilitadas: com o apoio de Champions ou elementos designados
+São abordagens centradas na experiência prática, que ligam o conhecimento à execução. Partem de riscos ou erros reais, repetem-se ao ritmo das sprints, das reviews e dos incidentes, assumem a forma de labs, simulações, clinics ou sessões conduzidas pelos pares, e são facilitadas por Security Champions ou outros elementos designados.
 
 ---
 
@@ -42,7 +34,7 @@ São abordagens centradas na **experiência prática**, que ligam conhecimento �
 | 🛠️ Formato        | Interno ou externo (plataforma pública ou organizada)                    |
 | 💡 Recomendações  | Labs reais, leaderboard, temas por stack ou ameaça                       |
 
-> Ideal para reforçar conhecimento técnico e detetar gaps na prática real.
+> Reforça o conhecimento técnico e mostra as lacunas na prática.
 
 ---
 
@@ -55,7 +47,7 @@ São abordagens centradas na **experiência prática**, que ligam conhecimento �
 | 🛠️ Formato        | Simulação de incidentes reais, focando comunicação e validação           |
 | 💡 Recomendações  | Usar histórico real como base, fazer debrief educativo                   |
 
-> Excelente para alinhar comportamentos e processos sob pressão.
+> Permite alinhar comportamentos e processos em condições de pressão.
 
 ---
 
@@ -68,7 +60,7 @@ São abordagens centradas na **experiência prática**, que ligam conhecimento �
 | 🛠️ Formato        | Sessões regulares com revisões coletivas (30–45 min)                     |
 | 💡 Recomendações  | PRs reais com boas práticas e erros comuns                               |
 
-> Baixa fricção, altamente eficaz. Pode integrar a sprint review.
+> Tem pouca fricção e pode integrar a sprint review.
 
 ---
 
@@ -81,7 +73,7 @@ São abordagens centradas na **experiência prática**, que ligam conhecimento �
 | 🛠️ Formato        | Sessões regulares (por épico, sprint ou release)                         |
 | 💡 Recomendações  | Templates + repositório de outputs (ex: draw.io, markdown)               |
 
-> Técnica que forma e aplica em simultâneo.
+> A sessão produz o próprio threat model, por isso forma e aplica ao mesmo tempo.
 
 ---
 
@@ -94,7 +86,7 @@ São abordagens centradas na **experiência prática**, que ligam conhecimento �
 | 🛠️ Formato        | Wiki ou página interna (sem blame), integrada em labs                    |
 | 💡 Recomendações  | Validar como parte de quizzes ou labs internos                           |
 
-> Incentiva cultura de melhoria contínua com base em falhas reais.
+> Alimenta a melhoria contínua com base em falhas reais.
 
 ---
 
@@ -104,10 +96,10 @@ São abordagens centradas na **experiência prática**, que ligam conhecimento �
 |-------------------|--------------------------------------------------------------------------|
 | 🎯 Objetivo       | Executar tarefas específicas em ambiente controlado                      |
 | 👥 Público-alvo   | Todos os papéis técnicos                                                  |
-| 🛠️ Ferramentas    | Juice Shop, Secure Code Warrior, labs internos, etc.                     |
+| 🛠️ Ferramentas    | Aplicações vulneráveis de treino (ex.: OWASP Juice Shop), plataformas de exercícios ou labs internos |
 | 💡 Recomendações  | Integrar no onboarding, validar antes de permissões (deploy, merge)      |
 
-> Ideal para onboarding técnico e validação de competências.
+> Adequado ao onboarding técnico e à validação de competências.
 
 ---
 
@@ -125,11 +117,9 @@ São abordagens centradas na **experiência prática**, que ligam conhecimento �
 
 | Documento                         | Relevância                                       |
 |-----------------------------------|--------------------------------------------------|
-| `03-programa-champions.md`        | Champions como facilitadores                     |
-| `01-catalogo-formativo.md`        | Técnicas alinhadas com os temas de formação      |
-| `15-aplicacao-lifecycle.md`       | Aplicação contínua destas técnicas nos rituais   |
-| `90-indicadores-metricas.md`      | Avaliação do impacto e adesão às técnicas        |
+| [Programa de Security Champions](/sbd-toe/sbd-manual/formacao-onboarding/addon/programa-champions) | Champions como facilitadores |
+| [Catálogo de Formação por Perfil Técnico](/sbd-toe/sbd-manual/formacao-onboarding/addon/catalogo-formativo) | Técnicas alinhadas com os temas de formação |
+| [Aplicação no ciclo de vida](/sbd-toe/sbd-manual/formacao-onboarding/aplicacao-lifecycle) | Aplicação contínua destas técnicas nos rituais |
+| [Indicadores e Métricas de Formação em Segurança](/sbd-toe/sbd-manual/formacao-onboarding/addon/indicadores-metricas) | Avaliação do impacto e adesão às técnicas |
 
----
 
-> 🧠 A aprendizagem prática contínua é o verdadeiro catalisador de maturidade em segurança. Estas técnicas ajudam a transformar conhecimento em ação - e cultura em comportamento.

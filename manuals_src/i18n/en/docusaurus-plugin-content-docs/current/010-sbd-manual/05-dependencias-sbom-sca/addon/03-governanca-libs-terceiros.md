@@ -6,26 +6,26 @@ tags: [dependencias, sbom, sca, supply-chain, governance]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/05-dependencias-sbom-sca/addon/03-governanca-libs-terceiros.md
-  source_sha256: 1a0fe80e442de7a9a476d25aaea1f08e63cdce81cf2874825b9142d0a92ea47f
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
-  target_sha256: 174f1c64b9162aed558c4665c751510f6178cd19460b36c38d53b0a356a6e8be
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
+  source_sha256: cf08d9a604481c600c515e25e9321eb91d82938cff688f94b47ce4e53b9b4d53
+  source_commit: 13d4cd178f2761170783f3feb75619e658a81355
+  target_sha256: 6670d015144300b010072dba8d8927ed5bfbec6ae35e73539cd8ef30d231b3c0
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [maturity, traceability, validation_evaluation]
   glossary_sha256: f9a5a9e56e7fa1ecaeafd95addd1673d2210324c41890ac3b0befd102a0bda7c
-  translated_at: 2026-09-26T08:45:23Z
-  stamped_at: 2026-09-26T18:33:47Z
+  translated_at: 2026-12-08T12:45:46Z
+  stamped_at: 2026-12-08T12:45:46Z
   reviewed_by: null
 ---
 
 # Governance of Third-Party Libraries and Components
 
-## 🌟 Objective {#-objetivo}
+## Objective {#-objetivo}
 
 Establish clear and verifiable rules for the **use, approval, replacement and traceability** of third-party libraries and components in internally developed applications.
 
-> 🚨 Many supply chain incidents originate in malicious, abandoned or unverified libraries. This control is fundamental.
+> 🚨 There are public supply chain incidents originating in malicious, abandoned or unverified libraries (see the cases in [supply chain risk](./risco-supply-chain)); this control acts on that origin.
 
 ---
 
@@ -47,7 +47,7 @@ Establish clear and verifiable rules for the **use, approval, replacement and tr
 |--------------------------|-----------------------------------------------------------|-----------------------------|
 | Request for a new lib   | Dev submits name, version, function, origin             | Form / issue          |
 | Security analysis       | AppSec or reviewer checks: CVEs, origin, history      | Comment with approval or veto |
-| Legal validation           | (optional) Checks licence compatibility          | List of approved licences |
+| Licence validation      | Checks licence compatibility: mandatory at L2/L3 (`DEP-006`, Policy 10 §3.3), recommended at L1 | List of approved licences |
 | Formal approval          | Record of the decision and validity period (if applicable)    | Approvals repository     |
 
 > This process may be lightweight (via Pull Request) or formalised (via a registration tool).
@@ -56,15 +56,15 @@ Establish clear and verifiable rules for the **use, approval, replacement and tr
 
 ## 🔎 Acceptance criteria {#-critérios-de-aceitação}
 
-| Criterion                         | Recommended? | Justification                                   |
+| Criterion                         | Requirement    | Justification                                    |
 |----------------------------------|--------------|--------------------------------------------------|
-| Permissive open source licence   | Yes          | E.g. MIT, Apache 2.0                             |
-| Actively maintained (>1 year)    | Yes          | Recent commits and updated versions          |
-| Active community (issues/PRs)   | Yes          | Avoids abandoned libraries                   |
-| Use in other projects   | Yes          | Reinforces trust and stability                |
-| Presence of tests or CI         | Yes          | Indicates the project's maturity                    |
-| Obfuscated or minified code   | No          | Avoid opaque dependencies                      |
-| Unknown or suspicious origin  | No          | Exclude unverified sources                   |
+| Licence compatible with the organisation's policy | Mandatory at L2/L3 (`DEP-006`); recommended at L1 | E.g. permissive licences such as MIT or Apache 2.0 |
+| Actively maintained (>1 year)     | Recommended  | Recent commits and updated versions          |
+| Active community (issues/PRs)   | Recommended  | Avoids abandoned libraries                   |
+| Use in other projects   | Recommended  | Reinforces trust and stability                |
+| Presence of tests or CI         | Recommended  | Indicates the project's maturity                    |
+| Obfuscated or minified code   | To avoid     | Avoid opaque dependencies                      |
+| Unknown or suspicious origin  | To avoid     | Exclude unverified sources                   |
 
 ---
 
@@ -84,12 +84,9 @@ Each library must be traceable to an approval decision. Recording the following 
 
 ## 📎 Cross-references {#-referências-cruzadas}
 
-| Document                   | Relationship with governance                            |
+| Document                   | Relationship with governance                           |
 |-----------------------------|---------------------------------------------------------|
-| `01-inventario-sbom.md`     | Control of what is being used                   |
-| `02-analise-sca.md`         | Basis for acceptance or blocking                      |
-| `09-excecoes-e-aceitacao-risco.md` | Formal justifications for deviations               |
+| [`01-inventario-sbom.md`](./inventario-sbom) | Control of what is being used                   |
+| [`02-analise-sca.md`](./analise-sca) | Basis for acceptance or blocking                      |
+| [`09-excecoes-e-aceitacao-risco.md`](./excecoes-e-aceitacao-risco) | Formal justifications for deviations               |
 
----
-
-> 🔍 Dependency governance is one of the pillars of modern security, especially in exposed environments or those with regulatory obligations (NIS2, CRA, ISO 27001).

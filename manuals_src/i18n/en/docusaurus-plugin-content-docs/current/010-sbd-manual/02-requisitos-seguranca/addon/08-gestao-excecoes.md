@@ -6,16 +6,16 @@ tags: [exceções, requisitos, risco, validação, aplicacional]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/02-requisitos-seguranca/addon/08-gestao-excecoes.md
-  source_sha256: 0e3dc594b6657549a5c4f8c8934502930e8535dec34defaa5b0d951f0dd8b3b6
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
-  target_sha256: 4ec4a3da3716d3b172c8571537575b69610ea7b2d6303e84902883a608799eae
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
+  source_sha256: 6a2e87b5a0487dc68fe93ea3ce1d4bc1ab57a38c8acd6d1e984f56eee24e6f08
+  source_commit: 367eca29aa7bbc98e0ff4b7997ee53696da22eb9
+  target_sha256: ac1ba50cce3a72a50900e1e7432d25531c24941ec807b7b363239f1b37e10004
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, framework_source_corpus, requirement_runtime, traceability, validation_evaluation]
   glossary_sha256: c801a96ce95dd623d92a0c7cdab49e9fdfdbc1a9d0317859f10098f20c79f7e5
-  translated_at: 2026-09-25T20:20:11Z
-  stamped_at: 2026-09-26T18:33:03Z
+  translated_at: 2026-12-08T12:45:07Z
+  stamped_at: 2026-12-08T12:45:07Z
   reviewed_by: null
 ---
 
@@ -27,7 +27,7 @@ translation:
 
 ## Scope {#âmbito}
 
-Exceptions to requirements of the application catalogue: `AUT`, `ACC`, `LOG`, `SES`, `VAL`, `ERR`, `CFG`, `ENC`, `API`, `INT`.
+Exceptions to requirements of the application catalogue: `AUT`, `ACC`, `LOG`, `SES`, `VAL`, `FIL`, `ERR`, `CFG`, `ENC`, `PRI`, `API`, `INT`, `REQ`, `DST`, `IDE`.
 
 ---
 
@@ -46,7 +46,7 @@ Exceptions to requirements of the application catalogue: `AUT`, `ACC`, `LOG`, `S
 The "Affected requirement" field must identify:
 
 - the canonical ID from the application catalogue (e.g. `AUT-003`, `VAL-002`, `ENC-005`);
-- the project's operational tag (e.g. `SEC-L2-AUT-003`).
+- the project's operational tag (e.g. `SEC-L2-AUT-BRUTE`).
 
 ---
 

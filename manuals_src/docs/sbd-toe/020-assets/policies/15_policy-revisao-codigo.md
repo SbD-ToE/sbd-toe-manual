@@ -20,7 +20,7 @@ O objetivo desta política é garantir que:
 - Todo o PR relevante é revisto por pelo menos um reviewer com competência técnica adequada
 - A revisão inclui verificação de segurança com base em checklist normalizada
 - A aprovação é registada de forma rastreável e auditável
-- A revisão humana é complementada - não substituída - por análise automática
+- A revisão humana é complementada por análise automática, que não a substitui
 
 ---
 
@@ -34,10 +34,10 @@ O objetivo desta política é garantir que:
 | Configuração de segurança (CORS, headers, TLS) | Obrigatório | Obrigatório + AppSec | Obrigatório + AppSec |
 | IaC com impacto em segurança | Recomendado | Obrigatório + DevOps | Obrigatório + DevOps + AppSec |
 | Integração externa nova | Recomendado | Obrigatório | Obrigatório + AppSec |
-| Alteração de pipeline CI/CD | Recomendado | Obrigatório | Obrigatório + AppSec |
+| Alteração de pipeline CI/CD | Obrigatório (PR com 1 reviewer, `CIC-001`) | Obrigatório | Obrigatório + AppSec |
 | **Prompts, *skill files*, *agent files* e *rules*** (os ficheiros de instruções, *skills* e agentes dos assistentes; por exemplo, `.claude/skills/*`, `.claude/agents/*`, `.cursorrules`, `.github/copilot-instructions.md`, `AGENTS.md`) | Recomendado | Obrigatório | Obrigatório + AppSec |
 | **Alteração de `tools_allowlist` ou *scopes* de agente AI** | Obrigatório + AppSec | Obrigatório + AppSec | Obrigatório + AppSec + GRC |
-| **Mandate de agente AI** (Policy 38) | Aprovação Tech Lead | Aprovação Tech Lead + AppSec | Aprovação Tech Lead + AppSec + GRC; A4 com `CISO` |
+| **Mandate de agente AI** (Política 38) | Aprovação conforme o nível de autonomia ([Política 38 §5.3](/sbd-toe/assets/policies/policy-mandates-agentes#53-aprovação)) | Idem | Idem; A4 com `CISO` |
 
 Esta tabela e as secções seguintes descrevem o apetite AP1, o grau por omissão, em que cada alteração é revista pelos reviewers da tabela. As classes sensíveis ficam sempre nesta regra e estão definidas num só sítio, o [anexo de automatismos](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis). Desta tabela, entram nelas:
 - autenticação, autorização e sessões;
@@ -49,7 +49,7 @@ Esta tabela e as secções seguintes descrevem o apetite AP1, o grau por omissã
 
 A lógica de negócio não entra. Quando a aplicação declarou apetite AP2 ou AP3 para ela, com a preparação exigida, a revisão de cada PR faz-se como o anexo diz: um humano revê a amostra e as excepções (AP2), ou a verificação independente decide com critérios aprovados e um humano revê depois a amostra (AP3). A proibição da self-review (§5.2) mantém-se: quem escreve nunca verifica, seja pessoa ou agente.
 
-> 📌 **Sobre prompts e *skill files* como código.** Estes artefactos decidem o que o assistente sabe, que *tools* pode invocar e como interage com a organização. Tratamo-los com a mesma disciplina de revisão que aplica-se a código — incluindo *secret scanning* e atenção redobrada a mudanças em `tools_allowlist`/*scopes*. Ver detalhe operacional em [Cap. 06 — Prompts como código](/sbd-toe/sbd-manual/desenvolvimento-seguro/addon/genia-e-seguranca#prompts-como-codigo) e em [Policy 38 — Mandates de Agentes AI](./policy-mandates-agentes).
+> **Sobre prompts e *skill files* como código.** Estes artefactos decidem o que o assistente sabe, que *tools* pode invocar e como interage com a organização. São revistos com a mesma disciplina que se aplica ao código, incluindo *secret scanning* e atenção redobrada a mudanças em `tools_allowlist`/*scopes*. Ver detalhe operacional em [Cap. 06 — Prompts como código](/sbd-toe/sbd-manual/desenvolvimento-seguro/addon/genia-e-seguranca#prompts-como-codigo) e em [Política 38 — Mandates de Agentes AI](./policy-mandates-agentes).
 
 ---
 
@@ -59,7 +59,7 @@ Cada PR deve ser avaliado com base nos seguintes pontos de controlo. A checklist
 
 ### 3.1 Autenticação e autorização {#31-autenticação-e-autorização}
 - [ ] Endpoints protegidos com autenticação adequada ao contexto
-- [ ] Lógica de autorização verificada - não apenas autenticação
+- [ ] Lógica de autorização verificada, além da autenticação
 - [ ] Ausência de escalada de privilégios horizontal ou vertical
 - [ ] Tokens, sessões ou credenciais não expostos em logs ou respostas
 
@@ -75,7 +75,7 @@ Cada PR deve ser avaliado com base nos seguintes pontos de controlo. A checklist
 
 ### 3.4 Dependências e imports {#34-dependências-e-imports}
 - [ ] Novas dependências aprovadas conforme Política de Dependências
-- [ ] Imports de bibliotecas validados - sem copiagem de código externo sem proveniência
+- [ ] Imports de bibliotecas validados, sem cópia de código externo de proveniência desconhecida
 
 ### 3.5 Tratamento de erros e logging {#35-tratamento-de-erros-e-logging}
 - [ ] Erros tratados sem exposição de informação técnica ao utilizador (stack traces, paths, versões)
@@ -90,7 +90,7 @@ Cada PR deve ser avaliado com base nos seguintes pontos de controlo. A checklist
 ### 3.7 Padrões e anti-patterns {#37-padrões-e-anti-patterns}
 - [ ] Ausência de padrões perigosos detetados por SAST/linters
 - [ ] Sem supressões inline não justificadas (`# noqa`, `// nosec`, `// nolint`)
-- [ ] Lógica de concorrência ou estado partilhado sem race conditions óbvios
+- [ ] Lógica de concorrência ou estado partilhado sem race conditions evidentes
 
 ---
 
@@ -104,7 +104,7 @@ Um PR só pode ser aprovado e fundido quando:
 - [ ] Nenhum reviewer aprovou o seu próprio código (self-approval proibida)
 
 :::warning
-A aprovação de um PR não é a confirmação de que o código está isento de vulnerabilidades - é a confirmação de que foi sujeito a revisão competente e sistemática. A responsabilidade de segurança é partilhada entre o autor e os reviewers.
+A aprovação de um PR confirma que o código foi sujeito a revisão competente e sistemática; não garante que esteja isento de vulnerabilidades. A responsabilidade de segurança é partilhada entre o autor e os reviewers.
 :::
 
 ---
@@ -131,7 +131,7 @@ Em L3, recomenda-se rotação de reviewers para evitar pontos cegos sistemático
 
 ## 6. Integração com ferramentas automáticas {#6-integração-com-ferramentas-automáticas}
 
-A revisão humana complementa - não substitui - a análise automática. O pipeline deve executar, antes ou durante o PR, as seguintes verificações automáticas:
+A revisão humana e a análise automática complementam-se. O pipeline deve executar, antes ou durante o PR, as seguintes verificações automáticas:
 
 | Verificação | Quando executa | Bloqueia o merge? |
 |---|---|---|
@@ -181,7 +181,7 @@ Padrões recorrentes de vulnerabilidades identificados em PRs devem ser reportad
 
 ## 10. Revisão e auditoria desta política {#10-revisão-e-auditoria-desta-política}
 
-Esta política deve ser **revista anualmente** ou após qualquer um dos seguintes eventos:
+Esta política deve ser revista anualmente ou após qualquer um dos seguintes eventos:
 
 - Vulnerabilidade introduzida em produção que deveria ter sido detetada em code review
 - Alteração das guidelines de desenvolvimento que introduza novos itens de checklist
@@ -198,5 +198,5 @@ Esta política deve ser **revista anualmente** ou após qualquer um dos seguinte
 | Política de CI/CD Seguro (`17_policy-cicd-seguro.md`) | Integração de SAST/linters no pipeline de PR |
 | OWASP Code Review Guide | Referência de boas práticas de revisão de código segura |
 | CWE Top 25 | Fraquezas de implementação a verificar em revisão |
-| NIST SP 800-218 (SSDF) PW.2 | Review the software design to address security requirements |
+| NIST SP 800-218 (SSDF) PW.7 | Review and/or analyze human-readable code to identify vulnerabilities and verify compliance with security requirements |
 | SAFECode Fundamental Practices | Peer code review como prática de segurança fundamental |

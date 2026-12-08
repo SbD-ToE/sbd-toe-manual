@@ -9,15 +9,15 @@ tags: [cicd, código-fonte, scm, revisão, branches, pipelines]
 
 # Gestão segura de código fonte
 
-A segurança do pipeline começa **antes da execução automatizada** - começa no repositório. A gestão segura de código fonte é o **primeiro elo da cadeia CI/CD**, e garante que só código legítimo, revisto e rastreável chega à build.
+A segurança do pipeline começa no repositório, antes da execução automatizada. A gestão segura de código fonte é o primeiro elo da cadeia CI/CD e garante que só código legítimo, revisto e rastreável chega à build.
 
-> Um pipeline bem protegido não serve de nada se o repositório puder ser manipulado diretamente, silenciosamente ou sem validação.
+> A proteção do pipeline perde efeito se o repositório puder ser manipulado diretamente, em silêncio ou sem validação.
 
 ---
 
 ## 🎯 Objetivos {#-objetivos}
 
-- Garantir que **todo o código incluído no pipeline é legítimo e autorizado**;
+- Garantir que todo o código incluído no pipeline é legítimo e autorizado;
 - Prevenir alterações maliciosas ou acidentais aos branches de produção;
 - Assegurar rastreabilidade, revisão e integridade do histórico de commits e tags.
 
@@ -61,7 +61,7 @@ A segurança do pipeline começa **antes da execução automatizada** - começa 
 
 ---
 
-## 📌 Exemplos práticos {#-exemplos-práticos}
+## 📝 Exemplos práticos {#-exemplos-práticos}
 
 - **GitHub**  
   - Branch protection rules: impedir `force push`, exigir PR com aprovação;

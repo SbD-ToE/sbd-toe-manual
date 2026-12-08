@@ -1,7 +1,7 @@
 ---
 id: validacao-arquitetural
 title: Plano de Validação Arquitetural
-description: Critérios de validação por requisito (ARC-001 a ARC-013), com métodos, momentos e responsáveis, organizados por nível de risco
+description: Critérios de validação por requisito (ARC-001 a ARC-015), com métodos, momentos e responsáveis, organizados por nível de risco
 tags: [tipo:addon, tema:arquitetura, ARC, validacao, evidencia, L1, L2, L3]
 sidebar_position: 5
 ---
@@ -10,7 +10,7 @@ sidebar_position: 5
 
 # Plano de Validação Arquitetural
 
-Este documento define como validar cada requisito do catálogo de arquitectura segura (ARC-001 a ARC-013), especificando:
+Este documento define como validar cada requisito do catálogo de arquitectura segura (ARC-001 a ARC-015), especificando:
 
 - **o que validar** - o critério concreto de conformidade;
 - **como validar** - o método ou artefacto utilizado;
@@ -36,6 +36,8 @@ Este documento define como validar cada requisito do catálogo de arquitectura s
 | ARC-011 | Segmentação lógica e física entre ambientes | Evidência de segregação de rede, permissões e identidade entre dev, staging e prod; documentada e verificável por auditoria | Revisão de infraestrutura; auditoria de permissões cross-environment | Engenharia de plataforma, Arquitetos de Software, AppSec |
 | ARC-012 | Critérios formais de aprovação para aplicações de risco elevado | Checklist formal preenchido e assinado por responsável de segurança; registo de aprovação anterior ao deploy em produção | Gate de *go-live* e de releases que mudam a arquitectura, para aplicações L3 | AppSec, Responsável de segurança |
 | ARC-013 | Validação automática de topologia em CI/CD ou como código | Job de CI com output de validação de topologia; logs de execução disponíveis; falhas bloqueiam promoção | Por execução de pipeline; revisão periódica de cobertura | DevSecOps, Arquitecto |
+| ARC-014 | Padrões arquitetónicos específicos para sistemas com componentes AI/ML | Trust boundaries AI/ML no DFD, com a IA como participante distinto; controlos de entrada e de saída contra prompt injection; proveniência de modelos e datasets; supervisão humana proporcional à autonomia | Design inicial; introdução ou troca de componente de IA | Arquitecto, AppSec |
+| ARC-015 | Agentes AI operam como *principals* isolados com mandate e least privilege | Identidade dedicada efémera e scope mínimo por tool; em A2+, intent declaration, aprovação out-of-band, kill-switch exercitado e audit por tool invocation (checklist da US-16) | Antes da activação do *mandate*; em cada subida de nível de autonomia | Arquitecto, AppSec |
 
 ---
 
@@ -46,7 +48,8 @@ Este documento define como validar cada requisito do catálogo de arquitectura s
 | Validação informal pelo Arquitecto técnico | ✔ | ✔ | ✔ |
 | Revisão formal com registo (ata, checklist ou relatório AppSec) | - | ✔ | ✔ |
 | Evidência arquivada com a release | - | ✔ | ✔ |
-| Actualização após alteração relevante | ✔ | ✔ | ✔ |
+| Diagrama actualizado e versionado (`ARC-010`) | ✔ | ✔ | ✔ |
+| Revisão desencadeada por alteração significativa (`ARC-009`) | rec. | ✔ | ✔ |
 | Revisão por papel independente de segurança | - | - | ✔ |
 | Gate formal de aprovação antes de deploy em produção | - | - | ✔ |
 | Validação automática de topologia em CI/CD | - | - | ✔ |
@@ -55,7 +58,7 @@ Este documento define como validar cada requisito do catálogo de arquitectura s
 
 ## Notas {#notas}
 
-- A validação não é um acto pontual: acompanha a arquitectura ao longo do ciclo de vida. Cada *trigger* de revisão (nova integração, alteração de fluxo de dados, reclassificação de risco) deve desencadear a validação dos requisitos ARC afectados.
+- A validação acompanha a arquitectura ao longo do ciclo de vida. Cada *trigger* de revisão (nova integração, alteração de fluxo de dados, reclassificação de risco) deve desencadear a validação dos requisitos ARC afectados.
 - Para L1, uma checklist simples verificada pelo arquitecto ou lead técnico é suficiente para os requisitos marcados como obrigatórios (ARC-001, ARC-002, ARC-006, ARC-008, ARC-010).
 - ARC-003, ARC-004, ARC-005 e ARC-009 são orientados para o processo de decisão: a evidência é o registo da decisão, não apenas o diagrama final.
 

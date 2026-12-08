@@ -8,16 +8,16 @@ sidebar_position: 12
 translation:
   source_locale: pt
   source_path: 020-assets/policies/12_policy-excecoes-cve.md
-  source_sha256: 8669de5e51248839e96c83a2139bc38d9e987fd0cde1944893c000150fa35302
-  source_commit: fae8897094a36c3dd4296383ae5b0d690cc5b9c1
-  target_sha256: 0e5fc1760effe0f58be684d5f50011e244b1c5d16c650e49ee965b1251d41023
+  source_sha256: f688f6c34fbf9b69de94cdbb9c13dc6fca4a5fa1fcba243d3d74f86d189f04ab
+  source_commit: 55bf92594d7de870c826a6afceefa34e7cfd6074
+  target_sha256: 80d1d639bae221eb31aad72a40fc27da05206a231a8f296db4eeaa3dd25ca40d
   engine: claude-opus-5-5
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, avaliacao, cra_pde, framework_source_corpus, layer, practitioner_manual, requirement_runtime, risk_level, role_tech_lead, sbdtoe_sbd, transversal]
   glossary_sha256: d08b98b471eb30727a46f86ffaccdaa8a76183dd5cfbcd23195832b870d197fc
-  translated_at: 2026-09-28T09:12:28Z
-  stamped_at: 2026-09-28T09:12:28Z
+  translated_at: 2026-12-08T12:48:50Z
+  stamped_at: 2026-12-08T12:48:50Z
   reviewed_by: null
 ---
 
@@ -27,14 +27,14 @@ translation:
 
 This policy defines the requirements for the **formalisation, approval, control and reassessment of exceptions to known vulnerabilities (CVEs)** detected in software dependencies.
 
-The presence of a CVE in a component in use does not necessarily imply immediate exploitability - it may be a vulnerability with no attack vector reachable in the context of the application, a component that is not exposed, or a situation in which the available fix introduces regressions that make an immediate update unfeasible. However, the absence of direct exploitability does not waive formalisation: unrecorded exceptions are invisible risk.
+The presence of a CVE in a component in use does not mean that the vulnerability is immediately exploitable: it may be a vulnerability with no attack vector reachable in the context of the application, a component that is not exposed, or a situation in which the available fix introduces regressions that make an immediate update unfeasible. However, the absence of direct exploitability does not waive formalisation: unrecorded exceptions are invisible risk.
 
 The objective of this policy is to ensure that:
 
 - Every exception to a CVE is formalised, approved by the appropriate approval authority and traceable
 - The compensating control that justifies the acceptance is verifiable and monitored
 - Reassessment deadlines are defined by severity and by the application's criticality level
-- Expired or invalid exceptions are detected automatically and do not persist silently
+- Expired or invalid exceptions are detected automatically and cease to have effect
 
 ---
 
@@ -46,7 +46,7 @@ This policy applies to all known vulnerabilities (CVEs, GHSA, OSV, or equivalent
 - Components present in container images
 - Modules and providers in IaC artefacts when subject to SCA
 
-It does not apply to vulnerabilities in the organisation's own code (SAST findings) - these are covered by the Security Exception Management Policy.
+It does not apply to vulnerabilities in the organisation's own code (SAST findings), which are covered by the Security Exception Management Policy.
 
 ---
 
@@ -62,7 +62,7 @@ A **CVE exception** is the formal record that documents the decision to keep a c
 The absence of a known public exploit is not, on its own, sufficient justification for an exception. It is necessary to demonstrate that the attack vector is not reachable in the context of the application, with verifiable technical evidence.
 :::
 
-An exception is not a permanent waiver. It is a temporary acceptance of residual risk, with a deadline and a compensating control.
+An exception is a temporary acceptance of residual risk, with a deadline and a compensating control.
 
 ---
 
@@ -70,12 +70,12 @@ An exception is not a permanent waiver. It is a temporary acceptance of residual
 
 | Type | Situation | Additional requirement |
 |---|---|---|
-| **Not affected** | The CVE exists but the vulnerable component is not used in the reachable code path | Technical evidence from code path analysis |
+| **Not affected** (VEX statement) | The CVE exists but the vulnerable component is not used in the reachable code path | Technical evidence from code path analysis, validated by the AppSec Engineer and recorded in `vex.yaml`; it is not an exception (see §6.1) |
 | **Fix not available** | Upstream has not released a patch; no alternative version | Monitoring plan and mandatory reassessment deadline |
 | **Fix deferred** | Fix available but the update requires compatibility work | Update plan with a defined date and owner |
-| **Risk accepted** | Exploitable CVE but risk mitigated by a compensating control | Verifiable and documented compensating control |
+| **Risk accepted** | Exploitable CVE, but with the risk mitigated by a compensating control | Verifiable and documented compensating control |
 
-Each type has distinct approval requirements and a distinct maximum period (see sections 5 and 6).
+The Fix not available, Fix deferred and Risk accepted types are exceptions and follow the approval and deadlines of sections 5 and 6. The Not affected type is a VEX statement: it does not accept risk, and is therefore outside the exception regime, but it is reviewed on events (§6.1).
 
 ---
 
@@ -93,14 +93,7 @@ Each type has distinct approval requirements and a distinct maximum period (see 
 
 ### 5.2 Approval authorities {#52-alçadas-de-aprovação}
 
-| Application level | CVE severity | Minimum approver |
-|---|---|---|
-| L1 | Low / Medium | Tech Lead |
-| L1 | High / Critical | Tech Lead + AppSec Engineer |
-| L2 | Low / Medium | AppSec Engineer |
-| L2 | High | AppSec Engineer + application manager |
-| L2 | Critical | AppSec Engineer + application manager + Security Officer |
-| L3 | Any | AppSec Engineer + Security Officer + CISO (or delegate) |
+The approval authorities for CVE exceptions are those of [Policy 05 §6](/sbd-toe/assets/policies/policy-gestao-excecoes#6-alçadas-de-aprovação-por-nível-e-severidade), with the severity of the CVE as the severity of the risk introduced. At L3, an exception to a Critical CVE is not acceptable (§6.1).
 
 ### 5.3 Minimum content of the exception record {#53-conteúdo-mínimo-do-registo-de-exceção}
 
@@ -130,11 +123,10 @@ Each exception must be recorded in `excecoes.yaml` (or equivalent, e.g. `vex.yam
 | Medium | Any | 90 days | 60 days | 30 days |
 | Low | Any | 90 days | 60 days | 30 days |
 | Fix not available | Any | Ceiling of the severity (above) | Ceiling of the severity (above) | Ceiling of the severity (above) |
-| Not affected | - | No TTL* | No TTL* | No TTL* |
 
 The ceilings follow Policy 05 §7, which is the master for exception validity periods.
 
-*Exceptions of the "Not affected" type must be reassessed whenever the component is updated or when new information about the CVE is published that changes the exploitability context.
+"Not affected" statements are not exceptions and have no exception TTL. They are reviewed on events: whenever the component is updated and when new information about the CVE is published that changes the exploitability context.
 
 ### 6.2 Reassessment {#62-reavaliação}
 
@@ -162,7 +154,7 @@ When the type of exception is "Risk accepted", a compensating control that reduc
 | Runtime protection | RASP or eBPF-based monitoring with detection of exploitation attempts |
 | Restricted access | Component accessible only to authenticated and authorised users, with MFA enabled |
 
-Compensating controls must be verifiable - their effectiveness must be demonstrable in an audit.
+Compensating controls must be verifiable, so that their effectiveness can be demonstrated in an audit.
 
 ---
 
@@ -173,6 +165,7 @@ The CI/CD pipeline must check the status of active exceptions in every build:
 | Gate | L1 | L2 | L3 |
 |---|---|---|---|
 | Block the build if there is a Critical/High CVE without an approved exception | Yes | Yes | Yes |
+| Block the build if there is a Medium CVE without an approved exception | No | No | Yes |
 | Block the build if an exception has expired without reassessment | No | Yes | Yes |
 | Alert 15 days before expiry (or at the midpoint of the TTL, if shorter than 30 days — Policy 05 §7) | Mandatory | Mandatory | Mandatory |
 | Generate a report of active exceptions per build | Recommended | Mandatory | Mandatory |
@@ -184,8 +177,8 @@ The CI/CD pipeline must check the status of active exceptions in every build:
 | Artefact | Description | Retention |
 |---|---|---|
 | `excecoes.yaml` / `vex.yaml` | Register of active exceptions with approvals and deadlines | While the exception is active + 1 year (L1), 2 years (L2), 3 years (L3) |
-| `sca-report.*` | SCA report with findings and the status of exceptions | 90 days (L2), 1 year (L3) |
-| Reassessment history | Records of previous reassessments with decisions | 2 years (L2), 3 years (L3) after the exception is closed |
+| `sca-report.*` | SCA report with findings and the status of exceptions | 30 days (L1), 90 days (L2), 1 year (L3) |
+| Reassessment history | Records of previous reassessments with decisions | 1 year (L1), 2 years (L2), 3 years (L3) after the exception is closed |
 
 ---
 
@@ -196,7 +189,7 @@ The CI/CD pipeline must check the status of active exceptions in every build:
 | Developer | Identify and report CVEs with no immediate fix; propose the justification and the type of exception |
 | AppSec Engineer | Analyse impact and exploitability; validate compensating controls; approve/reject exceptions; manage the reassessment calendar |
 | Tech Lead | Define the update plan for "Fix deferred"; ensure reassessment within the deadline |
-| Security Officer / CISO | Approve Critical exceptions at L2/L3; be notified of expired exceptions without resolution |
+| CISO | Approve exceptions in accordance with Policy 05 §6 (Critical at L1, with the AppSec Engineer, and at L2; at L3 they are not acceptable); be notified of expired exceptions without resolution |
 | DevOps / SRE | Configure the exceptions gate in the pipeline; integrate expiry alerts |
 | GRC / Compliance | Audit the exception register; verify compliance with deadlines; report persistent exceptions |
 
@@ -204,7 +197,7 @@ The CI/CD pipeline must check the status of active exceptions in every build:
 
 ## 11. Review and audit of this policy {#11-revisão-e-auditoria-desta-política}
 
-This policy must be **reviewed annually** or after any of the following events:
+This policy must be reviewed annually or after any of the following events:
 
 - Incident originating in a CVE with an active exception (regardless of expiry)
 - Regulatory change that imposes more restrictive deadlines
@@ -226,4 +219,4 @@ This policy must be **reviewed annually** or after any of the following events:
 | EPSS (Exploit Prediction Scoring System) | Complement to CVSS for the assessment of the likelihood of exploitation |
 | NIST NVD | Reference database for CVEs |
 | OSV (Open Source Vulnerabilities) | Alternative database for vulnerabilities in OSS |
-| SSDF PW.4.2 | Review software for vulnerabilities and remediate |
+| SSDF RV.2 | Assess, prioritise, and remediate vulnerabilities |

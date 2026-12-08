@@ -8,27 +8,27 @@ tags: [princípios, security by design, iac, fundamentos, arquitetura segura]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/08-iac-infraestrutura/addon/04-principios-sbd-iac.md
-  source_sha256: e165869466d4d30c1d85411ef816b3963e08855e0ae0f3857cb24f89ef4c5f9a
-  source_commit: 9b9e7d3efc165af0d8cfc1ae654e0635e39e8f44
-  target_sha256: 83a5f96d9e5395fd281953e1b2c785dbc08d22c90ee76ec509597468701895c3
+  source_sha256: c5380cf2e2755a282d255f43c9d70452d2c2491b664e8d68d116e8e7ab8fdca2
+  source_commit: 171167c28dc2ffd12b4ddeb24a7e389c440c64c1
+  target_sha256: 1520aa3f5361ae4f12eb27fee7e0271db7ef981bd7081ebb5d8956f5c536547d
   engine: claude-opus-5-5
-  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, cycle_iteration, eu_startups, lifecycle_phase, provenance, sbdtoe_sbd, traceability, validation_evaluation]
   glossary_sha256: 46767002c07e981007842a5a6e1fd3d0a55bd0556eb116bf21aa2206f1cee218
-  translated_at: 2026-12-07T09:37:11Z
-  stamped_at: 2026-12-07T09:37:11Z
+  translated_at: 2026-12-08T12:46:35Z
+  stamped_at: 2026-12-08T12:46:35Z
   reviewed_by: null
 ---
 
 # 🛡️ Security by Design Principles applied to IaC Projects
 
-## 🌟 Objective {#-objetivo}
+## 🎯 Objective {#-objetivo}
 
-Ensure that all IaC projects are designed and maintained on the basis of structural principles of **security by definition**, reinforcing the reliability and resilience of the infrastructure they provision.
+Ensure that all IaC projects are designed and maintained on the basis of structural principles of security by definition, reinforcing the reliability and resilience of the infrastructure they provision.
 
 > The IaC project is a critical asset and must reflect, in its own code and structure, the security principles applicable to any application at risk.
-> This includes preserving a **secure, versioned baseline** over time, and not merely validating a one-off configuration at a single moment.
+> This includes preserving a secure, versioned baseline over time, as well as validating the configuration at a given moment.
 
 ---
 
@@ -153,6 +153,5 @@ deny[msg] {
 | `addon/02-validacoes-e-checks.md`               | Automated validations and evidence           |
 | `addon/03-governanca-modulos.md`                | Module governance and supply chain         |
 | `addon/11-uso-ferramentas-automatizadas-iac.md` | Automation and assisted tools           |
-| SAMM (AA2.1, CM1.3)                             | Architecture standards and change control |
-| SSDF (CM.5)                                     | Secure design and separation of environments       |
+| SAMM (*Design* function, *Security Architecture* practice) | Architecture patterns                       |
 | SLSA                                            | Code provenance and traceability     |

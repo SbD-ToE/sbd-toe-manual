@@ -91,20 +91,20 @@ O que o Manual cobre, as lacunas que declara e o que fica fora de âmbito, obrig
 **DORA Art. 8–15** - Implementar controlos técnicos e operacionais
 
 #### 3.1 Threat modeling, requisitos e arquitetura {#31-threat-modeling-requisitos-e-arquitetura}
-- **O que:** ligar risco, ameaças, requisitos e decisões arquiteturais
+- **O quê:** ligar risco, ameaças, requisitos e decisões arquiteturais
 - **Como:** threat modeling proporcional; requisitos versionados; arquitetura segura
 - **Trilho:** risco → ameaça → requisito → controlo → evidência
 - **Referências:** [Cap. 02 - Requisitos](/sbd-toe/sbd-manual/requisitos-seguranca/intro), [Cap. 03 - Threat Modeling](/sbd-toe/sbd-manual/threat-modeling/intro), [Cap. 04 - Arquitetura Segura](/sbd-toe/sbd-manual/arquitetura-segura/intro)
 
 #### 3.2 Desenvolvimento, CI/CD, IaC e supply chain {#32-desenvolvimento-cicd-iac-e-supply-chain}
-- **O que:** endurecer a cadeia de entrega e a composição do software
+- **O quê:** endurecer a cadeia de entrega e a composição do software
 - **Como:** SAST/SCA; bloqueio de segredos; proveniência; validação pré-deploy; SBOM; scanning de IaC
 - **Trilho:** logs auditados, SBOM atualizado, findings, gates e exceções formais
 - **Referências:** [Cap. 05 - Dependências & SBOM](/sbd-toe/sbd-manual/dependencias-sbom-sca/intro), [Cap. 07 - CI/CD Seguro](/sbd-toe/sbd-manual/cicd-seguro/intro), [Cap. 08 - IaC](/sbd-toe/sbd-manual/iac-infraestrutura/intro), [Cap. 11 - Deploy Seguro](/sbd-toe/sbd-manual/deploy-seguro/intro)
 - 📄 **Template:** [Opções de Toolchain](../exemplo-playbook/exemplo-toolchain-options)
 
 #### 3.3 Monitorização, resposta, recuperação e aprendizagem {#33-monitorização-resposta-recuperação-e-aprendizagem}
-- **O que:** monitorizar, reagir, conter, recuperar e aprender com eventos e desvios
+- **O quê:** monitorizar, reagir, conter, recuperar e aprender com eventos e desvios
 - **Como:** logging estruturado; alertas com SLAs; rollback; runbooks; métricas; formação contínua
 - **Trilho:** evidência operacional, post-incident reviews, KPIs e reporting
 - **Recuperação:** cópias de segurança com restauro testado (OPS-016) e objetivos e procedimento de recuperação da aplicação (OPS-017); as capacidades redundantes e os testes de comutação são requisito acrescentado pelo contexto DORA (CTX-DORA-R01). Os planos de continuidade da entidade (art. 11.º) ficam fora do Manual.
@@ -117,20 +117,20 @@ O que o Manual cobre, as lacunas que declara e o que fica fora de âmbito, obrig
 **DORA Art. 17–23** - Gerir, classificar e reportar incidentes TIC
 
 #### 4.1 Monitorização centralizada {#41-monitorização-centralizada}
-- **O que:** logs centralizados de aplicações, infraestrutura e acessos
+- **O quê:** logs centralizados de aplicações, infraestrutura e acessos
 - **Retenção:** conforme política interna e enquadramento regulatório aplicável
 - **Proteção:** imutabilidade, integridade e rastreabilidade
 - **Referência:** [Cap. 12 - Monitorização e Operações](/sbd-toe/sbd-manual/monitorizacao-operacoes/intro)
 
 #### 4.2 Deteção, triagem e resposta {#42-deteção-triagem-e-resposta}
-- **O que:** identificar eventos, classificar por impacto e responder
+- **O quê:** identificar eventos, classificar por impacto e responder
 - **Escalação:** conforme criticidade e modelo de governação
 - **Documentação:** o quê, quando, ações, aprendizagem
 - **Referências:** [Cap. 12 - Monitorização e Operações](/sbd-toe/sbd-manual/monitorizacao-operacoes/intro), [Cap. 14 - Governança e Contratação](/sbd-toe/sbd-manual/governanca-contratacao/intro)
 - 📄 **Template:** [Relatório de Incidentes](../exemplo-playbook/exemplo-relatorio-incidentes)
 
 #### 4.3 Parametrização de reporte externo {#43-parametrização-de-reporte-externo}
-- **O que:** traduzir o processo interno em `initial`, `intermediate` e `final report`, nos prazos fixados pelas RTS (Reg. Delegado (UE) 2025/301, art. 5.º: notificação inicial ≤ 4 h após a classificação como severo e ≤ 24 h após o conhecimento; relatório intercalar ≤ 72 h após a notificação inicial; relatório final ≤ 1 mês após o último relatório intercalar) e informar os clientes afetados sem demora indevida (art. 19.º, n.º 3)
+- **O quê:** traduzir o processo interno em `initial`, `intermediate` e `final report`, nos prazos fixados pelas RTS (Reg. Delegado (UE) 2025/301, art. 5.º: notificação inicial ≤ 4 h após a classificação como severo e ≤ 24 h após o conhecimento; relatório intercalar ≤ 72 h após a notificação inicial; relatório final ≤ 1 mês após o último relatório intercalar) e informar os clientes afetados sem demora indevida (art. 19.º, n.º 3)
 - **Como:** partir dos dados de impacto (Política 32 §4.3), classificar com os critérios do art. 18.º e os limiares do Reg. Delegado (UE) 2024/1772, com avaliação mensal dos recorrentes (CTX-DORA-R02), e usar o conteúdo da Política 32 §6.1 (modelos do Reg. de Execução (UE) 2025/302)
 - **Boundary:** a submissão, os canais e a relação com a autoridade competente ficam fora do âmbito do Manual
 - **Referências:** [Cap. 12 - Monitorização e Operações](/sbd-toe/sbd-manual/monitorizacao-operacoes/intro), [Cap. 14 - Governança e Contratação](/sbd-toe/sbd-manual/governanca-contratacao/intro)
@@ -147,13 +147,13 @@ O que o Manual cobre, as lacunas que declara e o que fica fora de âmbito, obrig
 - **Referência:** [Cap. 10 - Testes de Segurança](/sbd-toe/sbd-manual/testes-seguranca/intro)
 
 #### 5.2 Validação pré-deploy {#52-validação-pré-deploy}
-- **O que:** checklist de segurança antes de produção
+- **O quê:** checklist de segurança antes de produção
 - **Confirmação:** requisitos e evidência coerentes com o nível de risco
 - **Aprovação:** formal quando aplicável
 - **Referência:** [Cap. 11 - Deploy Seguro](/sbd-toe/sbd-manual/deploy-seguro/intro)
 
 #### 5.3 TLPT readiness e boundary regulatório {#53-tlpt-readiness-e-boundary-regulatório}
-- **O que:** preparar a base técnica para exercícios TLPT em entidades elegíveis
+- **O quê:** preparar a base técnica para exercícios TLPT em entidades elegíveis
 - **Base:** cenários de threat model, escopo, remediação e evidência
 - **Boundary:** elegibilidade, qualificação formal de testers e attestation pertencem à camada regulatória/compliance
 - **Referências:** [Cap. 10 - Testes de Segurança](/sbd-toe/sbd-manual/testes-seguranca/intro), [Cap. 11 - Deploy Seguro](/sbd-toe/sbd-manual/deploy-seguro/intro)
@@ -164,13 +164,13 @@ O que o Manual cobre, as lacunas que declara e o que fica fora de âmbito, obrig
 **DORA Art. 28–30** - Gerir risco de terceiros TIC
 
 #### 6.1 Fornecedores de componentes e supply chain de software {#61-fornecedores-de-componentes-e-supply-chain-de-software}
-- **O que:** SBOM + SCA
+- **O quê:** SBOM + SCA
 - **Como:** gerar SBOM; scan contínuo; atualizar dependências
 - **Trilho:** inventário, findings, correções e exceções
 - **Referência:** [Cap. 05 - Dependências & SBOM](/sbd-toe/sbd-manual/dependencias-sbom-sca/intro)
 
 #### 6.2 Fornecedores contratuais {#62-fornecedores-contratuais}
-- **O que:** contractors, outsourcing e parceiros com acesso ou responsabilidade técnica
+- **O quê:** contractors, outsourcing e parceiros com acesso ou responsabilidade técnica
 - **Ciclo de Vida:**
   - **Onboarding:** validação, formação SbD, sandbox
   - **Operação:** acesso controlado, revisão periódica
@@ -178,7 +178,7 @@ O que o Manual cobre, as lacunas que declara e o que fica fora de âmbito, obrig
 - **Referência:** [Cap. 14 - Governança e Contratação](/sbd-toe/sbd-manual/governanca-contratacao/intro)
 
 #### 6.3 Concentração e saída {#63-concentração-e-saída}
-- **O que:** avaliar concentração, dependências críticas e estratégia de saída
+- **O quê:** avaliar concentração, dependências críticas e estratégia de saída
 - **Como:** inventário, revalidação periódica, cláusulas contratuais e planos de transição
 - **Boundary:** o registo de informações (Reg. de Execução (UE) 2024/2956), a análise de concentração e as estratégias de saída da entidade ficam fora do âmbito do Manual (relação com o supervisor e continuidade do negócio); os planos de transição e de migração integral dos dados são lacuna declarada.
 - **Referências:** [Cap. 05 - Dependências & SBOM](/sbd-toe/sbd-manual/dependencias-sbom-sca/intro), [Cap. 14 - Governança e Contratação](/sbd-toe/sbd-manual/governanca-contratacao/intro)

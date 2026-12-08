@@ -1,23 +1,23 @@
 ---
 id: catalogo-requisitos-arquitetura
 title: Secure Architecture Requirements Catalogue
-description: Canonical catalogue of structural and design security requirements (ARC-001 to ARC-013), organised by risk level, with acceptance criteria for architecture reviews, ADRs and technical audits.
+description: Canonical catalogue of structural and design security requirements (ARC-001 to ARC-015), organised by risk level, with acceptance criteria for architecture reviews, ADRs and technical audits.
 requirement_class: dominio
 tags: [tipo:catalogo, classe:dominio, tema:arquitetura, ARC, rastreabilidade, L1, L2, L3, threat-modeling, zonas-de-confianca, ADR, auditoria]
 sidebar_position: 1
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/04-arquitetura-segura/addon/01-catalogo-requisitos.md
-  source_sha256: 13053e45a7afe4508485cc229b62d0ed529b7ed1bc474ced91661ff6a24b6d03
-  source_commit: 4f2546416206eca7f725f6aa11413bd5cbd8e8b8
-  target_sha256: 3d691533871046f80d0ee4b6cf93643c584b7d5413b8c38996f01c900047cd5d
+  source_sha256: 65434100f1ff2ca9fdb95392ef3c11efcf87a93eb09425d7d22058da5c82696f
+  source_commit: d5cbd17fd83969803e4043c36821057f6dbbca29
+  target_sha256: 6e87844589fa1222e29fb755fa4acc7b741b9f5749b4995b9d90dfd0e185994b
   engine: claude-opus-5-5
-  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, chapter_role, cycle_iteration, eu_ai_high_risk_system, eu_ai_human_oversight, eu_ai_system, instrument, llm, mapping, papel_suporte, plain_rag, practitioner_manual, provenance, requirement_runtime, risk_level, sbdtoe_sbd, slug_threat_modeling, traceability, validation_evaluation]
   glossary_sha256: abbfd4c2c11f7c17e0e816534e33bb8d952fcefaf26b70bc58b26e69ba06cc73
-  translated_at: 2026-12-07T13:20:35Z
-  stamped_at: 2026-12-07T13:20:35Z
+  translated_at: 2026-12-08T12:45:33Z
+  stamped_at: 2026-12-08T12:45:33Z
   reviewed_by: null
 ---
 
@@ -85,10 +85,10 @@ Requirements that guarantee that the system is designed, documented and reviewed
 
 ### Detailed note — ARC-014 {#arc-014}
 
-AI/ML components introduce three classes of trust boundaries that do not exist in traditional architectures — (1) a **training-time boundary** between external datasets and the training pipeline (target of data poisoning); (2) an **inference-time boundary** between user input and the model's context (target of direct and indirect prompt injection); (3) an **agentic boundary** between the model's output and the tool invocations executed (target of exfiltration via AI agent tools, `AML.T0086`). The architecture must mark these boundaries explicitly in DFDs and define boundary controls proportional to risk. The associated threat modelling analysis uses MITRE ATLAS as a catalogue complementary to STRIDE (see Ch. 03 — [AI/ML Methodologies](../../threat-modeling/addon/metodologias-e-ferramentas#ai-ml)).
+AI/ML components introduce three classes of trust boundaries that do not exist in traditional architectures: (1) a **training-time boundary** between external datasets and the training pipeline (target of data poisoning); (2) an **inference-time boundary** between user input and the model's context (target of direct and indirect prompt injection); (3) an **agentic boundary** between the model's output and the tool invocations executed (target of exfiltration via AI agent tools, `AML.T0086`). The architecture must mark these boundaries explicitly in DFDs and define boundary controls proportional to risk. The associated threat modelling analysis uses MITRE ATLAS as a catalogue complementary to STRIDE (see Ch. 03 — [AI/ML Methodologies](../../threat-modeling/addon/metodologias-e-ferramentas#ai-ml)).
 ### Detailed note — ARC-015 {#arc-015}
 
-ARC-014 covers *AI/ML components in general*; ARC-015 specialises in the case where those components **execute actions** with an effect on external systems via *tool invocation*. The difference matters because the attack surface is no longer just the model and comes to include the closed set of *tools* the agent can invoke, the identity with which it operates and the `agentic → tool` boundary (see Ch. 03 — [Agentic playbook](../../threat-modeling/addon/metodologias-e-ferramentas#playbook-agentic)). The alignment with Zero Trust (NIST SP 800-207) is direct: the agent is one more non-human *principal* subject to the same principles of ephemeral identity, minimum *scope* and continuous audit applied to traditional *workload identities*. At A2+ an *intent declaration* and a *kill-switch* are additionally required — not as cosmetic controls, but as mechanisms that make visible and reversible what the agent has done in the real world.
+ARC-014 covers *AI/ML components in general*; ARC-015 specialises in the case where those components **execute actions** with an effect on external systems via *tool invocation*. The difference matters because the attack surface includes, besides the model, the closed set of *tools* the agent can invoke, the identity with which it operates and the `agentic → tool` boundary (see Ch. 03 — [Agentic playbook](../../threat-modeling/addon/metodologias-e-ferramentas#playbook-agentic)). The alignment with Zero Trust (NIST SP 800-207) is direct: the agent is one more non-human *principal* subject to the same principles of ephemeral identity, minimum *scope* and continuous audit applied to traditional *workload identities*. At A2+ the *intent declaration* and the *kill-switch* are also required, the mechanisms that make visible and reversible what the agent has done in the real world.
 
 ---
 

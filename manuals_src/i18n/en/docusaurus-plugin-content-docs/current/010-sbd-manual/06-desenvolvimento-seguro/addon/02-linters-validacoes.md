@@ -7,25 +7,23 @@ tags: [linters, validação, IDE, pre-commit, segurança, automação]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/06-desenvolvimento-seguro/addon/02-linters-validacoes.md
-  source_sha256: 3c0e9f5a416c32639a5507c16e125d8791d17d21684da83c6595695b6b9e262d
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
-  target_sha256: 71a7e049ad2bbf095370c54e927266a73a0fe2c34b1baf344dc36d2a18ef5805
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
+  source_sha256: 9922e1a363294e7f02f24edd3b9376f4a248c226f7759ae942dcb9d7458bb410
+  source_commit: e85d42be15ef0d0cdba7a2f557e7e72ce3fa28d6
+  target_sha256: 9a5982d761ce334f7addf4ed0b5a503339343c6ab1167b93d86fa317019cedae
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, maturity, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: d6fd123727140f4710eefd1ab5924aaabb3aa7d12935c557fd42fd5cf4f37337
-  translated_at: 2026-09-26T08:57:09Z
-  stamped_at: 2026-09-26T18:34:01Z
+  translated_at: 2026-12-08T12:46:03Z
+  stamped_at: 2026-12-08T12:46:03Z
   reviewed_by: null
 ---
 
 # Linters and Local Security Validations
 
-> 💡 **Practical note**:  
-> Most modern languages and frameworks already have **configurable linters and validators** (such as ESLint, Pylint, RuboCop, etc.), many of which include **basic security rules by default**.  
-> Tools such as **Semgrep**, **SonarLint** or IDEs such as VSCode and IntelliJ also allow custom policies to be applied.  
-> Adopting them reinforces security even before the commit and prevents bad practices from spreading to the main repository.
+> 💡 Practical note:  
+> Most languages and frameworks have configurable linters and validators, many with basic security rules by default, and IDEs allow custom rules to be applied. Used before the commit, they prevent bad practices from reaching the main repository.
 
 ---
 
@@ -38,15 +36,13 @@ translation:
 
 ---
 
-This document defines the minimum requirements for **local validation and security linting** that must be present in any active project.
-
-Consistent application of these validations **significantly reduces the introduction of trivial security errors** and improves the traceability of fixes.
+This document defines the minimum requirements for local validation and security linting that must be present in any active project. Consistent application of these validations reduces the introduction of trivial security errors and improves the traceability of fixes.
 
 ---
 
 ## 👥 Who should apply it {#-quem-deve-aplicar}
 
-- **All developers** while writing code.
+- **Developers**, while writing code.
 - **Technical leads** when configuring the repository and pipelines.
 - **PR reviewers**, ensuring that the linters have been run and passed.
 
@@ -118,5 +114,4 @@ Consistent application of these validations **significantly reduces the introduc
 
 ---
 
-> 📌 The absence of linting, or running it only optionally, is one of the clearest signs of low technical maturity and latent risk.  
-> These practices must be **mandatory, verified and auditable per project**.
+> 📌 Missing or optional linting is a sign of low technical maturity and latent risk. These practices must be mandatory, verified and auditable in every project.

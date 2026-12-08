@@ -7,16 +7,16 @@ tags: [kpi, metricas, ARC, arquitectura, threat-model, L1, L2, L3]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/04-arquitetura-segura/addon/10-kpis-metricas.md
-  source_sha256: 393e75183cbbaba85957eb68f1dba988ae4b091eac2d5ba8269ceb6243f7e95f
-  source_commit: 0866ff96fdef02aa75e70c17c9ea0a919e437310
-  target_sha256: 7187129e5f798385386aadefbd665e85077d224714b4d522fbc8e78ce0364fa7
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
-  glossary_keys: [avaliacao, cycle_iteration, framework_source_corpus, layer, lifecycle_phase, mapping, maturity, requirement_runtime, risk_level, sbdtoe_sbd, traceability, transversal, travessia_generica, travessia_relacao, validation_evaluation, verificacao_check, verification_taxonomy]
-  glossary_sha256: f4ac3ff7bc6d441d6e427e6dd70030963b1b898b83952119e728a292bd8ba189
-  translated_at: 2026-09-26T12:48:42Z
-  stamped_at: 2026-09-26T18:33:37Z
+  source_sha256: 3b6fb93e9ab07b4c2bb01f7fea0d4a6f02c332fc5fa08a7891e4cc6007c88bf5
+  source_commit: d5cbd17fd83969803e4043c36821057f6dbbca29
+  target_sha256: 83b9840c68f5f2a97a0cb9184f3d9ca1911aacdca3eb58361cfd2637cadd61af
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
+  glossary_keys: [avaliacao, cycle_iteration, framework_source_corpus, layer, lifecycle_phase, mapping, maturity, practitioner_manual, requirement_runtime, risk_level, sbdtoe_sbd, traceability, transversal, travessia_generica, travessia_relacao, validation_evaluation, verificacao_check, verification_taxonomy]
+  glossary_sha256: 8891483e094549a32d04ef8afc1a454263182d48eb19785bbd2b8debb86af39c
+  translated_at: 2026-12-08T12:45:39Z
+  stamped_at: 2026-12-08T12:45:39Z
   reviewed_by: null
 ---
 
@@ -26,9 +26,9 @@ translation:
 
 ## Scope and purpose {#âmbito-e-propósito}
 
-The indicators of this domain assess the **effective application of security architecture decisions and controls** throughout the lifecycle of applications. Architecture is a predominantly qualitative domain - what is measured is not the code produced, but the existence, currency and traceability of structural security decisions.
+The indicators of this domain assess the **effective application of security architecture decisions and controls** throughout the lifecycle of applications. Architecture is a predominantly qualitative domain, in which what is measured is the existence, currency and traceability of structural security decisions, and not the code produced.
 
-An architecturally secure system is not merely one that implements the correct controls. It is one that demonstrates **why** it implements them, **who** decided on them, and **what happens** when the premises change. Those elements are observable and auditable.
+An architecturally secure system implements the correct controls and demonstrates why it implements them, who decided on them and what happens when the premises change, elements that are observable and auditable.
 
 The ARC indicators feed the cross-cutting dimensions **T-01 (Control coverage)**, **T-04 (Ownership)** and **T-06 (SbD-ToE maturity)**.
 
@@ -52,6 +52,8 @@ See `kpis-governanca.md` - section "Portfolio foundation" - for the SbD-ToE adop
 
 Thresholds are cumulative: L3 includes all the obligations of L1 and L2.
 
+The target values of the indicators in this addon are the Manual's choice: they do not come from a standard, and an applicable regime or the organisation itself may set more demanding values.
+
 **Indicator types:**
 
 | Code | Meaning |
@@ -67,18 +69,20 @@ Thresholds are cumulative: L3 includes all the obligations of L1 and L2.
 
 | ID | Indicator | Type | L1 | L2 | L3 | Dim. T | Period |
 |----|-----------|:----:|:--:|:--:|:--:|:------:|---------|
-| ARC-K01 | % of applications with a threat model documented, reviewed and updated in the last assessment cycle | Q% | - | ≥ 80% | 100% | T-01 | Half-yearly / per major release |
-| ARC-K02 | % of security architecture decisions with an ADR recorded and traceable to a canonical ARC requirement | Q% | - | ≥ 70% | ≥ 95% | T-01 | Per release |
-| ARC-K03 | % of communication flows between distinct trust zones without encryption in transit (should tend to zero) | Q% ↓ | - | = 0% | = 0% | T-01 | Quarterly |
-| ARC-K04 | % of architecture reviews with formal AppSec participation before going into production | Q% | - | ≥ 80% | 100% | T-01, T-04 | Per release |
+| ARC-K01 | % of applications with a threat model documented, reviewed and updated in the last assessment cycle | Q% | - | 100% | 100% | T-01 | Annual (L2) / half-yearly (L3), and per major release |
+| ARC-K02 | % of security architecture decisions with an ADR recorded and traceable to a canonical ARC requirement | Q% | - | ≥ 70% (adoption target) | ≥ 95% (adoption target) | T-01 | Per release |
+| ARC-K03 | % of communication flows between distinct trust zones without encryption in transit (should tend to zero) | Q% ↓ | = 0% | = 0% | = 0% | T-01 | Quarterly |
+| ARC-K04 | % of architecture reviews with formal AppSec participation before going into production | Q% | - | 100% | 100% | T-01, T-04 | Per release |
 | ARC-K05 | Level of defence-in-depth implementation per application (multiple independent layers of control) | Ord | level 1 | level 2 | level 3 | T-06 | Annual |
-| ARC-K06 | % of critical components without documented and verified blast radius isolation | Q% ↓ | - | ≤ 20% | = 0% | T-01 | Half-yearly |
+| ARC-K06 | % of critical components without documented and verified blast radius isolation | Q% ↓ | - | ≤ 20% (adoption target) | = 0% | T-01 | Half-yearly |
+
+Indicators that measure a requirement mandatory at the level have a target of 100 % (or 0 % for descending indicators), that is, no deviation without a formal exception: `ARC-K01` (`ARC-005`), `ARC-K03` (`ARC-008`, `INT-003`) and `ARC-K04` (`ARC-003`). `ARC-K02` measures the link to canonical requirements, which goes beyond the decision record required by `ARC-004`, and `ARC-K06` measures the documentation of the *blast radius*, which goes beyond the isolation required by `ARC-006`; both remain adoption targets.
 
 ---
 
 ## Complementary definitions {#definições-complementares}
 
-**ARC-K01 - Threat model:** a threat model is considered "reviewed and updated" when it reflects the current architecture and has been subject to formal review after the last significant architectural change or within the maximum period defined by the domain's assessment cycle (half-yearly for L2; per major release for L3). Tool and format are free; the evidence is mandatory.
+**ARC-K01 - Threat model:** a threat model is considered "reviewed and updated" when it reflects the current architecture and has been subject to formal review after the last significant architectural change or within the maximum period of the cadence in Policy 08 §11 (annual or per major release at L2; half-yearly or per major release at L3). Tool and format are free; the evidence is mandatory.
 
 **ARC-K02 - Traceable ADR:** an ADR (Architecture Decision Record) is considered traceable if it identifies the ARC requirement it responds to, the owner of the decision, the date and the context that motivated it. ADRs without an associated requirement do not count towards this indicator.
 
@@ -108,7 +112,7 @@ Thresholds are cumulative: L3 includes all the obligations of L1 and L2.
 
 | Document | Relation |
 |-----------|---------|
-| `addon/01-catalogo-requisitos.md` | Requirements ARC-001..013 that underpin the indicators |
+| `addon/01-catalogo-requisitos.md` | Requirements ARC-001..015 that underpin the indicators |
 | `addon/06-rastreabilidade.md` | Threat→requirement→ADR→control→evidence traceability model |
 | `addon/03-excecoes.md` | Deviations from ARC controls require a formal exception |
 | Ch. 14 `kpis-governanca.md` | Cross-cutting dimensions T-01, T-04, T-06 |

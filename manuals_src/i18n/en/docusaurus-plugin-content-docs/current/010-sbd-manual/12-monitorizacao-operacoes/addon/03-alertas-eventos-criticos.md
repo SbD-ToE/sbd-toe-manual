@@ -7,22 +7,22 @@ tags: [alertas, eventos críticos, deteção, thresholds, severidade]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/12-monitorizacao-operacoes/addon/03-alertas-eventos-criticos.md
-  source_sha256: 4aa95e6cf59acd616e9109dc51390f29ae77229f71ec1cbbeb9a21747956d0a2
-  source_commit: 41e694f743ba76790374bbeb114bd85b8dbf540f
-  target_sha256: dddf5bc1dd6fb5cc573690c3358c8fa2ec0c51a2018b6ea3ee62b4a24d3d5cca
-  engine: claude-fable-5-2
-  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  source_sha256: fede75282a8a54aac633c34deb6cf8731ab8f291252bc0ee4bcca2d1cebf9135
+  source_commit: a644d0dbb11adb8e90a49f47e65c4ed87267e9c6
+  target_sha256: cc8acb159432433d733019d96d0478f92bf53a7a91dcdf9820a1585a01568ab1
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
-  glossary_keys: [framework_source_corpus, maturity, validation_evaluation]
-  glossary_sha256: de0bc8b70196d932730125694e6844b1cfe301c5e3aad75e9d1632a9a07826e5
-  translated_at: 2026-11-30T15:21:44Z
-  stamped_at: 2026-11-30T15:21:44Z
+  glossary_keys: [framework_source_corpus, validation_evaluation]
+  glossary_sha256: 50a174a1d791cc2b526c0428a83718d346059b055226ee6014b861f4b10a314d
+  translated_at: 2026-12-08T12:47:44Z
+  stamped_at: 2026-12-08T12:47:44Z
   reviewed_by: null
 ---
 
 # Alerts Based on Critical Events
 
-## 🌟 Objective {#-objetivo}
+## Objective {#-objetivo}
 
 Prescribe practices for the definition, activation and validation of **automatic alerts based on critical events**, with a focus on timely detection, reduction of false positives and effective integration with the response teams.
 
@@ -32,7 +32,7 @@ Prescribe practices for the definition, activation and validation of **automatic
 
 Critical alerts are **automatically generated notifications** based on event patterns that indicate anomalies, security failures or undesired behaviour - requiring human validation or an immediate response.
 
-> 🌟 A good alert is timely, actionable, and based on traceable and structured events.
+> A useful alert arrives in time, points to an action and is based on structured and traceable events.
 
 ---
 
@@ -106,7 +106,7 @@ Poorly calibrated alerts cause noise and discredit the system. Recommended pract
 | `02-logging-centralizado.md`       | Defines the source events for alert generation |
 | `06-correlacao-anomalias.md`       | Correlation of multiple events and domains       |
 | `05-monitorizacao-operacoes.md`     | Uses alerts as a response trigger         |
-| `08-matriz-controles-por-risco.md` | Sets out alert requirements by criticality      |
+| `00-catalogo-requisitos.md` | Alert requirements per level (`OPS-005`, `OPS-006`)      |
 
 ---
 
@@ -116,5 +116,3 @@ Poorly calibrated alerts cause noise and discredit the system. Recommended pract
 * Prioritise alerts linked to critical flows or sensitive data
 * Document all rules, parameters and validations
 * Integrate alerts into observability and response pipelines
-
-> 🔒 An effective alerting capability is one of the pillars of operational security maturity. It must evolve on the basis of feedback, real detection and incident response.

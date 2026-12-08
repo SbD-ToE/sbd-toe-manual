@@ -9,7 +9,7 @@ tags: [checklist, threat-modeling, validação, auditoria, rastreabilidade]
 
 # Checklist de Revisão Periódica - Threat Modeling
 
-Este checklist aplica-se a todas as aplicações com criticidade L2 ou L3, ou que envolvam fluxos sensíveis, exposições externas ou alterações de arquitetura relevantes.
+Este checklist aplica-se a todas as aplicações com criticidade L2 ou L3, ou que envolvam fluxos sensíveis, exposições externas ou alterações de arquitetura relevantes. Em L1, quando a aplicação trata dados pessoais, aplica-se a pergunta sobre LINDDUN, na forma leve, sobre os fluxos de dados pessoais (`THR-003`).
 
 Serve como instrumento de verificação binária e auditável da **adoção prática das prescrições do Capítulo 3 - Threat Modeling** (`THR-001` a `THR-008`), permitindo:
 

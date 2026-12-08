@@ -72,10 +72,10 @@ Pode ser adaptado por perfil, nível de risco ou capítulo do manual SbD-ToE, se
 
 | Documento                     | Relevância                                      |
 |-------------------------------|-------------------------------------------------|
-| `03-checklist-onboarding.md`  | Checklist onde este quiz pode ser referenciado |
-| `trilho-formativo.md`         | Indica quando e para quem aplicar o quiz       |
-| `90-catalogo-formativo.md`    | Lista tópicos que devem estar cobertos         |
+| [Checklist de Onboarding Técnico](/sbd-toe/sbd-manual/formacao-onboarding/addon/checklist-onboarding) | Checklist onde este quiz pode ser referenciado |
+| [Trilho de Formação por Nível de Risco](/sbd-toe/sbd-manual/formacao-onboarding/addon/trilho-formativo) | Indica quando e para quem aplicar o quiz |
+| [Catálogo de Formação por Perfil Técnico](/sbd-toe/sbd-manual/formacao-onboarding/addon/catalogo-formativo) | Lista tópicos que devem estar cobertos |
 
 ---
 
-> 🎯 Este template pode ser duplicado e adaptado por capítulo, função ou criticidade - garantindo rastreabilidade e alinhamento com o manual SbD-ToE.
+> Este template pode ser duplicado e adaptado por capítulo, função ou criticidade.

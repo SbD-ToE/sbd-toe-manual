@@ -8,10 +8,9 @@ sidebar_position: 30
 
 # Práticas Avançadas em Requisitos de Segurança
 
-Este anexo apresenta **práticas avançadas não obrigatórias** que podem ser adotadas por organizações com maior maturidade, exigência normativa (ex: PCI-DSS, ISO 26262, IEC 62443), ou necessidade de rastreabilidade e auditoria formal.
+Este anexo apresenta práticas avançadas não obrigatórias que podem ser adotadas por organizações com maior maturidade, exigência normativa (ex: PCI-DSS, ISO 26262, IEC 62443), ou necessidade de rastreabilidade e auditoria formal.
 
-> Estas recomendações **não substituem** os requisitos do catálogo SbD-ToE, nem são consideradas no cálculo de maturidade ou mitigação de ameaças.  
-> Servem como **extensão facultativa** para contextos críticos, e contribuem para o alinhamento com modelos como o **DSOMM** (Design & Development).
+> Estas recomendações complementam os requisitos do catálogo SbD-ToE, sem os substituir, e não entram no cálculo de maturidade nem de mitigação de ameaças. São uma extensão facultativa para contextos críticos e contribuem para o alinhamento com o DSOMM (Design & Development).
 
 ---
 
@@ -19,8 +18,8 @@ Este anexo apresenta **práticas avançadas não obrigatórias** que podem ser a
 
 > **Objetivo**: Permitir rastreabilidade contínua entre requisitos, código, testes e validações.
 
-- Usar ALM com suporte a rastreabilidade (ex: Codebeamer, Jama, Polarion, Jira + plugins)
-- Criar **ligações bidirecionais** entre requisitos e artefactos
+- Usar uma ferramenta de gestão do ciclo de vida (ALM) com suporte a rastreabilidade
+- Criar ligações bidirecionais entre requisitos e artefactos (a rastreabilidade bidirecional requisito → código já é obrigatória em L2 e L3 pela [Política 07 §4](/sbd-toe/assets/policies/policy-requisitos-seguranca#4-seleção-proporcional-de-requisitos); a prática avançada é automatizá-la e estendê-la a testes e validações)
 - Automatizar extração de coverage por requisito (ex: CI valida que cada requisito está coberto)
 
 ---
@@ -58,7 +57,7 @@ Feature: Autenticação multifator
 
 > **Objetivo**: Alinhar os requisitos com ameaças reais modeladas.
 
-- Ligar REQ-IDs a threats (ex: `VAL-002` mitiga [STRIDE] Input Validation)
+- Ligar REQ-IDs a threats (ex: `VAL-004`, sanitização contra injeções, mitiga ameaças STRIDE de *Tampering*)
 - Justificar requisitos com outputs de modelos (ex: DFDs, IriusRisk)
 - Usar marcações automatizadas com ferramentas como ThreatSpec ou Diagrams as Code
 
@@ -103,19 +102,6 @@ Feature: Autenticação multifator
 
 ---
 
-## ✅ Considerações Finais {#-considerações-finais}
-
-Estas práticas **não são obrigatórias**, mas recomendadas quando:
-
-- A organização está sujeita a certificações formais
-- A criticidade exige rastreabilidade total
-- Existem equipas grandes e multidisciplinares
-- É necessário suportar auditorias de terceiros
-
-> 📌 Este anexo pode ser estendido com exemplos reais e scripts de rastreabilidade automática.
-
----
-
 ## 🤖 8. Requisitos como Código (Policy as Code) {#-8-requisitos-como-código-policy-as-code}
 
 > **Objetivo**: Representar requisitos em formato estruturado e aplicável automaticamente.
@@ -136,7 +122,7 @@ permitir {
 }
 ```
 
-> 📍 Esta prática responde diretamente ao **DSOMM - Policy as Code**.
+> Esta prática corresponde ao DSOMM (Policy as Code).
 
 ---
 
@@ -145,7 +131,19 @@ permitir {
 > **Objetivo**: Traduzir princípios de arquitetura em requisitos verificáveis.
 
 - Mapear REQ-IDs para princípios como *Least Privilege*, *Fail Safe Defaults*
-- Criar "Design Guidelines to REQ" mappings
+- Mapear as guidelines de design para REQ-IDs
 - Garantir que decisões de arquitetura resultam em requisitos rastreáveis
 
-> 🧐 Esta prática reforça o alinhamento com o **DSOMM - Design & Development**.
+> Esta prática reforça o alinhamento com o DSOMM (Design & Development).
+
+---
+
+## ✅ Considerações Finais {#-considerações-finais}
+
+Fora dos pontos em que coincidem com uma obrigação do nível (como a rastreabilidade bidirecional em L2 e L3), estas práticas são recomendadas, sem serem obrigatórias, quando:
+
+- A organização está sujeita a certificações formais
+- A criticidade exige rastreabilidade total
+- Existem equipas grandes e multidisciplinares
+- É necessário suportar auditorias de terceiros
+

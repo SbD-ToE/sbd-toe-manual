@@ -11,9 +11,9 @@ sidebar_position: 9
 
 ## 1. Objetivo {#1-objetivo}
 
-Esta política define os requisitos para a aplicação sistemática de **arquitetura segura** ao longo do ciclo de vida de aplicações classificadas como L2 ou L3.
+Esta política define os requisitos para a aplicação sistemática de **arquitetura segura** ao longo do ciclo de vida de aplicações classificadas como L2 ou L3, e a baseline simplificada que se exige em L1 (§2).
 
-Arquitetura segura não é um documento - é um conjunto de decisões técnicas deliberadas, documentadas, aprovadas e mantidas atualizadas. Sem uma baseline arquitetural explícita, os controlos aplicados carecem de fundamento estrutural, os riscos de design passam despercebidos, e a rastreabilidade entre ameaças, requisitos e implementação torna-se impossível.
+A arquitetura segura é um conjunto de decisões técnicas documentadas, aprovadas e mantidas atualizadas. Sem uma baseline arquitetural explícita, os controlos aplicados ficam sem fundamento estrutural, os riscos de design passam despercebidos e deixa de ser possível rastrear a relação entre ameaças, requisitos e implementação.
 
 O objetivo desta política é garantir que:
 
@@ -29,7 +29,7 @@ O objetivo desta política é garantir que:
 
 | Nível | Obrigatoriedade |
 |---|---|
-| L1 | Opcional; recomendado para sistemas com exposição externa ou lógica crítica |
+| L1 | Obrigatório na forma simplificada: zonas de confiança, exposição, fronteiras e diagrama, numa ficha de solução simplificada; o resto da política é recomendado para sistemas com exposição externa ou lógica crítica |
 | L2 | Obrigatório; baseline, ADRs e revisão de trust boundaries |
 | L3 | Obrigatório; com revisão independente, aprovação formal e gate no pipeline |
 
@@ -56,21 +56,21 @@ A baseline organizacional de arquitetura segura deve incorporar os seguintes pri
 
 ### 4.1 Arranque de projeto ou épico significativo {#41-arranque-de-projeto-ou-épico-significativo}
 
-No arranque de cada projeto L2/L3 (ou de um épico estrutural relevante), deve ser produzido e aprovado o seguinte conjunto mínimo de artefactos:
+No arranque de cada projeto (ou de um épico estrutural relevante), deve ser produzido e aprovado o seguinte conjunto mínimo de artefactos; em L1, na forma simplificada do §2:
 
 | Artefacto | Conteúdo mínimo | Obrigatoriedade |
 |---|---|---|
 | `principios-arquitetura.md` | Princípios aplicáveis, desvios justificados, versão e aprovação | L2/L3 |
-| `solution-architecture.md` | Trust boundaries, fluxos de dados, exposição externa, controlos arquiteturais, ligação a requisitos e ameaças | L2/L3 |
-| `trust-boundaries.md` | Inventário de trust boundaries, fluxos entre zonas, controlos por fronteira | L2/L3 |
+| `solution-architecture.md` | Trust boundaries, fluxos de dados, exposição externa, controlos arquiteturais, ligação a requisitos e ameaças | L1 (ficha simplificada), L2/L3 |
+| `trust-boundaries.md` | Inventário de trust boundaries, fluxos entre zonas, controlos por fronteira | L1, L2/L3 |
 
 ### 4.2 Conteúdo mínimo da ficha de solução {#42-conteúdo-mínimo-da-ficha-de-solução}
 
 - [ ] Trust boundaries e fluxos de dados (incluindo telemetria, logs e métricas) identificados
 - [ ] Exposição externa justificada e minimizada
 - [ ] Controlos arquiteturais explícitos por componente ou zona
-- [ ] Ligação a requisitos de segurança aplicáveis (`REQ-*`)
-- [ ] Ligação ao modelo de ameaças (`threat-model-*`) quando disponível
+- [ ] Ligação a requisitos de segurança aplicáveis (IDs canónicos do catálogo ou tags `SEC-Lx-*`)
+- [ ] Ligação ao modelo de ameaças (versão referenciada) quando disponível
 - [ ] Versão, data e responsável pela elaboração
 - [ ] Aprovação formal registada
 
@@ -138,7 +138,7 @@ Sempre que é adicionada uma nova integração externa ou uma nova fronteira de 
 
 ## 7. Atualização por alteração arquitetural {#7-atualização-por-alteração-arquitetural}
 
-O documento de arquitetura deve ser atualizado **antes da promoção a produção** sempre que ocorra uma alteração significativa:
+O documento de arquitetura deve ser atualizado antes da promoção a produção sempre que ocorra uma alteração significativa:
 
 - [ ] Alteração significativa identificada e documentada em `architecture-update.md`
 - [ ] Artefactos afetados (`solution-architecture.md`, `trust-boundaries.md`) atualizados
@@ -148,7 +148,7 @@ O documento de arquitetura deve ser atualizado **antes da promoção a produçã
 - [ ] Ligação ao commit ou PR que originou a alteração
 
 :::warning
-Alterações arquiteturais não refletidas na documentação e no modelo de ameaças são tratadas como desvio a esta política. O pipeline CI/CD deve verificar a consistência entre alterações de código relevantes e a atualização dos artefactos de arquitetura em L2/L3.
+Alterações arquiteturais não refletidas na documentação e no modelo de ameaças são tratadas como desvio a esta política. O pipeline CI/CD deve verificar a consistência entre alterações de código relevantes e a atualização dos artefactos de arquitetura em L2/L3 (§11): em L2 a verificação gera um alerta e a obrigação de revisão; em L3 bloqueia.
 :::
 
 ---
@@ -201,7 +201,7 @@ Arquitetura segura e threat modeling estão sincronizados de forma bidirecional:
 |---|---|---|---|
 | Verificação de existência de `solution-architecture.md` | Não aplicável | Recomendado | Obrigatório |
 | Verificação de ADR para PRs com impacto arquitetural | Não aplicável | Recomendado | Obrigatório |
-| Bloqueio se arquitetura desatualizada sem justificação aprovada | Não aplicável | Recomendado | Obrigatório |
+| Arquitetura desatualizada sem justificação aprovada | Não aplicável | Alerta e obrigação de revisão (não bloqueia) | Bloqueio |
 
 A configuração do gate deve ser feita pelo DevOps/SRE, em coordenação com AppSec Engineer, e calibrada de forma a não bloquear alterações que não têm impacto arquitetural relevante.
 
@@ -212,12 +212,12 @@ A configuração do gate deve ser feita pelo DevOps/SRE, em coordenação com Ap
 | Requisito | L1 | L2 | L3 |
 |---|---|---|---|
 | Baseline de arquitetura documentada | Obrigatório | Obrigatório | Obrigatório |
-| `solution-architecture.md` aprovado | Recomendado | Obrigatório | Obrigatório |
+| `solution-architecture.md` aprovado | Obrigatório (ficha simplificada) | Obrigatório | Obrigatório |
 | ADR para decisões com impacto de segurança | Opcional | Obrigatório | Obrigatório |
 | Inventário de trust boundaries | Obrigatório | Obrigatório | Obrigatório |
 | `integration-review.md` por nova integração | Recomendado | Obrigatório | Obrigatório |
 | Revisão independente | Não aplicável | Recomendado | Obrigatório |
-| Gate de consistência no pipeline CI/CD | Não aplicável | Recomendado | Obrigatório |
+| Gate de consistência no pipeline CI/CD | Não aplicável | Obrigatório (não bloqueante: alerta e obrigação de revisão) | Obrigatório (bloqueante) |
 | Catálogo de padrões reutilizável | Opcional | Obrigatório | Obrigatório |
 
 ---
@@ -236,7 +236,7 @@ A configuração do gate deve ser feita pelo DevOps/SRE, em coordenação com Ap
 
 ## 14. Revisão e auditoria desta política {#14-revisão-e-auditoria-desta-política}
 
-Esta política deve ser **revista anualmente** ou após qualquer um dos seguintes eventos:
+Esta política deve ser revista anualmente ou após qualquer um dos seguintes eventos:
 
 - Incidente com origem em decisão arquitetural não documentada ou não aprovada
 - Alteração significativa dos princípios de referência da organização
@@ -250,7 +250,7 @@ Esta política deve ser **revista anualmente** ou após qualquer um dos seguinte
 |---|---|
 | SbD-ToE Cap. 04 - Arquitetura Segura | Princípios, user stories, artefactos, aplicação no ciclo de vida |
 | SbD-ToE Cap. 03 - Threat Modeling | Sincronização DFD ↔ trust boundaries ↔ modelo de ameaças |
-| SbD-ToE Cap. 02 - Requisitos de Segurança | Ligação ADR e solução → requisitos (`REQ-*`) |
+| SbD-ToE Cap. 02 - Requisitos de Segurança | Ligação ADR e solução → requisitos (IDs canónicos ou tags `SEC-Lx-*`) |
 | SbD-ToE Cap. 07 - CI/CD Seguro | Gate de consistência arquitetural no pipeline |
 | NIST SP 800-160 | Systems Security Engineering - integração de segurança no design |
 | NIST SP 800-207 | Zero Trust Architecture |

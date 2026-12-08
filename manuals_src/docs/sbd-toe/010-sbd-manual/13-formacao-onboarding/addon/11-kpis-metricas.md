@@ -61,7 +61,7 @@ Os thresholds são cumulativos: L3 inclui todas as obrigações de L1 e L2.
 | TRN-K04 | % conteúdos de formação actualizados após alteração significativa do catálogo de requisitos ou do modelo de ameaças | Q% | ≥ 80% | 100% | 100% | T-04 | Por alteração |
 | TRN-K05 | # incidentes de segurança com causa raiz atribuída a lacuna de formação identificada e não endereçada | Q# ↓ | = 0 | = 0 | = 0 | T-04 | Por incidente |
 | TRN-K06 | % PRs/commits em sistemas L2/L3 que repetem padrões de segurança identificados em formação (proxy de absorção) | Q% | - | ≥ 75% | ≥ 90% | T-04 | Trimestral |
-| TRN-K07 | % equipas com pelo menos um Security Champion activo e com formação válida (≤ 12 meses) | Q% | - | ≥ 80% | 100% | T-04 | Trimestral |
+| TRN-K07 | % equipas com pelo menos um Security Champion activo e com formação válida (≤ 12 meses) | Q% | - | - | 100% | T-04 | Trimestral |
 
 ---
 
@@ -79,7 +79,7 @@ Os thresholds são cumulativos: L3 inclui todas as obrigações de L1 e L2.
 
 **TRN-K06 - Absorção de padrões (proxy):** este indicador mede a proporção de PRs/commits que seguem os padrões de código seguro identificados como prioritários na formação (ex: não usar funções de criptografia deprecated, não construir queries com concatenação, não hardcode de segredos). A medição requer definição prévia dos padrões mensuráveis por scanner de código.
 
-**TRN-K07 - Security Champion activo:** considera-se activo um champion que: (a) tem formação válida (≤ 12 meses); (b) participou em pelo menos uma actividade de security review ou awareness nos últimos 90 dias; (c) é o ponto de contacto conhecido pela equipa para questões de segurança. Designação formal sem actividade não satisfaz este critério.
+**TRN-K07 - Security Champion activo:** considera-se activo um champion que: (a) tem formação válida (≤ 12 meses); (b) participou em pelo menos uma actividade de security review ou awareness nos últimos 90 dias; (c) é o ponto de contacto conhecido pela equipa para questões de segurança. Designação formal sem actividade não satisfaz este critério. O indicador tem meta só em L3, onde o programa é obrigatório (`TRN-008`); em L2, onde é recomendado, pode ser acompanhado sem meta.
 
 ---
 

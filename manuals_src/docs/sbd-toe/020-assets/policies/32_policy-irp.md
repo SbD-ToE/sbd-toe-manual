@@ -13,7 +13,7 @@ sidebar_position: 32
 
 Esta política define os requisitos para a **integração entre os sistemas de monitorização de segurança e o processo formal de resposta a incidentes (IRP)** da organização.
 
-A detecção de um incidente de segurança só tem valor operacional quando conduz a uma resposta estruturada. Alertas sem playbooks associados tornam-se decisões ad-hoc sob pressão - precisamente quando as decisões mais importantes precisam de ser as mais rápidas e correctas. O IRP transforma a detecção em resposta: define quem faz o quê, em que ordem, com que autoridade e com que evidência.
+A detecção de um incidente de segurança só tem valor operacional quando conduz a uma resposta estruturada. Sem playbooks associados, os alertas obrigam a decisões ad-hoc sob pressão, no momento em que as decisões mais importantes têm de ser rápidas e correctas. O IRP liga a detecção à resposta, definindo quem faz o quê, por que ordem, com que autoridade e com que evidência.
 
 O objetivo desta política é garantir que:
 
@@ -52,7 +52,7 @@ O IRP é activado formalmente quando um alerta ou evento de segurança é confir
 | Vulnerabilidade crítica em produção | CVE Critical com exploit activo em sistema exposto | Activação preventiva |
 | Mecanismo criptográfico comprometido | Algoritmo ou modo em uso partido por criptoanálise pública; falha numa biblioteca criptográfica em uso que expõe chaves ou permite forjar; gerador de valores aleatórios fraco | Imediata se há exploração conhecida; activação preventiva nos outros casos |
 
-Um alerta não confirmado não activa o IRP formalmente - activa a fase de triagem. A activação formal ocorre após confirmação.
+Um alerta não confirmado activa a fase de triagem, e não o IRP formal. A activação formal ocorre após confirmação.
 
 ---
 
@@ -70,7 +70,7 @@ Um alerta não confirmado não activa o IRP formalmente - activa a fase de triag
 
 - [ ] Acções de contenção imediata executadas (isolamento de sistema, revogação de credencial, bloqueio de IP)
 - [ ] Contenção documentada com timestamp e identidade do executor
-- [ ] Sem destruição de evidências durante contenção (preserve first, contain second quando possível)
+- [ ] Sem destruição de evidências durante a contenção (preservar primeiro e conter depois, quando possível)
 - [ ] Comunicação interna ao Tech Lead, AppSec Engineer e GRC
 
 ### 4.3 Investigação {#43-investigação}
@@ -164,7 +164,7 @@ Alguns incidentes requerem notificação a autoridades regulatórias dentro de p
 | CSA - Art. 56, n.º 8 | Vulnerabilidade ou irregularidade detetada depois da certificação que possa afetar a conformidade de um produto com certificado europeu de cibersegurança | Ao organismo emissor do certificado (ou à autoridade que o emitiu) |
 
 :::warning
-A determinação de se um incidente é notificável deve ser feita pelo GRC/Compliance com o apoio do Encarregado de Proteção de Dados (EPD/DPO) quando aplicável. Os prazos contam-se a partir do conhecimento do incidente ou da violação - não da identificação da causa raiz -, salvo nas etapas que a lei ancora noutro momento: o relatório final NIS2 conta da notificação de incidente; o relatório final CRA de uma vulnerabilidade conta da disponibilização da medida corretiva ou de atenuação. No DORA, o prazo de 4 h conta da classificação do incidente como de caráter severo (com o limite de 24 h a contar do conhecimento) e o de 72 h conta da notificação inicial (Reg. Delegado (UE) 2025/301, art. 5.º).
+A determinação de se um incidente é notificável deve ser feita pelo GRC/Compliance com o apoio do Encarregado de Proteção de Dados (EPD/DPO) quando aplicável. Os prazos contam-se a partir do conhecimento do incidente ou da violação (e não da identificação da causa raiz), salvo nas etapas que a lei ancora noutro momento: o relatório final NIS2 conta da notificação de incidente; o relatório final CRA de uma vulnerabilidade conta da disponibilização da medida corretiva ou de atenuação. No DORA, o prazo de 4 h conta da classificação do incidente como de caráter severo (com o limite de 24 h a contar do conhecimento) e o de 72 h conta da notificação inicial (Reg. Delegado (UE) 2025/301, art. 5.º).
 :::
 
 **Retenção dos registos de incidentes.** A timeline, o post-mortem e as notificações enviadas conservam-se por 1 ano em L1 e L2 e por 3 anos em L3 (escolha do Manual; ver a [Política 06 §10](/sbd-toe/assets/policies/policy-rastreabilidade#10-prazos-de-retenção-mínimos)). No DORA, o período é definido pela entidade (Reg. Delegado (UE) 2024/1774, art. 22.º, al. d)).
@@ -188,7 +188,7 @@ O registo do incidente (secção 4.3) recolhe os dados de impacto; o critério d
 - [ ] Canal dedicado ao incidente (sem ruído de outros canais)
 - [ ] Incident Commander responsável pela comunicação interna e externa
 - [ ] Actualizações regulares ao management em incidentes P1 (ex: a cada 30 minutos)
-- [ ] Comunicação a utilizadores afectados quando aplicável - honesta e sem comprometer a investigação
+- [ ] Comunicação a utilizadores afectados quando aplicável, de forma honesta e sem comprometer a investigação
 - [ ] Sem comunicação pública não autorizada por membros da equipa técnica
 
 ---
@@ -197,7 +197,7 @@ O registo do incidente (secção 4.3) recolhe os dados de impacto; o critério d
 
 | Nível | Cadência | Tipo de teste |
 |---|---|---|
-| L1 | Anual | Revisão tabletop (discussão de cenário) |
+| L1 | Anual (recomendado; `OPS-007` aplica-se a partir de L2) | Revisão tabletop (discussão de cenário) |
 | L2 | Semestral | Tabletop + simulação de playbook |
 | L3 | Semestral | War room com simulação activa; validação de escalonamento e notificação |
 
@@ -219,7 +219,7 @@ Os resultados dos testes devem ser documentados e as lacunas identificadas devem
 
 ## 10. Revisão e auditoria desta política {#10-revisão-e-auditoria-desta-política}
 
-Esta política deve ser **revista anualmente** ou após qualquer um dos seguintes eventos:
+Esta política deve ser revista anualmente ou após qualquer um dos seguintes eventos:
 
 - Incidente real que revelou lacunas no IRP
 - Alteração regulatória que modifique os prazos ou requisitos de notificação

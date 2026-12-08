@@ -7,29 +7,28 @@ tags: [opa, kyverno, policies, enforcement, kubernetes, runtime, containers]
 
 # Enforcement Técnico de Políticas no Runtime com OPA e Kyverno
 
-## 🌟 Objetivo {#-objetivo}
+## Objetivo {#-objetivo}
 
-Garantir que *containers* **que não cumprem requisitos mínimos de segurança definidos pela organização não podem ser executados**, através de mecanismos formais e automáticos de enforcement, nomeadamente em **Kubernetes e pipelines CI/CD**.
+Garantir que *containers* que não cumprem requisitos mínimos de segurança definidos pela organização não podem ser executados, através de mecanismos formais e automáticos de enforcement, nomeadamente em Kubernetes e pipelines CI/CD.
 
-As políticas descritas neste capítulo **não decidem se um container é aceitável**.  
-Elas **impedem execuções manifestamente não conformes**, fornecendo um **mecanismo técnico de bloqueio** que suporta - mas não substitui - a governação e a decisão humana.
+As políticas descritas neste capítulo não decidem se um container é aceitável. Impedem execuções manifestamente não conformes e dão um mecanismo técnico de bloqueio que apoia a governação e a decisão humana, sem as substituir.
 
-Este ficheiro define como usar OPA, Kyverno e mecanismos equivalentes **como guardrails técnicos**, não como autoridade de risco.
+Este ficheiro define como usar motores de *policy-as-code* (por exemplo, OPA ou Kyverno) como guardrails técnicos, sem lhes dar autoridade sobre o risco.
 
 ---
 
 ## 🧬 O que são políticas de execução (no modelo SbD-ToE) {#-o-que-são-políticas-de-execução-no-modelo-sbd-toe}
 
-As **políticas de execução** são regras formais avaliadas automaticamente no momento da criação de um workload. No modelo SbD-ToE, elas servem para:
+As políticas de execução são regras formais avaliadas automaticamente no momento da criação de um workload. No modelo SbD-ToE, elas servem para:
 
-- **Bloquear configurações inseguras conhecidas**;
-- **Impor requisitos mínimos não negociáveis**;
-- **Produzir evidência objetiva de não conformidade**;
-- **Reduzir a margem de erro operacional** em ambientes automatizados.
+- Bloquear configurações inseguras conhecidas;
+- Impor requisitos mínimos não negociáveis;
+- Produzir evidência objetiva de não conformidade;
+- Reduzir a margem de erro operacional em ambientes automatizados.
 
-> 🔒 Uma política **nunca concede autorização** - apenas **recusa ausência de requisitos mínimos**.
+Uma política recusa o que não cumpre os requisitos mínimos; não concede autorização.
 
-A aceitação de risco, a concessão de exceções e a promoção entre ambientes **são sempre decisões humanas explícitas**, tratadas fora do mecanismo de policy.
+A aceitação de risco, a concessão de exceções e a promoção entre ambientes são sempre decisões humanas explícitas, tratadas fora do mecanismo de policy.
 
 ---
 
@@ -40,17 +39,17 @@ Um erro conceptual comum é assumir que:
 - workload aprovado por policy = workload seguro
 - execução permitida = risco aceite
 
-No SbD-ToE, esta equivalência é **explicitamente proibida**.
+No SbD-ToE, esta equivalência é explicitamente proibida.
 
 As políticas:
-- validam **condições mínimas objetivas**;
+- validam condições mínimas objetivas;
 - não avaliam contexto, impacto ou risco residual;
 - não substituem análise nem responsabilidade.
 
 Uma execução pode:
 - cumprir todas as políticas,
 - estar tecnicamente correta,
-- e ainda assim **não ser aceitável** para um determinado contexto (ex.: PROD, dados sensíveis, L3).
+- e ainda assim não ser aceitável para um determinado contexto (ex.: PROD, dados sensíveis, L3).
 
 ---
 
@@ -63,7 +62,7 @@ Uma execução pode:
 | **Admission Webhooks** | Validação customizada                                  | Enforcement específico              |
 | **Validadores CI/CD**  | Checks antecipados (ex.: OPA, Checkov, Semgrep)        | Redução de falhas antes do runtime  |
 
-Estas ferramentas **produzem decisões técnicas binárias (allow / deny)** - não decisões de risco.
+Estas ferramentas produzem decisões técnicas binárias (allow / deny) - não decisões de risco.
 
 ---
 
@@ -101,7 +100,7 @@ Estes requisitos devem ser:
 - Comunicar regras às equipas;
 - Ativar `enforce` apenas após validação.
 
-O objetivo é **reduzir erro**, não criar bloqueios opacos.
+O objetivo é reduzir erro, não criar bloqueios opacos.
 
 ---
 
@@ -113,7 +112,7 @@ O objetivo é **reduzir erro**, não criar bloqueios opacos.
 - Logs imutáveis de rejeições e execuções conformes;
 - Processo formal para exceções temporárias.
 
-Qualquer exceção **fora da policy** deve ser:
+Qualquer exceção fora da policy deve ser:
 - explicitamente aprovada;
 - limitada no tempo;
 - rastreável.
@@ -124,8 +123,8 @@ Qualquer exceção **fora da policy** deve ser:
 
 No modelo SbD-ToE:
 
-- **Policies** bloqueiam o que é objetivamente inseguro;
-- **Pessoas** decidem o que é aceitável.
+- Policies bloqueiam o que é objetivamente inseguro;
+- Pessoas decidem o que é aceitável.
 
 Esta separação garante:
 - responsabilidade clara;
@@ -156,8 +155,5 @@ Sem esta distinção, a policy torna-se um substituto indevido da governação.
 | `01-imagens-base.md`             | Bloqueio de imagens não aprovadas              |
 | `03-assinatura-cadeia-trust.md` | Verificação de integridade como evidência      |
 | `04-hardening-containers.md`    | Enforcement de restrições mínimas              |
-| `09-riscos-processo-imagens.md` | Separação entre sinal, bloqueio e decisão      |
-| `15-aplicacao-lifecycle.md`     | Integração operacional no ciclo de vida        |
-
-> 🧩 Policies são **limites técnicos**, não decisões de confiança.  
-> Quando uma policy decide por nós, a governação já falhou.
+| [`09-risco-processo-imagens.md`](/sbd-toe/sbd-manual/containers-imagens/addon/riscos-processo-imagens) | Separação entre sinal, bloqueio e decisão      |
+| [`aplicacao-lifecycle.md`](/sbd-toe/sbd-manual/containers-imagens/aplicacao-lifecycle) | Integração operacional no ciclo de vida        |

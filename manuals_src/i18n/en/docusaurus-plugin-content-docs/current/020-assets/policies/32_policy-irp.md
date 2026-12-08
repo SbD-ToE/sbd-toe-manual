@@ -8,16 +8,16 @@ sidebar_position: 32
 translation:
   source_locale: pt
   source_path: 020-assets/policies/32_policy-irp.md
-  source_sha256: e3dbdd9ebb5e848a933fc5cef98791898ea8e7c414b3a226131b3cdca3008bff
-  source_commit: 1859b923f6fcd88feceb1d91d9e3b07fed66d6e5
-  target_sha256: 939d29609da769a07ae2c4791472e2e6ada04b1c2d76d4b87585c302147f9552
+  source_sha256: ebe07e94488cdf7e45c6cabf8895c790aaa3be77bf1759bdd8682672c377e7ad
+  source_commit: 55bf92594d7de870c826a6afceefa34e7cfd6074
+  target_sha256: dc80997d5991dc6b6ba5a72358f5c4c4f9297571f22fcd26e1225266eafa64ea
   engine: claude-opus-5-5
-  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, avaliacao, cra_actively_exploited_vulnerability, cra_pde, dora_financial_entity, dora_major_ict_incident, eu_ai_deployer, eu_ai_gpai_model, eu_ai_high_risk_system, eu_ai_system, eu_ai_widespread_infringement, eu_market_surveillance_authority, eu_startups, gdpr_controller, gdpr_personal_data_breach, lifecycle_phase, nis2_early_warning, nis2_essential_entity, nis2_significant_incident, practitioner_manual, role_tech_lead, sbdtoe_sbd, threat, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: a1e4933004116abfb7355f31e91e83977a1887f4ebc300963bf37daa335e55af
-  translated_at: 2026-12-07T11:28:09Z
-  stamped_at: 2026-12-07T11:28:09Z
+  translated_at: 2026-12-08T12:49:09Z
+  stamped_at: 2026-12-08T12:49:09Z
   reviewed_by: null
 ---
 
@@ -27,7 +27,7 @@ translation:
 
 This policy defines the requirements for the **integration between the security monitoring systems and the organisation's formal incident response process (IRP)**.
 
-The detection of a security incident only has operational value when it leads to a structured response. Alerts without associated playbooks become ad-hoc decisions under pressure - precisely when the most important decisions need to be the fastest and most correct. The IRP turns detection into response: it defines who does what, in what order, with what authority and with what evidence.
+The detection of a security incident only has operational value when it leads to a structured response. Without associated playbooks, alerts force ad-hoc decisions under pressure, at the very moment when the most important decisions have to be fast and correct. The IRP links detection to response, defining who does what, in what order, with what authority and with what evidence.
 
 The objective of this policy is to ensure that:
 
@@ -66,7 +66,7 @@ The IRP is formally activated when a security alert or event is confirmed as an 
 | Critical vulnerability in production | Critical CVE with an active exploit on an exposed system | Preventive activation |
 | Compromised cryptographic mechanism | Algorithm or mode in use broken by public cryptanalysis; flaw in a cryptographic library in use that exposes keys or allows forgery; weak random value generator | Immediate if there is known exploitation; preventive activation in other cases |
 
-An unconfirmed alert does not formally activate the IRP - it activates the triage phase. Formal activation occurs after confirmation.
+An unconfirmed alert activates the triage phase, not the formal IRP. Formal activation occurs after confirmation.
 
 ---
 
@@ -84,7 +84,7 @@ An unconfirmed alert does not formally activate the IRP - it activates the triag
 
 - [ ] Immediate containment actions executed (system isolation, credential revocation, IP blocking)
 - [ ] Containment documented with timestamp and the identity of the executor
-- [ ] No destruction of evidence during containment (preserve first, contain second when possible)
+- [ ] No destruction of evidence during containment (preserve first and contain afterwards, when possible)
 - [ ] Internal communication to the Tech Lead, AppSec Engineer and GRC
 
 ### 4.3 Investigation {#43-investigação}
@@ -178,7 +178,7 @@ Some incidents require notification to regulatory authorities within defined dea
 | CSA - Art. 56(8) | Vulnerability or irregularity detected after certification that may affect the compliance of a product holding a European cybersecurity certificate | To the body that issued the certificate (or the authority that issued it) |
 
 :::warning
-The determination of whether an incident is notifiable must be made by GRC/Compliance with the support of the Data Protection Officer (DPO) where applicable. Time limits run from awareness of the incident or breach - not from identification of the root cause -, except for the steps that the law anchors to another moment: the NIS2 final report runs from the incident notification; the CRA final report for a vulnerability runs from the availability of the corrective or mitigating measure. Under DORA, the 4 h time limit runs from the classification of the incident as major (with a limit of 24 h from awareness) and the 72 h time limit runs from the initial notification (Delegated Regulation (EU) 2025/301, Art. 5).
+The determination of whether an incident is notifiable must be made by GRC/Compliance with the support of the Data Protection Officer (DPO) where applicable. Time limits run from awareness of the incident or breach (and not from identification of the root cause), except for the steps that the law anchors to another moment: the NIS2 final report runs from the incident notification; the CRA final report for a vulnerability runs from the availability of the corrective or mitigating measure. Under DORA, the 4 h time limit runs from the classification of the incident as major (with a limit of 24 h from awareness) and the 72 h time limit runs from the initial notification (Delegated Regulation (EU) 2025/301, Art. 5).
 :::
 
 **Retention of incident records.** The timeline, the post-mortem and the notifications sent are kept for 1 year at L1 and L2 and for 3 years at L3 (the Manual's choice; see [Policy 06 §10](/sbd-toe/assets/policies/policy-rastreabilidade#10-prazos-de-retenção-mínimos)). Under DORA, the period is defined by the entity (Delegated Regulation (EU) 2024/1774, Art. 22, point (d)).
@@ -202,7 +202,7 @@ The incident record (section 4.3) collects the impact data; the notifiability cr
 - [ ] Channel dedicated to the incident (without noise from other channels)
 - [ ] Incident Commander responsible for internal and external communication
 - [ ] Regular updates to management in P1 incidents (e.g. every 30 minutes)
-- [ ] Communication to affected users where applicable - honest and without compromising the investigation
+- [ ] Communication to affected users where applicable, honest and without compromising the investigation
 - [ ] No unauthorised public communication by members of the technical team
 
 ---
@@ -211,7 +211,7 @@ The incident record (section 4.3) collects the impact data; the notifiability cr
 
 | Level | Cadence | Type of test |
 |---|---|---|
-| L1 | Annual | Tabletop review (scenario discussion) |
+| L1 | Annual (recommended; `OPS-007` applies from L2) | Tabletop review (scenario discussion) |
 | L2 | Half-yearly | Tabletop + playbook simulation |
 | L3 | Half-yearly | War room with active simulation; validation of escalation and notification |
 
@@ -233,7 +233,7 @@ Test results must be documented, and the gaps identified must result in correcti
 
 ## 10. Review and audit of this policy {#10-revisão-e-auditoria-desta-política}
 
-This policy must be **reviewed annually** or after any of the following events:
+This policy must be reviewed annually or after any of the following events:
 
 - A real incident that revealed gaps in the IRP
 - A regulatory change that modifies notification deadlines or requirements

@@ -13,7 +13,7 @@ sidebar_position: 11
 
 Esta política define os requisitos para a **geração, assinatura, arquivamento e retenção de Software Bills of Materials (SBOM)** em todos os builds de software produzidos ou operados pela organização.
 
-Um SBOM é o inventário completo e verificável dos componentes que compõem um artefacto de software - dependências diretas, transitivas, versões, licenças e hashes. Sem SBOM, a resposta a um CVE requer pesquisa manual, a auditoria de supply chain é especulativa e a demonstração de conformidade regulatória torna-se impossível.
+Um SBOM é o inventário completo e verificável dos componentes que compõem um artefacto de software: dependências diretas e transitivas, versões, licenças e hashes. Sem SBOM, a resposta a um CVE requer pesquisa manual, a auditoria de supply chain é especulativa e a demonstração de conformidade regulatória fica sem evidência.
 
 O objetivo desta política é garantir que:
 
@@ -69,10 +69,10 @@ Os SBOMs devem ser produzidos em formato JSON ou XML. Formatos proprietários n�
 | SBOM gerado em cada build | Obrigatório (básico) | Obrigatório (completo + assinado) | Obrigatório (completo + assinado) |
 | SBOM inclui dependências transitivas | Obrigatório | Obrigatório | Obrigatório |
 | SBOM associado ao artefacto de release | Obrigatório | Obrigatório | Obrigatório |
-| SBOM para imagens de container | Recomendado | Obrigatório | Obrigatório |
+| SBOM para imagens de container | Obrigatório (básico) quando o artefacto entregue é a imagem | Obrigatório | Obrigatório |
 | SBOM arquivado como artefacto do pipeline | Obrigatório | Obrigatório | Obrigatório |
 
-A geração do SBOM deve ser automatizada no pipeline - não é aceitável geração manual ou ad-hoc como substituto do SBOM de build.
+A geração do SBOM deve ser automatizada no pipeline, e a geração manual ou ad-hoc não é aceite como substituto do SBOM de build.
 
 ---
 
@@ -92,7 +92,7 @@ Em L2 e L3, o SBOM deve ser assinado com uma chave gerida centralmente:
 Em L2 e L3, o pipeline de deploy deve verificar a assinatura do SBOM e do artefacto antes de proceder à promoção:
 
 - [ ] Job de verificação de assinatura executado antes do deploy
-- [ ] Deploy bloqueado se assinatura ausente ou inválida (L3: obrigatório; L2: recomendado)
+- [ ] Deploy bloqueado se assinatura ausente ou inválida (L2 e L3)
 - [ ] Resultado da verificação registado no log do pipeline
 
 ---
@@ -120,6 +120,14 @@ O SBOM de build não é suficiente para garantir visibilidade completa em produ�
 
 O inventário de runtime é a base para a correlação de alertas de CVE pós-deploy (ver Política de Dependências e Política de Exceções a CVEs).
 
+| Controlo | L1 | L2 | L3 |
+|---|---|---|---|
+| Inventário de runtime por serviço e ambiente | Obrigatório (forma básica: o SBOM do artefacto implantado, registado por ambiente em cada deploy) | Obrigatório | Obrigatório |
+| Alerta quando um CVE publicado afeta um componente do inventário | Obrigatório (por feed de vulnerabilidades) | Obrigatório | Obrigatório |
+| Correlação SBOM de build × inventário de runtime para deteção de drift | Recomendado | Obrigatório | Obrigatório |
+
+Em L1, o inventário reaproveita o SBOM que o `DEP-001` e o `DST-004` já obrigam a gerar; o que exige infraestrutura própria é a deteção de drift, que fica para L2/L3.
+
 ---
 
 ## 8. Arquivamento e retenção {#8-arquivamento-e-retenção}
@@ -138,6 +146,8 @@ Os SBOMs devem ser arquivados como artefactos do pipeline CI/CD ou em repositór
 | SBOM por build | Por release | 1 ano | 2 anos |
 | SBOM da versão em produção (ativo) | Enquanto em produção | Enquanto em produção | Enquanto em produção |
 | Attestation de proveniência | Por release | 1 ano | 2 anos |
+
+Em L1, «por release» quer dizer que o SBOM e a attestation de cada release se retêm enquanto essa release estiver em produção ou em suporte (escolha do Manual).
 
 :::note
 Os prazos desta tabela são o mínimo recomendado pelo Manual (escolha do Manual); prevalece o regime aplicável mais exigente — ver a [cláusula de precedência da Política 29 §7](/sbd-toe/assets/policies/policy-logging-estruturado#7-retenção-de-logs). Em produtos com elementos digitais no âmbito do CRA, a SBOM faz parte da documentação técnica (anexo VII), que o fabricante mantém à disposição das autoridades de fiscalização do mercado «por, pelo menos, 10 anos após a data de colocação no mercado do produto com elementos digitais ou pelo período de apoio, consoante o que for mais longo» (CRA, art. 13.º, n.º 13); esse prazo prevalece sobre o nível. Quando os registos contêm dados pessoais, a conservação não excede o necessário para a finalidade (RGPD, art. 5.º, n.º 1, al. e)).
@@ -173,11 +183,11 @@ A organização pode adotar ferramentas alternativas desde que suportem os forma
 
 ## 11. Anexo — AI BOM (Bill of Materials para componentes AI) {#11-anexo--ai-bom-bill-of-materials-para-componentes-ai}
 
-Quando o sistema inclui componentes AI — modelos, datasets, MCP servers/tools, prompts embebidos — gera-se um **AI BOM** em formato standardizado por *build*, ligado ao SBOM principal. Não é um inventário separado em paralelo; é uma extensão do SBOM principal com campos próprios para componentes opacos da supply chain AI.
+Quando o sistema inclui componentes AI (modelos, datasets, MCP servers/tools, prompts embebidos), gera-se por *build* um **AI BOM** em formato standardizado, ligado ao SBOM principal. O AI BOM é uma extensão do SBOM principal, com campos próprios para os componentes opacos da supply chain AI.
 
 ### 11.1 Formato preferido {#111-formato-preferido}
 
-**CycloneDX 1.6 com extensão `ml-bom`** (publicada em 2024 pela OWASP). Alternativas reconhecidas: SPDX 3.0 AI Profile; formatos proprietários do fornecedor de serviços de IA quando consumíveis pelo *pipeline* de governança da organização.
+**CycloneDX v1.6 ou posterior, com os componentes ML-BOM** (o ML-BOM faz parte do esquema CycloneDX desde a v1.5, de 2023). Alternativas reconhecidas: SPDX 3.0 AI Profile; formatos proprietários do fornecedor de serviços de IA quando consumíveis pelo *pipeline* de governação da organização.
 
 ### 11.2 Conteúdo mínimo {#112-conteúdo-mínimo}
 
@@ -199,9 +209,9 @@ Para além dos campos comuns a todos os componentes:
 
 ### 11.4 Operação detalhada {#114-operação-detalhada}
 
-A operação completa do AI BOM — geração, *pinning*, lista de fornecedores de serviços de IA aprovados, resposta a incidentes *upstream* — vive em [Policy 39 — AI BOM e Supply Chain](./policy-ai-bom-supply-chain). Esta política mantém-se como referência da disciplina SBOM em geral; Policy 39 especializa-se na fatia AI.
+A operação completa do AI BOM (geração, *pinning*, lista de fornecedores de serviços de IA aprovados e resposta a incidentes *upstream*) está na [Política 39 — AI BOM e Supply Chain](./policy-ai-bom-supply-chain). Esta política é a referência da disciplina SBOM em geral, e a Política 39 trata das particularidades dos componentes AI.
 
-> 📌 Em curto: SBOM cobre o que vem do *package manager*; AI BOM cobre o que vem de *model registries*, *dataset hubs* e MCP servers. Disciplina equivalente, formato compatível, processo coerente.
+> O SBOM cobre o que vem do *package manager*, e o AI BOM o que vem de *model registries*, *dataset hubs* e MCP servers, com disciplina equivalente e formato compatível.
 
 ---
 
@@ -258,7 +268,7 @@ O CBOM e a avaliação do `ENC-010` são o contributo da aplicação para o prog
 
 ## 13. Revisão e auditoria desta política {#13-revisão-e-auditoria-desta-política}
 
-Esta política deve ser **revista anualmente** ou após qualquer um dos seguintes eventos:
+Esta política deve ser revista anualmente ou após qualquer um dos seguintes eventos:
 
 - Publicação de nova versão major do formato CycloneDX ou SPDX
 - Publicação de nova versão da especificação CycloneDX `ml-bom` ou SPDX AI Profile
@@ -279,7 +289,7 @@ Esta política deve ser **revista anualmente** ou após qualquer um dos seguinte
 | Política de Dependências (`10_policy-dependencias.md`) | Aprovação e rastreabilidade de componentes; anexo Fornecedores de serviços de IA |
 | Política de AI BOM (`39_policy-ai-bom-supply-chain.md`) | Tratamento específico de modelos, datasets, MCP, prompts |
 | Política de Rastreabilidade (`06_policy-rastreabilidade.md`) | Arquivo e retenção de artefactos de build |
-| CycloneDX 1.6 `ml-bom` (OWASP, 2024) | Formato preferido para AI BOM |
+| CycloneDX v1.6 ou posterior, com ML-BOM (introduzido na v1.5, 2023) | Formato preferido para AI BOM |
 | SPDX 3.0 AI Profile | Formato alternativo para AI BOM |
 | CycloneDX 1.6 ou posterior, activos criptográficos (CBOM) | Formato preferido para o CBOM |
 | NIS Cooperation Group, *A Coordinated Implementation Roadmap for the Transition to Post-Quantum Cryptography* (2025) | Inventários criptográficos e CBOM como primeiro passo da transição |
@@ -288,4 +298,4 @@ Esta política deve ser **revista anualmente** ou após qualquer um dos seguinte
 | SLSA Framework | Proveniência e integridade de build |
 | NIST SP 800-161 | Supply Chain Risk Management |
 | EU Cyber Resilience Act | Requisitos de SBOM para produtos com elementos digitais |
-| SSDF PW.8 | Archive and protect each software release |
+| SSDF PS.3 | Archive and protect each software release |

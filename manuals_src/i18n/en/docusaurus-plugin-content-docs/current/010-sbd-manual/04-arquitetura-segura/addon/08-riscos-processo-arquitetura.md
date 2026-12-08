@@ -7,16 +7,16 @@ sidebar_position: 8
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/04-arquitetura-segura/addon/08-riscos-processo-arquitetura.md
-  source_sha256: e78facc68fe87eb5f71cac06ad463c750d87364b1e7cad706457f8e20947d5b7
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
-  target_sha256: 0f4a7ff42bb3776d80d579fe7c73dd4e28c0f6814dff592c9a37d9a649a4bebc
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
-  glossary_keys: [chapter_role, requirement_runtime, sbdtoe_sbd, threat, validation_evaluation]
-  glossary_sha256: 4e45e4a3856e347ddafee8ea81fcbbcb8a07fa6c89059b8ec8673aeeb43fa7a5
-  translated_at: 2026-09-26T08:32:07Z
-  stamped_at: 2026-09-26T18:33:36Z
+  source_sha256: 260c9fe44416bacba5735834e36e291e4af02286da6d98ec837d5d8e99dbe9a7
+  source_commit: d5cbd17fd83969803e4043c36821057f6dbbca29
+  target_sha256: ca253418ce9a8d4b914e2a97603d900d103358dd0f79dddef0d62ecaae781302
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
+  glossary_keys: [chapter_role, sbdtoe_sbd, threat, validation_evaluation]
+  glossary_sha256: 25f845f853fa3f53970889d41801921f11f18931d133bbac0220ec78b69b8290
+  translated_at: 2026-12-08T12:45:38Z
+  stamped_at: 2026-12-08T12:45:38Z
   reviewed_by: null
 ---
 
@@ -39,7 +39,7 @@ Typical consequences:
 - impossibility of justifying the accepted trade-offs;
 - difficulty in reassessing decisions when the context changes.
 
-In SbD-ToE, **architecture is decision**, and must be treated as such.
+In SbD-ToE, architecture is treated as a set of decisions, each with an owner and a justification, and reassessed when the context changes.
 
 **Relates to.** Violates `ARC-004`; materialises `MT-065`.
 
@@ -107,7 +107,7 @@ The architecture must provide for:
 - safe degradation mechanisms;
 - sufficient observability to detect deviations.
 
-**Relates to.** No linkable requirement in the current catalogue; materialises `MT-062`.
+**Relates to.** [`ARC-014`](./catalogo-requisitos-arquitetura#arc-014), operationalised by [US-15](../aplicacao-lifecycle#us-15---identificação-e-governação-de-componentes-não-determinísticos) and [US-18](../aplicacao-lifecycle#us-18---padrões-arquitetónicos-para-sistemas-aiml-não-agentic); materialises `MT-062`.
 
 ---
 

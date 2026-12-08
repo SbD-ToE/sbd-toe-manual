@@ -9,10 +9,8 @@ tags: [validação, código, segurança, automação, integração contínua]
 
 # Validações de Segurança no Código
 
-> 💡 **Nota prática**:  
-> Ferramentas como **SonarQube**, **Checkmarx**, **Kiuwan**, **Semgrep**, **Xygeni**, **Fortify** e outras permitem executar validações de segurança diretamente no código, durante o desenvolvimento, nos PRs ou em pipelines CI/CD.  
-> Estas validações automatizadas são complementares à revisão humana e devem ser **configuradas com critérios mínimos obrigatórios por projeto**.  
-> A sua eficácia depende da **integração com práticas de revisão, onboarding técnico e controlo de exceções**.
+> 💡 Nota prática:  
+> As ferramentas de SAST permitem executar validações de segurança diretamente no código, durante o desenvolvimento, nos PRs ou em pipelines CI/CD. Estas validações complementam a revisão humana e devem ser configuradas com critérios mínimos obrigatórios por projeto. A sua eficácia depende da integração com as práticas de revisão, o onboarding técnico e o controlo de exceções.
 
 ---
 
@@ -27,7 +25,7 @@ tags: [validação, código, segurança, automação, integração contínua]
 
 ## 👥 Quem deve aplicar {#-quem-deve-aplicar}
 
-- **Desenvolvedores**: ao escrever e validar código localmente.
+- **Developers**: ao escrever e validar código localmente.
 - **Revisores técnicos**: ao aprovar código e releases.
 - **Equipa de segurança**: ao definir regras, métricas e severidade.
 
@@ -58,7 +56,7 @@ tags: [validação, código, segurança, automação, integração contínua]
    - Ex: rejeitar código com findings "High", permitir "Low" com anotação.
 
 5. **Rastreabilidade de findings corrigidos, aceites ou justificados**
-   - Findings devem ter justificativa ou estado claro (aceite, falso positivo, mitigado).
+   - Findings devem ter justificação ou estado claro (aceite, falso positivo, mitigado).
 
 ---
 
@@ -67,7 +65,7 @@ tags: [validação, código, segurança, automação, integração contínua]
 - Relatórios gerados automaticamente no CI/CD ou nos PRs.
 - Checklists de revisão com referência a findings e sua resolução.
 - Marcação explícita em ficheiros afetados ou comentários no PR.
-- Links para evidência do scan (ex: output de Semgrep, relatório Kiuwan, painel SonarQube).
+- Links para evidência do scan (ex.: output da ferramenta, relatório ou painel do scanner).
 
 ---
 
@@ -91,5 +89,4 @@ tags: [validação, código, segurança, automação, integração contínua]
 
 ---
 
-> 📌 A validação automatizada do código é um dos pilares de maturidade técnica em desenvolvimento seguro.  
-> Deve ser tratada como uma etapa obrigatória do SDLC, com critérios claros, evidência objetiva e integração com processos de revisão.
+> 📌 A validação automatizada do código é uma etapa obrigatória do SDLC, com critérios claros, evidência objetiva e integração com os processos de revisão.

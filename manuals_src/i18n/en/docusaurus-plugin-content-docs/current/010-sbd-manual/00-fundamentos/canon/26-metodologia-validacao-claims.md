@@ -4,19 +4,41 @@ title: Claim Validation Methodology
 description: Method used to validate claims of traceability, maturity and mitigated threats in the SbD-ToE manual
 sidebar_position: 26
 tags: [metodologia, rastreabilidade, maturidade, ameacas, ontology, knowledge-graph]
+# Proveniência do método: não se mostra ao leitor (extraída do corpo na revisão de 2026-12-07, D20 iv).
+sbdtoe_provenance:
+  ontology_v2: 'sbd-toe-knowledge-graph/ontology/sbdtoe-ontology.yaml (meta.version: ''2.0'', status current; 15 entity types)'
+  validation_artifacts:
+  - ontology_discovery_units.jsonl
+  - canonical_chunks.jsonl
+  - runtime e overlay publicados no knowledge-graph
+  external_sources:
+  - appsec_core_normalization.json (AppSec Core V1 substrate v7 grounding)
+  - AppSec Core V1 ontology @ sbd-toe-ontology tag ontology-v1.1-fair-baseline (84fe8bf)
+  - KG runtime @ sbd-toe-knowledge-graph master @ 5550a74 (tag kg-v1-cycle-b-iter-3-aligned-2026-05-11)
+  - ExternalSourcesInventory/data/p8_gap_analysis/coverage_v1_to_manual.json + coverage_manual_to_v1.json (Cartographer Phase 1)
+  - ExternalSourcesInventory/data/p8_inputs/per_entity_source_map.json (@ aa3c13c)
+  - ExternalSourcesInventory/data/p8_gap_analysis/phase2_3/phase2_3_per_entity_classification.json (@ b8cd401)
+  pipeline_primitive:
+    closure: Cycle B, 2026-05-11
+    layers:
+    - Manual ontology V2 (sbd-toe-knowledge-graph/ontology/sbdtoe-ontology.yaml)
+    - AppSec Core V1 overlay (per_entity_source_map.json; sbd-toe-ontology tag ontology-v1.1-fair-baseline)
+    - Substrate v7 (P7 normalization; ExternalSourcesInventory tag cycle-a-frozen-2026-05-08)
+    - §26 methodology layer (esta nota)
+    future_work: Manual ontology V2 OWL+SHACL formalisation + corpus validation pipeline (P8 §10 future-work register)
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/00-fundamentos/canon/26-metodologia-validacao-claims.md
-  source_sha256: 7681d08bed213e5403b087c69a93867d81c23fe1349204ce47bcee683ed6825e
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
-  target_sha256: 3b616fba8b992f0a26a64319050f2a472326274b861f6618c96878049acebf7a
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
-  glossary_keys: [appsec_core, audit_trail, chapter_role, cycle_iteration, discipline, framework_source_corpus, mapping, maturity, practitioner_manual, sbdtoe_sbd, shacl_owl, threat, traceability, validation_evaluation]
-  glossary_sha256: 46774692711a09f6f8f2b305d7b0e717bb0fb20d37850ab45bf347681b3bcd81
-  translated_at: 2026-09-25T20:19:52Z
-  stamped_at: 2026-09-26T18:32:25Z
+  source_sha256: 8f5c359ce9ffa3ddbfe727b720d25e1d5b36a5e85f796f97894a7ed503c59dc7
+  source_commit: 36f7e8b138b448a52466485cd98a89ff1e128440
+  target_sha256: bd13c2a857b8a54759b334f6fab7bf51d05056c67da5556e81cda08ebcfb0b3b
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
+  glossary_keys: [audit_trail, chapter_role, deterministic, discipline, framework_source_corpus, mapping, maturity, practitioner_manual, sbdtoe_sbd, threat, traceability, validation_evaluation]
+  glossary_sha256: d5618f3640353d1c80adc2d0ae53695b42856f623769d0adf2833191ff5237d5
+  translated_at: 2026-12-08T12:44:14Z
+  stamped_at: 2026-12-08T12:44:14Z
   reviewed_by: null
 ---
 
@@ -28,13 +50,13 @@ This note describes the common method used to underpin the canonical documents o
 - `achievable-maturity`
 - `50-ameacas-mitigadas`
 
-The aim is not to replace the authors' technical judgement, but to make **explicit and auditable** how the claims in these documents were reviewed, validated, bounded where necessary and corrected.
+The method makes explicit and auditable how the claims in these documents were reviewed, validated, bounded where necessary and corrected, without replacing the authors' technical judgement.
 
 ---
 
 ## 1. The authors' empirical baseline {#1-baseline-empírica-dos-autores}
 
-The starting point of the manual is a baseline that is **empirical and built by the authors**.
+The starting point of the manual is an empirical baseline, built by the authors.
 
 This means that:
 
@@ -48,17 +70,9 @@ For this reason, the canonical documents must not be read as a mere mechanical c
 
 ## 2. Validation by semantic chunking and ontological backtrace {#2-validação-por-chunking-semântico-e-backtrace-ontológico}
 
-After the empirical baseline, the claims were reviewed with the support of the `knowledge-graph` V2.
+After the empirical baseline, the claims were reviewed with the support of the SbD-ToE Knowledge Graph. The Knowledge Graph represents the Manual in an ontology with entity types such as requirements, controls, practices, artefacts, threats, roles, SDLC phases and user stories, and declares for each entity the authority class (normative, editorial, semantic, operational or external), the origin mode (explicit, derived, scored, heuristic or runtime) and the trust model (deterministic, bounded or probabilistic).
 
-The canonical Manual ontology V2 lives in `sbd-toe-knowledge-graph/ontology/sbdtoe-ontology.yaml` (`meta.version: '2.0'`, status `current`). It defines 15 entity types: Requirement, Control, Practice, PracticeAssignment, Artifact, Threat, Role, SDLCPhase, UserStory, EvidencePattern, Concept, Mechanism, Pattern, AntiPattern, Signal. For each entity, V2 declares: **authority class** (normative / editorial / semantic / operational / external), **source mode** (explicit / derived / scored / heuristic / runtime) and **confidence model** (deterministic / bounded / probabilistic).
-
-The validation uses, among others, these artefacts:
-
-- Manual ontology V2 canonical: `sbd-toe-knowledge-graph/ontology/sbdtoe-ontology.yaml`
-- `ontology_discovery_units.jsonl`
-- `canonical_chunks.jsonl`
-- semantic indexes derived from the complete manual
-- runtime and overlay published in the `knowledge-graph`
+Validation relies on canonical units and excerpts of the Manual, on semantic indexes derived from the full text and on the published regulatory overlay.
 
 In practice, this makes it possible to:
 
@@ -70,20 +84,9 @@ In practice, this makes it possible to:
 
 ## 3. Comparison with mapped external sources {#3-comparação-com-fontes-externas-mapeadas}
 
-The manual's claims were further confronted with pilots and artefacts from the `external-sources-inventory` repository.
+The manual's claims were also checked against a normalised inventory of external sources (practice frameworks, threat catalogues and regulations), with coverage classified per entity in both directions, from the Manual to the sources and from the sources to the Manual. Comparisons of threat surfaces and the published regulatory overlays (DORA, NIS2, CRA and GDPR) are also included.
 
-Depending on the document type, outputs such as the following were used:
-
-- `appsec_core_normalization.json` (canonical AppSec Core V1 substrate v7 grounding; supersedes earlier surface)
-- AppSec Core V1 ontology @ `sbd-toe-ontology` tag `ontology-v1.1-fair-baseline` (`84fe8bf`)
-- KG runtime @ `sbd-toe-knowledge-graph` master @ `5550a74` (tag `kg-v1-cycle-b-iter-3-aligned-2026-05-11`)
-- `ExternalSourcesInventory/data/p8_gap_analysis/coverage_v1_to_manual.json` + `coverage_manual_to_v1.json` (Cartographer Phase 1)
-- `ExternalSourcesInventory/data/p8_inputs/per_entity_source_map.json` (Cartographer per-entity source coverage @ commit `aa3c13c`)
-- `ExternalSourcesInventory/data/p8_gap_analysis/phase2_3/phase2_3_per_entity_classification.json` (Cartographer Phase 2/3 refined classifications @ commit `b8cd401`)
-- published threat surface comparisons
-- published regulatory overlays (`DORA`, `NIS2`, `CRA`, `RGPD`)
-
-This step does not serve to "make the manual identical to the sources", but to:
+The comparison with the sources serves to:
 
 - validate whether the editorial claim is materially supported
 - identify `claim gaps`
@@ -139,7 +142,7 @@ The reading must be based above all on:
 
 ## 5. What the method avoids {#5-o-que-o-método-evita}
 
-This method exists precisely to avoid four frequent editorial errors:
+The method avoids four frequent editorial errors:
 
 1. promoting weak semantic presence to full coverage
 2. confusing regulatory alignment with maturity
@@ -173,7 +176,7 @@ Whenever a `25-rastreabilidade`, `achievable-maturity` or
 
 ## 8. Conclusion {#8-conclusão}
 
-The `25-rastreabilidade`, `achievable-maturity` and `50-ameacas-mitigadas` documents must be read as **validated editorial artefacts**, not as automatically generated tables.
+The `25-rastreabilidade`, `achievable-maturity` and `50-ameacas-mitigadas` documents must be read as editorial artefacts validated by this method.
 
 The method combines:
 
@@ -181,18 +184,3 @@ The method combines:
 - factual validation through semantic indexes
 - structured comparison with external sources
 - explicit discipline of boundary and claim calibration
-
----
-
-## 9. Operational pipeline primitive (Cycle B closure 2026-05-11) {#pipeline-primitive}
-
-From Cycle B onwards (closure 2026-05-11), the method was reframed as an **operational pipeline primitive** — not merely an Editorial Feedback cycle, but a reusable production pipeline that combines four distinct layers:
-
-1. **Manual ontology V2** (semi-formal YAML; structural backbone) — defines entity types, authority classes, source modes and confidence model. Canonical in `sbd-toe-knowledge-graph/ontology/sbdtoe-ontology.yaml`.
-2. **AppSec Core V1 overlay** (ES grounding mediation) — provides per-entity mediation between Manual ontology V2 entities and the external substrate via `ExternalSourcesInventory/data/p8_inputs/per_entity_source_map.json`. Anchor: `sbd-toe-ontology` tag `ontology-v1.1-fair-baseline`.
-3. **Substrate v7** (P7 normalisation output) — corpus of external sources normalised by the P7 pipeline with GROUNDED / LabDepthPending / out-of-scope classification. Anchor: `ExternalSourcesInventory` tag `cycle-a-frozen-2026-05-08`.
-4. **§26 methodology layer** (claim quality discipline) — this note; classifies each claim as Explicit / Semantic / Partial / Repair / Gap / Scope boundary.
-
-Combined, the layers produce **Manual + KG frozen joint snapshots** per cycle (e.g. Cycle B 2026-05-11). Each cycle is an **instantiation** of the pipeline; future cycles can re-run against updated substrate / V1 / Manual states without restructuring.
-
-**Stream 2 future work** (P8 §10 future-work register): Manual ontology V2 OWL+SHACL formalisation + operational corpus validation pipeline.

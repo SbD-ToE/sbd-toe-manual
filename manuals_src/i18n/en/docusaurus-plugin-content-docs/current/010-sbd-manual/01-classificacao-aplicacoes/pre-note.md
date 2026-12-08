@@ -7,42 +7,42 @@ tags: [base, classificacao, risco, proporcionalidade, ciclo-vida]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/01-classificacao-aplicacoes/pre-note.md
-  source_sha256: f6516c186dcdcbc34bc00bd1d4b34312a64d473604d31fa6f0ad3cf1dbbffe0b
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
-  target_sha256: db99375169926d279b60e161d33d87ea31add040d9d9b3fddb54b3d7da552226
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
-  glossary_keys: [chapter_role, cycle_iteration, empirico_generico, gap_family, lifecycle_phase, maturity, normative_empirical, practitioner_manual, risk_level, traceability]
-  glossary_sha256: 59d1c03ea806408761bc287cebfab0e6611972f0058ec739509b43474aa53f3e
-  translated_at: 2026-09-25T20:18:55Z
-  stamped_at: 2026-09-26T18:32:56Z
+  source_sha256: 7c0e9b57440a1942d336b64d12bc5bc1e80ed28984b04e50159603c2431037a2
+  source_commit: 3caea5e32cb0122b43f53b5456db7b3a8a46ee47
+  target_sha256: 170d2bfa7136e311ce222a40168bc724839864cb7a5d683ff718e7c6dea76fa7
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
+  glossary_keys: [chapter_role, empirico_generico, gap_family, normative_empirical, practitioner_manual, risk_level]
+  glossary_sha256: f2d08f6ab648e1679b580851573de88ba2079f87de1b8ada1256efe0d72cc2b4
+  translated_at: 2026-12-08T12:45:01Z
+  stamped_at: 2026-12-08T12:45:01Z
   reviewed_by: null
 ---
 
 # Application Criticality Classification
 
-The application criticality classification proposed in this chapter follows a **pragmatic, fast and iterative** approach, suited to agile contexts with a continuous lifecycle. It is especially useful in organisations where:
+The application criticality classification proposed in this chapter follows a pragmatic and iterative approach, suited to agile contexts and continuous lifecycles. It is especially useful in organisations where:
 
 - There is a gap in formal risk management, or  
 - The traditional GRC approach does not fit the reality of the application portfolio.
 
-Why? Because there is not always alignment between the **level of detail required by GRC** and the **practical nature of software systems under development**. In many cases, the organisational risk model is too generic or too complex to support agile decisions in the context of development teams.
+The level of detail required by GRC does not always match the practical nature of software systems under development. In many cases, the organisational risk model is too generic or too complex to support agile decisions in the context of development teams.
 
-> This proposal, compatible with the concept of *risk categorisation*, is fully aligned with the **Risk Management** domain of **OWASP SAMM**, with the principles of **DSOMM**, **SSDF (RM.1)**, **ISO 27005** and **SLSA**, ensuring integration with widely accepted maturity models.
+> This proposal is compatible with the concept of *risk categorisation* and aligns with OWASP SAMM, DSOMM, SSDF (PW.1), ISO 27005 and SLSA.
 
-It is important to stress: **this approach does not replace formal methods** of risk analysis (such as ISO 27005, NIST 800-30 or FAIR). The objective is to ensure that **every application receives, from the outset, a clear and justifiable decision about its risk level**, avoiding two frequent scenarios:
+This approach does not replace formal methods of risk analysis (such as ISO 27005, NIST 800-30 or FAIR). It serves to ensure that every application receives, from the outset, a clear and justifiable decision about its risk level, avoiding two frequent scenarios:
 
 - **Under-engineering**: exposed applications without minimum controls;
 - **Over-engineering**: excessive, unnecessary control, with wasted effort.
 
-This initial classification makes it possible to apply security practices with **proportionality, traceability and a focus on concrete action**.
+With this initial classification, security practices are applied proportionally and traceably.
 
-Where **previously defined organisational artefacts** exist - such as a BIA (Business Impact Analysis), a DRP (Disaster Recovery Plan), a BCP (Business Continuity Plan) or other forms of categorisation - **these can (and should) be used as the factual basis for the classification**. Even if they are not exact, they offer a valid and sufficient reference, as described in [Alternative - adoption of DRP, BIA or other Existing Classifications](/sbd-toe/sbd-manual/classificacao-aplicacoes/addon/adopcao-drp-bia).
+Where previously defined organisational artefacts exist - such as a BIA (Business Impact Analysis), a DRP (Disaster Recovery Plan), a BCP (Business Continuity Plan) or other forms of categorisation - they should be used as the factual basis for the classification. Even if they are not exact, they offer a valid and sufficient reference, as described in [Alternative - adoption of DRP, BIA or other Existing Classifications](/sbd-toe/sbd-manual/classificacao-aplicacoes/addon/adopcao-drp-bia).
 
 ## 🎯 Proposed model: simple, participatory and pragmatic {#-modelo-proposto-simples-participativo-e-pragmático}
 
-This manual proposes an **empirical and simplified** classification model, inspired by the **OWASP Risk Rating** but adapted to practical contexts where a fast decision is essential. The model rests on three main axes:
+The manual proposes an empirical and simplified classification model, inspired by the OWASP Risk Rating and adapted to contexts in which the decision has to be fast. The model rests on three main axes:
 
 - **E (Exposure)**: external accessibility and attack vectors;
 - **D (Data Type)**: sensitivity, privacy and regulatory framing;
@@ -54,16 +54,16 @@ This model is influenced by widely recognised approaches:
 - **OWASP Risk Rating Methodology** - based on impact and likelihood;
 - **NIST 800-30** and **ISO 27005** - which underpin formal risk analysis methodologies.
 
-However, a **more accessible and pragmatic** approach is assumed here, one that favours:
+The approach is more accessible and favours:
 
-- Speed of application (a few minutes per application);
+- Speed of application;
 - Direct participation of technical and business stakeholders;
 - Empirical, iterative decisions that are easy to review over time.
 
 > ⚠️ This classification serves only as a starting point. Whenever possible, there must be a **formal link to the organisational risk management process**.  
-> Where no such process exists, or it is not suited to the application context, this approach serves as a viable and effective alternative.
+> Where that process does not exist or is not suited to the application context, this approach serves as an alternative.
 
-As detailed in [Classification Model](/sbd-toe/sbd-manual/classificacao-aplicacoes/addon/modelo-classificacao-eixos), classification per application is done by assigning **values between 1 and 3 on each axis**, based on the informed perception of the main stakeholders.
+As detailed in [Classification Model](/sbd-toe/sbd-manual/classificacao-aplicacoes/addon/modelo-classificacao-eixos), classification per application is done by assigning values between 1 and 3 on each axis, based on the informed perception of the main stakeholders.
 
 **How accessible is the application or system, given its network and interface context?**
 

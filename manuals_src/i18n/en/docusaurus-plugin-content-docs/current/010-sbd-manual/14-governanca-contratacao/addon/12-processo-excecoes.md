@@ -7,16 +7,16 @@ tags: [excecoes, governanca, risco, aprovacao, rastreabilidade, lifecycle]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/14-governanca-contratacao/addon/12-processo-excecoes.md
-  source_sha256: ab22f27b4c8e903a902d42dfc083c254c386296e2fcbc675f0960482215802b8
-  source_commit: 1a0b4ea3cd22cd14047c2d8c61ff36ee5e1a7d30
-  target_sha256: fcb56fdd2530ea1c2b3c72bc5d078c67d2ff60ad07f2e697b7a33b25a2ad264f
-  engine: claude-fable-5-2
-  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  source_sha256: 594701e158160498da79f27bfd5bf91f8694c48352e62faa4f3bef66121d078d
+  source_commit: b70ce89b53fcc0fa12049ddcd87b4e7bb181bab4
+  target_sha256: 9dbafebb541d14b3c404f5b491f1ead56b2ad6a94257ec7a3a5a4705e443dbf5
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, avaliacao, chapter_role, cycle_iteration, maturity, papel_suporte, practitioner_manual, requirement_runtime, risk_level, role_tech_lead, sbdtoe_sbd, transversal, validation_evaluation]
   glossary_sha256: e369fca5209e396286ce719b0c316a74a1c84e29f1844996e975804c90e4126e
-  translated_at: 2026-11-30T15:21:43Z
-  stamped_at: 2026-11-30T15:21:43Z
+  translated_at: 2026-12-08T12:48:25Z
+  stamped_at: 2026-12-08T12:48:25Z
   reviewed_by: null
 ---
 
@@ -111,6 +111,8 @@ After approval, the exception is recorded with all the mandatory fields and inte
 | Review trigger | Yes | Fixed date or condition (incident, architectural change, etc.) |
 
 Missing fields invalidate the record. An invalid record does not produce an approval.
+
+At L1, the register may take the simple form of `GOV-005`: one line per exception, with these fields and the expiry date (at most 90 days), where the chain of authority is reduced to the request and the approval by the approval authority of Policy 05 §6, both with a traceable reference (`GOV-009`). A Critical exception at L1 is approved by AppSec together with the CISO.
 
 ---
 

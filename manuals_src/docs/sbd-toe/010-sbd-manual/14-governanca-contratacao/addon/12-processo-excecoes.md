@@ -98,6 +98,8 @@ Após aprovação, a excepção é registada com todos os campos obrigatórios e
 
 Campos em falta invalidam o registo. Um registo inválido não produz aprovação.
 
+Em L1, o registo pode ter a forma simples do `GOV-005`: uma linha por excepção, com estes campos e a data de expiração (no máximo 90 dias), em que a cadeia de autoridade se reduz ao pedido e à aprovação pela alçada da Política 05 §6, ambos com referência rastreável (`GOV-009`). Uma excepção Critical em L1 é aprovada pelo AppSec com o CISO.
+
 ---
 
 ## Cadeia de autoridade {#cadeia-de-autoridade}

@@ -8,16 +8,16 @@ sidebar_position: 1
 translation:
   source_locale: pt
   source_path: 020-assets/policies/01_policy-dast-fuzzing.md
-  source_sha256: 4856007e2f54f289fe8860edb587ed84771e995ec2fc4294688a8dd9eb3662fc
-  source_commit: 16831f2c52c544ae8cdfcb2f95fa54bd315e280d
-  target_sha256: 26fb43c6a91b9de2af7beef1402daafb20762d22761990f1deec4c01a76a9c07
-  engine: claude-fable-5-2
-  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  source_sha256: 5600ba78ef4b61c6b69c3d401810ea0346e549cc2e30bce36d458e2b3565101b
+  source_commit: e3f4c09a936478942dae5016870d3b556dbde0b4
+  target_sha256: ad2e35c6a8b5becaf4ff0c42ea779420f3215989d75a349081b55a76275260cc
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
-  glossary_keys: [alcada, audit_trail, avaliacao, framework_source_corpus, practitioner_manual, requirement_runtime, risk_level, sbdtoe_sbd, traceability, validation_evaluation]
-  glossary_sha256: f587f792c6ac61926fb917a1cc9f8cb32b1d0917ea1ebe7b6f08b31a5803b184
-  translated_at: 2026-11-30T16:05:07Z
-  stamped_at: 2026-11-30T16:05:07Z
+  glossary_keys: [alcada, audit_trail, avaliacao, framework_source_corpus, requirement_runtime, risk_level, sbdtoe_sbd, traceability, validation_evaluation]
+  glossary_sha256: b4de47e7558125e5dea92996a72c10113c125f0799a8fe80929598d027abc6b1
+  translated_at: 2026-12-08T12:48:37Z
+  stamped_at: 2026-12-08T12:48:37Z
   reviewed_by: null
 ---
 
@@ -38,13 +38,9 @@ DAST and fuzzing are complementary techniques:
 
 ## 2. Scope and proportionality {#2-âmbito-e-proporcionalidade}
 
-| Technique | L1 | L2 | L3 |
-|---|---|---|---|
-| DAST | Manual/exploratory (optional) | Automated, authenticated | Automated + extended coverage |
-| Fuzzing | Optional | Priority endpoints | Critical endpoints mandatory |
-| IAST | Not applicable | Recommended | Mandatory |
+Whether each technique is mandatory at each level follows the matrix in [Policy 19 §2.1](/sbd-toe/assets/policies/policy-estrategia-testes#21-matriz-de-obrigatoriedade-por-nível), and this policy defines how they are carried out. In that matrix, DAST is recommended at L1 and mandatory in staging at L2 and L3, fuzzing is optional at L1, recommended at L2 on priority endpoints and mandatory at L3, and IAST is optional at L1, recommended at L2 and mandatory in staging at L3.
 
-This policy is **mandatory for L2 and L3**. For L1, the practices described here are recommended but not mandatory.
+This policy is mandatory for L2 and L3. At L1, the practices described here are recommended.
 
 ---
 
@@ -57,25 +53,25 @@ This policy is **mandatory for L2 and L3**. For L1, the practices described here
 | Promotion of a build to staging | Mandatory |
 | Before any release to production | Mandatory |
 | After a change to the architecture or exposure surface | Mandatory |
-| Periodic execution against the production version | Recommended (quarterly) |
+| Periodic execution, in staging, against the version that is in production | Recommended (quarterly) |
 
 ### 3.2 Environment prior requirements {#32-pré-requisitos-de-ambiente}
 
-- The execution environment must be **isolated** - DAST must never be run in production;
-- Test environment data must be **fictitious or masked** - never real user data;
-- The environment must be **equivalent to production** in terms of versions, configurations and dependencies;
-- The environment must not be **shared** with other projects while the scan is running.
+- The execution environment must be isolated, and DAST must not be run in production;
+- Test environment data must be fictitious or masked, and never real user data;
+- The environment must be equivalent to production in versions, configurations and dependencies;
+- The environment must not be shared with other projects while the scan is running.
 
 ### 3.3 Mandatory configuration {#33-configuração-obrigatória}
 
 **Authentication:**
 
 - [ ] Login flow configured in the tool with a valid authenticated session
-- [ ] Segregated test credentials - a dedicated account, never a real user account
-- [ ] Credentials stored as secrets in the pipeline - never in plain text or in the repository
+- [ ] Segregated test credentials, in a dedicated account and never in a real user's account
+- [ ] Credentials stored as secrets in the pipeline, never in plain text or in the repository
 - [ ] Session with a short-lived token (TTL appropriate to the duration of the scan)
 
-**Scope:**
+**Scan scope:**
 
 - [ ] List of included URLs/endpoints defined and versioned
 - [ ] Explicit and justified list of exclusions (e.g. logout endpoints, password reset, sending of external notifications, irreversible destructive operations)
@@ -83,7 +79,7 @@ This policy is **mandatory for L2 and L3**. For L1, the practices described here
 
 **Pipeline integration:**
 
-- [ ] DAST job executed **after** deploy to staging and **before** promotion to production
+- [ ] DAST job executed after deploy to staging and before promotion to production
 - [ ] Report correlated with the commit SHA and release tag
 - [ ] Report archived as a pipeline artefact with a minimum retention of 30 days (L1), 90 days (L2) or 1 year (L3)
 - [ ] DAST result traceable in the release record
@@ -98,7 +94,7 @@ This policy is **mandatory for L2 and L3**. For L1, the practices described here
 | Low / Info | Does not block; recording; quarterly review |
 
 :::note Separation between automated signal and human decision
-The pipeline reports the result (automated signal). The decision to override or grant an exception is always **human and documented** - never implicit or by timeout. Every override requires explicit approval by an AppSec Engineer, with the rationale recorded and a maximum validity period.
+The pipeline reports the result (automated signal). The decision to override or grant an exception is always human and documented, and never implicit or the result of a timeout. Every override is an exception and requires explicit approval by the approval authority set out in [Policy 05 §6](/sbd-toe/assets/policies/policy-gestao-excecoes#6-alçadas-de-aprovação-por-nível-e-severidade), with the rationale recorded and a maximum validity period.
 :::
 
 ### 3.5 Artefacts produced {#35-artefactos-produzidos}
@@ -116,16 +112,16 @@ The pipeline reports the result (automated signal). The decision to override or 
 
 ### 4.1 When to run {#41-quando-executar}
 
-| Event | Mandatory status (L2) |
-|---|:---:|
-| Per major release | Mandatory |
-| Regular periodicity | Mandatory (quarterly) |
-| After adding a new endpoint with input parsing | Mandatory |
-| After a change to validation or deserialisation logic | Recommended |
+| Event | L1 | L2 | L3 |
+|---|:---:|:---:|:---:|
+| Per major release | Optional | Recommended | Mandatory |
+| Regular periodicity | Optional | Recommended (quarterly) | Mandatory (quarterly) |
+| After adding a new endpoint with input parsing | Optional | Recommended | Mandatory |
+| After a change to validation or deserialisation logic | Optional | Recommended | Recommended |
 
 ### 4.2 Target selection {#42-seleção-de-targets}
 
-**Mandatory targets for L2:**
+**Priority targets** (mandatory at L3; at L2, when fuzzing is carried out, they are the first to cover):
 
 - Endpoints that receive unstructured external input (forms, free-form JSON, query params)
 - APIs that parse data formats (JSON, XML, multipart, CSV, binary)
@@ -143,7 +139,7 @@ The pipeline reports the result (automated signal). The decision to override or 
 
 **Environment:**
 
-- [ ] Application instance **isolated** for fuzzing - with no connection to real external systems
+- [ ] Application instance isolated for fuzzing, with no connection to real external systems
 - [ ] Active monitoring during execution: CPU, memory, crashes, error logs
 - [ ] Mechanism for detecting crashes and anomalous responses configured
 
@@ -162,7 +158,7 @@ The pipeline reports the result (automated signal). The decision to override or 
 
 | Result | Severity | Action |
 |---|---|---|
-| Application crash / Out-of-Memory | Critical | Blocks the release; escalates to AppSec |
+| Application crash / Out-of-Memory | Critical | At L3, blocks the release; at L2, alert and mandatory triage; escalates to AppSec |
 | Exposure of internal data or stack trace | High | Blocks the release |
 | Controlled anomalous behaviour | Medium | Recording and triage |
 | Timeout or performance degradation | Low | Recording; later analysis |
@@ -211,15 +207,15 @@ In line with the single ladder of Policy 19 §4.3 (triage: Critical 24 hours, Hi
 
 When a finding blocks the pipeline and the team weighs an override or exception, the decision must be documented against the following criteria:
 
-- [ ] **Exploitability** - is the finding exploitable in the current context? In what way?
-- [ ] **Existing mitigations** - are there active compensating controls?
-- [ ] **Business impact** - what is the real impact if the finding is exploited?
-- [ ] **Remediation** - when and how will it be fixed?
-- [ ] **Decision** - FIX / ACCEPT WITH DEADLINE / SUPPRESS (with justification)
-- [ ] **Approval** - AppSec Engineer (mandatory for High and Critical)
+- [ ] **Exploitability:** is the finding exploitable in the current context? In what way?
+- [ ] **Existing mitigations:** are there active compensating controls?
+- [ ] **Business impact:** what is the real impact if the finding is exploited?
+- [ ] **Remediation:** when and how will it be fixed?
+- [ ] **Decision:** fix, accept with a deadline or suppress (with justification)
+- [ ] **Approval:** by the approval authority set out in Policy 05 §6, by level and severity
 
 :::warning
-The decision to suppress a Critical finding requires additional approval from the security lead (CISO or equivalent) and a maximum deadline of 7 days.
+At L1 and L2, the decision to suppress a Critical finding requires additional approval from the security lead (CISO or equivalent) and a maximum deadline of 7 days. At L3 it is not acceptable (Policy 05 §6).
 :::
 
 ---
@@ -229,12 +225,12 @@ The decision to suppress a Critical finding requires additional approval from th
 Every exception to this policy requires:
 
 1. Documented technical justification
-2. Approval by an AppSec Engineer
+2. Approval by the approval authority set out in Policy 05 §6, by level and severity
 3. A defined and active compensating mitigation
 4. Maximum validity period in line with Policy 05 §7, by level and severity (L1 90 days; L2 60 / 30 days; L3 30 / 14 days; Critical 7 days with a plan, not acceptable at L3), renewable with new explicit approval
 5. Formal recording in the project's exception repository
 
-Exceptions to findings of Critical severity have a maximum period of **7 days** and require additional approval from the security lead.
+At L1 and L2, exceptions to findings of Critical severity have a maximum period of 7 days and require CISO approval (at L1, together with the AppSec Engineer); at L3 they are not acceptable.
 
 ---
 
@@ -252,14 +248,14 @@ Exceptions to findings of Critical severity have a maximum period of **7 days** 
 
 ## 9. Review and audit {#9-revisão-e-auditoria}
 
-This policy must be **reviewed annually** or after any of the following events:
+This policy must be reviewed annually or after any of the following events:
 
 - Significant change to the application's architecture or exposure surface
 - Security incident related to inputs or runtime behaviour
 - Change to the application's classified risk level
 - Relevant regulatory or normative change
 
-Evidence of the execution of this policy (reports, gate logs, exception records) must be **auditable** by GRC functions and by external auditors.
+Evidence of the execution of this policy (reports, gate logs, exception records) must be auditable by GRC functions and by external auditors.
 
 ---
 
@@ -274,4 +270,4 @@ Evidence of the execution of this policy (reports, gate logs, exception records)
 | OWASP Web Security Testing Guide (WSTG) | Coverage of vulnerability categories |
 | NIST SP 800-115 | Technical Guide to Information Security Testing |
 | CWE Top 25 | Categorisation of weaknesses |
-| SSDF PW.8 | Security testing practices in the SDLC |
+| SSDF PW.8 | Test Executable Code to Identify Vulnerabilities and Verify Compliance with Security Requirements |

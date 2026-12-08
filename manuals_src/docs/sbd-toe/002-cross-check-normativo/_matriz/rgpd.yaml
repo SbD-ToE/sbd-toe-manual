@@ -1523,7 +1523,7 @@ itens:
       pt: Cap. 03 US-08
       en: Ch. 03 US-08
     ficheiro: 010-sbd-manual/03-threat-modeling/aplicacao-lifecycle.md
-    ancora: us-08---aplicação-linddun-quando-existir-tratamento-de-dados-pessoais--novo
+    ancora: us-08---aplicação-linddun-quando-existir-tratamento-de-dados-pessoais
     citacao:
       pt: mapeamento para os requisitos de privacidade do Cap. 02
       en: mapping to the privacy requirements of Ch. 02
@@ -2846,8 +2846,8 @@ itens:
     ficheiro: 020-assets/policies/32_policy-irp.md
     ancora: 7-comunicação-durante-o-incidente
     citacao:
-      pt: Comunicação a utilizadores afectados quando aplicável - honesta e sem comprometer a investigação
-      en: Communication to affected users where applicable - honest and without compromising the investigation
+      pt: Comunicação a utilizadores afectados quando aplicável, de forma honesta e sem comprometer a investigação
+      en: Communication to affected users where applicable, honest and without compromising the investigation
   falta: null
   razao_fora_de_ambito: null
   conflito: false
@@ -2872,8 +2872,8 @@ itens:
     ficheiro: 020-assets/policies/32_policy-irp.md
     ancora: 7-comunicação-durante-o-incidente
     citacao:
-      pt: Comunicação a utilizadores afectados quando aplicável - honesta e sem comprometer a investigação
-      en: Communication to affected users where applicable - honest and without compromising the investigation
+      pt: Comunicação a utilizadores afectados quando aplicável, de forma honesta e sem comprometer a investigação
+      en: Communication to affected users where applicable, honest and without compromising the investigation
   falta:
     pt: Exige comunicação honesta, mas não o conteúdo mínimo (natureza da violação em linguagem clara, contacto do EPD, consequências, medidas).
     en: Requires honest communication, but not the minimum content (nature of the breach in clear language, DPO contact, consequences, measures).
@@ -2908,7 +2908,7 @@ itens:
       pt: Cap. 03 US-08
       en: Ch. 03 US-08
     ficheiro: 010-sbd-manual/03-threat-modeling/aplicacao-lifecycle.md
-    ancora: us-08---aplicação-linddun-quando-existir-tratamento-de-dados-pessoais--novo
+    ancora: us-08---aplicação-linddun-quando-existir-tratamento-de-dados-pessoais
     citacao:
       pt: mapeamento para os requisitos de privacidade do Cap. 02
       en: mapping to the privacy requirements of Ch. 02
@@ -2954,7 +2954,7 @@ itens:
       pt: Cap. 03 US-08
       en: Ch. 03 US-08
     ficheiro: 010-sbd-manual/03-threat-modeling/aplicacao-lifecycle.md
-    ancora: us-08---aplicação-linddun-quando-existir-tratamento-de-dados-pessoais--novo
+    ancora: us-08---aplicação-linddun-quando-existir-tratamento-de-dados-pessoais
     citacao:
       pt: LINDDUN completo + validação independente (DPO)
       en: Full LINDDUN + independent validation (DPO)
@@ -3234,7 +3234,7 @@ itens:
       pt: Cap. 03 US-08
       en: Ch. 03 US-08
     ficheiro: 010-sbd-manual/03-threat-modeling/aplicacao-lifecycle.md
-    ancora: us-08---aplicação-linddun-quando-existir-tratamento-de-dados-pessoais--novo
+    ancora: us-08---aplicação-linddun-quando-existir-tratamento-de-dados-pessoais
     citacao:
       pt: LINDDUN completo + validação independente (DPO)
       en: Full LINDDUN + independent validation (DPO)

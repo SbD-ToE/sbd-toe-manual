@@ -10,7 +10,7 @@ import ChapterTypeCallout from '@site/src/components/ChapterTypeCallout';
 <ChapterTypeCallout kind="basilar" title="Capítulo Basilar">
 
 Este capítulo é considerado **basilar** no modelo *Security by Design - Theory of Everything (SbD-ToE)*.
-A sua aplicação é **obrigatória** para garantir a coerência, rastreabilidade e eficácia das restantes práticas de segurança.
+A sua aplicação é **obrigatória** para garantir a coerência, rastreabilidade e eficácia das restantes práticas de segurança: em L2 e L3 na forma completa, e em L1 na análise LINDDUN leve quando a aplicação trata dados pessoais (`THR-003`).
 
 A ausência ou aplicação parcial do Threat Modeling compromete a **ligação formal entre risco, arquitetura e requisitos**, tornando inviável uma adoção consistente do SbD-ToE.
 
@@ -20,8 +20,7 @@ A ausência ou aplicação parcial do Threat Modeling compromete a **ligação f
 
 ## 1. 🧭 O que cobre tecnicamente {#1--o-que-cobre-tecnicamente}
 
-O **Threat Modeling** é a prática que permite **antecipar ameaças reais** antes da implementação, com base na **arquitetura, fluxos de dados e contexto de risco** da aplicação. É tratado como um **processo decisional estruturado**, sujeito a validação humana e produção de evidência verificável.  
-A ausência de uma ameaça num modelo não constitui prova da sua inexistência, devendo os riscos de omissão e enviesamento ser assumidos e mitigados explicitamente.
+O **Threat Modeling** é a prática que permite antecipar ameaças reais antes da implementação, a partir da arquitetura, dos fluxos de dados e do contexto de risco da aplicação. É tratado como um processo de decisão estruturado, sujeito a validação humana e com produção de evidência verificável. A ausência de uma ameaça num modelo não prova que ela não exista, e por isso os riscos de omissão e de enviesamento devem ser assumidos e mitigados de forma explícita.
 
 No SbD-ToE, o Threat Modeling constitui a **origem formal dos requisitos de mitigação**, ligando diretamente:
 - a classificação de risco (Cap. 1),
@@ -45,8 +44,7 @@ Este capítulo cobre:
 
 ### 🔐 Threat Modeling como elo entre risco, arquitetura e controlo {#-threat-modeling-como-elo-entre-risco-arquitetura-e-controlo}
 
-> *Sem Threat Modeling, os requisitos de segurança perdem contexto  
-> e os controlos aplicados deixam de ter origem justificada.*
+O threat modeling liga a classificação de risco, a arquitetura e os controlos: é dele que os requisitos de segurança recebem o contexto, e os controlos aplicados a justificação da sua origem.
 
 ### 📌 O que deve ser feito {#-o-que-deve-ser-feito}
 
@@ -69,8 +67,7 @@ Este capítulo cobre:
 - Alinhar requisitos derivados com o Catálogo de Requisitos (Cap. 2)
 - Reutilizar modelos apenas quando a arquitetura e o contexto forem equivalentes
 
-> Ferramentas especializadas podem **suportar** o processo,  
-> mas **não substituem a análise humana nem a validação técnica**.
+> As ferramentas especializadas apoiam o processo, sem substituir a análise humana nem a validação técnica.
 
 ### 📆 Quando aplicar {#-quando-aplicar}
 
@@ -92,10 +89,7 @@ Este capítulo cobre:
 
 ## 3. ⚠️ Caveats e limitações {#3-️-caveats-e-limitações}
 
-- Modelos demasiado abstratos tornam-se inúteis
-- Documentação não versionada perde valor operacional
-- Ferramentas automatizadas não capturam contexto de negócio
-- A ausência de ligação a requisitos e backlog anula o valor do exercício
+Um modelo demasiado abstrato deixa de servir para decidir, e a documentação que não é versionada perde valor operacional. As ferramentas automatizadas não capturam o contexto de negócio, e um exercício sem ligação a requisitos e ao backlog não produz efeito no que se constrói.
 
 ---
 
@@ -120,7 +114,7 @@ Este capítulo cobre:
 
 | Capítulo | Relação técnica |
 |---------|-----------------|
-| Cap. 1 – Gestão de Risco | Determina quando o threat modeling é obrigatório |
+| Cap. 1 – Classificação da Criticidade Aplicacional | Determina quando o threat modeling é obrigatório |
 | Cap. 2 – Requisitos de Segurança | Recebe requisitos derivados das ameaças |
 | Cap. 4 – Arquitetura Segura | Fonte primária dos artefactos modelados |
 | Cap. 7 – CI/CD Seguro | Suporta rastreabilidade e validação |
@@ -128,9 +122,7 @@ Este capítulo cobre:
 
 ---
 
-> 📌 Este capítulo é **obrigatório** para aplicações **L2 e L3**.  
-> É o mecanismo que garante que os requisitos de segurança **respondem a ameaças reais**,  
-> e que a arquitetura é avaliada **antes** de ser explorada em produção.
+> 📌 Este capítulo é obrigatório para aplicações L2 e L3, e em L1 na análise LINDDUN leve quando há dados pessoais (`THR-003`). É o mecanismo que garante que os requisitos de segurança respondem a ameaças reais e que a arquitetura é avaliada antes de a aplicação chegar a produção.
 
 ---
 
@@ -138,7 +130,7 @@ Este capítulo cobre:
 
 | Política | Obrigatória? | Aplicação | Conteúdo mínimo |
 |----------|--------------|-----------|------------------|
-| [Política de Threat Modeling](/sbd-toe/assets/policies/policy-threat-modeling) | ✅ Sim (L2–L3) | AppSec, Arquitetura | Metodologia obrigatória, âmbito, artefactos mínimos, rastreabilidade e cadência |
+| [Política de Threat Modeling](/sbd-toe/assets/policies/policy-threat-modeling) | ✅ Sim (L2–L3; em L1, LINDDUN leve quando há dados pessoais) | AppSec, Arquitetura | Metodologia obrigatória, âmbito, artefactos mínimos, rastreabilidade e cadência |
 
 [📎 Ver detalhe das políticas recomendadas para este capítulo](./policies-relevantes)  
 Na versão impressa, consultar o **Anexo de Políticas Organizacionais do manual**.

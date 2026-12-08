@@ -1,7 +1,7 @@
 ---
 id: exemplo-manual-dev-pr
 title: Exemplo de Manual de Formação - Pull Request Seguro
-description: Exemplo concreto de manual formativo para desenvolvedores sobre práticas seguras em PRs.
+description: Exemplo concreto de manual formativo para developers sobre práticas seguras em PRs.
 tags: [exemplo, formacao, pull request, dev, aplicacao]
 ---
 
@@ -76,7 +76,3 @@ Capacitar developers para:
 - Partilhar internamente o “PR da semana” como modelo educativo
 - Criar um repositório com PRs exemplares (bons e maus) para consulta e discussão
 - Associar o módulo a permissões: ex. devs só podem aprovar após completar este módulo
-
----
-
-> ✅ A aprendizagem consolidada sobre revisão segura de código reduz significativamente a introdução de vulnerabilidades e acelera a maturidade das equipas técnicas.

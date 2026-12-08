@@ -11,9 +11,9 @@ sidebar_position: 31
 
 ## 1. Objetivo {#1-objetivo}
 
-Esta política define os requisitos para a **gestão do ciclo de vida completo de alertas** - desde a configuração e classificação, passando pelo SLA de resposta e escalonamento, até à calibração e eliminação de alertas que não cumprem o seu propósito.
+Esta política define os requisitos para a **gestão do ciclo de vida completo de alertas**, desde a configuração e classificação, passando pelo SLA de resposta e escalonamento, até à calibração e eliminação de alertas que não cumprem o seu propósito.
 
-Um alerta sem prazo de resposta é apenas ruído. Um sistema com centenas de alertas activos que ninguém responde está pior do que um sistema sem alertas - criou a ilusão de monitorização sem a substância. A fadiga de alertas (alert fatigue) é uma das causas mais documentadas de incidentes não detectados: quando tudo alerta, nada alerta. A gestão eficaz de alertas é uma prática disciplinada de signal/noise ratio, não de acumulação de regras.
+Um alerta precisa de um prazo de resposta para ter efeito. Um sistema com centenas de alertas activos a que ninguém responde dá a aparência de monitorização sem a garantir. A fadiga de alertas (alert fatigue) contribui para que incidentes passem sem deteção, porque os alertas relevantes se perdem entre os restantes. A gestão de alertas procura manter alta a proporção entre sinal e ruído, em vez de acumular regras.
 
 O objetivo desta política é garantir que:
 
@@ -29,6 +29,16 @@ O objetivo desta política é garantir que:
 
 Esta política aplica-se a todos os alertas de segurança e operacionais configurados nos sistemas de monitorização, SIEM, APM e plataformas de on-call da organização.
 
+| Requisito | L1 | L2 | L3 |
+|---|---|---|---|
+| Classificação de cada alerta por severidade (§3) | Obrigatório | Obrigatório | Obrigatório |
+| SLAs de primeira resposta da §3 | Recomendado (SLA definido pela equipa, em horário laboral) | Obrigatório | Obrigatório |
+| Runbook por alerta (§4) | Recomendado | Obrigatório | Obrigatório |
+| Escalonamento automático por SLA excedido (§5) | Não aplicável | Obrigatório | Obrigatório |
+| Escalonamento regulatório para GRC e EPD/DPO (§5) | Obrigatório | Obrigatório | Obrigatório |
+| On-call 24/7 para P1 (§7) | Não aplicável | Obrigatório | Obrigatório |
+| Revisão periódica do inventário de alertas (§8) | Obrigatório (anual) | Obrigatório | Obrigatório |
+
 ---
 
 ## 3. Classificação de alertas {#3-classificação-de-alertas}
@@ -37,10 +47,14 @@ Todos os alertas devem ser classificados por severidade, que determina o SLA de 
 
 | Severidade | Critério | SLA de primeira resposta | Canal |
 |---|---|---|---|
-| **P1 - Critical** | Impacto imediato em produção ou comprometimento de segurança confirmado | ≤ 5 minutos | PagerDuty/OpsGenie (ligação) + Slack |
-| **P2 - High** | Impacto significativo em produção ou anomalia de segurança de alta severidade | ≤ 15 minutos | PagerDuty/OpsGenie + Slack |
-| **P3 - Medium** | Degradação de serviço ou anomalia que requer atenção mas não causa impacto imediato | ≤ 60 minutos | Slack + ticket |
+| **P1 - Critical** | Impacto imediato em produção ou comprometimento de segurança confirmado | ≤ 5 minutos | Ferramenta de on-call (chamada) + canal de chat |
+| **P2 - High** | Impacto significativo em produção ou anomalia de segurança de alta severidade | ≤ 15 minutos | Ferramenta de on-call + canal de chat |
+| **P3 - Medium** | Degradação de serviço ou anomalia que requer atenção mas não causa impacto imediato | ≤ 60 minutos | Canal de chat + ticket |
 | **P4 - Low** | Evento informativo com potencial de degradação se ignorado | ≤ 4 horas (horário laboral) | Ticket |
+
+A classificação por severidade é obrigatória em todos os níveis. Os SLAs desta tabela são obrigatórios em L2/L3, onde existe on-call (§7). Em L1, sem on-call, a equipa define o seu SLA de primeira resposta em horário laboral e regista-o.
+
+Os SLAs desta tabela, os prazos desta política (revisão de runbooks a 6 meses, notificação a 30 minutos, remoção a 90 dias) e as metas da §6 são escolha do Manual.
 
 ---
 
@@ -57,7 +71,7 @@ Cada alerta configurado deve ter um **runbook** associado que guia a resposta (o
 | Escalonamento | Para quem escalar e em que condições |
 | Links relevantes | Dashboard, logs, playbook de incidente se aplicável |
 
-Runbooks sem os campos mínimos ou com mais de 6 meses sem revisão são tratados como desactualizados e o alerta é candidato a revisão.
+Em L2/L3, runbooks sem os campos mínimos ou com mais de 6 meses sem revisão são tratados como desactualizados e o alerta é candidato a revisão.
 
 ---
 
@@ -86,9 +100,9 @@ As seguintes métricas devem ser acompanhadas mensalmente:
 | Métrica | Descrição | Target |
 |---|---|---|
 | Taxa de verdadeiros positivos (TVP) | % de alertas P1/P2 que correspondem a incidentes reais | > 70% |
-| Taxa de falsos positivos (TFP) | % de alertas P1/P2 que são ruído | &lt; 30% |
+| Taxa de falsos positivos (TFP) | % de alertas que são ruído, sobre todos os alertas | Conforme o KPI `OPS-K05` por nível (≤ 50% em L1, ≤ 30% em L2, ≤ 15% em L3) |
 | Tempo médio de resposta | Tempo médio entre alerta e primeira acção registada | ≤ SLA por severidade |
-| Alertas sem acção em 24h | Número de alertas P3/P4 sem acção em 24h | &lt; 10% |
+| Alertas sem acção em 24h | % de alertas P3/P4 sem acção em 24h | &lt; 10% |
 | Volume total de alertas por dia | Indicador de ruído sistémico | Trend descendente ou estável |
 
 ### 6.2 Critérios de intervenção {#62-critérios-de-intervenção}
@@ -97,7 +111,7 @@ Se as métricas de qualidade piorarem sistematicamente:
 
 - [ ] Revisão de thresholds dos alertas com maior taxa de falsos positivos
 - [ ] Suspensão de alertas com TVP < 30% até recalibração
-- [ ] Aggregation de alertas correlacionados num único evento
+- [ ] Agregação de alertas correlacionados num único evento
 - [ ] Remoção de alertas que nunca originaram acção em 90 dias
 
 ---
@@ -142,7 +156,7 @@ A revisão deve resultar em:
 
 ## 10. Revisão e auditoria desta política {#10-revisão-e-auditoria-desta-política}
 
-Esta política deve ser **revista anualmente** ou após qualquer um dos seguintes eventos:
+Esta política deve ser revista anualmente ou após qualquer um dos seguintes eventos:
 
 - Incidente em que o alerta não foi respondido dentro do SLA
 - Período com fadiga de alertas documentada (TVP < 50% durante > 30 dias)
@@ -157,6 +171,6 @@ Esta política deve ser **revista anualmente** ou após qualquer um dos seguinte
 | SbD-ToE Cap. 12 - Monitorização & Operações | US-03, US-10: alertas com SLA, validação e tuning |
 | Política de Monitorização de Segurança (`30_policy-monitorizacao-seguranca.md`) | Definição de eventos críticos a alertar |
 | Política de IRP (`32_policy-irp.md`) | Integração de alertas com resposta a incidentes |
-| PagerDuty / OpsGenie | Ferramentas de on-call e gestão de alertas de referência |
+| Plataformas de on-call e gestão de alertas (por exemplo, PagerDuty, OpsGenie) | Encaminhamento e escalonamento de alertas |
 | Site Reliability Engineering (Google SRE Book) | Alert Philosophy, SLO-based alerting |
 | NIST SP 800-61 | Computer Security Incident Handling - detecção e análise |

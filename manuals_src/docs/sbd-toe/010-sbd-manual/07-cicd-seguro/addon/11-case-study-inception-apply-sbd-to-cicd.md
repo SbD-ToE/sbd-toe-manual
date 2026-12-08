@@ -9,17 +9,17 @@ tags: [exceções, visibilidade, cicd, governação, auditoria, segurança]
 
 # Estudo de Caso - Aplicar o SbD-ToE ao Próprio Pipeline CI/CD
 
-Este estudo de caso descreve a aplicação transversal e rigorosa do manual **Security by Design - Theory of Everything (SbD-ToE)** ao **próprio sistema de pipelines CI/CD** de uma organização. 
+Este estudo de caso descreve a aplicação transversal do manual Security by Design - Theory of Everything (SbD-ToE) ao próprio sistema de pipelines CI/CD de uma organização. 
 
-> O objetivo foi tratar os pipelines como **ativos críticos (nível L3)**, com ciclo de vida, riscos e controlos equiparáveis aos de qualquer produto de software sensível.
+> O objetivo foi tratar os pipelines como ativos críticos (nível L3), com ciclo de vida, riscos e controlos equiparáveis aos de qualquer produto de software sensível.
 
-A abordagem seguiu todas as fases do ciclo de vida descritas no manual - desde o risco à operação - com validações, rastreabilidade e automatização como pilares centrais.
+A abordagem seguiu todas as fases do ciclo de vida descritas no manual - desde o risco à operação - com validações, rastreabilidade e automatização.
 
 ---
 
 ## 🧭 Contexto e decisão {#-contexto-e-decisão}
 
-A organização opera múltiplas aplicações em ambientes regulados. Após uma avaliação baseada no Capítulo 01 - Gestão de Risco, foi identificado que:
+A organização opera múltiplas aplicações em ambientes regulados. Após uma avaliação baseada no Capítulo 01 - Classificação da Criticidade Aplicacional, foi identificado que:
 
 - O pipeline CI/CD tem acesso privilegiado a código, artefactos, segredos e infraestrutura;
 - É o ponto de entrada para todo o ciclo de vida de software;
@@ -60,7 +60,7 @@ Aplicando o Cap. 06:
 
 - Todo o código de pipeline é versionado, com revisão obrigatória;
 - Linters e scanners analisam `.yaml`, scripts embutidos, módulos reutilizados;
-- Tasks, Actions e extensões são incluídas num **SBOM próprio**, com validação contínua (Cap. 05);
+- Tasks, Actions e extensões são incluídas num SBOM próprio, com validação contínua (Cap. 05);
 - Foram definidos requisitos não funcionais específicos, ex. `CI-CD-004`, `CI-CD-006`, `EX-REQ-014`, `EX-REQ-024` — identificadores ilustrativos; não correspondem ao Catálogo de Requisitos do Cap. 02.
 
 ---
@@ -113,13 +113,4 @@ Com base no Cap. 10:
 
 ## ✅ Conclusão {#-conclusão}
 
-Este caso demonstra a **aplicação transversal e coerente do manual SbD-ToE a um sistema crítico de CI/CD**. 
-
-> Tratar o pipeline como um produto de software, com risco L3, permitiu:
-> - Reduzir drasticamente riscos de supply chain;
-> - Ganhar visibilidade e rastreabilidade fim-a-fim;
-> - Automatizar decisões de segurança no ciclo de vida de desenvolvimento e operação.
-
-A abordagem é escalável e replicável noutras organizações.
-
-> 💡 **Este é um exemplo completo da aplicação do SbD-ToE como framework operativo.**
+O caso aplica o SbD-ToE, de forma transversal, a um sistema crítico de CI/CD. Tratar o pipeline como um produto de software com risco L3 permitiu reduzir riscos de supply chain, ganhar visibilidade e rastreabilidade de ponta a ponta e automatizar decisões de segurança no ciclo de vida de desenvolvimento e operação.

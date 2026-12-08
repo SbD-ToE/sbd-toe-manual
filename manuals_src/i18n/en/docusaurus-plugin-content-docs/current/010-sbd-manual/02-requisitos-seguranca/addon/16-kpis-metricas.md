@@ -7,16 +7,16 @@ tags: [kpi, metricas, RQS, requisitos, rastreabilidade, cobertura, L1, L2, L3]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/02-requisitos-seguranca/addon/16-kpis-metricas.md
-  source_sha256: 2b08d8ee4c9c9d14557491f78378cef373e7e7d13b005d0625eef8ac3cb9ba9d
-  source_commit: 0866ff96fdef02aa75e70c17c9ea0a919e437310
-  target_sha256: c493fd21de995892808a48e67e5a27922ac572f6e612846541477db369c66b98
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
-  glossary_keys: [avaliacao, cycle_iteration, framework_source_corpus, gap_family, layer, mapping, maturity, requirement_runtime, risk_level, sbdtoe_sbd, traceability, transversal, validation_evaluation]
-  glossary_sha256: c808b55b3b60d0d143b7c1e5aa2d08fae6e16187f9811c418362f27a9b391516
-  translated_at: 2026-09-26T12:48:41Z
-  stamped_at: 2026-09-26T18:33:07Z
+  source_sha256: 91e442a830cb556a0cd6191b394c5cfd1934703682701c7f5a1f5120dbadcfb4
+  source_commit: 367eca29aa7bbc98e0ff4b7997ee53696da22eb9
+  target_sha256: a68412e21ea4dc00822e1e2805ae8004cfcf51400c457996969fb9401a4ebd49
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
+  glossary_keys: [avaliacao, cycle_iteration, framework_source_corpus, gap_family, layer, mapping, maturity, practitioner_manual, requirement_runtime, risk_level, sbdtoe_sbd, traceability, transversal, validation_evaluation]
+  glossary_sha256: a002ffe52cd67235151188cd0e16a80cad71b99e98f33bfcf0cf58d516ba8355
+  translated_at: 2026-12-08T12:45:11Z
+  stamped_at: 2026-12-08T12:45:11Z
   reviewed_by: null
 ---
 
@@ -26,17 +26,17 @@ translation:
 
 ## Scope and purpose {#âmbito-e-propósito}
 
-The indicators of this domain assess the **effective application, traceability and validation of the security requirements** defined in the SbD-ToE catalogue. The requirements catalogue is the link between the risk classification (Ch. 01) and the technical controls implemented in the domain chapters (Ch. 04–12). Without this link, the technical domains operate without a normative reference, and governance has no basis on which to assess compliance.
+The indicators of this domain assess the effective application, traceability and validation of the security requirements defined in the SbD-ToE catalogue. The requirements catalogue is the link between the risk classification (Ch. 01) and the technical controls implemented in the domain chapters (Ch. 04–12). Without this link, the technical domains operate without a normative reference, and governance has no basis on which to assess compliance.
 
 The specific risk of this domain is declarative compliance: an application may list the requirements applied without these being effectively implemented or validated. The RQS indicators measure not only the declaration but the evidence of validation.
 
-The RQS indicators feed the cross-cutting dimensions **T-01 (Control coverage)** and **T-06 (SbD-ToE maturity)**.
+The RQS indicators feed the cross-cutting dimensions T-01 (Control coverage) and T-06 (SbD-ToE maturity).
 
 ---
 
 ## Denominator and portfolio foundation {#denominador-e-fundação-de-portfólio}
 
-The RQS indicators use as their denominator **F-02 - applications with a formal risk classification**, defined in Ch. 01 (`addon/12-kpis-metricas.md`, CLA-K01). RQS-K01 establishes F-03 - applications with mapped requirements - which in turn is the denominator of the next layer of the SbD-ToE adoptability funnel.
+The RQS indicators use as their denominator F-02 - applications with a formal risk classification, defined in Ch. 01 (`addon/12-kpis-metricas.md`, CLA-K01). RQS-K01 establishes F-03 - applications with mapped requirements - which in turn is the denominator of the next layer of the SbD-ToE adoptability funnel.
 
 The interpretation of any RQS percentage assumes that F-02 is complete for the risk level in question. See `kpis-governanca.md` - section "Portfolio foundation".
 
@@ -51,6 +51,8 @@ The interpretation of any RQS percentage assumes that F-02 is complete for the r
 | ↓ | Inverse indicator - a lower value indicates better performance |
 
 Thresholds are cumulative: L3 includes all the obligations of L1 and L2.
+
+The target values of the indicators in this addon are the Manual's choice: they do not come from a standard, and an applicable regime or the organisation itself may set more demanding values.
 
 **Indicator types:**
 

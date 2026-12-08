@@ -9,11 +9,11 @@ sidebar_position: 12
 
 # PenTesting - Validação de Segurança Ofensiva
 
-Este documento estabelece o enquadramento técnico e processual para a realização de **testes de penetração (PenTesting)**, como prática complementar à validação contínua descrita no Capítulo 10.
+Este documento estabelece o enquadramento técnico e processual para a realização de testes de penetração (PenTesting), como prática complementar à validação contínua descrita no Capítulo 10.
 
 ---
 
-## 🌟 Objetivo {#-objetivo}
+## Objetivo {#-objetivo}
 
 Definir:
 
@@ -27,13 +27,13 @@ Definir:
 
 ## 🔍 O que é PenTesting {#-o-que-é-pentesting}
 
-PenTesting é uma **validação ofensiva manual e exploratória**, que simula ataques reais sobre um sistema com o objetivo de:
+PenTesting é uma validação ofensiva manual e exploratória, que simula ataques reais sobre um sistema com o objetivo de:
 
 - Identificar vulnerabilidades que escapam à validação automatizada;
 - Avaliar a eficácia de controlos implementados;
 - Medir a exposição real da aplicação.
 
-> 🎯 Ao contrário de SAST/DAST, que testam sistematicamente, o PenTest simula raciocínio adversarial, abuso lógico e exploração contextualizada.
+> 🎯 Enquanto o SAST e o DAST testam sistematicamente, o PenTest simula o raciocínio de um adversário, o abuso lógico e a exploração contextualizada.
 
 ---
 
@@ -75,7 +75,7 @@ Existem duas formas principais de conduzir um PenTest:
 
 ## 🔁 Integração com o Capítulo 10 {#-integração-com-o-capítulo-10}
 
-O PenTest **não substitui** testes contínuos - é um **complemento estratégico** para:
+O PenTest complementa os testes contínuos, sem os substituir, e serve para:
 
 - Validar a eficácia das defesas já aplicadas;
 - Confirmar a cobertura de testes automatizados;
@@ -83,17 +83,17 @@ O PenTest **não substitui** testes contínuos - é um **complemento estratégic
 
 ### Ciclo de integração sugerido: {#ciclo-de-integração-sugerido}
 
-1. **Antes do PenTest**
+1. Antes do PenTest
    - Consolidar findings dos testes automatizados;
    - Mapear áreas críticas, alterações recentes, endpoints complexos;
    - Partilhar dados com equipa de PenTest (grey-box preferido).
 
-2. **Durante a execução**
+2. Durante a execução
    - Seguir metodologia estruturada (ex: OWASP Testing Guide);
    - Documentar vetores, payloads, impacto, bypasses e anomalias;
-   - Respeitar regras de engajamento acordadas (ex: scope, limites, reporte).
+   - Respeitar as regras de empenhamento acordadas (ex: âmbito, limites, reporte).
 
-3. **Após o PenTest**
+3. Após o PenTest
    - Registar todos os findings como issues;
    - Associar cada finding a componente, risco e impacto real;
    - Aplicar processo de tratamento, correção e revalidação contínua.
@@ -108,7 +108,7 @@ O PenTest **não substitui** testes contínuos - é um **complemento estratégic
 | Endpoints, APIs e versões documentadas                     | ☐           |
 | Ambiente de testes seguro e isolado disponível             | ☐           |
 | NDA e acordos de acesso definidos (se aplicável)           | ☐           |
-| Regras de engajamento e reporte acordadas                  | ☐           |
+| Regras de empenhamento e reporte acordadas                 | ☐           |
 | Resultados anteriores da validação contínua analisados     | ☐           |
 | Findings do PenTest registados com rastreabilidade completa| ☐           |
 | Revalidação agendada após correções                        | ☐           |
@@ -129,12 +129,10 @@ O PenTest **não substitui** testes contínuos - é um **complemento estratégic
 
 ## ✅ Conclusão {#-conclusão}
 
-O PenTesting é um **instrumento de validação externa e independente**. A sua eficácia depende diretamente da sua **integração com os mecanismos internos de segurança**.
+O PenTesting é um instrumento de validação externa e independente, cuja eficácia depende da integração com os mecanismos internos de segurança.
 
 Para ser útil, deve:
 
 - Apoiar-se nos dados da validação contínua (Cap. 10);
 - Ser rastreável, documentado e comparável a findings anteriores;
 - Alimentar melhorias no ciclo de vida de segurança, arquitetura e requisitos.
-
-> 📌 O PenTest valida a aplicação **e também a maturidade da organização** em gerir, corrigir e aprender com falhas detetadas - sendo parte fundamental do ciclo de melhoria contínua do modelo SbD-ToE.

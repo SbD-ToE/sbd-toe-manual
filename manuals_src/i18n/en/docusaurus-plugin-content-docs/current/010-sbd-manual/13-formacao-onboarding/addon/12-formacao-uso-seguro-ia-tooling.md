@@ -6,16 +6,16 @@ tags: [formacao, ia, tooling, copilot, code-generation, llm, automacao, guardrai
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/13-formacao-onboarding/addon/12-formacao-uso-seguro-ia-tooling.md
-  source_sha256: 6cf2f8c3af28da7c2411f23d743da4a3adf4d7e3d6982bb43ae5f0c2bcf87130
-  source_commit: 81ac233344eb044723fc8f3b84dd0c47b4b3028e
-  target_sha256: e42e79964462a75a34cfd0306f90155ce4b182adfe13b0e00a50d474cce91e6d
+  source_sha256: 31659981e64b22cc3a4f765d1028cb8878348fabd00ecbc84ac80896a1be14fd
+  source_commit: fe2447ea8fa84456ab35d12f124cbe42d55a1d0a
+  target_sha256: de24e05f1abfdb40d60050c8d1c8e2b3d301530261eced8f66c396f0feb17bd8
   engine: claude-opus-5-5
-  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
-  glossary_keys: [chapter_role, instrument, llm, practitioner_manual, requirement_runtime, sbdtoe_sbd, validation_evaluation, verificacao_check, verification_taxonomy]
-  glossary_sha256: bb4095710c2c3853925a6370bfa28820bce56f5ab52c0b8c658efb211be1cdc5
-  translated_at: 2026-12-07T13:20:44Z
-  stamped_at: 2026-12-07T13:20:44Z
+  glossary_keys: [chapter_role, cycle_iteration, instrument, lifecycle_phase, llm, practitioner_manual, requirement_runtime, sbdtoe_sbd, validation_evaluation, verificacao_check, verification_taxonomy]
+  glossary_sha256: e95235d1bef533fd07129ed9b54827c4ed9d42e2b8672d0f09551dfb00f64fc1
+  translated_at: 2026-12-08T12:48:08Z
+  stamped_at: 2026-12-08T12:48:08Z
   reviewed_by: null
 ---
 
@@ -23,23 +23,15 @@ translation:
 
 ## 🎯 Objective {#-objetivo}
 
-With the pervasive adoption of automated tools (SAST, DAST, SCA, code assistants, code generators, LLMs, SOAR, monitoring), it is critical that **training covers when to trust vs. when to validate**.
+Automated tools (SAST, DAST, SCA, code assistants, code generators, LLMs, SOAR, monitoring) are present throughout the lifecycle, so training has to teach when a tool's output can be trusted and when it needs to be validated.
 
-This addon defines the essential training content for each technical chapter of SbD-ToE, ensuring that members of staff understand:
-- **When automation is deterministic** (it can be trusted)
-- **When it is non-deterministic** (always validate)
-- **Limits of automation** (guardrails)
-- **Common anti-patterns** (insecure practices)
+This addon defines the essential training content for each technical chapter of the SbD-ToE, so that members of staff can tell deterministic automation, which can be trusted, from non-deterministic automation, which is always validated, and know the limits of automation (guardrails) and the most common anti-patterns.
 
 ---
 
 ## 🧠 Fundamental Principle {#-princípio-fundamental}
 
-**Tools are technical instruments, not autonomous decision-makers.**
-
-- ✅ Automation **assists** humans in repetitive and objective tasks
-- ❌ Automation **does not decide** in contexts that require judgement, context or trade-offs
-- ⚠️ AI outputs **always require validation** before production
+Tools are technical instruments and do not make decisions on their own. Automation supports people in repetitive and objective tasks; decisions that require judgement, context or trade-offs stay with people, and AI outputs are always validated before they reach production.
 
 ---
 
@@ -63,7 +55,7 @@ risk_level: L2  # Gerado por ferramenta
 # ✅ BOM: Validar e justificar
 risk_level: L3
 justification: "Aplicação processa dados GDPR + exposição pública + regulação NIS2"
-approved_by: "AppSec Lead + CTO"
+approved_by: "CISO (após validação AppSec; CLA-002)"
 validation_date: "2026-01-04"
 ```
 
@@ -158,7 +150,7 @@ Aprovação: "Arch Lead + AppSec + CTO"
 - ❌ **Anti-pattern**: Accepting every update suggestion without analysis
 - ❌ **Anti-pattern**: Ignoring every alert (alert fatigue)
 - ✅ **Good practice**: Understanding false positives vs. real risks
-- ✅ **Validate**: Is the CVE applicable to the way the library is used here?
+- ✅ **Validate**: is the CVE applicable to the way the application uses the library?
 - ✅ **Validate**: Does the update break compatibility?
 
 **Practical example**:
@@ -170,7 +162,7 @@ Ação: ❌ Ignorado (muitos alertas)
 ✅ BOM: Analisar e decidir formalmente
 CVE-2024-12345 (lodash): ALTA - Prototype pollution
 Análise:
-  - Aplicável? ✓ (usamos lodash.set com input do utilizador)
+  - Aplicável? ✓ (a aplicação usa lodash.set com input do utilizador)
   - Exploitável? ✓ (endpoint público /api/config)
   - Mitigação disponível? ✓ (atualizar para 4.17.22)
 Decisão: "Atualizar para 4.17.22 + teste de regressão"
@@ -200,7 +192,7 @@ def authenticate_user(username, password):
     query = f"SELECT * FROM users WHERE username='{username}' AND password='{password}'"
     # ❌ SQL Injection! Mas dev não leu, só aceitou
 
-# ✅ BOM: Código revisado e corrigido
+# ✅ BOM: Código revisto e corrigido
 def authenticate_user(username, password):
     # Dev leu sugestão, identificou problema, corrigiu:
     query = "SELECT * FROM users WHERE username=%s AND password=%s"
@@ -277,7 +269,7 @@ resource "aws_iam_role" "app_role" {
   policy = "*"  # ❌ Wildcard! Permite tudo
 }
 
-# ✅ BOM: Revisado e corrigido para mínimo privilégio
+# ✅ BOM: Revisto e corrigido para mínimo privilégio
 resource "aws_iam_role" "app_role" {
   policy = jsonencode({
     Statement = [{
@@ -312,9 +304,9 @@ resource "aws_iam_role" "app_role" {
 FROM ubuntu:latest  # ❌ Tag "latest" não é reproduzível
 RUN apt-get install -y curl git  # ❌ Pacotes desnecessários
 ENV API_KEY="sk-abc123..."  # ❌ Secret embebido!
-USER root  # ❌ Roda como root
+USER root  # ❌ Corre como root
 
-# ✅ BOM: Revisado e corrigido
+# ✅ BOM: Revisto e corrigido
 FROM ubuntu:22.04  # ✅ Tag específica, reproduzível
 RUN apt-get update && apt-get install -y curl \
     && rm -rf /var/lib/apt/lists/*  # ✅ Apenas o necessário + cleanup
@@ -467,20 +459,20 @@ alert: "Padrão de comportamento suspeito: User X downloads 10GB em 1h"
 
 ## 🚨 Limits of Automation (Guardrails) - Synthesis {#-limites-de-automação-guardrails---síntese}
 
-**What tools CANNOT do on their own**:
+**What tools should not do on their own**:
 
 | Action | Automation Allowed? | Reason |
 |------|---------------------|-------|
-| Classify an application as L1/L2/L3 | ❌ NO | Governance decision, organisational context |
+| Classify an application as L1/L2/L3 | ❌ No | Governance decision, organisational context |
 | Generate security requirements | ⚠️ Assist | A human validates completeness and applicability |
 | Create threat models | ⚠️ Assist | AppSec validates that the threats are realistic for the architecture |
-| Accept CVEs without analysis | ❌ NO | May be a false positive or not applicable |
-| Generate code without review | ❌ NO, except under the declared appetite | May contain vulnerabilities or logic bugs; with AP2 or AP3 appetite and its preparation, review is by sampling or by independent verification, never none |
-| Generate tests that "prove" the code | ❌ NO | Tests must validate requirements, not the implementation |
-| Approve exceptions to findings | ❌ NO | Requires formal justification + human approval |
-| Purge logs automatically | ❌ NO | Evidence is irreversible |
-| Roll back a DB automatically | ❌ NO | May cause data loss |
-| Block users by correlation | ❌ NO | Behavioural correlation is heuristic (false positive) |
+| Accept CVEs without analysis | ❌ No | May be a false positive or not applicable |
+| Generate code without review | ❌ No, except under the declared appetite | May contain vulnerabilities or logic bugs; with AP2 or AP3 appetite and its preparation, review is by sampling or by independent verification, never none |
+| Generate tests that "prove" the code | ❌ No | Tests must validate requirements, not the implementation |
+| Approve exceptions to findings | ❌ No | Requires formal justification + human approval |
+| Purge logs automatically | ❌ No | Evidence is irreversible |
+| Roll back a DB automatically | ❌ No | May cause data loss |
+| Block users by correlation | ❌ No | Behavioural correlation is heuristic (false positive) |
 
 > These rows describe the default level, AP1: a human in every change. An application may declare a higher appetite (AP2, human by sampling and by exception; AP3, human in the criteria and the mandate), but only with the preparation that replaces it: independent verification, deterministic pre-approved criteria, limited blast radius, continuous observation, *kill-switch*. The decisions in this table that are governance decisions (classifying, approving exceptions, accepting risk) and irreversible actions always remain human, and training teaches that difference ([automation annex, «Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite)).
 
@@ -538,6 +530,8 @@ Training in the secure use of AI is effective when:
 ---
 
 ## 🎓 Integration into Training by Profile {#-integração-na-formação-por-perfil}
+
+The cadence by level is that of [US-19](/sbd-toe/sbd-manual/formacao-onboarding/aplicacao-lifecycle#us-19---formação-em-uso-seguro-de-ia-e-tooling): microlearning on principles in L1, a module by profile with labs and a quiz at least every six months in L2, and at least quarterly in L3. When the organisation has AI agents at A1+ in the SDLC, the agents module of [Policy 37 §11](/sbd-toe/assets/policies/policy-formacao-seguranca#11-formação-em-agentes-ai-e-tooling-pervasivo-módulo-obrigatório) is added, mandatory at any level for the roles the policy indicates.
 
 ### Developer {#developer}
 
@@ -630,9 +624,9 @@ Training in the secure use of AI is effective when:
 
 ---
 
-## 🏁 Conclusion {#-conclusão}
+## Conclusion {#-conclusão}
 
-**Training in the secure use of AI is not optional**: it is critical to prevent:
+Training in the secure use of AI is mandatory and serves to prevent:
 - ❌ Vulnerabilities introduced by unreviewed generated code
 - ❌ Tests that "prove" bugs instead of validating requirements
 - ❌ Automated decisions without governance in critical contexts

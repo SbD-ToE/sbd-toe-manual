@@ -8,16 +8,16 @@ sidebar_position: 20
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/13-formacao-onboarding/canon/20-checklist-revisao.md
-  source_sha256: 7492bf01eeb89cb98e421e273f45bb08bf57e3ad51ef7e2c87f5f25dc19c0ef2
-  source_commit: 5c1e6ce0b18b152b962eda73d12db974f911df6e
-  target_sha256: 43d516b2098188604f501b0bd218e3daf68505dc20b1406f011bfeca6f090ee8
-  engine: claude-fable-5-2
-  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  source_sha256: 815647573ef6a7c6cc925c00fc4e7844ce2144531383a5b0c66f809f8946582a
+  source_commit: fe2447ea8fa84456ab35d12f124cbe42d55a1d0a
+  target_sha256: 7c8d95248d9d20d4975cf9846cf1dcfb2c1ef81b666314d60fbab73a2d638a31
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, capacitacao, chapter_role, cycle_iteration, lifecycle_phase, maturity, mcp_reading_programa, papel_suporte, practitioner_manual, programme_line, sbdtoe_sbd, trilho_formativo, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 657b81e19efa78ef55777cde45760d195230607f7aa353454ab54176214091fa
-  translated_at: 2026-12-06T11:30:46Z
-  stamped_at: 2026-12-06T11:30:46Z
+  translated_at: 2026-12-08T12:48:14Z
+  stamped_at: 2026-12-08T12:48:14Z
   reviewed_by: null
 ---
 
@@ -27,7 +27,7 @@ translation:
 This checklist applies to all **technical staff, internal or external**, with a direct impact on the development, operation or maintenance of software.
 It enables a **binary, objective and traceable** assessment of the practical adoption of the prescriptions of **Chapter 13 - Training and Secure Onboarding** (`TRN-001` to `TRN-009`).
 
-> 🛠️ This control mechanism is essential to validate **risk-proportional training**, **technical validation before permissions**, **third-party management** and the **existence of an active security culture**.
+> 🛠️ This checklist verifies risk-proportional training, technical validation before permissions are granted, third-party management and the existence of active security practices in the teams.
 
 ---
 
@@ -43,7 +43,7 @@ It enables a **binary, objective and traceable** assessment of the practical ado
 | Is access to L2+ repositories, pipelines or environments conditional on evidence of valid onboarding? (`TRN-004`) | ☐           |
 | Is there continuous training differentiated by level (L2 ≥ half-yearly, L3 ≥ quarterly), with attendance recorded? (`TRN-005`) | ☐           |
 | Is the training content under version control and reviewed after triggers (incidents, policy changes, new vulnerability classes)? (`TRN-006`) | ☐           |
-| Is there an equivalent onboarding process for third parties, with a responsibility statement and a record (name, entity, date, validator)? The training track is mandatory at L2/L3 and recommended at L1; the statement, at all levels (`TRN-007`) | ☐           |
+| Is there an equivalent onboarding process for third parties, with a responsibility statement and a record (for example, name, entity, date and validator)? The training track is mandatory at L2/L3 and recommended at L1; the statement, at all levels (`TRN-007`) | ☐           |
 | Is there a formal Security Champions programme in L3 teams (documented role, allocated time, traceable appointment)? (`TRN-008`) | ☐           |
 | Are there training effectiveness KPIs defined and collected, with deviations triggering corrective action (owner and deadline)? (`TRN-009`) | ☐           |
 | Is there an active practical reinforcement mechanism (PR clinics, war rooms, CTFs or labs) and a repository of PR good practices? | ☐           |
@@ -69,5 +69,3 @@ It enables a **binary, objective and traceable** assessment of the practical ado
 - This checklist makes it possible to declare **compliance with the practices of Chapter 13** in an auditable and measurable way.
 - The number of affirmative answers may be used as an **indicator of the organisation's maturity** in upskilling-based security.
 - The data generated must be included in **continuous improvement plans, lifecycle audits and technical quality objectives**.
-
-> 📌 This mechanism ensures that **training is applied, validated and tracked**, as a structuring component of organisational security in the SbD-ToE model.

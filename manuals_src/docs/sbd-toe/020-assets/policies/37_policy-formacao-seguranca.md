@@ -13,7 +13,7 @@ sidebar_position: 37
 
 Esta política define os requisitos para o **programa de formação e capacitação em segurança** da organização, cobrindo o onboarding de novos colaboradores, os trilhos formativos contínuos por perfil e nível de risco, o programa de Security Champions, os exercícios práticos e os mecanismos de avaliação de eficácia.
 
-Políticas, ferramentas e processos de segurança são ineficazes sem as pessoas que os operam. A formação em segurança não é um exercício de compliance anual - é o mecanismo que transforma prescrições técnicas em prática operacional diária. Um developer que compreende as implicações de segurança das decisões de código toma melhores decisões em cada pull request. Um DevOps que compreende o modelo de ameaça da sua infraestrutura configura-a de forma mais segura. Um Security Champion que tem autoridade, conhecimento e suporte institucional consegue disseminar e sustentar a cultura de segurança na sua equipa. Sem investimento deliberado em capacitação, o risco humano permanece o vector mais difícil de mitigar.
+As políticas, as ferramentas e os processos de segurança dependem das pessoas que os operam, e é a formação que leva as prescrições técnicas à prática de todos os dias. Um developer que compreende as implicações de segurança das suas decisões de código decide melhor em cada pull request, tal como um DevOps que conhece o modelo de ameaça da sua infraestrutura a configura de forma mais segura. Um Security Champion com autoridade, conhecimento e apoio institucional consegue difundir e manter a cultura de segurança na equipa.
 
 O objetivo desta política é garantir que:
 
@@ -33,8 +33,8 @@ Esta política aplica-se a todos os colaboradores com funções técnicas que pa
 | Nível | Obrigatoriedade |
 |---|---|
 | L1 | Formação básica de onboarding; awareness de segurança; acesso a recursos formativos |
-| L2 | Obrigatório; trilhos formativos por perfil; onboarding estruturado; Security Champion designado; revisão anual de conteúdos |
-| L3 | Obrigatório; trilhos completos com exercícios práticos obrigatórios; Security Champion com formação avançada; simulações periódicas; KPIs de eficácia acompanhados |
+| L2 | Obrigatório; trilhos formativos por perfil; onboarding estruturado; formação contínua semestral; Security Champion recomendado; revisão anual de conteúdos; KPIs de eficácia acompanhados (`TRN-009`) |
+| L3 | Obrigatório; trilhos completos com exercícios práticos obrigatórios; formação contínua trimestral; Security Champion designado, com formação avançada (`TRN-008`); simulações periódicas; KPIs de eficácia acompanhados |
 
 ---
 
@@ -50,15 +50,15 @@ Todo o novo colaborador com funções técnicas deve completar o processo de onb
 | Gestão segura de credenciais | Uso de vault, proibição de hardcoding, rotação de credenciais pessoais | Todos os níveis |
 | Classificação de dados e acesso mínimo | Princípio do menor privilégio; categorias de dados; o que pode e não pode ser partilhado | L2/L3 |
 | Reporte de incidentes e anomalias | Canal de reporte, o que reportar, responsabilidade individual | Todos os níveis |
-| Práticas de desenvolvimento seguro (baseline) | Fundamentos relevantes para a função | L2/L3 |
+| Práticas de desenvolvimento seguro (baseline) | Fundamentos relevantes para a função; em L1, os controlos básicos de desenvolvimento seguro ou de operações seguras (`TRN-002`) | Todos os níveis |
 | Ferramentas e processo de segurança da organização | SAST, SCA, gestão de segredos, pipeline de segurança | L2/L3 |
 
 ### 3.2 Validação de onboarding {#32-validação-de-onboarding}
 
 - [ ] Conclusão documentada no LMS ou sistema de RH
-- [ ] Quiz ou avaliação com nota mínima de 80%
+- [ ] Quiz ou avaliação com nota mínima de 80% (escolha do Manual)
 - [ ] Registo arquivado e associado à identidade do colaborador
-- [ ] Acesso técnico pleno condicionado à conclusão do onboarding (L2/L3)
+- [ ] Acesso a repositórios e a pipelines de produção condicionado à conclusão do onboarding, em todos os níveis; acesso a ambientes classificados como L2+ também (`TRN-004`)
 
 ---
 
@@ -82,9 +82,13 @@ Os trilhos formativos são o conjunto de módulos obrigatórios e opcionais reco
 
 Cada trilho formativo deve identificar explicitamente:
 
-- **Módulos obrigatórios**: condição de acesso a sistemas (onboarding) ou de manutenção de acesso (renovação anual)
-- **Módulos recomendados**: aprofundamento proporcional ao nível de risco e à função
-- **Módulos opcionais**: capacitação avançada voluntária ou para progressão para Security Champion
+- **Módulos obrigatórios:** condição de acesso a sistemas (onboarding) ou de manutenção de acesso (renovação anual)
+- **Módulos recomendados:** aprofundamento proporcional ao nível de risco e à função
+- **Módulos opcionais:** capacitação avançada voluntária ou para progressão para Security Champion
+
+### 4.3 Formação contínua {#43-formação-contínua}
+
+Colaboradores em projectos L2 e L3 recebem formação de segurança contínua, com pelo menos uma sessão ou módulo relevante por semestre em L2 e por trimestre em L3, sobre a evolução das ameaças, técnicas de ataque relevantes ao contexto e actualizações de políticas; a participação é registada (`TRN-005`). Em L1, a formação contínua anual é recomendada.
 
 ---
 
@@ -96,7 +100,7 @@ O programa de Security Champions tem como objectivo distribuir competências de 
 
 | Requisito | Descrição |
 |---|---|
-| Designação formal | Security Champion designado por aplicação L2/L3 (ver Política de Rastreabilidade Organizacional) |
+| Designação formal | Security Champion designado por aplicação L3 e recomendado em L2 (ver Política de Rastreabilidade Organizacional) |
 | Trilho formativo específico | Formação adicional além do trilho base da função - threat modeling, gestão de excepções, liderança de exercícios |
 | Responsabilidades documentadas | Mentoria da equipa; participação em revisões de código; coordenação com AppSec; submissão de excepções; manutenção do repositório de conformidade |
 | Comunidade de Champions | Reuniões regulares entre todos os Champions activos (mínimo mensal em L3); canal de comunicação dedicado; partilha de boas práticas e antipadrões |
@@ -104,13 +108,13 @@ O programa de Security Champions tem como objectivo distribuir competências de 
 
 ### 5.2 Renovação e actualização {#52-renovação-e-actualização}
 
-A formação do Security Champion deve ser renovada anualmente. Um Security Champion com formação expirada deve concluir a renovação no prazo de 60 dias, durante o qual as responsabilidades podem ser partilhadas com o AppSec Engineer enquanto a actualização é concluída.
+A formação do Security Champion deve ser renovada anualmente. Um Security Champion com formação expirada deve concluir a renovação no prazo de 60 dias (escolha do Manual), durante o qual as responsabilidades podem ser partilhadas com o AppSec Engineer enquanto a actualização é concluída.
 
 ---
 
 ## 6. Exercícios práticos e simulações {#6-exercícios-práticos-e-simulações}
 
-A formação exclusivamente teórica tem baixa taxa de retenção e não desenvolve capacidade de resposta em cenários reais. Os exercícios práticos são componente obrigatória dos trilhos L3 e recomendada em L2:
+A formação exclusivamente teórica não exercita a resposta em cenários reais. Os exercícios práticos são componente obrigatória dos trilhos L3 e recomendada em L2, com uma excepção: o tabletop de resposta a incidentes é obrigatório também em L2 (Política 32 §8).
 
 | Tipo de exercício | Descrição | L2 | L3 |
 |---|---|---|---|
@@ -126,7 +130,7 @@ Os resultados dos exercícios devem ser registados com data, participantes, tipo
 
 ## 7. Actualização de conteúdos formativos {#7-actualização-de-conteúdos-formativos}
 
-Os trilhos formativos reflectem o estado da arte em determinado momento - sem actualização, tornam-se obsoletos e criam falsa confiança. Os conteúdos devem ser revistos:
+Os trilhos formativos reflectem o estado da arte de um dado momento e, sem actualização, ficam obsoletos e dão uma confiança infundada. Os conteúdos devem ser revistos:
 
 | Cadência | Âmbito |
 |---|---|
@@ -141,7 +145,7 @@ A revisão de conteúdos deve ser coordenada pelo AppSec Engineer com input dos 
 
 ## 8. KPIs de eficácia formativa {#8-kpis-de-eficácia-formativa}
 
-A eficácia da formação deve ser medida com base em indicadores que vão além da taxa de conclusão:
+A eficácia da formação deve ser medida com base em indicadores que vão além da taxa de conclusão (obrigatório em L2 e L3, `TRN-009`; recomendado em L1). As metas desta tabela são escolha do Manual:
 
 | KPI | Descrição | Target |
 |---|---|---|
@@ -153,7 +157,7 @@ A eficácia da formação deve ser medida com base em indicadores que vão além
 | Tempo médio de resolução em exercícios | MTTR em simulações de incidente - melhoria ao longo do tempo | Trend descendente |
 | % de tópicos falhados no quiz | Identificação de áreas de conhecimento com maior lacuna - informa revisão de conteúdos | Trend descendente por tópico |
 
-Os KPIs de formação devem ser reportados trimestralmente ao GRC e integrados nos relatórios de governação de segurança.
+Os KPIs de formação devem ser recolhidos e reportados ao GRC trimestralmente em L2 e L3 e anualmente em L1, e integrados nos relatórios de governação de segurança. O reporte à gestão executiva segue a cadência da [Política 35 §5](/sbd-toe/assets/policies/policy-kpis-governacao#5-cadência-de-recolha-e-reporte).
 
 ---
 
@@ -183,30 +187,32 @@ Em L3, a participação activa no programa de segurança deve ser reconhecida fo
 
 ## 11. Formação em agentes AI e tooling pervasivo (módulo obrigatório) {#11-formação-em-agentes-ai-e-tooling-pervasivo-módulo-obrigatório}
 
-Quando a organização adopta agentes AI com *tool-use* no SDLC (Policy 38), todos os *roles* directamente envolvidos passam a ter formação mínima obrigatória sobre o tema. Não é formação optativa — é parte do *baseline* de competências, ao nível do que exige-se sobre OWASP Top 10 ou *secure coding* básico.
+Quando a organização adopta agentes AI com *tool-use* no SDLC (Política 38), todos os papéis directamente envolvidos têm formação mínima obrigatória sobre o tema. Esta formação faz parte das competências de base, ao mesmo nível do que se exige sobre o OWASP Top 10 ou o *secure coding* básico.
 
 ### 11.1 Cobertura mínima por *role* {#111-cobertura-mínima-por-role}
 
-| Role | Conteúdos mínimos | Cadência |
-|---|---|---|
-| **Developer** | Uso assistido seguro (revisão obrigatória do output, *secret scanning*, licenças); prompts e *skill files* como código; anti-padrões; quando escalar para `appsec` | Onboarding + actualização anual |
-| **AppSec Engineer** | Modelo A0–A4 + `REQ-AGN-*`; threat modeling agentic (playbook Cap. 03); MITRE ATLAS + OWASP LLM Top 10; eval suites; resposta a *off-policy actions* e *intent-action divergence* | Onboarding + actualização semestral |
-| **DevOps / SRE** | Identidade *workload* para agentes (OIDC); *scoping* per-tool; *kill-switch* operacional + exercícios; telemetria agentic (OPS-012/013/014) | Onboarding + actualização semestral |
-| **GRC / Compliance** | Policy 38 (mandates); cláusulas contratuais AI (Policy 33 §10); AI Act Art. 14 + 26 + 53 + 55; revisão organizacional de mandates | Onboarding + actualização semestral |
-| **Tech Lead / Software Architect** | Padrões [`ARC-015`](/sbd-toe/sbd-manual/arquitetura-segura/addon/catalogo-requisitos-arquitetura#arc-015); arquitetura agentic (intent declaration, out-of-band approval, kill-switch); supply chain AI (`DEP-011..014`) | Onboarding + actualização anual |
-| **Product Owner / Scrum Master** | Implicações dos níveis A0–A4 nos requisitos e *acceptance criteria*; quando uma feature exige *mandate* novo | Onboarding + actualização anual |
-| **CISO / Executive Management** | Risco operacional e regulatório de agentes; aprovação A4; revisão periódica do registo de mandates | Anual |
+| Role | Conteúdos mínimos |
+|---|---|
+| **Developer** | Uso assistido seguro (revisão obrigatória do output, *secret scanning*, licenças); prompts e *skill files* como código; anti-padrões; quando escalar para `appsec` |
+| **AppSec Engineer** | Modelo A0–A4 + `REQ-AGN-*`; threat modeling agentic (playbook Cap. 03); MITRE ATLAS + OWASP LLM Top 10; eval suites; resposta a *off-policy actions* e *intent-action divergence* |
+| **DevOps / SRE** | Identidade *workload* para agentes (OIDC); *scoping* per-tool; *kill-switch* operacional + exercícios; telemetria agentic (OPS-012/013/014) |
+| **GRC / Compliance** | Política 38 (mandates); cláusulas contratuais AI (Política 33 §10); AI Act Art. 14 + 26 + 53 + 55; revisão organizacional de mandates |
+| **Tech Lead / Software Architect** | Padrões [`ARC-015`](/sbd-toe/sbd-manual/arquitetura-segura/addon/catalogo-requisitos-arquitetura#arc-015); arquitetura agentic (intent declaration, out-of-band approval, kill-switch); supply chain AI (`DEP-011..014`) |
+| **Product Owner / Scrum Master** | Implicações dos níveis A0–A4 nos requisitos e *acceptance criteria*; quando uma feature exige *mandate* novo |
+| **CISO / Executive Management** | Risco operacional e regulatório de agentes; aprovação A4; revisão periódica do registo de mandates |
+
+A cadência de actualização é a da [13-US-19](/sbd-toe/sbd-manual/formacao-onboarding/aplicacao-lifecycle#us-19---formação-em-uso-seguro-de-ia-e-tooling), pelo nível da aplicação (L1, microlearning; L2, pelo menos semestral; L3, pelo menos trimestral). Este módulo acrescenta os conteúdos da tabela, obrigatórios em qualquer nível quando há agentes A1+ no SDLC.
 
 ### 11.2 Exercícios práticos recomendados {#112-exercícios-práticos-recomendados}
 
-- **Tabletop**: simulação de *off-policy action* em produção — quem dispara *kill-switch*, quem comunica, quem escala (cross-link Cap. 12 IRP).
-- **Hands-on**: exercício de revisão de PR com output GenAI — identificar padrões problemáticos.
-- **Red team**: tentar *prompt injection* contra um agente em sandbox; observar deteção em OPS-014.
-- **Exercício de mandate**: receber escopo realista, classificar nível A0–A4, escrever mandate.
+- **Tabletop:** simulação de uma *off-policy action* em produção, para treinar quem dispara o *kill-switch*, quem comunica e quem escala (ver o IRP do Cap. 12).
+- **Hands-on:** exercício de revisão de um PR com output GenAI, para identificar padrões problemáticos.
+- **Red team:** tentativa de *prompt injection* contra um agente em sandbox, observando a deteção em OPS-014.
+- **Exercício de mandate:** a partir de um âmbito realista, classificar o nível A0–A4 e escrever o mandate.
 
 ### 11.3 Onde aterra {#113-onde-aterra}
 
-Esta formação é parte do trilho do Cap. 13 ([addon 12 — Formação em Uso Seguro de IA e Tooling Pervasivo](/sbd-toe/sbd-manual/formacao-onboarding/addon/formacao-uso-seguro-ia-tooling)). Esta política torna-a **obrigatória** (em vez de recomendada) quando há agentes AI em A1+ no SDLC da organização.
+Esta formação é parte do trilho do Cap. 13 ([addon 12 — Formação em Uso Seguro de IA e Tooling Pervasivo](/sbd-toe/sbd-manual/formacao-onboarding/addon/formacao-uso-seguro-ia-tooling)). Esta política torna-a obrigatória quando há agentes AI em A1+ no SDLC da organização.
 
 ### 11.4 Proporcionalidade {#114-proporcionalidade}
 
@@ -220,7 +226,7 @@ Esta formação é parte do trilho do Cap. 13 ([addon 12 — Formação em Uso S
 
 ## 12. Revisão e auditoria desta política {#12-revisão-e-auditoria-desta-política}
 
-Esta política deve ser **revista anualmente** ou após qualquer um dos seguintes eventos:
+Esta política deve ser revista anualmente ou após qualquer um dos seguintes eventos:
 
 - Incidente de segurança em que uma causa raiz foi lacuna de conhecimento ou prática inadequada de um colaborador
 - Alteração significativa do portfólio tecnológico que introduza novos requisitos de competência
@@ -241,7 +247,7 @@ Esta política deve ser **revista anualmente** ou após qualquer um dos seguinte
 | Política de Rastreabilidade Organizacional (`34_policy-rastreabilidade-organizacional.md`) | Designação formal de Security Champions |
 | Política de Contratação Segura (`33_policy-contratacao-segura.md`) | Formação mínima para contractors e fornecedores |
 | Política de IRP (`32_policy-irp.md`) | Tabletops e simulações de resposta a incidentes |
-| NIST SSDF - PO.3, PO.7 | Training requirements for secure software development |
+| NIST SSDF - PO.2 | Roles and responsibilities, including training |
 | NIST AI RMF 1.0 — GOVERN-3.x | AI workforce education |
 | OWASP SAMM - Education and Guidance | Security training and awareness practices |
 | OWASP Top 10 for LLM Applications (2025) | Conteúdo programático para AppSec |
@@ -249,6 +255,6 @@ Esta política deve ser **revista anualmente** ou após qualquer um dos seguinte
 | OWASP WebGoat / Juice Shop / DVWA | Plataformas de referência para labs em aplicações vulneráveis |
 | DORA - Art. 13(6) | ICT-related training requirements for financial entities |
 | NIS2 - Art. 21 | Cybersecurity training obligations |
-| ISO/IEC 27001 - A.7.2.2 | Information security awareness, education and training |
+| ISO/IEC 27001:2022 - A.6.3 | Information security awareness, education and training |
 | ISO/IEC 42001:2023 | AI Management System — workforce competence |
 | EU AI Act (Reg. (UE) 2024/1689) - Art. 4 (literacia no domínio da IA), na redação do Reg. (UE) 2026/1744 | Prestadores e responsáveis pela implantação «adotam medidas para promover a literacia no domínio da IA» do seu pessoal, sem obrigação de garantir «qualquer nível específico de literacia»; a formação obrigatória do §11 é escolha do Manual |

@@ -84,7 +84,7 @@ O processo de validação contínua pode ser automatizado ou apoiado em ferramen
 
 ## 🔗 Ligações cruzadas {#-ligações-cruzadas}
 
-* Cap. 1 - Revisão da classificação de risco (`addon/15-aplicacao-lifecycle.md`)
+* Cap. 1 - Revisão da classificação de risco ([aplicação no ciclo de vida](/sbd-toe/sbd-manual/classificacao-aplicacoes/aplicacao-lifecycle))
 * Cap. 2 - Checklist de requisitos por projeto
 * `addon/03-modelo-validacao-fornecedores.md` - Onboarding e validação de fornecedores
 * `addon/04-rastreabilidade-organizacional.md` - Rastreabilidade organizacional

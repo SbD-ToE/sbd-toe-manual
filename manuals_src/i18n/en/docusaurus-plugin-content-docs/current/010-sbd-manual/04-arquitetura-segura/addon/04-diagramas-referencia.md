@@ -6,16 +6,16 @@ sidebar_position: 4
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/04-arquitetura-segura/addon/04-diagramas-referencia.md
-  source_sha256: ccc0294f247e4c0bf4dcc4b11218cc60370f08010ad952080dc63efd1aba858f
-  source_commit: e4315eb4636c995590f46546bba694f557fef83f
-  target_sha256: 919713aaf61d116a16302456768ea46c7945b7cfccf12518abb77f0fde6c93f7
+  source_sha256: 871e13a74cdee18d0168138236aee064813a037789a558d31a54dd39846cfd76
+  source_commit: d5cbd17fd83969803e4043c36821057f6dbbca29
+  target_sha256: 1cc5c8b2d59fe923d5214ef3e9e12cd3533617a65dc04853fbde46c8cbf169ac
   engine: claude-opus-5-5
-  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
-  glossary_keys: [chapter_role, risk_level, traceability, transversal, validation_evaluation]
-  glossary_sha256: 1f1042115b4f82effdd3d97b80f5e3740b819fc4948c7910c8585cafe467de8c
-  translated_at: 2026-12-06T16:36:30Z
-  stamped_at: 2026-12-06T16:36:30Z
+  glossary_keys: [chapter_role, risk_level, transversal, validation_evaluation]
+  glossary_sha256: 1a2a4c735bdca382ba6c10acd1feae677473054b387951371d890ee2913402f5
+  translated_at: 2026-12-08T12:45:35Z
+  stamped_at: 2026-12-08T12:45:35Z
   reviewed_by: null
 ---
 
@@ -42,8 +42,12 @@ Each model is associated with:
 ### ✔️ Applicable requirements {#️-requisitos-aplicáveis}
 
 - `ARC-001` (Trust zones identified and documented)
-- `ARC-007` (Reusable and approved architecture patterns)
+- `ARC-002` (External exposure minimised and justified)
+- `ARC-006` (Technical isolation controls between sensitive domains)
+- `ARC-008` (Data flows between trust zones protected)
 - `ARC-010` (Versioned and accessible architecture diagrams)
+
+The use of approved patterns (`ARC-007`) is recommended at L1 and required from L2 onwards.
 
 ### 🔑 Mitigated threats {#-ameaças-mitigadas}
 
@@ -84,7 +88,7 @@ Each model is associated with:
                  [Auth Service]
 ```
 
-> ✅ Requires formal technical validation (ARC-005) and threat modelling review (ARC-010).
+> ✅ Requires a formal architecture review (ARC-003) and threat modelling of the critical flows (ARC-005).
 
 ---
 
@@ -98,7 +102,7 @@ Each model is associated with:
 
 ### ✔️ Applicable requirements {#️-requisitos-aplicáveis-2}
 
-- All requirements ARC-001 to ARC-013
+- All requirements ARC-001 to ARC-013, plus ARC-014 and ARC-015 when there are AI components or agents
 
 ### 🔑 Mitigated threats {#-ameaças-mitigadas-2}
 
@@ -111,7 +115,7 @@ Each model is associated with:
                             --> [Backend Pod] --> [Data Services]
 ```
 
-> ✅ This model requires full application of the chapter, including segmentation between environments (ARC-011), formal approval (ARC-012), automatic topology validation (ARC-013) and end-to-end traceability (ARC-008).
+> ✅ This model requires full application of the chapter, including segmentation between environments (ARC-011), formal approval (ARC-012), automatic topology validation (ARC-013) and protected flows at each trust boundary (ARC-008).
 
 ---
 
@@ -122,6 +126,6 @@ Each model is associated with:
 - Validate annually and associate with real projects as a reference
 - Include in the catalogue the cross-cutting patterns that do not depend on the topology, such as the [Cryptographic swap point](../recomendacoes-avancadas#ponto-de-troca-criptografico) for cryptographic agility
 
-> These models do not replace the specific design of each application, but they constitute **mandatory minimum patterns to be validated** according to the risk level.
+> These models are reference patterns, to be validated against the requirements that the application's risk level demands, and they do not remove the need for the specific design of each application.
 
 ---

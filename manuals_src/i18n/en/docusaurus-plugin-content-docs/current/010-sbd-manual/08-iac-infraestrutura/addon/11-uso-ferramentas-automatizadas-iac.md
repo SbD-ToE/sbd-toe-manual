@@ -6,31 +6,31 @@ tags: [tipo:addon, iac, automacao, assistencia, validacao, evidencias, supply-ch
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/08-iac-infraestrutura/addon/11-uso-ferramentas-automatizadas-iac.md
-  source_sha256: bf981c3ee091eafd1972bb10225cc0fa6a23135eff379ed904cf1be08e3eab4c
-  source_commit: a3f8983ca887174c391f28ec3edb9a79cd239613
-  target_sha256: 0cc61d742d5c9f9bf7714dbbc5f51b80707274ab869e0d5ec16b48fca4b9febf
+  source_sha256: ec3fbe2048213360f81ee8851b96d75bc3daf3ec215fbcdad844f88667015975
+  source_commit: 171167c28dc2ffd12b4ddeb24a7e389c440c64c1
+  target_sha256: 7e25e99a8022800be0a94e9bd59a955f92b27d5f846f9e7ae4fbb0255c886357
   engine: claude-opus-5-5
-  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
-  glossary_keys: [audit_trail, risk_level, traceability, validation_evaluation]
-  glossary_sha256: 1beb8e92eccab3f807589439992a37a2a36a1bd2b707fd4f3e568694d990f56b
-  translated_at: 2026-12-07T09:37:13Z
-  stamped_at: 2026-12-07T09:37:13Z
+  glossary_keys: [audit_trail, risk_level, role_tech_lead, traceability, validation_evaluation]
+  glossary_sha256: ab60201b5dbb74a37605d0c0e1284a2ccdd4a396f58236ac729447c75abe6c79
+  translated_at: 2026-12-08T12:46:41Z
+  stamped_at: 2026-12-08T12:46:41Z
   reviewed_by: null
 ---
 
 # Use of Automated and Assisted Tools in IaC Authoring
 
-Writing and changing Infrastructure as Code is frequently supported by **automation** (templates, generators, normalisers, snippets, scripts) and by **assisted mechanisms** (suggestions and composition).  
-These tools increase productivity, but introduce specific risks: changes with low explainability, insecure defaults, excessive permissions, unexpected resources and involuntary exposure of sensitive information.
+Writing and changing Infrastructure as Code is frequently supported by automation (templates, generators, normalisers, snippets, scripts) and by assisted mechanisms (suggestions and composition).  
+These tools increase productivity and introduce specific risks: changes with low explainability, insecure defaults, excessive permissions, unexpected resources and involuntary exposure of sensitive information.
 
-This document defines **what is acceptable**, **what is prohibited**, and **which validations and evidence are mandatory** to ensure that automation/assistance does not reduce control, traceability and auditability.
+This document defines what is acceptable, what is prohibited, and which validations and evidence are mandatory to ensure that automation/assistance does not reduce control, traceability and auditability.
 
 ---
 
 ## 1) Base principle: suggestion ≠ decision {#1-princípio-base-sugestão--decisão}
 
-Regardless of its origin, **the proposed IaC is always treated as untrusted input**.  
+Regardless of its origin, the proposed IaC is always treated as untrusted input.  
 The decision to execute (`apply`) is always human and formalised by gates and approvals (proportional to risk). With appetite AP2 or AP3 declared, the human decision may be the approval of the policy-as-code rules under which the pipeline applies, outside the sensitive classes ([Policy 22 §2](/sbd-toe/assets/policies/policy-aprovacao-plan-iac#2-âmbito-e-obrigatoriedade)).
 
 ---
@@ -39,7 +39,7 @@ The decision to execute (`apply`) is always human and formalised by gates and ap
 
 ### ✅ Acceptable (with control) {#-aceitável-com-controlo}
 
-- Generating **drafts** of IaC (skeletons) for subsequent human review.
+- Generating drafts of IaC (skeletons) for subsequent human review.
 - Normalising formatting/structure (e.g. reorganisation of files), provided there is a `plan` and validations.
 - Generating documentation and comments (non-executable) from the code.
 - Creating change proposals in branches/PRs with mandatory execution of `plan` and scanners.
@@ -104,11 +104,11 @@ Any external system that processes:
 - diffs,
 - outputs,
 
-must be treated as a **security dependency**:
+must be treated as a security dependency:
 
 - classified and authorised organisationally;
 - subject to logging/retention and isolation requirements;
-- subject to context minimisation rules (**no secrets / no infra topology**);
+- subject to context minimisation rules (no secrets / no infra topology);
 - subject to contractual obligations when applicable.
 
 ---
@@ -119,7 +119,7 @@ must be treated as a **security dependency**:
 |---|---|---|---|
 | Use of automation/assistance | Permitted with review + blocking validations in the pipeline | Permitted with blocking gates | Permitted with gates + reinforced SoD |
 | Semantic validation of the `plan` | Recommended | Mandatory | Mandatory (reinforced) |
-| Approval before `apply` | Simple | 2nd reviewer | Dual approval + change window |
+| Approval before `apply` (Policy 22 §4.2) | In production, an approver distinct from the author (Tech Lead or DevOps / SRE) | Production: DevOps / SRE + AppSec Engineer; staging: DevOps / SRE | Dual approval (DevOps / SRE + AppSec Engineer) + change window in production |
 | Evidence and retention | Basic | Mandatory | Mandatory + reinforced retention |
 | External integrations | Restrict | Minimise and redact | Minimise+redact + reinforced control |
 

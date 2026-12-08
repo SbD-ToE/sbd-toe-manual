@@ -7,16 +7,16 @@ tags: [exceções, operacoes, monitorizacao, alertas, retencao, DORA, NIS2, SIEM
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/12-monitorizacao-operacoes/addon/10-excecoes-operacoes.md
-  source_sha256: 4390494e8dd813065cccd9ef0f641c388831595235bb7e5e93ee104567f059ac
-  source_commit: f764b73b1c264eb2cd608933ab269c4ec81be6a9
-  target_sha256: 4be0d9fb97d006c86d3bdc171d65c60078d37478d5295cd10a158f87ab5bdc11
+  source_sha256: 95e3b7bf7a556a8d200257d64421bb9e34c1f583bda7e4a13c15fc339d2f50f7
+  source_commit: 71377821fcb2fe961625ec14c4f9334f400ce8cf
+  target_sha256: ff2e42aaca436877673d286779a4a4b3690884e282de8fc32737722208e87bed
   engine: claude-opus-5-5
-  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
-  glossary_keys: [alcada, avaliacao, eu_ai_high_risk_system, eu_ai_system, framework_source_corpus, practitioner_manual, requirement_runtime, risk_level, validation_evaluation]
-  glossary_sha256: 99e0d8587c7733c5c6dc374a84d95e5ca9b4bffd25c4838cac143ed3a2e2ab05
-  translated_at: 2026-11-27T22:28:07Z
-  stamped_at: 2026-11-27T22:28:07Z
+  glossary_keys: [alcada, avaliacao, eu_ai_high_risk_system, eu_ai_system, framework_source_corpus, practitioner_manual, requirement_runtime, validation_evaluation]
+  glossary_sha256: 2011b92985678080bae6bbc792aaecc968b65ecc2fb55389cf10bc138dc99512
+  translated_at: 2026-12-08T12:47:50Z
+  stamped_at: 2026-12-08T12:47:50Z
   reviewed_by: null
 ---
 
@@ -28,7 +28,7 @@ translation:
 
 ## Scope {#âmbito}
 
-Exceptions to requirements of the monitoring and operations catalogue: `OPS-001` to `OPS-015`. Two scenarios have relevant specifics: alert silencing (OPS-005) and log retention below the regulatory minimum (OPS-003).
+Exceptions to requirements of the monitoring and operations catalogue: `OPS-001` to `OPS-017`. Two scenarios have relevant specifics: alert silencing (OPS-005) and log retention below the regulatory minimum (OPS-003).
 
 ---
 
@@ -81,7 +81,6 @@ Below an applicable statutory minimum there is no exception to OPS-003: the stat
 
 | Document | Relation |
 |---|---|
-| `00-catalogo-requisitos.md` | OPS-001..015 catalogue - requirements that may have exceptions |
+| `00-catalogo-requisitos.md` | OPS-001..017 catalogue: level of each control and requirements that may have exceptions |
 | `03-alertas-eventos-criticos.md` | Alerts that may be the object of silencing with an exception |
-| `08-matriz-controles-por-risco.md` | Controls matrix by risk level |
 | Ch. 14 - `addon/12-processo-excecoes.md` | Canonical exception management process |

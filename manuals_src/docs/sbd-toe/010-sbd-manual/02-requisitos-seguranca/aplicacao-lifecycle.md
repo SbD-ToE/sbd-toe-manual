@@ -8,14 +8,14 @@ genia: us-format-normalization
 
 # Aplicação de Requisitos de Segurança no Ciclo de Vida
 
-Este documento prescreve **como aplicar sistematicamente os requisitos definidos no Capítulo 2** ao longo do ciclo de desenvolvimento, garantindo **rastreabilidade**, **proporcionalidade ao risco**, **validação contínua** e **disciplina explícita de revisão/versionamento**.
+Este documento prescreve como aplicar sistematicamente os requisitos definidos no Capítulo 2 ao longo do ciclo de desenvolvimento, garantindo rastreabilidade, proporcionalidade ao risco, validação contínua e disciplina explícita de revisão/versionamento.
 
 Inclui modelos reutilizáveis de *user stories*, ações por papel, artefactos esperados e quadros de aplicação por nível de criticidade (L1–L3).
 
 > **Nota de enquadramento:** L1–L3 classificam o **risco da aplicação** (impacto e exposição).  
-> As características do processo (ex.: elevado grau de automação, geração de artefactos, dependência de terceiros) **não alteram a classificação**, mas podem exigir maior rigor de validação, evidência e controlo operacional.
+> As características do processo (ex.: elevado grau de automação, geração de artefactos, dependência de terceiros) não alteram a classificação; podem, contudo, exigir mais rigor de validação, evidência e controlo operacional.
 
-> **Princípio de governação do requisito:** um requisito de segurança não deve ser tratado como declaração estática. Sempre que ocorram mudanças materiais no risco, nos dados tratados, na superfície exposta, na arquitetura ou nas integrações, a equipa deve reavaliar o conjunto de requisitos aplicáveis, registar a decisão de revisão e atualizar a cadeia de rastreabilidade para *Threat Modeling*, validação e exceções, quando existam.
+> **Princípio de governação do requisito:** um requisito de segurança acompanha a evolução da aplicação. Sempre que ocorram mudanças materiais no risco, nos dados tratados, na superfície exposta, na arquitetura ou nas integrações, a equipa deve reavaliar o conjunto de requisitos aplicáveis, registar a decisão de revisão e atualizar a cadeia de rastreabilidade para *Threat Modeling*, validação e exceções, quando existam.
 
 ---
 
@@ -23,7 +23,7 @@ Inclui modelos reutilizáveis de *user stories*, ações por papel, artefactos e
 
 | Fase / Evento                    | Ação esperada                                                                 | Artefacto principal                      |
 | -------------------------------- | ----------------------------------------------------------------------------- | ---------------------------------------- |
-| Início de projeto                | Seleção proporcional de requisitos com base na criticidade                    | `matriz-controlos-por-risco.md`          |
+| Início de projeto                | Seleção proporcional de requisitos com base na criticidade                    | Catálogos, coluna do nível ([aplicação por nível](/sbd-toe/sbd-manual/requisitos-seguranca/addon/matriz-controlos-por-risco)) |
 | Grooming / Planeamento           | Transformar requisitos em cartões rastreáveis                                 | Backlog (cards + tags `SEC-...`)         |
 | Nova funcionalidade / refactor   | Revalidar requisitos aplicáveis, registar decisão de revisão e atualizar ligações a risco, ameaça e validação | Story/tarefa técnica + registo de revisão |
 | Integração ou exposição externa  | Rever requisitos de autenticação, logging, controlo de acesso e APIs, atualizando baseline e tags operacionais quando aplicável | Issue/checklist de integração + baseline atualizada |
@@ -34,7 +34,7 @@ Inclui modelos reutilizáveis de *user stories*, ações por papel, artefactos e
 
 ## 🔁 Regra de re-trigger e versionamento {#-regra-de-re-trigger-e-versionamento}
 
-O conjunto de requisitos de segurança aplicáveis deve ser **revisto explicitamente** sempre que exista mudança material em pelo menos um dos seguintes eixos:
+O conjunto de requisitos de segurança aplicáveis deve ser revisto explicitamente sempre que exista mudança material em pelo menos um dos seguintes eixos (em L2 e L3 a revisão é obrigatória; em L1 é feita a pedido, Política 07 §10, US-02):
 
 - classificação ou exposição da aplicação;
 - arquitetura, fronteiras de confiança ou integrações externas;
@@ -81,19 +81,19 @@ Como **Product Owner**, quero selecionar os requisitos aplicáveis ao projeto, p
 
 **Critérios de aceitação (BDD).**
 - **Dado** que a aplicação tem um nível de criticidade atribuído  
-  **Quando** consulto a matriz de aplicação de requisitos adequada  
-  **Então** marco no backlog os requisitos aplicáveis ao nível definido e registo a evidência da decisão
+  **Quando** a equipa consulta os catálogos pela coluna do nível  
+  **Então** os requisitos aplicáveis ao nível definido são marcados no backlog e a evidência da decisão fica registada
 
 **Checklist.**
 - [ ] Classificação de criticidade (L1–L3) atribuída  
-- [ ] Matriz de aplicação usada (`SEC-Lx-...`)  
+- [ ] Requisitos seleccionados pela coluna do nível nos catálogos (`SEC-Lx-...`)  
 - [ ] Requisitos marcados no backlog  
 - [ ] Evidência documentada no repositório do projeto
 
 :::
 
 **Artefactos & evidências.**
-- Artefacto: `matriz-controlos-por-risco.md`  
+- Artefacto: registo dos requisitos seleccionados para o nível da aplicação  
 - Evidência: backlog com tags `SEC-Lx-*` e referência ao nível Lx do projeto
 
 **Proporcionalidade por risco.**
@@ -126,7 +126,7 @@ Como **Arquitetos de Software / Tech Lead** e **Scrum Master / Team Lead**, quer
 
 **Critérios de aceitação (DoD).**
 - [ ] Seleção/matriz atualizada e registada (incluindo novos requisitos aplicáveis)
-- [ ] Se a alteração afeta risco: disparo de Threat Modeling registado
+- [ ] Em L2/L3, se a alteração afeta risco: disparo de Threat Modeling registado (`REQ-005`)
 - [ ] Cartões no backlog marcados com `SEC-Lx-*` e owner definido
 - [ ] Evidência: PR/issue com ligações relevantes (ex.: requisito ↔ alteração ↔ risco)
 - [ ] Em L2/L3: notificação a AppSec para validação (em L1, só em alterações críticas)
@@ -134,10 +134,14 @@ Como **Arquitetos de Software / Tech Lead** e **Scrum Master / Team Lead**, quer
 :::
 
 **Artefactos & evidências.**
-- `matriz-controlos-por-risco.md` atualizado; PR/issue; wiki/diagrama de arquitetura; registo de decisão e notificação
+- Registo dos requisitos seleccionados atualizado; PR/issue; wiki/diagrama de arquitetura; registo de decisão e notificação
 
-**Proporcionalidade.**
-- L1: revisão ad-hoc (a pedido); L2: revisão obrigatória + validação AppSec; L3: revisão obrigatória + validação AppSec (Política 07 §10 e §12)
+**Proporcionalidade por risco.**
+| Nível | Obrigatório? | Ajustes |
+|---|---|---|
+| L1 | Não | Revisão a pedido (Política 07 §10) |
+| L2 | Sim | Revisão com validação AppSec (Política 07 §10 e §12) |
+| L3 | Sim | Revisão com validação AppSec (Política 07 §10 e §12) |
 
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
@@ -146,7 +150,7 @@ Como **Arquitetos de Software / Tech Lead** e **Scrum Master / Team Lead**, quer
 
 **Ligações úteis.**
 - 🔗 [Validação e revisão de requisitos](./addon/validacao-requisitos)
-- 🔗 [Taxonomia de rastreabilidade](./addon/rastreabilidade-controlo)
+- 🔗 [Taxonomia de rastreabilidade](./addon/taxonomia-rastreabilidade)
 
 ---
 
@@ -161,7 +165,7 @@ Como **Developer** (proponente), quero registar cada requisito que não consigo 
 
 **Critérios de aceitação (BDD).**
 - **Dado** um requisito obrigatório para o nível que não pode ser aplicado
-  **Quando** registo a exceção
+  **Quando** a exceção é registada
   **Então** a matriz de rastreabilidade mostra o requisito em estado «Exceção», com o ID da exceção e a data de expiração
 - **Dado** uma exceção expirada sem re-aprovação
   **Quando** a matriz é gerada
@@ -183,7 +187,7 @@ Como **Developer** (proponente), quero registar cada requisito que não consigo 
 **Exceção neste domínio.**
 | Campo | Neste domínio |
 |---|---|
-| Gatilho | Requisito do catálogo aplicacional (`AUT`, `ACC`, `LOG`, `SES`, `VAL`, `ERR`, `CFG`, `ENC`, `API`, `INT`) que o nível exige e não se aplica |
+| Gatilho | Requisito do catálogo aplicacional (`AUT`, `ACC`, `LOG`, `SES`, `VAL`, `FIL`, `ERR`, `CFG`, `ENC`, `PRI`, `API`, `INT`, `REQ`, `DST`, `IDE`) que o nível exige e não se aplica |
 | Mecanismo técnico | Estado «Exceção» na matriz de rastreabilidade, com o ID da exceção e a tag `SEC-Lx-…` do requisito |
 | Mitigação compensatória típica | Controlo equivalente noutra camada (ex.: MFA no IdP em vez da aplicação; validação no gateway) |
 | Evidência | `excecoes/EXC-YYYY-N.md` ou ticket GRC, ligado a partir da matriz |
@@ -192,8 +196,12 @@ Como **Developer** (proponente), quero registar cada requisito que não consigo 
 
 Especificidades: [Gestão de exceções](./addon/gestao-excecoes).
 
-**Proporcionalidade.**
-- L1: processo simplificado, com registo formal obrigatório (justificação, compensação, aprovador e prazo); L2: formalização obrigatória; L3: formal + mitigação exigida
+**Proporcionalidade por risco.**
+| Nível | Obrigatório? | Ajustes |
+|---|---|---|
+| L1 | Sim | Processo simplificado, com registo formal (justificação, compensação, aprovador e prazo) |
+| L2 | Sim | Processo formal |
+| L3 | Sim | Processo formal, com mitigação exigida |
 
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
@@ -216,14 +224,14 @@ Como **QA**, quero garantir que todos os requisitos aplicados têm rastreabilida
 
 **Critérios de aceitação (BDD).**
 - **Dado** que os requisitos aplicáveis foram selecionados  
-  **Quando** reviso backlog e PRs  
-  **Então** encontro trabalho associado com tags `SEC-Lx-*` e referências rastreáveis às validações/evidências
+  **Quando** o backlog e os PRs são revistos  
+  **Então** existe trabalho associado com tags `SEC-Lx-*` e referências rastreáveis às validações/evidências
 
 **Checklist.**
-- [ ] Todos os cartões relevantes têm tag `SEC-Lx-Tyy-ZZZ` (ou conforme taxonomia)
+- [ ] Todos os cartões relevantes têm tag `SEC-Lx-DOMINIO-CODIGO`, com o código do requisito no [plano de validação](./addon/validacao-requisitos#4-plano-de-validação-por-domínio)
 - [ ] Referência cruzada com o catálogo de requisitos aplicáveis
 - [ ] Em L2/L3: cada requisito derivado de ameaça referencia o ID da ameaça (`THREAT-*`) e o teste que o valida (REQ-006)
-- [ ] Relatórios exportáveis (auditoria)
+- [ ] Relatórios exportáveis (auditoria): obrigatórios em L3, recomendados em L2, opcionais em L1 (Política 07 §10)
 - [ ] Evidência de rastreabilidade arquivada
 
 :::
@@ -245,7 +253,7 @@ Como **QA**, quero garantir que todos os requisitos aplicados têm rastreabilida
 | Grooming | Revisão de backlog | QA | Por sprint |
 
 **Ligações úteis.**
-- 🔗 [Taxonomia de rastreabilidade](./addon/rastreabilidade-controlo)
+- 🔗 [Taxonomia de rastreabilidade](./addon/taxonomia-rastreabilidade)
 - 🔗 [Threat Modeling (Cap. 03)](/sbd-toe/sbd-manual/threat-modeling/intro)
 
 ---
@@ -261,8 +269,8 @@ Como **Product Owner/QA**, quero garantir que cada requisito selecionado no back
 
 **Critérios de aceitação (BDD).**
 - **Dado** que um requisito é selecionado  
-  **Quando** o coloco no backlog  
-  **Então** adiciono critérios de aceitação/validação formais e verificáveis
+  **Quando** é colocado no backlog  
+  **Então** recebe critérios de aceitação/validação formais e verificáveis
 
 **Checklist.**
 - [ ] Critérios definidos no cartão  
@@ -306,8 +314,8 @@ Como **QA**, quero garantir que os requisitos aplicáveis têm validação assoc
 
 **Critérios de aceitação (BDD).**
 - **Dado** que requisitos foram aplicados  
-  **Quando** executo os testes/revisões de validação  
-  **Então** obtenho evidência documentada e rastreável do resultado
+  **Quando** os testes/revisões de validação são executados  
+  **Então** produzem evidência documentada e rastreável do resultado
 
 **Checklist.**
 - [ ] Testes automáticos ou manuais documentados  
@@ -349,8 +357,8 @@ Como **Equipa de Segurança / AppSec**, quero validar a aplicação dos requisit
 
 **Critérios de aceitação (BDD).**
 - **Dado** que a release está pronta  
-  **Quando** reviso requisitos aplicados e exceções  
-  **Então** aprovo ou rejeito com base no risco e evidência disponível
+  **Quando** os requisitos aplicados e as exceções são revistos  
+  **Então** a release é aprovada ou rejeitada com base no risco e evidência disponível
 
 **Checklist.**
 - [ ] Requisitos aplicáveis verificados (evidência disponível)
@@ -384,7 +392,7 @@ Como **Equipa de Segurança / AppSec**, quero validar a aplicação dos requisit
 ### US-08 - Catálogo de requisitos do projeto (criação e manutenção) {#us-08---catálogo-de-requisitos-do-projeto-criação-e-manutenção}
 
 **Contexto.**  
-No arranque do projeto e sempre que existam alterações de âmbito, deve existir um **catálogo versionado de requisitos do projeto**, derivado da baseline organizacional e filtrado pela criticidade.
+No arranque do projeto e sempre que existam alterações de âmbito, deve existir um catálogo versionado de requisitos do projeto, derivado da baseline organizacional e filtrado pela criticidade.
 
 :::userstory
 **História.**  
@@ -392,7 +400,7 @@ Como **AppSec/PO/TL**, quero estabelecer e manter um catálogo de requisitos de 
 
 **Critérios de aceitação (BDD).**
 - **Dado** que a aplicação tem criticidade L1–L3 definida  
-  **Quando** derivo o catálogo do projeto a partir da baseline e filtro por nível  
+  **Quando** o catálogo do projeto é derivado da baseline e filtrado por nível  
   **Então** o catálogo fica versionado, com owner definido e ligação a critérios de validação
 
 **Checklist.**
@@ -421,7 +429,7 @@ Como **AppSec/PO/TL**, quero estabelecer e manter um catálogo de requisitos de 
 
 **Ligações úteis.**
 - 🔗 [Catálogo de requisitos](./addon/catalogo-requisitos)  
-- 🔗 [Critérios de aceitação](./addon/criterios-aceitacao)
+- 🔗 [Critérios de aceitação (catálogo base)](./addon/lista-requisitos-base)
 
 ---
 
@@ -436,8 +444,8 @@ Como **QA/AppSec/TL**, quero validar cada requisito do catálogo segundo os crit
 
 **Critérios de aceitação (BDD).**
 - **Dado** um requisito do catálogo com critérios definidos  
-  **Quando** executo a validação associada  
-  **Então** registo o resultado e anexo evidência ao requisito
+  **Quando** a validação associada é executada  
+  **Então** o resultado é registado e a evidência fica anexada ao requisito
 
 **Checklist.**
 - [ ] Método de validação definido por requisito  
@@ -464,8 +472,7 @@ Como **QA/AppSec/TL**, quero validar cada requisito do catálogo segundo os crit
 | Testes/Review | Pipelines e checkpoints | QA + AppSec Engineer + Tech Lead | Por sprint e antes de release |
 
 **Ligações úteis.**
-- 🔗 [Validação de requisitos](./addon/validacao-requisitos)  
-- 🔗 [Controlos por requisito](./addon/validacao-requisitos)
+- 🔗 [Validação de requisitos](./addon/validacao-requisitos)
 
 ---
 
@@ -501,7 +508,7 @@ Como **DevOps/SRE** e **Developer**, quero que o pipeline CI/CD execute verifica
 | Nível | Obrigatório? | Ajustes |
 |---|---|---|
 | L1 | Sim | SAST e SCA com bloqueio de findings Critical/High; SBOM básico por build (DST-004) |
-| L2 | Sim | SAST + SCA obrigatórios; limiares configurados; SBOM e assinatura (ou hash) obrigatórios (DST-003, DST-004) |
+| L2 | Sim | SAST + SCA obrigatórios; DAST em staging (Política 19 §2.1); limiares configurados; SBOM e assinatura (ou hash) obrigatórios (DST-003, DST-004) |
 | L3 | Sim | SAST + SCA + DAST; gates rigorosos; SBOM + assinatura obrigatórios |
 
 **Integração no SDLC.**
@@ -527,11 +534,11 @@ Como **Developer** e **DevOps/SRE**, quero que a pipeline gere um SBOM e assine 
 **Critérios de aceitação (BDD).**
 - **Dado** que é construído um artefacto de release
   **Quando** o job de build termina com sucesso
-  **Então** é gerado um SBOM e o artefacto é assinado; ambos ficam armazenados com metadados de proveniência
+  **Então** é gerado um SBOM e, em L2/L3, o artefacto é assinado (em L1, a assinatura é recomendada); SBOM e assinatura ficam armazenados com metadados de proveniência
 
 **Critérios de aceitação (DoD).**
 - [ ] SBOM gerado (CycloneDX/SPDX) e anexado ao build
-- [ ] Artefacto assinado e assinatura armazenada no registo
+- [ ] Em L2/L3: artefacto assinado e assinatura armazenada no registo (em L1, recomendado; Política 17 §4.2)
 - [ ] Metadados de proveniência (who/when/how) registados
 - [ ] Job de verificação de assinatura disponível para deploy
 - [ ] Em L2/L3: atualizações distribuídas a utilizadores ou clientes levam assinatura ou hash publicados, que o produto ou quem instala verifica antes da instalação (DST-003)
@@ -626,8 +633,8 @@ Como **Gestão Executiva/CISO** e **GRC/Compliance**, quero publicar a política
 **Proporcionalidade por risco.**
 | Nível | Obrigatório? | Ajustes |
 |---|---|---|
-| L1 | Sim (básico) | Política publicada; formação básica de onboarding e awareness; acesso a recursos formativos (Política 37 §2) |
-| L2 | Sim | Formação por perfil e onboarding estruturado; revisão anual dos conteúdos (Política 37 §2) |
+| L1 | Sim | Forma básica: política publicada; formação básica de onboarding e awareness; acesso a recursos formativos (Política 37 §2) |
+| L2 | Sim | Formação por perfil e onboarding estruturado; revisão anual dos conteúdos (Política 37 §2 e §7) |
 | L3 | Sim | Trilhos completos com exercícios práticos; KPIs de eficácia acompanhados (Política 37 §2) |
 
 **Integração no SDLC.**
@@ -640,7 +647,7 @@ Como **Gestão Executiva/CISO** e **GRC/Compliance**, quero publicar a política
 ### US-14 - Uso controlado de assistentes automatizados (incluindo IA) no desenvolvimento {#us-14---uso-controlado-de-assistentes-automatizados-incluindo-ia-no-desenvolvimento}
 
 **Contexto.**  
-O uso de assistentes automatizados e ferramentas baseadas em IA pode acelerar o desenvolvimento, mas **não altera nem substitui** os requisitos de segurança aplicacionais. Todo o output gerado deve ser tratado como código de terceiros e sujeito a governação, validação e rastreabilidade explícitas. A revisão humana, os gates de SAST/SCA, o registo do uso e a verificação de licença estão na 06-US-06 (Cap. 06); esta história trata da ligação aos requisitos.
+O uso de assistentes automatizados e ferramentas baseadas em IA pode acelerar o desenvolvimento e não altera nem substitui os requisitos de segurança aplicacionais. Todo o output gerado deve ser tratado como código de terceiros e sujeito a governação, validação e rastreabilidade explícitas. A revisão humana, os gates de SAST/SCA, o registo do uso e a verificação de licença estão na 06-US-06 (Cap. 06); esta história trata da ligação aos requisitos.
 
 :::userstory
 **História.**  
@@ -689,7 +696,7 @@ Como **Developer** e **Tech Lead**, quero que qualquer código, configuração o
 ### US-15 - Classificação e registo do *mandate* de agente AI {#us-15}
 
 **Contexto.**
-Quando se passa de **assistentes que sugerem** para **agentes que executam** (criar PRs, ler segredos, *deploy*, escrever em sistemas externos), deixa de ser suficiente saber *"foi revisto?"* — há que saber *"foi autorizado a fazer isto, neste contexto, com este alcance?"*. Esta história operacionaliza essa autorização através do modelo de cinco níveis de autonomia (A0–A4) e do *mandate* — documento versionado em VCS que regista quem decidiu, com que autoridade, durante quanto tempo, e com que *kill-switch*.
+Quando se passa de assistentes que sugerem para agentes que executam (criar PRs, ler segredos, *deploy*, escrever em sistemas externos), já não basta saber se foi revisto: é preciso saber se foi autorizado a fazer isto, neste contexto e com este alcance. Esta história operacionaliza essa autorização através do modelo de cinco níveis de autonomia (A0–A4) e do *mandate* — documento versionado em VCS que regista quem decidiu, com que autoridade, durante quanto tempo, e com que *kill-switch*.
 
 :::userstory
 **História.**
@@ -698,7 +705,7 @@ Como **AppSec Engineer** e **Tech Lead**, quero classificar o nível de autonomi
 **Critérios de aceitação (BDD).**
 - **Dado** que um agente AI vai operar no projecto em A1 ou superior
   **Quando** é proposta a sua activação operacional
-  **Então** existe *mandate* registado em VCS com `agent_id`, *runtime* + modelo *pinned*, `autonomy_level`, `scope`, `tools_allowlist`, `identity_ref`, `owner`, `approver`, `kill_switch`, `intent_audit_sink`, `review_cadence`, `effective_window` e `risk_residual`
+  **Então** existe *mandate* registado em VCS com `agent_id`, `agent_runtime` (com o modelo *pinned*), `autonomy_level`, `scope`, `tools_allowlist`, `environments`, `identity_ref`, `owner`, `approver`, `kill_switch`, `intent_audit_sink`, `review_cadence`, `effective_from` / `effective_until` e `risk_residual` ([Política 38 §4](/sbd-toe/assets/policies/policy-mandates-agentes#4-conteúdo-mínimo-de-um-mandate))
 - **Dado** que muda o nível de autonomia, o *scope* ou a `tools_allowlist`
   **Quando** se pretende continuar a operar
   **Então** é executado novo ciclo Proposta → Aprovação; *amendments* informais são proibidos
@@ -726,9 +733,9 @@ Como **AppSec Engineer** e **Tech Lead**, quero classificar o nível de autonomi
 **Proporcionalidade por risco.**
 | Nível | Obrigatório? | Ajustes |
 |---|---|---|
-| L1 | A1+ | *Mandate* simples; aprovação por Tech Lead; A2+ permitido apenas fora de produção |
-| L2 | A1+ | *Mandate* completo; *kill-switch* exercitado trimestralmente em A3 |
-| L3 | A1+ | *Mandate* completo + revisão trimestral do registo organizacional de *mandates* (Política 38 §6); A4 exige assinatura formal do `CISO` |
+| L1 | Sim | Com agentes A1+: *mandate* na forma curta da [Política 38 §4](/sbd-toe/assets/policies/policy-mandates-agentes#4-conteúdo-mínimo-de-um-mandate) (`REQ-AGN-001`), aprovado pelo Tech Lead; A2+ só fora de produção, salvo apetite AP2 ou AP3 declarado com a preparação; A4 não permitido |
+| L2 | Sim | Com agentes A1+: *mandate* completo, aprovado por nível de autonomia (Política 38 §5.3); *kill-switch* exercitado trimestralmente em A3 |
+| L3 | Sim | Com agentes A1+: *mandate* completo, aprovado por nível de autonomia (Política 38 §5.3), e revisão trimestral do registo organizacional de *mandates* (Política 38 §6); A4 exige assinatura formal do `CISO` |
 
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
@@ -741,16 +748,14 @@ Como **AppSec Engineer** e **Tech Lead**, quero classificar o nível de autonomi
 **Ligações úteis.**
 - 🔗 [Níveis de autonomia A0–A4](./addon/governanca-automatismos#niveis-autonomia)
 - 🔗 [Catálogo `REQ-AGN-*`](./addon/governanca-automatismos#req-agn)
-- 🔗 [Policy 38 — Mandates de Agentes AI](/sbd-toe/assets/policies/policy-mandates-agentes)
-- 🔗 [Policy 16 — Uso de Ferramentas de Apoio (secção 11)](/sbd-toe/assets/policies/policy-uso-ferramentas-apoio)
+- 🔗 [Política 38 — Mandates de Agentes AI](/sbd-toe/assets/policies/policy-mandates-agentes)
+- 🔗 [Política 16 — Uso de Ferramentas de Apoio (secção 11)](/sbd-toe/assets/policies/policy-uso-ferramentas-apoio)
 
 ---
 
 ### US-16 - Classificação do tipo de controlo na matriz de rastreabilidade {#us-16---classificação-do-tipo-de-controlo-na-matriz-de-rastreabilidade}
 
-Cada requisito rastreado deve declarar a natureza do controlo — Preventivo, Detetivo ou Corretivo.  
-
-**Contexto.** A matriz de rastreabilidade liga risco → requisito → controlo → validação → evidência, mas sem classificar o **tipo de controlo** a cobertura fica cega ao equilíbrio defensivo: uma aplicação pode acumular controlos preventivos e não ter qualquer capacidade de deteção ou correção. Tornar o tipo explícito permite auditar esse equilíbrio por linha da matriz.  
+**Contexto.** Cada requisito rastreado deve declarar a natureza do controlo — Preventivo, Detetivo ou Corretivo. A matriz de rastreabilidade liga risco → requisito → controlo → validação → evidência, mas sem classificar o **tipo de controlo** a cobertura fica cega ao equilíbrio defensivo: uma aplicação pode acumular controlos preventivos e não ter qualquer capacidade de deteção ou correção. Tornar o tipo explícito permite auditar esse equilíbrio por linha da matriz.  
 
 :::userstory
 **História.**   
@@ -771,10 +776,12 @@ Como **Arquitetos de Software / DevOps / SRE**, quero classificar cada controlo 
 
 **Artefactos & evidências.** Matriz de rastreabilidade versionada com a coluna `Tipo de Controlo` preenchida; nota de revisão de equilíbrio defensivo.  
 
-**Proporcionalidade L1–L3.**  
-| L1 | L2 | L3 |
-|----|----|----|
-| Tipo declarado nos controlos críticos | Tipo declarado em todos os requisitos selecionados; SecOps participa na classificação dos controlos detetivos | Tipo declarado + revisão formal do equilíbrio Prev/Det/Cor por release; cada controlo detetivo com sinal e responsável de resposta |
+**Proporcionalidade por risco.**
+| Nível | Obrigatório? | Ajustes |
+|---|---|---|
+| L1 | Sim | Tipo declarado nos controlos críticos |
+| L2 | Sim | Tipo declarado em todos os requisitos selecionados; SecOps participa na classificação dos controlos detetivos |
+| L3 | Sim | Tipo declarado e revisão formal do equilíbrio entre preventivos, detetivos e corretivos por release; cada controlo detetivo com sinal e responsável de resposta |
 
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
@@ -789,9 +796,7 @@ Como **Arquitetos de Software / DevOps / SRE**, quero classificar cada controlo 
 
 ### US-17 - Incorporação de restrições legais, normativas e contratuais {#us-17---incorporação-de-restrições-legais-normativas-e-contratuais}
 
-A seleção de requisitos deve absorver as obrigações legais, normativas e contratuais aplicáveis ao contexto.  
-
-**Contexto.** A proporcionalidade ao risco determina o essencial, mas não captura obrigações externas: legislação (ex.: proteção de dados), normas setoriais e cláusulas contratuais com clientes ou terceiros podem impor requisitos adicionais ou critérios de aceitação mais estritos. Sem um passo explícito de incorporação, estas obrigações ficam por mapear até serem descobertas tardiamente em auditoria.  
+**Contexto.** A seleção de requisitos deve absorver as obrigações legais, normativas e contratuais aplicáveis ao contexto. A proporcionalidade ao risco determina o essencial, mas não captura obrigações externas: legislação (ex.: proteção de dados), normas setoriais e cláusulas contratuais com clientes ou terceiros podem impor requisitos adicionais ou critérios de aceitação mais estritos. Sem um passo explícito de incorporação, estas obrigações ficam por mapear até serem descobertas tardiamente em auditoria.  
 
 :::userstory
 **História.**   
@@ -811,10 +816,12 @@ Como **GRC/Compliance** e **Arquitetura**, quero incorporar as restrições lega
 
 **Artefactos & evidências.** Registo de obrigações aplicáveis com mapeamento requisito↔fonte; catálogo de requisitos do projeto atualizado; aprovação GRC.  
 
-**Proporcionalidade L1–L3.**  
-| L1 | L2 | L3 |
-|----|----|----|
-| Obrigações legais essenciais identificadas | Levantamento documentado e mapeado | Levantamento formal + validação GRC e revisão por alteração de contexto contratual |
+**Proporcionalidade por risco.**
+| Nível | Obrigatório? | Ajustes |
+|---|---|---|
+| L1 | Sim | Obrigações legais essenciais identificadas |
+| L2 | Sim | Levantamento documentado e mapeado |
+| L3 | Sim | Levantamento formal, com validação GRC e revisão quando muda o contexto contratual |
 
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
@@ -827,9 +834,7 @@ Como **GRC/Compliance** e **Arquitetura**, quero incorporar as restrições lega
 
 ### US-18 - Intent declaration por tool-call destrutivo de agente AI {#us-18---intent-declaration-por-tool-call-destrutivo-de-agente-ai}
 
-Antes de cada ação destrutiva ou com efeito externo, o agente AI declara intenção auditável.  
-
-**Contexto.** O *mandate* (US-15) autoriza o agente e configura o *intent_audit_sink*, mas não impõe verificação por ação: falta um Definition of Done que confirme, por *tool-call* destrutivo (apagar, escrever em sistema externo, rotacionar segredos, *commit/push*, *deploy*), que o agente A2+ declara **o que vai fazer e porquê** antes de o fazer, e que o gate audita *intent* vs. ação real a posteriori. Sem este controlo por ação, a autorização global não se traduz em rasto verificável de cada operação de risco. Operacionaliza `REQ-AGN-004`.  
+**Contexto.** Antes de cada ação destrutiva ou com efeito externo, o agente AI declara intenção auditável. O *mandate* (US-15) autoriza o agente e configura o *intent_audit_sink*, mas não impõe verificação por ação: falta um Definition of Done que confirme, por *tool-call* destrutivo (apagar, escrever em sistema externo, rotacionar segredos, *commit/push*, *deploy*), que o agente A2+ declara **o que vai fazer e porquê** antes de o fazer, e que o gate audita *intent* vs. ação real a posteriori. Sem este controlo por ação, a autorização global não se traduz em rasto verificável de cada operação de risco. Operacionaliza `REQ-AGN-004`.  
 
 :::userstory
 **História.**   
@@ -849,10 +854,12 @@ Como **AppSec Engineer** e **Tech Lead**, quero que cada agente AI A2+ declare a
 
 **Artefactos & evidências.** *Audit trail* com *intent events* por *tool-call*; relatório de reconciliação *intent* vs. ação real; ligação ao *mandate_ref* do agente.  
 
-**Proporcionalidade L1–L3.**  
-| L1 | L2 | L3 |
-|----|----|----|
-| Recomendado (A2+ apenas fora de produção); obrigatório quando um agente A2+ age em produção com apetite AP2 ou AP3 ([invariante 3](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-invariantes)) | Intent declaration obrigatória em A2+ | Intent declaration obrigatória + reconciliação auditada por release |
+**Proporcionalidade por risco.**
+| Nível | Obrigatório? | Ajustes |
+|---|---|---|
+| L1 | Recomendado | A2+ só fora de produção; obrigatório quando um agente A2+ age em produção com apetite AP2 ou AP3 ([invariante 3](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-invariantes)) |
+| L2 | Sim | *Intent declaration* em A2+ |
+| L3 | Sim | *Intent declaration* em A2+, com reconciliação auditada por release |
 
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
@@ -867,9 +874,7 @@ Como **AppSec Engineer** e **Tech Lead**, quero que cada agente AI A2+ declare a
 
 ### US-19 - Recolha e thresholds dos indicadores RQS {#us-19---recolha-e-thresholds-dos-indicadores-rqs}
 
-Os indicadores RQS de cobertura, rastreabilidade e validação são recolhidos e comparados aos thresholds do nível.  
-
-**Contexto.** O catálogo RQS define indicadores que medem não a declaração mas a evidência de aplicação efetiva dos requisitos. Sem um passo explícito de recolha e comparação aos thresholds por nível, o risco de conformidade declarativa mantém-se: uma aplicação pode listar requisitos aplicados sem que estejam validados. Operacionalizar a recolha torna a maturidade RQS visível e acionável.  
+**Contexto.** Os indicadores RQS de cobertura, rastreabilidade e validação são recolhidos e comparados aos thresholds do nível. O catálogo RQS define indicadores que medem não a declaração mas a evidência de aplicação efetiva dos requisitos. Sem um passo explícito de recolha e comparação aos thresholds por nível, o risco de conformidade declarativa mantém-se: uma aplicação pode listar requisitos aplicados sem que estejam validados. Operacionalizar a recolha torna a maturidade RQS visível e acionável.  
 
 :::userstory
 **História.**   
@@ -889,10 +894,12 @@ Como **GRC/Compliance** e **AppSec**, quero recolher os indicadores RQS e compar
 
 **Artefactos & evidências.** Relatório RQS por aplicação com valores vs. thresholds; registo de desvios e plano de remediação; evidência de tratamento de RQS-K06.  
 
-**Proporcionalidade L1–L3.**  
-| L1 | L2 | L3 |
-|----|----|----|
-| RQS-K01/K02/K06 nos thresholds L1 | RQS-K01–K06 nos thresholds L2 | RQS-K01–K06 nos thresholds L3 + revisão formal de desvios |
+**Proporcionalidade por risco.**
+| Nível | Obrigatório? | Ajustes |
+|---|---|---|
+| L1 | Sim | `RQS-K01`, `RQS-K02` e `RQS-K06` nos thresholds de L1 |
+| L2 | Sim | `RQS-K01` a `RQS-K06` nos thresholds de L2 |
+| L3 | Sim | `RQS-K01` a `RQS-K06` nos thresholds de L3, com revisão formal dos desvios |
 
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
@@ -905,13 +912,11 @@ Como **GRC/Compliance** e **AppSec**, quero recolher os indicadores RQS e compar
 
 ### US-20 - Revogação de artefacto comprometido {#us-20---revogação-de-artefacto-comprometido}
 
-Uma versão comprometida que continua disponível continua a ser instalada.  
-
-**Contexto.** O `DST-007` é obrigatório desde L1: as versões comprometidas de um artefacto são removidas prontamente, e os utilizadores e dependentes são notificados. A assinatura e o SBOM (US-11) dizem de onde vem um artefacto; não o retiram de circulação quando se descobre que está comprometido. Sem um procedimento, a versão continua no repositório, quem a consome não sabe, e a remoção fica sem registo.  
+**Contexto.** Uma versão comprometida que continua disponível continua a ser instalada. O `DST-007` é obrigatório desde L1: as versões comprometidas de um artefacto são removidas prontamente, e os utilizadores e dependentes são notificados. A assinatura e o SBOM (US-11) dizem de onde vem um artefacto; não o retiram de circulação quando se descobre que está comprometido. Sem um procedimento, a versão continua no repositório, quem a consome não sabe, e a remoção fica sem registo.  
 
 :::userstory
 **História.**   
-Como **DevOps / SRE** e **AppSec Engineer**, quero **remover prontamente a versão comprometida de um artefacto e notificar os utilizadores e dependentes**, para que deixe de ser instalada e quem a usa saiba que a tem de substituir.  
+Como **DevOps / SRE** e **AppSec Engineer**, quero remover prontamente a versão comprometida de um artefacto e notificar os utilizadores e dependentes, para que deixe de ser instalada e quem a usa saiba que a tem de substituir.  
 
 **Critérios de aceitação (BDD).**  
 - **Dado** uma versão de artefacto publicada que se confirma estar comprometida  
@@ -933,10 +938,12 @@ Como **DevOps / SRE** e **AppSec Engineer**, quero **remover prontamente a vers�
 
 > **Referência:** Para imagens base, a revogação de uma *Golden Base Image* segue a [Política 24 §8](/sbd-toe/assets/policies/policy-golden-base-images) e a [US-15 do Cap. 09](/sbd-toe/sbd-manual/containers-imagens/aplicacao-lifecycle#us-15---aprovação-depreciação-e-revogação-de-golden-base-images-catálogo-organizacional). Quando o comprometimento resulta de um incidente, a resposta segue o Cap. 12. Quando é o mecanismo de assinatura que deixa de ser seguro, todas as versões assinadas com ele ficam em causa, e a resposta é a da [Política 32 §5.1](/sbd-toe/assets/policies/policy-irp#51-mecanismo-criptográfico-comprometido).
 
-**Proporcionalidade L1–L3.**  
-| L1 | L2 | L3 |
-|----|----|----|
-| Obrigatório (DST-007) | Obrigatório (DST-007) | Obrigatório (DST-007) |
+**Proporcionalidade por risco.**
+| Nível | Obrigatório? | Ajustes |
+|---|---|---|
+| L1 | Sim | `DST-007` |
+| L2 | Sim | `DST-007` |
+| L3 | Sim | `DST-007` |
 
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
@@ -949,13 +956,11 @@ Como **DevOps / SRE** e **AppSec Engineer**, quero **remover prontamente a vers�
 
 ### US-21 - Ambiente de desenvolvimento governado {#us-21---ambiente-de-desenvolvimento-governado}
 
-O ambiente onde o código é escrito também faz parte da cadeia de fornecimento.  
-
-**Contexto.** Os requisitos `IDE-*` tratam o ambiente de desenvolvimento: ferramentas e IDEs aprovadas (`IDE-001`), atualizadas (`IDE-002`), extensões de fontes confiáveis (`IDE-004`) e, a partir de L2, permissões de extensões controladas (`IDE-005`) e ambientes locais sob controlo (`IDE-006`). A revisão do código gerado por ferramentas (`IDE-003`) é a da US-14. Uma extensão de origem desconhecida ou um IDE desatualizado corre com o acesso do developer ao código e às credenciais. Os servidores MCP locais e as *skills* instaladas num assistente de código contam como extensões: dão ao agente instruções e ferramentas e trazem muitas vezes código que corre com as permissões de quem os instalou ([Política 16 §5.1](/sbd-toe/assets/policies/policy-uso-ferramentas-apoio#51-servidores-mcp-e-skills-no-posto-do-programador)). A lista de ferramentas aprovadas abrange também as ferramentas de IA usadas fora do IDE, como os assistentes de conversa, quando se trabalha nelas com código, especificações, arquitectura, registos ou dados da aplicação.  
+**Contexto.** O ambiente onde o código é escrito também faz parte da cadeia de fornecimento. Os requisitos `IDE-*` tratam o ambiente de desenvolvimento: ferramentas e IDEs aprovadas (`IDE-001`), atualizadas (`IDE-002`), extensões de fontes confiáveis (`IDE-004`) e, a partir de L2, permissões de extensões controladas (`IDE-005`) e ambientes locais sob controlo (`IDE-006`). A revisão do código gerado por ferramentas (`IDE-003`) é a da US-14. Uma extensão de origem desconhecida ou um IDE desatualizado corre com o acesso do developer ao código e às credenciais. Os servidores MCP locais e as *skills* instaladas num assistente de código contam como extensões: dão ao agente instruções e ferramentas e trazem muitas vezes código que corre com as permissões de quem os instalou ([Política 16 §5.1](/sbd-toe/assets/policies/policy-uso-ferramentas-apoio#51-servidores-mcp-e-skills-no-posto-do-programador)). A lista de ferramentas aprovadas abrange também as ferramentas de IA usadas fora do IDE, como os assistentes de conversa, quando se trabalha nelas com código, especificações, arquitectura, registos ou dados da aplicação.  
 
 :::userstory
 **História.**   
-Como **Tech Lead**, com o **AppSec Engineer**, quero **que a equipa use só IDEs, ferramentas e extensões aprovadas, atualizadas e de fontes verificadas**, para que o ambiente de desenvolvimento não seja uma porta de entrada no código e nas credenciais do projeto.  
+Como **Tech Lead**, com o **AppSec Engineer**, quero que a equipa use só IDEs, ferramentas e extensões aprovadas, atualizadas e de fontes verificadas, para que o ambiente de desenvolvimento não seja uma porta de entrada no código e nas credenciais do projeto.  
 
 **Critérios de aceitação (BDD).**  
 - **Dado** um membro novo na equipa ou um projeto novo  
@@ -986,10 +991,12 @@ Como **Tech Lead**, com o **AppSec Engineer**, quero **que a equipa use só IDEs
 
 > **Referência:** Para os assistentes de IA generativa, a aprovação de uma ferramenta nova segue a avaliação da [Política 16 §5](/sbd-toe/assets/policies/policy-uso-ferramentas-apoio), e a revisão do output é a da [US-14](#us-14---uso-controlado-de-assistentes-automatizados-incluindo-ia-no-desenvolvimento).
 
-**Proporcionalidade L1–L3.**  
-| L1 | L2 | L3 |
-|----|----|----|
-| Obrigatório: IDE-001, IDE-002 e IDE-004; assistentes de IA generativa aprovados recomendados (Política 16 §4) | Obrigatório: IDE-001, IDE-002, IDE-004, IDE-005 e IDE-006, incluindo os assistentes de IA generativa | Obrigatório: IDE-001, IDE-002, IDE-004, IDE-005 e IDE-006, incluindo os assistentes de IA generativa |
+**Proporcionalidade por risco.**
+| Nível | Obrigatório? | Ajustes |
+|---|---|---|
+| L1 | Sim | `IDE-001`, `IDE-002` e `IDE-004`; a lista de assistentes de IA generativa aprovados é recomendada (Política 16 §4) |
+| L2 | Sim | `IDE-001`, `IDE-002`, `IDE-004`, `IDE-005` e `IDE-006`, incluindo os assistentes de IA generativa |
+| L3 | Sim | `IDE-001`, `IDE-002`, `IDE-004`, `IDE-005` e `IDE-006`, incluindo os assistentes de IA generativa |
 
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
@@ -1004,9 +1011,7 @@ Como **Tech Lead**, com o **AppSec Engineer**, quero **que a equipa use só IDEs
 
 ### US-22 - Avaliação da exposição criptográfica {#us-22}
 
-Uma parte do que a aplicação cifra ou assina hoje tem de continuar protegida durante muitos anos. Quem interceptar agora tráfego cifrado com troca de chaves clássica pode guardá-lo e decifrá-lo mais tarde, quando a computação quântica o permitir.
-
-**Contexto.** O [`ENC-010`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc) aplica-se em qualquer nível, por condição de facto: quando a aplicação usa troca de chaves ou assinaturas de chave pública vulneráveis a computação quântica para proteger informação que tem de valer para lá do horizonte de planeamento da organização (por omissão, o fim de 2030). Quando a condição se verifica, o requisito pede uma avaliação registada e um plano, sem alterar o nível da aplicação. O tempo durante o qual a protecção tem de valer não é o prazo de retenção: dados apagados ao fim de um ano podem continuar sensíveis durante décadas na cópia de quem os interceptou ([modelo explicativo](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-referencia-primitivas#exposição-temporal-e-horizonte-de-planeamento)).
+**Contexto.** Uma parte do que a aplicação cifra ou assina hoje tem de continuar protegida durante muitos anos. Quem interceptar agora tráfego cifrado com troca de chaves clássica pode guardá-lo e decifrá-lo mais tarde, quando a computação quântica o permitir. O [`ENC-010`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc) aplica-se em qualquer nível, por condição de facto: quando a aplicação usa troca de chaves ou assinaturas de chave pública vulneráveis a computação quântica para proteger informação que tem de valer para lá do horizonte de planeamento da organização (por omissão, o fim de 2030). Quando a condição se verifica, o requisito pede uma avaliação registada e um plano, sem alterar o nível da aplicação. O tempo durante o qual a protecção tem de valer não é o prazo de retenção: dados apagados ao fim de um ano podem continuar sensíveis durante décadas na cópia de quem os interceptou ([modelo explicativo](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-referencia-primitivas#exposição-temporal-e-horizonte-de-planeamento)).
 
 :::userstory
 **História.**
@@ -1037,10 +1042,12 @@ Como **AppSec Engineer**, com o **Software Architect**, quero avaliar, com a inf
 
 **Artefactos & evidências.** Registo da avaliação de exposição (ou da constatação de que a condição não se verifica); plano de transição com dono, prazo e data da última revisão; ligação ao inventário criptográfico.
 
-**Proporcionalidade L1–L3.**
-| L1 | L2 | L3 |
-|----|----|----|
-| Obrigatório quando a condição se verifica; constatação simples quando não se verifica | Idem, com as dependências do CBOM | Idem, e o plano liga-se ao teste de troca de algoritmo ([Cap. 04 US-19](/sbd-toe/sbd-manual/arquitetura-segura/aplicacao-lifecycle#us-19)) |
+**Proporcionalidade por risco.**
+| Nível | Obrigatório? | Ajustes |
+|---|---|---|
+| L1 | Sim | Avaliação e plano quando a condição do `ENC-010` se verifica; constatação simples quando não se verifica |
+| L2 | Sim | Como em L1, com as dependências do CBOM |
+| L3 | Sim | Como em L2, e o plano liga-se ao teste de troca de algoritmo ([Cap. 04 US-19](/sbd-toe/sbd-manual/arquitetura-segura/aplicacao-lifecycle#us-19)) |
 
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
@@ -1054,9 +1061,7 @@ Como **AppSec Engineer**, com o **Software Architect**, quero avaliar, com a inf
 
 ### US-23 - Especificação de segurança para implementação por agente {#us-23}
 
-Um agente implementa o que lhe pedem e às vezes mais do que isso. O que lhe pedem tem de estar escrito de forma que o resultado se possa verificar contra o pedido.
-
-**Contexto.** Quando a implementação é entregue a um agente, a especificação é o que o agente lê e aquilo contra que o seu trabalho é verificado. Em AP3 é também o último ponto em que uma pessoa lê o que vai ser feito antes de chegar a produção, e por isso a revisão da especificação ocupa o lugar que a revisão de código tem em AP1 ([anexo de automatismos, «Apetite»](./addon/governanca-automatismos#apetite-preparacao)). A forma fica com a equipa, porque ainda não há um formato comum para especificações dirigidas a agentes; o conteúdo mínimo e a ligação à alteração são exigidos. A especificação é informação para o agente e não lhe dá autoridade: o agente não a alarga, e mudar os critérios de aceitação, a classe da alteração ou o apetite de uma especificação já aprovada é uma alteração de critérios, que fica em AP1.
+**Contexto.** Um agente implementa o que lhe pedem e às vezes mais do que isso. O que lhe pedem tem de estar escrito de forma que o resultado se possa verificar contra o pedido. Quando a implementação é entregue a um agente, a especificação é o que o agente lê e aquilo contra que o seu trabalho é verificado. Em AP3 é também o último ponto em que uma pessoa lê o que vai ser feito antes de chegar a produção, e por isso a revisão da especificação ocupa o lugar que a revisão de código tem em AP1 ([anexo de automatismos, «Apetite»](./addon/governanca-automatismos#apetite-preparacao)). A forma fica com a equipa, porque ainda não há um formato comum para especificações dirigidas a agentes; o conteúdo mínimo e a ligação à alteração são exigidos. A especificação é informação para o agente e não lhe dá autoridade: o agente não a alarga, e mudar os critérios de aceitação, a classe da alteração ou o apetite de uma especificação já aprovada é uma alteração de critérios, que fica em AP1.
 
 :::userstory
 **História.**
@@ -1091,10 +1096,12 @@ Como **Product Owner**, com o **Tech Lead**, quero que cada alteração entregue
 
 **Artefactos & evidências.** Especificação versionada, com o histórico e a ligação aos PRs que a implementam; em AP3, o registo da revisão da especificação, com o revisor e a data; registo das alterações de critérios e de quem as aprovou.
 
-**Proporcionalidade L1–L3.**
-| L1 | L2 | L3 |
-|----|----|----|
-| Recomendado em AP1. Em AP2, especificação versionada e ligada ao PR; em AP3, também revista por uma pessoa antes da implementação | Idem, com os requisitos ligados às ameaças e aos testes (`REQ-006`) e nova análise de ameaças quando a especificação muda requisitos (`REQ-005`) | Idem |
+**Proporcionalidade por risco.**
+| Nível | Obrigatório? | Ajustes |
+|---|---|---|
+| L1 | Sim | Em AP1, a especificação dada ao agente identifica os requisitos aplicáveis pelo identificador (`REQ-001`); o resto da especificação é recomendado. Em AP2, especificação versionada e ligada ao PR; em AP3, também revista por uma pessoa antes da implementação |
+| L2 | Sim | Como em L1, com os requisitos ligados às ameaças e aos testes (`REQ-006`) e nova análise de ameaças quando a especificação muda requisitos (`REQ-005`) |
+| L3 | Sim | Como em L2 |
 
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
@@ -1111,7 +1118,7 @@ Como **Product Owner**, com o **Tech Lead**, quero que cada alteração entregue
 | Prática                    | L1 (baixo risco)               | L2 (médio risco)                          | L3 (alto risco)                                      |
 | -------------------------- | ------------------------------ | ----------------------------------------- | ---------------------------------------------------- |
 | Catálogo de requisitos     | Subconjunto essencial          | Catálogo completo aplicável a L2          | Catálogo completo aplicável a L3 + reforços relevantes |
-| Rastreabilidade (tags)     | Obrigatória nos requisitos aplicáveis | Obrigatória nos cartões de segurança      | Obrigatória em cartões técnicos e funcionais          |
+| Rastreabilidade (tags)     | Obrigatória nos requisitos aplicáveis | Obrigatória nos requisitos aplicáveis e nos cartões de segurança | Obrigatória em cartões técnicos e funcionais          |
 | Exceções                   | Simplificado, com registo formal | Documentadas e aprovadas                  | Formalizadas com TTL curto e mitigação                |
 | Validação de requisitos    | Revisão/validação básica        | Testes associados e evidência             | Testes + evidência + revisão independente             |
 | Reavaliação por alterações | A pedido                        | A cada alteração crítica                   | Sempre que há mudança de exposição/arquitetura/controlo |
@@ -1120,7 +1127,7 @@ Como **Product Owner**, com o **Tech Lead**, quero que cada alteração entregue
 | Política e formação (US-13) | Formação básica de onboarding e awareness | Formação por perfil e onboarding estruturado | Trilhos completos com exercícios práticos |
 | Revogação de artefacto comprometido (US-20) | Obrigatória | Obrigatória | Obrigatória |
 | Avaliação da exposição criptográfica (US-22) | Obrigatória quando a condição do `ENC-010` se verifica | Idem | Idem, ligada ao teste de troca de algoritmo |
-| Especificação para implementação por agente (US-23) | Recomendada em AP1; versionada e ligada ao PR em AP2; também revista por uma pessoa em AP3 | Idem + rastreabilidade a ameaças e testes | Idem |
+| Especificação para implementação por agente (US-23) | Em AP1, requisitos aplicáveis identificados pelo identificador (`REQ-001`), o resto recomendado; versionada e ligada ao PR em AP2; também revista por uma pessoa em AP3 | Idem + rastreabilidade a ameaças e testes | Idem |
 | Ambiente de desenvolvimento governado (US-21) | Ferramentas aprovadas, atualizadas e extensões de fontes verificadas, incluindo servidores MCP e *skills*; assistentes de IA generativa aprovados recomendados | L1 + permissões de extensões e ambientes locais controlados; assistentes de IA generativa aprovados | Como L2 |
 
 ---

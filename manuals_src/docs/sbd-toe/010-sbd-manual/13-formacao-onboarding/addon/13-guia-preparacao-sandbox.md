@@ -12,16 +12,15 @@ tags: [governanca, contractors, sandbox, formacao, onboarding, pratica]
 **Responsável:** DevOps + AppSec Engineer + Training Manager  
 **Ciclo de vida:** Criação T-5 dias, ativo durante onboarding (1–2 semanas), destruição pós-conclusão
 
+> Os prazos deste guia (T-5, T+7, T+14) e o limiar de 70% nos exercícios são escolha do Manual. O quiz com nota mínima de 80% vem da [Política 33 §5.1](/sbd-toe/assets/policies/policy-contratacao-segura#51-processo-de-onboarding).
+
 ---
 
 ## 📖 Objetivo {#-objetivo}
 
-Fornecer **ambiente isolado, seguro e controlado** onde contractors praticam:
-- Uso de ferramentas corporativas (Git, CI/CD, SCA, SAST, etc.)
-- Procedimentos de segurança (secrets management, MFA, etc.)
-- Workflows de código seguro antes de acesso real a produção
+O sandbox é um ambiente isolado e controlado onde o contractor pratica, antes de ter acesso real, o uso das ferramentas da organização (Git, CI/CD, SCA, SAST), os procedimentos de segurança (gestão de segredos, MFA) e os workflows de código seguro.
 
-**Benefício:** Reduz risco de erro em produção, aumenta confiança do contractor, valida compreensão de políticas.
+O sandbox reduz o risco de erro em produção e permite verificar que o contractor compreendeu as políticas antes de lhe dar acesso.
 
 ---
 
@@ -29,7 +28,7 @@ Fornecer **ambiente isolado, seguro e controlado** onde contractors praticam:
 
 ### 1️⃣ Sandbox para Developers {#1️⃣-sandbox-para-developers}
 
-**âmbito:** Git, CI/CD, secrets management, SAST/SCA, code review workflow
+**Âmbito:** Git, CI/CD, gestão de segredos, SAST/SCA, workflow de code review
 
 #### 1.1 GitHub/GitLab Organization Private {#11-githubgitlab-organization-private}
 
@@ -105,7 +104,7 @@ jobs:
           echo "Scanning for hardcoded secrets..."
 ```
 
-**Objetivo:** Contractor vê workflow automático em ação, compreende verificações obrigatórias
+**Objetivo:** o contractor vê o workflow automático em ação e compreende as verificações obrigatórias.
 
 ---
 
@@ -119,19 +118,19 @@ Setup Sandbox:
 │   ├─ API_KEY_DEMO=sk_demo_xxx (fake)
 │   ├─ DB_PASSWORD=demo_password (fake)
 │   └─ JWT_SECRET=demo_secret (fake)
-└─ Instruções: Como aceder, rotacionar, reportar vazamento
+└─ Instruções: como aceder, fazer a rotação e reportar uma fuga
 ```
 
 **Exercício:** 
-- Contractor acede ao Vault, revela um secret
-- Tira screenshot do processo
-- Aprende que secrets nunca devem estar hardcoded
+- O contractor acede ao cofre de segredos e revela um segredo de demonstração.
+- Regista o processo com uma captura de ecrã.
+- Fica a saber que os segredos nunca devem estar hardcoded.
 
 ---
 
 ### 2️⃣ Sandbox para DevOps/Infrastructure {#2️⃣-sandbox-para-devopsinfrastructure}
 
-**âmbito:** IaC, containers, Kubernetes, secrets, CI/CD pipelines
+**Âmbito:** IaC, containers, Kubernetes, segredos, pipelines de CI/CD
 
 #### 2.1 Kubernetes Sandbox Cluster {#21-kubernetes-sandbox-cluster}
 
@@ -151,9 +150,9 @@ Setup:
 ```
 
 **Exercícios:**
-1. Deploy aplicação simples (via YAML manifesto)
-2. Comparar segurança: "insecure vs. hardened" deployment
-3. Identificar 3 issues de segurança
+1. Fazer o deploy de uma aplicação simples (manifesto YAML)
+2. Comparar a segurança dos deployments inseguro e hardened
+3. Identificar 3 problemas de segurança
 4. Propor correções (IaC)
 
 #### 2.2 Terraform/CloudFormation Demo {#22-terraformcloudformation-demo}
@@ -173,7 +172,7 @@ Scenario:
 
 ### 3️⃣ Sandbox para QA/Testers {#3️⃣-sandbox-para-qatesters}
 
-**âmbito:** Teste de segurança, OWASP, ferramentas de scanning
+**Âmbito:** testes de segurança, OWASP, ferramentas de scanning
 
 #### 3.1 Web App para Teste Manual (OWASP WebGoat / Juice Shop) {#31-web-app-para-teste-manual-owasp-webgoat--juice-shop}
 
@@ -305,10 +304,10 @@ Validation:
 
 ### Isolamento {#isolamento}
 
-- **Network:** Sandbox conecta a sandbox network, sem acesso direto a produção
-- **Storage:** Dados no sandbox são efémeros (deleted pós-onboarding)
-- **Compute:** Resource limits aplicados (CPU, memory, disk)
-- **Logging:** Todas as ações logged (read, write, delete)
+- **Rede:** o sandbox liga-se a uma rede própria, sem acesso direto a produção.
+- **Armazenamento:** os dados no sandbox são efémeros e apagados depois do onboarding.
+- **Computação:** limites de recursos aplicados (CPU, memória, disco).
+- **Logging:** todas as ações ficam registadas (leitura, escrita, remoção).
 
 ### Monitorização {#monitorização}
 
@@ -340,14 +339,14 @@ T+0: Backup de work realizado (se necessário)
 
 ## 📚 Documentação e Instruções {#-documentação-e-instruções}
 
-Cada sandbox inclui **README.md com:**
+Cada sandbox inclui um `README.md` com:
 
 ````markdown
 # Sandbox Onboarding Guide
 
 ## Bem-vindo!
 
-Este é seu ambiente de prática seguro. Aqui pode aprender sem risco de impactar produção.
+Este é o seu ambiente de prática. Aqui pode aprender sem risco de afetar a produção.
 
 ### Quick Start
 
@@ -381,7 +380,7 @@ Comece com Exercício 1: [Link]
 
 ### Logs de Atividade
 
-A sua atividade está sendo monitorizada (logs auditados). Isto é normal e esperado.
+A sua atividade é monitorizada (logs auditados), como em qualquer ambiente da organização.
 
 ### Deadline
 
@@ -392,19 +391,19 @@ Exercícios devem ser completados até [data]. Quiz passa em [data + 1].
 
 ---
 
-## 🎓 Integration com Cap. 13 (Formação) {#-integration-com-cap-13-formação}
+## 🎓 Integração com o Cap. 13 (Formação) {#-integration-com-cap-13-formação}
 
-Sandbox é **componente prático de US-16 (Trilho de Formação)**:
+O sandbox é a componente prática da [US-20 (Sandbox isolado para prática de contractors)](/sbd-toe/sbd-manual/formacao-onboarding/aplicacao-lifecycle#us-20---sandbox-isolado-para-prática-de-contractors):
 
-- Trilho teórico: LMS + cursos online
-- Trilho prático: Sandbox exercises
-- Validação: Quiz + Exercise score
+- Trilho teórico: LMS e cursos online
+- Trilho prático: exercícios no sandbox
+- Validação: quiz e pontuação dos exercícios
 
 **SLA de Conclusão:** T+7 dias = onboarding completo
 
 ---
 
-## 🏁 Checklist de Término {#-checklist-de-término}
+## Checklist de Término {#-checklist-de-término}
 
 ```
 [ ] Contractor completou 70% exercícios
@@ -431,14 +430,14 @@ Sandbox é **componente prático de US-16 (Trilho de Formação)**:
 
 ## 🔄 Melhoria Contínua {#-melhoria-contínua}
 
-**Feedback Loop:**
-1. Contractor completa sandbox
-2. AppSec Engineer revê logs
-3. Feedback capturado (what worked, what was confusing)
-4. Exercises iteradas trimestralmente
-5. Novos cenários de ameaça incluídos
+**Ciclo de feedback:**
+1. O contractor conclui o sandbox.
+2. O AppSec Engineer revê os logs.
+3. Recolhe-se o feedback (o que funcionou, o que foi confuso).
+4. Os exercícios são revistos trimestralmente.
+5. Incluem-se novos cenários de ameaça.
 
 **Propriedade:** DevOps + AppSec Engineer  
-**Revisão:** Quarterly (mínimo)
+**Revisão:** trimestral (no mínimo)
 
 

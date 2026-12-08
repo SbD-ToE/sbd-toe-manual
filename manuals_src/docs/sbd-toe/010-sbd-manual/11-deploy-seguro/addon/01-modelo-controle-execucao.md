@@ -8,11 +8,11 @@ tags: [tipo:anexo, grupo:execucao, tema:pipeline, segurança, deploy]
 
 # Modelo de Controlo de Execução em Runtime
 
-## 🌟 Objetivo {#-objetivo}
+## Objetivo {#-objetivo}
 
-Garantir que a aplicação, após o deploy, **executa de forma segura, controlada e reversível**, através de mecanismos que permitem limitar impacto, reagir a falhas, ativar ou desativar funcionalidades e prevenir execuções perigosas em produção.
+Garantir que a aplicação, depois do deploy, executa de forma segura, controlada e reversível, através de mecanismos que permitem limitar impacto, reagir a falhas, ativar ou desativar funcionalidades e prevenir execuções perigosas em produção.
 
-Estes controlos funcionam **durante a execução** da aplicação, complementando os testes pré-deploy e os controlos de CI/CD, sendo fundamentais para suportar:
+Estes controlos funcionam durante a execução da aplicação e complementam os testes pré-deploy e os controlos de CI/CD. Suportam:
 
 - Reversibilidade e contenção de impacto;
 - Monitorização ativa e capacidade de reação;
@@ -22,7 +22,7 @@ Estes controlos funcionam **durante a execução** da aplicação, complementand
 
 ## 🧬 O que é controlo de execução {#-o-que-é-controlo-de-execução}
 
-Controlo de execução refere-se a todos os mecanismos aplicáveis **em runtime** que permitem condicionar, bloquear, ajustar ou desligar funcionalidades da aplicação **sem novo deploy**.
+Controlo de execução designa os mecanismos aplicáveis em runtime que permitem condicionar, bloquear, ajustar ou desligar funcionalidades da aplicação sem novo deploy.
 
 São exemplos típicos:
 
@@ -57,12 +57,12 @@ São exemplos típicos:
 
 ## ✅ Boas práticas {#-boas-práticas}
 
-- Usar **feature toggles com validade temporal** (ex: 30 dias);
+- Usar feature toggles com validade temporal (ex: 30 dias);
 - Documentar a lógica de cada controlo e garantir reversibilidade;
-- Incluir **runtime guards para dados críticos** (ex: validação antes de executar);
-- Tratar *circuit breakers* como medidas de segurança, não só de resiliência;
-- Garantir que toggles e switches são **auditáveis e versionados**;
-- Preferir **configuração centralizada e segura** (ex: HashiCorp Consul, AWS AppConfig);
+- Incluir runtime guards para dados críticos (ex: validação antes de executar);
+- Tratar *circuit breakers* também como medidas de segurança, além de resiliência;
+- Garantir que toggles e switches são auditáveis e versionados;
+- Preferir configuração centralizada e segura (ex.: um serviço de configuração gerido);
 - Validar se o código executado condiz com o ambiente (ex: staging ≠ produção).
 
 ---
@@ -73,10 +73,9 @@ São exemplos típicos:
 |------------------------------------|----------------------------------------------------|
 | Cap. 07 - CI/CD Seguro             | Validação de ambientes e execução por pipeline     |
 | Cap. 10 - Testes de Segurança      | Testes funcionais a toggles, guards e fallbacks    |
-| Cap. 12 - Monitorização e Alertas  | Observabilidade de runtime e resposta a falhas     |
-| SLSA L3/L4                         | Execução verificada, ambientes controlados         |
-| NIST SSDF PR.AC-3                  | Controlo de execução autorizado                    |
+| Cap. 12 - Monitorização & Operações | Observabilidade de runtime e resposta a falhas     |
+| SLSA (Build L1–L3)                 | Execução verificada, ambientes controlados         |
 
 ---
 
-> 🔐 O controlo de execução em runtime é um **elemento crítico de segurança operacional**, permitindo prevenir, conter ou mitigar o impacto de alterações sem requerer novo deploy - essencial para ambientes de alta criticidade e disponibilidade.
+O controlo de execução em runtime permite prevenir, conter ou mitigar o impacto de alterações sem novo deploy, o que pesa sobretudo em ambientes de alta criticidade e disponibilidade.

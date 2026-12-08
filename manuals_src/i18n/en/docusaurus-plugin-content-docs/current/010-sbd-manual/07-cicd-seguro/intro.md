@@ -7,16 +7,16 @@ sidebar_position: 0
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/07-cicd-seguro/intro.md
-  source_sha256: f1d27878d4957852874db5ddc730ce95b3084c17e119580a5ecf2a15512d3356
-  source_commit: 15ac7bcf74458469d8075e572828add007d964d8
-  target_sha256: 1d75542fa555dee6548664a5f9aaa25951a30a4eb82859f212c1c38a41982cc3
+  source_sha256: 3af1c5cb069580f414195af5f571bf6a1243530071275a06dd17553fde0e9e7f
+  source_commit: a78f091735173a02f4cb47b1a3f6648993e899af
+  target_sha256: 501b553a2736f27bb89e6feecdc046258f4aca853a3f335c0b10a3789ba22bab
   engine: claude-opus-5-5
-  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
-  glossary_keys: [audit_trail, basilar, chapter_role, cycle_iteration, deterministic, discipline, framework_source_corpus, lifecycle_phase, mapping, papel_suporte, practitioner_manual, prescriptive, provenance, risk_level, sbdtoe_sbd, traceability, validation_evaluation]
-  glossary_sha256: c483676ec2b90a6feec1768c15b0452a19247ea70a69564397a8610d3dc059bf
-  translated_at: 2026-12-07T11:27:46Z
-  stamped_at: 2026-12-07T11:27:46Z
+  glossary_keys: [audit_trail, basilar, chapter_role, cycle_iteration, deterministic, discipline, framework_source_corpus, lifecycle_phase, mapping, papel_suporte, practitioner_manual, prescriptive, provenance, risk_level, sbdtoe_sbd, traceability]
+  glossary_sha256: 696dac422b4b3f4fe553cf74977a3ca9cbdcdb6428662052ab8badee77548c6b
+  translated_at: 2026-12-08T12:46:31Z
+  stamped_at: 2026-12-08T12:46:31Z
   reviewed_by: null
 ---
 
@@ -33,24 +33,21 @@ The operational chapters implement SbD-ToE in specific technical contexts. These
 
 # Secure CI/CD
 
-**Continuous integration and delivery (CI/CD)** pipelines are today the **backbone of software engineering**.  
-Through them code flows, artefacts are built, validations are applied and versions are finally promoted to production.  
-If a pipeline is compromised, the impact is devastating: **all the applications and services that depend on it inherit that risk**.
+Continuous integration and delivery (CI/CD) pipelines are the path the code travels through, where artefacts are built and validations are applied, and through which versions are promoted to production. If a pipeline is compromised, all the applications and services that depend on it inherit that risk.
 
-This chapter starts from an unequivocal observation: **the security of the pipeline is the security of the product**.  
-Protecting the source code or the application runtime is not enough - it is the pipeline that guarantees that everything else reaches production in an intact, auditable and trustworthy form.
+For that reason, pipeline security is part of product security: protecting the source code and the application runtime is not enough, because it is the pipeline that takes everything else to production, and it has to do so in an intact and auditable way.
 
-For this reason, SbD-ToE establishes here a prescriptive body for pipelines: **how they must be designed, governed and audited to resist attacks, prevent failures and sustain organisational trust**.
+SbD-ToE establishes here a prescriptive body for pipelines: how they must be designed, governed and audited to resist attacks and prevent failures.
 
-> **Canonical note (modern process).**  
+> **Canonical note.**  
 > A pipeline may automate execution and produce signals (results, scores, recommendations), but it does not replace human decision in irreversible actions (promotion, deploy, gate bypass). With AP3 appetite declared and its preparation in place, the human decision in a promotion or a deploy that the tested automatic *rollback* undoes is the approval of the criteria under which the pipeline promotes; gate bypass and what is irreversible in fact always stay human ([«Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite)).  
-> Likewise, **plausible outputs do not replace empirical evidence**: evidence means observable execution (logs, *run ids*, *exit codes*, artefacts) and verifiable traceability.
+> Likewise, a plausible output is not empirical evidence: evidence means observable execution (logs, *run ids*, *exit codes*, artefacts) and verifiable traceability.
 
 ---
 
 ## 🧭 What it covers technically {#-o-que-cobre-tecnicamente}
 
-CI/CD security spans a broad set of technical and organisational domains:
+CI/CD security spans technical and organisational domains:
 
 - **Definition and versioning of pipelines** (YAML, scripts, templates)  
 - **Execution environments**: runners, agents and build containers  
@@ -69,8 +66,8 @@ For CI/CD pipelines to be trustworthy and auditable, the organisation must:
 
 1. **Harden and isolate runners** per project, application or risk level.  
 2. **Integrate automatic scanners** in phases proportional to the expected impact, ensuring that the results correspond to real and observable execution.  
-3. **Prohibit static secrets** and replace them with OIDC, short-lived tokens and masked logs.  
-4. **Sign and record provenance** of all artefacts and releases, with mandatory validation before promotion.  
+3. **Prohibit static secrets** in the code and in the pipeline, with injection from a vault or from protected platform variables (`CIC-003`) and masked logs; OIDC and short-lived tokens by level, in accordance with Policy 18.  
+4. **Verify integrity and record provenance** of artefacts and releases before promotion: hash verified at L1, signature mandatory from L2 (Policy 17 §4.2).  
 5. **Enforce promotion gates** configured by risk classification (L1, L2, L3), keeping an explicit separation between *automatic signal* and *promotion decision*.  
 6. **Record exceptions** in a formal, temporary and auditable way, with a defined owner, deadline and compensations.  
 7. **Guarantee complete traceability** to support audits and incident response (commit → pipeline execution → artefact → release).  
@@ -83,20 +80,19 @@ For CI/CD pipelines to be trustworthy and auditable, the organisation must:
 The technical mechanisms that make it possible to implement these practices include:
 
 - Versioning of pipelines in Git repositories with review through PR  
-- Use of **ephemeral, unprivileged and segregated** runners  
-- Integration of tools such as `semgrep`, `trivy`, `cosign`, `scorecard` and IaC/container scanners  
-- Configuration of **OIDC and short TTL** for secrets, eliminating *long-lived* keys  
-- Automatic signing of artefacts and provenance in accordance with **SLSA**  
+- Use of ephemeral, unprivileged and segregated runners  
+- Integration of scanners for code, dependencies, IaC and containers, and of artefact signing tools  
+- Configuration of OIDC and short TTL for secrets, eliminating *long-lived* keys  
+- Automatic signing of artefacts and provenance in accordance with SLSA  
 - Structured retention of logs, metadata and commit→pipeline→release correlations  
-- Controlled recording of the **effective execution configuration** (without sensitive data), supporting reproducibility and audit  
+- Controlled recording of the effective execution configuration (without sensitive data), supporting reproducibility and audit  
 - Control of logging and *debug* (temporary and auditable activation), preventing exposure of secrets, sensitive data or intellectual property
 
 ---
 
 ## 📆 When to apply {#-quando-aplicar}
 
-The discipline of Secure CI/CD is not switched on occasionally: it accompanies the whole life of the project.  
-It must be applied:
+The discipline of Secure CI/CD accompanies the whole life of the project and must be applied:
 
 - **From the start of a new pipeline**, even in MVPs  
 - **Whenever releases are promoted** to higher environments (in particular when the action is irreversible)  
@@ -108,7 +104,7 @@ It must be applied:
 
 ## 👥 Who is involved {#-quem-está-envolvido}
 
-CI/CD security depends on distinct but complementary roles:
+CI/CD security depends on complementary roles:
 
 | Role/Function              | Main contribution |
 |---------------------------|----------------------|
@@ -134,10 +130,10 @@ CI/CD security depends on distinct but complementary roles:
 |---------------------------------|-------------|-----------|-----------------|
 | [Secure CI/CD Policy](/sbd-toe/assets/policies/policy-cicd-seguro)        | Yes         | All projects | Review through PR, secure runners, mandatory scanners, secrets management, signing/provenance |
 | [Secrets Management Policy](/sbd-toe/assets/policies/policy-gestao-segredos)  | Yes         | DevOps / SRE, AppSec Engineer | OIDC/short TTL, prohibition of static secrets, periodic rotation |
-| [Traceability Policy](/sbd-toe/assets/policies/policy-rastreabilidade)     | Recommended | GRC / Compliance, Auditors | Correlated commit→pipeline→release logs, minimum retention, immutable export |
-| [CI/CD Exception Management Policy](/sbd-toe/assets/policies/policy-gestao-excecoes)      | Yes         | AppSec Engineer, GRC / Compliance | Formal record, approvals, deadline and compensations |
-| [Risk-Proportional Application Policy](/sbd-toe/assets/policies/policy-classificacao-risco) | ⚠️ Optional | Organisations with formal classification | Mapping between risk level and minimum controls required in the pipeline |
+| [Traceability and Audit Policy](/sbd-toe/assets/policies/policy-rastreabilidade)     | Yes         | GRC / Compliance, Auditors | Correlated commit→pipeline→release logs, minimum retention, immutable export |
+| [Security Exception Management Policy](/sbd-toe/assets/policies/policy-gestao-excecoes)      | Yes         | AppSec Engineer, GRC / Compliance | Formal record, approvals, deadline and compensations |
+| [Application Risk Classification Policy](/sbd-toe/assets/policies/policy-classificacao-risco) | Yes         | All classified applications (`CLA-001`) | Mapping between risk level and minimum controls required in the pipeline |
 
-The relevant organisational policies are described in the **Manual's Policies Annex**, including: Secure CI/CD, Secrets Management, Traceability and Exceptions.
+The relevant organisational policies are described in the Manual's Policies Annex, including: Secure CI/CD, Secrets Management, Traceability and Exceptions.
 
 ---

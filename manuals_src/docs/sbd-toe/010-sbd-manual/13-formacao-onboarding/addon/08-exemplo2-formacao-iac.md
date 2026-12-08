@@ -89,7 +89,3 @@ Capacitar as equipas técnicas para:
 - Reforçar o uso de PR Clinics com foco em infraestrutura
 - Manter repositório interno com *IaC patterns* seguros e inseguros
 - Acompanhar mudanças em ferramentas e adaptar continuamente o conteúdo
-
----
-
-> 📌 Este módulo é essencial para qualquer equipa que atue sobre infraestrutura como código - seja em contexto de provisionamento, pipelines ou operações. A sua aplicação reduz riscos sistémicos e aumenta a maturidade da organização na gestão de ambientes e permissões.

@@ -8,16 +8,16 @@ sidebar_position: 8
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/08-iac-infraestrutura/addon/08-matriz-requisitos-iac.md
-  source_sha256: 9253f2779eda8ff7d11b05d263974ed079e4fee4d719b576e6213535847fe715
-  source_commit: 45fc43c4547c3db5c6e91dfaaa442d3e14a78e89
-  target_sha256: af3bb2d3c5b2aea9eb06fc29bf4b3710173363bc46f5675cfaa92e6c719032bf
+  source_sha256: d956fca35279e7b09ecaf10ffa43ae1ef035c7214a262601e58804dc7dd0861c
+  source_commit: 00c5962a79fa38a835ece0fb77b83d6df1abab47
+  target_sha256: 58f7934c95590824514865fbf60d814c1460c4e4e24b22d6d894631899e1f03b
   engine: claude-opus-5-5
-  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, cycle_iteration, mapping, practitioner_manual, provenance, requirement_runtime, risk_level, sbdtoe_sbd, traceability, validation_evaluation]
   glossary_sha256: 5ed6ff523bd7119bea2a46958885b470078487445b3b52b12153f669bd3e7594
-  translated_at: 2026-12-07T09:37:12Z
-  stamped_at: 2026-12-07T09:37:12Z
+  translated_at: 2026-12-08T12:46:39Z
+  stamped_at: 2026-12-08T12:46:39Z
   reviewed_by: null
 ---
 
@@ -60,7 +60,7 @@ Requirements that guarantee that the IaC project is developed, versioned, valida
 |----|------|:--:|:--:|:--:|----------------------|
 | IAC-001 | Authenticated remote backend with active locking | - | ✔ | ✔ | `backend` configured with authentication and locking; an attempted concurrent `apply` results in blocking; lock logs available. |
 | IAC-002 | Segregated and versioned environments | ✔ | ✔ | ✔ | Distinct `dev`, `staging` and `prod` configurations, versioned in separate directories or workspaces; a deploy cannot cross environments without explicit approval. |
-| IAC-003 | Mandatory automated validations in the pipeline | ✔ | ✔ | ✔ | Pipeline with lint, security analysis (e.g. tfsec, checkov) and policy validation stages; failure at any stage blocks the `apply`. |
+| IAC-003 | Mandatory automated validations in the pipeline | ✔ | ✔ | ✔ | Pipeline with lint, security analysis and policy validation stages; failure at any stage blocks the `apply`. At L1 and L2, policy validation is done with the rules of the IaC scanners; the organisation's own versioned policies are those of `IAC-009`, mandatory at L3 and recommended at L2. |
 | IAC-004 | Reused modules with a trusted origin and an immutable version | ✔ | ✔ | ✔ | Module references with a pinned semantic version or hash; no unversioned references (`latest`, `master`, `HEAD`); origin documented. |
 | IAC-005 | Complete history with versioning, tags and releases | ✔ | ✔ | ✔ | Git repository with intact history, semantic tags per release and release notes; no mandatory squash on main branches. |
 | IAC-006 | Formal naming, tagging and layout conventions | - | ✔ | ✔ | Linter or automated policy that validates naming conventions and mandatory tags; resources without mandatory identification tags are rejected. |
@@ -78,6 +78,7 @@ Requirements that guarantee that the IaC project is developed, versioned, valida
 
 - **IAC-001**: Applies whenever there is collaboration between multiple engineers, shared pipelines or more than one environment managed by the same state. In single-operator contexts with an isolated pipeline, locking may be waived with a documented justification.
 - **IAC-004**: Any dependency on an external module must be treated as code untrusted by origin until explicitly validated. Shared internal modules are also subject to this requirement.
+- **IAC-003 and IAC-009**: At L1 and L2, the «policy validation» of `IAC-003` consists of the rules of the IaC scanners, which provide the necessary barrier at no new cost. Writing and maintaining the organisation's own policies in a policy-as-code engine requires dedicated competence, and is therefore mandatory only at L3 (`IAC-009`) and recommended at L2.
 - **IAC-007**: Embodies the principle of technical *change control* in IaC: no `apply` should take place without direct traceability to a human approval of a verifiable `plan`. Under appetite AP2 or AP3, the human approval may be that of the policy-as-code rules under which the plan passes (Policy 22 §2).
 - **IAC-009**: A structural requirement for high-risk environments (L3), where reliance on manual review is insufficient to guarantee continuous policy coverage.
 - **IAC-011**: The secrets scan must cover code, Git history and pipeline variables; reference tools: TruffleHog, GitLeaks, detect-secrets.

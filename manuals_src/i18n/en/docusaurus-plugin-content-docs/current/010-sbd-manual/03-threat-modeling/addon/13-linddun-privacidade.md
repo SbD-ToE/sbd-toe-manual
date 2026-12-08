@@ -7,16 +7,16 @@ sidebar_position: 13
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/03-threat-modeling/addon/13-linddun-privacidade.md
-  source_sha256: f9cb00175e50543d01296a1ed33d6bdf262f4a17861fca5dce0d2c481bc08cd3
-  source_commit: 44d2d3451e163f3ad4ab710e3ee2ec8d02f9e02d
-  target_sha256: 78924f59516027d7aff592261bc2d1918781accc40a3e9dabb017de389337ec9
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
+  source_sha256: 5488bd0c6921c85e6342a994c3a7a86502286edecac4c2ce115adf9aa22a8aa9
+  source_commit: e69edcf81cd074f557eeaaf85eae2d925bdbc058
+  target_sha256: ce98ee7ca24f68c98102e82ae2fa2a7b69dab083d77edb7bc7bb3016cdbc4ebe
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
-  glossary_keys: [avaliacao, chapter_role, framework_source_corpus, instrument, layer, mapping, papel_suporte, practitioner_manual, slug_threat_modeling, threat]
-  glossary_sha256: a88ae20b313c3760a5d3bd210d1a79e3d1ce60974a6b6aae415c78c3563da897
-  translated_at: 2026-09-27T18:03:20Z
-  stamped_at: 2026-09-27T18:03:20Z
+  glossary_keys: [avaliacao, framework_source_corpus, instrument, layer, mapping, slug_threat_modeling, threat]
+  glossary_sha256: 14aa9f157c581d37a143468016b8f4164729450e25ebba2072a4699fea9a9c56
+  translated_at: 2026-12-08T12:45:26Z
+  stamped_at: 2026-12-08T12:45:26Z
   reviewed_by: null
 ---
 
@@ -26,13 +26,13 @@ translation:
 
 ## Scope and purpose {#âmbito-e-propósito}
 
-Security threat modelling (STRIDE) protects the system against an adversary. **Privacy** threat modelling protects the person whose data the system processes — a distinct problem, with threats that STRIDE does not capture. LINDDUN, developed at KU Leuven, is the reference methodology for that problem.
+Security threat modelling (STRIDE) protects the system against an adversary. **Privacy** threat modelling protects the person whose data the system processes, a distinct problem, with threats that STRIDE does not capture. LINDDUN, developed at KU Leuven, is the reference methodology for that problem.
 
-The manual already includes an [applied example of LINDDUN](/sbd-toe/sbd-manual/threat-modeling/exemplo-privacidade-lindunn). This addon provides the **method** behind it, so that it can be applied to any system, and not merely followed as an example.
+This annex describes the LINDDUN method, so that it can be applied to any system; the [applied example of LINDDUN](/sbd-toe/sbd-manual/threat-modeling/exemplo-privacidade-lindunn) shows it in a concrete case.
 
-Applicability: any system that processes **personal or regulated data**, at all levels (`THR-003`). At L1, in lightweight form: the seven categories worked through over the personal-data flows. At L2 and L3, as a formal analysis; at L3, with independent review by the DPO. Where there is an obligation to carry out a *Data Protection Impact Assessment* (DPIA) under the GDPR, LINDDUN is the instrument that structures its technical component.
+Applicability: any system that processes **personal data**, at all levels (`THR-003`); at L2 and L3, also systems with a privacy context. At L1, in lightweight form: the seven categories worked through over the personal-data flows. At L2 and L3, as a formal analysis; at L3, with independent review by the DPO. Where there is an obligation to carry out a *Data Protection Impact Assessment* (DPIA) under the GDPR, LINDDUN is the instrument that structures its technical component.
 
-> LINDDUN structures the **elicitation** of privacy threats. It does not replace the legal compliance assessment or the DPO's opinion — the *Non-compliance* category points to legal obligations; it does not resolve them.
+> LINDDUN structures the **elicitation** of privacy threats. It does not replace the legal compliance assessment or the DPO's opinion: the *Non-compliance* category points to legal obligations, but does not resolve them.
 
 ---
 
@@ -52,7 +52,7 @@ The acronym names seven types of privacy threat:
 
 > The current nomenclature (*Linking, Identifying, Detecting, Data Disclosure*) replaces the earlier terms still found in older material (*Linkability, Identifiability, Detectability, Disclosure of information*). They are equivalent.
 >
-> The *Non-repudiation* category is, in privacy, a **threat** — the opposite of its role in security, where non-repudiation is an objective. For the person, the impossibility of denying an action can be a risk (for example, exposing a political or health orientation). The inversion is deliberate and must be understood when applying the model.
+> In privacy, the *Non-repudiation* category is a threat, unlike in security, where non-repudiation is an objective. For the person, the impossibility of denying an action can be a risk (for example, exposing a political or health orientation). The inversion is deliberate and must be understood when applying the model.
 
 ---
 
@@ -68,7 +68,7 @@ The acronym names seven types of privacy threat:
 
 ## Relation to security threat modelling {#relação-com-o-threat-modeling-de-segurança}
 
-LINDDUN and STRIDE are complementary, not interchangeable. A system can be secure and, at the same time, violate privacy — collecting excessive data, retaining without a legal basis, allowing re-identification. Privacy is not a subset of security. Systems that process personal data must apply both, on the same DFD.
+LINDDUN and STRIDE are complementary, not interchangeable. A system can be secure and, at the same time, violate privacy, for example by collecting excessive data, retaining it without a legal basis or allowing re-identification. For that reason, systems that process personal data must apply both methods on the same DFD.
 
 ---
 
@@ -80,4 +80,4 @@ LINDDUN and STRIDE are complementary, not interchangeable. A system can be secur
 | [Ch. 03 — Methodologies and tools](/sbd-toe/sbd-manual/threat-modeling/addon/metodologias-e-ferramentas) | Security threat modelling (STRIDE), complementary |
 | [Ch. 01 — Application classification](/sbd-toe/sbd-manual/classificacao-aplicacoes/intro) | Data sensitivity as the basis for prioritisation |
 
-> **On curation:** Consolidated from LINDDUN (KU Leuven, linddun.org), the GDPR (DPIA and minimisation obligations) and the NIST Privacy Framework. Privacy threat elicitation methodology — it complements security threat modelling and does not replace the legal compliance assessment.
+> **On curation:** Consolidated from LINDDUN (KU Leuven, linddun.org), the GDPR (DPIA and minimisation obligations) and the NIST Privacy Framework. Privacy threat elicitation methodology, which complements security threat modelling and does not replace the legal compliance assessment.

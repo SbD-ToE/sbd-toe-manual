@@ -13,14 +13,14 @@ sidebar_position: 20
 
 Esta política define os requisitos para a **aprovação formal de releases de software**, garantindo que nenhuma versão é promovida a produção sem evidência documentada de conformidade com os requisitos de segurança aplicáveis.
 
-Uma release é uma decisão de risco - não apenas uma operação técnica. Sem critérios de go/no-go explícitos, a decisão de promover a produção é tomada implicitamente, por omissão, sem visibilidade sobre o estado real de segurança. Esta política formaliza esse processo: a promoção a produção é um ato deliberado, com evidência agregada, aprovação registada e responsabilidade atribuída.
+Uma release é uma decisão de risco, além de uma operação técnica. Sem critérios de go/no-go explícitos, a decisão de promover a produção é tomada por omissão, sem visibilidade sobre o estado real de segurança. Esta política formaliza esse processo, para que a promoção a produção assente em evidência agregada, numa aprovação registada e num responsável identificado.
 
 O objetivo desta política é garantir que:
 
 - Cada release tem uma checklist de segurança verificada e registada
 - O gate de segurança pré-release é automático e produz um resultado binário (Aprovado/Rejeitado)
 - A decisão de go/no-go é tomada por pessoa com autoridade adequada e registada com identidade e timestamp
-- O artefacto promovido a produção é imutável - é o mesmo que passou pelos testes, não uma nova build (obrigatório em L2 e L3; recomendado em L1, onde o digest verificado é obrigatório: §6)
+- O artefacto promovido a produção é imutável: é o mesmo que passou pelos testes, sem nova build (obrigatório em L2 e L3; recomendado em L1, onde o digest verificado é obrigatório: §6)
 - A rastreabilidade commit→pipeline→release é verificável em qualquer momento
 
 ---
@@ -29,9 +29,9 @@ O objetivo desta política é garantir que:
 
 | Nível | Obrigatoriedade |
 |---|---|
-| L1 | Obrigatório; checklist simplificada; gates automáticos de segurança; aprovação explícita do Tech Lead, registada |
+| L1 | Obrigatório; checklist da §4.1 (coluna L1); gates automáticos de segurança; aprovação explícita do Tech Lead, registada |
 | L2 | Obrigatório; checklist completa; gate automático; aprovação formal |
-| L3 | Obrigatório; checklist completa; gate automático; dupla aprovação; artefacto de decisão imutável |
+| L3 | Obrigatório; checklist completa; gate automático; aprovação por três papéis; artefacto de decisão imutável |
 
 ---
 
@@ -56,21 +56,21 @@ Antes de cada release, a checklist seguinte deve ser preenchida e arquivada:
 
 ### 4.1 Critérios obrigatórios {#41-critérios-obrigatórios}
 
-| Critério | L2 | L3 |
-|---|---|---|
-| Findings Critical abertos: 0 (ou exceção aprovada) | Obrigatório | Obrigatório |
-| Findings High abertos: 0 (ou exceção aprovada) | Obrigatório | Obrigatório |
-| Findings Medium abertos sem exceção | Tolerado com registo | Bloqueante |
-| Secret detection: nenhum finding aberto | Obrigatório | Obrigatório |
-| SBOM gerado e assinado para esta versão | Obrigatório | Obrigatório |
-| Artefacto assinado e verificável | Obrigatório | Obrigatório |
-| DAST executado em staging para esta release | Obrigatório | Obrigatório |
-| Cobertura DAST ≥ threshold definido | Recomendado | Obrigatório |
-| Exceções a CVEs: todas dentro de validade | Obrigatório | Obrigatório |
-| Testes de regressão passados | Obrigatório | Obrigatório |
-| Threat model atualizado (se houve alteração arquitetural) | Obrigatório | Obrigatório |
-| PenTest concluído (se obrigatório para este ciclo) | Não aplicável | Obrigatório (anual ou por release major) |
-| Documentação de segurança atualizada | Recomendado | Obrigatório |
+| Critério | L1 | L2 | L3 |
+|---|---|---|---|
+| Findings Critical abertos: 0 (ou exceção aprovada) | Obrigatório | Obrigatório | Obrigatório |
+| Findings High abertos: 0 (ou exceção aprovada) | Obrigatório | Obrigatório | Obrigatório |
+| Findings Medium abertos sem exceção | Tolerado (SLA da Política 19 §4.3) | Tolerado com registo | Bloqueante |
+| Secret detection: nenhum finding aberto | Obrigatório | Obrigatório | Obrigatório |
+| SBOM gerado e assinado para esta versão | Gerado obrigatório; assinatura recomendada | Obrigatório | Obrigatório |
+| Artefacto assinado e verificável | Hash verificado obrigatório; assinatura recomendada (Política 17 §4.2) | Obrigatório | Obrigatório |
+| DAST executado em staging para esta release | Recomendado | Obrigatório | Obrigatório |
+| Cobertura DAST ≥ threshold definido | Não aplicável | Recomendado | Obrigatório |
+| Exceções a CVEs: todas dentro de validade | Obrigatório | Obrigatório | Obrigatório |
+| Testes de regressão passados | Recomendado | Obrigatório | Obrigatório |
+| Threat model atualizado (se houve alteração arquitetural) | Não aplicável (salvo LINDDUN leve, com dados pessoais) | Obrigatório | Obrigatório |
+| PenTest concluído (se obrigatório para este ciclo) | Não aplicável | Obrigatório quando houve gatilho da [Política 36 §9](/sbd-toe/assets/policies/policy-pentesting#9-cadência-de-pentesting) | Obrigatório (anual ou por release major) |
+| Documentação de segurança atualizada | Recomendado | Recomendado | Obrigatório |
 
 ### 4.2 Aceitação de risco residual {#42-aceitação-de-risco-residual}
 
@@ -87,10 +87,10 @@ Se a release for aprovada com findings em aberto (com exceção formal), deve ex
 
 ### 5.1 Critérios de bloqueio automático (no-go) {#51-critérios-de-bloqueio-automático-no-go}
 
-A promoção a produção é automaticamente bloqueada se:
+A promoção a produção é automaticamente bloqueada, salvo override pela alçada da [Política 26 §4.2](/sbd-toe/assets/policies/policy-aprovacao-release#42-aprovação-de-no-go-com-exceção), se:
 
 - O gate automático pré-release retornar estado REJEITADO
-- Existir, sem exceção formal válida, finding em aberto acima do limiar do gate que o detetou (Política 17 §4): em L1, High ou Critical em SAST, SCA e scanner IaC e Critical em imagens; em L2, High ou Critical; em L3, Medium ou superior
+- Existir, sem exceção formal válida, finding em aberto acima do limiar do gate que o detetou (Política 17 §4; para o scanner IaC, Política 21): em L1, High ou Critical em SAST, SCA e scanner IaC e Critical em imagens; em L2, High ou Critical; em L3, Medium ou superior
 - O artefacto candidato não tiver assinatura válida (L2/L3)
 - O SBOM não estiver gerado para esta versão
 - O DAST não tiver sido executado em staging para esta release candidata (L2/L3)
@@ -103,7 +103,9 @@ Mesmo quando o gate automático retorna APROVADO, a promoção a produção requ
 |---|---|---|
 | L1 | Tech Lead | Comentário ou PR de release aprovado |
 | L2 | Tech Lead + AppSec Engineer | Registo formal no sistema de release ou PR de deploy aprovado |
-| L3 | Tech Lead + AppSec Engineer + Security Officer (ou CISO delegado), em dupla aprovação (Política 26 §4.1) | Registo formal com identidade, timestamp e referência ao gate report |
+| L3 | Tech Lead + AppSec Engineer + CISO (ou Security Officer por delegação do CISO), em aprovação por três papéis (Política 26 §4.1) | Registo formal com identidade, timestamp e referência ao gate report |
+
+Esta é a aprovação de release (o *go*). A aprovação de deploy, que autoriza a operação num ambiente concreto, é a da [Política 25 §4](/sbd-toe/assets/policies/policy-deploy-seguro#4-aprovação-formal-de-deploy), com aprovadores próprios.
 
 A aprovação deve ser registada com:
 
@@ -117,7 +119,7 @@ A aprovação deve ser registada com:
 
 ## 6. Imutabilidade do artefacto {#6-imutabilidade-do-artefacto}
 
-O artefacto promovido a produção deve ser exatamente o mesmo que passou por todos os testes - não uma nova build do mesmo código (obrigatório em L2 e L3; recomendado em L1, onde a identificação por digest é obrigatória: Política 25 §3):
+O artefacto promovido a produção deve ser exatamente o mesmo que passou por todos os testes, sem nova build do mesmo código (obrigatório em L2 e L3; recomendado em L1, onde a identificação por digest é obrigatória: Política 25 §3):
 
 - [ ] A promoção consiste em mover o artefacto já construído e testado para produção, não em reconstruir (L2/L3; recomendado em L1)
 - [ ] O artefacto é identificado por digest ou hash imutável, não apenas por tag
@@ -169,7 +171,7 @@ Para cada release, deve ser mantido um registo em `releases.md` (ou sistema equi
 | Role | Responsabilidade |
 |---|---|
 | Developer | Garantir que todos os findings bloqueantes estão resolvidos antes de solicitar release |
-| Tech Lead | Coordenar o processo de release; verificar checklist; aprovar em L1/L2 |
+| Tech Lead | Coordenar o processo de release; verificar checklist; aprovar em todos os níveis |
 | AppSec Engineer | Verificar relatórios de segurança; aprovar em L2/L3; validar exceções ativas |
 | DevOps / SRE | Configurar gate automático; garantir imutabilidade do artefacto; executar deploy com artefacto aprovado |
 | Product Owner | Participar na aceitação de risco residual quando existe conflito entre prazo e segurança, pela alçada da Política 03 §7 |
@@ -179,7 +181,7 @@ Para cada release, deve ser mantido um registo em `releases.md` (ou sistema equi
 
 ## 10. Revisão e auditoria desta política {#10-revisão-e-auditoria-desta-política}
 
-Esta política deve ser **revista anualmente** ou após qualquer um dos seguintes eventos:
+Esta política deve ser revista anualmente ou após qualquer um dos seguintes eventos:
 
 - Incidente originado em release aprovada com findings conhecidos não documentados
 - Alteração do processo de deploy que afete a imutabilidade do artefacto
@@ -198,5 +200,5 @@ Esta política deve ser **revista anualmente** ou após qualquer um dos seguinte
 | Política de SBOM (`11_policy-sbom.md`) | SBOM como evidência de release |
 | Política de Aprovação de Release (`26_policy-aprovacao-release.md`) | Processo detalhado de aprovação em L3 |
 | SLSA Framework | Integridade de build e promoção de artefactos |
-| NIST SP 800-218 (SSDF) PW.8 | Archive and protect each software release |
-| ISO/IEC 27001 - A.12.1 | Operational procedures and responsibilities |
+| NIST SP 800-218 (SSDF) PS.3 | Archive and protect each software release |
+| ISO/IEC 27001:2022 - A.5.37, A.8.32 | Documented operating procedures; change management |

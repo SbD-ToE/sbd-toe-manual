@@ -8,11 +8,11 @@ tags: [tipo:anexo, grupo:execucao, tema:validacao, staging, segregacao, readines
 
 # Segregação de Ambientes e Validação Operacional
 
-A separação clara entre ambientes (desenvolvimento, QA, staging, produção) é uma prática essencial para mitigar riscos e evitar que código não validado seja executado em contextos sensíveis. Este documento define práticas de **segregação segura e validação antes da promoção para produção**.
+A separação clara entre ambientes (desenvolvimento, QA, staging, produção) reduz o risco de que código não validado seja executado em contextos sensíveis. Este documento define práticas de segregação e de validação antes da promoção para produção.
 
 ---
 
-## 🌐 Separar é proteger {#-separar-é-proteger}
+## 🌐 Ambientes e restrições {#-separar-é-proteger}
 
 | Ambiente      | Objectivo principal                           | Restrições sugeridas                        |
 |---------------|-----------------------------------------------|-----------------------------------------------|
@@ -21,7 +21,7 @@ A separação clara entre ambientes (desenvolvimento, QA, staging, produção) �
 | **Staging**   | Ambiente idêntico a produção para validação | Mesmas versões e configuração              |
 | **Produção** | Execução real e dados sensíveis               | Apenas acesso autorizado e segregado          |
 
-> 💡 Ambientes partilhados aumentam risco de exposição de dados e efeitos colaterais inesperados.
+Ambientes partilhados aumentam o risco de exposição de dados e de efeitos colaterais inesperados.
 
 ---
 
@@ -61,7 +61,7 @@ Em alguns contextos, pode ser necessário validar em produção:
 - Com logs e alertas reforçados
 - Com rollback imediato preparado
 
-> ❌ Nunca realizar testes manuais com utilizadores reais sem rastreabilidade, aprovação e rollback garantido.
+Não se devem realizar testes manuais com utilizadores reais sem rastreabilidade, aprovação e rollback garantido.
 
 ---
 
@@ -83,5 +83,3 @@ Em alguns contextos, pode ser necessário validar em produção:
 - [ ] As validações finais foram executadas e documentadas?
 - [ ] Existe rollback testado e pronto a usar?
 - [ ] As configurações estão auditadas e versionadas?
-
-> 🔒 A segregação de ambientes é um requisito fundamental para a segurança organizacional e conformidade.

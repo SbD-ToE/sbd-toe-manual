@@ -9,11 +9,11 @@ tags: [cicd, validações, sast, segurança, scanner, automação]
 
 # Validações de segurança integradas no pipeline
 
-A integração de validações de segurança diretamente nos pipelines permite **detetar vulnerabilidades precocemente**, automatizar controlos e garantir que a entrega contínua respeita os requisitos de segurança definidos.
+A integração de validações de segurança diretamente nos pipelines permite detetar vulnerabilidades precocemente, automatizar controlos e garantir que a entrega contínua respeita os requisitos de segurança definidos.
 
-Estas validações devem ser proporcionais ao nível de risco da aplicação, mas **sistemáticas, objetivas e auditáveis** em todos os projetos.
+Estas validações devem ser proporcionais ao nível de risco da aplicação, mas sistemáticas, objetivas e auditáveis em todos os projetos.
 
-> A ausência de validações integradas transforma o pipeline num vetor de propagação de riscos.
+> Sem validações integradas, o pipeline propaga os riscos em vez de os travar.
 
 ---
 
@@ -44,7 +44,7 @@ Estas validações devem ser proporcionais ao nível de risco da aplicação, ma
    - Identificação de CVEs em camadas base, binários e bibliotecas.
 
 5. **DAST - Dynamic Application Security Testing**  
-   - Testes dinâmicos sobre aplicações já deployadas (ex: staging);
+   - Testes dinâmicos sobre aplicações já em execução (ex: staging);
    - Devem ser realizados preferencialmente em ambientes isolados.
 
 6. **SBOM + Dependency Analysis**  
@@ -65,12 +65,12 @@ Estas validações devem ser proporcionais ao nível de risco da aplicação, ma
 | Nível | Validações obrigatórias             | Validações reforçadas                                |
 |-------|--------------------------------------|------------------------------------------------------|
 | **L1** | SAST e SCA (bloqueio High/Critical) + secrets detection + SBOM básico por build; scan de imagens quando existam containers (bloqueio Critical) | -                                                    |
-| **L2** | IaC scanning, SBOM completo e assinado, análise CVEs | Container scanning                                   |
+| **L2** | IaC scanning, SBOM completo e assinado, análise CVEs; scan de imagens (bloqueio High/Critical); DAST em staging (Política 19 §2.1) | Fuzzing de endpoints críticos                        |
 | **L3** | DAST, enforcement de findings, políticas automatizadas | Fuzzing, análise semântica, revisão manual assistida |
 
 ---
 
-## 📌 Exemplos práticos {#-exemplos-práticos}
+## 📝 Exemplos práticos {#-exemplos-práticos}
 
 - **GitHub Actions**  
   - Integração com `CodeQL`, `TruffleHog`, `checkov`, `grype`;  

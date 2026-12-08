@@ -9,9 +9,9 @@ tags: [rastreabilidade, versionamento, tags, iac, git, segurança]
 
 # Rastreabilidade e Uso de Tags em Projetos IaC
 
-## 🌟 Objetivo {#-objetivo}
+## 🎯 Objetivo {#-objetivo}
 
-Garantir que todas as alterações, recursos e ambientes definidos via Infraestrutura como Código (IaC) sejam **rastreáveis, auditáveis e identificáveis**, através de convenções de tagging, metadados e controlo de alterações versionadas.
+Garantir que todas as alterações, recursos e ambientes definidos via Infraestrutura como Código (IaC) sejam rastreáveis, auditáveis e identificáveis, através de convenções de tagging, metadados e controlo de alterações versionadas.
 
 > A rastreabilidade é um pilar de segurança organizacional: permite compreender "quem alterou o quê, quando, com que justificação, e com que impacto".
 
@@ -98,4 +98,4 @@ locals {
 
 ---
 
-> 🔗 Alinhado com os requisitos `IAC-002`, `IAC-005`, `IAC-008`, `REQ-004`, `REQ-006`, SSDF (CM.5), SAMM (AA2.1), CIS Controls (8.3, 4.6).
+> 🔗 Alinhado com os requisitos `IAC-002`, `IAC-005`, `IAC-006`, `IAC-008` e com os CIS Controls (8.3, 4.6).

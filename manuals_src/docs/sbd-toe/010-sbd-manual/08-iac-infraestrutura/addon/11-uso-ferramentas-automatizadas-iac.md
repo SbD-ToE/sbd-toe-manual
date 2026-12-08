@@ -7,16 +7,16 @@ tags: [tipo:addon, iac, automacao, assistencia, validacao, evidencias, supply-ch
 
 # Uso de Ferramentas Automatizadas e Assistidas na Autoria de IaC
 
-A escrita e alteração de Infraestrutura como Código é frequentemente suportada por **automação** (templates, geradores, normalizadores, snippets, scripts) e por **mecanismos assistidos** (sugestões e composição).  
-Estas ferramentas aumentam produtividade, mas introduzem riscos específicos: alterações de baixa explicabilidade, defaults inseguros, permissões excessivas, recursos inesperados e exposição involuntária de informação sensível.
+A escrita e alteração de Infraestrutura como Código é frequentemente suportada por automação (templates, geradores, normalizadores, snippets, scripts) e por mecanismos assistidos (sugestões e composição).  
+Estas ferramentas aumentam a produtividade e introduzem riscos específicos: alterações de baixa explicabilidade, defaults inseguros, permissões excessivas, recursos inesperados e exposição involuntária de informação sensível.
 
-Este documento define **o que é aceitável**, **o que é proibido**, e **que validações e evidências são obrigatórias** para garantir que automação/assistência não reduz controlo, rastreabilidade e auditabilidade.
+Este documento define o que é aceitável, o que é proibido, e que validações e evidências são obrigatórias para garantir que automação/assistência não reduz controlo, rastreabilidade e auditabilidade.
 
 ---
 
 ## 1) Princípio base: sugestão ≠ decisão {#1-princípio-base-sugestão--decisão}
 
-Independentemente da origem, **o IaC proposto é sempre tratado como entrada não confiável**.  
+Independentemente da origem, o IaC proposto é sempre tratado como entrada não confiável.  
 A decisão de executar (`apply`) é sempre humana e formalizada por gates e aprovações (proporcional ao risco). Com apetite AP2 ou AP3 declarado, a decisão humana pode ser a aprovação das regras de política como código ao abrigo das quais o pipeline aplica, fora das classes sensíveis ([Política 22 §2](/sbd-toe/assets/policies/policy-aprovacao-plan-iac#2-âmbito-e-obrigatoriedade)).
 
 ---
@@ -25,7 +25,7 @@ A decisão de executar (`apply`) é sempre humana e formalizada por gates e apro
 
 ### ✅ Aceitável (com controlo) {#-aceitável-com-controlo}
 
-- Gerar **rascunhos** de IaC (skeletons) para posterior revisão humana.
+- Gerar rascunhos de IaC (skeletons) para posterior revisão humana.
 - Normalizar formatação/estrutura (ex.: reorganização de ficheiros) desde que haja `plan` e validações.
 - Gerar documentação e comentários (não executáveis) a partir do código.
 - Criar propostas de mudança em branches/PRs com execução obrigatória de `plan` e scanners.
@@ -90,11 +90,11 @@ Qualquer sistema externo que processe:
 - diffs,
 - outputs,
 
-deve ser tratado como **dependência de segurança**:
+deve ser tratado como dependência de segurança:
 
 - classificado e autorizado organizacionalmente;
 - sujeito a requisitos de logging/retenção e isolamento;
-- sujeito a regras de minimização de contexto (**no secrets / no infra topology**);
+- sujeito a regras de minimização de contexto (no secrets / no infra topology);
 - sujeito a obrigações contratuais quando aplicável.
 
 ---
@@ -105,7 +105,7 @@ deve ser tratado como **dependência de segurança**:
 |---|---|---|---|
 | Uso de automação/assistência | Permitido com revisão + validações bloqueantes em pipeline | Permitido com gates bloqueantes | Permitido com gates + SoD reforçada |
 | Validação semântica do `plan` | Recomendado | Obrigatório | Obrigatório (reforçado) |
-| Aprovação antes de `apply` | Simples | 2º revisor | Dupla aprovação + janela de mudança |
+| Aprovação antes de `apply` (Política 22 §4.2) | Em produção, um aprovador distinto do autor (Tech Lead ou DevOps / SRE) | Produção: DevOps / SRE + AppSec Engineer; staging: DevOps / SRE | Dupla aprovação (DevOps / SRE + AppSec Engineer) + janela de mudança em produção |
 | Evidência e retenção | Básica | Obrigatória | Obrigatória + retenção reforçada |
 | Integrações externas | Restringir | Minimizar e redigir | Minimizar+redigir + controlo reforçado |
 

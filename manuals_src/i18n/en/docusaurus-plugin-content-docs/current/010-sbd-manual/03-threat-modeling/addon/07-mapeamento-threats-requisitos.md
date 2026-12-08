@@ -6,22 +6,22 @@ tags: [mapeamento, requisitos, threats, stride, capitulo2, rastreabilidade]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/03-threat-modeling/addon/07-mapeamento-threats-requisitos.md
-  source_sha256: 55f185c4306bfa665b313d247e467ab70aff9d1d245d3aab094472339b5e7a0c
-  source_commit: 6e087d5f24eb39bcca2c4fc0042c2259a9e51e51
-  target_sha256: c954a18fd3d42feb794211be632c37f828c49af943b3245b412f9a56ce42e061
+  source_sha256: 7a548fecb553e84ed092f45881d4898d5c7d1841740ec38c0c827e2595e24fe6
+  source_commit: e69edcf81cd074f557eeaaf85eae2d925bdbc058
+  target_sha256: 6202eaf8b3317bb832cd125208e98da43b494c9463e5feef1fc650336d95ba9c
   engine: claude-opus-5-5
-  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, chapter_role, eu_startups, lifecycle_phase, mapping, practitioner_manual, requirement_runtime, sbdtoe_sbd, slug_threat_modeling, threat, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: e16a154f10f9e4307e27d37c734e2dd8f5b17c56818bbf3f48e302689061325f
-  translated_at: 2026-12-07T11:27:34Z
-  stamped_at: 2026-12-07T11:27:34Z
+  translated_at: 2026-12-08T12:45:22Z
+  stamped_at: 2026-12-08T12:45:22Z
   reviewed_by: null
 ---
 
 # Mapping Threats to Security Requirements
 
-## 🌟 Objective {#-objetivo}
+## Objective {#-objetivo}
 
 To establish a systematic approach for mapping the threats identified in *threat modelling* to the **security requirements** defined in Chapter 2 of the SbD-ToE Manual, ensuring that:
 
@@ -37,10 +37,10 @@ The mapping must be based on unique identifiers and consistent formats:
 
 | Threat ID | Threat description                                | Generated requirement                             | Ch. 2 category       | State       |
 | --------- | -------------------------------------------------- | -------------------------------------------- | ---------------------- | ------------ |
-| TM-001    | JWT with `alg: none` allows session forgery | EX-AUT-003: Mandatory JWT signature      | Authentication and Sessions | Mitigated     |
-| TM-002    | `/admin/config` endpoint accessible to everyone         | EX-AC-010: Mandatory RBAC per endpoint    | Access Control     | Under validation |
-| TM-003    | Excessive claims in the JWT expose sensitive data    | EX-DAT-005: Minimise claims per context   | Privacy and Data    | Justified  |
-| TM-004    | Missing logging of administrative actions          | EX-LOG-001: Mandatory structured logging | Logging and Auditing    | In progress     |
+| THREAT-001 | JWT with `alg: none` allows session forgery | EX-AUT-003: Mandatory JWT signature      | Authentication and Sessions | Mitigated     |
+| THREAT-002 | `/admin/config` endpoint accessible to everyone         | EX-AC-010: Mandatory RBAC per endpoint    | Access Control     | Under validation |
+| THREAT-003 | Excessive claims in the JWT expose sensitive data    | EX-DAT-005: Minimise claims per context   | Privacy and Data    | Justified  |
+| THREAT-004 | Missing logging of administrative actions          | EX-LOG-001: Mandatory structured logging | Logging and Auditing    | In progress     |
 
 *Illustrative identifiers (`EX-…`); they do not correspond to the Ch. 02 Requirements Catalogue.*
 
@@ -100,7 +100,7 @@ During the security validation phase of each project, this mapping must be used 
 
 ## ✅ Good practices {#-boas-práticas}
 
-- Always use unique, traceable identifiers (e.g. `TM-001`, `EX-AC-010` — illustrative identifiers; they do not correspond to the Ch. 02 Requirements Catalogue);
+- Always use unique, traceable identifiers (e.g. `THREAT-001`, `EX-AC-010` — illustrative identifiers; they do not correspond to the Ch. 02 Requirements Catalogue);
 - Ensure consistency between the `threats.yaml`, `requisitos.yaml` and `mitigations.md` files;
 - Update the mapping whenever new threats are introduced or requirements change;
 - Use the mapping as mandatory input for security validations and technical audits;
@@ -115,6 +115,3 @@ During the security validation phase of each project, this mapping must be used 
 | [threat-modeling-ci](./threat-modeling-ci) | Automated validation of the model in CI/CD pipelines |
 | [base method](./metodologias-e-ferramentas)  | General principles of threat modelling in SbD-ToE     |
 
----
-
-> This mapping consolidates the link between *threat analysis* and *formal security requirements*, making the process verifiable, justifiable and auditable.

@@ -7,30 +7,28 @@ tags: [desenvolvimento, boas práticas, secure coding, requisitos, segurança]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/06-desenvolvimento-seguro/addon/01-boas-praticas-codigo.md
-  source_sha256: ad3f31cb43830f20ba32733b34cebc6f8bad7a0846e55d0d283329ced1743abe
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
-  target_sha256: 4b023b4644a34c8fd109a32f38c3d216f9ab6bce456f20265df30ca9cfcc2315
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
+  source_sha256: 704d8d4b585c3c1b037f685999c2787a15f79bb8461d20e408fc84cfb6bf9aac
+  source_commit: e85d42be15ef0d0cdba7a2f557e7e72ce3fa28d6
+  target_sha256: ec1f945d145db6855207b532e7a5e5606b52e68f36b1ad25c766864b250c00fc
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [framework_source_corpus, layer, role_tech_lead, traceability, transversal, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 5ded73a407a29858ef080587e023271516147ac0caf65215bd2d8e137de93418
-  translated_at: 2026-09-26T08:57:08Z
-  stamped_at: 2026-09-26T18:34:00Z
+  translated_at: 2026-12-08T12:46:02Z
+  stamped_at: 2026-12-08T12:46:02Z
   reviewed_by: null
 ---
 
 
 # Good Practices for Writing Secure Code
 
-> 💡 **Practical note**:  
-> Many modern static analysis tools and linters - such as ESLint, Pylint, SonarQube, Checkmarx, Semgrep, among others - already include **essential security rules** by default that cover several of the practices described here.  
-> These rules can (and should) be **customised, audited and aligned with the organisation's technical context**.  
-> Adopting these tools does not remove the need to define these good practices, but it **significantly facilitates their verification and operationalisation.**
+> 💡 Practical note:  
+> Many static analysis tools and linters include by default security rules that cover several of the practices described here. These rules must be customised, audited and aligned with the organisation's technical context. The tools facilitate the verification of these good practices, which still have to be defined.
 
 ---
 
-This document establishes the minimum set of good practices for writing secure code, which must be followed by all development teams and **validated during the development, review and release process**.
+This document establishes the minimum set of good practices for writing secure code, which must be followed by all development teams and validated during development, review and release.
 
 These practices must be integrated into the organisation's technical guidelines and code review routines.
 
@@ -84,10 +82,10 @@ These practices must be integrated into the organisation's technical guidelines 
    - Increases comprehensibility and reduces logic errors
 
 6. **Keep comments useful and up to date**
-   - Outdated comments lead to critical errors
+   - Outdated comments lead to errors
 
 7. **Remove dead or commented-out code before final commits**
-   - Obsolete code is a frequent source of security flaws
+   - Obsolete code is a source of security flaws
 
 ---
 
@@ -97,7 +95,7 @@ These practices must be integrated into the organisation's technical guidelines 
 - Inclusion of *debug code* or *console logging* in production
 - Direct access to `request` without validation/sanitisation
 - Query strings built by concatenation
-- Commit of altered dependencies without formal review
+- Commit of altered dependencies without review (formal approval is mandatory at L2/L3 and recommended at L1, Policy 10 §3.3)
 
 ---
 
@@ -134,5 +132,4 @@ Evidence of the application of these practices may be:
 
 ---
 
-> 📌 This practice is cross-cutting and must be applied across all of the organisation's technical stacks and languages.
-> Its absence undermines the effectiveness of automated validations and leaves the codebase vulnerable to trivial flaws.
+> 📌 These practices are cross-cutting and apply across all of the organisation's technical stacks and languages. Without them, automated validations lose effectiveness and the codebase is exposed to trivial flaws.

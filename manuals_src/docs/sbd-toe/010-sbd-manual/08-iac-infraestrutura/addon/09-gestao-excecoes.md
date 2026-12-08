@@ -8,7 +8,7 @@ tags: [excecoes, governacao, iac, controlo, opa, enforcement]
 
 # Excepções em IaC
 
-> Processo base, alçadas, campos obrigatórios, cadeia de autoridade e lifecycle estão definidos em **Cap. 14 - `addon/12-processo-excecoes.md`**. Este ficheiro define apenas as especificidades deste domínio.
+> Processo base, alçadas, campos obrigatórios, cadeia de autoridade e lifecycle estão definidos em Cap. 14 - `addon/12-processo-excecoes.md`. Este ficheiro define apenas as especificidades deste domínio.
 
 ---
 
@@ -65,9 +65,9 @@ validade: "2025-07-20"
 
 ## Integração com policy engines {#integração-com-policy-engines}
 
-- Excepções são avaliadas **por regra e por contexto** - não desactivam regras globalmente;
+- Excepções são avaliadas por regra e por contexto - não desactivam regras globalmente;
 - Policy engines (OPA/Sentinel/Rego) devem ser configurados para interpretar excepções activas como contexto de avaliação;
-- Excepções expiradas resultam em **bloqueio automático** do pipeline - a expiração não é silenciosa nem passa para estado permissivo por omissão.
+- Excepções expiradas resultam em bloqueio automático do pipeline - a expiração não é silenciosa nem passa para estado permissivo por omissão.
 
 ---
 

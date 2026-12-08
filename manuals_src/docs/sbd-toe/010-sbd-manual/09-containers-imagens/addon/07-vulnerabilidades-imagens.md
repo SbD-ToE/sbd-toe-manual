@@ -7,17 +7,17 @@ tags: [containers, vulnerabilidades, cve, sca, trivy, syft, imagem]
 
 # Deteção e Tratamento de Vulnerabilidades em Imagens
 
-## 🌟 Objetivo {#-objetivo}
+## Objetivo {#-objetivo}
 
-Assegurar que todas as imagens de container utilizadas em pipelines, ambientes de teste ou produção **são analisadas quanto a vulnerabilidades conhecidas (CVEs)**, produzindo **sinais técnicos objetivos** que suportam decisões informadas sobre mitigação, aceitação ou bloqueio.
+Assegurar que todas as imagens de container utilizadas em pipelines, ambientes de teste ou produção são analisadas quanto a vulnerabilidades conhecidas (CVEs), produzindo sinais técnicos objetivos que suportam decisões informadas sobre mitigação, aceitação ou bloqueio.
 
-Este ficheiro define **como detetar e classificar vulnerabilidades**, não como decidir automaticamente a aceitabilidade do risco.
+Este ficheiro define como detetar e classificar vulnerabilidades, não como decidir automaticamente a aceitabilidade do risco.
 
 ---
 
 ## 🧬 O que são vulnerabilidades em imagens {#-o-que-são-vulnerabilidades-em-imagens}
 
-Cada imagem de container inclui **bibliotecas, runtimes e binários** potencialmente vulneráveis, introduzidos por diferentes vias:
+Cada imagem de container inclui bibliotecas, runtimes e binários potencialmente vulneráveis, introduzidos por diferentes vias:
 
 - Herdados da imagem base;
 - Introduzidos por dependências aplicacionais;
@@ -29,17 +29,13 @@ Uma vulnerabilidade identificada por um scanner indica:
 - associação a uma CVE conhecida,
 - potencial impacto técnico.
 
-> ⚠️ A presença de uma CVE **não implica automaticamente risco explorável** no contexto real da aplicação.
+A presença de uma CVE não implica automaticamente risco explorável no contexto real da aplicação.
 
 ---
 
-## ⚠️ Deteção não é avaliação de risco {#️-deteção-não-é-avaliação-de-risco}
+## ⚠️ Deteção e avaliação de risco {#️-deteção-não-é-avaliação-de-risco}
 
-É fundamental evitar a seguinte equivalência incorreta:
-
-- ✔️ CVE detetada → sinal técnico válido  
-- ❌ CVE detetada ≠ risco automaticamente inaceitável  
-- ❌ CVSS elevado ≠ impacto real garantido
+Uma CVE detetada é um sinal técnico válido, mas não torna o risco automaticamente inaceitável, e um CVSS elevado não garante impacto real.
 
 A avaliação de risco exige contexto adicional:
 - código efetivamente exposto;
@@ -47,7 +43,7 @@ A avaliação de risco exige contexto adicional:
 - permissões e hardening do runtime;
 - criticidade da aplicação e dados tratados.
 
-Este ficheiro trata da **deteção e classificação técnica**, não da decisão final.
+Este ficheiro trata da deteção e classificação técnica, não da decisão final.
 
 ---
 
@@ -60,28 +56,28 @@ Este ficheiro trata da **deteção e classificação técnica**, não da decisã
 | **Snyk Container**| Contextualização adicional (SaaS)               | Apoio à triagem                       |
 | **Docker Scout**  | Visualização de camadas e dependências           | Análise exploratória                  |
 
-Estas ferramentas **detetam presença**, não explorabilidade nem impacto real.
+Estas ferramentas detetam presença, não explorabilidade nem impacto real.
 
 ---
 
 ## 🛠️ Como aplicar a deteção corretamente {#️-como-aplicar-a-deteção-corretamente}
 
-1. **Gerar SBOM da imagem final** (ver `06-inventario-sbom.md`);
-2. **Executar scanner SCA** sobre a imagem real;
-3. **Produzir relatório técnico**, incluindo:
+1. Gerar SBOM da imagem final (ver `06-inventario-sbom.md`);
+2. Executar scanner SCA sobre a imagem real;
+3. Produzir relatório técnico, incluindo:
    - CVE;
    - pacote afetado;
    - versão;
    - CVSS;
    - fix disponível ou não;
-4. **Classificar tecnicamente as vulnerabilidades**:
+4. Classificar tecnicamente as vulnerabilidades:
    - com correção disponível;
    - sem correção disponível;
    - herdadas da base image;
-5. **Preservar os resultados como evidência versionada**;
-6. **Encaminhar os resultados para análise humana**, quando aplicável.
+5. Preservar os resultados como evidência versionada;
+6. Encaminhar os resultados para análise humana, quando aplicável.
 
-A automatização **não elimina a necessidade de interpretação**.
+A automatização não elimina a necessidade de interpretação.
 
 ---
 
@@ -94,7 +90,7 @@ Para garantir auditabilidade:
 - Associar scanner, base de dados e timestamp;
 - Correlacionar com SBOM e assinatura da imagem.
 
-Resultados não rastreáveis **não têm valor operacional nem auditável**.
+Resultados não rastreáveis não têm valor operacional nem auditável.
 
 ---
 
@@ -110,13 +106,13 @@ No SbD-ToE, os resultados de vulnerabilidades devem ser usados para:
 Não devem ser usados como:
 - substituto de análise de risco;
 - prova de segurança;
-- mecanismo único de bloqueio sem contexto.
+- mecanismo único de bloqueio sem contexto. O bloqueio de CVE crítico na promoção da imagem é, ainda assim, obrigatório em todos os níveis (`CNT-002`), com limiares mais exigentes em L2/L3 (Política 23 §4).
 
 ---
 
 ## ✅ Boas práticas {#-boas-práticas}
 
-- Definir **limiares técnicos iniciais** (ex.: CVSS ≥ 7) como *trigger*, não como veredicto;
+- Definir limiares técnicos por nível: o bloqueio da Política 23 §4 aplica-se sempre, e abaixo dele os resultados servem de *trigger* para análise;
 - Distinguir vulnerabilidades exploráveis de teóricas;
 - Rever vulnerabilidades herdadas da base image regularmente;
 - Automatizar correção quando fix está disponível;
@@ -132,8 +128,5 @@ Não devem ser usados como:
 | `01-imagens-base.md`             | Minimização reduz superfície de CVEs         |
 | `06-inventario-sbom.md`          | Scanner usa SBOM como base                   |
 | `03-assinatura-cadeia-trust.md` | Integridade da imagem analisada              |
-| `09-riscos-processo-imagens.md` | Scanners como sinal, não decisão             |
-| `15-aplicacao-lifecycle.md`     | Integração no SSDLC                          |
-
-> 🚨 Vulnerabilidades detetadas são **sinais técnicos**, não sentenças.  
-> O risco real só existe quando o sinal é interpretado no contexto correto.
+| [`09-risco-processo-imagens.md`](/sbd-toe/sbd-manual/containers-imagens/addon/riscos-processo-imagens) | Scanners como sinal, não decisão             |
+| [`aplicacao-lifecycle.md`](/sbd-toe/sbd-manual/containers-imagens/aplicacao-lifecycle) | Integração no SSDLC                          |

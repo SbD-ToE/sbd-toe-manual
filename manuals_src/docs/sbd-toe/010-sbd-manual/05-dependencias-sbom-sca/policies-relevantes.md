@@ -9,7 +9,7 @@ sidebar_position: 60
 
 # Políticas Organizacionais - Dependências, SBOM e SCA
 
-A adoção eficaz do Capítulo 05 - Dependências, SBOM e SCA - exige a existência de **políticas organizacionais formais** que **regulem e sustentem a gestão segura de bibliotecas de terceiros, análise de composição de software e uso de SBOMs**.
+A adoção eficaz do Capítulo 05 - Dependências, SBOM e SCA - exige a existência de **políticas organizacionais formais** que regulem e sustentem a gestão segura de bibliotecas de terceiros, a análise de composição de software e o uso de SBOMs.
 
 ---
 
@@ -17,15 +17,11 @@ A adoção eficaz do Capítulo 05 - Dependências, SBOM e SCA - exige a existên
 
 > ⚠️ As práticas técnicas descritas neste capítulo (inventário, análise SCA, integração de SBOM, registos de origem, gestão de exceções) **devem estar legitimadas por políticas organizacionais aprovadas**.
 
-Estas políticas:
+Estas políticas tornam obrigatória e auditável a gestão de dependências e artefactos externos, fazem com que as decisões sobre atualização, bloqueio ou aceitação de riscos sigam critérios definidos e consistentes, e são a referência nos processos de build, CI/CD, gestão de vulnerabilidades e auditoria.
 
-- Tornam **obrigatória e auditável** a gestão de dependências e artefactos externos;
-- Permitem que decisões sobre atualização, bloqueio ou aceitação de riscos **sigam critérios definidos e consistentes**;
-- São **referência obrigatória** em processos de build, CI/CD, gestão de vulnerabilidades e auditoria.
+> 🧩 Este capítulo operacionaliza as políticas formais de dependências e componentes externos.
 
-> 🧩 Este capítulo **operacionaliza as políticas formais** de dependências e componentes externos. A política define, o capítulo executa.
-
-> 📎 A existência destas políticas é **explicitamente recomendada** por frameworks como **NIST SSDF**, **OWASP SAMM** e **SLSA** .
+> 📎 A existência destas políticas é recomendada por frameworks como o NIST SSDF, o OWASP SAMM e o SLSA.
 
 ---
 
@@ -33,12 +29,12 @@ Estas políticas:
 
 | Nome da Política                                      | Obrigatória? | Aplicação                                   | Resumo do conteúdo necessário |
 |-------------------------------------------------------|--------------|----------------------------------------------|-------------------------------|
-| [Política de Gestão de Dependências e Bibliotecas](/sbd-toe/assets/policies/policy-dependencias)      | ✅ Sim       | Todos os projetos com código de terceiros    | Regras para uso, aprovação, versionamento, atualização e bloqueio de dependências. |
-| [Política de Integração e Gestão de SBOM](/sbd-toe/assets/policies/policy-sbom)               | ✅ Sim       | Pipelines de build, release e auditoria      | Formato exigido (CycloneDX/SPDX), frequência de geração, artefactos obrigatórios e retenção. |
-| [Política de Avaliação de Vulnerabilidades em Componentes de Terceiros (SCA)](/sbd-toe/assets/policies/policy-excecoes-cve) | ✅ Sim       | Projetos com entrega para produção           | Obrigatoriedade de análise SCA, critérios de severidade, ciclo de resposta e registo de exceções. |
-| [Política de Repositórios e Registos de Origem](/sbd-toe/assets/policies/policy-dependencias)         | ⚠️ Opcional  | CI/CD, build agents, ambientes de execução   | Lista de registries autorizados, mirrors internos, políticas de fallback e caching. |
-| [Política de Justificação de Vulnerabilidades Aceites](/sbd-toe/assets/policies/policy-gestao-excecoes)  | ✅ Sim       | Quando um CVE é aceite sem patch imediato     | Requisitos para justificar exceções, aprovação formal, revalidação periódica. |
-| [Política de Atualização Contínua de Dependências](/sbd-toe/assets/policies/policy-atualizacao-automatica)      | ⚠️ Opcional  | Projetos com ciclos curtos e contínuos       | Frequência de atualização, uso de ferramentas automáticas, rastreabilidade de alterações. |
+| [Política de Gestão de Dependências](/sbd-toe/assets/policies/policy-dependencias)      | ✅ Sim       | Todos os projetos com código de terceiros    | Regras para uso, aprovação, versionamento, atualização e bloqueio de dependências. |
+| [Política de SBOM (Software Bill of Materials)](/sbd-toe/assets/policies/policy-sbom)               | ✅ Sim       | Pipelines de build, release e auditoria      | Formato exigido (CycloneDX/SPDX), frequência de geração, artefactos obrigatórios e retenção. |
+| [Política de Exceções a CVEs](/sbd-toe/assets/policies/policy-excecoes-cve) | ✅ Sim       | Projetos com entrega para produção, com alçadas por nível desde L1 | Triagem de CVEs, alçadas de aceitação por nível, prazos e reavaliação das exceções. A análise SCA no pipeline está na [Política de Gestão de Dependências, §7](/sbd-toe/assets/policies/policy-dependencias#7-sca---análise-de-composição-de-software). |
+| [Política de Gestão de Dependências, §6 — Bloqueio de fontes externas diretas](/sbd-toe/assets/policies/policy-dependencias#6-bloqueio-de-fontes-externas-diretas)         | ✅ Sim (L2–L3, `DEP-005`); recomendado em L1 | CI/CD, build agents, ambientes de execução   | Lista de registries autorizados, mirrors internos, políticas de fallback e caching. |
+| [Política de Gestão de Exceções de Segurança](/sbd-toe/assets/policies/policy-gestao-excecoes)  | ✅ Sim       | Quando um CVE é aceite sem patch imediato     | Requisitos para justificar exceções, aprovação formal, revalidação periódica. |
+| [Política de Atualização Automática de Dependências](/sbd-toe/assets/policies/policy-atualizacao-automatica)      | ✅ Sim (L2–L3); recomendado em L1 | Todos os projetos com dependências geridas por *package manager* | Frequência de atualização, uso de ferramentas automáticas, rastreabilidade de alterações. |
 
 ---
 
@@ -58,9 +54,7 @@ Cada política organizacional deve conter, no mínimo:
 
 ## ✅ Recomendações finais {#-recomendações-finais}
 
-- Estas políticas devem ser **aprovadas pela área de segurança e desenvolvimento**;
-- Devem estar **documentadas, divulgadas e acessíveis** a todas as equipas técnicas;
-- A sua existência é condição essencial para garantir **controlo formal da cadeia de dependências e integridade de builds**;
-- A sua aplicação deve estar **automatizada** sempre que possível, integrada em pipelines e validações de release.
-
-> 📌 Exemplos de templates de política poderão ser incluídos em ficheiros `60-*.md` complementares em versões futuras.
+- Estas políticas devem ser aprovadas pelas áreas de segurança e de desenvolvimento;
+- Devem estar documentadas, divulgadas e acessíveis a todas as equipas técnicas;
+- Sem elas, não há controlo formal da cadeia de dependências nem da integridade dos builds;
+- A sua aplicação deve ser automatizada sempre que possível, integrada em pipelines e validações de release.

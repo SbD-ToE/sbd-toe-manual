@@ -12,17 +12,17 @@ tags: [kpi, metricas, CIC, cicd, pipeline, gates, artefactos, secrets, L1, L2, L
 
 ## Âmbito e propósito {#âmbito-e-propósito}
 
-Os indicadores deste domínio avaliam a **segurança estrutural dos pipelines de CI/CD**: a presença e eficácia dos security gates, a integridade e proveniência dos artefactos, a gestão de segredos em contexto de automação, e a visibilidade sobre bypasses e desvios ao processo definido.
+Os indicadores deste domínio avaliam a segurança estrutural dos pipelines de CI/CD: a presença e eficácia dos security gates, a integridade e proveniência dos artefactos, a gestão de segredos em contexto de automação, e a visibilidade sobre bypasses e desvios ao processo definido.
 
-O pipeline é simultaneamente um mecanismo de controlo e um vector de ataque. A sua segurança não é binária - é mensurável através da cobertura dos gates, da rastreabilidade dos artefactos e da velocidade com que vulnerabilidades detectadas são resolvidas. Um pipeline onde todos os gates existem mas podem ser bypassados sem registo não é um controlo: é uma ilusão de controlo.
+O pipeline é simultaneamente um mecanismo de controlo e um vector de ataque. A sua segurança mede-se pela cobertura dos gates, pela rastreabilidade dos artefactos e pela velocidade com que as vulnerabilidades detectadas são resolvidas. Um pipeline em que todos os gates existem mas podem ser contornados sem registo não funciona como controlo.
 
-Os indicadores CIC alimentam as dimensões transversais **T-01 (Cobertura de controlos)**, **T-02 (Saúde de excepções)** e **T-03 (Velocidade de resolução)**.
+Os indicadores CIC alimentam as dimensões transversais T-01 (Cobertura de controlos), T-02 (Saúde de excepções) e T-03 (Velocidade de resolução).
 
 ---
 
 ## Denominador e fundação de portfólio {#denominador-e-fundação-de-portfólio}
 
-Os indicadores deste domínio usam como denominador **F-02 - aplicações com classificação de risco formal** (Cap. 01, CLA-K01). As percentagens são interpretáveis apenas em relação ao conjunto de aplicações classificadas ao nível de risco relevante - não ao portfólio total ou a subconjuntos ad-hoc.
+Os indicadores deste domínio usam como denominador F-02 - aplicações com classificação de risco formal (Cap. 01, CLA-K01). As percentagens são interpretáveis apenas em relação ao conjunto de aplicações classificadas ao nível de risco relevante - não ao portfólio total ou a subconjuntos ad-hoc.
 
 Ver `kpis-governanca.md` - secção "Fundação de portfólio" - para o funil de adoptabilidade SbD-ToE e a relação entre denominadores.
 
@@ -52,17 +52,19 @@ Os thresholds são cumulativos: L3 inclui todas as obrigações de L1 e L2.
 
 | ID | Indicador | Tipo | L1 | L2 | L3 | Dim. T | Período |
 |----|-----------|:----:|:--:|:--:|:--:|:------:|---------|
-| CIC-K01 | % pipelines de produção com security gates activos e em modo de bloqueio (não apenas report) | Q% | ≥ 60% | ≥ 90% | 100% | T-01 | Mensal |
-| CIC-K02 | % bypasses de security gate com aprovação formal registada e rastreável (vs total de bypasses) | Q% | ≥ 80% | 100% | 100% | T-02 | Por evento |
-| CIC-K03 | % artefactos de build assinados digitalmente e com verificação de assinatura antes de deploy | Q% | - | ≥ 70% | 100% | T-01 | Por release |
-| CIC-K04 | % segredos de pipeline injectados via cofre centralizado (Vault, KMS, secret store) vs hardcoded ou env vars não geridos | Q% | ≥ 60% | ≥ 90% | 100% | T-01 | Trimestral |
+| CIC-K01 | % pipelines de produção com security gates activos e em modo de bloqueio (não apenas report) | Q% | 100% | 100% | 100% | T-01 | Mensal |
+| CIC-K02 | % bypasses de security gate com aprovação formal registada e rastreável (vs total de bypasses) | Q% | 100% | 100% | 100% | T-02 | Por evento |
+| CIC-K03 | % artefactos de build assinados digitalmente e com verificação de assinatura antes de deploy | Q% | - | 100% | 100% | T-01 | Por release |
+| CIC-K04 | % segredos de pipeline injectados via cofre centralizado (Vault, KMS, secret store) vs hardcoded ou env vars não geridos | Q% | ≥ 60% (meta de adopção, escolha do Manual) | ≥ 90% (meta de adopção, escolha do Manual) | 100% (meta de adopção, escolha do Manual) | T-01 | Trimestral |
 | CIC-K05 | MTTR - tempo desde detecção de vulnerabilidade crítica em pipeline até mitigação confirmada | Qt | ≤ 30d | ≤ 7d | ≤ 3d | T-03 | Por evento |
-| CIC-K06 | % runners/agentes de CI/CD com isolamento efectivo entre jobs de diferentes contextos de confiança | Q% | - | ≥ 80% | 100% | T-01 | Trimestral |
+| CIC-K06 | % runners/agentes de CI/CD com isolamento efectivo entre jobs de diferentes contextos de confiança | Q% | - | 100% | 100% | T-01 | Trimestral |
 | CIC-K07 | # pipelines sem registo de revisão de segurança dentro da cadência (anual em L1/L2; semestral em L3) | Q# ↓ | - | ≤ 5 | = 0 | T-01 | Semestral |
 
 ---
 
 ## Definições complementares {#definições-complementares}
+
+**Alvos de 100 % e metas de adopção:** o CIC-K01, o CIC-K02, o CIC-K03 e o CIC-K06 medem requisitos obrigatórios no nível da coluna (`CIC-004` e Política 05; `CIC-007` e Política 17 §4.2 em L2/L3; `CIC-006` em L2/L3), e por isso o alvo é 100 %: um valor abaixo é um desvio a tratar como excepção. O CIC-K04 mede uma prática acima do mínimo do `CIC-003`, que aceita variáveis protegidas da plataforma; os seus valores são metas de adopção.
 
 **CIC-K01 - Security gate em modo bloqueio:** um gate conta para este indicador apenas se a sua falha impedir o avanço do pipeline para o ambiente seguinte sem intervenção explícita e registada. Gates configurados como `continue-on-error: true` ou equivalente não satisfazem este critério.
 

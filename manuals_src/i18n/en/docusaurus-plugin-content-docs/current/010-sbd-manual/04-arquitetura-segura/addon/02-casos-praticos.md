@@ -5,16 +5,16 @@ sidebar_label: Practical Cases
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/04-arquitetura-segura/addon/02-casos-praticos.md
-  source_sha256: d865a761907eb560df738b89b8cb565be3dd4f66bad1eaea5159b829eb599983
-  source_commit: de4c87781ec54cf49f7bdaca681857af955e36f8
-  target_sha256: 31b8b21384bd2f2656ff9615b2e17f9f267d36b851acd738eafb1befe091db02
+  source_sha256: 5e24dffc6fdf32e4dff42bbf8a9e5b75841b9b08d3023c6db23b6f8d3c798095
+  source_commit: d5cbd17fd83969803e4043c36821057f6dbbca29
+  target_sha256: a13718234bdd13d9436727a7f0195ac4840d5dd9edef720897613b07a9f21711
   engine: claude-opus-5-5
-  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [chapter_role, requirement_runtime, risk_level, validation_evaluation]
   glossary_sha256: d22f8d4860a0b2eb7091b4092427833b0989d4a375930fd9bb79c019ebf585b9
-  translated_at: 2026-12-07T10:02:03Z
-  stamped_at: 2026-12-07T10:02:03Z
+  translated_at: 2026-12-08T12:45:34Z
+  stamped_at: 2026-12-08T12:45:34Z
   reviewed_by: null
 ---
 
@@ -73,4 +73,4 @@ These examples demonstrate how to apply the secure architecture requirements in 
 
 ---
 
-> 🔗 These examples show how to apply the requirements according to the risk, promoting proportionality and effectiveness without overload.
+> 🔗 These examples show how the requirements apply according to the risk of each application.

@@ -8,16 +8,16 @@ sidebar_position: 6
 translation:
   source_locale: pt
   source_path: 020-assets/policies/06_policy-rastreabilidade.md
-  source_sha256: 468193c7cc83c2bd92c5e9277714b1db704d888e51f4b0be16bded270753d27a
-  source_commit: a3f8983ca887174c391f28ec3edb9a79cd239613
-  target_sha256: c6145ef88e2365244b399f85918c9fe9b545ca0239ea4301092f8f8892d76ffe
+  source_sha256: 2dd757c70b83ae27cd811fafc5c4a3eab343b3998b5ee95409e28e17fdef386b
+  source_commit: e3f4c09a936478942dae5016870d3b556dbde0b4
+  target_sha256: 036b581de6132df4fa358a051cd35ef5be324c00e72a9856a0412b7bf25a2380
   engine: claude-opus-5-5
-  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, avaliacao, cra_support_period, cycle_iteration, eu_ai_high_risk_system, eu_ai_system, eu_placing_on_market, lifecycle_phase, mapping, mcp_reading_programa, practitioner_manual, programme_line, provenance, requirement_runtime, risk_level, role_tech_lead, sbdtoe_sbd, traceability, transversal, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: b183d2d6ee23f991ad14e34618f4436c326893efc7aea162fcb536c9790b6c9c
-  translated_at: 2026-12-07T09:37:41Z
-  stamped_at: 2026-12-07T09:37:41Z
+  translated_at: 2026-12-08T12:48:42Z
+  stamped_at: 2026-12-08T12:48:42Z
   reviewed_by: null
 ---
 
@@ -27,16 +27,11 @@ translation:
 
 This policy defines the cross-cutting **traceability and audit** requirements that must be met throughout the entire lifecycle of each application.
 
-Traceability is the ability to reconstruct, at any moment, the chain of decisions, evidence and artefacts that support an application's security posture - from the defined requirements to the code in production, including the validations executed, the exceptions approved and the operational events recorded.
+Traceability is the ability to reconstruct, at any moment, the chain of decisions, evidence and artefacts that support an application's security posture, from the defined requirements to the code in production, including the validations executed, the exceptions approved and the operational events recorded.
 
-Without effective traceability:
+Without effective traceability, security audits depend on after-the-fact reconstructions, incident investigation loses rigour and reach, regulatory compliance cannot be demonstrated objectively and risk decisions are left without associated evidence.
 
-- Security audits become exercises in speculative reconstruction
-- Incident investigation loses rigour and reach
-- Regulatory compliance cannot be demonstrated objectively
-- Risk decisions are left without associated evidence
-
-This policy is **cross-cutting** - it applies to all domains of the SbD-ToE Manual in which evidence, approvals, artefacts or auditable events are produced.
+This policy is cross-cutting and applies to all domains of the SbD-ToE Manual in which evidence, approvals, artefacts or auditable events are produced.
 
 ---
 
@@ -59,11 +54,11 @@ This policy covers the following dimensions of traceability:
 
 ## 3. Fundamental principles {#3-princípios-fundamentais}
 
-- **Bidirectional traceability** - it must be possible to navigate from the requirement to the code and from the code to the requirement
-- **Executable evidence** - reports produced by real execution, never by manual declaration without technical support
-- **Immutability** - audit evidence must not be alterable after it is produced; WORM storage recommended at L2/L3
-- **Correlation** - events from different sources (commit, pipeline, log, incident) must be correlatable through common identifiers
-- **Proportionality** - the level of detail and formality scales with the application's criticality level
+- **Bidirectional traceability:** it must be possible to navigate from the requirement to the code and from the code to the requirement
+- **Executable evidence:** reports produced by real execution, never by manual declaration without technical support
+- **Immutability:** audit evidence must not be alterable after it is produced; WORM storage recommended at L2 and mandatory at L3
+- **Correlation:** events from different sources (commit, pipeline, log, incident) must be correlatable through common identifiers
+- **Proportionality:** the level of detail and formality scales with the application's criticality level
 
 ---
 
@@ -73,14 +68,14 @@ This policy covers the following dimensions of traceability:
 
 | Practice | L1 | L2 | L3 |
 |---|---|---|---|
-| Security requirements in the backlog with tags | Recommended | Mandatory | Mandatory |
-| Cross-reference requirement → validation | Recommended | Mandatory | Mandatory |
+| Security requirements in the backlog with tags | Mandatory | Mandatory | Mandatory |
+| Cross-reference requirement → validation | Mandatory | Mandatory | Mandatory |
 | Exportable traceability report | Optional | Recommended | Mandatory |
 | Independent traceability review | Not applicable | Recommended | Mandatory |
 
 ### 4.2 Minimum requirements {#42-requisitos-mínimos}
 
-- [ ] All applicable security requirements identified with a traceable taxonomy (e.g. `SEC-L2-AUT-001`)
+- [ ] All applicable security requirements identified with a traceable taxonomy (e.g. `SEC-L2-AUT-MFA`)
 - [ ] Each requirement linked to at least one backlog item, PR or technical task
 - [ ] Validation evidence (test, review, report) associated with each applied requirement
 - [ ] Exceptions to requirements formally recorded with a reference to the requirement under exception
@@ -101,9 +96,9 @@ commit SHA → execução de pipeline → artefacto produzido → release tag �
 
 | Element | L1 | L2 | L3 |
 |---|---|---|---|
-| Commit SHA associated with the artefact | Recommended | Mandatory | Mandatory |
-| Pipeline logs retained | Basic | Mandatory (90 days) | Mandatory (1 year) |
-| Scanner results correlated with the commit | Optional | Mandatory | Mandatory |
+| Commit SHA associated with the artefact | Mandatory | Mandatory | Mandatory |
+| Pipeline logs retained | Mandatory (30 days) | Mandatory (90 days) | Mandatory (1 year) |
+| Scanner results correlated with the commit | Mandatory | Mandatory | Mandatory |
 | Immutable export of pipeline logs | Not applicable | Recommended | Mandatory |
 | Non-repudiation of irreversible promotions | Not applicable | Recommended | Mandatory |
 
@@ -123,7 +118,7 @@ commit SHA → execução de pipeline → artefacto produzido → release tag �
 | Element | L1 | L2 | L3 |
 |---|---|---|---|
 | SBOM generated per build | Mandatory (basic) | Mandatory | Mandatory |
-| Artefact signing | Not applicable | Mandatory | Mandatory |
+| Artefact signing | Recommended | Mandatory | Mandatory |
 | Recorded provenance (who/when/how) | Not applicable | Mandatory | Mandatory |
 | Signature verification at deploy | Not applicable | Mandatory | Mandatory |
 | Digest-only for container images | Recommended | Mandatory | Mandatory |
@@ -153,9 +148,9 @@ commit SHA → execução de pipeline → artefacto produzido → release tag �
 
 | Evidence | L1 | L2 | L3 |
 |---|---|---|---|
-| SAST reports archived | Recommended | Mandatory | Mandatory |
+| SAST reports archived | Mandatory | Mandatory | Mandatory |
 | DAST reports archived | Optional | Mandatory | Mandatory |
-| SCA reports archived | Recommended | Mandatory | Mandatory |
+| SCA reports archived | Mandatory | Mandatory | Mandatory |
 | Fuzzing reports archived | Optional | Mandatory | Mandatory |
 | WORM storage or equivalent | Not applicable | Recommended | Mandatory |
 | Evidence index per application/release | Optional | Recommended | Mandatory |
@@ -165,7 +160,7 @@ commit SHA → execução de pipeline → artefacto produzido → release tag �
 - [ ] Evidence repository defined, with appropriate access control
 - [ ] Automatic export per build/release to the evidence repository
 - [ ] Evidence retained in line with the defined retention periods (see section 10)
-- [ ] Evidence not alterable after archiving (WORM or equivalent at L2/L3)
+- [ ] Evidence not alterable after archiving (WORM or equivalent: recommended at L2, mandatory at L3)
 
 ---
 
@@ -176,9 +171,11 @@ commit SHA → execução de pipeline → artefacto produzido → release tag �
 - [ ] Logs in a structured format (JSON or equivalent) with minimum fields: timestamp, level, event, origin, context
 - [ ] Correlation identifier (`request_id` or equivalent) propagated across all logs of the same flow
 - [ ] Logs sent to a centralised system (L2/L3)
-- [ ] Access to logs restricted and audited - no direct access by production functions
+- [ ] Access to logs restricted and audited, with no direct access by production functions
 - [ ] Verifiable log integrity (hash or signature) at L2/L3
 - [ ] WORM retention enabled in storage at L3
+
+The log integrity and access audit levels are those of [Policy 29 §8](/sbd-toe/assets/policies/policy-logging-estruturado#8-integridade-e-imutabilidade), which prevails in case of divergence.
 
 ---
 
@@ -233,7 +230,7 @@ The following decisions must always be recorded with complete traceability:
 
 ## 13. Review and audit of this policy {#13-revisão-e-auditoria-desta-política}
 
-This policy must be **reviewed annually** or after any of the following events:
+This policy must be reviewed annually or after any of the following events:
 
 - Incident in which the lack of traceability hindered the investigation
 - Regulatory change with an impact on retention periods or evidence requirements
@@ -256,6 +253,6 @@ The evidence index and the audit logs must be made available in full in internal
 | SbD-ToE Ch. 14 - Governance and Contracting | Organisational traceability and compliance |
 | ISO/IEC 27001 - Clause 9.1 | Monitoring, measurement, analysis and evaluation |
 | NIST SP 800-92 | Guide to Computer Security Log Management |
-| SSDF PW.8 | Archive and protect each software release |
+| SSDF PS.3 | Archive and protect each software release |
 | NIS2 - Articles 21 and 23 | Risk-management measures and reporting obligations |
 | DORA - Article 10 | Traceability of events and logs |

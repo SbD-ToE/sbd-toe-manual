@@ -8,7 +8,7 @@ tags: [exceções, visibilidade, cicd, governação, auditoria]
 
 # Excepções e Visibilidade em CI/CD
 
-> Processo base, alçadas, campos obrigatórios, cadeia de autoridade e lifecycle estão definidos em **Cap. 14 - `addon/12-processo-excecoes.md`**. Este ficheiro define apenas as especificidades deste domínio.
+> Processo base, alçadas, campos obrigatórios, cadeia de autoridade e lifecycle estão definidos em Cap. 14 - `addon/12-processo-excecoes.md`. Este ficheiro define apenas as especificidades deste domínio.
 
 ---
 
@@ -29,7 +29,7 @@ Excepções a gates de segurança, políticas de pipeline e controlos de CI/CD -
 
 ## Visibilidade obrigatória no pipeline {#visibilidade-obrigatória-no-pipeline}
 
-Toda a excepção activa deve ser **explicitamente assinalada** nos logs, artefactos de execução ou metadados do pipeline. Uma excepção invisível no pipeline é equivalente a um bypass não controlado.
+Toda a excepção activa deve ser explicitamente assinalada nos logs, artefactos de execução ou metadados do pipeline. Uma excepção invisível no pipeline é equivalente a um bypass não controlado.
 
 Mecanismos de sinalização por ferramenta:
 

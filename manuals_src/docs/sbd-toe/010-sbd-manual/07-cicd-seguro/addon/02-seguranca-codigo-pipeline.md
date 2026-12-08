@@ -9,7 +9,7 @@ tags: [cicd, pipeline, scripts, linters, validação, segurança]
 
 # Segurança do código dentro do pipeline
 
-A segurança da entrega contínua depende da capacidade de **detetar automaticamente código inseguro, práticas deficientes ou vulnerabilidades conhecidas** antes da build ou do deploy. Esta prática define os **controlos técnicos de validação de segurança a aplicar diretamente dentro dos pipelines CI/CD**, de forma rastreável e proporcional ao risco.
+A segurança da entrega contínua depende da capacidade de detetar automaticamente código inseguro, práticas deficientes ou vulnerabilidades conhecidas antes da build ou do deploy. Esta prática define os controlos técnicos de validação de segurança a aplicar diretamente dentro dos pipelines CI/CD, de forma rastreável e proporcional ao risco.
 
 > Nenhum código deve ser promovido sem validações de segurança automatizadas e visíveis no pipeline.
 
@@ -17,7 +17,7 @@ A segurança da entrega contínua depende da capacidade de **detetar automaticam
 
 ## 🎯 Objetivos {#-objetivos}
 
-- Garantir que **todo o código entregue passou por validações de segurança automatizadas e consistentes**;
+- Garantir que todo o código entregue passou por validações de segurança automatizadas e consistentes;
 - Integrar testes de segurança como parte obrigatória do fluxo CI/CD;
 - Prevenir a inclusão de código malicioso, inseguro ou com segredos expostos em builds ou releases.
 
@@ -58,7 +58,7 @@ A segurança da entrega contínua depende da capacidade de **detetar automaticam
 
 ---
 
-## 📌 Exemplos práticos {#-exemplos-práticos}
+## 📝 Exemplos práticos {#-exemplos-práticos}
 
 - **GitHub Actions**  
   - Integração com `CodeQL`, `TruffleHog`, linters IaC;

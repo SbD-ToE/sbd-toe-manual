@@ -11,9 +11,9 @@ sidebar_position: 27
 
 ## 1. Objetivo {#1-objetivo}
 
-Esta política define os requisitos para a **capacidade de rollback de deploys em produção** - a capacidade de reverter, de forma controlada e verificável, uma versão de software ou de infraestrutura para o estado anterior em caso de incidente, regressão ou anomalia detectada pós-deploy.
+Esta política define os requisitos para a **capacidade de rollback de deploys em produção**, isto é, a capacidade de reverter, de forma controlada e verificável, uma versão de software ou de infraestrutura para o estado anterior em caso de incidente, regressão ou anomalia detectada pós-deploy.
 
-Rollback não é um plano de contingência de última instância - é um requisito de resiliência que deve ser planeado, implementado e testado antes de ser necessário. A diferença entre uma crise e uma resolução controlada está frequentemente na capacidade de reverter em minutos em vez de horas. Sem rollback testado, cada deploy em produção acumula risco operacional que só se materializa no pior momento possível.
+O rollback é um requisito de resiliência que deve ser planeado, implementado e testado antes de ser necessário. Reverter em minutos, e não em horas, é muitas vezes o que permite controlar um incidente, e sem rollback testado cada deploy em produção acumula risco operacional.
 
 O objetivo desta política é garantir que:
 
@@ -38,7 +38,7 @@ O objetivo desta política é garantir que:
 
 ### 3.1 Rollback de binário (aplicação/imagem) {#31-rollback-de-binário-aplicaçãoimagem}
 
-O tipo mais frequente e geralmente o mais simples - reverter para a versão anterior do artefacto:
+O tipo mais frequente e geralmente o mais simples consiste em reverter para a versão anterior do artefacto:
 
 | Requisito | L1 | L2 | L3 |
 |---|---|---|---|
@@ -67,7 +67,7 @@ O rollback de alterações de base de dados é o mais complexo e o com maior ris
 | Plano documentado para alterações destrutivas (sem down migration possível) | Recomendado | Obrigatório | Obrigatório |
 
 :::warning
-Alterações de BD destrutivas (remoção de colunas, tabelas, mudança de tipos) são irreversíveis sem perda de dados. Devem ser planeadas em múltiplas fases: primeiro deprecar/ignorar, depois remover em release posterior. A remoção directa sem fase de transição proíbe rollback sem perda de dados.
+Alterações de BD destrutivas (remoção de colunas, tabelas, mudança de tipos) são irreversíveis sem perda de dados. Devem ser planeadas em múltiplas fases: primeiro deprecar/ignorar, depois remover em release posterior. A remoção directa, sem fase de transição, impede um rollback sem perda de dados.
 :::
 
 ### 3.4 Rollback de infraestrutura (IaC) {#34-rollback-de-infraestrutura-iac}
@@ -76,7 +76,7 @@ A reversão de alterações de infraestrutura (IaC) deve seguir o mesmo processo
 
 - [ ] Estado IaC anterior disponível no histórico de versões
 - [ ] Plan de rollback gerado e revisto antes de apply reverso
-- [ ] Rollback de IaC executado via pipeline, não manualmente
+- [ ] Rollback de IaC executado via pipeline, não manualmente (obrigatório em L2/L3; recomendado em L1)
 - [ ] Snapshot do estado real de infraestrutura pré-alteração disponível em L3
 
 ---
@@ -116,7 +116,7 @@ Quando o rollback é iniciado por decisão humana (fora da janela automática ou
 
 1. Decisão documentada (quem decidiu, quando, com que base)
 2. Versão de destino identificada
-3. Rollback executado via pipeline (não directamente na plataforma)
+3. Rollback executado via pipeline, não directamente na plataforma (obrigatório em L2/L3; recomendado em L1)
 4. Verificação de saúde pós-rollback
 5. Registo da execução com evidência
 
@@ -136,7 +136,7 @@ O RTO deve ser medido a partir da detecção do problema até ao serviço estar 
 
 ## 7. Teste periódico de rollback {#7-teste-periódico-de-rollback}
 
-A capacidade de rollback deve ser testada periodicamente - um rollback não testado é uma capacidade teórica, não operacional:
+A capacidade de rollback deve ser testada periodicamente, porque só um rollback testado dá garantias operacionais:
 
 | Nível | Cadência mínima | Âmbito do teste |
 |---|---|---|
@@ -180,7 +180,7 @@ Cada rollback executado em produção deve produzir evidência auditável:
 
 ## 10. Revisão e auditoria desta política {#10-revisão-e-auditoria-desta-política}
 
-Esta política deve ser **revista anualmente** ou após qualquer um dos seguintes eventos:
+Esta política deve ser revista anualmente ou após qualquer um dos seguintes eventos:
 
 - Incidente em que o rollback falhou ou excedeu o RTO alvo
 - Alteração da plataforma de deploy que afecte a capacidade de rollback

@@ -7,16 +7,16 @@ tags: [governanca, ownership, excecoes, validacao]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/14-governanca-contratacao/addon/01-modelo-governancao.md
-  source_sha256: cbd5a8290cce46f3fb0991843c90868504f20d19a55621de767872774095bdbb
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
-  target_sha256: f04e4c8c263ccf11b9926d25ac216306d737825005cd1eb69744d3f9e3940bf9
+  source_sha256: f3e346bb577e4730ec96d51b81b23bab0a5b16a1965b0d4120976d41c5ded854
+  source_commit: 5ade7bf81ea87f1699b9b2780752b84bdded072d
+  target_sha256: defb209d17b93a212007ae1434be1ee571c6500e512e9484cbabfe6fa47750cd
   engine: claude-opus-5-5
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, chapter_role, cycle_iteration, papel_suporte, sbdtoe_sbd, traceability, validation_evaluation]
   glossary_sha256: 0c60bf4526c120743fad5713b008ac512edadd4289e3346a86e6a32e2acbab6e
-  translated_at: 2026-09-26T12:00:12Z
-  stamped_at: 2026-09-26T18:36:11Z
+  translated_at: 2026-12-08T12:48:18Z
+  stamped_at: 2026-12-08T12:48:18Z
   reviewed_by: null
 ---
 
@@ -24,14 +24,14 @@ translation:
 
 # Governance Model for Security by Design
 
-## 🌟 Objective {#-objetivo}
+## Objective {#-objetivo}
 
 To establish a **formal structure of decision, validation and accountability** that makes it possible to apply, coherently and sustainably, the practices defined in the SbD-ToE model across the whole organisation.
 
 This model ensures that:
 
 - Risk classification guides formal decisions;
-- The application of requirements is demanded, not optional;
+- The application of the requirements is mandatory;
 - Risk acceptance, exceptions and compensations are traceable;
 - There is a clear chain of **technical, functional and executive accountability**.
 
@@ -75,7 +75,7 @@ Each decision must include:
 - Identification of the application, risk and controls;
 - Technical and organisational justification;
 - Person responsible for the decision (name and function);
-- Validity (temporary or permanent);
+- Validity, with an expiry date within the TTL of [Policy 05 §7](/sbd-toe/assets/policies/policy-gestao-excecoes#7-prazos-máximos-de-validade-ttl) (90 days is the absolute ceiling);
 - Reference to the evidence (scanner, review, exception form).
 - Identification of the processes or technical mechanisms involved in executing the decision, where applicable.
 
@@ -119,7 +119,7 @@ Each decision must include:
 
 | Document / Chapter         | Relationship with this model                             |
 |------------------------------|-----------------------------------------------------|
-| Chapter 01 - Risk Management | Starting point: risk classification           |
+| Chapter 01 - Application Criticality Classification | Starting point: risk classification           |
 | Chapter 02 - Requirements     | Defines the applicable requirements per level           |
 | Chapter 06 - Secure Development | Implies formal validations                     |
 | addon/06-validacao-continuada.md | Applies the logic of reassessment and exceptions        |

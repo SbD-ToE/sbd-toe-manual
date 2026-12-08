@@ -8,19 +8,11 @@ sidebar_position: -1
 
 # Rationale - Catálogo de Requisitos de IaC
 
-## 🧠 Porque este capítulo é **excecional** {#-porque-este-capítulo-é-excecional}
+## 🧠 Porque este capítulo é excecional {#-porque-este-capítulo-é-excecional}
 
-Este capítulo é diferente dos restantes.  
-Enquanto o **Cap. 02 - Requisitos de Segurança** define uma base comum aplicável a qualquer software, aqui apresentamos um **catálogo técnico especializado (requisitos de IaC`)** que cobre riscos e controlos específicos da **Infraestrutura como Código (IaC)**.  
+Este capítulo é diferente dos restantes. O Cap. 02 - Requisitos de Segurança define uma base comum aplicável a qualquer software; aqui apresenta-se um catálogo técnico especializado (os requisitos de IaC), que cobre riscos e controlos específicos da Infraestrutura como Código (IaC): a integridade do estado, as validações automáticas em *plan/apply*, a composição de ambientes, a rastreabilidade ficheiro→recurso→ambiente e o enforcement no pipeline.
 
-Falamos de aspetos como:  
-- integridade do estado,  
-- validações automáticas em *plan/apply*,  
-- composição de ambientes,  
-- rastreabilidade ficheiro→recurso→ambiente,  
-- enforcement no pipeline.  
-
-👉 Cada requisito de IaC dá origem a uma **user story própria**, permitindo uma cobertura exaustiva e auditável, sem lacunas nem ambiguidades.
+Cada requisito de IaC dá origem a uma user story própria, para que a cobertura seja completa e auditável.
 
 ---
 
@@ -28,18 +20,16 @@ Falamos de aspetos como:
 
 ### a) Ciclo de vida e equipas diferentes {#a-ciclo-de-vida-e-equipas-diferentes}
 
-Projetos de **IaC têm um ciclo de vida distinto** dos projetos aplicacionais.  
-Normalmente:
+Os projetos de IaC têm um ciclo de vida distinto dos projetos aplicacionais. Normalmente:
 
 - **Arquitetura/Infra/Plataforma** mantêm o IaC, definindo clusters, rede, permissões, storage, etc.  
 - **Equipas de Desenvolvimento Aplicacional** usam essa infraestrutura para colocar software em produção, mas não controlam a sua configuração de base.
 
-👉 Esta separação significa que os leitores deste capítulo podem ser diferentes dos de outros: aqui o foco está em quem constrói e governa a infraestrutura, não apenas em quem desenvolve aplicações.
+Por isso, este capítulo dirige-se sobretudo a quem constrói e governa a infraestrutura, além de quem desenvolve aplicações.
 
 ### b) IaC também é software {#b-iac-também-é-software}
 
-Apesar de peculiar, um projeto de IaC **é, no fundo, um projeto de software**.  
-Logo, deve cumprir os controlos transversais já definidos no SbD-ToE:
+Um projeto de IaC é um projeto de software, e por isso deve cumprir os controlos transversais já definidos no SbD-ToE:
 
 - Classificação de risco (Cap. 01)  
 - Threat modeling (Cap. 03)  
@@ -48,15 +38,13 @@ Logo, deve cumprir os controlos transversais já definidos no SbD-ToE:
 - Validações automáticas (linters, SAST para IaC)  
 - Governação e auditoria (Cap. 14)
 
-⚠️ A diferença é que um erro no IaC **não afeta apenas uma aplicação**, mas sim todas as aplicações que dependem dessa infraestrutura.  
-Daí o rigor: IaC deve ser tratado com a mesma disciplina científica aplicada ao código que serve.
+⚠️ A diferença é que um erro no IaC afeta todas as aplicações que dependem dessa infraestrutura, e não só uma. Por isso, o IaC deve ser tratado com a mesma disciplina aplicada ao código que serve.
 
 ---
 
 ## 📚 Fontes técnicas que fundamentam o catálogo {#-fontes-técnicas-que-fundamentam-o-catálogo}
 
-O catálogo de requisitos de IaC não é arbitrário: resulta da síntese de **fontes normativas e de mercado**.  
-Entre elas:
+O catálogo de requisitos de IaC resulta da síntese de fontes normativas e de práticas de mercado, entre as quais:
 
 - **CIS Benchmarks** (AWS, Azure, GCP, Kubernetes, Docker, Terraform)  
 - **Kubernetes** (Pod Security Standards, Network Policies, Admission Control, Audit Logging)  
@@ -71,7 +59,7 @@ Entre elas:
 ## 🧩 Relação com o Cap. 02 - Requisitos de Segurança {#-relação-com-o-cap-02---requisitos-de-segurança}
 
 - Os requisitos de IaC **complementam** os requisitos de segurança do Cap. 02.  
-- Sempre que possível, estabelecemos rastreabilidade direta:  
+- Sempre que possível, estabelece-se rastreabilidade direta:  
 
 | Requisito IaC | Objetivo | Mapeamento Cap. 02 | Nota |
 |---------------|----------|--------------------|------|
@@ -84,8 +72,7 @@ Entre elas:
 
 ## 🧱 Como adaptar o catálogo organizacional {#-como-adaptar-o-catálogo-organizacional}
 
-O catálogo aqui publicado (`IAC-001` a `IAC-010`) é um **baseline prescritivo**.  
-Cada organização deve adaptá-lo à sua realidade, seguindo uma metodologia clara:
+O catálogo aqui publicado (`IAC-001` a `IAC-010`) é um baseline prescritivo, que cada organização deve adaptar à sua realidade seguindo esta metodologia:
 
 1. Inventariar *stacks* e *providers* usados  
 2. Classificar riscos (L1–L3)  
@@ -100,8 +87,7 @@ Cada organização deve adaptá-lo à sua realidade, seguindo uma metodologia cl
 
 ## 🧾 Porquê user stories por requisito {#-porquê-user-stories-por-requisito}
 
-Ao contrário de outros capítulos, aqui não trabalhamos apenas com práticas macro.  
-Cada requisito de IaC transforma-se numa **user story própria**, porque isso:
+Ao contrário de outros capítulos, este trabalha requisito a requisito, além das práticas macro. Cada requisito de IaC transforma-se numa user story própria, porque isso:
 
 - Garante que nenhum requisito fica esquecido  
 - Permite integração direta em backlog (cartões reutilizáveis)  
@@ -114,11 +100,11 @@ Cada requisito de IaC transforma-se numa **user story própria**, porque isso:
 
 | Domínio | L1 (baixo) | L2 (médio) | L3 (crítico) |
 |---------|------------|------------|--------------|
-| Validações automáticas | Bloqueio (falha bloqueia o `apply`) | Bloqueio High/Critical | Bloqueio Medium+ |
+| Validações automáticas | Bloqueio High/Critical (Política 21 §4.2) | Bloqueio High/Critical | Bloqueio Medium+ |
 | Aprovação de `plan` (apetite AP1; em AP2/AP3, [Política 22 §2](/sbd-toe/assets/policies/policy-aprovacao-plan-iac#2-âmbito-e-obrigatoriedade), com amostra de plans e, em L3, regras aprovadas por duas pessoas) | Obrigatório em produção; recomendado nos restantes ambientes | Obrigatório | Obrigatório + dupla aprovação |
 | Backend remoto/estado | Recomendado | Remoto com locking | Remoto + monitorização e break-glass |
 | Origem de módulos | Pinagem obrigatória (Política 21 §6.1) | Pinagem obrigatória | Allowlist + revisão formal + SBOM |
-| Assinatura/proveniência | Recomendado | Obrigatório | Obrigatório + rejeição automática |
+| Integridade/proveniência do `plan` | Recomendado | Obrigatório (hash verificado, `IAC-010`) | Obrigatório: assinatura + attestation e rejeição automática |
 
 ---
 
@@ -137,8 +123,7 @@ Cada requisito de IaC transforma-se numa **user story própria**, porque isso:
 
 ## 🚫 Anti-padrões frequentes em IaC {#-anti-padrões-frequentes-em-iac}
 
-Aprender com erros recorrentes é essencial.  
-Entre os anti-padrões mais perigosos, destacam-se:
+Os anti-padrões mais perigosos e recorrentes são:
 
 - **Terraform local state sem locking** → corrupção concorrente  
 - **Apply direto a produção sem plan aprovado** → alterações não rastreáveis  
@@ -151,8 +136,7 @@ Entre os anti-padrões mais perigosos, destacam-se:
 
 ## 🏛️ Governação e métricas {#️-governação-e-métricas}
 
-Um catálogo só é eficaz se for governado e medido.  
-Recomendamos:
+O catálogo tem de ser governado e medido. Recomenda-se:
 
 - **Ownership**: Arquitetura/Plataforma + AppSec  
 - **Revisão periódica**: trimestral do catálogo de requisitos de IaC  
@@ -167,13 +151,12 @@ Recomendamos:
 
 ## 📌 Como ler este capítulo {#-como-ler-este-capítulo}
 
-1. Ler este **Rationale** para compreender a excecionalidade e metodologia.  
-2. Seguir para o **intro.md** para o enquadramento, papéis e políticas.  
-3. Usar o **aplicacao-lifecycle.md** para integração prática no SDLC.  
-4. Consultar o **20-checklist-revisao.md** para controlo operacional.  
+1. Ler este Rationale para compreender a excecionalidade e a metodologia.  
+2. Seguir para o `intro.md` para o enquadramento, os papéis e as políticas.  
+3. Usar o `aplicacao-lifecycle.md` para a integração prática no SDLC.  
+4. Consultar o `20-checklist-revisao.md` para o controlo operacional.  
 5. Rever exemplos e templates no diretório `addon/`.
 
-👉 Em resumo: **Requisitos → User Stories → Evidências → Proporcionalidade → Auditoria.**  
-É esta cadeia que assegura que o IaC é tratado com o mesmo rigor científico de qualquer outro artefacto crítico de software.
+A cadeia é: requisitos → user stories → evidências → proporcionalidade → auditoria. É ela que dá ao IaC o mesmo rigor de qualquer outro artefacto crítico de software.
 
 ---

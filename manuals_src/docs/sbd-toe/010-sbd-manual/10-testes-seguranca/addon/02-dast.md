@@ -9,22 +9,22 @@ sidebar_position: 3
 
 # Testes Dinâmicos de Segurança (DAST)
 
-## 🌟 Objetivo {#-objetivo}
+## Objetivo {#-objetivo}
 
-Detetar vulnerabilidades em aplicações **durante a sua execução**, simulando o comportamento de um utilizador ou atacante, com o objetivo de:
+Detetar vulnerabilidades em aplicações durante a sua execução, simulando o comportamento de um utilizador ou atacante, com o objetivo de:
 
 - Identificar falhas que não são visíveis no código (ex: injeções, bypass de autenticação);
 - Validar a configuração real do ambiente (ex: headers, permissões, exposição de serviços);
 - Testar fluxos e interações completas com a aplicação em funcionamento;
 - Complementar os testes estáticos (SAST) com visibilidade runtime.
 
-> DAST é essencial para testar aquilo que só se revela com a aplicação em funcionamento real.
+O DAST testa o que só se revela com a aplicação em funcionamento real.
 
 ---
 
 ## 🔍 O que é DAST {#-o-que-é-dast}
 
-DAST (Dynamic Application Security Testing) consiste em executar testes automáticos de segurança **sobre uma aplicação em funcionamento** (geralmente em staging ou ambientes controlados), simulando comportamentos externos maliciosos ou errados.
+DAST (Dynamic Application Security Testing) consiste em executar testes automáticos de segurança sobre uma aplicação em funcionamento (geralmente em staging ou ambientes controlados), simulando comportamentos externos maliciosos ou errados.
 
 Pode incluir:
 
@@ -34,20 +34,20 @@ Pode incluir:
 - Verificação de headers de segurança (ex: CSP, HSTS, CORS);
 - Testes a workflows multi-etapa.
 
-> ⚠️ DAST exige ambiente executável e autenticação configurada para simular utilizadores reais.
+O DAST exige um ambiente executável e autenticação configurada para simular utilizadores reais.
 
 ---
 
 ## ⚙️ Como aplicar {#️-como-aplicar}
 
-1. **Preparar ambiente isolado de staging ou pré-produção**, com dados controlados;
-2. **Selecionar scanner DAST adequado ao tipo de aplicação** (web, API, mobile);
-3. **Configurar autenticação, âmbito e crawling adequado**;
-4. **Executar scans regulares por versão ou por release**;
-5. **Rever findings manualmente antes de acionar ações de correção**;
-6. **Integrar resultados no backlog, com rastreabilidade por artefacto ou release**.
+1. Preparar um ambiente isolado de staging ou pré-produção, com dados controlados;
+2. Selecionar um scanner DAST adequado ao tipo de aplicação (web, API, mobile);
+3. Configurar a autenticação, o âmbito e o crawling;
+4. Executar scans regulares por versão ou por release;
+5. Rever os findings manualmente antes de acionar ações de correção;
+6. Integrar os resultados no backlog, com rastreabilidade por artefacto ou release.
 
-> 💡 Sugestão: definir perfis de scan distintos por tipo de aplicação (ex: portal vs API REST).
+É recomendado definir perfis de scan distintos por tipo de aplicação (ex: portal vs API REST).
 
 ---
 
@@ -57,7 +57,7 @@ Pode incluir:
 - Usar dados fictícios ou mascarados;
 - Evitar testes destrutivos em ambientes partilhados;
 - Configurar tempos de espera, autenticação multi-utilizador e fallback de sessão;
-- Revisar âmbitos de scan após mudanças de arquitetura ou rotas;
+- Rever os âmbitos de scan após mudanças de arquitetura ou rotas;
 - Incluir APIs e pontos de integração externos.
 
 ---
@@ -74,7 +74,3 @@ Pode incluir:
 | `09-feedback-equipa.md`        | Envolvimento das equipas de QA e DevOps    |
 
 *Identificadores ilustrativos (`EX-…`); não correspondem ao Catálogo de Requisitos do Cap. 02.*
-
----
-
-> 🔍 O DAST vê o que o código oculta: falhas de integração, respostas inesperadas e riscos decorrentes do ambiente real de execução. É a lente externa para a segurança da aplicação.

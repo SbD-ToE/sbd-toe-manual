@@ -8,16 +8,16 @@ sidebar_position: 19
 translation:
   source_locale: pt
   source_path: 020-assets/policies/19_policy-estrategia-testes.md
-  source_sha256: 6f55fecdc8dec862df6faa0e125e4d2a2fcdb32ed95ff230f1f5c9be8968082d
-  source_commit: 4f2546416206eca7f725f6aa11413bd5cbd8e8b8
-  target_sha256: 4e704bef0efd7f1a9b8fba32dc89ffe6c16099fd093d2abd7c88e8e00cef486d
+  source_sha256: c2b2f35f0b71794f91385ed3e4ec48aaf3256a6b7a9f45cc42fc3866d1981b97
+  source_commit: e3f4c09a936478942dae5016870d3b556dbde0b4
+  target_sha256: bc6fa8b8284af11e8c398242ee09404cba1d991cfd193e20f0369ce484e6b17f
   engine: claude-opus-5-5
-  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
-  glossary_keys: [alcada, audit_trail, avaliacao, cycle_iteration, eu_startups, framework_source_corpus, lifecycle_phase, llm, practitioner_manual, requirement_runtime, role_tech_lead, sbdtoe_sbd, traceability, validation_evaluation]
-  glossary_sha256: 975e97931120386632d22f097370842e78b27660ed35854118e01c8315fdb260
-  translated_at: 2026-12-07T13:20:47Z
-  stamped_at: 2026-12-07T13:20:47Z
+  glossary_keys: [alcada, audit_trail, avaliacao, cycle_iteration, framework_source_corpus, lifecycle_phase, llm, practitioner_manual, requirement_runtime, role_tech_lead, sbdtoe_sbd, traceability, validation_evaluation]
+  glossary_sha256: 7a08859ff281cb78e4ed86b9e613e8f6afed6c097da231b702d872b5713f9376
+  translated_at: 2026-12-08T12:48:57Z
+  stamped_at: 2026-12-08T12:48:57Z
   reviewed_by: null
 ---
 
@@ -27,7 +27,7 @@ translation:
 
 This policy defines the requirements for the **security testing strategy** throughout the lifecycle of applications classified as L1, L2 or L3.
 
-Security testing is not a phase - it is a set of complementary practices that must be integrated into every stage of the SDLC, from code review to validation in production. Each technique has a distinct scope and distinct limitations: SAST finds patterns in static code but does not see runtime behaviour; DAST validates the running application but does not cover every code path; fuzzing uncovers unexpected conditions that neither of the others finds systematically. Effective coverage requires a composite strategy, proportional to risk.
+Security testing comprises complementary practices that must be integrated into every stage of the SDLC, from code review to validation in production. Each technique has a distinct scope and distinct limitations: SAST finds patterns in static code but does not see runtime behaviour; DAST validates the running application but does not cover every code path; fuzzing uncovers unexpected conditions that neither of the others finds systematically. Effective coverage requires a composite strategy, proportional to risk.
 
 The objective of this policy is to ensure that:
 
@@ -85,12 +85,13 @@ Blocking thresholds must be documented and versioned in `gates-config.yaml` or e
 | SAST Medium | Not applicable | Alert | Blocks merge |
 | Secret detection (any finding) | Blocks | Blocks | Blocks |
 | SCA High/Critical CVE without exception | Blocks promotion | Blocks promotion | Blocks promotion |
+| SCA Medium CVE without exception | Does not block (SLA in §4.3) | Does not block (SLA in §4.3) | Blocks promotion |
 | DAST High/Critical in staging | Not applicable | Blocks promotion to production | Blocks promotion to production |
-| DAST coverage below threshold | Not applicable | Alert | Blocks (threshold: 80% of endpoints) |
-| Fuzzing with a confirmed crash | Not applicable | Blocks release | Blocks release |
+| DAST coverage below threshold | Not applicable | Alert | Blocks (threshold: 80% of endpoints, the Manual's choice) |
+| Fuzzing with a confirmed crash | Not applicable | Alert (mandatory triage) | Blocks release |
 
 :::warning
-A gate configured in alert-only mode at L2/L3 must be recorded as a formal exception with an expiry date. Expired exceptions to security gates without reassessment are treated as non-compliance.
+A gate configured in alert-only mode at a level where this table requires blocking must be recorded as a formal exception with an expiry date. Exceptions to security gates that have expired without reassessment are treated as non-compliance.
 :::
 
 ---
@@ -99,7 +100,7 @@ A gate configured in alert-only mode at L2/L3 must be recorded as a formal excep
 
 ### 4.1 Unified platform {#41-plataforma-unificada}
 
-All SAST, DAST, IAST, SCA and fuzzing findings must be consolidated in a centralised platform (e.g. DefectDojo, SonarQube Security Dashboard, GitHub Security, GitLab Security Dashboard), with:
+All SAST, DAST, IAST, SCA and fuzzing findings must be consolidated in a centralised platform (for example, DefectDojo, SonarQube Security Dashboard, GitHub Security or GitLab Security Dashboard), with:
 
 - [ ] Deduplication of findings with the same origin across multiple tools
 - [ ] Unified metadata: CVE/CWE, severity, tool, commit, module, status
@@ -114,7 +115,7 @@ Each blocking finding must be triaged with a documented decision:
 |---|---|---|
 | **FIX** | Valid and exploitable finding | Resolution estimate; ticket created |
 | **ACCEPT** | Risk assessed and explicitly accepted | Formal exception in accordance with the Exception Policy |
-| **SUPPRESS (FP)** | False positive demonstrated | Technical evidence; AppSec approval |
+| **SUPPRESS (FP)** | False positive demonstrated | Technical evidence; AppSec approval for High/Critical (§6) |
 | **DEFER** | Resolution postponed with justification | Deadline defined; temporary risk acceptance |
 
 ### 4.3 Triage and resolution SLAs {#43-slas-de-triagem-e-resolução}
@@ -159,7 +160,7 @@ FP metrics per tool must be tracked in order to calibrate the scanners' configur
 
 ## 7. *Eval suites* for AI agents {#eval-suites-agentes}
 
-When the system includes an AI agent in operation (or when an agent is part of the testing process — e.g. an automated PR auditor), **eval suites** are included among the mandatory testing techniques. They do not replace SAST/DAST/SCA — they cover the agentic slice, which those tools do not see.
+When the system includes an AI agent in operation (or when an agent is part of the testing process, for example an automated PR auditor), **eval suites** are among the mandatory testing techniques. They complement SAST, DAST and SCA, and cover the agent's behaviour, which those tools do not analyse.
 
 ### 7.1 Minimum composition {#71-composição-mínima}
 
@@ -177,18 +178,18 @@ For each AI agent at level A1+ in the project:
 
 - *Eval suite* versioned in VCS, with the `eval_run_id` archived at each release and linked to the `mandate_ref` (Policy 38).
 - Adding cases to the *eval suite* is unrestricted. Changing or removing existing cases, or relaxing a case's declared tolerance, is a criteria change, which stays at AP1 at any appetite level and is never approved by the agent being assessed ([automation annex, sensitive classes](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis)).
-- Runs in CI before the *merge* of changes to *system prompts* / *skill files* / *agent files*, and after a *bump* of the model version (cross-link Ch. 07 US-19 and Ch. 06 §prompts-as-code).
+- Runs in CI before the *merge* of changes to *system prompts* / *skill files* / *agent files*, and after a *bump* of the model version; the gate before the *merge* is that of [10-US-21](/sbd-toe/sbd-manual/testes-seguranca/aplicacao-lifecycle#us-21---governação-do-uso-de-ia-em-testes-e-eval-suites-para-agentes) and the release gate that of [11-US-18](/sbd-toe/sbd-manual/deploy-seguro/aplicacao-lifecycle#us-18), and prompts are treated as code in accordance with [Ch. 06](/sbd-toe/sbd-manual/desenvolvimento-seguro/addon/genia-e-seguranca#prompts-como-codigo).
 - An *eval failure* blocks the *merge* or forces a drop in autonomy level until it is resolved.
-- Coverage must be proportional to the declared autonomy level — raising the level without a matching suite is prohibited.
+- Coverage must be proportional to the declared autonomy level, and raising the level without a matching suite is prohibited.
 
 ### 7.3 Anti-patterns {#73-anti-padrões}
 
-- ❌ "*Vibe checks*" as the only validation.
-- ❌ A suite that never fails — adversarial coverage is missing.
+- ❌ Validation only by informal impression (*vibe checks*).
+- ❌ A suite that never fails, a sign that adversarial coverage is missing.
 - ❌ Aggregated metrics without inspection of the critical cases.
-- ❌ A suite in a repository separate from the skill/prompt — silent *drift*.
+- ❌ A suite in a repository separate from the skill/prompt, which lets it drift without anyone noticing.
 
-> 📌 Operational detail in [Ch. 10 — AI in testing §C5](/sbd-toe/sbd-manual/testes-seguranca/addon/ia-nos-testes#c5-eval-suites).
+> The operational detail is in [Ch. 10 — AI in testing §C5](/sbd-toe/sbd-manual/testes-seguranca/addon/ia-nos-testes#c5-eval-suites).
 
 ---
 
@@ -206,7 +207,7 @@ For each AI agent at level A1+ in the project:
 
 ## 9. Review and audit of this policy {#9-revisão-e-auditoria-desta-política}
 
-This policy must be **reviewed annually** or after any of the following events:
+This policy must be reviewed annually or after any of the following events:
 
 - A vulnerability introduced into production that should have been detected by one of the techniques covered
 - Adoption of a new testing technique or tool with an impact on the strategy
@@ -229,5 +230,5 @@ This policy must be **reviewed annually** or after any of the following events:
 | OWASP Top 10 for LLM Applications (2025) | LLM01 prompt injection; LLM06 excessive agency — red-team corpus |
 | NIST SP 800-115 | Technical Guide to Information Security Testing |
 | NIST AI RMF 1.0 (MEASURE-2.x) | Continuous assessment of AI systems in production |
-| SSDF PW.8.2 | Test, evaluate, and remediate the software |
-| DefectDojo | Reference platform for centralised management of findings |
+| SSDF PW.8 | Test executable code to identify vulnerabilities and verify compliance with security requirements |
+| Vulnerability management platforms (for example, DefectDojo) | Centralised management of findings |

@@ -10,7 +10,7 @@ tags: [fornecedores, validacao, terceiros, contratacao]
 
 # Cláusulas Contratuais de Segurança
 
-## 🌟 Objetivo {#-objetivo}
+## Objetivo {#-objetivo}
 
 Fornecer um conjunto de **cláusulas contratuais reutilizáveis e proporcionais ao risco**, adaptáveis ao tipo de contratação, para garantir que os requisitos de segurança são **formalmente exigidos, rastreáveis e auditáveis**.
 
@@ -33,7 +33,7 @@ São disposições formais incorporadas nos contratos com fornecedores, parceiro
 - Gestão de vulnerabilidades e atualizações;
 - Responsabilização por falhas ou incumprimentos.
 
-> 📎 Estas cláusulas são essenciais para transferir obrigações de segurança e alinhar o fornecedor com os princípios do SbD-ToE.
+> 📎 Estas cláusulas transferem obrigações de segurança para o fornecedor e alinham-no com os princípios do SbD-ToE.
 
 A utilização de processos ou mecanismos técnicos automatizados para suportar o cumprimento destas cláusulas não altera nem reduz as responsabilidades contratuais do fornecedor.
 O fornecedor permanece integralmente responsável pela conformidade, evidência e resultados obtidos, independentemente do grau de automação utilizado.
@@ -86,13 +86,13 @@ O fornecedor permanece integralmente responsável pela conformidade, evidência 
 
 ## 📊 Cláusulas adicionais por nível de risco {#-cláusulas-adicionais-por-nível-de-risco}
 
-| Nível de Risco | Cláusulas adicionais recomendadas                                                                      |
+| Nível de Risco | Cláusulas adicionais (obrigatórias; [Política 33 §4.2](/sbd-toe/assets/policies/policy-contratacao-segura#42-cláusulas-adicionais-por-nível-de-risco))                                                                      |
 |----------------|--------------------------------------------------------------------------------------------------------|
 | **L1 (baixo)** | Compromisso genérico com boas práticas; política de notificação de incidentes                         |
 | **L2 (médio)** | Aplicação do Catálogo SbD-ToE; fornecimento de evidência técnica sob solicitação; notificação prévia de alterações materiais e de descontinuação recomendada (fornecedores de SaaS e de API) |
 | **L3 (elevado)** | Testes de segurança obrigatórios; SBOM entregue; SLA para correções críticas; direito formal de auditoria; notificação prévia de alterações materiais e de descontinuação recomendada (fornecedores de SaaS e de API) |
 
-> 📘 Usar a matriz de aplicação de requisitos (Cap. 1 - Anexo 06) como base para decidir o nível contratual exigido.
+> 📘 Usar os [controlos mínimos por nível de risco do Cap. 01](/sbd-toe/sbd-manual/classificacao-aplicacoes/addon/matriz-controlos-por-risco) como base para decidir o nível contratual exigido.
 
 ---
 
@@ -133,7 +133,7 @@ Cada cláusula deve incluir:
 
 | Documento / Capítulo                 | Relação com cláusulas contratuais                   |
 |--------------------------------------|-----------------------------------------------------|
-| Capítulo 01 - Gestão de Risco        | Define a proporcionalidade por nível L1–L3         |
+| Capítulo 01 - Classificação da Criticidade Aplicacional | Define a proporcionalidade por nível L1–L3         |
 | Capítulo 02 - Requisitos de Segurança| Catálogo e requisitos aplicáveis por risco         |
 | addon/03-modelo-validacao-fornecedores.md | Requisitos de onboarding contratual               |
 | addon/00-catalogo-requisitos.md      | GOV-006/GOV-007: critérios de aceitação contratuais |

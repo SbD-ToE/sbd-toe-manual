@@ -7,25 +7,25 @@ sidebar_position: 30
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/13-formacao-onboarding/recomendacoes-avancadas.md
-  source_sha256: 942db59e021a0aa7b6f78c2eb852cbb635cea1cb3276a3882f479e5f41cc32e7
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
-  target_sha256: 36b2160a76cbde0a3cec0ed06d5c98efee0f500f350fc46c3fbac56b1b691ac6
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
-  glossary_keys: [chapter_role, cycle_iteration, lifecycle_phase, maturity, practitioner_manual, sbdtoe_sbd, trilho_formativo, validation_evaluation]
-  glossary_sha256: a9681689fa7f251654cb14413df9de5ca283eb1645fd4c45f5c446990090ae77
-  translated_at: 2026-09-26T11:44:31Z
-  stamped_at: 2026-09-26T18:36:09Z
+  source_sha256: 0798e9fd72e31cf44395c39bbad1b18b1e55eb3ddc004c141acc70b1d2561fa1
+  source_commit: 49cc00e9ef1910f2a097a789898bb96ec7b30f99
+  target_sha256: bc06caacc494c9c6b3e8c46d5b3984872faa5f3456eabd6b5a696e1cc0934e5d
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
+  glossary_keys: [chapter_role, cycle_iteration, lifecycle_phase, maturity, mcp_reading_programa, papel_suporte, practitioner_manual, programme_line, sbdtoe_sbd, trilho_formativo, validation_evaluation]
+  glossary_sha256: 7d162a779fa7a1c2e7faafd987bc88fe4bee57d47c4dcd5566dae940e9d8abf8
+  translated_at: 2026-12-08T12:48:16Z
+  stamped_at: 2026-12-08T12:48:16Z
   reviewed_by: null
 ---
 
 
 # Advanced Recommendations - Training and Secure Onboarding
 
-This document presents advanced recommendations that **complement the minimum practices described in Chapter 13**, applicable to organisations with greater security maturity, a consolidated DevSecOps culture and a focus on the **scale, automation and continuous improvement** of technical security training.
+This document presents advanced recommendations that complement the minimum practices of Chapter 13. They apply to organisations with greater security maturity and a consolidated DevSecOps culture that seek to scale, automate and continuously improve technical security training.
 
-> 🔍 These practices make it possible to reach the high maturity levels defined by **SAMM EDU.3**, **SSDF PO.4** and **DSOMM Training & Awareness L4**.
+> 🔍 These practices support the highest levels of the training practices of OWASP SAMM v2 (Education & Guidance) and OWASP DSOMM (Culture and Organisation › Education and Guidance), and the PO.2 practice of NIST SSDF, which has no levels.
 
 ---
 
@@ -69,26 +69,26 @@ This document presents advanced recommendations that **complement the minimum pr
 
 ## 🧭 Integration with maturity frameworks {#-integração-com-frameworks-de-maturidade}
 
-### 📘 OWASP DSOMM - `Training & Awareness` {#-owasp-dsomm---training--awareness}
+### 📘 OWASP DSOMM - `Culture and Organization › Education and Guidance` {#-owasp-dsomm---training--awareness}
 
-| Level | Expected practice in DSOMM                                                                             | Covered by the recommendations |
-|-------|--------------------------------------------------------------------------------------------------------|------------------------------|
-| L1    | Basic initial training (e.g. OWASP Top 10)                                                             | ✅                            |
-| L2    | Continuous training per technical profile                                                                 | ✅                            |
-| L3    | Integration with technical processes (CI/CD, permissions, deploys)                                         | ✅                            |
-| L4    | Adaptive training, use of real data, effectiveness metrics, continuous feedback                       | ✅                            |
+The table summarises some activities at each level of the sub-dimension, as named in the DSOMM data model. The model goes up to level 5.
 
-> ✅ The recommendations described here make it possible to reach **DSOMM level 4** in the `Training & Awareness` domain.
+| Level | DSOMM activities (examples) | Relationship with this chapter |
+|-------|---------------------------------|---------------------------|
+| 1 | *Ad-Hoc Security trainings for software developers*; *Security consulting on request* | Secure onboarding and AppSec support |
+| 2 | *Regular security training for all*; *Each team has a security champion* | Continuous training and the Security Champions programme |
+| 3 | *Office Hours*; *Security Coaching*; *Simple mob hacking* | Code clinics and practical sessions per team |
+| 4 | *Aligning security in teams*; *Conduction of collaborative team security checks*; *Conduction of war games*; *Regular security training for externals* | Third-party training and collaborative exercises recommended in this document |
 
-### 📘 SAMM v2.1 - `Education & Guidance` {#-samm-v21---education--guidance}
 
-- **EDU.3 - Automated, role-specific training**: The tracks per profile, gating via CI/CD and dashboards fully support this level.
-- The integration with technical onboarding, content per chapter and metrics are examples of **continuous application of EDU.3**.
+### 📘 SAMM v2 - `Education & Guidance` (Governance) {#-samm-v21---education--guidance}
 
-### 📘 NIST SSDF v1.1 - `PO.4` {#-nist-ssdf-v11---po4}
+- **Level 2, stream A:** technology- and role-specific guidance. This chapter's tracks by profile correspond to this level.
+- **Level 3:** standardised internal guidance on the organisation's secure development standards (stream A) and a secure software community (stream B). The content by chapter and the Security Champions programme support this level.
 
-- **PO.4.1 / PO.4.2**: Establish that training must be updated on the basis of incidents and centred on roles.
-- **PO.4.3 / PO.4.4**: Support continuous measurement and review - as recommended with the dashboards and KPIs.
+### 📘 NIST SSDF v1.1 - `PO.2` {#-nist-ssdf-v11---po4}
+
+- **PO.2.2**: Calls for role-based training for everyone with responsibilities in secure development, with periodic review of proficiency and training, and updates when needed. This document's tracks by profile, dashboards and KPIs are ways of meeting it.
 
 ---
 
@@ -104,10 +104,4 @@ This document presents advanced recommendations that **complement the minimum pr
 
 ## ✅ Conclusion {#-conclusão}
 
-These advanced practices make training:
-
-- **More effective, continuous and measurable**
-- **Integrated into the lifecycle and into technical permissions**
-- **Based on evidence, feedback and personalisation**
-
-> 📈 True security maturity is reflected in the ability to **train, retain and upskill teams continuously and in a way adapted to risk and role.**
+With these practices, training is linked to the lifecycle and to technical permissions, and its effectiveness is measured and adjusted on the basis of evidence and of each person's feedback.

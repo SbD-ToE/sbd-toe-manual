@@ -9,16 +9,16 @@ sidebar_position: 0
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/09-containers-imagens/intro.md
-  source_sha256: c4f43a5301700b0cc6c9bacb53f5b201b74129c8f84719dfe4d3466450bdd792
-  source_commit: 563e8625e74ce3a8d89aa9bb6da9c8d2464fdd9b
-  target_sha256: e06822d316cce47cb8b58c014dfc8525fb36e35f54985d7cc7dc7671c342517a
+  source_sha256: 29181101ba58e6638ce0de5ca6784a5340f0c8b283a00fbf9c6cb0374ff7f8e2
+  source_commit: 94f492f5fbb143d7d84cbfa5a80c47faf8e5bff0
+  target_sha256: ddf2a28021711204f77232df4f34902a2fb1f9aeefae115a6a70aa531b935cad
   engine: claude-opus-5-5
-  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, basilar, chapter_role, cycle_iteration, discipline, papel_suporte, provenance, sbdtoe_sbd, traceability, transversal, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 855fad3feb18e4ab4c0f258285e9e08ece188014987b04a5acfcebaf47904d37
-  translated_at: 2026-12-07T11:27:50Z
-  stamped_at: 2026-12-07T11:27:50Z
+  translated_at: 2026-12-08T12:47:06Z
+  stamped_at: 2026-12-08T12:47:06Z
   reviewed_by: null
 ---
 
@@ -36,25 +36,22 @@ The operational chapters explicitly assume the extensive use of automation in th
 
 # Containers and Isolated Execution
 
-Execution in containers has become the norm in CI/CD pipelines and in production.  
-This ubiquity has brought significant gains in agility and portability, but it has introduced **new process risks** when the building, validation and promotion of images come to be heavily mediated by automated pipelines.
+Execution in containers is the norm in CI/CD pipelines and in production. It has brought gains in agility and portability, but also process risks of its own, because the building, validation and promotion of images come to be mediated by automated pipelines.
 
-Today, images are frequently **derived, generated, recombined or promoted automatically**, often without direct human intervention.  
-In this context, governance failures - and not only technical failures - become the dominant vector of compromise.
+Images are often derived, generated, recombined or promoted automatically, without direct human intervention. In this context, governance failures become a vector of compromise, alongside technical failures.
 
-Real cases illustrate this risk: *typosquatting* attacks on public registries, secrets embedded in images exploited in Kubernetes environments (as in the **Tesla Kubernetes breach, 2018**), and supply chain incidents such as **SolarWinds** demonstrate that **apparently valid artefacts can be operationally insecure**.
+Real cases illustrate this risk: *typosquatting* attacks on public registries, cloud credentials exposed in a Kubernetes cluster whose administration console did not require authentication (the Tesla case, 2018), and supply chain incidents such as SolarWinds show that apparently valid artefacts can be operationally insecure.
 
-This chapter therefore establishes the foundations for **trustworthy, traceable and auditable** execution, treating containers as **complete software artefacts**, subject to explicit human decision, independent validation and verifiable evidence throughout the entire cycle. Where the application has declared AP2 or AP3 appetite, the human promotion decision may be the approval of the criteria under which the pipeline promotes ([«Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite)).
+This chapter therefore establishes the foundations for trustworthy, traceable and auditable execution, and treats containers as complete software artefacts, subject to explicit human decision, independent validation and verifiable evidence throughout the entire cycle. Where the application has declared AP2 or AP3 appetite, the human promotion decision may be the approval of the criteria under which the pipeline promotes ([«Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite)).
 
-👉 The objective is not only to ensure that “the container runs”, but to ensure that **it runs by conscious decision, with known risk and sufficient evidence**.
+The objective is that each container runs by conscious decision, with known risk and sufficient evidence.
 
 
 The requirements prescribed here apply both to:
 - pipeline images (*builders*, *runners*, technical jobs),
 - and to application images executed at runtime (services, workloads, batch jobs).
 
-In both cases, automation **produces signals**, not decisions.  
-Risk acceptance, promotion between environments and the authorisation of execution are **non-delegable human responsibilities**.
+In both cases, automation produces signals that support the decision. Risk acceptance, promotion between environments and the authorisation of execution are non-delegable human responsibilities.
 
 This chapter is directly linked with:
 - **Ch. 05 - Dependencies, SBOM and SCA**, treating images as *supply chain artefacts* with verifiable provenance;
@@ -65,55 +62,52 @@ This chapter is directly linked with:
 
 ## 🧭 What it covers technically {#-o-que-cobre-tecnicamente}
 
-Container security depends on a **continuous chain of controls**, from the design of the pipeline to execution in production.  
-Any break in this chain compromises overall trust.
+Container security depends on a continuous chain of controls, from the design of the pipeline to execution in production, and a break in any link compromises trust in the whole.
 
 This chapter covers, in an integrated way:
 
-- Selection, validation and **deterministic pinning** of base images.
+- Selection, validation and deterministic pinning of base images.
 - Execution in controlled environments (builders, runners, clusters).
 - Signing and verification of provenance (e.g. SLSA, Sigstore).
 - Runtime hardening (non-root, minimal capabilities, read-only FS).
 - Execution and admission policies (OPA, Kyverno).
 - Secure integration with Kubernetes (RBAC, dedicated ServiceAccounts, NetworkPolicy).
-- Generation of SBOM and **commit → pipeline → image → execution** traceability.
+- Generation of SBOM and commit → pipeline → image → execution traceability.
 
-These practices do not replace human decision; they provide **technical evidence** that supports that decision.
+These practices provide the technical evidence that supports the human decision, without replacing it.
 
 ---
 
 ## 🧪 Governance pillars {#-pilares-de-governação}
 
-Without explicit governance, automation quickly degrades into implicit trust.  
-This chapter defines minimum pillars that guarantee **continuous operational discipline**:
+Without explicit governance, automation degrades into implicit trust. This chapter defines the minimum pillars of operational discipline:
 
 1. **Registry allowlist and execution by digest**, preventing silent substitutions.
 2. **Secrets management outside the image**, with ephemeral and auditable credentials.
 3. **Minimal RBAC and dedicated ServiceAccounts**, never the *default SA* at L2/L3.
-4. **NetworkPolicies with controlled egress**, limiting the *blast radius*.
+4. **NetworkPolicies with deny-all per namespace from L2** and controlled egress, limiting the *blast radius*.
 5. **Golden Base Images per stack**, with a patching and discontinuation SLA.
 6. **Ephemeral, minimal and signed builders and runners**, protecting the build chain.
 
-🔬 In L3 contexts, reinforced controls also apply, such as **advanced isolation (gVisor, Kata, Firecracker)**, *drift* detection and **staged promotion with explicit approval** (under appetite AP3, approval of the promotion criteria).
+🔬 In L3 contexts, reinforced controls also apply, such as the **dedicated kernel sandbox** (e.g. gVisor, Kata, Firecracker) for workloads that execute untrusted code, network micro-segmentation, *drift* detection and **staged promotion with explicit approval** (under appetite AP3, approval of the promotion criteria).
 
 ---
 
 ## ⚙️ How it must be done {#️-como-deve-ser-feito}
 
-Secure practice requires **formal, repeatable and auditable** mechanisms.  
-“Plausible” or “green” results do not replace empirical validation.
+Secure practice requires formal, repeatable and auditable mechanisms, and a «green» result in a scanner does not dispense with empirical validation.
 
 In a non-exhaustive way:
 
 - Use minimalist, maintained and verified base images.
 - Sign images and verify provenance before execution.
-- Integrate scanners into CI/CD as a **signal**, with gates defined by policy.
+- Integrate scanners into CI/CD as a signal, with gates defined by policy.
 - Run containers with minimum privileges.
 - Apply admission policies on origin, digest, identity and context.
 - Generate an SBOM at every build and link the results to the pipeline.
 - Keep auditable records of the acceptance and promotion decision.
 
-These steps are mandatory because they **reduce uncertainty**, not because they eliminate risk.
+These steps are mandatory because they reduce uncertainty, even though they do not eliminate risk.
 
 ---
 
@@ -127,7 +121,7 @@ The controls must exist from the design of the pipeline and be maintained throug
 - Before any promotion or deploy.
 - After critical CVEs or structural changes.
 
-Continuous application avoids the silent accumulation of risk.
+Continuous application prevents risk from accumulating unseen.
 
 ---
 
@@ -137,19 +131,16 @@ Container security is cross-cutting:
 
 | Role                   | Main responsibility |
 |-------------------------|----------------------------|
-| **DevOps / SRE** | Define approved images, secure runners and enforcement |
+| **DevOps / SRE** | Define approved images, secure runners and enforcement; ensure isolation and policies in the cluster |
 | **Developer**       | Use validated images and integrate controls into manifests |
 | **AppSec Engineer**  | Validate the chain of trust and analyse technical signals |
-| **DevOps / SRE**     | Guarantee isolation and policies in the cluster |
 | **GRC / Compliance** | Maintain evidence, traceability and policies |
 
-The absence of any one of these roles compromises the entire chain.
+If any one of these roles is missing, the chain is incomplete.
 
 ---
 
 ## 🎯 What for {#-para-quê}
-
-Insecure containers directly compromise organisational integrity.
 
 This chapter makes it possible to:
 - Prevent the execution of tampered code.
@@ -158,41 +149,38 @@ This chapter makes it possible to:
 - Meet requirements such as NIS2, SSDF and SLSA.
 - Respond quickly to incidents at runtime.
 
-Agility is only an advantage when accompanied by **operational trust**.
-
 ---
 
 ## 🧮 Proportional application L1–L3 {#-aplicação-proporcional-l1l3}
 
-Not all applications need the same level of control, but all of them need some.  
-Proportionality makes it possible to balance cost, risk and complexity:
+The level of control follows the risk of the application, and even an L1 application has mandatory controls:
 
 | Practice                  | L1 (low) | L2 (medium) | L3 (high/crit.) |
 |---------------------------|------------|------------|-----------------|
 | Image scanner        | Blocking Critical | Blocking High/Critical | Blocking Medium+ |
 | Signing + SLSA         | Recommended| Mandatory| Mandatory |
 | Digest-only / allowlist   | Blocking by origin (base images) | Blocking by origin + mandatory digest | Blocking + digest-only |
-| Secrets outside the image   | Recommended| Mandatory| Mandatory + automatic rotation |
-| Dedicated RBAC/SA         | Recommended| Mandatory| Mandatory + periodic review |
-| NetworkPolicy egress      | Basic ingress | Ingress + critical egress | Ingress + full egress + audit |
-| Golden base + patch SLA   | Recommended| Mandatory| Mandatory + accelerated rollout |
+| Secrets outside the image   | Mandatory| Mandatory| Mandatory + automatic rotation |
+| Dedicated RBAC/SA         | Recommended (least privilege mandatory, `ACC-002`) | Mandatory | Mandatory + periodic review |
+| NetworkPolicy (`CNT-012`) | Recommended | Mandatory: deny-all per namespace, with explicit ingress; critical egress controlled | Mandatory: L2 + micro-segmentation and dedicated namespaces; full egress + audit |
+| Periodic renewal of base images | Mandatory (≤ 90 days) | Mandatory (≤ 60 days) | Mandatory (≤ 30 days) |
+| Formal catalogue of golden base images | Recommended (the list of approved origins suffices) | Mandatory | Mandatory + accelerated rollout |
 | Ephemeral builders       | Recommended| Mandatory| Mandatory + network segmentation |
-| Sandboxes (gVisor/Kata)   | -          | -          | Recommended for sensitive data |
+| Dedicated kernel sandbox (e.g. gVisor/Kata) | -          | Recommended for untrusted code | Mandatory for untrusted code; recommended for sensitive data |
 | Drift & staged promotion | -          | -          | Mandatory in regulated environments |
 
 ---
 
 ## 📜 Relevant Organisational Policies {#-políticas-organizacionais-relevantes}
 
-Formal policies give these practices sustainability.  
-They ensure that the practices do not depend solely on individual discipline, but on collective and auditable rules.
+Formal policies support these practices with collective and auditable rules, which do not depend solely on individual discipline.
 
 | Organisational policy         | Mandatory | Application | Minimum content |
 |---------------------------------|-------------|-----------|-----------------|
-| [Secure Containers Policy](/sbd-toe/assets/policies/policy-containers-seguros)  | Yes         | All projects | Allowlist + digest-only, scanners, signing/provenance, RBAC/SA, NetworkPolicy |
+| [Secure Containers Policy](/sbd-toe/assets/policies/policy-containers-seguros)  | Yes         | All projects | Allowlist of origins (digest-only from L2), scanners, signing/provenance, RBAC/SA, NetworkPolicy |
 | [Secrets Management Policy](/sbd-toe/assets/policies/policy-gestao-segredos)  | Yes         | DevOps / SRE, AppSec Engineer | OIDC/short TTL, prohibition of secrets in the image, rotation |
-| [Traceability Policy](/sbd-toe/assets/policies/policy-rastreabilidade)     | Recommended | GRC / Compliance | commit→pipeline→deploy logs, retention, immutable export |
+| [Traceability and Audit Policy](/sbd-toe/assets/policies/policy-rastreabilidade)     | Yes | GRC / Compliance | commit→pipeline→deploy logs, retention, immutable export |
 | [Golden Base Images Policy](/sbd-toe/assets/policies/policy-golden-base-images)  | Yes         | DevOps / SRE, AppSec Engineer | Catalogue, patching SLA, deprecation |
-| [Secure CI/CD Policy — Builders/Runners](/sbd-toe/assets/policies/policy-cicd-seguro)    | Recommended | DevOps / SRE | Ephemeral, minimal, signed, controlled cache |
+| [Secure CI/CD Policy](/sbd-toe/assets/policies/policy-cicd-seguro)    | Yes | DevOps / SRE | Pipeline as code, security gates, dedicated pipeline identity, artefact signing (L2/L3, §4.2), pinned pipeline dependencies (§9); runner isolation follows the `CIC-006` (Ch. 07) |
 
 ---

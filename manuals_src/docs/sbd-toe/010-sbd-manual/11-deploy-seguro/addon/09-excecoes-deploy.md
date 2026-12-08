@@ -14,7 +14,7 @@ tags: [exceções, deploy, emergency, break-glass, gates, aprovacao, rollback]
 
 ## Âmbito {#âmbito}
 
-Excepções a requisitos do catálogo de deploy seguro: `DPL-001` a `DPL-009`. Inclui o cenário de emergency deploy (break glass) como caso de excepção imediata com evidência post-facto.
+Excepções a requisitos do catálogo de deploy seguro: `DPL-001` a `DPL-011`. Inclui o cenário de emergency deploy (break glass) como caso de excepção imediata, formalizada a posteriori.
 
 ---
 
@@ -30,20 +30,22 @@ Excepções a requisitos do catálogo de deploy seguro: `DPL-001` a `DPL-009`. I
 
 ## Emergency deploy - break glass {#emergency-deploy---break-glass}
 
-O emergency deploy é o único cenário em que a excepção pode ser aprovada *post-facto*, imediatamente após o deploy e antes do término da janela de deploy. Não é um bypass permanente - é uma excepção única e rastreável.
+O emergency deploy é o único cenário em que a excepção é formalizada *post-facto*. A aprovação de emergência é obtida antes do deploy, e pode ser dada por um único aprovador pelo canal de emergência; a formalização segue no prazo máximo de 24h (Política 26 §7). É uma excepção única e rastreável, que não abre um bypass permanente.
 
 Requisitos específicos:
 
 | Elemento | Obrigatório |
 |---|---|
 | Referência ao incidente ou motivo de emergência | Sim |
-| Notificação ao CISO ou equivalente antes ou durante o deploy | Sim |
+| Aprovação de emergência obtida antes do deploy (um aprovador basta, pelo canal de emergência) | Sim |
+| Notificação ao CISO ou equivalente antes ou durante o deploy | Sim em L2/L3; recomendado em L1 |
 | Registo de change de emergência no sistema de change management | Sim |
-| Aprovação post-facto no prazo máximo de 24h após o deploy | Sim |
+| Gates de segurança executados em modo acelerado, sem bypass completo de SAST e de deteção de segredos (Política 26 §7) | Sim |
+| Formalização da aprovação no prazo máximo de 24h após o deploy | Sim |
 | Post-mortem documentado com análise da causa e acções correctivas | Sim |
 | Revisão do processo para prevenir recorrência | Recomendado |
 
-A ausência de registo de change de emergência ou de notificação ao CISO invalida o emergency deploy como excepção - passa a ser um deploy não autorizado.
+A ausência de aprovação de emergência prévia, de registo de change de emergência ou, em L2/L3, de notificação ao CISO invalida o emergency deploy como excepção - passa a ser um deploy não autorizado.
 
 ---
 
@@ -63,7 +65,7 @@ A ausência de registo de change de emergência ou de notificação ao CISO inva
 
 | Documento | Relação |
 |---|---|
-| `00-catalogo-requisitos.md` | Catálogo DPL-001..009 - requisitos que podem ter excepções |
+| `00-catalogo-requisitos.md` | Catálogo DPL-001..011 - requisitos que podem ter excepções |
 | `04-validacoes-pre-deploy.md` | Gates de segurança que podem ser objecto de excepção |
 | `06-controle-versao-e-rollback.md` | Rollback como compensação em excepções de deploy |
 | Cap. 07 - `addon/09-controle-excecoes-visibilidade.md` | Bypass de gates CI/CD - distinto do emergency deploy a produção |

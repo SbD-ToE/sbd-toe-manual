@@ -39,8 +39,8 @@ Serve como instrumento de verificação binária e auditável da **adoção prá
 | Existe política de atualização com SLA/TTL por severidade de CVE e bot ativo que gera PRs com análise de impacto, exigindo intervenção humana para breaking changes? (`DEP-007`/`DEP-008`) | ☐           |
 | Existe rastreabilidade entre findings, CVE, exceções e artefactos entregues (CVE → release)? (`DEP-010`) | ☐           |
 | As exceções a vulnerabilidades são formalizadas (justificação, contexto de uso, prazo, aprovador, compensação) e as vencidas revistas? | ☐           |
-| A fronteira de inventário (SBOM boundary) está definida e documentada, com deteção de dependências emergentes (delta inesperado) e processo de aprovação? (`DEP-009`) | ☐           |
-| Existe deteção de drift de composição entre o SBOM e o runtime, com abertura de incidente perante divergência (L3)? | ☐           |
+| A fronteira de inventário (SBOM boundary) está definida e documentada, com deteção de dependências emergentes (delta inesperado) e processo de aprovação? (L3; `DEP-009`) | ☐           |
+| Existe deteção de drift de composição entre o SBOM e o runtime, com abertura de incidente perante divergência (L2/L3; Política 11 §7)? | ☐           |
 | Os sistemas com componentes AI/ML têm inventário de dependências AI (modelos, datasets, MCP servers/tools, prompts) e AI BOM por build (CycloneDX 1.6 `ml-bom`) ligado ao SBOM, ou, em L1, uma lista declarada de modelos, providers e MCP servers com versão? (`DEP-011`/`DEP-012`) | ☐           |
 | Os modelos AI têm versão pinned (sem `latest`/aliases), constam de lista de providers aprovados com classificação de risco, e a mudança de versão maior aciona nova eval suite e revisão do threat model? (`DEP-013`/`DEP-014`) | ☐           |
 | As práticas estão documentadas e rastreáveis no repositório ou pipeline? | ☐           |
@@ -53,7 +53,7 @@ Serve como instrumento de verificação binária e auditável da **adoção prá
 * Os resultados podem ser rastreados por commit, por release ou por artefacto.
 * Cada item deve ser validado com **evidência objetiva** (ex: ficheiros `.sbom.json`, relatórios, comentários de PR, issues).
 
-> ⚠️ Em caso de resposta negativa, deve existir exceção formal aprovada e documentada conforme o modelo de exceções do capítulo.
+> ⚠️ Em caso de resposta negativa num item que o nível da aplicação exige, deve existir exceção formal aprovada e documentada conforme o modelo de exceções do capítulo.
 
 ---
 

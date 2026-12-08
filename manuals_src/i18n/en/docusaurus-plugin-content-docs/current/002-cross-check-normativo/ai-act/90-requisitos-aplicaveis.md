@@ -27,9 +27,9 @@ derived_from:
 translation:
   source_locale: pt
   source_path: 002-cross-check-normativo/ai-act/90-requisitos-aplicaveis.md
-  source_sha256: 1fe74a91ea52087dc1aca6690d6d209270e1d29e1ce1bc128f2283a14e2e0787
+  source_sha256: b7c4c629553fb9f3346b439ccf6c690fca71585f6fd1224c07353cd5421a74dc
   source_commit: null
-  target_sha256: 5dbbf084c6271234230a4b3cc906be848d1999750277af38358a56e32c878093
+  target_sha256: 979a7b37c9e4c1b69015bc772309fd379e778d84f640738ba372311984099264
   engine: gen_reg_views
   prompt_sha256: null
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
@@ -273,7 +273,7 @@ Key: ✔ base selection for the level; ▲ elevated or added by the regime (appl
 | `DEV-002` | Security linters and rulesets configured and enforced | ✔ | ✔ | ✔ | — |
 | `DEV-003` | Static analysis (SAST) integrated as an integration gate | ✔ | ✔ | ✔ | — |
 | `DEV-004` | Code review with a security checklist for critical components | ✔ | ✔ | ✔ | — |
-| `DEV-005` | Formal management of technical exceptions and deviations from guidelines | — | ✔ | ✔ | — |
+| `DEV-005` | Formal management of technical exceptions and deviations from guidelines | ✔ | ✔ | ✔ | — |
 | `DEV-006` | Provenance of incorporated code identified and controlled | — | ✔ | ✔ | — |
 | `DEV-007` | Explicit technical constraints for AI-generated code | — | ✔ | ✔ | — |
 | `DEV-008` | Quality profiles with minimum security thresholds by risk level | — | ✔ | ✔ | — |
@@ -313,7 +313,7 @@ Key: ✔ base selection for the level; ▲ elevated or added by the regime (appl
 | `CNT-009` | Active admission control policies | — | ✔ | ✔ | — |
 | `CNT-010` | Periodic renewal of base images | ✔ | ✔ | ✔ | — |
 | `CNT-011` | Access to the registry with authentication and traceability | ✔ | ✔ | ✔ | — |
-| `CNT-012` | Namespace isolation and network policies in Kubernetes | — | — | ✔ | — |
+| `CNT-012` | Namespace isolation and network policies in Kubernetes | — | ✔ | ✔ | — |
 | `TST-001` | Formal security testing strategy by risk level | ✔ | ✔ | ✔ | — |
 | `TST-002` | SAST with a managed coverage profile and false-positive baseline | ✔ | ✔ | ✔ | — |
 | `TST-003` | Formal findings management with remediation SLA by severity | ✔ | ✔ | ✔ | — |
@@ -365,7 +365,7 @@ Key: ✔ base selection for the level; ▲ elevated or added by the regime (appl
 | `GOV-002` | Security ownership assigned per application or project | ✔ | ✔ | ✔ | — |
 | `GOV-003` | Approval authorities defined and known per risk level | ✔ | ✔ | ✔ | — |
 | `GOV-004` | Formal exception management process active | ✔ | ✔ | ✔ | — |
-| `GOV-005` | Exceptions with validity, monitoring and mandatory revalidation | — | ✔ | ✔ | — |
+| `GOV-005` | Exceptions with validity, monitoring and mandatory revalidation | ✔ | ✔ | ✔ | — |
 | `GOV-006` | Security clauses proportional to risk in contracts with third parties | ✔ | ✔ | ✔ | — |
 | `GOV-007` | Formal supplier validation before onboarding | ✔ | ✔ | ✔ | — |
 | `GOV-008` | Organisational traceability of security decisions per application | — | ✔ | ✔ | — |
@@ -565,7 +565,7 @@ Key: ✔ base selection for the level; ▲ elevated or added by the regime (appl
 | `DEV-002` | Security linters and rulesets configured and enforced | ✔ | ✔ | ✔ | — |
 | `DEV-003` | Static analysis (SAST) integrated as an integration gate | ✔ | ✔ | ✔ | — |
 | `DEV-004` | Code review with a security checklist for critical components | ✔ | ✔ | ✔ | — |
-| `DEV-005` | Formal management of technical exceptions and deviations from guidelines | — | ✔ | ✔ | — |
+| `DEV-005` | Formal management of technical exceptions and deviations from guidelines | ✔ | ✔ | ✔ | — |
 | `DEV-006` | Provenance of incorporated code identified and controlled | — | ✔ | ✔ | — |
 | `DEV-007` | Explicit technical constraints for AI-generated code | — | ✔ | ✔ | — |
 | `DEV-008` | Quality profiles with minimum security thresholds by risk level | — | ✔ | ✔ | — |
@@ -605,7 +605,7 @@ Key: ✔ base selection for the level; ▲ elevated or added by the regime (appl
 | `CNT-009` | Active admission control policies | — | ✔ | ✔ | — |
 | `CNT-010` | Periodic renewal of base images | ✔ | ✔ | ✔ | — |
 | `CNT-011` | Access to the registry with authentication and traceability | ✔ | ✔ | ✔ | — |
-| `CNT-012` | Namespace isolation and network policies in Kubernetes | — | — | ✔ | — |
+| `CNT-012` | Namespace isolation and network policies in Kubernetes | — | ✔ | ✔ | — |
 | `TST-001` | Formal security testing strategy by risk level | ✔ | ✔ | ✔ | — |
 | `TST-002` | SAST with a managed coverage profile and false-positive baseline | ✔ | ✔ | ✔ | — |
 | `TST-003` | Formal findings management with remediation SLA by severity | ✔ | ✔ | ✔ | — |
@@ -657,7 +657,7 @@ Key: ✔ base selection for the level; ▲ elevated or added by the regime (appl
 | `GOV-002` | Security ownership assigned per application or project | ✔ | ✔ | ✔ | — |
 | `GOV-003` | Approval authorities defined and known per risk level | ✔ | ✔ | ✔ | — |
 | `GOV-004` | Formal exception management process active | ✔ | ✔ | ✔ | — |
-| `GOV-005` | Exceptions with validity, monitoring and mandatory revalidation | — | ✔ | ✔ | — |
+| `GOV-005` | Exceptions with validity, monitoring and mandatory revalidation | ✔ | ✔ | ✔ | — |
 | `GOV-006` | Security clauses proportional to risk in contracts with third parties | ✔ | ✔ | ✔ | — |
 | `GOV-007` | Formal supplier validation before onboarding | ✔ | ✔ | ✔ | — |
 | `GOV-008` | Organisational traceability of security decisions per application | — | ✔ | ✔ | — |
@@ -774,11 +774,11 @@ Strength “covers” or “supports evidence”. The form is the Manual's respo
 | AIA-21-2 | Article 21(2) | Supports evidence | `LOG-003`; `OPS-003` |
 | AIA-25-2 | Article 25(2) | Supports evidence | `DEP-012`; [Policy 33 §10.6](/sbd-toe/assets/policies/policy-contratacao-segura#106-conformidade-regulatória-declarada) |
 | AIA-26-6 | Article 26(6) | Covers | [Policy 18 §10.5](/sbd-toe/assets/policies/policy-gestao-segredos#105-telemetria-sob-controlo-do-deployer); [Policy 29 §7](/sbd-toe/assets/policies/policy-logging-estruturado#7-retenção-de-logs); `OPS-003` |
-| AIA-26-9 | Article 26(9) | Supports evidence | [Ch. 03 US-08](/sbd-toe/sbd-manual/threat-modeling/aplicacao-lifecycle#us-08---aplicação-linddun-quando-existir-tratamento-de-dados-pessoais--novo) |
+| AIA-26-9 | Article 26(9) | Supports evidence | [Ch. 03 US-08](/sbd-toe/sbd-manual/threat-modeling/aplicacao-lifecycle#us-08---aplicação-linddun-quando-existir-tratamento-de-dados-pessoais) |
 | AIA-26-11 | Article 26(11) | Covers | `CTX-AIA-RE-R03` |
-| AIA-27-1 | Article 27(1) | Supports evidence | `THR-008`; [Ch. 03 US-08](/sbd-toe/sbd-manual/threat-modeling/aplicacao-lifecycle#us-08---aplicação-linddun-quando-existir-tratamento-de-dados-pessoais--novo) |
+| AIA-27-1 | Article 27(1) | Supports evidence | `THR-008`; [Ch. 03 US-08](/sbd-toe/sbd-manual/threat-modeling/aplicacao-lifecycle#us-08---aplicação-linddun-quando-existir-tratamento-de-dados-pessoais) |
 | AIA-27-2 | Article 27(2) | Supports evidence | `THR-006` |
-| AIA-27-4 | Article 27(4) | Supports evidence | [Ch. 03 US-08](/sbd-toe/sbd-manual/threat-modeling/aplicacao-lifecycle#us-08---aplicação-linddun-quando-existir-tratamento-de-dados-pessoais--novo) |
+| AIA-27-4 | Article 27(4) | Supports evidence | [Ch. 03 US-08](/sbd-toe/sbd-manual/threat-modeling/aplicacao-lifecycle#us-08---aplicação-linddun-quando-existir-tratamento-de-dados-pessoais) |
 | AIA-42-3 | Article 42(3) | Supports evidence | `THR-008`; `ARC-014` |
 | AIA-43-4 | Article 43(4) | Covers | `ARC-009`; `CLA-006`; `DEP-013` |
 | AIA-AnxVI | Annex VI | Supports evidence | `GOV-010`; `GOV-009` |

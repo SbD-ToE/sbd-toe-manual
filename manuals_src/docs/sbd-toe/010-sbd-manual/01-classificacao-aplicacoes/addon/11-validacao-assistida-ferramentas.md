@@ -11,40 +11,40 @@ tags: [tipo:risco-processo, tema:automacao, validacao, decisao, rastreabilidade]
 
 ## 🎯 Objetivo {#-objetivo}
 
-Este documento prescreve como gerir **riscos de processo** quando ferramentas automatizadas (algoritmos de scoring, sistemas de análise, ou outras formas de assistência) participam na **classificação de aplicações, deteção de alterações, ou mapeamento de ameaças**.
+Este documento prescreve como gerir riscos de processo quando ferramentas automatizadas (algoritmos de scoring, sistemas de análise, ou outras formas de assistência) participam na classificação de aplicações, deteção de alterações, ou mapeamento de ameaças.
 
-O objetivo **não é proibir ferramentas**, mas sim:
+As ferramentas podem ser usadas, e este documento serve para:
 
-- garantir que **sugestões de ferramentas nunca substituem decisões humanas**;
-- identificar **erros plausíveis** que máquinas podem introduzir;
-- exigir **validação obrigatória** e **rastreabilidade explícita**;
-- estabelecer **trilhos de escalação** em caso de discordância;
-- manter **evidência auditável** de todas as decisões.
+- garantir que as sugestões das ferramentas não substituem decisões humanas;
+- identificar os erros plausíveis que as ferramentas podem introduzir;
+- exigir validação obrigatória e rastreabilidade explícita;
+- estabelecer o caminho de escalação em caso de discordância;
+- manter evidência auditável de todas as decisões.
 
 ---
 
-## 📋 Invariantes Fundamentais (do agent.md) {#-invariantes-fundamentais-do-agentmd}
+## 📋 Invariantes Fundamentais {#-invariantes-fundamentais-do-agentmd}
 
-Independentemente do tipo de ferramenta ou fase do ciclo de vida, **todo o uso de automação na classificação deve respeitar**:
+Independentemente do tipo de ferramenta ou da fase do ciclo de vida, todo o uso de automação na classificação deve respeitar estes invariantes.
 
 ### I1 - Separação entre Sugestão e Decisão {#i1---separação-entre-sugestão-e-decisão}
 
-- Ferramentas **sugerem, analisam, ou correlacionam**.
-- A **decisão final é sempre humana**, atribuída a um role explícito (Developer, AppSec Engineer, GRC/Compliance).
-- A sugestão pode ser ignorada, modificada, ou aceite - mas a responsabilidade é sempre do decisor humano.
+- As ferramentas sugerem, analisam ou correlacionam.
+- A decisão final é humana e atribuída a um papel explícito (Developer, AppSec Engineer, GRC/Compliance).
+- A sugestão pode ser ignorada, modificada ou aceite, e a responsabilidade é sempre de quem decide.
 
 ### I2 - Evidência Acima de Plausibilidade {#i2---evidência-acima-de-plausibilidade}
 
-- Um resultado **plausível** (ex: "L2 porque E=2, D=2, I=1") não substitui **evidência verificável**.
+- Um resultado plausível (por exemplo, "L2 porque E=2, D=2, I=1") não substitui evidência verificável.
 - Exemplos de evidência:
-  - Arquitetura técnica documentada e revisada.
+  - Arquitetura técnica documentada e revista.
   - Dados especificados e classificados manualmente.
   - Ameaças validadas por especialistas de domínio.
   - Exceções aprovadas formalmente.
 
 ### I3 - Reprodutibilidade e Auditabilidade {#i3---reprodutibilidade-e-auditabilidade}
 
-- Toda a sugestão deve ser **reproduzível** e **rastreável**:
+- Toda a sugestão deve ser reproduzível e rastreável:
   - Que ferramenta foi usada? (nome, versão, data)
   - Que inputs recebeu? (aplicação, eixos, dados brutos)
   - Que output gerou? (score, pontuação E/D/I, nível proposto)
@@ -52,7 +52,7 @@ Independentemente do tipo de ferramenta ou fase do ciclo de vida, **todo o uso d
 
 ### I4 - Proteção de Ativos Críticos {#i4---proteção-de-ativos-críticos}
 
-- Qualquer ferramenta externa (SaaS, cloud, ou terceiros) é um **risco de supply chain**:
+- Qualquer ferramenta externa (SaaS, cloud, ou terceiros) é um risco de supply chain:
   - Dados sensíveis da aplicação (dados tratados, arquitetura, clientes) não devem ser enviados para sistemas desconhecidos.
   - Aprovação explícita requerida antes de usar qualquer ferramenta em L2/L3.
 
@@ -93,7 +93,7 @@ Independentemente do tipo de ferramenta ou fase do ciclo de vida, **todo o uso d
 | Erro | Exemplos | Impacto | Mitigação |
 |---|---|---|---|
 | **Falso positivo** | Detecta `npm update lodash` como "alteração crítica" | Alarme excessivo, desconfiança em sistema | Whitelist + contexto: "Atualizações de patch são ignoradas; apenas minor/major geram alerta" |
-| **Omissão de contexto** | Vê "integração com API externa" mas não sabe se é crítica ou opcional | Subdeteção | AppSec Engineer faz validação: "Este novo integração é crítica para o negócio?" |
+| **Omissão de contexto** | Vê "integração com API externa" mas não sabe se é crítica ou opcional | Subdeteção | AppSec Engineer faz validação: "Esta nova integração é crítica para o negócio?" |
 | **Lag temporal** | Ferramenta detecta mudança 2 semanas depois | Atraso em revisão | Análise semanal ou por sprint, não ad-hoc |
 | **Falta de priorização** | Trata "novo endpoint de telemetria" com mesma urgência que "novo acesso a dados de cliente" | Confusão de prioridades | Categorização: crítica (reclassifica já), importante (agenda revisão), informativa (log apenas) |
 
@@ -107,10 +107,10 @@ Independentemente do tipo de ferramenta ou fase do ciclo de vida, **todo o uso d
 
 | Erro | Exemplos | Impacto | Mitigação |
 |---|---|---|---|
-| **Ameaças genéricas não-contextuais** | Mapeia "Denial of Service" para todas as apps, sem considerar SLA crítico | Ruído, wasted effort | Filtro: "Incluir apenas ameaças com probabilidade alta ou impacto crítico para este domínio" |
+| **Ameaças genéricas não-contextuais** | Mapeia "Denial of Service" para todas as apps, sem considerar SLA crítico | Ruído, esforço desperdiçado | Filtro: "Incluir apenas ameaças com probabilidade alta ou impacto crítico para este domínio" |
 | **Omissão de ameaças contextuais** | Gera STRIDE genérico, ignora "roubo de IP por insider" (ameaça específica de R&D) | Risco residual não-identificado | Validação por Arquitetos + especialistas de domínio: "Faltam ameaças específicas?" |
 | **Falta de priorização** | Lista 50 ameaças, sem indicar críticas vs. menores | Paralisia de análise | Classificação: crítica (cobertura obrigatória), major (cobertura recomendada), minor (opcional) |
-| **Desalinhamento com nível de risco** | Mesmo mapeamento para L1 e L3 | Proporção perdida | Requerimento: "Ameaças críticas +60% para L3, +30% para L2, -50% para L1" |
+| **Desalinhamento com nível de risco** | Mesmo mapeamento para L1 e L3 | Proporção perdida | Requerimento: profundidade proporcional ao nível (em L3, mais cenários e maior detalhe; em L1, foco nas ameaças críticas) |
 
 ---
 
@@ -169,7 +169,7 @@ Independentemente do tipo de ferramenta ou fase do ciclo de vida, **todo o uso d
 - [ ] **âmbito correto**: Mapping inclui ameaças apropriadas para nível L1/L2/L3?
 - [ ] **Filtro de ruído**: Omitidas ameaças genéricas não-contextuais? (ex: filtrar "slow DDoS" se criticidade baixa)
 - [ ] **Validação por especialistas**: Arquitetos/AppSec Engineer validou:
-  - Ameaças criticas não foram omitidas?
+  - Ameaças críticas não foram omitidas?
   - Ameaças específicas de domínio foram incluídas?
   - Priorização (crítica vs. minor) está correcta?
 - [ ] **Rastreamento**: Cada ameaça tem:
@@ -334,7 +334,7 @@ Commit: "Add dependency on critical-auth v2.0"
 Ferramenta: [Alerta automático] "Nova dependência crítica detectada!"
 GRC/Compliance: Vê alerta, não faz nada (assume que já foi validado)
 Developer: Não vê alerta (não subscrito)
-AppSec Engineer: Não viu (não reviewou)
+AppSec Engineer: Não viu (não reviu)
 
 Resultado: Ninguém reviu, classificação não foi atualizada
 RISCO: Controlo de segurança insuficiente, gap de conformidade
@@ -366,7 +366,7 @@ Artefacto registado:
     validador: "AppSec-Z"
     próxima_revisão: "2025-02-20" (30 dias)
 
-GRC/Compliance: Registra em audit trail
+GRC/Compliance: Regista no registo de auditoria
 ```
 
 ---
@@ -439,13 +439,13 @@ Adicionar ao DoD:
 
 ## 🎯 Resumo & Recomendações Operacionais {#-resumo--recomendações-operacionais}
 
-1. **Ferramentas são auxiliares, não autoridades**: Sugestões são valiosas, decisões são humanas.
-2. **Rastreabilidade é não-negociável**: Todo o uso de automação deve deixar pista auditável.
-3. **Validação proporcional ao risco**: L1 pode ser mais leve, L3 requer rigor máximo.
-4. **Erros de ferramenta são esperados**: Ter checklist de erros plausíveis + mitigações.
-5. **Escalação clara**: Quando máquina e humano discordam, processo formalizado leva a consenso.
-6. **Feedback contínuo**: Se ferramenta errou sistematicamente, ajustar (treino, regras, etc.).
-7. **Conformidade regulatória**: Auditorias devem conseguir rastrear "quem decidiu com base em quê".
+1. Ferramentas auxiliares: as sugestões apoiam a decisão, que é humana.
+2. Rastreabilidade obrigatória: todo o uso de automação deixa registo auditável.
+3. Validação proporcional ao risco: mais leve em L1, mais rigorosa em L3.
+4. Erros esperados: a checklist de erros plausíveis e respetivas mitigações aplica-se sempre.
+5. Escalação definida: quando a ferramenta e a pessoa discordam, um processo formal leva à decisão.
+6. Ajuste contínuo: uma ferramenta que erra de forma sistemática é ajustada (regras, treino, configuração).
+7. Conformidade regulatória: a auditoria consegue reconstituir quem decidiu e com base em quê.
 
 ---
 

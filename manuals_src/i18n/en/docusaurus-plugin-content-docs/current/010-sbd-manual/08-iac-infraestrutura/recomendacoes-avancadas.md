@@ -7,28 +7,28 @@ tags: [tipo:anexo, grupo:avancado, tema:iac, maturidade, reforço]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/08-iac-infraestrutura/recomendacoes-avancadas.md
-  source_sha256: e289025c826a23ae31de75405dd8fca99b84955f95d34b5d60c41092fd4dedd4
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
-  target_sha256: 554d1c088fdd0b68c1bbdb3e0365aab98e9237fd9b4178ed87e9a1dfae483331
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
+  source_sha256: 571484adce6634da36e825939fdd10e8fa47ae168d9d4166bd4ba48ac4edc8e4
+  source_commit: 37adfc9828a049bef2ed6ba6c3da02d82adfacb3
+  target_sha256: 95b7a7b4e32f1d547ba252e72b9dea5665d000d1c805899e9b798e380d117cb5
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, cycle_iteration, eu_critical_infrastructure, maturity, mirror_osf, provenance, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: e0195080d19e77a3ef2eb2ae88ce912a2685db4b7fc3690609a44078068d8ab6
-  translated_at: 2026-09-26T09:25:46Z
-  stamped_at: 2026-09-26T18:34:45Z
+  translated_at: 2026-12-08T12:46:48Z
+  stamped_at: 2026-12-08T12:46:48Z
   reviewed_by: null
 ---
 
 
 # Advanced Recommendations for Secure IaC
 
-This annex presents **reinforced practices** for security in **Infrastructure as Code (IaC)** projects. The recommendations described here **are not mandatory**, but should be considered in:
+This annex presents reinforced practices for security in Infrastructure as Code (IaC) projects. The recommendations described here are optional and should be considered in:
 
 * Organisations with high security maturity;
 * Regulated environments or environments with certification requirements;
 * Projects with high exposure or risk (e.g. critical infrastructure);
-* Supply chains that require proof of compliance (e.g. SLSA, ISO 27001, DSOMM level 3).
+* Supply chains that require proof of compliance (e.g. SLSA, ISO 27001).
 
 ---
 
@@ -112,8 +112,6 @@ This annex presents **reinforced practices** for security in **Infrastructure as
 
 ## ✅ Conclusion {#-conclusão}
 
-These recommendations **are not mandatory**, but they constitute **valuable reinforcements for teams with high maturity** or that operate in regulated contexts.
+These recommendations are optional and reinforce the security of teams with high maturity or that operate in regulated contexts.
 
-> 📌 Their application directly reinforces the **Design & Development**, **Build & Test** and **Operate & Monitor** domains of OWASP DSOMM, making it possible to reach **level 3 maturity** in security practices applied to IaC.
-
-For applications with an **L3** risk classification, it is recommended to consider a subset of these practices as a mandatory baseline.
+For applications with an L3 risk classification, it is recommended to consider a subset of these practices as a mandatory baseline.

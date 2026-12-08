@@ -8,16 +8,16 @@ sidebar_position: 30
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/05-dependencias-sbom-sca/recomendacoes-avancadas.md
-  source_sha256: 34f1d1a1702ab3e367e290c970fae105d7f5b5f9c03123427ba51b09f8e4cbe7
-  source_commit: 036d74010f423f247be988e4a417375c74edb9d9
-  target_sha256: 6a1a04b7a111639d6dc97ca46802f5c7f10a661904574cd740aa1479df78659b
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: 740bf440657434f2680e8b3e2e5b7f069a9b07bceba4d9fc3fab698ab88c4a2f
-  glossary_keys: [audit_trail, avaliacao, deterministic, maturity, mirror_osf, provenance, traceability, transversal, validation_evaluation, verificacao_check, verification_taxonomy]
-  glossary_sha256: f824039445774a69dc3aed2b27dc76e4a713573b2e2c47e0f4a409831ff84ea9
-  translated_at: 2026-09-27T07:53:43Z
-  stamped_at: 2026-09-27T07:53:43Z
+  source_sha256: 7c3354919159e706f00c67af2c9557ba5dfa7540f93937f302bd86b436078371
+  source_commit: 13d4cd178f2761170783f3feb75619e658a81355
+  target_sha256: ca012888f0aae33596b9420d584df8cf30afdc3fcab9ac924f95fbf5733691b1
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
+  glossary_keys: [audit_trail, avaliacao, chapter_role, deterministic, maturity, mirror_osf, provenance, traceability, transversal, validation_evaluation, verificacao_check, verification_taxonomy]
+  glossary_sha256: c573d6da9a863e8a347b5786fe385bd0d1fe2b81b302f0834a79f0953ca2fbc6
+  translated_at: 2026-12-08T12:46:00Z
+  stamped_at: 2026-12-08T12:46:00Z
   reviewed_by: null
 ---
 
@@ -25,7 +25,7 @@ translation:
 
 This annex presents reinforced security practices applicable to contexts with high maturity requirements, demanding regulatory compliance (e.g. NIS2, CRA, ISO 27001) or critical applications (e.g. finance, infrastructure, defence).
 
-> 📌 These recommendations do not replace the main controls, but they significantly increase the visibility, reliability and resilience of the supply chain.
+> 📌 These recommendations complement the main controls, without replacing them, and increase the visibility, reliability and resilience of the supply chain.
 
 ---
 
@@ -71,7 +71,7 @@ This annex presents reinforced security practices applicable to contexts with hi
 
 ## 🧼 5. Systematic removal of unused code (dependency hygiene) {#-5-remoção-sistemática-de-código-não-utilizado-dependency-hygiene}
 
-- Periodic checking for unused packages (e.g. `depcheck`, `pip-check`, `npm-prune`)
+- Periodic checking for unused packages (e.g. `depcheck`, `pip-check`, `npm prune`)
 - Focus on reducing the attack surface associated with dead code
 - Reverse approval process: everything that is not explicitly necessary is removed
 
@@ -133,7 +133,7 @@ This annex presents reinforced security practices applicable to contexts with hi
 - Automate blocking based on `exploit-in-the-wild` or `CVSS > threshold`
 - Integrate enrichment into the CI/CD pipeline before build approval
 
-> Increases the capacity for **proactive response to exploits in circulation**, complementing traditional SCA.
+> Enrichment complements traditional SCA and makes it possible to respond earlier to exploits in circulation.
 
 ---
 
@@ -149,7 +149,7 @@ This annex presents reinforced security practices applicable to contexts with hi
   - Multi-team verification
   - Forced priority update
 
-> Makes it possible to manage risk not only by vulnerability, but by the **systemic impact of each dependency**.
+> This analysis makes it possible to manage risk also by the systemic impact of each dependency, beyond the individual vulnerability.
 
 ## 🔗 Links to other reinforced practices {#-ligações-com-outras-práticas-reforçadas}
 
@@ -161,4 +161,4 @@ This annex presents reinforced security practices applicable to contexts with hi
 
 ---
 
-> 🧭 These recommendations must be applied gradually and in proportion to the system's criticality. In L3 environments, at least 2 of these practices must be adopted as a high-maturity baseline.
+> 🧭 These recommendations are applied gradually and in proportion to the system's criticality. They are optional at every level; the minimum for each level is in the chapter's requirements catalogue.

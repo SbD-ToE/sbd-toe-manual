@@ -7,35 +7,34 @@ tags: [planeamento, controlo, iac, segurança, validação, governação]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/08-iac-infraestrutura/addon/02-validacoes-e-checks.md
-  source_sha256: 75050b241ce9cbe1e9a460691fbc288ad89f72ebac0416e97632e4d9e875e6a5
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
-  target_sha256: 64a25027fee13cd04cf1f2802e687df0ab9e03ede85c4326b1f827fa81c339e6
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
+  source_sha256: 7fc28892f9e30435e7e97e763b533160c348086fee9e8d2c2af31815b45240e2
+  source_commit: 171167c28dc2ffd12b4ddeb24a7e389c440c64c1
+  target_sha256: 978d67e388c1abb029cf7e7a835950da70727c370f709e002a41d5202d1e1cb2
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, chapter_role, papel_suporte, requirement_runtime, sbdtoe_sbd, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: a3539c00fbe42326acb2b6715adac54e7b9f264ac9b40348fa561949372694c8
-  translated_at: 2026-09-26T09:25:34Z
-  stamped_at: 2026-09-26T18:34:32Z
+  translated_at: 2026-12-08T12:46:34Z
+  stamped_at: 2026-12-08T12:46:34Z
   reviewed_by: null
 ---
 
 # Automated Validations and Quality Control in the IaC Project
 
-## 🌟 Objective {#-objetivo}
+## 🎯 Objective {#-objetivo}
 
-Ensure that **all changes in Infrastructure as Code (IaC) projects** are treated as **untrusted input**, subject to **blocking automated validations**, and accompanied by **auditable evidence** before any application in a real environment.
+Ensure that all changes in Infrastructure as Code (IaC) projects are treated as untrusted input, subject to blocking automated validations, and accompanied by auditable evidence before any application in a real environment.
 
-This file establishes the **mandatory technical minimum** to ensure that the IaC project:
+This file establishes the mandatory technical minimum to ensure that the IaC project:
 
-- is **correct** (syntax and structure);
-- is **secure** (configuration, permissions, exposure);
-- is **understood** (real impact of the `plan`);
-- is **auditable** (evidence linked to the decision and to execution);
-- does not degrade control when supported by **automation or assisted tools**.
+- is correct (syntax and structure);
+- is secure (configuration, permissions, exposure);
+- is understood (real impact of the `plan`);
+- is auditable (evidence linked to the decision and to execution);
+- does not degrade control when supported by automation or assisted tools.
 
-> In the SbD-ToE model, automated validation is a **control mechanism**, not an optional optimisation.  
-> Without blocking validation and minimum evidence, there is no effective governance of IaC.
+> In the SbD-ToE model, automated validation is a mandatory control mechanism: without blocking validation and minimum evidence, governance of IaC is not effective.
 
 ---
 
@@ -49,14 +48,12 @@ In a modern engineering context, IaC changes may be produced by:
 - generators,
 - assisted or automated mechanisms.
 
-**Fundamental prescription:**  
-👉 **The origin of a change is never a guarantee of security.**  
-👉 **All proposed IaC is treated as untrusted input**, with additional reinforcement when the change is produced or modified by automated mechanisms.
+**Fundamental prescription:** the origin of a change is never a guarantee of security. All proposed IaC is treated as untrusted input, with additional reinforcement when the change is produced or modified by automated mechanisms.
 
 Consequently:
 - no change may reach `apply` without blocking validation;
-- validation must address **real effects**, not only form;
-- the decision to execute must be **explicit, traceable and evidenced**.
+- validation must address the real effects, as well as the form;
+- the decision to execute must be explicit, traceable and evidenced.
 
 This principle is operationalised by the technical validations and gates defined in this document.
 
@@ -64,15 +61,15 @@ This principle is operationalised by the technical validations and gates defined
 
 ## 📌 What must be done (minimum prescription) {#-o-que-deve-ser-feito-prescrição-mínima}
 
-The organisation **must ensure**, at a minimum:
+The organisation must ensure, at a minimum:
 
-1. Execution of **linters and syntax validators** (e.g. `terraform validate`, `tflint`);
-2. Application of **IaC-specific security scanners**;
-3. Validation of **compliance with internal policies** (naming, tagging, permissions, modules);
-4. Integration of **all validations into the CI/CD pipeline**, with **mandatory failure**;
-5. Generation and validation of **`terraform plan` (or equivalent)** before any `apply`;
+1. Execution of linters and syntax validators (e.g. `terraform validate`, `tflint`);
+2. Application of security scanners specific to IaC;
+3. Validation of compliance with internal policies (naming, tagging, permissions, modules);
+4. Integration of all validations into the CI/CD pipeline, with mandatory failure;
+5. Generation and validation of `terraform plan` (or equivalent) before any `apply`;
 6. **Semantic validation of the real impact** of the `plan`;
-7. Automatic blocking when **critical requirements are not met**;
+7. Automatic blocking when critical requirements are not met;
 8. **Storage and correlation of minimum evidence** (plan + reports + approval).
 
 ---
@@ -100,13 +97,13 @@ The organisation **must ensure**, at a minimum:
 | Pipeline | Mandatory gates on PR/MR and pre-`apply` |
 | Local | Mandatory pre-commit hooks |
 
-> Tools are **means**; the requirement is the **verifiable effect**.
+> Tools are means; the requirement is the verifiable effect.
 
 ---
 
 ## 🔍 Semantic validation of the `plan` (mandatory where applicable) {#-validação-semântica-do-plan-obrigatória-quando-aplicável}
 
-Beyond syntax, the **real impact of the `plan`** must be assessed, including:
+Beyond syntax, the real impact of the `plan` must be assessed, including:
 
 - creation, change or destruction of resources per environment;
 - expansion of permissions (e.g. IAM, roles, wildcards);
@@ -115,8 +112,7 @@ Beyond syntax, the **real impact of the `plan`** must be assessed, including:
 - indirect changes through modules, providers or dependencies;
 - unexpected or unexplained *diffs*.
 
-**Prescription:**  
-👉 Semantic validation **must work as a blocking gate**, not as an informational warning.
+**Prescription:** semantic validation must work as a blocking gate, and not as an informational warning.
 
 ---
 
@@ -129,10 +125,10 @@ For validation to be auditable, the organisation must ensure:
   - commit hash,
   - target environment;
 - reports from linters, scanners and policies associated with the same PR/MR;
-- explicit record of **approval before `apply`**;
+- explicit record of approval before `apply`;
 - retention of artefacts proportional to risk and internal obligations.
 
-Without this evidence, **there is no proof of control**, only technical execution.
+Without this evidence, there is no proof of control, only technical execution.
 
 ---
 
@@ -190,4 +186,4 @@ Without this evidence, **there is no proof of control**, only technical executio
 
 ---
 
-> ⚠️ The absence of blocking automated validations and minimum evidence turns IaC into a **privileged channel of systemic risk**, compromising security, auditing and governance.
+> ⚠️ Without blocking automated validations and minimum evidence, IaC becomes a privileged channel of systemic risk to security, auditing and governance.

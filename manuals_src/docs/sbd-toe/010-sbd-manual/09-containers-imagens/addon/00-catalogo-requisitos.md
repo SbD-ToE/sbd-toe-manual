@@ -13,7 +13,7 @@ sidebar_position: 0
 
 ## Âmbito: o container como artefacto de software sujeito a governação {#âmbito-o-container-como-artefacto-de-software-sujeito-a-governação}
 
-Este catálogo cobre **requisitos de segurança aplicáveis ao ciclo de vida de containers e imagens** - desde a selecção da imagem base, passando pelo hardening e scanning, até à assinatura, verificação de proveniência, políticas de runtime e acesso a registries.
+Este catálogo cobre os requisitos de segurança aplicáveis ao ciclo de vida de containers e imagens, desde a selecção da imagem base, passando pelo hardening e scanning, até à assinatura, verificação de proveniência, políticas de runtime e acesso a registries.
 
 Containers são artefactos de software completos que encapsulam código, dependências e configuração de runtime. A sua ubiquidade em pipelines e em produção introduz vectores de risco específicos: imagens base vulneráveis, configurações permissivas, falta de proveniência verificável e ausência de políticas de execução. Estes requisitos estabelecem os controlos mínimos para que containers sejam **construídos, promovidos e executados de forma confiável e auditável**.
 
@@ -53,7 +53,7 @@ Requisitos que garantem que containers são construídos, validados, promovidos 
 | CNT-009 | Políticas de admission control activas | - | ✔ | ✔ | Admission controller activo (OPA/Gatekeeper, Kyverno ou equivalente); políticas que bloqueiam containers privilegiados, sem user definido, com host networking ou volumes sensíveis não autorizados; logs de admissão e rejeição disponíveis. |
 | CNT-010 | Renovação periódica de imagens base | ✔ | ✔ | ✔ | Rebuild periódico ou trigger automático por actualização da imagem base para incorporar patches de segurança; imagens com mais de X dias sem rebuild sinalizadas; política de renovação definida, documentada e cumprida. |
 | CNT-011 | Acesso ao registry com autenticação e rastreabilidade | ✔ | ✔ | ✔ | Push e pull requerem autenticação; logs de acesso retidos pelo período definido; publicação em registries públicos requer aprovação explícita; credenciais de registry com âmbito mínimo e rotação definida. |
-| CNT-012 | Isolamento de namespace e políticas de rede em Kubernetes | - | - | ✔ | Network policies activas por namespace; sem acesso inter-namespace por omissão; workloads críticos em namespaces dedicados com políticas de rede explícitas; evidência de enforcement activo. |
+| CNT-012 | Isolamento de namespace e políticas de rede em Kubernetes | rec. | ✔ | ✔ | Network policies activas por namespace; sem acesso inter-namespace por omissão: política deny-all por defeito em cada namespace, com o tráfego de entrada permitido declarado explicitamente; evidência de enforcement activo. Em L3, também microssegmentação entre workloads dentro do namespace e workloads críticos em namespaces dedicados, com políticas de rede explícitas. |
 
 ---
 
@@ -65,6 +65,7 @@ Requisitos que garantem que containers são construídos, validados, promovidos 
 - **CNT-007**: A cadeia de confiança de assinatura deve ser verificada downstream no ponto de deploy - gerar a assinatura sem a verificar antes da execução não constitui controlo efectivo.
 - **CNT-009**: O admission controller deve ser configurado em modo `Enforce`, não apenas `Audit`, para ser considerado um controlo efectivo. Modo audit sem enforcement é apenas observabilidade, não protecção.
 - **CNT-010**: O intervalo de renovação deve ser proporcional ao risco: para workloads L3, um ciclo máximo de 30 dias; para L2, 60 dias; para L1, 90 dias. O critério relevante é a cobertura de patches críticos, não apenas o calendário.
+- **CNT-012**: O deny-all por namespace é exigido desde L2 porque, num cluster partilhado, o movimento lateral entre workloads é o risco principal depois do comprometimento de um container, e uma política por namespace custa pouco a manter. A microssegmentação dentro do namespace e os namespaces dedicados pedem mais engenharia e ficam para L3.
 
 ---
 

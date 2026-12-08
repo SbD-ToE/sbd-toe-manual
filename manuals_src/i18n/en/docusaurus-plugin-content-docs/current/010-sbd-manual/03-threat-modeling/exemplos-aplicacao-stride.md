@@ -6,16 +6,16 @@ tags: [exemplos, threat-modeling, stride, dfd, mitigação]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/03-threat-modeling/exemplos-aplicacao-stride.md
-  source_sha256: 47e5cb7f0f923f3ceac4f1f5b924cc26dc0b7b60ff7fa8a078d17dfe9442d5fa
-  source_commit: b1fdde955a9dd6b69fb09cb4eaaa4c452460b2ea
-  target_sha256: c852a05d3296846b7a72ed7b8eebf5f1941cea628c854fbf634824aa759ff84d
+  source_sha256: e23d2a75a943d81b348d950a296036b9a12d5055c88812a35e964f2cd3a65021
+  source_commit: 00e749901bf045184297c3009e0122b7a3958e27
+  target_sha256: 66e3823e67fd460c434763b5555c72b2d8ebfd647f48abc2f916a1de89842d3b
   engine: claude-opus-5-5
   prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
-  glossary_keys: [eu_startups, framework_source_corpus, lifecycle_phase, threat, validation_evaluation]
-  glossary_sha256: 70ec1ab6cc985bcd32409212277334b36659eb0bb45d9dcd3385ad87ca73c35a
-  translated_at: 2026-12-07T21:09:47Z
-  stamped_at: 2026-12-07T21:09:47Z
+  glossary_keys: [cycle_iteration, eu_startups, framework_source_corpus, lifecycle_phase, threat, validation_evaluation]
+  glossary_sha256: 981a308c6692ef306c82a69dae5cd77c7f9920a7b358f94779970e5276ae1e03
+  translated_at: 2026-12-08T12:45:30Z
+  stamped_at: 2026-12-08T12:45:30Z
   reviewed_by: null
 ---
 
@@ -93,13 +93,13 @@ flowchart TD
 
 | Source                   | Destination              | Data Transmitted                                  |
 |------------------------|----------------------|-----------------------------------------------------|
-| Browser → auth API     | `email/password` via `POST /login` (HTTPS)               |
-| auth API → DB          | User lookup                                  |
-| auth API → JWT Gen     | JWT token request                                      |
-| JWT Gen → Browser      | JWT (`Authorization: Bearer &lt;token&gt;`)                   |
-| Browser → Backend APIs | Authenticated request with JWT                              |
-| Browser → Admin Config | Access with JWT to `/admin/config`                        |
-| auth API → SIEM        | (Absent) - no structured logs                       |
+| Browser                | auth API             | `email/password` via `POST /login` (HTTPS)          |
+| auth API               | DB                   | User lookup                              |
+| auth API               | JWT Gen              | JWT token request                                 |
+| JWT Gen                | Browser              | JWT (`Authorization: Bearer &lt;token&gt;`)         |
+| Browser                | Backend APIs         | Authenticated request with JWT                          |
+| Browser                | Admin Config         | Access with JWT to `/admin/config`                    |
+| auth API               | SIEM                 | (Absent) - no structured logs                   |
 
 ---
 
@@ -140,4 +140,4 @@ This example illustrates a typical case of modern architecture with:
 > Even in apparently simple architectures, the **misuse of standards** (e.g. unsigned JWT) can introduce **critical flaws**.  
 > The use of a structured approach (e.g. STRIDE) and an explicit representation of the flows (DFD) makes it possible to identify and mitigate threats before going into production.
 
-This threat model must be documented, versioned and reused in other services with an identical architecture, as described in the section “♻️ Reuse of Threat Models”.
+This threat model must be documented, versioned and reused in other services with an identical architecture, as described in [US-07 of the lifecycle](./aplicacao-lifecycle#us-07---reutilização-controlada-e-revisão-de-modelos-anteriores) and in Policy 08 §10.

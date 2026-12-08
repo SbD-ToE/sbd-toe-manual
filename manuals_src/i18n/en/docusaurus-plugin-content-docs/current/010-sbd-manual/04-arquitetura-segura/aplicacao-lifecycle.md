@@ -7,16 +7,16 @@ genia: us-format-normalization
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/04-arquitetura-segura/aplicacao-lifecycle.md
-  source_sha256: 55a32bb13fb696fe464836f02207a675d3cc8833e80bfa25d279b9543e4d286d
-  source_commit: 4f2546416206eca7f725f6aa11413bd5cbd8e8b8
-  target_sha256: b4593d79ddfda63b92626382aa69f5fc43b306371c746852c9eb7dec736cbb94
+  source_sha256: 18256f84914ff70c8e864cae3088d244693a3d08c600427805c6d1fd083473c2
+  source_commit: d5cbd17fd83969803e4043c36821057f6dbbca29
+  target_sha256: fa88429e57edf7861b97302cbdd8513019c52413c615717328cda343160e1dbf
   engine: claude-opus-5-5
-  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, audit_trail, avaliacao, candidate, chapter_role, como_fazer, cycle_iteration, deterministic, discipline, eu_ai_human_oversight, eu_startups, framework_source_corpus, layer, lifecycle_phase, llm, papel_suporte, plain_rag, practitioner_manual, provenance, requirement_runtime, risk_level, segregacao_de_funcoes, slug_threat_modeling, threat, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: fa9518a9ee1c0b51173cd85bb8961da9adf64c7eaf2c1dbaf07b988ed87b5ebe
-  translated_at: 2026-12-07T13:20:36Z
-  stamped_at: 2026-12-07T13:20:36Z
+  translated_at: 2026-12-08T12:45:40Z
+  stamped_at: 2026-12-08T12:45:40Z
   reviewed_by: null
 ---
 
@@ -67,7 +67,7 @@ It includes **reusable user story templates**, actions per role, expected artefa
 ### US-01 - Defining secure architecture principles and baseline {#us-01---definição-de-princípios-e-baseline-de-arquitetura-segura}
 
 **Context.**  
-At the start of a project (or of a significant epic), it is mandatory to establish **principles** and an **initial baseline**, to guide decisions and prevent architectural drift.
+At the start of a project (or of a significant epic), it is mandatory to establish principles and an initial baseline, to guide decisions and prevent architectural drift.
 
 :::userstory
 **Story.**  
@@ -75,7 +75,7 @@ As **Software Architects**, I want to define and version secure architecture pri
 
 **Acceptance criteria (BDD).**
 - **Given** that a project starts or a structural epic is created  
-  **When** I document the principles and the initial baseline  
+  **When** the principles and the initial baseline are documented  
   **Then** the principles are versioned, approved and referenceable per release
 
 **Checklist.**
@@ -92,7 +92,7 @@ As **Software Architects**, I want to define and version secure architecture pri
 **Proportionality by risk.**
 | Level | Mandatory? | Adjustments |
 |---|---|---|
-| L1 | Optional | Minimum principles and simplified baseline |
+| L1 | Yes | Simplified baseline: trust zones, external exposure, boundaries and versioned diagram (ARC-001, ARC-002, ARC-008, ARC-010); minimum principles |
 | L2 | Yes | Full principles and formal baseline |
 | L3 | Yes | Full principles + independent review |
 
@@ -102,15 +102,15 @@ As **Software Architects**, I want to define and version secure architecture pri
 | Start | New project / structural epic | Software Architects | Before detailed design |
 
 **Useful links.**
-- 🔗 Ch. 2 - Security Requirements: `/sbd-manual/requisitos-seguranca/intro`
-- 🔗 Ch. 3 - Threat Modelling: `/sbd-manual/threat-modeling/intro`
+- 🔗 [Ch. 2 - Security Requirements](/sbd-toe/sbd-manual/requisitos-seguranca/intro)
+- 🔗 [Ch. 3 - Threat Modelling](/sbd-toe/sbd-manual/threat-modeling/intro)
 
 ---
 
 ### US-02 - Solution sheet with controls and architectural traceability {#us-02---ficha-de-solução-com-controlos-e-rastreabilidade-arquitetural}
 
 **Context.**  
-During design, the solution must be described with **explicit architectural controls**, exposure minimisation and a link to requirements/threats.
+During design, the solution must be described with explicit architectural controls, exposure minimisation and a link to requirements/threats.
 
 :::userstory
 **Story.**  
@@ -118,7 +118,7 @@ As **Software Architects**, I want to produce an architecture sheet with securit
 
 **Acceptance criteria (BDD).**
 - **Given** that the design is being defined  
-  **When** I document the solution  
+  **When** the solution is documented  
   **Then** the sheet includes trust boundaries, justified external exposure, architectural controls and references to the relevant requirements and threats
 
 **Checklist.**
@@ -153,8 +153,8 @@ As **Software Architects**, I want to produce an architecture sheet with securit
 | Design | Solution definition | Software Architects + AppSec Engineer | Before implementation |
 
 **Useful links.**
-- 🔗 Architectural requirements catalogue (ARC-*): `addon/01-catalogo-requisitos`
-- 🔗 Reference diagrams/models: `addon/04-diagramas-referencia`
+- 🔗 [Architectural requirements catalogue (ARC-*)](./addon/catalogo-requisitos-arquitetura)
+- 🔗 [Reference diagrams/models](./addon/diagramas-referencia)
 
 ---
 
@@ -169,7 +169,7 @@ As an **AppSec Engineer**, I want to formally review the architectural design, s
 
 **Acceptance criteria (BDD).**
 - **Given** that a candidate solution sheet exists  
-  **When** I carry out the review  
+  **When** the review is carried out  
   **Then** the design is approved, or is returned with traceable corrective actions
 
 **Checklist.**
@@ -185,7 +185,7 @@ As an **AppSec Engineer**, I want to formally review the architectural design, s
 **Proportionality by risk.**
 | Level | Mandatory? | Adjustments |
 |---|---|---|
-| L1 | Optional | Simplified review |
+| L1 | No | Optional: simplified review |
 | L2 | Yes | Formal review |
 | L3 | Yes | Formal review + segregation of duties (independent review) |
 
@@ -195,7 +195,7 @@ As an **AppSec Engineer**, I want to formally review the architectural design, s
 | Planning | Design ready for implementation | AppSec Engineer | Before implementation |
 
 **Useful links.**
-- 🔗 Ch. 3 - Threat Modelling: `/sbd-manual/threat-modeling/intro`
+- 🔗 [Ch. 3 - Threat Modelling](/sbd-toe/sbd-manual/threat-modeling/intro)
 
 ---
 
@@ -210,7 +210,7 @@ As **Software Architects**, I want to record architectural decisions (ADR) with 
 
 **Acceptance criteria (BDD).**
 - **Given** that a relevant architectural decision is taken  
-  **When** I create an ADR with the approved template  
+  **When** an ADR is created with the approved template  
   **Then** the context, alternatives, decision, trade-offs, impact and AppSec review are recorded
 
 **Checklist.**
@@ -228,7 +228,7 @@ As **Software Architects**, I want to record architectural decisions (ADR) with 
 **Proportionality by risk.**
 | Level | Mandatory? | Adjustments |
 |---|---|---|
-| L1 | Optional | High-impact ADRs only |
+| L1 | No | Optional: high-impact ADRs only |
 | L2 | Yes | ADRs for significant decisions |
 | L3 | Yes | ADRs for all relevant decisions + independent review |
 
@@ -238,7 +238,7 @@ As **Software Architects**, I want to record architectural decisions (ADR) with 
 | Design | Relevant architectural decision | Software Architects | Before implementation |
 
 **Useful links.**
-- 🔗 Architectural decision and evidence (addon): `addon/decisao-evidencia-arquitetural`
+- 🔗 [Architectural decision and evidence (addon)](./addon/decisao-evidencia-arquitetural)
 
 ---
 
@@ -253,8 +253,8 @@ As **Software Architects + AppSec Engineer**, I want to review trust boundaries 
 
 **Acceptance criteria (BDD).**
 - **Given** that a new or changed integration exists  
-  **When** I assess trust boundaries and controls  
-  **Then** I document decisions, residual risks and mitigating controls, with traceability
+  **When** the trust boundaries and controls are assessed  
+  **Then** the decisions, residual risks and mitigating controls are documented, with traceability
 
 **Checklist.**
 - [ ] Integration inventory updated
@@ -284,7 +284,7 @@ As **Software Architects + AppSec Engineer**, I want to review trust boundaries 
 | Continuous | Periodic review of the network filtering rules | DevOps/SRE + Software Architects | Annual (L1, L2); half-yearly (L3) (ARC-006) |
 
 **Useful links.**
-- 🔗 Process risks in architecture (addon): `addon/riscos-processo-arquitetura`
+- 🔗 [Process risks in architecture (addon)](./addon/riscos-processo-arquitetura)
 
 ---
 
@@ -299,7 +299,7 @@ As a **Developer**, I want to update the architectural baseline when significant
 
 **Acceptance criteria (BDD).**
 - **Given** that a significant architectural change occurs  
-  **When** I update the affected documentation and decisions  
+  **When** the affected documentation and decisions are updated  
   **Then** the baseline is consistent, and the necessary reviews are triggered
 
 **Checklist.**
@@ -318,7 +318,7 @@ As a **Developer**, I want to update the architectural baseline when significant
 **Proportionality by risk.**
 | Level | Mandatory? | Adjustments |
 |---|---|---|
-| L1 | Yes (the diagram only) | Only the updated architecture diagram (ARC-010) is mandatory; the rest is recommended, on relevant structural changes |
+| L1 | Yes | Only the updated architecture diagram (ARC-010) is mandatory; the rest is recommended, on relevant structural changes |
 | L2 | Yes | All significant changes |
 | L3 | Yes | All + independent review where applicable |
 
@@ -328,14 +328,14 @@ As a **Developer**, I want to update the architectural baseline when significant
 | Development | Significant change | Developer + Software Architects | Within the same sprint |
 
 **Useful links.**
-- 🔗 Ch. 3 - Threat Modelling: `/sbd-manual/threat-modeling/intro`
+- 🔗 [Ch. 3 - Threat Modelling](/sbd-toe/sbd-manual/threat-modeling/intro)
 
 ---
 
 ### US-07 - Automatable architectural validation in CI/CD (where applicable) {#us-07---validação-arquitetural-automatizável-no-cicd-quando-aplicável}
 
 **Context.**  
-Certain architectural controls can be validated in an automated (or semi-automated) way. The goal is to **produce reproducible evidence**, not to “replace” human review.
+Certain architectural controls can be validated in an automated (or semi-automated) way. The goal is to produce reproducible evidence, which supports human review without replacing it.
 
 :::userstory
 **Story.**  
@@ -350,7 +350,7 @@ As **DevOps/SRE + AppSec Engineer**, I want to integrate automatable validations
 - [ ] Criteria for when to run the validation defined (paths/labels/conditions)
 - [ ] Automatable checks implemented (e.g. policies, configurations, architectural invariants, verifiable requirements)
 - [ ] Evidence produced as an artefact (`ci-architecture-report.*`)
-- [ ] Blocking rules by risk defined (e.g. L2 blocks critical failures; L3 blocks failures of high severity and above)
+- [ ] Rules by risk defined: at L2, a non-blocking gate, with an alert and a review obligation; at L3, a blocking gate for failures of high severity and above
 - [ ] Remediation SLA defined and traceable
 :::
 
@@ -362,9 +362,9 @@ As **DevOps/SRE + AppSec Engineer**, I want to integrate automatable validations
 **Proportionality by risk.**
 | Level | Mandatory? | Adjustments |
 |---|---|---|
-| L1 | Optional | Alerts and basic evidence |
-| L2 | Yes | Formal evidence + blocking of critical non-conformities |
-| L3 | Yes | Full evidence + reinforced blocking rules + centralised audit |
+| L1 | No | Optional: alerts and basic evidence |
+| L2 | Yes | Formal evidence; non-blocking gate, with an alert and an obligation to review the non-conformities |
+| L3 | Yes | Full evidence; blocking gate with reinforced rules + centralised audit |
 
 **Integration into the SDLC.**
 | Phase | Trigger | Responsible | SLA |
@@ -372,7 +372,7 @@ As **DevOps/SRE + AppSec Engineer**, I want to integrate automatable validations
 | CI/CD | Change with impact | DevOps/SRE + AppSec Engineer | On every relevant build |
 
 **Useful links.**
-- 🔗 Ch. 7 - Secure CI/CD: `/sbd-manual/cicd-seguro//intro`
+- 🔗 [Ch. 7 - Secure CI/CD](/sbd-toe/sbd-manual/cicd-seguro/intro)
 
 ---
 
@@ -387,7 +387,7 @@ As a **Product Owner**, I want to assess the business impact of architectural re
 
 **Acceptance criteria (BDD).**
 - **Given** that there are requirements/decisions with impact on cost/schedule/UX  
-  **When** I assess the impact and prioritise  
+  **When** the impact is assessed and prioritised  
   **Then** the decision is documented and linked to the backlog and to the technical decisions
 
 **Checklist.**
@@ -403,7 +403,7 @@ As a **Product Owner**, I want to assess the business impact of architectural re
 **Proportionality by risk.**
 | Level | Mandatory? | Adjustments |
 |---|---|---|
-| L1 | Optional | Critical impacts only |
+| L1 | No | Optional: critical impacts only |
 | L2 | Yes | Formal assessment |
 | L3 | Yes | Formal assessment + executive validation where applicable |
 
@@ -413,7 +413,7 @@ As a **Product Owner**, I want to assess the business impact of architectural re
 | Planning | Requirements/decisions defined | Product Owner | Before sprint prioritisation |
 
 **Useful links.**
-- 🔗 Ch. 1 - Classification / risk: `/sbd-manual/classificacao-aplicacoes/intro`
+- 🔗 [Ch. 1 - Classification / risk](/sbd-toe/sbd-manual/classificacao-aplicacoes/intro)
 
 ---
 
@@ -428,8 +428,8 @@ As **Software Architects + AppSec Engineer**, I want to synchronise architecture
 
 **Acceptance criteria (BDD).**
 - **Given** that a significant architectural decision or change exists  
-  **When** I check the impact on the threat model  
-  **Then** I update the necessary artefacts and keep the decision ↔ threat ↔ control ↔ requirement traceability
+  **When** the impact on the threat model is checked  
+  **Then** the necessary artefacts are updated and the decision ↔ threat ↔ control ↔ requirement traceability is kept
 
 **Checklist.**
 - [ ] Impact of the change assessed
@@ -456,7 +456,7 @@ As **Software Architects + AppSec Engineer**, I want to synchronise architecture
 | Design / Change | Significant decision/change | Software Architects + AppSec Engineer | Before the release |
 
 **Useful links.**
-- 🔗 Ch. 3 - Threat Modelling: `/sbd-manual/threat-modeling/intro`
+- 🔗 [Ch. 3 - Threat Modelling](/sbd-toe/sbd-manual/threat-modeling/intro)
 
 ---
 
@@ -471,7 +471,7 @@ As **Product Owner + AppSec Engineer**, I want to manage architectural exception
 
 **Acceptance criteria (BDD).**
 - **Given** that an architectural exception is requested  
-  **When** I assess the impact, compensations and deadline  
+  **When** the impact, compensations and deadline are assessed  
   **Then** the exception is approved/rejected, with evidence, an *owner* and a review date (*sunset*)
 
 **Checklist.**
@@ -528,8 +528,8 @@ As **Software Architects + DevOps/SRE**, I want to maintain a list of triggers t
 
 **Acceptance criteria (BDD).**
 - **Given** that a defined trigger occurs (e.g. new integration, change to sensitive data, change of trust boundary, structural change to infrastructure/pipeline)  
-  **When** I carry out the associated review  
-  **Then** I update the baseline, the affected ADRs and the necessary evidence, with a verifiable record
+  **When** the associated review is carried out  
+  **Then** the baseline, the affected ADRs and the necessary evidence are updated, with a verifiable record
 
 **Checklist.**
 - [ ] `arquitetura-triggers.md` published and versioned
@@ -546,7 +546,7 @@ As **Software Architects + DevOps/SRE**, I want to maintain a list of triggers t
 **Proportionality by risk.**
 | Level | Mandatory? | Adjustments |
 |---|---|---|
-| L1 | Yes | Minimum subset of triggers |
+| L1 | Recommended | Minimum subset of triggers; the diagram is kept up to date with structural changes (ARC-010, US-06) |
 | L2 | Yes | Full set |
 | L3 | Yes | Full set + detection/alerts where feasible |
 
@@ -555,12 +555,16 @@ As **Software Architects + DevOps/SRE**, I want to maintain a list of triggers t
 |---|---|---|---|
 | Continuous | Architectural trigger | Software Architects + DevOps/SRE | Within the current sprint (or the defined SLA) |
 
+**Useful links.**
+- 🔗 [Architectural validation](./addon/validacao-arquitetural)
+- 🔗 [`ARC-009` and `ARC-010` in the catalogue](./addon/catalogo-requisitos-arquitetura)
+
 ---
 
 ### US-12 - Architectural gate before Go-live {#us-12---gate-arquitetural-antes-do-go-live}
 
 **Context.**  
-Before production, there must be an **architectural gate** that confirms: controls implemented, decisions valid and exceptions handled.
+Before production, there must be an architectural gate that confirms that the controls are implemented, the decisions are valid and the exceptions are handled.
 
 :::userstory
 **Story.**  
@@ -568,8 +572,8 @@ As **QA + AppSec Engineer + Software Architects**, I want to run an architectura
 
 **Acceptance criteria (BDD).**
 - **Given** that the application is ready for release  
-  **When** I run the architectural validation checklist  
-  **Then** I confirm compliance, or I block the go-live with traceable deviations
+  **When** the architectural validation checklist is run  
+  **Then** compliance is confirmed, or the go-live is blocked with traceable deviations
 
 **Checklist.**
 - [ ] `checklist-arquitetura.md` completed and versioned
@@ -587,7 +591,7 @@ As **QA + AppSec Engineer + Software Architects**, I want to run an architectura
 **Proportionality by risk.**
 | Level | Mandatory? | Adjustments |
 |---|---|---|
-| L1 | Optional | Simplified checklist |
+| L1 | No | Optional: simplified checklist |
 | L2 | Yes | Formal checklist |
 | L3 | Yes | Full checklist + independent review where applicable |
 
@@ -597,7 +601,7 @@ As **QA + AppSec Engineer + Software Architects**, I want to run an architectura
 | Release / Go-live | Release preparation | QA + AppSec + Architecture | Before entry into production |
 
 **Useful links.**
-- 🔗 Architectural criteria and evidence (addon): `addon/decisao-evidencia-arquitetural`
+- 🔗 [Architectural criteria and evidence (addon)](./addon/decisao-evidencia-arquitetural)
 
 ---
 
@@ -612,7 +616,7 @@ As **Software Architects**, I want to maintain a versioned catalogue of secure a
 
 **Acceptance criteria (BDD).**
 - **Given** that a new project starts  
-  **When** I select a pattern from the catalogue  
+  **When** a pattern is selected from the catalogue  
   **Then** the pattern provides a baseline, applicable requirements, covered threats and a verifiable checklist
 
 **Checklist.**
@@ -630,7 +634,7 @@ As **Software Architects**, I want to maintain a versioned catalogue of secure a
 **Proportionality by risk.**
 | Level | Mandatory? | Adjustments |
 |---|---|---|
-| L1 | Optional | Reduced catalogue |
+| L1 | No | Optional: reduced catalogue |
 | L2 | Yes | Formal catalogue with the main patterns |
 | L3 | Yes | Full catalogue and continuous evolution |
 
@@ -640,7 +644,7 @@ As **Software Architects**, I want to maintain a versioned catalogue of secure a
 | Design | New project / structural change | Software Architects + AppSec Engineer | Before the solution sheet |
 
 **Useful links.**
-- 🔗 Diagrams/models: `addon/04-diagramas-referencia`
+- 🔗 [Diagrams/models](./addon/diagramas-referencia)
 - 🔗 [Cryptographic swap point](./recomendacoes-avancadas#ponto-de-troca-criptografico) pattern: a natural candidate for the catalogue, with diagram, applicable requirements, anti-patterns and verification
 
 ---
@@ -685,7 +689,7 @@ As **Executive Management/CISO + Software Architects**, I want to establish a fo
 | Release / Go-live | L3 release | Management/CISO + designated reviewers | Internal SLA (e.g. ≥ 2 weeks before) |
 
 **Useful links.**
-- 🔗 Ch. 14 - Governance: `/cap14/intro`
+- 🔗 [Ch. 14 - Governance](/sbd-toe/sbd-manual/governanca-contratacao/intro)
 
 ---
 
@@ -700,7 +704,7 @@ As **Software Architects + AppSec Engineer**, I want to identify and govern non-
 
 **Acceptance criteria (BDD).**
 - **Given** that the solution includes a component whose behaviour is not fully deterministic  
-  **When** I design or review the architecture  
+  **When** the architecture is designed or reviewed  
   **Then** the component is explicitly identified and classified  
 - **And** the impact on security, audit and control is documented  
 - **And** adequate architectural controls are defined (isolation, supervision, *fallback*, logging)  
@@ -729,7 +733,7 @@ As **Software Architects + AppSec Engineer**, I want to identify and govern non-
 **Proportionality by risk.**
 | Level | Mandatory? | Adjustments |
 |---|---|---|
-| L1 | Optional | Simple identification and impact note |
+| L1 | No | Optional: simple identification and impact note |
 | L2 | Yes | Formal identification and defined controls |
 | L3 | Yes | Full governance, explicit isolation and independent validation |
 
@@ -739,8 +743,8 @@ As **Software Architects + AppSec Engineer**, I want to identify and govern non-
 | Design / Review | Introduction or change of a non-deterministic component | Software Architects + AppSec Engineer | Before design approval |
 
 **Useful links.**
-- 🔗 Ch. 3 - Threat Modelling  
-- 🔗 Architecture requirements applicable to the architecture
+- 🔗 [Ch. 3 - Threat Modelling](/sbd-toe/sbd-manual/threat-modeling/intro)
+- 🔗 [Architecture requirements catalogue (`ARC-014`)](./addon/catalogo-requisitos-arquitetura#arc-014)
 
 ---
 
@@ -751,7 +755,7 @@ US-15 covers *non-deterministic components* in general (predictive models, RAG, 
 
 :::userstory
 **Story.**
-As a **Software Architect** and **AppSec Engineer**, I want to validate that the system architecture fully meets [`ARC-015`](/sbd-toe/sbd-manual/arquitetura-segura/addon/catalogo-requisitos-arquitetura#arc-015) (dedicated identity, per-tool *least privilege*, *intent declaration*, *out-of-band* human approval, exercised *kill-switch*, full audit per *tool invocation*) **before** approving the operation of an AI agent at A2 or higher, so that structural problems are not discovered only once they have already had an effect in production.
+As **Software Architects** and **AppSec Engineer**, I want to validate that the system architecture fully meets [`ARC-015`](/sbd-toe/sbd-manual/arquitetura-segura/addon/catalogo-requisitos-arquitetura#arc-015) (dedicated identity, per-tool *least privilege*, *intent declaration*, *out-of-band* human approval, exercised *kill-switch*, full audit per *tool invocation*) **before** approving the operation of an AI agent at A2 or higher, so that structural problems are not discovered only once they have already had an effect in production.
 
 **Acceptance criteria (BDD).**
 - **Given** that an AI agent is going to operate at A2+
@@ -764,11 +768,11 @@ As a **Software Architect** and **AppSec Engineer**, I want to validate that the
   **When** activation of A3 or A4 is intended
   **Then** the exercise is run in sandbox/staging, timed and with the *log* archived before activation
 
-**Acceptance criteria (DoD).**
+**Checklist.**
 - [ ] **Dedicated identity** — the agent has an ephemeral *workload identity* (OIDC) per environment; no reuse of human credentials; TTL ≤ 1h
 - [ ] **Minimum per-tool scope** — each *tool* on the *allowlist* with arguments limited to what is necessary; labelled `read`/`write`/`destructive`/`external`
 - [ ] **Intent declaration** — mechanism ([`REQ-AGN-004`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#req-agn)) emits a structured *intent event* before each destructive *tool call*, with the minimum schema: `agent_id`, `mandate_ref`, `tool`, `args`, `intent`, `expected_outcome`, `risk_self_assessment`
-- [ ] **Out-of-band approval** — channel independent of the agent's channel (Slack approval with 2FA, GitHub review, signed webhook, *push notification*); *prompt injection* attacks on the main channel cannot approve; at A3 and A4, per-action approval is replaced as in [Policy 16 §11.2](/sbd-toe/assets/policies/policy-uso-ferramentas-apoio#112-regras-operacionais-para-a2)
+- [ ] **Out-of-band approval** — channel independent of the agent's channel (approval in a messaging tool with 2FA, review in the repository, signed webhook, *push* notification); *prompt injection* attacks on the main channel cannot approve; at A3 and A4, per-action approval is replaced as in [Policy 16 §11.2](/sbd-toe/assets/policies/policy-uso-ferramentas-apoio#112-regras-operacionais-para-a2)
 - [ ] **Operational kill-switch** — credential revocation + *runtime* termination + *namespace* isolation + on-call alert; exercised in sandbox/staging with a recorded cadence (quarterly A3; monthly A4)
 - [ ] **Full per-tool audit** — structured *event* with `timestamp`, `agent_id`, `session_id`, `mandate_ref`, `autonomy_level`, `tool`, `tool_version`, `args` (PII and secrets redacted), `intent_event_ref`, `outcome`, `external_effect`; integrated with the observability of Ch. 12
 - [ ] The agent's *threat model* (US-11 of Ch. 03) referenced and *mitigations* mapped to this checklist
@@ -785,9 +789,9 @@ As a **Software Architect** and **AppSec Engineer**, I want to validate that the
 **Proportionality by risk.**
 | Level | Mandatory? | Adjustments |
 |---|---|---|
-| L1 | A2+ typically outside production; simplified review where applicable | Essential [`ARC-015`](/sbd-toe/sbd-manual/arquitetura-segura/addon/catalogo-requisitos-arquitetura#arc-015) checklist; *kill-switch* exercised annually, recommended; mandatory when an A2+ agent acts in production with AP2 or AP3 appetite ([invariant 3](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-invariantes)) |
-| L2 | Mandatory for A2+ | Full [`ARC-015`](/sbd-toe/sbd-manual/arquitetura-segura/addon/catalogo-requisitos-arquitetura#arc-015) checklist; *kill-switch* exercised quarterly (A3) |
-| L3 | Mandatory for A2+; A3/A4 with independent review by the AppSec Engineer | Full [`ARC-015`](/sbd-toe/sbd-manual/arquitetura-segura/addon/catalogo-requisitos-arquitetura#arc-015) checklist + independent review; A4 with formal signature of the `CISO` on the *mandate*; *kill-switch* exercised monthly (A4) |
+| L1 | Recommended | At L1, an A2+ agent does not operate in production, unless AP2 or AP3 appetite is declared with the preparation; in that case the review is mandatory, and so is the *kill-switch* ([invariant 3](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-invariantes)). Simplified review; essential [`ARC-015`](/sbd-toe/sbd-manual/arquitetura-segura/addon/catalogo-requisitos-arquitetura#arc-015) checklist; *kill-switch* exercised annually, recommended outside production. A4 is not permitted at L1 |
+| L2 | Yes | For A2+ agents: full [`ARC-015`](/sbd-toe/sbd-manual/arquitetura-segura/addon/catalogo-requisitos-arquitetura#arc-015) checklist; *kill-switch* exercised quarterly (A3) |
+| L3 | Yes | For A2+ agents: full [`ARC-015`](/sbd-toe/sbd-manual/arquitetura-segura/addon/catalogo-requisitos-arquitetura#arc-015) checklist; A3/A4 with independent review by the AppSec Engineer; A4 with formal signature of the `CISO` on the *mandate*; *kill-switch* exercised monthly (A4) |
 
 **Integration into the SDLC.**
 | Phase | Trigger | Responsible | SLA |
@@ -809,9 +813,9 @@ As a **Software Architect** and **AppSec Engineer**, I want to validate that the
 
 ### US-17 - Environment segmentation and topology-as-code validation (L3) {#us-17---segmentação-de-ambientes-e-validação-de-topologia-como-código-l3}
 
-At L3 the separation between `dev`, `staging` and `prod` ceases to be a convention and becomes an invariant verifiable in the pipeline.  
+At L3, the separation between `dev`, `staging` and `prod` is an invariant verifiable in the pipeline.  
 
-**Context.** `ARC-011` requires segregation of network, permissions and identity between environments; `ARC-013` requires the topology to be validated automatically in CI/CD, with promotion blocked on failure. Without operationalisation, segmentation remains an intention in a diagram — with no guarantee that the real state of the environments respects it, nor detection of *drift* when someone reuses credentials or opens undue *peering* between `staging` and `prod`. US-07 covers generic automatable validation; this US prescribes the specific verification of segmentation and topology as code for high-risk applications.  
+**Context.** `ARC-011` requires segregation of network, permissions and identity between environments; `ARC-013` requires the topology to be validated automatically in CI/CD, with promotion blocked on failure. Without operationalisation, segmentation remains an intention in a diagram, with no guarantee that the real state of the environments respects it, nor detection of *drift* when someone reuses credentials or opens undue *peering* between `staging` and `prod`. US-07 covers generic automatable validation; this US prescribes the specific verification of segmentation and topology as code for high-risk applications.  
 
 :::userstory
 **Story.**   
@@ -835,10 +839,12 @@ As **DevOps/SRE** and **AppSec Engineer**, I want to validate automatically, in 
 
 **Artefacts & evidence.** Topology validation job configuration (`ci-pipeline.*`); `ci-architecture-report.*` with segregation and topology output; IaC evidence of network/identity segregation; blocking/remediation record (PR/issue).  
 
-**Proportionality L1–L3.**  
-| L1 | L2 | L3 |
-|----|----|----|
-| Not mandatory | Recommended: documented segregation of environments | Mandatory: verifiable segregation of network/permissions/identity + topology-as-code validation in CI/CD with promotion blocking (`ARC-011`, `ARC-013`) |
+**Proportionality by risk.**
+| Level | Mandatory? | Adjustments |
+|---|---|---|
+| L1 | No | - |
+| L2 | Recommended | Documented segregation of environments |
+| L3 | Yes | Verifiable network/permissions/identity segregation + topology validation as code in CI/CD with promotion blocking (`ARC-011`, `ARC-013`) |
 
 **Integration into the SDLC.**  
 | Phase | Trigger | Responsible | SLA |
@@ -861,13 +867,13 @@ As **Software Architects** and **AppSec Engineer**, I want to apply architectura
 
 **Acceptance criteria (BDD).**  
 - **Given** that the solution integrates an AI/ML component that produces *output* without invoking *tools* (conversational LLM, predictive model, RAG)  
-  **When** I design or review the architecture  
+  **When** the architecture is designed or reviewed  
   **Then** the DFD marks the *training-time* and *inference-time* trust boundaries, with the AI as a distinct participant, and the boundary controls are documented  
 - **Given** that there is user input or external content in the model's context  
-  **When** I specify the architectural controls  
+  **When** the architectural controls are specified  
   **Then** there is *input sanitisation* and *output filtering* against direct and indirect prompt injection, *rate limiting* and isolation of the calls to the model  
 - **Given** that the system uses models and datasets  
-  **When** I record the provenance  
+  **When** the provenance is recorded  
   **Then** the origin and version of models and datasets are documented, with explicit consideration of *model theft* and *training data poisoning*  
 
 **Checklist.**  
@@ -882,10 +888,12 @@ As **Software Architects** and **AppSec Engineer**, I want to apply architectura
 
 **Artefacts & evidence.** Update of `solution-architecture.md` with AI/ML trust boundaries; versioned DFD with the AI as a distinct participant; provenance record for models/datasets; link to the AI/ML threat model (Ch. 3).  
 
-**Proportionality L1–L3.**  
-| L1 | L2 | L3 |
-|----|----|----|
-| Simple identification of the AI/ML component and impact note | Mandatory: trust boundaries, anti-prompt-injection controls and provenance documented (`ARC-014`) | Mandatory + reinforced isolation of the calls to the model and independent review of the AI/ML architecture |
+**Proportionality by risk.**
+| Level | Mandatory? | Adjustments |
+|---|---|---|
+| L1 | No | Optional: simple identification of the AI/ML component and impact note |
+| L2 | Yes | Trust boundaries, anti-prompt-injection controls and provenance documented (`ARC-014`) |
+| L3 | Yes | As at L2, plus reinforced isolation of the calls to the model and independent review of the AI/ML architecture |
 
 **Integration into the SDLC.**  
 | Phase | Trigger | Responsible | SLA |
@@ -905,7 +913,7 @@ An algorithm that is secure today will one day cease to be so, and the architect
 
 :::userstory
 **Story.**
-As a **Software Architect**, together with the **Developer**, I want each material cryptographic function to have an identified swap point and, at L3, the algorithm swap to be demonstrated by a test, including the interfaces and stored data that depend on it, so that swapping a mechanism is a bounded change.
+As **Software Architects**, together with the **Developer**, I want each material cryptographic function to have an identified swap point and, at L3, the algorithm swap to be demonstrated by a test, including the interfaces and stored data that depend on it, so that swapping a mechanism is a bounded change.
 
 **Acceptance criteria (BDD).**
 - **Given** an L2 or L3 application
@@ -929,15 +937,17 @@ As a **Software Architect**, together with the **Developer**, I want each materi
 
 **Artefacts & evidence.** ADR with the swap point; swap test result (L3); data formats with a mechanism identifier (L3).
 
-**Proportionality L1–L3.**
-| L1 | L2 | L3 |
-|----|----|----|
-| Recommended: avoid fixed-size assumptions | Swap point identified in an ADR | Swap demonstrated by a test; versioned formats |
+**Proportionality by risk.**
+| Level | Mandatory? | Adjustments |
+|---|---|---|
+| L1 | Recommended | Avoid fixed-size assumptions |
+| L2 | Yes | Swap point identified in an ADR |
+| L3 | Yes | Swap demonstrated by a test; versioned formats |
 
 **Integration into the SDLC.**
 | Phase | Trigger | Responsible | SLA |
 |------|---------|-------------|-----|
-| Design / Review | Introduction or change of a material cryptographic function | Software Architect + AppSec Engineer | Before design approval |
+| Design / Review | Introduction or change of a material cryptographic function | Software Architects + AppSec Engineer | Before design approval |
 | Validation | Release preparation with a cryptographic change, or annual review of the list of primitives (L3) | Developer + AppSec Engineer | Before promotion |
 
 **Useful links.** [Pattern: Cryptographic swap point](./recomendacoes-avancadas#ponto-de-troca-criptografico) · [`ENC-003`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc) · [Reference list of primitives](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-referencia-primitivas) · [Ch. 02 US-22 — cryptographic exposure](/sbd-toe/sbd-manual/requisitos-seguranca/aplicacao-lifecycle#us-22)
@@ -952,7 +962,7 @@ Everything that enters a model's context can change what it does, whether it com
 
 :::userstory
 **Story.**
-As **Software Architect**, with the **AppSec Engineer**, I want all the knowledge sources of an agent or of an AI component to enter the context through the same trust boundary, and memory across sessions to be governed as a data store, so that no source gives third-party content the authority of an instruction.
+As **Software Architects**, with the **AppSec Engineer**, I want all the knowledge sources of an agent or of an AI component to enter the context through the same trust boundary, and memory across sessions to be governed as a data store, so that no source gives third-party content the authority of an instruction.
 
 **Acceptance criteria (BDD).**
 - **Given** a system with an AI component that retrieves content or invokes tools
@@ -979,15 +989,17 @@ As **Software Architect**, with the **AppSec Engineer**, I want all the knowledg
 
 **Artefacts & evidence.** Diagram or solution sheet with the knowledge sources and the trust boundary; memory writing, isolation and retention rules; *eval suite* cases per source type; revised *threat model*.
 
-**Proportionality L1–L3.**
-| L1 | L2 | L3 |
-|----|----|----|
-| Recommended | Mandatory when the system has AI components that retrieve content or keep memory across sessions (`ARC-014`) | Same |
+**Proportionality by risk.**
+| Level | Mandatory? | Adjustments |
+|---|---|---|
+| L1 | Recommended | - |
+| L2 | Yes | When the system has AI components that retrieve content or keep memory across sessions (`ARC-014`) |
+| L3 | Yes | As at L2 |
 
 **Integration into the SDLC.**
 | Phase | Trigger | Responsible | SLA |
 |------|---------|-------------|-----|
-| Design | New AI component, or new knowledge source | Software Architect | Before implementation |
+| Design | New AI component, or new knowledge source | Software Architects | Before implementation |
 | Change | Change to a knowledge source or to the agent's memory | AppSec Engineer | Before going into production |
 
 **Useful links.** [Agent knowledge sources](./recomendacoes-avancadas#rag-patterns) · [`ARC-014`](./addon/catalogo-requisitos-arquitetura#arc-014) · [Ch. 10, *eval suites*](/sbd-toe/sbd-manual/testes-seguranca/addon/ia-nos-testes#c5-eval-suites)
@@ -1012,6 +1024,12 @@ As **Software Architect**, with the **AppSec Engineer**, I want all the knowledg
 | `checklist-arquitetura.md` | US-12 | Gate + approvals |
 | `modelos-referencia.md` | US-13 | Catalogue + changelog |
 | `governance-checklist-l3.md` | US-14 | Formal opinion |
+| `solution-architecture.md` (non-deterministic components) + `decision-evidence.md` | US-15 | Identification, controls and decision |
+| `arc-015-review.md` | US-16 | `ARC-015` checklist + log of the *kill-switch* exercise |
+| `ci-architecture-report.*` (segregation and topology) | US-17 | Job output + record of blocking/remediation |
+| `solution-architecture.md` (AI/ML trust boundaries) | US-18 | Versioned DFD + provenance of models/datasets |
+| ADR with the cryptographic swap point | US-19 | Result of the swap test (L3) |
+| Solution sheet with knowledge sources and memory | US-20 | Memory rules + *eval suite* cases |
 
 ---
 
@@ -1019,9 +1037,9 @@ As **Software Architect**, with the **AppSec Engineer**, I want all the knowledg
 
 | Level | Application of Secure Architecture practices |
 |---|---|
-| L1 | Trust zones, justified external exposure, isolation of sensitive domains and controls at the boundaries (simplified sheet); versioned diagrams; minimum principles; decisions (ADR) for high impact only; simplified gate where applicable; minimum triggers; agent knowledge sources and memory recommended (US-20) |
-| L2 | Full principles; detailed sheet; formal review; ADRs for significant decisions; formal exceptions; automatable validations where applicable; synchronisation with threat modelling; swap point of each material cryptographic function in an ADR; agent knowledge sources behind a single trust boundary, and memory across sessions governed as a data store (US-20) |
-| L3 | Full coverage; segregation of duties; reinforced evidence; formal governance; rigorous gates; independent review where applicable; “living architecture” discipline; algorithm swap demonstrated by a test; agent knowledge sources and memory as at L2 (US-20) |
+| L1 | Trust zones, justified external exposure, isolation of sensitive domains and controls at the boundaries (simplified sheet); versioned diagrams; minimum principles; decisions (ADR) for high impact only; simplified gate where applicable; minimum triggers recommended, with the diagram always up to date (ARC-010); agent knowledge sources and memory recommended (US-20) |
+| L2 | Full principles; detailed sheet; formal review; ADRs for significant decisions; formal exceptions; automatable validations where applicable, in a non-blocking gate with an alert and a review obligation; synchronisation with threat modelling; swap point of each material cryptographic function in an ADR; agent knowledge sources behind a single trust boundary, and memory across sessions governed as a data store (US-20) |
+| L3 | Full coverage; segregation of duties; reinforced evidence; formal governance; blocking gates; independent review where applicable; “living architecture” discipline; algorithm swap demonstrated by a test; agent knowledge sources and memory as at L2 (US-20) |
 
 ---
 

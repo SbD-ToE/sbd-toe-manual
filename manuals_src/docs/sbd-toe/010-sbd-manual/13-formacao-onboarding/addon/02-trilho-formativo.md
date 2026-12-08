@@ -8,9 +8,9 @@ tags: [formacao, trilho, risco, perfis, onboarding]
 
 # Trilhos Formativos por Função e Risco
 
-## 🌟 Objetivo {#-objetivo}
+## Objetivo {#-objetivo}
 
-Definir os **conteúdos mínimos obrigatórios** a incluir na formação inicial (onboarding) e contínua, por perfil funcional e **nível de risco da aplicação**, em alinhamento com o Capítulo 01 - Gestão de Risco.
+Esta página define os conteúdos mínimos obrigatórios da formação inicial (onboarding) e contínua, por perfil funcional e por nível de risco da aplicação, segundo a classificação do Capítulo 01.
 
 > 📌 Esta matriz permite configurar trilhos formativos coerentes em plataformas como LMS, portais internos, backlog técnico ou pipelines de permissões.
 
@@ -18,7 +18,7 @@ Definir os **conteúdos mínimos obrigatórios** a incluir na formação inicial
 
 ## 🧬 O que é um Trilho Formativo {#-o-que-é-um-trilho-formativo}
 
-Um **trilho formativo** é um conjunto de conteúdos obrigatórios ou recomendados atribuídos a um colaborador ou função, com base no seu papel técnico e no risco da aplicação em que participa. Estes trilhos permitem alinhar o conhecimento com as exigências de segurança específicas do projeto.
+Um trilho formativo é um conjunto de conteúdos obrigatórios ou recomendados atribuídos a um colaborador ou função, com base no seu papel técnico e no risco da aplicação em que participa. Estes trilhos permitem alinhar o conhecimento com as exigências de segurança específicas do projeto.
 
 ---
 
@@ -38,9 +38,9 @@ Um **trilho formativo** é um conjunto de conteúdos obrigatórios ou recomendad
 ## 🛠️ Como aplicar {#️-como-aplicar}
 
 - Instanciar a matriz em:
-  - 🎓 Trilhos no sistema de gestão de aprendizagem (LMS)
-  - 📋 Checklists de onboarding por função
-  - 📦 Tarefas em backlog técnico (ex: `formacao:secure-coding`)
+  - trilhos no sistema de gestão de aprendizagem (LMS);
+  - checklists de onboarding por função;
+  - tarefas em backlog técnico (ex: `formacao:secure-coding`).
 - Garantir:
   - Atribuição explícita por projeto e função
   - Registo formal de conclusão (LMS, ticket, assinatura)
@@ -66,6 +66,4 @@ Um **trilho formativo** é um conjunto de conteúdos obrigatórios ou recomendad
 | `03-programa-champions.md`        | Champions ajudam a manter e ajustar os trilhos   |
 | `90-indicadores-metricas.md`      | Mede a cobertura e adesão aos trilhos            |
 
----
 
-> 🔒 Esta matriz operacionaliza a **aplicação proporcional do SbD-ToE**, garantindo que todos os intervenientes recebem formação adequada ao seu papel e ao risco envolvido.

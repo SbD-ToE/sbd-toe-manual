@@ -8,17 +8,17 @@ tags: [kubernetes, containers, execucao-segura, isolamento, runtime, seguranca]
 
 # ☸️ Execução Segura de Containers em Clusters Kubernetes
 
-## 🌟 Objetivo {#-objetivo}
+## Objetivo {#-objetivo}
 
-Assegurar que a **execução de containers em ambientes Kubernetes** - aplicações, pipelines, sidecars ou agentes - ocorre com **restrições explícitas, enforcement técnico e evidência verificável**, reduzindo riscos como:
+Assegurar que a execução de containers em ambientes Kubernetes - aplicações, pipelines, sidecars ou agentes - ocorre com restrições explícitas, enforcement técnico e evidência verificável, reduzindo riscos como:
 
 * Execução com privilégios excessivos;
 * Escalada de permissões ao nível do nó;
 * Acesso indevido a segredos, volumes ou rede;
 * Execuções fora do baseline organizacional.
 
-Kubernetes fornece **mecanismos**, não garantias.
-A segurança da execução depende de **configuração correta, enforcement ativo e verificação contínua**.
+Kubernetes fornece mecanismos, não garantias.
+A segurança da execução depende de configuração correta, enforcement ativo e verificação contínua.
 
 ---
 
@@ -26,12 +26,12 @@ A segurança da execução depende de **configuração correta, enforcement ativ
 
 No modelo SbD-ToE, executar containers de forma segura em Kubernetes implica:
 
-* **Declarar restrições de execução** (`securityContext`, PSA);
-* **Impor essas restrições tecnicamente** (admission control);
-* **Verificar que o estado real do pod corresponde ao esperado**;
-* **Manter rastreabilidade entre decisão, configuração e execução**.
+* Declarar restrições de execução (`securityContext`, PSA);
+* Impor essas restrições tecnicamente (admission control);
+* Verificar que o estado real do pod corresponde ao esperado;
+* Manter rastreabilidade entre decisão, configuração e execução.
 
-> ⚠️ Um pod pode ser aceite pelo cluster e ainda assim violar expectativas de segurança se o estado efetivo não for verificado.
+Um pod pode ser aceite pelo cluster e ainda assim violar expectativas de segurança se o estado efetivo não for verificado.
 
 ---
 
@@ -44,14 +44,14 @@ No modelo SbD-ToE, executar containers de forma segura em Kubernetes implica:
 
 Existem três níveis distintos:
 
-1. **Capacidade da plataforma**
+1. Capacidade da plataforma
    O que Kubernetes permite configurar.
-2. **Configuração declarada**
+2. Configuração declarada
    O que está nos manifests.
-3. **Estado efetivo de execução**
+3. Estado efetivo de execução
    O que o pod realmente aplica em runtime.
 
-Este ficheiro trata explicitamente os **três níveis**, não apenas o segundo.
+Este ficheiro trata explicitamente os três níveis, não apenas o segundo.
 
 ---
 
@@ -72,7 +72,7 @@ Este ficheiro trata explicitamente os **três níveis**, não apenas o segundo.
 
 ### 1️⃣ Declarar restrições mínimas obrigatórias {#1️⃣-declarar-restrições-mínimas-obrigatórias}
 
-Todos os pods devem declarar explicitamente:
+Todos os pods devem declarar explicitamente execução como não-root (`CNT-004`, todos os níveis). A partir de L2, declaram também sistema de ficheiros read-only e `drop: ALL` (`CNT-005`, `CNT-006`); em L1, estas duas restrições são recomendadas:
 
 ```yaml
 securityContext:
@@ -83,7 +83,7 @@ securityContext:
     drop: ["ALL"]
 ```
 
-Estas declarações são **necessárias**, mas não suficientes.
+Estas declarações são necessárias, mas não suficientes.
 
 ---
 
@@ -96,7 +96,7 @@ Estas declarações são **necessárias**, mas não suficientes.
   * bloquear imagens fora de origem autorizada;
   * exigir labels e metadados de rastreabilidade.
 
-O enforcement **reduz erro humano**, não substitui governação.
+O enforcement reduz o erro humano, mas não substitui a governação.
 
 ---
 
@@ -110,7 +110,7 @@ Para workloads críticos (L2/L3), é necessário:
 * Detetar desvios (*drift*) após admission;
 * Registar evidência para auditoria.
 
-Sem esta verificação, a segurança é apenas **assumida**.
+Sem esta verificação, a segurança é apenas assumida.
 
 ---
 
@@ -126,7 +126,7 @@ Sem esta verificação, a segurança é apenas **assumida**.
 
 ## ✅ Boas práticas {#-boas-práticas}
 
-* Tratar Kubernetes como **plataforma de execução**, não como barreira de segurança autónoma;
+* Tratar Kubernetes como plataforma de execução, não como barreira de segurança autónoma;
 * Separar claramente:
 
   * configuração,
@@ -135,7 +135,7 @@ Sem esta verificação, a segurança é apenas **assumida**.
 * Aplicar políticas progressivamente (`audit` → `enforce`);
 * Rever permissões após upgrades de cluster;
 * Documentar exceções como decisões temporárias e rastreáveis;
-* Assumir que **configuração sem observação é hipótese, não facto**.
+* Assumir que configuração sem observação é hipótese, não facto.
 
 ---
 
@@ -146,8 +146,5 @@ Sem esta verificação, a segurança é apenas **assumida**.
 | `02-runners-isolamento.md`      | Runners como pods efémeros             |
 | `04-hardening-containers.md`    | Restrições aplicadas ao runtime        |
 | `05-policies-runtime-opa.md`    | Enforcement técnico no admission       |
-| `09-riscos-processo-imagens.md` | Separação entre intenção e estado real |
-| `15-aplicacao-lifecycle.md`     | Integração no SSDLC                    |
-
-> ☁️ Kubernetes executa o que lhe é pedido.
-> A segurança existe apenas quando **o que é executado corresponde ao que foi conscientemente decidido**.
+| [`09-risco-processo-imagens.md`](/sbd-toe/sbd-manual/containers-imagens/addon/riscos-processo-imagens) | Separação entre intenção e estado real |
+| [`aplicacao-lifecycle.md`](/sbd-toe/sbd-manual/containers-imagens/aplicacao-lifecycle) | Integração no SSDLC                    |

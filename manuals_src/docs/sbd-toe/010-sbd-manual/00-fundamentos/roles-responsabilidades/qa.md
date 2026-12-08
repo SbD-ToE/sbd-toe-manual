@@ -11,8 +11,7 @@ sidebar_position: 3
 
 ## Visão Geral {#visão-geral}
 
-QA **valida requisitos de segurança transformando-os em critérios de aceitação** claros e testáveis.  
-Já não basta validar que o software "funciona": é necessário comprovar que funciona de forma resiliente e protegida contra ameaças.
+QA valida os requisitos de segurança, transformando-os em critérios de aceitação claros e testáveis. Além de confirmar que o software funciona, comprova que funciona de forma resiliente perante as ameaças identificadas.
 
 ### Responsabilidades Principais {#responsabilidades-principais}
 - Validam requisitos de segurança (Cap. 02)
@@ -34,13 +33,13 @@ QA materializa exigências de:
 ## Atividades por Capítulo {#atividades-por-capítulo}
 
 ### Cap. 01 - Classificação de Aplicações {#cap-01---classificação-de-aplicações}
-Validar que **requisitos aplicáveis por nível de risco estão cumpridos** antes da entrada em produção, garantindo conformidade com a classificação atribuída.
+Validar que requisitos aplicáveis por nível de risco estão cumpridos antes da entrada em produção, garantindo conformidade com a classificação atribuída.
 
 **User Stories:**
 - [US-05: Validação antes do go-live](/sbd-toe/sbd-manual/classificacao-aplicacoes/aplicacao-lifecycle#us-05---validação-antes-do-go-live) - Verificar cumprimento de requisitos por nível
 
 ### Cap. 02 - Requisitos de Segurança {#cap-02---requisitos-de-segurança}
-Garantir que todos os **requisitos têm rastreabilidade no backlog** e validação associada, prevenindo falsos positivos ou ausência de controlo.
+Garantir que todos os requisitos têm rastreabilidade no backlog e validação associada, prevenindo falsos positivos ou ausência de controlo.
 
 **User Stories:**
 - [US-04: Rastreabilidade de requisitos](/sbd-toe/sbd-manual/requisitos-seguranca/aplicacao-lifecycle#us-04---rastreabilidade-de-requisitos) - Auditoria e verificação de rastreamento
@@ -49,22 +48,22 @@ Garantir que todos os **requisitos têm rastreabilidade no backlog** e validaç�
 - [US-12: Validação de tags `SEC-Lx-*` e requisitos no pipeline](/sbd-toe/sbd-manual/requisitos-seguranca/aplicacao-lifecycle#us-12---validação-de-tags-sec-lx--e-requisitos-no-pipeline) - Rastreabilidade automática
 
 ### Cap. 03 - Threat Modeling {#cap-03---threat-modeling}
-Traduzir **cenários de threat modeling em testes objetivos**, garantindo que ameaças identificadas têm correspondência em validações práticas.
+Traduzir cenários de threat modeling em testes objetivos, garantindo que ameaças identificadas têm correspondência em validações práticas.
 
 ### Cap. 04 - Arquitetura Segura {#cap-04---arquitetura-segura}
-Validar a **arquitetura antes do go-live**, garantindo que todos os controlos definidos estão aplicados e exceções documentadas.
+Validar a arquitetura antes do go-live, garantindo que todos os controlos definidos estão aplicados e exceções documentadas.
 
 **User Stories:**
 - [US-12: Gate arquitetural antes do Go-live](/sbd-toe/sbd-manual/arquitetura-segura/aplicacao-lifecycle#us-12---gate-arquitetural-antes-do-go-live) - Verificar controlos e exceções documentadas
 
 ### Cap. 06 - Desenvolvimento Seguro {#cap-06---desenvolvimento-seguro}
-Conduzir **testes estáticos e dinâmicos** em colaboração com AppSec, validando que código cumpre standards de segurança.
+Conduzir testes estáticos e dinâmicos em colaboração com AppSec, validando que código cumpre standards de segurança.
 
 **User Stories:**
 - [US-11: Arquivo Central de Evidências de Validação](/sbd-toe/sbd-manual/desenvolvimento-seguro/aplicacao-lifecycle#us-11---arquivo-central-de-evidências-de-validação) - Rastreabilidade e auditoria centralizada
 
 ### Cap. 07 - CI/CD Seguro {#cap-07---cicd-seguro}
-Assegurar que **pipelines incorporam verificações automáticas de segurança**, validando que gates funcionam corretamente.
+Assegurar que pipelines incorporam verificações automáticas de segurança, validando que gates funcionam corretamente.
 
 ### Cap. 10 - Testes de Segurança {#cap-10---testes-de-segurança}
 Executar testes dinâmicos autenticados, fuzzing em endpoints críticos e instrumentação IAST em staging para detetar vulnerabilidades exploráveis em runtime.
@@ -76,17 +75,17 @@ Executar testes dinâmicos autenticados, fuzzing em endpoints críticos e instru
 - [US-24: Critérios que um agente não consegue contornar](/sbd-toe/sbd-manual/testes-seguranca/aplicacao-lifecycle#us-24) - Testes existentes protegidos e força dos testes medida em AP3 (com DevOps / SRE)
 
 ### Cap. 11 - Deploy Seguro {#cap-11---deploy-seguro}
-Validar releases em **staging com ambiente segregado**, dados controlados e testes funcionais + segurança. Executar validações técnicas com gates condicionais por risco.
+Validar releases em staging com ambiente segregado, dados controlados e testes funcionais + segurança. Executar validações técnicas com gates condicionais por risco.
 
 **User Stories:**
 - [US-02: Validação em staging antes da promoção](/sbd-toe/sbd-manual/deploy-seguro/aplicacao-lifecycle#us-02---validação-em-staging-antes-da-promoção) - Ambiente segregado com testes completos
 - [US-11: Validações técnicas pré-deploy com gates condicionais](/sbd-toe/sbd-manual/deploy-seguro/aplicacao-lifecycle#us-11---validações-técnicas-pré-deploy-com-gates-condicionais) - Validações técnicas proporcionais
 
 ### Cap. 12 - Monitorização {#cap-12---monitorização}
-Validar que **alertas e métricas de runtime** estão configurados corretamente, confirmando que eventos críticos são detetados.
+Validar que alertas e métricas de runtime estão configurados corretamente, confirmando que eventos críticos são detetados.
 
 ### Cap. 13 - Formação {#cap-13---formação}
-Participar em **exercícios práticos estruturados** (labs, CTFs, simulações) para garantir conhecimento aplicável em contexto real.
+Participar em exercícios práticos estruturados (labs, CTFs, simulações) para garantir conhecimento aplicável em contexto real.
 
 **User Stories:**
 - [US-04: Exercícios práticos e simulações](/sbd-toe/sbd-manual/formacao-onboarding/aplicacao-lifecycle#us-04---exercícios-práticos-e-simulações) - Consolidar conhecimento através da prática

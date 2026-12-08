@@ -13,7 +13,7 @@ sidebar_position: 14
 
 Esta política define os requisitos para a **seleção, curadoria, versionamento e revisão periódica de guidelines de desenvolvimento seguro** aplicáveis às stacks tecnológicas utilizadas pela organização.
 
-Guidelines de desenvolvimento seguro não são documentos estáticos de boas práticas - são mecanismos vivos de governação técnica. Quando bem curadas e operacionalizadas como configurações de linters e rulesets SAST, reduzem a dependência de decisões ad-hoc, asseguram consistência entre equipas e tornam a conformidade verificável de forma automatizada.
+As guidelines de desenvolvimento seguro são um mecanismo de governação técnica que se mantém atualizado. Quando bem curadas e operacionalizadas como configurações de linters e rulesets SAST, reduzem a dependência de decisões ad-hoc e tornam a conformidade verificável de forma automatizada, com o mesmo critério em todas as equipas.
 
 O objetivo desta política é garantir que:
 
@@ -43,7 +43,7 @@ As guidelines organizacionais devem ser derivadas de fontes técnicas reconhecid
 | Rulesets upstream de ferramentas SAST | Semgrep, CodeQL, SonarQube, Bandit, ESLint Security, etc. |
 | Benchmarks do fabricante | Guidelines de segurança da linguagem ou framework (ex: Go security, Python security model) |
 
-O tailoring organizacional a partir destas fontes deve ser explicitamente documentado - indicando quais regras foram adotadas sem alteração, quais foram apertadas, quais foram desativadas e com que justificação.
+O tailoring organizacional a partir destas fontes deve ser documentado explicitamente, indicando quais regras foram adotadas sem alteração, quais foram apertadas, quais foram desativadas e com que justificação.
 
 ---
 
@@ -66,27 +66,27 @@ Cada guideline publicada deve ter, no mínimo:
 
 As guidelines devem ser convertidas em configurações de ferramentas sempre que o ecossistema o permita:
 
-| Objetivo | Ferramentas de referência |
+| Objetivo | Tipo de ferramenta (exemplos) |
 |---|---|
-| Análise estática de segurança (SAST) | Semgrep, CodeQL, Bandit, Brakeman, SpotBugs, ESLint Security |
-| Linters de qualidade e segurança | ESLint, Pylint, Flake8, golangci-lint, ktlint, Checkstyle |
-| Verificação de padrões perigosos | Semgrep com rulesets customizados, grep-based rules |
-| Secret detection | TruffleHog, Gitleaks, detect-secrets |
+| Análise estática de segurança (SAST) | Analisador estático com regras de segurança para cada linguagem (por exemplo, Semgrep, CodeQL, Bandit, Brakeman, SpotBugs) |
+| Linters de qualidade e segurança | Linter da linguagem com as regras de segurança ativas (por exemplo, ESLint, Pylint, Flake8, golangci-lint, ktlint, Checkstyle) |
+| Verificação de padrões perigosos | Regras próprias da organização no analisador estático, ou regras de pesquisa de padrões |
+| Secret detection | Detector de segredos no código e no histórico (por exemplo, TruffleHog, Gitleaks, detect-secrets) |
 
 As configurações resultantes devem ser:
 
 - [ ] Versionadas no repositório central de configurações da organização
 - [ ] Reutilizáveis por projetos (por referência, não por cópia)
-- [ ] Aplicadas automaticamente pelo pipeline CI - não dependentes de configuração local do developer
+- [ ] Aplicadas automaticamente pelo pipeline CI, sem depender da configuração local do developer
 
 ### 5.1 Proporcionalidade {#51-proporcionalidade}
 
 | Requisito | L1 | L2 | L3 |
 |---|---|---|---|
-| Guidelines documentadas por stack | Regras upstream *default*, aprovadas e revistas dentro do período de validade | Curadas com tailoring documentado | Curadas + policy-as-code |
+| Guidelines documentadas por stack | Regras upstream *default*, aprovadas e revistas dentro do período de validade; se houver tailoring, documentado (`DEV-002`) | Curadas com tailoring documentado | Curadas + policy-as-code |
 | Operacionalização como configuração de ferramenta | Obrigatório | Obrigatório | Obrigatório |
 | Configuração centralizada e reutilizável | Recomendado | Obrigatório | Obrigatório |
-| Desvios à guideline registados por projeto | Opcional | Obrigatório | Obrigatório |
+| Desvios à guideline registados por projeto | Obrigatório (forma simples, Política 05 §5.2) | Obrigatório | Obrigatório |
 
 ---
 
@@ -112,7 +112,7 @@ Para além da cadência regular, a guideline de uma stack deve ser revista sempr
 Cada nova versão de uma guideline deve seguir o processo:
 
 1. Atualização do documento e configurações de ferramentas pelo curador designado
-2. Revisão por AppSec Engineer (obrigatório L2/L3)
+2. Revisão e aprovação por AppSec Engineer (obrigatório em todos os níveis, `DEV-001`)
 3. Revisão por Arquitetos de Software (obrigatório L2/L3)
 4. Publicação de release/tag versionada no repositório central
 5. Comunicação às equipas com registo de alterações (changelog)
@@ -125,7 +125,7 @@ Projetos individuais podem desativar regras recomendadas, mas não regras obriga
 
 - [ ] Regra desativada identificada (ex: `semgrep-rule-id`)
 - [ ] Justificação técnica documentada (ex: falso positivo sistemático no contexto do projeto)
-- [ ] Aprovação por AppSec Engineer em L2/L3
+- [ ] Aprovação pela alçada da [Política 05 §6](/sbd-toe/assets/policies/policy-gestao-excecoes#6-alçadas-de-aprovação-por-nível-e-severidade)
 - [ ] Registo em ficheiro de configuração do projeto com comentário explícito (não apenas supressão inline)
 
 :::warning
@@ -148,7 +148,7 @@ Supressões inline sem referência a registo de desvio aprovado (ex: `# noqa`, `
 
 ## 9. Revisão e auditoria desta política {#9-revisão-e-auditoria-desta-política}
 
-Esta política deve ser **revista anualmente** ou após qualquer um dos seguintes eventos:
+Esta política deve ser revista anualmente ou após qualquer um dos seguintes eventos:
 
 - Incidente com origem em padrão de código não coberto por guidelines existentes
 - Adoção de nova stack tecnológica pela organização

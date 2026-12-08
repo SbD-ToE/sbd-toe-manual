@@ -7,7 +7,7 @@ tags: [taxonomia, rastreabilidade, requisitos, domínios, ALM]
 
 # Taxonomia e Rastreabilidade de Requisitos de Segurança
 
-O SbD-ToE opera com **dois sistemas de identificação complementares**, cada um com propósito distinto. Compreender a diferença e a relação entre ambos é condição para implementar rastreabilidade efectiva - sem ela, o catálogo de requisitos fica desligado do trabalho real de desenvolvimento.
+O SbD-ToE opera com dois sistemas de identificação complementares, cada um com propósito distinto. Compreender a diferença e a relação entre ambos é condição para implementar rastreabilidade efectiva - sem ela, o catálogo de requisitos fica desligado do trabalho real de desenvolvimento.
 
 ---
 
@@ -15,7 +15,7 @@ O SbD-ToE opera com **dois sistemas de identificação complementares**, cada um
 
 ### ID canónico (catálogo SbD-ToE) {#id-canónico-catálogo-sbd-toe}
 
-O catálogo de requisitos do Cap. 02 atribui a cada requisito um **identificador canónico estável**:
+O catálogo de requisitos do Cap. 02 atribui a cada requisito um identificador canónico estável:
 
 ```
 CATEGORIA-NNN
@@ -26,15 +26,15 @@ CATEGORIA-NNN
 | `CATEGORIA` | 2–3 letras maiúsculas, identifica o domínio de segurança | `AUT`, `LOG`, `VAL` |
 | `NNN` | Número sequencial de 3 dígitos | `001`, `003`, `012` |
 
-**Exemplos:** `AUT-001` (MFA obrigatório), `LOG-003` (protecção de integridade de logs), `VAL-002` (validação de parâmetros de entrada)
+**Exemplos:** `AUT-001` (MFA obrigatório), `LOG-003` (protecção de integridade de logs), `VAL-002` (uso de *whitelists* em vez de *blacklists*)
 
-Este ID é a **referência normativa permanente** - identifica o requisito no manual, nos cross-checks regulatórios, nas matrizes de controlo e em documentação de arquitectura. É independente de qualquer projecto específico.
+Este ID é a referência normativa permanente - identifica o requisito no manual, nos cross-checks regulatórios, nas matrizes de controlo e em documentação de arquitectura. É independente de qualquer projecto específico.
 
 ---
 
 ### Tag operacional (instanciação por projecto) {#tag-operacional-instanciação-por-projecto}
 
-Quando um requisito canónico é adoptado por um projecto concreto, é **instanciado** com o contexto desse projecto - nomeadamente o nível de risco - originando uma tag operacional rastreável:
+Quando um requisito canónico é adoptado por um projecto concreto, é instanciado com o contexto desse projecto - nomeadamente o nível de risco - originando uma tag operacional rastreável:
 
 ```
 SEC-Lx-DOMINIO-CODIGO
@@ -55,18 +55,19 @@ Esta tag é o identificador usado nos artefactos de ciclo de vida do projecto - 
 
 ## 2) A relação entre os dois sistemas {#2-a-relação-entre-os-dois-sistemas}
 
-O ID canónico é a **fonte**; a tag operacional é a **instância contextualizada**. O fluxo é sempre descendente:
+O ID canónico é a fonte; a tag operacional é a instância contextualizada. O fluxo é sempre descendente:
 
 ```
 Catálogo SbD-ToE          Projecto concreto
 ─────────────────          ────────────────────────────────
 AUT-001                →   SEC-L2-AUT-MFA   (aplicação pública, risco L2)
-AUT-001                →   SEC-L1-AUT-MFA   (ferramenta interna, risco L1)
+AUT-003                →   SEC-L2-AUT-BRUTE (aplicação pública, risco L2)
+AUT-003                →   SEC-L1-AUT-BRUTE (ferramenta interna, risco L1)
 LOG-003                →   SEC-L2-LOG-INTEG
-VAL-002                →   SEC-L3-VAL-SQLI  (app com dados regulados, risco L3)
+VAL-004                →   SEC-L3-VAL-SQLI  (app com dados regulados, risco L3)
 ```
 
-O mesmo requisito canónico pode originar tags distintas em projectos diferentes, reflectindo contextos de risco diferentes. Isto é intencional: **a proporcionalidade é uma propriedade do projecto, não do requisito**.
+O mesmo requisito canónico pode originar tags distintas em projectos diferentes, porque o `Lx` da tag é o nível da aplicação. A exigência que resulta para cada projecto vem de cruzar esse nível com a coluna do requisito no catálogo: um requisito «✔» em L1 aplica-se em qualquer aplicação, e um requisito «-» em L1 só se aplica a partir do nível em que o catálogo o marca.
 
 Mais importante: a rastreabilidade não termina na tag operacional. A tag é o identificador visível do projecto, mas a cadeia mínima esperada deve continuar para montante e para jusante:
 
@@ -88,6 +89,7 @@ Sem esta cadeia, o requisito fica “presente” no projecto mas deixa de ser go
 | `LOG` | Registo, auditoria e monitorização |
 | `SES` | Sessões e gestão de estado |
 | `VAL` | Validação e sanitização de dados |
+| `FIL` | Tratamento de ficheiros |
 | `ERR` | Gestão de erros e mensagens |
 | `CFG` | Configuração segura e gestão de parâmetros |
 | `API` | Segurança de APIs e serviços externos |
@@ -96,6 +98,7 @@ Sem esta cadeia, o requisito fica “presente” no projecto mas deixa de ser go
 | `DST` | Distribuição de artefactos |
 | `IDE` | Ferramentas e ambientes de desenvolvimento |
 | `ENC` | Dados sensíveis e criptografia |
+| `PRI` | Dados pessoais (engenharia) |
 
 ---
 
@@ -116,11 +119,11 @@ A presença do ID canónico em relatórios e evidências é o que permite ligar 
 
 ## 5) Verificação e manutenção {#5-verificação-e-manutenção}
 
-As tags operacionais devem ser **validadas periodicamente** contra:
+As tags operacionais devem ser validadas periodicamente contra:
 - O [catálogo canónico](./catalogo-requisitos) - para garantir que os IDs referenciados existem e estão actualizados;
-- A [matriz de controlos por risco](./matriz-controlos-por-risco) - para confirmar que o nível `Lx` da tag é coerente com a classificação actual da aplicação.
+- A coluna do nível no catálogo ([aplicação de requisitos por nível de risco](./matriz-controlos-por-risco)) - para confirmar que o nível `Lx` da tag é coerente com a classificação actual da aplicação.
 
-Sempre que exista alteração material de risco, arquitetura, integração, dados tratados ou forma de validação, esta verificação deve ser tratada como **evento de revisão do requisito**. Nesses casos, a organização deve confirmar se:
+Sempre que exista alteração material de risco, arquitetura, integração, dados tratados ou forma de validação, esta verificação deve ser tratada como evento de revisão do requisito. Nesses casos, a organização deve confirmar se:
 
 - o requisito continua aplicável tal como está;
 - a tag operacional continua coerente com o nível `Lx` do projecto;

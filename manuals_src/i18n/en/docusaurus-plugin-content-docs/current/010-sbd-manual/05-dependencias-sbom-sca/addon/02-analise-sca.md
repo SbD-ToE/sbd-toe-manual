@@ -6,31 +6,29 @@ tags: [dependencias, sbom, sca, supply-chain]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/05-dependencias-sbom-sca/addon/02-analise-sca.md
-  source_sha256: 7242e429e3e38a9d30a64094f919516cb69c128fa01d238f3983cce3de5d83c4
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
-  target_sha256: 735f4aa6791f3488861fde22d0a31138b09209abd3cdff0903e992cb938e0c51
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
+  source_sha256: 0ee55d5e44d99fbccf7e677a0c8d9341369e4a70e687acda1f999b4e663b9c2b
+  source_commit: faeb8a1a6b24265468ba8aaad1a93acf6565cd3d
+  target_sha256: 8616dc3139ecf0e6ee16accfa6bb9130187257ad96728d68b1249f0e78cf2161
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [cycle_iteration, framework_source_corpus, lifecycle_phase, sbdtoe_sbd, traceability, verificacao_check, verification_taxonomy]
   glossary_sha256: 4f783b58351228abe406e014b9135874758d03a9346fe70bd3fbdebcb8f4f27d
-  translated_at: 2026-09-26T08:45:22Z
-  stamped_at: 2026-09-26T18:33:46Z
+  translated_at: 2026-12-08T12:45:46Z
+  stamped_at: 2026-12-08T12:45:46Z
   reviewed_by: null
 ---
 
 # Vulnerability Analysis of Dependencies (SCA)
 
-## 🌟 Objective {#-objetivo}
+## Objective {#-objetivo}
 
 Ensure that all external dependencies (direct and transitive) are analysed automatically and on a recurring basis for **known vulnerabilities**, with traceability between:
 
 - Component identified in the SBOM
 - Associated vulnerability (CVE)
 - Affected artefact and version
-- Fix, exception or mitigation task
-
-> The SCA process is essential to reduce the risk associated with reusing third-party libraries and packages.
+- Remediation task, exception or mitigation
 
 ---
 
@@ -55,8 +53,6 @@ Ensure that all external dependencies (direct and transitive) are analysed autom
 | **Trivy**      | Apps, containers, IaC          | SCA + SAST + secret scanning               |
 | **OWASP DC**   | Java/Maven/Gradle              | OWASP Dependency-Check, well supported      |
 | **OSV-Scanner**| Node, Go, Rust, Python         | Uses the OSV.dev database, integrates with GitHub       |
-
-> 💡 Syft + Grype is a particularly effective combination for modern pipelines.
 
 ---
 
@@ -89,13 +85,13 @@ Ensure that all external dependencies (direct and transitive) are analysed autom
 
 Findings must be triaged on the basis of:
 
-- **Severity**: CVSS > 7.0 = Critical
+- **Severity**: scale of [Policy 19 §4.3](/sbd-toe/assets/policies/policy-estrategia-testes#43-slas-de-triagem-e-resolução): Critical = CVSS ≥ 9.0; High = CVSS 7.0–8.9; Medium = 4.0–6.9
 - **Exposure**: Is the application public? Is the affected function reachable?
 - **Impact**: Are sensitive data or critical actions involved?
 - **Alternative mitigation**: Is there a documented compensating control?
 - **Fix available?**: Does a fixed version exist?
 
-> Findings with no plausible exploitation **must not be ignored**, but classified as "accepted" on the basis of justified risk.
+> A finding with no plausible exploitation is classified as "accepted", on the basis of a justified risk, and is recorded.
 
 ---
 
@@ -116,10 +112,7 @@ Findings must be triaged on the basis of:
 
 | Document                   | Link with SCA                                |
 |-----------------------------|-----------------------------------------------|
-| `01-inventario-sbom.md`     | Source of the components to analyse               |
-| `04-integracao-ci-cd.md`    | Automated execution in the pipeline              |
-| `08-rastreabilidade-vulnerabilidades.md` | Mapping between finding, action and release |
+| [`01-inventario-sbom.md`](./inventario-sbom) | Source of the components to analyse               |
+| [`04-integracao-ci-cd.md`](./integracao-ci-cd) | Automated execution in the pipeline              |
+| [`08-rastreabilidade-vulnerabilidades.md`](./rastreabilidade-vulnerabilidades) | Mapping between finding, action and release |
 
----
-
-> 🔎 SCA analysis must be **documented, automated and prioritised**, integrating with backlog tools, code repositories and release artefacts.

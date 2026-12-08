@@ -9,12 +9,12 @@ tags: [cicd, gates, políticas, risco, segurança, validações]
 
 # Políticas e gates por nível de aplicação
 
-Nem todas as aplicações requerem o mesmo nível de segurança, mas **todas devem obedecer a políticas claras**, proporcionais ao seu risco. Esta prática define a aplicação automatizada de **políticas, gates e controlos por nível de aplicação**, garantindo que:
+Nem todas as aplicações requerem o mesmo nível de segurança, mas todas devem obedecer a políticas claras, proporcionais ao seu risco. Esta prática define a aplicação automatizada de políticas, gates e controlos por nível de aplicação, garantindo que:
 
 - A criticidade dita o rigor dos mecanismos de controlo;
 - O bypass só é possível mediante justificação formal e auditável.
 
-> A ausência de política clara leva inevitavelmente a pipelines inconsistentes e permissivos.
+> Sem política clara, os pipelines tornam-se inconsistentes e permissivos.
 
 ---
 
@@ -55,12 +55,12 @@ Nem todas as aplicações requerem o mesmo nível de segurança, mas **todas dev
 | Nível | Requisitos de política                                     | Critérios de bloqueio                                   |
 |-------|-------------------------------------------------------------|----------------------------------------------------------|
 | **L1** | Regras básicas: build clean, SAST e SCA, SBOM básico por build, scan de imagens quando existam containers | Findings High/Critical de SAST e SCA bloqueiam; scan de imagens bloqueia Critical |
-| **L2** | Findings validados; cobertura mínima; segredos verificados; SBOM completo e assinado | Findings de severidade alta impedem promoção             |
-| **L3** | Gates completos: SAST, DAST, IaC, SBOM, proveniência        | Só avança com aprovação formal de segurança (em apetite AP3, a dos critérios de promoção; [«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-regras)) |
+| **L2** | Findings validados; cobertura mínima; segredos verificados; SBOM completo e assinado; DAST em staging | Findings High/Critical (SAST, SCA, imagens, DAST em staging) impedem promoção |
+| **L3** | Gates completos: SAST, DAST, IaC, SBOM, proveniência        | Findings Medium+ de SAST, SCA e imagens bloqueiam (Política 17 §4.1); só avança com aprovação formal de segurança (em apetite AP3, a dos critérios de promoção; [«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-regras)) |
 
 ---
 
-## 📌 Exemplos práticos {#-exemplos-práticos}
+## 📝 Exemplos práticos {#-exemplos-práticos}
 
 - **GitHub Actions**  
   - Workflows condicionais com `.risk-level.yml`;  

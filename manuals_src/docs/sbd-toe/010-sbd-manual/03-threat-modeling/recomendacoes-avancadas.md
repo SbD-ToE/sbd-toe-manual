@@ -10,8 +10,7 @@ sidebar_position: 30
 
 Este anexo apresenta práticas **facultativas** destinadas a organizações com maior maturidade, obrigações normativas exigentes (ex.: NIS2, DORA, ISO 27034, IEC 62443) ou equipas com processos de engenharia de segurança já consolidados.
 
-> Estas práticas **não substituem** as prescrições basilares do Capítulo 3.  
-> São extensões opcionais que **reforçam governança, rastreabilidade e evidência**, contribuindo para níveis superiores de maturidade (ex.: OWASP SAMM / OWASP DSOMM), quando adotadas.
+> Estas práticas complementam as prescrições basilares do Capítulo 3, sem as substituir. São extensões opcionais que reforçam a governação, a rastreabilidade e a evidência e, quando adotadas, contribuem para níveis superiores de maturidade (ex.: OWASP SAMM / OWASP DSOMM).
 
 ---
 
@@ -64,16 +63,14 @@ Em vez de percentagens rígidas, usar **critérios determinísticos baseados em 
 ### 3.1 Critérios mínimos (por nível L1–L3) {#31-critérios-mínimos-por-nível-l1l3}
 
 - **L1 (baixo risco)**
-  - Threat Model existente **ou** justificativa de não aplicabilidade aprovada.
+  - Threat Model existente **ou** justificação de não aplicabilidade aprovada.
   - Nenhuma ameaça “Alta” em estado “Sem decisão”.
   - Exceções permitidas com registo simples e prazo de revisão.
 
 - **L2 (médio risco)**
   - Threat Model **aprovado** (baseline + revisões) para a versão/arquitetura a libertar.
-  - Todas as ameaças “Alta”:
-    - com decisão explícita (mitigar/aceitar/transferir/rejeitar com justificação),
-    - com *owner*,
-    - com evidência de mitigação ou aceitação formal.
+  - Todas as ameaças identificadas com disposição explícita (mitigada, aceite, transferida ou excluída, com justificação) e com *owner*, como exige o `THR-004`.
+  - As ameaças “Alta” com evidência de mitigação ou aceitação formal.
   - Exceções com *sunset* e mitigação compensatória quando aplicável.
 
 - **L3 (alto risco)**
@@ -97,8 +94,8 @@ O *gate* deve produzir evidência verificável:
 **Relação com frameworks**
 | Referência | Domínio | Benefício |
 |---|---|---|
-| SSDF (RV) | Risk Validation | Governação objetiva antes de produção |
-| OWASP SAMM (Verification) | Quality & Release Gating | Critérios *go/no-go* baseados em evidência |
+| SSDF (PO.4) | Critérios para verificações de segurança do software | Governação objetiva antes de produção |
+| OWASP SAMM (Verification) | Verificação baseada em evidência | Critérios *go/no-go* baseados em evidência |
 | OWASP DSOMM (Measurement/Metrics) | Continuous Improvement | Métricas auditáveis e acionáveis |
 
 ---
@@ -126,9 +123,6 @@ Os *dashboards* devem ser:
 
 ## ✅ Considerações finais {#-considerações-finais}
 
-Estas práticas elevam maturidade e disciplina operacional quando:
-- existe exigência regulatória/certificação;
-- há múltiplas equipas/projetos e necessidade de normalização;
-- se pretende controlo sistemático de risco com evidência auditável.
+Estas práticas justificam-se quando há exigência regulatória ou de certificação, quando várias equipas e projetos precisam de um processo normalizado, ou quando a organização pretende um controlo sistemático do risco com evidência auditável.
 
-> 📌 Este anexo complementa o `15-aplicacao-lifecycle.md` do capítulo, que define as práticas basilares obrigatórias e a integração no SSDLC.
+> 📌 Este anexo complementa a [aplicação no ciclo de vida](./aplicacao-lifecycle) do capítulo, que define as práticas basilares obrigatórias e a integração no SSDLC.

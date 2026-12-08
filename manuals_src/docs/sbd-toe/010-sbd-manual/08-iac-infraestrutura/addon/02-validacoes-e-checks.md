@@ -8,20 +8,19 @@ tags: [planeamento, controlo, iac, segurança, validação, governação]
 
 # Validações Automáticas e Controlo de Qualidade no Projeto IaC
 
-## 🌟 Objetivo {#-objetivo}
+## 🎯 Objetivo {#-objetivo}
 
-Garantir que **todas as alterações em projetos de Infraestrutura como Código (IaC)** são tratadas como **entrada não confiável**, sujeitas a **validações automáticas bloqueantes**, e acompanhadas de **evidência auditável** antes de qualquer aplicação em ambiente real.
+Garantir que todas as alterações em projetos de Infraestrutura como Código (IaC) são tratadas como entrada não confiável, sujeitas a validações automáticas bloqueantes, e acompanhadas de evidência auditável antes de qualquer aplicação em ambiente real.
 
-Este ficheiro estabelece o **mínimo técnico obrigatório** para assegurar que o projeto IaC:
+Este ficheiro estabelece o mínimo técnico obrigatório para assegurar que o projeto IaC:
 
-- é **correto** (sintaxe e estrutura);
-- é **seguro** (configuração, permissões, exposição);
-- é **compreendido** (impacto real do `plan`);
-- é **auditável** (evidência ligada à decisão e execução);
-- não degrada controlo quando suportado por **automação ou ferramentas assistidas**.
+- é correto (sintaxe e estrutura);
+- é seguro (configuração, permissões, exposição);
+- é compreendido (impacto real do `plan`);
+- é auditável (evidência ligada à decisão e execução);
+- não degrada controlo quando suportado por automação ou ferramentas assistidas.
 
-> No modelo SbD-ToE, a validação automatizada é um **mecanismo de controlo**, não uma otimização opcional.  
-> Sem validação bloqueante e evidência mínima, não existe governação efetiva de IaC.
+> No modelo SbD-ToE, a validação automatizada é um mecanismo de controlo obrigatório: sem validação bloqueante e evidência mínima, a governação de IaC não é efetiva.
 
 ---
 
@@ -35,14 +34,12 @@ Em contexto moderno de engenharia, alterações de IaC podem ser produzidas por:
 - geradores,
 - mecanismos assistidos ou automatizados.
 
-**Prescrição fundamental:**  
-👉 **A origem da alteração nunca é uma garantia de segurança.**  
-👉 **Todo o IaC proposto é tratado como entrada não confiável**, com reforço adicional quando a alteração é produzida ou modificada por mecanismos automatizados.
+**Prescrição fundamental:** a origem da alteração nunca é uma garantia de segurança. Todo o IaC proposto é tratado como entrada não confiável, com reforço adicional quando a alteração é produzida ou modificada por mecanismos automatizados.
 
 Consequentemente:
 - nenhuma alteração pode chegar a `apply` sem validação bloqueante;
-- a validação deve incidir sobre **efeitos reais**, não apenas sobre forma;
-- a decisão de executar deve ser **explícita, rastreável e evidenciada**.
+- a validação deve incidir sobre os efeitos reais, além da forma;
+- a decisão de executar deve ser explícita, rastreável e evidenciada.
 
 Este princípio é operacionalizado por validações técnicas e gates definidos neste documento.
 
@@ -50,15 +47,15 @@ Este princípio é operacionalizado por validações técnicas e gates definidos
 
 ## 📌 O que deve ser feito (prescrição mínima) {#-o-que-deve-ser-feito-prescrição-mínima}
 
-A organização **deve garantir**, no mínimo:
+A organização deve garantir, no mínimo:
 
-1. Execução de **linters e validadores sintáticos** (ex.: `terraform validate`, `tflint`);
-2. Aplicação de **scanners de segurança específicos para IaC**;
-3. Validação de **conformidade com políticas internas** (naming, tagging, permissões, módulos);
-4. Integração de **todas as validações no pipeline CI/CD**, com **falha obrigatória**;
-5. Geração e validação de **`terraform plan` (ou equivalente)** antes de qualquer `apply`;
+1. Execução de linters e validadores sintáticos (ex.: `terraform validate`, `tflint`);
+2. Aplicação de scanners de segurança específicos para IaC;
+3. Validação de conformidade com políticas internas (naming, tagging, permissões, módulos);
+4. Integração de todas as validações no pipeline CI/CD, com falha obrigatória;
+5. Geração e validação de `terraform plan` (ou equivalente) antes de qualquer `apply`;
 6. **Validação semântica do impacto real** do `plan`;
-7. Bloqueio automático quando **requisitos críticos não são cumpridos**;
+7. Bloqueio automático quando requisitos críticos não são cumpridos;
 8. **Armazenamento e correlação de evidência mínima** (plan + relatórios + aprovação).
 
 ---
@@ -86,13 +83,13 @@ A organização **deve garantir**, no mínimo:
 | Pipeline | Gates obrigatórios em PR/MR e pré-`apply` |
 | Local | Pre-commit hooks obrigatórios |
 
-> As ferramentas são **meios**; o requisito é o **efeito verificável**.
+> As ferramentas são meios; o requisito é o efeito verificável.
 
 ---
 
 ## 🔍 Validação semântica do `plan` (obrigatória quando aplicável) {#-validação-semântica-do-plan-obrigatória-quando-aplicável}
 
-Para além da sintaxe, deve ser avaliado o **impacto real do `plan`**, incluindo:
+Para além da sintaxe, deve ser avaliado o impacto real do `plan`, incluindo:
 
 - criação, alteração ou destruição de recursos por ambiente;
 - expansão de permissões (ex.: IAM, roles, wildcards);
@@ -101,8 +98,7 @@ Para além da sintaxe, deve ser avaliado o **impacto real do `plan`**, incluindo
 - alterações indiretas por módulos, providers ou dependências;
 - *diffs* inesperados ou não explicados.
 
-**Prescrição:**  
-👉 A validação semântica **deve funcionar como gate bloqueante**, não como aviso informativo.
+**Prescrição:** a validação semântica deve funcionar como gate bloqueante, e não como aviso informativo.
 
 ---
 
@@ -115,10 +111,10 @@ Para que a validação seja auditável, a organização deve garantir:
   - commit hash,
   - ambiente alvo;
 - relatórios de linters, scanners e policies associados ao mesmo PR/MR;
-- registo explícito de **aprovação antes de `apply`**;
+- registo explícito de aprovação antes de `apply`;
 - retenção dos artefactos proporcional ao risco e obrigações internas.
 
-Sem esta evidência, **não existe prova de controlo**, apenas execução técnica.
+Sem esta evidência, não existe prova de controlo, apenas execução técnica.
 
 ---
 
@@ -176,4 +172,4 @@ Sem esta evidência, **não existe prova de controlo**, apenas execução técni
 
 ---
 
-> ⚠️ A ausência de validações automáticas bloqueantes e de evidência mínima transforma IaC num **canal privilegiado de risco sistémico**, comprometendo segurança, auditoria e governação.
+> ⚠️ Sem validações automáticas bloqueantes e evidência mínima, o IaC torna-se um canal privilegiado de risco sistémico para a segurança, a auditoria e a governação.

@@ -7,16 +7,16 @@ tags: [kpi, metricas, CLA, classificacao, risco, L1, L2, L3]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/01-classificacao-aplicacoes/addon/12-kpis-metricas.md
-  source_sha256: 0187f5fc3cdd89d2ae2f8d90ea17b10055f1910ab4323d856638f176f3b54c10
-  source_commit: 0866ff96fdef02aa75e70c17c9ea0a919e437310
-  target_sha256: 4f96eed02ebc0d982792168c8aed06351c03ec5353398e771b4a959e4934ead7
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
-  glossary_keys: [alcada, avaliacao, cycle_iteration, framework_source_corpus, mapping, maturity, mcp_reading_programa, programme_line, risk_level, sbdtoe_sbd, transversal, validation_evaluation]
-  glossary_sha256: 2fe8d5701f753a5b9b2f04099afefdc180cb1e7c8d2b2ebe1c83c693855ab7b5
-  translated_at: 2026-09-26T12:48:40Z
-  stamped_at: 2026-09-26T18:32:51Z
+  source_sha256: 84011455eb7e42dc51abf72c0246abbf94bbb0b178d674340e281379f8e38395
+  source_commit: 256f441240c3cf9fd9940af614a2f6c31f68c120
+  target_sha256: 224f6b5943caae2c7799549873e7d7461602e524ba689a1edc45cfbda675fbe2
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
+  glossary_keys: [alcada, avaliacao, cycle_iteration, framework_source_corpus, mapping, maturity, mcp_reading_programa, programme_line, requirement_runtime, risk_level, sbdtoe_sbd, transversal, validation_evaluation]
+  glossary_sha256: 39d8072a3d7a0e008e3ae3829e8b925d6f8caa8ff3161b3458c1d7f5721534bf
+  translated_at: 2026-12-08T12:44:55Z
+  stamped_at: 2026-12-08T12:44:55Z
   reviewed_by: null
 ---
 
@@ -26,17 +26,17 @@ translation:
 
 ## Scope and purpose {#âmbito-e-propósito}
 
-The indicators in this domain assess the **quality, coverage and currency of the application risk classification process**. Classification is the starting point of the entire SbD-ToE model: without a correct classification, the requirements applied are the wrong ones, exceptions carry inadequate approval authority, and controls are not proportional to the real risk.
+The indicators in this domain assess the quality, coverage and currency of the application risk classification process. Classification is the starting point of the entire SbD-ToE model: without a correct classification, the requirements applied are the wrong ones, exceptions carry inadequate approval authority, and controls are not proportional to the real risk.
 
-Classification is not a one-off event - it is a continuous process that must reflect architectural, regulatory or functional changes. A system classified as L1 that has evolved to process large-scale personal data and was never reclassified is not an L1 system: it is an L3 system with L1 controls.
+Classification is a continuous process that must reflect architectural, regulatory or functional changes. A system classified as L1 that has come to process personal data at large scale without being reclassified ends up, in practice, with L1 controls on an L3 risk.
 
-The CLA indicators feed the cross-cutting dimensions **T-01 (Control coverage)** and **T-06 (SbD-ToE maturity)**.
+The CLA indicators feed the cross-cutting dimensions T-01 (Control coverage) and T-06 (SbD-ToE maturity).
 
 ---
 
 ## Denominator and portfolio foundation {#denominador-e-fundação-de-portfólio}
 
-The CLA indicators are the **origin of the denominator** for all domain KPIs of the SbD-ToE programme. CLA-K01 establishes F-02 - the inventory of applications classified by risk level, which serves as the shared denominator for all chapters. Without a complete and up-to-date CLA-K01, the percentages of the other chapters have no interpretable basis.
+The CLA indicators are the origin of the denominator for all domain KPIs of the SbD-ToE programme. CLA-K01 establishes F-02 - the inventory of applications classified by risk level, which serves as the shared denominator for all chapters. Without a complete and up-to-date CLA-K01, the percentages of the other chapters have no interpretable basis.
 
 The relationship is direct: F-01 (total inventory) and F-02 (classified by level) are absolute metrics that precede any domain percentage. See `kpis-governanca.md` - section "Portfolio foundation".
 
@@ -46,11 +46,11 @@ The relationship is direct: F-01 (total inventory) and F-02 (classified by level
 
 | Symbol | Meaning |
 |---------|-------------|
-| ✔ | Mandatory threshold for this level |
+| Value (e.g. ≥ 90%, = 0) | Mandatory threshold for this level |
 | - | Not applicable or not mandatory at this level |
 | ↓ | Inverse indicator - a lower value indicates better performance |
 
-Thresholds are cumulative: L3 includes all the obligations of L1 and L2.
+Thresholds are cumulative: L3 includes all the obligations of L1 and L2. An indicator that measures a requirement mandatory at the level has a target of 100% (or «= 0» for inverse indicators); a value below 100% would mean accepting non-compliance without a recorded exception.
 
 **Indicator types:**
 
@@ -68,10 +68,10 @@ Thresholds are cumulative: L3 includes all the obligations of L1 and L2.
 | ID | Indicator | Type | L1 | L2 | L3 | Dim. T | Period |
 |----|-----------|:----:|:--:|:--:|:--:|:------:|---------|
 | CLA-K01 | % of portfolio applications with a formal risk classification documented and accessible | Q% | 100% | 100% | 100% | T-01 | Quarterly |
-| CLA-K02 | % of classifications reviewed within the cycle defined per level (L3: quarterly; L2: half-yearly; L1: annual) | Q% | ≥ 90% | ≥ 95% | 100% | T-01 | Per cycle |
-| CLA-K03 | % of applications with a significant change (architecture, data, regulation) whose classification was updated within ≤ 30 days | Q% | ≥ 80% | ≥ 95% | 100% | T-01 | Per event |
-| CLA-K04 | % of L2/L3 system classifications validated by AppSec or GRC (not only the owner's self-assessment) | Q% | - | ≥ 90% | 100% | T-01 | Half-yearly |
-| CLA-K05 | % of applications with residual risk formally documented and accepted by an owner with proportional authority | Q% | - | ≥ 85% | 100% | T-01 | Half-yearly |
+| CLA-K02 | % of classifications reviewed within the cycle defined per level (L3: quarterly; L2: half-yearly; L1: annual) | Q% | 100% | 100% | 100% | T-01 | Per cycle |
+| CLA-K03 | % of applications with a significant change (architecture, data, regulation) whose classification was updated within ≤ 30 days | Q% | 100% | 100% | 100% | T-01 | Per event |
+| CLA-K04 | % of L2/L3 system classifications validated by AppSec or GRC (not only the owner's self-assessment) | Q% | - | 100% | 100% | T-01 | Half-yearly |
+| CLA-K05 | % of applications with residual risk formally documented and accepted by an owner with proportional authority | Q% | 100% (simplified record) | 100% | 100% | T-01 | Half-yearly |
 | CLA-K06 | # of applications classified as L1 without review in the last 12 months and with a significant functional change recorded | Q# ↓ | = 0 | = 0 | = 0 | T-01 | Half-yearly |
 
 ---

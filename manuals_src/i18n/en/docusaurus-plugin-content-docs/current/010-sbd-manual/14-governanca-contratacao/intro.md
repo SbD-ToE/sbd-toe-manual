@@ -7,16 +7,16 @@ sidebar_position: 0
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/14-governanca-contratacao/intro.md
-  source_sha256: 6eacb0e2283482ee354854b5fcecf834a7615185596701f2e5b22a6e0d90fe0a
-  source_commit: 112711064196b71c545672fe3fb3ae412b36575e
-  target_sha256: 648dbd3b8b6f4b22c0eb4375d942c9636cdb00a0b6bc08267814afcdfe74e8f7
+  source_sha256: e9bb8e15a81ed25e1854183cc1fca52b48828259f53027abc7b7389909958690
+  source_commit: 6897d2f454a299174ff80e5de277486f63fbd0da
+  target_sha256: 26e64a0fced278d23edb19ee9285b2e755612cdb1c92667e43182637d5e63fc4
   engine: claude-opus-5-5
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, basilar, chapter_role, como_fazer, cycle_iteration, layer, maturity, papel_suporte, practitioner_manual, role_juridico, role_procurement, sbdtoe_sbd, traceability, transversal, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 3c0c4c7747dcc0c8a833856e0006fd3337b7101e37afda2382220eef7bdd611a
-  translated_at: 2026-09-26T17:58:16Z
-  stamped_at: 2026-09-26T18:36:27Z
+  translated_at: 2026-12-08T12:48:32Z
+  stamped_at: 2026-12-08T12:48:32Z
   reviewed_by: null
 ---
 
@@ -37,15 +37,11 @@ losing the **organisational consistency, authority and resilience** needed for l
 
 # Governance and Contracting
 
-This chapter plays an **exceptional and foundational** role in the SbD-ToE.
-Whereas earlier chapters prescribe *what* must be done at the technical level,
-it is here that it is defined **how those practices become mandatory, visible,
-auditable and governed** at the organisational level.
+The earlier chapters prescribe what must be done at the technical level; this one defines how those practices become mandatory, visible, auditable and governed at the level of the organisation.
 
-This chapter explicitly establishes the **governance and authority model** that frames all the security practices of the SbD-ToE, defining **who decides**, **with what legitimacy**, **under what conditions** and **with what evidence**.
+The chapter establishes the governance and authority model that frames all the security practices of the SbD-ToE: who decides, with what legitimacy, under what conditions and with what evidence.
 
-It provides the structure to **unify the dispersed efforts** of technical teams, ensuring that security is controlled as an organisational responsibility, and introduces formal mechanisms of **exceptions**, **contracting**, **traceability**
-and **measurement**, which turn security from a local exercise into a **system of corporate governance and accountability**, through:
+It provides the structure to bring together the dispersed efforts of technical teams, so that security is controlled as a responsibility of the organisation, and introduces formal mechanisms of exceptions, contracting, traceability and measurement, through:
 
 - Definition of **formal governance models** for security.  
 - An explicit process of **exception management and risk acceptance**, with recording and approval.  
@@ -58,7 +54,7 @@ In highly automated contexts, the organisation must explicitly define which type
 
 Delegating execution to processes or systems is always a conscious, documented and revocable organisational decision.
 
-👉 It is this chapter that makes it possible to answer, objectively and defensibly, the critical question:  
+With this chapter, the organisation can answer, objectively and defensibly, a central question:  
 *“Can the organisation demonstrate, with evidence, what is being done in security by all teams and suppliers?”*
 
 ---
@@ -101,8 +97,7 @@ Effective governance requires clearly defined roles, with proportional authority
 - **Legal + Procurement** → integrates security clauses into contracts.  
 - **GRC / Compliance** → collects evidence, manages metrics and audits.  
 
-👉 Each role exercises authority **derived from the defined governance model**
-and has **associated user stories** in the `aplicacao-lifecycle.md`.
+Each role exercises the authority that the governance model assigns to it and has user stories associated with it in the `aplicacao-lifecycle.md`.
 
 ---
 
@@ -133,18 +128,9 @@ Effective governance requires complete and consistent traceability:
 
 ---
 
-## 🏁 Conclusion {#-conclusão}
+## Conclusion {#-conclusão}
 
-This chapter is the one that **closes and legitimises the SbD-ToE cycle**:
-
-- It turns isolated practices into a **governed and auditable organisational process**.  
-- It gives management **authority, visibility and transparency**.  
-- It makes it possible to **measure real effectiveness** through KPIs.  
-- It explicitly integrates security into **suppliers and contracts**.  
-
-👉 Without this chapter, the SbD-ToE remains limited to local technical practice.  
-👉 With it, it becomes an **explicit, defensible and sustainable
-system of organisational governance**.
+This chapter closes the SbD-ToE cycle at the level of the organisation: team practices become a governed and auditable process, management gains visibility of the state of adoption, effectiveness is measured through KPIs and security is explicitly included in contracts with suppliers. Without it, the SbD-ToE is limited to the technical practice of each team.
 
 ---
 
@@ -155,8 +141,8 @@ system of organisational governance**.
 | [Security Exception Management Policy](/sbd-toe/assets/policies/policy-gestao-excecoes) | Yes | AppSec Engineer + Executive Management | Formal request, approval and deadline flow |
 | [Secure Contracting Policy](/sbd-toe/assets/policies/policy-contratacao-segura) | Yes | Legal + Procurement | SbD-ToE clauses, continuous validation |
 | [Organisational Traceability Policy](/sbd-toe/assets/policies/policy-rastreabilidade-organizacional) | Yes | GRC / Compliance | Centralised register, dashboards |
-| [Secure Contracting Policy — Supplier Audit](/sbd-toe/assets/policies/policy-contratacao-segura) | Recommended | Procurement + AppSec Engineer | Periodic security audits |
-| [Security Governance KPIs Policy](/sbd-toe/assets/policies/policy-kpis-governacao) | Yes | GRC / Compliance + Executive Management | Metrics, reports, objectives |
+| [Secure Contracting Policy — Supplier reassessment (§6)](/sbd-toe/assets/policies/policy-contratacao-segura#6-monitorização-de-conformidade-de-fornecedores-activos) | Yes; formal right to audit at L3 | Procurement + AppSec Engineer | Periodic reassessment and security audits |
+| [Security Governance KPIs Policy](/sbd-toe/assets/policies/policy-kpis-governacao) (Policy 35) | Yes (at L1, basic form: minimum KPIs and annual reporting, `GOV-011`) | GRC / Compliance + Executive Management | Metrics, reports, objectives |
 
 In the printed version, consult the **Manual's Organisational Policies Annex**,
 where these policies are consolidated on a cross-cutting basis.

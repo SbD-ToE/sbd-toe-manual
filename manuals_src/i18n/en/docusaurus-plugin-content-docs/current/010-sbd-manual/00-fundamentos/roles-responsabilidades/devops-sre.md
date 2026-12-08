@@ -8,16 +8,16 @@ sidebar_position: 4
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/00-fundamentos/roles-responsabilidades/devops-sre.md
-  source_sha256: 89b498d7ff6ce5adc8c925d424e1864aa63aec67d8aef7c3757d1d4a7ae6cefc
-  source_commit: 4f2546416206eca7f725f6aa11413bd5cbd8e8b8
-  target_sha256: 5889130e7c0c48a696a2bba59487e4acd224ffe373a8770345305399451b2d95
+  source_sha256: 6766e10c59ee460e5929037be04f7c9d7ef83bf311a31f037ee01a95c81af1dc
+  source_commit: 37adfc9828a049bef2ed6ba6c3da02d82adfacb3
+  target_sha256: dbab2c734a4ed437ce69477ad3a016f9503ebd35a71dc57ea7e6aa1b873ddf2a
   engine: claude-opus-5-5
-  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [avaliacao, chapter_role, deterministic, dora_digital_operational_resilience, framework_source_corpus, provenance, sbdtoe_sbd, slug_threat_modeling, threat, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 1ce65131643e0be4e56099c48d55ad06c2a0a39e64a8127677af165e69fa281b
-  translated_at: 2026-12-07T13:20:27Z
-  stamped_at: 2026-12-07T13:20:27Z
+  translated_at: 2026-12-08T12:44:23Z
+  stamped_at: 2026-12-08T12:44:23Z
   reviewed_by: null
 ---
 
@@ -25,8 +25,7 @@ translation:
 
 ## Overview {#visão-geral}
 
-DevOps/SRE are the **artisans of automation and infrastructure**.  
-They ensure that security is embedded in pipelines and at runtime, not bolted on afterwards. They build **security highways** that verify, validate and block insecure code.
+DevOps / SRE automate delivery and operate the infrastructure. They integrate security into pipelines and runtime from the outset, with checks that validate and block insecure code before it reaches production.
 
 ### Key Responsibilities {#responsabilidades-principais}
 - Integrate security verification into pipelines (Ch. 07)
@@ -35,7 +34,7 @@ They ensure that security is embedded in pipelines and at runtime, not bolted on
 - Maintain continuous monitoring in production (Ch. 12)
 
 ### Organisational Context {#contexto-organizacional}
-They respond directly to the requirements of **DORA** (digital operational resilience) and **NIS2** (appropriate technical measures). They are the bridge between development and secure operations.
+They respond directly to the requirements of DORA (digital operational resilience) and NIS2 (appropriate technical measures). They are the bridge between development and secure operations.
 
 ## Regulatory Framework {#enquadramento-regulatório}
 
@@ -48,13 +47,13 @@ Essential for:
 ## Activities by Chapter {#atividades-por-capítulo}
 
 ### Ch. 01 - Application Classification {#cap-01---classificação-de-aplicações}
-Classify **technical artefacts** (Dockerfile, pipeline, IaC, images) with the same criticality as the application, ensuring that security controls follow the integrity of the delivery.
+Classify technical artefacts (Dockerfile, pipeline, IaC, images) with the same criticality as the application, ensuring that security controls follow the integrity of the delivery.
 
 **User Stories:**
 - [Classification of technical artefacts](/sbd-toe/sbd-manual/classificacao-aplicacoes/aplicacao-lifecycle) - Security traceability across artefacts
 
 ### Ch. 02 - Security Requirements {#cap-02---requisitos-de-segurança}
-Ensure that the **CI/CD pipeline automatically verifies** security requirements (SAST, SCA, DAST, SBOM, signatures), blocking non-compliant merges and releases.
+Ensure that the CI/CD pipeline automatically verifies security requirements (SAST, SCA, DAST, SBOM, signatures), blocking non-compliant merges and releases.
 
 **User Stories:**
 - [US-10: Automatic CI/CD gates for security requirements](/sbd-toe/sbd-manual/requisitos-seguranca/aplicacao-lifecycle#us-10---gates-automáticos-em-cicd-para-requisitos-de-segurança) - Automatic verification of requirements
@@ -62,7 +61,7 @@ Ensure that the **CI/CD pipeline automatically verifies** security requirements 
 - [US-20: Revocation of a compromised artefact](/sbd-toe/sbd-manual/requisitos-seguranca/aplicacao-lifecycle#us-20---revogação-de-artefacto-comprometido) - Compromised version removed and dependants notified (with AppSec Engineer)
 
 ### Ch. 03 - Threat Modelling {#cap-03---threat-modeling}
-Update the **threat model** on significant changes and integrate validation into the pipeline for automatic review.
+Update the threat model on significant changes and integrate validation into the pipeline for automatic review.
 
 **User Stories:**
 - [US-03: Updating the model after a technical change](/sbd-toe/sbd-manual/threat-modeling/aplicacao-lifecycle#us-03---atualização-do-modelo-após-alteração-técnica) - Keep the model up to date
@@ -70,14 +69,14 @@ Update the **threat model** on significant changes and integrate validation into
 - [US-07: Controlled reuse and review of previous models](/sbd-toe/sbd-manual/threat-modeling/aplicacao-lifecycle#us-07---reutilização-controlada-e-revisão-de-modelos-anteriores) - Tools for consistency
 
 ### Ch. 04 - Secure Architecture {#cap-04---arquitetura-segura}
-Validate **architecture controls in the pipeline** (topology, IaC, policies). Implement **environment segregation** (dev, QA, stage, prod) with logical and physical isolation.
+Validate architecture controls in the pipeline (topology, IaC, policies). Implement environment segregation (dev, QA, stage, prod) with logical and physical isolation.
 
 **User Stories:**
 - [US-07: Automatable architectural validation in CI/CD (where applicable)](/sbd-toe/sbd-manual/arquitetura-segura/aplicacao-lifecycle#us-07---validação-arquitetural-automatizável-no-cicd-quando-aplicável) - Ensure automatic compliance
 - [US-17: Environment segmentation and topology-as-code validation (L3)](/sbd-toe/sbd-manual/arquitetura-segura/aplicacao-lifecycle#us-17---segmentação-de-ambientes-e-validação-de-topologia-como-código-l3) - Isolation with minimum permissions
 
 ### Ch. 05 - Dependencies and SBOM {#cap-05---dependências-e-sbom}
-Automate **SBOM generation and management**, integrating dependency vulnerability analysis into the pipeline.
+Automate SBOM generation and management, integrating dependency vulnerability analysis into the pipeline.
 
 **User Stories:**
 - [US-02: SBOM on every build](/sbd-toe/sbd-manual/dependencias-sbom-sca/aplicacao-lifecycle#us-02---sbom-em-cada-build) - Complete traceability of components
@@ -88,7 +87,7 @@ Automate **SBOM generation and management**, integrating dependency vulnerabilit
 - [US-17: Cryptographic dependencies identified and CBOM per version](/sbd-toe/sbd-manual/dependencias-sbom-sca/aplicacao-lifecycle#us-17) - Cryptographic libraries and services identified; CBOM linked to the SBOM from L2
 
 ### Ch. 06 - Secure Development {#cap-06---desenvolvimento-seguro}
-Integrate **linters and SAST into the pipeline** to detect failures early and generate continuous evidence of compliance.
+Integrate linters and SAST into the pipeline to detect failures early and generate continuous evidence of compliance.
 
 **User Stories:**
 - [US-04: Automation in CI/CD (Linters & SAST)](/sbd-toe/sbd-manual/desenvolvimento-seguro/aplicacao-lifecycle#us-04---automatização-em-cicd-linters--sast) - Automatic linters and SAST
@@ -96,7 +95,7 @@ Integrate **linters and SAST into the pipeline** to detect failures early and ge
 - [US-12: Mandatory Local Validations (Pre-commit)](/sbd-toe/sbd-manual/desenvolvimento-seguro/aplicacao-lifecycle#us-12---validações-locais-obrigatórias-pre-commit) - Pre-commit hooks
 
 ### Ch. 07 - Secure CI/CD {#cap-07---cicd-seguro}
-Design **pipelines with scanners, gates and release signatures**, ensuring that only validated artefacts advance from one phase to the next.
+Design pipelines with scanners, gates and release signatures, ensuring that only validated artefacts advance from one phase to the next.
 
 **User Stories:**
 - [US-02: Secure pipeline design (versioning, determinism and review)](/sbd-toe/sbd-manual/cicd-seguro/aplicacao-lifecycle#us-02---design-seguro-dos-pipelines-versionamento-determinismo-e-revisão) - Versioned and auditable pipelines
@@ -107,7 +106,7 @@ Design **pipelines with scanners, gates and release signatures**, ensuring that 
 - [US-24: Agent that changes the pipeline or its own *guardrails*](/sbd-toe/sbd-manual/cicd-seguro/aplicacao-lifecycle#us-24) - Sensitive class: human review; agent without direct write access
 
 ### Ch. 08 - IaC {#cap-08---iac}
-Apply **policy enforcement** in IaC with *policy-as-code*, validating compliance before deployment.
+Apply policy enforcement in IaC with *policy-as-code*, validating compliance before deployment.
 
 **User Stories:**
 - [US-01: Remote backend, locking and traceability](/sbd-toe/sbd-manual/iac-infraestrutura/aplicacao-lifecycle#us-01---backend-remoto-locking-e-rastreabilidade) - Secure state without drift
@@ -124,7 +123,7 @@ Run vulnerability scanners on every build, validate executions against formal po
 
 **User Stories:**
 - [US-02: Automatic validation of image vulnerabilities in the CI/CD pipeline](/sbd-toe/sbd-manual/containers-imagens/aplicacao-lifecycle#us-02---validação-automática-de-vulnerabilidades-em-imagens-no-pipeline-cicd) - SCA with automatic blocking
-- [US-04: Enforcing formal security policies at runtime with OPA/Kyverno](/sbd-toe/sbd-manual/containers-imagens/aplicacao-lifecycle#us-04---aplicação-de-políticas-formais-de-segurança-no-runtime-com-opakyverno) - OPA/Kyverno for validation
+- [US-04: Enforcing formal security policies at runtime through policy-as-code](/sbd-toe/sbd-manual/containers-imagens/aplicacao-lifecycle#us-04---aplicação-de-políticas-formais-de-segurança-no-runtime-com-opakyverno) - OPA/Kyverno for validation
 - [US-06: Generation and Traceability of SBOM in Images](/sbd-toe/sbd-manual/containers-imagens/aplicacao-lifecycle#us-06---geração-e-rastreabilidade-de-sbom-em-imagens) - Versioned SBOM per build
 - [US-07: Registry Governance with Allowlist and Digest-Only](/sbd-toe/sbd-manual/containers-imagens/aplicacao-lifecycle#us-07---governação-de-registries-com-allowlist-e-digest-only) - Allowlist + SHA256 digest
 - [US-08: Management of Secrets Outside the Image with OIDC and Workload Identity](/sbd-toe/sbd-manual/containers-imagens/aplicacao-lifecycle#us-08---gestão-de-segredos-fora-da-imagem-com-oidc-e-workload-identity) - Ephemeral identities
@@ -134,7 +133,7 @@ Run vulnerability scanners on every build, validate executions against formal po
 - [US-12: Ephemeral, Signed and Audited Builders and Runners](/sbd-toe/sbd-manual/containers-imagens/aplicacao-lifecycle#us-12---builders-e-runners-ephemerais-assinados-e-com-auditoria) - Protection of the CI/CD pipeline
 
 ### Ch. 10 - Security Testing {#cap-10---testes-de-segurança}
-Integrate **automatic gates into the pipeline** (SAST/SCA/IAST) with thresholds per Lx. Centralise findings on a unified platform and automate delivery to the teams.
+Integrate automatic gates into the pipeline (SAST/SCA/IAST) with thresholds per Lx. Centralise findings on a unified platform and automate delivery to the teams.
 
 **User Stories:**
 - [US-04: Security gates in CI/CD](/sbd-toe/sbd-manual/testes-seguranca/aplicacao-lifecycle#us-04---gates-de-segurança-no-cicd) - Thresholds per criticality level
@@ -143,7 +142,7 @@ Integrate **automatic gates into the pipeline** (SAST/SCA/IAST) with thresholds 
 - [US-24: Criteria an agent cannot get around](/sbd-toe/sbd-manual/testes-seguranca/aplicacao-lifecycle#us-24) - Detection in the pipeline of altered or weakened tests (with QA)
 
 ### Ch. 11 - Secure Deployment {#cap-11---deploy-seguro}
-Deploy **only signed, versioned artefacts**. Implement fast rollback tested periodically, enable post-deploy monitoring, implement feature flags with metadata, ensure that secrets are never embedded, implement progressive deployment (canary/blue-green).
+Deploy only signed, versioned artefacts. Implement fast rollback tested periodically, enable post-deploy monitoring, implement feature flags with metadata, ensure that secrets are never embedded, implement progressive deployment (canary/blue-green).
 
 **User Stories:**
 - [US-01: Deployment of signed artefacts only](/sbd-toe/sbd-manual/deploy-seguro/aplicacao-lifecycle#us-01---deploy-apenas-de-artefactos-assinados) - Cryptographic integrity
@@ -155,7 +154,7 @@ Deploy **only signed, versioned artefacts**. Implement fast rollback tested peri
 - [US-12: Structured rollback by type (binary, configuration, DB, infra)](/sbd-toe/sbd-manual/deploy-seguro/aplicacao-lifecycle#us-12---rollback-estruturado-por-tipo-binário-configuração-bd-infra) - Tested rollback procedures
 
 ### Ch. 12 - Monitoring and Operations {#cap-12---monitorização-e-operações}
-Configure production environments with **continuous monitoring** and coordinate alert response. Ensure log security and integrity (WORM retention), integrate with the SIEM.
+Configure production environments with continuous monitoring and coordinate alert response. Ensure log security and integrity (WORM retention), integrate with the SIEM.
 
 **User Stories:**
 - [US-06: Classification and Coverage of Monitoring Domains](/sbd-toe/sbd-manual/monitorizacao-operacoes/aplicacao-lifecycle#us-06---classificação-e-cobertura-de-domínios-de-monitorização) - Coverage proportionate to risk

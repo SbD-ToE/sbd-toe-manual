@@ -9,25 +9,25 @@ tags: [tipo:analise, risco-residual, aceitacao, excecao]
 
 # Análise de Risco Residual
 
-O **risco residual** representa o risco que **permanece após a aplicação efetiva dos controlos definidos**, e constitui a base factual para qualquer decisão consciente de aceitação, mitigação adicional ou rejeição.
+O risco residual representa o risco que permanece após a aplicação efetiva dos controlos definidos, e constitui a base factual para qualquer decisão consciente de aceitação, mitigação adicional ou rejeição.
 
-No *Security by Design – Theory of Everything (SbD-ToE)*, o risco residual **não é um valor abstrato**, mas o resultado de uma avaliação contextual que considera:
+No *Security by Design – Theory of Everything (SbD-ToE)*, o risco residual é o resultado de uma avaliação contextual que considera:
 - o nível de criticidade da aplicação (L1–L3),
-- os **atributos do risco**,
-- a **eficácia real dos controlos**,
-- e a **evidência disponível**.
+- os atributos do risco,
+- a eficácia real dos controlos,
+- e a evidência disponível.
 
-Este ficheiro complementa o modelo de classificação e aceitação de risco, introduzindo a lógica de **“antes e depois dos controlos”**, de forma operacional e auditável.
+Este ficheiro complementa o modelo de classificação e aceitação de risco, introduzindo a lógica de “antes e depois dos controlos”, de forma operacional e auditável.
 
 ---
 
 ## 🔢 Definições fundamentais {#-definições-fundamentais}
 
 - **Risco Bruto (inerente)**  
-  Risco identificado **antes da aplicação de controlos**, resultante da combinação de exposição, dados e impacto.
+  Risco identificado antes da aplicação de controlos, resultante da combinação de exposição, dados e impacto.
 
 - **Risco Residual**  
-  Risco remanescente **após a aplicação efetiva dos controlos**, considerando:
+  Risco remanescente após a aplicação efetiva dos controlos, considerando:
   - redução real de impacto,
   - aumento de detetabilidade,
   - melhoria de evidenciabilidade,
@@ -42,16 +42,16 @@ Este ficheiro complementa o modelo de classificação e aceitação de risco, in
 
 ## 🧠 Relação com o modelo E/D/I {#-relação-com-o-modelo-edi}
 
-A análise de risco residual deve ser sempre coerente com a classificação **E/D/I** da aplicação:
+A análise de risco residual deve ser sempre coerente com a classificação E/D/I da aplicação:
 
-- os controlos **não alteram retroativamente a exposição ou os dados tratados**;
+- os controlos não alteram retroativamente a exposição ou os dados tratados;
 - os controlos podem:
   - reduzir impacto,
   - limitar probabilidade de exploração,
   - aumentar deteção,
   - e melhorar evidência.
 
-Sempre que a aplicação de controlos **não altere materialmente os atributos relevantes do risco**, o risco residual **permanece elevado**, mesmo que existam controlos “teóricos”.
+Sempre que a aplicação de controlos não altere materialmente os atributos relevantes do risco, o risco residual permanece elevado, mesmo que existam controlos “teóricos”.
 
 ---
 
@@ -59,13 +59,13 @@ Sempre que a aplicação de controlos **não altere materialmente os atributos r
 
 A avaliação do risco residual deve responder explicitamente às seguintes perguntas:
 
-- Os controlos estão **implementados e ativos**?
-- A sua eficácia é **verificável e evidenciável**?
-- Existe **validação humana efetiva**, quando aplicável?
-- O comportamento residual é **determinístico e reproduzível**?
-- O impacto residual é **compatível com o nível da aplicação**?
+- Os controlos estão implementados e ativos?
+- A sua eficácia é verificável e evidenciável?
+- Existe validação humana efetiva, quando aplicável?
+- O comportamento residual é determinístico e reproduzível?
+- O impacto residual é compatível com o nível da aplicação?
 
-A ausência de resposta positiva a qualquer uma destas questões **impede a aceitação válida do risco**.
+A ausência de resposta positiva a qualquer uma destas questões impede a aceitação válida do risco.
 
 ---
 
@@ -81,20 +81,19 @@ A ausência de resposta positiva a qualquer uma destas questões **impede a acei
 | Detetabilidade              | Baixa               | Alta (alertas, logging)                  |
 | Evidenciabilidade           | Limitada            | Elevada (logs, métricas)                 |
 
-👉 O risco residual é **reduzido**, mas **não eliminado**.  
-A sua aceitação depende do nível da aplicação e da evidência disponível.
+Os controlos reduzem o risco residual sem o eliminar, e a sua aceitação depende do nível da aplicação e da evidência disponível.
 
 ---
 
 ## ⚖️ Papel do risco residual na decisão {#️-papel-do-risco-residual-na-decisão}
 
-O risco residual deve ser comparado com os **limiares de aceitação definidos por nível de aplicação**:
+O risco residual deve ser comparado com os limiares de aceitação definidos por nível de aplicação:
 
-| Nível da Aplicação         | Risco Residual Máximo Aceitável |
+| Nível da Aplicação         | Severidade máxima do risco residual aceitável ([Política 03 §5](/sbd-toe/assets/policies/policy-aceitacao-risco#5-limiares-de-aceitação-por-nível)) |
 |---------------------------|----------------------------------|
-| **L1** (baixa criticidade) | até 9                            |
-| **L2** (média criticidade) | até 6                            |
-| **L3** (alta criticidade)  | até 4                            |
+| **L1** (baixa criticidade) | High, com justificação e compensação |
+| **L2** (média criticidade) | Medium; High pela alçada da Política 03 §7 |
+| **L3** (alta criticidade)  | Medium e High pela alçada da Política 03 §7; Critical não é aceitável |
 
 > 📌 Estes valores **assumem evidência adequada e controlo efetivo**.  
 > Sem evidência suficiente, o risco residual **não pode ser considerado baixo**, independentemente do valor estimado.
@@ -109,13 +108,13 @@ Não é aceitável considerar risco residual como tolerável quando:
 - a decisão depende exclusivamente de confiança implícita em automação ou tooling;
 - os resultados não são reprodutíveis ou verificáveis;
 - existe impacto legal, regulatório ou reputacional significativo;
-- a aplicação é **L3** e o risco residual depende de validação não determinística.
+- a aplicação é L3 e o risco residual depende de validação não determinística.
 
 ---
 
 ## 🔄 Integração com o ciclo de vida e com GRC {#-integração-com-o-ciclo-de-vida-e-com-grc}
 
-- O risco residual deve ser **reavaliado sempre que ocorra alteração relevante**:
+- O risco residual deve ser reavaliado sempre que ocorra alteração relevante:
   - arquitetura,
   - dados,
   - exposição,
@@ -124,7 +123,7 @@ Não é aceitável considerar risco residual como tolerável quando:
   - gates de release,
   - artefactos de revisão de segurança,
   - e sistemas de GRC com thresholds explícitos.
-- O risco residual **não é permanente**: tem prazo, contexto e responsáveis.
+- O risco residual não é permanente: tem prazo, contexto e responsáveis.
 
 ---
 

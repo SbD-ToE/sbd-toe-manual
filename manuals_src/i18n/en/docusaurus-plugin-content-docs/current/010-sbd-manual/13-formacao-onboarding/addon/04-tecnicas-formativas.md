@@ -6,42 +6,34 @@ tags: [formacao, tecnicas, pedagogia, segurança aplicada, exemplos]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/13-formacao-onboarding/addon/04-tecnicas-formativas.md
-  source_sha256: 39883087bb1b267c476e447d8b322ae06382e431ade9ea7b270f077dd9ae5208
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
-  target_sha256: 7603dfb632fff8192340a8097178e40c586af122653a21dfb91f9ce8f8721a0d
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
-  glossary_keys: [avaliacao, maturity, threat, v1_entity_tmr_peer_review, validation_evaluation]
-  glossary_sha256: c2a04eff6a353937fac6d25ba5b4e9ed147715706f2c68446ba37edf3c24a160
-  translated_at: 2026-09-26T11:44:18Z
-  stamped_at: 2026-09-26T18:35:54Z
+  source_sha256: 1326d944c0fcd617b11fb5c768195d02127b3009a1dfc0cc8854aef8f49fa2a5
+  source_commit: fe2447ea8fa84456ab35d12f124cbe42d55a1d0a
+  target_sha256: bc4dc5b6d7d1a48b77d15c6f66172e32da64758a972b1af4f2112f60e2d2be56
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
+  glossary_keys: [avaliacao, cycle_iteration, lifecycle_phase, maturity, mcp_reading_programa, programme_line, threat, v1_entity_tmr_peer_review, validation_evaluation]
+  glossary_sha256: aa417196b111c3bdf53dc78180f83dfe91123c7bc6ae1740c41567b9744d5d34
+  translated_at: 2026-12-08T12:48:01Z
+  stamped_at: 2026-12-08T12:48:01Z
   reviewed_by: null
 ---
 
 
 # Advanced Training Techniques
 
-## 🌟 Objective {#-objetivo}
+## Objective {#-objetivo}
 
-To strengthen practical learning in security through **active training methods**, applicable in the real context of the technical teams.
+This page brings together active training methods that reinforce practical security learning in the real context of technical teams. They are especially useful in organisations with distributed teams or growing maturity, where traditional training does not reach.
 
-These techniques are especially useful in organisations with distributed teams or with growing maturity, where traditional training is not enough.
-
-The training techniques described aim to strengthen people's understanding and critical capacity,
-complementing - and not replacing - the existing automated mechanisms.
+The techniques described reinforce people's understanding and critical capacity and complement the existing automated mechanisms without replacing them.
 
 
 ---
 
 ## 🧬 What advanced training techniques are {#-o-que-são-técnicas-formativas-avançadas}
 
-They are approaches centred on **practical experience**, which connect knowledge to execution:
-
-- Contextualised: based on real risks or errors
-- Iterative: incorporated into sprints, reviews, incidents
-- Engaging: labs, simulations, clinics, peer-led sessions
-- Facilitated: with the support of Champions or designated people
+These are approaches centred on practical experience, linking knowledge to execution. They start from real risks or mistakes, recur at the pace of sprints, reviews and incidents, take the form of labs, simulations, clinics or peer-led sessions, and are facilitated by Security Champions or other designated members.
 
 ---
 
@@ -56,7 +48,7 @@ They are approaches centred on **practical experience**, which connect knowledge
 | 🛠️ Format        | Internal or external (public or organised platform)                    |
 | 💡 Recommendations  | Real labs, leaderboard, themes by stack or threat                       |
 
-> Ideal for strengthening technical knowledge and detecting gaps in real practice.
+> It reinforces technical knowledge and reveals the gaps in practice.
 
 ---
 
@@ -69,7 +61,7 @@ They are approaches centred on **practical experience**, which connect knowledge
 | 🛠️ Format        | Simulation of real incidents, focusing on communication and validation           |
 | 💡 Recommendations  | Use real history as the basis, hold an educational debrief                   |
 
-> Excellent for aligning behaviours and processes under pressure.
+> It makes it possible to align behaviours and processes under pressure.
 
 ---
 
@@ -82,7 +74,7 @@ They are approaches centred on **practical experience**, which connect knowledge
 | 🛠️ Format        | Regular sessions with collective reviews (30–45 min)                     |
 | 💡 Recommendations  | Real PRs with good practices and common errors                               |
 
-> Low friction, highly effective. It can be part of the sprint review.
+> It has little friction and can be part of the sprint review.
 
 ---
 
@@ -95,7 +87,7 @@ They are approaches centred on **practical experience**, which connect knowledge
 | 🛠️ Format        | Regular sessions (per epic, sprint or release)                         |
 | 💡 Recommendations  | Templates + repository of outputs (e.g. draw.io, markdown)               |
 
-> A technique that trains and applies at the same time.
+> The session produces its own threat model, so it trains and applies at the same time.
 
 ---
 
@@ -108,7 +100,7 @@ They are approaches centred on **practical experience**, which connect knowledge
 | 🛠️ Format        | Wiki or internal page (no blame), integrated into labs                    |
 | 💡 Recommendations  | Validate as part of internal quizzes or labs                           |
 
-> Encourages a culture of continuous improvement based on real failures.
+> It feeds continuous improvement based on real failures.
 
 ---
 
@@ -118,10 +110,10 @@ They are approaches centred on **practical experience**, which connect knowledge
 |-------------------|--------------------------------------------------------------------------|
 | 🎯 Objective       | Perform specific tasks in a controlled environment                      |
 | 👥 Target audience   | All technical roles                                                  |
-| 🛠️ Tools    | Juice Shop, Secure Code Warrior, internal labs, etc.                     |
+| 🛠️ Tools    | Vulnerable training applications (e.g. OWASP Juice Shop), exercise platforms or internal labs |
 | 💡 Recommendations  | Integrate into onboarding, validate before permissions (deploy, merge)      |
 
-> Ideal for technical onboarding and validation of competences.
+> Suited to technical onboarding and to the validation of competences.
 
 ---
 
@@ -139,11 +131,9 @@ They are approaches centred on **practical experience**, which connect knowledge
 
 | Document                         | Relevance                                       |
 |-----------------------------------|--------------------------------------------------|
-| `03-programa-champions.md`        | Champions as facilitators                     |
-| `01-catalogo-formativo.md`        | Techniques aligned with the training themes      |
-| `15-aplicacao-lifecycle.md`       | Continuous application of these techniques in the rituals   |
-| `90-indicadores-metricas.md`      | Assessment of the impact of and adherence to the techniques        |
+| [Security Champions Programme](/sbd-toe/sbd-manual/formacao-onboarding/addon/programa-champions) | Champions as facilitators |
+| [Training Catalogue by Technical Profile](/sbd-toe/sbd-manual/formacao-onboarding/addon/catalogo-formativo) | Techniques aligned with the training themes |
+| [Application in the lifecycle](/sbd-toe/sbd-manual/formacao-onboarding/aplicacao-lifecycle) | Continuous application of these techniques in the rituals |
+| [Security Training Indicators and Metrics](/sbd-toe/sbd-manual/formacao-onboarding/addon/indicadores-metricas) | Assessment of the impact of and adherence to the techniques |
 
----
 
-> 🧠 Continuous practical learning is the true catalyst of security maturity. These techniques help to turn knowledge into action - and culture into behaviour.

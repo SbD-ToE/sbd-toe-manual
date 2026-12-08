@@ -6,25 +6,25 @@ tags: [tipo:anexo, grupo:execucao, tema:release, segurança, staging]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/11-deploy-seguro/addon/02-praticas-release-management.md
-  source_sha256: b9dec6ef8618a4dc6fee3787940029b390c9c9356086a2bdb7c25c15fdf6fa19
-  source_commit: a3f8983ca887174c391f28ec3edb9a79cd239613
-  target_sha256: ff817c34a2997e74f28b903fd1baf3f681b4e76e24d4ebb889bb640cf2fd660c
+  source_sha256: d1e45c84a454ee7392c0b376d3525ce8b34a02f50d6eac1f0590ca11f08b84cd
+  source_commit: a2de38796b67661f6be927d90b10c956dfcd1227
+  target_sha256: d8b73671adc1d36fecedeb3d139a9afd87968a63ef9f54d7967f717cf2daec80
   engine: claude-opus-5-5
-  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [chapter_role, provenance, requirement_runtime, risk_level, traceability, validation_evaluation]
   glossary_sha256: 609bf2407bd8070b8387762399b1e46a13b08a19057cb77c5202c2f2ba7164b1
-  translated_at: 2026-12-07T09:37:30Z
-  stamped_at: 2026-12-07T09:37:30Z
+  translated_at: 2026-12-08T12:47:30Z
+  stamped_at: 2026-12-08T12:47:30Z
   reviewed_by: null
 ---
 
 
 # Security-Focused Release Management Practices
 
-## 🌟 Objective {#-objetivo}
+## Objective {#-objetivo}
 
-To describe and systematise secure practices for **version, release and software distribution management**, with a focus on:
+To describe and systematise secure practices for version, release and software distribution management, with a focus on:
 
 - Reducing risk and impact in production;
 - Formal validation and traceability of the decision;
@@ -35,7 +35,7 @@ To describe and systematise secure practices for **version, release and software
 
 ## 🧬 What Secure Release Management is {#-o-que-é-release-management-seguro}
 
-Release Management is the process of **preparing, approving, distributing and monitoring a new software version**. A secure release must:
+Release Management is the process of preparing, approving, distributing and monitoring a new software version. A secure release must:
 
 - Be predictable, validated and reversible;
 - Have defined ownership and approval criteria;
@@ -64,9 +64,9 @@ Release Management is the process of **preparing, approving, distributing and mo
 
 | Risk level | Minimum validations before production                                            |
 |----------------|---------------------------------------------------------------------------------|
-| **L1 (low)** | Manual checklists, basic functional validation                                 |
-| **L2 (medium)** | Dual approval, AppSec review, dependency scan                          |
-| **L3 (high)**| Formal validation, fuzzing, impact analysis, rollback validated in staging   |
+| **L1 (low)** | Formal approval before production (`DPL-001`), manual checklists, basic functional validation |
+| **L2 (medium)** | Approval by the roles of Policy 26 §4.1 (US-03), AppSec review, dependency scan |
+| **L3 (high)**| Approval by the three roles of Policy 26 §4.1, formal validation, fuzzing, impact analysis, rollback validated in staging |
 
 ---
 
@@ -89,7 +89,7 @@ Release Management is the process of **preparing, approving, distributing and mo
 
 ### 📁 Secure versioning {#-versionamento-seguro}
 
-- Use **semantic versioning** (`MAJOR.MINOR.PATCH`) with documented conventions;
+- Use semantic versioning (`MAJOR.MINOR.PATCH`) with documented conventions;
 - Associate with each release:
   - Commit or build hash;
   - Date and time;
@@ -98,7 +98,7 @@ Release Management is the process of **preparing, approving, distributing and mo
 
 ### 📉 Rollback {#-rollback}
 
-- Must be planned as part of the release, not as an exception;
+- Must be planned as part of every release;
 - Must make it possible to:
   - Restore the previous version without loss of state;
   - Deactivate toggles of critical functionality;
@@ -119,7 +119,7 @@ Release Management is the process of **preparing, approving, distributing and mo
 
 ## 🧰 Supporting tools {#-ferramentas-de-suporte}
 
-| Category        | Recommended tools                          |
+| Category        | Example tools                           |
 |------------------|---------------------------------------------------|
 | Versioning    | Git tags, GitHub Releases                         |
 | Approval        | Azure DevOps, Jira workflows                      |
@@ -148,10 +148,4 @@ Release Management is the process of **preparing, approving, distributing and mo
 | Ch. 05 - Dependencies and SBOM| SBOM as a requirement for release            |
 | Ch. 10 - Security Testing| Validation before deployment                   |
 | Ch. 12 - Monitoring and Operations      | Post-release observation                      |
-| SLSA L3/L4                   | Release provenance and secure rollback   |
-| NIST SSDF PM.3, RV.1         | Formal approval and risk management         |
-
----
-
-> 🎯 Release management must be treated as a formal and secure process - **not as a mere technical deployment**.  
-> A good release process is essential to sustain advanced security practices and to ensure confidence in the changes delivered.
+| SLSA (Build L1–L3)           | Release provenance                     |

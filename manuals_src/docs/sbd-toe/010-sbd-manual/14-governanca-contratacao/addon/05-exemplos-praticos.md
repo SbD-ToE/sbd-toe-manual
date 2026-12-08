@@ -56,6 +56,25 @@ A aplicação utiliza uma framework legada sem suporte nativo a validação auto
 
 ---
 
+## 📆 3. Template de registo de decisão de risco {#-3-template-de-registo-de-decisão-de-risco}
+
+**Formato sugerido:** Jira / SharePoint / Excel rastreável
+
+| Campo                     | Valor                                                          |
+|--------------------------|----------------------------------------------------------------|
+| Nome da aplicação         | app-inventario                                                |
+| Nível de risco            | L2                                                             |
+| Requisitos não aplicados  | LOG-005, EX-AUD-003                                            |
+| Justificação técnica      | Sem infra para retenção prolongada; compensado com snapshots  |
+| Compensação aplicada      | Alertas via SIEM + backup externo                             |
+| Owner e aprovação         | nuno.ferreira@empresa + CISO                                  |
+| Validade da decisão       | 60 dias (tecto da Política 05 §7 em L2, Low/Medium) + reavaliação programada |
+| Formação obrigatória      | ✔️ Ambos com certificação interna válida (`<`12 meses)
+
+*Identificadores ilustrativos (`EX-…`); não correspondem ao Catálogo de Requisitos do Cap. 02.*
+
+---
+
 ## 🔄 4. Exemplo de renovação contratual com revisão de requisitos {#-4-exemplo-de-renovação-contratual-com-revisão-de-requisitos}
 
 **Título:** [REV] Revisão de cláusulas e requisitos na renovação do contrato com fornecedor “DataStore”
@@ -86,12 +105,13 @@ Contrato de licenciamento de software de armazenamento em cloud, utilizado por s
 A ferramenta usada (BuilderX) não suporta autenticação multifator. O risco foi compensado com restrição de IPs e logging contínuo.
 
 **Nível de risco:** L3  
+**Severidade:** High: a falta de autenticação multifator num acesso privilegiado (a ferramenta de gestão de builds dá acesso de administração ao pipeline) classifica-se como High.  
 
-**Requisito em falta:** ACC-007
+**Requisito em falta:** AUT-001 / GOV-016 (autenticação multifator)
 **Compensação:** Limitação de acesso por VPN + análise diária dos logs  
 
 **Aprovação:** Equipa AppSec + DevSecOps + CISO  
-**Validade:** 3 meses com reavaliação marcada no backlog de segurança  
+**Validade:** 14 dias (tecto da Política 05 §7 para High em L3), com reavaliação marcada no backlog de segurança e renovação só com nova aprovação explícita  
 
 **Formação obrigatória validada:** ✔️ CISO e responsável técnico com formação de exceções (Cap. 13)
 
@@ -112,25 +132,6 @@ A ferramenta usada (BuilderX) não suporta autenticação multifator. O risco fo
 
 **Owner:** miguel.pinto@empresa  
 **Observações:** alternativa viável já identificada (fornecedor “ParseVault”)
-
----
-
-## 📆 3. Template de registo de decisão de risco {#-3-template-de-registo-de-decisão-de-risco}
-
-**Formato sugerido:** Jira / SharePoint / Excel rastreável
-
-| Campo                     | Valor                                                          |
-|--------------------------|----------------------------------------------------------------|
-| Nome da aplicação         | app-inventario                                                |
-| Nível de risco            | L2                                                             |
-| Requisitos não aplicados  | LOG-005, EX-AUD-003                                            |
-| Justificação técnica      | Sem infra para retenção prolongada; compensado com snapshots  |
-| Compensação aplicada      | Alertas via SIEM + backup externo                             |
-| Owner e aprovação         | nuno.ferreira@empresa + CISO                                  |
-| Validade da decisão       | 3 meses + reavaliação programada                              |
-| Formação obrigatória      | ✔️ Ambos com certificação interna válida (`<`12 meses)
-
-*Identificadores ilustrativos (`EX-…`); não correspondem ao Catálogo de Requisitos do Cap. 02.*
 
 ---
 

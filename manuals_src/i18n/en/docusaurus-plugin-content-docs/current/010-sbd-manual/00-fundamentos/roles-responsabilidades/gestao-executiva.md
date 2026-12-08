@@ -8,16 +8,16 @@ sidebar_position: 10
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/00-fundamentos/roles-responsabilidades/gestao-executiva.md
-  source_sha256: 15a96377d0f3e6d9f0d68672569dbecb4856540fe0fb8ffc8ad7ff0ddd8915b6
-  source_commit: 16831f2c52c544ae8cdfcb2f95fa54bd315e280d
-  target_sha256: afefedc03bbb69539ca1118490c10ebd8b12155b6558f504c6f2e987dd10ff4b
-  engine: claude-fable-5-2
-  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  source_sha256: 585b9a1b1e0cda55e4d8af633e76daf341567a48a42357a0b95596501b5ab4b5
+  source_commit: 36f7e8b138b448a52466485cd98a89ff1e128440
+  target_sha256: bdf0f8ab495e7dfdf08e6aa352bace95458acde1810dffb8af27a42770377a86
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
-  glossary_keys: [alcada, audit_trail, capacitacao, chapter_role, dora_digital_operational_resilience, eu_management_body, maturity, papel_suporte, risk_level, sbdtoe_sbd, traceability, trilho_formativo]
-  glossary_sha256: db1e244f99821cdb4634045c11d715d45827833a566f7c77d337e4482bf3c4e0
-  translated_at: 2026-11-30T16:05:18Z
-  stamped_at: 2026-11-30T16:05:18Z
+  glossary_keys: [alcada, audit_trail, capacitacao, chapter_role, dora_digital_operational_resilience, eu_management_body, maturity, mcp_reading_programa, papel_suporte, programme_line, risk_level, sbdtoe_sbd, traceability, trilho_formativo]
+  glossary_sha256: 97cb9814469c626f7ac4a8790f076253150468943b18c3e6a84cc8ade3ae130b
+  translated_at: 2026-12-08T12:44:25Z
+  stamped_at: 2026-12-08T12:44:25Z
   reviewed_by: null
 ---
 
@@ -25,8 +25,7 @@ translation:
 
 ## Overview {#visão-geral}
 
-Executive Management **sets direction and secures the conditions for application**.  
-Without sponsorship at the highest level, security loses priority and resources. The CISO translates strategy into executable programmes.
+Executive Management sets the direction of the programme and secures the conditions for applying it. Without sponsorship at the highest level, security loses priority and resources; the CISO translates the strategy into executable programmes.
 
 ### Key Responsibilities {#responsabilidades-principais}
 - Sponsor and secure the conditions for applying SbD-ToE
@@ -35,7 +34,7 @@ Without sponsorship at the highest level, security loses priority and resources.
 - Take strategic decisions on residual risk
 
 ### Organisational Context {#contexto-organizacional}
-This role is **central to NIS2 and DORA**, which explicitly assign the management body **responsibility for overseeing and executing** cybersecurity and digital operational resilience measures.
+This role is central to NIS2 and DORA, which explicitly assign the management body responsibility for overseeing and executing cybersecurity and digital operational resilience measures.
 
 ## Regulatory Framework {#enquadramento-regulatório}
 
@@ -46,46 +45,46 @@ This role is **central to NIS2 and DORA**, which explicitly assign the managemen
 ## Activities by Chapter {#atividades-por-capítulo}
 
 ### Ch. 01 - Application Classification {#cap-01---classificação-de-aplicações}
-Publish **formal organisational policies** (Risk Classification, Risk Acceptance, Periodic Review, Traceability/Audit) to ensure uniform criteria.
+Publish formal organisational policies (Risk Classification, Risk Acceptance, Periodic Review, Traceability/Audit) to ensure uniform criteria.
 
 **User Stories:**
 - [Formal organisational policies](/sbd-toe/sbd-manual/classificacao-aplicacoes/aplicacao-lifecycle) - Uniform, auditable operation
 
 ### Ch. 02 - Security Requirements {#cap-02---requisitos-de-segurança}
-Approve **minimum requirement templates** and publish the policy for applying them, with training for technical teams.
+Approve minimum requirement templates and publish the policy for applying them, with training for technical teams.
 
 **User Stories:**
 - [US-13: Policy, Training and Operational Procedures](/sbd-toe/sbd-manual/requisitos-seguranca/aplicacao-lifecycle#us-13---política-formação-e-procedimentos-operacionais) - Clear procedures and SLAs (with GRC / Compliance)
 
 ### Ch. 04 - Secure Architecture {#cap-04---arquitetura-segura}
-Establish a **formal architecture approval process for L3**, with a technical committee or governance review.
+Establish a formal architecture approval process for L3, with a technical committee or governance review.
 
 **User Stories:**
 - [US-14: Formal architecture review for L3 (reinforced governance)](/sbd-toe/sbd-manual/arquitetura-segura/aplicacao-lifecycle#us-14---revisão-formal-de-arquitetura-para-l3-governação-reforçada) - Mitigate structural risks before go-live (with Software Architects)
 
 ### Ch. 05-09 - Tooling and Infrastructure {#cap-05-09---tooling-e-infraestrutura}
-Support **investment in tooling** (SCA, SAST, DAST, SBOM, policy engines) and automated processes.
+Support investment in tooling (SCA, SAST, DAST, SBOM, policy engines) and automated processes.
 
 ### Ch. 07 - Secure CI/CD {#cap-07---cicd-seguro}
-View the **CI/CD metrics dashboard** (coverage, exceptions, gate blocks, remediation time) for informed decision-making.
+View the CI/CD metrics dashboard (coverage, exceptions, gate blocks, remediation time) for informed decision-making.
 
 **User Stories:**
 - [US-12: Organisational metrics and compliance](/sbd-toe/sbd-manual/cicd-seguro/aplicacao-lifecycle#us-12---métricas-e-conformidade-organizacional) - Strategic corrective action
 
 ### Ch. 10 - Security Testing {#cap-10---testes-de-segurança}
-Establish **security acceptance criteria per release** and a residual-risk acceptance process.
+Establish security acceptance criteria per release and a residual-risk acceptance process.
 
 **User Stories:**
 - [US-07: Release criteria and risk acceptance](/sbd-toe/sbd-manual/testes-seguranca/aplicacao-lifecycle#us-07---critérios-de-release-e-aceitação-de-risco) - Informed go/no-go decisions
 
 ### Ch. 11 - Deployment and Operations {#cap-11---deploy-e-operações}
-Decide on **high risks in production** and ensure traceability from commit → build → release → deploy.
+Decide on high risks in production and ensure traceability from commit → build → release → deploy.
 
 **User Stories:**
 - [US-05: End-to-end traceability](/sbd-toe/sbd-manual/deploy-seguro/aplicacao-lifecycle#us-05---rastreabilidade-end-to-end) - Audit risk decisions (Product Owner responsible)
 
 ### Ch. 13 - Training and Onboarding {#cap-13---formação-e-onboarding}
-Run **incident simulations** (war room) regularly, define upskilling KPIs, ensure minimum training for third parties, and define a mandatory training track per contractor profile.
+Run incident simulations (war room) regularly, define upskilling KPIs, ensure minimum training for third parties, and define a mandatory training track per contractor profile.
 
 **User Stories:**
 - [US-08: War Room and Incident Simulations](/sbd-toe/sbd-manual/formacao-onboarding/aplicacao-lifecycle#us-08---war-room-e-simulações-de-incidentes) - Validate response processes (with GRC / Compliance)
@@ -93,7 +92,7 @@ Run **incident simulations** (war room) regularly, define upskilling KPIs, ensur
 - [US-13: Operationalising Third-Party Training](/sbd-toe/sbd-manual/formacao-onboarding/aplicacao-lifecycle#us-13---operacionalização-de-formação-de-terceiros) - Comply with NIS2/DORA (with GRC / Compliance)
 
 ### Ch. 14 - Governance and Contracting {#cap-14---governança-e-contratação}
-Define and monitor **governance KPIs**, appoint a Security Champion per critical application, consolidate and report KPIs, and formalise a governance model with delegated authority levels.
+Define and monitor governance KPIs, appoint a Security Champion per critical application, consolidate and report KPIs, and formalise a governance model with delegated authority levels.
 
 **User Stories:**
 - [US-05: Governance KPIs](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-05---kpis-de-governação) - Evaluate SbD-ToE effectiveness

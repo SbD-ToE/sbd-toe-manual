@@ -17,15 +17,11 @@ A adoção eficaz do Capítulo 03 - Threat Modeling - depende da existência de 
 
 ## 📌 Nota fundamental {#-nota-fundamental}
 
-> ✅ A modelação de ameaças deve ser tratada como uma **atividade obrigatória em aplicações L2 e L3**, com critérios formais definidos por política organizacional.
+> ✅ A modelação de ameaças deve ser tratada como uma **atividade obrigatória em aplicações L2 e L3**, com critérios formais definidos por política organizacional. Em L1, quando a aplicação trata dados pessoais, é obrigatória a análise LINDDUN leve (`THR-003`).
 
-Estas políticas:
+Estas políticas tornam o *threat modeling* uma prática sistemática e auditável, sustentam a decisão baseada em risco definida nos Capítulos 01 e 02 e alinham as equipas técnicas com práticas de engenharia segura.
 
-- Tornam o *threat modeling* uma prática **sistemática, auditável e rastreável**;
-- Sustentam a tomada de decisão baseada em risco, conforme definido nos Capítulos 01 e 02;
-- Permitem alinhar as equipas técnicas com práticas maduras de engenharia segura.
-
-> 🧩 Este capítulo **implementa, na prática, o que as políticas organizacionais determinam**. A política legitima, o capítulo operacionaliza.
+> 🧩 Este capítulo operacionaliza o que as políticas organizacionais determinam.
 
 ---
 
@@ -33,9 +29,9 @@ Estas políticas:
 
 | Nome da Política                               | Obrigatória | Aplicação                                             | Conteúdo mínimo esperado                                                                 |
 |------------------------------------------------|-------------|--------------------------------------------------------|------------------------------------------------------------------------------------------|
-| [Política de Threat Modeling](/sbd-toe/assets/policies/policy-threat-modeling)                    | ✅ Sim      | Todas as aplicações classificadas como L2 ou L3        | Critérios de obrigatoriedade, momentos de aplicação no ciclo, papéis envolvidos, ferramentas permitidas |
-| [Política de Validação de Modelos de Ameaça](/sbd-toe/assets/policies/policy-threat-modeling)     | ⚠️ Recomendado | Projetos com arquitetura nova ou alterações críticas | Processo de revisão técnica, validação cruzada por segurança, aceitação formal de risco  |
-| [Política de Reutilização de Modelos de Ameaça](/sbd-toe/assets/policies/policy-threat-modeling)  | ⚠️ Recomendado | Organizações com arquiteturas padronizadas           | Critérios para reaproveitamento seguro de modelos anteriores, validação por contexto     |
+| [Política de Threat Modeling](/sbd-toe/assets/policies/policy-threat-modeling)                    | ✅ Sim      | Todas as aplicações classificadas como L2 ou L3, e L1 com dados pessoais (LINDDUN leve, `THR-003`) | Critérios de obrigatoriedade, momentos de aplicação no ciclo, papéis envolvidos, ferramentas permitidas |
+| [Política de Threat Modeling, §6 — Aprovação formal](/sbd-toe/assets/policies/policy-threat-modeling#6-aprovação-formal)     | ⚠️ Recomendado | Projetos com arquitetura nova ou alterações críticas | Processo de revisão técnica, validação cruzada por segurança, aceitação formal de risco  |
+| [Política de Threat Modeling, §10 — Reutilização de modelos anteriores](/sbd-toe/assets/policies/policy-threat-modeling#10-reutilização-de-modelos-anteriores)  | ⚠️ Recomendado | Organizações com arquiteturas padronizadas           | Critérios para reaproveitamento seguro de modelos anteriores, validação por contexto     |
 
 ---
 
@@ -56,10 +52,8 @@ Cada política organizacional deve conter, no mínimo:
 
 ## ✅ Recomendações finais {#-recomendações-finais}
 
-- Estas políticas devem ser **formais, aprovadas e divulgadas** a todas as equipas técnicas;
-- Devem estar **alinhadas com o Catálogo de Requisitos do Capítulo 2** e com os critérios de risco definidos no Capítulo 1;
-- Devem prever **revisão periódica e reaproveitamento controlado** de modelos existentes;
-- A sua aplicação deve estar **integrada no ciclo de desenvolvimento** e validada em cada release crítica.
-
-> 📌 A ausência destas políticas compromete a aplicação proporcional, contínua e eficaz do Threat Modeling em contexto organizacional.
+- Estas políticas devem ser formais, aprovadas e divulgadas a todas as equipas técnicas;
+- Devem estar alinhadas com o Catálogo de Requisitos do Capítulo 2 e com os critérios de risco definidos no Capítulo 1;
+- Devem prever a revisão periódica e o reaproveitamento controlado de modelos existentes;
+- A sua aplicação deve estar integrada no ciclo de desenvolvimento e ser validada em cada release crítica.
 

@@ -9,12 +9,12 @@ tags: [princípios, security by design, iac, fundamentos, arquitetura segura]
 
 # 🛡️ Princípios de Security by Design aplicados a Projetos IaC
 
-## 🌟 Objetivo {#-objetivo}
+## 🎯 Objetivo {#-objetivo}
 
-Garantir que todos os projetos IaC são desenhados e mantidos com base em princípios estruturais de **segurança por definição**, reforçando a fiabilidade e a resiliência da infraestrutura que provisionam.
+Garantir que todos os projetos IaC são desenhados e mantidos com base em princípios estruturais de segurança por definição, reforçando a fiabilidade e a resiliência da infraestrutura que provisionam.
 
 > O projeto IaC é um ativo crítico e deve refletir, no próprio código e estrutura, os princípios de segurança aplicáveis a qualquer aplicação de risco.
-> Isto inclui preservar uma **baseline segura e versionada** ao longo do tempo, e não apenas validar uma configuração pontual num único momento.
+> Isto inclui preservar uma baseline segura e versionada ao longo do tempo, além de validar a configuração num dado momento.
 
 ---
 
@@ -139,6 +139,5 @@ deny[msg] {
 | `addon/02-validacoes-e-checks.md`               | Validações automáticas e evidência           |
 | `addon/03-governanca-modulos.md`                | Governação e supply chain de módulos         |
 | `addon/11-uso-ferramentas-automatizadas-iac.md` | Automação e ferramentas assistidas           |
-| SAMM (AA2.1, CM1.3)                             | Padrões de arquitetura e controlo de mudança |
-| SSDF (CM.5)                                     | Design seguro e separação de ambientes       |
+| SAMM (função *Design*, prática *Security Architecture*) | Padrões de arquitetura                       |
 | SLSA                                            | Proveniência e rastreabilidade de código     |

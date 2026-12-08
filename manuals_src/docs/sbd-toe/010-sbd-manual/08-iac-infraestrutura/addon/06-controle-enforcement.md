@@ -9,23 +9,23 @@ tags: [enforcement, controlo, políticas, iac, pipelines, segurança]
 
 # 🛡️ Enforcement Contínuo de Políticas e Regras de Segurança em IaC
 
-## 🌟 Objetivo {#-objetivo}
+## 🎯 Objetivo {#-objetivo}
 
-Assegurar que todos os projetos de Infraestrutura como Código (IaC) cumprem **requisitos mínimos de segurança de forma automática, consistente e verificável**, através de mecanismos de *policy enforcement* integrados no ciclo de vida de desenvolvimento e operação.
+Assegurar que todos os projetos de Infraestrutura como Código (IaC) cumprem requisitos mínimos de segurança de forma automática, consistente e verificável, através de mecanismos de *policy enforcement* integrados no ciclo de vida de desenvolvimento e operação.
 
-Este ficheiro define **como as políticas são aplicadas tecnicamente**, não quais são as políticas - essa definição ocorre nos requisitos e nas políticas organizacionais.
+Este ficheiro define como as políticas são aplicadas tecnicamente; quais são as políticas define-se nos requisitos e nas políticas organizacionais.
 
-> O enforcement é um **mecanismo estrutural de defesa**: quando falha, a organização depende apenas de disciplina humana.
+> O enforcement é um mecanismo estrutural de defesa: quando falha, a segurança fica a depender só da disciplina humana.
 
 ---
 
 ## 🔖 O que deve ser feito {#-o-que-deve-ser-feito}
 
-1. Definir **políticas organizacionais formais** aplicáveis a IaC (segurança, identidade, rede, dados);
-2. Traduzir essas políticas em **regras executáveis e testáveis** (*policy-as-code*);
-3. Integrar o enforcement de forma **bloqueante** nos pipelines CI/CD (pre-merge, pre-apply);
-4. Centralizar as regras num **repositório controlado**, com versionamento e aprovação formal;
-5. Permitir **exceções temporárias**, justificadas, rastreáveis e com *expiry* automático;
+1. Definir políticas organizacionais formais aplicáveis a IaC (segurança, identidade, rede, dados);
+2. Traduzir essas políticas em regras executáveis e testáveis (*policy-as-code*);
+3. Integrar o enforcement de forma bloqueante nos pipelines CI/CD (pre-merge, pre-apply);
+4. Centralizar as regras num repositório controlado, com versionamento e aprovação formal;
+5. Permitir exceções temporárias, justificadas, rastreáveis e com *expiry* automático;
 6. Medir e rever continuamente a eficácia do enforcement (bloqueios, exceções, bypass).
 
 ---

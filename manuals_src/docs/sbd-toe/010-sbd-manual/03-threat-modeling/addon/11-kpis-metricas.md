@@ -12,7 +12,7 @@ tags: [kpi, metricas, THR, threat-modeling, ameacas, L1, L2, L3]
 
 ## Âmbito e propósito {#âmbito-e-propósito}
 
-Os indicadores deste domínio avaliam a **cobertura, actualidade e qualidade operacional do processo de threat modeling** no ciclo de desenvolvimento de software. O threat modeling é o mecanismo pelo qual as ameaças são identificadas antes de se tornarem vulnerabilidades exploráveis - é análise estruturada de risco aplicada à arquitectura, antes da implementação.
+Os indicadores deste domínio avaliam a **cobertura, actualidade e qualidade operacional do processo de threat modeling** no ciclo de desenvolvimento de software. O threat modeling é o mecanismo pelo qual as ameaças são identificadas antes de se tornarem vulnerabilidades exploráveis, por meio de uma análise estruturada de risco aplicada à arquitectura antes da implementação.
 
 A medição de threat modeling enfrenta um desafio específico: a qualidade de um threat model não é directamente observável por métricas quantitativas simples. Um threat model extenso pode ser superficial; um threat model conciso pode ser exaustivo. Os indicadores THR combinam métricas de cobertura (quantitativas) com indicadores de qualidade de processo (ordinais e binários) que são observáveis sem requerer avaliação subjectiva linha a linha.
 
@@ -53,12 +53,14 @@ Os thresholds são cumulativos: L3 inclui todas as obrigações de L1 e L2.
 
 | ID | Indicador | Tipo | L1 | L2 | L3 | Dim. T | Período |
 |----|-----------|:----:|:--:|:--:|:--:|:------:|---------|
-| THR-K01 | % aplicações L2/L3 com threat model documentado, actualizado e acessível | Q% | - | ≥ 85% | 100% | T-01 | Semestral |
-| THR-K02 | % ameaças identificadas no threat model com controlo associado ou risco aceite formalmente | Q% | - | ≥ 90% | 100% | T-01 | Por threat model |
-| THR-K03 | % threat models de sistemas L2/L3 revistos por AppSec antes de entrada em produção | Q% | - | ≥ 80% | 100% | T-01 | Por release major |
-| THR-K04 | % threat models actualizados em ≤ 30 dias após alteração arquitectural significativa | Q% | - | ≥ 85% | 100% | T-01 | Por evento |
-| THR-K05 | % ameaças identificadas em threat model mapeadas a requisitos canónicos SbD-ToE | Q% | - | ≥ 70% | ≥ 90% | T-01 | Por threat model |
+| THR-K01 | % aplicações L2/L3 com threat model documentado, actualizado e acessível | Q% | - | 100% | 100% | T-01 | Semestral |
+| THR-K02 | % ameaças identificadas no threat model com controlo associado ou risco aceite formalmente | Q% | - | 100% | 100% | T-01 | Por threat model |
+| THR-K03 | % threat models de sistemas L2/L3 revistos por AppSec antes de entrada em produção | Q% | - | 100% | 100% | T-01 | Por release major |
+| THR-K04 | % threat models actualizados em ≤ 30 dias após alteração arquitectural significativa | Q% | - | 100% | 100% | T-01 | Por evento |
+| THR-K05 | % ameaças identificadas em threat model mapeadas a requisitos canónicos SbD-ToE | Q% | - | ≥ 70% (meta de adopção, escolha do Manual) | ≥ 90% (meta de adopção, escolha do Manual) | T-01 | Por threat model |
 | THR-K06 | Nível de maturidade do processo de threat modeling (metodologia, integração, ferramentas) | Ord | nível 1 | nível 2 | nível 3 | T-06 | Anual |
+
+Os indicadores que medem um requisito obrigatório no nível têm alvo de 100 %, isto é, nenhum desvio sem excepção formal: `THR-K01` (`THR-001`), `THR-K02` (`THR-004`), `THR-K03` (`THR-007`) e `THR-K04` (`THR-006`). Um alvo mais baixo ler-se-ia como dispensa de parte da obrigação. O `THR-K05` mede o mapeamento para os identificadores canónicos do Manual, que vai além da rastreabilidade exigida pelo `THR-005`, e fica como meta de adopção.
 
 ---
 
@@ -66,7 +68,7 @@ Os thresholds são cumulativos: L3 inclui todas as obrigações de L1 e L2.
 
 **THR-K01 - Threat model actualizado:** considera-se actualizado um threat model que reflecte a arquitectura actual e foi revisto após a última mudança arquitectural significativa ou no prazo máximo do ciclo definido. A ferramenta é livre (STRIDE manual, IriusRisk, Threat Dragon, Microsoft Threat Modeling Tool); a evidência de revisão é obrigatória.
 
-**THR-K02 - Controlo associado ou risco aceite:** cada ameaça deve ter uma disposição explícita - (a) controlo implementado com referência ao requisito; (b) mitigação em curso com prazo; ou (c) risco aceite formalmente com owner e registo. Ameaças sem disposição são lacunas de processo, não posições de risco consciente.
+**THR-K02 - Controlo associado ou risco aceite:** cada ameaça deve ter uma disposição explícita do `THR-004` (mitigada, aceite, transferida ou excluída). Para este KPI, uma ameaça mitigada conta quando o controlo está implementado com referência ao requisito ou quando a mitigação está em curso com prazo; uma ameaça aceite conta quando o risco foi aceite formalmente com owner e registo; transferida e excluída contam quando a justificação está registada. Ameaças sem disposição são lacunas de processo, não posições de risco consciente.
 
 **THR-K03 - Revisão por AppSec:** a revisão pode ser realizada como parte de um security design review, de uma revisão de ADR, ou de um processo formal de threat model review. O critério é a existência de um revisor com competência de segurança independente do team que produziu o threat model.
 

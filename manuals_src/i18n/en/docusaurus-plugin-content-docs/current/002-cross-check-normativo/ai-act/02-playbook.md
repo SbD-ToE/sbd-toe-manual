@@ -7,16 +7,16 @@ sidebar_position: 2
 translation:
   source_locale: pt
   source_path: 002-cross-check-normativo/ai-act/02-playbook.md
-  source_sha256: e80c4333e45f33df2df402cb398ad3a0930e5a33572eb40d11a58343a11e40df
-  source_commit: 5bc57a2de453d4a50f78edcfb2b9546615b20690
+  source_sha256: af089a89de2ecedf2463b2836448975e4816fc041ae9551a470127f31e263861
+  source_commit: e3f4c09a936478942dae5016870d3b556dbde0b4
   target_sha256: df774886a5f09af0dd74e32dc76bcf8e3c1c28fc010843a90c797062462d9f42
   engine: claude-opus-5-5
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [ai_service_vendor, appsec_core, avaliacao, chapter_role, esquema_regime, eu_ai_deployer, eu_ai_gpai_model, eu_ai_high_risk_system, eu_ai_human_oversight, eu_ai_literacy, eu_ai_post_market_monitoring, eu_ai_qms, eu_ai_risk_management_system, eu_ai_system, eu_ai_training_data, eu_ai_widespread_infringement, eu_biometric_identification, eu_ce_marking, eu_market_surveillance_authority, eu_reasonably_foreseeable_misuse, eu_startups, framework_source_corpus, gap_family, layer, lifecycle_phase, llm, mapping, maturity, mcp, mcp_reading_programa, papel_suporte, piso_limiar, piso_relacao, practitioner_manual, programme_line, provenance, requirement_runtime, role_juridico, role_tech_lead, sbdtoe_sbd, schema, slug_threat_modeling, trilho_formativo, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 096045607b13d122ded94e5b6c5511664733ef5241a5f069299ef5b68a3b3c7d
-  translated_at: 2026-09-27T23:03:59Z
-  stamped_at: 2026-09-27T23:03:59Z
+  translated_at: 2026-12-08T12:44:05Z
+  stamped_at: 2026-12-08T12:44:05Z
   reviewed_by: null
 ---
 

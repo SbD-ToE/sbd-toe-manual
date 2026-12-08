@@ -13,11 +13,11 @@ sidebar_position: 21
 
 Esta política define os requisitos de segurança aplicáveis ao **design, validação, execução e manutenção de Infraestrutura como Código (IaC)** em todos os ambientes geridos pela organização.
 
-O IaC define a base onde o software corre - um erro de configuração em IaC não é um bug de aplicação: é uma vulnerabilidade de infraestrutura com potencial impacto em todos os sistemas que a partilham. Grupos de segurança permissivos, IAM roles com acesso excessivo, buckets públicos, encriptação desactivada - todos estes erros são recorrentes em IaC não revisada e têm consequências proporcionalmente mais graves do que a maioria das vulnerabilidades de código.
+O IaC define a base onde o software corre, e um erro de configuração em IaC é uma vulnerabilidade de infraestrutura com potencial impacto em todos os sistemas que a partilham. Grupos de segurança permissivos, IAM roles com acesso excessivo, buckets públicos e encriptação desactivada são erros recorrentes em IaC sem revisão.
 
 O objetivo desta política é garantir que:
 
-- O IaC é tratado como software crítico: revisado, testado, assinado e auditado
+- O IaC é tratado como software crítico: revisto, testado, assinado e auditado
 - Configurações inseguras são detetadas automaticamente antes de qualquer apply
 - Policy-as-code impõe guardrails que não dependem de revisão humana individual
 - Alterações manuais ao estado real da infraestrutura (drift) são detetadas e corrigidas
@@ -37,7 +37,7 @@ Esta política aplica-se a toda a infraestrutura definida como código, independ
 |---|---|
 | **IaC como código** | Versionado, revisto, testado e auditado com o mesmo rigor que código de aplicação |
 | **Princípio do mínimo privilégio** | IAM roles e políticas com permissões mínimas para a função; sem wildcards em prod |
-| **Separação de ambientes** | Environments segregados com estado separado e credenciais distintas; sem referências cruzadas entre backends |
+| **Separação de ambientes** | Ambientes segregados, com estado separado e credenciais distintas; sem referências cruzadas entre backends |
 | **Imutabilidade de infraestrutura** | Alterações via pipeline - não manual; alterações manuais são drift e devem ser revertidas |
 | **Fail secure** | Configurações por defeito são as mais restritivas; permissões explícitas para o necessário |
 | **Sem hardcodes** | Segredos, IPs e referências sensíveis nunca hardcoded; passados como variáveis ou via cofre |
@@ -59,13 +59,13 @@ Executado em cada PR com alterações IaC, antes de qualquer plan ou apply:
 | Gate | L1 | L2 | L3 |
 |---|---|---|---|
 | Scanner de configurações IaC (tfsec, checkov, kics, terrascan) | Bloqueia High/Critical | Bloqueia High/Critical | Bloqueia Medium+ |
-| Policy-as-code (OPA/Rego, Sentinel, Conftest) | Recomendado | Obrigatório | Obrigatório |
+| Políticas próprias versionadas (policy-as-code, §4.3) | Recomendado | Recomendado | Obrigatório (`IAC-009`) |
 | Validação de permissões IAM mínimas | Recomendado | Obrigatório | Obrigatório |
 | Deteção de segredos hardcoded | Obrigatório | Obrigatório | Obrigatório |
 
 ### 4.3 Policy-as-code {#43-policy-as-code}
 
-Em L2/L3, as políticas de segurança de infraestrutura devem ser codificadas em regras verificáveis automaticamente:
+Em L1 e L2, a validação de política que o `IAC-003` exige faz-se com as regras dos scanners de configuração (§4.2), que já cobrem os casos mais comuns. Em L3, a organização codifica as suas próprias políticas de segurança de infraestrutura em regras versionadas e verificáveis automaticamente (`IAC-009`); em L2, isso é recomendado. Quando existem, essas políticas cumprem o seguinte:
 
 - [ ] Políticas cobertas incluem (exemplos): sem buckets públicos, encriptação obrigatória em repouso, grupos de segurança sem acesso 0.0.0.0/0 irrestrito, tags obrigatórias em todos os recursos
 - [ ] Políticas versionadas e aprovadas por AppSec Engineer
@@ -78,9 +78,9 @@ Em L2/L3, as políticas de segurança de infraestrutura devem ser codificadas em
 
 | Requisito | L1 | L2 | L3 |
 |---|---|---|---|
-| Ambientes em diretórios/workspaces separados | Recomendado | Obrigatório | Obrigatório |
-| Estado remoto separado por ambiente (sem state partilhado dev/prod) | Recomendado | Obrigatório | Obrigatório |
-| Credenciais distintas por ambiente | Recomendado | Obrigatório | Obrigatório |
+| Ambientes em diretórios/workspaces separados | Obrigatório (`IAC-002`) | Obrigatório | Obrigatório |
+| Estado remoto separado por ambiente (sem state partilhado dev/prod) | Obrigatório para produção; recomendado nos restantes | Obrigatório | Obrigatório |
+| Credenciais distintas por ambiente | Obrigatório para produção (Política 25 §6); recomendado nos restantes | Obrigatório | Obrigatório |
 | Sem referências cruzadas entre backends de diferentes ambientes | Recomendado | Obrigatório | Obrigatório |
 | Estado encriptado em repouso | Recomendado | Obrigatório | Obrigatório |
 | Locking de estado para operações concorrentes | Recomendado | Obrigatório | Obrigatório |
@@ -96,7 +96,7 @@ Módulos IaC de fontes externas (ex: Terraform Registry, GitHub público) devem 
 - [ ] Origem verificada (maintainer reconhecido, repositório activo)
 - [ ] Sem vulnerabilidades conhecidas na versão a adoptar
 - [ ] Licença compatível
-- [ ] Versão fixada (pinning) - sem uso de `latest` ou ranges em prod
+- [ ] Versão fixada (pinning), sem `latest` nem ranges em produção
 
 ### 6.2 Catálogo interno de módulos aprovados {#62-catálogo-interno-de-módulos-aprovados}
 
@@ -106,7 +106,8 @@ Em L2/L3, a organização deve manter um catálogo de módulos IaC internos apro
 - [ ] Módulos com outputs documentados e tipados
 - [ ] Aprovação formal antes de publicação (AppSec Engineer + DevOps/SRE); a publicação de uma versão de um módulo partilhado é classe sensível e fica sempre em apetite AP1 ([«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis))
 - [ ] Módulos novos ou alterados sujeitos a revisão e scanning antes de publicação
-- [ ] Projetos referenciam módulos do catálogo interno - não cópias locais
+- [ ] Os projetos referenciam módulos do catálogo interno, e não cópias locais
+- [ ] Em L3, revisão periódica formal dos módulos e templates, com data, responsável e findings, e retirada dos módulos obsoletos ou vulneráveis (`IAC-013`)
 
 ---
 
@@ -119,8 +120,8 @@ Antes de qualquer apply em ambientes de staging ou produção:
 | Plan gerado no pipeline (não localmente) | Obrigatório em produção; recomendado em staging | Obrigatório | Obrigatório |
 | Output do plan legível anexado ao PR | Obrigatório em produção; recomendado em staging | Obrigatório | Obrigatório |
 | Plan revisto antes de apply pelos reviewers da Política 22 §4.2 | Obrigatório em produção; recomendado em staging | Obrigatório | Obrigatório |
-| Plan revisto por AppSec Engineer (impacto de segurança) | Não aplicável | Recomendado | Obrigatório |
-| Plan assinado antes de apply (L3) | Não aplicável | Não aplicável | Obrigatório |
+| Plan revisto por AppSec Engineer (impacto de segurança) | Não aplicável | Obrigatório em produção; recomendado em staging (Política 22 §4.2) | Obrigatório |
+| Integridade do plan verificada antes do apply e plan não reutilizável entre ambientes (`IAC-010`) | Não aplicável | Obrigatório (hash) | Obrigatório (plan assinado) |
 | Apply bloqueado sem aprovação explícita em staging/prod | Obrigatório em produção; recomendado em staging (Política 22 §2) | Obrigatório | Obrigatório (dupla aprovação) |
 
 A revisão do plan deve validar:
@@ -136,7 +137,7 @@ Alterações manuais à infraestrutura real criam divergência (drift) face ao e
 
 | Requisito | L1 | L2 | L3 |
 |---|---|---|---|
-| Job agendado de deteção de drift | Recomendado (mensal) | Obrigatório (quinzenal) | Obrigatório (semanal; drift resolvido em ≤ 7 dias) |
+| Job agendado de deteção de drift | Recomendado (mensal) | Obrigatório (quinzenal) | Obrigatório (semanal; drift resolvido em ≤ 7 dias, KPI `IAC-K02`) |
 | Relatório de drift por ambiente gerado e arquivado | Recomendado | Obrigatório | Obrigatório |
 | Drift crítico em produção gera alerta imediato | Recomendado | Obrigatório | Obrigatório |
 | Correção de drift via PR com aprovação (nunca manual) | Recomendado | Obrigatório | Obrigatório |
@@ -159,7 +160,9 @@ Todos os recursos criados por IaC devem ter tags obrigatórias que permitam rast
 | `Criticality` | L1 / L2 / L3 |
 | `ManagedBy` | terraform / pulumi / etc. |
 
-A conformidade de tagging deve ser verificada automaticamente por policy-as-code em L2/L3.
+A conformidade de tagging deve ser verificada automaticamente em L2/L3, por regras do scanner ou por policy-as-code.
+
+Em L2 e L3, para qualquer recurso provisionado deve ser possível identificar o ficheiro IaC de origem, o ambiente e o pipeline que o criou, com evidência disponível em auditoria (`IAC-008`).
 
 ---
 
@@ -168,10 +171,10 @@ A conformidade de tagging deve ser verificada automaticamente por policy-as-code
 | Artefacto | Descrição | Retenção |
 |---|---|---|
 | `backend.tf` + logs de locking | Configuração de estado remoto e evidência de locking | Enquanto activo |
-| Relatórios de lint e scanning | Output de tfsec, checkov, etc., por PR | 90 dias (L2), 1 ano (L3) |
-| Relatórios de policy-as-code | Conformidade de políticas por ambiente | 90 dias (L2), 1 ano (L3) |
-| Histórico de plan com metadados | Timestamp, autor, PR/MR ID | 1 ano (L2/L3) |
-| Relatórios de drift | Por ambiente, por ciclo de auditoria | 1 ano (L2/L3) |
+| Relatórios de lint e scanning | Output de tfsec, checkov, etc., por PR | 30 dias (L1), 90 dias (L2), 1 ano (L3) (Política 06 §10) |
+| Relatórios de policy-as-code | Conformidade de políticas por ambiente | 30 dias (L1), 90 dias (L2), 1 ano (L3) (Política 06 §10) |
+| Histórico de plan com metadados | Timestamp, autor, PR/MR ID | 1 ano (L2/L3; escolha do Manual) |
+| Relatórios de drift | Por ambiente, por ciclo de auditoria | 1 ano (L2/L3; escolha do Manual) |
 | Catálogo de módulos aprovados | Versão activa + changelog | Histórico |
 
 ---
@@ -189,10 +192,10 @@ A conformidade de tagging deve ser verificada automaticamente por policy-as-code
 
 ## 12. Revisão e auditoria desta política {#12-revisão-e-auditoria-desta-política}
 
-Esta política deve ser **revista anualmente** ou após qualquer um dos seguintes eventos:
+Esta política deve ser revista anualmente ou após qualquer um dos seguintes eventos:
 
 - Incidente com origem em configuração IaC insegura ou drift não detectado
-- Adoção de nova ferramenta IaC ou nova cloud provider
+- Adoção de nova ferramenta IaC ou de novo fornecedor de cloud
 - Alteração das ferramentas de scanning ou policy-as-code
 
 ---

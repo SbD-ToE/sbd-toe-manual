@@ -8,22 +8,22 @@ sidebar_position: 2
 
 # Testes Estáticos de Segurança (SAST)
 
-## 🌟 Objetivo {#-objetivo}
+## Objetivo {#-objetivo}
 
-Detetar vulnerabilidades de segurança no **código fonte** antes da execução da aplicação, através de **análise estática automática**, garantindo:
+Detetar vulnerabilidades de segurança no código-fonte antes da execução da aplicação, através de análise estática automática, garantindo:
 
 - Feedback precoce e contínuo para as equipas de desenvolvimento;
 - Rastreabilidade entre código, findings e requisitos de segurança;
 - Integração automatizada com o ciclo de desenvolvimento e CI/CD;
 - Redução de risco sem impacto na produtividade.
 
-> O SAST é a base da validação shift-left - deteta falhas sem necessidade de executar a aplicação.
+O SAST é a base da validação shift-left, porque deteta falhas sem executar a aplicação.
 
 ---
 
 ## 🔍 O que é SAST {#-o-que-é-sast}
 
-O SAST (Static Application Security Testing) analisa o **código-fonte ou bytecode** para identificar padrões perigosos, más práticas, falhas lógicas e potenciais vulnerabilidades - sem executar a aplicação.
+O SAST (Static Application Security Testing) analisa o código-fonte ou o bytecode, sem executar a aplicação, para identificar padrões perigosos, más práticas, falhas lógicas e potenciais vulnerabilidades.
 
 Pode ser realizado por:
 
@@ -31,20 +31,20 @@ Pode ser realizado por:
 - Scanners genéricos (ex: ferramentas de mercado);
 - Motores semânticos configuráveis (ex: com regras personalizadas).
 
-> ⚠️ O SAST é complementar a testes dinâmicos e manuais - não substitui validações em tempo de execução.
+O SAST complementa os testes dinâmicos e manuais e não substitui as validações em tempo de execução.
 
 ---
 
 ## ⚙️ Como aplicar {#️-como-aplicar}
 
-1. **Selecionar a ferramenta adequada** por stack (ex: Node, Java, .NET, Python);
-2. **Definir regras e thresholds mínimos** de aceitação (ex: falhas críticas bloqueiam build);
-3. **Executar automaticamente em cada pull request e pipeline de build**;
-4. **Emitir findings com rastreabilidade por linha de código e commit**;
-5. **Manter baseline de findings aceite vs findings novos**;
-6. **Documentar exceções e justificar false positives**, com acompanhamento AppSec.
+1. Selecionar a ferramenta adequada por stack (ex: Node, Java, .NET, Python);
+2. Definir regras e thresholds mínimos de aceitação (ex: falhas críticas bloqueiam o build);
+3. Executar automaticamente em cada pull request e pipeline de build;
+4. Emitir findings com rastreabilidade por linha de código e commit;
+5. Manter uma baseline que separe os findings aceites dos novos;
+6. Documentar exceções e justificar falsos positivos, com acompanhamento AppSec.
 
-> 💡 Sugestão: usar tags nos findings para associar requisitos (ex: `EX-REQ-205` — identificador ilustrativo; não corresponde ao Catálogo de Requisitos do Cap. 02) e mitigações.
+Os findings podem levar tags que os associem a requisitos (ex: `EX-REQ-205`, identificador ilustrativo que não corresponde ao Catálogo de Requisitos do Cap. 02) e a mitigações.
 
 ---
 
@@ -53,7 +53,7 @@ Pode ser realizado por:
 - Executar o SAST localmente (pré-commit) e no pipeline (CI);
 - Afinar regras para reduzir falsos positivos e ruído;
 - Estabelecer política clara de findings bloqueantes por severidade;
-- Integrar com backlog (ex: Jira, Azure Boards) para triagem e gestão;
+- Integrar com o backlog da equipa para triagem e gestão;
 - Validar cobertura da análise (ex: ficheiros ignorados, exclusões);
 - Reavaliar configurações com cada evolução tecnológica.
 
@@ -71,7 +71,3 @@ Pode ser realizado por:
 | `09-feedback-equipa.md`        | Envolvimento das equipas na validação         |
 
 *Identificadores ilustrativos (`EX-…`); não correspondem ao Catálogo de Requisitos do Cap. 02.*
-
----
-
-> 🔒 O SAST permite reduzir o custo de correção de vulnerabilidades ao agir antes da execução - mas só é eficaz quando configurado com critério, mantido atualizado e gerido em conjunto com os developers.

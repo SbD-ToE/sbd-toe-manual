@@ -7,27 +7,27 @@ tags: [cicd, validações, sast, segurança, scanner, automação]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/07-cicd-seguro/addon/07-validacoes-seguranca-integradas.md
-  source_sha256: 0415e1a47504bbb64a027dd9f38d4cb10008f721184191342700c95237d5eb63
-  source_commit: e91b90635896a30c7ee908329855f5310de4d2cd
-  target_sha256: 42b2c3789b8d4173ca074cd14ddf9dd012f6e290a8c7f511cb77663d92dcccb9
+  source_sha256: 3df160f07f7fd2fe8339ce484a6e701621024710ca1e6eebf4c42bd17778f2d5
+  source_commit: 7e2b1ec9109dd2e63c0d02942af5d107d73504b1
+  target_sha256: 35ece5010e7fab863dd01b7c5272b7f9c34caa2f3e04c5bb76865d1755cc714f
   engine: claude-opus-5-5
-  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [cycle_iteration, framework_source_corpus, practitioner_manual, risk_level, validation_evaluation]
   glossary_sha256: 5469f50c555954f0627bb7d78675549bba3767c922e442cc6ba0dbbe98a4bf02
-  translated_at: 2026-12-06T16:36:35Z
-  stamped_at: 2026-12-06T16:36:35Z
+  translated_at: 2026-12-08T12:46:23Z
+  stamped_at: 2026-12-08T12:46:23Z
   reviewed_by: null
 ---
 
 
 # Security validations integrated into the pipeline
 
-Integrating security validations directly into pipelines makes it possible to **detect vulnerabilities early**, automate controls and ensure that continuous delivery respects the defined security requirements.
+Integrating security validations directly into pipelines makes it possible to detect vulnerabilities early, automate controls and ensure that continuous delivery respects the defined security requirements.
 
-These validations must be proportional to the risk level of the application, but **systematic, objective and auditable** in all projects.
+These validations must be proportional to the risk level of the application, but systematic, objective and auditable in all projects.
 
-> The absence of integrated validations turns the pipeline into a vector for propagating risk.
+> Without integrated validations, the pipeline propagates risks instead of stopping them.
 
 ---
 
@@ -58,7 +58,7 @@ These validations must be proportional to the risk level of the application, but
    - Identification of CVEs in base layers, binaries and libraries.
 
 5. **DAST - Dynamic Application Security Testing**  
-   - Dynamic testing of already-deployed applications (e.g. staging);
+   - Dynamic testing of applications already running (e.g. staging);
    - It should preferably be carried out in isolated environments.
 
 6. **SBOM + Dependency Analysis**  
@@ -79,12 +79,12 @@ These validations must be proportional to the risk level of the application, but
 | Level | Mandatory validations             | Enhanced validations                                |
 |-------|--------------------------------------|------------------------------------------------------|
 | **L1** | SAST and SCA (blocking High/Critical) + secrets detection + basic SBOM per build; image scanning where containers exist (blocking Critical) | -                                                    |
-| **L2** | IaC scanning, full and signed SBOM, CVE analysis | Container scanning                                   |
+| **L2** | IaC scanning, full and signed SBOM, CVE analysis; image scanning (blocking High/Critical); DAST in staging (Policy 19 §2.1) | Fuzzing of critical endpoints                        |
 | **L3** | DAST, enforcement of findings, automated policies | Fuzzing, semantic analysis, assisted manual review |
 
 ---
 
-## 📌 Practical examples {#-exemplos-práticos}
+## 📝 Practical examples {#-exemplos-práticos}
 
 - **GitHub Actions**  
   - Integration with `CodeQL`, `TruffleHog`, `checkov`, `grype`;  

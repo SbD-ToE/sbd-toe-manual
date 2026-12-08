@@ -9,9 +9,9 @@ sidebar_position: 30
 
 # Recomendações Avançadas para Deploy Seguro
 
-Este documento complementa as práticas base do Capítulo 11 - Deploy Seguro, com **recomendações técnicas e organizacionais para contextos de maior maturidade**, aumentando a resiliência, rastreabilidade e auditabilidade das entregas em produção.
+Este documento complementa as práticas base do Capítulo 11 - Deploy Seguro, com recomendações técnicas e organizacionais para contextos de maior maturidade, que aumentam a resiliência, a rastreabilidade e a auditabilidade das entregas em produção.
 
-As práticas aqui descritas não são obrigatórias, mas **altamente recomendadas para aplicações classificadas como L3 ou em ambientes regulados**.
+As práticas aqui descritas são facultativas e recomendadas sobretudo para aplicações classificadas como L3 ou em ambientes regulados.
 
 ---
 
@@ -78,7 +78,7 @@ As práticas aqui descritas não são obrigatórias, mas **altamente recomendada
 ## 12. Gestão de Configuração Segura no Deploy {#12-gestão-de-configuração-segura-no-deploy}
 
 - Validação da integridade de `secrets`, feature toggles e `config maps`;
-- Enforcement de políticas via OPA/Rego ou Kyverno;
+- Enforcement de políticas por *policy-as-code* no cluster ou no pipeline;
 - Aprovação de alterações sensíveis via PRs controlados.
 
 ## 13. Lockdown Automático após Deploy Crítico {#13-lockdown-automático-após-deploy-crítico}
@@ -92,12 +92,10 @@ As práticas aqui descritas não são obrigatórias, mas **altamente recomendada
 
 ## ✅ Conclusão {#-conclusão}
 
-Estas práticas avançadas estendem o modelo base do capítulo, cobrindo cenários de **elevada exigência operacional**, incluindo:
+Estas práticas avançadas estendem o modelo base do capítulo a cenários de elevada exigência operacional, incluindo:
 
 - Gestão de artefactos antigos e caducidade de validações;
 - Segurança e rastreabilidade de configuração em tempo real;
 - Lockdown e contenção proativa de risco em produção.
 
-> 📌 A sua aplicação é especialmente relevante em contextos de **alta disponibilidade, elevado impacto reputacional ou exigências regulatórias**.
-
-> 💡 A maturidade de deploy não depende apenas da ferramenta usada, mas **da capacidade de tomar decisões seguras, justificadas e auditáveis sobre o que vai para produção.**
+A sua aplicação é especialmente relevante em contextos de alta disponibilidade, elevado impacto reputacional ou exigências regulatórias.

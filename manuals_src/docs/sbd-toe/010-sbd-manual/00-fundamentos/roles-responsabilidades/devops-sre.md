@@ -11,8 +11,7 @@ sidebar_position: 4
 
 ## Visão Geral {#visão-geral}
 
-DevOps/SRE são os **artesãos da automação e da infraestrutura**.  
-Garantem que segurança está embutida nos pipelines e no runtime, não aplicada como adereço posterior. Constroem **autopistas de segurança** que verificam, validam e bloqueiam código inseguro.
+DevOps / SRE automatizam a entrega e operam a infraestrutura. Integram a segurança nos pipelines e no runtime desde o início, com verificações que validam e bloqueiam código inseguro antes de chegar a produção.
 
 ### Responsabilidades Principais {#responsabilidades-principais}
 - Integram verificações de segurança em pipelines (Cap. 07)
@@ -21,7 +20,7 @@ Garantem que segurança está embutida nos pipelines e no runtime, não aplicada
 - Mantêm monitorização contínua em produção (Cap. 12)
 
 ### Contexto Organizacional {#contexto-organizacional}
-Respondem diretamente a requisitos de **DORA** (resiliência operacional digital) e **NIS2** (medidas técnicas adequadas). São a ponte entre desenvolvimento e operações seguras.
+Respondem diretamente a requisitos de DORA (resiliência operacional digital) e NIS2 (medidas técnicas adequadas). São a ponte entre desenvolvimento e operações seguras.
 
 ## Enquadramento Regulatório {#enquadramento-regulatório}
 
@@ -34,13 +33,13 @@ Essenciais para:
 ## Atividades por Capítulo {#atividades-por-capítulo}
 
 ### Cap. 01 - Classificação de Aplicações {#cap-01---classificação-de-aplicações}
-Classificar **artefactos técnicos** (Dockerfile, pipeline, IaC, imagens) com a mesma criticidade da aplicação, garantindo que controlos de segurança acompanham a integridade da entrega.
+Classificar artefactos técnicos (Dockerfile, pipeline, IaC, imagens) com a mesma criticidade da aplicação, garantindo que controlos de segurança acompanham a integridade da entrega.
 
 **User Stories:**
 - [Classificação de artefactos técnicos](/sbd-toe/sbd-manual/classificacao-aplicacoes/aplicacao-lifecycle) - Rastreabilidade de segurança em artefactos
 
 ### Cap. 02 - Requisitos de Segurança {#cap-02---requisitos-de-segurança}
-Garantir que **pipeline CI/CD verifica automaticamente** requisitos de segurança (SAST, SCA, DAST, SBOM, assinaturas), bloqueando merges e releases não conformes.
+Garantir que pipeline CI/CD verifica automaticamente requisitos de segurança (SAST, SCA, DAST, SBOM, assinaturas), bloqueando merges e releases não conformes.
 
 **User Stories:**
 - [US-10: Gates automáticos em CI/CD para requisitos de segurança](/sbd-toe/sbd-manual/requisitos-seguranca/aplicacao-lifecycle#us-10---gates-automáticos-em-cicd-para-requisitos-de-segurança) - Verificação automática de requisitos
@@ -48,7 +47,7 @@ Garantir que **pipeline CI/CD verifica automaticamente** requisitos de seguranç
 - [US-20: Revogação de artefacto comprometido](/sbd-toe/sbd-manual/requisitos-seguranca/aplicacao-lifecycle#us-20---revogação-de-artefacto-comprometido) - Versão comprometida removida e dependentes notificados (com AppSec Engineer)
 
 ### Cap. 03 - Threat Modeling {#cap-03---threat-modeling}
-Atualizar **modelo de ameaça** em alterações significativas e integrar validações no pipeline para revisão automática.
+Atualizar modelo de ameaça em alterações significativas e integrar validações no pipeline para revisão automática.
 
 **User Stories:**
 - [US-03: Atualização do modelo após alteração técnica](/sbd-toe/sbd-manual/threat-modeling/aplicacao-lifecycle#us-03---atualização-do-modelo-após-alteração-técnica) - Manter modelo atualizado
@@ -56,14 +55,14 @@ Atualizar **modelo de ameaça** em alterações significativas e integrar valida
 - [US-07: Reutilização controlada e revisão de modelos anteriores](/sbd-toe/sbd-manual/threat-modeling/aplicacao-lifecycle#us-07---reutilização-controlada-e-revisão-de-modelos-anteriores) - Ferramentas para consistência
 
 ### Cap. 04 - Arquitetura Segura {#cap-04---arquitetura-segura}
-Validar **controlos de arquitetura no pipeline** (topologia, IaC, policies). Implementar **segregação de ambientes** (dev, QA, stage, prod) com isolamento lógico e físico.
+Validar controlos de arquitetura no pipeline (topologia, IaC, policies). Implementar segregação de ambientes (dev, QA, stage, prod) com isolamento lógico e físico.
 
 **User Stories:**
 - [US-07: Validação arquitetural automatizável no CI/CD (quando aplicável)](/sbd-toe/sbd-manual/arquitetura-segura/aplicacao-lifecycle#us-07---validação-arquitetural-automatizável-no-cicd-quando-aplicável) - Garantir conformidade automática
 - [US-17: Segmentação de ambientes e validação de topologia como código (L3)](/sbd-toe/sbd-manual/arquitetura-segura/aplicacao-lifecycle#us-17---segmentação-de-ambientes-e-validação-de-topologia-como-código-l3) - Isolamento com permissões mínimas
 
 ### Cap. 05 - Dependências e SBOM {#cap-05---dependências-e-sbom}
-Automatizar **geração e gestão de SBOM**, integrando análise de vulnerabilidades em dependências no pipeline.
+Automatizar geração e gestão de SBOM, integrando análise de vulnerabilidades em dependências no pipeline.
 
 **User Stories:**
 - [US-02: SBOM em cada build](/sbd-toe/sbd-manual/dependencias-sbom-sca/aplicacao-lifecycle#us-02---sbom-em-cada-build) - Rastreabilidade completa de componentes
@@ -74,7 +73,7 @@ Automatizar **geração e gestão de SBOM**, integrando análise de vulnerabilid
 - [US-17: Dependências criptográficas identificadas e CBOM por versão](/sbd-toe/sbd-manual/dependencias-sbom-sca/aplicacao-lifecycle#us-17) - Bibliotecas e serviços criptográficos identificados; CBOM ligado ao SBOM a partir de L2
 
 ### Cap. 06 - Desenvolvimento Seguro {#cap-06---desenvolvimento-seguro}
-Integrar **linters e SAST no pipeline** para detetar falhas precocemente e gerar evidência contínua de conformidade.
+Integrar linters e SAST no pipeline para detetar falhas precocemente e gerar evidência contínua de conformidade.
 
 **User Stories:**
 - [US-04: Automatização em CI/CD (Linters & SAST)](/sbd-toe/sbd-manual/desenvolvimento-seguro/aplicacao-lifecycle#us-04---automatização-em-cicd-linters--sast) - Linters e SAST automáticos
@@ -82,7 +81,7 @@ Integrar **linters e SAST no pipeline** para detetar falhas precocemente e gerar
 - [US-12: Validações Locais Obrigatórias (Pre-commit)](/sbd-toe/sbd-manual/desenvolvimento-seguro/aplicacao-lifecycle#us-12---validações-locais-obrigatórias-pre-commit) - Pre-commit hooks
 
 ### Cap. 07 - CI/CD Seguro {#cap-07---cicd-seguro}
-Desenhar **pipelines com scanners, gates e assinaturas** de release, garantindo que apenas artefactos validados avançam entre fases.
+Desenhar pipelines com scanners, gates e assinaturas de release, garantindo que apenas artefactos validados avançam entre fases.
 
 **User Stories:**
 - [US-02: Design seguro dos pipelines (versionamento, determinismo e revisão)](/sbd-toe/sbd-manual/cicd-seguro/aplicacao-lifecycle#us-02---design-seguro-dos-pipelines-versionamento-determinismo-e-revisão) - Pipelines versionados e auditáveis
@@ -93,7 +92,7 @@ Desenhar **pipelines com scanners, gates e assinaturas** de release, garantindo 
 - [US-24: Agente que altera o pipeline ou os próprios *guardrails*](/sbd-toe/sbd-manual/cicd-seguro/aplicacao-lifecycle#us-24) - Classe sensível: revisão humana; agente sem escrita directa
 
 ### Cap. 08 - IaC {#cap-08---iac}
-Aplicar **enforcement de políticas** em IaC com *policy-as-code*, validando conformidade antes do deployment.
+Aplicar enforcement de políticas em IaC com *policy-as-code*, validando conformidade antes do deployment.
 
 **User Stories:**
 - [US-01: Backend remoto, locking e rastreabilidade](/sbd-toe/sbd-manual/iac-infraestrutura/aplicacao-lifecycle#us-01---backend-remoto-locking-e-rastreabilidade) - Estado seguro e sem drift
@@ -110,7 +109,7 @@ Executar scanners de vulnerabilidades em cada build, validar execuções com pol
 
 **User Stories:**
 - [US-02: Validação automática de vulnerabilidades em imagens no pipeline CI/CD](/sbd-toe/sbd-manual/containers-imagens/aplicacao-lifecycle#us-02---validação-automática-de-vulnerabilidades-em-imagens-no-pipeline-cicd) - SCA com bloqueio automático
-- [US-04: Aplicação de políticas formais de segurança no runtime com OPA/Kyverno](/sbd-toe/sbd-manual/containers-imagens/aplicacao-lifecycle#us-04---aplicação-de-políticas-formais-de-segurança-no-runtime-com-opakyverno) - OPA/Kyverno para validação
+- [US-04: Aplicação de políticas formais de segurança no runtime por policy-as-code](/sbd-toe/sbd-manual/containers-imagens/aplicacao-lifecycle#us-04---aplicação-de-políticas-formais-de-segurança-no-runtime-com-opakyverno) - OPA/Kyverno para validação
 - [US-06: Geração e Rastreabilidade de SBOM em Imagens](/sbd-toe/sbd-manual/containers-imagens/aplicacao-lifecycle#us-06---geração-e-rastreabilidade-de-sbom-em-imagens) - SBOM versionado por build
 - [US-07: Governação de Registries com Allowlist e Digest-Only](/sbd-toe/sbd-manual/containers-imagens/aplicacao-lifecycle#us-07---governação-de-registries-com-allowlist-e-digest-only) - Allowlist + digest SHA256
 - [US-08: Gestão de Segredos Fora da Imagem com OIDC e Workload Identity](/sbd-toe/sbd-manual/containers-imagens/aplicacao-lifecycle#us-08---gestão-de-segredos-fora-da-imagem-com-oidc-e-workload-identity) - Identidades efémeras
@@ -120,7 +119,7 @@ Executar scanners de vulnerabilidades em cada build, validar execuções com pol
 - [US-12: Builders e Runners Ephemerais, Assinados e com Auditoria](/sbd-toe/sbd-manual/containers-imagens/aplicacao-lifecycle#us-12---builders-e-runners-ephemerais-assinados-e-com-auditoria) - Proteção do pipeline CI/CD
 
 ### Cap. 10 - Testes de Segurança {#cap-10---testes-de-segurança}
-Integrar **gates automáticos no pipeline** (SAST/SCA/IAST) com thresholds por Lx. Centralizar findings numa plataforma unificada e automatizar delivery às equipas.
+Integrar gates automáticos no pipeline (SAST/SCA/IAST) com thresholds por Lx. Centralizar findings numa plataforma unificada e automatizar delivery às equipas.
 
 **User Stories:**
 - [US-04: Gates de segurança no CI/CD](/sbd-toe/sbd-manual/testes-seguranca/aplicacao-lifecycle#us-04---gates-de-segurança-no-cicd) - Thresholds por nível de criticidade
@@ -129,7 +128,7 @@ Integrar **gates automáticos no pipeline** (SAST/SCA/IAST) com thresholds por L
 - [US-24: Critérios que um agente não consegue contornar](/sbd-toe/sbd-manual/testes-seguranca/aplicacao-lifecycle#us-24) - Detecção no pipeline de testes alterados ou enfraquecidos (com QA)
 
 ### Cap. 11 - Deploy Seguro {#cap-11---deploy-seguro}
-Executar deploy **apenas de artefactos assinados e versionados**. Implementar rollback rápido testado periodicamente, ativar monitorização pós-deploy, implementar feature flags com metadados, garantir que segredos nunca são embebidos, implementar deploy progressivo (canary/blue-green).
+Executar deploy apenas de artefactos assinados e versionados. Implementar rollback rápido testado periodicamente, ativar monitorização pós-deploy, implementar feature flags com metadados, garantir que segredos nunca são embebidos, implementar deploy progressivo (canary/blue-green).
 
 **User Stories:**
 - [US-01: Deploy apenas de artefactos assinados](/sbd-toe/sbd-manual/deploy-seguro/aplicacao-lifecycle#us-01---deploy-apenas-de-artefactos-assinados) - Integridade criptográfica
@@ -141,7 +140,7 @@ Executar deploy **apenas de artefactos assinados e versionados**. Implementar ro
 - [US-12: Rollback estruturado por tipo (binário, configuração, BD, infra)](/sbd-toe/sbd-manual/deploy-seguro/aplicacao-lifecycle#us-12---rollback-estruturado-por-tipo-binário-configuração-bd-infra) - Procedimentos de rollback testados
 
 ### Cap. 12 - Monitorização e Operações {#cap-12---monitorização-e-operações}
-Configurar ambientes de produção com **monitorização contínua** e coordenar resposta a alertas. Garantir segurança e integridade de logs (retenção WORM), integrar com SIEM.
+Configurar ambientes de produção com monitorização contínua e coordenar resposta a alertas. Garantir segurança e integridade de logs (retenção WORM), integrar com SIEM.
 
 **User Stories:**
 - [US-06: Classificação e Cobertura de Domínios de Monitorização](/sbd-toe/sbd-manual/monitorizacao-operacoes/aplicacao-lifecycle#us-06---classificação-e-cobertura-de-domínios-de-monitorização) - Cobertura proporcional ao risco

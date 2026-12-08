@@ -9,22 +9,22 @@ tags: [policy, organizacional, governance, excecoes, fornecedores, contratacao]
 
 # Políticas Organizacionais - Governança e Contratação
 
-A adoção eficaz do Capítulo 14 - Governança e Contratação - exige a existência de **políticas organizacionais formais** que **legitimem decisões de risco, exceções, onboarding de terceiros e exigências contratuais de segurança**.
+A adoção do Capítulo 14 exige políticas organizacionais formais que legitimem as decisões de risco, as exceções, o onboarding de terceiros e as exigências contratuais de segurança.
 
 ---
 
 ## 📌 Nota fundamental {#-nota-fundamental}
 
-> ✅ Governança não é uma camada administrativa: é um **controlo estruturante** que assegura a aplicação de todos os outros.
+> A governação é o controlo que assegura a aplicação de todos os outros.
 
 Estas políticas:
 
-* Estabelecem **responsabilidades claras** para aprovação de exceções e validações;
-* Garantem que as **decisões de risco são rastreáveis e justificadas**;
-* Impõem critérios contratuais para terceiros, alinhados com o modelo SbD;
-* Permitem a **integração formal com fluxos de formação, risco, ciclo de vida e auditoria**.
+* estabelecem responsabilidades claras pela aprovação de exceções e validações;
+* garantem que as decisões de risco são rastreáveis e justificadas;
+* impõem critérios contratuais para terceiros, alinhados com o modelo SbD;
+* ligam formalmente a governação aos fluxos de formação, risco, ciclo de vida e auditoria.
 
-> ⚡️ Sem estas políticas, não é possível assegurar nem auditar a aplicação consistente das práticas SbD.
+Sem estas políticas, a aplicação consistente das práticas SbD não pode ser assegurada nem auditada.
 
 ---
 
@@ -32,12 +32,10 @@ Estas políticas:
 
 | Nome da Política                                     | Obrigatória? | Aplicação                                           | Resumo do conteúdo necessário                                                                    |
 | ---------------------------------------------------- | ------------ | --------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| [Política de Aprovação e Justificação de Exceções](/sbd-toe/assets/policies/policy-gestao-excecoes)     | ✅ Sim        | Projetos com exigências de segurança                | Critérios para submissão, aprovação, validade e reavaliação de exceções.                         |
-| [Política de Responsabilidades de Decisão de Risco](/sbd-toe/assets/policies/policy-rastreabilidade-organizacional)    | ✅ Sim        | Todas as aplicações classificadas por risco         | Definição de owners por domínio, autoridade, registo e rastreabilidade.                          |
-| [Política de Integração e Validação de Terceiros](/sbd-toe/assets/policies/policy-contratacao-segura)      | ✅ Sim        | Fornecedores, outsourcing, contractors              | Processo de onboarding, validação de formação, requisitos contratuais obrigatórios.              |
-| [Política de Requisitos Contratuais de Segurança](/sbd-toe/assets/policies/policy-contratacao-segura)      | ✅ Sim        | Contratação de software, serviços, operação crítica | Requisitos mínimos por tipo de risco, templates e revisão legal obrigatória.                     |
-| [Política de Formação de Aprovadores e Decisores](/sbd-toe/assets/policies/policy-formacao-seguranca)      | ⚠️ Opcional  | Owners de exceções, risco, conformidade             | Exigência de formação atualizada sobre SbD antes de autorizar decisões com impacto de segurança. |
-| [Política de Ciclo de Revisão de Exceções e Contratos](/sbd-toe/assets/policies/policy-gestao-excecoes) | ⚠️ Opcional  | Exceções, contratos, sistemas críticos              | Revalidação obrigatória a cada release ou alteração significativa de risco.                      |
+| [Política de Gestão de Exceções de Segurança](/sbd-toe/assets/policies/policy-gestao-excecoes) (Política 05) | ✅ Sim | Projetos com exigências de segurança | Critérios para submissão, alçadas de aprovação (§6), validade (§7) e reavaliação (§8) de exceções. |
+| [Política de Rastreabilidade Organizacional](/sbd-toe/assets/policies/policy-rastreabilidade-organizacional) (Política 34) | ✅ Sim | Todas as aplicações classificadas por risco | Definição de owners por domínio, autoridade, registo e rastreabilidade. |
+| [Política de Contratação Segura](/sbd-toe/assets/policies/policy-contratacao-segura) (Política 33) | ✅ Sim | Fornecedores, outsourcing, contractors; contratação de software, serviços e operação crítica | Due diligence, cláusulas contratuais mínimas por nível, onboarding e validação de formação de terceiros, reavaliação periódica e offboarding. |
+| [Política de Formação e Capacitação em Segurança](/sbd-toe/assets/policies/policy-formacao-seguranca) (Política 37) | ✅ Sim em L2/L3 para owners e aprovadores ([US-09](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-09---designação-formal-de-owners-de-segurança-por-aplicação); `TRN-K02`); recomendada em L1 | Owners de exceções, risco, conformidade | Formação atualizada sobre SbD antes de autorizar decisões com impacto de segurança. |
 
 ---
 
@@ -52,8 +50,6 @@ Cada política organizacional deve conter:
 * **Periodicidade de revisão formal da política**;
 * **Mecanismos de rastreabilidade operativa** (ex: exceção → owner → prazo → release afetada);
 
-> ✅ A aplicação destas políticas é essencial para que as práticas SbD-ToE sejam eficazes, auditáveis e sustentáveis.
-
 ---
 
 ## ✅ Recomendações finais {#-recomendações-finais}
@@ -61,6 +57,4 @@ Cada política organizacional deve conter:
 * As políticas devem ser **formuladas em conjunto pelas equipas de segurança, desenvolvimento e legal**;
 * Devem ser **comunicadas, versionadas e acessíveis** a todas as partes envolvidas;
 * A sua aplicação deve estar integrada em **ferramentas de validação, aprovação e auditoria**;
-* A existência destas políticas é um **pré-requisito para qualquer programa de segurança que se queira eficaz e responsável**.
-
-> 📁 Templates destas políticas poderão ser incluídos futuramente como anexos complementares (`60-*.md`).
+* Estas políticas são um pré-requisito de qualquer programa de segurança.

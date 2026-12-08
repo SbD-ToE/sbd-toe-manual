@@ -56,7 +56,7 @@ Os thresholds são cumulativos: L3 inclui todas as obrigações de L1 e L2.
 | GOV-K02 | % excepções activas com cadeia de autoridade completa (quem pediu, quem avaliou, quem aprovou) | Q% | 100% | 100% | 100% | T-02 | Mensal |
 | GOV-K03 | % excepções activas com prazo de expiração definido e data de reavaliação agendada | Q% | ≥ 80% | 100% | 100% | T-02 | Mensal |
 | GOV-K04 | # excepções expiradas sem renovação formal (devem ser tratadas como não conformidade activa) | Q# ↓ | = 0 | = 0 | = 0 | T-02 | Semanal |
-| GOV-K05 | % contratos com fornecedores de sistemas L2/L3 com cláusulas de segurança proporcionais ao risco, assinadas | Q% | ≥ 80% | 100% | 100% | T-05 | Semestral |
+| GOV-K05 | % contratos com fornecedores de sistemas L2/L3 com cláusulas de segurança proporcionais ao risco, assinadas | Q% | - | 100% | 100% | T-05 | Semestral |
 | GOV-K06 | % fornecedores L3 com validação de segurança semestral concluída e documentada | Q% | - | - | 100% | T-05 | Semestral |
 | GOV-K07 | % aplicações com rastreabilidade organizacional completa e actualizada (risco → requisitos → excepções → owner) | Q% | - | ≥ 80% | 100% | T-04 | Trimestral |
 | GOV-K08 | % desvios identificados em ciclos de validação contínua com acção correctiva atribuída a owner com prazo | Q% | ≥ 80% | 100% | 100% | T-02 | Por ciclo |
@@ -100,9 +100,9 @@ Os thresholds são cumulativos: L3 inclui todas as obrigações de L1 e L2.
 
 | Documento | Relação |
 |-----------|---------|
-| `addon/00-catalogo-requisitos.md` | Requisitos GOV-001..012 que fundamentam os indicadores |
+| `addon/00-catalogo-requisitos.md` | Requisitos GOV-001..017 que fundamentam os indicadores |
 | `addon/12-processo-excecoes.md` | Processo canónico de excepções (GOV-K02/K03/K04) |
 | `addon/02-clausulas-contratuais.md` | Critérios de proporcionalidade contratual (GOV-K05) |
-| `addon/03-modelo-validacao-fornecedores.md` | Validação anual de fornecedores (GOV-K06) |
+| `addon/03-modelo-validacao-fornecedores.md` | Validação semestral de fornecedores L3 (GOV-K06) |
 | `addon/06-validacao-continuada.md` | Ciclos de revisão que produzem desvios (GOV-K08) |
 | `kpis-governanca.md` | Dimensões transversais T-02, T-04, T-05 |

@@ -7,16 +7,16 @@ tags: [kpi, metricas, DPL, deploy, release, break-glass, rollback, L1, L2, L3]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/11-deploy-seguro/addon/10-kpis-metricas.md
-  source_sha256: 8cfedee8c11560809165a8db9016cdcced83234e3485bf795dc67dcdfb5ed53e
-  source_commit: 0866ff96fdef02aa75e70c17c9ea0a919e437310
-  target_sha256: c95ee89fc0a443e1120874fdbce0d49cbbfc34c1901f499e535b2bdb0a1f5235
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
+  source_sha256: 2225265ff9742da1ae66886608d2e6c293c189e79cab028945f004c92e8640f9
+  source_commit: a2de38796b67661f6be927d90b10c956dfcd1227
+  target_sha256: 2340baa09591d588a7c824bc498c5986916145b0b3a1ee2bc7ea25ac82e4a639
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, avaliacao, discipline, framework_source_corpus, mapping, risk_level, sbdtoe_sbd, traceability, transversal, verificacao_check, verification_taxonomy]
   glossary_sha256: a00b61601ac11879ad123e4a3aee04ca45a4d52d8241643e107b922c5d0f9559
-  translated_at: 2026-09-26T12:48:53Z
-  stamped_at: 2026-09-26T18:35:30Z
+  translated_at: 2026-12-08T12:47:37Z
+  stamped_at: 2026-12-08T12:47:37Z
   reviewed_by: null
 ---
 
@@ -26,11 +26,11 @@ translation:
 
 ## Scope and purpose {#âmbito-e-propósito}
 
-The indicators of this domain assess the **security of the deployment process and release management**: the coverage of pre-deployment validations, the control and traceability of emergency deployments (break-glass), the quality of deployment evidence artefacts, and the effective separation of configuration between environments.
+The indicators of this domain assess the security of the deployment process and of release management: the coverage of pre-deployment validations, the control and traceability of emergency deployments (break-glass), the quality of deployment evidence artefacts, and the effective separation of configuration between environments.
 
-Deployment is the moment at which the implemented controls become effective - or fail. The DPL indicators focus on the discipline of the process: a deployment without a validated security checklist is not necessarily insecure, but it is a deployment without evidence that security was verified. That distinction is auditable and relevant.
+Deployment is the moment at which the implemented controls become effective or fail. The DPL indicators measure the discipline of the process: a deployment without a validated security checklist has no evidence that security was verified, and that gap is auditable even when the deployment itself is not insecure.
 
-The DPL indicators feed the cross-cutting dimensions **T-01 (Control coverage)** and **T-02 (Exception health)**.
+The DPL indicators feed the cross-cutting dimensions **T-01 (Control coverage)**, **T-02 (Exception health)**, in the case of DPL-K04 **T-03 (Resolution Speed)** and, through DPL-K01 and DPL-K06, **T-06** ([governance indicators](/sbd-toe/sbd-manual/governanca-contratacao/kpis-governanca)).
 
 ---
 
@@ -67,7 +67,7 @@ Thresholds are cumulative: L3 includes all the obligations of L1 and L2.
 | ID | Indicator | Type | L1 | L2 | L3 | Dim. T | Period |
 |----|-----------|:----:|:--:|:--:|:--:|:------:|---------|
 | DPL-K01 | % of production deployments with a validated and recorded pre-deployment security checklist | Q% | ≥ 70% | ≥ 95% | 100% | T-01 | Per release |
-| DPL-K02 | % of emergency deployments (break-glass) with post-facto approval recorded in less than 24h | Q% | 100% | 100% | 100% | T-02 | Per event |
+| DPL-K02 | % of emergency deployments (break-glass) with prior approval and formalisation recorded in less than 24h | Q% | 100% | 100% | 100% | T-02 | Per event |
 | DPL-K03 | % of emergency deployments with notification to the CISO (or equivalent) carried out before or during the deployment | Q% | - | 100% | 100% | T-02 | Per event |
 | DPL-K04 | # of production rollbacks for security reasons per quarter | Q# | mandatory record | ≤ 2 | ≤ 1 | T-03 | Quarterly |
 | DPL-K05 | % of production environments with verified separation of secrets and configuration from non-production | Q% | - | ≥ 90% | 100% | T-01 | Half-yearly |
@@ -80,9 +80,9 @@ Thresholds are cumulative: L3 includes all the obligations of L1 and L2.
 
 **DPL-K01 - Validated checklist:** a checklist is considered validated when it: (a) was completed by the technical owner of the deployment; (b) includes verification of the pipeline's security gates; (c) is associated with the deployment identifier (pipeline run ID, ticket, change record). Generic checklists with no association to the specific deployment do not satisfy this criterion.
 
-**DPL-K02 - Emergency deployment (break-glass):** any deployment that bypasses one or more mandatory security gates, or that is carried out outside the change management process defined for L2/L3 systems. Post-facto approval is an exception to the normal process - it is not a permanent alternative. The 24h deadline is absolute; there is no extension.
+**DPL-K02 - Emergency deployment (break-glass):** any deployment that bypasses one or more mandatory security gates, or that is carried out outside the change management process defined for L2/L3 systems. The emergency approval is obtained before the deployment (Policy 26 §7) and formalised after the fact; it is an exception to the normal process and not a permanent alternative. The 24h deadline for the formalisation is absolute; there is no extension.
 
-**DPL-K03 - Notification to the CISO:** for L3 systems, the notification must be made in real time (during the deployment) or before. For L2 systems, it may be post-event but within the 24h of DPL-K02. The notification channel (email, Slack, ticket) is free; the evidence of notification is mandatory.
+**DPL-K03 - Notification to the CISO:** at L2 and L3, the notification is made before or during the deployment (`addon/09`). At L1 it is recommended, and for that reason the indicator has no target at that level. The notification channel (email, Slack, ticket) is free; the evidence of notification is mandatory.
 
 **DPL-K04 - Rollback for security reasons:** includes rollbacks initiated by: discovery of a vulnerability in production, failure of a security control after deployment, insecure configuration detected after deployment, or instruction from the CISO/AppSec. Rollbacks for other reasons (performance, functional bugs) do not enter this indicator.
 
@@ -94,7 +94,7 @@ Thresholds are cumulative: L3 includes all the obligations of L1 and L2.
 
 ## Collection and instrumentation {#recolha-e-instrumentação}
 
-| Indicator | Primary source | Reference tools | Automation |
+| Indicator | Primary source | Example tools | Automation |
 |-----------|---------------|--------------------------|-----------|
 | DPL-K01 | Change management system + pipeline logs | Jira, ServiceNow + pipeline (GitHub Actions, GitLab) | Partial |
 | DPL-K02 | Emergency deployment register + approval system | Change record + exception register | No |
@@ -110,7 +110,7 @@ Thresholds are cumulative: L3 includes all the obligations of L1 and L2.
 
 | Document | Relation |
 |-----------|---------|
-| `addon/00-catalogo-requisitos.md` | Requirements DPL-001..009 that underpin the indicators |
-| `addon/09-excecoes-deploy.md` | Break-glass process and post-facto approval (DPL-K02/K03/K07) |
+| `addon/00-catalogo-requisitos.md` | Requirements DPL-001..011 that underpin the indicators |
+| `addon/09-excecoes-deploy.md` | Break-glass process: prior approval and formalisation after the fact (DPL-K02/K03/K07) |
 | `addon/04-validacoes-pre-deploy.md` | Pre-deployment security checklist (DPL-K01) |
-| Ch. 14 `kpis-governanca.md` | Cross-cutting dimensions T-01, T-02 |
+| Ch. 14 `kpis-governanca.md` | Cross-cutting dimensions T-01, T-02, T-03 and T-06 |

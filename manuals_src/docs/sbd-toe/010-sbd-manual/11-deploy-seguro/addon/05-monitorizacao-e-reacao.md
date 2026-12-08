@@ -7,7 +7,7 @@ tags: [tipo:anexo, grupo:execucao, tema:monitorizacao, rollback, observabilidade
 
 # Monitorização e Reação a Incidentes de Runtime
 
-A fase de execução de uma aplicação em produção exige **observabilidade adequada e capacidade de reação rápida** a falhas ou anomalias. Este documento define os mecanismos essenciais para detetar, analisar e responder a problemas de segurança ou estabilidade em runtime.
+A fase de execução de uma aplicação em produção exige observabilidade adequada e capacidade de reação rápida a falhas ou anomalias. Este documento define os mecanismos essenciais para detetar, analisar e responder a problemas de segurança ou estabilidade em runtime.
 
 ---
 
@@ -42,7 +42,7 @@ A fase de execução de uma aplicação em produção exige **observabilidade ad
 | **Escalonamento humano**  | Alerta em canal de incidentes (ex: Slack, PagerDuty)             |
 | **Análise posterior**      | Gerar timeline e registos para post-mortem                      |
 
-> 🔊 A reação não deve ser exclusivamente humana: deve ser suportada por automação e playbooks claros.
+A reação deve ser suportada por automação e por playbooks claros, além da intervenção humana.
 
 ---
 
@@ -83,4 +83,4 @@ Estas métricas devem ser ligadas a:
 - [ ] Estão definidos limites que disparam rollback automático?
 - [ ] Existe playbook de reação por tipo de incidente?
 
-> 🗓️ Estas práticas devem ser validadas em cada release e mantidas durante o ciclo de vida da versão ativa.
+Estas práticas devem ser validadas em cada release e mantidas durante o ciclo de vida da versão ativa.

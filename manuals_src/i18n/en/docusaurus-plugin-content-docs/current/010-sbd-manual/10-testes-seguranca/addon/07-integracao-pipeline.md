@@ -7,38 +7,38 @@ sidebar_position: 8
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/10-testes-seguranca/addon/07-integracao-pipeline.md
-  source_sha256: c0b060f58d78f53132d228e275f0a5f78c745e88670cf31f831637749f6de2d5
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
-  target_sha256: 9847a4dfc2c7a28106f6f897c6b028db91965f0033eb0b9a0ecddd25859d8503
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
-  glossary_keys: [audit_trail, chapter_role, traceability, validation_evaluation]
-  glossary_sha256: 9c7b5947e75e98242f407d95526ddbe46a8d217cdf459331467e6f932143bf1e
-  translated_at: 2026-09-26T10:31:29Z
-  stamped_at: 2026-09-26T18:35:08Z
+  source_sha256: f3de51c8332063f1d7851b2dd9ffa92962abd71bb39bc5c2a5f0f73a814b965e
+  source_commit: 90fcfb3d9068dcd36ee0e1b9cb15c9c2baae5136
+  target_sha256: 564ca3b9286feb8f8214968feee4113c9f03907bbf1fc89f60bfe648864244f8
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
+  glossary_keys: [chapter_role, traceability, validation_evaluation]
+  glossary_sha256: 8411bd65095ccdc3d775c2d74396d3c35333494872b86805fedd42fcc649ede0
+  translated_at: 2026-12-08T12:47:15Z
+  stamped_at: 2026-12-08T12:47:15Z
   reviewed_by: null
 ---
 
 
 # Integrating Security Testing into the CI/CD Pipeline
 
-## 🌟 Objective {#-objetivo}
+## Objective {#-objetivo}
 
-To ensure that security tests are **executed automatically and with well-defined criteria** in all relevant CI/CD pipelines, guaranteeing:
+To ensure that security tests are executed automatically and with well-defined criteria in all relevant CI/CD pipelines, guaranteeing:
 
 - Early detection of flaws and blocking of builds when necessary;
 - Traceability between results, artefacts and commits;
 - Reinforcement of the security culture as part of the delivery process;
 - Fulfilment of regulatory and internal requirements without depending on manual actions.
 
-> Security that is not integrated into the pipeline is invisible - and therefore ineffective.
+A security control that is not integrated into the pipeline is not executed consistently and leaves no evidence.
 
 ---
 
 ## 🔍 What “integrating tests into the pipeline” means {#-o-que-significa-integrar-testes-no-pipeline}
 
-Integrating tests into the pipeline means **automating the execution of security tests as part of the build, validation, release or deploy process**. It may include:
+Integrating tests into the pipeline means automating the execution of security tests as part of the build, validation, release or deploy process. It may include:
 
 - Execution of SAST, SCA, DAST, fuzzing, regressions and linters;
 - Generation of SBOMs and security coverage analysis;
@@ -49,18 +49,18 @@ Integrating tests into the pipeline means **automating the execution of security
 
 ## ⚙️ How to apply {#️-como-aplicar}
 
-1. **Map the pipeline stages where each type of test must take place**:
+1. Map the pipeline stages where each type of test must take place:
    - Pre-build (linters, SBOM);
    - Build (SAST, SCA);
    - Staging (DAST, IAST, fuzzing);
    - Release (final validation and regressions);
-2. **Create specific security jobs, with visible and versioned output**;
-3. **Define gates and blocking criteria by severity, type of flaw or absence of validation**;
-4. **Include metadata in the build artefacts** (e.g. commit, environment, tool version, hash);
-5. **Ensure isolation of the test environments**, especially for fuzzing and DAST;
-6. **Run security tests in parallel, without affecting total delivery time**.
+2. Create specific security jobs, with visible and versioned output;
+3. Define gates and blocking criteria by severity, type of flaw or absence of validation;
+4. Include metadata in the build artefacts (e.g. commit, environment, tool version, hash);
+5. Ensure isolation of the test environments, especially for fuzzing and DAST;
+6. Run security tests in parallel, without affecting total delivery time.
 
-> 💡 Tests such as SAST and regression may be blocking; tests such as DAST and fuzzing may be informative in asynchronous pipelines.
+Tests such as SAST and regression may be blocking; tests such as DAST and fuzzing may be informative in asynchronous pipelines.
 
 ---
 
@@ -84,7 +84,3 @@ Integrating tests into the pipeline means **automating the execution of security
 | `06-cobertura-e-priorizacao.md`| Defines what, when and how to test in the pipeline   |
 | `08-gestao-findings.md`        | Ensures effective handling of the results         |
 | Chapter 12 - Monitoring and Operations    | Tracking of security failures at runtime       |
-
----
-
-> 📦 Integrating tests into the pipeline turns security into a **continuous, auditable and verifiable activity** - instead of a one-off checklist before delivery.

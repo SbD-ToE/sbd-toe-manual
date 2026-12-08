@@ -13,11 +13,11 @@ sidebar_position: 5
 
 Esta política define o processo formal e transversal para a gestão de **exceções a controlos de segurança obrigatórios** definidos no modelo SbD-ToE.
 
-Uma exceção ocorre sempre que um controlo obrigatório para o nível de criticidade da aplicação **não pode ser aplicado** dentro do prazo esperado, ou quando existe um desvio deliberado e justificado a uma prática ou requisito de segurança.
+Uma exceção ocorre sempre que um controlo obrigatório para o nível de criticidade da aplicação não pode ser aplicado dentro do prazo esperado, ou quando existe um desvio deliberado e justificado a uma prática ou requisito de segurança.
 
-A existência de exceções é inevitável em qualquer programa de segurança maduro. O problema não é a exceção em si - é a exceção **informal, não registada, sem prazo e sem mitigação**. Exceções não geridas tornam-se dívida de risco permanente e são frequentemente o vetor de incidentes de segurança.
+Qualquer programa de segurança tem exceções, e o risco está nas que ficam informais: sem registo, sem prazo e sem mitigação. Exceções não geridas tornam-se dívida de risco permanente, com controlos em falta de que ninguém acompanha o efeito.
 
-Esta política é **transversal** - aplica-se a todos os domínios e capítulos do manual SbD-ToE onde existam controlos com obrigatoriedade formal.
+Esta política é transversal e aplica-se a todos os domínios e capítulos do manual SbD-ToE onde existam controlos com obrigatoriedade formal.
 
 ---
 
@@ -30,7 +30,7 @@ Esta política aplica-se a toda a organização e cobre exceções originadas em
 | Controlos de requisitos não aplicados | Requisito obrigatório para o nível não implementado (Cap. 02) |
 | Dependências com CVEs ativos | Vulnerabilidade sem fix disponível ou com impacto avaliado como aceitável (Cap. 05) |
 | Padrões de código inseguros mantidos | Anti-pattern mantido por constrangimento técnico (Cap. 06) |
-| Gates de CI/CD contornados | Override de gate de segurança sem aprovação formal (Cap. 07) |
+| Gates de CI/CD contornados | Override de gate de segurança (Cap. 07) |
 | Findings de testes não corrigidos | Vulnerabilidade identificada por SAST/DAST/fuzzing sem remediação no SLA (Cap. 10) |
 | Exceções arquiteturais | Padrão inseguro mantido por decisão de negócio ou técnica (Cap. 04) |
 | Exceções IaC ou de containers | Configuração não conforme com baseline de segurança (Cap. 08, Cap. 09) |
@@ -40,11 +40,11 @@ Esta política aplica-se a toda a organização e cobre exceções originadas em
 
 ## 3. Princípios fundamentais {#3-princípios-fundamentais}
 
-- **Toda a exceção é temporária** - não existe exceção permanente; toda a exceção tem data de expiração
-- **Toda a exceção é documentada** - sem registo formal, não existe exceção; existe incumprimento
-- **Toda a exceção tem owner** - alguém é explicitamente responsável pelo acompanhamento
-- **Toda a exceção tem mitigação** - quando tecnicamente viável, existe um controlo compensatório ativo durante o período de exceção
-- **A aprovação é proporcional ao risco** - a alçada de aprovação escala com o nível de criticidade e a severidade do controlo excecionado
+- **Toda a exceção é temporária:** tem sempre data de expiração
+- **Toda a exceção é documentada:** um desvio sem registo formal é tratado como incumprimento
+- **Toda a exceção tem owner:** alguém é explicitamente responsável pelo acompanhamento
+- **Toda a exceção tem mitigação:** quando tecnicamente viável, existe um controlo compensatório ativo durante o período de exceção
+- **A aprovação é proporcional ao risco:** a alçada de aprovação escala com o nível de criticidade e a severidade do controlo excecionado
 
 ---
 
@@ -63,14 +63,14 @@ Esta política aplica-se a toda a organização e cobre exceções originadas em
 
 ### 5.1 Passos obrigatórios {#51-passos-obrigatórios}
 
-1. **Identificar o controlo excecionado** - qual o requisito, controlo ou prática que não está a ser cumprido
-2. **Justificar tecnicamente** - por que razão o controlo não pode ser aplicado (constrangimento técnico, dependência externa, prazo, custo de implementação)
-3. **Avaliar o impacto** - qual o risco adicional introduzido pela exceção no contexto da aplicação
-4. **Definir mitigação compensatória** - que controlo alternativo fica ativo durante o período de exceção
-5. **Definir prazo de expiração (TTL)** - data até à qual a exceção é válida; não existe renovação automática
-6. **Submeter para aprovação** - pela alçada adequada ao nível de risco (ver secção 6)
-7. **Registar formalmente** - no repositório de exceções da aplicação ou plataforma GRC
-8. **Comunicar** - ao Security Champion e à equipa responsável
+1. **Identificar o controlo excecionado:** qual o requisito, controlo ou prática que não está a ser cumprido
+2. **Justificar tecnicamente:** por que razão o controlo não pode ser aplicado (constrangimento técnico, dependência externa, prazo, custo de implementação)
+3. **Avaliar o impacto:** qual o risco adicional introduzido pela exceção no contexto da aplicação
+4. **Definir mitigação compensatória:** que controlo alternativo fica ativo durante o período de exceção
+5. **Definir prazo de expiração (TTL):** data até à qual a exceção é válida; não existe renovação automática
+6. **Submeter para aprovação:** pela alçada adequada ao nível de risco (ver secção 6)
+7. **Registar formalmente:** no repositório de exceções da aplicação ou plataforma GRC
+8. **Comunicar:** ao Security Champion e à equipa responsável
 
 ### 5.2 Checklist por registo de exceção {#52-checklist-por-registo-de-exceção}
 
@@ -87,19 +87,23 @@ Esta política aplica-se a toda a organização e cobre exceções originadas em
 - [ ] Aprovação formal (nome, role, data)
 - [ ] Data de reavaliação agendada
 
+Em L1, o registo pode ter a forma simples: uma linha com o controlo excecionado, o owner, a justificação, a data de expiração (no máximo 90 dias, §7) e o aprovador da §6. A forma simples não dispensa o registo nem a aprovação.
+
 ---
 
 ## 6. Alçadas de aprovação por nível e severidade {#6-alçadas-de-aprovação-por-nível-e-severidade}
+
+Esta tabela é a referência única de alçadas de aprovação de exceções no Manual. As Políticas 01, 12, 14 e 26 e os capítulos remetem para ela.
 
 | Severidade do risco introduzido | L1 | L2 | L3 |
 |---|---|---|---|
 | Low | Tech Lead | AppSec Engineer | AppSec Engineer |
 | Medium | AppSec Engineer | AppSec Engineer | AppSec Engineer + GRC |
 | High | AppSec Engineer | AppSec Engineer + Product Owner | CISO |
-| Critical | Não recomendado | CISO | Não aceitável como exceção |
+| Critical | AppSec Engineer + CISO | CISO | Não aceitável como exceção |
 
 :::warning
-Exceções a controlos com impacto de risco **Critical** não são aceitáveis em L3. Em L2, requerem aprovação de CISO e plano de remediação ativo com prazo máximo de 7 dias. A aceitação de risco Critical é sempre uma medida de último recurso.
+Exceções a controlos com impacto de risco **Critical** não são aceitáveis em L3. Em L1 requerem aprovação de AppSec Engineer e de CISO, e em L2 aprovação de CISO; em ambos os casos, com plano de remediação ativo e prazo máximo de 7 dias. A aceitação de risco Critical é sempre uma medida de último recurso.
 :::
 
 ---
@@ -117,9 +121,9 @@ Exceções a controlos com impacto de risco **Critical** não são aceitáveis e
 | L2 | Critical | 7 dias (aprovação de CISO e plano de remediação obrigatório) |
 | L3 | Critical | Não aceitável |
 
-Esta tabela é a master dos prazos de validade de exceções: as Políticas 03 e 12 e os capítulos remetem para ela, e 90 dias é o tecto absoluto. A revalidação faz-se na data de expiração, com alerta ao owner 15 dias antes (ou a meio do TTL, se este for inferior a 30 dias).
+Esta tabela é a referência única dos prazos de validade de exceções: as Políticas 03 e 12 e os capítulos remetem para ela, e 90 dias é o tecto absoluto. A revalidação faz-se na data de expiração, com alerta ao owner 15 dias antes (ou a meio do TTL, se este for inferior a 30 dias).
 
-A renovação de uma exceção exige **nova aprovação explícita** com reavaliação documentada. A renovação por omissão ou por timeout não é válida.
+A renovação de uma exceção exige nova aprovação explícita, com reavaliação documentada. A renovação por omissão ou por timeout não é válida.
 
 ---
 
@@ -127,19 +131,15 @@ A renovação de uma exceção exige **nova aprovação explícita** com reavali
 
 Cada exceção deve ser reavaliada na data de expiração. A equipa responsável deve:
 
-1. **Reavaliar o risco** - o contexto mudou? A mitigação compensatória continua eficaz?
-2. **Verificar se o controlo pode agora ser aplicado**
+1. **Reavaliar o risco:** o contexto mudou? A mitigação compensatória continua eficaz?
+2. **Verificar se o controlo já pode ser aplicado**
 3. **Decidir**: encerrar (controlo aplicado) / renovar (nova aprovação) / escalar
 
 Exceções expiradas sem reavaliação são tratadas como **incumprimento ativo** e devem ser escaladas para AppSec Engineer.
 
-O ciclo de reavaliação segue a cadência mínima:
+A reavaliação faz-se na data de expiração. Como os TTL da §7 são de 90 dias no máximo, cada renovação é também a reavaliação periódica da exceção. Uma exceção renovada várias vezes deve ser revista na revisão de classificação de risco da aplicação (Política 04).
 
-| Nível | Cadência de reavaliação |
-|---|---|
-| L1 | Na data de expiração |
-| L2 | Semestral ou na data de expiração, o que ocorrer primeiro |
-| L3 | Trimestral ou na data de expiração, o que ocorrer primeiro |
+Além da reavaliação de cada exceção, a lista de exceções ativas é revista em cada ciclo de auditoria (`GOV-005`).
 
 ---
 
@@ -194,7 +194,7 @@ O pipeline CI/CD e os processos de release devem, sempre que possível, impedir 
 
 ## 13. Revisão e auditoria desta política {#13-revisão-e-auditoria-desta-política}
 
-Esta política deve ser **revista anualmente** ou após qualquer um dos seguintes eventos:
+Esta política deve ser revista anualmente ou após qualquer um dos seguintes eventos:
 
 - Incidente de segurança originado numa exceção mal gerida ou não registada
 - Alteração dos limiares de tolerância ao risco da organização
@@ -216,4 +216,4 @@ O registo de exceções deve ser disponibilizado integralmente em auditorias int
 | SbD-ToE Cap. 14 - Governança e Contratação | Processo formal de exceções com alçadas por nível |
 | ISO/IEC 27001 - Cláusula 6.1.3 | Tratamento do risco - opção de aceitação |
 | NIST SP 800-53 - CA-7 | Monitorização contínua e gestão de desvios |
-| SSDF PW.4 | Revisão de software para gestão de risco |
+| SSDF RV.2 | Avaliação, priorização e correção de vulnerabilidades, incluindo a resposta ao risco |

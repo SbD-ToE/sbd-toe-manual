@@ -6,16 +6,16 @@ tags: [tipo:risco-processo, tema:automacao, validacao, decisao, rastreabilidade]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/01-classificacao-aplicacoes/addon/11-validacao-assistida-ferramentas.md
-  source_sha256: b122140189a4ed906bdc83d9dfdf00b1b23bd51941bb067f1cfef55cbaa42186
-  source_commit: 777d9e091c59c017d479b1ec53ba153c809a6d1f
-  target_sha256: 1bf0070a7ec5c28b78a332d7be3f78679b3ae5eec2430dd9c19baaa51792d2d0
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
+  source_sha256: a4558390f3bc0e6199c3836167324a708590a4c30cb85fd99e7c11a2b4345012
+  source_commit: 256f441240c3cf9fd9940af614a2f6c31f68c120
+  target_sha256: 5ced7011cdcfe6dbd60b89224e594b5d792c85f36bf8d2d80ae73ccd51f7df93
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
-  glossary_keys: [audit_trail, avaliacao, cycle_iteration, eu_startups, framework_source_corpus, lifecycle_phase, mapping, practitioner_manual, risk_level, threat, traceability, validation_evaluation]
-  glossary_sha256: a0ce664d62380d8508c4e4f3e6ca9c6ad274c6666562e90cf62e4c762ccc4240
-  translated_at: 2026-09-27T15:08:33Z
-  stamped_at: 2026-09-27T15:08:33Z
+  glossary_keys: [audit_trail, avaliacao, chapter_role, cycle_iteration, eu_startups, framework_source_corpus, lifecycle_phase, mapping, papel_suporte, practitioner_manual, risk_level, threat, traceability, validation_evaluation]
+  glossary_sha256: 0b302b36f260ce136ef4d70ed42957aa873d53cf9dfa220f7c761bcce72f66b8
+  translated_at: 2026-12-08T12:44:53Z
+  stamped_at: 2026-12-08T12:44:53Z
   reviewed_by: null
 ---
 
@@ -25,31 +25,31 @@ translation:
 
 ## 🎯 Objective {#-objetivo}
 
-This document prescribes how to manage **process risks** when automated tools (scoring algorithms, analysis systems, or other forms of assistance) take part in **application classification, change detection, or threat mapping**.
+This document prescribes how to manage process risks when automated tools (scoring algorithms, analysis systems, or other forms of assistance) take part in application classification, change detection, or threat mapping.
 
-The objective **is not to prohibit tools**, but rather to:
+Tools may be used, and this document serves to:
 
-- ensure that **tool suggestions never replace human decisions**;
-- identify **plausible errors** that machines may introduce;
-- require **mandatory validation** and **explicit traceability**;
-- establish **escalation paths** in case of disagreement;
-- keep **auditable evidence** of all decisions.
+- ensure that tool suggestions do not replace human decisions;
+- identify the plausible errors that tools may introduce;
+- require mandatory validation and explicit traceability;
+- establish the escalation path in case of disagreement;
+- keep auditable evidence of all decisions.
 
 ---
 
-## 📋 Fundamental Invariants (from agent.md) {#-invariantes-fundamentais-do-agentmd}
+## 📋 Fundamental Invariants {#-invariantes-fundamentais-do-agentmd}
 
-Regardless of the type of tool or lifecycle phase, **all use of automation in classification must respect**:
+Regardless of the type of tool or the lifecycle phase, all use of automation in classification must respect these invariants.
 
 ### I1 - Separation between Suggestion and Decision {#i1---separação-entre-sugestão-e-decisão}
 
-- Tools **suggest, analyse, or correlate**.
-- The **final decision is always human**, assigned to an explicit role (Developer, AppSec Engineer, GRC/Compliance).
-- The suggestion may be ignored, modified, or accepted - but responsibility always lies with the human decision-maker.
+- Tools suggest, analyse or correlate.
+- The final decision is human and assigned to an explicit role (Developer, AppSec Engineer, GRC/Compliance).
+- The suggestion may be ignored, modified or accepted, and responsibility always lies with whoever decides.
 
 ### I2 - Evidence Above Plausibility {#i2---evidência-acima-de-plausibilidade}
 
-- A **plausible** result (e.g. "L2 because E=2, D=2, I=1") does not replace **verifiable evidence**.
+- A plausible result (for example, "L2 because E=2, D=2, I=1") does not replace verifiable evidence.
 - Examples of evidence:
   - Documented and reviewed technical architecture.
   - Data specified and classified manually.
@@ -58,7 +58,7 @@ Regardless of the type of tool or lifecycle phase, **all use of automation in cl
 
 ### I3 - Reproducibility and Auditability {#i3---reprodutibilidade-e-auditabilidade}
 
-- Every suggestion must be **reproducible** and **traceable**:
+- Every suggestion must be reproducible and traceable:
   - Which tool was used? (name, version, date)
   - Which inputs did it receive? (application, axes, raw data)
   - Which output did it generate? (score, E/D/I scoring, proposed level)
@@ -66,7 +66,7 @@ Regardless of the type of tool or lifecycle phase, **all use of automation in cl
 
 ### I4 - Protection of Critical Assets {#i4---proteção-de-ativos-críticos}
 
-- Any external tool (SaaS, cloud, or third parties) is a **supply chain risk**:
+- Any external tool (SaaS, cloud, or third parties) is a supply chain risk:
   - Sensitive application data (data processed, architecture, customers) must not be sent to unknown systems.
   - Explicit approval is required before using any tool at L2/L3.
 
@@ -124,7 +124,7 @@ Regardless of the type of tool or lifecycle phase, **all use of automation in cl
 | **Generic, non-contextual threats** | Maps "Denial of Service" to all apps, without considering a critical SLA | Noise, wasted effort | Filter: "Include only threats with high probability or critical impact for this domain" |
 | **Omission of contextual threats** | Generates generic STRIDE, ignores "IP theft by an insider" (a threat specific to R&D) | Unidentified residual risk | Validation by Software Architects + domain experts: "Are specific threats missing?" |
 | **Lack of prioritisation** | Lists 50 threats, without indicating critical vs. minor | Analysis paralysis | Classification: critical (mandatory coverage), major (recommended coverage), minor (optional) |
-| **Misalignment with risk level** | Same mapping for L1 and L3 | Proportion lost | Requirement: "Critical threats +60% for L3, +30% for L2, -50% for L1" |
+| **Misalignment with risk level** | Same mapping for L1 and L3 | Proportion lost | Requirement: depth proportional to the level (at L3, more scenarios and greater detail; at L1, focus on critical threats) |
 
 ---
 
@@ -348,7 +348,7 @@ Commit: "Add dependency on critical-auth v2.0"
 Ferramenta: [Alerta automático] "Nova dependência crítica detectada!"
 GRC/Compliance: Vê alerta, não faz nada (assume que já foi validado)
 Developer: Não vê alerta (não subscrito)
-AppSec Engineer: Não viu (não reviewou)
+AppSec Engineer: Não viu (não reviu)
 
 Resultado: Ninguém reviu, classificação não foi atualizada
 RISCO: Controlo de segurança insuficiente, gap de conformidade
@@ -380,7 +380,7 @@ Artefacto registado:
     validador: "AppSec-Z"
     próxima_revisão: "2025-02-20" (30 dias)
 
-GRC/Compliance: Registra em audit trail
+GRC/Compliance: Regista no registo de auditoria
 ```
 
 ---
@@ -453,13 +453,13 @@ Add to the DoD:
 
 ## 🎯 Summary & Operational Recommendations {#-resumo--recomendações-operacionais}
 
-1. **Tools are aids, not authorities**: Suggestions are valuable, decisions are human.
-2. **Traceability is non-negotiable**: All use of automation must leave an auditable trail.
-3. **Validation proportional to risk**: L1 may be lighter, L3 requires maximum rigour.
-4. **Tool errors are expected**: Keep a checklist of plausible errors + mitigations.
-5. **Clear escalation**: When machine and human disagree, a formalised process leads to consensus.
-6. **Continuous feedback**: If the tool has erred systematically, adjust it (training, rules, etc.).
-7. **Regulatory compliance**: Audits must be able to trace "who decided on what basis".
+1. Auxiliary tools: suggestions support the decision, which is human.
+2. Mandatory traceability: all use of automation leaves an auditable record.
+3. Validation proportional to risk: lighter at L1, more rigorous at L3.
+4. Expected errors: the checklist of plausible errors and their mitigations always applies.
+5. Defined escalation: when the tool and the person disagree, a formal process leads to the decision.
+6. Continuous adjustment: a tool that errs systematically is adjusted (rules, training, configuration).
+7. Regulatory compliance: the audit can reconstruct who decided and on what basis.
 
 ---
 

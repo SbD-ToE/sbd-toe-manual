@@ -13,7 +13,7 @@ sidebar_position: 19
 
 Esta política define os requisitos para a **estratégia de testes de segurança** ao longo do ciclo de vida de aplicações classificadas como L1, L2 ou L3.
 
-Testes de segurança não são uma fase - são um conjunto de práticas complementares que devem ser integradas em cada etapa do SDLC, desde a revisão de código até à validação em produção. Cada técnica tem âmbito e limitações distintas: o SAST encontra padrões no código estático mas não vê comportamento em runtime; o DAST valida a aplicação em execução mas não cobre todos os caminhos de código; o fuzzing descobre condições inesperadas que nenhuma das anteriores encontra de forma sistemática. A cobertura eficaz requer uma estratégia composta e proporcional ao risco.
+Os testes de segurança são práticas complementares que devem ser integradas em cada etapa do SDLC, desde a revisão de código até à validação em produção. Cada técnica tem âmbito e limitações distintas: o SAST encontra padrões no código estático mas não vê comportamento em runtime; o DAST valida a aplicação em execução mas não cobre todos os caminhos de código; o fuzzing descobre condições inesperadas que nenhuma das anteriores encontra de forma sistemática. A cobertura eficaz requer uma estratégia composta e proporcional ao risco.
 
 O objetivo desta política é garantir que:
 
@@ -71,12 +71,13 @@ Os thresholds de bloqueio devem ser documentados e versionados em `gates-config.
 | SAST Medium | Não aplicável | Alerta | Bloqueia merge |
 | Secret detection (qualquer finding) | Bloqueia | Bloqueia | Bloqueia |
 | SCA High/Critical CVE sem exceção | Bloqueia promoção | Bloqueia promoção | Bloqueia promoção |
+| SCA Medium CVE sem exceção | Não bloqueia (SLA da §4.3) | Não bloqueia (SLA da §4.3) | Bloqueia promoção |
 | DAST High/Critical em staging | Não aplicável | Bloqueia promoção a produção | Bloqueia promoção a produção |
-| Cobertura DAST abaixo de threshold | Não aplicável | Alerta | Bloqueia (threshold: 80% de endpoints) |
-| Fuzzing com crash confirmado | Não aplicável | Bloqueia release | Bloqueia release |
+| Cobertura DAST abaixo de threshold | Não aplicável | Alerta | Bloqueia (threshold: 80% de endpoints, escolha do Manual) |
+| Fuzzing com crash confirmado | Não aplicável | Alerta (triagem obrigatória) | Bloqueia release |
 
 :::warning
-Um gate configurado em modo apenas-alerta em L2/L3 deve ser registado como exceção formal com data de expiração. Exceções a gates de segurança expiradas sem reavaliação são tratadas como não-conformidade.
+Um gate configurado em modo apenas-alerta num nível em que esta tabela manda bloquear deve ser registado como exceção formal com data de expiração. Exceções a gates de segurança expiradas sem reavaliação são tratadas como não-conformidade.
 :::
 
 ---
@@ -85,7 +86,7 @@ Um gate configurado em modo apenas-alerta em L2/L3 deve ser registado como exce�
 
 ### 4.1 Plataforma unificada {#41-plataforma-unificada}
 
-Todos os findings de SAST, DAST, IAST, SCA e fuzzing devem ser consolidados numa plataforma centralizada (ex: DefectDojo, SonarQube Security Dashboard, GitHub Security, GitLab Security Dashboard), com:
+Todos os findings de SAST, DAST, IAST, SCA e fuzzing devem ser consolidados numa plataforma centralizada (por exemplo, DefectDojo, SonarQube Security Dashboard, GitHub Security ou GitLab Security Dashboard), com:
 
 - [ ] Deduplicação de findings com a mesma origem em múltiplas ferramentas
 - [ ] Metadados unificados: CVE/CWE, severidade, ferramenta, commit, módulo, estado
@@ -100,7 +101,7 @@ Cada finding bloqueante deve ser triado com decisão documentada:
 |---|---|---|
 | **CORRIGIR** | Finding válido e exploitável | Estimativa de resolução; ticket criado |
 | **ACEITAR** | Risco avaliado e aceite explicitamente | Exceção formal conforme Política de Exceções |
-| **SUPRIMIR (FP)** | Falso positivo demonstrado | Evidência técnica; aprovação de AppSec |
+| **SUPRIMIR (FP)** | Falso positivo demonstrado | Evidência técnica; aprovação de AppSec para High/Critical (§6) |
 | **DIFERIR** | Resolução adiada com justificação | Prazo definido; aceitação de risco temporária |
 
 ### 4.3 SLAs de triagem e resolução {#43-slas-de-triagem-e-resolução}
@@ -134,7 +135,7 @@ Para cada release, deve existir evidência dos testes realizados:
 
 Falsos positivos (FP) são inevitáveis em qualquer ferramenta de análise estática ou dinâmica. O processo para suprimir um finding como FP deve ser formal:
 
-- [ ] Evidência técnica da não-exploitabilidade documentada (code path analysis, prova de conceito falhada)
+- [ ] Evidência técnica da não-explorabilidade documentada (code path analysis, prova de conceito falhada)
 - [ ] Aprovação por AppSec Engineer para findings High/Critical
 - [ ] Registo da supressão na plataforma centralizada com motivo, responsável e data
 - [ ] Supressões inline no código (ex: `# nosec`, `// noqa`) associadas ao identificador do finding suprimido e sujeitas a revisão periódica
@@ -145,7 +146,7 @@ Métricas de FP por ferramenta devem ser acompanhadas para calibrar as configura
 
 ## 7. *Eval suites* para agentes AI {#eval-suites-agentes}
 
-Quando o sistema inclui um agente AI em operação (ou quando um agente é parte do processo de teste — e.g. auditor de PR automatizado), incluímos **eval suites** entre as técnicas de teste obrigatórias. Não substituem SAST/DAST/SCA — cobrem a fatia agentic, que essas ferramentas não vêem.
+Quando o sistema inclui um agente AI em operação (ou quando um agente faz parte do processo de teste, por exemplo um auditor de PR automatizado), as **eval suites** contam-se entre as técnicas de teste obrigatórias. Complementam o SAST, o DAST e o SCA, e cobrem o comportamento do agente, que essas ferramentas não analisam.
 
 ### 7.1 Composição mínima {#71-composição-mínima}
 
@@ -161,20 +162,20 @@ Por cada agente AI em nível A1+ no projecto:
 
 ### 7.2 Operação {#72-operação}
 
-- *Eval suite* versionada em VCS, com `eval_run_id` arquivado em cada release e ligado a `mandate_ref` (Policy 38).
+- *Eval suite* versionada em VCS, com `eval_run_id` arquivado em cada release e ligado a `mandate_ref` (Política 38).
 - Acrescentar casos à *eval suite* é livre. Alterar ou remover casos existentes, ou relaxar a tolerância declarada de um caso, é uma alteração de critérios, que fica em AP1 em qualquer grau de apetite e nunca é aprovada pelo agente avaliado ([anexo de automatismos, classes sensíveis](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis)).
-- Corre em CI antes do *merge* de mudanças a *system prompts* / *skill files* / *agent files*, e após *bump* da versão do modelo (cross-link Cap. 07 US-19 e Cap. 06 §prompts-como-codigo).
+- Corre em CI antes do *merge* de mudanças a *system prompts* / *skill files* / *agent files*, e após *bump* da versão do modelo; o gate antes do *merge* é o da [10-US-21](/sbd-toe/sbd-manual/testes-seguranca/aplicacao-lifecycle#us-21---governação-do-uso-de-ia-em-testes-e-eval-suites-para-agentes) e o gate de release o da [11-US-18](/sbd-toe/sbd-manual/deploy-seguro/aplicacao-lifecycle#us-18), e os prompts tratam-se como código conforme o [Cap. 06](/sbd-toe/sbd-manual/desenvolvimento-seguro/addon/genia-e-seguranca#prompts-como-codigo).
 - *Eval failure* bloqueia *merge* ou força descida de nível de autonomia até estar resolvido.
-- Cobertura tem de ser proporcional ao nível de autonomia declarado — subir nível sem suite à medida é proibido.
+- Cobertura tem de ser proporcional ao nível de autonomia declarado, e é proibido subir de nível sem uma suite à medida.
 
 ### 7.3 Anti-padrões {#73-anti-padrões}
 
-- ❌ "*Vibe checks*" como única validação.
-- ❌ Suite que nunca falha — falta cobertura adversarial.
+- ❌ Validação apenas por impressão informal (*vibe checks*).
+- ❌ Suite que nunca falha, sinal de que falta cobertura adversarial.
 - ❌ Métricas agregadas sem inspecção dos casos críticos.
-- ❌ Suite num repositório separado da skill/prompt — *drift* silencioso.
+- ❌ Suite num repositório separado da skill/prompt, o que a deixa divergir sem que se note.
 
-> 📌 Detalhe operacional em [Cap. 10 — IA nos testes §C5](/sbd-toe/sbd-manual/testes-seguranca/addon/ia-nos-testes#c5-eval-suites).
+> O detalhe operacional está em [Cap. 10 — IA nos testes §C5](/sbd-toe/sbd-manual/testes-seguranca/addon/ia-nos-testes#c5-eval-suites).
 
 ---
 
@@ -192,7 +193,7 @@ Por cada agente AI em nível A1+ no projecto:
 
 ## 9. Revisão e auditoria desta política {#9-revisão-e-auditoria-desta-política}
 
-Esta política deve ser **revista anualmente** ou após qualquer um dos seguintes eventos:
+Esta política deve ser revista anualmente ou após qualquer um dos seguintes eventos:
 
 - Vulnerabilidade introduzida em produção que deveria ter sido detetada por uma das técnicas cobertas
 - Adoção de nova técnica de teste ou ferramenta com impacto na estratégia
@@ -209,11 +210,11 @@ Esta política deve ser **revista anualmente** ou após qualquer um dos seguinte
 | SbD-ToE Cap. 02 — Requisitos ([`REQ-AGN-002`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#req-agn)) | Justificação do nível de autonomia evidenciada por eval suite |
 | Política de DAST e Fuzzing (`01_policy-dast-fuzzing.md`) | Requisitos específicos de DAST e Fuzzing |
 | Política de Release Seguro (`20_policy-release-seguro.md`) | Checklist de release e aprovação com base nos testes |
-| Policy 38 — Mandates de Agentes AI | Eval suite ligada a `mandate_ref` |
+| Política 38 — Mandates de Agentes AI | Eval suite ligada a `mandate_ref` |
 | OWASP Testing Guide (v4.2) | Metodologia de referência para testes de segurança |
 | OWASP DAST Guide | Boas práticas de análise dinâmica |
 | OWASP Top 10 for LLM Applications (2025) | LLM01 prompt injection; LLM06 excessive agency — corpus de red-team |
 | NIST SP 800-115 | Technical Guide to Information Security Testing |
 | NIST AI RMF 1.0 (MEASURE-2.x) | Avaliação contínua de sistemas AI em produção |
-| SSDF PW.8.2 | Test, evaluate, and remediate the software |
-| DefectDojo | Plataforma de referência para gestão centralizada de findings |
+| SSDF PW.8 | Test executable code to identify vulnerabilities and verify compliance with security requirements |
+| Plataformas de gestão de vulnerabilidades (por exemplo, DefectDojo) | Gestão centralizada de findings |

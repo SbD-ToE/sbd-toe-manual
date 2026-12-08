@@ -7,22 +7,23 @@ tags: [eventos, logging, segurança, observabilidade, catálogo]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/12-monitorizacao-operacoes/addon/09-exemplos-eventos.md
-  source_sha256: f11cec6e100bc16890d8eddd1b43c09add29450685160042ce0e0430a2649e99
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
-  target_sha256: fe3702fbc492c294905eec297b3248ecd9daec14abc7c80f67c46f9785897b3a
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: ebb6c6bf48bf281085379aa982dcfe014d642265f07b08070d51366e58764173
+  source_sha256: 4ee13ca603f03c5674872062dc2861872a0d7acf556162c5ab938aac9988f613
+  source_commit: a644d0dbb11adb8e90a49f47e65c4ed87267e9c6
+  target_sha256: d8616a6659201ec832805db67e7ca6920ad421b28346159c3994b89d8aa6514a
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [chapter_role, mapping, threat]
   glossary_sha256: 03d9b6d6908c0c801610fdd0178da14ec514065465496f699ffd47c35faa0f5d
-  translated_at: 2026-09-26T11:17:30Z
+  translated_at: 2026-12-08T12:47:49Z
+  stamped_at: 2026-12-08T12:47:49Z
   reviewed_by: null
 ---
 
 
 # Threats Mitigated by Monitoring and Operations
 
-## 🌟 Objective {#-objetivo}
+## Objective {#-objetivo}
 
 To map the attack vectors that can be **detected, anticipated or correlated** by the practices described in this chapter, contributing to response capacity and to the improvement of the security posture.
 
@@ -74,5 +75,3 @@ To map the attack vectors that can be **detected, anticipated or correlated** by
 * Use this mapping as the basis for the **justification of monitoring controls**;
 * Relate directly to OSC\&R / MITRE ATT\&CK in coverage plans and threat modelling;
 * Prioritise threats with **high impact and low visibility without active logging**.
-
-> 🧠 Monitoring is not blocking - it is **detecting and reacting in time**. Visibility is the first step of resilience.

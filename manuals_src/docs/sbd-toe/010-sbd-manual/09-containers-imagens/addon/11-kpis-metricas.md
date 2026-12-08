@@ -12,7 +12,7 @@ tags: [kpi, metricas, CNT, containers, imagens, kubernetes, admission-controller
 
 ## Âmbito e propósito {#âmbito-e-propósito}
 
-Os indicadores deste domínio avaliam a **segurança do ciclo de vida de imagens de container**: desde a composição e ausência de vulnerabilidades conhecidas, até à assinatura e verificação de proveniência, à aplicação de políticas de admissão em runtime, e à velocidade de resposta a CVEs críticos em imagens de produção.
+Os indicadores deste domínio avaliam a segurança do ciclo de vida de imagens de container: desde a composição e ausência de vulnerabilidades conhecidas, até à assinatura e verificação de proveniência, à aplicação de políticas de admissão em runtime, e à velocidade de resposta a CVEs críticos em imagens de produção.
 
 Containers introduzem um desafio específico de medição: a imagem é imutável após build, mas o ecossistema de vulnerabilidades é dinâmico. Uma imagem que era segura no momento do build pode tornar-se vulnerável 48 horas depois. Os indicadores CNT devem reflectir este carácter contínuo, não apenas o estado no momento do deploy.
 
@@ -38,6 +38,8 @@ Ver `kpis-governanca.md` - secção "Fundação de portfólio" - para o funil de
 
 Os thresholds são cumulativos: L3 inclui todas as obrigações de L1 e L2.
 
+Um indicador que mede um requisito obrigatório nesse nível tem alvo de 100 % (ou zero desvios sem excepção formal): o `CNT-002`, o `CNT-004` e o `CNT-010` desde L1; o `CNT-007` e o `CNT-009` desde L2; o SBOM por imagem desde L1, na forma básica, pelo `DEP-001` (Cap. 05) e pelo `CNT-008` desde L2. Uma excepção formal activa conta como conforme no `CNT-K01`, conforme a definição abaixo.
+
 **Tipos de indicador:**
 
 | Código | Significado |
@@ -52,13 +54,13 @@ Os thresholds são cumulativos: L3 inclui todas as obrigações de L1 e L2.
 
 | ID | Indicador | Tipo | L1 | L2 | L3 | Dim. T | Período |
 |----|-----------|:----:|:--:|:--:|:--:|:------:|---------|
-| CNT-K01 | % imagens em produção sem CVEs críticos (CVSS ≥ 9.0) sem excepção formal válida | Q% | ≥ 70% | ≥ 90% | 100% | T-01, T-03 | Semanal |
+| CNT-K01 | % imagens em produção sem CVEs críticos (CVSS ≥ 9.0) sem excepção formal válida | Q% | 100% | 100% | 100% | T-01, T-03 | Semanal |
 | CNT-K02 | MTTR - tempo desde identificação de CVE crítico em imagem de produção até substituição/patch | Qt | ≤ 30d | ≤ 7d | ≤ 3d | T-03 | Por evento |
-| CNT-K03 | % imagens de produção assinadas digitalmente e com verificação de assinatura antes de deploy | Q% | - | ≥ 70% | 100% | T-01, T-05 | Por release |
-| CNT-K04 | % workloads em orquestrador com política de admission controller activa e em modo de bloqueio | Q% | - | ≥ 80% | 100% | T-01 | Mensal |
-| CNT-K05 | % imagens base de produção actualizadas dentro do ciclo definido por política (sem tags mutáveis) | Q% | ≥ 70% | ≥ 90% | 100% | T-01, T-05 | Mensal |
-| CNT-K06 | % imagens com SBOM associado e acessível no registo ou repositório de artefactos | Q% | ≥ 50% | ≥ 85% | 100% | T-05 | Por release |
-| CNT-K07 | # workloads em execução como root (UID 0) sem justificação técnica formal | Q# ↓ | ≤ 5 | = 0 | = 0 | T-01 | Semanal |
+| CNT-K03 | % imagens de produção assinadas digitalmente e com verificação de assinatura antes de deploy | Q% | - | 100% | 100% | T-01, T-05 | Por release |
+| CNT-K04 | % workloads em orquestrador com política de admission controller activa e em modo de bloqueio | Q% | - | 100% | 100% | T-01 | Mensal |
+| CNT-K05 | % imagens base de produção actualizadas dentro do ciclo definido por política (sem tags mutáveis) | Q% | 100% | 100% | 100% | T-01, T-05 | Mensal |
+| CNT-K06 | % imagens com SBOM associado e acessível no registo ou repositório de artefactos | Q% | 100% | 100% | 100% | T-05 | Por release |
+| CNT-K07 | # workloads em execução como root (UID 0) sem justificação técnica formal | Q# ↓ | = 0 | = 0 | = 0 | T-01 | Semanal |
 
 ---
 
@@ -80,7 +82,7 @@ Os thresholds são cumulativos: L3 inclui todas as obrigações de L1 e L2.
 
 ## Recolha e instrumentação {#recolha-e-instrumentação}
 
-| Indicador | Fonte primária | Ferramentas de referência | Automação |
+| Indicador | Fonte primária | Exemplos de ferramentas | Automação |
 |-----------|---------------|--------------------------|-----------|
 | CNT-K01 | Scanner de vulnerabilidades de imagens + registo de excepções | Trivy, Grype, Snyk Container + DefectDojo | Sim |
 | CNT-K02 | CVE feed + deploy log + scan histórico | NVD/OSV + pipeline timestamps | Parcial |

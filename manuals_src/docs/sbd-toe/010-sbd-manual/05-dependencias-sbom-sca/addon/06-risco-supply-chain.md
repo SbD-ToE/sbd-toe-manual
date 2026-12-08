@@ -7,20 +7,20 @@ tags: [dependencias, sbom, sca, supply-chain, risks]
 
 # Ameaças à Cadeia de Fornecimento (Supply Chain)
 
-## 🌟 Objetivo {#-objetivo}
+## Objetivo {#-objetivo}
 
 Identificar os principais vetores de ataque na cadeia de fornecimento de software, com ênfase em dependências externas, e estabelecer contramedidas técnicas e organizacionais eficazes.
 
-> ⚠️ Os ataques de supply chain são dos mais críticos na atualidade, pois exploram a **confiança implícita em pacotes terceiros** usados em build ou runtime.
+> ⚠️ Os ataques de supply chain exploram a **confiança implícita em pacotes terceiros** usados em build ou runtime.
 
 ---
 
 ## 🔧 Tipos comuns de ataque {#-tipos-comuns-de-ataque}
 
-| Tipo de Ameaça            | Descrição                                                        | Exemplo real                    |
+| Tipo de Ameaça            | Descrição                                                        | Exemplo (ilustrativo ou caso público) |
 |----------------------------|------------------------------------------------------------------|---------------------------------|
-| **Typosquatting**          | Pacote com nome parecido ao de um famoso                        | `lodashs` em vez de `lodash`    |
-| **Dependency Confusion**  | Resolver pacotes do registo público em vez do privado            | `internal-lib` publicado externamente |
+| **Typosquatting**          | Pacote com nome parecido ao de um famoso                        | `lodashs` em vez de `lodash` (ilustrativo) |
+| **Dependency Confusion**  | Resolver pacotes do registo público em vez do privado            | `internal-lib` publicado externamente (ilustrativo) |
 | **Hijack de conta**        | Conta de dev comprometida publica update malicioso             | `ua-parser-js` (2021)           |
 | **Pacote abandonado**      | Biblioteca sem manutenção usada como vetor                     | `event-stream` (2018)           |
 | **Code Injection**         | Payload malicioso no `postinstall` ou script                    | `node-ipc` (2022)               |
@@ -76,10 +76,10 @@ Identificar os principais vetores de ataque na cadeia de fornecimento de softwar
 
 | Prática                                   | Aplicar em               |
 |-------------------------------------------|---------------------------|
-| Proxy interno com lista branca de origem  | Todos os projetos        |
+| Proxy interno com lista branca de origem  | L2 e L3 (`DEP-005`); recomendado em L1 |
 | Aprovação formal de novos pacotes        | L2 e L3                  |
 | Scan de scripts maliciosos em pacotes     | L2 e L3                  |
-| TTL para dependências não atualizadas     | L2 e L3                  |
+| TTL para dependências não atualizadas     | Recomendado (L2 e L3); sem requisito no catálogo |
 | Alertas de typosquatting e nomes suspeitos| L3 (elevado)             |
 
 ---
@@ -88,10 +88,10 @@ Identificar os principais vetores de ataque na cadeia de fornecimento de softwar
 
 | Documento                   | Ligação com supply chain                           |
 |-----------------------------|---------------------------------------------------------|
-| `03-governanca-libs-terceiros.md` | Aprovação de pacotes suspeitos ou com risco         |
-| `04-integracao-ci-cd.md`    | Execução de validadores e scripts de bloqueio         |
-| `07-controle-registos-origem.md` | Reforço de origem confiável e mirrors internos      |
+| [`03-governanca-libs-terceiros.md`](./governanca-libs-terceiros) | Aprovação de pacotes suspeitos ou com risco         |
+| [`04-integracao-ci-cd.md`](./integracao-ci-cd) | Execução de validadores e scripts de bloqueio         |
+| [`07-controle-registos-origem.md`](./controle-registos-origem) | Reforço de origem confiável e mirrors internos      |
 
 ---
 
-> 🚫 O controlo da cadeia de fornecimento é inseparável da segurança moderna. Ignorá-la é confiar cegamente em código executado fora do teu controlo.
+> 🚫 Ignorar a cadeia de fornecimento é confiar em código executado fora do controlo da organização.

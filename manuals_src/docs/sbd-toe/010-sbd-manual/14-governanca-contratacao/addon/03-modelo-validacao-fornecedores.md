@@ -10,7 +10,7 @@ tags: [fornecedores, validacao, terceiros, contratacao]
 
 # Modelo de Validação de Fornecedores e Terceiros
 
-## 🌟 Objetivo {#-objetivo}
+## Objetivo {#-objetivo}
 
 Estabelecer um processo formal, proporcional e auditável para:
 
@@ -39,7 +39,7 @@ flowchart TD
   I --> Z
 ```
 
-> Este fluxo integra com os capítulos 01 (classificação), 02 (requisitos) e 14.1 (governação).
+> Este fluxo integra com os capítulos 01 (classificação), 02 (requisitos) e 14 (governação).
 
 ---
 
@@ -52,7 +52,8 @@ flowchart TD
 | Validação por equipa AppSec               |     |  ✔️ |  ✔️ |
 | Evidência técnica (relatórios, políticas) |     |  ✔️ |  ✔️ |
 | SBOM ou inventário de componentes         |     |     |  ✔️ |
-| SLA de resposta a incidentes (`<`24h)       |     |     |  ✔️ |
+| CBOM ou declaração criptográfica (`GOV-007`) |     |     |  ✔️ |
+| Notificação de incidentes à organização (≤ 24h; Política 33 §4.1) |  ✔️ |  ✔️ |  ✔️ |
 | Direito de auditoria                      |     |     |  ✔️ |
 
 > A matriz de criticidade do Cap. 01 deve ser usada como base para atribuição do nível de risco.
@@ -114,6 +115,6 @@ Quando parte do processo de validação é suportado por mecanismos automatizado
 | Cap. 02 - Requisitos de segurança | Determina o que validar por tipo de risco   |
 | addon/02-clausulas-contratuais.md | Cláusulas por tipo de contrato e risco      |
 | addon/01-modelo-governancao.md     | Papéis e alçadas para aprovação de exceções |
-| addon/05-exemplos-praticos.md     | Casos reais de aplicação do modelo          |
+| addon/05-exemplos-praticos.md     | Exemplos de aplicação do modelo             |
 
 ---

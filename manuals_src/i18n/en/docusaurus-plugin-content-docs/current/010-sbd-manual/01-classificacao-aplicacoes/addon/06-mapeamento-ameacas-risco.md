@@ -6,16 +6,16 @@ tags: [tipo:mapeamento, ameacas, risco, validacao, controlo]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/01-classificacao-aplicacoes/addon/06-mapeamento-ameacas-risco.md
-  source_sha256: 8601028d6e9bb4d95ce836e7dea4cdea4559715382e36496ea3c2c174fa712ef
-  source_commit: 2323948c2926b1a6da69a7dc962e4d0d66bc6a88
-  target_sha256: ddfc5395976c2cdc8924e3294ddd341d0132d6767187d1cd399df5a04365e7a4
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
+  source_sha256: b26bd8baa32b38c0701791e2ce80c36f6c4d2790921aa2eb5814ad0003c30999
+  source_commit: 256f441240c3cf9fd9940af614a2f6c31f68c120
+  target_sha256: 3d165bef1bbc23431474151ed380117a7f1351afd853ddb1af9137bec9f40982
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [avaliacao, chapter_role, cycle_iteration, lifecycle_phase, mapping, papel_suporte, risk_level, sbdtoe_sbd, threat, traceability, validation_evaluation]
   glossary_sha256: e386a71541afa431331f530649604daccec5ab63b2a2d9fb4183b788d6eb822f
-  translated_at: 2026-09-27T21:29:57Z
-  stamped_at: 2026-09-27T21:29:57Z
+  translated_at: 2026-12-08T12:44:47Z
+  stamped_at: 2026-12-08T12:44:47Z
   reviewed_by: null
 ---
 
@@ -23,9 +23,9 @@ translation:
 
 # Threat Mapping for Risk Validation
 
-Mapping known threats is an **essential mechanism for validating the risk analysis**, ensuring that the identified risks reflect **real, plausible and documented attack vectors**.
+Mapping known threats is an essential mechanism for validating the risk analysis, ensuring that the identified risks reflect real, plausible and documented attack vectors.
 
-In *Security by Design – Theory of Everything (SbD-ToE)*, threats **do not determine the application's risk level**, but are used to:
+In *Security by Design – Theory of Everything (SbD-ToE)*, threats do not determine the application's risk level; they are used to:
 
 - validate the risk classification carried out (E/D/I);
 - identify gaps in the analysis or in the applied controls;
@@ -36,9 +36,9 @@ In *Security by Design – Theory of Everything (SbD-ToE)*, threats **do not det
 
 ## 🧠 Framing within the SbD-ToE model {#-enquadramento-no-modelo-sbd-toe}
 
-The role of threat mapping in SbD-ToE is **complementary and validatory**:
+The role of threat mapping in SbD-ToE is complementary and validatory:
 
-1. The application is classified according to the **E/D/I** model.
+1. The application is classified according to the E/D/I model.
 2. Relevant risks and their attributes are identified.
 3. Known threats are mapped to those risks.
 4. Controls are defined or adjusted.
@@ -53,7 +53,7 @@ The role of threat mapping in SbD-ToE is **complementary and validatory**:
 
 Systematic threat mapping makes it possible to:
 
-- confirm that the analysed risks **correspond to real scenarios**;
+- confirm that the analysed risks correspond to real scenarios;
 - reduce subjectivity in risk assessment;
 - increase traceability between risk, threat and control;
 - support audits, architecture reviews and exception decisions.
@@ -85,7 +85,7 @@ The following models are recognised in SbD-ToE as valid sources of threats:
 | Information Disclosure | Data exfiltration             | Breach of confidentiality        | Encryption, RBAC                  |
 | Denial of Service      | Resource saturation            | Unavailability                    | Rate limiting, perimeter protection |
 
-This mapping confirms that the identified risks **correspond directly to known attack vectors**.
+This mapping confirms that the identified risks correspond directly to known attack vectors.
 
 ---
 
@@ -98,7 +98,7 @@ This mapping confirms that the identified risks **correspond directly to known a
 | Discovery: Cloud Services | Resource enumeration         | Excessive exposure              | Restrictive IAM, logging          |
 | Impact: Data Destruction  | Data sabotage             | Loss of integrity             | Backups, change control  |
 
-ATT&CK is particularly useful for validating whether **the exposure assumed in the E/D/I model is realistic**.
+ATT&CK is particularly useful for validating whether the exposure assumed in the E/D/I model is realistic.
 
 ---
 
@@ -106,21 +106,21 @@ ATT&CK is particularly useful for validating whether **the exposure assumed in t
 
 Each mapped threat must result in:
 
-- one or more **associated risks**;
-- definition of **mitigating controls**;
-- assessment of the **residual risk** after control.
+- one or more associated risks;
+- definition of mitigating controls;
+- assessment of the residual risk after control.
 
-When a relevant threat **has no effective control**, the residual risk:
+When a relevant threat has no effective control, the residual risk:
 - increases,
-- or becomes **not acceptable**, especially in L3 applications.
+- or becomes not acceptable, especially in L3 applications.
 
 ---
 
 ## ⚠️ Normative rules {#️-regras-normativas}
 
-- Every identified risk **must be validatable** by at least one known threat.
-- Risk acceptance **is not valid** if plausible threats remain without effective control.
-- In L3 applications, threats mapped in recognised catalogues **require explicit mitigation or formal justification of an exception**.
+- In L2 and L3 applications, every identified risk must be validatable by at least one known threat; at L1, the mapping is optional (US-06).
+- Risk acceptance is not valid if plausible threats remain without effective control.
+- In L3 applications, threats mapped in recognised catalogues require explicit mitigation or formal justification of an exception.
 
 ---
 
@@ -138,7 +138,7 @@ Threat mapping must be reviewed:
 ## 📌 Final note {#-nota-final}
 
 Threat mapping is not there to “list attacks”,  
-it is there to **anchor the risk analysis in technical reality**.
+it is there to anchor the risk analysis in technical reality.
 
-In SbD-ToE, threats are **validation instruments**,  
+In SbD-ToE, threats are validation instruments,  
 not mechanisms for automatic risk classification.

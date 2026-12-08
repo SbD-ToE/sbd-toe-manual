@@ -13,7 +13,7 @@ sidebar_position: 10
 
 Esta política define os requisitos para a **gestão segura de dependências externas** em projetos de software desenvolvidos ou operados pela organização.
 
-Toda a dependência externa é uma extensão da superfície de ataque da aplicação. Componentes de terceiros podem introduzir vulnerabilidades conhecidas, licenças incompatíveis, origens não verificadas ou código abandonado. Sem uma política de gestão formal, as dependências acumulam-se sem auditoria, os CVEs propagam-se silenciosamente e o risco de supply chain cresce de forma invisível.
+Toda a dependência externa é uma extensão da superfície de ataque da aplicação. Componentes de terceiros podem introduzir vulnerabilidades conhecidas, licenças incompatíveis, origens não verificadas ou código abandonado. Sem uma política de gestão formal, as dependências acumulam-se sem auditoria e os CVEs propagam-se sem que a equipa dê por eles.
 
 O objetivo desta política é garantir que:
 
@@ -45,7 +45,7 @@ Antes da inclusão de qualquer nova dependência num projeto L2/L3, deve ser rea
 | Critério | Descrição |
 |---|---|
 | **Origem e proveniência** | Repositório público de referência (PyPI, npm, Maven Central, etc.) ou repositório interno aprovado |
-| **Manutenção activa** | Projeto com manutenção activa; sem sinais de abandono nos últimos 12 meses |
+| **Manutenção activa** | Projeto com manutenção activa. A ausência de sinais de manutenção nos últimos 12 meses é um sinal a avaliar na aprovação; ao fim de 24 meses sem manutenção, a dependência é considerada abandonada (`DEP-K04`) |
 | **Licença compatível** | Licença compatível com a política de licenças da organização (`licenses-whitelist.yaml`) |
 | **CVEs conhecidos** | Sem CVEs críticos ou high sem mitigação; CVEs médios avaliados com contexto |
 | **Popularidade e reputação** | Indícios de adoção ampla e historico de resposta a vulnerabilidades |
@@ -81,8 +81,8 @@ Todas as dependências devem ser fixadas a versões específicas (pinning) de fo
 | Nível | Requisito de pinning |
 |---|---|
 | L1 | Obrigatório; lock file gerado e versionado, com integridade por hash (`DEP-003`) |
-| L2 | Obrigatório; versão exata no manifesto ou lock file versionado no repositório |
-| L3 | Obrigatório; versão exata e hash de integridade sempre que o ecossistema suportar |
+| L2 | Obrigatório; como em L1: lock file gerado e versionado, com integridade por hash verificada no build |
+| L3 | Obrigatório; como em L2, mais proveniência verificada (*attestation*) e gate bloqueante |
 
 ### 4.2 Lock files {#42-lock-files}
 
@@ -93,7 +93,7 @@ Todas as dependências devem ser fixadas a versões específicas (pinning) de fo
 
 ## 5. Proibição de bibliotecas locais {#5-proibição-de-bibliotecas-locais}
 
-A cópia de bibliotecas diretamente para o repositório (fora de package manager) é **proibida** sem exceção formal aprovada. Inclui:
+A cópia de bibliotecas diretamente para o repositório (fora de package manager) é proibida sem exceção formal aprovada. Inclui:
 
 - Ficheiros `.js`, `.min.js` copiados para `vendor/`, `static/` ou equivalente
 - Arquivos `.jar`, `.dll`, `.so`, `.dylib` incluídos diretamente no repositório
@@ -154,7 +154,9 @@ Para sistemas em produção, deve existir um mecanismo de correlação entre o S
 - [ ] Integração com feed de vulnerabilidades (NVD, OSV, GitHub Advisory Database)
 - [ ] Fontes de informação sobre vulnerabilidades registadas (bases públicas, avisos de fornecedores, CSIRT) e revistas a intervalos planeados, pelo menos na revisão anual desta política
 - [ ] Alerta gerado quando CVE afeta versão implantada, com componente, versão, ambiente e severidade
-- [ ] SLA de resposta definido por severidade (ver Política de Exceções a CVEs)
+- [ ] SLA de resposta definido por severidade ([Política 19 §4.3](/sbd-toe/assets/policies/policy-estrategia-testes#43-slas-de-triagem-e-resolução); triagem e exceções na Política 12)
+
+A obrigatoriedade por nível do inventário de runtime, dos alertas e da deteção de drift é a da [Política 11 §7](/sbd-toe/assets/policies/policy-sbom#7-inventário-em-produção).
 
 ---
 
@@ -168,12 +170,14 @@ Independentemente dos gates de build e da revisão automática (SCA por build; s
 | L2 | Trimestral ou por cada release major |
 | L3 | Mensal ou por cada release |
 
+As bibliotecas locais copiadas para o repositório fora do gestor de pacotes não seguem esta cadência: são auditadas com a do scan acima (mensal em L1, quinzenal em L2 e semanal em L3), como define a [05-US-09](/sbd-toe/sbd-manual/dependencias-sbom-sca/aplicacao-lifecycle#us-09---auditoria-periódica-de-bibliotecas-copiadas-manualmente).
+
 A auditoria deve cobrir:
 - [ ] Dependências sem uso ativo (podem ser removidas)
 - [ ] Versões significativamente desatualizadas face à versão estável mais recente
 - [ ] CVEs publicados após a última auditoria
 - [ ] Licenças que mudaram nas versões mais recentes
-- [ ] Bibliotecas locais existentes com estado de exceção
+- [ ] Bibliotecas locais existentes com estado de exceção (a deteção das libs copiadas segue a cadência da 05-US-09)
 
 ---
 
@@ -183,7 +187,7 @@ A auditoria deve cobrir:
 |---|---|---|
 | `dependencies-approval.md` | Registo de aprovação de dependências | Enquanto a dependência estiver em uso |
 | `sbom.json` / `sbom.xml` | Inventário por build (CycloneDX/SPDX) | Ver Política de SBOM |
-| `sca-report.html` / JSON | Relatório de vulnerabilidades por build | 90 dias (L2), 1 ano (L3) |
+| `sca-report.html` / JSON | Relatório de vulnerabilidades por build | 30 dias (L1), 90 dias (L2), 1 ano (L3) |
 | `inventario-runtime-*.json` | Componentes implantados por serviço/ambiente | Enquanto o deploy estiver ativo |
 | `repo-config.yaml` | Configuração de repositórios internos | Versão ativa no repositório |
 | `.audit-libs.json` | Resultados de auditoria de libs locais | Por release |
@@ -203,22 +207,22 @@ A auditoria deve cobrir:
 
 ---
 
-## 12. Anexo — Fornecedores de serviços de IA como dependência de fornecimento {#12-anexo--provedores-ai-como-dependência-de-fornecimento}
+## 12. Anexo — Fornecedores de serviços de IA como dependência de fornecimento {#12-anexo--fornecedores-de-serviços-de-ia-como-dependência-de-fornecimento}
 
-Modelos AI consumidos via fornecedor de serviços de IA externo (fornecedores comerciais de modelos) ou *self-hosted* (modelos de repositórios públicos servidos num *runtime* de inferência próprio) são **dependências de fornecimento** com particularidades — versão pode mudar comportamento sem mudar tag visível, artefacto é opaco, ataque típico tem nome próprio (`AML.T0109` Supply Chain Rug Pull). Aplicam-se aqui:
+Modelos AI consumidos via fornecedor de serviços de IA externo (fornecedores comerciais de modelos) ou *self-hosted* (modelos de repositórios públicos servidos num *runtime* de inferência próprio) são dependências de fornecimento com particularidades: a versão pode mudar o comportamento sem mudar a tag visível, o artefacto é opaco e o ataque típico tem nome próprio (`AML.T0109` AI Supply Chain Rug Pull). Aplicam-se aqui:
 
-- **Critérios de aprovação** (secção 3 alargada): adicionalmente avaliamos *data retention*, *training opt-out*, localização de processamento (RGPD Art. 44–49 quando aplicável), AI Act art. 53.º (e art. 55.º, se o modelo tiver risco sistémico) quando GPAI, SLA de notificação de mudanças de versão, *audit rights* contratualizados.
+- **Critérios de aprovação** (secção 3 alargada): avaliam-se também *data retention*, *training opt-out*, localização de processamento (RGPD Art. 44–49 quando aplicável), AI Act art. 53.º (e art. 55.º, se o modelo tiver risco sistémico) quando GPAI, SLA de notificação de mudanças de versão, *audit rights* contratualizados.
 - **Pinning de versões** (secção 4 alargada): proibido `latest`/range/alias dinâmico em modelos AI; cross-link `DEP-013`.
-- **SCA estendido** (secção 7 alargada): para componentes AI usamos AI BOM (CycloneDX 1.6 `ml-bom`) gerado por *build* — ver [Policy 11 §AI BOM](./policy-sbom) e [Policy 39 — AI BOM e Supply Chain](./policy-ai-bom-supply-chain).
+- **SCA estendido** (secção 7 alargada): para componentes AI, usa-se um AI BOM (CycloneDX 1.6 `ml-bom`) gerado por *build* (ver [Política 11 §11](./policy-sbom#11-anexo--ai-bom-bill-of-materials-para-componentes-ai) e [Política 39 — AI BOM e Supply Chain](./policy-ai-bom-supply-chain)).
 - **Resposta a incidentes *upstream***: mesma triagem da secção 8 alargada com classes `AML.T0010` / `AML.T0019` / `AML.T0109` / `AML.T0110` e LLM03-2025.
 
-A operacionalização detalhada destes pontos vive em [Policy 39 — AI BOM e Supply Chain](./policy-ai-bom-supply-chain). Esta política mantém-se como referência para o caso geral; Policy 39 especializa-se na fatia AI.
+A operacionalização detalhada destes pontos está na [Política 39 — AI BOM e Supply Chain](./policy-ai-bom-supply-chain). Esta política é a referência para o caso geral, e a Política 39 trata das particularidades dos componentes AI.
 
 ---
 
 ## 13. Revisão e auditoria desta política {#13-revisão-e-auditoria-desta-política}
 
-Esta política deve ser **revista anualmente** ou após qualquer um dos seguintes eventos:
+Esta política deve ser revista anualmente ou após qualquer um dos seguintes eventos:
 
 - Incidente com origem em dependência vulnerável não detetada
 - Alteração significativa no ecossistema de package managers utilizado

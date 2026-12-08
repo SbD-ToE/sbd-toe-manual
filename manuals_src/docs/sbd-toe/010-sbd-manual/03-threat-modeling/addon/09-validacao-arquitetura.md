@@ -7,7 +7,7 @@ tags: [arquitetura, threat modeling, validação, revisão técnica, rastreabili
 
 # Integração do Threat Modeling na Validação de Arquitetura
 
-## 🌟 Objetivo {#-objetivo}
+## Objetivo {#-objetivo}
 
 Definir como incorporar o *Threat Modeling* de forma estruturada no processo de **revisão técnica e validação de arquitetura**, garantindo que:
 
@@ -60,18 +60,18 @@ Este processo deve articular-se com o **Capítulo 6 - Desenvolvimento Seguro**, 
 - A validação de arquitetura ocorre antes do desenvolvimento iniciar (gate técnico);
 - O threat model está disponível para revisão e incluído como deliverable do projeto;
 - Alterações ao sistema requerem atualização do modelo e revalidação (trigger automático);
-- O status de validação pode ser visível no backlog, ADO, GitHub ou ferramenta de gestão.
+- O estado da validação pode ficar visível no backlog ou na ferramenta de gestão do projeto.
 
 ---
 
 ## ✅ Boas práticas {#-boas-práticas}
 
 - Tornar o threat model um entregável obrigatório nos projetos críticos;
-- Usar ferramentas que integrem threat modeling e documentação técnica (ex: IriusRisk, PlantUML, Draw.io);
-- Garantir que as decisões de exceção são formalizadas com justificativa, owner e prazo;
+- Usar ferramentas que integrem threat modeling e documentação técnica;
+- Garantir que as decisões de exceção são formalizadas com justificação, owner e prazo;
 - Incorporar revisores de segurança nas etapas de arquitetura (design review);
 - Automatizar a verificação de artefactos e validação mínima como parte do CI/CD.
 
 ---
 
-> A integração do threat modeling na arquitetura não é opcional em contextos críticos - é parte integrante da decisão técnica informada e da rastreabilidade de segurança.
+> Em contextos críticos, o threat modeling integra a validação de arquitetura de forma obrigatória, porque é dele que dependem a decisão técnica informada e a rastreabilidade de segurança.

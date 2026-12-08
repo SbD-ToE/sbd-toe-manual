@@ -6,22 +6,22 @@ tags: [dependencias, sbom, sca, supply-chain, rastreabilidade]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/05-dependencias-sbom-sca/addon/08-rastreabilidade-vulnerabilidades.md
-  source_sha256: 6706802651508e8987263a1fe412340c5e8fe670894e7ebe4a5de55dab415130
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
-  target_sha256: b3c7bbc7adc3ff61ffa3878c7061b665ecb2f2429af4d1691662eede87375c01
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
+  source_sha256: ca9fccefa641b568077dba852259a200fbd82805c14ed94d106b4692f71a6c2d
+  source_commit: faeb8a1a6b24265468ba8aaad1a93acf6565cd3d
+  target_sha256: 5ae65e60b581879b476de7096b298cdc197e53c68daa98719fcb706dd74f23ed
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [framework_source_corpus, traceability, validation_evaluation]
   glossary_sha256: 99a5f07ee3c4654e260f32075393a9d83a7dc4abca2fba2838a1946298f77229
-  translated_at: 2026-09-26T08:45:26Z
-  stamped_at: 2026-09-26T18:33:51Z
+  translated_at: 2026-12-08T12:45:51Z
+  stamped_at: 2026-12-08T12:45:51Z
   reviewed_by: null
 ---
 
 # Traceability between Vulnerabilities, Components and Actions
 
-## 🌟 Objective {#-objetivo}
+## Objective {#-objetivo}
 
 Ensure that each vulnerability identified in third-party components has **complete traceability** from its origin (SBOM + SCA), through analysis, to remediation or documented acceptance.
 
@@ -33,8 +33,8 @@ Ensure that each vulnerability identified in third-party components has **comple
 
 | Element                 | Example                                      |
 |--------------------------|----------------------------------------------|
-| **Component**           | `log4j:log4j-core@2.14.1`                     |
-| **SBOM identifier**   | `purl:maven/log4j/log4j-core@2.14.1`         |
+| **Component**           | `org.apache.logging.log4j:log4j-core@2.14.1`  |
+| **SBOM identifier**   | `pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1` |
 | **Finding / CVE**        | `CVE-2021-44228`                             |
 | **Scanner / Report**  | `grype`, `snyk`, `OWASP DC`, etc.            |
 | **Affected artefact**    | `app-backend-1.2.5.jar`                      |
@@ -95,11 +95,11 @@ Ensure that each vulnerability identified in third-party components has **comple
 
 | Document                   | Role in traceability                          |
 |-----------------------------|---------------------------------------------------------|
-| `01-inventario-sbom.md`     | Source of components by version                        |
-| `02-analise-sca.md`         | Generates findings with references to CVEs                   |
-| `04-integracao-ci-cd.md`    | Connects findings to the artefact and release                 |
-| `09-excecoes-e-aceitacao-risco.md` | Formalises acceptance of findings if they are not fixed |
+| [`01-inventario-sbom.md`](./inventario-sbom) | Source of components by version                        |
+| [`02-analise-sca.md`](./analise-sca) | Generates findings with references to CVEs                   |
+| [`04-integracao-ci-cd.md`](./integracao-ci-cd) | Connects findings to the artefact and release                 |
+| [`09-excecoes-e-aceitacao-risco.md`](./excecoes-e-aceitacao-risco) | Formalises acceptance of findings if they are not fixed |
 
 ---
 
-> 🔒 Traceability is a critical factor in audits, incident response and security governance. It must be systematised, versioned and accessible.
+> 🔒 To serve audits, incident response and security governance, traceability must be systematised, versioned and accessible.

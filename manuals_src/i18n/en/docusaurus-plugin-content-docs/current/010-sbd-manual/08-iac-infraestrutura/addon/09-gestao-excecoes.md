@@ -7,22 +7,22 @@ tags: [excecoes, governacao, iac, controlo, opa, enforcement]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/08-iac-infraestrutura/addon/09-gestao-excecoes.md
-  source_sha256: 20f43f812ddf9e26854b455066ab393c80e3a51fc4e89a82f7a433b7438f8f57
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
-  target_sha256: 9e5d126fbdfd2f9379b2581dba9bc6a481b018a9e48a5997bd585e080c09f06e
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
+  source_sha256: 9759aaf6906cd722da83aecbf40795146f054155e38c49440d62aeef19391791
+  source_commit: 171167c28dc2ffd12b4ddeb24a7e389c440c64c1
+  target_sha256: 32837b72bf08abf6dd571d9cfdd57035c517dd590522ada8681f8a071f98007a
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, avaliacao, requirement_runtime, validation_evaluation]
   glossary_sha256: dec8bb79c71ff15b9a2e45d808b8da1065a731747fa627111386731b6ac848d8
-  translated_at: 2026-09-26T09:25:38Z
-  stamped_at: 2026-09-26T18:34:37Z
+  translated_at: 2026-12-08T12:46:40Z
+  stamped_at: 2026-12-08T12:46:40Z
   reviewed_by: null
 ---
 
 # Exceptions in IaC
 
-> The base process, approval authorities, mandatory fields, chain of authority and lifecycle are defined in **Ch. 14 - `addon/12-processo-excecoes.md`**. This file defines only the specifics of this domain.
+> The base process, approval authorities, mandatory fields, chain of authority and lifecycle are defined in Ch. 14 - `addon/12-processo-excecoes.md`. This file defines only the specifics of this domain.
 
 ---
 
@@ -79,9 +79,9 @@ validade: "2025-07-20"
 
 ## Integration with policy engines {#integração-com-policy-engines}
 
-- Exceptions are assessed **per rule and per context** - they do not disable rules globally;
+- Exceptions are assessed per rule and per context - they do not disable rules globally;
 - Policy engines (OPA/Sentinel/Rego) must be configured to interpret active exceptions as assessment context;
-- Expired exceptions result in **automatic blocking** of the pipeline - expiry is neither silent nor falls back to a permissive state by default.
+- Expired exceptions result in automatic blocking of the pipeline - expiry is neither silent nor falls back to a permissive state by default.
 
 ---
 

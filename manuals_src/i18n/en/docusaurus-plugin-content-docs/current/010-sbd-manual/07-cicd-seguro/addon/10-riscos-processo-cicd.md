@@ -7,72 +7,43 @@ genia: process-risk-normalization
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/07-cicd-seguro/addon/10-riscos-processo-cicd.md
-  source_sha256: bd0faa858c3a283d8997f4a7d3c0903224e3c4b54eb56438c2b8aefde30fea7e
-  source_commit: a3f8983ca887174c391f28ec3edb9a79cd239613
-  target_sha256: 587bbc8aace654c7e8f676ffe37ed5e3d286f40fe045d7b9731619c6b89ecd0d
+  source_sha256: f6bd9c85197ce793ce69a777efc26eb4c1c9e50b15f367eb9a27239fb8e22cd6
+  source_commit: 7e2b1ec9109dd2e63c0d02942af5d107d73504b1
+  target_sha256: 2f1e9058fad2e66fcf607261c0fc500e1fbded763bb43197ea7d1582cb491ee5
   engine: claude-opus-5-5
-  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, chapter_role, cycle_iteration, deterministic, framework_source_corpus, instrument, lifecycle_phase, papel_suporte, validation_evaluation]
   glossary_sha256: 379763cfac5d9ff124988350338622c24d04dbd96d819069bf95f80fb3eab1ee
-  translated_at: 2026-12-07T09:36:58Z
-  stamped_at: 2026-12-07T09:36:58Z
+  translated_at: 2026-12-08T12:46:26Z
+  stamped_at: 2026-12-08T12:46:26Z
   reviewed_by: null
 ---
 
 # Process Risks in Modern CI/CD
 
-The CI/CD pipeline is today one of the **most critical assets** of any organisation that develops software continuously.  
-Everything that reaches production - code, configuration, infrastructure, artefacts - inevitably passes through this mechanism.
+The CI/CD pipeline is a critical asset for any organisation that develops software continuously, because everything that reaches production (code, configuration, infrastructure, artefacts) passes through it.
 
-For a long time, CI/CD was seen merely as an **automation tool**: compile, test, package, distribute.  
-That view is no longer sufficient.
-
-In the current context, CI/CD is an **operational decision system**, where it is determined, automatically or semi-automatically:
+Besides being an automation tool to compile, test, package and distribute, CI/CD is an operational decision system, where it is determined, automatically or semi-automatically:
 
 - what may move forward;
 - what must be blocked;
 - when a version is considered acceptable;
 - who takes responsibility for a promotion.
 
-The pervasive adoption of advanced automation - regardless of the concrete technology - **does not change this reality**, but it **accentuates the process risks** associated with the pipeline.
-
-This document identifies those risks and establishes **clear prescriptions for mitigation, validation and evidence**, ensuring that CI/CD remains:
-
-- deterministic,
-- auditable,
-- reproducible,
-- governable,
-- and with explicit human accountability.
+Advanced automation, whatever the technology, accentuates the process risks associated with the pipeline. This document identifies those risks and establishes prescriptions for mitigation, validation and evidence, so that CI/CD remains deterministic, auditable, reproducible and governable, with explicit human accountability.
 
 ---
 
 ## 🎯 Fundamental principle {#-princípio-fundamental}
 
-CI/CD **may execute actions**,  
-**may produce signals**,  
-**may generate recommendations**.
-
-But it **cannot take responsibility**.
-
-The final decision on any irreversible action - promotion, deploy, rollback, exposure to users - is always human, assigned to an explicit role and supported by verifiable evidence. With appetite AP3 declared, the promotion and the deploy that the tested automatic *rollback* undoes are not irreversible for this purpose: the pre-approved criterion decides them, and whoever approved it is accountable ([«Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis)).
+CI/CD may execute actions, produce signals and generate recommendations, and responsibility remains with people. The final decision on any irreversible action - promotion, deploy, rollback, exposure to users - is always human, assigned to an explicit role and supported by verifiable evidence. With appetite AP3 declared, the promotion and the deploy that the tested automatic *rollback* undoes are not irreversible for this purpose: the pre-approved criterion decides them, and whoever approved it is accountable ([«Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis)).
 
 ---
 
 ## 🧭 CI/CD as a critical decision system {#-cicd-como-sistema-crítico-de-decisão}
 
-Treating CI/CD as simple automation leads to systemic errors.
-
-In practice, the pipeline:
-
-- replaces the former release committees;
-- encodes organisational policies;
-- materialises security requirements;
-- creates or destroys evidence of compliance.
-
-Any conceptual failure at this point **propagates to the whole lifecycle**.
-
-For this reason, the risks associated with automation in CI/CD must be treated **as process risks**, and not as isolated technical problems.
+Treating CI/CD as mere automation leads to systemic errors. In practice, the pipeline plays the role of the former release committees, encodes organisational policies, materialises security requirements and creates (or destroys) evidence of compliance. A conceptual failure at this point propagates across the whole lifecycle, which is why the risks associated with automation in CI/CD are treated as process risks, and not as isolated technical problems.
 
 ---
 
@@ -80,14 +51,7 @@ For this reason, the risks associated with automation in CI/CD must be treated *
 
 ### Description {#descrição}
 
-A pipeline becomes non-deterministic when **identical runs do not produce equivalent results**, without any explicit change to the code or the versioned configuration.
-
-In this scenario, the result no longer depends only on:
-
-- source code;
-- the pipeline definition;
-
-and comes to depend on **implicit context**, often neither versioned nor controlled.
+A pipeline is non-deterministic when identical executions do not produce equivalent results, without any explicit change to the code or to the versioned configuration. The result comes to depend, besides the source code and the pipeline definition, on implicit context, often neither versioned nor controlled.
 
 ### How it arises {#como-surge}
 
@@ -105,8 +69,8 @@ and comes to depend on **implicit context**, often neither versioned nor control
 
 ### Prescribed mitigations {#mitigações-prescritas}
 
-- The pipeline must be treated as a **versioned artefact**;
-- The pipeline definition must be **explicit and declarative**;
+- The pipeline must be treated as a versioned artefact;
+- The pipeline definition must be explicit and declarative;
 - Clear separation between:
   - the pipeline definition;
   - the pipeline run;
@@ -127,10 +91,7 @@ and comes to depend on **implicit context**, often neither versioned nor control
 
 ### Description {#descrição-1}
 
-Results presented as *scores*, *ratings*, *priorities* or *recommendations* are often interpreted, in practice, as **final decisions**.
-
-This confusion is subtle, but dangerous:  
-a poorly defined *soft gate* turns into a *hard bypass*.
+Results presented as *scores*, *ratings*, *priorities* or *recommendations* are often interpreted, in practice, as final decisions. It is a subtle and dangerous confusion, in which a poorly defined *soft gate* works as a *hard bypass*.
 
 ### How it arises {#como-surge-1}
 
@@ -146,8 +107,8 @@ a poorly defined *soft gate* turns into a *hard bypass*.
 
 ### Prescribed mitigations {#mitigações-prescritas-1}
 
-- Gates must be **explicit, binary and unambiguous**;
-- The final decision must require **named human approval**; under AP3, the named approval is that of the criteria;
+- Gates must be explicit, binary and unambiguous;
+- The final decision must require named human approval; under AP3, the named approval is that of the criteria;
 - There must be a formal distinction between:
   - automatic signal;
   - promotion decision.
@@ -167,9 +128,7 @@ a poorly defined *soft gate* turns into a *hard bypass*.
 
 ### Description {#descrição-2}
 
-Well-structured, convincing or complete outputs **do not constitute evidence** if they are not associated with real, observable execution.
-
-In modern CI/CD, the appearance of rigour can mask the absence of effective validation.
+Well-structured, convincing or complete outputs only constitute evidence when they are associated with real, observable execution, and the appearance of rigour can mask the absence of effective validation.
 
 ### How it arises {#como-surge-2}
 
@@ -181,11 +140,11 @@ In modern CI/CD, the appearance of rigour can mask the absence of effective vali
 
 - Failed audits;
 - False perception of coverage;
-- Decisions based on appearance, not on facts.
+- Decisions based on how the results look.
 
 ### Prescribed mitigations {#mitigações-prescritas-2}
 
-- Evidence must always derive from **observable execution**;
+- Evidence must always derive from observable execution;
 - Each relevant result must be traceable to:
   - a test;
   - a scan;
@@ -207,15 +166,7 @@ In modern CI/CD, the appearance of rigour can mask the absence of effective vali
 
 ### Description {#descrição-3}
 
-The pipeline handles highly sensitive information:
-
-- proprietary code;
-- secrets;
-- configuration;
-- intermediate artefacts;
-- context-rich logs.
-
-Any external dependency or implicit export mechanism constitutes a potential leakage vector.
+The pipeline handles sensitive information: proprietary code, secrets, configuration, intermediate artefacts and context-rich logs. Any external dependency or implicit export mechanism is a potential leakage vector.
 
 ### How it arises {#como-surge-3}
 
@@ -252,9 +203,7 @@ Any external dependency or implicit export mechanism constitutes a potential lea
 
 ### Description {#descrição-4}
 
-When the pipeline “decides”, no one decides.
-
-The absence of an explicit human owner destroys the notion of non-repudiation and compromises the governance of the process.
+When the decision rests implicitly with the pipeline, nobody has taken it. Without an explicit human owner, non-repudiation is lost and the governance of the process is compromised.
 
 ### How it arises {#como-surge-4}
 
@@ -270,7 +219,7 @@ The absence of an explicit human owner destroys the notion of non-repudiation an
 
 ### Prescribed mitigations {#mitigações-prescritas-4}
 
-- Each promotion must have an **explicit human owner**; under AP3, whoever approved the criteria under which it promotes;
+- Each promotion must have an explicit human owner; under AP3, whoever approved the criteria under which it promotes;
 - Responsibilities must be associated with clear roles;
 - Irreversible actions require a named decision.
 
@@ -298,15 +247,5 @@ The absence of an explicit human owner destroys the notion of non-repudiation an
 
 ## 🧩 Conclusion {#-conclusão}
 
-Automation in CI/CD **is not the problem**.  
-The problem arises when automation **implicitly replaces decision, accountability or evidence**.
-
-A well-designed pipeline:
-
-- speeds up the process;
-- reinforces security;
-- improves quality;
-- and **increases**, rather than reduces, the capacity for governance.
-
-This document establishes the invariants needed for CI/CD to remain a **reliable control instrument**, even in a context of pervasive automation and growing complexity.
+The risk lies in automation that implicitly replaces decision, responsibility or evidence. The invariants in this document keep CI/CD a trustworthy control instrument as automation and complexity grow.
 

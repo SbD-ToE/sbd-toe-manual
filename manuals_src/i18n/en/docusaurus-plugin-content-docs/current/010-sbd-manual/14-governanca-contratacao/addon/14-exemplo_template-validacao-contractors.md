@@ -6,16 +6,16 @@ tags: [governanca, contractors, validacao, triagem, checklist, onboarding]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/14-governanca-contratacao/addon/14-exemplo_template-validacao-contractors.md
-  source_sha256: b80522063ed81275fc7801cd1b96859206c32c3ebb69aab23583a53f0eb6ce0f
-  source_commit: 50f5914ebc90e4135e6678b2278709d5082dd237
-  target_sha256: e9de10bfc720903eb32b039edc5eef89c0ad4fc90f770cad012d8f6b3a9914b9
+  source_sha256: c6c391f452e5a872b582825aec530c56d2b0fff0ae00e8a4369c6a1ae921b934
+  source_commit: 5ade7bf81ea87f1699b9b2780752b84bdded072d
+  target_sha256: 97e1c885df300a96832ef1616a992b37700acb210978277a2652f37ba1451627
   engine: claude-opus-5-5
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [avaliacao, chapter_role, papel_suporte, role_procurement, role_tech_lead, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: e1004a44534609d71c0d79b49f8667db265dee048efc1b57565ada71054115fb
-  translated_at: 2026-09-27T07:06:07Z
-  stamped_at: 2026-09-27T07:06:07Z
+  translated_at: 2026-12-08T12:48:28Z
+  stamped_at: 2026-12-08T12:48:28Z
   reviewed_by: null
 ---
 
@@ -215,10 +215,10 @@ If APPROVED, the following actions are triggered automatically:
 
 | Date | Action | Owner | Status |
 |------|------|-------|--------|
-| T-14 days | Sandbox setup + LMS enrolment | DevOps + Training | [ ] Done |
+| T-14 days | Sandbox setup (L2/L3) + LMS enrolment | DevOps + Training | [ ] Done |
 | T-10 days | Welcome email + onboarding info | HR | [ ] Done |
 | T-7 days | Online training started | Training Manager | [ ] Done |
-| T-3 days | Comprehension quiz (score >80%) | Contractor + AppSec | [ ] Done |
+| T-3 days | Comprehension quiz (score ≥ 80%; L2/L3) | Contractor + AppSec | [ ] Done |
 | T-1 day | Confirmation of completion | Security Champion | [ ] Done |
 | T-0 (Day 1) | Access granted + technical onboarding | DevOps | [ ] Done |
 
@@ -241,9 +241,9 @@ After approval in this template, the contractor follows:
 
 ---
 
-## 🏁 Final Notes {#-notas-finais}
+## Final Notes {#-notas-finais}
 
 - **This template is mandatory for L2–L3** and recommended for L1.
-- **Keep the history of all validations** for the duration of the contract + 1 year (+ 3 years at L3), in line with [Policy 33](/sbd-toe/assets/policies/policy-contratacao-segura#8-registo-e-rastreabilidade).
+- **Keep the history of all validations** for the duration of the contract + 1 year, in line with [Policy 33](/sbd-toe/assets/policies/policy-contratacao-segura#8-registo-e-rastreabilidade).
 - **Review this template annually** against updated security policies.
 - **Escalation:** If any field raises a red flag, contact the CISO before approval.

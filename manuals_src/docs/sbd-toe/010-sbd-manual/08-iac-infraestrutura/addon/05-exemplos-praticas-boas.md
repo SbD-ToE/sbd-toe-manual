@@ -9,11 +9,11 @@ tags: [exemplos, boas práticas, iac, código seguro, repositórios]
 
 # 🛠️ Exemplos de Estrutura e Práticas Seguras em Projetos IaC
 
-## 🌟 Objetivo {#-objetivo}
+## 🎯 Objetivo {#-objetivo}
 
-Apresentar **exemplos concretos, reutilizáveis e auditáveis** de como estruturar e operar projetos de Infraestrutura como Código (IaC) de forma segura, coerente e alinhada com as práticas prescritas neste capítulo.
+Apresentar exemplos concretos, reutilizáveis e auditáveis de como estruturar e operar projetos de Infraestrutura como Código (IaC) de forma segura, coerente e alinhada com as práticas prescritas neste capítulo.
 
-Este ficheiro tem natureza **ilustrativa e operacional**: não introduz novos requisitos, mas demonstra **como aplicar corretamente** os existentes.
+Este ficheiro tem natureza ilustrativa e operacional: não introduz novos requisitos e mostra como aplicar corretamente os existentes.
 
 ---
 
@@ -64,8 +64,8 @@ tags = {
 }
 ```
 
-* As *tags* são aplicadas **por omissão** em todos os recursos;
-* A ausência de qualquer *tag* obrigatória deve resultar em **falha bloqueante** via OPA/Rego.
+* As *tags* são aplicadas por omissão em todos os recursos;
+* A ausência de qualquer *tag* obrigatória deve resultar em falha bloqueante via OPA/Rego.
 
 ---
 
@@ -185,11 +185,11 @@ repos:
 
 | Exemplo aplicado                 | Requisitos relacionados   |
 | -------------------------------- | ------------------------- |
-| Estrutura modular de repositório | IAC-002, IAC-005, REQ-004 |
-| Tagging obrigatório              | IAC-002, IAC-008, REQ-006 |
-| Uso de módulos versionados       | IAC-004, REQ-007          |
-| Workflow CI com scanners         | IAC-003, REQ-005, REQ-006 |
-| Pre-commit hooks                 | IAC-003, REQ-006          |
+| Estrutura modular de repositório | IAC-002, IAC-005          |
+| Tagging obrigatório              | IAC-006, IAC-008          |
+| Uso de módulos versionados       | IAC-004                   |
+| Workflow CI com scanners         | IAC-003                   |
+| Pre-commit hooks                 | IAC-003                   |
 
 ---
 
@@ -202,4 +202,4 @@ repos:
 
 ---
 
-> 🔗 Estes exemplos estão alinhados com as práticas de **SSDF (PW.6)**, **SLSA (Build L2)** e **OWASP SAMM (AA2.1, CM1.1)**, funcionando como material de referência operacional para equipas técnicas.
+> 🔗 Estes exemplos estão alinhados com as práticas de SSDF (PW.6), SLSA (Build L2) e OWASP SAMM (função *Implementation*, prática *Secure Build*), funcionando como material de referência operacional para equipas técnicas.

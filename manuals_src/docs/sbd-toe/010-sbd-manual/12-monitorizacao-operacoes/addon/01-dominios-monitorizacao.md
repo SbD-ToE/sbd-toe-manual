@@ -8,7 +8,7 @@ tags: [monitorização, observabilidade, logging, segurança, runtime, infraestr
 
 # Domínios e Abrangência da Monitorização
 
-## 🌟 Objetivo {#-objetivo}
+## Objetivo {#-objetivo}
 
 Definir uma taxonomia prática dos **domínios de monitorização** aplicáveis a aplicações e sistemas, permitindo estruturar controlos de deteção, operação, rastreabilidade e segurança, com proporcionalidade ao nível de risco e aos fluxos críticos.
 
@@ -64,7 +64,7 @@ A seleção de domínios e profundidade de monitorização deve ser proporcional
 - **Aplicações L2**: foco em runtime, infraestrutura e segurança; logging centralizado obrigatório.
 - **Aplicações L1**: *logging* estruturado e persistente e catálogo de eventos críticos de segurança são obrigatórios; a restante cobertura pode limitar-se a métricas técnicas, desde que justificado e aceite por segurança.
 
-> 📌 A `addon/08-matriz-controles-por-risco.md` detalha os mínimos por nível de risco.
+> 📌 Os mínimos por nível de risco estão no [catálogo de requisitos de operações](./catalogo-requisitos-operacoes).
 
 ---
 
@@ -82,11 +82,7 @@ A seleção de domínios e profundidade de monitorização deve ser proporcional
 
 | Documento                           | Relação com este tópico                         |
 |-------------------------------------|--------------------------------------------------|
-| `08-matriz-controles-por-risco.md` | Define mínimos por domínio e por criticidade     |
+| `00-catalogo-requisitos.md` | Define os mínimos por nível de risco (`OPS-*`)     |
 | `04-integracao-siem.md`            | Integração de eventos com plataformas de deteção |
 | `05-monitorizacao-operacoes.md`     | Resposta a eventos e alertas                     |
 | `06-correlacao-anomalias.md`       | Estratégias de correlação entre domínios         |
-
----
-
-> 🔍 A classificação clara dos domínios de monitorização é essencial para uma abordagem eficaz, auditável e proporcional à deteção de anomalias e à operação segura de sistemas modernos.

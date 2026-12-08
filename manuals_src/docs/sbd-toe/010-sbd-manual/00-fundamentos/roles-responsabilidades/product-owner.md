@@ -11,8 +11,7 @@ sidebar_position: 8
 
 ## Visão Geral {#visão-geral}
 
-Product Owner **equilibra negócio e segurança**, garantindo que esta não é vista como custo, mas como **valor intrínseco ao produto**.  
-Responsável por priorizar requisitos de segurança, validar impacto de decisões arquiteturais e definir os critérios de aceitação de segurança de cada release.
+O Product Owner equilibra as prioridades de negócio com a segurança, que trata como parte do valor do produto. É responsável por priorizar requisitos de segurança, validar o impacto de decisões arquiteturais e definir os critérios de aceitação de segurança de cada release.
 
 ### Responsabilidades Principais {#responsabilidades-principais}
 - Equilibram prioridades de negócio com requisitos de segurança
@@ -21,7 +20,7 @@ Responsável por priorizar requisitos de segurança, validar impacto de decisõe
 - Definem os critérios de aceitação da release que informam o go/no-go, aprovado pelos papéis da Política 26 §4.1
 
 ### Contexto Organizacional {#contexto-organizacional}
-O PO suporta obrigações de **DORA** (integração de segurança e continuidade digital em todos os produtos) e de **NIS2** (integração da gestão de risco nos processos de negócio).
+O PO suporta obrigações de DORA (integração de segurança e continuidade digital em todos os produtos) e de NIS2 (integração da gestão de risco nos processos de negócio).
 
 ## Enquadramento Regulatório {#enquadramento-regulatório}
 
@@ -34,10 +33,10 @@ Apoia:
 ## Atividades por Capítulo {#atividades-por-capítulo}
 
 ### Cap. 01 - Classificação de Aplicações {#cap-01---classificação-de-aplicações}
-Validar **classificações de risco** em função dos objetivos estratégicos do produto.
+Validar classificações de risco em função dos objetivos estratégicos do produto.
 
 ### Cap. 02 - Requisitos de Segurança {#cap-02---requisitos-de-segurança}
-Selecionar **requisitos aplicáveis ao projeto** proporcionais ao risco. Garantir que cada requisito no backlog contém critérios de aceitação de segurança claros e testáveis.
+Selecionar requisitos aplicáveis ao projeto proporcionais ao risco. Garantir que cada requisito no backlog contém critérios de aceitação de segurança claros e testáveis.
 
 **User Stories:**
 - [US-01: Seleção de requisitos por criticidade](/sbd-toe/sbd-manual/requisitos-seguranca/aplicacao-lifecycle#us-01---seleção-de-requisitos-por-criticidade) - Segurança proporcional ao risco
@@ -45,29 +44,29 @@ Selecionar **requisitos aplicáveis ao projeto** proporcionais ao risco. Garanti
 - [US-23: Especificação de segurança para implementação por agente](/sbd-toe/sbd-manual/requisitos-seguranca/aplicacao-lifecycle#us-23) - Especificação versionada, com os requisitos aplicáveis, para cada alteração entregue a um agente (com Tech Lead)
 
 ### Cap. 03 - Threat Modeling {#cap-03---threat-modeling}
-Priorizar **ameaças identificadas** de acordo com impacto no negócio, otimizando mitigação e investimento.
+Priorizar ameaças identificadas de acordo com impacto no negócio, otimizando mitigação e investimento.
 
 **User Stories:**
 - [US-06: Validação de impacto no negócio](/sbd-toe/sbd-manual/threat-modeling/aplicacao-lifecycle#us-06---validação-de-impacto-no-negócio) - Otimizar recursos de mitigação
 
 ### Cap. 04 - Arquitetura Segura {#cap-04---arquitetura-segura}
-Validar **impacto de requisitos de arquitetura** para priorizar mitigação. Gerir exceções com aprovação e controlos compensatórios.
+Validar impacto de requisitos de arquitetura para priorizar mitigação. Gerir exceções com aprovação e controlos compensatórios.
 
 **User Stories:**
 - [US-08: Avaliação de impacto no negócio e priorização de trade-offs](/sbd-toe/sbd-manual/arquitetura-segura/aplicacao-lifecycle#us-08---avaliação-de-impacto-no-negócio-e-priorização-de-trade-offs) - Priorizar mitigação
 - [US-10: Gestão de exceções arquiteturais com controlos compensatórios](/sbd-toe/sbd-manual/arquitetura-segura/aplicacao-lifecycle#us-10---gestão-de-exceções-arquiteturais-com-controlos-compensatórios) - Equilibrar risco e entrega (com AppSec Engineer)
 
 ### Cap. 05 - Dependências e SBOM {#cap-05---dependências-e-sbom}
-Definir os **critérios de aceitação da release** perante findings e exceções; o go/no-go é aprovado pelos papéis da Política 26 §4.1.
+Definir os critérios de aceitação da release perante findings e exceções; o go/no-go é aprovado pelos papéis da Política 26 §4.1.
 
 ### Cap. 07 - CI/CD Seguro {#cap-07---cicd-seguro}
-Definir **gates de release** que bloqueiam versões inseguras, garantindo conformidade com thresholds estabelecidos.
+Definir gates de release que bloqueiam versões inseguras, garantindo conformidade com thresholds estabelecidos.
 
 ### Cap. 11 - Deploy Seguro {#cap-11---deploy-seguro}
-Definir os **critérios de segurança da release**; o go e o deploy em produção são aprovados pelos papéis das Políticas 26 §4.1 e 25 §4.
+Definir os critérios de segurança da release; o go e o deploy em produção são aprovados pelos papéis das Políticas 26 §4.1 e 25 §4.
 
 ### Cap. 13-14 - Formação e Governança {#cap-13-14---formação-e-governança}
-Assegurar que **formação e cláusulas contratuais** refletem práticas seguras e apoiam decisões de produto.
+Assegurar que formação e cláusulas contratuais refletem práticas seguras e apoiam decisões de produto.
 
 ---
 

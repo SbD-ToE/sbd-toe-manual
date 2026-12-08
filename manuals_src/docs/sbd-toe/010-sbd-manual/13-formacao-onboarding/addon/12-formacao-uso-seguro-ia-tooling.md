@@ -9,23 +9,15 @@ tags: [formacao, ia, tooling, copilot, code-generation, llm, automacao, guardrai
 
 ## 🎯 Objetivo {#-objetivo}
 
-Com a adoção pervasiva de ferramentas automatizadas (SAST, DAST, SCA, assistentes de código, code generators, LLMs, SOAR, monitoring), é crítico que **a formação cubra quando confiar vs. quando validar**.
+As ferramentas automatizadas (SAST, DAST, SCA, assistentes de código, geradores de código, LLMs, SOAR, monitorização) estão presentes em todo o ciclo de vida, e por isso a formação tem de ensinar quando se pode confiar no resultado de uma ferramenta e quando é preciso validá-lo.
 
-Este addon define conteúdos formativos essenciais para cada capítulo técnico do SbD-ToE, assegurando que colaboradores compreendem:
-- **Quando automação é determinística** (pode confiar)
-- **Quando é não-determinística** (validar sempre)
-- **Limites de automação** (guardrails)
-- **Antipadrões comuns** (práticas inseguras)
+Este addon define os conteúdos formativos essenciais para cada capítulo técnico do SbD-ToE, para que os colaboradores saibam distinguir a automação determinística, em que se pode confiar, da não-determinística, que se valida sempre, e conheçam os limites da automação (guardrails) e os antipadrões mais comuns.
 
 ---
 
 ## 🧠 Princípio Fundamental {#-princípio-fundamental}
 
-**Ferramentas são instrumentos técnicos, não decisores autónomos.**
-
-- ✅ Automação **assiste** humanos em tarefas repetitivas e objetivas
-- ❌ Automação **não decide** em contextos que exigem julgamento, contexto ou trade-offs
-- ⚠️ Outputs de IA **sempre requerem validação** antes de produção
+As ferramentas são instrumentos técnicos e não tomam decisões por si. A automação apoia as pessoas em tarefas repetitivas e objetivas; as decisões que exigem julgamento, contexto ou trade-offs ficam com as pessoas, e os outputs de IA são sempre validados antes de chegarem a produção.
 
 ---
 
@@ -49,7 +41,7 @@ risk_level: L2  # Gerado por ferramenta
 # ✅ BOM: Validar e justificar
 risk_level: L3
 justification: "Aplicação processa dados GDPR + exposição pública + regulação NIS2"
-approved_by: "AppSec Lead + CTO"
+approved_by: "CISO (após validação AppSec; CLA-002)"
 validation_date: "2026-01-04"
 ```
 
@@ -144,7 +136,7 @@ Aprovação: "Arch Lead + AppSec + CTO"
 - ❌ **Antipadrão**: Aceitar todas as sugestões de atualização sem análise
 - ❌ **Antipadrão**: Ignorar todos os alertas (alert fatigue)
 - ✅ **Boa prática**: Entender falsos positivos vs. verdadeiros riscos
-- ✅ **Validar**: CVE é aplicável ao nosso uso da biblioteca?
+- ✅ **Validar**: o CVE é aplicável ao uso que a aplicação faz da biblioteca?
 - ✅ **Validar**: Atualização quebra compatibilidade?
 
 **Exemplo prático**:
@@ -156,7 +148,7 @@ Ação: ❌ Ignorado (muitos alertas)
 ✅ BOM: Analisar e decidir formalmente
 CVE-2024-12345 (lodash): ALTA - Prototype pollution
 Análise:
-  - Aplicável? ✓ (usamos lodash.set com input do utilizador)
+  - Aplicável? ✓ (a aplicação usa lodash.set com input do utilizador)
   - Exploitável? ✓ (endpoint público /api/config)
   - Mitigação disponível? ✓ (atualizar para 4.17.22)
 Decisão: "Atualizar para 4.17.22 + teste de regressão"
@@ -186,7 +178,7 @@ def authenticate_user(username, password):
     query = f"SELECT * FROM users WHERE username='{username}' AND password='{password}'"
     # ❌ SQL Injection! Mas dev não leu, só aceitou
 
-# ✅ BOM: Código revisado e corrigido
+# ✅ BOM: Código revisto e corrigido
 def authenticate_user(username, password):
     # Dev leu sugestão, identificou problema, corrigiu:
     query = "SELECT * FROM users WHERE username=%s AND password=%s"
@@ -263,7 +255,7 @@ resource "aws_iam_role" "app_role" {
   policy = "*"  # ❌ Wildcard! Permite tudo
 }
 
-# ✅ BOM: Revisado e corrigido para mínimo privilégio
+# ✅ BOM: Revisto e corrigido para mínimo privilégio
 resource "aws_iam_role" "app_role" {
   policy = jsonencode({
     Statement = [{
@@ -298,9 +290,9 @@ resource "aws_iam_role" "app_role" {
 FROM ubuntu:latest  # ❌ Tag "latest" não é reproduzível
 RUN apt-get install -y curl git  # ❌ Pacotes desnecessários
 ENV API_KEY="sk-abc123..."  # ❌ Secret embebido!
-USER root  # ❌ Roda como root
+USER root  # ❌ Corre como root
 
-# ✅ BOM: Revisado e corrigido
+# ✅ BOM: Revisto e corrigido
 FROM ubuntu:22.04  # ✅ Tag específica, reproduzível
 RUN apt-get update && apt-get install -y curl \
     && rm -rf /var/lib/apt/lists/*  # ✅ Apenas o necessário + cleanup
@@ -453,20 +445,20 @@ alert: "Padrão de comportamento suspeito: User X downloads 10GB em 1h"
 
 ## 🚨 Limites de Automação (Guardrails) - Síntese {#-limites-de-automação-guardrails---síntese}
 
-**O que ferramentas NÃO PODEM fazer sozinhas**:
+**O que as ferramentas não devem fazer sozinhas**:
 
 | Ação | Automação Permitida? | Razão |
 |------|---------------------|-------|
-| Classificar aplicação em L1/L2/L3 | ❌ NÃO | Decisão de governação, contexto organizacional |
+| Classificar aplicação em L1/L2/L3 | ❌ Não | Decisão de governação, contexto organizacional |
 | Gerar requisitos de segurança | ⚠️ Assistir | Humano valida completude e aplicabilidade |
 | Criar threat models | ⚠️ Assistir | AppSec valida ameaças são realistas para arquitetura |
-| Aceitar CVEs sem análise | ❌ NÃO | Pode ser falso positivo ou não-aplicável |
-| Gerar código sem revisão | ❌ NÃO, salvo no apetite declarado | Pode ter vulnerabilidades ou bugs lógicos; com apetite AP2 ou AP3 e a sua preparação, a revisão é por amostragem ou por verificação independente, nunca nenhuma |
-| Gerar testes que "provam" código | ❌ NÃO | Testes devem validar requisitos, não implementação |
-| Aprovar exceções a findings | ❌ NÃO | Exige justificação formal + aprovação humana |
-| Purgar logs automaticamente | ❌ NÃO | Evidência é irreversível |
-| Rollback de BD automaticamente | ❌ NÃO | Pode causar perda de dados |
-| Bloquear users por correlação | ❌ NÃO | Correlação comportamental é heurística (falso positivo) |
+| Aceitar CVEs sem análise | ❌ Não | Pode ser falso positivo ou não-aplicável |
+| Gerar código sem revisão | ❌ Não, salvo no apetite declarado | Pode ter vulnerabilidades ou bugs lógicos; com apetite AP2 ou AP3 e a sua preparação, a revisão é por amostragem ou por verificação independente, nunca nenhuma |
+| Gerar testes que "provam" código | ❌ Não | Testes devem validar requisitos, não implementação |
+| Aprovar exceções a findings | ❌ Não | Exige justificação formal + aprovação humana |
+| Purgar logs automaticamente | ❌ Não | Evidência é irreversível |
+| Rollback de BD automaticamente | ❌ Não | Pode causar perda de dados |
+| Bloquear users por correlação | ❌ Não | Correlação comportamental é heurística (falso positivo) |
 
 > Estas linhas descrevem o grau por omissão, AP1: um humano em cada alteração. Uma aplicação pode declarar um apetite maior (AP2, humano por amostragem e por excepção; AP3, humano nos critérios e no mandato), mas só com a preparação que o substitui: verificação independente, critérios determinísticos pré-aprovados, raio de dano limitado, observação contínua, *kill-switch*. As decisões desta tabela que são de governação (classificar, aprovar exceções, aceitar risco) e as acções irreversíveis ficam sempre humanas, e a formação ensina essa diferença ([anexo de automatismos, «Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite)).
 
@@ -524,6 +516,8 @@ A formação em uso seguro de IA é eficaz quando:
 ---
 
 ## 🎓 Integração na Formação por Perfil {#-integração-na-formação-por-perfil}
+
+A cadência por nível é a da [US-19](/sbd-toe/sbd-manual/formacao-onboarding/aplicacao-lifecycle#us-19---formação-em-uso-seguro-de-ia-e-tooling): microlearning de princípios em L1, módulo por perfil com labs e quiz pelo menos semestral em L2, e pelo menos trimestral em L3. Quando a organização tem agentes AI em A1+ no SDLC, acresce o módulo de agentes da [Política 37 §11](/sbd-toe/assets/policies/policy-formacao-seguranca#11-formação-em-agentes-ai-e-tooling-pervasivo-módulo-obrigatório), obrigatório em qualquer nível para os papéis que a política indica.
 
 ### Developer {#developer}
 
@@ -616,10 +610,10 @@ A formação em uso seguro de IA é eficaz quando:
 
 ---
 
-## 🏁 Conclusão {#-conclusão}
+## Conclusão {#-conclusão}
 
-**Formação em uso seguro de IA não é opcional**: é crítica para prevenir:
-- ❌ Vulnerabilidades introduzidas por código gerado não-revisado
+A formação em uso seguro de IA é obrigatória e serve para prevenir:
+- ❌ Vulnerabilidades introduzidas por código gerado não revisto
 - ❌ Testes que "provam" bugs em vez de validar requisitos
 - ❌ Decisões automatizadas sem governação em contextos críticos
 - ❌ Confiança cega em alertas/correlações heurísticas

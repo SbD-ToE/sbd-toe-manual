@@ -11,14 +11,14 @@ sidebar_position: 34
 
 ## 1. Objetivo {#1-objetivo}
 
-Esta política define os requisitos para a **rastreabilidade das práticas de segurança ao nível organizacional** - o conjunto de mecanismos que permitem demonstrar, a qualquer momento, o estado de conformidade de cada aplicação com os requisitos do SbD-ToE, identificar os responsáveis por cada decisão de segurança, e apresentar evidência auditável a auditores internos, externos ou reguladores.
+Esta política define os requisitos para a **rastreabilidade das práticas de segurança ao nível organizacional**, isto é, o conjunto de mecanismos que permitem demonstrar, a qualquer momento, o estado de conformidade de cada aplicação com os requisitos do SbD-ToE, identificar os responsáveis por cada decisão de segurança, e apresentar evidência auditável a auditores internos, externos ou reguladores.
 
-Conformidade sem rastreabilidade é uma declaração de intenção, não uma postura de segurança verificável. A rastreabilidade transforma práticas dispersas em evidência estruturada: permite detetar desvios antes de incidentes, suportar decisões de risco com dados históricos, e demonstrar maturidade de forma objectiva. Sem um mecanismo de rastreabilidade organizacional, o estado real de segurança das aplicações fica invisível para a gestão e para a auditoria.
+A rastreabilidade é o que torna a conformidade verificável. Reúne práticas dispersas em evidência estruturada, com a qual se detetam desvios antes de incidentes, se apoiam decisões de risco em dados históricos e se demonstra a maturidade de forma objectiva. Sem ela, a gestão e a auditoria não conseguem ver o estado real de segurança das aplicações.
 
 O objetivo desta política é garantir que:
 
 - Cada aplicação tem um repositório de conformidade que reflecte o estado real das práticas SbD-ToE
-- Cada aplicação classificada como L2/L3 tem um owner de segurança designado formalmente
+- Cada aplicação tem um owner de segurança designado formalmente (em L1 pode ser o Tech Lead)
 - As validações periódicas de conformidade são executadas com cadência proporcional ao nível de risco
 - Toda a evidência de conformidade é auditável, versionada e ligada à decisão que a originou
 - A organização tem visibilidade agregada do estado de segurança do seu portfólio
@@ -29,25 +29,26 @@ O objetivo desta política é garantir que:
 
 | Nível | Obrigatoriedade |
 |---|---|
-| L1 | Básico; registo de classificação e owner técnico; revisão anual |
-| L2 | Obrigatório; repositório de conformidade por aplicação; Security Champion designado; validação semestral; dashboard recomendado |
+| L1 | Básico; registo de classificação e owner de segurança formalmente designado (pode ser o Tech Lead); validação por evento, anual recomendada (§5.1) |
+| L2 | Obrigatório; repositório de conformidade por aplicação; owner de segurança designado; Security Champion recomendado; validação semestral; dashboard recomendado |
 | L3 | Obrigatório; repositório completo versionado; Security Champion com formação; validação trimestral; dashboard obrigatório; evidência formal para auditoria |
 
 ---
 
 ## 3. Repositório de conformidade por aplicação {#3-repositório-de-conformidade-por-aplicação}
 
-Cada aplicação deve ter um repositório de conformidade - um artefacto estruturado, versionado e auditável que consolida o estado de conformidade com todos os capítulos do SbD-ToE aplicáveis.
+Cada aplicação deve ter um repositório de conformidade: um artefacto estruturado, versionado e auditável que consolida o estado de conformidade com todos os capítulos do SbD-ToE aplicáveis.
 
 ### 3.1 Formato e conteúdo mínimo {#31-formato-e-conteúdo-mínimo}
 
-O repositório pode ser implementado como ficheiro YAML ou Markdown versionado em repositório de código, ferramenta GRC, ou sistema de gestão de conformidade. O formato específico não é prescrito - a auditabilidade e a acessibilidade são os requisitos determinantes.
+O repositório pode ser implementado como ficheiro YAML ou Markdown versionado em repositório de código, ferramenta GRC, ou sistema de gestão de conformidade. O formato não é prescrito; os requisitos que contam são a auditabilidade e a acessibilidade.
 
 | Campo | Descrição | Obrigatoriedade |
 |---|---|---|
 | `application.id` | Identificador único da aplicação | Obrigatório |
 | `application.level` | Nível de criticidade (L1/L2/L3) e data de última classificação | Obrigatório |
-| `owner.security_champion` | Identidade do Security Champion designado | L2/L3 |
+| `owner.security_owner` | Identidade do owner de segurança designado (`GOV-002`) | Obrigatório |
+| `owner.security_champion` | Identidade do Security Champion designado | L3 (recomendado em L2) |
 | `owner.tech_lead` | Identidade do Tech Lead responsável | Obrigatório |
 | `compliance.chapters[]` | Estado por capítulo SbD-ToE (Cap. 02–13): `Sim / Não / Exceção` | Obrigatório |
 | `compliance.evidence[]` | Links para evidências por capítulo (relatórios, scans, revisões) | L2/L3 |
@@ -68,7 +69,7 @@ O repositório deve ser actualizado:
 
 ## 4. Designação formal de owners de segurança {#4-designação-formal-de-owners-de-segurança}
 
-Para cada aplicação classificada como L2 ou L3, deve existir um **Security Champion formalmente designado**, com responsabilidades de segurança documentadas e registadas.
+Para cada aplicação deve existir um **owner de segurança formalmente designado** (`GOV-002`), com responsabilidades de segurança documentadas e registadas; em L1 e L2 o owner pode ser o Tech Lead. Em L3, a equipa tem também um **Security Champion formalmente designado** (`TRN-008`), que pode ser o owner; em L2, a designação de um Security Champion é recomendada. Os requisitos seguintes aplicam-se ao owner e, quando existe, ao Security Champion.
 
 ### 4.1 Requisitos de designação {#41-requisitos-de-designação}
 
@@ -76,15 +77,15 @@ Para cada aplicação classificada como L2 ou L3, deve existir um **Security Cha
 |---|---|
 | Designação formal | Por escrito - e-mail oficial, sistema de RH, ou documento assinado por gestor |
 | Responsabilidades documentadas | Submissão de excepções, validações periódicas, comunicação de risco, manutenção do repositório de conformidade |
-| Formação mínima concluída | O Security Champion deve ter completado o trilho de formação de segurança obrigatório para a sua função |
+| Formação mínima concluída | O owner e o Security Champion devem ter completado o trilho de formação de segurança obrigatório para a sua função |
 | Substituto designado | Para continuidade em ausências prolongadas (L3 obrigatório) |
 
 ### 4.2 Registo centralizado {#42-registo-centralizado}
 
-A organização deve manter um registo centralizado de todos os Security Champions activos, com identificação da aplicação, identidade, data de designação e estado de formação. Este registo é a fonte de verdade para escalamento, comunicação de risco e auditoria.
+A organização deve manter um registo centralizado de todos os owners de segurança e Security Champions activos, com identificação da aplicação, identidade, data de designação e estado de formação. Este registo é a fonte de verdade para escalamento, comunicação de risco e auditoria.
 
 :::note
-A designação de Security Champion não exime os restantes membros da equipa das responsabilidades de segurança que lhes cabem nos termos das políticas aplicáveis. O Security Champion é o ponto de coordenação e de responsabilização - não o único responsável pela segurança da aplicação.
+A designação de Security Champion não exime os restantes membros da equipa das responsabilidades de segurança que lhes cabem nos termos das políticas aplicáveis. O Security Champion é o ponto de coordenação e de responsabilização, mas não o único responsável pela segurança da aplicação.
 :::
 
 ---
@@ -97,9 +98,11 @@ As validações periódicas de conformidade têm como objectivo verificar se os 
 
 | Nível | Cadência | Gatilhos adicionais |
 |---|---|---|
-| L1 | Anual | Alteração significativa de arquitectura |
+| L1 | Por evento (anual recomendada) | Release major; incidente de segurança; alteração de nível; alteração significativa de arquitectura |
 | L2 | Semestral | Release major; incidente de segurança; alteração de nível |
 | L3 | Trimestral | Release major; incidente; alteração de proprietário; auditoria externa |
+
+Em L1 não há ciclo periódico obrigatório (`GOV-010` aplica-se a L2/L3): a validação faz-se quando ocorre um dos gatilhos, e uma validação anual é recomendada.
 
 ### 5.2 Processo de validação {#52-processo-de-validação}
 
@@ -135,7 +138,7 @@ A organização deve manter visibilidade agregada do estado de conformidade do s
 | Alertas automáticos para desvios críticos | Não aplicável | Recomendado | Obrigatório |
 | Relatórios periódicos para gestão executiva | Não aplicável | Semestral | Trimestral |
 
-O dashboard não substitui o repositório de conformidade por aplicação - é uma vista agregada para gestão e decisão executiva. Os dados devem ser derivados dos repositórios de conformidade individuais para manter consistência.
+O dashboard é uma vista agregada para gestão e decisão executiva e não substitui o repositório de conformidade de cada aplicação. Os dados devem ser derivados dos repositórios de conformidade individuais para manter consistência.
 
 ---
 
@@ -193,7 +196,7 @@ Os prazos desta tabela são o mínimo recomendado pelo Manual (escolha do Manual
 
 ## 10. Revisão e auditoria desta política {#10-revisão-e-auditoria-desta-política}
 
-Esta política deve ser **revista anualmente** ou após qualquer um dos seguintes eventos:
+Esta política deve ser revista anualmente ou após qualquer um dos seguintes eventos:
 
 - Auditoria que identifique lacunas no estado de rastreabilidade de uma ou mais aplicações
 - Alteração da estrutura de capítulos do SbD-ToE que requeira actualização dos repositórios de conformidade
@@ -208,8 +211,8 @@ Esta política deve ser **revista anualmente** ou após qualquer um dos seguinte
 | SbD-ToE Cap. 14 - Governança & Contratação | US-04: rastreabilidade organizacional; US-08: repositório de conformidade; US-09: designação de owners; US-10: validação periódica; US-13: controlo sistemático por capítulo |
 | Política de KPIs de Governação (`35_policy-kpis-governacao.md`) | Métricas derivadas dos dados de rastreabilidade |
 | Política de Contratação Segura (`33_policy-contratacao-segura.md`) | Rastreabilidade de fornecedores e contractors |
-| NIST SSDF - PO.3, PO.7 | Implementação de práticas de segurança e rastreabilidade |
-| OWASP SAMM - PO2, PO3 | Maturidade organizacional em segurança |
-| ISO/IEC 27001 - A.18 | Compliance and information security reviews |
+| NIST SSDF - PO.2 | Papéis e responsabilidades, incluindo a formação |
+| OWASP SAMM - Governance (Strategy & Metrics; Policy & Compliance) | Maturidade organizacional em segurança |
+| ISO/IEC 27001:2022 - A.5.31–A.5.36 | Compliance and information security reviews |
 | DORA - Art. 6(5) | ICT risk management documentation and evidence |
 | NIS2 - Art. 21 | Cybersecurity measures and accountability |

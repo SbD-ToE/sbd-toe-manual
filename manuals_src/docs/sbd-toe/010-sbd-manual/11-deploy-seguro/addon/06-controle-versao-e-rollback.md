@@ -8,13 +8,13 @@ tags: [tipo:anexo, grupo:execucao, tema:rollback, versionamento, reversibilidade
 
 # Controlo de Versão e Rollback Seguro
 
-Garantir reversibilidade e rastreabilidade é essencial para reduzir o impacto de falhas em produção. Este documento define as práticas recomendadas para controlo de versão, rollback confiável e preparação de releases seguras.
+A reversibilidade e a rastreabilidade reduzem o impacto de falhas em produção. Este documento define as práticas recomendadas para controlo de versão, rollback confiável e preparação de releases seguras.
 
 ---
 
 ## 📂 Versionamento como pilar de segurança {#-versionamento-como-pilar-de-segurança}
 
-- Utilizar **versionamento semântico** (`vX.Y.Z`) com significado claro:
+- Utilizar versionamento semântico (`vX.Y.Z`) com significado claro:
   - `X` = quebra de compatibilidade
   - `Y` = novas funcionalidades
   - `Z` = correções / hotfixes
@@ -24,11 +24,11 @@ Garantir reversibilidade e rastreabilidade é essencial para reduzir o impacto d
   - Ambiente e âmbito
   - Owner da release
 
-> 🔗 Deve existir relação 1:1 entre versão, binário e documentação de validação
+Deve existir uma relação 1:1 entre versão, binário e documentação de validação.
 
 ---
 
-## 🔄 Rollback: não é exceção, é plano {#-rollback-não-é-exceção-é-plano}
+## 🔄 Rollback como parte do plano de release {#-rollback-não-é-exceção-é-plano}
 
 O rollback deve ser planeado como parte de cada release.
 
@@ -41,7 +41,7 @@ O rollback deve ser planeado como parte de cada release.
 
 ### Requisitos: {#requisitos}
 
-- Rollback deve ser **automático ou documentado**
+- Rollback deve ser documentado em todos os níveis e automático em L2/L3 (Política 27 §5.1); em L1, o rollback manual documentado é aceite
 - Testado em staging antes do go-live
 - Ligado a eventos de rollback no sistema de logs
 
@@ -51,7 +51,7 @@ O rollback deve ser planeado como parte de cada release.
 
 - Releases sem tag Git ou hash verificável
 - Múltiplos artefactos com o mesmo número de versão
-- Rollback não testado / manual
+- Rollback não testado, ou manual em L2/L3
 - Migrações sem reversão possível
 - Alterar configuração de produção manualmente e sem registo
 
@@ -59,7 +59,7 @@ O rollback deve ser planeado como parte de cada release.
 
 ## 🌐 Ferramentas e boas práticas {#-ferramentas-e-boas-práticas}
 
-| Objetivo               | Ferramenta / Prática                                     |
+| Objetivo               | Exemplo de ferramenta ou prática                         |
 |------------------------|-----------------------------------------------------------|
 | Versionamento Git      | `git tag`, `git describe`, `git hash-object`              |
 | Build idempotente      | Hash incluído no artefacto, via pipeline                 |
@@ -74,7 +74,7 @@ O rollback deve ser planeado como parte de cada release.
 - Definir rollback como etapa formal no planeamento de releases
 - Incluir testes de rollback nos ambientes de QA/staging
 - Documentar rollback no changelog funcional
-- Associar releases a tickets, justificativos e owners técnicos
+- Associar releases a tickets, justificações e owners técnicos
 
 ---
 
@@ -86,5 +86,3 @@ O rollback deve ser planeado como parte de cada release.
 - [ ] As migrações podem ser revertidas automaticamente?
 - [ ] O rollback foi validado antes do go-live?
 - [ ] As alterações de configuração estão versionadas?
-
-> 📊 Estes pontos são essenciais para manter **resiliência e confiança** em ambientes de execução sensíveis.

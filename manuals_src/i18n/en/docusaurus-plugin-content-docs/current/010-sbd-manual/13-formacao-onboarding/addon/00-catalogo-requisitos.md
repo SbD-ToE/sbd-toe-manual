@@ -8,16 +8,16 @@ sidebar_position: 0
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/13-formacao-onboarding/addon/00-catalogo-requisitos.md
-  source_sha256: 0cc0bcedb157742a3d69e237d00b2b5fc74003012640e8287ebc9d72435cc2ee
-  source_commit: 164fa8f66dbc4e0f4fecd02d1cfa9f37348d7da7
-  target_sha256: d8a463d62879dd6e5ddfadafad4a2b34338f3ca29b88e902bcfd0996728b42ed
-  engine: claude-fable-5-2
-  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  source_sha256: 49b39ce3f29d9cf9baf948ce6b242d4202ab8369000a89a3877ff2d56bf014cd
+  source_commit: bf8c3ab09096e5c5dfe1c6ff9ce18f872952d82a
+  target_sha256: e6b1c83a860598490e84bf223740f0d9af412577b14eed6e4b51ae7a5837f7c2
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [avaliacao, capacitacao, chapter_role, cycle_iteration, lifecycle_phase, mapping, mcp_reading_programa, papel_suporte, programme_line, requirement_runtime, risk_level, role_tech_lead, sbdtoe_sbd, traceability, trilho_formativo, validation_evaluation]
   glossary_sha256: e0a2c35ef2ba38a7e24fa5a77ca5b923d3765b684717dcde3ea7cbec8c622e60
-  translated_at: 2026-12-06T11:30:41Z
-  stamped_at: 2026-12-06T11:30:41Z
+  translated_at: 2026-12-08T12:47:57Z
+  stamped_at: 2026-12-08T12:47:57Z
   reviewed_by: null
 ---
 
@@ -29,13 +29,13 @@ translation:
 
 This catalogue covers the **security training and onboarding requirements** — the controls that guarantee that the people who build, operate and maintain systems have the competence needed to do so securely, and that this competence is verifiable.
 
-Training is not an optional benefit: it is an organisational control with a direct impact on the attack surface. The most prevalent vulnerabilities — injection, weak authentication, secrets management, insecure configuration — are, to a large extent, the consequence of competence gaps traceable to the absence of training proportional to the risk.
+Training is not an optional benefit: it is an organisational control with a direct impact on the attack surface. Several of the most prevalent vulnerabilities — injection, weak authentication, secrets management, insecure configuration — result from mistakes that training proportional to the risk helps to avoid.
 
 The TRN requirements are verifiable: the existence of defined training tracks, of evidence of validated onboarding, of up-to-date content and of collected KPIs are auditable facts. The absence of evidence is equivalent to the absence of control.
 
 For the complete mapping of all SbD-ToE requirements catalogues by technical domain, canonical prefix and owner, see [Ch. 02 - Catalogue Mapping](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#mapeamento-de-catalogos).
 
-> **On curation:** Consolidated from NIST SSDF, NIST SP 800-30, ISO/IEC 27001, ISO/IEC 27005, OWASP SAMM v2.1, OWASP DSOMM, BSIMM13 and risk-oriented application governance practices. It must be adapted to the organisational risk model, but without losing traceability to L1, L2 and L3.
+> **On curation:** Consolidated from NIST SSDF, ISO/IEC 27001, OWASP SAMM v2, OWASP DSOMM, BSIMM13 and risk-oriented application governance practices. It must be adapted to the organisational risk model, but without losing traceability to L1, L2 and L3.
 
 For instantiation in a project and operational naming (`SEC-Lx-TRN-CODIGO`), see [Taxonomy and Traceability](/sbd-toe/sbd-manual/requisitos-seguranca/addon/taxonomia-rastreabilidade).
 
@@ -80,7 +80,7 @@ Requirements ensuring that the security competence of the teams is proportional 
 - **TRN-006**: Versioning of training content serves two purposes: it makes it possible to trace what each member of staff learnt and when (relevant in incidents — "was the good practice being taught?") and it guarantees that the content reflects the current state of threats and policies.
 - **TRN-007**: Equivalence of onboarding for third parties is frequently neglected in favour of onboarding speed. The criterion of proportionality to the access profile is the right calibrator: a contractor with read access to non-critical repositories does not require the same level of onboarding as a partner with access to L3 production pipelines.
 - **TRN-008**: The Security Champions programme is the mechanism for scaling AppSec without needing to grow the centralised team in proportion to the number of projects. The Champion is a multiplier — but their effectiveness depends directly on having formally dedicated time, access to specialised training and a connection to the organisation's AppSec community. A Champion without time and without support is only a title.
-- **TRN-009**: KPIs without thresholds and without corrective action are decorative metrics. The acceptance criterion of TRN-009 explicitly requires that the KPIs produce decisions. The pass rate in objective validations is the KPI most predictive of real training effectiveness.
+- **TRN-009**: KPIs without thresholds and without corrective action are decorative metrics. The acceptance criterion of TRN-009 explicitly requires that the KPIs produce decisions.
 
 ---
 

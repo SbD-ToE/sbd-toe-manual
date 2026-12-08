@@ -7,23 +7,23 @@ sidebar_position: 12
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/10-testes-seguranca/addon/12-estudo-caso-aplicacao-l3.md
-  source_sha256: c58bfa62415d55326b6e996e953ce985bb7f1c257d6b25e118bdba312b54d035
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
-  target_sha256: 64342e1d5512c79e07d659cfcfb1d878983652a41c60e60d077f46d13a39de9b
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
-  glossary_keys: [audit_trail, chapter_role, cycle_iteration, practitioner_manual, risk_level, sbdtoe_sbd, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
-  glossary_sha256: c96fd57d8d641a046f8f392d387652ef1f6a5ee169ae2f60fbb4dae1b9eb8a53
-  translated_at: 2026-09-26T10:31:32Z
-  stamped_at: 2026-09-26T18:35:12Z
+  source_sha256: ae4231a706703bb1cb6054fb6dbe9b0c5d78cd08390bb3a13058881138470f63
+  source_commit: 4389828ccf146ce79414025464b803f6a3e2212b
+  target_sha256: d5d5aceed329ec6687c211b5101588dd624165faed33cf83dcdea414da0fbf15
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
+  glossary_keys: [chapter_role, cycle_iteration, eu_critical_infrastructure, practitioner_manual, risk_level, sbdtoe_sbd, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
+  glossary_sha256: dfdc8e2927eaa2ec145b0a9f72739fd9dc96dbd25281b33f60d6901cfc2e5405
+  translated_at: 2026-12-08T12:47:19Z
+  stamped_at: 2026-12-08T12:47:19Z
   reviewed_by: null
 ---
 
 # Practical Application of the SbD-ToE Prescriptions in an L3 Application
 
-The example refers to an online payment system for retail and public services. 
-The application was classified as **level L3** in Chapter 01 - Risk Management, due to its functional criticality and exposure to financial and personal data. The development and delivery process fully follows the model prescribed in the SbD-ToE manual, and the focus here is on how the testing processes in particular, and other areas of the SbD-ToE, are orchestrated.
+This is one example among several possible: an online payment system for retail and public services. The same sequence applies to other L3 applications, such as healthcare or critical infrastructure systems. 
+The application was classified as level L3 in Chapter 01 - Application Criticality Classification, due to its functional criticality and exposure to financial and personal data. The development and delivery process fully follows the model prescribed in the Manual, and this example shows how the testing processes and the other areas of the SbD-ToE are orchestrated.
 
 ---
 
@@ -31,12 +31,12 @@ The application was classified as **level L3** in Chapter 01 - Risk Management, 
 
 During development, the developers used:
 
-* **GenAI copilots with customised security rules**;
-* **Linters and local SAST (e.g. customised Semgrep)** directly integrated into the IDE;
-* **Story templates and acceptance criteria with built-in security** (see Ch. 02 - Security Requirements);
-* **Isolated environment with DevContainers and preventive scanners** (see Ch. 09 - *Containers* and Isolated Execution).
+* GenAI copilots with customised security rules;
+* Linters and local SAST (e.g. customised Semgrep) directly integrated into the IDE;
+* Story templates and acceptance criteria with built-in security (see Ch. 02 - Security Requirements);
+* Isolated environment with DevContainers and preventive scanners (see Ch. 09 - *Containers* and Isolated Execution).
 
-Result: when submitting a Pull Request, most trivial problems had already been eliminated.
+As a result, when a Pull Request is submitted, most trivial problems have already been eliminated.
 
 ---
 
@@ -44,22 +44,22 @@ Result: when submitting a Pull Request, most trivial problems had already been e
 
 At PR time, the following are activated:
 
-* **Full SAST via Checkmarx**;
-* **Compliance linters (YAML, JSON, infra)**;
-* **Dependency verification with Xygeni and generated SBOMs** (see Ch. 05 - SBOM and SCA);
-* **Integration of automatic feedback into the PR** (via GitHub + inline comments).
+* Full SAST via Checkmarx;
+* Compliance linters (YAML, JSON, infra);
+* Dependency verification with Xygeni and generated SBOMs (see Ch. 05 - SBOM and SCA);
+* Integration of automatic feedback into the PR (via GitHub + inline comments).
 
 Blocking criteria configured (Ch. 10 `addon/01`, `addon/02`, `addon/04`):
 
-* No critical finding may be "open";
-* Any high finding requires **triage or a justified exception** (Ch. 10 `addon/08`);
+* Critical and High findings block the merge or the promotion, and in SAST and SCA so do Medium ones, in line with the L3 *gates* of Policy 19 §3, unless there is a formal exception under Policy 05 for High and Medium; at L3, a Critical admits no exception (Policy 05 §6);
+* Each finding is triaged before the decision (Ch. 10 `addon/08`);
 * The risk-based test plan (Ch. 10 `addon/00`) validates whether the L3 matrix is being met.
 
 ---
 
 ## 🗒️ Findings Management (Ch. 10, Ch. 05) {#️-gestão-de-findings-cap-10-cap-05}
 
-Findings are automatically recorded in **DefectDojo**, with:
+Findings are automatically recorded in DefectDojo, with:
 
 * Commit, PR and branch metadata;
 * Classification by severity, origin (SAST/DAST/Fuzzing), CVSS;
@@ -78,15 +78,15 @@ Exceptions are submitted with:
 
 After merge:
 
-1. The code is deployed to **isolated staging**, with secure variables (Ch. 07 and Ch. 09);
+1. The code is deployed to isolated staging, with secure variables (Ch. 07 and Ch. 09);
 
 2. Combined tests are executed:
 
-   * **DAST with authentication + spidering** (Burp Enterprise);
-   * **Coverage-guided fuzzing** (RESTler + ZAP add-ons);
-   * **IAST via passive instrumentation** (Contrast).
+   * DAST with authentication + spidering (Burp Enterprise);
+   * Coverage-guided fuzzing (RESTler + ZAP add-ons);
+   * IAST via passive instrumentation (Contrast).
 
-3. In parallel, a **Grey-box PenTest** is scheduled by an internal team, with access to documentation and sensitive endpoints. The vectors explored include:
+3. In parallel, a Grey-box PenTest is scheduled by an internal team, with access to documentation and sensitive endpoints. The vectors explored include:
 
    * Session manipulation;
    * Privilege escalation;
@@ -101,20 +101,20 @@ PenTest results are integrated into the same findings process (Ch. 10 `addon/11-
 
 In production:
 
-* The application is instrumented with **security telemetry**, covering authentication failures, suspicious behaviour, anomalous HTTP errors;
+* The application is instrumented with security telemetry, covering authentication failures, suspicious behaviour, anomalous HTTP errors;
 * Production artefacts include complete signed SBOMs (see Ch. 05);
-* The **Xygeni tool continuously monitors the SBOM and the supply chain** (SSCS):
+* The Xygeni tool continuously monitors the SBOM and the supply chain (SSCS):
 
-  * Identifies **malware in libraries**;
-  * Detects **new CVEs with direct impact**;
-  * For packages with a **safe update**, **automatically opens PRs** with the fix;
-  * For packages with functional impact, **creates a critical issue** with automated risk analysis and the dependency blocked until manual review.
+  * Identifies malware in libraries;
+  * Detects new CVEs with direct impact;
+  * For packages with a safe update, automatically opens PRs with the fix;
+  * For packages with functional impact, creates a critical issue with automated risk analysis and the dependency blocked until manual review.
 
 This process closes the cycle, since:
 
 * Findings are associated with specific versions and SBOMs;
 * Teams are notified by channel (Slack + Jira + e-mail);
-* All actions are **documented for future audit** (Ch. 10 `addon/08` + `addon/09`).
+* All actions are documented for future audit (Ch. 10 `addon/08` + `addon/09`).
 
 ---
 
@@ -122,20 +122,20 @@ This process closes the cycle, since:
 
 Before going into production:
 
-* A **security checklist (Ch. 10 `20-checklist`)** is generated with full traceability;
-* All **exceptions must be approved and documented**;
-* The **PenTest results must be resolved or formally accepted**;
+* A security checklist (Ch. 10 `20-checklist`) is generated with full traceability;
+* All exceptions must be approved and documented;
+* The PenTest results must be resolved or formally accepted;
 * The release is only permitted if all mandatory tests have positive coverage.
 
 ---
 
 ## 📈 Conclusion {#-conclusão}
 
-This narrative demonstrates the **practical application of the SbD-ToE model in an integrated and realistic way**, with:
+This example shows the integrated application of the SbD-ToE model, with:
 
 * Proportional application by risk level (L3);
 * Continuous, offensive and regression validations;
-* Integration of leading tools (Checkmarx, Xygeni, DefectDojo);
-* A security culture sustained by processes, policies and automation.
+* Tools integrated in the same findings process;
+* Processes, policies and automation sustaining the practice.
 
-> 📌 Each step of the story corresponds to one or more explicit prescriptions of the manual, validating that the SbD-ToE is feasible, auditable and effective - even in highly demanding contexts.
+Each step of the example corresponds to one or more explicit prescriptions of the Manual.

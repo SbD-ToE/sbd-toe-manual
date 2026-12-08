@@ -13,16 +13,11 @@ sidebar_position: 6
 
 Esta política define os requisitos transversais de **rastreabilidade e auditoria** que devem ser satisfeitos ao longo de todo o ciclo de vida de cada aplicação.
 
-Rastreabilidade é a capacidade de reconstituir, a qualquer momento, a cadeia de decisões, evidências e artefactos que suportam a postura de segurança de uma aplicação - desde os requisitos definidos até ao código em produção, passando pelas validações executadas, as exceções aprovadas e os eventos operacionais registados.
+Rastreabilidade é a capacidade de reconstituir, a qualquer momento, a cadeia de decisões, evidências e artefactos que suportam a postura de segurança de uma aplicação, desde os requisitos definidos até ao código em produção, passando pelas validações executadas, as exceções aprovadas e os eventos operacionais registados.
 
-Sem rastreabilidade efetiva:
+Sem rastreabilidade efetiva, as auditorias de segurança ficam dependentes de reconstruções a posteriori, a investigação de incidentes perde rigor e alcance, a conformidade regulatória não pode ser demonstrada de forma objetiva e as decisões de risco ficam sem evidência associada.
 
-- Auditorias de segurança tornam-se exercícios de reconstrução especulativa
-- A investigação de incidentes perde rigor e alcance
-- A conformidade regulatória não pode ser demonstrada de forma objetiva
-- Decisões de risco ficam sem evidência associada
-
-Esta política é **transversal** - aplica-se a todos os domínios do manual SbD-ToE onde exista produção de evidências, aprovações, artefactos ou eventos auditáveis.
+Esta política é transversal e aplica-se a todos os domínios do manual SbD-ToE onde exista produção de evidências, aprovações, artefactos ou eventos auditáveis.
 
 ---
 
@@ -45,11 +40,11 @@ Esta política cobre as seguintes dimensões de rastreabilidade:
 
 ## 3. Princípios fundamentais {#3-princípios-fundamentais}
 
-- **Rastreabilidade bidirecional** - deve ser possível navegar do requisito ao código e do código ao requisito
-- **Evidência executável** - relatórios produzidos por execução real, nunca por declaração manual sem suporte técnico
-- **Imutabilidade** - evidências de auditoria não devem ser alteráveis após produção; armazenamento WORM recomendado em L2/L3
-- **Correlação** - eventos de fontes distintas (commit, pipeline, log, incidente) devem ser correlacionáveis por identificadores comuns
-- **Proporcionalidade** - o nível de detalhe e formalismo escala com o nível de criticidade da aplicação
+- **Rastreabilidade bidirecional:** deve ser possível navegar do requisito ao código e do código ao requisito
+- **Evidência executável:** relatórios produzidos por execução real, nunca por declaração manual sem suporte técnico
+- **Imutabilidade:** evidências de auditoria não devem ser alteráveis após produção; armazenamento WORM recomendado em L2 e obrigatório em L3
+- **Correlação:** eventos de fontes distintas (commit, pipeline, log, incidente) devem ser correlacionáveis por identificadores comuns
+- **Proporcionalidade:** o nível de detalhe e formalismo escala com o nível de criticidade da aplicação
 
 ---
 
@@ -59,14 +54,14 @@ Esta política cobre as seguintes dimensões de rastreabilidade:
 
 | Prática | L1 | L2 | L3 |
 |---|---|---|---|
-| Requisitos de segurança no backlog com tags | Recomendado | Obrigatório | Obrigatório |
-| Referência cruzada requisito → validação | Recomendado | Obrigatório | Obrigatório |
+| Requisitos de segurança no backlog com tags | Obrigatório | Obrigatório | Obrigatório |
+| Referência cruzada requisito → validação | Obrigatório | Obrigatório | Obrigatório |
 | Relatório de rastreabilidade exportável | Opcional | Recomendado | Obrigatório |
 | Revisão independente de rastreabilidade | Não aplicável | Recomendado | Obrigatório |
 
 ### 4.2 Requisitos mínimos {#42-requisitos-mínimos}
 
-- [ ] Todos os requisitos de segurança aplicáveis identificados com taxonomia rastreável (ex: `SEC-L2-AUT-001`)
+- [ ] Todos os requisitos de segurança aplicáveis identificados com taxonomia rastreável (ex: `SEC-L2-AUT-MFA`)
 - [ ] Cada requisito ligado a pelo menos um item de backlog, PR ou tarefa técnica
 - [ ] Evidência de validação (teste, revisão, relatório) associada a cada requisito aplicado
 - [ ] Exceções a requisitos registadas formalmente com referência ao requisito excecionado
@@ -87,9 +82,9 @@ commit SHA → execução de pipeline → artefacto produzido → release tag �
 
 | Elemento | L1 | L2 | L3 |
 |---|---|---|---|
-| Commit SHA associado ao artefacto | Recomendado | Obrigatório | Obrigatório |
-| Logs de pipeline retidos | Básico | Obrigatório (90 dias) | Obrigatório (1 ano) |
-| Resultados de scanners correlacionados com commit | Opcional | Obrigatório | Obrigatório |
+| Commit SHA associado ao artefacto | Obrigatório | Obrigatório | Obrigatório |
+| Logs de pipeline retidos | Obrigatório (30 dias) | Obrigatório (90 dias) | Obrigatório (1 ano) |
+| Resultados de scanners correlacionados com commit | Obrigatório | Obrigatório | Obrigatório |
 | Export imutável de logs de pipeline | Não aplicável | Recomendado | Obrigatório |
 | Não-repúdio de promoções irreversíveis | Não aplicável | Recomendado | Obrigatório |
 
@@ -109,7 +104,7 @@ commit SHA → execução de pipeline → artefacto produzido → release tag �
 | Elemento | L1 | L2 | L3 |
 |---|---|---|---|
 | SBOM gerado por build | Obrigatório (básico) | Obrigatório | Obrigatório |
-| Assinatura de artefacto | Não aplicável | Obrigatório | Obrigatório |
+| Assinatura de artefacto | Recomendado | Obrigatório | Obrigatório |
 | Proveniência registada (who/when/how) | Não aplicável | Obrigatório | Obrigatório |
 | Verificação de assinatura no deploy | Não aplicável | Obrigatório | Obrigatório |
 | Digest-only para imagens de container | Recomendado | Obrigatório | Obrigatório |
@@ -139,9 +134,9 @@ commit SHA → execução de pipeline → artefacto produzido → release tag �
 
 | Evidência | L1 | L2 | L3 |
 |---|---|---|---|
-| Relatórios SAST arquivados | Recomendado | Obrigatório | Obrigatório |
+| Relatórios SAST arquivados | Obrigatório | Obrigatório | Obrigatório |
 | Relatórios DAST arquivados | Opcional | Obrigatório | Obrigatório |
-| Relatórios SCA arquivados | Recomendado | Obrigatório | Obrigatório |
+| Relatórios SCA arquivados | Obrigatório | Obrigatório | Obrigatório |
 | Relatórios de fuzzing arquivados | Opcional | Obrigatório | Obrigatório |
 | Armazenamento WORM ou equivalente | Não aplicável | Recomendado | Obrigatório |
 | Índice de evidências por aplicação/release | Opcional | Recomendado | Obrigatório |
@@ -151,7 +146,7 @@ commit SHA → execução de pipeline → artefacto produzido → release tag �
 - [ ] Repositório de evidências definido, com controlo de acesso adequado
 - [ ] Export automático por build/release para o repositório de evidências
 - [ ] Evidências retidas conforme prazos de retenção definidos (ver secção 10)
-- [ ] Evidências não alteráveis após arquivo (WORM ou equivalente em L2/L3)
+- [ ] Evidências não alteráveis após arquivo (WORM ou equivalente: recomendado em L2, obrigatório em L3)
 
 ---
 
@@ -162,9 +157,11 @@ commit SHA → execução de pipeline → artefacto produzido → release tag �
 - [ ] Logs em formato estruturado (JSON ou equivalente) com campos mínimos: timestamp, nível, evento, origem, contexto
 - [ ] Identificador de correlação (`request_id` ou equivalente) propagado em todos os logs do mesmo fluxo
 - [ ] Logs enviados para sistema centralizado (L2/L3)
-- [ ] Acesso a logs restrito e auditado - sem acesso direto por funções de produção
+- [ ] Acesso a logs restrito e auditado, sem acesso direto por funções de produção
 - [ ] Integridade de logs verificável (hash ou assinatura) em L2/L3
 - [ ] Retenção WORM ativada no armazenamento em L3
+
+Os níveis de integridade dos logs e de auditoria do acesso são os da [Política 29 §8](/sbd-toe/assets/policies/policy-logging-estruturado#8-integridade-e-imutabilidade), que prevalece se houver divergência.
 
 ---
 
@@ -219,7 +216,7 @@ As seguintes decisões devem ser sempre registadas com rastreabilidade completa:
 
 ## 13. Revisão e auditoria desta política {#13-revisão-e-auditoria-desta-política}
 
-Esta política deve ser **revista anualmente** ou após qualquer um dos seguintes eventos:
+Esta política deve ser revista anualmente ou após qualquer um dos seguintes eventos:
 
 - Incidente em que a ausência de rastreabilidade dificultou a investigação
 - Alteração regulatória com impacto nos prazos de retenção ou requisitos de evidência
@@ -242,6 +239,6 @@ O índice de evidências e os logs de auditoria devem ser disponibilizados integ
 | SbD-ToE Cap. 14 - Governança e Contratação | Rastreabilidade organizacional e conformidade |
 | ISO/IEC 27001 - Cláusula 9.1 | Monitorização, medição, análise e avaliação |
 | NIST SP 800-92 | Guide to Computer Security Log Management |
-| SSDF PW.8 | Archive and protect each software release |
+| SSDF PS.3 | Archive and protect each software release |
 | NIS2 - Artigos 21 e 23 | Medidas de gestão de riscos e obrigações de notificação |
 | DORA - Artigo 10 | Rastreabilidade de eventos e logs |

@@ -12,13 +12,13 @@ sidebar_position: 13
 
 ## Âmbito e propósito {#âmbito-e-propósito}
 
-O threat modeling de segurança (STRIDE) protege o sistema contra um adversário. O threat modeling de **privacidade** protege a pessoa cujos dados o sistema processa — um problema distinto, com ameaças que o STRIDE não captura. O LINDDUN, desenvolvido na KU Leuven, é a metodologia de referência para esse problema.
+O threat modeling de segurança (STRIDE) protege o sistema contra um adversário. O threat modeling de **privacidade** protege a pessoa cujos dados o sistema processa, um problema distinto, com ameaças que o STRIDE não captura. O LINDDUN, desenvolvido na KU Leuven, é a metodologia de referência para esse problema.
 
-O manual já inclui um [exemplo aplicado de LINDDUN](/sbd-toe/sbd-manual/threat-modeling/exemplo-privacidade-lindunn). Este addon fornece o **método** que o sustenta, para que possa ser aplicado a qualquer sistema, e não apenas seguido como exemplo.
+Este anexo descreve o método LINDDUN, para que possa ser aplicado a qualquer sistema; o [exemplo aplicado de LINDDUN](/sbd-toe/sbd-manual/threat-modeling/exemplo-privacidade-lindunn) mostra-o num caso concreto.
 
-Aplicabilidade: qualquer sistema que processe **dados pessoais ou regulados**, em todos os níveis (`THR-003`). Em L1, em forma leve: as sete categorias percorridas sobre os fluxos de dados pessoais. Em L2 e L3, como análise formal; em L3, com revisão independente pelo DPO. Onde existe obrigação de *Data Protection Impact Assessment* (DPIA) sob o RGPD, o LINDDUN é o instrumento que estrutura a sua componente técnica.
+Aplicabilidade: qualquer sistema que processe **dados pessoais**, em todos os níveis (`THR-003`); em L2 e L3, também sistemas com contexto de privacidade. Em L1, em forma leve: as sete categorias percorridas sobre os fluxos de dados pessoais. Em L2 e L3, como análise formal; em L3, com revisão independente pelo DPO. Onde existe obrigação de *Data Protection Impact Assessment* (DPIA) sob o RGPD, o LINDDUN é o instrumento que estrutura a sua componente técnica.
 
-> O LINDDUN estrutura a **elicitação** de ameaças à privacidade. Não substitui a avaliação legal de conformidade nem o parecer do DPO — a categoria *Non-compliance* aponta para obrigações legais, não as resolve.
+> O LINDDUN estrutura a **elicitação** de ameaças à privacidade. Não substitui a avaliação legal de conformidade nem o parecer do DPO: a categoria *Non-compliance* aponta para obrigações legais, mas não as resolve.
 
 ---
 
@@ -38,7 +38,7 @@ O acrónimo nomeia sete tipos de ameaça à privacidade:
 
 > A nomenclatura atual (*Linking, Identifying, Detecting, Data Disclosure*) substitui os termos anteriores ainda encontrados em material mais antigo (*Linkability, Identifiability, Detectability, Disclosure of information*). São equivalentes.
 >
-> A categoria *Non-repudiation* é, em privacidade, uma **ameaça** — o oposto do seu papel em segurança, onde a não-repudiação é um objetivo. Para a pessoa, a impossibilidade de negar uma ação pode ser um risco (por exemplo, expor uma orientação política ou de saúde). A inversão é deliberada e deve ser compreendida ao aplicar o modelo.
+> Em privacidade, a categoria *Non-repudiation* é uma ameaça, ao contrário do que acontece em segurança, onde a não-repudiação é um objetivo. Para a pessoa, a impossibilidade de negar uma ação pode ser um risco (por exemplo, expor uma orientação política ou de saúde). A inversão é deliberada e deve ser compreendida ao aplicar o modelo.
 
 ---
 
@@ -54,7 +54,7 @@ O acrónimo nomeia sete tipos de ameaça à privacidade:
 
 ## Relação com o threat modeling de segurança {#relação-com-o-threat-modeling-de-segurança}
 
-LINDDUN e STRIDE são complementares e não intermutáveis. Um sistema pode ser seguro e, ao mesmo tempo, violar a privacidade — recolher dados em excesso, reter sem base legal, permitir reidentificação. A privacidade não é um subconjunto da segurança. Sistemas que processam dados pessoais devem aplicar ambos, sobre o mesmo DFD.
+LINDDUN e STRIDE são complementares e não intermutáveis. Um sistema pode ser seguro e, ao mesmo tempo, violar a privacidade, por exemplo ao recolher dados em excesso, ao retê-los sem base legal ou ao permitir a reidentificação. Por isso, os sistemas que processam dados pessoais devem aplicar os dois métodos sobre o mesmo DFD.
 
 ---
 
@@ -66,4 +66,4 @@ LINDDUN e STRIDE são complementares e não intermutáveis. Um sistema pode ser 
 | [Cap. 03 — Metodologias e ferramentas](/sbd-toe/sbd-manual/threat-modeling/addon/metodologias-e-ferramentas) | Threat modeling de segurança (STRIDE), complementar |
 | [Cap. 01 — Classificação de aplicações](/sbd-toe/sbd-manual/classificacao-aplicacoes/intro) | Sensibilidade de dados como base de priorização |
 
-> **Sobre a curadoria:** Consolidado a partir de LINDDUN (KU Leuven, linddun.org), RGPD (obrigações de DPIA e minimização) e NIST Privacy Framework. Metodologia de elicitação de ameaças à privacidade — complementa o threat modeling de segurança e não substitui a avaliação legal de conformidade.
+> **Sobre a curadoria:** Consolidado a partir de LINDDUN (KU Leuven, linddun.org), RGPD (obrigações de DPIA e minimização) e NIST Privacy Framework. Metodologia de elicitação de ameaças à privacidade, que complementa o threat modeling de segurança e não substitui a avaliação legal de conformidade.

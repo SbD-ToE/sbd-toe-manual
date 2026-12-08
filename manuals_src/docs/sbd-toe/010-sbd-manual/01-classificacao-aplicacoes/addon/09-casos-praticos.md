@@ -7,15 +7,15 @@ tags: [tipo:exemplo, tema:classificacao, risco, aplicacao]
 
 # Casos Práticos de Classificação de Risco
 
-Os exemplos seguintes ilustram **diferentes formas legítimas de classificar aplicações** no SbD-ToE, demonstrando:
+Os exemplos seguintes ilustram diferentes formas legítimas de classificar aplicações no SbD-ToE, demonstrando:
 
-- aplicação direta do modelo **E/D/I**;
-- impacto de **dados e contexto regulatório**;
-- uso de **classificação conservadora por criticidade operacional**;
-- influência de **automação avançada (incl. IA)** quando relevante.
+- aplicação direta do modelo E/D/I;
+- impacto de dados e contexto regulatório;
+- uso de classificação conservadora por criticidade operacional;
+- influência de automação avançada (incl. IA) quando relevante.
 
 O objetivo não é encontrar a “classificação perfeita”,  
-mas **assegurar o nível adequado de cuidado e controlo**.
+mas assegurar o nível adequado de cuidado e controlo.
 
 ---
 
@@ -32,7 +32,7 @@ Plataforma de vendas online, com pagamentos diretos e integração com terceiros
 **E + D + I = 9 → L3 (Risco Elevado)**
 
 **Racional**  
-Mesmo sem considerar incidentes passados, a combinação de exposição pública, dados sensíveis e impacto direto no negócio justifica **máximo rigor**.
+Mesmo sem considerar incidentes passados, a combinação de exposição pública, dados sensíveis e impacto direto no negócio justifica máximo rigor.
 
 **Implicações práticas**:
 - Requisitos de segurança completos e rastreáveis  
@@ -55,7 +55,7 @@ Aplicação interna, acessível apenas na rede hospitalar, usada para gestão de
 **E + D + I = 7 → L3 (Risco Elevado)**
 
 **Racional**  
-A baixa exposição **não compensa** a natureza dos dados nem o impacto legal.  
+A baixa exposição não compensa a natureza dos dados nem o impacto legal.  
 Este é um exemplo clássico de erro comum evitado pelo modelo SbD-ToE.
 
 **Nota importante**  
@@ -70,7 +70,7 @@ Este caso demonstra que:
 Sistema usado por clientes empresariais autenticados, com integração ERP.
 
 - **Exposição (E)**: Acesso externo autenticado → **2**  
-- **Tipo de Dados (D)**: Dados financeiros e de clientes → **2**  
+- **Tipo de Dados (D)**: Dados de faturação e de contacto de clientes empresariais (pessoais e confidenciais, sem dados de pagamento nem outros dados regulados) → **2**  
 - **Impacto (I)**: Operacional e financeiro → **2**
 
 **Classificação:**  
@@ -81,7 +81,7 @@ Sistema relevante, mas com impacto controlável e sem dados regulados críticos.
 
 **Implicações práticas**:
 - Requisitos de segurança formais, mas proporcionais  
-- Threat modeling simplificado  
+- Threat model formal com DFD (`THR-001`, `THR-002`), proporcional à dimensão do sistema  
 - SCA com política de severidade  
 - Testes de segurança regulares, não contínuos  
 
@@ -112,7 +112,7 @@ Baixa exposição, baixo impacto e ausência de dados sensíveis justificam cont
 ## 📝 Caso 5 - Serviço Core com DRP Crítico (Classificação Conservadora) {#-caso-5---serviço-core-com-drp-crítico-classificação-conservadora}
 
 **Contexto**  
-Serviço central de negócio, classificado como **Crítico no DRP**:
+Serviço central de negócio, classificado como Crítico no DRP:
 
 - RTO < 1h  
 - RPO ≈ 0  
@@ -150,7 +150,7 @@ Aplicação interna que utiliza automação assistiva para:
 **E + D + I = 7 → L3 (Risco Elevado)**
 
 **Racional**  
-A classificação **não é elevada por “usar IA”**,  
+A classificação não é elevada por “usar IA”,  
 mas porque existe:
 - delegação,
 - velocidade,
@@ -162,10 +162,10 @@ mas porque existe:
 
 Estes exemplos demonstram que:
 
-- a classificação de risco **não é mecânica**;
+- a classificação de risco não é mecânica;
 - o SbD-ToE aceita decisões conservadoras e pragmáticas;
 - o objetivo final é sempre:
   > **aplicar o nível certo de cuidado, controlo e validação**.
 
-A coerência do modelo está na **proporcionalidade**,  
+A coerência do modelo está na proporcionalidade,  
 não na obsessão pela pontuação perfeita.

@@ -14,10 +14,10 @@ Este documento define uma abordagem prática e verificável para garantir que **
 
 ## 🎯 Objetivo {#-objetivo}
 
-- **Uniformizar critérios de formação** para elementos externos com impacto técnico
+- Uniformizar os critérios de formação para elementos externos com impacto técnico
 - Evitar disparidades de segurança entre equipas internas e externas
-- **Garantir rastreabilidade e responsabilização** em auditorias e pós-incidente
-- Formalizar a formação como **pré-condição para acesso técnico**
+- Garantir rastreabilidade e responsabilização em auditorias e depois de incidentes
+- Formalizar a formação como pré-condição para o acesso técnico
 
 ---
 
@@ -27,11 +27,11 @@ Cada terceiro (indivíduo ou organização) deve cumprir os seguintes pontos **a
 
 | Requisito                                                                                   | Obrigatório? |
 |---------------------------------------------------------------------------------------------|--------------|
-| Assinatura de termo de responsabilidade (pode ser digital)                                  | ✔️           |
-| Atribuição formal de trilho formativo conforme função técnica                               | ✔️           |
-| Conclusão e validação da formação (ex: quiz, PR validado)                                   | ✔️           |
-| Registo de formação num repositório validado (projeto, LMS, GitHub, etc.)                   | ✔️           |
-| Sessão de integração com elemento interno (ex: AppSec, PO, Champion)                        | ✔️           |
+| Assinatura de termo de responsabilidade (pode ser digital)                                  | Todos os níveis |
+| Atribuição formal de trilho formativo conforme função técnica                               | L2/L3 (recomendado em L1) |
+| Conclusão e validação da formação (ex: quiz com nota ≥ 80%, PR validado)                    | L2/L3 (recomendado em L1) |
+| Registo de formação num repositório validado (projeto, LMS, GitHub, etc.)                   | L2/L3 (recomendado em L1) |
+| Sessão de integração com elemento interno (ex: AppSec, PO, Champion)                        | Recomendado |
 
 Em L1, a atribuição e a conclusão do trilho formativo são recomendadas, proporcionais ao perfil de acesso, e o termo de responsabilidade e confidencialidade é obrigatório ([Política 33 §5.1](/sbd-toe/assets/policies/policy-contratacao-segura#51-processo-de-onboarding)).
 
@@ -61,12 +61,10 @@ Em L1, a atribuição e a conclusão do trilho formativo são recomendadas, prop
 
 | Documento                         | Relevância                                   |
 |-----------------------------------|----------------------------------------------|
-| `03-checklist-onboarding.md`      | Aplicável também a terceiros com acesso técnico |
-| `trilho-formativo.md`            | Define os trilhos a aplicar por função        |
-| `14-governanca-contratacao.md`   | Formaliza exigências via cláusulas contratuais |
+| [Checklist de Onboarding Técnico](/sbd-toe/sbd-manual/formacao-onboarding/addon/checklist-onboarding) | Aplicável também a terceiros com acesso técnico |
+| [Trilho de Formação por Nível de Risco](/sbd-toe/sbd-manual/formacao-onboarding/addon/trilho-formativo) | Define os trilhos a aplicar por função |
+| [Governança & Contratação - Capítulo 14](/sbd-toe/sbd-manual/governanca-contratacao/intro) | Formaliza exigências via cláusulas contratuais |
 
 ---
 
-> 🔐 Garantir que terceiros estão formados **não é uma cortesia - é uma obrigação de segurança organizacional.**
->  
-> A aplicação deste modelo contribui diretamente para a redução de riscos de supply chain e exposição por má prática externa.
+> A formação de terceiros é uma obrigação de segurança organizacional.

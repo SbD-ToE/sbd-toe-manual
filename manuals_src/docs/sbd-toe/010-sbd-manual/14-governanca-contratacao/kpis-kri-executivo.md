@@ -14,7 +14,7 @@ tags: [kri, executivo, ciso, board, dashboard, risco, governacao]
 
 O programa SbD-ToE produz dezenas de indicadores técnicos detalhados - um por domínio, por capítulo, por tipo de controlo. Esse detalhe é necessário para as equipas operacionais, mas não é a leitura certa para a direcção ou o board.
 
-Este documento apresenta **oito indicadores de risco** que respondem às perguntas que a gestão precisa de ver respondidas: a organização sabe o que tem? as aplicações críticas estão protegidas? se algo correr mal, conseguimos detectar e reagir a tempo?
+Este documento apresenta oito indicadores de risco que respondem às perguntas que a gestão precisa de ver respondidas: a organização sabe o que tem? as aplicações críticas estão protegidas? se algo correr mal, a organização deteta e reage a tempo?
 
 Os oito indicadores são um **subconjunto curado** dos indicadores técnicos - não criam nova medição, sintetizam o que os domínios já medem.
 
@@ -34,6 +34,8 @@ Os oito indicadores são um **subconjunto curado** dos indicadores técnicos - n
 | 6 | Quanto tempo demora a reagir após detectar o incidente? | ≤ 8h | ≤ 4h | ≤ 1h | Mensal |
 | 7 | As equipas têm formação em segurança actualizada? | ≥ 80% | ≥ 90% | 100% | Trimestral |
 | 8 | As aplicações críticas foram testadas por uma entidade independente? | - | ≥ 80% | 100% | Semestral |
+
+Os alvos são escolha do Manual, derivados dos indicadores técnicos de cada capítulo; um regime aplicável pode exigir valores mais exigentes.
 
 ---
 
@@ -55,7 +57,7 @@ Para os indicadores de tempo (5 e 6): amarelo = até ao dobro do objectivo; verm
 
 ### 1 - Inventário e classificação do portfólio {#1---inventário-e-classificação-do-portfólio}
 
-**A pergunta:** sabemos quantas aplicações temos e qual o nível de risco de cada uma?
+**A pergunta:** a organização sabe quantas aplicações tem e qual o nível de risco de cada uma?
 
 Sem um inventário completo e com níveis de risco atribuídos, todos os outros indicadores perdem validade - não existe denominador confiável para calcular percentagens, nem forma de saber se os controlos certos estão nos lugares certos. Este é o indicador de base de todo o programa.
 
@@ -83,9 +85,9 @@ Sem um responsável identificado, não existe ponto de escalada quando algo corr
 
 ### 3 - Exposição a falhas críticas em produção {#3---exposição-a-falhas-críticas-em-produção}
 
-**A pergunta:** quantas das nossas aplicações em produção têm falhas de segurança graves conhecidas que ainda não foram corrigidas?
+**A pergunta:** quantas aplicações da organização em produção têm falhas de segurança graves conhecidas que ainda não foram corrigidas?
 
-Falhas críticas conhecidas - identificadas publicamente, com base de dados de vulnerabilidades publicada - são o vector mais explorado em ataques. Uma aplicação com uma falha crítica não corrigida está a operar com uma porta aberta cujo endereço é público. Este indicador agrega a exposição em dois vectores: as bibliotecas e componentes de software que as aplicações usam, e as imagens de sistema operativo e runtime em que correm.
+Falhas críticas conhecidas - identificadas publicamente, com base de dados de vulnerabilidades publicada - são um vector de ataque conhecido, porque qualquer atacante pode consultar as mesmas bases de dados. Uma aplicação com uma falha crítica não corrigida está a operar com uma porta aberta cujo endereço é público. Este indicador agrega a exposição em dois vectores: as bibliotecas e componentes de software que as aplicações usam, e as imagens de sistema operativo e runtime em que correm.
 
 **Objectivo:** L1 ≥ 70%, L2 ≥ 90%, L3 = 100% das aplicações sem falhas críticas não mitigadas. Excepções formais documentadas com compensação técnica são admissíveis - falhas sem qualquer registo de tratamento não são.
 
@@ -114,7 +116,7 @@ Dois controlos cujo único valor aceitável é zero - não "poucos", não "em pr
 
 ### 5 - Velocidade de detecção {#5---velocidade-de-detecção}
 
-**A pergunta:** quando ocorre um incidente ou ataque, quanto tempo passa até sabermos?
+**A pergunta:** quando ocorre um incidente ou ataque, quanto tempo passa até a organização saber?
 
 O tempo que decorre entre um ataque e a sua detecção determina o tamanho do dano. Um ataque detectado em minutos pode ser contido; um ataque que passa semanas sem ser visto pode comprometer toda a infraestrutura. Este indicador mede a eficácia dos sistemas de monitorização e alerta - não a quantidade de alertas, mas a velocidade com que eventos reais são sinalizados.
 
@@ -132,7 +134,7 @@ O tempo que decorre entre um ataque e a sua detecção determina o tamanho do da
 
 Detectar um incidente não resolve o problema - a resposta é que limita o dano. Este indicador mede o tempo entre o alerta e a primeira acção concreta de contenção: isolamento de sistemas, bloqueio de acesso, activação de plano de resposta. Detectar depressa e reagir tarde é tão perigoso como não detectar.
 
-**Objectivo:** L1 ≤ 48 horas, L2 ≤ 4 horas, L3 ≤ 1 hora - para eventos de severidade alta ou crítica.
+**Objectivo:** L1 ≤ 8 horas, L2 ≤ 4 horas, L3 ≤ 1 hora - para eventos de severidade alta ou crítica.
 
 **Leitura conjunta com o indicador 5:** velocidade de detecção alta com velocidade de resposta baixa aponta para falta de capacidade operacional ou de processos de resposta; o problema não é a tecnologia de monitorização, é a organização de resposta a incidentes.
 
@@ -144,7 +146,7 @@ Detectar um incidente não resolve o problema - a resposta é que limita o dano.
 
 **A pergunta:** as pessoas que desenvolvem e operam os sistemas têm conhecimentos de segurança actualizados?
 
-A maioria dos incidentes de segurança tem origem em erro humano - uma configuração errada, um padrão de código inseguro, uma decisão tomada sem conhecimento das implicações. A formação em segurança é o investimento de menor custo e maior impacto na redução deste risco. "Actualizada" significa realizada ou renovada no último ano - formação de há três anos não cobre as ameaças actuais.
+Muitos incidentes de segurança têm origem em erro humano - uma configuração errada, um padrão de código inseguro, uma decisão tomada sem conhecimento das implicações. A formação em segurança é uma das formas de reduzir este risco. "Actualizada" significa realizada ou renovada no último ano - formação de há três anos não cobre as ameaças actuais.
 
 **Objectivo:** L1 ≥ 80%, L2 ≥ 90%, L3 = 100% das equipas com formação actualizada.
 

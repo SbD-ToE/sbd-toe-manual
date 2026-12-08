@@ -12,10 +12,9 @@ import FiguraTresUsosIA from '@site/src/components/Figuras/TresUsosIA';
 # Fundamentos do Manual Técnico
 
 Este capítulo estabelece os **fundamentos conceptuais e operacionais** do *Security by Design – Theory of Everything (SbD-ToE)*.  
-Define como o manual deve ser lido, aplicado e governado, e clarifica os **princípios não negociáveis** que orientam todos os capítulos.
+Define como o manual deve ser lido, aplicado e governado, e enuncia os princípios que orientam todos os capítulos.
 
-O SbD-ToE **não é um catálogo de boas práticas** nem um guia opcional.  
-É um **modelo prescritivo**, proporcional ao risco, baseado em evidência e suportado por mecanismos formais de governação organizacional.
+O SbD-ToE é um modelo prescritivo, proporcional ao risco, baseado em evidência e suportado por mecanismos formais de governação organizacional.
 
 ---
 
@@ -52,11 +51,11 @@ Este capítulo funciona como ponto de entrada para os fundamentos do manual:
 
 Ao longo de todo o manual, aplicam-se os seguintes princípios:
 
-- **A segurança não é opcional nem local**: práticas não aplicadas requerem decisão formal.
-- **A automação executa, a governação autoriza**: pipelines, ferramentas e processos não substituem responsabilidade organizacional.
+- **Decisão formal sobre o que não se aplica**: uma prática que não se aplica requer decisão formal e registada.
+- **Autorização organizacional**: pipelines, ferramentas e processos executam, mas a responsabilidade pela decisão continua a ser da organização.
 - **Toda a exceção é explícita, temporária e rastreável**.
 - **O ciclo de vida é completo**: formação, onboarding, execução, validação contínua e offboarding fazem parte do modelo.
-- **O manual prescreve a quem opera dentro do seu processo**: no seu domínio diz como fazer; noutros domínios da organização diz o que tem de existir, não como trabalham; a quem entrega de fora pede alinhamento demonstrável — a obrigação de um fornecedor nasce do contrato, não deste manual.
+- **O manual prescreve a quem opera dentro do seu processo**: no seu domínio diz como fazer; noutros domínios da organização diz o que tem de existir, não como trabalham; a quem entrega de fora pede alinhamento demonstrável, e a obrigação de um fornecedor vem do contrato.
 
 Estes princípios são operacionalizados nos capítulos organizacionais e técnicos do manual.
 
@@ -102,5 +101,5 @@ Fora da construção, o [cap. 13](/sbd-toe/sbd-manual/formacao-onboarding/addon/
 
 O Manual pressupõe que a organização tem uma política de uso de IA, como parte da sua governação da segurança da informação e da IA (por exemplo, nos sistemas de gestão da ISO/IEC 27001 e da ISO/IEC 42001), e cobre a parte dessa política que toca o ciclo de vida do software: as ferramentas de IA em que as pessoas do ciclo de vida trabalham com código, especificações, documentos de arquitectura, registos ou dados da aplicação, dentro ou fora do IDE ([Política 16](/sbd-toe/assets/policies/policy-uso-ferramentas-apoio#2-âmbito)). O uso geral de IA pela organização fica fora do âmbito do Manual.
 
-A IA usada por atacantes fica fora destes três usos, porque é uma mudança na ameaça, e entra no *threat modeling* como qualquer outra capacidade do atacante ([Cap. 03](/sbd-toe/sbd-manual/threat-modeling/addon/metodologias-e-ferramentas#playbook-agentic)). Uma das suas consequências é encurtar o tempo entre a divulgação de uma vulnerabilidade e a sua exploração. Os prazos de correcção do Manual já tratam um indício de exploração activa como razão para antecipar a correcção ([Política 19 §4.3](/sbd-toe/assets/policies/policy-estrategia-testes#43-slas-de-triagem-e-resolução)), e a sua adequação revê-se com a própria política.
+A IA usada por atacantes fica fora destes três usos, porque é uma mudança na ameaça, e entra no *threat modeling* como qualquer outra capacidade do atacante ([Cap. 03](/sbd-toe/sbd-manual/threat-modeling/addon/metodologias-e-ferramentas#playbook-agentic)). Quando a IA encurta o tempo entre a divulgação de uma vulnerabilidade e a sua exploração, a resposta está nos prazos de correcção: o Manual já trata um indício de exploração activa como razão para antecipar a correcção ([Política 19 §4.3](/sbd-toe/assets/policies/policy-estrategia-testes#43-slas-de-triagem-e-resolução)), e a sua adequação revê-se com a própria política.
 

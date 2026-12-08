@@ -7,16 +7,16 @@ tags: [validacao, excecoes, auditoria, ciclo-continuo]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/14-governanca-contratacao/addon/06-validacao-continuada.md
-  source_sha256: 2abb4a0ef643625caf257e655af4ec9a2beb62728c798fc8d89b4b474b1ac310
-  source_commit: 0866ff96fdef02aa75e70c17c9ea0a919e437310
-  target_sha256: 25b20c67636918bb1ec2e2c6ed4a251feb997e51cf30916a0ba5f66b81555965
+  source_sha256: 34cf48359025dc33a3ddc9cb7c4b739add5662163d6453ac7297147a60f02eea
+  source_commit: 02aea7f6ff55f70a09fa10c72be5593f9cffc223
+  target_sha256: 3ca33ee170ccfc2416abfcdb5446ed0573b97a5cb204f9a4414edd36270582af
   engine: claude-opus-5-5
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [cycle_iteration, lifecycle_phase, role_procurement, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: dd7223d997e2e50453d31216a1de8c8143189f55a3e77ab703fb3edb2efed97a
-  translated_at: 2026-09-26T12:49:07Z
-  stamped_at: 2026-09-26T18:36:15Z
+  translated_at: 2026-12-08T12:48:22Z
+  stamped_at: 2026-12-08T12:48:22Z
   reviewed_by: null
 ---
 
@@ -98,7 +98,7 @@ The continuous validation process may be automated or supported by tools that al
 
 ## 🔗 Cross-links {#-ligações-cruzadas}
 
-* Ch. 1 - Review of the risk classification (`addon/15-aplicacao-lifecycle.md`)
+* Ch. 1 - Review of the risk classification ([application in the lifecycle](/sbd-toe/sbd-manual/classificacao-aplicacoes/aplicacao-lifecycle))
 * Ch. 2 - Requirements checklist per project
 * `addon/03-modelo-validacao-fornecedores.md` - Supplier onboarding and validation
 * `addon/04-rastreabilidade-organizacional.md` - Organisational traceability

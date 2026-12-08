@@ -6,25 +6,25 @@ tags: [formacao, trilho, risco, perfis, onboarding]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/13-formacao-onboarding/addon/02-trilho-formativo.md
-  source_sha256: 94e748cc3083c32ada128306534ec12ddae39abdffbea5fafe6ca87c12765086
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
-  target_sha256: fedec8ae064dca45b87b4c70f590a93f23a8ade84fb54ff6eb9d562c031f15aa
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
-  glossary_keys: [chapter_role, papel_suporte, provenance, risk_level, sbdtoe_sbd, trilho_formativo, validation_evaluation, verificacao_check, verification_taxonomy]
-  glossary_sha256: 0d4b4968475025a749bbb6889ecee11a5303c56e9c4f6122a4aed616cad19bf0
-  translated_at: 2026-09-26T11:44:16Z
-  stamped_at: 2026-09-26T18:35:53Z
+  source_sha256: 77ca0e5c973e717d7000e4c4ca36463829237e59ac8f69cae352fe8cf38f0d36
+  source_commit: fe2447ea8fa84456ab35d12f124cbe42d55a1d0a
+  target_sha256: ec65e743c1020e26013cca6fe157dd1067be87a14e93be72b3a3cdc157e4e67a
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
+  glossary_keys: [chapter_role, papel_suporte, provenance, risk_level, trilho_formativo, validation_evaluation, verificacao_check, verification_taxonomy]
+  glossary_sha256: a8cd58b4d02b0f0b63744ce3a26b17df05de5d2fa9e3410e701d0f5671a5237f
+  translated_at: 2026-12-08T12:47:59Z
+  stamped_at: 2026-12-08T12:47:59Z
   reviewed_by: null
 ---
 
 
 # Training Tracks by Role and Risk
 
-## 🌟 Objective {#-objetivo}
+## Objective {#-objetivo}
 
-To define the **minimum mandatory content** to include in initial (onboarding) and continuous training, by functional profile and **application risk level**, in alignment with Chapter 01 - Risk Management.
+This page defines the minimum mandatory content of initial (onboarding) and continuous training, by functional profile and by application risk level, according to the classification in Chapter 01.
 
 > 📌 This matrix makes it possible to configure coherent training tracks on platforms such as an LMS, internal portals, the technical backlog or permission pipelines.
 
@@ -32,7 +32,7 @@ To define the **minimum mandatory content** to include in initial (onboarding) a
 
 ## 🧬 What a Training Track is {#-o-que-é-um-trilho-formativo}
 
-A **training track** is a set of mandatory or recommended content assigned to a member of staff or role, based on their technical role and on the risk of the application they take part in. These tracks make it possible to align knowledge with the specific security demands of the project.
+A training track is a set of mandatory or recommended content assigned to a member of staff or role, based on their technical role and on the risk of the application they take part in. These tracks make it possible to align knowledge with the specific security demands of the project.
 
 ---
 
@@ -52,9 +52,9 @@ A **training track** is a set of mandatory or recommended content assigned to a 
 ## 🛠️ How to apply {#️-como-aplicar}
 
 - Instantiate the matrix in:
-  - 🎓 Tracks in the learning management system (LMS)
-  - 📋 Onboarding checklists by role
-  - 📦 Tasks in the technical backlog (e.g. `formacao:secure-coding`)
+  - tracks in the learning management system (LMS);
+  - onboarding checklists by role;
+  - tasks in the technical backlog (e.g. `formacao:secure-coding`).
 - Ensure:
   - Explicit assignment by project and role
   - Formal record of completion (LMS, ticket, signature)
@@ -80,6 +80,4 @@ A **training track** is a set of mandatory or recommended content assigned to a 
 | `03-programa-champions.md`        | Champions help to maintain and adjust the tracks   |
 | `90-indicadores-metricas.md`      | Measures coverage of and adherence to the tracks            |
 
----
 
-> 🔒 This matrix operationalises the **proportional application of the SbD-ToE**, guaranteeing that every participant receives training appropriate to their role and to the risk involved.

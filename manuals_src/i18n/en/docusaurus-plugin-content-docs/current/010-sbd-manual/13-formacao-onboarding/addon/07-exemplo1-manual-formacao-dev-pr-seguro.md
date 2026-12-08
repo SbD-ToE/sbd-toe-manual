@@ -6,16 +6,16 @@ tags: [exemplo, formacao, pull request, dev, aplicacao]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/13-formacao-onboarding/addon/07-exemplo1-manual-formacao-dev-pr-seguro.md
-  source_sha256: 0fa08a095ecc631da232a0fe31ca7388531adb9c60d777e2d2ac4708b23b6930
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
-  target_sha256: da1f9248b9bb0e6144ea516000e1d327feba9e5fb850a40faaa44cae06918c72
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
-  glossary_keys: [chapter_role, cycle_iteration, maturity, practitioner_manual, sbdtoe_sbd, trilho_formativo, validation_evaluation]
-  glossary_sha256: 5443ad0594c0525243e6435fac3c539b61730f5e97064e7a4bc3dae507a453a4
-  translated_at: 2026-09-26T11:44:20Z
-  stamped_at: 2026-09-26T18:35:56Z
+  source_sha256: 0102912e9497d6024fce2b91c4140b07ec7932485d1001a9ca4e1740e102cda6
+  source_commit: fe2447ea8fa84456ab35d12f124cbe42d55a1d0a
+  target_sha256: 6ac9e1e277b7a4db4bf26c9e803f07c915bddf49989cc917dc240acfae8e3c8f
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
+  glossary_keys: [chapter_role, cycle_iteration, practitioner_manual, sbdtoe_sbd, trilho_formativo, validation_evaluation]
+  glossary_sha256: 4fdb16bcac4728c14d79e867675c4bddc214fbd5f0b86e1e32670413cf68ab1b
+  translated_at: 2026-12-08T12:48:04Z
+  stamped_at: 2026-12-08T12:48:04Z
   reviewed_by: null
 ---
 
@@ -90,7 +90,3 @@ To equip developers to:
 - Share the “PR of the week” internally as an educational model
 - Create a repository of exemplary PRs (good and bad) for consultation and discussion
 - Link the module to permissions: e.g. devs may only approve after completing this module
-
----
-
-> ✅ Consolidated learning about secure code review significantly reduces the introduction of vulnerabilities and accelerates the maturity of the technical teams.

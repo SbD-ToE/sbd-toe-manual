@@ -8,9 +8,9 @@ tags: [tipo:anexo, grupo:execucao, tema:release, segurança, staging]
 
 # Práticas de Release Management com Foco em Segurança
 
-## 🌟 Objetivo {#-objetivo}
+## Objetivo {#-objetivo}
 
-Descrever e sistematizar práticas seguras de **gestão de versões, releases e distribuição de software**, com foco em:
+Descrever e sistematizar práticas seguras de gestão de versões, releases e distribuição de software, com foco em:
 
 - Redução de risco e impacto em produção;
 - Validação formal e rastreabilidade da decisão;
@@ -21,7 +21,7 @@ Descrever e sistematizar práticas seguras de **gestão de versões, releases e 
 
 ## 🧬 O que é Release Management Seguro {#-o-que-é-release-management-seguro}
 
-Release Management é o processo de **preparação, aprovação, distribuição e monitorização de uma nova versão de software**. Uma release segura deve:
+Release Management é o processo de preparação, aprovação, distribuição e monitorização de uma nova versão de software. Uma release segura deve:
 
 - Ser previsível, validada e reversível;
 - Ter ownership definido e critérios de aprovação;
@@ -50,9 +50,9 @@ Release Management é o processo de **preparação, aprovação, distribuição 
 
 | Nível de Risco | Validações mínimas antes de produção                                            |
 |----------------|---------------------------------------------------------------------------------|
-| **L1 (baixo)** | Checklists manuais, validação funcional básica                                 |
-| **L2 (médio)** | Aprovação dupla, revisão AppSec, scan de dependências                          |
-| **L3 (elevado)**| Validação formal, fuzzing, análise de impacto, rollback validado em staging   |
+| **L1 (baixo)** | Aprovação formal antes de produção (`DPL-001`), checklists manuais, validação funcional básica |
+| **L2 (médio)** | Aprovação pelos papéis da Política 26 §4.1 (US-03), revisão AppSec, scan de dependências |
+| **L3 (elevado)**| Aprovação pelos três papéis da Política 26 §4.1, validação formal, fuzzing, análise de impacto, rollback validado em staging |
 
 ---
 
@@ -75,7 +75,7 @@ Release Management é o processo de **preparação, aprovação, distribuição 
 
 ### 📁 Versionamento seguro {#-versionamento-seguro}
 
-- Usar **versionamento semântico** (`MAJOR.MINOR.PATCH`) com convenções documentadas;
+- Usar versionamento semântico (`MAJOR.MINOR.PATCH`) com convenções documentadas;
 - Associar a cada release:
   - Hash de commit ou build;
   - Data e hora;
@@ -84,7 +84,7 @@ Release Management é o processo de **preparação, aprovação, distribuição 
 
 ### 📉 Rollback {#-rollback}
 
-- Deve ser planeado como parte da release, não como exceção;
+- Deve ser planeado como parte de cada release;
 - Deve permitir:
   - Restaurar versão anterior sem perda de estado;
   - Desativar toggles de funcionalidades críticas;
@@ -105,7 +105,7 @@ Release Management é o processo de **preparação, aprovação, distribuição 
 
 ## 🧰 Ferramentas de suporte {#-ferramentas-de-suporte}
 
-| Categoria        | Ferramentas recomendadas                          |
+| Categoria        | Exemplos de ferramentas                           |
 |------------------|---------------------------------------------------|
 | Versionamento    | Git tags, GitHub Releases                         |
 | Aprovação        | Azure DevOps, Jira workflows                      |
@@ -134,10 +134,4 @@ Release Management é o processo de **preparação, aprovação, distribuição 
 | Cap. 05 - Dependências e SBOM| SBOM como requisito para release            |
 | Cap. 10 - Testes de Segurança| Validação antes do deploy                   |
 | Cap. 12 - Monitorização      | Observação pós-release                      |
-| SLSA L3/L4                   | Proveniência de release e rollback seguro   |
-| NIST SSDF PM.3, RV.1         | Aprovação formal e gestão de riscos         |
-
----
-
-> 🎯 A gestão de releases deve ser tratada como um processo formal e seguro - **não como simples deploy técnico**.  
-> Um bom processo de release é essencial para sustentar práticas avançadas de segurança e garantir confiança nas alterações entregues.
+| SLSA (Build L1–L3)           | Proveniência de release                     |

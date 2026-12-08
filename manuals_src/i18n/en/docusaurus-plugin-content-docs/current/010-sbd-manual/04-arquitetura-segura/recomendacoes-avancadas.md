@@ -7,16 +7,16 @@ sidebar_position: 30
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/04-arquitetura-segura/recomendacoes-avancadas.md
-  source_sha256: 89259c42dd6aada1ebde25eeca5169ed54299df20adca4f52341938e938fd461
-  source_commit: 3ca2f17766a01f5bfa45052c0e7b615047f82375
-  target_sha256: c80e2f0f2084e781e51c942b9b12bc32299cdd08300b3314c860113a2e50bedd
+  source_sha256: 7fb70f395d491c84cb7b51f9d4027bbd7efa481f1494d71e91b2f2086f0cd45e
+  source_commit: 47b58588b16109f20293b33dc5d1a15876809904
+  target_sha256: ab4ff988d81482f92dda6acdcdf4cbd5cbf0e31d8ee9c41a085f748c47386e06
   engine: claude-opus-5-5
   prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
-  glossary_keys: [avaliacao, chapter_role, cycle_iteration, esquema_regime, eu_ai_high_risk_system, eu_ai_system, framework_source_corpus, layer, llm, maturity, mcp, plain_rag, practitioner_manual, provenance, requirement_runtime, schema, slug_threat_modeling, threat, validation_evaluation, verificacao_check, verification_taxonomy]
-  glossary_sha256: 5e1cd5bb85d7742096213f539eec1686878bba7fae44fbe28d10e5d987ea1f14
-  translated_at: 2026-12-07T21:09:48Z
-  stamped_at: 2026-12-07T21:09:48Z
+  glossary_keys: [atomic_composite, avaliacao, chapter_role, cycle_iteration, esquema_regime, eu_ai_high_risk_system, eu_ai_system, framework_source_corpus, layer, llm, maturity, mcp, plain_rag, practitioner_manual, provenance, requirement_runtime, schema, slug_threat_modeling, threat, validation_evaluation, verificacao_check, verification_taxonomy]
+  glossary_sha256: 2ff674713b00582fd63119ced1a3b33bc0ebc60e4935d54ad8aef4f7175258c0
+  translated_at: 2026-12-08T12:55:44Z
+  stamped_at: 2026-12-08T12:55:44Z
   reviewed_by: null
 ---
 
@@ -26,7 +26,7 @@ import FiguraPontoDeTroca from '@site/src/components/Figuras/PontoDeTroca';
 
 This document complements the chapter's foundational practices with recommendations aimed at contexts of **high organisational maturity**, critical systems or regulated environments.
 
-> The recommendations described here are optional, but highly desirable for teams that already apply the ARC requirements consistently.
+> The recommendations described here are optional and are aimed at teams that already apply the ARC requirements consistently.
 
 ---
 
@@ -36,11 +36,11 @@ This document complements the chapter's foundational practices with recommendati
 |------------------------------------------------------|------------------------------------------------|------------------------|
 | Adopt the Zero Trust principle between microservices  | Reduces the risk of lateral movement                | ARC-002, ARC-006       |
 | Apply OPA or rego for dynamic enforcement        | Governs the architecture's access policies       | ARC-001, ARC-008       |
-| Use sidecars for security and inter-service communication | Creates network control and distributed logging   | ARC-002, ARC-003       |
-| Apply segmentation in the CI/CD environment             | Ensures that execution reflects the architectural design | ARC-004, ARC-007 |
+| Use sidecars for security and inter-service communication | Creates network control and distributed logging   | ARC-006, ARC-008       |
+| Apply segmentation in the CI/CD environment             | Ensures that execution reflects the architectural design | ARC-011, ARC-013 |
 | Integrate threat modelling into stories and epics          | Detects flaws before detailed design       | ARC-005, ARC-010       |
-| Formalise ADRs for all architecture decisions  | Improves auditability and future review        | ARC-004, ARC-011       |
-| Validate consistency between architecture and SBOMs       | Ensures that the SBOM reflects the planned architecture | ARC-006, ARC-007       |
+| Formalise ADRs for all architecture decisions  | Improves auditability and future review        | ARC-004                |
+| Validate consistency between architecture and SBOMs       | Ensures that the SBOM reflects the planned architecture | ARC-010; `DEP-001` (Ch. 05) |
 
 ---
 
@@ -62,13 +62,13 @@ This document complements the chapter's foundational practices with recommendati
 - Platforms with a high volume of external integration
 - Organisations with a dedicated architecture or security function
 
-> 🧭 These recommendations align with the highest maturity levels in SAMM, SSDF and DSOMM.
+> 🧭 These recommendations correspond to the highest maturity levels of SAMM and DSOMM; SSDF does not define maturity levels.
 
 ---
 
 ## 🤖 Architectural patterns for AI/ML systems {#ai-ml}
 
-Systems that integrate artificial intelligence components — LLMs in a conversational interface, predictive models, retrieval-augmented generation (RAG) systems, autonomous agents with tool invocation — introduce architectural patterns with attack surfaces qualitatively distinct from those of traditional applications. The recommendations in this section complement (they do not replace) ARC-001..ARC-013 and operationalise requirement [ARC-014](./addon/catalogo-requisitos-arquitetura#arc-014).
+Systems that integrate artificial intelligence components — LLMs in a conversational interface, predictive models, retrieval-augmented generation (RAG) systems, autonomous agents with tool invocation — introduce architectural patterns with attack surfaces qualitatively distinct from those of traditional applications. The recommendations in this section complement ARC-001..ARC-013, without replacing them, and operationalise requirements [ARC-014](./addon/catalogo-requisitos-arquitetura#arc-014) and [ARC-015](./addon/catalogo-requisitos-arquitetura#arc-015).
 
 ### Trust zones in AI/ML architectures {#trust-zones-em-arquitecturas-aiml}
 
@@ -82,7 +82,7 @@ AI/ML components introduce three classes of trust boundary that must be explicit
 
 ### Boundary controls for prompt injection {#boundary-controls-para-prompt-injection}
 
-Prompt injection is the most common architectural vulnerability in LLM applications. Relevant architectural controls:
+Prompt injection holds first place in the OWASP Top 10 for LLM Applications 2025 (LLM01:2025). Relevant architectural controls:
 
 - **Separate by channel** the system prompt (application configuration) from user input (untrusted data) — use structured messages (e.g. `system`/`user`/`assistant` roles) instead of string concatenation
 - **Treat all retrieval-augmented content as user-level untrusted** — in RAG systems, returned documents are external data; apply the same controls as to direct user input (`AML.T0051.001` Indirect Prompt Injection)
@@ -100,29 +100,29 @@ AI agents capable of invoking backend tools (APIs, file systems, databases via M
 
 ### Design considerations {#considerações-de-design}
 
-- **AI components are NOT opaque libraries** — they must appear as distinct participants in architecture DFDs, with inputs, outputs, dependencies (models, datasets, prompts) and trust boundaries explicitly modelled
-- **Cross-zone propagation** — outputs of AI models may propagate to high-trust zones (e.g. model output used to take automatic decisions in critical systems); apply the same propagation analysis that would be applied to untrusted external inputs
-- **Resilience to model degradation** — the design considers a fallback for when the model is unavailable, returns degraded outputs, or has been compromised (`AML.T0031` Erode AI Model Integrity)
+- **AI components visible in the design** — they must appear as distinct participants in architecture DFDs, and not as opaque libraries, with inputs, outputs, dependencies (models, datasets, prompts) and trust boundaries explicitly modelled
+- **Cross-zone propagation** — outputs of AI models may propagate to high-trust zones (e.g. model output used to take automatic decisions in critical systems); apply to them the same propagation analysis that is applied to untrusted external inputs
+- **Resilience to model degradation** — the design provides a fallback for when the model is unavailable, returns degraded results or has been compromised (`AML.T0031` Erode AI Model Integrity)
 
 > Threat modelling analysis for AI/ML architectures uses MITRE ATLAS as a complement to STRIDE — see [Ch. 03 — AI/ML Methodologies](../threat-modeling/addon/metodologias-e-ferramentas#ai-ml).
 
 ### Patterns for AI agents as *principals* (ARC-015) {#agentes-principals}
 
-The patterns above cover *AI/ML components* in general. When the system has **autonomous agents** that execute actions with real effect — invoking tools, creating PRs, reading secrets, deploying, writing to external systems — a different architectural posture is adopted: the agent is treated as **one more non-human *principal***, subject to the same principles applied to traditional *workload identities*, specialised for the case in which the one deciding the next action is a model.
+The patterns above cover *AI/ML components* in general. When the system has **autonomous agents** that execute actions with real effect — invoking tools, creating PRs, reading secrets, deploying, writing to external systems — the agent is treated as one more non-human *principal*, subject to the same principles that apply to traditional *workload identities*, specialised for the case in which the one deciding the next action is a model.
 
 This section operationalises requirement [ARC-015](./addon/catalogo-requisitos-arquitetura#arc-015) and cross-references the `REQ-AGN-001..004` requirements defined in [Ch. 02 — Autonomy levels model](../requisitos-seguranca/addon/governanca-automatismos#niveis-autonomia).
 
 #### Agent identity — ephemeral workload identity {#identidade-do-agente--workload-identity-efémera}
 
-- **Dedicated identity per agent** (and per environment). The agent receives credentials via **OIDC / workload identity**, with TTL ≤ 1h, without reuse of a human identity. The same principle as US-04 of Ch. 07 and US-10 of Ch. 08 — applied to a new type of *principal*.
-- **Minimum scope per tool** (and per environment, see `ARC-011`). An agent that needs to open PRs **does not receive** *scope* to delete the repository; an agent operating in *staging* **does not see** *production* credentials. No tacit exceptions.
-- **Revocation by *kill-switch*** (see [`REQ-AGN-003`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#req-agn)) must be architecturally possible within seconds — i.e. credential revocation cannot depend on a redeploy or on eventual propagation.
+- **Dedicated identity per agent** (and per environment). The agent receives credentials via **OIDC / workload identity**, with TTL ≤ 1h, without reuse of a human identity. The same principle as US-04 of Ch. 07 and US-10 of Ch. 08, here applied to a new type of *principal*.
+- **Minimum scope per tool** (and per environment, see `ARC-011`). An agent that needs to open PRs **does not receive** *scope* to delete the repository; an agent operating in *staging* **does not see** *production* credentials, and there are no tacit exceptions.
+- **Revocation by *kill-switch*** (see [`REQ-AGN-003`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#req-agn)) must be architecturally possible within seconds, that is, credential revocation cannot depend on a redeploy or on eventual propagation.
 
-> The rule that applies to human *workload identity* — *"if the credential has to be shared, the design is wrong"* — holds literally for agents. If two agents share the same identity, the *audit trail* ceases to be useful.
+> The rule that applies to traditional *workload identities*, according to which sharing a credential indicates a design error, also holds for agents: if two agents share the same identity, the *audit trail* does not allow the actions to be attributed.
 
 #### Intent declaration before destructive tool calls {#intent-declaration-antes-de-tool-calls-destrutivos}
 
-At levels A2+, before each *tool call* with a destructive effect, a *side-effectful* one or one on critical external systems, the agent declares to the infrastructure **what it is going to do and why**. The *intent* is a structured event, recorded in audit, with (at a minimum): agent identity, *tool* to be invoked, material arguments, human-readable *intent*, *expected outcome*, *residual risk* from the agent's perspective. The operational *gate* validates declared *intent* vs *action actually executed* a posteriori — divergence is a signal of an incident.
+At levels A2+, before each *tool call* with a destructive effect, a *side-effectful* one or one on critical external systems, the agent declares to the infrastructure **what it is going to do and why**. The *intent* is a structured event, recorded in audit, with (at a minimum): agent identity, *tool* to be invoked, material arguments, human-readable *intent*, *expected outcome*, *residual risk* from the agent's perspective. The operational *gate* validates declared *intent* vs *action actually executed* a posteriori, and a divergence is a signal of an incident.
 
 | *Intent event* field | Purpose |
 |---|---|
@@ -133,26 +133,26 @@ At levels A2+, before each *tool call* with a destructive effect, a *side-effect
 | `expected_outcome` | Expected post-action state |
 | `risk_self_assessment` | What the agent considers the residual risk of the action |
 
-This design does not ask the agent to *ask permission* at every step — it asks it to **leave a trail** of what it intended to do before doing it. The difference is operational: it makes it possible to compare intention and action, and to detect off-policy behaviour even when the isolated action seems legitimate.
+This design asks the agent to leave a trail of what it intends to do before doing it, without requiring it to ask permission at every step. The trail makes it possible to compare the intention with the action and to detect off-policy behaviour even when the isolated action seems legitimate.
 
 #### Out-of-band human approval {#aprovação-humana-out-of-band}
 
-For actions with a critical effect (delete, transfer, send, deploy, rotate-secrets, contacting sensitive external systems), approval outside the agent's channel is required: Slack approval, GitHub review with 2FA, signed webhook, *push notification* to an on-call human. If the approval channel is the same one in which the agent acts, the approval is subject to the same adversaries as the main channel (prompt injection included); with out-of-band approval, whoever confirms is a real human, in an independent channel. Per-action approval follows the autonomy level: at A3, it is replaced by automatic *revert* and notification; at A4, by periodic audit ([Policy 16 §11.2](/sbd-toe/assets/policies/policy-uso-ferramentas-apoio#112-regras-operacionais-para-a2)). Actions that are irreversible in fact and those of agents of high-risk AI systems keep it ([«Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-invariantes)).
+For actions with a critical effect (delete, transfer, send, deploy, rotate-secrets, contacting sensitive external systems), approval outside the agent's channel is required: approval in a messaging tool with strong authentication, review in the repository with 2FA, a signed webhook or a *push notification* to an on-call human. If the approval channel is the same one in which the agent acts, the approval is subject to the same adversaries as the main channel (prompt injection included); with out-of-band approval, whoever confirms is a real human, in an independent channel. Per-action approval follows the autonomy level: at A3, it is replaced by automatic *revert* and notification; at A4, by periodic audit ([Policy 16 §11.2](/sbd-toe/assets/policies/policy-uso-ferramentas-apoio#112-regras-operacionais-para-a2)). Actions that are irreversible in fact and those of agents of high-risk AI systems keep it ([«Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-invariantes)).
 
 #### Operational kill-switch {#kill-switch-operacional}
 
-The *kill-switch* ([`REQ-AGN-003`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#req-agn)) is an architectural mechanism, not a symbolic button. It is composed of:
+The *kill-switch* ([`REQ-AGN-003`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#req-agn)) is an architectural mechanism, a composite of:
 
 - **Immediate credential revocation** (revocation of the OIDC token; *workload identity* binding invalidated within seconds).
 - **Termination of the agent's *runtime*** (MCP session closed; *worker* terminated).
 - **Isolation of the *namespace*** in which the agent operated (preventing reanimation until diagnosis).
 - **Operational signal** (on-call alert) to ensure that a human knows it was triggered.
 
-At A3/A4 the *kill-switch* is exercised in sandbox/staging with a recorded cadence (≥ 1×/quarter for A3, ≥ 1×/month for A4). Without this exercise, the *kill-switch* is decorative.
+At A3/A4, the *kill-switch* is exercised in sandbox or staging with a recorded cadence (≥ 1×/quarter for A3, ≥ 1×/month for A4), because only the exercise shows that it works when it is needed.
 
 #### Full audit per tool invocation {#audit-completo-por-tool-invocation}
 
-Each *tool call* generates a structured *audit event* — logging "agent did something" is not enough. The suggested minimum:
+Each *tool call* generates a structured *audit event*, with enough detail to reconstruct what the agent did. The suggested minimum:
 
 - `timestamp`, `agent_id`, `session_id`, `mandate_ref`, `autonomy_level` (A0–A4)
 - `tool`, `tool_version`, `args` (with redaction of PII and secrets)
@@ -160,9 +160,9 @@ Each *tool call* generates a structured *audit event* — logging "agent did som
 - `outcome`: success / failure / timeout / rejected_by_gate; return payload (summarised)
 - `external_effect`: if the tool affected an external system, which one and how (URL, resource, state change)
 
-These events feed directly into the Ch. 12 observability (landing in v1.6.0 — `REQ-MON-AI-*`) and the evidence for periodic operational audit (Ch. 14).
+These events feed directly into the Ch. 12 observability ([`OPS-012`](/sbd-toe/sbd-manual/monitorizacao-operacoes/addon/catalogo-requisitos-operacoes#ops-012)) and the evidence for periodic operational audit (Ch. 14).
 
-> 🧭 Everything described in this section is a specialisation of what is already practised for traditional non-human identities. If the team already has maturity in OIDC + minimum scope + audit per invocation, all it lacks is to recognise the agent as one more *principal* passing through the same sieve — and to add *intent declaration* and an exercised *kill-switch*, which are the two genuinely new pieces.
+> 🧭 What this section describes is a specialisation of the practices applied to traditional non-human identities. A team that already uses OIDC, minimum scope and audit per invocation only needs to treat the agent as one more *principal* subject to the same sieve, and to add the two new pieces: the *intent declaration* and the exercised *kill-switch*.
 
 ### Agent knowledge sources {#rag-patterns}
 
@@ -223,10 +223,10 @@ Vector RAG is the most common and most studied case. The following subsections d
 - **Treat *retrieved content* as *user-untrusted* by design** — in RAG, the retrieved document enters the model context as if it were user text. The control from the [boundary controls for prompt injection](#boundary-controls-para-prompt-injection) section applies literally: canonical `system` / `user` / `retrieved_context` separation when the model supports it (for example, a dedicated field for documents or for tool messages in the model's API) — no *string concatenation*. Where the model does not distinguish structurally, isolate with *delimiters* + *prompt hardening* in the *system prompt*.
 - **Ingestion curation** — documents ingested into the corpus go through a curation *pipeline*: origin validation, *content scanning* for known adversarial patterns (LLM01-2025 *indirect prompt injection* patterns), sensitivity classification. Do not treat ingestion as *trusted by default*.
 - **Vector DB as a critical asset** — access control (authentication + per-namespace authorisation), *audit log* of reads and writes, encryption *at-rest* and *in-transit*, integrity of the *embeddings* (hash over the original content that originated each *embedding*).
-- ***Embedding model* pinned** — explicit fixed version (cross-link [`DEP-013`](../dependencias-sbom-sca/addon/catalogo-requisitos-dependencias#dep-013)). A major version change of the *embedding model* requires re-indexing the entire corpus and re-running the RAG *eval suite* (see below) — *embedding spaces* are not compatible across major versions.
-- ***Retriever* with authorisation filters** — top-k retrieval respects the *row-level security* / *namespace boundary* of the user making the query. A classic failure in corporate RAG: user A can see chunks belonging to user B's perimeter because the retriever does not filter. It is treated as normal *access control*.
+- ***Embedding model* pinned** — explicit fixed version (cross-link [`DEP-013`](../dependencias-sbom-sca/addon/catalogo-requisitos-dependencias#dep-013)). A major version change of the *embedding model* requires re-indexing the entire corpus and re-running the RAG *eval suite* (see below), because *embedding spaces* are not compatible across major versions.
+- ***Retriever* with authorisation filters** — top-k retrieval respects the *row-level security* / *namespace boundary* of the user making the query. A classic failure in corporate RAG: user A can see chunks belonging to user B's perimeter because the retriever does not filter. This filter is treated as normal access control.
 - ***Output filtering* against corpus extraction** — detect patterns in which the model is regurgitating corpus content without processing it (potential *membership inference* about which documents are in the index, or targeted *exfiltration*).
-- ***Provenance* in the output** — when the model cites corpus documents, expose *provenance* (which document, which chunk) to the user. It has a dual function: auditability and making silent exfiltration harder.
+- ***Provenance* in the output** — when the model cites corpus documents, expose *provenance* (which document, which chunk) to the user, which serves auditability and makes silent exfiltration harder.
 
 #### RAG-specific threats {#threats-específicas-a-rag}
 
@@ -249,9 +249,9 @@ The *eval suite* (Ch. 10 §C5) gains a layer of its own in RAG:
 - ***Adversarial documents corpus*** — documents with known *indirect prompt injection* attempts must be detected or neutralised without altering the model's behaviour.
 - ***Cross-namespace isolation*** — a query by user A never returns chunks from B's namespace.
 
-For A2+ systems that invoke *tools* from a RAG context, this layer of the *eval suite* is mandatory — because the most common attack vector in production is precisely *"poisoned document leads the agent to invoke a destructive tool"*.
+For A2+ systems that invoke *tools* from a RAG context, this layer of the *eval suite* is mandatory, because indirect prompt injection (LLM01:2025) includes precisely the case *"poisoned document leads the agent to invoke a destructive tool"*.
 
-> 🧭 RAG is often seen as "just adding context to the prompt". Technically it is more than that: it introduces a new trust boundary (`retrieved_context`) that has the same power to manipulate the model as user input, but arrives through a channel that seems internal. It is this asymmetry that makes secure RAG a distinct architectural problem.
+> 🧭 RAG is usually seen as a way of adding context to the prompt. In practice, it introduces a new trust boundary (`retrieved_context`), with the same power to manipulate the model as user input and with the difference that it arrives through a channel that seems internal, and it is this asymmetry that makes secure RAG an architectural problem of its own.
 
 #### References {#fontes-conhecimento-referencias}
 
@@ -267,7 +267,7 @@ A multi-agent system splits the work between an orchestrator, executor agents an
 
 - **Each agent in the system is a distinct *principal*** ([`ARC-015`](/sbd-toe/sbd-manual/arquitetura-segura/addon/catalogo-requisitos-arquitetura#arc-015)) with its own identity, *mandate* (Policy 38) and A0–A4 level. An orchestrator does not "lend" its credentials to a sub-agent.
 - **Explicit *trust delegation*** — when one agent invokes another, the call is treated as a *tool call* (audited by [`OPS-012`](../monitorizacao-operacoes/addon/catalogo-requisitos-operacoes#ops-012)), with `intent` declared when destructive.
-- ***Out-of-band approval* at the executing agent**, not at the orchestrator — human approval is required at the point where the destructive action happens, not at the point where it was decided.
+- ***Out-of-band approval* at the executing agent** — human approval is required at the point where the destructive action happens, and not at the orchestrator, where it was decided.
 
 The complete guidance, with trust between agents, the independence of the verifier and the place of the human at each degree of agentification, is in the [*Agentic SDLC* playbook example](/sbd-toe/cross-check-normativo/exemplo-playbook/exemplo-agentic-sdlc#orquestracao-varios-agentes).
 
@@ -352,7 +352,7 @@ At purchase, the supplier declares how the root-of-trust mechanism is swapped ([
 
 ### An example: smart meter fleet {#caso-pratico-contadores-inteligentes}
 
-The problem in this example recurs in many sectors, and the [other situations](#outras-situacoes-mesmo-problema) come right after it. An energy distribution company has a fleet of smart meters, and each meter stays in the field for 15 to 20 years. The example shows the [`ENC-010`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc) assessment and the three capabilities, readiness, agility and resilience ([explained here](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-referencia-primitivas#preparação-agilidade-e-resiliência)).
+The problem in this example recurs in many sectors, and the [other situations](#outras-situacoes-mesmo-problema) come right after it. An energy distribution company has a fleet of smart meters, and each meter stays in the field for many years. The example shows the [`ENC-010`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc) assessment and the three capabilities, readiness, agility and resilience ([explained here](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-referencia-primitivas#preparação-agilidade-e-resiliência)).
 
 In scope are the applications that manage the equipment (the central metering system, the *firmware* update server and the SCADA applications) and the signed *firmware*, as a software artefact. The OT network and the organisation's PKI are outside the Manual's scope. The sector's protocol standards, such as IEC 62351 (security of protocols such as IEC 61850 and DNP3), and OCPP and ISO 15118 for electric vehicle chargers, say how each protocol uses cryptography, and the Manual adds no obligations to them.
 
@@ -397,6 +397,4 @@ In all of them, the [`ENC-010`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/l
 
 ## 📌 Final Consideration {#-consideração-final}
 
-These practices do not replace the normative requirements (ARC), but represent **natural next steps for teams that already apply secure architecture in a structured and consistent way**.
-
-> Applying these recommendations selectively can accelerate maturity and prepares the organisation for governance models based on evidence and distributed control.
+These practices complement the normative requirements (ARC), without replacing them, and are the next steps for teams that already apply secure architecture in a structured and consistent way. They can be adopted selectively, in the order that the organisation's context calls for.

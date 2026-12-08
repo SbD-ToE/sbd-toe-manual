@@ -6,16 +6,16 @@ tags: [tipo:modelo, tema:criticidade, eixo, risco]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/01-classificacao-aplicacoes/addon/01-modelo-classificacao-eixos.md
-  source_sha256: d58c50aa7fa515b8c56e670f7389934fd4f91af2f1b5219741d1918a557c00d8
-  source_commit: 6e087d5f24eb39bcca2c4fc0042c2259a9e51e51
-  target_sha256: ffa839158d366e6d6caf18d7b3fb6d1f3ecad4867751db3e5a9bff89f053e423
+  source_sha256: 5881cbac0c21adfb8fb6cf667d76b32808f0fa84f6b1e5a76c7d47b813752a60
+  source_commit: 256f441240c3cf9fd9940af614a2f6c31f68c120
+  target_sha256: 5e706a4d0ea63ca4bc33ed941d1107a79787cba1903381d10973d24310dcbe14
   engine: claude-opus-5-5
-  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [avaliacao, chapter_role, cycle_iteration, empirico_generico, evidenciabilidade, lifecycle_phase, normative_empirical, papel_suporte, prescriptive, risk_level, sbdtoe_sbd, traceability, validation_evaluation]
   glossary_sha256: a24c1bab104664bf35e327b08290e9c9f9489df51bf384144501e5b549cf0387
-  translated_at: 2026-12-07T11:45:52Z
-  stamped_at: 2026-12-07T11:45:52Z
+  translated_at: 2026-12-08T12:44:42Z
+  stamped_at: 2026-12-08T12:44:42Z
   reviewed_by: null
 ---
 <!--template: sbdtoe-core -->
@@ -24,7 +24,7 @@ translation:
 
 ## 🎯 Objective {#-objetivo}
 
-To provide a **practical, proportional and applicable** model for the software development context, for assessing the **risk level of an application** based on three fundamental axes:
+To provide a practical, proportional and applicable model for the software development context, for assessing the risk level of an application based on three fundamental axes:
 
 - **Exposure (E)**
 - **Data Type (D)**
@@ -36,14 +36,14 @@ This model allows quick, documented decisions on the minimum security controls t
 
 ## 🧠 Conceptual framing {#-enquadramento-conceptual}
 
-In *Security by Design – Theory of Everything (SbD-ToE)*, risk is treated as a **single concept**, characterised by multiple **internal attributes** (origin, mechanism, detectability, evidentiability, reproducibility, among others).
+In *Security by Design – Theory of Everything (SbD-ToE)*, risk is treated as a single concept, characterised by multiple internal attributes (origin, mechanism, detectability, evidentiability, reproducibility, among others).
 
-The **E/D/I** model is a **simplified, operational projection** of that risk, focused on the factors that most directly influence:
+The E/D/I model is a simplified, operational projection of that risk, focused on the factors that most directly influence:
 - the technical exposure of the system,
 - the nature of the data processed,
 - and the potential impact of a failure or abuse.
 
-This model **does not aim to capture the whole of the risk**, but to provide a consistent and sufficient basis for application classification and proportional application of controls.
+This model does not capture the whole of the risk; it provides a consistent and sufficient basis for application classification and proportional application of controls.
 
 ---
 
@@ -67,7 +67,7 @@ Risk classification is based on the sum of the three axes:
 | 5–6        | **Medium**              | L2     |
 | 7–9        | **High**            | L3     |
 
-This classification represents the **minimum level of rigour** to apply in requirements, controls, validations and evidence.
+This classification represents the minimum level of rigour to apply in requirements, controls, validations and evidence.
 
 ---
 
@@ -111,21 +111,21 @@ Assesses the expected impact on the organisation should the risk materialise.
 
 ## 🧩 Complementary criteria in automation and decision-support contexts {#-critérios-complementares-em-contextos-de-automação-e-apoio-à-decisão}
 
-The use of automation or decision-support mechanisms (including AI) **does not create new risk axes**, nor does it, by itself, imply a change in the application's criticality.
+The use of automation or decision-support mechanisms (including AI) does not create new risk axes, nor does it, by itself, imply a change in the application's criticality.
 
-Such mechanisms should be considered **only when they modify relevant attributes of the risk**, namely exposure, the type of data processed or the effective impact of the decisions and actions carried out.
+Such mechanisms should be considered only when they modify relevant attributes of the risk, namely exposure, the type of data processed or the effective impact of the decisions and actions carried out.
 
 ### 🧭 Mandatory application rule {#-regra-de-aplicação-obrigatória}
 
-Reassessment of the **E**, **D** and **I** axes is **mandatory** whenever automation or decision support:
+Reassessment of the E, D and I axes is mandatory whenever automation or decision support:
 
 - introduces a new exposure surface or external integration;
 - involves additional processing of personal or regulated data, secrets or confidential information;
 - increases the delegation, reach or speed of decisions with real impact on the system, the data or the business.
 
-Whenever **any of these conditions holds**, the team **must** adjust the affected axes and **explicitly record the rationale for the decision**.
+Whenever any of these conditions holds, the team must adjust the affected axes and explicitly record the rationale for the decision.
 
-Keeping the original classification **is only acceptable** when there is:
+Keeping the original classification is only acceptable when there is:
 - mandatory and effective human validation;
 - explicit control of the automated outputs;
 - sufficient evidence that the attributes of the risk have not changed.
@@ -151,7 +151,7 @@ For the same reason, the cryptography the application uses is not an axis. Using
 
 ## 🔎 Why sum the axes? {#-porquê-somar-os-eixos}
 
-The choice of a **simple sum** of the axes favours:
+The choice of a simple sum of the axes favours:
 
 - operational simplicity;
 - ease of adoption by technical teams;
@@ -166,11 +166,11 @@ This model is empirical and prescriptive, suited to agile and DevSecOps contexts
 
 ## ⚠️ Final considerations {#️-considerações-finais}
 
-- This model **does not replace** threat modelling or formal risk analyses;
-- It should be used as a **quick classification mechanism** and a starting point for decisions;
+- This model does not replace threat modelling or formal risk analyses;
+- It should be used as a quick classification mechanism and a starting point for decisions;
 - It should be reviewed whenever relevant changes occur in functionality, data, exposure or process assumptions.
 
-Despite its simplicity, the model makes it possible to determine, quickly and on a sound basis, **the level of security rigour to apply**, ensuring coherence throughout the lifecycle.
+Despite its simplicity, the model makes it possible to determine, quickly and on a sound basis, the level of security rigour to apply, ensuring coherence throughout the lifecycle.
 
 ---
 

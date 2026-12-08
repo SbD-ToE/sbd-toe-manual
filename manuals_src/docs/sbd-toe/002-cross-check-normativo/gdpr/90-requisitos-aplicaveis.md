@@ -249,7 +249,7 @@ Legenda: ✔ selecção base do nível; ▲ elevado ou acrescentado pelo regime 
 | `DEV-002` | Linters e rulesets de segurança configurados e enforced | ✔ | ✔ | ✔ | — |
 | `DEV-003` | Análise estática (SAST) integrada como gate de integração | ✔ | ✔ | ✔ | — |
 | `DEV-004` | Revisão de código com checklist de segurança em componentes críticos | ✔ | ✔ | ✔ | — |
-| `DEV-005` | Gestão formal de excepções técnicas e desvios a guidelines | — | ✔ | ✔ | — |
+| `DEV-005` | Gestão formal de excepções técnicas e desvios a guidelines | ✔ | ✔ | ✔ | — |
 | `DEV-006` | Proveniência do código incorporado identificada e controlada | — | ✔ | ✔ | — |
 | `DEV-007` | Constrangimentos técnicos explícitos para código gerado por IA | — | ✔ | ✔ | — |
 | `DEV-008` | Perfis de qualidade com thresholds mínimos de segurança por nível de risco | — | ✔ | ✔ | — |
@@ -289,7 +289,7 @@ Legenda: ✔ selecção base do nível; ▲ elevado ou acrescentado pelo regime 
 | `CNT-009` | Políticas de admission control activas | — | ✔ | ✔ | — |
 | `CNT-010` | Renovação periódica de imagens base | ✔ | ✔ | ✔ | — |
 | `CNT-011` | Acesso ao registry com autenticação e rastreabilidade | ✔ | ✔ | ✔ | — |
-| `CNT-012` | Isolamento de namespace e políticas de rede em Kubernetes | — | — | ✔ | — |
+| `CNT-012` | Isolamento de namespace e políticas de rede em Kubernetes | — | ✔ | ✔ | — |
 | `TST-001` | Estratégia formal de testes de segurança por nível de risco | ✔ | ✔ | ✔ | — |
 | `TST-002` | SAST com perfil de cobertura gerido e baseline de falsos positivos | ✔ | ✔ | ✔ | — |
 | `TST-003` | Gestão formal de findings com SLA de correcção por severidade | ✔ | ✔ | ✔ | — |
@@ -341,7 +341,7 @@ Legenda: ✔ selecção base do nível; ▲ elevado ou acrescentado pelo regime 
 | `GOV-002` | Ownership de segurança atribuído por aplicação ou projecto | ✔ | ✔ | ✔ | — |
 | `GOV-003` | Alçadas de aprovação definidas e conhecidas por nível de risco | ✔ | ✔ | ✔ | — |
 | `GOV-004` | Processo formal de gestão de excepções activo | ✔ | ✔ | ✔ | — |
-| `GOV-005` | Excepções com validade, monitorização e revalidação obrigatória | — | ✔ | ✔ | — |
+| `GOV-005` | Excepções com validade, monitorização e revalidação obrigatória | ✔ | ✔ | ✔ | — |
 | `GOV-006` | Cláusulas de segurança proporcionais ao risco em contratos com terceiros | ✔ | ✔ | ✔ | — |
 | `GOV-007` | Validação formal de fornecedores antes de onboarding | ✔ | ✔ | ✔ | — |
 | `GOV-008` | Rastreabilidade organizacional de decisões de segurança por aplicação | — | ✔ | ✔ | — |
@@ -409,7 +409,7 @@ Força «cobre» ou «apoia evidência». A forma é a resposta do Manual: requi
 | RGPD-22-3 | Art. 22.º, n.º 3 | Cobre | `CTX-RGPD-R05` |
 | RGPD-22-4 | Art. 22.º, n.º 4 | Cobre | `CTX-RGPD-R05` |
 | RGPD-24-1 | Art. 24.º, n.º 1 | Apoia evidência | `CLA-003`; `GOV-010`; [Política 04 §1](/sbd-toe/assets/policies/policy-revisao-periodica-risco#1-objetivo) |
-| RGPD-25-1 | Art. 25.º, n.º 1 | Cobre | `THR-003`; [Cap. 03 US-08](/sbd-toe/sbd-manual/threat-modeling/aplicacao-lifecycle#us-08---aplicação-linddun-quando-existir-tratamento-de-dados-pessoais--novo); [O método](/sbd-toe/sbd-manual/threat-modeling/addon/linddun-privacidade#o-método); `PRI-001`; `ERR-007` |
+| RGPD-25-1 | Art. 25.º, n.º 1 | Cobre | `THR-003`; [Cap. 03 US-08](/sbd-toe/sbd-manual/threat-modeling/aplicacao-lifecycle#us-08---aplicação-linddun-quando-existir-tratamento-de-dados-pessoais); [O método](/sbd-toe/sbd-manual/threat-modeling/addon/linddun-privacidade#o-método); `PRI-001`; `ERR-007` |
 | RGPD-25-2 | Art. 25.º, n.º 2 | Cobre | `PRI-007`; `PRI-007`; [Política 09 §3](/sbd-toe/assets/policies/policy-arquitetura-segura#3-princípios-de-arquitetura-segura); `PRI-001`; `PRI-002`; `ACC-002` |
 | RGPD-28-1 | Art. 28.º, n.º 1 | Apoia evidência | [Política 33 §3](/sbd-toe/assets/policies/policy-contratacao-segura#3-due-diligence-pré-contratual); `GOV-007` |
 | RGPD-28-2 | Art. 28.º, n.º 2 | Apoia evidência | [Política 33 §4.1](/sbd-toe/assets/policies/policy-contratacao-segura#41-cláusulas-universais-todos-os-níveis) |
@@ -435,7 +435,7 @@ Força «cobre» ou «apoia evidência». A forma é a resposta do Manual: requi
 | RGPD-33-4 | Art. 33.º, n.º 4 | Cobre | [Política 32 §6](/sbd-toe/assets/policies/policy-irp#6-notificação-regulatória) |
 | RGPD-33-5 | Art. 33.º, n.º 5 | Cobre | `CTX-RGPD-R06`; [Política 32 §4.6](/sbd-toe/assets/policies/policy-irp#46-post-mortem); [Política 32 §4.1](/sbd-toe/assets/policies/policy-irp#41-triagem-t0----15-minutos-de-detecção); [Política 32 §6](/sbd-toe/assets/policies/policy-irp#6-notificação-regulatória); [Política 06 §10](/sbd-toe/assets/policies/policy-rastreabilidade#10-prazos-de-retenção-mínimos) |
 | RGPD-34-1 | Art. 34.º, n.º 1 | Cobre | [Política 32 §6](/sbd-toe/assets/policies/policy-irp#6-notificação-regulatória); [Política 32 §7](/sbd-toe/assets/policies/policy-irp#7-comunicação-durante-o-incidente) |
-| RGPD-35-1 | Art. 35.º, n.º 1 | Apoia evidência | [Âmbito e propósito](/sbd-toe/sbd-manual/threat-modeling/addon/linddun-privacidade#âmbito-e-propósito); [Cap. 03 US-08](/sbd-toe/sbd-manual/threat-modeling/aplicacao-lifecycle#us-08---aplicação-linddun-quando-existir-tratamento-de-dados-pessoais--novo); `THR-003`; [Âmbito e propósito](/sbd-toe/sbd-manual/threat-modeling/addon/linddun-privacidade#âmbito-e-propósito) |
+| RGPD-35-1 | Art. 35.º, n.º 1 | Apoia evidência | [Âmbito e propósito](/sbd-toe/sbd-manual/threat-modeling/addon/linddun-privacidade#âmbito-e-propósito); [Cap. 03 US-08](/sbd-toe/sbd-manual/threat-modeling/aplicacao-lifecycle#us-08---aplicação-linddun-quando-existir-tratamento-de-dados-pessoais); `THR-003`; [Âmbito e propósito](/sbd-toe/sbd-manual/threat-modeling/addon/linddun-privacidade#âmbito-e-propósito) |
 | RGPD-35-7 | Art. 35.º, n.º 7 | Apoia evidência | [O método](/sbd-toe/sbd-manual/threat-modeling/addon/linddun-privacidade#o-método); `THR-002`; [O método](/sbd-toe/sbd-manual/threat-modeling/addon/linddun-privacidade#o-método) |
 | RGPD-35-11 | Art. 35.º, n.º 11 | Apoia evidência | [Política 08 §4.1](/sbd-toe/assets/policies/policy-threat-modeling#41-triggers-obrigatórios); `ARC-009`; `CLA-006` |
 | RGPD-39-1 | Art. 39.º, n.º 1 | Apoia evidência | [O método](/sbd-toe/sbd-manual/threat-modeling/addon/linddun-privacidade#o-método); [Política 32 §6](/sbd-toe/assets/policies/policy-irp#6-notificação-regulatória); [Responsabilidades Principais](/sbd-toe/sbd-manual/fundamentos/roles-responsabilidades/legal#responsabilidades-principais) |
@@ -451,8 +451,8 @@ Força «parcial» ou «lacuna»: o Manual não cobre, ou cobre só em parte, e 
 | RGPD-20-2 | Art. 20.º, n.º 2 | Parcial | `PRI-003` | A exportação em formato de leitura automática está prescrita (PRI-003); a transmissão directa entre responsáveis, quando tecnicamente possível, não está. |
 | RGPD-24-2 | Art. 24.º, n.º 2 | Parcial | [Política 18 §10.1](/sbd-toe/assets/policies/policy-gestao-segredos#101-princípio-de-minimização); [Política 29 §5](/sbd-toe/assets/policies/policy-logging-estruturado#5-proibições-absolutas-nos-logs) | Não existe política de proteção de dados entre as 39 políticas; há apenas a secção de dados pessoais em prompts de IA (Política 18 §10) e as proibições em logs (Política 29 §5). |
 | RGPD-34-2 | Art. 34.º, n.º 2 | Parcial | [Política 32 §7](/sbd-toe/assets/policies/policy-irp#7-comunicação-durante-o-incidente) | Exige comunicação honesta, mas não o conteúdo mínimo (natureza da violação em linguagem clara, contacto do EPD, consequências, medidas). |
-| RGPD-35-2 | Art. 35.º, n.º 2 | Parcial | [Cap. 03 US-08](/sbd-toe/sbd-manual/threat-modeling/aplicacao-lifecycle#us-08---aplicação-linddun-quando-existir-tratamento-de-dados-pessoais--novo); [Responsabilidades Principais](/sbd-toe/sbd-manual/fundamentos/roles-responsabilidades/legal#responsabilidades-principais) | Revisão pelo DPO só em L3 e sobre a análise LINDDUN, não sobre a AIPD. |
-| RGPD-38-1 | Art. 38.º, n.º 1 | Parcial | [Política 32 §4.1](/sbd-toe/assets/policies/policy-irp#41-triagem-t0----15-minutos-de-detecção); [Política 32 §6](/sbd-toe/assets/policies/policy-irp#6-notificação-regulatória); [Cap. 03 US-08](/sbd-toe/sbd-manual/threat-modeling/aplicacao-lifecycle#us-08---aplicação-linddun-quando-existir-tratamento-de-dados-pessoais--novo) | EPD envolvido em violações (≤ 1 h) e na revisão LINDDUN L3; não é envolvido em design, AIPD, escolha de subcontratantes ou exceções. |
+| RGPD-35-2 | Art. 35.º, n.º 2 | Parcial | [Cap. 03 US-08](/sbd-toe/sbd-manual/threat-modeling/aplicacao-lifecycle#us-08---aplicação-linddun-quando-existir-tratamento-de-dados-pessoais); [Responsabilidades Principais](/sbd-toe/sbd-manual/fundamentos/roles-responsabilidades/legal#responsabilidades-principais) | Revisão pelo DPO só em L3 e sobre a análise LINDDUN, não sobre a AIPD. |
+| RGPD-38-1 | Art. 38.º, n.º 1 | Parcial | [Política 32 §4.1](/sbd-toe/assets/policies/policy-irp#41-triagem-t0----15-minutos-de-detecção); [Política 32 §6](/sbd-toe/assets/policies/policy-irp#6-notificação-regulatória); [Cap. 03 US-08](/sbd-toe/sbd-manual/threat-modeling/aplicacao-lifecycle#us-08---aplicação-linddun-quando-existir-tratamento-de-dados-pessoais) | EPD envolvido em violações (≤ 1 h) e na revisão LINDDUN L3; não é envolvido em design, AIPD, escolha de subcontratantes ou exceções. |
 | RGPD-44 | Art. 44.º | Parcial | [Política 18 §10.3](/sbd-toe/assets/policies/policy-gestao-segredos#103-sub-processadores); [Política 33 §10.2](/sbd-toe/assets/policies/policy-contratacao-segura#102-localização-de-processamento) | Só na fatia de fornecedores de serviços de IA; hosting, SaaS e outros subcontratantes fora do EEE não têm regra de localização/transferência. |
 | RGPD-46-1 | Art. 46.º, n.º 1 a n.º 3 | Parcial | [Política 18 §10.3](/sbd-toe/assets/policies/policy-gestao-segredos#103-sub-processadores) | Exige SCC «ou outro mecanismo válido» apenas para fornecedores de IA; não trata avaliação de impacto da transferência nem medidas técnicas suplementares. |
 

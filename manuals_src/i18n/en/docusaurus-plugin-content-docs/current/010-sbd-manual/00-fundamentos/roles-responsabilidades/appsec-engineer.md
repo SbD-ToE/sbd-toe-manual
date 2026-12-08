@@ -8,16 +8,16 @@ sidebar_position: 5
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/00-fundamentos/roles-responsabilidades/appsec-engineer.md
-  source_sha256: a27d88aa8234d45f0f4125e4246ccb73d0b41572d95759f21d09d3e2ba950896
-  source_commit: 4f2546416206eca7f725f6aa11413bd5cbd8e8b8
-  target_sha256: eb32521d89e0ee2d9fd235032df0881fa5f3ae7490128c7a2f75906b4710e005
+  source_sha256: dcec89cc02c6dd9dbee36e3ec48112d9b280281295831c0f94db93713172ba01
+  source_commit: 37adfc9828a049bef2ed6ba6c3da02d82adfacb3
+  target_sha256: 33a40beaa20a774728b94e9abe557638825f76ead4f047b0fb5c4b2d86d907aa
   engine: claude-opus-5-5
-  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, audit_trail, avaliacao, chapter_role, cycle_iteration, framework_source_corpus, lifecycle_phase, mapping, provenance, risk_level, sbdtoe_sbd, slug_threat_modeling, traceability, trilho_formativo, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: abeb937c29bf97f98717dc68883846b85170bb5a4944c1d028c4af0accb5b180
-  translated_at: 2026-12-07T13:20:26Z
-  stamped_at: 2026-12-07T13:20:26Z
+  translated_at: 2026-12-08T12:44:19Z
+  stamped_at: 2026-12-08T12:44:19Z
   reviewed_by: null
 ---
 
@@ -25,8 +25,7 @@ translation:
 
 ## Overview {#visão-geral}
 
-AppSec is the **bridge between abstract standards and technical execution**.  
-It turns regulatory obligations into **concrete, auditable controls proportionate to risk**, ensuring that security is embedded across the complete lifecycle.
+The AppSec Engineer links standards to technical execution. They turn regulatory obligations into concrete, auditable controls proportionate to risk, and follow their application throughout the whole lifecycle.
 
 ### Key Responsibilities {#responsabilidades-principais}
 - Translate standards and regulations into technical requirements
@@ -35,7 +34,7 @@ It turns regulatory obligations into **concrete, auditable controls proportionat
 - Support audits and produce security evidence
 
 ### Organisational Context {#contexto-organizacional}
-They act as the **link between technical teams and governance**, ensuring the traceability required by **NIS2** and **DORA**. Without AppSec, security policies become detached from technical reality.
+They act as the link between technical teams and governance, ensuring the traceability required by NIS2 and DORA. Without AppSec, security policies become detached from technical reality.
 
 ## Regulatory Framework {#enquadramento-regulatório}
 
@@ -49,7 +48,7 @@ Essential for:
 ## Activities by Chapter {#atividades-por-capítulo}
 
 ### Ch. 01 - Application Classification {#cap-01---classificação-de-aplicações}
-Review the **criticality classification** whenever relevant technical changes occur or at a fixed cadence (L1 yearly, L2 half-yearly, L3 quarterly). Verify that expected threats are covered by the controls applied.
+Review the criticality classification whenever relevant technical changes occur or at a fixed cadence (L1 yearly, L2 half-yearly, L3 quarterly). Verify that expected threats are covered by the controls applied.
 
 **User Stories:**
 - [US-03: Review upon relevant change (event-based)](/sbd-toe/sbd-manual/classificacao-aplicacoes/aplicacao-lifecycle#us-03---revisão-por-alteração-relevante-event-based) - Keep the classification up to date
@@ -57,27 +56,27 @@ Review the **criticality classification** whenever relevant technical changes oc
 - [US-06: Threat mapping by risk level](/sbd-toe/sbd-manual/classificacao-aplicacoes/aplicacao-lifecycle#us-06---mapeamento-de-ameaças-por-nível-de-risco) - Validate the adequacy of controls
 
 ### Ch. 02 - Security Requirements {#cap-02---requisitos-de-segurança}
-Establish and maintain a **security requirements catalogue**, versioned and auditable throughout the SDLC.
+Establish and maintain a security requirements catalogue, versioned and auditable throughout the SDLC.
 
 **User Stories:**
 - [US-08: Project requirements catalogue (creation and maintenance)](/sbd-toe/sbd-manual/requisitos-seguranca/aplicacao-lifecycle#us-08---catálogo-de-requisitos-do-projeto-criação-e-manutenção) - Consistent and traceable application
 - [US-22: Assessment of cryptographic exposure](/sbd-toe/sbd-manual/requisitos-seguranca/aplicacao-lifecycle#us-22) - Record and transition plan when protection must hold beyond the horizon (`ENC-010`)
 
 ### Ch. 03 - Threat Modelling {#cap-03---threat-modeling}
-Document and **formally approve residual risks** identified in threat modelling, ensuring transparent and auditable decisions.
+Document and formally approve residual risks identified in threat modelling, ensuring transparent and auditable decisions.
 
 **User Stories:**
 - [US-04: Formal justification of accepted risk](/sbd-toe/sbd-manual/threat-modeling/aplicacao-lifecycle#us-04---justificação-formal-de-risco-aceite) - Transparent decisions
 
 ### Ch. 04 - Secure Architecture {#cap-04---arquitetura-segura}
-Review **architecture designs** to ensure compliance with established security patterns.
+Review architecture designs to ensure compliance with established security patterns.
 
 **User Stories:**
 - [US-03: Formal review of the architectural design](/sbd-toe/sbd-manual/arquitetura-segura/aplicacao-lifecycle#us-03---revisão-formal-do-design-arquitetural) - Validate technical compliance
 - [US-20: Knowledge sources and memory of an agent](/sbd-toe/sbd-manual/arquitetura-segura/aplicacao-lifecycle#us-20) - Knowledge sources and memory of agents in the *threat model* and in the *eval suite* (with Software Architects)
 
 ### Ch. 05 - Dependencies and SBOM {#cap-05---dependências-e-sbom}
-Run **automatic SCA in pipelines** and formalise CVE exceptions with explicit governance. Audit manually copied libraries.
+Run automatic SCA in pipelines and formalise CVE exceptions with explicit governance. Audit manually copied libraries.
 
 **User Stories:**
 - [US-03: Automatic SCA with gates](/sbd-toe/sbd-manual/dependencias-sbom-sca/aplicacao-lifecycle#us-03---sca-automático-com-gates) - Detect CVEs before production
@@ -85,7 +84,7 @@ Run **automatic SCA in pipelines** and formalise CVE exceptions with explicit go
 - [US-09: Periodic Audit of Manually Copied Libraries](/sbd-toe/sbd-manual/dependencias-sbom-sca/aplicacao-lifecycle#us-09---auditoria-periódica-de-bibliotecas-copiadas-manualmente) - Blocking in CI/CD
 
 ### Ch. 06 - Secure Development {#cap-06---desenvolvimento-seguro}
-Validate external dependencies, record technical exceptions, **review guidelines** quarterly, define L1-L3 validation profiles, detect dangerous patterns automatically.
+Validate external dependencies, record technical exceptions, review guidelines quarterly, define L1-L3 validation profiles, detect dangerous patterns automatically.
 
 **User Stories:**
 - [US-03: Dependency Management in Code](/sbd-toe/sbd-manual/desenvolvimento-seguro/aplicacao-lifecycle#us-03---gestão-de-dependências-no-código) - Reduce supply chain risk
@@ -95,7 +94,7 @@ Validate external dependencies, record technical exceptions, **review guidelines
 - [US-13: Validation of Dangerous Patterns and Anti-patterns](/sbd-toe/sbd-manual/desenvolvimento-seguro/aplicacao-lifecycle#us-13---validação-de-padrões-perigosos-e-anti-patterns) - Blocking with educational feedback
 
 ### Ch. 07 - Secure CI/CD {#cap-07---cicd-seguro}
-Apply **distinct gates per L1-L3** and ensure container/SBOM scanners in pipelines. Run DAST in staging.
+Apply distinct gates per L1-L3 and ensure container/SBOM scanners in pipelines. Run DAST in staging.
 
 **User Stories:**
 - [US-07: Gates by risk (signal/decision separation)](/sbd-toe/sbd-manual/cicd-seguro/aplicacao-lifecycle#us-07---gates-por-risco-separação-sinaldecisão) - Proportionate security
@@ -104,7 +103,7 @@ Apply **distinct gates per L1-L3** and ensure container/SBOM scanners in pipelin
 - [US-24: Agent that changes the pipeline or its own *guardrails*](/sbd-toe/sbd-manual/cicd-seguro/aplicacao-lifecycle#us-24) - Sensitive class: human review; agent without direct write access
 
 ### Ch. 08 - IaC and Infrastructure {#cap-08---iac-e-infraestrutura}
-Govern **IaC modules from trusted origins**, apply automatic policy enforcement, audit drift periodically.
+Govern IaC modules from trusted origins, apply automatic policy enforcement, audit drift periodically.
 
 **User Stories:**
 - [US-04: Governance and trusted origin of modules](/sbd-toe/sbd-manual/iac-infraestrutura/aplicacao-lifecycle#us-04---governança-e-origem-confiável-de-módulos) - Reduce supply chain risk
@@ -112,14 +111,14 @@ Govern **IaC modules from trusted origins**, apply automatic policy enforcement,
 - [US-11: Detection and correction of drift](/sbd-toe/sbd-manual/iac-infraestrutura/aplicacao-lifecycle#us-11---deteção-e-correção-de-drift) - IaC vs infrastructure coherence
 
 ### Ch. 09 - Containers and Images {#cap-09---containers-e-imagens}
-Digitally sign **all images** with verifiable provenance. Monitor container behaviour at runtime.
+Digitally sign all images with verifiable provenance. Monitor container behaviour at runtime.
 
 **User Stories:**
-- [US-03: Signing and provenance verification of images with Cosign and Rekor](/sbd-toe/sbd-manual/containers-imagens/aplicacao-lifecycle#us-03---assinatura-e-verificação-de-proveniência-de-imagens-com-cosign-e-rekor) - Integrity and origin
+- [US-03: Signing and provenance verification of images](/sbd-toe/sbd-manual/containers-imagens/aplicacao-lifecycle#us-03---assinatura-e-verificação-de-proveniência-de-imagens-com-cosign-e-rekor) - Integrity and origin
 - [US-05: Runtime Monitoring and Incident Response](/sbd-toe/sbd-manual/containers-imagens/aplicacao-lifecycle#us-05---monitorização-e-resposta-a-incidentes-em-runtime) - Detection of suspicious events
 
 ### Ch. 10 - Security Testing {#cap-10---testes-de-segurança}
-Define a **testing strategy per application** proportionate to risk. Centralise findings on a unified platform and automate delivery to the teams.
+Define a testing strategy per application proportionate to risk. Centralise findings on a unified platform and automate delivery to the teams.
 
 **User Stories:**
 - [US-01: Formal testing strategy per application](/sbd-toe/sbd-manual/testes-seguranca/aplicacao-lifecycle#us-01---estratégia-formal-de-testes-por-aplicação) - Coverage proportionate to risk
@@ -128,14 +127,14 @@ Define a **testing strategy per application** proportionate to risk. Centralise 
 - [US-23: Confirming detection during security testing](/sbd-toe/sbd-manual/testes-seguranca/aplicacao-lifecycle#us-23---confirmar-a-deteção-durante-os-testes-de-segurança) - Detection report with SecOps
 
 ### Ch. 11 - Secure Deployment {#cap-11---deploy-seguro}
-Define **automatic gates and thresholds** for deployment. Run technical validation with conditional gates by risk.
+Define automatic gates and thresholds for deployment. Run technical validation with conditional gates by risk.
 
 **User Stories:**
 - [US-03: Approval gates in deployment](/sbd-toe/sbd-manual/deploy-seguro/aplicacao-lifecycle#us-03---gates-de-aprovação-no-deploy) - Block insecure releases
 - [US-11: Pre-deployment technical validations with conditional gates](/sbd-toe/sbd-manual/deploy-seguro/aplicacao-lifecycle#us-11---validações-técnicas-pré-deploy-com-gates-condicionais) - Proportionate technical validation
 
 ### Ch. 12 - Monitoring and Operations {#cap-12---monitorização-e-operações}
-Define **critical security events and metrics**. Classify monitoring domains, correlate multi-source events, tune alerts, apply controls proportionate to risk.
+Define critical security events and metrics. Classify monitoring domains, correlate multi-source events, tune alerts, apply controls proportionate to risk.
 
 **User Stories:**
 - [US-02: Definition of critical events and metrics](/sbd-toe/sbd-manual/monitorizacao-operacoes/aplicacao-lifecycle#us-02---definição-de-eventos-e-métricas-críticas) - Coverage of relevant risks
@@ -145,7 +144,7 @@ Define **critical security events and metrics**. Classify monitoring domains, co
 - [US-11: Proportionality of Controls by Risk (L1–L3) and Domains](/sbd-toe/sbd-manual/monitorizacao-operacoes/aplicacao-lifecycle#us-11---proporcionalidade-de-controlos-por-risco-l1l3-e-domínios) - Balance cost and coverage
 
 ### Ch. 13 - Training and Onboarding {#cap-13---formação-e-onboarding}
-Provide **continuous training per profile**, run code clinics, keep training tracks up to date, apply training proportionate to risk, implement validation quizzes, define the DoD per format.
+Provide continuous training per profile, run code clinics, keep training tracks up to date, apply training proportionate to risk, implement validation quizzes, define the DoD per format.
 
 **User Stories:**
 - [US-02: Continuous training per profile](/sbd-toe/sbd-manual/formacao-onboarding/aplicacao-lifecycle#us-02---formação-contínua-por-perfil) - Kept current with recent practices
@@ -156,7 +155,7 @@ Provide **continuous training per profile**, run code clinics, keep training tra
 - [US-15: Delivery Formats and DoD per Format](/sbd-toe/sbd-manual/formacao-onboarding/aplicacao-lifecycle#us-15---formatos-de-entrega-e-dod-por-formato) - Consistency and quality
 
 ### Ch. 14 - Governance and Contracting {#cap-14---governança-e-contratação}
-Aggregate practices in an **organisational dashboard**, review exceptions periodically, maintain the compliance repository, run periodic validation, formalise governance with delegated authority levels, maintain the centralised checklist, monitor suppliers.
+Aggregate practices in an organisational dashboard, review exceptions periodically, maintain the compliance repository, run periodic validation, formalise governance with delegated authority levels, maintain the centralised checklist, monitor suppliers.
 
 **User Stories:**
 - [US-04: Organisational traceability](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-04---rastreabilidade-organizacional) - Visibility and measurement

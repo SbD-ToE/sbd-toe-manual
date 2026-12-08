@@ -13,7 +13,7 @@ sidebar_position: 35
 
 Esta política define os requisitos para a **definição, recolha, análise e reporte de indicadores-chave de desempenho (KPIs) do programa de governação de segurança** da organização.
 
-Um programa de segurança sem métricas é um programa sem feedback loop - não é possível determinar se está a funcionar, se está a melhorar ou se os recursos estão a ser aplicados nos problemas certos. KPIs de governação de segurança transformam actividade técnica em evidência de desempenho: permitem à gestão executiva tomar decisões estratégicas fundamentadas, identificar desvios sistémicos antes de se tornarem incidentes, e demonstrar maturidade a reguladores e auditores. Métricas mal definidas ou recolhidas sem rigor são tão prejudiciais quanto a ausência de métricas - criam confiança falsa e desviam atenção dos riscos reais.
+Sem métricas, não é possível saber se um programa de segurança funciona, se melhora ou se os recursos estão aplicados nos problemas certos. Os KPIs de governação de segurança convertem a actividade técnica em evidência de desempenho, o que permite à gestão executiva tomar decisões estratégicas fundamentadas, identificar desvios sistémicos antes de se tornarem incidentes, e demonstrar maturidade a reguladores e auditores. Métricas mal definidas ou recolhidas sem rigor criam uma confiança infundada e desviam a atenção dos riscos reais.
 
 O objetivo desta política é garantir que:
 
@@ -37,14 +37,14 @@ O objetivo desta política é garantir que:
 
 ## 3. Categorias de KPIs {#3-categorias-de-kpis}
 
-Os KPIs de governação de segurança devem cobrir as seguintes categorias:
+Os KPIs de governação de segurança devem cobrir as seguintes categorias. As metas que não remetem para um KPI de capítulo ou para outra política são escolha do Manual.
 
 ### 3.1 Conformidade e rastreabilidade {#31-conformidade-e-rastreabilidade}
 
 | KPI | Descrição | Target |
 |---|---|---|
 | % de aplicações com repositório de conformidade actualizado | Aplicações com repositório válido (última revisão dentro do período) | > 90% |
-| % de aplicações L2/L3 com Security Champion designado | Aplicações com owner formal e formação concluída | 100% |
+| % de aplicações L3 com Security Champion designado | Aplicações com Security Champion formal e formação concluída (`TRN-008`); em L2, meta de adopção | 100% em L3 |
 | % de capítulos SbD-ToE com conformidade verificada por aplicação | Cobertura média dos capítulos aplicáveis | > 80% |
 | % de excepções activas dentro do TTL | Excepções não expiradas como proporção do total activo | > 95% |
 | % de excepções resolvidas dentro do prazo | Excepções com remediação concluída no prazo aprovado | > 70% |
@@ -63,9 +63,10 @@ Os KPIs de governação de segurança devem cobrir as seguintes categorias:
 | KPI | Descrição | Target |
 |---|---|---|
 | % de alertas P1/P2 respondidos dentro do SLA | Conformidade com SLAs da política de gestão de alertas | > 95% |
-| Taxa de verdadeiros positivos (alertas P1/P2) | % de alertas P1/P2 que correspondem a incidentes reais | > 70% |
+| Taxa de verdadeiros positivos (alertas P1/P2) | % de alertas P1/P2 que correspondem a incidentes reais | > 70% (escolha do Manual), como na Política 31 §6.1 |
+| Taxa de falsos positivos (todos os alertas) | % de alertas que são ruído, sobre todos os alertas | Conforme o KPI `OPS-K05` por nível (≤ 50% em L1, ≤ 30% em L2, ≤ 15% em L3) |
 | Número de incidentes de segurança por período | Tendência de ocorrências | Trend descendente ou estável |
-| Tempo médio de detecção (MTTD) | Tempo entre início do incidente e detecção | Referência interna por tipo |
+| Tempo médio de detecção (MTTD) | Tempo entre início do incidente e detecção | ≤ 24 h (L1), ≤ 4 h (L2), ≤ 30 min (L3) (`OPS-K03`) |
 | Tempo médio de resposta a incidentes (MTTR, OPS-K04) | Tempo entre o alerta e o início da acção de mitigação | ≤ 8 h (L1), ≤ 4 h (L2), ≤ 1 h (L3) |
 | % de incidentes com post-mortem realizado no prazo | Post-mortems concluídos em ≤ 5 dias úteis após resolução | 100% para P1; > 80% para P2 |
 
@@ -103,7 +104,7 @@ Os KPIs de governação de segurança devem cobrir as seguintes categorias:
 |---|---|---|
 | Conformidade e rastreabilidade | Repositórios de conformidade; ferramenta GRC; registos de owners | GRC / AppSec |
 | Remediação | DefectDojo ou plataforma centralizada de findings; tickets | AppSec / DevOps |
-| Operações e incidentes | SIEM; plataforma de on-call (PagerDuty/OpsGenie); registos de IRP | SOC / GRC |
+| Operações e incidentes | SIEM; plataforma de on-call (por exemplo, PagerDuty ou OpsGenie); registos de IRP | SOC / GRC |
 | Pipeline e desenvolvimento | Plataforma CI/CD; registos de pipeline; artefactos assinados | DevOps / AppSec |
 | Fornecedores | Registos de contratos; resultados de due diligence; onboarding | GRC / Procurement |
 | Formação | LMS; registos de conclusão; quiz scores | GRC / RH |
@@ -115,7 +116,7 @@ Os KPIs de governação de segurança devem cobrir as seguintes categorias:
 | Actividade | L1 | L2 | L3 |
 |---|---|---|---|
 | Recolha automática de métricas | Não aplicável | Recomendado (mensal) | Obrigatório (contínuo + mensal consolidado) |
-| Dashboard actualizado | Não aplicável | Mensal | Contínuo |
+| Dashboard actualizado | Não aplicável | Recomendado (mensal) | Contínuo |
 | Relatório para Tech Lead / AppSec | Não aplicável | Mensal | Mensal |
 | Relatório para CISO / Gestão Executiva | Anual | Semestral | Trimestral |
 | Relatório para Auditoria | Anual | Anual | Semestral (ou sob solicitação) |
@@ -139,7 +140,7 @@ Determinados desvios nos KPIs devem activar acções correctivas imediatas, inde
 
 ## 7. Avaliação de maturidade {#7-avaliação-de-maturidade}
 
-Além dos KPIs operacionais, a organização deve avaliar periodicamente o nível de maturidade do programa de segurança com referência a frameworks reconhecidos:
+Além dos KPIs operacionais, a organização deve avaliar periodicamente o nível de maturidade do programa de segurança com referência a frameworks reconhecidos. A avaliação é obrigatória para a organização que tem aplicações L3 e recomendada nas restantes, na cadência da tabela:
 
 | Framework | Dimensões avaliadas | Cadência |
 |---|---|---|
@@ -155,7 +156,7 @@ O resultado da avaliação de maturidade deve:
 - Ser apresentado à gestão executiva como parte do relatório anual de segurança
 
 :::note
-A avaliação de maturidade não substitui os KPIs operacionais - são perspectivas complementares. Os KPIs medem desempenho corrente; a avaliação de maturidade mede a capacidade instalada para manter esse desempenho ao longo do tempo.
+A avaliação de maturidade e os KPIs operacionais são perspectivas complementares. Os KPIs medem desempenho corrente; a avaliação de maturidade mede a capacidade instalada para manter esse desempenho ao longo do tempo.
 :::
 
 ---
@@ -185,7 +186,7 @@ A avaliação de maturidade não substitui os KPIs operacionais - são perspecti
 
 ## 10. Revisão e auditoria desta política {#10-revisão-e-auditoria-desta-política}
 
-Esta política deve ser **revista anualmente** ou após qualquer um dos seguintes eventos:
+Esta política deve ser revista anualmente ou após qualquer um dos seguintes eventos:
 
 - Alteração significativa do programa de segurança que torne os KPIs actuais inadequados
 - Resultado de avaliação de maturidade que identifique lacunas nos KPIs definidos
@@ -204,6 +205,6 @@ Esta política deve ser **revista anualmente** ou após qualquer um dos seguinte
 | OWASP SAMM v2 | Software Assurance Maturity Model - framework de maturidade |
 | NIST SSDF (SP 800-218) | Secure Software Development Framework - práticas e maturidade |
 | BSIMM | Building Security In Maturity Model - benchmark de indústria |
-| ISO/IEC 27001 - A.18 | Compliance; security reviews and audits |
+| ISO/IEC 27001:2022 - A.5.31–A.5.36 | Compliance; security reviews and audits |
 | DORA - Art. 6, 17 | ICT risk management and reporting requirements |
 | NIS2 - Art. 21 | Security measures and governance obligations |

@@ -7,16 +7,16 @@ tags: [formacao, terceiros, quiz, validacao, onboarding, contratados, segurança
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/13-formacao-onboarding/addon/22-template-quiz-terceiros.md
-  source_sha256: 19cf82e1b740cd558fb450a8f5ccfdb7acddd1cf5a11aa32d04cb820f716fe87
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
-  target_sha256: da9cc081bed465839b192e4575a11be9ddf150cef325dfda349f13813ed7f205
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
+  source_sha256: ba1608c5643bb7c5892eb98632ab5519c9332729f3c46f73b53355c41ceb86df
+  source_commit: fe2447ea8fa84456ab35d12f124cbe42d55a1d0a
+  target_sha256: 260db035000aa1021806f8602a0702b7ed963ca50f4c071eb9e36792b874f907
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [chapter_role, papel_suporte, validation_evaluation]
   glossary_sha256: edf732e059ccc796c6bba209e0644e6ecf4e575fd9be139616030058fdb2a625
-  translated_at: 2026-09-26T11:44:26Z
-  stamped_at: 2026-09-26T18:36:03Z
+  translated_at: 2026-12-08T12:48:11Z
+  stamped_at: 2026-12-08T12:48:11Z
   reviewed_by: null
 ---
 
@@ -25,7 +25,7 @@ translation:
 
 This questionnaire is intended to validate whether third parties (suppliers, contractors or external teams) **have understood the minimum mandatory content** before receiving technical permissions.
 
-> 📌 A minimum score of 80% and a formal record of the results are recommended.
+> 📌 Minimum score of 80%, mandatory at L2/L3 and recommended at L1 ([Policy 33 §5.1](/sbd-toe/assets/policies/policy-contratacao-segura#51-processo-de-onboarding)), with a formal record of the results.
 
 ---
 
@@ -89,4 +89,4 @@ This questionnaire is intended to validate whether third parties (suppliers, con
 - It is recommended to keep the record per project or contract, with the date and the internal owner
 - The training may be repeated in the event of failure or after contract renewal
 
-> 💡 This quiz is an integral part of the formal third-party onboarding process. It may be adjusted by role or level of access, always keeping the basic validation principles.
+> This quiz is part of the formal third-party onboarding process and may be adjusted by role or level of access, keeping the basic validation principles.

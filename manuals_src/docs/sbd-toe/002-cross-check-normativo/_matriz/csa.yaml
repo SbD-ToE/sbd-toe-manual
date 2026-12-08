@@ -1405,7 +1405,7 @@ itens:
     ficheiro: 020-assets/policies/12_policy-excecoes-cve.md
     ancora: 51-etapas-obrigatórias
     citacao:
-      pt: Análise de impacto e exploitabilidade | Developer + AppSec Engineer | Justificação técnica documentada
+      pt: Análise de impacto e explorabilidade | Developer + AppSec Engineer | Justificação técnica documentada
       en: Impact and exploitability analysis | Developer + AppSec Engineer | Documented technical justification
   - tipo: politica
     rotulo:
@@ -1943,7 +1943,7 @@ itens:
     ficheiro: 020-assets/policies/12_policy-excecoes-cve.md
     ancora: 51-etapas-obrigatórias
     citacao:
-      pt: Análise de impacto e exploitabilidade | Developer + AppSec Engineer | Justificação técnica documentada
+      pt: Análise de impacto e explorabilidade | Developer + AppSec Engineer | Justificação técnica documentada
       en: Impact and exploitability analysis | Developer + AppSec Engineer | Documented technical justification
   - tipo: politica
     rotulo:
@@ -2117,7 +2117,7 @@ itens:
     ficheiro: 020-assets/policies/12_policy-excecoes-cve.md
     ancora: 51-etapas-obrigatórias
     citacao:
-      pt: Análise de impacto e exploitabilidade | Developer + AppSec Engineer | Justificação técnica documentada
+      pt: Análise de impacto e explorabilidade | Developer + AppSec Engineer | Justificação técnica documentada
       en: Impact and exploitability analysis | Developer + AppSec Engineer | Documented technical justification
   falta: null
   razao_fora_de_ambito: null
@@ -2214,7 +2214,7 @@ itens:
     ficheiro: 020-assets/policies/12_policy-excecoes-cve.md
     ancora: 51-etapas-obrigatórias
     citacao:
-      pt: Análise de impacto e exploitabilidade | Developer + AppSec Engineer | Justificação técnica documentada
+      pt: Análise de impacto e explorabilidade | Developer + AppSec Engineer | Justificação técnica documentada
       en: Impact and exploitability analysis | Developer + AppSec Engineer | Documented technical justification
   - tipo: politica
     rotulo:
@@ -2253,7 +2253,7 @@ itens:
     ficheiro: 020-assets/policies/12_policy-excecoes-cve.md
     ancora: 51-etapas-obrigatórias
     citacao:
-      pt: Análise de impacto e exploitabilidade | Developer + AppSec Engineer | Justificação técnica documentada
+      pt: Análise de impacto e explorabilidade | Developer + AppSec Engineer | Justificação técnica documentada
       en: Impact and exploitability analysis | Developer + AppSec Engineer | Documented technical justification
   - tipo: politica
     rotulo:
@@ -2262,8 +2262,8 @@ itens:
     ficheiro: 020-assets/policies/12_policy-excecoes-cve.md
     ancora: 4-tipos-de-exceção
     citacao:
-      pt: CVE exploitável mas risco mitigado por controlo compensatório
-      en: Exploitable CVE but risk mitigated by a compensating control
+      pt: CVE explorável, mas com risco mitigado por controlo compensatório
+      en: Exploitable CVE, but with the risk mitigated by a compensating control
   - tipo: pagina
     rotulo:
       pt: Integração na priorização de remediação

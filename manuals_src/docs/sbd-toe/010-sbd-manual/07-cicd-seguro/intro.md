@@ -19,24 +19,21 @@ Os capítulos operacionais implementam o SbD-ToE em contextos técnicos específ
 
 # CI/CD Seguro
 
-Os pipelines de **integração e entrega contínua (CI/CD)** são hoje a **espinha dorsal da engenharia de software**.  
-Através deles flui código, são construídos artefactos, aplicadas validações e finalmente promovidas versões a produção.  
-Se um pipeline for comprometido, o impacto é devastador: **todas as aplicações e serviços que dele dependem herdam esse risco**.
+Os pipelines de integração e entrega contínua (CI/CD) são o caminho por onde passa o código, onde se constroem os artefactos e se aplicam as validações, e por onde as versões são promovidas a produção. Se um pipeline for comprometido, todas as aplicações e serviços que dele dependem herdam esse risco.
 
-Este capítulo parte de uma constatação inequívoca: **a segurança do pipeline é a segurança do produto**.  
-Não basta proteger o código-fonte ou o runtime da aplicação - é o pipeline que garante que tudo o resto chega a produção de forma íntegra, auditável e confiável.
+Por isso, a segurança do pipeline faz parte da segurança do produto: proteger o código-fonte e o runtime da aplicação não chega, porque é o pipeline que leva o resto a produção, e tem de o fazer de forma íntegra e auditável.
 
-Por isso, o SbD-ToE estabelece aqui um corpo prescritivo para pipelines: **como devem ser concebidos, governados e auditados para resistirem a ataques, prevenirem falhas e suportarem a confiança organizacional**.
+O SbD-ToE estabelece aqui um corpo prescritivo para pipelines: como devem ser concebidos, governados e auditados para resistirem a ataques e prevenirem falhas.
 
-> **Nota canónica (processo moderno).**  
+> **Nota canónica.**  
 > Um pipeline pode automatizar execução e produzir sinais (resultados, scores, recomendações), mas não substitui decisão humana em ações irreversíveis (promoção, deploy, bypass de gate). Com apetite AP3 declarado e a sua preparação, a decisão humana numa promoção ou num deploy que o *rollback* automático testado desfaz é a aprovação dos critérios ao abrigo dos quais a pipeline promove; o bypass de gate e o irreversível de facto ficam sempre humanos ([«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite)).  
-> Do mesmo modo, **outputs plausíveis não substituem evidência empírica**: evidência significa execução observável (logs, *run ids*, *exit codes*, artefactos) e rastreabilidade verificável.
+> Do mesmo modo, um output plausível não é evidência empírica: evidência significa execução observável (logs, *run ids*, *exit codes*, artefactos) e rastreabilidade verificável.
 
 ---
 
 ## 🧭 O que cobre tecnicamente {#-o-que-cobre-tecnicamente}
 
-A segurança de CI/CD abrange um conjunto vasto de domínios técnicos e organizacionais:
+A segurança de CI/CD abrange domínios técnicos e organizacionais:
 
 - **Definição e versionamento de pipelines** (YAML, scripts, templates)  
 - **Ambientes de execução**: runners, agentes e containers de build  
@@ -55,8 +52,8 @@ Para que os pipelines CI/CD sejam confiáveis e auditáveis, a organização dev
 
 1. **Endurecer e isolar runners** por projeto, aplicação ou nível de risco.  
 2. **Integrar scanners automáticos** em fases proporcionais ao impacto esperado, garantindo que os resultados correspondem a execução real e observável.  
-3. **Proibir segredos estáticos** e substituir por OIDC, tokens de curta duração e logs mascarados.  
-4. **Assinar e registar proveniência** de todos os artefactos e releases, com validação obrigatória antes de promoção.  
+3. **Proibir segredos estáticos** no código e no pipeline, com injeção a partir de cofre ou de variáveis protegidas da plataforma (`CIC-003`) e logs mascarados; OIDC e tokens de curta duração por nível, conforme a Política 18.  
+4. **Verificar a integridade e registar a proveniência** dos artefactos e releases antes da promoção: hash verificado em L1, assinatura obrigatória a partir de L2 (Política 17 §4.2).  
 5. **Impor gates de promoção** configurados por classificação de risco (L1, L2, L3), mantendo separação explícita entre *sinal automático* e *decisão de promoção*.  
 6. **Registar exceções** de forma formal, temporária e auditável, com dono, prazo e compensações definidas.  
 7. **Garantir rastreabilidade completa** para suportar auditorias e resposta a incidentes (commit → execução do pipeline → artefacto → release).  
@@ -69,20 +66,19 @@ Para que os pipelines CI/CD sejam confiáveis e auditáveis, a organização dev
 Os mecanismos técnicos que permitem implementar estas práticas incluem:
 
 - Versionamento de pipelines em repositórios Git com revisão por PR  
-- Uso de runners **ephemerais, não privilegiados e segregados**  
-- Integração de ferramentas como `semgrep`, `trivy`, `cosign`, `scorecard` e scanners de IaC/containers  
-- Configuração de **OIDC e TTL curto** para segredos, eliminando chaves *long-lived*  
-- Assinatura automática de artefactos e proveniência conforme **SLSA**  
+- Uso de runners efémeros, não privilegiados e segregados  
+- Integração de scanners de código, de dependências, de IaC e de containers, e de ferramentas de assinatura de artefactos  
+- Configuração de OIDC e TTL curto para segredos, eliminando chaves *long-lived*  
+- Assinatura automática de artefactos e proveniência conforme SLSA  
 - Retenção estruturada de logs, metadados e correlações commit→pipeline→release  
-- Registo controlado da **configuração efetiva de execução** (sem dados sensíveis), suportando reprodutibilidade e auditoria  
+- Registo controlado da configuração efetiva de execução (sem dados sensíveis), suportando reprodutibilidade e auditoria  
 - Controlo de logging e *debug* (ativação temporária e auditável), prevenindo exposição de segredos, dados sensíveis ou propriedade intelectual
 
 ---
 
 ## 📆 Quando aplicar {#-quando-aplicar}
 
-A disciplina de CI/CD Seguro não se ativa pontualmente: acompanha toda a vida do projeto.  
-Deve ser aplicada:
+A disciplina de CI/CD Seguro acompanha toda a vida do projeto e deve ser aplicada:
 
 - **Desde o arranque de um novo pipeline**, mesmo em MVPs  
 - **Sempre que há promoção de releases** para ambientes superiores (em particular quando a ação é irreversível)  
@@ -94,7 +90,7 @@ Deve ser aplicada:
 
 ## 👥 Quem está envolvido {#-quem-está-envolvido}
 
-A segurança de CI/CD depende de papéis distintos, mas complementares:
+A segurança de CI/CD depende de papéis complementares:
 
 | Papel/Função              | Contributo principal |
 |---------------------------|----------------------|
@@ -120,10 +116,10 @@ A segurança de CI/CD depende de papéis distintos, mas complementares:
 |---------------------------------|-------------|-----------|-----------------|
 | [Política de CI/CD Seguro](/sbd-toe/assets/policies/policy-cicd-seguro)        | Sim         | Todos os projetos | Revisão por PR, runners seguros, scanners obrigatórios, gestão de segredos, assinatura/proveniência |
 | [Política de Gestão de Segredos](/sbd-toe/assets/policies/policy-gestao-segredos)  | Sim         | DevOps / SRE, AppSec Engineer | OIDC/TTL curto, proibição de segredos estáticos, rotação periódica |
-| [Política de Rastreabilidade](/sbd-toe/assets/policies/policy-rastreabilidade)     | Recomendado | GRC / Compliance, Auditores | Logs correlacionados commit→pipeline→release, retenção mínima, export imutável |
-| [Política de Gestão de Exceções CI/CD](/sbd-toe/assets/policies/policy-gestao-excecoes)      | Sim         | AppSec Engineer, GRC / Compliance | Registo formal, aprovações, prazo e compensações |
-| [Política de Aplicação Proporcional por Risco](/sbd-toe/assets/policies/policy-classificacao-risco) | ⚠️ Opcional | Organizações com classificação formal | Mapeamento entre nível de risco e controlos mínimos exigidos no pipeline |
+| [Política de Rastreabilidade e Auditoria](/sbd-toe/assets/policies/policy-rastreabilidade)     | Sim         | GRC / Compliance, Auditores | Logs correlacionados commit→pipeline→release, retenção mínima, export imutável |
+| [Política de Gestão de Exceções de Segurança](/sbd-toe/assets/policies/policy-gestao-excecoes)      | Sim         | AppSec Engineer, GRC / Compliance | Registo formal, aprovações, prazo e compensações |
+| [Política de Classificação de Risco Aplicacional](/sbd-toe/assets/policies/policy-classificacao-risco) | Sim         | Todas as aplicações classificadas (`CLA-001`) | Mapeamento entre nível de risco e controlos mínimos exigidos no pipeline |
 
-As políticas organizacionais relevantes encontram-se descritas no **Anexo de Políticas do Manual**, incluindo: CI/CD Seguro, Gestão de Segredos, Rastreabilidade e Exceções.
+As políticas organizacionais relevantes encontram-se descritas no Anexo de Políticas do Manual, incluindo: CI/CD Seguro, Gestão de Segredos, Rastreabilidade e Exceções.
 
 ---

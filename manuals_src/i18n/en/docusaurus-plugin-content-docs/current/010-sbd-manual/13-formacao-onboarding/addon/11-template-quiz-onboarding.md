@@ -6,16 +6,16 @@ tags: [onboarding, quiz, validacao, conhecimento, rastreabilidade]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/13-formacao-onboarding/addon/11-template-quiz-onboarding.md
-  source_sha256: 1af5b766197dc70a18c7bd58ab42b13e89a71356639f40f29b458c4cfcae5361
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
-  target_sha256: 1f64f437aab22ceda69dfeeac72abc801ecb80282275863adb337b42089e9318
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
-  glossary_keys: [audit_trail, chapter_role, framework_source_corpus, practitioner_manual, risk_level, sbdtoe_sbd, traceability, trilho_formativo, validation_evaluation]
-  glossary_sha256: 364cafcf4bcc67fc2319f72a0aa809f33a59b288d819979b751a3d50571448a8
-  translated_at: 2026-09-26T11:44:22Z
-  stamped_at: 2026-09-26T18:35:59Z
+  source_sha256: 1a2f63aaf2ccfdddbe436e596d261d57ea864b78cccf85bb3e38124008da6a1b
+  source_commit: fe2447ea8fa84456ab35d12f124cbe42d55a1d0a
+  target_sha256: 6418aa18b920ee30137bf146e5900a9337d57fd9926f81e228b8fc39fccbc2f7
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
+  glossary_keys: [audit_trail, chapter_role, framework_source_corpus, practitioner_manual, risk_level, sbdtoe_sbd, trilho_formativo, validation_evaluation]
+  glossary_sha256: 566215ac02ab72f9cadb7dbc95d021a3b6c0511d03e5e5a7803726c8bbb81eaf
+  translated_at: 2026-12-08T12:48:07Z
+  stamped_at: 2026-12-08T12:48:07Z
   reviewed_by: null
 ---
 
@@ -86,10 +86,10 @@ It may be adapted by profile, risk level or chapter of the SbD-ToE Manual, and i
 
 | Document                     | Relevance                                      |
 |-------------------------------|-------------------------------------------------|
-| `03-checklist-onboarding.md`  | Checklist in which this quiz may be referenced |
-| `trilho-formativo.md`         | Indicates when and for whom to apply the quiz       |
-| `90-catalogo-formativo.md`    | Lists the topics that must be covered         |
+| [Technical Onboarding Checklist](/sbd-toe/sbd-manual/formacao-onboarding/addon/checklist-onboarding) | Checklist in which this quiz may be referenced |
+| [Training Track by Risk Level](/sbd-toe/sbd-manual/formacao-onboarding/addon/trilho-formativo) | Indicates when and for whom to apply the quiz |
+| [Training Catalogue by Technical Profile](/sbd-toe/sbd-manual/formacao-onboarding/addon/catalogo-formativo) | Lists the topics that must be covered |
 
 ---
 
-> 🎯 This template may be duplicated and adapted by chapter, role or criticality - ensuring traceability and alignment with the SbD-ToE Manual.
+> This template may be duplicated and adapted by chapter, role or criticality.

@@ -6,16 +6,16 @@ tags: [formacao, terceiros, fornecedores, plano, acesso seguro]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/13-formacao-onboarding/addon/21-plano-formacao-terceiros.md
-  source_sha256: 592fa55f85407002c9f5d44d833d3c1e372deed00fa69ee6347e538ef7219491
-  source_commit: 5c1e6ce0b18b152b962eda73d12db974f911df6e
-  target_sha256: b4b99bc24f95779ae8ced1d55bb1c78bb5bddf629615e4fabc6797d8c227a059
-  engine: claude-fable-5-2
-  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  source_sha256: 670737a4860440e09088d2545eeed380a43f7de4784045afd35540a62379d6bc
+  source_commit: fe2447ea8fa84456ab35d12f124cbe42d55a1d0a
+  target_sha256: 17b4129e810eb10803b1d88f19f59f57f79dc4c0f69a92230df55869756d27ae
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
-  glossary_keys: [capacitacao, esquema_regime, schema, traceability, trilho_formativo, validation_evaluation]
-  glossary_sha256: d2b99529d8a5b070828bc574c361a7dd646210fdbdad29b4777b2aa83a470687
-  translated_at: 2026-12-06T11:30:42Z
-  stamped_at: 2026-12-06T11:30:42Z
+  glossary_keys: [capacitacao, chapter_role, esquema_regime, risk_level, schema, traceability, trilho_formativo, validation_evaluation]
+  glossary_sha256: 41481200e90c4d98a831b02c616d5c283ebf68bae50b6430eeedee419dad5b5a
+  translated_at: 2026-12-08T12:48:10Z
+  stamped_at: 2026-12-08T12:48:10Z
   reviewed_by: null
 ---
 
@@ -28,10 +28,10 @@ This document defines the **minimum mandatory content** of security upskilling f
 
 ## 🎯 Objective {#-objetivo}
 
-- Ensure that **third parties meet the same minimum security criteria** as internal staff
-- **Ensure formal validation of the applied knowledge**
-- **Reduce the risk** of error, exposure or improper access through lack of knowledge
-- **Standardise the training requirement** in contractual and operational processes
+- Ensure that third parties meet the same minimum security criteria as internal staff
+- Ensure the formal validation of the applied knowledge
+- Reduce the risk of error, exposure or improper access through lack of knowledge
+- Standardise the training requirement in contractual and operational processes
 
 ---
 
@@ -60,7 +60,7 @@ This model applies to:
 
 ## ✅ Mandatory validation {#-validação-obrigatória}
 
-At L2 and L3, all third parties with technical access must meet the four points below. At L1, the training track and the quiz are recommended; the statement of responsibility and confidentiality and the record are mandatory at all levels (`TRN-007`).
+At L2 and L3, all third parties with technical access must meet the four points below. At L1, the training track and the quiz are recommended; the statement of responsibility and confidentiality is mandatory at all levels, and it is recorded (`TRN-007`; Policy 33 §5.1).
 
 - ✅ Confirm that they have read and understood the materials
 - ✅ Take a **knowledge validation quiz** with a result of ≥ 80%
@@ -95,14 +95,11 @@ At L2 and L3, all third parties with technical access must meet the four points 
 
 | Document                         | Practical relevance                             |
 |-----------------------------------|------------------------------------------------|
-| `04-modelo-inclusao-terceiros.md` | Overall strategy for third-party onboarding   |
-| `03-checklist-onboarding.md`      | Traceable checklist applicable to all profiles |
-| `trilho-formativo.md`            | Cross-reference by role and risk          |
-| `14-governanca-contratacao.md`   | Contractual clauses and formal responsibilities |
+| [Model for the Inclusion of Third Parties and Suppliers](/sbd-toe/sbd-manual/formacao-onboarding/addon/inclusao-terceiros) | Overall strategy for third-party onboarding |
+| [Technical Onboarding Checklist](/sbd-toe/sbd-manual/formacao-onboarding/addon/checklist-onboarding) | Traceable checklist applicable to all profiles |
+| [Training Track by Risk Level](/sbd-toe/sbd-manual/formacao-onboarding/addon/trilho-formativo) | Cross-reference by role and risk |
+| [Governance and Contracting - Chapter 14](/sbd-toe/sbd-manual/governanca-contratacao/intro) | Contractual clauses and formal responsibilities |
 
 ---
 
-> 📌 The inclusion of third parties requires the same rigour applied to the internal team:  
-> **training, validation, traceability, accountability.**
->
-> This model reduces supply chain risks and strengthens the organisation's governance capacity.
+> The inclusion of third parties requires the same rigour applied to the internal team: training, validation, traceability and accountability.

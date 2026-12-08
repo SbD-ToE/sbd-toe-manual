@@ -8,24 +8,17 @@ tags: [champions, cultura, formacao, responsabilidade, apoio]
 
 # Programa de Security Champions
 
-## 🌟 Objetivo {#-objetivo}
+## Objetivo {#-objetivo}
 
-Estabelecer um programa estruturado de **Security Champions** para:
-
-- Promover práticas seguras junto das equipas técnicas;
-- Reforçar o conhecimento aplicado e contínuo em segurança;
-- Criar um canal bidirecional entre AppSec e desenvolvimento;
-- Garantir disseminação prática de padrões e cultura de segurança.
+O programa de Security Champions dá a cada equipa técnica uma pessoa que promove as práticas seguras no dia-a-dia, mantém o conhecimento de segurança atualizado e serve de canal nos dois sentidos entre a AppSec e o desenvolvimento, para que os padrões cheguem de facto ao trabalho das equipas.
 
 ---
 
 ## 🧬 O que é um Champion de Segurança {#-o-que-é-um-champion-de-segurança}
 
-Um **Security Champion** é um elemento técnico da equipa que atua como **multiplicador local da segurança**, com tempo alocado e apoio da liderança. É referência prática, facilitador de boas decisões e ligação entre o ideal e o contexto real.
+Um Security Champion é um elemento técnico da equipa que dissemina a segurança localmente, com tempo alocado e apoio da liderança. É a referência prática da equipa para as decisões de segurança e faz a ligação entre os princípios do programa e o contexto real do projeto.
 
-> 🎯 São o elo entre os princípios e a prática - com impacto técnico e cultural visível.
-
-Os champions desempenham um papel humano ativo na interpretação, aplicação e disseminação das práticas de segurança, não sendo substituídos por mecanismos automatizados, mesmo em contextos de elevada automação. 
+O papel é humano: o champion interpreta, aplica e dissemina as práticas de segurança, e os mecanismos automatizados não o substituem, mesmo em contextos de elevada automação.
 
 ---
 
@@ -35,7 +28,7 @@ Os champions desempenham um papel humano ativo na interpretação, aplicação e
 |------------------------|---------------------------------------------------------------------------|
 | Background técnico     | Conhecimento sólido da stack da equipa                                    |
 | Interesse por segurança| Motivação genuína (curiosidade, experiência anterior, proatividade)       |
-| Tempo disponível       | Tipicamente 10–15% do tempo (ex: ½ dia por semana)                         |
+| Tempo disponível       | Tempo formalmente reservado; valor indicativo, escolha do Manual: 10–15% do tempo (ex: ½ dia por semana) |
 | Reconhecimento         | Nomeado visivelmente, com impacto reconhecido e validado na equipa        |
 
 ---
@@ -111,5 +104,4 @@ Este elemento apoiará revisões, onboarding, threat modeling e disseminação d
 
 ---
 
-> 🔒 A cultura de segurança **não nasce com um documento, nasce com o exemplo.**  
-> Os Security Champions são **a ponte entre o ideal e a prática**, e devem ser apoiados com tempo, recursos e reconhecimento institucional.
+> Os Security Champions devem ser apoiados com tempo, recursos e reconhecimento institucional.

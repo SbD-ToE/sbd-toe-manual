@@ -728,8 +728,8 @@ itens:
     ficheiro: 020-assets/policies/12_policy-excecoes-cve.md
     ancora: 4-tipos-de-exceção
     citacao:
-      pt: CVE exploitável mas risco mitigado por controlo compensatório
-      en: Exploitable CVE but risk mitigated by a compensating control
+      pt: CVE explorável, mas com risco mitigado por controlo compensatório
+      en: Exploitable CVE, but with the risk mitigated by a compensating control
   - tipo: politica
     rotulo:
       pt: Política 19 §4.2
@@ -1042,7 +1042,7 @@ itens:
     ficheiro: 010-sbd-manual/11-deploy-seguro/aplicacao-lifecycle.md
     ancora: us-09---versionamento-semântico-e-changelog-técnico
     citacao:
-      pt: a versão segue semântico (MAJOR.MINOR.PATCH) e referencia o *commit* exato
+      pt: a versão segue o versionamento semântico (MAJOR.MINOR.PATCH) e referencia o *commit* exato
       en: the version follows semantic versioning (MAJOR.MINOR.PATCH) and references the exact *commit*
   - tipo: politica
     rotulo:
@@ -1622,8 +1622,8 @@ itens:
     ficheiro: 020-assets/policies/32_policy-irp.md
     ancora: 7-comunicação-durante-o-incidente
     citacao:
-      pt: Comunicação a utilizadores afectados quando aplicável - honesta e sem comprometer a investigação
-      en: Communication to affected users where applicable - honest and without compromising the investigation
+      pt: Comunicação a utilizadores afectados quando aplicável, de forma honesta e sem comprometer a investigação
+      en: Communication to affected users where applicable, honest and without compromising the investigation
   - tipo: requisito
     alvo: DST-007
     niveis: [L1, L2, L3]
@@ -3681,7 +3681,7 @@ itens:
   resposta:
   - tipo: requisito
     alvo: CNT-012
-    niveis: [L3]
+    niveis: [L2, L3]
     ficheiro: 010-sbd-manual/09-containers-imagens/addon/00-catalogo-requisitos.md
     ancora: catálogo-cnt---containers-e-imagens
     citacao:
@@ -4236,7 +4236,7 @@ itens:
     ficheiro: 010-sbd-manual/11-deploy-seguro/aplicacao-lifecycle.md
     ancora: us-09---versionamento-semântico-e-changelog-técnico
     citacao:
-      pt: a versão segue semântico (MAJOR.MINOR.PATCH) e referencia o *commit* exato
+      pt: a versão segue o versionamento semântico (MAJOR.MINOR.PATCH) e referencia o *commit* exato
       en: the version follows semantic versioning (MAJOR.MINOR.PATCH) and references the exact *commit*
   falta: null
   razao_fora_de_ambito: null
@@ -4695,7 +4695,7 @@ itens:
     ficheiro: 010-sbd-manual/11-deploy-seguro/aplicacao-lifecycle.md
     ancora: us-09---versionamento-semântico-e-changelog-técnico
     citacao:
-      pt: a versão segue semântico (MAJOR.MINOR.PATCH) e referencia o *commit* exato
+      pt: a versão segue o versionamento semântico (MAJOR.MINOR.PATCH) e referencia o *commit* exato
       en: the version follows semantic versioning (MAJOR.MINOR.PATCH) and references the exact *commit*
   falta: null
   razao_fora_de_ambito: null
@@ -4773,8 +4773,8 @@ itens:
     ficheiro: 020-assets/policies/12_policy-excecoes-cve.md
     ancora: 4-tipos-de-exceção
     citacao:
-      pt: CVE exploitável mas risco mitigado por controlo compensatório
-      en: Exploitable CVE but risk mitigated by a compensating control
+      pt: CVE explorável, mas com risco mitigado por controlo compensatório
+      en: Exploitable CVE, but with the risk mitigated by a compensating control
   - tipo: requisito
     alvo: DST-003
     niveis: [L2, L3]

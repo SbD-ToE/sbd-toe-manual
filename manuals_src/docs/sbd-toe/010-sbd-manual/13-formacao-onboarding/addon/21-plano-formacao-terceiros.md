@@ -14,14 +14,14 @@ Este documento define os **conteúdos mínimos obrigatórios** de capacitação 
 
 ## 🎯 Objetivo {#-objetivo}
 
-- Assegurar que **terceiros cumprem os mesmos critérios mínimos** de segurança que os colaboradores internos
-- **Garantir validação formal do conhecimento aplicado**
-- **Reduzir o risco** de erro, exposição ou acesso indevido por desconhecimento
-- **Padronizar a exigência formativa** em processos contratuais e operacionais
+- Assegurar que os terceiros cumprem os mesmos critérios mínimos de segurança que os colaboradores internos
+- Garantir a validação formal do conhecimento aplicado
+- Reduzir o risco de erro, exposição ou acesso indevido por desconhecimento
+- Padronizar a exigência formativa nos processos contratuais e operacionais
 
 ---
 
-## 🧭 âmbito de aplicação {#-âmbito-de-aplicação}
+## 🧭 Âmbito de aplicação {#-âmbito-de-aplicação}
 
 Este modelo aplica-se a:
 
@@ -46,7 +46,7 @@ Este modelo aplica-se a:
 
 ## ✅ Validação obrigatória {#-validação-obrigatória}
 
-Em L2 e L3, todos os terceiros com acesso técnico devem cumprir os quatro pontos seguintes. Em L1, o trilho formativo e o quiz são recomendados; o termo de responsabilidade e confidencialidade e o registo são obrigatórios em todos os níveis (`TRN-007`).
+Em L2 e L3, todos os terceiros com acesso técnico devem cumprir os quatro pontos seguintes. Em L1, o trilho formativo e o quiz são recomendados; o termo de responsabilidade e confidencialidade é obrigatório em todos os níveis, e fica registado (`TRN-007`; Política 33 §5.1).
 
 - ✅ Confirmar leitura e compreensão dos materiais
 - ✅ Realizar **quiz de validação de conhecimento** com resultado ≥ 80%
@@ -81,14 +81,11 @@ Em L2 e L3, todos os terceiros com acesso técnico devem cumprir os quatro ponto
 
 | Documento                         | Relevância prática                             |
 |-----------------------------------|------------------------------------------------|
-| `04-modelo-inclusao-terceiros.md` | Estratégia global de onboarding de terceiros   |
-| `03-checklist-onboarding.md`      | Checklist rastreável aplicável a todos os perfis |
-| `trilho-formativo.md`            | Referência cruzada por função e risco          |
-| `14-governanca-contratacao.md`   | Cláusulas contratuais e responsabilidades formais |
+| [Modelo de Inclusão de Terceiros e Fornecedores](/sbd-toe/sbd-manual/formacao-onboarding/addon/inclusao-terceiros) | Estratégia global de onboarding de terceiros |
+| [Checklist de Onboarding Técnico](/sbd-toe/sbd-manual/formacao-onboarding/addon/checklist-onboarding) | Checklist rastreável aplicável a todos os perfis |
+| [Trilho de Formação por Nível de Risco](/sbd-toe/sbd-manual/formacao-onboarding/addon/trilho-formativo) | Referência cruzada por função e risco |
+| [Governança & Contratação - Capítulo 14](/sbd-toe/sbd-manual/governanca-contratacao/intro) | Cláusulas contratuais e responsabilidades formais |
 
 ---
 
-> 📌 A inclusão de terceiros exige o mesmo rigor aplicado à equipa interna:  
-> **formação, validação, rastreabilidade, responsabilização.**
->
-> Este modelo reduz riscos de supply chain e reforça a capacidade de governação da organização.
+> A inclusão de terceiros exige o mesmo rigor aplicado à equipa interna: formação, validação, rastreabilidade e responsabilização.

@@ -7,24 +7,23 @@ tags: [dependências, segurança, sbom, gestão, validação]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/06-desenvolvimento-seguro/addon/03-seguranca-dependencias.md
-  source_sha256: 6f0aca66af2380b30d8d8bb58ffb4c0e8a28e2c41b253ab61baf8a6cd8c50807
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
-  target_sha256: d24668a8bb37ae4cb4a7dced13f3e6f117b43e672cd14f1075e89641f84728e1
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
-  glossary_keys: [avaliacao, practitioner_manual, role_tech_lead, traceability, validation_evaluation]
-  glossary_sha256: 7937db1c6639baabdc792bdcf8c289f05397386869757992f3cab02f9c39f29d
-  translated_at: 2026-09-26T08:57:09Z
-  stamped_at: 2026-09-26T18:34:01Z
+  source_sha256: e781758ac51e38aa33fa425942b9632fa4c59f5837055b040700d11464f4e873
+  source_commit: e85d42be15ef0d0cdba7a2f557e7e72ce3fa28d6
+  target_sha256: da7c20aa3d2abff124509a799d06fe786a909fda0435e9b11af4b31fd9fef57f
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
+  glossary_keys: [avaliacao, role_tech_lead, traceability, validation_evaluation]
+  glossary_sha256: edb115c4b53646e77a49b3ff7356ce4d54693d275478c5bf0f85aebec4ea7535
+  translated_at: 2026-12-08T12:46:04Z
+  stamped_at: 2026-12-08T12:46:04Z
   reviewed_by: null
 ---
 
 # Dependency Security
 
-> 💡 **Practical note**:  
-> Tools such as **Snyk**, **OWASP Dependency-Check**, **Sonatype**, **Xygeni**, among others, already make it possible to detect **known vulnerabilities (CVEs)** in libraries and packages used at build, run or test time.  
-> These tools are useful for applying a policy of continuous validation and automated enforcement, but they **do not replace the technical team's critical analysis** of the legitimacy, necessity and currency of the dependencies used.
+> 💡 Practical note:  
+> SCA tools detect known vulnerabilities (CVEs) in libraries and packages used at build, run or test time. They are useful for applying a policy of continuous validation with automated enforcement; the legitimacy, necessity and currency of each dependency still call for the technical team's critical analysis.
 
 ---
 
@@ -38,11 +37,7 @@ translation:
 
 ---
 
-This document defines the minimum criteria for the secure use of external dependencies (and reused internal ones), ensuring that they are:
-
-- **Validated for known vulnerabilities**
-- **Technically legitimised by the team**
-- **Up to date and traceable over time**
+This document defines the minimum criteria for the secure use of external dependencies (and reused internal ones), ensuring that they are validated against known vulnerabilities, technically legitimised by the team and kept up to date and traceable over time.
 
 ---
 
@@ -88,8 +83,8 @@ This document defines the minimum criteria for the secure use of external depend
 
 ## 🚨 Risk signals {#-sinais-de-risco}
 
-- Libraries without maintenance for more than 1 year.
-- Packages with fewer than 10 stars and no official release.
+- Libraries without signs of maintenance in the last 12 months (criterion of Policy 10 §3.1).
+- Packages with little adoption and no official release.
 - Scripts or binaries included without validation.
 - Private forks without upstream updates.
 
@@ -98,7 +93,7 @@ This document defines the minimum criteria for the secure use of external depend
 ## ✅ How to validate {#-como-validar}
 
 - Automated scans on each commit/PR (`dependency-check`, `snyk test`, etc.).
-- Manual approval of each new package.
+- Formal approval of each new package, recommended at L1 and mandatory at L2/L3 (Policy 10 §3.3).
 - Blocking triggers in the pipeline for severe vulnerabilities.
 - Review of the dependency's changelog and repository.
 
@@ -108,7 +103,7 @@ This document defines the minimum criteria for the secure use of external depend
 
 - Dependency scanner execution logs.
 - Versioned `.approved-deps.yml` file or equivalent.
-- PR comment with the validation and justification for the new dependency.
+- PR comment with the validation and the justification for the new dependency.
 - Update history in the repository or package management system.
 
 ---
@@ -124,5 +119,4 @@ This document defines the minimum criteria for the secure use of external depend
 
 ---
 
-> 📌 The inclusion of insecure dependencies is one of the most common causes of application compromise.  
-> The validation process must be systematic, traceable and blocking in critical cases.
+> 📌 The inclusion of insecure dependencies is a known route to application compromise, and so the validation process must be systematic, traceable and blocking in critical cases.

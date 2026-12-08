@@ -8,16 +8,16 @@ sidebar_position: 30
 translation:
   source_locale: pt
   source_path: 020-assets/policies/30_policy-monitorizacao-seguranca.md
-  source_sha256: efb400de80ef40d8735070322d735ee2e41a40eb57449e06f5c9d1c8faecc100
-  source_commit: 47de65cc40f594cc7001975900e1e36853ad3674
-  target_sha256: 9626ef3c1943da63a28ddc7459cc1289527d0e4a0129bb8304f8d5ddb87aafbe
-  engine: claude-fable-5-2
-  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  source_sha256: 4dcf8e42ee2b0d4c19b6e5ffecaee50a35accb980b35ff432a5aafc769d6d1ba
+  source_commit: e3f4c09a936478942dae5016870d3b556dbde0b4
+  target_sha256: fcb830163f1a004efff0ae8ba9659e13d5404ad15b44dab93132a512205ea9a5
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [framework_source_corpus, llm, requirement_runtime, risk_level, sbdtoe_sbd, threat, validation_evaluation]
   glossary_sha256: 36ddfa8729b4f13864bfaf945ad7615e7d3491e54ea8e6f62cd1fc0d7f49f9aa
-  translated_at: 2026-11-30T15:40:05Z
-  stamped_at: 2026-11-30T15:40:05Z
+  translated_at: 2026-12-08T12:49:08Z
+  stamped_at: 2026-12-08T12:49:08Z
   reviewed_by: null
 ---
 
@@ -27,7 +27,7 @@ translation:
 
 This policy defines the requirements for the **continuous security monitoring of systems in production**, covering the definition of critical events, SIEM integration, behavioural correlation and the periodic review of detection rules.
 
-Security monitoring turns logs into operational intelligence. Without active monitoring, ongoing attacks, credential compromises and data exfiltration can persist for weeks or months without being detected. Security monitoring is not an optional compliance feature - it is the primary mechanism for detecting incidents that were not prevented by the preceding security controls.
+Security monitoring turns logs into operational intelligence. Without active monitoring, ongoing attacks, credential compromises and data exfiltration can persist for weeks or months without being detected. Security monitoring is the primary mechanism for detecting the incidents that the preceding controls did not prevent.
 
 The objective of this policy is to ensure that:
 
@@ -44,7 +44,7 @@ The objective of this policy is to ensure that:
 | Level | Applicability |
 |---|---|
 | L1 | Mandatory; structured logs persisted outside the instance; catalogue of critical security events; basic monitoring of health and errors |
-| L2 | Mandatory; security events defined; alerts with SLA; SIEM integration recommended |
+| L2 | Mandatory; security events defined; alerts with SLA; integration with a SIEM or an equivalent central system (`OPS-004`) |
 | L3 | Mandatory; complete monitoring; SIEM mandatory; behavioural correlation; quarterly review |
 
 ---
@@ -99,7 +99,9 @@ When the technical domain includes health signals, heartbeat, readiness/liveness
 
 ---
 
-## 5. SIEM integration {#5-integração-com-siem}
+## 5. Integration with a SIEM or an equivalent central system {#5-integração-com-siem}
+
+The requirements of this section apply to the SIEM or to an equivalent central system that receives and normalises security events (`OPS-004`).
 
 | Requirement | L1 | L2 | L3 |
 |---|---|---|---|
@@ -107,8 +109,8 @@ When the technical domain includes health signals, heartbeat, readiness/liveness
 | Secure transmission channel (TLS 1.2+, authentication) | Not applicable | Mandatory | Mandatory |
 | Parsing and normalisation (ECS or common schema) | Not applicable | Mandatory | Mandatory |
 | Enrichment with context (environment, application, classification) | Not applicable | Recommended | Mandatory |
-| Correlation rules configured | Not applicable | Basic | Complete + quarterly review |
-| SOAR integration (response automation) | Not applicable | Recommended | Mandatory |
+| Correlation rules configured | Not applicable | Recommended (basic; `OPS-008` is L3) | Complete + quarterly review |
+| SOAR integration (response automation) | Not applicable | Recommended | Recommended |
 
 ---
 
@@ -133,7 +135,7 @@ Correlation rules must be:
 
 ## 7. Validation and tuning of detection rules {#7-validação-e-tuning-de-regras-de-detecção}
 
-Poorly calibrated alerts cause alert fatigue - which is the functional equivalent of having no alerts. Maintaining detection rules is continuous work:
+Poorly calibrated alerts cause alert fatigue, and alerts that nobody reads no longer protect. Maintaining detection rules is continuous work:
 
 - [ ] Each alert has an associated runbook that defines what to do when it is triggered
 - [ ] Periodic simulation of events that should trigger the alert (in staging)
@@ -161,7 +163,7 @@ The review must cover:
 
 ## 9. Agentic signals in production {#sinais-agentic}
 
-When the system includes AI agents operating at level A1 or above (Policy 38), three classes of signals come within the scope of this policy — in addition to the classic signals described in sections 3 and 6. They do not replace the existing ones; they complement them for the agentic slice.
+When the system includes AI agents operating at level A1 or above (Policy 38), three classes of signals specific to agents come within the scope of this policy, complementing the classic signals of sections 3 and 6.
 
 ### 9.1 *Tool invocation* *audit events* {#91-audit-events-de-tool-invocation}
 
@@ -169,11 +171,11 @@ Each *tool* invocation by an AI agent emits a structured *audit event* with:
 
 - `timestamp` · `agent_id` · `session_id` · `mandate_ref` (Policy 38) · `autonomy_level`
 - `tool` · `tool_version` · `args` (PII redacted)
-- `intent_event_ref` (mandatory at A2+; declared by the agent before the action — [`REQ-AGN-004`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#req-agn))
+- `intent_event_ref` (mandatory at A2+; declared by the agent before the action, [`REQ-AGN-004`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#req-agn))
 - `outcome` (success / failure / timeout / rejected_by_gate)
 - `external_effect` (URL, resource, state change in an external system)
 
-These events are integrated into the SIEM like any other *audit log* — they do not live in a separate *silo*. Operational coverage: see [`OPS-012`](/sbd-toe/sbd-manual/monitorizacao-operacoes/addon/catalogo-requisitos-operacoes#ops-012).
+These events are integrated into the SIEM like any other *audit log*, and are not kept in a separate repository. Operational coverage: see [`OPS-012`](/sbd-toe/sbd-manual/monitorizacao-operacoes/addon/catalogo-requisitos-operacoes#ops-012).
 
 ### 9.2 *Token spend* / *runaway* detection {#92-token-spend--runaway-detection}
 
@@ -188,27 +190,27 @@ Detects runaway *loops*, abuse, and regressions in model efficiency after an *up
 
 For A2+ agents, an active mechanism that cross-references signals to detect adversarial behaviour or behaviour outside the *mandate*:
 
-- **Divergence between `intent` ↔ actual action** (cross-referencing 9.1) — the agent declared it would do X, and did Y
+- **Divergence between `intent` ↔ actual action** (cross-referencing 9.1): the agent declared it would do X and did Y
 - **Known adversarial patterns** in user input (LLM01-2025 prompt injection patterns)
 - **Arguments materially different from those expected** in the *tool call*
-- **Refusals followed by a different retry** — a signal of multi-turn pressure
+- **Refusals followed by a different retry**, a signal of multi-turn pressure
 
-Actionable signals feed IR (section 4 of this policy + Ch. 12 US-04) and the offline *eval suite* (Ch. 10 §C5). Operational coverage: see [`OPS-014`](/sbd-toe/sbd-manual/monitorizacao-operacoes/addon/catalogo-requisitos-operacoes#ops-014).
+Actionable signals feed IR ([Policy 32](/sbd-toe/assets/policies/policy-irp) + Ch. 12 US-04) and the offline *eval suite* (Ch. 10 §C5). Operational coverage: see [`OPS-014`](/sbd-toe/sbd-manual/monitorizacao-operacoes/addon/catalogo-requisitos-operacoes#ops-014).
 
 ### 9.4 Proportionality {#94-proporcionalidade}
 
 | Risk level | 9.1 signals | 9.2 signals | 9.3 signals |
 |---|:--:|:--:|:--:|
-| L1 | Recommended for A1+ | Recommended | — |
+| L1 | Recommended for A1+ | Recommended | Not applicable |
 | L2 | Mandatory for A1+ | Mandatory | Recommended; the `intent` ↔ action divergence detector is mandatory for A2+ agents ([`OPS-012`](/sbd-toe/sbd-manual/monitorizacao-operacoes/addon/catalogo-requisitos-operacoes#ops-012)) |
 | L3 | Mandatory for A1+ | Mandatory | Mandatory (corpus updated according to the *mandate* cadence) |
 
 ### 9.5 Anti-patterns {#95-anti-padrões}
 
-- ❌ Generic *tool invocation log* (without `agent_id`/`session_id`/`mandate_ref`) — the ability to audit the *mandate* is lost.
-- ❌ *Budget* without an operational *kill-switch* — an alert without action is theatre.
-- ❌ *Jailbreak* detector not kept up to date — adversaries adapt; the corpus has to evolve.
-- ❌ 9.3 signals that stay only in dashboards without landing in IR — an incident is not a dashboard.
+- ❌ Generic *tool invocation log* (without `agent_id`/`session_id`/`mandate_ref`), which prevents auditing the *mandate*.
+- ❌ *Budget* without an operational *kill-switch*, which leaves the alert without consequence.
+- ❌ *Jailbreak* detector not kept up to date: adversaries adapt, and the corpus has to keep pace.
+- ❌ 9.3 signals that stay only in dashboards, without reaching the incident response process.
 
 ---
 
@@ -226,7 +228,7 @@ Actionable signals feed IR (section 4 of this policy + Ch. 12 US-04) and the off
 
 ## 11. Review and audit of this policy {#11-revisão-e-auditoria-desta-política}
 
-This policy must be **reviewed annually** or after any of the following events:
+This policy must be reviewed annually or after any of the following events:
 
 - An incident in which monitoring did not detect the malicious activity in good time
 - A significant change to the architecture that introduces new components or flows
@@ -253,5 +255,5 @@ This policy must be **reviewed annually** or after any of the following events:
 | MITRE ATT&CK | Framework of tactics and techniques for defining detection rules |
 | NIST SP 800-92 | Guide to Computer Security Log Management |
 | NIST SP 800-137 | Information Security Continuous Monitoring |
-| ISO/IEC 27001 - A.12.4 | Logging and monitoring |
+| ISO/IEC 27001:2022 - A.8.15, A.8.16 | Logging; monitoring activities |
 | DORA - Art. 17 | ICT-related incident detection and reporting |

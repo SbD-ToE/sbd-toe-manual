@@ -7,26 +7,24 @@ tags: [equipa, guidelines, alinhamento, práticas seguras, segurança]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/06-desenvolvimento-seguro/addon/07-guidelines-equipa.md
-  source_sha256: 126c6a2b88e9fdecd4397a41b34227187064f89611d6052eae5df5b6cd7ec50d
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
-  target_sha256: e4c8ffb04ca49464409fb51f1290678d0cef38a43797972b3df24d6aaef0ba5f
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
+  source_sha256: e4fdd3785753e88231820187fbf96ded4dd42ad1c11cd95c3455674d8da43093
+  source_commit: e85d42be15ef0d0cdba7a2f557e7e72ce3fa28d6
+  target_sha256: 8ba8f0249a9bd749d05e9ca233b9b9555635ccec4cce56b57330fc075a0eb2bc
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [mapping, role_tech_lead, traceability, validation_evaluation]
   glossary_sha256: 207f6c6b20eda77d6266126f7b28734bd90c1f59f083d8b9678c9d179751d1fa
-  translated_at: 2026-09-26T08:57:12Z
-  stamped_at: 2026-09-26T18:34:04Z
+  translated_at: 2026-12-08T12:46:07Z
+  stamped_at: 2026-12-08T12:46:07Z
   reviewed_by: null
 ---
 
 
 # Team Guidelines and Shared Practices
 
-> 💡 **Practical note**:  
-> The dissemination of secure development practices depends not only on technical rules, but also on **culture, practical examples and active sharing among team members**.  
-> Platforms such as **Confluence, GitHub Wiki, Notion, Google Docs** or even Markdown files versioned in the repository can be used to keep guidelines accessible and contextualised.  
-> These guidelines must evolve over time and reflect both organisational policy and the real errors and improvements observed in projects.
+> 💡 Practical note:  
+> The dissemination of secure development practices depends on technical rules and also on culture, practical examples and active sharing among team members. A wiki, a knowledge base or Markdown files versioned in the repository serve to keep guidelines accessible and contextualised. Guidelines must evolve over time and reflect organisational policy and the errors and improvements observed in projects.
 
 ---
 
@@ -43,7 +41,7 @@ translation:
 ## 👥 Who should apply it {#-quem-deve-aplicar}
 
 - **The whole development team**: contributes to the improvement and adoption of the guidelines.
-- **Technical leads (tech leads, senior devs)**: curation, validation and regular updating.
+- **Technical leads (Tech Lead, senior developers)**: curation, validation and regular updating.
 - **Security / AppSec**: ensures alignment with organisational policies.
 
 ---
@@ -105,5 +103,4 @@ translation:
 
 ---
 
-> 📌 Guidelines are the link between organisational policy and the team's concrete practice.  
-> They must be useful, living and continuously improved based on the technical reality of projects.
+> 📌 Guidelines link organisational policy to the team's concrete practice, and they must be continuously improved based on the technical reality of projects.

@@ -7,12 +7,12 @@ tags: [containers, assinatura, trust, notary, cosign, rekor, supply-chain]
 
 # Assinatura de Imagens e Cadeia de Confiança
 
-## 🌟 Objetivo {#-objetivo}
+## Objetivo {#-objetivo}
 
-Assegurar que todas as imagens de container utilizadas em pipelines, ambientes de execução e produção **têm a sua proveniência e integridade tecnicamente verificáveis**, através de mecanismos de assinatura digital e registo auditável.
+Assegurar que todas as imagens de container utilizadas em pipelines, ambientes de execução e produção têm a sua proveniência e integridade tecnicamente verificáveis, através de mecanismos de assinatura digital e registo auditável.
 
-A assinatura e a cadeia de confiança **não concedem autorização de execução**.  
-Elas fornecem **evidência objetiva** que suporta decisões humanas sobre aceitação, promoção e execução de imagens.
+A assinatura e a cadeia de confiança não concedem autorização de execução.  
+Elas fornecem evidência objetiva que suporta decisões humanas sobre aceitação, promoção e execução de imagens.
 
 Este ficheiro define como produzir e verificar essa evidência de forma consistente.
 
@@ -20,7 +20,7 @@ Este ficheiro define como produzir e verificar essa evidência de forma consiste
 
 ## 🧬 O que é a cadeia de confiança em imagens {#-o-que-é-a-cadeia-de-confiança-em-imagens}
 
-A **cadeia de confiança** aplicada a imagens de containers permite responder, de forma verificável, a questões fundamentais:
+A cadeia de confiança aplicada a imagens de containers permite responder, de forma verificável, a questões fundamentais:
 
 - Quem produziu esta imagem?
 - Em que contexto foi construída?
@@ -29,29 +29,25 @@ A **cadeia de confiança** aplicada a imagens de containers permite responder, d
 
 Tecnicamente, a cadeia de confiança inclui:
 
-- **Assinatura digital da imagem** no momento do build;
-- **Verificação da assinatura** antes da sua utilização;
-- **Registo imutável da assinatura** (ex.: transparency log);
-- **Associação entre imagem, pipeline e entidade produtora**.
+- Assinatura digital da imagem no momento do build;
+- Verificação da assinatura antes da sua utilização;
+- Registo imutável da assinatura (ex.: transparency log);
+- Associação entre imagem, pipeline e entidade produtora.
 
-> 🎯 A assinatura garante **integridade e proveniência**.  
-> A decisão de executar a imagem depende de critérios de risco, contexto e governação, tratados noutros pontos do manual.
+A assinatura garante integridade e proveniência. A decisão de executar a imagem depende de critérios de risco, contexto e governação, tratados noutros pontos do manual.
 
 ---
 
-## ⚠️ Assinatura não é autorização {#️-assinatura-não-é-autorização}
+## ⚠️ Assinatura e autorização {#️-assinatura-não-é-autorização}
 
-É essencial evitar uma interpretação incorreta, mas comum:
-
-- ✔️ *Imagem assinada* → integridade comprovada  
-- ❌ *Imagem assinada* ≠ imagem automaticamente aprovada
+Uma imagem assinada tem a integridade comprovada, mas não fica por isso aprovada para execução.
 
 Uma imagem pode ser:
 - tecnicamente íntegra,
 - proveniente de uma fonte legítima,
 - corretamente assinada,
 
-e **ainda assim não ser adequada** ao contexto onde pretende ser executada.
+e ainda assim não ser adequada ao contexto onde pretende ser executada.
 
 A decisão de aceitação deve considerar:
 - o ambiente (DEV, QA, PROD);
@@ -59,7 +55,7 @@ A decisão de aceitação deve considerar:
 - os dados tratados;
 - o risco residual identificado noutros controlos.
 
-Esta separação é fundamental para evitar **confiança implícita induzida por automação**.
+Esta separação é fundamental para evitar confiança implícita induzida por automação.
 
 ---
 
@@ -72,7 +68,7 @@ Esta separação é fundamental para evitar **confiança implícita induzida por
 | Verificação        | Cosign + controllers| Verificação técnica antes da execução                       |
 | Alternativa OCI    | Notary v2           | Assinatura nativa de artefactos OCI                         |
 
-Estas ferramentas **produzem evidência criptográfica**, não decisões.
+Estas ferramentas produzem evidência criptográfica, não decisões.
 
 ---
 
@@ -80,21 +76,21 @@ Estas ferramentas **produzem evidência criptográfica**, não decisões.
 
 A aplicação correta da cadeia de confiança deve seguir uma sequência clara:
 
-1. **Assinar a imagem no momento do build**, usando chave privada ou identidade federada;
-2. **Publicar a assinatura juntamente com a imagem**, como metadados OCI;
-3. **Registar a assinatura num transparency log**, garantindo imutabilidade;
-4. **Verificar tecnicamente a assinatura** antes de qualquer utilização;
-5. **Associar a verificação a políticas técnicas**, sem substituir governação;
-6. **Disponibilizar a evidência** para suporte à decisão humana;
-7. **Proteger chaves e identidades** usadas para assinatura.
+1. Assinar a imagem no momento do build, usando chave privada ou identidade federada;
+2. Publicar a assinatura juntamente com a imagem, como metadados OCI;
+3. Registar a assinatura num transparency log, garantindo imutabilidade;
+4. Verificar tecnicamente a assinatura antes de qualquer utilização;
+5. Associar a verificação a políticas técnicas, sem substituir governação;
+6. Disponibilizar a evidência para suporte à decisão humana;
+7. Proteger chaves e identidades usadas para assinatura.
 
-A verificação automática **não elimina** a necessidade de avaliação contextual.
+A verificação automática não elimina a necessidade de avaliação contextual.
 
 ---
 
 ## 📂 Armazenamento, versionamento e rastreabilidade {#-armazenamento-versionamento-e-rastreabilidade}
 
-- Assinaturas devem residir **junto da imagem** no registry;
+- Assinaturas devem residir junto da imagem no registry;
 - Utilizar digests e identificadores estáveis;
 - Correlacionar assinatura com:
   - commit,
@@ -113,7 +109,7 @@ A rastreabilidade deve permitir reconstruir o percurso completo da imagem.
 - Separar claramente:
   - verificação técnica (automática),
   - aceitação de risco (humana);
-- Usar políticas de execução para **bloquear ausência de evidência**, não para conceder confiança implícita;
+- Usar políticas de execução para bloquear ausência de evidência, não para conceder confiança implícita;
 - Rever assinaturas e critérios de aceitação em caso de incidente ou mudança de contexto.
 
 ---
@@ -125,8 +121,5 @@ A rastreabilidade deve permitir reconstruir o percurso completo da imagem.
 | `01-imagens-base.md`             | Assinatura após aprovação da imagem base       |
 | `05-policies-runtime-opa.md`    | Enforcement técnico de verificação             |
 | `06-inventario-sbom.md`         | Ligação entre composição e integridade         |
-| `09-riscos-processo-imagens.md` | Separação entre evidência e decisão            |
+| [`09-risco-processo-imagens.md`](/sbd-toe/sbd-manual/containers-imagens/addon/riscos-processo-imagens) | Separação entre evidência e decisão            |
 | `25-rastreabilidade.md`         | Demonstração auditável de integridade          |
-
-> 🔐 A assinatura de imagens é um **pilar técnico da confiança**,  
-> mas a **confiança operacional só existe quando há decisão humana explícita suportada por evidência**.

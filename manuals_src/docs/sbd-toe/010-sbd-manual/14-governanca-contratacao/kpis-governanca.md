@@ -16,7 +16,7 @@ Para uma representação visual da arquitectura de medição, ver [`kpis-arquite
 
 ## Propósito e arquitectura {#propósito-e-arquitectura}
 
-Este ficheiro define a **estrutura de medição transversal** do programa SbD-ToE em três camadas:
+Esta página define a estrutura de medição transversal do programa SbD-ToE, em três camadas:
 
 ```
 Fundação de portfólio (F-01..F-04)          ← denominador comum a todo o programa
@@ -85,6 +85,8 @@ Cada camada do funil é o denominador da camada seguinte. A diferença entre cam
 
 ## Dimensões transversais {#dimensões-transversais}
 
+Os thresholds das dimensões transversais são escolha do Manual; um regime aplicável ou a própria organização pode fixar valores mais exigentes.
+
 ### T-01 - Cobertura de Controlos {#t-01---cobertura-de-controlos}
 
 **Definição:** percentagem de aplicações, por nível de risco (L1/L2/L3), que têm os controlos obrigatórios de cada domínio aplicados e verificados.
@@ -122,7 +124,7 @@ Cada camada do funil é o denominador da camada seguinte. A diferença entre cam
 
 **Definição:** estado qualitativo e quantitativo das excepções activas no programa - cobertura de cadeia de autoridade, validade temporal, e taxa de excepções em não conformidade (expiradas ou sem aprovação formal).
 
-**Interpretação:** T-02 responde à pergunta *"os desvios ao modelo estão controlados?"*. Um programa com muitas excepções não é necessariamente inseguro - é inseguro quando essas excepções estão incompletas, expiradas, ou sem compensação documentada. A saúde das excepções é um proxy da maturidade do processo de gestão de risco.
+**Interpretação:** T-02 responde à pergunta *"os desvios ao modelo estão controlados?"*. O risco de um programa com muitas excepções está nas que estão incompletas, expiradas ou sem compensação documentada. A saúde das excepções é um proxy da maturidade do processo de gestão de risco.
 
 | Indicador composto | Threshold |
 |-------------------|-----------|
@@ -211,7 +213,7 @@ Cada camada do funil é o denominador da camada seguinte. A diferença entre cam
 | Indicador composto | Threshold L1 | Threshold L2 | Threshold L3 |
 |-------------------|:------------:|:------------:|:------------:|
 | % aplicações com SBOM actualizado | ≥ 50% | ≥ 90% | 100% |
-| % contratos L2/L3 com cláusulas de segurança | ≥ 80% | 100% | 100% |
+| % contratos L2/L3 com cláusulas de segurança | - | 100% | 100% |
 | % fornecedores L3 com validação semestral | - | - | 100% |
 | % imagens de produção assinadas e verificadas | - | ≥ 70% | 100% |
 | # dependências EOL sem mantedor activo em produção | ≤ 5 | ≤ 2 | = 0 |
@@ -230,9 +232,9 @@ Cada camada do funil é o denominador da camada seguinte. A diferença entre cam
 
 ### T-06 - Maturidade SbD-ToE {#t-06---maturidade-sbd-toe}
 
-**Definição:** nível de maturidade por domínio (escala 1–3, alinhada com L1/L2/L3), derivado de avaliação estruturada anual. A evolução face ao ciclo anterior é componente obrigatória.
+**Definição:** nível de maturidade por domínio (escala 1–3, alinhada com L1/L2/L3), derivado de avaliação estruturada anual. A avaliação é obrigatória para a organização que tem aplicações L3 (`GOV-012`; [Política 35](/sbd-toe/assets/policies/policy-kpis-governacao)) e recomendada nas restantes; quando é feita, a evolução face ao ciclo anterior é componente obrigatória.
 
-**Interpretação:** T-06 responde à pergunta *"o programa está a evoluir?"*. Os níveis de maturidade não são objetivos finais - são estados de um continuum. Um domínio que permanece no mesmo nível durante dois ciclos consecutivos sem plano de evolução activo representa estagnação, não estabilidade.
+**Interpretação:** T-06 responde à pergunta *"o programa está a evoluir?"*. Os níveis de maturidade são estados de uma progressão contínua. Um domínio que permanece no mesmo nível durante dois ciclos consecutivos sem plano de evolução activo representa estagnação, não estabilidade.
 
 | Nível | Caracterização |
 |-------|---------------|
@@ -244,6 +246,9 @@ Cada camada do funil é o denominador da camada seguinte. A diferença entre cam
 
 | Domínio | Nível mínimo esperado L1 | Nível mínimo esperado L2 | Nível mínimo esperado L3 |
 |---------|:------------------------:|:------------------------:|:------------------------:|
+| Cap. 01 - Classificação | 1 | 2 | 3 |
+| Cap. 02 - Requisitos | 1 | 2 | 3 |
+| Cap. 03 - Threat Modeling | 1 | 2 | 3 |
 | Cap. 04 - Arquitectura | 1 | 2 | 3 |
 | Cap. 05 - Dependências | 1 | 2 | 3 |
 | Cap. 06 - Desenvolvimento | 1 | 2 | 3 |
@@ -253,9 +258,10 @@ Cada camada do funil é o denominador da camada seguinte. A diferença entre cam
 | Cap. 10 - Testes | 1 | 2 | 3 |
 | Cap. 11 - Deploy | 1 | 2 | 3 |
 | Cap. 12 - Operações | 1 | 2 | 3 |
+| Cap. 13 - Formação | 1 | 2 | 3 |
 | Cap. 14 - Governação | 1 | 2 | 3 |
 
-**Frequência de medição:** anual - avaliação estruturada com evidência por domínio; comparação obrigatória com ciclo anterior.
+**Frequência de medição:** anual - avaliação estruturada com evidência por domínio, cobrindo os 14 domínios do Manual; comparação obrigatória com ciclo anterior. A tabela de indicadores abaixo é a mesma lista de contribuintes que o [mapeamento capítulo → dimensão](./kpis-arquitetura-visao-geral#d2---mapeamento-capítulo--dimensão-transversal) usa.
 
 **Indicadores de domínio que alimentam T-06:**
 
@@ -311,7 +317,7 @@ O dashboard executivo é uma vista condensada das seis dimensões, orientada à 
 | T-03 | AppSec | Plataforma de findings (DefectDojo, Vulcan) + pipeline logs |
 | T-04 | GRC | Registo de owners + plataforma de formação |
 | T-05 | AppSec + Procurement | SBOM registry + repositório de contratos |
-| T-06 | CISO / GRC | Avaliação estruturada anual com evidência por domínio |
+| T-06 | CISO / GRC | Avaliação estruturada anual com evidência por domínio (obrigatória com aplicações L3, recomendada nas restantes) |
 
 ---
 
@@ -319,18 +325,18 @@ O dashboard executivo é uma vista condensada das seis dimensões, orientada à 
 
 | Documento | Relação |
 |-----------|---------|
-| `addon/13-kpis-dominio-gov.md` | KPIs de domínio GOV que alimentam T-02, T-04, T-05 |
+| `addon/13-kpis-dominio-gov.md` | KPIs de domínio GOV que alimentam T-02, T-04, T-05, T-06 |
 | Cap. 01 `addon/12-kpis-metricas.md` | Indicadores CLA → T-01, T-06 |
 | Cap. 02 `addon/16-kpis-metricas.md` | Indicadores RQS → T-01, T-06 |
 | Cap. 03 `addon/11-kpis-metricas.md` | Indicadores THR → T-01, T-06 |
 | Cap. 04 `addon/10-kpis-metricas.md` | Indicadores ARC → T-01, T-04, T-06 |
-| Cap. 05 `addon/10-kpis-metricas.md` | Indicadores DEP → T-01, T-03, T-05 |
-| Cap. 06 `addon/11-kpis-metricas.md` | Indicadores DEV → T-01, T-02, T-03 |
-| Cap. 07 `addon/13-kpis-metricas.md` | Indicadores CIC → T-01, T-02, T-03 |
-| Cap. 08 `addon/12-kpis-metricas.md` | Indicadores IAC → T-01, T-02 |
-| Cap. 09 `addon/11-kpis-metricas.md` | Indicadores CNT → T-01, T-03, T-05 |
-| Cap. 10 `addon/15-kpis-metricas.md` | Indicadores TST → T-01, T-03 |
-| Cap. 11 `addon/10-kpis-metricas.md` | Indicadores DPL → T-01, T-02 |
-| Cap. 12 `addon/07-metricas-indicadores.md` | Indicadores OPS → T-03 |
-| Cap. 13 `addon/11-kpis-metricas.md` | Indicadores TRN → T-04 |
+| Cap. 05 `addon/10-kpis-metricas.md` | Indicadores DEP → T-01, T-03, T-05, T-06 |
+| Cap. 06 `addon/11-kpis-metricas.md` | Indicadores DEV → T-01, T-02, T-03, T-06 |
+| Cap. 07 `addon/13-kpis-metricas.md` | Indicadores CIC → T-01, T-02, T-03, T-06 |
+| Cap. 08 `addon/12-kpis-metricas.md` | Indicadores IAC → T-01, T-02, T-06 |
+| Cap. 09 `addon/11-kpis-metricas.md` | Indicadores CNT → T-01, T-03, T-05, T-06 |
+| Cap. 10 `addon/15-kpis-metricas.md` | Indicadores TST → T-01, T-03, T-06 |
+| Cap. 11 `addon/10-kpis-metricas.md` | Indicadores DPL → T-01, T-02, T-06 |
+| Cap. 12 `addon/11-kpis-metricas.md` | Indicadores OPS → T-03, T-06 |
+| Cap. 13 `addon/11-kpis-metricas.md` | Indicadores TRN → T-04, T-06 |
 | `addon/00-catalogo-requisitos.md` | Requisitos GOV-011 (KPIs definidos e reportados) |

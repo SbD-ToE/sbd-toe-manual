@@ -6,6 +6,8 @@ description: Modelo de registo e justificação formal de decisões e entregáve
 tags: [rastreabilidade, evidencias, compliance, auditoria]
 ---
 
+import Passos from '@site/src/components/Passos';
+
 
 
 # Modelo de Rastreabilidade Organizacional
@@ -71,15 +73,17 @@ Quando aplicável, a coluna de evidência deve permitir identificar se a valida�
 
 ## 📊 Sugestão de visualização {#-sugestão-de-visualização}
 
-```mermaid
-flowchart LR
-  R[Risco Classificado: L1/L2/L3] --> Q[Requisitos Selecionados]
-  Q --> C[Contrato com Cláusulas Alinhadas]
-  C --> V[Validação: testes, revisões, SBOM]
-  V --> E[Evidência Documentada]
-  E --> D[Decisões de exceção se aplicável]
-  D --> O[Owner nomeado / revalidação futura]
-```
+<Passos>
+
+1. Risco classificado: L1/L2/L3
+2. Requisitos selecionados
+3. Contrato com cláusulas alinhadas
+4. Validação: testes, revisões, SBOM
+5. Evidência documentada
+6. Decisões de exceção, se aplicável
+7. Owner nomeado e revalidação futura
+
+</Passos>
 
 ---
 

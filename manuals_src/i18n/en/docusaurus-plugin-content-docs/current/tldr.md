@@ -6,18 +6,20 @@ sidebar_position: 0
 translation:
   source_locale: pt
   source_path: tldr.md
-  source_sha256: 42351bc5f40e7c81263924056a665e53474966b6c1716a36d79f3059b7de6e91
-  source_commit: 45a73cea738c88707d07cd50686f305df9d7ee97
-  target_sha256: 61829bd5a70fc1d330d15d2d4e8269a39b587b1f366e02526b287e5a0a7c2da2
+  source_sha256: 2aef3d28948ce42e0ac35d947f4540c7d13672a021a09ec3162f11b36aa62d38
+  source_commit: 3ca2f17766a01f5bfa45052c0e7b615047f82375
+  target_sha256: 5df65ebba6b976eca3f287f86c5169e3f5ced89eb92368746f6f3212494c6ae6
   engine: claude-opus-5-5
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, capacitacao, chapter_role, cycle_iteration, framework_source_corpus, layer, lifecycle_phase, mapping, maturity, normative_empirical, practitioner_manual, prescriptive, provenance, requirement_runtime, sbdtoe_sbd, slug_threat_modeling, traceability, transversal, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 0fe84ff204f92cbc7852b8ec1d4047b338f68cc162437696df902d0fc27e238e
-  translated_at: 2026-09-28T09:12:29Z
-  stamped_at: 2026-09-28T09:12:29Z
+  translated_at: 2026-12-07T21:09:53Z
+  stamped_at: 2026-12-07T21:09:53Z
   reviewed_by: null
 ---
+
+import Passos from '@site/src/components/Passos';
 
 # TL;DR - Executive Summary of SbD-ToE {#tldr-sbdtoe}
 
@@ -230,17 +232,19 @@ SbD-ToE works as:
 
 # 5. Operational Flow (SbD-ToE on 1 page) {#fluxo-operativo}
 
-```mermaid
-flowchart LR
-  A[Classificação L1–L3] --> B[Requisitos Proporcionais]
-  B --> C[Threat Modeling]
-  C --> D[Arquitetura Segura]
-  D --> E[Desenvolvimento Seguro]
-  E --> F[Validações em CI/CD]
-  F --> G[IaC / Containers / Ambientes]
-  G --> H[Operação Segura]
-  H --> I[Monitorizar, Aprender e Melhorar]
-```
+<Passos>
+
+1. L1–L3 classification
+2. Proportional requirements
+3. Threat modelling
+4. Secure architecture
+5. Secure development
+6. CI/CD validations
+7. IaC, containers and environments
+8. Secure operation
+9. Monitor, learn and improve
+
+</Passos>
 
 ---
 

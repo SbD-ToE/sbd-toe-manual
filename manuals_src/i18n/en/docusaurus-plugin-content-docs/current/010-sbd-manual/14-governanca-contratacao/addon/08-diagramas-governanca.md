@@ -7,16 +7,16 @@ tags: [diagramas, excecoes, fluxo, validacao]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/14-governanca-contratacao/addon/08-diagramas-governanca.md
-  source_sha256: 9e778ccbb43e5eb31623d50adc9978a70257040b56c81dbcfa5023740c59f411
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
-  target_sha256: 68521ec15e778d89368728b1b3ae21aeb20c45a507b5e8f9e5d667e4bc24dc9c
+  source_sha256: 944da5d906accb82e96a2fa91d89186f976123ba9e3da96b90147b346c0b485f
+  source_commit: b1fdde955a9dd6b69fb09cb4eaaa4c452460b2ea
+  target_sha256: eae6c0e59e93503123a7463d7535dc6ef94e7910dff6613cbdc62ff267177e52
   engine: claude-opus-5-5
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
-  glossary_keys: [chapter_role, cycle_iteration, traceability, validation_evaluation]
-  glossary_sha256: c65294a25cb103eeb18c01b72efdedf37bbbac840796ddd9e658adb4b527fa3b
-  translated_at: 2026-09-26T12:00:16Z
-  stamped_at: 2026-09-26T18:36:17Z
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
+  glossary_keys: [avaliacao, chapter_role, cycle_iteration, requirement_runtime, role_procurement, traceability, validation_evaluation]
+  glossary_sha256: 857b889e7cd410fdc3a8c7297063c67004f2a98cd40f86250c234865af785301
+  translated_at: 2026-12-07T21:09:51Z
+  stamped_at: 2026-12-07T21:09:51Z
   reviewed_by: null
 ---
 
@@ -31,12 +31,12 @@ This annex includes diagrams representing the main decision, traceability and va
 
 ```mermaid
 flowchart TD
-  A[Requisito não aplicável] --> B[Justificação técnica documentada]
-  B --> C[Proposta de compensação]
-  C --> D[Avaliação AppSec]
-  D --> E{Aprovação formal?}
-  E -->|Sim| F[Exceção registada com owner e validade]
-  E -->|Não| G[Controlo obrigatório aplica-se]
+  A["Requirement not applicable"] --> B["Documented technical justification"]
+  B --> C["Compensation proposal"]
+  C --> D["AppSec assessment"]
+  D --> E{"Formal approval?"}
+  E -->|"Yes"| F["Exception recorded with owner and validity"]
+  E -->|"No"| G["Mandatory control applies"]
 ```
 
 ---
@@ -45,26 +45,19 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-  A[Pedido de integração de fornecedor] --> B[Classificação de risco do sistema]
-  B --> C[Checklist e questionário de segurança]
-  C --> D[Análise AppSec + Procurement]
-  D --> E{Requisitos cumpridos?}
-  E -->|Sim| F[Aprovação de onboarding]
-  E -->|Não| G[Negociação / Compensação / Rejeição]
+  A["Supplier integration request"] --> B["System risk classification"]
+  B --> C["Security checklist and questionnaire"]
+  C --> D["AppSec + Procurement analysis"]
+  D --> E{"Requirements met?"}
+  E -->|"Yes"| F["Onboarding approval"]
+  E -->|"No"| G["Negotiation / Compensation / Rejection"]
 ```
 
 ---
 
 ## 🔗 3. Organisational traceability {#-3-rastreabilidade-organizacional}
 
-```mermaid
-flowchart LR
-  R[Risco: L1/L2/L3] --> Q[Requisitos do Catálogo SbD-ToE]
-  Q --> C[Contrato com cláusulas]
-  C --> V[Validação: testes, auditoria, evidência]
-  V --> E[Registo de exceções se aplicável]
-  E --> O[Owner e prazo de revisão]
-```
+The sequence, from the classified risk to the owner and revalidation, is on the [organisational traceability](./rastreabilidade-organizacional#-sugestão-de-visualização) page.
 
 ---
 
@@ -72,10 +65,10 @@ flowchart LR
 
 ```mermaid
 flowchart TD
-  A[Release / Evento crítico] --> B[Reavaliação do risco]
-  B --> C[Revisão dos requisitos aplicados]
-  C --> D[Validação de conformidade + evidência]
-  D --> E{Alterou-se o risco ou requisitos?}
-  E -->|Sim| F[Atualização do registo / exceção]
-  E -->|Não| G[Confirmação e encerramento do ciclo]
+  A["Release / Critical event"] --> B["Risk reassessment"]
+  B --> C["Review of applied requirements"]
+  C --> D["Compliance validation + evidence"]
+  D --> E{"Have the risk or requirements changed?"}
+  E -->|"Yes"| F["Register / exception update"]
+  E -->|"No"| G["Confirmation and cycle closure"]
 ```

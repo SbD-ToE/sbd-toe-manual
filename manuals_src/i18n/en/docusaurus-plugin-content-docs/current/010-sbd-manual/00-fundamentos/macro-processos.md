@@ -8,16 +8,16 @@ sidebar_position: 5
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/00-fundamentos/macro-processos.md
-  source_sha256: b32548bc6b02ba2ba41cf02663278abb079441de87b8514a144090cae40398a6
-  source_commit: a3f8983ca887174c391f28ec3edb9a79cd239613
-  target_sha256: 210d7102c08b30a755819bea0ea50158a3f503b9e9bec831d1a9e1363164f575
+  source_sha256: 8b409621e0e23b270b9349faf186cc4e921ebfd3bba0c9d952a4cc072ecc79a4
+  source_commit: 3ca2f17766a01f5bfa45052c0e7b615047f82375
+  target_sha256: 99bdea9fbf15cd53b5be8aad1ea017ef31f717cc461f72288a84fff08129245c
   engine: claude-opus-5-5
-  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, audit_trail, avaliacao, capacitacao, chapter_role, como_fazer, cycle_iteration, deterministic, discipline, esquema_regime, eu_ai_training_data, evidenciabilidade, framework_source_corpus, gap_family, layer, lifecycle_phase, macro_processo, macroprocess_entity, mapping, maturity, mcp, mcp_reading_programa, oracle, papel_suporte, piso_limiar, piso_relacao, practitioner_manual, programme_line, provenance, requirement_runtime, risk_level, role_procurement, sbdtoe_sbd, schema, slug_threat_modeling, threat, traceability, transversal, travessia_relacao, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: f170aa9185d54dbe6f0e30426beaa60241d5132ee314f06b6fe843d414fd03fc
-  translated_at: 2026-12-07T09:36:19Z
-  stamped_at: 2026-12-07T09:36:19Z
+  translated_at: 2026-12-07T21:09:41Z
+  stamped_at: 2026-12-07T21:09:41Z
   reviewed_by: null
 ---
 
@@ -55,10 +55,10 @@ A recorded security profile selects requirements, gates, review depth, evidence 
 
 ```mermaid
 flowchart LR
-  B00["00 Baseline · 8 obrigações"] -.->|"piso, independente do nível"| T
-  C01["01 Classificação"] -->|"perfil L1–L3 aprovado · CLA-002"| C02["02 Requisitos de Segurança"]
-  C02 -->|"backlog SEC-Lx-* · REQ-003"| T["05–13 Capítulos técnicos"]
-  C01 -.->|"aplicabilidade proporcional · GOV-006/007"| C14["14 Governança e Contratação"]
+  B00["00 Baseline · 8 obligations"] -.->|"floor, regardless of level"| T
+  C01["01 Classification"] -->|"approved L1–L3 profile · CLA-002"| C02["02 Security Requirements"]
+  C02 -->|"SEC-Lx-* backlog · REQ-003"| T["05–13 Technical chapters"]
+  C01 -.->|"proportional applicability · GOV-006/007"| C14["14 Governance and Contracting"]
 ```
 
 - **Application Classification → Security Requirements (01 → 02).** What leaves is the E+D+I classification with an L1–L3 level approved by the proportional authority ([`CLA-001`](/sbd-toe/sbd-manual/classificacao-aplicacoes/addon/catalogo-requisitos-classificacao), [`CLA-002`](/sbd-toe/sbd-manual/classificacao-aplicacoes/addon/catalogo-requisitos-classificacao)) and the applied control matrix ([matrix by risk level](/sbd-toe/sbd-manual/classificacao-aplicacoes/addon/matriz-controlos-por-risco)). It enters Security Requirements (02) as the selection of requirements by criticality ([US-01](/sbd-toe/sbd-manual/requisitos-seguranca/aplicacao-lifecycle#us-01---seleção-de-requisitos-por-criticidade), [`REQ-003`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base)), with `SEC-Lx-*` *tags* in the *backlog* ([traceability taxonomy](/sbd-toe/sbd-manual/requisitos-seguranca/addon/taxonomia-rastreabilidade)).
@@ -155,11 +155,11 @@ Threats, architecture decisions and tests close over the same declared outcome. 
 ### Chapter traversal {#percurso-de-capítulos-1}
 
 ```mermaid
-flowchart LR
-  C02["02 Requisitos de Segurança"] -->|"requisitos selecionados · REQ-003/005"| C03["03 Threat Modeling"]
-  C03 -->|"ameaças com disposição · THR-004/005"| C04["04 Arquitetura Segura"]
-  C04 -->|"controlos decididos (ADR) · ARC-005"| C10["10 Testes de Segurança"]
-  C10 -.->|"evidência por requisito · REQ-006"| C02
+flowchart TB
+  C02["02 Security Requirements"] -->|"selected requirements · REQ-003/005"| C03["03 Threat Modelling"]
+  C03 -->|"threats with a disposition · THR-004/005"| C04["04 Secure Architecture"]
+  C04 -->|"decided controls (ADR) · ARC-005"| C10["10 Security Testing"]
+  C10 -.->|"evidence per requirement · REQ-006"| C02
 ```
 
 - **Security Requirements → Threat Modelling (02 → 03).** What leaves is the selected requirements (`REQ-003`) and the trigger for threat analysis after a change of requirement (`REQ-005`). It enters Threat Modelling (03) as formal *threat modelling* over the real architecture ([`THR-001`](/sbd-toe/sbd-manual/threat-modeling/addon/catalogo-requisitos-threat-modeling), `THR-002`).
@@ -259,14 +259,14 @@ The evidence from dependencies, *pipeline*, artefact, *deployment* and *runtime*
 ### Chapter traversal {#percurso-de-capítulos-2}
 
 ```mermaid
-flowchart LR
-  C05["05 Dependências (SBOM, SCA)"] -->|"SBOM + verdict · DEP-001/002"| C07["07 CI/CD Seguro"]
-  C06["06 Desenvolvimento Seguro"] -->|"código com proveniência · DEV-006"| C07
-  C07 -->|"artefacto assinado · CIC-007"| C09["09 Containers e Imagens"]
-  C09 -->|"imagem admitida · CNT-009"| C11["11 Deploy Seguro"]
-  C08["08 Infraestrutura como Código"] -.->|"plan aprovado · IAC-007"| C11
-  C11 -->|"deploy identificado · DPL-004"| C12["12 Monitorização e Operações"]
-  C12 -.->|"CVE / incidente · DEP-010"| C05
+flowchart TB
+  C05["05 Dependencies (SBOM, SCA)"] -->|"SBOM + verdict · DEP-001/002"| C07["07 Secure CI/CD"]
+  C06["06 Secure Development"] -->|"code with provenance · DEV-006"| C07
+  C07 -->|"signed artefact · CIC-007"| C09["09 Containers and Images"]
+  C09 -->|"admitted image · CNT-009"| C11["11 Secure Deployment"]
+  C08["08 Infrastructure as Code"] -.->|"approved plan · IAC-007"| C11
+  C11 -->|"identified deploy · DPL-004"| C12["12 Monitoring and Operations"]
+  C12 -.->|"CVE / incident · DEP-010"| C05
 ```
 
 - **Dependencies → Secure CI/CD (05 → 07).** What leaves is the SBOM per *build* ([`DEP-001`](/sbd-toe/sbd-manual/dependencias-sbom-sca/addon/catalogo-requisitos-dependencias)), the SCA *verdict* with blocking by severity (`DEP-002`) and pinned versions with integrity by *hash* (`DEP-003`). They enter Secure CI/CD as blocking security *gates* before promotion ([`CIC-004`](/sbd-toe/sbd-manual/cicd-seguro/addon/catalogo-requisitos-cicd)) and SBOM coverage in the *pipeline* (Secure CI/CD (07), US-08).
@@ -375,11 +375,11 @@ Roles, supplier duties, automated systems and exceptions require explicit author
 ### Chapter traversal {#percurso-de-capítulos-3}
 
 ```mermaid
-flowchart LR
-  C00["00 Fundamentos · Papéis"] -->|"papéis e ownership · GOV-002"| C13["13 Formação e Onboarding"]
-  C13 -->|"competência validada · TRN-004"| C14["14 Governança e Contratação"]
-  C14 -->|"alçadas e processo canónico · GOV-003/004"| ACT["Ação ou exceção registada"]
-  C14 -.->|"alçadas → mandate A0–A4 · REQ-AGN-001"| C02["02 Governação de automatismos"]
+flowchart TB
+  C00["00 Fundamentals · Roles"] -->|"roles and ownership · GOV-002"| C13["13 Training and Onboarding"]
+  C13 -->|"validated competence · TRN-004"| C14["14 Governance and Contracting"]
+  C14 -->|"approval authorities and canonical process · GOV-003/004"| ACT["Recorded action or exception"]
+  C14 -.->|"approval authorities → mandate A0–A4 · REQ-AGN-001"| C02["02 Automation governance"]
 ```
 
 - **Fundamentals · Roles → Training and Onboarding (00 → 13).** What leaves is the [17 canonical roles](/sbd-toe/sbd-manual/fundamentos/roles-responsabilidades/intro) and security *ownership* per application ([`GOV-002`](/sbd-toe/sbd-manual/governanca-contratacao/addon/catalogo-requisitos-governanca)). They enter Training and Onboarding as a precondition of competence: mandatory *onboarding* before autonomous work ([`TRN-002`](/sbd-toe/sbd-manual/formacao-onboarding/addon/catalogo-requisitos-formacao)), validated against an objective criterion (`TRN-003`), and access to L2+ environments conditional on valid *onboarding* (`TRN-004`).
@@ -480,11 +480,11 @@ Every chapter needs an eligible population, an evidence contract, an owner and a
 ### Chapter traversal {#percurso-de-capítulos-4}
 
 ```mermaid
-flowchart LR
-  F["00/01 Fundação de portfólio<br/>F-01..F-04"] -->|"denominador comum"| K["01–14 KPIs de domínio<br/>por nível de risco"]
-  K -->|"agregação"| T["Dimensões T-01..T-06<br/>painel executivo"]
-  T -->|"desvio face ao threshold"| A["Ação corretiva<br/>owner e prazo · GOV-K08"]
-  A -.->|"gatilhos"| MP["MP1–MP4"]
+flowchart TB
+  F["00/01 Portfolio foundation<br/>F-01..F-04"] -->|"common denominator"| K["01–14 Domain KPIs<br/>by risk level"]
+  K -->|"aggregation"| T["Dimensions T-01..T-06<br/>executive dashboard"]
+  T -->|"deviation from the threshold"| A["Corrective action<br/>owner and deadline · GOV-K08"]
+  A -.->|"triggers"| MP["MP1–MP4"]
 ```
 
 MP5 crosses the fourteen chapters with the **same measurement structure**, which the Manual already defines in the [cross-cutting measurement structure](/sbd-toe/sbd-manual/governanca-contratacao/kpis-governanca) of Governance and Contracting (14) in three layers — portfolio foundation, domain indicators, cross-cutting dimensions — and in an executive dashboard:

@@ -11,15 +11,16 @@ tags:
 translation:
   source_locale: pt
   source_path: 020-assets/mcp/10-troubleshooting-faq.md
-  source_sha256: 4b60beabe910637240da6f2cf7d621570ab8afa295652c532bed28582d3c7b11
-  source_commit: 058f86265e07bc86cb7f19162dd2c6b87fbcc0a7
-  target_sha256: c29fe19b4489f1da6bb3dadcf35444d296c4f5cbba0a40a8fcbc71d4507b7c7d
+  source_sha256: ecec937125a2e4686c58eab65dc2b75d94a804347a90629ba6e10c62b9ce1ad0
+  source_commit: a68e9267425db2a7d83a2baea7d7cb3171cad7f9
+  target_sha256: ed27d5dfe310618be89c52b792cec11d314daa1039109085c0a253441c7fa3e8
   engine: claude-opus-5-5
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: 211df96a27d713b5934d7534d61f1972d877902236e63b858563d206c67ccaa8
-  glossary_keys: [appsec_core, chapter_role, cycle_iteration, framework_source_corpus, llm, mcp, normative_empirical, practitioner_manual, requirement_runtime, sbdtoe_sbd, verification_taxonomy]
-  glossary_sha256: 6acc92a2f7af2418ec42a07be731c1ba1086c607d1f7b6119e503279db276d2b
-  translated_at: 2026-09-26T16:42:06Z
+  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
+  glossary_keys: [appsec_core, chapter_role, cycle_iteration, framework_source_corpus, llm, mcp, normative_empirical, practitioner_manual, requirement_runtime, sbdtoe_sbd, verificacao_check, verification_taxonomy]
+  glossary_sha256: ce4e39b2d7a6dbb7cc7c08dd705afd2941336fd36a29ec2921dcb4f05e4b7480
+  translated_at: 2026-12-07T20:35:36Z
+  stamped_at: 2026-12-07T20:35:36Z
   reviewed_by: null
 ---
 
@@ -46,6 +47,8 @@ npm view @shiftleftpt/sbd-toe-mcp version
 ```
 
 The package has no `--version` *flag*: `npx -y @shiftleftpt/sbd-toe-mcp` starts the server. For the version the client is actually using, the source is the `sbd://toe/version` resource.
+
+If `sbd://toe/version` shows a version older than the published one, the most common cause is an old global installation of the package, which `npx` uses instead of downloading the published one. `npm ls -g @shiftleftpt/sbd-toe-mcp` shows it, and `npm uninstall -g @shiftleftpt/sbd-toe-mcp` removes it.
 
 ### How to know whether the server is running in the client {#como-saber-se-o-servidor-está-a-correr-no-cliente}
 
@@ -111,7 +114,7 @@ The response becomes much smaller. When full coverage is needed, iterate by *con
 
 ### Possible cause(s) {#causas-possíveis}
 
-1. *Vocabulary mismatch* — `authentication` was used instead of `auth` (ontological vocabulary)
+1. *Vocabulary mismatch* — the question uses `authentication` instead of `auth` (ontological vocabulary)
 2. Narrative question too vague
 3. Structured question that should go to `consult_security_requirements`
 
@@ -130,11 +133,29 @@ Returns ranking, *scores*, *rule_trace*. Identifies whether it is *vocabulary* o
 
 ---
 
+### Symptom — a saved id is no longer found {#sintoma--um-id-guardado-já-não-é-encontrado}
+
+A `chunk_id`, a section id, a `mcp::`/`vec::` record or a `involvement_id` saved from a previous version returns `total: 0`.
+
+### Cause {#causa-id-antigo}
+
+The KG changes ids between releases: a heading that changes its text or its place changes the section id, and with it the ids of the excerpts and records derived from it. The KG publishes, with each bundle, the migration map of the ids that changed.
+
+### Solution {#solução-id-antigo}
+
+```json
+resolve_entities({"record_type": "id_migration", "filters": {"old_id": "<id guardado>"}, "from_release": "<release do KG de onde o id foi lido>"})
+```
+
+`meta.id_migration.resolutions` says what happened to the id: the `new_id` to use, the removal from the source, the ambiguity between releases (resolved by `from_release`) or the absence from the map, with the reason. The KG release that each server version serves is in `sbd://toe/version`, in `kg.release_tag`. The detail is in the [`resolve_entities` reference](./05-tools-reference.md#resolve_entities).
+
+---
+
 ### Symptom — `get_guide_by_role(L2)` returns only counts {#sintoma--get_guide_by_rolel2-devolve-só-contagens}
 
 ### Cause {#causa-1}
 
-The call was made without `role` or `phase`. By design, without either of them, it returns only `role_summary{}` + `phase_summary{}`.
+The call carries neither `role` nor `phase`. By design, without either of them, it returns only `role_summary{}` + `phase_summary{}`.
 
 ### Solution {#solução-3}
 
@@ -184,7 +205,7 @@ See [Pattern 5 — Codegen iteration with failures](./08-padroes-avancados.md#pa
 
 ### Meaning {#significado}
 
-The installed server does not have the capability that was requested. Possible sub-causes:
+The installed server does not have the requested capability. Possible sub-causes:
 
 | Cause | Action |
 |---|---|

@@ -16,7 +16,7 @@ tags:
 
 Pedir a um *developer* recém-chegado para ler os 15 capítulos do manual antes de fazer o primeiro commit é, na prática, pedir que não os leia. Onboarding eficaz é o oposto: começa pequeno, no que esse papel faz nas próximas duas semanas, e cresce com o trabalho.
 
-O `get_guide_by_role` foi pensado precisamente para isso. Recebe o *risk level* e o papel — `developer`, `appsec-engineer`, `devops-sre`, `qa`, qualquer um dos 13 canónicos — e devolve apenas as práticas que o manual atribui a essa pessoa, organizadas por fase do SDLC. O agente compõe um guia personalizado a partir daí: o que se espera deste papel em cada fase — `plan`, `design`, `develop`, `test`, `operate`, … — com *user stories* já ligadas, prontas a virar *acceptance criteria*.
+O `get_guide_by_role` foi pensado precisamente para isso. Recebe o *risk level* e o papel — `developer`, `appsec-engineer`, `devops-sre`, `qa` ou qualquer outro papel canónico — e devolve apenas as práticas que o manual atribui a essa pessoa, organizadas por fase do SDLC. O agente compõe um guia personalizado a partir daí: o que se espera deste papel em cada fase — `plan`, `design`, `develop`, `test`, `operate`, … — com *user stories* já ligadas, prontas a virar *acceptance criteria*.
 
 As fases canónicas são `plan`, `design`, `develop`, `build`, `test`, `deploy`, `operate` e `govern`. Os nomes antigos continuam a resolver como *aliases* (`requirements`→`plan`, `implement`→`develop`, `governance`→`govern`), mas os exemplos desta página usam a forma canónica.
 
@@ -24,7 +24,7 @@ As fases canónicas são `plan`, `design`, `develop`, `build`, `test`, `deploy`,
 
 - MCP instalado, skill carregada.
 - *Risk level* do projecto conhecido.
-- *Role* do novo membro definido (um dos 13 *roles* canónicos).
+- *Role* do novo membro definido (um dos *roles* canónicos).
 
 ## Fluxo {#fluxo}
 

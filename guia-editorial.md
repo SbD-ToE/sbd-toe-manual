@@ -264,3 +264,18 @@ Inclui sempre:
 ---
 
 Estas adições asseguram que qualquer editor, parser ou build vai saber exatamente como estruturar, identificar, renderizar e publicar os conteúdos do manual SbD-ToE, sem ambiguidade.
+
+---
+
+## 5. Diagramas e figuras {#diagramas-e-figuras}
+
+O site tem três formas de mostrar uma relação: um diagrama `mermaid`, a lista em passos (`<Passos>`) e as figuras de referência desenhadas em SVG (`src/components/Figuras/`). O KG e o MCP não lêem nenhuma delas: o KG troca cada bloco `mermaid` pelo marcador `[diagrama]` e retira as etiquetas dos componentes. Por isso, o que o leitor precisa de saber tem de estar no texto.
+
+1. **Um diagrama entra quando mostra uma relação que o texto e os quadros não mostram de relance:** ramificações, voltas, fronteiras, ou quem intervém onde. Um diagrama que repete um quadro ou uma lista ao lado não entra.
+2. **Uma cadeia linear sem ramificações é uma lista numerada ou um `<Passos>`, e não um diagrama.** O `<Passos>` recebe uma lista numerada em Markdown, com uma linha em branco antes e depois, e passa a coluna nos ecrãs estreitos.
+3. **Na coluna de texto, com a janela a 1440 px, o texto de um diagrama fica com 12 px ou mais.** Na prática: até seis nós por linha na horizontal; acima disso, na vertical (`flowchart TB`), ou partido em dois.
+4. **O diagrama não traz cores.** As cores vêm do tema do site, em claro e em escuro (`custom.css`, «Diagramas Mermaid»). Para destacar onde uma pessoa decide, usa-se a classe `pessoa` (`classDef pessoa stroke-width:2px` e `:::pessoa` no nó), sem cores no `classDef` nem `style`.
+5. **Rótulos curtos e simples:** até ~40 caracteres, quebrados com `<br/>` quando preciso; sem *markdown*, sem emojis decorativos e sem nomes de produtos, salvo onde a ferramenta é o assunto. Os rótulos traduzem-se para EN.
+6. **O texto à volta diz o essencial do diagrama ou da figura.**
+7. **Antes de fechar, o diagrama vê-se no site, em tema claro e em tema escuro**, e a escala fica igual ou acima de 0,75: a largura no ecrã a dividir pela largura do desenho.
+8. **Uma figura desenhada em SVG só serve para conceitos centrais e estáveis.** Os rótulos ficam em `translate()`, para irem para o `code.json` do EN, e abaixo de ~760 px a figura desliza na horizontal em vez de encolher.

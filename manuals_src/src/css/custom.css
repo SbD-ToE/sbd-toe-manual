@@ -1916,10 +1916,47 @@ html[data-theme='dark'] .sl-req-filtro button[aria-pressed='true'] .sl-req-filtr
   .sl-pg-mcp-quick .sl-opcoes > .sl-sec { padding: var(--sl-space-3); }
 }
 
-/* Rótulos das setas dos diagramas Mermaid em escuro: o tema dark do Mermaid põe #ccc sobre #585858 (4,43:1); o texto
-   passa a #e3e3e3 (5,54:1). Medido nos macro-processos e no exemplo-playbook (n64); vale para todos os diagramas. O
-   Mermaid injeta as suas regras com o id do SVG, daí o !important. */
-html[data-theme='dark'] .docusaurus-mermaid-container .edgeLabel :is(p, span) { color: #e3e3e3 !important; }
+/* Diagramas Mermaid (sprint visual, fase B). O tema é `base` nos dois modos (docusaurus.config.ts) e as cores vêm
+   daqui, das variáveis do site, em claro e em escuro: nós na superfície dos cartões, traço da linha de 1 px, texto do
+   corpo, setas no texto secundário. A classe `pessoa` (classDef no diagrama, sem cores) marca onde uma pessoa decide,
+   com o acento. O Mermaid injeta as suas regras com o id do SVG, daí o !important. Regras de escrita: guia-editorial,
+   «Diagramas e figuras». */
+.docusaurus-mermaid-container { --sl-mm-node: var(--sl-surface); --sl-mm-stroke: var(--ifm-color-emphasis-400);
+  --sl-mm-text: var(--ifm-font-color-base); --sl-mm-line: var(--sl-text-muted); --sl-mm-accent: var(--ifm-color-primary);
+  --sl-mm-accent-bg: color-mix(in srgb, var(--ifm-color-primary) 10%, var(--sl-page-bg)); text-align: center; }
+.docusaurus-mermaid-container :is(.node rect, .node polygon, .node circle, .node ellipse, .node path) {
+  fill: var(--sl-mm-node) !important; stroke: var(--sl-mm-stroke) !important; stroke-width: 1.5px !important; }
+.docusaurus-mermaid-container .node.pessoa :is(rect, polygon, path) {
+  fill: var(--sl-mm-accent-bg) !important; stroke: var(--sl-mm-accent) !important; stroke-width: 2px !important; }
+.docusaurus-mermaid-container :is(.nodeLabel, .nodeLabel p, .label, .label text, text.nodeLabel) {
+  color: var(--sl-mm-text) !important; fill: var(--sl-mm-text) !important; }
+.docusaurus-mermaid-container :is(.flowchart-link, .edgePath .path) { stroke: var(--sl-mm-line) !important; }
+.docusaurus-mermaid-container marker :is(path, circle) { fill: var(--sl-mm-line) !important; stroke: var(--sl-mm-line) !important; }
+.docusaurus-mermaid-container .edgeLabel, .docusaurus-mermaid-container .edgeLabel :is(p, span, rect) {
+  background-color: var(--sl-page-bg) !important; fill: var(--sl-page-bg) !important; color: var(--sl-text-muted) !important; }
+.docusaurus-mermaid-container .cluster rect { fill: transparent !important; stroke: var(--sl-mm-stroke) !important;
+  stroke-dasharray: 4 3; }
+.docusaurus-mermaid-container :is(.cluster-label .nodeLabel, .cluster-label text) { color: var(--sl-text-muted) !important;
+  fill: var(--sl-text-muted) !important; }
+
+/* Passos (src/components/Passos.tsx): uma lista numerada em linha, com setas, que quebra linha e passa a coluna
+   nos ecrãs estreitos. Texto do corpo, superfície dos cartões e número no acento dos links. */
+.sl-passos > ol { list-style: none; counter-reset: sl-passo; display: flex; flex-wrap: wrap; align-items: stretch;
+  gap: .75rem 2rem; padding: 0; margin: 0 0 var(--ifm-leading); }
+.sl-passos > ol > li { counter-increment: sl-passo; position: relative; display: flex; align-items: center; gap: .625rem;
+  margin: 0; padding: .5rem .875rem; max-width: 15rem; border: 1px solid var(--sl-rule); border-radius: var(--sl-radius-sm);
+  background: var(--sl-surface); font-size: .9375rem; line-height: 1.35; }
+.sl-passos > ol > li::before { content: counter(sl-passo); flex: none; font-family: var(--ifm-font-family-monospace);
+  font-size: .8125rem; font-weight: 600; color: var(--ifm-link-color); }
+.sl-passos > ol > li:not(:last-child)::after { content: '→'; position: absolute; right: -1.45rem; top: 50%;
+  transform: translateY(-50%); color: var(--sl-text-muted); }
+.sl-passos > ol > li > p { margin: 0; }
+@media (max-width: 700px) {
+  .sl-passos > ol { flex-direction: column; gap: 1.5rem; }
+  .sl-passos > ol > li { max-width: none; }
+  .sl-passos > ol > li:not(:last-child)::after { content: '↓'; right: auto; left: 1.1rem; top: auto; bottom: -1.45rem;
+    transform: none; }
+}
 
 /* =====================================================================
    18. Cobertura por regulamento: a secção #cobertura dos «Requisitos aplicáveis» (fatia n75; proposta do n74 §2,

@@ -7,16 +7,16 @@ tags: [fornecedores, validacao, terceiros, contratacao]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/14-governanca-contratacao/addon/03-modelo-validacao-fornecedores.md
-  source_sha256: d8489e339d255b6cdeec882909987ceb5ac6ae9a5a03ccbda3f06093201d6226
-  source_commit: 036d74010f423f247be988e4a417375c74edb9d9
-  target_sha256: 6faa414a8f112ae0da6775ddcf5e8b3d857758fd584d18e786d53ea727388c66
+  source_sha256: 358665153db1b88c7617af642f112f5f6a84904d788922d00e4945d925966eda
+  source_commit: b1fdde955a9dd6b69fb09cb4eaaa4c452460b2ea
+  target_sha256: f7b2bfd307c42e75c682dd6e24d76f697fc1a22248cdf0e47b7ac7869c10e3a3
   engine: claude-opus-5-5
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: 740bf440657434f2680e8b3e2e5b7f069a9b07bceba4d9fc3fab698ab88c4a2f
-  glossary_keys: [alcada, audit_trail, chapter_role, lifecycle_phase, risk_level, role_procurement, traceability, validation_evaluation]
-  glossary_sha256: a434679b09aecbc542f47a2687e82aff39f0e5dac6a0d0919f3dd3b0b65d8f70
-  translated_at: 2026-09-27T07:54:00Z
-  stamped_at: 2026-09-27T07:54:00Z
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
+  glossary_keys: [alcada, audit_trail, chapter_role, eu_startups, lifecycle_phase, risk_level, role_procurement, traceability, validation_evaluation]
+  glossary_sha256: 430c4ca7f78590c5af54de62de720fbbb6fb82545f24569a19f2f6c1e140bdb4
+  translated_at: 2026-12-07T21:09:49Z
+  stamped_at: 2026-12-07T21:09:49Z
   reviewed_by: null
 ---
 
@@ -41,15 +41,15 @@ To establish a formal, proportional and auditable process to:
 
 ```mermaid
 flowchart TD
-  A[Pedido de contratação] --> B[Classificação de risco: L1, L2, L3]
-  B --> C[Seleção de critérios de validação]
-  C --> D[Envio de questionário ou cláusulas]
-  D --> E[Análise técnica AppSec]
-  E --> F{Conformidade verificada?}
-  F -->|Sim| G[Aprovação formal]
-  F -->|Não| H[Proposta de compensações / exceção]
-  H --> I[Aprovação de exceção com owner]
-  G --> Z[Onboarding]
+  A["Procurement request"] --> B["Risk classification: L1, L2, L3"]
+  B --> C["Selection of validation criteria"]
+  C --> D["Questionnaire or clauses sent"]
+  D --> E["AppSec technical analysis"]
+  E --> F{"Compliance verified?"}
+  F -->|"Yes"| G["Formal approval"]
+  F -->|"No"| H["Compensation proposal / exception"]
+  H --> I["Exception approval with owner"]
+  G --> Z["Onboarding"]
   I --> Z
 ```
 

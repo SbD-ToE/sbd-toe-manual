@@ -7,16 +7,16 @@ tags: [exemplo, linddun, threat-modeling, privacidade, capitulo2]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/03-threat-modeling/exemplo-privacidade.md
-  source_sha256: 42fba21e891881ec6635064dfead9ea7d5101d091507766e060731e40985c010
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
-  target_sha256: 97fc3895d89f9431f6e9eef65c0fa2329e263fa7850b467a2fc5c94942fa5ffb
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
+  source_sha256: ec12c56e531c90df63802d1b9daefbf0ce3b3017dc63d789418ab9ad612f2128
+  source_commit: b1fdde955a9dd6b69fb09cb4eaaa4c452460b2ea
+  target_sha256: a9b11ab04418e583cfd7618d9275e75bac43e9fe5a14427e78cb6d8ff2c186bc
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, chapter_role, gdpr_pseudonymisation, requirement_runtime, role_tech_lead, threat, validation_evaluation]
   glossary_sha256: 9525a76c4baa0f9f3278672cd0b83d968a13c363492c0c3ed2275106f149c100
-  translated_at: 2026-09-25T20:17:05Z
-  stamped_at: 2026-09-26T18:33:26Z
+  translated_at: 2026-12-07T21:09:46Z
+  stamped_at: 2026-12-07T21:09:46Z
   reviewed_by: null
 ---
 
@@ -46,13 +46,13 @@ Authentication service `auth-service` with the following characteristics:
 
 ```mermaid
 flowchart LR
-    U[Utilizador] --> L[POST /login]
-    L --> AS[Auth Service]
-    AS --> DB[(DB Utilizadores)]
-    AS --> JG[JWT Generator]
-    JG --> JWT[JWT Token]
-    JWT --> ME[GET /me]
-    JWT --> AD[GET /admin/audits]
+    U["User"] --> L["POST /login"]
+    L --> AS["Auth Service"]
+    AS --> DB[("Users DB")]
+    AS --> JG["JWT Generator"]
+    JG --> JWT["JWT Token"]
+    JWT --> ME["GET /me"]
+    JWT --> AD["GET /admin/audits"]
 ```
 
 ---

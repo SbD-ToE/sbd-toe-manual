@@ -12,16 +12,16 @@ tags:
 translation:
   source_locale: pt
   source_path: 020-assets/mcp/07-casos-uso/01-auditoria-pr.md
-  source_sha256: b85ee92695f93f62d38a53a8a35f55fdd076faef8a3cab0089b2c7051e9485ff
-  source_commit: 4e04c6c26f9325b8a3515d4ccd3b126f58be3b1e
-  target_sha256: 49be31981503383bf06383d292a6f61b8492d2c70b2ef87311054b6c5acfc679
+  source_sha256: 6ff22c18acd3b0d127ece19ddf6ce745c646b905469c2f202606c06f3ecc9ed2
+  source_commit: a68e9267425db2a7d83a2baea7d7cb3171cad7f9
+  target_sha256: 2d9d1d92aa6272180ade29fe204a9c156818b95241d548e5923a653372075982
   engine: claude-opus-5-5
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
-  glossary_keys: [discipline, mcp, practitioner_manual, validation_evaluation]
-  glossary_sha256: 8567783c2c02724ff1b00f036e97942d43a6ecd4ed1419d0a927724e4b5cb248
-  translated_at: 2026-09-26T17:58:49Z
-  stamped_at: 2026-09-26T18:36:36Z
+  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
+  glossary_keys: [discipline, gap_family, mcp, practitioner_manual, requirement_runtime, validation_evaluation, verificacao_check, verification_taxonomy]
+  glossary_sha256: 717e741b72ee2b98f63db8ebe0ea6b264371f8e66b1668b1256af1414c8b4ab7
+  translated_at: 2026-12-07T20:35:29Z
+  stamped_at: 2026-12-07T20:35:29Z
   reviewed_by: null
 ---
 
@@ -48,23 +48,29 @@ git diff --name-only origin/main...HEAD
 ### 2. Map files → chapters {#2-mapear-ficheiros--capítulos}
 
 ```
-map_sbd_toe_review_scope({"changed_files": [
-  "src/auth/login.ts",
-  "src/middleware/audit.ts",
-  "config/prod.yaml"
-]})
+map_sbd_toe_review_scope({
+  "changedFiles": ["src/auth/login.ts", "src/middleware/audit.ts", "config/prod.yaml"],
+  "riskLevel": "L2"
+})
 ```
 
 **Expected output** (shape):
 ```json
 {
-  "bundles": [
-    {"chapter": "06-desenvolvimento-seguro", "reason": "..."},
-    {"chapter": "12-monitorizacao-operacoes", "reason": "..."},
-    {"chapter": "08-iac-infraestrutura", "reason": "..."}
+  "bundlesToReview": [
+    {"chapterId": "01-classificacao-aplicacoes", "category": "foundation", "reason": "...", "expectedEvidence": ["..."]},
+    {"chapterId": "02-requisitos-seguranca", "category": "foundation", "reason": "...", "expectedEvidence": ["..."]},
+    {"chapterId": "06-desenvolvimento-seguro", "reason": "...", "expectedEvidence": ["..."]},
+    {"chapterId": "10-testes-seguranca", "reason": "...", "expectedEvidence": ["..."]}
+  ],
+  "pathMapping": [
+    {"pattern": "src/**", "matchedFiles": ["src/auth/login.ts", "src/middleware/audit.ts"], "bundles": ["02-requisitos-seguranca", "06-desenvolvimento-seguro", "10-testes-seguranca"]},
+    {"pattern": "Guardrail (path não mapeado)", "matchedFiles": ["config/prod.yaml"], "bundles": ["01-classificacao-aplicacoes", "02-requisitos-seguranca"]}
   ]
 }
 ```
+
+A path that the published table does not map is not ignored: it falls under the guard of the foundational chapters, and `pathMapping` says which case applied to each file.
 
 ### 3. List active controls by *concern* {#3-listar-controlos-activos-por-concern}
 
@@ -75,7 +81,7 @@ consult_security_requirements({"risk_level": "L2", "concerns": ["auth", "logging
 Returns filtered `controls[]` — use **only these IDs** in the report.
 
 :::tip Declarative alternative
-Instead of inferring the *concerns* by hand, the list of changed files can be declared directly in `changed_files` of [`select_sbd_toe_requirements`](../05-tools-reference.md), which activates the chapters through the published table. To close the audit with the expected evidence, `get_sbd_toe_verification_matrix(requirement_ids)` returns, for the selected requirements, the validation method and the expected evidence.
+Instead of inferring the *concerns* by hand, the list of changed files can be declared directly in `changed_files` of [`select_sbd_toe_requirements`](../05-tools-reference.md), which activates the chapters through the published table. To close the audit with the expected evidence, see the [verification matrix](#matriz-de-verificacao).
 :::
 
 ### 4. Cross-reference diff ↔ controls {#4-cruzar-diff--controlos}
@@ -103,6 +109,21 @@ Mandatory structure:
 ### ...
 ```
 
+## Verification matrix {#matriz-de-verificacao}
+
+For each requirement in play, the verification matrix says how it is proven and what evidence is expected. It serves the PR audit, to know what to look for in the tests and in the logs, and it serves the test plan before the code, as in the [sprint with agents](./sprint-com-agentes#plano-testes).
+
+```
+get_sbd_toe_verification_matrix({
+  "risk_level": "L2",
+  "requirement_ids": ["ACC-005", "ERR-003", "LOG-002"]
+})
+```
+
+Each row of `rows` carries the requirement, the evidence pattern (`evidence_pattern_id`), the control it links to, the validation method (`validation_method`) and the expected evidence (`expected_evidence`). For `ACC-005`, the method is to test the *endpoints* without authentication and without authorisation and confirm the rejection with the appropriate code, and the expected evidence is the log of the rejection and the automated tests of the *endpoints*.
+
+The server does not fill a gap with an invented method. An identifier it does not know comes in `unknown_requirement_ids`, and the requirements without a published evidence pattern are counted in `coverage_gaps.requirements_without_evidence_pattern`, with a sample. Without `requirement_ids`, the matrix covers all the requirements of the level and is paginated with `offset` and `limit`.
+
 ## Output discipline {#disciplina-de-output}
 
 - **Cite exact `CTRL-*`**, never textual approximations.
@@ -125,7 +146,7 @@ tools: Bash, Read, Grep, Glob, mcp__sbd-toe__*
 
 1. Identifica risk_level (procura em CLAUDE.md, AGENTS.md ou pergunta).
 2. Lista ficheiros alterados: `git diff --name-only origin/main...HEAD`.
-3. Chama map_sbd_toe_review_scope com a lista.
+3. Chama map_sbd_toe_review_scope com changedFiles (a lista) e riskLevel.
 4. Para cada chapter devolvido, infere os concerns aplicáveis (ex.: cap. 06 → desenvolvimento; auth/logging se o código toca login/audit).
 5. Chama consult_security_requirements(risk_level, concerns).
 6. Para cada CTRL-* devolvido, examina os hunks relevantes (Read + Grep).
@@ -143,4 +164,5 @@ tools: Bash, Read, Grep, Glob, mcp__sbd-toe__*
 ## Related {#relacionado}
 
 - [Grounded codegen](./codegen-grounded) — the reverse: generating code that already meets the controls.
+- [A sprint with agents](./sprint-com-agentes): the matrix used in the test plan, before the code.
 - [`map_sbd_toe_review_scope`](../05-tools-reference.md) in the reference.

@@ -6,6 +6,8 @@ tags: [exemplos, agentic, SDLC, sprint, scrum, apetite, AP1, AP2, AP3, especific
 sidebar_position: 6
 ---
 
+import Passos from '@site/src/components/Passos';
+
 # Exemplo: Um sprint com agentes
 
 ## Enquadramento {#enquadramento}
@@ -14,15 +16,18 @@ Este exemplo segue uma única história de produto ao longo de um sprint, desde 
 
 O exemplo mostra as regras do Manual a funcionar em conjunto e remete para cada uma. Não acrescenta obrigações: o que é exigido está no [anexo de automatismos](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite) e nas histórias referidas em cada momento. Os momentos usam os nomes do mapa ágil do ciclo de vida (Refinamento do backlog, Sprint Planning, Sprint, Definition of Done, Sprint Review, Retrospetiva e Operação), e seguem esta ordem:
 
-```mermaid
-flowchart LR
-  M1["1. Refinamento<br/>o PO escreve a história"] --> M2["2. Revisão da especificação"]
-  M2 --> M3["3. Sprint Planning<br/>o QA define o plano de testes"]
-  M3 --> M4["4. Sprint<br/>o agente implementa"]
-  M4 --> M5["5. Verificação e revisão"]
-  M5 --> M6["6. Definition of Done, release e operação"]
-  M6 -.->|"Sprint Review e Retrospetiva:<br/>amostra e critérios"| M1
-```
+<Passos>
+
+1. Refinamento: o PO escreve a história
+2. Revisão da especificação
+3. Sprint Planning: o QA define o plano de testes
+4. Sprint: o agente implementa
+5. Verificação e revisão
+6. Definition of Done, release e operação
+
+</Passos>
+
+No Sprint Review e na Retrospetiva, a amostra revista e os critérios voltam ao refinamento seguinte.
 
 Onde o grau muda alguma coisa, um quadro compara AP1, AP2 e AP3: quem revê, quando revê e que evidência fica.
 
@@ -121,12 +126,9 @@ Noutra história do mesmo sprint, a equipa simplifica o pedido de segunda via do
 O pipeline vê que a alteração mexe no fluxo de verificação de identidade e de activação do cartão, que o ficheiro de donos do código marca como autenticação, e classifica-a na classe 1. Seja qual for o apetite declarado, a alteração vai a uma pessoa: o Tech Lead revê-a com o AppSec Engineer, com a checklist das alterações a componentes de segurança (`DEV-004`), e o PR só faz *merge* com essa aprovação. O agente não consegue evitá-lo declarando que a alteração é lógica de negócio, porque a classificação é do pipeline e não do agente ([anexo de automatismos, classes sensíveis](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis)). A portabilidade do número tem o mesmo efeito e é tratada da mesma forma.
 
 ```mermaid
-flowchart TB
-  classDef pessoa fill:#fde68a,stroke:#b45309,color:#1f2937
-  subgraph A1["AP1, AP2 e AP3"]
-    direction LR
-    a1["Agente muda a verificação<br/>de identidade do SIM"] --> a2["Pipeline classifica: classe 1"] --> a3["Tech Lead e AppSec revêem<br/>com a checklist do DEV-004"]:::pessoa --> a4["Merge"]
-  end
+flowchart LR
+  classDef pessoa stroke-width:2px
+  a1["Agente muda a<br/>verificação do SIM"] --> a2["Pipeline:<br/>classe 1"] --> a3["Tech Lead e AppSec<br/>revêem (DEV-004)"]:::pessoa --> a4["Merge"]
 ```
 
 | | AP1 | AP2 | AP3 |

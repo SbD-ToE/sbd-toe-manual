@@ -7,18 +7,20 @@ tags: [rastreabilidade, evidencias, compliance, auditoria]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/14-governanca-contratacao/addon/04-rastreabilidade-organizacional.md
-  source_sha256: 906bb9b77dc039b034961577dd3fb3405ecd55a84d4411201f4287c7713a09b0
-  source_commit: 0866ff96fdef02aa75e70c17c9ea0a919e437310
-  target_sha256: 709dd4a80cdffa8b5adbafa9d56c9592522f355794cc5d426477e07cfb008480
+  source_sha256: f44fa42acf693bb16a3a11ebdac7250a3299d36be928384abbe1c4bad7d966c6
+  source_commit: 3ca2f17766a01f5bfa45052c0e7b615047f82375
+  target_sha256: 16b27f9fbbb39b40701e3d396f3e6a98f7dd384cb16beb5286f77c847a001d29
   engine: claude-opus-5-5
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, avaliacao, chapter_role, framework_source_corpus, maturity, sbdtoe_sbd, traceability, validation_evaluation]
   glossary_sha256: 54f9cf3fa610be317a0e15bb93714a3f09664865a8414bd095d952e7c2351a12
-  translated_at: 2026-09-26T12:49:05Z
-  stamped_at: 2026-09-26T18:36:14Z
+  translated_at: 2026-12-07T21:09:50Z
+  stamped_at: 2026-12-07T21:09:50Z
   reviewed_by: null
 ---
+
+import Passos from '@site/src/components/Passos';
 
 
 
@@ -85,15 +87,17 @@ Where applicable, the evidence column must make it possible to identify whether 
 
 ## 📊 Suggested visualisation {#-sugestão-de-visualização}
 
-```mermaid
-flowchart LR
-  R[Risco Classificado: L1/L2/L3] --> Q[Requisitos Selecionados]
-  Q --> C[Contrato com Cláusulas Alinhadas]
-  C --> V[Validação: testes, revisões, SBOM]
-  V --> E[Evidência Documentada]
-  E --> D[Decisões de exceção se aplicável]
-  D --> O[Owner nomeado / revalidação futura]
-```
+<Passos>
+
+1. Risk classified: L1/L2/L3
+2. Requirements selected
+3. Contract with aligned clauses
+4. Validation: tests, reviews, SBOM
+5. Documented evidence
+6. Exception decisions, if applicable
+7. Named owner and future revalidation
+
+</Passos>
 
 ---
 

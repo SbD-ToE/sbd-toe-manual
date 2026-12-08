@@ -6,18 +6,20 @@ tags: [tipo:aplicacao, ciclo-vida, classificacao, risco, user-stories, genia:us-
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/01-classificacao-aplicacoes/aplicacao-lifecycle.md
-  source_sha256: c3cd59d93f5aa4aa1f84f003288b1fe5444e70339deb4a990985eedee7ef6349
-  source_commit: 45fc43c4547c3db5c6e91dfaaa442d3e14a78e89
-  target_sha256: f73a81451bf912e133cfedf6de7667cf1e68eebcd28946d3068d2f79be99548d
+  source_sha256: a03bbb51041f40254fb2cdc61947f7a6cae8e2b1c555308ab1c4f5811781733e
+  source_commit: 3ca2f17766a01f5bfa45052c0e7b615047f82375
+  target_sha256: 65285602df8818165b75fdcdf0042f2b3ede1e167ad7f46302ef30b58bc2981d
   engine: claude-opus-5-5
-  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, audit_trail, avaliacao, chapter_role, como_fazer, cycle_iteration, deterministic, eu_startups, evidenciabilidade, framework_source_corpus, lifecycle_phase, mapping, maturity, normative_empirical, papel_suporte, practitioner_manual, provenance, requirement_runtime, risk_level, role_tech_lead, slug_threat_modeling, threat, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 1032e74773b044fac4877008ce8a2f6c7fec5f9ec44f42086b72780d211a1238
-  translated_at: 2026-12-07T09:36:27Z
-  stamped_at: 2026-12-07T09:36:27Z
+  translated_at: 2026-12-07T21:09:43Z
+  stamped_at: 2026-12-07T21:09:43Z
   reviewed_by: null
 ---
+
+import Passos from '@site/src/components/Passos';
 
 # Applying Criticality Classification Throughout the Lifecycle
 
@@ -828,16 +830,17 @@ As a **GRC/Compliance** role, I want **to maintain an up-to-date central invento
 
 Validation before go-live is implemented through a **cascade of sequential gates**, each verifying specific security dimensions in distinct chapters. Failure at any gate blocks promotion to production.
 
-```mermaid
-flowchart TB
-  R["Aplicação pronta para release<br/>Trigger: pipeline de promoção a staging/produção"] --> G1["Gate 1 · Requisitos & Risco (Cap 01)"]
-  G1 --> G2["Gate 2 · Requisitos de Segurança (Cap 02)"]
-  G2 --> G3["Gate 3 · Dependências & SBOM (Cap 05)"]
-  G3 --> G4["Gate 4 · Artefactos CI/CD (Cap 07)"]
-  G4 --> G5["Gate 5 · Infraestrutura & Containers (Cap 08/09)"]
-  G5 --> G6["Gate 6 · Deploy & Monitorização (Cap 11/12)"]
-  G6 --> OK["✅ Deploy em produção autorizado<br/>Timestamp de aprovação registado em audit trail central (Cap 14)"]
-```
+<Passos>
+
+1. Gate 1 · Requirements & Risk (Ch. 01)
+2. Gate 2 · Security Requirements (Ch. 02)
+3. Gate 3 · Dependencies & SBOM (Ch. 05)
+4. Gate 4 · CI/CD Artefacts (Ch. 07)
+5. Gate 5 · Infrastructure & Containers (Ch. 08/09)
+6. Gate 6 · Deploy & Monitoring (Ch. 11/12)
+7. Production deploy authorised, with the approval recorded in the central audit trail (Ch. 14)
+
+</Passos>
 
 | Gate | Responsible | Validates | Blocks if |
 |---|---|---|---|

@@ -25,7 +25,7 @@ Contudo:
 - os atributos do risco (detetabilidade, evidenciabilidade, reprodutibilidade, delegação, impacto real) podem exigir reforços adicionais;
 - a ausência de evidência adequada invalida a aplicação efetiva do controlo, mesmo que este esteja “previsto”.
 
-Esta matriz deve, por isso, ser aplicada em conjunto com:
+Os controlos mínimos do nível devem, por isso, ser aplicados em conjunto com:
 - o modelo de classificação de risco;
 - os critérios de aceitação;
 - a análise de risco residual;

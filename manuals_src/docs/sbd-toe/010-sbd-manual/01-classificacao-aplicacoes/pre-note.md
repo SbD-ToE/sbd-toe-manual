@@ -38,7 +38,7 @@ Este modelo é influenciado por abordagens amplamente reconhecidas:
 
 - **OWASP SAMM** - domínio *Threat Assessment*, especialmente a atividade A.2 (Assess Risk);
 - **OWASP Risk Rating Methodology** - baseada em impacto e probabilidade;
-- **NIST 800-30** e ISO 27005 - que sustentam metodologias formais de análise de risco.
+- **NIST 800-30** e **ISO 27005** - que sustentam metodologias formais de análise de risco.
 
 A abordagem é mais acessível e privilegia:
 

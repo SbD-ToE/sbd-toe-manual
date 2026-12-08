@@ -25,7 +25,7 @@ No SbD-ToE, o risco é tratado como um conceito único e indivisível.
 
 Um risco pode ter origem técnica, processual, organizacional ou externa, mas o seu impacto materializa-se sempre no sistema entregue, na sua operação ou na sua conformidade.
 
-O tipo de risco mantém-se; o que varia é:
+Não se criam categorias de risco; o que varia é:
 - **como surge**;
 - **como se manifesta**;
 - **como pode (ou não) ser observado, validado e mitigado**.

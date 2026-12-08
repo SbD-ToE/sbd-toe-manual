@@ -55,7 +55,7 @@ A classificação inicial é o ponto de entrada para a aplicação proporcional 
 
 :::userstory
 **História.**  
-Como **Developer / Scrum Master / Team Lead**, quero classificar a aplicação com base nos eixos Exposição, Dados e Impacto (E+D+I), para garantir a aplicação proporcional de controlos de segurança ao longo de todos os capítulos.
+Como **Developer** e **Tech Lead**, quero classificar a aplicação com base nos eixos Exposição, Dados e Impacto (E+D+I), para garantir a aplicação proporcional de controlos de segurança ao longo de todos os capítulos.
 
 **Critérios de aceitação (BDD).**
 - **Dado** uma aplicação nova ou em início de projeto  
@@ -64,10 +64,10 @@ Como **Developer / Scrum Master / Team Lead**, quero classificar a aplicação c
 
 **Critérios de aceitação (DoD).**
 - [ ] Modelo de classificação E+D+I aplicado à aplicação  
-- [ ] Nível de criticidade (L1–L3) definido e validado pela alçada da Política 02 §6.2 (em L1, Tech Lead ou AppSec Engineer)  
+- [ ] Nível de criticidade (L1–L3) definido e validado pela alçada da Política 02 §6.2 (em L1, Tech Lead ou equivalente; `CLA-002`)  
 - [ ] Documento de classificação registado e versionado em repositório Git  
 - [ ] Ferramentas de automação/assistência (incl. IA) identificadas e refletidas nos eixos E/D/I  
-- [ ] Controlos mínimos extraídos da matriz de risco e associados à aplicação  
+- [ ] Controlos mínimos do nível, segundo os catálogos, associados à aplicação  
 - [ ] **Em L2/L3: Aprovação formal por AppSec Engineer documentada**  
 - [ ] **Product Owner notificado se classificação for L3**  
 - [ ] **Se assistida por ferramenta:**
@@ -107,7 +107,7 @@ Como **Developer / Scrum Master / Team Lead**, quero classificar a aplicação c
 ### US-02 - Aplicação da matriz de controlo {#us-02---aplicação-da-matriz-de-controlo}
 
 **Contexto.**  
-A matriz de controlo define que requisitos de segurança se aplicam em função do nível de risco. Sem um mapeamento explícito, a aplicação arrisca-se a ficar com proteção a mais ou a menos.
+Os catálogos de requisitos definem que controlos se aplicam em função do nível de risco. Sem um mapeamento explícito, a aplicação arrisca-se a ficar com proteção a mais ou a menos.
 
 :::userstory
 **História.**  
@@ -654,7 +654,7 @@ Como **Gestão Executiva/CISO**, quero que existam 4 políticas organizacionais 
 **Integração no SDLC.**
 | Fase | Trigger | Responsáveis | SLA |
 |---|---|---|---|
-| Governação + Conformidade | Kick-off (criação políticas), anualmente (revisão) | **Gestão Executiva/CISO (assina, aprova) + GRC/Compliance (redige, distribui, forma) + AppSec Engineer (input técnico) + Auditores Internos (valida conformidade) + Todas as equipas (treino + attestation)** | Redação: 30 dias; Assinatura: 5 dias; Distribuição: 1 dia; Treinamento inicial: 10 dias; Revisão anual: 15 dias |
+| Governação + Conformidade | Kick-off (criação políticas), anualmente (revisão) | **Gestão Executiva/CISO (assina, aprova) + GRC/Compliance (redige, distribui, forma) + AppSec Engineer (input técnico) + Auditores Internos (valida conformidade) + Todas as equipas (treino + attestation)** | Redação: 30 dias; Assinatura: 5 dias; Distribuição: 1 dia; Formação inicial: 10 dias; Revisão anual: 15 dias |
 
 **Ligações úteis.**
 - [Intro Cap. 01 - Modelo E+D+I e Ciclos](/sbd-toe/sbd-manual/classificacao-aplicacoes/intro)  
@@ -852,7 +852,7 @@ A validação antes do go-live é implementada através de uma cascata de gates 
 
 | Gate | Responsável | Valida | Bloqueia se |
 |---|---|---|---|
-| Gate 1 · Requisitos & Risco (Cap 01) | QA + AppSec Engineer | ✓ Classificação de risco atribuída (L1/L2/L3)<br/>✓ Matriz de controlos aplicáveis extraída<br/>✓ Ameaças esperadas mapeadas (STRIDE, MITRE ATT&CK) em L2/L3; opcional em L1 (US-06)<br/>✓ Nenhuma exceção de risco residual não-aprovada pendente | Risco residual > threshold aprovado ou exceções pendentes |
+| Gate 1 · Requisitos & Risco (Cap 01) | QA + AppSec Engineer | ✓ Classificação de risco atribuída (L1/L2/L3)<br/>✓ Controlos aplicáveis ao nível identificados nos catálogos<br/>✓ Ameaças esperadas mapeadas (STRIDE, MITRE ATT&CK) em L2/L3; opcional em L1 (US-06)<br/>✓ Nenhuma exceção de risco residual não-aprovada pendente | Risco residual > threshold aprovado ou exceções pendentes |
 | Gate 2 · Requisitos de Segurança (Cap 02) | AppSec Engineer | ✓ Requisitos funcionalidade + segurança completos<br/>✓ Gestão de exceções: todas as exceções têm aprovação + SLA<br/>✓ Rastreamento requisito ↔ teste ↔ evidência completo | Requisitos incompletos ou exceções sem aprovação |
 | Gate 3 · Dependências & SBOM (Cap 05) | DevOps + AppSec Engineer | ✓ SBOM completo em CycloneDX/SPDX (todas as dependências listadas)<br/>✓ Scan de vulnerabilidades: nenhum finding acima do limiar do nível sem mitigação ou exceção (Política 17 §4.1)<br/>✓ CVEs com risco > threshold têm mitigação/exceção documentada<br/>✓ Dependências verificadas em repositórios de reputação | Finding acima do limiar do nível sem mitigação ou exceção, ou SBOM incompleto |
 | Gate 4 · Artefactos CI/CD (Cap 07) | DevOps + AppSec Engineer | ✓ Pipeline CI/CD: versionado, auditado, secrets em manager<br/>✓ Assinatura & proveniência de artefactos (in-toto, Cosign)<br/>✓ Testes de segurança integrados (SAST, dependency scanning, SBOM)<br/>✓ Logs de auditoria de cada deploy recolhidos e retidos | Pipeline não-auditado ou artefactos não-assinados |
@@ -880,7 +880,7 @@ A validação antes do go-live é implementada através de uma cascata de gates 
 | Periódico    | `classificacao-revisao-anual.md` (L1), `semestral.md` (L2), `trimestral.md` (L3) | AppSec Engineer + GRC/Compliance | Repo docs / GRC | Data revisão, justificação manter/alterar, próxima data |
 | Aceitação    | `aceitacoes-risco.md` com TTL      | GRC/Compliance    | Ferramenta GRC / repo      | TTL definido, owner, critério encerramento, alertas |
 | Artefactos   | `artefactos-tecnicos.md`           | DevOps/SRE + Arquitetos | Repo `platform/docs` | Classificação por artefacto, rastreamento REQ, aprovação AppSec |
-| Contínuo     | `kpi-classificacao-YYYY-MM.md`    | GRC/Compliance    | Dashboard / Repositório de reporting | KPI 1-7, série temporal, alertas, recomendações |
+| Contínuo     | `kpi-classificacao-YYYY-MM.md`    | GRC/Compliance    | Dashboard / Repositório de reporting | `CLA-K01` a `CLA-K06`, série temporal, alertas, recomendações |
 | Governação   | `politicas-organizacionais.md` (4 políticas) | GRC/Compliance + AppSec | Docs / Wiki / Política | Aprovação Gestão Executiva, formação + attestation, auditoria |
 
 > **Formato canónico de evidência** (sugestão): `id`, `data`, `eixos` (E/D/I), `nível`, `decisão`, `owner`, `ligações` (issues/PRs), `aprovadores`, `expiração` (se aplicável).

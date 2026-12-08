@@ -21,7 +21,7 @@ Os requisitos CLA são verificáveis: a existência de uma classificação aprov
 
 Para o mapeamento completo de todos os catálogos de requisitos do SbD-ToE por domínio técnico, prefixo canónico e responsável, consultar [Cap. 02 - Mapeamento de Catálogos](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#mapeamento-de-catalogos).
 
-> **Sobre a curadoria:** Consolidado a partir de NIST SSDF, NIST SP 800-30, ISO/IEC 27001, ISO/IEC 27005, OWASP SAMM v2.1, OWASP DSOMM, BSIMM13 e práticas de governação aplicacional orientadas a risco. Estas fontes enquadram o catálogo no seu conjunto; ao contrário do catálogo base, não se indica a fonte de cada requisito. Deve ser adaptado ao modelo organizacional de risco, mas sem perder a rastreabilidade para L1, L2 e L3.
+> **Sobre a curadoria:** Consolidado a partir de NIST SSDF, NIST SP 800-30, ISO/IEC 27001, ISO/IEC 27005, OWASP SAMM v2, OWASP DSOMM, BSIMM13 e práticas de governação aplicacional orientadas a risco. Estas fontes enquadram o catálogo no seu conjunto; ao contrário do catálogo base, não se indica a fonte de cada requisito. Deve ser adaptado ao modelo organizacional de risco, mas sem perder a rastreabilidade para L1, L2 e L3.
 
 Para instanciação em projecto e nomenclatura operacional (`SEC-Lx-CLA-CODIGO`), ver [Taxonomia e Rastreabilidade](/sbd-toe/sbd-manual/requisitos-seguranca/addon/taxonomia-rastreabilidade).
 

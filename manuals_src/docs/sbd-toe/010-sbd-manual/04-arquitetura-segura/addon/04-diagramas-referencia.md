@@ -112,6 +112,6 @@ O uso de padrões aprovados (`ARC-007`) é recomendado em L1 e exigido a partir 
 - Validar anualmente e associar a projetos reais como referência
 - Incluir no catálogo os padrões transversais que não dependem da topologia, como o [Ponto de troca criptográfico](../recomendacoes-avancadas#ponto-de-troca-criptografico) para a agilidade criptográfica
 
-> Estes modelos não substituem o design específico de cada aplicação, mas constituem **padrões de referência a validar**, com os requisitos que o nível de risco da aplicação exige.
+> Estes modelos são padrões de referência, a validar com os requisitos que o nível de risco da aplicação exige, e não dispensam o desenho específico de cada aplicação.
 
 ---

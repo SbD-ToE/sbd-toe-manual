@@ -8,34 +8,22 @@ sidebar_position: 7
 
 <!--template: sbdtoe-addon -->
 
-> Este **glossário operacional** normaliza o vocabulário usado no Cap. 04 e nos seus artefactos    
-> **Objetivo:** garantir que termos críticos têm significado único, aplicação clara e ligação a evidências.
+> Este glossário operacional normaliza o vocabulário usado no Cap. 04 e nos seus artefactos, para que os termos críticos tenham um significado único, uma aplicação clara e ligação a evidências.
 
 ---
 
-## 🧭 Contexto: Arquitetura como prática, não como cargo {#-contexto-arquitetura-como-prática-não-como-cargo}
+## 🧭 Contexto: a arquitetura como prática da equipa {#-contexto-arquitetura-como-prática-não-como-cargo}
 
-Nem todas as equipas que aplicam o SbD-ToE têm uma função formal de *Arquiteto*.  
-Em muitos projetos, **a arquitetura “acontece” naturalmente** - nas decisões tomadas durante o desenho e implementação do software.  
-O Capítulo 4 parte deste princípio: não é preciso instituir um processo pesado ou um órgão de governação; basta **tornar explícitas e rastreáveis as decisões técnicas que já existem**.
-Para tal é necessário adoptar uma taxonomia comum que permita a partilha de informação e conhecimento e assim possivel de aplicar nas atividades embebidas neste capitulo.
+Nem todas as equipas que aplicam o SbD-ToE têm uma função formal de *Arquiteto*. Em muitos projetos, a arquitetura resulta das decisões tomadas durante o desenho e a implementação do software, e o Capítulo 4 parte deste facto: em vez de instituir um processo pesado ou um órgão de governação, pede que as decisões técnicas que já existem fiquem explícitas e rastreáveis. Para isso, a equipa precisa de uma taxonomia comum, que permita partilhar informação e conhecimento nas atividades deste capítulo.
 
-- **A arquitetura segura é uma prática coletiva.**  
-  Qualquer decisão técnica que afete segurança, escalabilidade ou dependências é, na prática, uma decisão arquitetural - mesmo que tomada por um developer.
+Qualquer decisão técnica que afete a segurança, a escalabilidade ou as dependências é, na prática, uma decisão arquitetural, mesmo quando é tomada por um developer. Um *Architecture Decision Record* (ADR), uma ficha de arquitetura ou uma *trust boundary* servem para guardar o porquê técnico das escolhas feitas, sem acrescentar burocracia.
 
-- **O objetivo é capturar raciocínio, não criar burocracia.**  
-  Um *Architecture Decision Record* (ADR), uma ficha de arquitetura ou um *trust boundary* são apenas mecanismos para guardar o “porquê” técnico das escolhas feitas.
+A formalidade cresce com o risco. O SbD-ToE não impõe um formato, mas define a proporcionalidade:
+- *L1*: registos simples em Markdown ou tickets.
+- *L2*: rastreabilidade completa (decisão ↔ requisito ↔ controlo).
+- *L3*: processo formal com revisão independente.
 
-- **A formalidade cresce com o risco.**  
-  O SbD-ToE não impõe formato; define proporcionalidade:  
-  - *L1*: registos simples em Markdown ou tickets.  
-  - *L2*: rastreabilidade completa (decisão ↔ requisito ↔ controlo).  
-  - *L3*: processo formal com revisão independente.
-
-- **Desenhar com consciência é desenhar seguro.**  
-  O capítulo não cria nova documentação, mas ajuda a transformar o design implícito em **evidência verificável de segurança**.
-
-> 💬 Em resumo: *Security by Design* não é desenhar mais - é desenhar conscientemente, e assegurar a produção de evidencia e forma de manter o conhecimento.
+O capítulo não cria documentação nova: ajuda a transformar o desenho implícito em evidência verificável de segurança e a conservar o conhecimento que o produziu.
 
 ---
 
@@ -61,7 +49,7 @@ Para tal é necessário adoptar uma taxonomia comum que permita a partilha de in
 | **Ficha de Arquitetura** | Documento de solução com decisões, *rationale* e controlos de segurança aplicados. | Em cada projeto/épico/macro-funcionalidade com impacto estrutural. | `solution-architecture.md`, anexos com controlos, ligações a ADR/diagramas. |
 | **Checklist de Arquitetura (Go-live)** | Lista de verificação final dos controlos e exceções aprovadas. | *Gate* de release. | `checklist-arquitetura.md`, assinaturas QA/AppSec/Arquiteto. |
 | ***Triggers*** | Eventos que obrigam a revisão arquitetural. | Ver tabela “Triggers de revisão de Arquitetura”. | `arquitetura-triggers.md`, *tasks* de atualização, PRs. |
-| **Proveniência** | Capacidade de provar origem/integraidade de *artefactos* (código, *builds*), alinhada com boas práticas de *supply chain*. | Pipelines, dependências, imagens. | Registos CI/CD, SBOM, assinaturas, logs. |
+| **Proveniência** | Capacidade de provar origem/integridade de *artefactos* (código, *builds*), alinhada com boas práticas de *supply chain*. | Pipelines, dependências, imagens. | Registos CI/CD, SBOM, assinaturas, logs. |
 
 ## 🗺️ Triggers de revisão de Arquitetura  {#️-triggers-de-revisão-de-arquitetura}
 | Trigger | Ação mínima | Evidência |

@@ -53,7 +53,7 @@ Inclui **modelos reutilizáveis de user stories**, ações por papel, artefactos
 ### US-01 - Definição de princípios e baseline de arquitetura segura {#us-01---definição-de-princípios-e-baseline-de-arquitetura-segura}
 
 **Contexto.**  
-No arranque de um projeto (ou épico significativo), é obrigatório estabelecer **princípios** e uma **baseline inicial**, para orientar decisões e evitar deriva arquitetural.
+No arranque de um projeto (ou épico significativo), é obrigatório estabelecer princípios e uma baseline inicial, para orientar as decisões e evitar a deriva arquitetural.
 
 :::userstory
 **História.**  
@@ -96,7 +96,7 @@ Como **Arquitetos de Software**, quero definir e versionar princípios de arquit
 ### US-02 - Ficha de solução com controlos e rastreabilidade arquitetural {#us-02---ficha-de-solução-com-controlos-e-rastreabilidade-arquitetural}
 
 **Contexto.**  
-Durante o design, a solução deve ser descrita com **controlos arquiteturais explícitos**, minimização de exposição e ligação a requisitos/ameaças.
+Durante o design, a solução deve ser descrita com controlos arquiteturais explícitos, minimização de exposição e ligação a requisitos/ameaças.
 
 :::userstory
 **História.**  
@@ -321,7 +321,7 @@ Como **Developer**, quero atualizar a baseline arquitetural quando ocorrem alter
 ### US-07 - Validação arquitetural automatizável no CI/CD (quando aplicável) {#us-07---validação-arquitetural-automatizável-no-cicd-quando-aplicável}
 
 **Contexto.**  
-Determinados controlos arquiteturais podem ser validados de forma automatizada (ou semi-automatizada). O objetivo é **produzir evidência reprodutível**, não “substituir” revisão humana.
+Determinados controlos arquiteturais podem ser validados de forma automatizada (ou semi-automatizada). O objetivo é produzir evidência reprodutível, que apoia a revisão humana sem a substituir.
 
 :::userstory
 **História.**  
@@ -550,7 +550,7 @@ Como **Arquitetos de Software + DevOps/SRE**, quero manter uma lista de triggers
 ### US-12 - Gate arquitetural antes do Go-live {#us-12---gate-arquitetural-antes-do-go-live}
 
 **Contexto.**  
-Antes de produção, deve existir um **gate arquitetural** que confirme: controlos implementados, decisões válidas e exceções tratadas.
+Antes de produção, deve existir um gate arquitetural que confirme que os controlos estão implementados, as decisões são válidas e as exceções estão tratadas.
 
 :::userstory
 **História.**  
@@ -799,9 +799,9 @@ Como **Arquitetos de Software** e **AppSec Engineer**, quero validar que a arqui
 
 ### US-17 - Segmentação de ambientes e validação de topologia como código (L3) {#us-17---segmentação-de-ambientes-e-validação-de-topologia-como-código-l3}
 
-Em L3 a separação entre `dev`, `staging` e `prod` deixa de ser convenção e passa a ser invariante verificável no pipeline.  
+Em L3, a separação entre `dev`, `staging` e `prod` é uma invariante verificável no pipeline.  
 
-**Contexto.** A `ARC-011` exige segregação de rede, permissões e identidade entre ambientes; a `ARC-013` exige que a topologia seja validada automaticamente em CI/CD, com bloqueio de promoção em falha. Sem operacionalização, a segmentação fica como intenção em diagrama — sem garantia de que o estado real dos ambientes a respeita, nem deteção de *drift* quando alguém reutiliza credenciais ou abre *peering* indevido entre `staging` e `prod`. A US-07 cobre validação automatizável genérica; esta US prescreve a verificação específica da segmentação e da topologia como código para aplicações de risco elevado.  
+**Contexto.** A `ARC-011` exige segregação de rede, permissões e identidade entre ambientes; a `ARC-013` exige que a topologia seja validada automaticamente em CI/CD, com bloqueio de promoção em falha. Sem operacionalização, a segmentação fica como intenção em diagrama, sem garantia de que o estado real dos ambientes a respeita, nem deteção de *drift* quando alguém reutiliza credenciais ou abre *peering* indevido entre `staging` e `prod`. A US-07 cobre validação automatizável genérica; esta US prescreve a verificação específica da segmentação e da topologia como código para aplicações de risco elevado.  
 
 :::userstory
 **História.**   

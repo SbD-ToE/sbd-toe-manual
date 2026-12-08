@@ -58,7 +58,7 @@ Este documento define como validar cada requisito do catálogo de arquitectura s
 
 ## Notas {#notas}
 
-- A validação não é um acto pontual: acompanha a arquitectura ao longo do ciclo de vida. Cada *trigger* de revisão (nova integração, alteração de fluxo de dados, reclassificação de risco) deve desencadear a validação dos requisitos ARC afectados.
+- A validação acompanha a arquitectura ao longo do ciclo de vida. Cada *trigger* de revisão (nova integração, alteração de fluxo de dados, reclassificação de risco) deve desencadear a validação dos requisitos ARC afectados.
 - Para L1, uma checklist simples verificada pelo arquitecto ou lead técnico é suficiente para os requisitos marcados como obrigatórios (ARC-001, ARC-002, ARC-006, ARC-008, ARC-010).
 - ARC-003, ARC-004, ARC-005 e ARC-009 são orientados para o processo de decisão: a evidência é o registo da decisão, não apenas o diagrama final.
 

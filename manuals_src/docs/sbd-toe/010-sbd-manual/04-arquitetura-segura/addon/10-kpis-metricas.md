@@ -12,9 +12,9 @@ tags: [kpi, metricas, ARC, arquitectura, threat-model, L1, L2, L3]
 
 ## Âmbito e propósito {#âmbito-e-propósito}
 
-Os indicadores deste domínio avaliam a **aplicação efectiva de decisões e controlos de arquitectura de segurança** ao longo do ciclo de vida das aplicações. A arquitectura é um domínio predominantemente qualitativo - o que se mede não é o código produzido, mas a existência, actualidade e rastreabilidade das decisões estruturais de segurança.
+Os indicadores deste domínio avaliam a **aplicação efectiva de decisões e controlos de arquitectura de segurança** ao longo do ciclo de vida das aplicações. A arquitectura é um domínio predominantemente qualitativo, em que se mede a existência, a actualidade e a rastreabilidade das decisões estruturais de segurança, e não o código produzido.
 
-Um sistema arquitecturalmente seguro não é apenas aquele que implementa os controlos correctos. É aquele que demonstra **por que** os implementa, **quem** os decidiu, e **o que acontece** quando as premissas mudam. Esses elementos são observáveis e auditáveis.
+Um sistema arquitecturalmente seguro implementa os controlos correctos e demonstra por que os implementa, quem os decidiu e o que acontece quando as premissas mudam, elementos que são observáveis e auditáveis.
 
 Os indicadores ARC alimentam as dimensões transversais **T-01 (Cobertura de controlos)**, **T-04 (Ownership)** e **T-06 (Maturidade SbD-ToE)**.
 

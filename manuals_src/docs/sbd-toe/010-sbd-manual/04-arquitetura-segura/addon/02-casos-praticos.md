@@ -59,4 +59,4 @@ Estes exemplos demonstram como aplicar os requisitos de arquitetura segura em co
 
 ---
 
-> 🔗 Estes exemplos mostram como aplicar os requisitos conforme o risco, promovendo proporcionalidade e eficácia sem sobrecarga.
+> 🔗 Estes exemplos mostram como os requisitos se aplicam conforme o risco de cada aplicação.

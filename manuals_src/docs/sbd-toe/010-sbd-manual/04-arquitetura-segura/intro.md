@@ -20,10 +20,9 @@ Os capítulos basilares constituem a **fundação técnica e metodológica** do 
 
 # Arquitetura Segura
 
-No SbD-ToE, Arquitetura Segura é tratada como um **processo de decisão técnica explícita**, proporcional ao risco da aplicação (L1–L3).  
-Decisões arquiteturais materializam a resposta a ameaças identificadas e condicionam requisitos, desenvolvimento, testes e operação, devendo ser validadas, versionadas e suportadas por evidência verificável.
+No SbD-ToE, a Arquitetura Segura é tratada como um processo de decisão técnica explícita, proporcional ao risco da aplicação (L1–L3). As decisões arquiteturais materializam a resposta a ameaças identificadas e condicionam requisitos, desenvolvimento, testes e operação, devendo ser validadas, versionadas e suportadas por evidência verificável.
 
-Este capítulo define as práticas para garantir que a arquitetura de uma aplicação **atua como contenção e mitigação do risco estrutural**, através de:
+Este capítulo define as práticas para garantir que a arquitetura de uma aplicação contém e mitiga o risco estrutural, através de:
 
 - Delimitação de **zonas de confiança** e respetivas fronteiras
 - **Segmentação lógica e física** de componentes e dados
@@ -42,11 +41,11 @@ Cobre diferentes estilos de arquitetura:
 
 ## 🧭 Arquitetura segura e componentes não determinísticos {#-arquitetura-segura-e-componentes-não-determinísticos}
 
-A Arquitetura Segura, no contexto do SbD-ToE, **não assume que todos os componentes do sistema sejam determinísticos**. Arquiteturas modernas podem integrar componentes cujo comportamento depende de processos probabilísticos, heurísticos ou inferenciais, introduzindo variabilidade nos resultados e desafios adicionais em termos de segurança, auditoria e controlo.
+A Arquitetura Segura, no contexto do SbD-ToE, não assume que todos os componentes do sistema sejam determinísticos. Arquiteturas modernas podem integrar componentes cujo comportamento depende de processos probabilísticos, heurísticos ou inferenciais, introduzindo variabilidade nos resultados e desafios adicionais em termos de segurança, auditoria e controlo.
 
-Estes componentes **não são tratados como exceções**, mas como **elementos arquiteturais de primeira ordem**, devendo ser explicitamente identificados, isolados e governados. A sua presença implica decisões conscientes ao nível da arquitetura, incluindo definição de fronteiras de confiança, mecanismos de supervisão, *fallbacks* operacionais, evidência de decisão e rastreabilidade face a ameaças e requisitos de segurança.
+Estes componentes são elementos arquiteturais de primeira ordem e devem ser explicitamente identificados, isolados e governados. A sua presença implica decisões conscientes ao nível da arquitetura, incluindo definição de fronteiras de confiança, mecanismos de supervisão, *fallbacks* operacionais, evidência de decisão e rastreabilidade face a ameaças e requisitos de segurança.
 
-Este enquadramento aplica-se independentemente da tecnologia concreta utilizada. O foco do capítulo mantém-se na **governação arquitetural do risco**, assegurando que decisões não determinísticas permanecem controláveis, auditáveis e proporcionais ao nível de criticidade da aplicação.
+Este enquadramento aplica-se independentemente da tecnologia concreta utilizada. O foco do capítulo mantém-se na governação arquitetural do risco, assegurando que decisões não determinísticas permanecem controláveis, auditáveis e proporcionais ao nível de criticidade da aplicação.
 
 A operacionalização deste enquadramento para sistemas com componentes AI/ML — LLMs, modelos preditivos, RAG, agentes autónomos — está definida em [Recomendações Avançadas — §AI/ML](./recomendacoes-avancadas#ai-ml) e no requisito [ARC-014](./addon/catalogo-requisitos-arquitetura#arc-014). Inclui trust boundaries específicas (training-time / inference-time / agentic), controlos arquitectónicos contra prompt injection (LLM01-2025), e isolamento de tool invocations agenticas (`AML.T0086`).
 
@@ -93,7 +92,7 @@ A operacionalização deste enquadramento para sistemas com componentes AI/ML �
 | **Product Owner**          | Avaliar impacto em prazos e custo                                   |
 | **DevOps / SRE**           | Automatizar verificações de controlos de arquitetura                 |
 
-> ✅ Toda exceção da arquitetura deve ser **registada, justificada e validada** com plano compensatório.
+> ✅ Toda exceção da arquitetura deve ser registada, justificada e validada, com plano compensatório.
 
 ### 🎯 Porquê / Para quê {#-porquê--para-quê}
 
@@ -107,9 +106,9 @@ A operacionalização deste enquadramento para sistemas com componentes AI/ML �
 ## ⚠️ Caveats ou limitações da prescrição {#️-3-caveats-ou-limitações-da-prescrição}
 
 - Nem todos os controlos podem ser aplicados a todas as arquiteturas - o modelo deve ser adaptado.
-- Modelos inconsistentes, incompletos ou desatualizados **geram risco não rastreável**. **Relaciona.** Viola `ARC-010`; materializa `MT-059`.
-- Threat modeling sem arquitetura clara **é ineficaz**. **Relaciona.** Viola `ARC-005`; materializa `MT-046`.
-- Exceções não documentadas **invalidam a rastreabilidade e o controlo de risco residual**. **Relaciona.** Viola `CLA-007`; materializa `MT-066`.
+- Modelos inconsistentes, incompletos ou desatualizados geram risco não rastreável. **Relaciona.** Viola `ARC-010`; materializa `MT-059`.
+- O threat modeling não produz resultados úteis sem uma arquitetura clara. **Relaciona.** Viola `ARC-005`; materializa `MT-046`.
+- Exceções não documentadas invalidam a rastreabilidade e o controlo do risco residual. **Relaciona.** Viola `CLA-007`; materializa `MT-066`.
 
 ---
 

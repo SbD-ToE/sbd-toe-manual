@@ -46,9 +46,9 @@ Serve como instrumento de verificação binária e auditável da **adoção prá
 
 ## 📌 Notas de Aplicação Prática {#-notas-de-aplicação-prática}
 
-- Este checklist **deve ser integrado** em tarefas de sprint, gates de release ou revisões técnicas regulares.
-- Deve ser usado como **instrumento de controlo e reporting operacional** por equipas de arquitetura, segurança e auditoria.
-- Todos os campos devem ser validados com **evidência objetiva** (ex: ficheiros versionados, comentários de PR, ligações internas).
+- Este checklist deve ser integrado em tarefas de sprint, gates de release ou revisões técnicas regulares.
+- Deve ser usado como instrumento de controlo e de reporte operacional pelas equipas de arquitetura, segurança e auditoria.
+- Todos os campos devem ser validados com evidência objetiva (ex: ficheiros versionados, comentários de PR, ligações internas).
 
 > ⚠️ Em caso de resposta negativa num item que o nível da aplicação exige, deve existir exceção formal aprovada (ver a [US-10](../aplicacao-lifecycle#us-10---gestão-de-exceções-arquiteturais-com-controlos-compensatórios) e as [exceções de arquitetura](../addon/excecoes)).
 
@@ -56,8 +56,6 @@ Serve como instrumento de verificação binária e auditável da **adoção prá
 
 ## 📊 Conformidade e KPI {#-conformidade-e-kpi}
 
-- A validação deste checklist permite declarar **conformidade com o Capítulo 04 - Arquitetura Segura**.
-- Os resultados por projeto podem ser **agregados para efeitos de medição de maturidade e rastreabilidade organizacional**.
-- Este mecanismo pode ser integrado em **dashboards, métricas de equipa e processos de auditoria contínua**.
-
-> ✅ Este instrumento está alinhado com a lógica de controlo contínuo definida no modelo SbD-ToE.
+- A validação deste checklist permite declarar conformidade com o Capítulo 04 - Arquitetura Segura.
+- Os resultados por projeto podem ser agregados para medir a maturidade e a rastreabilidade a nível organizacional.
+- O checklist pode alimentar dashboards, métricas de equipa e processos de auditoria contínua.

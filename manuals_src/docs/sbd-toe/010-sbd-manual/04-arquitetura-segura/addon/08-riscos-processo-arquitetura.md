@@ -25,7 +25,7 @@ Consequências típicas:
 - impossibilidade de justificar trade-offs aceites;
 - dificuldade em reavaliar decisões quando o contexto muda.
 
-No SbD-ToE, **arquitetura é decisão**, e deve ser tratada como tal.
+No SbD-ToE, a arquitetura trata-se como um conjunto de decisões, cada uma com responsável e justificação, e reavaliada quando o contexto muda.
 
 **Relaciona.** Viola `ARC-004`; materializa `MT-065`.
 

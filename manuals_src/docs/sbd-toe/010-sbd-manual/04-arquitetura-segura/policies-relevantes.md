@@ -16,14 +16,9 @@ A adoção eficaz do Capítulo 04 - Arquitetura Segura - exige a existência de 
 
 > ⚠️ As práticas técnicas de definição de zonas de confiança, validação da arquitetura, exceções justificadas e rastreabilidade **devem estar suportadas por políticas organizacionais aprovadas e divulgadas**.
 
-Estas políticas:
+Estas políticas formalizam as responsabilidades e os critérios de aceitação técnica, tornam visível a governação da arquitetura ao longo do ciclo de vida, permitem a auditoria objetiva de decisões e exceções arquitetónicas e suportam a rastreabilidade entre requisitos, arquitetura e evidência técnica.
 
-- Formalizam responsabilidades e critérios de aceitação técnica;
-- Tornam visível a governação da arquitetura ao longo do ciclo de vida;
-- Permitem auditoria objetiva de decisões e exceções arquitetónicas;
-- Suportam a rastreabilidade entre requisitos, arquitetura e evidência técnica.
-
-> 🧩 Este capítulo operacionaliza decisões formais sobre arquitetura - a política define, o capítulo executa.
+> 🧩 Este capítulo operacionaliza as decisões formais que as políticas tomam sobre arquitetura.
 
 ---
 
@@ -55,8 +50,5 @@ Cada política organizacional deve conter:
 
 ## ✅ Recomendações finais {#-recomendações-finais}
 
-- Estas políticas devem ser **formais, acessíveis e aprovadas pelas áreas de arquitetura e segurança**;
-- A sua aplicação deve estar **integrada no ciclo de vida** via templates, gates e práticas de CI/CD;
-- A existência destas políticas **viabiliza a arquitetura segura como prática auditável e transversal**, garantindo rastreabilidade e consistência.
-
-> 📌 A sua ausência compromete a coerência das decisões técnicas, a validação de exceções e a auditabilidade da arquitetura - tanto em projetos internos como em contextos regulados.
+- Estas políticas devem ser formais, acessíveis e aprovadas pelas áreas de arquitetura e segurança;
+- A sua aplicação deve estar integrada no ciclo de vida, através de templates, gates e práticas de CI/CD.

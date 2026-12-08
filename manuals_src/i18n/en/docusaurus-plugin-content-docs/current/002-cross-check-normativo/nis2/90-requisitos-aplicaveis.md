@@ -27,9 +27,9 @@ derived_from:
 translation:
   source_locale: pt
   source_path: 002-cross-check-normativo/nis2/90-requisitos-aplicaveis.md
-  source_sha256: 561a802263c8594a6061762372b3209dfb7c980a110bedf3c0f9e30d8d5dab0f
+  source_sha256: 4e1745baf1c5927d2e8cc6d2216e0b03cc432895a1d2cd4347ea6eecc30345ec
   source_commit: null
-  target_sha256: c2ef9e30284f6edeb42606ea79e7b24ce58f76069b72b8fe16de517e77b1e065
+  target_sha256: ba6542f5a2fc7d2eb5bbeddcce0a9042001dbf5e92375958ce7539fcb4f48970
   engine: gen_reg_views
   prompt_sha256: null
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
@@ -686,8 +686,8 @@ Count of the regime's obligations in the coverage matrix (excluding those addres
 
 | Strength | Obligations |
 |---|--:|
-| Covers | 98 |
-| Partial | 57 |
+| Covers | 96 |
+| Partial | 59 |
 | Supports evidence | 12 |
 | Gap | 10 |
 | Out of scope | 43 |
@@ -696,7 +696,7 @@ Count of the regime's obligations in the coverage matrix (excluding those addres
 
 All the obligations of the regime, in the Manual's coverage matrix, in three categories: what the Manual **covers**, and in what form; the **declared gaps** (what it does not cover by omission); and what is **out of scope**, with the reason. No obligation is left in silence. The 8 obligations addressed to the authorities create no duty for the organisation and are not listed.
 
-### Covers (110) {#cobre}
+### Covers (108) {#cobre}
 
 Strength “covers” or “supports evidence”. The form is the Manual's response: catalogue requirement, policy, section, floor or requirement added by the regime.
 
@@ -706,7 +706,6 @@ Strength “covers” or “supports evidence”. The form is the Manual's respo
 | NIS2-21-2-b | Article 21(2), point (b) | Covers | [Policy 32 §2](/sbd-toe/assets/policies/policy-irp#2-âmbito-e-obrigatoriedade); [Policy 32 §2](/sbd-toe/assets/policies/policy-irp#2-âmbito-e-obrigatoriedade); [Policy 32 §3](/sbd-toe/assets/policies/policy-irp#3-critérios-de-activação-do-irp); [Policy 32 §5](/sbd-toe/assets/policies/policy-irp#5-playbooks-de-resposta); `OPS-007` |
 | NIS2-21-2-d | Article 21(2), point (d) | Covers | `GOV-006`; `GOV-007`; [Policy 33 §3.2](/sbd-toe/assets/policies/policy-contratacao-segura#32-resultado-da-due-diligence); `DEP-006`; `DEP-001` |
 | NIS2-21-2-e | Article 21(2), point (e) | Covers | `REQ-001`; `DEV-001`; `TST-001`; `DEP-002`; [Policy 19 §4.3](/sbd-toe/assets/policies/policy-estrategia-testes#43-slas-de-triagem-e-resolução); `GOV-015` |
-| NIS2-21-2-f | Article 21(2), point (f) | Covers | [Policy 35 §7](/sbd-toe/assets/policies/policy-kpis-governacao#7-avaliação-de-maturidade); `OPS-010`; `GOV-011`; [Policy 34 §5.2](/sbd-toe/assets/policies/policy-rastreabilidade-organizacional#52-processo-de-validação) |
 | NIS2-21-2-h | Article 21(2), point (h) | Covers | `ENC-001`; `ENC-003`; [Policy 18 §4](/sbd-toe/assets/policies/policy-gestao-segredos#4-armazenamento-centralizado); [Policy 18 §6.1](/sbd-toe/assets/policies/policy-gestao-segredos#61-ttl-por-tipo-de-segredo) |
 | NIS2-21-4 | Article 21(4) | Covers | `GOV-010`; [Policy 34 §5.2](/sbd-toe/assets/policies/policy-rastreabilidade-organizacional#52-processo-de-validação); `GOV-004` |
 | NIS2-23-1-1 | Article 23(1), first subparagraph (first sentence) | Covers | [Policy 32 §2](/sbd-toe/assets/policies/policy-irp#2-âmbito-e-obrigatoriedade); [Policy 32 §6](/sbd-toe/assets/policies/policy-irp#6-notificação-regulatória); [Policy 32 §4.1](/sbd-toe/assets/policies/policy-irp#41-triagem-t0----15-minutos-de-detecção) |
@@ -784,7 +783,6 @@ Strength “covers” or “supports evidence”. The form is the Manual's respo
 | NIS2-IR2690-6.10.1 | Implementing Regulation (EU) 2024/2690, Annex, point 6.10.1 (Article 21(2), point (e), of Directive (EU) 2022/2555) | Covers | `DEP-002`; `CNT-002`; [Policy 11 §7](/sbd-toe/assets/policies/policy-sbom#7-inventário-em-produção); [Policy 10 §8](/sbd-toe/assets/policies/policy-dependencias#8-alertas-de-vulnerabilidades-em-produção) |
 | NIS2-IR2690-6.10.2 | Implementing Regulation (EU) 2024/2690, Annex, point 6.10.2 (Article 21(2), point (e), of Directive (EU) 2022/2555) | Covers | [Policy 10 §8](/sbd-toe/assets/policies/policy-dependencias#8-alertas-de-vulnerabilidades-em-produção); [KEV — confirmed exploitation](/sbd-toe/sbd-manual/monitorizacao-operacoes/addon/epss-kev-priorizacao#kev--exploração-confirmada); [Policy 19 §4.3](/sbd-toe/assets/policies/policy-estrategia-testes#43-slas-de-triagem-e-resolução); `DEP-010`; `GOV-015`; `DEP-010` |
 | NIS2-IR2690-6.10.3 | Implementing Regulation (EU) 2024/2690, Annex, point 6.10.3 (Article 21(2), point (e), of Directive (EU) 2022/2555) | Covers | [Policy 12 §4](/sbd-toe/assets/policies/policy-excecoes-cve#4-tipos-de-exceção); `DEP-010`; `GOV-004` |
-| NIS2-IR2690-7.1 | Implementing Regulation (EU) 2024/2690, Annex, point 7.1 (Article 21(2), point (f), of Directive (EU) 2022/2555) | Covers | [Policy 35 §7](/sbd-toe/assets/policies/policy-kpis-governacao#7-avaliação-de-maturidade); `OPS-010`; `GOV-011` |
 | NIS2-IR2690-7.2 | Implementing Regulation (EU) 2024/2690, Annex, point 7.2 (Article 21(2), point (f), of Directive (EU) 2022/2555) | Covers | [Policy 35 §4](/sbd-toe/assets/policies/policy-kpis-governacao#4-fontes-de-dados-e-recolha); [Policy 35 §5](/sbd-toe/assets/policies/policy-kpis-governacao#5-cadência-de-recolha-e-reporte) |
 | NIS2-IR2690-7.3 | Implementing Regulation (EU) 2024/2690, Annex, point 7.3 (Article 21(2), point (f), of Directive (EU) 2022/2555) | Covers | [Policy 32 §4.6](/sbd-toe/assets/policies/policy-irp#46-post-mortem); [Policy 35 §10](/sbd-toe/assets/policies/policy-kpis-governacao#10-revisão-e-auditoria-desta-política) |
 | NIS2-IR2690-8.1.3 | Implementing Regulation (EU) 2024/2690, Annex, point 8.1.3 (Article 21(2), point (g), of Directive (EU) 2022/2555) | Covers | `TRN-003`; `TRN-009`; [Policy 37 §7](/sbd-toe/assets/policies/policy-formacao-seguranca#7-actualização-de-conteúdos-formativos) |
@@ -813,7 +811,7 @@ Strength “covers” or “supports evidence”. The form is the Manual's respo
 | NIS2-IR2690-11.7.2 | Implementing Regulation (EU) 2024/2690, Annex, point 11.7.2 (Article 21(2), points (i) and (j), of Directive (EU) 2022/2555) | Covers | `AUT-001`; `AUT-008`; `CLA-003` |
 | NIS2-IR2690-12.1.3 | Implementing Regulation (EU) 2024/2690, Annex, point 12.1.3 (Article 21(2), point (i), of Directive (EU) 2022/2555) | Covers | `CLA-005`; `CLA-006` |
 
-### Declared gap (67) {#lacuna}
+### Declared gap (69) {#lacuna}
 
 Strength “partial” or “gap”: the Manual does not cover, or covers only in part, and says what is missing. Gaps pending an AppSec Core round are marked with the name of the round.
 
@@ -824,6 +822,7 @@ Strength “partial” or “gap”: the Manual does not cover, or covers only i
 | NIS2-21-1 | Article 21(1) | Partial | `CLA-003`; [Policy 02 §3](/sbd-toe/assets/policies/policy-classificacao-risco#3-modelo-de-classificação---eixos-edi); `REQ-001` | The Manual's proportionality is per application (L1–L3) and covers the software lifecycle; it does not cover the entity's network and information systems as a whole (corporate network, workstations, premises, continuity). |
 | NIS2-21-2 | Article 21(2), introductory wording | Partial | `CLA-003`; [Policy 09 §3](/sbd-toe/assets/policies/policy-arquitetura-segura#3-princípios-de-arquitetura-segura); `OPS-016`; `OPS-017` | All-hazards approach: the application backups and recovery are covered (OPS-016, OPS-017); the physical environment and the entity's business continuity are out of scope; general cyber hygiene is partial. |
 | NIS2-21-2-c | Article 21(2), point (c) | Partial | `OPS-016`; `OPS-017` | The entity's business continuity and crisis management fall outside the scope of the Manual; recovery of the application is prescribed (OPS-016, OPS-017). |
+| NIS2-21-2-f | Article 21(2), point (f) | Partial | [Policy 35 §7](/sbd-toe/assets/policies/policy-kpis-governacao#7-avaliação-de-maturidade); `OPS-010`; `GOV-011`; [Policy 34 §5.2](/sbd-toe/assets/policies/policy-rastreabilidade-organizacional#52-processo-de-validação) | The periodic maturity assessment of the programme (Policy 35 §7) is mandatory only for an organisation that has L3 applications; for the others it is recommended, and the governance KPIs (GOV-011) measure performance but do not assess the effectiveness of the measures. |
 | NIS2-21-2-g | Article 21(2), point (g) | Partial | [Policy 37 §2](/sbd-toe/assets/policies/policy-formacao-seguranca#2-âmbito-e-obrigatoriedade); `TRN-002`; `TRN-007` | Security training prescribed for technical roles and third parties with access (for third parties, the training track is recommended at L1 and mandatory at L2/L3); cyber hygiene practices and awareness for all (non-technical) staff and for the management bodies are missing. |
 | NIS2-21-2-i | Article 21(2), point (i) | Partial | `ACC-001`; `ACC-002`; `CLA-008`; `TRN-002` | Access control covered; asset management limited to the inventory of applications and components (no inventory of all assets nor asset handling policy); human resources security out of scope except onboarding/offboarding. |
 | NIS2-21-2-j | Article 21(2), point (j) | Partial | `AUT-001`; `AUT-008`; [🛡️ Security requirements per environment](/sbd-toe/sbd-manual/deploy-seguro/addon/08-segregacao-e-validacao-operacional#️-requisitos-de-segurança-por-ambiente); `GOV-016` | Secured voice, video and text communications and secured emergency communication systems are not addressed (entity security, outside the scope of the Manual); MFA is prescribed for the application (AUT-001) and for privileged access to the supporting systems (GOV-016). |
@@ -871,6 +870,7 @@ Strength “partial” or “gap”: the Manual does not cover, or covers only i
 | NIS2-IR2690-6.9.1 | Implementing Regulation (EU) 2024/2690, Annex, point 6.9.1 (Article 21(2), point (e), of Directive (EU) 2022/2555) | Partial | `FIL-007`; `IDE-001`; `CNT-001`; `CNT-009`; `DEP-005` | Controls unauthorised software in the chain (images, libraries, tools) and file scanning (L2/L3); does not cover anti-malware protection of systems in operation. |
 | NIS2-IR2690-6.9.2 | Implementing Regulation (EU) 2024/2690, Annex, point 6.9.2 (Article 21(2), point (e), of Directive (EU) 2022/2555) | Partial | `FIL-007` | No detection and response software (EDR) on systems; malware detection is limited to uploaded files (L2/L3). |
 | NIS2-IR2690-6.10.4 | Implementing Regulation (EU) 2024/2690, Annex, point 6.10.4 (Article 21(2), point (e), of Directive (EU) 2022/2555) | Partial | `DEP-010` | Periodic review of the sources of vulnerability information is mandatory at L2/L3 (DEP-010); not at L1. |
+| NIS2-IR2690-7.1 | Implementing Regulation (EU) 2024/2690, Annex, point 7.1 (Article 21(2), point (f), of Directive (EU) 2022/2555) | Partial | [Policy 35 §7](/sbd-toe/assets/policies/policy-kpis-governacao#7-avaliação-de-maturidade); `OPS-010`; `GOV-011` | The periodic maturity assessment of the programme (Policy 35 §7) is mandatory only for an organisation that has L3 applications; for the others it is recommended, and the governance KPIs (GOV-011) measure performance but do not assess the effectiveness of the measures. |
 | NIS2-IR2690-8.1.1 | Implementing Regulation (EU) 2024/2690, Annex, point 8.1.1 (Article 21(2), point (g), of Directive (EU) 2022/2555) | Partial | [Policy 37 §2](/sbd-toe/assets/policies/policy-formacao-seguranca#2-âmbito-e-obrigatoriedade); `TRN-007`; [Policy 37 §4.1](/sbd-toe/assets/policies/policy-formacao-seguranca#41-matriz-de-trilhos-por-perfil-e-nível-de-risco) | Awareness for technical staff and third parties with access; non-technical employees, management bodies (only “Executive awareness”) and explicit cyber hygiene practices are missing. |
 | NIS2-IR2690-8.1.2 | Implementing Regulation (EU) 2024/2690, Annex, point 8.1.2 (Article 21(2), point (g), of Directive (EU) 2022/2555) | Partial | `TRN-002`; `TRN-001` | Onboarding and renewal for technical roles; there is no scheduled awareness programme for all staff. |
 | NIS2-IR2690-8.2.4 | Implementing Regulation (EU) 2024/2690, Annex, point 8.2.4 (Article 21(2), point (g), of Directive (EU) 2022/2555) | Partial | `TRN-002` | Onboarding before autonomous work; there is no explicit training trigger on moving to a new role with security requirements. |

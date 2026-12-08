@@ -672,8 +672,8 @@ Contagem das obrigações do regime na matriz de cobertura (excluídas as dirigi
 
 | Força | Obrigações |
 |---|--:|
-| Cobre | 98 |
-| Parcial | 57 |
+| Cobre | 96 |
+| Parcial | 59 |
 | Apoia evidência | 12 |
 | Lacuna | 10 |
 | Fora de âmbito | 43 |
@@ -682,7 +682,7 @@ Contagem das obrigações do regime na matriz de cobertura (excluídas as dirigi
 
 Todas as obrigações do regime, na matriz de cobertura do Manual, em três categorias: o que o Manual **cobre**, e de que forma; as **lacunas declaradas** (o que não cobre por omissão); e o que fica **fora de âmbito**, com a razão. Nenhuma obrigação fica em silêncio. As 8 obrigações dirigidas às autoridades não criam dever para a organização e não entram nas listas.
 
-### Cobre (110) {#cobre}
+### Cobre (108) {#cobre}
 
 Força «cobre» ou «apoia evidência». A forma é a resposta do Manual: requisito do catálogo, política, secção, piso ou requisito acrescentado pelo regime.
 
@@ -692,7 +692,6 @@ Força «cobre» ou «apoia evidência». A forma é a resposta do Manual: requi
 | NIS2-21-2-b | Art. 21.º, n.º 2, al. b) | Cobre | [Política 32 §2](/sbd-toe/assets/policies/policy-irp#2-âmbito-e-obrigatoriedade); [Política 32 §2](/sbd-toe/assets/policies/policy-irp#2-âmbito-e-obrigatoriedade); [Política 32 §3](/sbd-toe/assets/policies/policy-irp#3-critérios-de-activação-do-irp); [Política 32 §5](/sbd-toe/assets/policies/policy-irp#5-playbooks-de-resposta); `OPS-007` |
 | NIS2-21-2-d | Art. 21.º, n.º 2, al. d) | Cobre | `GOV-006`; `GOV-007`; [Política 33 §3.2](/sbd-toe/assets/policies/policy-contratacao-segura#32-resultado-da-due-diligence); `DEP-006`; `DEP-001` |
 | NIS2-21-2-e | Art. 21.º, n.º 2, al. e) | Cobre | `REQ-001`; `DEV-001`; `TST-001`; `DEP-002`; [Política 19 §4.3](/sbd-toe/assets/policies/policy-estrategia-testes#43-slas-de-triagem-e-resolução); `GOV-015` |
-| NIS2-21-2-f | Art. 21.º, n.º 2, al. f) | Cobre | [Política 35 §7](/sbd-toe/assets/policies/policy-kpis-governacao#7-avaliação-de-maturidade); `OPS-010`; `GOV-011`; [Política 34 §5.2](/sbd-toe/assets/policies/policy-rastreabilidade-organizacional#52-processo-de-validação) |
 | NIS2-21-2-h | Art. 21.º, n.º 2, al. h) | Cobre | `ENC-001`; `ENC-003`; [Política 18 §4](/sbd-toe/assets/policies/policy-gestao-segredos#4-armazenamento-centralizado); [Política 18 §6.1](/sbd-toe/assets/policies/policy-gestao-segredos#61-ttl-por-tipo-de-segredo) |
 | NIS2-21-4 | Art. 21.º, n.º 4 | Cobre | `GOV-010`; [Política 34 §5.2](/sbd-toe/assets/policies/policy-rastreabilidade-organizacional#52-processo-de-validação); `GOV-004` |
 | NIS2-23-1-1 | Art. 23.º, n.º 1, 1.º par. (1.º per.) | Cobre | [Política 32 §2](/sbd-toe/assets/policies/policy-irp#2-âmbito-e-obrigatoriedade); [Política 32 §6](/sbd-toe/assets/policies/policy-irp#6-notificação-regulatória); [Política 32 §4.1](/sbd-toe/assets/policies/policy-irp#41-triagem-t0----15-minutos-de-detecção) |
@@ -770,7 +769,6 @@ Força «cobre» ou «apoia evidência». A forma é a resposta do Manual: requi
 | NIS2-IR2690-6.10.1 | Reg. Exec. (UE) 2024/2690, anexo, ponto 6.10.1 (artigo 21.o, n.o 2, alínea e), da Diretiva (UE) 2022/2555) | Cobre | `DEP-002`; `CNT-002`; [Política 11 §7](/sbd-toe/assets/policies/policy-sbom#7-inventário-em-produção); [Política 10 §8](/sbd-toe/assets/policies/policy-dependencias#8-alertas-de-vulnerabilidades-em-produção) |
 | NIS2-IR2690-6.10.2 | Reg. Exec. (UE) 2024/2690, anexo, ponto 6.10.2 (artigo 21.o, n.o 2, alínea e), da Diretiva (UE) 2022/2555) | Cobre | [Política 10 §8](/sbd-toe/assets/policies/policy-dependencias#8-alertas-de-vulnerabilidades-em-produção); [KEV — exploração confirmada](/sbd-toe/sbd-manual/monitorizacao-operacoes/addon/epss-kev-priorizacao#kev--exploração-confirmada); [Política 19 §4.3](/sbd-toe/assets/policies/policy-estrategia-testes#43-slas-de-triagem-e-resolução); `DEP-010`; `GOV-015`; `DEP-010` |
 | NIS2-IR2690-6.10.3 | Reg. Exec. (UE) 2024/2690, anexo, ponto 6.10.3 (artigo 21.o, n.o 2, alínea e), da Diretiva (UE) 2022/2555) | Cobre | [Política 12 §4](/sbd-toe/assets/policies/policy-excecoes-cve#4-tipos-de-exceção); `DEP-010`; `GOV-004` |
-| NIS2-IR2690-7.1 | Reg. Exec. (UE) 2024/2690, anexo, ponto 7.1 (artigo 21.o, n.o 2, alínea f), da Diretiva (UE) 2022/2555) | Cobre | [Política 35 §7](/sbd-toe/assets/policies/policy-kpis-governacao#7-avaliação-de-maturidade); `OPS-010`; `GOV-011` |
 | NIS2-IR2690-7.2 | Reg. Exec. (UE) 2024/2690, anexo, ponto 7.2 (artigo 21.o, n.o 2, alínea f), da Diretiva (UE) 2022/2555) | Cobre | [Política 35 §4](/sbd-toe/assets/policies/policy-kpis-governacao#4-fontes-de-dados-e-recolha); [Política 35 §5](/sbd-toe/assets/policies/policy-kpis-governacao#5-cadência-de-recolha-e-reporte) |
 | NIS2-IR2690-7.3 | Reg. Exec. (UE) 2024/2690, anexo, ponto 7.3 (artigo 21.o, n.o 2, alínea f), da Diretiva (UE) 2022/2555) | Cobre | [Política 32 §4.6](/sbd-toe/assets/policies/policy-irp#46-post-mortem); [Política 35 §10](/sbd-toe/assets/policies/policy-kpis-governacao#10-revisão-e-auditoria-desta-política) |
 | NIS2-IR2690-8.1.3 | Reg. Exec. (UE) 2024/2690, anexo, ponto 8.1.3 (artigo 21.o, n.o 2, alínea g), da Diretiva (UE) 2022/2555) | Cobre | `TRN-003`; `TRN-009`; [Política 37 §7](/sbd-toe/assets/policies/policy-formacao-seguranca#7-actualização-de-conteúdos-formativos) |
@@ -799,7 +797,7 @@ Força «cobre» ou «apoia evidência». A forma é a resposta do Manual: requi
 | NIS2-IR2690-11.7.2 | Reg. Exec. (UE) 2024/2690, anexo, ponto 11.7.2 (artigo 21.o, n.o 2, alíneas i) e j), da Diretiva (UE) 2022/2555) | Cobre | `AUT-001`; `AUT-008`; `CLA-003` |
 | NIS2-IR2690-12.1.3 | Reg. Exec. (UE) 2024/2690, anexo, ponto 12.1.3 (artigo 21.o, n.o 2, alínea i), da Diretiva (UE) 2022/2555) | Cobre | `CLA-005`; `CLA-006` |
 
-### Lacuna declarada (67) {#lacuna}
+### Lacuna declarada (69) {#lacuna}
 
 Força «parcial» ou «lacuna»: o Manual não cobre, ou cobre só em parte, e diz o que falta. As lacunas pendentes de uma ronda do AppSec Core estão marcadas com o nome da ronda.
 
@@ -810,6 +808,7 @@ Força «parcial» ou «lacuna»: o Manual não cobre, ou cobre só em parte, e 
 | NIS2-21-1 | Art. 21.º, n.º 1 | Parcial | `CLA-003`; [Política 02 §3](/sbd-toe/assets/policies/policy-classificacao-risco#3-modelo-de-classificação---eixos-edi); `REQ-001` | A proporcionalidade do Manual é por aplicação (L1–L3) e cobre o ciclo de vida do software; não cobre o conjunto dos sistemas de rede e informação da entidade (rede corporativa, postos de trabalho, instalações, continuidade). |
 | NIS2-21-2 | Art. 21.º, n.º 2, proémio | Parcial | `CLA-003`; [Política 09 §3](/sbd-toe/assets/policies/policy-arquitetura-segura#3-princípios-de-arquitetura-segura); `OPS-016`; `OPS-017` | Abordagem a todos os riscos: as cópias e a recuperação da aplicação estão cobertas (OPS-016, OPS-017); o ambiente físico e a continuidade da entidade ficam fora de âmbito; a ciber-higiene geral é parcial. |
 | NIS2-21-2-c | Art. 21.º, n.º 2, al. c) | Parcial | `OPS-016`; `OPS-017` | A continuidade das actividades e a gestão de crises da entidade ficam fora do âmbito do Manual; a recuperação da aplicação está prescrita (OPS-016, OPS-017). |
+| NIS2-21-2-f | Art. 21.º, n.º 2, al. f) | Parcial | [Política 35 §7](/sbd-toe/assets/policies/policy-kpis-governacao#7-avaliação-de-maturidade); `OPS-010`; `GOV-011`; [Política 34 §5.2](/sbd-toe/assets/policies/policy-rastreabilidade-organizacional#52-processo-de-validação) | A avaliação periódica de maturidade do programa (Política 35 §7) só é obrigatória na organização que tem aplicações L3; nas restantes é recomendada, e os KPIs de governação (GOV-011) medem o desempenho, mas não avaliam a eficácia das medidas. |
 | NIS2-21-2-g | Art. 21.º, n.º 2, al. g) | Parcial | [Política 37 §2](/sbd-toe/assets/policies/policy-formacao-seguranca#2-âmbito-e-obrigatoriedade); `TRN-002`; `TRN-007` | Formação de segurança prescrita para funções técnicas e terceiros com acesso (para terceiros, o trilho formativo é recomendado em L1 e obrigatório em L2/L3); faltam práticas de ciber-higiene e sensibilização para todo o pessoal (não técnico) e para os órgãos de direção. |
 | NIS2-21-2-i | Art. 21.º, n.º 2, al. i) | Parcial | `ACC-001`; `ACC-002`; `CLA-008`; `TRN-002` | Controlo de acessos coberto; gestão de ativos limitada ao inventário de aplicações e componentes (sem inventário de todos os ativos nem política de tratamento de ativos); segurança dos RH fora de âmbito salvo onboarding/offboarding. |
 | NIS2-21-2-j | Art. 21.º, n.º 2, al. j) | Parcial | `AUT-001`; `AUT-008`; [🛡️ Requisitos de segurança por ambiente](/sbd-toe/sbd-manual/deploy-seguro/addon/08-segregacao-e-validacao-operacional#️-requisitos-de-segurança-por-ambiente); `GOV-016` | Comunicações seguras de voz, vídeo e texto e sistemas seguros de comunicações de emergência não são tratados (segurança da entidade, fora do âmbito do Manual); a MFA está prescrita para a aplicação (AUT-001) e para o acesso privilegiado aos sistemas de suporte (GOV-016). |
@@ -857,6 +856,7 @@ Força «parcial» ou «lacuna»: o Manual não cobre, ou cobre só em parte, e 
 | NIS2-IR2690-6.9.1 | Reg. Exec. (UE) 2024/2690, anexo, ponto 6.9.1 (artigo 21.o, n.o 2, alínea e), da Diretiva (UE) 2022/2555) | Parcial | `FIL-007`; `IDE-001`; `CNT-001`; `CNT-009`; `DEP-005` | Controla software não autorizado na cadeia (imagens, bibliotecas, ferramentas) e rastreio de ficheiros (L2/L3); não cobre proteção antimalware dos sistemas em operação. |
 | NIS2-IR2690-6.9.2 | Reg. Exec. (UE) 2024/2690, anexo, ponto 6.9.2 (artigo 21.o, n.o 2, alínea e), da Diretiva (UE) 2022/2555) | Parcial | `FIL-007` | Sem software de deteção e resposta (EDR) nos sistemas; a deteção de malware limita-se a ficheiros carregados (L2/L3). |
 | NIS2-IR2690-6.10.4 | Reg. Exec. (UE) 2024/2690, anexo, ponto 6.10.4 (artigo 21.o, n.o 2, alínea e), da Diretiva (UE) 2022/2555) | Parcial | `DEP-010` | A revisão periódica das fontes de informação sobre vulnerabilidades é obrigatória em L2/L3 (DEP-010); em L1 não. |
+| NIS2-IR2690-7.1 | Reg. Exec. (UE) 2024/2690, anexo, ponto 7.1 (artigo 21.o, n.o 2, alínea f), da Diretiva (UE) 2022/2555) | Parcial | [Política 35 §7](/sbd-toe/assets/policies/policy-kpis-governacao#7-avaliação-de-maturidade); `OPS-010`; `GOV-011` | A avaliação periódica de maturidade do programa (Política 35 §7) só é obrigatória na organização que tem aplicações L3; nas restantes é recomendada, e os KPIs de governação (GOV-011) medem o desempenho, mas não avaliam a eficácia das medidas. |
 | NIS2-IR2690-8.1.1 | Reg. Exec. (UE) 2024/2690, anexo, ponto 8.1.1 (artigo 21.o, n.o 2, alínea g), da Diretiva (UE) 2022/2555) | Parcial | [Política 37 §2](/sbd-toe/assets/policies/policy-formacao-seguranca#2-âmbito-e-obrigatoriedade); `TRN-007`; [Política 37 §4.1](/sbd-toe/assets/policies/policy-formacao-seguranca#41-matriz-de-trilhos-por-perfil-e-nível-de-risco) | Sensibilização para técnicos e terceiros com acesso; faltam trabalhadores não técnicos, órgãos de direção (só «Awareness executivo») e práticas de ciber-higiene explícitas. |
 | NIS2-IR2690-8.1.2 | Reg. Exec. (UE) 2024/2690, anexo, ponto 8.1.2 (artigo 21.o, n.o 2, alínea g), da Diretiva (UE) 2022/2555) | Parcial | `TRN-002`; `TRN-001` | Onboarding e renovação para funções técnicas; não há programa de sensibilização calendarizado para todo o pessoal. |
 | NIS2-IR2690-8.2.4 | Reg. Exec. (UE) 2024/2690, anexo, ponto 8.2.4 (artigo 21.o, n.o 2, alínea g), da Diretiva (UE) 2022/2555) | Parcial | `TRN-002` | Onboarding antes de trabalho autónomo; não há gatilho explícito de formação na mudança para novo cargo com requisitos de segurança. |

@@ -40,7 +40,7 @@ Operar em produção com modelo AI referenciado por `latest` (ou range, ou alias
 
 | Campo | Descrição | Notas |
 |---|---|---|
-| `format` | Formato de serialização | Prefere-se CycloneDX 1.6 com extensão `ml-bom` (publicada em 2024). Alternativas: SPDX 3.0 AI extension; formatos proprietários do fornecedor de serviços de IA quando consumíveis pelo *pipeline* de governança |
+| `format` | Formato de serialização | Prefere-se CycloneDX 1.6 com extensão `ml-bom`. Alternativas: SPDX 3.0 AI extension; formatos proprietários do fornecedor de serviços de IA quando consumíveis pelo *pipeline* de governança |
 | `components` | Lista de componentes AI | Cada componente com `type`, `name`, `version` (fixa), `hash`, `provider`, `license`, `provenance` |
 | `models` | Subconjunto modelos AI | Inclui `model_id` (ex.: `claude-opus-4-7`), `version` (ex.: `@2026-05-20`), `sha256`, `provider`, `capabilities` |
 | `datasets` | Subconjunto datasets | Inclui `dataset_id`, `version`, `source`, `hash`, `curation_process` |
@@ -148,7 +148,7 @@ Esta política deve ser revista semestralmente, dada a rápida evolução do eco
 | Política 11 — SBOM (anexo AI BOM) | Coerência de formato |
 | Política 33 — Contratação Segura (anexo fornecedores de serviços de IA) | Cláusulas contratuais |
 | Política 38 — Mandates de Agentes AI | *Tools* AI consumidas pelos agentes |
-| CycloneDX 1.6 `ml-bom` (OWASP, 2024) | Formato preferido |
+| CycloneDX 1.6 `ml-bom` (OWASP) | Formato preferido |
 | SPDX 3.0 AI Profile | Formato alternativo |
 | MITRE ATLAS | Catálogo de tactics/techniques adversariais para AI supply chain |
 | OWASP Top 10 for LLM Applications (2025) — LLM03 Supply Chain | Vector dedicado |

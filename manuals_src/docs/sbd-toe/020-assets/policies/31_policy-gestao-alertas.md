@@ -171,6 +171,6 @@ Esta política deve ser revista anualmente ou após qualquer um dos seguintes ev
 | SbD-ToE Cap. 12 - Monitorização & Operações | US-03, US-10: alertas com SLA, validação e tuning |
 | Política de Monitorização de Segurança (`30_policy-monitorizacao-seguranca.md`) | Definição de eventos críticos a alertar |
 | Política de IRP (`32_policy-irp.md`) | Integração de alertas com resposta a incidentes |
-| PagerDuty / OpsGenie | Ferramentas de on-call e gestão de alertas de referência |
+| Plataformas de on-call e gestão de alertas (por exemplo, PagerDuty, OpsGenie) | Encaminhamento e escalonamento de alertas |
 | Site Reliability Engineering (Google SRE Book) | Alert Philosophy, SLO-based alerting |
 | NIST SP 800-61 | Computer Security Incident Handling - detecção e análise |

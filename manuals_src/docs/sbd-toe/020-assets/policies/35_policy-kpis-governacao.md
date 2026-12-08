@@ -103,7 +103,7 @@ Os KPIs de governação de segurança devem cobrir as seguintes categorias. As m
 |---|---|---|
 | Conformidade e rastreabilidade | Repositórios de conformidade; ferramenta GRC; registos de owners | GRC / AppSec |
 | Remediação | DefectDojo ou plataforma centralizada de findings; tickets | AppSec / DevOps |
-| Operações e incidentes | SIEM; plataforma de on-call (PagerDuty/OpsGenie); registos de IRP | SOC / GRC |
+| Operações e incidentes | SIEM; plataforma de on-call (por exemplo, PagerDuty ou OpsGenie); registos de IRP | SOC / GRC |
 | Pipeline e desenvolvimento | Plataforma CI/CD; registos de pipeline; artefactos assinados | DevOps / AppSec |
 | Fornecedores | Registos de contratos; resultados de due diligence; onboarding | GRC / Procurement |
 | Formação | LMS; registos de conclusão; quiz scores | GRC / RH |

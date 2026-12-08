@@ -75,7 +75,7 @@ A operacionalização deste enquadramento para sistemas com componentes AI/ML �
 
 | Momento                              | Ação esperada                                         |
 |--------------------------------------|-------------------------------------------------------|
-| Início de projeto                    | Definir ZTCs e padrão da arquitetura                    |
+| Início de projeto                    | Definir zonas de confiança e padrão da arquitetura      |
 | Nova funcionalidade ou serviço       | Rever fronteiras e controlos interzonais              |
 | Integração com terceiros             | Analisar implicações de confiança e exposição         |
 | Refactoring ou migração tecnológica  | Avaliar risco de exposição adicional                  |

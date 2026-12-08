@@ -100,7 +100,7 @@ Governar módulos IaC com origem confiável, aplicar enforcement automático de 
 Assinar todas as imagens digitalmente com proveniência verificável. Monitorizar comportamento de containers em runtime.
 
 **User Stories:**
-- [US-03: Assinatura e verificação de proveniência de imagens com Cosign e Rekor](/sbd-toe/sbd-manual/containers-imagens/aplicacao-lifecycle#us-03---assinatura-e-verificação-de-proveniência-de-imagens-com-cosign-e-rekor) - Integridade e origem
+- [US-03: Assinatura e verificação de proveniência de imagens](/sbd-toe/sbd-manual/containers-imagens/aplicacao-lifecycle#us-03---assinatura-e-verificação-de-proveniência-de-imagens-com-cosign-e-rekor) - Integridade e origem
 - [US-05: Monitorização e Resposta a Incidentes em Runtime](/sbd-toe/sbd-manual/containers-imagens/aplicacao-lifecycle#us-05---monitorização-e-resposta-a-incidentes-em-runtime) - Deteção de eventos suspeitos
 
 ### Cap. 10 - Testes de Segurança {#cap-10---testes-de-segurança}

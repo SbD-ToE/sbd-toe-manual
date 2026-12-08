@@ -24,7 +24,7 @@ Os capítulos operacionais assumem explicitamente o uso extensivo de automação
 
 A execução em containers é a norma em pipelines de CI/CD e em produção. Trouxe ganhos de agilidade e portabilidade, mas também riscos de processo próprios, porque a construção, a validação e a promoção de imagens passam a ser mediadas por pipelines automatizados.
 
-As imagens são muitas vezes derivadas, geradas, recombinadas ou promovidas automaticamente, sem intervenção humana direta. Neste contexto, as falhas de governação, a par das falhas técnicas, tornam-se o vetor dominante de compromisso.
+As imagens são muitas vezes derivadas, geradas, recombinadas ou promovidas automaticamente, sem intervenção humana direta. Neste contexto, as falhas de governação tornam-se um vetor de compromisso, a par das falhas técnicas.
 
 Casos reais ilustram este risco: ataques por *typosquatting* em registries públicos, credenciais de cloud expostas num cluster Kubernetes cuja consola de administração não exigia autenticação (caso Tesla, 2018), e incidentes de cadeia de fornecimento como o SolarWinds mostram que artefactos aparentemente válidos podem ser operacionalmente inseguros.
 

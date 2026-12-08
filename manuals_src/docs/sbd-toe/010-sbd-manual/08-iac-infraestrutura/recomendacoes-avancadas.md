@@ -14,7 +14,7 @@ Este anexo apresenta práticas reforçadas para segurança em projetos de Infrae
 * Organizações com elevada maturidade de segurança;
 * Ambientes regulados ou com requisitos de certificação;
 * Projetos com elevada exposição ou risco (ex: infraestrutura crítica);
-* Cadeias de fornecimento que exijam prova de conformidade (ex: SLSA, ISO 27001, DSOMM nível 3).
+* Cadeias de fornecimento que exijam prova de conformidade (ex: SLSA, ISO 27001).
 
 ---
 
@@ -99,7 +99,5 @@ Este anexo apresenta práticas reforçadas para segurança em projetos de Infrae
 ## ✅ Conclusão {#-conclusão}
 
 Estas recomendações são facultativas e reforçam a segurança de equipas com maturidade elevada ou que operam em contextos regulados.
-
-> 📌 A sua aplicação reforça diretamente os domínios Design & Development, Build & Test e Operate & Monitor do OWASP DSOMM, permitindo atingir maturidade de nível 3 em práticas de segurança aplicadas a IaC.
 
 Para aplicações com classificação de risco L3, recomenda-se considerar um subconjunto destas práticas como baseline obrigatória.

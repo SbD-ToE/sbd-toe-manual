@@ -80,7 +80,7 @@ Quando decisões envolvem **contexto, trade-offs ou heurísticas**, exigem valid
 - **Porquê** (justificação técnica)
 - **Evidência** (documentação auditável)
 
-**Princípio**: as decisões não determinísticas não devem ser automatizadas sem validação, aprovação e rastreabilidade humanas. A automação pode assistir a decisão, que fica com uma pessoa.
+**Princípio**: no grau por omissão (AP1), as decisões não determinísticas não são automatizadas. A automação pode assistir, e a decisão fica com uma pessoa, com validação, aprovação e rastreabilidade. Com apetite AP2 ou AP3 declarado e a preparação que ele exige, decide-se por critérios pré-aprovados, com a pessoa onde o grau a põe: na amostragem e nas excepções em AP2, nos critérios e no mandato em AP3. As decisões de governação (classificar, aprovar excepções, aceitar risco) ficam sempre com uma pessoa ([«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite)).
 
 ### Guardrails de Automação {#guardrails-de-automação}
 

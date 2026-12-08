@@ -187,7 +187,7 @@ Quando o sistema inclui componentes AI (modelos, datasets, MCP servers/tools, pr
 
 ### 11.1 Formato preferido {#111-formato-preferido}
 
-**CycloneDX 1.6 com extensão `ml-bom`** (publicada em 2024 pela OWASP). Alternativas reconhecidas: SPDX 3.0 AI Profile; formatos proprietários do fornecedor de serviços de IA quando consumíveis pelo *pipeline* de governação da organização.
+**CycloneDX 1.6 com extensão `ml-bom`**. Alternativas reconhecidas: SPDX 3.0 AI Profile; formatos proprietários do fornecedor de serviços de IA quando consumíveis pelo *pipeline* de governação da organização.
 
 ### 11.2 Conteúdo mínimo {#112-conteúdo-mínimo}
 

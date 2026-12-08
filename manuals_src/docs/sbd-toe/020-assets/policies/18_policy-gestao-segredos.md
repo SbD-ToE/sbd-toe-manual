@@ -13,7 +13,7 @@ sidebar_position: 18
 
 Esta política define os requisitos para a **gestão do ciclo de vida completo de segredos**: chaves de API, tokens de acesso, passwords, certificados, credenciais de base de dados e quaisquer outros valores que, se expostos, permitam acesso não autorizado a sistemas, dados ou infraestrutura.
 
-Segredos são um dos vectores de comprometimento mais frequentes e impactantes: expostos em repositórios, logs, imagens de container ou pipelines, persistem muitas vezes durante meses sem serem rotacionados, transformando uma exposição temporária num risco permanente. Por isso, a gestão de segredos é tratada como um controlo de segurança, cuja falha pode comprometer toda a postura de segurança da organização.
+Um segredo exposto num repositório, num log, numa imagem de container ou num pipeline dá acesso directo aos sistemas que protege e, enquanto não for rotacionado, a exposição mantém-se. Por isso, a gestão de segredos é tratada como um controlo de segurança, cuja falha pode comprometer toda a postura de segurança da organização.
 
 O objetivo desta política é garantir que:
 

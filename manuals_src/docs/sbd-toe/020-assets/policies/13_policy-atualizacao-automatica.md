@@ -36,13 +36,14 @@ O objetivo desta política é garantir que:
 
 ## 3. Ferramentas aceites {#3-ferramentas-aceites}
 
-A organização aceita as seguintes ferramentas para automação de atualização de dependências:
+A organização aceita qualquer bot de atualização de dependências (por exemplo, Renovate ou Dependabot) que cumpra estes critérios:
 
-| Ferramenta | Ecossistemas suportados | Notas |
-|---|---|---|
-| **Renovate** | npm, pip, Maven, Go, Docker, Terraform, Helm, etc. | Preferida; maior granularidade de configuração |
-| **Dependabot** | npm, pip, Maven, Go, Docker, GitHub Actions, etc. | Aceite; integração nativa com GitHub |
-| Alternativas equivalentes | Variável | Devem suportar impact analysis, agrupamento e configuração de auto-merge |
+| Critério | O que se exige |
+|---|---|
+| Cobertura de ecossistemas | Suporta os gestores de pacotes e os formatos usados pela aplicação (bibliotecas, imagens base, módulos de IaC, ações de pipeline) |
+| *Impact analysis* | Indica o tipo de mudança (*patch*, *minor*, *major*) de cada atualização |
+| Agrupamento | Permite agrupar atualizações relacionadas num só PR |
+| Configuração de *auto-merge* | Permite limitar o *auto-merge* por tipo de mudança e por dependência, conforme a §4 |
 
 ---
 

@@ -86,7 +86,7 @@ Um gate configurado em modo apenas-alerta num nível em que esta tabela manda bl
 
 ### 4.1 Plataforma unificada {#41-plataforma-unificada}
 
-Todos os findings de SAST, DAST, IAST, SCA e fuzzing devem ser consolidados numa plataforma centralizada (ex: DefectDojo, SonarQube Security Dashboard, GitHub Security, GitLab Security Dashboard), com:
+Todos os findings de SAST, DAST, IAST, SCA e fuzzing devem ser consolidados numa plataforma centralizada (por exemplo, DefectDojo, SonarQube Security Dashboard, GitHub Security ou GitLab Security Dashboard), com:
 
 - [ ] Deduplicação de findings com a mesma origem em múltiplas ferramentas
 - [ ] Metadados unificados: CVE/CWE, severidade, ferramenta, commit, módulo, estado
@@ -217,4 +217,4 @@ Esta política deve ser revista anualmente ou após qualquer um dos seguintes ev
 | NIST SP 800-115 | Technical Guide to Information Security Testing |
 | NIST AI RMF 1.0 (MEASURE-2.x) | Avaliação contínua de sistemas AI em produção |
 | SSDF PW.8 | Test executable code to identify vulnerabilities and verify compliance with security requirements |
-| DefectDojo | Plataforma de referência para gestão centralizada de findings |
+| Plataformas de gestão de vulnerabilidades (por exemplo, DefectDojo) | Gestão centralizada de findings |

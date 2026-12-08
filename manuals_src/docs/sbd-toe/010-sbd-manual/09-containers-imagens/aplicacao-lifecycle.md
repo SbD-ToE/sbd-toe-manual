@@ -162,7 +162,7 @@ Como **DevOps / SRE**, quero que o pipeline execute scanners de vulnerabilidades
 
 ---
 
-### US-03 - Assinatura e verificação de proveniência de imagens com Cosign e Rekor {#us-03---assinatura-e-verificação-de-proveniência-de-imagens-com-cosign-e-rekor}
+### US-03 - Assinatura e verificação de proveniência de imagens {#us-03---assinatura-e-verificação-de-proveniência-de-imagens-com-cosign-e-rekor}
 
 **Contexto.**  
 Sem proveniência verificável, as imagens podem ser adulteradas ou substituídas. A assinatura complementa a construção segura na cadeia de confiança.
@@ -218,7 +218,7 @@ Como **AppSec Engineer**, quero que todas as imagens produzidas sejam assinadas 
 
 ---
 
-### US-04 - Aplicação de políticas formais de segurança no runtime com OPA/Kyverno {#us-04---aplicação-de-políticas-formais-de-segurança-no-runtime-com-opakyverno}
+### US-04 - Aplicação de políticas formais de segurança no runtime por policy-as-code {#us-04---aplicação-de-políticas-formais-de-segurança-no-runtime-com-opakyverno}
 
 **Contexto.**  
 Um container sem restrições de execução alarga a superfície de ataque, e as políticas formais verificam automaticamente a conformidade com a baseline de segurança.

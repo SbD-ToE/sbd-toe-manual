@@ -40,7 +40,7 @@ Estas políticas formalizam as responsabilidades e os critérios de aceitação 
 Cada política organizacional deve conter:
 
 - **Objetivo e âmbito** (ex: aplica-se a todos os projetos L2+);
-- **Critérios técnicos obrigatórios** (ex: ZTCs, checklists, modelo de exceções);
+- **Critérios técnicos obrigatórios** (ex: checklists, modelo de exceções);
 - **Papéis e responsabilidades** (arquitetura, segurança, desenvolvimento, operações);
 - **Exigência de evidência e rastreabilidade** (ex: diagrama, registos de validação);
 - **Processo de revisão e atualização da própria política** (ex: anual);

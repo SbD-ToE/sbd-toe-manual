@@ -109,7 +109,7 @@ Executar scanners de vulnerabilidades em cada build, validar execuções com pol
 
 **User Stories:**
 - [US-02: Validação automática de vulnerabilidades em imagens no pipeline CI/CD](/sbd-toe/sbd-manual/containers-imagens/aplicacao-lifecycle#us-02---validação-automática-de-vulnerabilidades-em-imagens-no-pipeline-cicd) - SCA com bloqueio automático
-- [US-04: Aplicação de políticas formais de segurança no runtime com OPA/Kyverno](/sbd-toe/sbd-manual/containers-imagens/aplicacao-lifecycle#us-04---aplicação-de-políticas-formais-de-segurança-no-runtime-com-opakyverno) - OPA/Kyverno para validação
+- [US-04: Aplicação de políticas formais de segurança no runtime por policy-as-code](/sbd-toe/sbd-manual/containers-imagens/aplicacao-lifecycle#us-04---aplicação-de-políticas-formais-de-segurança-no-runtime-com-opakyverno) - OPA/Kyverno para validação
 - [US-06: Geração e Rastreabilidade de SBOM em Imagens](/sbd-toe/sbd-manual/containers-imagens/aplicacao-lifecycle#us-06---geração-e-rastreabilidade-de-sbom-em-imagens) - SBOM versionado por build
 - [US-07: Governação de Registries com Allowlist e Digest-Only](/sbd-toe/sbd-manual/containers-imagens/aplicacao-lifecycle#us-07---governação-de-registries-com-allowlist-e-digest-only) - Allowlist + digest SHA256
 - [US-08: Gestão de Segredos Fora da Imagem com OIDC e Workload Identity](/sbd-toe/sbd-manual/containers-imagens/aplicacao-lifecycle#us-08---gestão-de-segredos-fora-da-imagem-com-oidc-e-workload-identity) - Identidades efémeras

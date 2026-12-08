@@ -10,7 +10,7 @@ sidebar_position: 30
 
 Este anexo apresenta práticas **facultativas** destinadas a organizações com maior maturidade, obrigações normativas exigentes (ex.: NIS2, DORA, ISO 27034, IEC 62443) ou equipas com processos de engenharia de segurança já consolidados.
 
-> Estas práticas acrescentam às prescrições basilares do Capítulo 3, sem as substituir. São extensões opcionais que reforçam a governação, a rastreabilidade e a evidência e, quando adotadas, contribuem para níveis superiores de maturidade (ex.: OWASP SAMM / OWASP DSOMM).
+> Estas práticas complementam as prescrições basilares do Capítulo 3, sem as substituir. São extensões opcionais que reforçam a governação, a rastreabilidade e a evidência e, quando adotadas, contribuem para níveis superiores de maturidade (ex.: OWASP SAMM / OWASP DSOMM).
 
 ---
 

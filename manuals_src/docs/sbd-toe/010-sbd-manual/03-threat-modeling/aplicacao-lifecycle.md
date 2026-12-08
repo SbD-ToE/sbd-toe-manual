@@ -512,7 +512,7 @@ Como **Arquitetos de Software** e **AppSec Engineer**, quero executar o [playboo
 **Proporcionalidade por risco.**
 | Nível | Obrigatório? | Ajustes |
 |---|---|---|
-| L1 | Recomendado | THR-001 e THR-008 só a partir de L2; a Política 08 §11 não torna o threat modeling obrigatório em L1. DFD simplificado + *threat library* curta (Top 3–5 *threats*) |
+| L1 | Recomendado | DFD simplificado + *threat library* curta (Top 3–5 *threats*); THR-001 e THR-008 só a partir de L2 (Política 08 §11) |
 | L2 | Sim | Para agentes A1+: DFD completo + *threat library* completa do playbook + *mitigations* ancoradas |
 | L3 | Sim | Para agentes A1+: DFD completo + *threat library* + revisão independente do AppSec Engineer + cruzamento com cross-check AI Act quando aplicável |
 

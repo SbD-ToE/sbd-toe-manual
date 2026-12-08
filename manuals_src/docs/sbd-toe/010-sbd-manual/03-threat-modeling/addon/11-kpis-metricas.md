@@ -60,7 +60,7 @@ Os thresholds são cumulativos: L3 inclui todas as obrigações de L1 e L2.
 | THR-K05 | % ameaças identificadas em threat model mapeadas a requisitos canónicos SbD-ToE | Q% | - | ≥ 70% (meta de adopção, escolha do Manual) | ≥ 90% (meta de adopção, escolha do Manual) | T-01 | Por threat model |
 | THR-K06 | Nível de maturidade do processo de threat modeling (metodologia, integração, ferramentas) | Ord | nível 1 | nível 2 | nível 3 | T-06 | Anual |
 
-Os indicadores que medem um requisito obrigatório no nível têm alvo de 100 %, isto é, nenhum desvio sem excepção formal: `THR-K01` (`THR-001`), `THR-K02` (`THR-004`), `THR-K03` (`THR-007`) e `THR-K04` (`THR-006`). Um alvo mais baixo leria-se como dispensa de parte da obrigação. O `THR-K05` mede o mapeamento para os identificadores canónicos do Manual, que vai além da rastreabilidade exigida pelo `THR-005`, e fica como meta de adopção.
+Os indicadores que medem um requisito obrigatório no nível têm alvo de 100 %, isto é, nenhum desvio sem excepção formal: `THR-K01` (`THR-001`), `THR-K02` (`THR-004`), `THR-K03` (`THR-007`) e `THR-K04` (`THR-006`). Um alvo mais baixo ler-se-ia como dispensa de parte da obrigação. O `THR-K05` mede o mapeamento para os identificadores canónicos do Manual, que vai além da rastreabilidade exigida pelo `THR-005`, e fica como meta de adopção.
 
 ---
 

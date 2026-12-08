@@ -7,16 +7,16 @@ genia: us-format-normalization
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/03-threat-modeling/aplicacao-lifecycle.md
-  source_sha256: 5f46574c3da7ae654c0a4f79257a2981bd4cd84f81679533116c11d349c54e0d
-  source_commit: 493ea79cf8d2998ff84684af84a5cb225e9d4f6e
-  target_sha256: 153bc6ac90654eb0e1b50fb326f5f4ac1f790c4479977391cc758a894ea8a5df
+  source_sha256: a91034b4c897b12445a125a8f9ad0d423446ca29521a039845add03d5573084d
+  source_commit: 413fba3106ec28e3ae5e44bcde75973307bea211
+  target_sha256: 7e39d444ec64dbe37ce2e89af596214a16e625be8789862fe9317a480d6fafea
   engine: claude-opus-5-5
   prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, audit_trail, avaliacao, chapter_role, como_fazer, cycle_iteration, deterministic, eu_reasonably_foreseeable_misuse, eu_startups, framework_source_corpus, gap_family, lifecycle_phase, llm, mapping, papel_suporte, plain_rag, practitioner_manual, requirement_runtime, risk_level, role_juridico, role_juridico_dpo, role_tech_lead, slug_threat_modeling, threat, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 6a1721932f7aa5389a64341743afad74960cbd1b24b02ee090f57ff3d2e5a3e8
-  translated_at: 2026-12-08T16:50:48Z
-  stamped_at: 2026-12-08T16:50:48Z
+  translated_at: 2026-12-08T17:02:08Z
+  stamped_at: 2026-12-08T17:02:08Z
   reviewed_by: null
 ---
 
@@ -787,7 +787,7 @@ As an **AppSec Engineer**, with the **DevOps / SRE** responsible for the platfor
 - [ ] Diagram of the factory with the four boundaries (specification, knowledge sources, repository, production)
 - [ ] Inventory: agents, models, knowledge sources, verifiers and declared appetite per change class
 - [ ] Table threat → mitigation → preparation condition, with those eliminated justified
-- [ ] Verifier with at least part of the verification independent of the implementer's sources
+- [ ] Verifier with at least part of the verification independent of the implementer's sources (recommended)
 - [ ] Review alongside the appetite register and at every change to the factory
 
 :::

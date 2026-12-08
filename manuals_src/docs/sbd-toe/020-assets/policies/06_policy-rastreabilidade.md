@@ -83,7 +83,7 @@ commit SHA → execução de pipeline → artefacto produzido → release tag �
 | Elemento | L1 | L2 | L3 |
 |---|---|---|---|
 | Commit SHA associado ao artefacto | Obrigatório | Obrigatório | Obrigatório |
-| Logs de pipeline retidos | Básico | Obrigatório (90 dias) | Obrigatório (1 ano) |
+| Logs de pipeline retidos | Obrigatório (30 dias) | Obrigatório (90 dias) | Obrigatório (1 ano) |
 | Resultados de scanners correlacionados com commit | Obrigatório | Obrigatório | Obrigatório |
 | Export imutável de logs de pipeline | Não aplicável | Recomendado | Obrigatório |
 | Não-repúdio de promoções irreversíveis | Não aplicável | Recomendado | Obrigatório |

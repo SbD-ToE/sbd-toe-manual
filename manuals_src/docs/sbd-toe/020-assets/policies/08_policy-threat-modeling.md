@@ -186,7 +186,7 @@ Um modelo reutilizado sem revisão explícita não conta como threat modeling, p
 
 | Requisito | L1 | L2 | L3 |
 |---|---|---|---|
-| Threat modeling obrigatório | Não aplicável (LINDDUN leve com dados pessoais) | Obrigatório | Obrigatório |
+| Threat modeling obrigatório | Não obrigatório (recomendado com lógica crítica ou exposição externa; LINDDUN leve obrigatório com dados pessoais) | Obrigatório | Obrigatório |
 | STRIDE como metodologia base | Recomendado | Obrigatório | Obrigatório |
 | LINDDUN (dados pessoais) | Obrigatório (forma leve) | Obrigatório | Obrigatório |
 | Aprovação formal | Não aplicável | AppSec independente da equipa + Tech Lead | AppSec + Arquiteto + revisão independente |

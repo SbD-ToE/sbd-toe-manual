@@ -209,7 +209,7 @@ A auditoria deve cobrir:
 
 ## 12. Anexo — Fornecedores de serviços de IA como dependência de fornecimento {#12-anexo--fornecedores-de-serviços-de-ia-como-dependência-de-fornecimento}
 
-Modelos AI consumidos via fornecedor de serviços de IA externo (fornecedores comerciais de modelos) ou *self-hosted* (modelos de repositórios públicos servidos num *runtime* de inferência próprio) são dependências de fornecimento com particularidades: a versão pode mudar o comportamento sem mudar a tag visível, o artefacto é opaco e o ataque típico tem nome próprio (`AML.T0109` Supply Chain Rug Pull). Aplicam-se aqui:
+Modelos AI consumidos via fornecedor de serviços de IA externo (fornecedores comerciais de modelos) ou *self-hosted* (modelos de repositórios públicos servidos num *runtime* de inferência próprio) são dependências de fornecimento com particularidades: a versão pode mudar o comportamento sem mudar a tag visível, o artefacto é opaco e o ataque típico tem nome próprio (`AML.T0109` AI Supply Chain Rug Pull). Aplicam-se aqui:
 
 - **Critérios de aprovação** (secção 3 alargada): avaliam-se também *data retention*, *training opt-out*, localização de processamento (RGPD Art. 44–49 quando aplicável), AI Act art. 53.º (e art. 55.º, se o modelo tiver risco sistémico) quando GPAI, SLA de notificação de mudanças de versão, *audit rights* contratualizados.
 - **Pinning de versões** (secção 4 alargada): proibido `latest`/range/alias dinâmico em modelos AI; cross-link `DEP-013`.

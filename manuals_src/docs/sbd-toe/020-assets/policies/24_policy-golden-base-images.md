@@ -197,7 +197,7 @@ Esta política deve ser revista anualmente ou após qualquer um dos seguintes ev
 | SbD-ToE Cap. 09 - Containers e Execução Isolada | US-01, US-11, US-15: bases seguras, patching, catálogo |
 | Política de Containers Seguros (`23_policy-containers-seguros.md`) | Uso de GBIs em builds e runtime |
 | Política de SBOM (`11_policy-sbom.md`) | SBOM por imagem base e rastreabilidade em runtime |
-| CIS Docker Benchmark v1.6 | Critérios de segurança de imagens base |
+| CIS Docker Benchmark (versão em vigor; v1.9.0 em novembro de 2026), Secção 4 (imagens e ficheiro de build) | Critérios de segurança de imagens base |
 | NIST SP 800-190 | Application Container Security - imagens base |
 | Cosign / Sigstore | Assinatura e verificação de GBIs |
 | Harbor / Artifactory | Registos internos de referência para gestão de GBIs |

@@ -135,7 +135,7 @@ Para cada release, deve existir evidência dos testes realizados:
 
 Falsos positivos (FP) são inevitáveis em qualquer ferramenta de análise estática ou dinâmica. O processo para suprimir um finding como FP deve ser formal:
 
-- [ ] Evidência técnica da não-exploitabilidade documentada (code path analysis, prova de conceito falhada)
+- [ ] Evidência técnica da não-explorabilidade documentada (code path analysis, prova de conceito falhada)
 - [ ] Aprovação por AppSec Engineer para findings High/Critical
 - [ ] Registo da supressão na plataforma centralizada com motivo, responsável e data
 - [ ] Supressões inline no código (ex: `# nosec`, `// noqa`) associadas ao identificador do finding suprimido e sujeitas a revisão periódica

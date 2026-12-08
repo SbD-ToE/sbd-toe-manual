@@ -86,8 +86,8 @@ Cada paragem do fluxo tem **substância normativa** num capítulo do SbD-ToE, e 
 
 | Item | Local no SbD-ToE | O que se faz |
 |---|---|---|
-| **Policy 38 — Mandates** | [Policy 38](/sbd-toe/assets/policies/policy-mandates-agentes) | Conteúdo mínimo do mandate (16 campos); ciclo de vida proposta → aprovação → activação → revisão → revogação |
-| **Policy 16 §11** (regras operacionais A2+) | [Policy 16 §11](/sbd-toe/assets/policies/policy-uso-ferramentas-apoio) | Regras por nível, proibições, classes de incidente |
+| **Política 38 — Mandates** | [Política 38](/sbd-toe/assets/policies/policy-mandates-agentes) | Conteúdo mínimo do mandate (16 campos); ciclo de vida proposta → aprovação → activação → revisão → revogação |
+| **Política 16 §11** (regras operacionais A2+) | [Política 16 §11](/sbd-toe/assets/policies/policy-uso-ferramentas-apoio) | Regras por nível, proibições, classes de incidente |
 
 ---
 
@@ -96,8 +96,8 @@ Cada paragem do fluxo tem **substância normativa** num capítulo do SbD-ToE, e 
 | Item | Local no SbD-ToE | O que se faz |
 |---|---|---|
 | **User story** | [Cap. 07 US-19](/sbd-toe/sbd-manual/cicd-seguro/aplicacao-lifecycle#us-19) | Agente AI como *principal* na pipeline — OIDC, *scope* per-*tool*, TTL ≤ 1h, audit completo |
-| **Policy 18 §9** | [Policy 18 §9](/sbd-toe/assets/policies/policy-gestao-segredos) | Identidade dedicada, *scoping* per-*tool*, kill-switch operacional |
-| **Policy 18 §10** (PII em prompts) | [Policy 18 §10](/sbd-toe/assets/policies/policy-gestao-segredos) | Bridge para RGPD quando agente vê dados pessoais |
+| **Política 18 §9** | [Política 18 §9](/sbd-toe/assets/policies/policy-gestao-segredos) | Identidade dedicada, *scoping* per-*tool*, kill-switch operacional |
+| **Política 18 §10** (PII em prompts) | [Política 18 §10](/sbd-toe/assets/policies/policy-gestao-segredos) | Bridge para RGPD quando agente vê dados pessoais |
 
 ---
 
@@ -107,7 +107,7 @@ Cada paragem do fluxo tem **substância normativa** num capítulo do SbD-ToE, e 
 |---|---|---|
 | **Prompts-como-código** | [Cap. 06 §prompts-como-codigo](/sbd-toe/sbd-manual/desenvolvimento-seguro/addon/genia-e-seguranca#prompts-como-codigo) | Versionamento em VCS, code review, secret scanning, drift detection vs fonte canónica |
 | **Structured outputs** | [Cap. 06 §structured-outputs](/sbd-toe/sbd-manual/desenvolvimento-seguro/addon/genia-e-seguranca#structured-outputs) | Schema declarado, validação dupla sintáctica + semântica, *fail-closed* com *fallback* |
-| **Policy 15** | [Policy 15 §2](/sbd-toe/assets/policies/policy-revisao-codigo) | Alcance estendido a prompts/skill files; mudança de `tools_allowlist` tratada como mudança IAM |
+| **Política 15** | [Política 15 §2](/sbd-toe/assets/policies/policy-revisao-codigo) | Alcance estendido a prompts/skill files; mudança de `tools_allowlist` tratada como mudança IAM |
 
 ---
 
@@ -117,8 +117,8 @@ Cada paragem do fluxo tem **substância normativa** num capítulo do SbD-ToE, e 
 |---|---|---|
 | **`DEP-011..014`** | [Cap. 05 §DEP-011](/sbd-toe/sbd-manual/dependencias-sbom-sca/addon/catalogo-requisitos-dependencias#dep-011) | Inventário AI + AI BOM (CycloneDX 1.6 *ml-bom*) + *pinning* + *providers* aprovados |
 | **User story** | [Cap. 05 US-14](/sbd-toe/sbd-manual/dependencias-sbom-sca/aplicacao-lifecycle#us-14) | Gerar AI BOM por *build*; *provider* aprovado obrigatório |
-| **Policy 39** | [Policy 39](/sbd-toe/assets/policies/policy-ai-bom-supply-chain) | Ciclo de vida AI BOM; resposta a incidentes *upstream* por classe (`AML.T0019/T0109/T0110`) |
-| **Policy 33 §10** (contratação) | [Policy 33 §10](/sbd-toe/assets/policies/policy-contratacao-segura) | Cláusulas do art. 53.º (e do art. 55.º, se o modelo tiver risco sistémico) declaradas + RGPD Art. 28 |
+| **Política 39** | [Política 39](/sbd-toe/assets/policies/policy-ai-bom-supply-chain) | Ciclo de vida AI BOM; resposta a incidentes *upstream* por classe (`AML.T0019/T0109/T0110`) |
+| **Política 33 §10** (contratação) | [Política 33 §10](/sbd-toe/assets/policies/policy-contratacao-segura) | Cláusulas do art. 53.º (e do art. 55.º, se o modelo tiver risco sistémico) declaradas + RGPD Art. 28 |
 
 ---
 
@@ -127,7 +127,7 @@ Cada paragem do fluxo tem **substância normativa** num capítulo do SbD-ToE, e 
 | Item | Local no SbD-ToE | O que se faz |
 |---|---|---|
 | **Cap. 10 §C5** | [Cap. 10 §C5](/sbd-toe/sbd-manual/testes-seguranca/addon/ia-nos-testes#c5-eval-suites) | Regression de prompt/skill, *abuse corpus*, *drift detection*, *A/B testing*, *test telemetry* |
-| **Policy 19 §7** | [Policy 19 §7](/sbd-toe/assets/policies/policy-estrategia-testes) | Composição mínima por nível A0–A4 |
+| **Política 19 §7** | [Política 19 §7](/sbd-toe/assets/policies/policy-estrategia-testes) | Composição mínima por nível A0–A4 |
 
 > 📌 Subir nível de autonomia sem *eval suite* à medida é proibido — a Política 19 §7.2 bloqueia.
 
@@ -147,7 +147,7 @@ Cada paragem do fluxo tem **substância normativa** num capítulo do SbD-ToE, e 
 |---|---|---|
 | **`OPS-011..014`** | [Cap. 12 §OPS-011](/sbd-toe/sbd-manual/monitorizacao-operacoes/addon/catalogo-requisitos-operacoes) | OPS-011 (observabilidade AI/ML), [OPS-012](/sbd-toe/sbd-manual/monitorizacao-operacoes/addon/catalogo-requisitos-operacoes#ops-012) (audit per *tool invocation*), [OPS-013](/sbd-toe/sbd-manual/monitorizacao-operacoes/addon/catalogo-requisitos-operacoes#ops-013) (*token budget*), [OPS-014](/sbd-toe/sbd-manual/monitorizacao-operacoes/addon/catalogo-requisitos-operacoes#ops-014) (*jailbreak* / *off-policy*) |
 | **User story** | [Cap. 12 US-13](/sbd-toe/sbd-manual/monitorizacao-operacoes/aplicacao-lifecycle#us-13) | Telemetria agentic em produção; sinais alimentam IR |
-| **Policy 30 §9** | [Policy 30 §9](/sbd-toe/assets/policies/policy-monitorizacao-seguranca) | Classes de sinal agentic; cruzamento com IR |
+| **Política 30 §9** | [Política 30 §9](/sbd-toe/assets/policies/policy-monitorizacao-seguranca) | Classes de sinal agentic; cruzamento com IR |
 
 ---
 
@@ -155,9 +155,9 @@ Cada paragem do fluxo tem **substância normativa** num capítulo do SbD-ToE, e 
 
 | Item | Local no SbD-ToE | O que se faz |
 |---|---|---|
-| **Ciclo do mandate** | [Policy 38 §5.6](/sbd-toe/assets/policies/policy-mandates-agentes) | Revisão pela `review_cadence` declarada (A2 anual · A3 semestral · A4 trimestral); cruzar *intent events*, *off-policy actions*, *kill-switch* exercitado |
-| **Revisão organizacional** | [Policy 38 §6](/sbd-toe/assets/policies/policy-mandates-agentes) | Revisão do **conjunto** de *mandates* activos com cadência por nível de criticidade (L1 anual · L2 semestral · L3 trimestral) |
-| **Formação contínua** | [Policy 37 §11](/sbd-toe/assets/policies/policy-formacao-seguranca) | Trilho formativo activo conforme função e cadência |
+| **Ciclo do mandate** | [Política 38 §5.6](/sbd-toe/assets/policies/policy-mandates-agentes) | Revisão pela `review_cadence` declarada (A2 anual · A3 semestral · A4 trimestral); cruzar *intent events*, *off-policy actions*, *kill-switch* exercitado |
+| **Revisão organizacional** | [Política 38 §6](/sbd-toe/assets/policies/policy-mandates-agentes) | Revisão do **conjunto** de *mandates* activos com cadência por nível de criticidade (L1 anual · L2 semestral · L3 trimestral) |
+| **Formação contínua** | [Política 37 §11](/sbd-toe/assets/policies/policy-formacao-seguranca) | Trilho formativo activo conforme função e cadência |
 | **Função composta** | [Cap. 00 — AI Reliability Engineer](/sbd-toe/sbd-manual/fundamentos/roles-responsabilidades/intro) | Quem opera o risco no dia-a-dia: `appsec` + `devops` + `grc` sob mandate do `CISO` |
 
 ---
@@ -231,25 +231,25 @@ O processo descrito serve em simultâneo várias obrigações regulatórias. Map
 | **AI Act** | Art. 13 (transparência e prestação de informações aos responsáveis pela implantação) | Paragem 4 (mandate como fonte) |
 | **AI Act** | **Art. 14 (supervisão humana)** ⚡ | Paragens 1, 3, 4 (camada agentic colmata gap histórico) |
 | **AI Act** | Art. 15 (exatidão, solidez e cibersegurança) | Paragens 2, 3, 8, 10 |
-| **AI Act** | Art. 17 (QMS) | Todo o processo (Policy 38 + Policy 39 dão *ciclos formais*) |
+| **AI Act** | Art. 17 (QMS) | Todo o processo (Política 38 + Política 39 dão *ciclos formais*) |
 | **AI Act** | Art. 25 (responsabilidades ao longo da cadeia de valor da IA) | Paragem 7 |
 | **AI Act** | Art. 26 (responsáveis pela implantação) | Paragem 4 (mandate do responsável pela implantação) + Paragem 10 |
 | **AI Act** | Art. 53 / 55 (GPAI) | Paragens 7, 8, 10 |
 | **AI Act** | Art. 72 (acompanhamento pós-comercialização) | Paragem 10 |
 | **AI Act** | Art. 73 (incidentes graves) | Paragens 10, 11 |
 | **NIS2** | Art. 21 (medidas de gestão de risco) | Paragens 1, 2, 3, 10 |
-| **NIS2** | Art. 23 (notificação de incidentes) | Paragem 10 + Policy 30 §9.3 |
+| **NIS2** | Art. 23 (notificação de incidentes) | Paragem 10 + Política 30 §9.3 |
 | **DORA** | Art. 6 (framework de gestão de risco ICT) | Paragens 1, 2 |
 | **DORA** | Art. 9 (proteção e prevenção) | Paragens 3, 5, 6 |
 | **DORA** | Art. 28–30 (third-party ICT) | Paragem 7 + Cap. 14 US-21 |
 | **DORA** | Art. 17 (gestão de incidentes ICT) | Paragens 10, 11 |
 | **CRA** | Anexo I Parte I (cybersec by design) | Paragens 3, 5, 6, 8 |
-| **CRA** | Anexo I Parte II (vulnerability handling) | Paragem 7 (Policy 39 §7) + Paragens 10, 11 |
+| **CRA** | Anexo I Parte II (vulnerability handling) | Paragem 7 (Política 39 §7) + Paragens 10, 11 |
 | **CRA** | Anexo I, Parte II, ponto 1 (SBOM) | Paragem 7 (AI BOM cobre + complementa) |
-| **RGPD** | Art. 5(1)(c) (minimização) | Policy 18 §10.1 |
-| **RGPD** | Art. 6 / 9 (base legal) | Policy 18 §10.2 |
-| **RGPD** | Art. 28.º (subcontratantes) | Paragem 7 + Policy 33 §10 |
-| **RGPD** | Art. 44–49 (transferências) | Policy 33 §10.2 |
+| **RGPD** | Art. 5(1)(c) (minimização) | Política 18 §10.1 |
+| **RGPD** | Art. 6 / 9 (base legal) | Política 18 §10.2 |
+| **RGPD** | Art. 28.º (subcontratantes) | Paragem 7 + Política 33 §10 |
+| **RGPD** | Art. 44–49 (transferências) | Política 33 §10.2 |
 
 ---
 
@@ -262,28 +262,28 @@ Cenário ilustrativo, baseado num caso operacional realista — implementável c
 | 1 | Equipa decide adoptar um assistente de código em modo A2 para auditoria automática de PRs no repositório `payments-service` (L2). | Cap. 02 §A0–A4 |
 | 2 | `appsec` executa *playbook agentic* de threat modeling, identifica *prompt injection via repo content* como *threat* primária. | Cap. 03 US-11 |
 | 3 | Arquitectura confirma `ARC-015`: identidade própria do agente auditor via OIDC, com *scopes* de leitura de PRs e de escrita de comentários, sem permissão de *merge*. | Cap. 04 US-16 |
-| 4 | *Mandate* aprovado por `tech lead` + `appsec`: `autonomy_level: A2`, *tools_allowlist*, *kill-switch* documentado (revogação OIDC ≤ 15 s). | Policy 38 + Cap. 02 US-15 |
+| 4 | *Mandate* aprovado por `tech lead` + `appsec`: `autonomy_level: A2`, *tools_allowlist*, *kill-switch* documentado (revogação OIDC ≤ 15 s). | Política 38 + Cap. 02 US-15 |
 | 5 | Pipeline configura agente como *principal* OIDC; `intent_audit_sink` configurado para SIEM. | Cap. 07 US-19 |
-| 6 | Ficheiro de *skill* do auditor versionado em `audit-tooling/`, code-reviewed, secret scanning activo. | Cap. 06 + Policy 15 |
-| 7 | *AI BOM* declara o modelo fixado por versão (identificador com versão e *digest*) como dependência *pinned*; `DEP-014` confirma o fornecedor na lista aprovada. | Cap. 05 US-14 + Policy 39 |
+| 6 | Ficheiro de *skill* do auditor versionado em `audit-tooling/`, code-reviewed, secret scanning activo. | Cap. 06 + Política 15 |
+| 7 | *AI BOM* declara o modelo fixado por versão (identificador com versão e *digest*) como dependência *pinned*; `DEP-014` confirma o fornecedor na lista aprovada. | Cap. 05 US-14 + Política 39 |
 | 8 | *Eval suite* executa 200 PR-cases (boa-fé + adversariais) antes do *cutover*. | Cap. 10 §C5 |
 | 9 | Release através do pipeline normal, com `eval_run_id` arquivado e `mandate_ref` no audit *trail*. | Cap. 11 US-18 |
 | 10 | Produção: `OPS-012` regista cada *tool invocation* (comentar PR); `OPS-013` aplica *budget* mensal de tokens; `OPS-014` detecta tentativa de *prompt injection* via descrição de PR. | Cap. 12 US-13 |
-| 11 | Revisão anual do *mandate*: *kill-switch* exercitado, 3 *off-policy actions* detectadas (todas mitigadas); manter A2. | Policy 38 §5.6 |
+| 11 | Revisão anual do *mandate*: *kill-switch* exercitado, 3 *off-policy actions* detectadas (todas mitigadas); manter A2. | Política 38 §5.6 |
 
 ---
 
 ## Anti-padrões transversais {#anti-padrões-transversais}
 
 - ❌ **Subir nível A1 → A2 sem novo *mandate* aprovado** — viola `REQ-AGN-001`/`REQ-AGN-002` e ignora todas as paragens 1–4.
-- ❌ **`tools_allowlist` alargada via *commit* sem revisão** — equivalente a alterar IAM policy sem aprovação; viola Policy 15 §2 + Policy 38 §5.5.
+- ❌ **`tools_allowlist` alargada via *commit* sem revisão** — equivalente a alterar IAM policy sem aprovação; viola Política 15 §2 + Política 38 §5.5.
 - ❌ ***Kill-switch* documentado mas nunca exercitado** — decorativo. `REQ-AGN-003` exige cadência (anual A2 · trimestral A3 · mensal A4).
 - ❌ **Aprovação humana **dentro** do canal do agente** (e.g. *prompt* "*confirmas?*" → utilizador responde *"sim"* no mesmo chat) — *prompt injection* torna trivial a auto-aprovação. Tem de ser *out-of-band*.
 - ❌ **Modelo `latest` ou *range* semver** — viola `DEP-013`; expõe a *AI Supply Chain Rug Pull* (`AML.T0109`).
 - ❌ ***Eval suite* que nunca falha** — sinal de cobertura insuficiente, não de excelência. Falta *abuse corpus* representativo.
 - ❌ ***Audit per tool invocation*** **sem `mandate_ref`** — perde-se a capacidade de auditar o *mandate*, e portanto o cumprimento do Art. 26.
 - ❌ ***Off-policy action* a viver apenas em dashboard, sem aterrar em IR** — incidente não é dashboard. `OPS-014` ↔ Cap. 12 US-04.
-- ❌ **PII em *prompts* enviada a *provider* fora da lista aprovada** — *shadow AI* com risco RGPD imediato (Policy 18 §10).
+- ❌ **PII em *prompts* enviada a *provider* fora da lista aprovada** — *shadow AI* com risco RGPD imediato (Política 18 §10).
 
 ---
 

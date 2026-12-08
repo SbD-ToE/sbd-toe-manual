@@ -149,7 +149,7 @@ A revisão deve cobrir:
 
 ## 9. Sinais agentic em produção {#sinais-agentic}
 
-Quando o sistema inclui agentes AI a operar em nível A1 ou superior (Política 38), entram no âmbito desta política três classes de sinais, além dos sinais clássicos descritos nas secções 3 e 6, que complementam para os agentes.
+Quando o sistema inclui agentes AI a operar em nível A1 ou superior (Política 38), entram no âmbito desta política três classes de sinais próprias dos agentes, que complementam os sinais clássicos das secções 3 e 6.
 
 ### 9.1 *Audit events* de *tool invocation* {#91-audit-events-de-tool-invocation}
 

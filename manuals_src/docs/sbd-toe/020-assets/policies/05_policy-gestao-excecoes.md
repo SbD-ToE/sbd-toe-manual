@@ -139,6 +139,8 @@ Exceções expiradas sem reavaliação são tratadas como **incumprimento ativo*
 
 A reavaliação faz-se na data de expiração. Como os TTL da §7 são de 90 dias no máximo, cada renovação é também a reavaliação periódica da exceção. Uma exceção renovada várias vezes deve ser revista na revisão de classificação de risco da aplicação (Política 04).
 
+Além da reavaliação de cada exceção, a lista de exceções ativas é revista em cada ciclo de auditoria (`GOV-005`).
+
 ---
 
 ## 9. Integração com o ciclo de desenvolvimento {#9-integração-com-o-ciclo-de-desenvolvimento}

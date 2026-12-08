@@ -112,7 +112,7 @@ Segredos devem ser injetados nas aplicações e pipelines exclusivamente em temp
 | Certificados TLS (aplicação) | 1 ano | 90 dias |
 | Chaves de encriptação de dados | 1 ano (com rotação de envelope) | 90 dias |
 
-Os valores da coluna «TTL máximo recomendado» aplicam-se a L1 e L2 como recomendação, e são obrigatórios em L2 para as credenciais usadas pelos pipelines (`CIC-009`); em L3 aplica-se a coluna da direita, obrigatória. Os prazos desta tabela, incluindo o TTL de 1 hora das identidades efémeras, são escolha do Manual.
+Os valores da coluna «TTL máximo recomendado» aplicam-se a L1 e L2 como recomendação, e são obrigatórios em L2 para as credenciais usadas pelos pipelines (`CIC-009`); em L3 aplica-se a coluna da direita, obrigatória. Os prazos desta tabela são escolha do Manual. O TTL de 1 hora dos tokens OIDC e das identidades de agentes (§9) aplica-se em qualquer nível, sempre que esse mecanismo é usado.
 
 ### 6.2 Rotação {#62-rotação}
 

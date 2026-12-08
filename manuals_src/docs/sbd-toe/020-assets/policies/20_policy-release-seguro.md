@@ -103,7 +103,7 @@ Mesmo quando o gate automático retorna APROVADO, a promoção a produção requ
 |---|---|---|
 | L1 | Tech Lead | Comentário ou PR de release aprovado |
 | L2 | Tech Lead + AppSec Engineer | Registo formal no sistema de release ou PR de deploy aprovado |
-| L3 | Tech Lead + AppSec Engineer + Security Officer (ou CISO delegado), em aprovação por três papéis (Política 26 §4.1) | Registo formal com identidade, timestamp e referência ao gate report |
+| L3 | Tech Lead + AppSec Engineer + CISO (ou Security Officer por delegação do CISO), em aprovação por três papéis (Política 26 §4.1) | Registo formal com identidade, timestamp e referência ao gate report |
 
 Esta é a aprovação de release (o *go*). A aprovação de deploy, que autoriza a operação num ambiente concreto, é a da [Política 25 §4](/sbd-toe/assets/policies/policy-deploy-seguro#4-aprovação-formal-de-deploy), com aprovadores próprios.
 

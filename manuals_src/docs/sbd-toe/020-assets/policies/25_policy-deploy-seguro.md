@@ -198,5 +198,5 @@ Esta política deve ser revista anualmente ou após qualquer um dos seguintes ev
 | Política de Rollback (`27_policy-rollback.md`) | Critérios e processo de rollback |
 | Política de Gestão de Segredos (`18_policy-gestao-segredos.md`) | Injecção de segredos em runtime |
 | SLSA Framework | Integridade de artefactos e proveniência |
-| NIST SP 800-218 (SSDF) | PS.2 (verificação da integridade da release) e RV.1 (identificação contínua de vulnerabilidades após o deploy) |
+| NIST SP 800-218 (SSDF) | PS.2 (verificação da integridade da release) e RV.1 (identificar e confirmar vulnerabilidades de forma contínua) |
 | CIS Software Supply Chain Security | Controlos de deploy seguro |

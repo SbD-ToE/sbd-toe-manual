@@ -30,7 +30,7 @@ Não está no âmbito:
 
 ## 3. Princípio fundamental: AI é supply chain {#3-princípio-fundamental-ai-é-supply-chain}
 
-O que se aprendeu nos últimos quinze anos sobre a cadeia de fornecimento de software aplica-se às dependências AI, com adaptações: versão *pinned*, hash auditável, fornecedor de serviços de IA aprovado, mecanismo de actualização visível e plano de resposta a incidentes *upstream*. A diferença está nos *attack vectors*, que têm nomes próprios (`AML.T0019` Publish Poisoned Datasets, `AML.T0109` Supply Chain Rug Pull, `AML.T0110` AI Agent Tool Poisoning) e na opacidade dos artefactos (não há um `npm audit` para um modelo).
+O que se aprendeu nos últimos quinze anos sobre a cadeia de fornecimento de software aplica-se às dependências AI, com adaptações: versão *pinned*, hash auditável, fornecedor de serviços de IA aprovado, mecanismo de actualização visível e plano de resposta a incidentes *upstream*. A diferença está nos *attack vectors*, que têm nomes próprios (`AML.T0019` Publish Poisoned Datasets, `AML.T0109` AI Supply Chain Rug Pull, `AML.T0110` AI Agent Tool Poisoning) e na opacidade dos artefactos (não há um `npm audit` para um modelo).
 
 :::warning
 Operar em produção com modelo AI referenciado por `latest` (ou range, ou alias dinâmico) é o equivalente a operar com `npm install` sem *lockfile*, com uma superfície de impacto maior e uma janela de detecção menor. Esta prática é proibida em qualquer nível de criticidade.
@@ -40,7 +40,7 @@ Operar em produção com modelo AI referenciado por `latest` (ou range, ou alias
 
 | Campo | Descrição | Notas |
 |---|---|---|
-| `format` | Formato de serialização | Prefere-se CycloneDX 1.6 com extensão `ml-bom`. Alternativas: SPDX 3.0 AI extension; formatos proprietários do fornecedor de serviços de IA quando consumíveis pelo *pipeline* de governança |
+| `format` | Formato de serialização | Prefere-se CycloneDX v1.6 ou posterior, com os componentes ML-BOM (parte do esquema desde a v1.5). Alternativas: SPDX 3.0 AI extension; formatos proprietários do fornecedor de serviços de IA quando consumíveis pelo *pipeline* de governação |
 | `components` | Lista de componentes AI | Cada componente com `type`, `name`, `version` (fixa), `hash`, `provider`, `license`, `provenance` |
 | `models` | Subconjunto modelos AI | Inclui `model_id` (ex.: `claude-opus-4-7`), `version` (ex.: `@2026-05-20`), `sha256`, `provider`, `capabilities` |
 | `datasets` | Subconjunto datasets | Inclui `dataset_id`, `version`, `source`, `hash`, `curation_process` |
@@ -82,7 +82,7 @@ Os *runbooks* de IR que se usam para CVE em dependências aplicam-se também a i
 
 | Classe de incidente | Exemplos | Acção mínima |
 |---|---|---|
-| **Modelo comprometido / *rug pull*** (`AML.T0109`) | O fornecedor de serviços de IA distribui versão maliciosa do modelo; *fine-tune* não anunciado degrada segurança | Rollback para versão *pinned* anterior; revisão de outputs do período afectado; comunicação ao *owner* dos sistemas afectados |
+| **Modelo comprometido / *rug pull*** (`AML.T0109`) | O fornecedor de serviços de IA, depois de o modelo ter ganho adopção, distribui uma versão maliciosa (`AML.T0109`). Uma alteração não anunciada do modelo que degrade a segurança trata-se da mesma forma, embora não seja um *rug pull* | Rollback para versão *pinned* anterior; revisão de outputs do período afectado; comunicação ao *owner* dos sistemas afectados |
 | **Dataset envenenado** (`AML.T0019`) | Dataset público contaminado por *training-time poisoning* | Re-treinar / re-fine-tune sem o dataset afectado; *eval* completa antes de novo *cutover* |
 | **MCP server / tool comprometido** (`AML.T0110`) | Tool legítima injecta contexto malicioso quando invocada | Remover *tool* da `tools_allowlist` dos *mandates* afectados (Política 38); revisão do *audit trail* de *tool invocations* (Cap. 12 OPS-012) do período suspeito; *kill-switch* dos agentes que a usaram |
 | ***Provider*** *outage / breaking change* | O fornecedor de serviços de IA deprecia versão sem aviso; SLA violado | Activar *fallback* declarado na arquitectura (Cap. 04 §AI/ML); avaliar mudança de fornecedor de serviços de IA via excepção formal (Política 05) |
@@ -148,7 +148,7 @@ Esta política deve ser revista semestralmente, dada a rápida evolução do eco
 | Política 11 — SBOM (anexo AI BOM) | Coerência de formato |
 | Política 33 — Contratação Segura (anexo fornecedores de serviços de IA) | Cláusulas contratuais |
 | Política 38 — Mandates de Agentes AI | *Tools* AI consumidas pelos agentes |
-| CycloneDX 1.6 `ml-bom` (OWASP) | Formato preferido |
+| CycloneDX v1.6 ou posterior, com ML-BOM (introduzido na v1.5, 2023) | Formato preferido |
 | SPDX 3.0 AI Profile | Formato alternativo |
 | MITRE ATLAS | Catálogo de tactics/techniques adversariais para AI supply chain |
 | OWASP Top 10 for LLM Applications (2025) — LLM03 Supply Chain | Vector dedicado |

@@ -63,7 +63,8 @@ Os KPIs de governação de segurança devem cobrir as seguintes categorias. As m
 | KPI | Descrição | Target |
 |---|---|---|
 | % de alertas P1/P2 respondidos dentro do SLA | Conformidade com SLAs da política de gestão de alertas | > 95% |
-| Taxa de verdadeiros positivos (alertas P1/P2) | % de alertas P1/P2 que correspondem a incidentes reais | Acompanha o KPI `OPS-K05`, que fixa a taxa de ruído sobre todos os alertas por nível (≤ 50% em L1, ≤ 30% em L2, ≤ 15% em L3) |
+| Taxa de verdadeiros positivos (alertas P1/P2) | % de alertas P1/P2 que correspondem a incidentes reais | > 70% (escolha do Manual), como na Política 31 §6.1 |
+| Taxa de falsos positivos (todos os alertas) | % de alertas que são ruído, sobre todos os alertas | Conforme o KPI `OPS-K05` por nível (≤ 50% em L1, ≤ 30% em L2, ≤ 15% em L3) |
 | Número de incidentes de segurança por período | Tendência de ocorrências | Trend descendente ou estável |
 | Tempo médio de detecção (MTTD) | Tempo entre início do incidente e detecção | ≤ 24 h (L1), ≤ 4 h (L2), ≤ 30 min (L3) (`OPS-K03`) |
 | Tempo médio de resposta a incidentes (MTTR, OPS-K04) | Tempo entre o alerta e o início da acção de mitigação | ≤ 8 h (L1), ≤ 4 h (L2), ≤ 1 h (L3) |

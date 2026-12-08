@@ -198,7 +198,7 @@ Quando um finding bloqueia o pipeline e a equipa avalia override ou exceção, a
 - [ ] **Impacto de negócio:** qual o impacto real se o finding for explorado?
 - [ ] **Remediação:** quando e como será corrigido?
 - [ ] **Decisão:** corrigir, aceitar com prazo ou suprimir (com justificação)
-- [ ] **Aprovação:** AppSec Engineer (obrigatório para High e Critical)
+- [ ] **Aprovação:** pela alçada da Política 05 §6, por nível e severidade
 
 :::warning
 Em L1 e L2, a decisão de suprimir um finding Critical requer aprovação adicional do responsável de segurança (CISO ou equivalente) e prazo máximo de 7 dias. Em L3 não é aceitável (Política 05 §6).
@@ -256,4 +256,4 @@ A evidência de execução desta política (relatórios, logs de gate, registos 
 | OWASP Web Security Testing Guide (WSTG) | Cobertura de categorias de vulnerabilidades |
 | NIST SP 800-115 | Technical Guide to Information Security Testing |
 | CWE Top 25 | Categorização de weaknesses |
-| SSDF PW.8 | Práticas de testes de segurança no SDLC |
+| SSDF PW.8 | Test Executable Code to Identify Vulnerabilities and Verify Compliance with Security Requirements |

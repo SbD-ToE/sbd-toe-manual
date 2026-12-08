@@ -115,17 +115,17 @@ Todos os containers em execução devem ter o seguinte `securityContext` configu
 - [ ] Volumes montados em modo read-only sempre que possível
 - [ ] Sem partilha de namespaces do host (`hostNetwork`, `hostPID`, `hostIPC`) sem justificação formal
 
-### 6.3 Sandbox de kernel dedicada {#63-sandbox-de-kernel-dedicada}
-
-Workloads que executam código não confiável (por exemplo, código submetido por utilizadores ou gerado por agentes) correm numa sandbox de kernel dedicada, como gVisor ou Kata Containers, em qualquer nível. Nos restantes workloads L3, a sandbox é recomendada.
-
-### 6.4 Policies de admissão (Kubernetes) {#63-policies-de-admissão-kubernetes}
+### 6.3 Policies de admissão (Kubernetes) {#63-policies-de-admissão-kubernetes}
 
 Em L1, o `runAsNonRoot` é verificado no pipeline ou no admission, e a verificação bloqueia a imagem ou o workload que o viole (`CNT-004`). Em L2/L3 com Kubernetes, políticas de admissão devem ser impostas por admission controller (OPA/Gatekeeper, Kyverno, ou PSA):
 
 - [ ] Políticas que enforcem `securityContext` mínimo em todos os namespaces de produção
 - [ ] Violações bloqueadas e auditadas com timestamp, actor e detalhes do pod
 - [ ] Políticas versionadas e aprovadas por AppSec Engineer
+
+### 6.4 Sandbox de kernel dedicada {#64-sandbox-de-kernel-dedicada}
+
+Workloads que executam código não confiável (por exemplo, código submetido por utilizadores ou gerado por agentes) correm numa sandbox de kernel dedicada (por exemplo, gVisor ou Kata Containers), em qualquer nível. Nos restantes workloads L3, a sandbox é recomendada.
 
 ---
 
@@ -204,7 +204,7 @@ Esta política deve ser revista anualmente ou após qualquer um dos seguintes ev
 | Política de Golden Base Images (`24_policy-golden-base-images.md`) | Catálogo de imagens base aprovadas |
 | Política de SBOM (`11_policy-sbom.md`) | SBOM por imagem |
 | Política de Gestão de Segredos (`18_policy-gestao-segredos.md`) | Segredos em containers |
-| CIS Docker Benchmark v1.6 | Controlos de referência para Docker |
+| CIS Docker Benchmark (versão em vigor; v1.9.0 em novembro de 2026) | Controlos de referência para Docker |
 | CIS Kubernetes Benchmark | Controlos de referência para Kubernetes |
 | NIST SP 800-190 | Application Container Security Guide |
 | ENISA Cloud Baseline | Segurança em containers - baseline europeu |

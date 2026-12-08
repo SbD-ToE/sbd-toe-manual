@@ -69,7 +69,7 @@ As guidelines devem ser convertidas em configurações de ferramentas sempre que
 | Objetivo | Tipo de ferramenta (exemplos) |
 |---|---|
 | Análise estática de segurança (SAST) | Analisador estático com regras de segurança para cada linguagem (por exemplo, Semgrep, CodeQL, Bandit, Brakeman, SpotBugs) |
-| Linters de qualidade e segurança | Linter da linguagem com as regras de segurança activas (por exemplo, ESLint, Pylint, Flake8, golangci-lint, ktlint, Checkstyle) |
+| Linters de qualidade e segurança | Linter da linguagem com as regras de segurança ativas (por exemplo, ESLint, Pylint, Flake8, golangci-lint, ktlint, Checkstyle) |
 | Verificação de padrões perigosos | Regras próprias da organização no analisador estático, ou regras de pesquisa de padrões |
 | Secret detection | Detector de segredos no código e no histórico (por exemplo, TruffleHog, Gitleaks, detect-secrets) |
 

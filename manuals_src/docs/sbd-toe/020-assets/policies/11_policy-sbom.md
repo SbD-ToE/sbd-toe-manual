@@ -187,7 +187,7 @@ Quando o sistema inclui componentes AI (modelos, datasets, MCP servers/tools, pr
 
 ### 11.1 Formato preferido {#111-formato-preferido}
 
-**CycloneDX 1.6 com extensão `ml-bom`**. Alternativas reconhecidas: SPDX 3.0 AI Profile; formatos proprietários do fornecedor de serviços de IA quando consumíveis pelo *pipeline* de governação da organização.
+**CycloneDX v1.6 ou posterior, com os componentes ML-BOM** (o ML-BOM faz parte do esquema CycloneDX desde a v1.5, de 2023). Alternativas reconhecidas: SPDX 3.0 AI Profile; formatos proprietários do fornecedor de serviços de IA quando consumíveis pelo *pipeline* de governação da organização.
 
 ### 11.2 Conteúdo mínimo {#112-conteúdo-mínimo}
 
@@ -289,7 +289,7 @@ Esta política deve ser revista anualmente ou após qualquer um dos seguintes ev
 | Política de Dependências (`10_policy-dependencias.md`) | Aprovação e rastreabilidade de componentes; anexo Fornecedores de serviços de IA |
 | Política de AI BOM (`39_policy-ai-bom-supply-chain.md`) | Tratamento específico de modelos, datasets, MCP, prompts |
 | Política de Rastreabilidade (`06_policy-rastreabilidade.md`) | Arquivo e retenção de artefactos de build |
-| CycloneDX 1.6 `ml-bom` (OWASP, 2024) | Formato preferido para AI BOM |
+| CycloneDX v1.6 ou posterior, com ML-BOM (introduzido na v1.5, 2023) | Formato preferido para AI BOM |
 | SPDX 3.0 AI Profile | Formato alternativo para AI BOM |
 | CycloneDX 1.6 ou posterior, activos criptográficos (CBOM) | Formato preferido para o CBOM |
 | NIS Cooperation Group, *A Coordinated Implementation Roadmap for the Transition to Post-Quantum Cryptography* (2025) | Inventários criptográficos e CBOM como primeiro passo da transição |

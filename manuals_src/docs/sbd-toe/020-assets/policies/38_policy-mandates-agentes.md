@@ -73,7 +73,7 @@ Em A1, o *mandate* pode ter a forma curta: os campos que o [`REQ-AGN-001`](/sbd-
 
 ### 5.1 Proposta {#51-proposta}
 
-Quem quer operar um agente em A1+ submete proposta de *mandate* contendo todos os campos da secção 4 e justificação do nível de autonomia escolhido. A justificação responde à pergunta *«porquê A2 e não A1?»* com fundamentos, e não apenas com a declaração do nível.
+Quem quer operar um agente em A1+ submete proposta de *mandate* com os campos da secção 4 exigidos para o nível (em A1, a forma curta) e justificação do nível de autonomia escolhido. A justificação responde à pergunta *«porquê A2 e não A1?»* com fundamentos, e não apenas com a declaração do nível.
 
 ### 5.2 Avaliação {#52-avaliação}
 
@@ -132,7 +132,7 @@ A revogação é executada imediatamente pelo *kill-switch* nas situações:
 - *Prompt injection* bem-sucedida resultando em tool call não autorizada
 - *Credential exposure* da identidade do agente
 - Falha de *kill-switch* (mesmo sem incidente material, por quebra de confiança operacional)
-- Alteração silenciosa do modelo pelo fornecedor de serviços de IA (e.g. *AI supply chain "rug pull"*, `AML.T0109`)
+- Alteração silenciosa do modelo pelo fornecedor de serviços de IA (e.g. *AI Supply Chain Rug Pull*, `AML.T0109`)
 
 A revogação pode não ser definitiva: depois da análise *post-mortem*, pode ser emitido um *mandate* novo.
 

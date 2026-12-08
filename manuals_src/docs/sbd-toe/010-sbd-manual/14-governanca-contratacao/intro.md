@@ -128,7 +128,7 @@ Este capítulo fecha o ciclo do SbD-ToE ao nível da organização: as práticas
 | [Política de Contratação Segura](/sbd-toe/assets/policies/policy-contratacao-segura) | Sim | Jurídico + Procurement | Cláusulas SbD-ToE, validação contínua |
 | [Política de Rastreabilidade Organizacional](/sbd-toe/assets/policies/policy-rastreabilidade-organizacional) | Sim | GRC / Compliance | Registo centralizado, dashboards |
 | [Política de Contratação Segura — Reavaliação de fornecedores (§6)](/sbd-toe/assets/policies/policy-contratacao-segura#6-monitorização-de-conformidade-de-fornecedores-activos) | Sim; direito formal de auditoria em L3 | Procurement + AppSec Engineer | Reavaliação periódica e auditorias de segurança |
-| [Política de KPIs de Governação de Segurança](/sbd-toe/assets/policies/policy-kpis-governacao) | Sim | GRC / Compliance + Gestão Executiva | Métricas, relatórios, objetivos |
+| [Política de KPIs de Governação de Segurança](/sbd-toe/assets/policies/policy-kpis-governacao) (Política 35) | Sim (em L1, forma básica: KPIs mínimos e reporte anual, `GOV-011`) | GRC / Compliance + Gestão Executiva | Métricas, relatórios, objetivos |
 
 Na versão impressa, consultar o **Anexo de Políticas Organizacionais do manual**,
 onde estas políticas estão consolidadas transversalmente.

@@ -21,7 +21,7 @@ Os requisitos GOV são verificáveis: a existência de um modelo de governação
 
 Para o mapeamento completo de todos os catálogos de requisitos do SbD-ToE por domínio técnico, prefixo canónico e responsável, consultar [Cap. 02 - Mapeamento de Catálogos](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#mapeamento-de-catalogos).
 
-> **Sobre a curadoria:** Consolidado a partir de OWASP SAMM v2.1 (Governance, Policy & Compliance), NIST SSDF (PO.1, PO.3, RV.1, RV.2), ISO/IEC 27001 (A.5, A.15, A.18), OWASP DSOMM (Governance, Third-Party, Metrics), BSIMM13 (SM, CP) e DORA (governance of ICT risk). Deve ser adaptado ao contexto regulatório e revisto com cada ciclo de maturidade organizacional.
+> **Sobre a curadoria:** Consolidado a partir de OWASP SAMM v2 (Governance, Policy & Compliance), NIST SSDF (PO.1, PO.3, RV.1, RV.2), ISO/IEC 27001 (A.5, A.15, A.18), OWASP DSOMM (Governance, Third-Party, Metrics), BSIMM13 (SM, CP) e DORA (governance of ICT risk). Deve ser adaptado ao contexto regulatório e revisto com cada ciclo de maturidade organizacional.
 
 Para instanciação em projecto e nomenclatura operacional (`SEC-Lx-GOV-CODIGO`), ver [Taxonomia e Rastreabilidade](/sbd-toe/sbd-manual/requisitos-seguranca/addon/taxonomia-rastreabilidade).
 

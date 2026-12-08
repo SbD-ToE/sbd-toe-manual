@@ -103,7 +103,7 @@ Location: /archive/offboarded/{contractor-name}/{date}/
 
 ### 4. Revogação de Acesso Técnico (no próprio dia de T+0) {#4-revogação-de-acesso-técnico-no-próprio-dia-de-t0}
 
-**Timeline:** Começar revogação entre T+0 (fim de expediente) e T+1 (manhã)
+**Timeline:** revogação em T+0, no fim do expediente; verificação até T+1 (manhã).
 
 #### 4.1 Git & CI/CD Access {#41-git--cicd-access}
 

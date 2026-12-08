@@ -92,7 +92,7 @@ O fornecedor permanece integralmente responsável pela conformidade, evidência 
 | **L2 (médio)** | Aplicação do Catálogo SbD-ToE; fornecimento de evidência técnica sob solicitação; notificação prévia de alterações materiais e de descontinuação recomendada (fornecedores de SaaS e de API) |
 | **L3 (elevado)** | Testes de segurança obrigatórios; SBOM entregue; SLA para correções críticas; direito formal de auditoria; notificação prévia de alterações materiais e de descontinuação recomendada (fornecedores de SaaS e de API) |
 
-> 📘 Usar a [matriz de controlos por risco do Cap. 01](/sbd-toe/sbd-manual/classificacao-aplicacoes/addon/matriz-controlos-por-risco) como base para decidir o nível contratual exigido.
+> 📘 Usar os [controlos mínimos por nível de risco do Cap. 01](/sbd-toe/sbd-manual/classificacao-aplicacoes/addon/matriz-controlos-por-risco) como base para decidir o nível contratual exigido.
 
 ---
 

@@ -152,7 +152,7 @@ Como **GRC / Compliance**, quero **validar fornecedores de forma contínua**, pa
   **Então** relatório documenta conformidade  
 
 **Checklist.**  
-- [ ] Auditoria anual (L2), semestral (L3) e por evento crítico (GOV-010); em L1, auditoria anual recomendada e reavaliação por evento crítico  
+- [ ] Auditoria anual (L2), semestral (L3) e por evento crítico (GOV-010); em L1, reavaliação obrigatória nos gatilhos da Política 33 §6.2 e auditoria anual recomendada  
 - [ ] Relatório publicado  
 - [ ] Findings registados  
 
@@ -163,7 +163,7 @@ Como **GRC / Compliance**, quero **validar fornecedores de forma contínua**, pa
 **Proporcionalidade L1–L3.**  
 | Nível | Obrigatório? | Ajustes |
 |-------|--------------|---------|
-| L1    | Recomendado | Auditoria anual recomendada; reavaliação por evento crítico |
+| L1    | Sim (por evento) | Reavaliação nos gatilhos da [Política 33 §6.2](/sbd-toe/assets/policies/policy-contratacao-segura#62-reavaliação-periódica); auditoria anual recomendada |
 | L2    | Sim | Auditoria anual (`GOV-010`) |
 | L3    | Sim | Auditoria semestral (`GOV-010`) |
 
@@ -296,12 +296,12 @@ Como **AppSec Engineer**, quero reavaliar as exceções quando um evento muda o 
 - **Dado** uma exceção ativa  
   **Quando** ocorre um incidente ligado ao controlo, uma alteração de arquitetura ou de classificação, ou a release de go-live  
   **Então** é reavaliada antes do prazo e mantida, encerrada ou escalada  
-- **Dado** o calendário da Política 05 §8 (L2 semestral, L3 trimestral)  
-  **Quando** chega a data  
-  **Então** o conjunto das exceções ativas da aplicação é revisto e o relatório vai ao owner de segurança  
+- **Dado** uma exceção ativa  
+  **Quando** chega a data de expiração (TTL da Política 05 §7)  
+  **Então** é reavaliada e encerrada, renovada com nova aprovação ou escalada (Política 05 §8), e o relatório vai ao owner de segurança  
 
 **Checklist.**  
-- [ ] Calendário de revisão definido por criticidade (L3 trimestral, L2 semestral)  
+- [ ] Datas de expiração registadas pelos TTL da Política 05 §7 (cada renovação é a reavaliação periódica da exceção)  
 - [ ] Registo de exceção atualizado com nova data de revisão  
 - [ ] Reavaliação documentada (mantém-se, prolonga-se, encerra-se)  
 - [ ] Owner de Segurança notificado e decisão aprovada  
@@ -316,13 +316,13 @@ Como **AppSec Engineer**, quero reavaliar as exceções quando um evento muda o 
 | Nível | Obrigatório? | Ajustes |
 |-------|--------------|---------|
 | L1    | Sim | Reavaliação por evento e na expiração, na forma simples (`GOV-005`) |
-| L2    | Sim | Revisão semestral do conjunto (Política 05 §8) |
-| L3    | Sim | Revisão trimestral do conjunto + estado revisto em cada iteração (Política 05 §9) |
+| L2    | Sim | Reavaliação em cada renovação (Política 05 §7–§8); exceções renovadas várias vezes revistas na revisão de classificação (Política 04) |
+| L3    | Sim | Como em L2, e o estado das exceções revisto em cada iteração (Política 05 §9) |
 
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
 |---|---|---|---|
-| Operação | Calendário (trimestral/semestral), Incidente crítico, Mudança arquitetura | AppSec Engineer + GRC / Compliance | Reavaliação em 5 dias úteis |
+| Operação | Expiração (TTL da Política 05 §7), Incidente crítico, Mudança arquitetura | AppSec Engineer + GRC / Compliance | Reavaliação em 5 dias úteis |
 | Validação | Calendário (trimestral/semestral), Incidente crítico, Mudança arquitetura | AppSec Engineer + GRC / Compliance | Reavaliação em 5 dias úteis |
 
 **Ligações úteis.**  
@@ -443,7 +443,7 @@ Como **AppSec Engineer + GRC / Compliance**, quero **executar validações peri�
 **Proporcionalidade L1–L3.**  
 | Nível | Obrigatório? | Ajustes |
 |-------|--------------|---------|
-| L1    | Recomendado | Revisão anual recomendada; por evento, a revisão da Política 34 §5.1 (alteração significativa de arquitectura) |
+| L1    | Sim (por evento) | Revisão nos gatilhos da [Política 34 §5.1](/sbd-toe/assets/policies/policy-rastreabilidade-organizacional#51-cadência-de-validação); ciclo anual recomendado (`GOV-010` só em L2/L3) |
 | L2    | Sim | Semestral (`GOV-010`) |
 | L3    | Sim | Trimestral (`GOV-010`) |
 
@@ -578,7 +578,7 @@ Como **AppSec Engineer + Scrum Master / Team Lead**, quero **manter um checklist
 **Proporcionalidade L1–L3.**  
 | Nível | Obrigatório? | Ajustes |
 |-------|--------------|---------|
-| L1    | Recomendado | Checklist básico, atualizado por evento (`GOV-010` aplica-se a partir de L2) |
+| L1    | Sim (por evento) | Checklist básico, atualizado nos gatilhos da [Política 34 §5.1](/sbd-toe/assets/policies/policy-rastreabilidade-organizacional#51-cadência-de-validação) (`GOV-010` aplica-se a partir de L2) |
 | L2    | Sim | Checklist completo, semestral |
 | L3    | Sim | Checklist completo, trimestral |
 
@@ -625,7 +625,7 @@ Como **Procurement Officer + AppSec Engineer**, quero **reavaliar e reaprovar fo
 **Proporcionalidade L1–L3.**  
 | Nível | Obrigatório? | Ajustes |
 |-------|--------------|---------|
-| L1    | Recomendado | Reavaliação anual recomendada; reavaliação por evento crítico |
+| L1    | Sim (por evento) | Reavaliação nos gatilhos da [Política 33 §6.2](/sbd-toe/assets/policies/policy-contratacao-segura#62-reavaliação-periódica); ciclo anual recomendado |
 | L2    | Sim | Anual + evento crítico (`GOV-010`) |
 | L3    | Sim | Semestral + evento crítico (`GOV-010`) |
 
@@ -1241,19 +1241,19 @@ A tabela seguinte consolida as práticas de rastreabilidade aplicadas em cada ca
 |---------|----|----|----|
 | Exceções formais com alçadas | Obrigatório (registo formal na forma simples; alçada da Política 05 §6) | Obrigatório | Obrigatório |
 | Cláusulas contratuais | Obrigatório (cláusulas mínimas) | Obrigatório; notificação prévia de alterações recomendada (SaaS e API) | Obrigatório + auditorias; notificação prévia de alterações recomendada (SaaS e API) |
-| Validação contínua de fornecedores | Recomendado (anual); reavaliação por evento crítico | Obrigatório (anual) | Obrigatório (semestral) |
+| Validação contínua de fornecedores | Obrigatório por evento (Política 33 §6.2); anual recomendado | Obrigatório (anual) | Obrigatório (semestral) |
 | Dependências criptográficas de fornecedores (US-24) | Identificadas, com dono | Idem, no CBOM | Idem + CBOM ou declaração criptográfica e plano de migração quando aplicável; troca da raiz de confiança declarada nos equipamentos de vida longa |
 | Rastreabilidade organizacional | Recomendado (registo básico) | Relatórios obrigatórios; dashboard recomendado | Obrigatório |
 | KPIs de governação | Obrigatório (básico: KPIs mínimos de conformidade e reporte anual, Política 35 §2) | Obrigatório | Obrigatório |
 | Fluxo formal de validação fornecedores | Obrigatório (questionário ou checklist) | Obrigatório | Obrigatório + SBOM, CBOM ou declaração criptográfica, SLA de notificação de incidentes e direito formal de auditoria |
-| Revisão contínua de exceções | Obrigatório (por evento e na expiração, na forma simples) | Obrigatório (semestral) | Obrigatório (trimestral) |
+| Revisão contínua de exceções | Obrigatório (por evento e na expiração, na forma simples) | Obrigatório (em cada renovação, Política 05 §8) | Obrigatório (em cada renovação + em cada iteração, Política 05 §9) |
 | Repositório de conformidade por app | Recomendado (registo básico) | Obrigatório | Obrigatório |
 | Designação formal de owners de segurança | Obrigatório | Obrigatório | Obrigatório |
-| Validação periódica de conformidade | Recomendado (anual); por evento, a revisão da Política 34 §5.1 | Obrigatório (semestral) | Obrigatório (trimestral) |
+| Validação periódica de conformidade | Obrigatório por evento (Política 34 §5.1); anual recomendado | Obrigatório (semestral) | Obrigatório (trimestral) |
 | KPIs de maturidade e reporte executivo | Obrigatório (básico: KPIs mínimos de conformidade e reporte anual, Política 35 §2) | Obrigatório | Obrigatório |
 | Modelo formal de governação | Obrigatório (modelo aprovado pela direção, com as alçadas das Políticas 05 §6 e 03 §7) | Obrigatório | Obrigatório |
 | Checklist centralizado por capítulo | Recomendado (básico, atualizado por evento) | Obrigatório | Obrigatório |
-| Reavaliação de fornecedores pós-onboarding | Recomendado (anual); reavaliação por evento crítico | Anual / evento crítico | Semestral / evento crítico |
+| Reavaliação de fornecedores pós-onboarding | Obrigatório por evento (Política 33 §6.2); anual recomendado | Anual / evento crítico | Semestral / evento crítico |
 | Preparação técnica de contractors | Recomendado (básico) | Obrigatório + quiz validado | Obrigatório + quiz validado |
 | Trilho de formação pré-acesso | Recomendado (proporcional ao perfil de acesso) + termo de responsabilidade e confidencialidade obrigatório | Obrigatório + 80% score | Obrigatório + 80% score |
 | Offboarding seguro | Básico (prazos da Política 33 §7.2 em todos os níveis) | Obrigatório | Obrigatório + audit trail |

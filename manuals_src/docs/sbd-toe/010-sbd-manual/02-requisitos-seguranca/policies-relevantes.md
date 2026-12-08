@@ -9,7 +9,7 @@ sidebar_position: 60
 
 # Políticas Organizacionais - Requisitos de Segurança
 
-A adoção eficaz do Capítulo 02 - Requisitos de Segurança - exige a existência de **políticas organizacionais formais** que **enquadrem, legitimem e sustentem a aplicação das práticas descritas neste capítulo**.
+A adoção eficaz do Capítulo 02 - Requisitos de Segurança - exige a existência de políticas organizacionais formais que enquadrem, legitimem e sustentem a aplicação das práticas descritas neste capítulo.
 
 ---
 
@@ -19,9 +19,9 @@ A adoção eficaz do Capítulo 02 - Requisitos de Segurança - exige a existênc
 
 Estas políticas:
 
-- Tornam **vinculativa** a aplicação de requisitos de segurança desde o início do desenvolvimento;
-- Permitem que os controlos aplicados estejam **proporcionais ao risco identificado**;
-- Servem de base normativa para **auditorias internas, revisões técnicas e contratualização com terceiros**.
+- Tornam vinculativa a aplicação de requisitos de segurança desde o início do desenvolvimento;
+- Permitem que os controlos aplicados estejam proporcionais ao risco identificado;
+- Servem de base normativa para auditorias internas, revisões técnicas e contratualização com terceiros.
 
 > 🧩 Este capítulo **implementa, na prática, o que as políticas definem**. A política aprova, o capítulo operacionaliza.
 
@@ -52,9 +52,9 @@ Cada política organizacional deve conter, no mínimo:
 
 ## ✅ Recomendações finais {#-recomendações-finais}
 
-- As políticas devem ser **aprovadas pela liderança de segurança** e comunicação transversal à organização;
-- Devem estar **documentadas, acessíveis e versionadas**;
+- As políticas devem ser aprovadas pela liderança de segurança e comunicação transversal à organização;
+- Devem estar documentadas, acessíveis e versionadas;
 - A existência destas políticas é pré-condição para:
-  - Garantir **coerência e maturidade organizacional**;
-  - Sustentar **auditorias de segurança ou certificações**;
-  - Servir de base a processos de **contratação de software e avaliação de fornecedores**.
+  - Garantir coerência e maturidade organizacional;
+  - Sustentar auditorias de segurança ou certificações;
+  - Servir de base a processos de contratação de software e avaliação de fornecedores.

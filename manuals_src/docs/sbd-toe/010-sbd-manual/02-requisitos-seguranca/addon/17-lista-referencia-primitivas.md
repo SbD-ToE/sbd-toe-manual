@@ -22,7 +22,7 @@ O Manual não é autoridade sobre algoritmos: esta lista resume, numa data, o qu
 
 A mesma primitiva pode ser proibida numa função e aceitável noutra: por exemplo, o MD5 não serve para verificar se um ficheiro foi adulterado por alguém, mas serve como chave de uma *cache*. A lista diz, para cada função de segurança, o que é aprovado, o que está a ser abandonado e o que é proibido.
 
-Uma **função de segurança** é uma destas:
+Uma função de segurança é uma destas:
 - confidencialidade;
 - integridade contra um adversário;
 - autenticação;
@@ -91,7 +91,7 @@ Um modelo simples ajuda a pensar nisto, a desigualdade de Mosca:
 
 Se a soma passar de Z, a aplicação já está atrasada. Como ninguém sabe ao certo o valor de Z, o Manual não o fixa e usa-o só para explicar porque é que a migração começa antes de a ameaça existir.
 
-Para que a decisão seja praticável, o [`ENC-010`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc) usa um **horizonte de planeamento** em vez do Z. A organização declara o seu e, se não o declarou, vale o fim de 2030, a data que o roteiro coordenado da UE fixa para concluir a transição nos casos de uso de risco elevado.
+Para que a decisão seja praticável, o [`ENC-010`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc) usa um horizonte de planeamento em vez do Z. A organização declara o seu e, se não o declarou, vale o fim de 2030, a data que o roteiro coordenado da UE fixa para concluir a transição nos casos de uso de risco elevado.
 
 Os marcos públicos conhecidos, à data desta revisão:
 

@@ -8,15 +8,15 @@ sidebar_position: 2
 
 ## Rationale para a Estrutura dos Requisitos Aplicacionais {#rationale-para-a-estrutura-dos-requisitos-aplicacionais}
 
-A definição dos requisitos aplicacionais neste manual segue uma estrutura em **15 domínios**, identificados pelo prefixo dos requisitos (`AUT`, `ACC`, `LOG`, …), criada com o objetivo de oferecer uma abordagem **abrangente, prática e proporcional ao risco**, adequada à aplicação dos princípios de *Security by Design* ao longo de todo o ciclo de vida do software.
+A definição dos requisitos aplicacionais neste manual segue uma estrutura em 15 domínios, identificados pelo prefixo dos requisitos (`AUT`, `ACC`, `LOG`, …), criada com o objetivo de oferecer uma abordagem abrangente, prática e proporcional ao risco, adequada à aplicação dos princípios de *Security by Design* ao longo de todo o ciclo de vida do software.
 
-Esta estrutura procura equilibrar **rigor normativo**, **aplicabilidade prática** e **neutralidade tecnológica**, permitindo a sua utilização consistente em contextos de desenvolvimento tradicionais, cloud-native, altamente automatizados ou assistidos por ferramentas de geração automática.
+Esta estrutura procura equilibrar rigor normativo, aplicabilidade prática e neutralidade tecnológica, permitindo a sua utilização consistente em contextos de desenvolvimento tradicionais, cloud-native, altamente automatizados ou assistidos por ferramentas de geração automática.
 
 ---
 
 ## 🧩 Origem e Fundamento {#-origem-e-fundamento}
 
-A estrutura adotada tem como base principal a framework **OWASP ASVS v5.0 (Application Security Verification Standard)**, reconhecida como uma referência global para a definição e verificação de requisitos de segurança aplicacional.
+A estrutura adotada tem como base principal a framework OWASP ASVS v5.0 (Application Security Verification Standard), reconhecida como uma referência global para a definição e verificação de requisitos de segurança aplicacional.
 
 Contudo, a versão aqui apresentada:
 
@@ -30,9 +30,9 @@ Contudo, a versão aqui apresentada:
 
 Desta forma, os domínios cobrem preocupações clássicas de segurança funcional e técnica (ex.: autenticação, encriptação, controlo de acesso) e ainda a definição de requisitos (`REQ`), a distribuição de artefactos (`DST`) e as ferramentas de desenvolvimento (`IDE`). Práticas de desenvolvimento, cadeia de fornecimento e integração contínua têm catálogo próprio nos capítulos técnicos.
 
-Não obstante esta consolidação - que pode e deve ser adaptada a cada organização - o manual inclui noutros capítulos **requisitos específicos por domínio técnico**, como Arquitetura Segura, CI/CD, Supply Chain, Infraestrutura como Código ou Containers.
+Não obstante esta consolidação - que pode e deve ser adaptada a cada organização - o manual inclui noutros capítulos requisitos específicos por domínio técnico, como Arquitetura Segura, CI/CD, Supply Chain, Infraestrutura como Código ou Containers.
 
-Neste capítulo são tratados, de forma deliberada, os requisitos que podem ser classificados como **requisitos de segurança aplicacionais transversais**, aplicáveis a uma aplicação concreta e proporcionais ao seu nível de risco.
+Neste capítulo são tratados, de forma deliberada, os requisitos que podem ser classificados como requisitos de segurança aplicacionais transversais, aplicáveis a uma aplicação concreta e proporcionais ao seu nível de risco.
 
 ---
 
@@ -56,17 +56,17 @@ A estrutura por domínios foi desenvolvida com base nas seguintes motivações f
 
 ## 🤖 Nota sobre Automação e Uso de IA no Desenvolvimento {#-nota-sobre-automação-e-uso-de-ia-no-desenvolvimento}
 
-A estrutura por domínios **não assume um modelo de desenvolvimento manual**, nem ignora a adoção crescente de **automação, pipelines avançados ou assistentes baseados em IA** no processo de engenharia de software.
+A estrutura por domínios não assume um modelo de desenvolvimento manual, nem ignora a adoção crescente de automação, pipelines avançados ou assistentes baseados em IA no processo de engenharia de software.
 
-No entanto, essa pervasividade **não justifica a criação de novos domínios de requisitos aplicacionais**, uma vez que:
+No entanto, essa pervasividade não justifica a criação de novos domínios de requisitos aplicacionais, uma vez que:
 
-- a automação **não altera a natureza dos riscos aplicacionais**;
+- a automação não altera a natureza dos riscos aplicacionais;
 - os requisitos de segurança mantêm-se válidos independentemente da forma como o código é produzido;
-- o impacto da automação manifesta-se sobretudo ao nível da **governação**, **validação**, **rastreabilidade** e **evidência**.
+- o impacto da automação manifesta-se sobretudo ao nível da governação, validação, rastreabilidade e evidência.
 
 Por esse motivo, o manual opta por:
-- manter o catálogo por domínios **estável e tecnologicamente neutro**;
-- tratar explicitamente o uso de automatismos e IA através de **prescrições transversais** e **regras de aplicação**, documentadas em anexos e no ciclo de vida (ex.: governação do uso de automatismos, gates de CI/CD, revisão humana obrigatória).
+- manter o catálogo por domínios estável e tecnologicamente neutro;
+- tratar explicitamente o uso de automatismos e IA através de prescrições transversais e regras de aplicação, documentadas em anexos e no ciclo de vida (ex.: governação do uso de automatismos, gates de CI/CD, revisão humana obrigatória).
 
 Esta decisão preserva a longevidade e a coerência do modelo, evitando dependência de tecnologias específicas.
 
@@ -74,7 +74,7 @@ Esta decisão preserva a longevidade e a coerência do modelo, evitando dependê
 
 ## 🧷 Ligação aos Capítulos do Manual {#-ligação-aos-capítulos-do-manual}
 
-Os domínios de requisitos funcionam como **base comum** para a aplicação prática dos capítulos seguintes do manual, permitindo:
+Os domínios de requisitos funcionam como base comum para a aplicação prática dos capítulos seguintes do manual, permitindo:
 
 - **Ancorar decisões de arquitetura e desenvolvimento em requisitos de segurança concretos e verificáveis**;
 - **Definir níveis mínimos de segurança esperados por tipo de aplicação**, com base na sua classificação de risco;

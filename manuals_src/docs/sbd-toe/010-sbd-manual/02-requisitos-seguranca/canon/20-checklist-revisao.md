@@ -46,6 +46,6 @@ Este ficheiro fornece uma lista objetiva e auditável para avaliar se os requisi
 ## 📌 Utilização recomendada {#-utilização-recomendada}
 
 - Esta checklist pode ser utilizada como instrumento de verificação por projeto, sprint ou release.
-- Os resultados podem servir como **indicador de controlo operacional** e **KPI de maturidade de aplicação do modelo SbD-ToE**.
-- A existência de um catálogo de requisitos e a sua seleção proporcional ao risco devem ser consideradas **pré-condições obrigatórias** para a adoção das restantes práticas.
-- O alinhamento com frameworks como OWASP SAMM, SSDF e DSOMM reforça o valor destas verificações, especialmente nos domínios de **Security Requirements** e **Reusable Controls** (ver `achievable-maturity`).
+- Os resultados podem servir como indicador de controlo operacional e KPI de maturidade de aplicação do modelo SbD-ToE.
+- A existência de um catálogo de requisitos e a sua seleção proporcional ao risco devem ser consideradas pré-condições obrigatórias para a adoção das restantes práticas.
+- O alinhamento com frameworks como OWASP SAMM, SSDF e DSOMM reforça o valor destas verificações, especialmente nos domínios de Security Requirements e Reusable Controls (ver `achievable-maturity`).

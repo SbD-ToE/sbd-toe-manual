@@ -15,8 +15,8 @@ Ao longo do ciclo de vida do software, garantir que um requisito de segurança f
 
 Este modelo descreve como construir essa cadeia de rastreabilidade, articulando os dois sistemas de identificação do SbD-ToE:
 
-- O **ID canónico** (`AUT-001`, `LOG-003`) - referência normativa estável proveniente do catálogo;
-- A **tag operacional** (`SEC-L2-AUT-MFA`) - instância contextualizada adoptada pelo projecto.
+- O ID canónico (`AUT-001`, `LOG-003`) - referência normativa estável proveniente do catálogo;
+- A tag operacional (`SEC-L2-AUT-MFA`) - instância contextualizada adoptada pelo projecto.
 
 A distinção e a relação entre ambos estão detalhadas em [Taxonomia e Rastreabilidade](./taxonomia-rastreabilidade).
 
@@ -75,11 +75,11 @@ O seguinte é um exemplo de instanciação do catálogo de requisitos a um proje
 
 ## Como aplicar este modelo {#como-aplicar-este-modelo}
 
-- Cada linha representa a ligação entre um **risco identificado** e o **requisito canónico** que o endereça;
-- A **tag operacional** é o identificador que transita para o backlog, o código e o pipeline - é ela que torna o requisito rastreável ao artefacto de ciclo de vida;
-- O **tipo de controlo** classifica a natureza da medida: `Preventivo` (impede o incidente), `Detetivo` (detecta quando ocorre) ou `Corretivo` (mitiga as consequências);
-- A **validação** deve ser objectiva e reproduzível - teste automatizado, análise estática, revisão manual documentada;
-- A **evidência** é o artefacto que comprova, num contexto de auditoria, que o controlo está activo e efectivo.
+- Cada linha representa a ligação entre um risco identificado e o requisito canónico que o endereça;
+- A tag operacional é o identificador que transita para o backlog, o código e o pipeline - é ela que torna o requisito rastreável ao artefacto de ciclo de vida;
+- O tipo de controlo classifica a natureza da medida: `Preventivo` (impede o incidente), `Detetivo` (detecta quando ocorre) ou `Corretivo` (mitiga as consequências);
+- A validação deve ser objectiva e reproduzível - teste automatizado, análise estática, revisão manual documentada;
+- A evidência é o artefacto que comprova, num contexto de auditoria, que o controlo está activo e efectivo.
 
 ---
 
@@ -105,9 +105,9 @@ Cada projecto deve manter a sua própria matriz de rastreabilidade, organizada p
 
 A matriz deve ser revisitada:
 
-- Em **revisões de requisitos** no início de cada ciclo;
-- Durante **gates de release** e processos de go/no-go;
-- Como suporte à **aceitação formal de risco** e documentação de excepções;
+- Em revisões de requisitos no início de cada ciclo;
+- Durante gates de release e processos de go/no-go;
+- Como suporte à aceitação formal de risco e documentação de excepções;
 - Em checkpoints de auditoria - ISO 27001, PCI-DSS, DORA, ou equivalentes.
 
 ---
@@ -129,11 +129,11 @@ A matriz deve ser revisitada:
 
 ## Boas práticas {#boas-práticas}
 
-- Manter **uma matriz por aplicação ou sistema crítico**, não uma única matriz global;
-- Usar a matriz como **trilho de auditoria interno** - actualizá-la em cada release;
+- Manter uma matriz por aplicação ou sistema crítico, não uma única matriz global;
+- Usar a matriz como trilho de auditoria interno - actualizá-la em cada release;
 - **Versionar todas as alterações** à matriz e à evidência associada;
-- Referenciar sempre o **ID canónico** (`AUT-001`) e a **tag operacional** (`SEC-L2-AUT-MFA`) - o primeiro para rastreabilidade normativa, o segundo para rastreabilidade operacional;
-- Documentar **excepções** com justificação e aprovação formal; ver [Gestão de Excepções](./gestao-excecoes).
+- Referenciar sempre o ID canónico (`AUT-001`) e a tag operacional (`SEC-L2-AUT-MFA`) - o primeiro para rastreabilidade normativa, o segundo para rastreabilidade operacional;
+- Documentar excepções com justificação e aprovação formal; ver [Gestão de Excepções](./gestao-excecoes).
 
 ---
 

@@ -10,16 +10,16 @@ import ChapterTypeCallout from '@site/src/components/ChapterTypeCallout';
 
 <ChapterTypeCallout kind="basilar" title="Capítulo Basilar">
 
-Este capítulo é considerado **basilar** no modelo *Security by Design – Theory of Everything (SbD-ToE)*.
-A sua aplicação é **obrigatória** para garantir a coerência, rastreabilidade e eficácia das restantes práticas de segurança.
+Este capítulo é considerado basilar no modelo *Security by Design – Theory of Everything (SbD-ToE)*.
+A sua aplicação é obrigatória para garantir a coerência, rastreabilidade e eficácia das restantes práticas de segurança.
 
-Os capítulos basilares constituem a **fundação técnica e metodológica** do modelo. A ausência ou aplicação parcial de qualquer um destes compromete a **integridade global** do SbD-ToE, tornando inviável a adoção coerente das práticas operacionais e de governação.
+Os capítulos basilares constituem a fundação técnica e metodológica do modelo. A ausência ou aplicação parcial de qualquer um destes compromete a integridade global do SbD-ToE, tornando inviável a adoção coerente das práticas operacionais e de governação.
 
 </ChapterTypeCallout>
 
 # Requisitos de Segurança
 
-Este capítulo define o **quadro normativo de requisitos de segurança aplicacionais** do SbD-ToE, bem como o **processo para a sua correta aplicação, validação e rastreabilidade** ao longo de todo o ciclo de vida de desenvolvimento.
+Este capítulo define o quadro normativo de requisitos de segurança aplicacionais do SbD-ToE, bem como o processo para a sua correta aplicação, validação e rastreabilidade ao longo de todo o ciclo de vida de desenvolvimento.
 
 O foco central incide sobre:
 - **proporcionalidade ao risco**, determinada pela classificação da aplicação (L1–L3);
@@ -27,27 +27,27 @@ O foco central incide sobre:
 - **rastreabilidade completa**, ligando risco, requisito, controlo e evidência;
 - **governação do ciclo de vida do requisito**, assegurando revisão, versionamento e atualização explícita sempre que ocorram mudanças materiais no risco, arquitetura, exposição ou integrações.
 
-O capítulo aborda igualmente boas práticas de **gestão de requisitos**, definição de **critérios de aceitação**, utilização de **catálogos reutilizáveis** e integração dos requisitos de segurança em processos de desenvolvimento ágeis (ex.: backlog, histórias de utilizador, critérios de aceitação).
+O capítulo aborda igualmente boas práticas de gestão de requisitos, definição de critérios de aceitação, utilização de catálogos reutilizáveis e integração dos requisitos de segurança em processos de desenvolvimento ágeis (ex.: backlog, histórias de utilizador, critérios de aceitação).
 
-Neste sentido, o capítulo funciona não apenas como **catálogo normativo**, mas também como **centro de governação de requisitos de segurança**: daqui derivam as regras mínimas para seleção proporcional ao risco, revisão e versionamento, ligação ao *Threat Modeling*, ligação à validação e tratamento formal de exceções.
+Neste sentido, o capítulo funciona como catálogo normativo e como centro de governação dos requisitos de segurança: daqui derivam as regras mínimas para seleção proporcional ao risco, revisão e versionamento, ligação ao *Threat Modeling*, ligação à validação e tratamento formal de exceções.
 
 Inclui, em particular:
 
-- Um **catálogo normativo de requisitos técnicos**, organizado por tema e tipo de aplicação  
+- Um catálogo normativo de requisitos técnicos, organizado por tema e tipo de aplicação  
   → ver [Catálogo de Requisitos](/sbd-toe/sbd-manual/requisitos-seguranca/addon/catalogo-requisitos)
-- Uma **taxonomia de rastreabilidade** com identificadores e tags normalizadas  
+- Uma taxonomia de rastreabilidade com identificadores e tags normalizadas  
   → ver [Taxonomia de Rastreabilidade](/sbd-toe/sbd-manual/requisitos-seguranca/addon/taxonomia-rastreabilidade)
-- Recomendações para **validação objetiva e testável** dos requisitos  
+- Recomendações para validação objetiva e testável dos requisitos  
   → ver [Validação de Requisitos](/sbd-toe/sbd-manual/requisitos-seguranca/addon/validacao-requisitos)
-- Um **processo formal de gestão de exceções**, incluindo justificação e aceitação de risco  
+- Um processo formal de gestão de exceções, incluindo justificação e aceitação de risco  
   → ver [Gestão de Exceções](/sbd-toe/sbd-manual/requisitos-seguranca/addon/gestao-excecoes)
-- Explicações detalhadas sobre o **racional dos requisitos** e o seu alinhamento com frameworks como **OWASP ASVS** e **NIST SSDF** (ver secções correspondentes neste capítulo)
+- Explicações detalhadas sobre o racional dos requisitos e o seu alinhamento com frameworks como OWASP ASVS e NIST SSDF (ver secções correspondentes neste capítulo)
 
 ---
 
 ## 📊 Tabela-Resumo dos Domínios de Requisitos {#-tabela-resumo-dos-temas-de-requisitos}
 
-O catálogo de requisitos aplicacionais está organizado em **15 domínios**, cada um identificado pelo prefixo dos seus requisitos (por exemplo, `AUT-001`). Cada requisito tem aplicabilidade própria por nível de risco (L1–L3).
+O catálogo de requisitos aplicacionais está organizado em 15 domínios, cada um identificado pelo prefixo dos seus requisitos (por exemplo, `AUT-001`). Cada requisito tem aplicabilidade própria por nível de risco (L1–L3).
 
 | Prefixo | Domínio |
 |---------|---------|
@@ -80,20 +80,20 @@ Os domínios de processo e de plataforma (threat modeling, arquitetura, dependê
 
 1. Identificar e documentar requisitos de segurança com base no risco  
    (ver [Capítulo 1 - Classificação](/sbd-toe/sbd-manual/classificacao-aplicacoes/intro))
-2. Assegurar que todos os requisitos são **verificáveis e testáveis**
-3. Integrar requisitos de segurança no **backlog funcional** da aplicação
-4. Garantir **rastreabilidade sistemática** entre risco, requisito, controlo e evidência, utilizando a taxonomia definida
-5. Estabelecer **critérios de aceitação claros** para cada requisito
+2. Assegurar que todos os requisitos são verificáveis e testáveis
+3. Integrar requisitos de segurança no backlog funcional da aplicação
+4. Garantir rastreabilidade sistemática entre risco, requisito, controlo e evidência, utilizando a taxonomia definida
+5. Estabelecer critérios de aceitação claros para cada requisito
 6. Rever e versionar requisitos sempre que existam alterações materiais de risco, arquitetura, exposição, integrações ou dados tratados
 7. Rever, manter e justificar exceções com base em critérios formais de aceitação de risco
 
 ### ⚙️ Como deve ser feito {#️-como-deve-ser-feito}
 
-- Utilizar catálogos como o proposto neste manual ou referências consolidadas como o **OWASP ASVS**
-- Adaptar os requisitos ao **nível de risco e tipo de aplicação**
-- Manter os requisitos em formato **versionado e auditável** (ex.: Markdown, Excel, Jira)
-- Associar requisitos a **critérios de aceitação claros** (ex.: Gherkin, checklists)
-- Identificar requisitos com **tags normalizadas** da taxonomia `SEC-Lx-DOMINIO-CODIGO`
+- Utilizar catálogos como o proposto neste manual ou referências consolidadas como o OWASP ASVS
+- Adaptar os requisitos ao nível de risco e tipo de aplicação
+- Manter os requisitos em formato versionado e auditável (ex.: Markdown, Excel, Jira)
+- Associar requisitos a critérios de aceitação claros (ex.: Gherkin, checklists)
+- Identificar requisitos com tags normalizadas da taxonomia `SEC-Lx-DOMINIO-CODIGO`
 - Registar decisões de revisão, alterações e *re-trigger* de análise sempre que o contexto da aplicação mude materialmente
 - Validar os requisitos com base nos critérios definidos na secção de validação
 
@@ -103,7 +103,7 @@ Os domínios de processo e de plataforma (threat modeling, arquitetura, dependê
 ### 📆 Quando aplicar {#-quando-aplicar}
 
 - Na fase de definição de requisitos e/ou arquitetura
-- Após a conclusão de **Threat Modeling** (Cap. 3)
+- Após a conclusão de Threat Modeling (Cap. 3)
 - Sempre que o risco, exposição ou contexto da aplicação se alterem
 - Em revisões de segurança, *design reviews*, *sprint planning* ou *milestones*
 
@@ -133,7 +133,7 @@ Os domínios de processo e de plataforma (threat modeling, arquitetura, dependê
 - Requisitos genéricos ou não testáveis não acrescentam valor
 - A aplicação acrítica de checklists pode gerar falsa sensação de segurança
 - A rastreabilidade manual pode ser onerosa sem apoio de ferramentas adequadas
-- A utilização de processos fortemente automatizados **não dispensa validação independente, responsabilidade explícita nem evidência verificável**
+- A utilização de processos fortemente automatizados não dispensa validação independente, responsabilidade explícita nem evidência verificável
 
 ---
 
@@ -148,11 +148,11 @@ Os domínios de processo e de plataforma (threat modeling, arquitetura, dependê
 
 ## 📌 Nota sobre âmbito, processo e extensibilidade {#-nota-sobre-âmbito-processo-e-extensibilidade}
 
-Este capítulo define um conjunto **essencial e transversal de requisitos de segurança aplicacionais**, aplicáveis à maioria dos sistemas empresariais, web e *cloud-native*.
+Este capítulo define um conjunto essencial e transversal de requisitos de segurança aplicacionais, aplicáveis à maioria dos sistemas empresariais, web e *cloud-native*.
 
-As **características do processo de desenvolvimento e entrega** - incluindo elevado grau de automação, geração automática de artefactos, utilização de plataformas *low-code/no-code* ou maior dependência de terceiros - **não alteram o catálogo base de requisitos nem a classificação L1–L3 da aplicação**, que continuam a ser determinadas pelo impacto e exposição do sistema.
+As características do processo de desenvolvimento e entrega - incluindo elevado grau de automação, geração automática de artefactos, utilização de plataformas *low-code/no-code* ou maior dependência de terceiros - não alteram o catálogo base de requisitos nem a classificação L1–L3 da aplicação, que continuam a ser determinadas pelo impacto e exposição do sistema.
 
-No entanto, esses contextos **exigem maior rigor na aplicação, validação, evidência e rastreabilidade dos requisitos**, implicando o reforço das práticas descritas nos capítulos técnicos do manual, nomeadamente **Arquitetura Segura, CI/CD, Infraestrutura como Código, Desenvolvimento Seguro e Testes de Segurança**.
+No entanto, esses contextos exigem maior rigor na aplicação, validação, evidência e rastreabilidade dos requisitos, implicando o reforço das práticas descritas nos capítulos técnicos do manual, nomeadamente Arquitetura Segura, CI/CD, Infraestrutura como Código, Desenvolvimento Seguro e Testes de Segurança.
 
 Aplicações com perfis técnicos específicos (ex.: sistemas embebidos, IoT, SCADA, aplicações móveis, médicas ou industriais) poderão igualmente necessitar de requisitos e controlos adicionais, devendo ser complementadas com referências especializadas como:
 
@@ -175,4 +175,4 @@ Aplicações com perfis técnicos específicos (ex.: sistemas embebidos, IoT, SC
 | [Política de Gestão de Exceções](/sbd-toe/assets/policies/policy-gestao-excecoes)     | Sim         | Todas               | Processo formal de justificação, registo e aceitação     |
 
 [📎 Ver detalhe das políticas recomendadas para este capítulo](./policies-relevantes)  
-Para a versão impressa, ver o **anexo de políticas do manual**.
+Para a versão impressa, ver o anexo de políticas do manual.

@@ -7,7 +7,7 @@ tags: [taxonomia, rastreabilidade, requisitos, domínios, ALM]
 
 # Taxonomia e Rastreabilidade de Requisitos de Segurança
 
-O SbD-ToE opera com **dois sistemas de identificação complementares**, cada um com propósito distinto. Compreender a diferença e a relação entre ambos é condição para implementar rastreabilidade efectiva - sem ela, o catálogo de requisitos fica desligado do trabalho real de desenvolvimento.
+O SbD-ToE opera com dois sistemas de identificação complementares, cada um com propósito distinto. Compreender a diferença e a relação entre ambos é condição para implementar rastreabilidade efectiva - sem ela, o catálogo de requisitos fica desligado do trabalho real de desenvolvimento.
 
 ---
 
@@ -15,7 +15,7 @@ O SbD-ToE opera com **dois sistemas de identificação complementares**, cada um
 
 ### ID canónico (catálogo SbD-ToE) {#id-canónico-catálogo-sbd-toe}
 
-O catálogo de requisitos do Cap. 02 atribui a cada requisito um **identificador canónico estável**:
+O catálogo de requisitos do Cap. 02 atribui a cada requisito um identificador canónico estável:
 
 ```
 CATEGORIA-NNN
@@ -28,13 +28,13 @@ CATEGORIA-NNN
 
 **Exemplos:** `AUT-001` (MFA obrigatório), `LOG-003` (protecção de integridade de logs), `VAL-002` (uso de *whitelists* em vez de *blacklists*)
 
-Este ID é a **referência normativa permanente** - identifica o requisito no manual, nos cross-checks regulatórios, nas matrizes de controlo e em documentação de arquitectura. É independente de qualquer projecto específico.
+Este ID é a referência normativa permanente - identifica o requisito no manual, nos cross-checks regulatórios, nas matrizes de controlo e em documentação de arquitectura. É independente de qualquer projecto específico.
 
 ---
 
 ### Tag operacional (instanciação por projecto) {#tag-operacional-instanciação-por-projecto}
 
-Quando um requisito canónico é adoptado por um projecto concreto, é **instanciado** com o contexto desse projecto - nomeadamente o nível de risco - originando uma tag operacional rastreável:
+Quando um requisito canónico é adoptado por um projecto concreto, é instanciado com o contexto desse projecto - nomeadamente o nível de risco - originando uma tag operacional rastreável:
 
 ```
 SEC-Lx-DOMINIO-CODIGO
@@ -55,7 +55,7 @@ Esta tag é o identificador usado nos artefactos de ciclo de vida do projecto - 
 
 ## 2) A relação entre os dois sistemas {#2-a-relação-entre-os-dois-sistemas}
 
-O ID canónico é a **fonte**; a tag operacional é a **instância contextualizada**. O fluxo é sempre descendente:
+O ID canónico é a fonte; a tag operacional é a instância contextualizada. O fluxo é sempre descendente:
 
 ```
 Catálogo SbD-ToE          Projecto concreto
@@ -119,11 +119,11 @@ A presença do ID canónico em relatórios e evidências é o que permite ligar 
 
 ## 5) Verificação e manutenção {#5-verificação-e-manutenção}
 
-As tags operacionais devem ser **validadas periodicamente** contra:
+As tags operacionais devem ser validadas periodicamente contra:
 - O [catálogo canónico](./catalogo-requisitos) - para garantir que os IDs referenciados existem e estão actualizados;
 - A coluna do nível no catálogo ([aplicação de requisitos por nível de risco](./matriz-controlos-por-risco)) - para confirmar que o nível `Lx` da tag é coerente com a classificação actual da aplicação.
 
-Sempre que exista alteração material de risco, arquitetura, integração, dados tratados ou forma de validação, esta verificação deve ser tratada como **evento de revisão do requisito**. Nesses casos, a organização deve confirmar se:
+Sempre que exista alteração material de risco, arquitetura, integração, dados tratados ou forma de validação, esta verificação deve ser tratada como evento de revisão do requisito. Nesses casos, a organização deve confirmar se:
 
 - o requisito continua aplicável tal como está;
 - a tag operacional continua coerente com o nível `Lx` do projecto;

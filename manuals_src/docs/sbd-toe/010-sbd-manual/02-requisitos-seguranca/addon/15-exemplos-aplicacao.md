@@ -82,7 +82,7 @@ Com base nos temas do catálogo (Cap. 2) e nos domínios impactados pela feature
 
 ### 📆 6. Ponto de verificação no ciclo de vida {#-6-ponto-de-verificação-no-ciclo-de-vida}
 
-- Os requisitos foram incluídos nas **histórias de utilizador**
+- Os requisitos foram incluídos nas histórias de utilizador
 - Os critérios de aceitação foram definidos em Gherkin
 - Os testes foram validados na fase de integração contínua (CI)
 - A validação da rastreabilidade foi feita durante a sprint review com apoio de segurança

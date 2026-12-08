@@ -21,7 +21,7 @@ Excepções a requisitos do catálogo aplicacional: `AUT`, `ACC`, `LOG`, `SES`, 
 
 - framework ou biblioteca sem suporte nativo ao controlo (ex: ausência de MFA, limitação de validação de input);
 - componente de terceiro integrado sem possibilidade de modificação no âmbito do projecto;
-- contexto de MVP ou prova de conceito com escopo de risco L1 explicitamente delimitado;
+- contexto de MVP ou prova de conceito com âmbito de risco L1 explicitamente delimitado;
 - conflito com requisito funcional ou contratual com evidência documentada;
 - migração progressiva de sistema legado com janela de não-conformidade conhecida e temporalmente delimitada.
 

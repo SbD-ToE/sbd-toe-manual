@@ -7,7 +7,7 @@ tags: [stride, pasta, linddun, ferramentas, tooling, metodologias]
 
 # Metodologias e Ferramentas de Threat Modeling
 
-## 🌟 Objetivo {#-objetivo}
+## Objetivo {#-objetivo}
 
 Fornecer uma visão comparativa e orientada à decisão sobre as principais **metodologias e ferramentas** de Threat Modeling, ajudando equipas a:
 
@@ -96,7 +96,7 @@ Sempre que possível, os requisitos derivados das ameaças devem ser rastreávei
 
 ## 🤖 Threat modeling para sistemas AI/ML {#ai-ml}
 
-Sistemas que incorporam componentes de inteligência artificial — modelos preditivos, LLMs em interface conversacional, sistemas de retrieval-augmented generation (RAG), agentes autónomos com tool invocation — introduzem **superfícies de ataque qualitativamente distintas** das aplicações tradicionais. As ameaças adversariais a estes componentes não se reduzem ao STRIDE clássico: alvos como training data, model weights e prompt context, e mecanismos como adversarial examples, prompt injection (directa e indirecta) ou data poisoning, exigem framing dedicado.
+Sistemas que incorporam componentes de inteligência artificial — modelos preditivos, LLMs em interface conversacional, sistemas de retrieval-augmented generation (RAG), agentes autónomos com tool invocation — introduzem **superfícies de ataque qualitativamente distintas** das aplicações tradicionais. As ameaças adversariais a estes componentes não se reduzem ao STRIDE clássico: alvos como training data, model weights e prompt context, e mecanismos como adversarial examples, prompt injection (directa e indirecta) ou data poisoning, exigem um enquadramento próprio.
 
 ### Catálogos de referência {#catálogos-de-referência}
 
@@ -123,16 +123,16 @@ Os IDs ATLAS (`AML.*`) referenciados acima são identificadores canónicos naveg
 
 ### Boas práticas para threat modeling AI/ML {#boas-práticas-para-threat-modeling-aiml}
 
-- **Aplicar STRIDE ou LINDDUN como baseline**; adicionar análise ATLAS-driven para componentes AI/ML específicos — não substituir, complementar.
+- **Aplicar STRIDE ou LINDDUN como baseline**; a análise orientada pelo ATLAS acrescenta-se para os componentes AI/ML e complementa essa base, sem a substituir.
 - **Identificar trust boundaries adicionais**: training data → modelo (training-time boundary), prompt input → modelo (inference-time boundary), modelo → tool invocations (agentic boundary), modelo → output rendering (output boundary).
 - **Mapear adversary capabilities** via NIST AI 100-2 (model access: black-box / grey-box / white-box; query access; training data control) antes de seleccionar mitigações.
-- **Documentar dependências AI específicas** no SBOM (modelo base, datasets, MCP tools, embedded prompts) — ver [Cap. 5 — Dependências e SBOM](../../05-dependencias-sbom-sca/intro.md) para framing supply chain AI.
+- **Documentar dependências AI específicas** no SBOM (modelo base, datasets, MCP tools, embedded prompts) — ver [Cap. 5 — Dependências e SBOM](../../05-dependencias-sbom-sca/intro.md) para o enquadramento da supply chain de AI.
 
-> A extensão MITRE ATLAS não substitui a análise STRIDE — alguns adversários combinam técnicas AI-specific com ataques clássicos (e.g., exfiltração tradicional via prompt injection-induced behavior). O threat model deve cobrir ambas as superfícies coerentemente.
+> A extensão MITRE ATLAS não substitui a análise STRIDE, porque alguns adversários combinam técnicas específicas de AI com ataques clássicos (por exemplo, uma exfiltração tradicional desencadeada por um comportamento induzido por prompt injection). O threat model deve cobrir as duas superfícies de forma coerente.
 
 ### Playbook concreto para agentes com tool-use {#playbook-agentic}
 
-A subsecção anterior cobre threat modeling de **componentes AI/ML em geral**. Quando o sistema em análise inclui **agentes autónomos** — ou seja, modelos que invocam *tools* reais (criar PRs, ler segredos, deploy, escrever em sistemas externos, contactar APIs) — adiciona-se um passo dedicado, porque o que define a superfície de ataque deixa de ser apenas o modelo e passa a incluir **o conjunto fechado de *tools* que o agente pode invocar e as fronteiras entre o agente e os recursos externos**.
+A subsecção anterior cobre threat modeling de **componentes AI/ML em geral**. Quando o sistema em análise inclui **agentes autónomos** — ou seja, modelos que invocam *tools* reais (criar PRs, ler segredos, deploy, escrever em sistemas externos, contactar APIs) — acrescenta-se um passo próprio, porque a superfície de ataque inclui, além do modelo, **o conjunto fechado de *tools* que o agente pode invocar e as fronteiras entre o agente e os recursos externos**.
 
 #### DFD canónico para um flow agentic {#dfd-canónico-para-um-flow-agentic}
 
@@ -154,16 +154,16 @@ flowchart LR
 
 | Fronteira | Adversários típicos | O que controlar nesta fronteira |
 |---|---|---|
-| **Input** (humano → cliente) | Operador legítimo enganado por terceiro; prompt injection via canais de chat ou ficheiros abertos no IDE | Validação de intent; consciência operacional ("o agente vai fazer X — confirmas?") |
+| **Input** (humano → cliente) | Operador legítimo enganado por terceiro; prompt injection via canais de chat ou ficheiros abertos no IDE | Validação de intent; consciência operacional ("o agente vai executar X: confirmar?") |
 | **Inference** (cliente → modelo) | Provider comprometido; sequestro do canal; *side-channels* de prompt | TLS, atestação, separação canónica `system`/`user`/`assistant`, redação de PII |
 | **Agentic** (modelo → tool runtime) | Tool poisoning; *function call* manipulada; *meta prompt extraction* | Validação de schema das *tool calls*, allowlist de *tools*, scoping; rate-limits |
 | **Tool** (runtime → sistema externo) | Credentials abusivos; *agent excessive agency*; exfiltração via tool destrutivo | Workload identity efémera (OIDC), least privilege por *tool*, audit completo por invocação |
 
-> A "agentic boundary" já estava marcada na cobertura de Cap. 04 (ARC-014). Aqui especializamo-la com a separação **modelo → tool runtime → sistema externo**, que é onde o efeito concreto se materializa.
+> A "agentic boundary" é a fronteira tratada no Cap. 04 (`ARC-014`). Aqui especializa-se com a separação **modelo → tool runtime → sistema externo**, que é onde o efeito concreto se materializa.
 
 #### Threat library agentic — IDs reais {#threat-library-agentic--ids-reais}
 
-Trabalhamos com IDs MITRE ATLAS (`AML.*`) e OWASP LLM Top 10 2025 (`LLM*-2025`); não inventamos códigos paralelos. As ameaças abaixo são as que costumamos encontrar em flows com agentes + tool-use; cada uma vem com fronteira-alvo e mitigações que apontam para capítulos do manual.
+A biblioteca usa os IDs MITRE ATLAS (`AML.*`) e OWASP LLM Top 10 2025 (`LLM*-2025`), sem códigos paralelos. As ameaças abaixo são as habituais em flows com agentes e tool-use, e cada uma traz a fronteira-alvo e as mitigações, com remissão para os capítulos do manual.
 
 | Threat | ID canónico | Fronteira-alvo | Mitigações primárias (cross-chapter) |
 |---|---|---|---|
@@ -179,7 +179,7 @@ Trabalhamos com IDs MITRE ATLAS (`AML.*`) e OWASP LLM Top 10 2025 (`LLM*-2025`);
 | *Skill* ou servidor MCP de terceiros malicioso ou alterado depois de aprovado | `AML.T0110` · `AML.T0115.002` · OWASP ASI04 | Agentic | Cap. 02 — `IDE-004`/`IDE-005` e [Política 16 §5.1](/sbd-toe/assets/policies/policy-uso-ferramentas-apoio#51-servidores-mcp-e-skills-no-posto-do-programador) (posto do programador); Cap. 05 — `DEP-011` e Política 39 (agentes do produto) |
 | Envenenamento de um índice ou de um grafo de conhecimento usado na recuperação, incluindo relações injectadas que mudam respostas sobre entidades não tocadas | `AML.T0070` · LLM04-2025 · LLM08-2025 | Inference (via retrieval) | Cap. 04 — [fontes de conhecimento do agente](/sbd-toe/sbd-manual/arquitetura-segura/recomendacoes-avancadas#rag-patterns) |
 
-> 💡 Quando o agente é parte do produto que enviamos para o cliente (e não apenas operador interno), aplicam-se adicionalmente os requisitos do AI Act — ver [cross-check AI Act](/sbd-toe/cross-check-normativo/ai-act/intro) e a [convergência com o CRA](/sbd-toe/cross-check-normativo/ai-act/convergencia-cra).
+> 💡 Quando o agente faz parte do produto entregue ao cliente (e não apenas da operação interna), aplicam-se também os requisitos do AI Act — ver [cross-check AI Act](/sbd-toe/cross-check-normativo/ai-act/intro) e a [convergência com o CRA](/sbd-toe/cross-check-normativo/ai-act/convergencia-cra).
 
 #### Passos do exercício de threat modeling agentic {#passos-do-exercício-de-threat-modeling-agentic}
 
@@ -188,7 +188,7 @@ Trabalhamos com IDs MITRE ATLAS (`AML.*`) e OWASP LLM Top 10 2025 (`LLM*-2025`);
 3. **Marcar acções destrutivas**: que *tool calls* podem apagar, escrever externo, rotacionar segredos, *deploy*. Estas são as que pedem [`REQ-AGN-004`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#req-agn) (intent declaration) e aprovação out-of-band.
 4. **Aplicar threat library**: para cada fronteira, percorrer a tabela acima; eliminar as não aplicáveis com justificação curta.
 5. **Mapear para controlos**: cada *threat* não eliminada gera uma entrada de controlo a aterrar em Cap. 04 (arquitetura), Cap. 07 (CI/CD), Cap. 10 (testes) ou Cap. 12 (monitorização).
-6. **Acoplar ao registo organizacional**: cruzar com o *mandate* do agente (Policy 38) — se uma mitigação não estiver implementada, o agente não opera nesse nível até estar.
+6. **Acoplar ao registo organizacional**: cruzar com o *mandate* do agente (Política 38); enquanto uma mitigação não estiver implementada, o agente não opera nesse nível.
 
 > 🧭 O exercício repete-se sempre que o nível A muda, sempre que uma *tool* é adicionada à allowlist e sempre que o provider de modelo muda de versão maior (ver [`DEP-013`](/sbd-toe/sbd-manual/dependencias-sbom-sca/addon/catalogo-requisitos-dependencias#dep-013)).
 

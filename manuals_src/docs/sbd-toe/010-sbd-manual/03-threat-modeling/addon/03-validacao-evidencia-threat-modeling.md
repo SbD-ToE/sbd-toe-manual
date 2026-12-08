@@ -7,12 +7,7 @@ tags: [threat-modeling, validacao, evidencia, decisao]
 
 # Validação e Evidência no Threat Modeling
 
-Um modelo de ameaças só é operacionalmente válido quando:
-- foi explicitamente validado;
-- tem um responsável identificado;
-- produz evidência verificável.
-
-Sem estes elementos, o Threat Modeling permanece uma atividade exploratória, não um controlo de segurança.
+Um modelo de ameaças só é operacionalmente válido quando foi validado de forma explícita, tem um responsável identificado e produz evidência verificável. Sem estes elementos, o Threat Modeling fica como atividade exploratória e não funciona como controlo de segurança.
 
 ---
 

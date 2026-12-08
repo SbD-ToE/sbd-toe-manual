@@ -19,13 +19,9 @@ A adoção eficaz do Capítulo 03 - Threat Modeling - depende da existência de 
 
 > ✅ A modelação de ameaças deve ser tratada como uma **atividade obrigatória em aplicações L2 e L3**, com critérios formais definidos por política organizacional. Em L1, quando a aplicação trata dados pessoais, é obrigatória a análise LINDDUN leve (`THR-003`).
 
-Estas políticas:
+Estas políticas tornam o *threat modeling* uma prática sistemática e auditável, sustentam a decisão baseada em risco definida nos Capítulos 01 e 02 e alinham as equipas técnicas com práticas de engenharia segura.
 
-- Tornam o *threat modeling* uma prática **sistemática, auditável e rastreável**;
-- Sustentam a tomada de decisão baseada em risco, conforme definido nos Capítulos 01 e 02;
-- Permitem alinhar as equipas técnicas com práticas maduras de engenharia segura.
-
-> 🧩 Este capítulo **implementa, na prática, o que as políticas organizacionais determinam**. A política legitima, o capítulo operacionaliza.
+> 🧩 Este capítulo operacionaliza o que as políticas organizacionais determinam.
 
 ---
 
@@ -56,10 +52,8 @@ Cada política organizacional deve conter, no mínimo:
 
 ## ✅ Recomendações finais {#-recomendações-finais}
 
-- Estas políticas devem ser **formais, aprovadas e divulgadas** a todas as equipas técnicas;
-- Devem estar **alinhadas com o Catálogo de Requisitos do Capítulo 2** e com os critérios de risco definidos no Capítulo 1;
-- Devem prever **revisão periódica e reaproveitamento controlado** de modelos existentes;
-- A sua aplicação deve estar **integrada no ciclo de desenvolvimento** e validada em cada release crítica.
-
-> 📌 A ausência destas políticas compromete a aplicação proporcional, contínua e eficaz do Threat Modeling em contexto organizacional.
+- Estas políticas devem ser formais, aprovadas e divulgadas a todas as equipas técnicas;
+- Devem estar alinhadas com o Catálogo de Requisitos do Capítulo 2 e com os critérios de risco definidos no Capítulo 1;
+- Devem prever a revisão periódica e o reaproveitamento controlado de modelos existentes;
+- A sua aplicação deve estar integrada no ciclo de desenvolvimento e ser validada em cada release crítica.
 

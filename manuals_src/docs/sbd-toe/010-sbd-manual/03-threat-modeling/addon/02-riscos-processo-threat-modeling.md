@@ -98,14 +98,7 @@ Estes artefactos constituem **ativos de alto valor**, sujeitos a requisitos de c
 
 ## 6. Resultados plausíveis mas incorretos {#6-resultados-plausíveis-mas-incorretos}
 
-Um modelo de ameaças pode parecer:
-- coerente,
-- completo,
-- tecnicamente bem articulado,
-
-e ainda assim estar incorreto ou incompleto.
-
-A plausibilidade não substitui validação, revisão e evidência.
+Um modelo de ameaças pode parecer coerente, completo e tecnicamente bem articulado e, ainda assim, estar incorreto ou incompleto. Por isso, a plausibilidade de um modelo não dispensa a validação, a revisão e a evidência.
 
 **Relaciona.** Viola `THR-007`; materializa `MT-045`.
 
@@ -113,9 +106,6 @@ A plausibilidade não substitui validação, revisão e evidência.
 
 ## 7. Implicações para o SbD-ToE {#7-implicações-para-o-sbd-toe}
 
-O SbD-ToE assume explicitamente que:
-- o Threat Modeling é um processo falível;
-- os riscos de processo devem ser tratados de forma sistemática;
-- a mitigação destes riscos exige validação humana, decisão explícita e evidência verificável.
+O SbD-ToE trata o Threat Modeling como um processo falível, cujos riscos de processo se tratam de forma sistemática, com validação humana, decisão explícita e evidência verificável.
 
 Os controlos associados a estas exigências são definidos no ficheiro de validação e evidência deste capítulo.

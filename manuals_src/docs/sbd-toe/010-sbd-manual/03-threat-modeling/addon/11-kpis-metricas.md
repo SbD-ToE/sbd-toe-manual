@@ -12,7 +12,7 @@ tags: [kpi, metricas, THR, threat-modeling, ameacas, L1, L2, L3]
 
 ## Âmbito e propósito {#âmbito-e-propósito}
 
-Os indicadores deste domínio avaliam a **cobertura, actualidade e qualidade operacional do processo de threat modeling** no ciclo de desenvolvimento de software. O threat modeling é o mecanismo pelo qual as ameaças são identificadas antes de se tornarem vulnerabilidades exploráveis - é análise estruturada de risco aplicada à arquitectura, antes da implementação.
+Os indicadores deste domínio avaliam a **cobertura, actualidade e qualidade operacional do processo de threat modeling** no ciclo de desenvolvimento de software. O threat modeling é o mecanismo pelo qual as ameaças são identificadas antes de se tornarem vulnerabilidades exploráveis, por meio de uma análise estruturada de risco aplicada à arquitectura antes da implementação.
 
 A medição de threat modeling enfrenta um desafio específico: a qualidade de um threat model não é directamente observável por métricas quantitativas simples. Um threat model extenso pode ser superficial; um threat model conciso pode ser exaustivo. Os indicadores THR combinam métricas de cobertura (quantitativas) com indicadores de qualidade de processo (ordinais e binários) que são observáveis sem requerer avaliação subjectiva linha a linha.
 

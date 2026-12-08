@@ -20,8 +20,7 @@ A ausência ou aplicação parcial do Threat Modeling compromete a **ligação f
 
 ## 1. 🧭 O que cobre tecnicamente {#1--o-que-cobre-tecnicamente}
 
-O **Threat Modeling** é a prática que permite **antecipar ameaças reais** antes da implementação, com base na **arquitetura, fluxos de dados e contexto de risco** da aplicação. É tratado como um **processo decisional estruturado**, sujeito a validação humana e produção de evidência verificável.  
-A ausência de uma ameaça num modelo não constitui prova da sua inexistência, devendo os riscos de omissão e enviesamento ser assumidos e mitigados explicitamente.
+O **Threat Modeling** é a prática que permite antecipar ameaças reais antes da implementação, a partir da arquitetura, dos fluxos de dados e do contexto de risco da aplicação. É tratado como um processo de decisão estruturado, sujeito a validação humana e com produção de evidência verificável. A ausência de uma ameaça num modelo não prova que ela não exista, e por isso os riscos de omissão e de enviesamento devem ser assumidos e mitigados de forma explícita.
 
 No SbD-ToE, o Threat Modeling constitui a **origem formal dos requisitos de mitigação**, ligando diretamente:
 - a classificação de risco (Cap. 1),
@@ -45,8 +44,7 @@ Este capítulo cobre:
 
 ### 🔐 Threat Modeling como elo entre risco, arquitetura e controlo {#-threat-modeling-como-elo-entre-risco-arquitetura-e-controlo}
 
-> *Sem Threat Modeling, os requisitos de segurança perdem contexto  
-> e os controlos aplicados deixam de ter origem justificada.*
+O threat modeling liga a classificação de risco, a arquitetura e os controlos: é dele que os requisitos de segurança recebem o contexto, e os controlos aplicados a justificação da sua origem.
 
 ### 📌 O que deve ser feito {#-o-que-deve-ser-feito}
 
@@ -69,8 +67,7 @@ Este capítulo cobre:
 - Alinhar requisitos derivados com o Catálogo de Requisitos (Cap. 2)
 - Reutilizar modelos apenas quando a arquitetura e o contexto forem equivalentes
 
-> Ferramentas especializadas podem **suportar** o processo,  
-> mas **não substituem a análise humana nem a validação técnica**.
+> As ferramentas especializadas apoiam o processo, sem substituir a análise humana nem a validação técnica.
 
 ### 📆 Quando aplicar {#-quando-aplicar}
 
@@ -92,10 +89,7 @@ Este capítulo cobre:
 
 ## 3. ⚠️ Caveats e limitações {#3-️-caveats-e-limitações}
 
-- Modelos demasiado abstratos tornam-se inúteis
-- Documentação não versionada perde valor operacional
-- Ferramentas automatizadas não capturam contexto de negócio
-- A ausência de ligação a requisitos e backlog anula o valor do exercício
+Um modelo demasiado abstrato deixa de servir para decidir, e a documentação que não é versionada perde valor operacional. As ferramentas automatizadas não capturam o contexto de negócio, e um exercício sem ligação a requisitos e ao backlog não produz efeito no que se constrói.
 
 ---
 
@@ -128,9 +122,7 @@ Este capítulo cobre:
 
 ---
 
-> 📌 Este capítulo é **obrigatório** para aplicações **L2 e L3**, e em L1 na análise LINDDUN leve quando há dados pessoais (`THR-003`).  
-> É o mecanismo que garante que os requisitos de segurança **respondem a ameaças reais**,  
-> e que a arquitetura é avaliada **antes** de ser explorada em produção.
+> 📌 Este capítulo é obrigatório para aplicações L2 e L3, e em L1 na análise LINDDUN leve quando há dados pessoais (`THR-003`). É o mecanismo que garante que os requisitos de segurança respondem a ameaças reais e que a arquitetura é avaliada antes de a aplicação chegar a produção.
 
 ---
 

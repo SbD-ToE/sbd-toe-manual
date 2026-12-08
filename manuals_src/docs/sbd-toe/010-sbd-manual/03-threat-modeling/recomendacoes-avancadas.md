@@ -10,8 +10,7 @@ sidebar_position: 30
 
 Este anexo apresenta práticas **facultativas** destinadas a organizações com maior maturidade, obrigações normativas exigentes (ex.: NIS2, DORA, ISO 27034, IEC 62443) ou equipas com processos de engenharia de segurança já consolidados.
 
-> Estas práticas **não substituem** as prescrições basilares do Capítulo 3.  
-> São extensões opcionais que **reforçam governança, rastreabilidade e evidência**, contribuindo para níveis superiores de maturidade (ex.: OWASP SAMM / OWASP DSOMM), quando adotadas.
+> Estas práticas acrescentam às prescrições basilares do Capítulo 3, sem as substituir. São extensões opcionais que reforçam a governação, a rastreabilidade e a evidência e, quando adotadas, contribuem para níveis superiores de maturidade (ex.: OWASP SAMM / OWASP DSOMM).
 
 ---
 
@@ -64,7 +63,7 @@ Em vez de percentagens rígidas, usar **critérios determinísticos baseados em 
 ### 3.1 Critérios mínimos (por nível L1–L3) {#31-critérios-mínimos-por-nível-l1l3}
 
 - **L1 (baixo risco)**
-  - Threat Model existente **ou** justificativa de não aplicabilidade aprovada.
+  - Threat Model existente **ou** justificação de não aplicabilidade aprovada.
   - Nenhuma ameaça “Alta” em estado “Sem decisão”.
   - Exceções permitidas com registo simples e prazo de revisão.
 
@@ -124,9 +123,6 @@ Os *dashboards* devem ser:
 
 ## ✅ Considerações finais {#-considerações-finais}
 
-Estas práticas elevam maturidade e disciplina operacional quando:
-- existe exigência regulatória/certificação;
-- há múltiplas equipas/projetos e necessidade de normalização;
-- se pretende controlo sistemático de risco com evidência auditável.
+Estas práticas justificam-se quando há exigência regulatória ou de certificação, quando várias equipas e projetos precisam de um processo normalizado, ou quando a organização pretende um controlo sistemático do risco com evidência auditável.
 
 > 📌 Este anexo complementa a [aplicação no ciclo de vida](./aplicacao-lifecycle) do capítulo, que define as práticas basilares obrigatórias e a integração no SSDLC.

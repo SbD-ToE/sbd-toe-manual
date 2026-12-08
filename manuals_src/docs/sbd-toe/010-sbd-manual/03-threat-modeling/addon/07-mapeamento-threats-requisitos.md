@@ -7,7 +7,7 @@ tags: [mapeamento, requisitos, threats, stride, capitulo2, rastreabilidade]
 
 # Mapeamento de Ameaças para Requisitos de Segurança
 
-## 🌟 Objetivo {#-objetivo}
+## Objetivo {#-objetivo}
 
 Estabelecer uma abordagem sistemática para mapear ameaças identificadas no *Threat Modeling* com os **requisitos de segurança** definidos no Capítulo 2 do manual SbD-ToE, assegurando que:
 
@@ -101,6 +101,3 @@ Durante a fase de validação de segurança de cada projeto, este mapeamento dev
 | [threat-modeling-ci](./threat-modeling-ci) | Validação automatizada do modelo em pipelines CI/CD |
 | [metodo base](./metodologias-e-ferramentas)  | Princípios gerais de threat modeling no SbD-ToE     |
 
----
-
-> Este mapeamento permite consolidar a ligação entre *análise de ameaças* e *exigências formais de segurança*, tornando o processo verificável, justificável e auditável.

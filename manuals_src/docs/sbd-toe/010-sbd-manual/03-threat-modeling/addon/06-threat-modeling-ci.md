@@ -7,7 +7,7 @@ tags: [ci, cd, devsecops, threat modeling, automação, validação, iriusrisk]
 
 # Threat Modeling em CI/CD
 
-## 🌟 Objetivo {#-objetivo}
+## Objetivo {#-objetivo}
 
 Definir como garantir - de forma testável e automatizável - que a atividade de *threat modeling*:
 
@@ -21,7 +21,7 @@ Definir como garantir - de forma testável e automatizável - que a atividade de
 
 ## 📌 Requisitos mínimos por projeto {#-requisitos-mínimos-por-projeto}
 
-A presença de threat modeling não pode ser apenas simbólica: deve resultar em **artefactos rastreáveis, controlos efetivos e validações mensuráveis**. Os elementos abaixo são obrigatórios em L2 e L3, onde o threat model formal é exigido (`THR-001`). Em L1 não há threat model formal; quando a aplicação trata dados pessoais, a análise LINDDUN leve (`THR-003`) guarda-se no mesmo repositório.
+O threat modeling tem de produzir artefactos rastreáveis, controlos efetivos e validações mensuráveis. Os elementos abaixo são obrigatórios em L2 e L3, onde o threat model formal é exigido (`THR-001`). Em L1 não há threat model formal; quando a aplicação trata dados pessoais, a análise LINDDUN leve (`THR-003`) guarda-se no mesmo repositório.
 
 | Elemento obrigatório                           | Descrição                                                                 |
 | ---------------------------------------------- | ------------------------------------------------------------------------- |
@@ -121,12 +121,12 @@ fi
 | Exportar dados via API                  | JSON/YAML para integração com CI/CD                   |
 | Criar tickets em Jira / ADO             | Integração com fluxos de backlog                      |
 
-### 🧲 O que ainda precisa ser verificado no CI/CD: {#-o-que-ainda-precisa-ser-verificado-no-cicd}
+### 🧲 O que ainda tem de ser verificado no CI/CD {#-o-que-ainda-precisa-ser-verificado-no-cicd}
 
 | Validação necessária                         | Como fazer                                                 |
 | -------------------------------------------- | ---------------------------------------------------------- |
 | As ameaças exportadas têm controlo aplicado? | Scripts cruzam IDs com código, PRs ou testes               |
-| As justificativas estão documentadas?        | `decisions.md` extraído do IriusRisk ou mantido localmente |
+| As justificações estão documentadas?         | `decisions.md` extraído do IriusRisk ou mantido localmente |
 | A revisão foi recente?                       | Verificar metadados ou sincronização com API               |
 
 ---
@@ -153,14 +153,6 @@ fi
 
 ---
 
-## 🛍️ Considerações finais {#️-considerações-finais}
+## Considerações finais {#️-considerações-finais}
 
-O objetivo do CI/CD não é apenas **detetar a presença do modelo**, mas **confirmar o seu impacto real no projeto**.
-Este impacto manifesta-se em:
-
-- Decisões documentadas;
-- Mitigações implementadas;
-- Requisitos derivados;
-- Riscos aceites com responsabilidade.
-
-> Esta abordagem reforça a rastreabilidade e dá evidência concreta do cumprimento de *Security by Design* com Threat Modeling.
+Além de detetar a presença do modelo, o CI/CD verifica o efeito que ele teve no projeto: decisões documentadas, mitigações implementadas, requisitos derivados e riscos aceites com responsável identificado.

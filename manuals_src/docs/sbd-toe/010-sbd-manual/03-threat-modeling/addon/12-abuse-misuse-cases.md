@@ -12,21 +12,21 @@ sidebar_position: 12
 
 ## Âmbito e propósito {#âmbito-e-propósito}
 
-O manual refere abuse cases em vários pontos, mas sem um método para os produzir. Este addon fornece-o.
+Este anexo descreve o método para produzir abuse cases, que o manual refere em vários capítulos.
 
-Um **abuse case** descreve como um adversário usa o sistema **de forma intencionalmente hostil** — o reverso de um *use case*. Onde a user story funcional captura o que um utilizador legítimo quer fazer, o abuse case captura o que um atacante quer conseguir contra o sistema. O **misuse case** é a sua formalização (na tradição de Sindre e Opdahl): um caso de uso conduzido por um actor hostil, modelado em paralelo com os casos de uso legítimos.
+Um **abuse case** descreve como um adversário usa o sistema de forma intencionalmente hostil, ao contrário de um *use case*. Onde a user story funcional captura o que um utilizador legítimo quer fazer, o abuse case captura o que um atacante quer conseguir contra o sistema. O **misuse case** é a sua formalização (na tradição de Sindre e Opdahl): um caso de uso conduzido por um actor hostil, modelado em paralelo com os casos de uso legítimos.
 
 A função do método é tornar adversarial uma atividade que, por omissão, é centrada no utilizador legítimo. Os abuse cases são uma **técnica de elicitação** que alimenta o threat model e os requisitos de segurança.
 
 Aplicabilidade: **L2 e L3**, nas fases de requisitos e de threat modeling.
 
-> Os abuse cases são uma técnica **criativa e não exaustiva**. Complementam o threat modeling estruturado (STRIDE, LINDDUN) — não o substituem. A ausência de um abuse case não é prova da ausência de um caminho de abuso.
+> Os abuse cases são uma técnica criativa e não exaustiva, que complementa o threat modeling estruturado (STRIDE, LINDDUN) sem o substituir. A ausência de um abuse case não prova que não exista um caminho de abuso.
 
 ---
 
 ## O método {#o-método}
 
-1. **Workshop cross-functional.** Reunir produto, desenvolvimento, segurança e QA. A diversidade de perspetivas é o que distingue abuse cases úteis de uma lista previsível — quem conhece a regra de negócio identifica abusos que o atacante genérico não revela.
+1. **Workshop cross-functional.** Reunir produto, desenvolvimento, segurança e QA. A diversidade de perspetivas é o que torna os abuse cases úteis, porque quem conhece a regra de negócio identifica abusos que uma análise centrada num atacante genérico não revela.
 2. **Derivar o reverso adversarial.** Para cada user story ou fluxo funcional relevante, formular o seu contraponto hostil: "Como atacante, quero *&lt;objetivo&gt;*, explorando *&lt;fraqueza&gt;*". Um fluxo de upload gera o abuso "carregar um ficheiro que executa código no servidor"; um fluxo de autenticação gera "enumerar contas válidas a partir das mensagens de erro".
 3. **Priorizar por risco.** Ordenar os abuse cases pela classificação de risco do sistema (Cap. 01) e pela plausibilidade face ao threat model (Cap. 03). Nem todo o abuso justifica controlo; a proporcionalidade aplica-se aqui como em todo o manual.
 4. **Traduzir em requisitos e critérios de aceitação adversariais.** Cada abuse case priorizado torna-se um requisito de segurança com critério de aceitação verificável, e entra no **backlog** com o mesmo rigor de uma user story funcional (Cap. 02).
@@ -36,9 +36,7 @@ Aplicabilidade: **L2 e L3**, nas fases de requisitos e de threat modeling.
 
 ## Integração no backlog {#integração-no-backlog}
 
-Uma user story adversarial não é uma nota informal — é um requisito rastreável. Deve ter owner, critério de aceitação e estado, e ser tratada no mesmo backlog dos requisitos funcionais. Um abuse case que fica fora do backlog é uma preocupação que se perde entre sprints.
-
-A integração no backlog é o que separa este método de um exercício pontual: o abuso identificado num workshop só altera o produto se se materializar em trabalho priorizado e seguido.
+Uma user story adversarial é um requisito rastreável. Deve ter owner, critério de aceitação e estado, e ser tratada no mesmo backlog dos requisitos funcionais, porque um abuse case que fica fora do backlog acaba esquecido entre sprints. O abuso identificado num workshop só altera o produto quando se materializa em trabalho priorizado e acompanhado.
 
 ---
 
@@ -58,4 +56,4 @@ Os abuse cases e o threat modeling estruturado respondem a perguntas diferentes 
 | [Cap. 01 — Classificação de aplicações](/sbd-toe/sbd-manual/classificacao-aplicacoes/intro) | Base de priorização por risco |
 | [Cap. 10 — Estratégia de testes](/sbd-toe/sbd-manual/testes-seguranca/addon/estrategia-testes) | Onde os abuse cases priorizados se tornam casos de teste |
 
-> **Sobre a curadoria:** Consolidado a partir de OWASP (Abuse Case guidance) e da tradição de misuse cases (Sindre & Opdahl). Método de elicitação adversarial — complementa, não substitui, o threat modeling estruturado e a análise de risco do programa.
+> **Sobre a curadoria:** Consolidado a partir de OWASP (Abuse Case guidance) e da tradição de misuse cases (Sindre & Opdahl). Método de elicitação adversarial, que complementa o threat modeling estruturado e a análise de risco do programa sem os substituir.

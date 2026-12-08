@@ -8,29 +8,29 @@ tags: [caso-de-estudo, iac, sbd-toe, aplicacao-pratica, seguranca]
 
 # Caso de Estudo – Aplicar o SbD-ToE a um Projeto de Infraestrutura como Código (IaC)
 
-Este estudo de caso descreve a **aplicação prática, integrada e rastreável** do manual **Security by Design – Theory of Everything (SbD-ToE)** a um projeto de **Infraestrutura como Código (IaC)**, apresentado como exemplo.
+Este estudo de caso descreve a aplicação prática, integrada e rastreável do manual Security by Design – Theory of Everything (SbD-ToE) a um projeto de Infraestrutura como Código (IaC), apresentado como exemplo.
 
-O objetivo não é ilustrar ferramentas, estilos de autoria ou processos criativos, mas demonstrar **como as prescrições do Capítulo 08 são aplicadas de forma objetiva e verificável**, desde a fase de *inception* até à operação contínua em produção.
+O objetivo é mostrar como as prescrições do Capítulo 08 são aplicadas de forma objetiva e verificável, desde a fase de *inception* até à operação contínua em produção.
 
 > **Nota fundamental:**  
-> Neste estudo assume-se explicitamente que **qualquer código IaC pode ter sido produzido total ou parcialmente com apoio de ferramentas automatizadas**, incluindo sistemas de geração de código.  
-> Por essa razão, **nenhuma confiança é atribuída à autoria ou origem do código**.  
-> Todos os artefactos são tratados como **input não confiável até validação técnica completa**, de acordo com o modelo SbD-ToE.
+> Neste estudo assume-se explicitamente que qualquer código IaC pode ter sido produzido total ou parcialmente com apoio de ferramentas automatizadas, incluindo sistemas de geração de código.  
+> Por essa razão, nenhuma confiança é atribuída à autoria ou origem do código.  
+> Todos os artefactos são tratados como input não confiável até validação técnica completa, de acordo com o modelo SbD-ToE.
 
-O projeto analisado define ambientes `dev`, `staging` e `prod` para um cluster Kubernetes e respetivos serviços de rede, identidade e observabilidade. Foi classificado como **criticidade L3 (elevada)**.
+O projeto analisado define ambientes `dev`, `staging` e `prod` para um cluster Kubernetes e respetivos serviços de rede, identidade e observabilidade. Foi classificado como criticidade L3 (elevada).
 
 ---
 
 ## 🧭 Classificação de risco {#-classificação-de-risco}
 
-A classificação foi realizada segundo o **Capítulo 01 - Classificação da Criticidade Aplicacional**, tendo resultado em **L3**, com base nos seguintes fatores:
+A classificação foi realizada segundo o Capítulo 01 - Classificação da Criticidade Aplicacional, tendo resultado em L3, com base nos seguintes fatores:
 
 * Capacidade de impactar diretamente ambientes produtivos;
 * Controlo de recursos críticos (rede, identidade, certificados, logging);
 * Efeito transversal sobre múltiplas aplicações e equipas;
 * Potencial elevado de impacto operacional e reputacional.
 
-Esta classificação determinou a **aplicação integral dos requisitos, validações e gates de aceitação** previstos para L3 no Capítulo 08, independentemente da origem do código.
+Esta classificação determinou a aplicação integral dos requisitos, validações e gates de aceitação previstos para L3 no Capítulo 08, independentemente da origem do código.
 
 ---
 
@@ -48,13 +48,13 @@ O desenho técnico do projeto seguiu princípios de desacoplamento, segregação
 * Pipelines CI/CD distintos por ambiente;
 * Backend remoto com *locking* e encriptação (`S3 + DynamoDB + KMS`).
 
-Esta estrutura assegura que **nenhuma alteração pode ser aplicada sem passar pelos mecanismos formais de validação, aprovação e evidência**, independentemente de quem ou do que produziu o código.
+Esta estrutura assegura que nenhuma alteração pode ser aplicada sem passar pelos mecanismos formais de validação, aprovação e evidência, independentemente de quem ou do que produziu o código.
 
 ---
 
 ## 🔍 Threat Modeling aplicado a IaC {#-threat-modeling-aplicado-a-iac}
 
-O *threat modeling* foi conduzido de acordo com o **Capítulo 03 - Threat Modeling**, tratando o projeto IaC como um **ativo crítico**.
+O *threat modeling* foi conduzido de acordo com o Capítulo 03 - Threat Modeling, tratando o projeto IaC como um ativo crítico.
 
 Foram analisados os principais fluxos e superfícies de ataque, considerando explicitamente cenários de:
 
@@ -75,7 +75,7 @@ Cada ameaça foi mapeada para requisitos de IaC e respetivos controlos técnicos
 
 ## 🧱 Aplicação dos requisitos de segurança {#-aplicação-dos-requisitos-de-segurança}
 
-Todos os requisitos **IAC-001 a IAC-013** foram avaliados e aplicados segundo a matriz de proporcionalidade L3:
+Todos os requisitos IAC-001 a IAC-013 foram avaliados e aplicados segundo a matriz de proporcionalidade L3:
 
 * Backend remoto com *locking* obrigatório;
 * Validações automáticas completas (`tflint`, `tfsec`, `Checkov`, OPA/Conftest);
@@ -85,26 +85,26 @@ Todos os requisitos **IAC-001 a IAC-013** foram avaliados e aplicados segundo a 
 * Rastreabilidade total entre código, *plan*, *apply* e ambiente;
 * Enforcement bloqueante de políticas em todos os *pipelines*.
 
-Em nenhum momento a aceitação de alterações dependeu da autoria do código, mas **exclusivamente da evidência técnica produzida**.
+A aceitação de alterações dependeu sempre e só da evidência técnica produzida, e nunca da autoria do código.
 
 ---
 
 ## 📊 Validação, evidência e auditoria {#-validação-evidência-e-auditoria}
 
-A estratégia de validação seguiu o modelo definido no **Capítulo 10 - Validação**:
+A estratégia de validação seguiu o modelo definido no Capítulo 10 - Validação:
 
 * Todos os *Pull Requests* exigem validação automática e revisão humana;
 * Relatórios de validação são arquivados por ambiente e *build*;
 * Comparação contínua entre `plan` aprovado e `apply` executado;
-* Exceções formalizadas, temporárias e aprovadas por AppSec, conforme **Capítulo 14**.
+* Exceções formalizadas, temporárias e aprovadas por AppSec, conforme Capítulo 14.
 
-Este modelo garante que **qualquer contribuição - humana ou automatizada - é sujeita ao mesmo escrutínio técnico**.
+Este modelo garante que qualquer contribuição - humana ou automatizada - é sujeita ao mesmo escrutínio técnico.
 
 ---
 
 ## 🔐 Integração com pipelines CI/CD {#-integração-com-pipelines-cicd}
 
-Os pipelines CI/CD foram desenhados como **mecanismos de controlo e decisão**, não apenas de automação:
+Os pipelines CI/CD foram desenhados como mecanismos de controlo e decisão, não apenas de automação:
 
 * *Branch protection* e regras de *merge* restritivas;
 * Execução obrigatória de `terraform plan` em PR;
@@ -116,7 +116,7 @@ Os pipelines CI/CD foram desenhados como **mecanismos de controlo e decisão**, 
 
 ## 🎓 Formação e capacitação da equipa {#-formação-e-capacitação-da-equipa}
 
-Reconhecendo que IaC seguro exige competências específicas, foi criado um **programa de formação dedicado**, cobrindo:
+Reconhecendo que IaC seguro exige competências específicas, foi criado um programa de formação dedicado, cobrindo:
 
 * Requisitos do Cap. 02 e de IaC;
 * Interpretação de *findings* e impactos reais;
@@ -124,18 +124,10 @@ Reconhecendo que IaC seguro exige competências específicas, foi criado um **pr
 * Gestão de segredos e identidade;
 * Ciclo completo de validação, evidência e exceções.
 
-A formação tornou-se **pré-requisito para permissões de escrita**, reforçando que **a responsabilidade final é sempre humana**, mesmo quando existem ferramentas de apoio automatizado.
+A formação tornou-se pré-requisito para permissões de escrita, reforçando que a responsabilidade final é sempre humana, mesmo quando existem ferramentas de apoio automatizado.
 
 ---
 
 ## ✅ Conclusão {#-conclusão}
 
-Este caso de estudo demonstra que o **SbD-ToE aplica-se de forma uniforme e robusta a projetos IaC**, assumindo por defeito que **o código não é confiável até prova em contrário**.
-
-A abordagem permite:
-
-* Neutralizar riscos introduzidos por automação ou reutilização;
-* Manter critérios de aceitação estáveis ao longo do tempo;
-* Escalar IaC seguro sem depender de confiança implícita em pessoas ou ferramentas.
-
-> 💡 Este estudo é um exemplo de aplicação do SbD-ToE a IaC, válido independentemente da evolução das ferramentas de autoria.
+O caso aplica o SbD-ToE a um projeto IaC partindo do princípio de que o código não é confiável até prova em contrário. Com essa regra, os riscos introduzidos por automação ou reutilização ficam controlados, os critérios de aceitação mantêm-se estáveis ao longo do tempo e o IaC seguro escala sem depender de confiança implícita em pessoas ou ferramentas, seja qual for a evolução das ferramentas de autoria.

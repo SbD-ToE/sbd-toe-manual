@@ -8,13 +8,13 @@ sidebar_position: 60
 
 # Políticas Organizacionais - IaC e Infraestrutura como Código
 
-A aplicação eficaz do **Capítulo 08 - IaC e Infraestrutura como Código** exige a existência de **políticas organizacionais formais** que enquadrem, reforcem e legitimem as práticas de governação técnica, segurança e validação associadas à automatização da infraestrutura.
+A aplicação eficaz do Capítulo 08 - IaC e Infraestrutura como Código exige a existência de políticas organizacionais formais que enquadrem, reforcem e legitimem as práticas de governação técnica, segurança e validação associadas à automatização da infraestrutura.
 
 Estas políticas asseguram que:
 
-- A infraestrutura é tratada como **artefacto de software**, sujeita às mesmas regras de controlo, qualidade e rastreabilidade do código-fonte;
-- A gestão de ambientes e recursos é **determinística, auditável e reversível**;
-- A segurança e a conformidade são **validadas antes da aplicação** de qualquer alteração de infraestrutura.
+- A infraestrutura é tratada como artefacto de software, sujeita às mesmas regras de controlo, qualidade e rastreabilidade do código-fonte;
+- A gestão de ambientes e recursos é determinística, auditável e reversível;
+- A segurança e a conformidade são validadas antes da aplicação de qualquer alteração de infraestrutura.
 
 ---
 
@@ -44,10 +44,10 @@ Cada política deve conter, no mínimo:
 
 ## ✅ Recomendações finais {#-recomendações-finais}
 
-- As políticas devem ser **publicadas e geridas centralmente** no repositório de políticas técnicas da organização.  
-- Devem estar **integradas nos pipelines CI/CD** como mecanismos automáticos de conformidade (*policy enforcement*).  
-- A sua aplicação deve ser **avaliada nos checklists de revisão por projeto** do capítulo e em auditorias de segurança.  
-- Recomenda-se alinhamento contínuo com **benchmarks CIS/ENISA** e com práticas dos *cloud providers*.  
-- A conformidade com estas políticas é **critério formal de maturidade** em segurança de infraestrutura e DevSecOps.
+- As políticas devem ser publicadas e geridas centralmente no repositório de políticas técnicas da organização.  
+- Devem estar integradas nos pipelines CI/CD como mecanismos automáticos de conformidade (*policy enforcement*).  
+- A sua aplicação deve ser avaliada nos checklists de revisão por projeto do capítulo e em auditorias de segurança.  
+- Recomenda-se alinhamento contínuo com benchmarks CIS/ENISA e com práticas dos *cloud providers*.  
+- A conformidade com estas políticas é critério formal de maturidade em segurança de infraestrutura e DevSecOps.
 
 > 📁 As políticas referidas estão publicadas na secção «Políticas Organizacionais» do Manual e servem de base à versão adaptada por cada organização.

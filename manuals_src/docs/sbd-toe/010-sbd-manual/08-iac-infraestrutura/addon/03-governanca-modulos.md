@@ -9,20 +9,20 @@ tags: [governação, módulos, iac, reutilização, segurança, supply-chain, ra
 
 # 🛡️ Governação de Módulos Reutilizáveis em IaC
 
-## 🌟 Objetivo {#-objetivo}
+## 🎯 Objetivo {#-objetivo}
 
-Assegurar que **todos os módulos reutilizados em projetos de Infraestrutura como Código (IaC)** - internos ou externos - são tratados como **componentes de supply chain**, sujeitos a governação formal, validação contínua e evidência auditável.
+Assegurar que todos os módulos reutilizados em projetos de Infraestrutura como Código (IaC) - internos ou externos - são tratados como componentes de supply chain, sujeitos a governação formal, validação contínua e evidência auditável.
 
 Em concreto, este ficheiro estabelece como garantir que os módulos são:
 
-* provenientes de **fontes confiáveis e identificáveis**;
+* provenientes de fontes confiáveis e identificáveis;
 * **versionados, imutáveis e determinísticos**;
 * **validados antes da reutilização**;
 * **aprovados explicitamente** para uso por ambiente;
 * **rastreáveis** ao longo do ciclo de vida;
-* resistentes a riscos introduzidos por **automação e ferramentas assistidas**.
+* resistentes a riscos introduzidos por automação e ferramentas assistidas.
 
-> A reutilização sem governação formal de módulos representa um **risco sistémico de supply chain**: uma única má prática pode propagar-se transversalmente por múltiplos projetos e ambientes.
+> A reutilização sem governação formal de módulos representa um risco sistémico de supply chain: uma única má prática pode propagar-se transversalmente por múltiplos projetos e ambientes.
 
 ---
 
@@ -35,21 +35,21 @@ Independentemente de serem:
 * gerados automaticamente,
 * sugeridos por templates ou ferramentas assistidas,
 
-👉 **todo o módulo deve ser tratado como código não confiável por origem**.
+todo o módulo deve ser tratado como código não confiável por origem.
 
 Consequentemente:
 
 * nenhum módulo pode ser consumido sem validação prévia;
 * a confiança não é implícita (nem pelo autor, nem pela ferramenta);
-* a decisão de reutilização deve ser **explícita, rastreável e evidenciada**.
+* a decisão de reutilização deve ser explícita, rastreável e evidenciada.
 
-Este princípio alinha a governação de módulos IaC com práticas modernas de **segurança da cadeia de fornecimento de software**.
+Este princípio alinha a governação de módulos IaC com práticas modernas de segurança da cadeia de fornecimento de software.
 
 ---
 
 ## 📌 O que deve ser feito (prescrição mínima) {#-o-que-deve-ser-feito-prescrição-mínima}
 
-A organização **deve garantir**, no mínimo:
+A organização deve garantir, no mínimo:
 
 1. Registo formal de módulos internos com:
 
@@ -57,8 +57,8 @@ A organização **deve garantir**, no mínimo:
    * responsável (*owner*),
    * versão,
    * estado de aprovação;
-2. Validação de **proveniência e integridade** de módulos externos antes da adoção;
-3. Definição de **fontes confiáveis (allowlist)** e bloqueio de origens não autorizadas;
+2. Validação de proveniência e integridade de módulos externos antes da adoção;
+3. Definição de fontes confiáveis (allowlist) e bloqueio de origens não autorizadas;
 4. Controlo rigoroso de versões, evitando referências flutuantes (`main`, `latest`, ranges abertos);
 5. Documentação mínima obrigatória por módulo (inputs, outputs, dependências, efeitos);
 6. Validação automática de módulos internos antes de publicação;
@@ -90,13 +90,13 @@ Quando módulos são:
 * alterados em massa,
 * sugeridos por ferramentas assistidas,
 
-devem aplicar-se **regras reforçadas**:
+devem aplicar-se regras reforçadas:
 
 * validação semântica do impacto do módulo (recursos, permissões, exposição);
 * revisão humana obrigatória antes de aprovação (a publicação de uma versão de um módulo partilhado é classe sensível e fica em apetite AP1 em qualquer caso, [«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis));
 * evidência explícita de decisão (quem aprovou, porquê, para que ambientes).
 
-> Este controlo evita que **erros sistemáticos ou defaults inseguros** se propaguem automaticamente.
+> Este controlo evita que erros sistemáticos ou defaults inseguros se propaguem automaticamente.
 
 ---
 
@@ -183,4 +183,4 @@ ALLOW_MODULE_SOURCES = [
 
 ---
 
-> 📌 A governação de módulos é um **controlo estrutural de supply chain** em IaC. Sem validação, aprovação e evidência explícitas, a reutilização transforma-se num **multiplicador de risco**.
+> 📌 A governação de módulos é um controlo estrutural de supply chain em IaC. Sem validação, aprovação e evidência explícitas, a reutilização multiplica o risco.

@@ -12,17 +12,17 @@ tags: [kpi, metricas, IAC, infraestrutura, policy-as-code, drift, opa, sentinel,
 
 ## Âmbito e propósito {#âmbito-e-propósito}
 
-Os indicadores deste domínio avaliam a **segurança da infraestrutura definida como código**: a cobertura de policy-as-code, a detecção e resolução de drift de configuração, a ausência de segredos em repositórios de IaC, e a proporção de infraestrutura gerida declarativamente vs provisionada manualmente.
+Os indicadores deste domínio avaliam a segurança da infraestrutura definida como código: a cobertura de policy-as-code, a detecção e resolução de drift de configuração, a ausência de segredos em repositórios de IaC, e a proporção de infraestrutura gerida declarativamente vs provisionada manualmente.
 
 IaC inverte o problema clássico de segurança de infraestrutura: em vez de auditar estados de sistemas em produção, audita-se o código que os define. Este deslocamento para a esquerda só tem valor se a policy enforcement for efectiva e o drift for detectado e resolvido rapidamente. Infraestrutura manual residual em sistemas críticos é uma lacuna de controlo, não uma excepção operacional.
 
-Os indicadores IAC alimentam as dimensões transversais **T-01 (Cobertura de controlos)** e **T-02 (Saúde de excepções)**.
+Os indicadores IAC alimentam as dimensões transversais T-01 (Cobertura de controlos) e T-02 (Saúde de excepções).
 
 ---
 
 ## Denominador e fundação de portfólio {#denominador-e-fundação-de-portfólio}
 
-Os indicadores deste domínio usam como denominador **F-02 - aplicações com classificação de risco formal** (Cap. 01, CLA-K01). As percentagens são interpretáveis apenas em relação ao conjunto de aplicações classificadas ao nível de risco relevante - não ao portfólio total ou a subconjuntos ad-hoc.
+Os indicadores deste domínio usam como denominador F-02 - aplicações com classificação de risco formal (Cap. 01, CLA-K01). As percentagens são interpretáveis apenas em relação ao conjunto de aplicações classificadas ao nível de risco relevante - não ao portfólio total ou a subconjuntos ad-hoc.
 
 Ver `kpis-governanca.md` - secção "Fundação de portfólio" - para o funil de adoptabilidade SbD-ToE e a relação entre denominadores.
 

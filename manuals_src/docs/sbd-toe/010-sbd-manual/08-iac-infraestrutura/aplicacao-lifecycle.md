@@ -8,19 +8,16 @@ genia: us-format-normalization
 
 # Aplicação no Ciclo de Vida - Infraestrutura como Código (IaC)
 
-Este documento operacionaliza as práticas prescritas para **Infraestrutura como Código (IaC)**.  
-Enquanto o `intro.md` define o “quê” e o “porquê”, aqui mostramos o “como”: em que fases do ciclo de vida cada requisito se aplica, quem é responsável por executá-lo, como traduzi-lo em user stories reutilizáveis e quais as evidências que asseguram rastreabilidade e auditabilidade.  
-A intenção é clara: transformar prescrições em **ações verificáveis**, com proporcionalidade por risco e rastreabilidade completa.
+Este documento operacionaliza as práticas prescritas para Infraestrutura como Código (IaC). O `intro.md` define o “quê” e o “porquê”; aqui descreve-se o “como”: em que fases do ciclo de vida cada requisito se aplica, quem o executa, como se traduz em user stories reutilizáveis e que evidências asseguram a rastreabilidade e a auditabilidade. O objetivo é que as prescrições se tornem ações verificáveis, proporcionais ao risco e rastreáveis.
 
 :::caution Nota Operacional - IaC como processo automatizado e assistido
-A execução de IaC ocorre tipicamente em pipelines automatizados e, cada vez mais, com **apoio de mecanismos de geração/sugestão de código e configuração** (templates, normalizadores, geradores, assistentes, etc.).  
-Para manter controlo efetivo e auditável, aplicam-se invariantes operacionais:
+A execução de IaC ocorre tipicamente em pipelines automatizados, muitas vezes com apoio de mecanismos de geração ou sugestão de código e configuração (templates, normalizadores, geradores, assistentes, etc.). Para manter o controlo efetivo e auditável, aplicam-se invariantes operacionais:
 
-- **Sugestão não é decisão**: apenas mudanças aprovadas podem chegar a `apply` (gates formais e SoD quando aplicável).
-- **Plausibilidade não é evidência**: a única verdade é o `plan` efetivo (e os artefactos gerados), não a “intenção” descrita no PR.
-- **Determinismo é obrigatório**: versões, providers, módulos, políticas e ambiente de execução devem permitir reprodução do `plan`.
+- **Sugestão e decisão**: apenas mudanças aprovadas podem chegar a `apply` (gates formais e SoD quando aplicável).
+- **Plausibilidade e evidência**: o que conta é o `plan` efetivo (e os artefactos gerados), e não a “intenção” descrita no PR.
+- **Determinismo**: versões, providers, módulos, políticas e ambiente de execução devem permitir reprodução do `plan`.
 - **Minimização de contexto**: planos, logs, diffs e integrações externas não devem expor segredos nem topologia sensível.
-- **Baseline segura deve permanecer íntegra**: mudanças em módulos, providers, políticas ou templates devem reabrir a revisão da postura de hardening antes do próximo `apply`.
+- **Integridade da baseline segura**: mudanças em módulos, providers, políticas ou templates devem reabrir a revisão da postura de hardening antes do próximo `apply`.
 
 As user stories abaixo operacionalizam estes princípios de forma verificável e proporcional ao risco (L1–L3).
 :::
@@ -29,7 +26,7 @@ As user stories abaixo operacionalizam estes princípios de forma verificável e
 
 ## 🧭 Quando aplicar {#-quando-aplicar}
 
-A segurança em IaC deve ser aplicada **desde o planeamento até à operação**, garantindo que qualquer alteração em infraestrutura é controlada, auditável e reversível.
+A segurança em IaC deve ser aplicada desde o planeamento até à operação, garantindo que qualquer alteração em infraestrutura é controlada, auditável e reversível.
 
 | Momento *trigger* | Objetivo de segurança | Papéis principais |
 |------------------|-----------------------|------------------|
@@ -45,7 +42,7 @@ A segurança em IaC deve ser aplicada **desde o planeamento até à operação**
 
 ## 🔁 Regra de integridade do baseline {#-regra-de-integridade-do-baseline}
 
-Em IaC, o objeto a proteger não é apenas o recurso final em cloud ou on-prem. O objeto a proteger é também o **baseline versionado** que define como esse recurso nasce, é validado e pode ser alterado. Por isso, devem ser tratados como eventos de revisão obrigatória:
+Em IaC, além do recurso final em cloud ou on-prem, protege-se o baseline versionado que define como esse recurso nasce, é validado e pode ser alterado. Por isso, devem ser tratados como eventos de revisão obrigatória:
 
 - alteração de módulos, templates ou providers;
 - alteração de políticas bloqueantes ou critérios de `plan` / `apply`;
@@ -77,7 +74,7 @@ Quando um destes eventos ocorre, a equipa deve pelo menos:
 
 ## 🧾 User Stories normalizadas {#-user-stories-normalizadas}
 
-Cada prática é expressa como **user story reutilizável**, com critérios verificáveis, artefactos concretos e proporcionalidade por nível de risco (L1–L3).
+Cada prática é expressa como user story reutilizável, com critérios verificáveis, artefactos concretos e proporcionalidade por nível de risco (L1–L3).
 
 ---
 
@@ -88,7 +85,7 @@ O estado de infraestrutura deve estar centralizado, protegido e versionado. Sem 
 
 :::userstory
 **História.**  
-Como **DevOps / SRE**, quero **armazenar o estado em backend remoto com locking e encriptação**, para evitar *drift*, conflitos e perda de integridade.
+Como **DevOps / SRE**, quero armazenar o estado em backend remoto com locking e encriptação, para evitar *drift*, conflitos e perda de integridade.
 
 **Critérios de aceitação (BDD).**
 - **Dado** um projeto IaC novo  
@@ -130,11 +127,11 @@ Como **DevOps / SRE**, quero **armazenar o estado em backend remoto com locking 
 ### US-02 - Segregação de ambientes, tagging e permissões mínimas {#us-02---segregação-de-ambientes-tagging-e-permissões-mínimas}
 
 **Contexto.**  
-Ambientes (dev, staging, prod) devem ser isolados, com tags obrigatórias e permissões restritivas por princípio. O "fail securely" começa aqui: recursos criados sem permissões, apenas adicionadas conforme necessário.
+Ambientes (dev, staging, prod) devem ser isolados, com tags obrigatórias e permissões restritivas por princípio. O princípio "fail securely" aplica-se aqui: os recursos são criados sem permissões, que se acrescentam conforme a necessidade.
 
 :::userstory
 **História.**  
-Como **DevOps / SRE** e **Arquitetos de Software**, quero **ambientes segregados com tagging obrigatório e permissões mínimas por default**, para evitar alterações acidentais e garantir rastreabilidade.
+Como **DevOps / SRE** e **Arquitetos de Software**, quero ambientes segregados com tagging obrigatório e permissões mínimas por default, para evitar alterações acidentais e garantir rastreabilidade.
 
 **Critérios de aceitação (BDD).**
 - **Dado** um novo projeto IaC  
@@ -176,11 +173,11 @@ Estrutura de repositório (`envs/`), código de módulo com `tags` obrigatórias
 ### US-03 - Validações automáticas integradas {#us-03---validações-automáticas-integradas}
 
 **Contexto.**  
-Erros de sintaxe, configurações inseguras e violações de políticas devem ser detetadas **antes** de qualquer aplicação em ambiente real.
+Erros de sintaxe, configurações inseguras e violações de políticas devem ser detetados antes de qualquer aplicação em ambiente real.
 
 :::userstory
 **História.**  
-Como **Developer** e **AppSec Engineer**, quero **validações automáticas obrigatórias no pipeline** (lint, segurança, policies), para bloquear erros e configurações perigosas.
+Como **Developer** e **AppSec Engineer**, quero validações automáticas obrigatórias no pipeline (lint, segurança, policies), para bloquear erros e configurações perigosas.
 
 **Critérios de aceitação (BDD).**
 - **Dado** um commit com IaC  
@@ -226,7 +223,7 @@ Módulos mal mantidos ou não verificados propagam riscos na cadeia de fornecime
 
 :::userstory
 **História.**  
-Como **AppSec Engineer**, **Arquitetos de Software** e **DevOps / SRE**, quero **governança formal de módulos com verificação de origem confiável**, para evitar propagação de má prática e reduzir risco de supply chain.
+Como **AppSec Engineer**, **Arquitetos de Software** e **DevOps / SRE**, quero governança formal de módulos com verificação de origem confiável, para evitar propagação de má prática e reduzir risco de supply chain.
 
 **Critérios de aceitação (BDD).**
 
@@ -291,7 +288,7 @@ Alterações devem ser rastreáveis via Git com convenções formais de commit, 
 
 :::userstory
 **História.**  
-Como **DevOps / SRE** e **GRC / Compliance**, quero **histórico completo de alterações com naming conventions, tags git e releases versionadas**, para suportar rollback e auditoria.
+Como **DevOps / SRE** e **GRC / Compliance**, quero histórico completo de alterações com naming conventions, tags git e releases versionadas, para suportar rollback e auditoria.
 
 **Critérios de aceitação (BDD).**
 - **Dado** uma alteração de infraestrutura  
@@ -338,7 +335,7 @@ A aprovação humana de cada plan aplica-se no apetite AP1. Com apetite AP2 ou A
 
 :::userstory
 **História.**  
-Como **DevOps / SRE** e **AppSec Engineer**, quero **aprovação formal de `terraform plan` em PR antes de `apply`**, para validar impacto e associar a change control.
+Como **DevOps / SRE** e **AppSec Engineer**, quero aprovação formal de `terraform plan` em PR antes de `apply`, para validar impacto e associar a change control.
 
 **Critérios de aceitação (BDD).**
 - **Dado** um PR com mudança de IaC  
@@ -384,7 +381,7 @@ Deve haver mapeamento claro entre alterações em ficheiros IaC, recursos criado
 
 :::userstory
 **História.**  
-Como **GRC / Compliance** e **Auditores Internos**, quero **mapeamento documentado de ficheiro IaC → recurso → ambiente**, para validar impacto e rastreabilidade.
+Como **GRC / Compliance** e **Auditores Internos**, quero mapeamento documentado de ficheiro IaC → recurso → ambiente, para validar impacto e rastreabilidade.
 
 **Critérios de aceitação (BDD).**
 - **Dado** um recurso em produção  
@@ -430,7 +427,7 @@ Políticas de segurança devem ser aplicadas automaticamente no pipeline, sem de
 
 :::userstory
 **História.**  
-Como **AppSec Engineer** e **DevOps / SRE**, quero **enforcement automático de políticas em pipeline** (bloqueio de permissões amplas, ausência de tags, etc.), para aplicar conformidade sistemática.
+Como **AppSec Engineer** e **DevOps / SRE**, quero enforcement automático de políticas em pipeline (bloqueio de permissões amplas, ausência de tags, etc.), para aplicar conformidade sistemática.
 
 **Critérios de aceitação (BDD).**
 - **Dado** um recurso com permissões amplas (ex: `s3:*`)  
@@ -472,7 +469,7 @@ Regras de política em repositório (as dos scanners; em L3, as políticas próp
 ### US-09 - Assinatura e Proveniência de artefactos IaC {#us-09---assinatura-e-proveniência-de-artefactos-iac}
 
 **Contexto.**  
-Sem proveniência verificável, *plans* e *applies* podem ser adulterados. A integridade do `plan` deve ser verificada **antes da promoção**: por hash em L2 (`IAC-010`), por assinatura e **attestation** em L3 (Política 22 §6).
+Sem proveniência verificável, *plans* e *applies* podem ser adulterados. A integridade do `plan` deve ser verificada antes da promoção: por hash em L2 (`IAC-010`), por assinatura e attestation em L3 (Política 22 §6).
 
 :::userstory
 **História.**  
@@ -514,20 +511,18 @@ Ficheiros de assinatura; `attestation.json`; *logs* de *gate*; trilha de aprova�
 | Deploy / Operação | Promoção para `prod` avaliada pelo gate | DevOps / SRE + AppSec Engineer | Rejeição, antes da promoção, de `plan`/`apply` sem integridade confirmada (L2) ou sem assinatura válida e attestation (L3) |
 | Deploy / Operação | `apply` de um `plan` gerado para outro ambiente, ou sem integridade confirmada | DevOps / SRE + AppSec Engineer | Em L2/L3: rejeição pelo gate antes do `apply` |
 
-> **Padrão Comum:** Assinatura e verificação de proveniência ocorrem em **múltiplos contextos** (CI/CD, IaC, imagens, deploy).
-> Este US foca o contexto de **módulos e *plans* de IaC**; ver também **Cap 07-US-06** (CI/CD),
-> **Cap 09-US-03** (imagens), **Cap 11-US-01** (deploy). Todos aplicam o **mesmo princípio** (sign → validate → use).
+> **Padrão Comum:** A assinatura e a verificação de proveniência ocorrem em vários contextos (CI/CD, IaC, imagens, deploy). Esta história trata dos módulos e *plans* de IaC; ver também a Cap 07-US-06 (CI/CD), a Cap 09-US-03 (imagens) e a Cap 11-US-01 (deploy). Todas aplicam o mesmo princípio (sign → validate → use).
 
 ---
 
 ### US-10 - Gestão de segredos e identidades para IaC {#us-10---gestão-de-segredos-e-identidades-para-iac}
 
 **Contexto.**  
-Chaves estáticas em *providers* ou *runners* representam risco elevado. Preferir **OIDC / workload identity**, *scopes* mínimos e **TTL curto**.
+Chaves estáticas em *providers* ou *runners* representam risco elevado. Deve preferir-se OIDC / workload identity, *scopes* mínimos e TTL curto.
 
 :::userstory
 **História.**  
-Como **DevOps / SRE** e **AppSec Engineer**, quero **emitir credenciais temporárias via OIDC/workload identity** com **permissões mínimas**, para eliminar chaves long-lived e reduzir abuso.
+Como **DevOps / SRE** e **AppSec Engineer**, quero emitir credenciais temporárias via OIDC/workload identity com permissões mínimas, para eliminar chaves long-lived e reduzir abuso.
 
 **Critérios de aceitação (BDD).**
 - **Dado** um *commit* ou *pipeline* de IaC  
@@ -569,11 +564,11 @@ Política de segredos; configuração OIDC; *logs* de emissão/expiração.
 ### US-11 - Deteção e correção de *drift* {#us-11---deteção-e-correção-de-drift}
 
 **Contexto.**  
-Mudanças manuais no *runtime* criam **desalinhamento** (*drift*) com o IaC. É necessário **auditar** e **corrigir** de forma controlada.
+Mudanças manuais no *runtime* criam desalinhamento (*drift*) com o IaC, que tem de ser auditado e corrigido de forma controlada.
 
 :::userstory
 **História.**  
-Como **AppSec Engineer** e **DevOps / SRE**, quero **auditorias periódicas de *drift*** e **correção controlada**, para manter coerência entre IaC e infraestrutura.
+Como **AppSec Engineer** e **DevOps / SRE**, quero **auditorias periódicas de *drift* e correção controlada**, para manter coerência entre IaC e infraestrutura.
 
 **Critérios de aceitação (BDD).**
 - **Dado** o ciclo agendado (mensal em L1, quinzenal em L2, semanal em L3; Política 21 §8)  
@@ -610,11 +605,11 @@ Relatórios de *drift*; PRs de correção; aprovações.
 ### US-12 - *Rollback* e salvaguarda de *destroy* {#us-12---rollback-e-salvaguarda-de-destroy}
 
 **Contexto.**  
-Falhas de *apply* e *destroy* acidentais têm impacto elevado. É necessária **estratégia de *rollback*** e *guardrails*.
+Falhas de *apply* e *destroy* acidentais têm impacto elevado, e por isso são necessários uma estratégia de *rollback* e *guardrails*.
 
 :::userstory
 **História.**  
-Como **DevOps / SRE**, quero **pontos de restauração**, **confirmações explícitas** para *destroy* e **procedimento de *rollback***, para reduzir *downtime* e evitar perda de dados.
+Como **DevOps / SRE**, quero pontos de restauração, confirmações explícitas para *destroy* e **procedimento de *rollback***, para reduzir *downtime* e evitar perda de dados.
 
 **Critérios de aceitação (BDD).**
 - **Dado** um *apply* falhado  
@@ -651,11 +646,11 @@ Procedimento `rollback.md`; *snapshots*; *logs* de confirmação dupla.
 ### US-13 - Janela de mudança e aprovações por papel {#us-13---janela-de-mudança-e-aprovações-por-papel}
 
 **Contexto.**  
-Alterações em ambientes críticos exigem **janela de mudança** e **aprovação multinível**.
+Alterações em ambientes críticos exigem janela de mudança e aprovação multinível.
 
 :::userstory
 **História.**  
-Como **GRC / Compliance**, **AppSec Engineer** e **Auditores Internos**, quero **janelas de mudança definidas** e **aprovações por papel** antes do *apply* em `prod`, para reduzir risco operacional.
+Como **GRC / Compliance**, **AppSec Engineer** e **Auditores Internos**, quero janelas de mudança definidas e aprovações por papel antes do *apply* em `prod`, para reduzir risco operacional.
 
 **Critérios de aceitação (BDD).**
 - **Dado** uma alteração a `prod`  
@@ -691,11 +686,11 @@ Calendário de mudança; registos de aprovação; *logs* de *apply*.
 ### US-14 - Exceções formais em IaC {#us-14---exceções-formais-em-iac}
 
 **Contexto.**  
-Nem todas as políticas podem ser cumpridas em todas as circunstâncias. Exceções devem ser **temporárias**, **justificadas** e com **compensações** (addon/09).
+Nem todas as políticas podem ser cumpridas em todas as circunstâncias. As exceções devem ser temporárias, justificadas e com compensações (addon/09).
 
 :::userstory
 **História.**  
-Como **GRC / Compliance** e **AppSec Engineer**, quero **exceções registadas** com **prazo** e **contramedidas**, para evitar dívida estrutural.
+Como **GRC / Compliance** e **AppSec Engineer**, quero exceções registadas com prazo e contramedidas, para evitar dívida estrutural.
 
 **Critérios de aceitação (BDD).**
 - **Dado** um pedido de exceção  
@@ -743,12 +738,12 @@ Especificidades: [Exceções em IaC](/sbd-toe/sbd-manual/iac-infraestrutura/addo
 ### US-15 - Separação de funções (SoD) e controlo de execução de `apply` {#us-15---separação-de-funções-sod-e-controlo-de-execução-de-apply}
 
 **Contexto.**  
-Em IaC, `apply` é a ação de maior impacto: cria, altera ou destrói recursos reais. Para reduzir risco operacional e evitar abuso (incluindo por automatismos), é necessário aplicar **separação de funções** e controlo explícito de quem pode executar.  
+Em IaC, `apply` é a ação de maior impacto: cria, altera ou destrói recursos reais. Para reduzir risco operacional e evitar abuso (incluindo por automatismos), é necessário aplicar separação de funções e controlo explícito de quem pode executar.  
 Com apetite AP2 ou AP3 declarado, a aprovação pode ser a das regras de política como código ao abrigo das quais o pipeline aplica (Política 22 §2); a separação mantém-se: quem aprova as regras não é o autor nem o executor, e um agente nunca aprova ([«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-invariantes)).
 
 :::userstory
 **História.**  
-Como **GRC / Compliance** e **DevOps / SRE**, quero **impor separação de funções e controlo de execução de `apply`**, para garantir que nenhuma alteração chega a ambientes críticos sem aprovação e rastreabilidade.
+Como **GRC / Compliance** e **DevOps / SRE**, quero impor separação de funções e controlo de execução de `apply`, para garantir que nenhuma alteração chega a ambientes críticos sem aprovação e rastreabilidade.
 
 **Critérios de aceitação (BDD).**
 - **Dado** um `apply` para ambiente `prod` numa aplicação L2/L3  
@@ -794,7 +789,7 @@ Planos, logs de pipeline, outputs e diffs podem revelar segredos e informação 
 
 :::userstory
 **História.**  
-Como **AppSec Engineer** e **DevOps / SRE**, quero **impor minimização de contexto e redaction automática de informação sensível** em artefactos e logs de IaC, para reduzir risco de exfiltração e exposição involuntária.
+Como **AppSec Engineer** e **DevOps / SRE**, quero impor minimização de contexto e redaction automática de informação sensível em artefactos e logs de IaC, para reduzir risco de exfiltração e exposição involuntária.
 
 **Critérios de aceitação (BDD).**
 - **Dado** um `plan` e logs de pipeline  
@@ -840,7 +835,7 @@ Sem determinismo, o `plan` pode variar consoante versões de provider, módulos,
 
 :::userstory
 **História.**  
-Como **DevOps / SRE** e **AppSec Engineer**, quero **garantir determinismo e reprodutibilidade do `plan`**, para que cada alteração possa ser reproduzida, auditada e analisada retrospetivamente.
+Como **DevOps / SRE** e **AppSec Engineer**, quero garantir determinismo e reprodutibilidade do `plan`, para que cada alteração possa ser reproduzida, auditada e analisada retrospetivamente.
 
 **Critérios de aceitação (BDD).**
 - **Dado** um repositório IaC  
@@ -885,7 +880,7 @@ Lockfiles, manifests de versões, logs de execução, registo de diffs justifica
 
 :::userstory
 **História.**   
-Como **DevOps / SRE** e **AppSec Engineer**, quero **garantir que todo o `apply` ocorre exclusivamente no pipeline autorizado, com bloqueio técnico de execução local/manual**, para que nenhuma alteração chegue a ambientes reais sem passar por validações, enforcement e aprovação rastreável.  
+Como **DevOps / SRE** e **AppSec Engineer**, quero garantir que todo o `apply` ocorre exclusivamente no pipeline autorizado, com bloqueio técnico de execução local/manual, para que nenhuma alteração chegue a ambientes reais sem passar por validações, enforcement e aprovação rastreável.  
 
 **Critérios de aceitação (BDD).**  
 - **Dado** as credenciais/identidade de execução do provider  
@@ -927,11 +922,11 @@ Como **DevOps / SRE** e **AppSec Engineer**, quero **garantir que todo o `apply`
 
 ### US-19 - Reabertura da revisão de hardening por integridade do baseline {#us-19---reabertura-da-revisão-de-hardening-por-integridade-do-baseline}
 
-**Contexto.** Uma alteração ao que define a baseline reabre a revisão da postura de segurança antes do próximo `apply`. Em IaC o objeto a proteger não é só o recurso final, mas o **baseline versionado** que define como esse recurso nasce e pode mudar. Quando um módulo, provider, política bloqueante ou template é alterado — ou quando o *drift detection* revela divergência — a postura de hardening aprovada pode ter sido erodida silenciosamente sem que qualquer validação por recurso o detete. A prescrição vive no princípio "Integridade do baseline" (addon/04), na Nota Operacional e na "Regra de integridade do baseline" do próprio lifecycle, e no intro ("qualquer desvio material deve ser bloqueado, revisto ou explicitamente aceite"). Falta uma US que torne a reabertura desta revisão um evento operacional com gate, owner e registo.  
+**Contexto.** Uma alteração ao que define a baseline reabre a revisão da postura de segurança antes do próximo `apply`. Em IaC o objeto a proteger não é só o recurso final, mas o baseline versionado que define como esse recurso nasce e pode mudar. Quando um módulo, provider, política bloqueante ou template é alterado — ou quando o *drift detection* revela divergência — a postura de hardening aprovada pode ter sido erodida silenciosamente sem que qualquer validação por recurso o detete. A prescrição vive no princípio "Integridade do baseline" (addon/04), na Nota Operacional e na "Regra de integridade do baseline" do próprio lifecycle, e no intro ("qualquer desvio material deve ser bloqueado, revisto ou explicitamente aceite"). Falta uma US que torne a reabertura desta revisão um evento operacional com gate, owner e registo.  
 
 :::userstory
 **História.**   
-Como **AppSec Engineer** e **DevOps / SRE**, quero **tratar a alteração de módulos, providers, políticas ou templates (e o drift confirmado) como evento que reabre obrigatoriamente a revisão de hardening antes do próximo `apply`**, para impedir erosão silenciosa do baseline aprovado.  
+Como **AppSec Engineer** e **DevOps / SRE**, quero tratar a alteração de módulos, providers, políticas ou templates (e o drift confirmado) como evento que reabre obrigatoriamente a revisão de hardening antes do próximo `apply`, para impedir erosão silenciosa do baseline aprovado.  
 
 **Critérios de aceitação (BDD).**  
 - **Dado** um PR que altera módulo, provider, política bloqueante ou template base  
@@ -1063,8 +1058,7 @@ O princípio de **desacoplamento** previne dependências circulares ou implícit
 
 ## 📦 Artefactos & Evidências Esperadas {#-artefactos--evidências-esperadas}
 
-Cada prática deixa uma pegada objetiva.  
-Sem evidência, não há conformidade. A tabela abaixo resume os outputs esperados.
+Cada prática deixa evidência objetiva, que é a base da conformidade. A tabela abaixo resume os outputs esperados.
 
 | Artefacto/Evidência | Origem / US | Observações |
 |---|---|---|
@@ -1099,8 +1093,7 @@ Sem evidência, não há conformidade. A tabela abaixo resume os outputs esperad
 
 ## ⚖️ Matriz de proporcionalidade L1–L3 {#️-matriz-de-proporcionalidade-l1l3}
 
-Nem todas as aplicações exigem o mesmo rigor.  
-A proporcionalidade permite equilibrar custo, risco e controlo.
+A proporcionalidade equilibra custo, risco e controlo de acordo com o nível de cada aplicação.
 
 | Prática | L1 (baixo) | L2 (médio) | L3 (alto/crítico) |
 |---|---|---|---|
@@ -1126,16 +1119,13 @@ A proporcionalidade permite equilibrar custo, risco e controlo.
 
 ---
 
-## 🏁 Recomendações finais {#-recomendações-finais}
+## 📌 Recomendações finais {#-recomendações-finais}
 
-A segurança de IaC deve ser entendida como **disciplina contínua**.  
-Não basta aplicar controlos isolados: é preciso garantir que todos se reforçam mutuamente, formando uma rede de confiança.
+A segurança de IaC é uma disciplina contínua, em que os controlos se reforçam uns aos outros:
 
-- **Padronizar backends e providers** para reduzir drift.  
-- **Adotar policy-as-code** como prática central, versionada e testada.  
-- **Assinar artefactos** e aplicar proveniência como gates obrigatórios em ambientes críticos.  
-- **Automatizar o ciclo plan→review→apply** em pipelines com aprovação formal.  
-- **Medir conformidade** com métricas (drift, bloqueios, exceções) e reportar por L1–L3.  
-- **Rever exceções periodicamente**, garantindo que não se eternizam como riscos ocultos.
-
-Em síntese, **IaC é software** - e deve ser tratado com o mesmo rigor, visibilidade e proporcionalidade que qualquer outra peça crítica do ciclo de vida.
+- Padronizar backends e providers para reduzir drift.  
+- Adotar policy-as-code, versionada e testada.  
+- Assinar artefactos e aplicar proveniência como gates obrigatórios em ambientes críticos.  
+- Automatizar o ciclo plan→review→apply em pipelines com aprovação formal.  
+- Medir a conformidade com métricas (drift, bloqueios, exceções) e reportar por L1–L3.  
+- Rever as exceções periodicamente, para que não se eternizem como riscos ocultos.

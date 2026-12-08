@@ -9,7 +9,7 @@ tags: [tipo:anexo, grupo:avancado, tema:iac, maturidade, reforço]
 
 # Recomendações Avançadas para IaC Seguro
 
-Este anexo apresenta **práticas reforçadas** para segurança em projetos de **Infraestrutura como Código (IaC)**. As recomendações aqui descritas **não são obrigatórias**, mas devem ser consideradas em:
+Este anexo apresenta práticas reforçadas para segurança em projetos de Infraestrutura como Código (IaC). As recomendações aqui descritas são facultativas e devem ser consideradas em:
 
 * Organizações com elevada maturidade de segurança;
 * Ambientes regulados ou com requisitos de certificação;
@@ -98,8 +98,8 @@ Este anexo apresenta **práticas reforçadas** para segurança em projetos de **
 
 ## ✅ Conclusão {#-conclusão}
 
-Estas recomendações **não são obrigatórias**, mas constituem **reforços valiosos para equipas com maturidade elevada** ou que operam em contextos regulados.
+Estas recomendações são facultativas e reforçam a segurança de equipas com maturidade elevada ou que operam em contextos regulados.
 
-> 📌 A sua aplicação reforça diretamente os domínios **Design & Development**, **Build & Test** e **Operate & Monitor** do OWASP DSOMM, permitindo atingir **maturidade de nível 3** em práticas de segurança aplicadas a IaC.
+> 📌 A sua aplicação reforça diretamente os domínios Design & Development, Build & Test e Operate & Monitor do OWASP DSOMM, permitindo atingir maturidade de nível 3 em práticas de segurança aplicadas a IaC.
 
-Para aplicações com classificacão de risco **L3**, recomenda-se considerar um subconjunto destas práticas como baseline obrigatória.
+Para aplicações com classificação de risco L3, recomenda-se considerar um subconjunto destas práticas como baseline obrigatória.

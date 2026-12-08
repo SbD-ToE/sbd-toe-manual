@@ -10,13 +10,13 @@ tags: [checklist, validação, revisão, iac, infraestrutura como código, contr
 
 # Checklist de Revisão Periódica de Práticas de IaC
 
-Este checklist aplica-se a todos os projetos de **Infraestrutura como Código (IaC)** desenvolvidos ou mantidos internamente. Serve como instrumento de verificação binária e auditável da **adoção prática das prescrições do Capítulo 08**, permitindo:
+Este checklist aplica-se a todos os projetos de Infraestrutura como Código (IaC) desenvolvidos ou mantidos internamente. Serve como instrumento de verificação binária e auditável da adoção prática das prescrições do Capítulo 08, permitindo:
 
 * Controlo objetivo da aplicação dos requisitos `IAC-001` a `IAC-013`;
 * Integração com processos de PR, release, auditoria e onboarding;
 * Geração de indicadores operacionais e de conformidade.
 
-> 🗓️ **Recomenda-se revisão a cada nova release, PR relevante ou alteração em ambiente crítico.**
+> 🗓️ Recomenda-se revisão a cada nova release, PR relevante ou alteração em ambiente crítico.
 
 ---
 
@@ -46,7 +46,7 @@ Este checklist aplica-se a todos os projetos de **Infraestrutura como Código (I
 
 * Este checklist pode ser aplicado manualmente (ex: revisão de PR) ou integrado no CI/CD como gate.
 * Pode ser usado em revisões formais de arquitetura, releases ou onboarding de novos repositórios.
-* Cada item deve ser validado com **evidência objetiva**:
+* Cada item deve ser validado com evidência objetiva:
 
   * Ficheiros `backend.tf`, logs de `tfsec`, screenshots de CI, hashes em releases, etc.
 
@@ -56,8 +56,8 @@ Este checklist aplica-se a todos os projetos de **Infraestrutura como Código (I
 
 ## 📊 Conformidade e KPI {#-conformidade-e-kpi}
 
-* A validação deste checklist permite declarar **conformidade com o Capítulo 08 - Infraestrutura como Código**.
-* A contagem de itens verificados pode ser usada para **KPIs operacionais de adoção e maturidade**.
+* A validação deste checklist permite declarar conformidade com o Capítulo 08 - Infraestrutura como Código.
+* A contagem de itens verificados pode ser usada para KPIs operacionais de adoção e maturidade.
 * Pode ser incluído como evidência em auditorias, processos de exceção ou gates de release.
 
-> 📌 Este mecanismo está alinhado com o modelo de **controlo contínuo e rastreabilidade** definido no SbD-ToE.
+> 📌 Este mecanismo está alinhado com o modelo de controlo contínuo e rastreabilidade definido no SbD-ToE.

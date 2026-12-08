@@ -34,23 +34,29 @@ git diff --name-only origin/main...HEAD
 ### 2. Mapear ficheiros → capítulos {#2-mapear-ficheiros--capítulos}
 
 ```
-map_sbd_toe_review_scope({"changed_files": [
-  "src/auth/login.ts",
-  "src/middleware/audit.ts",
-  "config/prod.yaml"
-]})
+map_sbd_toe_review_scope({
+  "changedFiles": ["src/auth/login.ts", "src/middleware/audit.ts", "config/prod.yaml"],
+  "riskLevel": "L2"
+})
 ```
 
 **Output esperado** (forma):
 ```json
 {
-  "bundles": [
-    {"chapter": "06-desenvolvimento-seguro", "reason": "..."},
-    {"chapter": "12-monitorizacao-operacoes", "reason": "..."},
-    {"chapter": "08-iac-infraestrutura", "reason": "..."}
+  "bundlesToReview": [
+    {"chapterId": "01-classificacao-aplicacoes", "category": "foundation", "reason": "...", "expectedEvidence": ["..."]},
+    {"chapterId": "02-requisitos-seguranca", "category": "foundation", "reason": "...", "expectedEvidence": ["..."]},
+    {"chapterId": "06-desenvolvimento-seguro", "reason": "...", "expectedEvidence": ["..."]},
+    {"chapterId": "10-testes-seguranca", "reason": "...", "expectedEvidence": ["..."]}
+  ],
+  "pathMapping": [
+    {"pattern": "src/**", "matchedFiles": ["src/auth/login.ts", "src/middleware/audit.ts"], "bundles": ["02-requisitos-seguranca", "06-desenvolvimento-seguro", "10-testes-seguranca"]},
+    {"pattern": "Guardrail (path não mapeado)", "matchedFiles": ["config/prod.yaml"], "bundles": ["01-classificacao-aplicacoes", "02-requisitos-seguranca"]}
   ]
 }
 ```
+
+Um caminho que a tabela publicada não mapeia não é ignorado: cai na guarda dos capítulos fundacionais, e `pathMapping` diz qual foi o caso de cada ficheiro.
 
 ### 3. Listar controlos activos por *concern* {#3-listar-controlos-activos-por-concern}
 
@@ -61,7 +67,7 @@ consult_security_requirements({"risk_level": "L2", "concerns": ["auth", "logging
 Devolve `controls[]` filtrados — usar **apenas estes IDs** no relatório.
 
 :::tip Alternativa declarativa
-Em vez de inferir os *concerns* à mão, a lista de ficheiros alterados pode ser declarada diretamente em `changed_files` de [`select_sbd_toe_requirements`](../05-tools-reference.md), que ativa os capítulos pela tabela publicada. Para fechar a auditoria com a evidência esperada, `get_sbd_toe_verification_matrix(requirement_ids)` devolve, para os requisitos selecionados, o método de validação e a evidência esperada.
+Em vez de inferir os *concerns* à mão, a lista de ficheiros alterados pode ser declarada diretamente em `changed_files` de [`select_sbd_toe_requirements`](../05-tools-reference.md), que ativa os capítulos pela tabela publicada. Para fechar a auditoria com a evidência esperada, ver a [matriz de verificação](#matriz-de-verificacao).
 :::
 
 ### 4. Cruzar diff ↔ controlos {#4-cruzar-diff--controlos}
@@ -89,6 +95,21 @@ Estrutura obrigatória:
 ### ...
 ```
 
+## Matriz de verificação {#matriz-de-verificacao}
+
+Para cada requisito em jogo, a matriz de verificação diz como se prova e que evidência se espera. Serve a auditoria do PR, para saber o que procurar nos testes e nos registos, e serve o plano de testes antes do código, como no [sprint com agentes](./sprint-com-agentes#plano-testes).
+
+```
+get_sbd_toe_verification_matrix({
+  "risk_level": "L2",
+  "requirement_ids": ["ACC-005", "ERR-003", "LOG-002"]
+})
+```
+
+Cada linha de `rows` traz o requisito, o padrão de evidência (`evidence_pattern_id`), o controlo a que se liga, o método de validação (`validation_method`) e a evidência esperada (`expected_evidence`). Para o `ACC-005`, o método é testar os *endpoints* sem autenticação e sem autorização e confirmar a rejeição com o código adequado, e a evidência esperada é o registo da rejeição e os testes automatizados dos *endpoints*.
+
+O servidor não preenche uma lacuna com um método inventado. Um identificador que não conhece vem em `unknown_requirement_ids`, e os requisitos sem padrão de evidência publicado são contados em `coverage_gaps.requirements_without_evidence_pattern`, com uma amostra. Sem `requirement_ids`, a matriz cobre todos os requisitos do nível e é paginada com `offset` e `limit`.
+
 ## Disciplina de output {#disciplina-de-output}
 
 - **Citar `CTRL-*` exactos**, nunca aproximações textuais.
@@ -111,7 +132,7 @@ tools: Bash, Read, Grep, Glob, mcp__sbd-toe__*
 
 1. Identifica risk_level (procura em CLAUDE.md, AGENTS.md ou pergunta).
 2. Lista ficheiros alterados: `git diff --name-only origin/main...HEAD`.
-3. Chama map_sbd_toe_review_scope com a lista.
+3. Chama map_sbd_toe_review_scope com changedFiles (a lista) e riskLevel.
 4. Para cada chapter devolvido, infere os concerns aplicáveis (ex.: cap. 06 → desenvolvimento; auth/logging se o código toca login/audit).
 5. Chama consult_security_requirements(risk_level, concerns).
 6. Para cada CTRL-* devolvido, examina os hunks relevantes (Read + Grep).
@@ -129,4 +150,5 @@ tools: Bash, Read, Grep, Glob, mcp__sbd-toe__*
 ## Relacionado {#relacionado}
 
 - [Codegen grounded](./codegen-grounded) — o reverso: gerar código já cumprindo controlos.
+- [Um sprint com agentes](./sprint-com-agentes): a matriz usada no plano de testes, antes do código.
 - [`map_sbd_toe_review_scope`](../05-tools-reference.md) na referência.

@@ -12,16 +12,16 @@ tags:
 translation:
   source_locale: pt
   source_path: 020-assets/mcp/01-intro.md
-  source_sha256: 859275c6675e7e43dbe05511cc41601d8bdc25d44426b8c6c542af513c158ffc
-  source_commit: d394b0928bbec912dd0391bedb6cc4f403b46015
-  target_sha256: 5e3e8e735f8d8ae75ccd17c7f5a3ebe003f5bd4d304ba3317e0504f535b96e76
+  source_sha256: 7711e6dff3fd33c242bff7390536b3dd9adb0187a9c32e622fdb732322093c70
+  source_commit: a68e9267425db2a7d83a2baea7d7cb3171cad7f9
+  target_sha256: 6f6838390c9a3d69468d885cab36cf37c707284b5bb00efd7f4abf28ea4f154f
   engine: claude-opus-5-5
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
+  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [appsec_core, chapter_role, cycle_iteration, deterministic, discipline, eu_startups, framework_source_corpus, lifecycle_phase, llm, macro_processo, mcp, mcp_reading_programa, mirror_osf, normative_empirical, open_closed_world, papel_suporte, practitioner_manual, programme_line, requirement_runtime, sbdtoe_sbd, threat, travessia_generica, travessia_relacao, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: fe25ece2cf0c305c63fe86e4af02a96a52aac86c2a5ec15f34941f453e0abc87
-  translated_at: 2026-09-28T09:12:59Z
-  stamped_at: 2026-09-28T09:12:59Z
+  translated_at: 2026-12-07T20:35:25Z
+  stamped_at: 2026-12-07T20:35:25Z
   reviewed_by: null
 ---
 
@@ -160,9 +160,9 @@ No chapter is unlocked by level: all of them apply at every level, and what esca
 
 **Canonical roles** (aliases accepted):
 
-`developer` · `appsec-engineer` · `arquitetos-software` · `devops-sre` · `qa` · `security-champion` · `product-owner` · `scrum-master` · `operacoes` · `grc-compliance` · `gestao-executiva` · `auditores` · `fornecedores-terceiros`
+`developer` · `appsec-engineer` · `arquitetos-software` · `tech-lead` · `devops-sre` · `qa` · `security-champion` · `product-owner` · `scrum-master` · `operacoes` · `grc-compliance` · `gestao-executiva` · `auditores` · `fornecedores-terceiros` · `procurement` · `legal` · `rh-peopleops`
 
-> These are the Manual's **13 canonical roles** ([Roles and Responsibilities](/sbd-toe/sbd-manual/fundamentos/roles-responsabilidades/intro)). The server accepts common *aliases* (e.g. `appsec`→`appsec-engineer`, `devops`/`sre`→`devops-sre`, `ciso`→`gestao-executiva`, `compliance`→`grc-compliance`) and always resolves them to one of these 13.
+> These are the Manual's canonical roles ([Roles and Responsibilities](/sbd-toe/sbd-manual/fundamentos/roles-responsabilidades/intro)), a closed set that the server publishes in [`sbd://toe/activation-vocabulary`](./06-resources-prompts.md), in the field `roles`. The server accepts common *aliases* (e.g. `appsec`→`appsec-engineer`, `devops`/`sre`→`devops-sre`, `ciso`→`gestao-executiva`, `compliance`→`grc-compliance`) and always resolves them to a role in the set.
 
 ---
 

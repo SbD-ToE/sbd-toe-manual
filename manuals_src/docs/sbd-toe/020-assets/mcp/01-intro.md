@@ -146,9 +146,9 @@ Nenhum capítulo se desbloqueia por nível: todos se aplicam a todos os níveis,
 
 **Roles canónicos** (aceitam aliases):
 
-`developer` · `appsec-engineer` · `arquitetos-software` · `devops-sre` · `qa` · `security-champion` · `product-owner` · `scrum-master` · `operacoes` · `grc-compliance` · `gestao-executiva` · `auditores` · `fornecedores-terceiros`
+`developer` · `appsec-engineer` · `arquitetos-software` · `tech-lead` · `devops-sre` · `qa` · `security-champion` · `product-owner` · `scrum-master` · `operacoes` · `grc-compliance` · `gestao-executiva` · `auditores` · `fornecedores-terceiros` · `procurement` · `legal` · `rh-peopleops`
 
-> São os **13 papéis canónicos** do manual ([Papéis e Responsabilidades](/sbd-toe/sbd-manual/fundamentos/roles-responsabilidades/intro)). O servidor aceita *aliases* comuns (ex.: `appsec`→`appsec-engineer`, `devops`/`sre`→`devops-sre`, `ciso`→`gestao-executiva`, `compliance`→`grc-compliance`) e resolve-os sempre para um destes 13.
+> São os papéis canónicos do manual ([Papéis e Responsabilidades](/sbd-toe/sbd-manual/fundamentos/roles-responsabilidades/intro)), um conjunto fechado que o servidor publica em [`sbd://toe/activation-vocabulary`](./06-resources-prompts.md), no campo `roles`. O servidor aceita *aliases* comuns (ex.: `appsec`→`appsec-engineer`, `devops`/`sre`→`devops-sre`, `ciso`→`gestao-executiva`, `compliance`→`grc-compliance`) e resolve-os sempre para um papel do conjunto.
 
 ---
 

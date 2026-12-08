@@ -37,14 +37,14 @@ Cada tool abaixo lista parâmetros, *output* esperado, e padrão recomendado. A 
 
 **A resposta traz:**
 
-- `selection`, com `selected[]`, `narrowed_out` e `excluded_by_level`. Cada entrada de `selected[]` traz `requirement_id`, `name`, `category`, `type`, `source_chapter` e `selection_trace[]`, com a camada, a fonte, o gatilho e o `basis` (`declared` ou `lexical`).
+- `selection`, com `selected[]` e as partes que ficaram de fora, cada uma com a sua razão: `narrowed_out` (elegível, mas não activado pela declaração), `excluded_by_level` (não aplicável ao nível) e `recommended_at_level` (recomendado ao nível, mas não exigido; não entra em `selected` nem na contagem do obrigatório). Cada entrada de `selected[]` traz `requirement_id`, `name`, `category`, `type`, `source_chapter` e `selection_trace[]`, com a camada, a fonte, o gatilho e o `basis` (`declared` ou `lexical`).
 - `context`, com os capítulos e as categorias activados.
 - `out_of_scope_chapters`, com o que nenhuma declaração activou, por capítulo e contagem, e o caminho para o trazer.
 - `task`, registado como `recorded_context`, com `affects_selection: false`.
-- `basis_summary`, `coverage` (total, página, `nextOffset`, e as contagens de `narrowed_out` e `excluded_by_level`), `denominators` (os denominadores nomeados) e `cross_surface_check` (a concordância com `consult_security_requirements` na parte comparável).
+- `basis_summary`, `coverage` (total, página, `nextOffset`, e as contagens de `narrowed_out`, `excluded_by_level` e `recommended_at_level`), `denominators` (os denominadores nomeados) e `cross_surface_check` (a concordância com `consult_security_requirements` na parte comparável).
 - `overlay`, `activation_trace`, `provenance` e `next`.
 
-`selected` é paginado por ordem de id, não por relevância: para chegar a uma categoria, declara-se o *concern* que a activa, ou pede-se por estrutura (`categories`). A linha de `next` que aponta para o prepare anuncia o custo como estimativa.
+A mesma declaração, sobre o mesmo *snapshot*, dá a mesma resposta: o `task` não entra na selecção. `selected` é paginado por ordem de id, não por relevância: para chegar a uma categoria, declara-se o *concern* que a activa, ou pede-se por estrutura (`categories`). A linha de `next` que aponta para o prepare anuncia o custo como estimativa.
 
 O `select` tem o mesmo eixo `detail` que o prepare:
 
@@ -64,7 +64,9 @@ Pesquisa narrativa com citações — quando o utilizador faz perguntas conceptu
 
 **Parâmetros:** `question` (string, obrigatório); `topK`, `useVectorRecall`, `debug` (opcionais)
 
-**Output:** lista de excertos com `chapter_id`, `section`, `score`, `text`.
+**Output:** excertos com o capítulo, a secção, o documento e o seu título, o URL publicado quando existe e o texto, agrupados por documento no fim da resposta.
+
+Com `useVectorRecall: true`, a pesquisa junta à recuperação lexical a do índice vetorial do bundle pinado, que cobre os mesmos excertos do índice servido.
 
 **Quando preferir:** perguntas abertas / explicativas.
 **Quando NÃO usar:** quando há filtros estruturados (risk_level, concern, role) — preferir `consult_security_requirements`.
@@ -85,7 +87,9 @@ Em clientes **sem suporte de MCP sampling** (ex.: Claude Code), a tool **não in
 
 ### `explain_sbd_toe_topic` {#explain_sbd_toe_topic}
 
-Leitura CONSULT: «o que é que o manual diz sobre X», sem tarefa e sem projecto. Pergunta-se por conceito (`concern`) ou por estrutura (`category` ou `chapter`). A resposta percorre os requisitos (com `applies_at`), a orientação (práticas), a prova, as ameaças, os anti-padrões («o que NÃO fazer») e o lugar no ciclo de vida, distinguindo requisito de orientação e marcando a proveniência. `risk_level` é opcional e só anota: não filtra, e a resposta é a mesma sem ele. É paginada sobre os requisitos.
+Leitura CONSULT: «o que é que o manual diz sobre X», sem tarefa e sem projecto. Pergunta-se por conceito (`concern`) ou por estrutura (`category` ou `chapter`). A resposta percorre os requisitos, a orientação (práticas), a prova, as ameaças, os anti-padrões («o que NÃO fazer») e o lugar no ciclo de vida, distinguindo requisito de orientação e marcando a proveniência. `risk_level` é opcional e só anota: não filtra, e a resposta é a mesma sem ele. É paginada sobre os requisitos.
+
+Cada requisito traz `applies_at`, os níveis em que é obrigatório, e `recommended_at`, quando há níveis em que é só recomendado. Com `risk_level`, traz também `status_at_your_level` (`obrigatorio`, `recomendado` ou `nao_aplicavel`), ao lado de `applies_to_your_level`. Um requisito recomendado não é exigível a esse nível, mas também não é «não aplicável».
 
 ---
 
@@ -117,14 +121,16 @@ Valores fora do vocabulário são **declarados, não aproximados** (não há *fu
   "active_domains": ["identity", "governance", "infrastructure"],
   "active_categories": ["ACC", "ARC", "AUT", "SES"],
   "rule_trace": [
-    "REQUIREMENT_APPLIES_BY_RISK(risk_level=L2): 39 requirements active",
-    "CONCERNS_FILTER_REQUIREMENTS(concerns=[auth])"
+    "REQUIREMENT_APPLIES_BY_RISK(risk_level=L2): <n> requirements active",
+    "CONCERNS_FILTER_REQUIREMENTS(concerns=[auth]): <n> -> <m> requirements (categories: ACC,AUT,SES)"
   ],
   "coverage_gaps": {
     "requirements_without_control_link": {"count": 0, "requirement_ids": [], "note": "…"}
   }
 }
 ```
+
+Quando há requisitos recomendados (e não exigidos) ao nível, vêm em `recommended_at_level` (`level`, `count`, `requirement_ids`, `note`), com o mesmo filtro de *concerns*, e não em `requirements`. Em `L1` com `concerns: ["agents"]`, por exemplo, são `REQ-AGN-003` e `REQ-AGN-004`.
 
 `coverage_gaps.requirements_without_control_link` é **sempre devolvido**. Com o conhecimento servido actual, `count` é 0 nos três níveis. Se aparecer um requisito sem ligação a controlos, é listado aqui como lacuna declarada, não como ausência de obrigação (o requisito é servido; os controlos são, no máximo, derivados por domínio, `_confidence: "derived"`).
 
@@ -215,20 +221,31 @@ query_sbd_toe_entities({"query": "REQ-010"})
 
 Filtro de baixo nível sobre a ontologia — *dot-notation* nos `filters`.
 
-**Parâmetros:** `record_type` (por exemplo `control`, `requirement`, `role`, `practice`, `threat`, `artifact`, `evidence_pattern`, os `appsec_*` do AppSec Core v1 e os `regulatory_*` do overlay — um valor desconhecido devolve a lista válida), `filters` (objecto *dot-path*), `limit` (opcional)
+**Parâmetros:** `record_type` (por exemplo `control`, `requirement`, `role`, `practice`, `threat`, `artifact`, `evidence_pattern`, `decision_involvement`, `id_migration`, os `appsec_*` do AppSec Core v1 e os `regulatory_*` do overlay — um valor desconhecido devolve a lista válida), `filters` (objecto *dot-path*), `limit` e `offset` (opcionais; seguir `coverage.nextOffset` até ser `null` devolve o conjunto inteiro, e `total` é sempre o inteiro), `from_release` (opcional, ver abaixo)
 
 **Exemplos:**
 
 ```json
 resolve_entities({"record_type": "role"})
-// → lista os 13 roles canónicos
+// → lista os papéis canónicos (o conjunto fechado de sbd://toe/activation-vocabulary)
 
 resolve_entities({"record_type": "control", "filters": {"domain": "architecture"}})
 // → controlos do domínio architecture
 
 resolve_entities({"record_type": "requirement", "filters": {"requirement_id": "REQ-010"}})
 // → total: 0, com meta.note idêntica à citation_note (identificador ilustrativo; não é gap)
+
+resolve_entities({"record_type": "decision_involvement", "filters": {"role_id": "appsec-engineer"}})
+// → os envolvimentos de decisão do papel (quem aprova, quem é consultado), paginados
 ```
+
+**Ids antigos — o mapa de migração.** O KG muda ids entre releases (de secções e excertos, de registos de índice, de envolvimentos de decisão) e publica o mapa de migração com o bundle. `record_type: "id_migration"` serve esse mapa:
+
+```json
+resolve_entities({"record_type": "id_migration", "filters": {"old_id": "<id guardado>"}, "from_release": "v2.0.0"})
+```
+
+A resposta traz as linhas do mapa e, em `meta.id_migration.resolutions`, a resolução de cada id pedido: `migrated` (com o `new_id` a usar), `removed_in_source` (o Manual deixou de o ter, com o texto que o sustentava quando existe), `ambiguous_across_releases` (o mesmo id designou registos diferentes em releases diferentes; vêm os candidatos e nenhum é escolhido) ou `not_in_map`. `from_release` é a release do KG de onde o id foi lido, e é o que desambigua os ids ambíguos. Uma linha que o mapa só afirma a partir de uma release (`asserted_from`) vem com uma ressalva (`caveat`). Sem `old_id`, a chamada lista o mapa, filtrável por `kind`, `cause` e `new_id`. Um `involvement_id` que esta versão não serve, pedido em `record_type: "decision_involvement"`, é resolvido da mesma forma, em `meta.id_migration`.
 
 ---
 
@@ -245,6 +262,10 @@ resolve_entities({"record_type": "requirement", "filters": {"requirement_id": "R
 
 **Output sem `role`/`phase`:** `role_summary{}` + `phase_summary{}` (contagens) — útil para discovery.
 **Output com `role` ou `phase`:** `assignments[]` + *user stories*.
+
+Em qualquer dos casos, a resposta traz também:
+- `decision_involvements`, com os envolvimentos de decisão do papel e, em `delegated_lines`, as linhas do Manual que remetem a aprovação para a alçada de uma política ou de outra história. Cada linha traz a alçada citada (`cited_authority`, por exemplo «Política 26 §4.1»), os papéis que a fonte afirma por nível (`roles_asserted_by_level`) e os que só nomeia (`roles_not_asserted`); com `role`, `this_role` diz em qual dos dois casos está o papel pedido.
+- `stories_without_assignments`: as histórias que o KG não converteu em atribuições, com os papéis que cada uma nomeia (`roles_named`) e a contagem que a fonte declara (`declared_by_source`). Não são histórias «sem papel»; ficam fora de `assignments` porque não têm atribuições de prática.
 
 **Regra crítica:** **sempre passar `role` ou `phase`** para obter detalhes — sem nenhum dos dois, devolve só contagens.
 
@@ -374,7 +395,7 @@ Ver guia detalhado em [Caso de uso — codegen grounded](./casos-uso/codegen-gro
 Gera conteúdo de configuração para o cliente. **Sem `role`** devolve o *agent guide* canónico (`sbd://toe/agent-guide`); **com `role`** devolve uma *skill* ou *subagent* especializado no *slice* desse papel.
 
 **Parâmetros:**
-- `role` (opcional) — uma das **13 personas canónicas** (aliases resolvem; papel desconhecido → erro com a lista das 13).
+- `role` (opcional) — um dos papéis canónicos (aliases resolvem; papel desconhecido → erro com a lista completa).
 - `format` (`skill` | `subagent`) — `skill` = ficheiro de orientação (`.claude/skills/…`); `subagent` = definição de agente instalável (`.claude/agents/…`).
 - `flavour` (`harnessed` | `skilled`) — `harnessed` (default) embebe as tools `mcp__sbd-toe__*` (consulta o manual ao vivo); `skilled` embebe o *slice* congelado, **sem** tools live (offline).
 - `risk_level` (default `L2`), `phase`, `include_detail`, `clientType` — opcionais.

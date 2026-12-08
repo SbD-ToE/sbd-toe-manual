@@ -34,6 +34,8 @@ npm view @shiftleftpt/sbd-toe-mcp version
 
 O pacote não tem uma *flag* `--version`: `npx -y @shiftleftpt/sbd-toe-mcp` arranca o servidor. Para a versão que o cliente está de facto a usar, a fonte é o resource `sbd://toe/version`.
 
+Se `sbd://toe/version` mostra uma versão mais antiga do que a publicada, a causa mais comum é uma instalação global antiga do pacote, que o `npx` usa em vez de descarregar a publicada. `npm ls -g @shiftleftpt/sbd-toe-mcp` mostra-a, e `npm uninstall -g @shiftleftpt/sbd-toe-mcp` remove-a.
+
 ### Como saber se o servidor está a correr no cliente {#como-saber-se-o-servidor-está-a-correr-no-cliente}
 
 | Cliente | Verificação |
@@ -98,7 +100,7 @@ A resposta fica muito mais pequena. Quando for precisa a cobertura completa, ite
 
 ### Causa(s) possíveis {#causas-possíveis}
 
-1. *Vocabulary mismatch* — usaste `authentication` em vez de `auth` (vocabulário ontológico)
+1. *Vocabulary mismatch* — a pergunta usa `authentication` em vez de `auth` (vocabulário ontológico)
 2. Pergunta narrativa demasiado vaga
 3. Pergunta estruturada que devia ir a `consult_security_requirements`
 
@@ -117,11 +119,29 @@ Devolve ranking, *scores*, *rule_trace*. Identifica se é *vocabulary* ou *inten
 
 ---
 
+### Sintoma — um id guardado já não é encontrado {#sintoma--um-id-guardado-já-não-é-encontrado}
+
+Um `chunk_id`, um id de secção, um registo `mcp::`/`vec::` ou um `involvement_id` guardado de uma versão anterior devolve `total: 0`.
+
+### Causa {#causa-id-antigo}
+
+O KG muda ids entre releases: um cabeçalho que muda de texto ou de lugar muda o id da secção, e com ele o dos excertos e dos registos que dela derivam. O KG publica, com cada bundle, o mapa de migração dos ids que mudaram.
+
+### Solução {#solução-id-antigo}
+
+```json
+resolve_entities({"record_type": "id_migration", "filters": {"old_id": "<id guardado>"}, "from_release": "<release do KG de onde o id foi lido>"})
+```
+
+`meta.id_migration.resolutions` diz o que aconteceu ao id: o `new_id` a usar, a remoção da fonte, a ambiguidade entre releases (resolvida por `from_release`) ou a ausência do mapa, com a razão. A release do KG que cada versão do servidor serve está em `sbd://toe/version`, em `kg.release_tag`. O detalhe está na [referência de `resolve_entities`](./05-tools-reference.md#resolve_entities).
+
+---
+
 ### Sintoma — `get_guide_by_role(L2)` devolve só contagens {#sintoma--get_guide_by_rolel2-devolve-só-contagens}
 
 ### Causa {#causa-1}
 
-Chamaste sem `role` nem `phase`. Por design, sem nenhum dos dois, devolve apenas `role_summary{}` + `phase_summary{}`.
+A chamada não leva `role` nem `phase`. Por design, sem nenhum dos dois, devolve apenas `role_summary{}` + `phase_summary{}`.
 
 ### Solução {#solução-3}
 
@@ -171,7 +191,7 @@ Ver [Padrão 5 — Iteração de codegen com falhas](./08-padroes-avancados.md#p
 
 ### Significado {#significado}
 
-O servidor instalado não tem a capacidade que pediste. Possíveis sub-causas:
+O servidor instalado não tem a capacidade pedida. Possíveis sub-causas:
 
 | Causa | Acção |
 |---|---|

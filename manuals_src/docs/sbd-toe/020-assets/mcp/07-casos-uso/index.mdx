@@ -1,7 +1,7 @@
 ---
 id: index
 title: Casos de uso — receitas com o SbD-ToE MCP
-description: Receitas prontas combinando tools, resources e prompts do SbD-ToE MCP — auditoria de PR, codegen grounded, threat modeling, bootstrap de governança, onboarding e cross-check normativo.
+description: Receitas prontas combinando tools, resources e prompts do SbD-ToE MCP — auditoria de PR, codegen grounded, threat modeling, bootstrap de governança, onboarding, cross-check normativo, agentic SDLC e um sprint com agentes.
 sidebar_label: Casos de uso
 sidebar_position: 0
 tags:
@@ -73,9 +73,16 @@ Escolher pelo caso que mais se parece com o trabalho em mãos hoje:
   <UseCaseCard
     icon="🧭"
     title="Agentic SDLC via MCP"
-    summary="Como o MCP suporta cada paragem do processo agentic ponta-a-ponta — do mandate ao kill-switch — com a tool certa para cada decisão."
+    summary="As chamadas ao servidor em cada paragem do processo agentic, do mandato ao kill-switch, e em cada grau de agentificação, até à fábrica sem intervenção humana por alteração."
     to="./agentic-sdlc"
-    tags={['agentic', 'SDLC', 'mandate', 'eval-suite']}
+    tags={['agentic', 'SDLC', 'mandate', 'apetite']}
+  />
+  <UseCaseCard
+    icon="🏃"
+    title="Um sprint com agentes"
+    summary="Uma história da ACME Telecom do refinamento à operação, com as chamadas de cada momento e o papel e o nível de cada agente."
+    to="./sprint-com-agentes"
+    tags={['agentic', 'sprint', 'especificação', 'testes']}
   />
 </UseCaseGrid>
 
@@ -83,7 +90,7 @@ Escolher pelo caso que mais se parece com o trabalho em mãos hoje:
 
 ## Como ler cada receita {#como-ler-cada-receita}
 
-> 💡 O caso **Agentic SDLC via MCP** é a vista operacional do [processo agentic ponta-a-ponta](/sbd-toe/cross-check-normativo/exemplo-playbook/exemplo-agentic-sdlc) (cross-check transversal). São acoplados mas separados — a vista regulatória vive no cross-check, a vista de uso do MCP vive aqui.
+Os casos **Agentic SDLC via MCP** e **Um sprint com agentes** são os gémeos operacionais de dois playbooks do Manual, o [processo agentic ponta-a-ponta](/sbd-toe/cross-check-normativo/exemplo-playbook/exemplo-agentic-sdlc) e o [sprint com agentes](/sbd-toe/cross-check-normativo/exemplo-playbook/exemplo-sprint-com-agentes). Os playbooks dizem o que acontece e porquê; estes casos dizem que chamadas ao servidor servem cada passo.
 
 Cada página segue a mesma estrutura:
 
@@ -99,7 +106,7 @@ Cada página segue a mesma estrutura:
 | Risk level | Casos típicos prioritários |
 |---|---|
 | **L1** | [Bootstrap de governança](./04-governance-bootstrap.md) · [Onboarding](./05-onboarding-formacao.md) |
-| **L2** | [Auditoria de PR](./01-auditoria-pr.md) · [Codegen grounded](./02-codegen-grounded.md) · [Threat modeling](./03-threat-modeling.md) |
+| **L2** | [Auditoria de PR](./01-auditoria-pr.md) · [Codegen grounded](./02-codegen-grounded.md) · [Threat modeling](./03-threat-modeling.md) · [Um sprint com agentes](./08-sprint-com-agentes.md) |
 | **L3** | Todos os anteriores + [Cross-check normativo](./06-cross-check-conformidade.md) |
 
 ## Atalhos por *role* {#atalhos-por-role}
@@ -111,3 +118,4 @@ Cada página segue a mesma estrutura:
 | `arquitetos-software` | [Threat modeling](./03-threat-modeling.md) |
 | `grc-compliance` / `auditores` | [Cross-check normativo](./06-cross-check-conformidade.md) · [Bootstrap de governança](./04-governance-bootstrap.md) |
 | `scrum-master` | [Onboarding](./05-onboarding-formacao.md) |
+| `product-owner` · `qa` · `tech-lead` | [Um sprint com agentes](./08-sprint-com-agentes.md) |

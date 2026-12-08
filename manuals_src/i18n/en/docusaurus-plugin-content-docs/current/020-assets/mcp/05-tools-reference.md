@@ -11,16 +11,16 @@ tags:
 translation:
   source_locale: pt
   source_path: 020-assets/mcp/05-tools-reference.md
-  source_sha256: 37162bf58e5f7dc5a2d3ac366b41d4b9edc762359c95df3384740af705bc3404
-  source_commit: 058f86265e07bc86cb7f19162dd2c6b87fbcc0a7
-  target_sha256: cdd21c0481d05ff69bff57b18fc40c6cfc08478da976d61999bf5cf3de2d266d
+  source_sha256: 35c5009dee081ae66913eb19165109d3bc7d8a2ff652c953cc626e9fc357073a
+  source_commit: a68e9267425db2a7d83a2baea7d7cb3171cad7f9
+  target_sha256: f5ae28e89b3283832a9cfc381c2abdddca60fe9ba8dd5cca38addd96db1c9424
   engine: claude-opus-5-5
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
-  glossary_keys: [appsec_core, chapter_role, cycle_iteration, deterministic, discipline, framework_source_corpus, gap_family, layer, lifecycle_phase, macro_processo, macroprocess_entity, mcp, mcp_reading_programa, mirror_osf, normative_empirical, open_closed_world, papel_suporte, practitioner_manual, programme_line, provenance, requirement_runtime, sbdtoe_sbd, slice, traceability, travessia_generica, travessia_relacao, validation_evaluation, verificacao_check, verification_taxonomy]
-  glossary_sha256: d0759b0fca9a84ac90cc4a2f4095fbdcaa188acca966cccbb9b2ebf22d217c38
-  translated_at: 2026-09-26T17:58:18Z
-  stamped_at: 2026-09-26T18:36:35Z
+  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
+  glossary_keys: [alcada, appsec_core, chapter_role, cycle_iteration, deterministic, discipline, eu_startups, framework_source_corpus, gap_family, layer, lifecycle_phase, macro_processo, macroprocess_entity, mcp, mcp_reading_programa, mirror_osf, normative_empirical, open_closed_world, papel_suporte, practitioner_manual, programme_line, provenance, requirement_runtime, sbdtoe_sbd, slice, traceability, travessia_generica, travessia_relacao, validation_evaluation, verificacao_check, verification_taxonomy]
+  glossary_sha256: 74e2f0b5ea002ccee38344868ac74e0e741e1d2c50ab61a9831e13188108444b
+  translated_at: 2026-12-07T20:35:27Z
+  stamped_at: 2026-12-07T20:35:27Z
   reviewed_by: null
 ---
 
@@ -51,14 +51,14 @@ Each tool below lists its parameters, expected *output*, and recommended pattern
 
 **The response carries:**
 
-- `selection`, with `selected[]`, `narrowed_out` and `excluded_by_level`. Each entry of `selected[]` carries `requirement_id`, `name`, `category`, `type`, `source_chapter` and `selection_trace[]`, with the layer, the source, the trigger and the `basis` (`declared` or `lexical`).
+- `selection`, with `selected[]` and the parts left out, each with its reason: `narrowed_out` (eligible, but not activated by the declaration), `excluded_by_level` (not applicable at the level) and `recommended_at_level` (recommended at the level, but not required; it does not enter `selected` nor the count of what is mandatory). Each entry of `selected[]` carries `requirement_id`, `name`, `category`, `type`, `source_chapter` and `selection_trace[]`, with the layer, the source, the trigger and the `basis` (`declared` or `lexical`).
 - `context`, with the chapters and categories activated.
 - `out_of_scope_chapters`, with what no declaration activated, by chapter and count, and the way to bring it in.
 - `task`, recorded as `recorded_context`, with `affects_selection: false`.
-- `basis_summary`, `coverage` (total, page, `nextOffset`, and the counts of `narrowed_out` and `excluded_by_level`), `denominators` (the named denominators) and `cross_surface_check` (agreement with `consult_security_requirements` on the comparable part).
+- `basis_summary`, `coverage` (total, page, `nextOffset`, and the counts of `narrowed_out`, `excluded_by_level` and `recommended_at_level`), `denominators` (the named denominators) and `cross_surface_check` (agreement with `consult_security_requirements` on the comparable part).
 - `overlay`, `activation_trace`, `provenance` and `next`.
 
-`selected` is paginated by id order, not by relevance: to reach a category, declare the *concern* that activates it, or ask by structure (`categories`). The `next` line pointing to the prepare announces the cost as an estimate.
+The same declaration, over the same *snapshot*, gives the same response: the `task` does not enter the selection. `selected` is paginated by id order, not by relevance: to reach a category, declare the *concern* that activates it, or ask by structure (`categories`). The `next` line pointing to the prepare announces the cost as an estimate.
 
 The `select` has the same `detail` axis as the prepare:
 
@@ -78,7 +78,9 @@ Narrative search with citations — when the user asks conceptual questions ("wh
 
 **Parameters:** `question` (string, mandatory); `topK`, `useVectorRecall`, `debug` (optional)
 
-**Output:** a list of excerpts with `chapter_id`, `section`, `score`, `text`.
+**Output:** excerpts with the chapter, the section, the document and its title, the published URL when there is one, and the text, grouped by document at the end of the response.
+
+With `useVectorRecall: true`, the search adds to lexical retrieval the retrieval from the vector index of the pinned bundle, which covers the same excerpts as the served index.
 
 **When to prefer:** open / explanatory questions.
 **When NOT to use:** when there are structured filters (risk_level, concern, role) — prefer `consult_security_requirements`.
@@ -99,7 +101,9 @@ In clients **without MCP sampling support** (e.g. Claude Code), the tool **does 
 
 ### `explain_sbd_toe_topic` {#explain_sbd_toe_topic}
 
-CONSULT reading: «what does the Manual say about X», with no task and no project. Ask by concept (`concern`) or by structure (`category` or `chapter`). The response walks through the requirements (with `applies_at`), the guidance (practices), the proof, the threats, the anti-patterns («what NOT to do») and the place in the lifecycle, distinguishing requirement from guidance and marking provenance. `risk_level` is optional and only annotates: it does not filter, and the response is the same without it. It is paginated over the requirements.
+CONSULT reading: «what does the Manual say about X», with no task and no project. Ask by concept (`concern`) or by structure (`category` or `chapter`). The response walks through the requirements, the guidance (practices), the proof, the threats, the anti-patterns («what NOT to do») and the place in the lifecycle, distinguishing requirement from guidance and marking provenance. `risk_level` is optional and only annotates: it does not filter, and the response is the same without it. It is paginated over the requirements.
+
+Each requirement carries `applies_at`, the levels at which it is mandatory, and `recommended_at`, when there are levels at which it is only recommended. With `risk_level`, it also carries `status_at_your_level` (`obrigatorio`, `recomendado` or `nao_aplicavel`), alongside `applies_to_your_level`. A recommended requirement cannot be demanded at that level, but it is not «not applicable» either.
 
 ---
 
@@ -131,14 +135,16 @@ Values outside the vocabulary are **declared, not approximated** (there is no *f
   "active_domains": ["identity", "governance", "infrastructure"],
   "active_categories": ["ACC", "ARC", "AUT", "SES"],
   "rule_trace": [
-    "REQUIREMENT_APPLIES_BY_RISK(risk_level=L2): 39 requirements active",
-    "CONCERNS_FILTER_REQUIREMENTS(concerns=[auth])"
+    "REQUIREMENT_APPLIES_BY_RISK(risk_level=L2): <n> requirements active",
+    "CONCERNS_FILTER_REQUIREMENTS(concerns=[auth]): <n> -> <m> requirements (categories: ACC,AUT,SES)"
   ],
   "coverage_gaps": {
     "requirements_without_control_link": {"count": 0, "requirement_ids": [], "note": "…"}
   }
 }
 ```
+
+When there are requirements recommended (and not required) at the level, they come in `recommended_at_level` (`level`, `count`, `requirement_ids`, `note`), with the same *concerns* filter, and not in `requirements`. In `L1` with `concerns: ["agents"]`, for example, they are `REQ-AGN-003` and `REQ-AGN-004`.
 
 `coverage_gaps.requirements_without_control_link` is **always returned**. With the currently served knowledge, `count` is 0 at all three levels. If a requirement without a link to controls appears, it is listed here as a declared gap, not as an absence of obligation (the requirement is served; the controls are, at most, derived by domain, `_confidence: "derived"`).
 
@@ -229,20 +235,31 @@ query_sbd_toe_entities({"query": "REQ-010"})
 
 Low-level filter over the ontology — *dot-notation* in the `filters`.
 
-**Parameters:** `record_type` (for example `control`, `requirement`, `role`, `practice`, `threat`, `artifact`, `evidence_pattern`, the `appsec_*` of AppSec Core v1 and the `regulatory_*` of the overlay — an unknown value returns the valid list), `filters` (*dot-path* object), `limit` (optional)
+**Parameters:** `record_type` (for example `control`, `requirement`, `role`, `practice`, `threat`, `artifact`, `evidence_pattern`, `decision_involvement`, `id_migration`, the `appsec_*` of AppSec Core v1 and the `regulatory_*` of the overlay — an unknown value returns the valid list), `filters` (*dot-path* object), `limit` and `offset` (optional; following `coverage.nextOffset` until it is `null` returns the whole set, and `total` is always the whole), `from_release` (optional, see below)
 
 **Examples:**
 
 ```json
 resolve_entities({"record_type": "role"})
-// → lista os 13 roles canónicos
+// → lista os papéis canónicos (o conjunto fechado de sbd://toe/activation-vocabulary)
 
 resolve_entities({"record_type": "control", "filters": {"domain": "architecture"}})
 // → controlos do domínio architecture
 
 resolve_entities({"record_type": "requirement", "filters": {"requirement_id": "REQ-010"}})
 // → total: 0, com meta.note idêntica à citation_note (identificador ilustrativo; não é gap)
+
+resolve_entities({"record_type": "decision_involvement", "filters": {"role_id": "appsec-engineer"}})
+// → os envolvimentos de decisão do papel (quem aprova, quem é consultado), paginados
 ```
+
+**Old ids — the migration map.** The KG changes ids between releases (of sections and excerpts, of index records, of decision involvements) and publishes the migration map with the bundle. `record_type: "id_migration"` serves that map:
+
+```json
+resolve_entities({"record_type": "id_migration", "filters": {"old_id": "<id guardado>"}, "from_release": "v2.0.0"})
+```
+
+The response carries the rows of the map and, in `meta.id_migration.resolutions`, the resolution of each requested id: `migrated` (with the `new_id` to use), `removed_in_source` (the Manual no longer has it, with the text that supported it when there is one), `ambiguous_across_releases` (the same id designated different records in different releases; the candidates come and none is chosen) or `not_in_map`. `from_release` is the KG release from which the id was read, and it is what disambiguates ambiguous ids. A row that the map only asserts from a given release onwards (`asserted_from`) comes with a caveat (`caveat`). Without `old_id`, the call lists the map, filterable by `kind`, `cause` and `new_id`. A `involvement_id` that this version does not serve, requested in `record_type: "decision_involvement"`, is resolved in the same way, in `meta.id_migration`.
 
 ---
 
@@ -259,6 +276,10 @@ resolve_entities({"record_type": "requirement", "filters": {"requirement_id": "R
 
 **Output without `role`/`phase`:** `role_summary{}` + `phase_summary{}` (counts) — useful for discovery.
 **Output with `role` or `phase`:** `assignments[]` + *user stories*.
+
+In either case, the response also carries:
+- `decision_involvements`, with the role's decision involvements and, in `delegated_lines`, the Manual's rows that refer the approval to the authority of a policy or of another story. Each row carries the cited authority (`cited_authority`, for example «Policy 26 §4.1»), the roles that the source asserts per level (`roles_asserted_by_level`) and those it only names (`roles_not_asserted`); with `role`, `this_role` says which of the two cases applies to the requested role.
+- `stories_without_assignments`: the stories that the KG did not convert into assignments, with the roles each one names (`roles_named`) and the count that the source declares (`declared_by_source`). They are not stories «without a role»; they are left out of `assignments` because they have no practice assignments.
 
 **Critical rule:** **always pass `role` or `phase`** to obtain details — without either of them, it returns only counts.
 
@@ -388,7 +409,7 @@ See the detailed guide in [Use case — grounded codegen](./casos-uso/codegen-gr
 Generates configuration content for the client. **Without `role`** it returns the canonical *agent guide* (`sbd://toe/agent-guide`); **with `role`** it returns a *skill* or *subagent* specialised in the *slice* of that role.
 
 **Parameters:**
-- `role` (optional) — one of the **13 canonical personas** (aliases resolve; unknown role → error with the list of the 13).
+- `role` (optional) — one of the canonical roles (aliases resolve; unknown role → error with the full list).
 - `format` (`skill` | `subagent`) — `skill` = guidance file (`.claude/skills/…`); `subagent` = installable agent definition (`.claude/agents/…`).
 - `flavour` (`harnessed` | `skilled`) — `harnessed` (default) embeds the `mcp__sbd-toe__*` tools (consults the manual live); `skilled` embeds the frozen *slice*, **without** live tools (offline).
 - `risk_level` (default `L2`), `phase`, `include_detail`, `clientType` — optional.

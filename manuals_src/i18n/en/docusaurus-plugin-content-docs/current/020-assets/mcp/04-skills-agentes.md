@@ -12,15 +12,16 @@ tags:
 translation:
   source_locale: pt
   source_path: 020-assets/mcp/04-skills-agentes.md
-  source_sha256: 1247a7ea7012d60e6b841905ff11c5e69bad3efee682d41a726606531a994a6b
-  source_commit: 058f86265e07bc86cb7f19162dd2c6b87fbcc0a7
-  target_sha256: a0abf2f73c49f270ea764d1d072cc3dc2c8b8350e28455cc088152e18a191b37
+  source_sha256: 50dc87a11ddfd2959ade124e2c00b1d92f3066445b25da4398db407d9da3d824
+  source_commit: a68e9267425db2a7d83a2baea7d7cb3171cad7f9
+  target_sha256: c4cc6413cffb5ee64c4f77c8de51bf49588d39268e9c4dbab74763299731ee2a
   engine: claude-opus-5-5
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: 211df96a27d713b5934d7534d61f1972d877902236e63b858563d206c67ccaa8
+  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [chapter_role, framework_source_corpus, mapping, maturity, mcp, papel_suporte, practitioner_manual, sbdtoe_sbd, slice]
   glossary_sha256: 4f7e4dc806c3e3544afbbca7658170ec11703d567af19b78c5bcfb2bab7f2565
-  translated_at: 2026-09-26T16:42:00Z
+  translated_at: 2026-12-07T20:35:26Z
+  stamped_at: 2026-12-07T20:35:26Z
   reviewed_by: null
 ---
 
@@ -28,7 +29,7 @@ translation:
 
 There is a subtle effect in the daily use of the MCP: the tools become available as soon as the server connects, but the AI client does not start using them spontaneously. It lacks the *when*. For that reason, every modern client allows persistent instructions to be injected at the start of the conversation — *skill*, *agent file*, *rules* or *system prompt*, depending on the client. That is where the client is taught to look up the Manual before improvising.
 
-Instead of those instructions having to be written from scratch (and becoming outdated the next day), the server publishes them via `generate_sbd_toe_skill`. They are generated once, saved in the client's canonical path, and regenerated only after an *upgrade* of the MCP. Short, and always aligned with the source.
+Writing these instructions by hand takes work and they go out of date quickly, so the server publishes them in `generate_sbd_toe_skill`. The *skill* is generated once, saved in the client's canonical path and generated again after an update of the MCP, so that it stays aligned with the source.
 
 ## Canonical client → file mapping {#mapeamento-canónico-cliente--ficheiro}
 
@@ -51,7 +52,7 @@ Once the MCP is installed (see [Installation](./03-instalacao.md)), run it in th
 | `generate_sbd_toe_skill(role="devops-sre", format="subagent", flavour="harnessed")` | an installable *subagent* definition |
 
 **Parameters:**
-- `role` — one of the 13 canonical personas (aliases resolve; unknown role → error with the list of the 13). Without `role`, it returns the *agent guide*.
+- `role` — one of the canonical roles (aliases resolve; unknown role → error with the full list). Without `role`, it returns the *agent guide*.
 - `format` — `skill` (guidance file) or `subagent` (agent definition, `.claude/agents/…`).
 - `flavour` — `harnessed` (embeds the `mcp__sbd-toe__*` tools; consults the Manual live) or `skilled` (frozen *slice*, no live tools, offline).
 - `risk_level` (default `L2`), `phase`, `include_detail`, `tool_prefix`, `clientType` — optional.
@@ -96,9 +97,9 @@ For a concrete task, what the skill should teach the client is the entry point `
 
 *Aliases* are accepted — the server resolves them automatically.
 
-`developer` · `appsec-engineer` · `arquitetos-software` · `devops-sre` · `qa` · `security-champion` · `product-owner` · `scrum-master` · `operacoes` · `grc-compliance` · `gestao-executiva` · `auditores` · `fornecedores-terceiros`
+`developer` · `appsec-engineer` · `arquitetos-software` · `tech-lead` · `devops-sre` · `qa` · `security-champion` · `product-owner` · `scrum-master` · `operacoes` · `grc-compliance` · `gestao-executiva` · `auditores` · `fornecedores-terceiros` · `procurement` · `legal` · `rh-peopleops`
 
-> These are the Manual's **13 canonical roles** ([Roles and Responsibilities](/sbd-toe/sbd-manual/fundamentos/roles-responsabilidades/intro)). The server accepts common *aliases* (e.g. `appsec`→`appsec-engineer`, `devops`/`sre`→`devops-sre`, `ciso`→`gestao-executiva`, `compliance`→`grc-compliance`) and always resolves them to one of these 13.
+> These are the Manual's canonical roles ([Roles and Responsibilities](/sbd-toe/sbd-manual/fundamentos/roles-responsabilidades/intro)), a closed set that the server publishes in [`sbd://toe/activation-vocabulary`](./06-resources-prompts.md), in the field `roles`. The server accepts common *aliases* (e.g. `appsec`→`appsec-engineer`, `devops`/`sre`→`devops-sre`, `ciso`→`gestao-executiva`, `compliance`→`grc-compliance`) and always resolves them to a role in the set.
 
 ---
 

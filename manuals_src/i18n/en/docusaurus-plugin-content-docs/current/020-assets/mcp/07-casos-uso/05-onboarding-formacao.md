@@ -13,16 +13,16 @@ tags:
 translation:
   source_locale: pt
   source_path: 020-assets/mcp/07-casos-uso/05-onboarding-formacao.md
-  source_sha256: b41e912f1ac1fe5e6ca67b92611cb40b40f21ee5aba34009cab83c8bf8f9ffe2
-  source_commit: 4e04c6c26f9325b8a3515d4ccd3b126f58be3b1e
-  target_sha256: 5721366cea116e24693ce43da82fceb80ff9f60cdacf346336e1702865bde960
+  source_sha256: 47ad659b48fef08ed74951674935243ef7aad77ee8bf3f7188d293c632706365
+  source_commit: a68e9267425db2a7d83a2baea7d7cb3171cad7f9
+  target_sha256: 44a88ad09e0929ab807be812a13f4f39b7333818b21be64f1d85794769a48b16
   engine: claude-opus-5-5
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
-  glossary_keys: [chapter_role, discipline, lifecycle_phase, mcp, papel_suporte, practitioner_manual]
-  glossary_sha256: 28c3e93ae4d5394f3b4776f1395f8b2598f3d639e9edc8505f7756d1e4c8ae82
-  translated_at: 2026-09-26T14:55:19Z
-  stamped_at: 2026-09-26T18:36:39Z
+  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
+  glossary_keys: [chapter_role, discipline, eu_startups, lifecycle_phase, mcp, papel_suporte, practitioner_manual]
+  glossary_sha256: 5cdfb42b325df9842cf624e58552c1321a6c8003c16b3e0593a479e51f5a1203
+  translated_at: 2026-12-07T20:35:31Z
+  stamped_at: 2026-12-07T20:35:31Z
   reviewed_by: null
 ---
 
@@ -30,7 +30,7 @@ translation:
 
 Asking a newly arrived *developer* to read the manual's 15 chapters before making the first commit is, in practice, asking them not to read them. Effective onboarding is the opposite: it starts small, with what that role does in the next two weeks, and grows with the work.
 
-The `get_guide_by_role` was designed precisely for this. It receives the *risk level* and the role — `developer`, `appsec-engineer`, `devops-sre`, `qa`, any of the 13 canonical ones — and returns only the practices that the manual assigns to that person, organised by SDLC phase. The agent composes a personalised guide from there: what is expected of this role in each phase — `plan`, `design`, `develop`, `test`, `operate`, … — with *user stories* already linked, ready to become *acceptance criteria*.
+The `get_guide_by_role` was designed precisely for this. It receives the *risk level* and the role — `developer`, `appsec-engineer`, `devops-sre`, `qa` or any other canonical role — and returns only the practices that the manual assigns to that person, organised by SDLC phase. The agent composes a personalised guide from there: what is expected of this role in each phase — `plan`, `design`, `develop`, `test`, `operate`, … — with *user stories* already linked, ready to become *acceptance criteria*.
 
 The canonical phases are `plan`, `design`, `develop`, `build`, `test`, `deploy`, `operate` and `govern`. The old names still resolve as *aliases* (`requirements`→`plan`, `implement`→`develop`, `governance`→`govern`), but the examples on this page use the canonical form.
 
@@ -38,7 +38,7 @@ The canonical phases are `plan`, `design`, `develop`, `build`, `test`, `deploy`,
 
 - MCP installed, skill loaded.
 - Project *risk level* known.
-- *Role* of the new member defined (one of the 13 canonical *roles*).
+- *Role* of the new member defined (one of the canonical *roles*).
 
 ## Flow {#fluxo}
 

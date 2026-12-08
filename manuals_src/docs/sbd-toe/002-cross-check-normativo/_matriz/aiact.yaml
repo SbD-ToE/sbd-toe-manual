@@ -97,7 +97,7 @@ itens:
     ancora: 11-formação-em-agentes-ai-e-tooling-pervasivo-módulo-obrigatório
     citacao:
       pt: todos os papéis directamente envolvidos têm formação mínima obrigatória sobre o tema
-      en: all directly involved *roles* are subject to mandatory minimum training on the subject
+      en: all directly involved roles have mandatory minimum training on the subject
   - tipo: us
     alvo: 13-formacao-onboarding-us-19
     rotulo:
@@ -107,7 +107,7 @@ itens:
     ancora: us-19---formação-em-uso-seguro-de-ia-e-tooling
     citacao:
       pt: As ferramentas apoiam e as pessoas decidem, e a formação tem de ensinar onde passa essa fronteira.
-      en: Tools assist; humans decide. Training has to teach where the boundary lies.
+      en: Tools support and people decide, and training has to teach where that boundary lies.
   - tipo: requisito
     alvo: TRN-001
     niveis: [L1, L2, L3]
@@ -1049,7 +1049,7 @@ itens:
       pt: Cap. 03 US-08
       en: Ch. 03 US-08
     ficheiro: 010-sbd-manual/03-threat-modeling/aplicacao-lifecycle.md
-    ancora: us-08---aplicação-linddun-quando-existir-tratamento-de-dados-pessoais--novo
+    ancora: us-08---aplicação-linddun-quando-existir-tratamento-de-dados-pessoais
     citacao:
       pt: Quando o sistema trata dados pessoais, a análise de privacidade deve complementar a análise de segurança.
       en: When the system processes personal data, the privacy analysis must complement the security analysis.
@@ -2506,7 +2506,7 @@ itens:
     ancora: considerações-de-design
     citacao:
       pt: o desenho prevê um fallback para quando o modelo está indisponível, devolve resultados degradados ou foi comprometido
-      en: the design considers a fallback for when the model is unavailable, returns degraded outputs, or has been compromised
+      en: the design provides a fallback for when the model is unavailable, returns degraded results or has been compromised
   - tipo: politica
     rotulo:
       pt: Política 09 §3
@@ -2524,7 +2524,7 @@ itens:
     ancora: structured-outputs
     citacao:
       pt: o output é validado no servidor antes de ser consumido
-      en: '**the output is validated on the server before it is consumed**'
+      en: the output is validated on the server before it is consumed
   falta:
     pt: Fallback, fail-secure e validação de output com falha fechada existem; faltam redundância/planos de segurança para desempenho e mitigação de enviesamento em circuitos de realimentação de sistemas que continuam a aprender.
     en: Fallback, fail-secure and fail-closed output validation exist; missing are redundancy/safety plans for performance and bias mitigation in feedback loops of systems that continue to learn.
@@ -3346,7 +3346,7 @@ itens:
     ancora: 7-resposta-a-incidentes-upstream
     citacao:
       pt: Os *runbooks* de IR que se usam para CVE em dependências aplicam-se também a incidentes na supply chain AI
-      en: The same IR *runbooks* used for CVEs in dependencies apply to incidents in the AI supply chain
+      en: The IR *runbooks* used for CVEs in dependencies also apply to incidents in the AI supply chain
   - tipo: requisito
     alvo: GOV-007
     niveis: [L1, L2, L3]
@@ -3625,7 +3625,7 @@ itens:
     ancora: 42-contenção-t1---início-imediato-após-confirmação
     citacao:
       pt: Sem destruição de evidências durante a contenção (preservar primeiro e conter depois, quando possível)
-      en: No destruction of evidence during containment (preserve first, contain second when possible)
+      en: No destruction of evidence during containment (preserve first and contain afterwards, when possible)
   - tipo: politica
     rotulo:
       pt: Política 32 §4.1
@@ -4123,7 +4123,7 @@ itens:
     ancora: us-21
     citacao:
       pt: Contratação de fornecedores de modelos AI
-      en: Contracting AI model providers
+      en: Contracting AI model suppliers
   falta:
     pt: Cláusulas contratuais específicas para fornecedores de serviços de IA (retenção, auditoria, notificação, conformidade declarada); não especificam a informação, capacidades, acesso técnico e assistência necessários para o prestador cumprir o regulamento.
     en: Specific contractual clauses for AI service vendors (retention, audit, notification, declared compliance); they do not specify the information, capabilities, technical access and assistance needed for the provider to comply with the regulation.
@@ -4180,7 +4180,7 @@ itens:
     ancora: us-21
     citacao:
       pt: Contratação de fornecedores de modelos AI
-      en: Contracting AI model providers
+      en: Contracting AI model suppliers
   falta:
     pt: Para agentes, o mandate define como se usa o sistema; para sistemas de IA adquiridos não há procedimento para operar conforme as instruções de utilização do prestador.
     en: For agents, the mandate defines how the system is used; for acquired AI systems there is no procedure for operating in accordance with the provider's instructions for use.
@@ -4217,7 +4217,7 @@ itens:
     ancora: 11-formação-em-agentes-ai-e-tooling-pervasivo-módulo-obrigatório
     citacao:
       pt: todos os papéis directamente envolvidos têm formação mínima obrigatória sobre o tema
-      en: all directly involved *roles* are subject to mandatory minimum training on the subject
+      en: all directly involved roles have mandatory minimum training on the subject
   falta:
     pt: Owner humano nomeado e formação obrigatória para agentes; nada para supervisores de sistemas de IA de risco elevado não agênticos (competência, autoridade, apoio).
     en: Named human owner and mandatory training for agents; nothing for overseers of non-agentic high-risk AI systems (competence, authority, support).
@@ -4397,7 +4397,7 @@ itens:
       pt: Cap. 03 US-08
       en: Ch. 03 US-08
     ficheiro: 010-sbd-manual/03-threat-modeling/aplicacao-lifecycle.md
-    ancora: us-08---aplicação-linddun-quando-existir-tratamento-de-dados-pessoais--novo
+    ancora: us-08---aplicação-linddun-quando-existir-tratamento-de-dados-pessoais
     citacao:
       pt: Quando o sistema trata dados pessoais, a análise de privacidade deve complementar a análise de segurança.
       en: When the system processes personal data, the privacy analysis must complement the security analysis.
@@ -4493,7 +4493,7 @@ itens:
       pt: Cap. 03 US-08
       en: Ch. 03 US-08
     ficheiro: 010-sbd-manual/03-threat-modeling/aplicacao-lifecycle.md
-    ancora: us-08---aplicação-linddun-quando-existir-tratamento-de-dados-pessoais--novo
+    ancora: us-08---aplicação-linddun-quando-existir-tratamento-de-dados-pessoais
     citacao:
       pt: Quando o sistema trata dados pessoais, a análise de privacidade deve complementar a análise de segurança.
       en: When the system processes personal data, the privacy analysis must complement the security analysis.
@@ -4568,7 +4568,7 @@ itens:
       pt: Cap. 03 US-08
       en: Ch. 03 US-08
     ficheiro: 010-sbd-manual/03-threat-modeling/aplicacao-lifecycle.md
-    ancora: us-08---aplicação-linddun-quando-existir-tratamento-de-dados-pessoais--novo
+    ancora: us-08---aplicação-linddun-quando-existir-tratamento-de-dados-pessoais
     citacao:
       pt: Quando o sistema trata dados pessoais, a análise de privacidade deve complementar a análise de segurança.
       en: When the system processes personal data, the privacy analysis must complement the security analysis.
@@ -6366,7 +6366,7 @@ itens:
     ancora: 42-contenção-t1---início-imediato-após-confirmação
     citacao:
       pt: Sem destruição de evidências durante a contenção (preservar primeiro e conter depois, quando possível)
-      en: No destruction of evidence during containment (preserve first, contain second when possible)
+      en: No destruction of evidence during containment (preserve first and contain afterwards, when possible)
   - tipo: requisito
     alvo: LOG-009
     niveis: [L2, L3]

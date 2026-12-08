@@ -2263,7 +2263,7 @@ itens:
     ancora: 4-tipos-de-exceção
     citacao:
       pt: CVE explorável, mas com risco mitigado por controlo compensatório
-      en: Exploitable CVE but risk mitigated by a compensating control
+      en: Exploitable CVE, but with the risk mitigated by a compensating control
   - tipo: pagina
     rotulo:
       pt: Integração na priorização de remediação

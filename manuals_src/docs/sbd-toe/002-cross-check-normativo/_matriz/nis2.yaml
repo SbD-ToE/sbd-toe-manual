@@ -1774,7 +1774,7 @@ itens:
     ancora: 3-princípios-fundamentais
     citacao:
       pt: um desvio sem registo formal é tratado como incumprimento
-      en: without a formal record, there is no exception; there is non-compliance
+      en: a deviation without a formal record is treated as non-compliance
   - tipo: requisito
     alvo: CLA-003
     niveis: [L1, L2, L3]
@@ -5361,7 +5361,7 @@ itens:
     ancora: 9-revisão-e-auditoria-desta-política
     citacao:
       pt: Esta política deve ser revista anualmente
-      en: This policy must be **reviewed annually**
+      en: This policy must be reviewed annually
   falta: null
   razao_fora_de_ambito: null
   conflito: false
@@ -5526,7 +5526,7 @@ itens:
     ancora: 4-tipos-de-exceção
     citacao:
       pt: CVE explorável, mas com risco mitigado por controlo compensatório
-      en: Exploitable CVE but risk mitigated by a compensating control
+      en: Exploitable CVE, but with the risk mitigated by a compensating control
   - tipo: politica
     rotulo:
       pt: Política 24 §6
@@ -5565,7 +5565,7 @@ itens:
     ancora: 4-tipos-de-exceção
     citacao:
       pt: CVE explorável, mas com risco mitigado por controlo compensatório
-      en: Exploitable CVE but risk mitigated by a compensating control
+      en: Exploitable CVE, but with the risk mitigated by a compensating control
   - tipo: requisito
     alvo: GOV-004
     niveis: [L1, L2, L3]
@@ -6138,7 +6138,7 @@ itens:
     ancora: 4-tipos-de-exceção
     citacao:
       pt: CVE explorável, mas com risco mitigado por controlo compensatório
-      en: Exploitable CVE but risk mitigated by a compensating control
+      en: Exploitable CVE, but with the risk mitigated by a compensating control
   - tipo: requisito
     alvo: DEP-010
     niveis: [L2, L3]
@@ -6303,7 +6303,7 @@ itens:
     ancora: 10-revisão-e-auditoria-desta-política
     citacao:
       pt: Esta política deve ser revista anualmente
-      en: This policy must be **reviewed annually**
+      en: This policy must be reviewed annually
   falta: null
   razao_fora_de_ambito: null
   conflito: false
@@ -6780,7 +6780,7 @@ itens:
     ancora: 11-revisão-e-auditoria-desta-política
     citacao:
       pt: Esta política deve ser revista anualmente
-      en: This policy must be **reviewed annually**
+      en: This policy must be reviewed annually
   falta: null
   razao_fora_de_ambito: null
   conflito: false

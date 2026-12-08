@@ -27,9 +27,9 @@ derived_from:
 translation:
   source_locale: pt
   source_path: 002-cross-check-normativo/gdpr/90-requisitos-aplicaveis.md
-  source_sha256: 8167a0bb89c4d8b243988d3f8ad9a0ee9b9f216a6bec0ea2f1dc42bcdf659ea9
+  source_sha256: 6c097c0d3650495c450987feb377c810c5ca7253d4a27b134ff2a3c724bd8ea4
   source_commit: null
-  target_sha256: 7296fa7cbdaecb453ae7317ea8cde05d6cded851f3ba309fd5cfff757eaf407f
+  target_sha256: d948280498193826366dfa718cc3a654deeff13a7c93bb15f360f2a354a0b547
   engine: gen_reg_views
   prompt_sha256: null
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
@@ -423,7 +423,7 @@ Strength “covers” or “supports evidence”. The form is the Manual's respo
 | RGPD-22-3 | Article 22(3) | Covers | `CTX-RGPD-R05` |
 | RGPD-22-4 | Article 22(4) | Covers | `CTX-RGPD-R05` |
 | RGPD-24-1 | Article 24(1) | Supports evidence | `CLA-003`; `GOV-010`; [Policy 04 §1](/sbd-toe/assets/policies/policy-revisao-periodica-risco#1-objetivo) |
-| RGPD-25-1 | Article 25(1) | Covers | `THR-003`; [Ch. 03 US-08](/sbd-toe/sbd-manual/threat-modeling/aplicacao-lifecycle#us-08---aplicação-linddun-quando-existir-tratamento-de-dados-pessoais--novo); [The method](/sbd-toe/sbd-manual/threat-modeling/addon/linddun-privacidade#o-método); `PRI-001`; `ERR-007` |
+| RGPD-25-1 | Article 25(1) | Covers | `THR-003`; [Ch. 03 US-08](/sbd-toe/sbd-manual/threat-modeling/aplicacao-lifecycle#us-08---aplicação-linddun-quando-existir-tratamento-de-dados-pessoais); [The method](/sbd-toe/sbd-manual/threat-modeling/addon/linddun-privacidade#o-método); `PRI-001`; `ERR-007` |
 | RGPD-25-2 | Article 25(2) | Covers | `PRI-007`; `PRI-007`; [Policy 09 §3](/sbd-toe/assets/policies/policy-arquitetura-segura#3-princípios-de-arquitetura-segura); `PRI-001`; `PRI-002`; `ACC-002` |
 | RGPD-28-1 | Article 28(1) | Supports evidence | [Policy 33 §3](/sbd-toe/assets/policies/policy-contratacao-segura#3-due-diligence-pré-contratual); `GOV-007` |
 | RGPD-28-2 | Article 28(2) | Supports evidence | [Policy 33 §4.1](/sbd-toe/assets/policies/policy-contratacao-segura#41-cláusulas-universais-todos-os-níveis) |
@@ -449,7 +449,7 @@ Strength “covers” or “supports evidence”. The form is the Manual's respo
 | RGPD-33-4 | Article 33(4) | Covers | [Policy 32 §6](/sbd-toe/assets/policies/policy-irp#6-notificação-regulatória) |
 | RGPD-33-5 | Article 33(5) | Covers | `CTX-RGPD-R06`; [Policy 32 §4.6](/sbd-toe/assets/policies/policy-irp#46-post-mortem); [Policy 32 §4.1](/sbd-toe/assets/policies/policy-irp#41-triagem-t0----15-minutos-de-detecção); [Policy 32 §6](/sbd-toe/assets/policies/policy-irp#6-notificação-regulatória); [Policy 06 §10](/sbd-toe/assets/policies/policy-rastreabilidade#10-prazos-de-retenção-mínimos) |
 | RGPD-34-1 | Article 34(1) | Covers | [Policy 32 §6](/sbd-toe/assets/policies/policy-irp#6-notificação-regulatória); [Policy 32 §7](/sbd-toe/assets/policies/policy-irp#7-comunicação-durante-o-incidente) |
-| RGPD-35-1 | Article 35(1) | Supports evidence | [Scope and purpose](/sbd-toe/sbd-manual/threat-modeling/addon/linddun-privacidade#âmbito-e-propósito); [Ch. 03 US-08](/sbd-toe/sbd-manual/threat-modeling/aplicacao-lifecycle#us-08---aplicação-linddun-quando-existir-tratamento-de-dados-pessoais--novo); `THR-003`; [Scope and purpose](/sbd-toe/sbd-manual/threat-modeling/addon/linddun-privacidade#âmbito-e-propósito) |
+| RGPD-35-1 | Article 35(1) | Supports evidence | [Scope and purpose](/sbd-toe/sbd-manual/threat-modeling/addon/linddun-privacidade#âmbito-e-propósito); [Ch. 03 US-08](/sbd-toe/sbd-manual/threat-modeling/aplicacao-lifecycle#us-08---aplicação-linddun-quando-existir-tratamento-de-dados-pessoais); `THR-003`; [Scope and purpose](/sbd-toe/sbd-manual/threat-modeling/addon/linddun-privacidade#âmbito-e-propósito) |
 | RGPD-35-7 | Article 35(7) | Supports evidence | [The method](/sbd-toe/sbd-manual/threat-modeling/addon/linddun-privacidade#o-método); `THR-002`; [The method](/sbd-toe/sbd-manual/threat-modeling/addon/linddun-privacidade#o-método) |
 | RGPD-35-11 | Article 35(11) | Supports evidence | [Policy 08 §4.1](/sbd-toe/assets/policies/policy-threat-modeling#41-triggers-obrigatórios); `ARC-009`; `CLA-006` |
 | RGPD-39-1 | Article 39(1) | Supports evidence | [The method](/sbd-toe/sbd-manual/threat-modeling/addon/linddun-privacidade#o-método); [Policy 32 §6](/sbd-toe/assets/policies/policy-irp#6-notificação-regulatória); [Key Responsibilities](/sbd-toe/sbd-manual/fundamentos/roles-responsabilidades/legal#responsabilidades-principais) |
@@ -465,8 +465,8 @@ Strength “partial” or “gap”: the Manual does not cover, or covers only i
 | RGPD-20-2 | Article 20(2) | Partial | `PRI-003` | Export in a machine-readable format is prescribed (PRI-003); direct transmission between controllers, where technically feasible, is not. |
 | RGPD-24-2 | Article 24(2) | Partial | [Policy 18 §10.1](/sbd-toe/assets/policies/policy-gestao-segredos#101-princípio-de-minimização); [Policy 29 §5](/sbd-toe/assets/policies/policy-logging-estruturado#5-proibições-absolutas-nos-logs) | There is no data protection policy among the 39 policies; there is only the section on personal data in AI prompts (Policy 18 §10) and the prohibitions in logs (Policy 29 §5). |
 | RGPD-34-2 | Article 34(2) | Partial | [Policy 32 §7](/sbd-toe/assets/policies/policy-irp#7-comunicação-durante-o-incidente) | Requires honest communication, but not the minimum content (nature of the breach in clear language, DPO contact, consequences, measures). |
-| RGPD-35-2 | Article 35(2) | Partial | [Ch. 03 US-08](/sbd-toe/sbd-manual/threat-modeling/aplicacao-lifecycle#us-08---aplicação-linddun-quando-existir-tratamento-de-dados-pessoais--novo); [Key Responsibilities](/sbd-toe/sbd-manual/fundamentos/roles-responsabilidades/legal#responsabilidades-principais) | Review by the DPO only at L3 and of the LINDDUN analysis, not of the DPIA. |
-| RGPD-38-1 | Article 38(1) | Partial | [Policy 32 §4.1](/sbd-toe/assets/policies/policy-irp#41-triagem-t0----15-minutos-de-detecção); [Policy 32 §6](/sbd-toe/assets/policies/policy-irp#6-notificação-regulatória); [Ch. 03 US-08](/sbd-toe/sbd-manual/threat-modeling/aplicacao-lifecycle#us-08---aplicação-linddun-quando-existir-tratamento-de-dados-pessoais--novo) | DPO involved in breaches (≤ 1 h) and in the L3 LINDDUN review; not involved in design, DPIA, choice of processors or exceptions. |
+| RGPD-35-2 | Article 35(2) | Partial | [Ch. 03 US-08](/sbd-toe/sbd-manual/threat-modeling/aplicacao-lifecycle#us-08---aplicação-linddun-quando-existir-tratamento-de-dados-pessoais); [Key Responsibilities](/sbd-toe/sbd-manual/fundamentos/roles-responsabilidades/legal#responsabilidades-principais) | Review by the DPO only at L3 and of the LINDDUN analysis, not of the DPIA. |
+| RGPD-38-1 | Article 38(1) | Partial | [Policy 32 §4.1](/sbd-toe/assets/policies/policy-irp#41-triagem-t0----15-minutos-de-detecção); [Policy 32 §6](/sbd-toe/assets/policies/policy-irp#6-notificação-regulatória); [Ch. 03 US-08](/sbd-toe/sbd-manual/threat-modeling/aplicacao-lifecycle#us-08---aplicação-linddun-quando-existir-tratamento-de-dados-pessoais) | DPO involved in breaches (≤ 1 h) and in the L3 LINDDUN review; not involved in design, DPIA, choice of processors or exceptions. |
 | RGPD-44 | Article 44 | Partial | [Policy 18 §10.3](/sbd-toe/assets/policies/policy-gestao-segredos#103-sub-processadores); [Policy 33 §10.2](/sbd-toe/assets/policies/policy-contratacao-segura#102-localização-de-processamento) | Only in the AI service vendors slice; hosting, SaaS and other processors outside the EEA have no location/transfer rule. |
 | RGPD-46-1 | Article 46(1) to (3) | Partial | [Policy 18 §10.3](/sbd-toe/assets/policies/policy-gestao-segredos#103-sub-processadores) | Requires SCCs “or another valid mechanism” only for AI vendors; does not address transfer impact assessment nor supplementary technical measures. |
 

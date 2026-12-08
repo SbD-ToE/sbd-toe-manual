@@ -748,7 +748,7 @@ itens:
     ancora: para-que-serve-este-documento
     citacao:
       pt: Este documento apresenta oito indicadores de risco que respondem às perguntas que a gestão precisa de ver respondidas
-      en: This document presents **eight risk indicators** that answer the questions management needs to see answered
+      en: This document presents eight risk indicators that answer the questions management needs to see answered
   falta: null
   razao_fora_de_ambito: null
   conflito: false
@@ -842,7 +842,7 @@ itens:
     ancora: para-que-serve-este-documento
     citacao:
       pt: Este documento apresenta oito indicadores de risco que respondem às perguntas que a gestão precisa de ver respondidas
-      en: This document presents **eight risk indicators** that answer the questions management needs to see answered
+      en: This document presents eight risk indicators that answer the questions management needs to see answered
   falta:
     pt: Objetivos de segurança da informação da entidade inscritos na estratégia de resiliência.
     en: The entity's information security objectives set out in the resilience strategy.
@@ -2981,7 +2981,7 @@ itens:
     ancora: para-que-serve-este-documento
     citacao:
       pt: Este documento apresenta oito indicadores de risco que respondem às perguntas que a gestão precisa de ver respondidas
-      en: This document presents **eight risk indicators** that answer the questions management needs to see answered
+      en: This document presents eight risk indicators that answer the questions management needs to see answered
   falta: null
   razao_fora_de_ambito: null
   conflito: false
@@ -8143,7 +8143,7 @@ itens:
     ancora: 3-princípios-fundamentais
     citacao:
       pt: um desvio sem registo formal é tratado como incumprimento
-      en: '**Every exception is documented** - without a formal record, there is no exception; there is non-compliance'
+      en: a deviation without a formal record is treated as non-compliance
   falta: null
   razao_fora_de_ambito: null
   conflito: false
@@ -9218,7 +9218,7 @@ itens:
     ancora: 3-princípios-fundamentais
     citacao:
       pt: um desvio sem registo formal é tratado como incumprimento
-      en: '**Every exception is documented** - without a formal record, there is no exception; there is non-compliance'
+      en: a deviation without a formal record is treated as non-compliance
   falta: null
   razao_fora_de_ambito: null
   conflito: false

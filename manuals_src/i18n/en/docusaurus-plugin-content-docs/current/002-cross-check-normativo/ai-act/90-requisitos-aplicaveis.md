@@ -27,9 +27,9 @@ derived_from:
 translation:
   source_locale: pt
   source_path: 002-cross-check-normativo/ai-act/90-requisitos-aplicaveis.md
-  source_sha256: e0cdab142ae9f5c7844380496d60aad4e7fda3862d636a64d863d7ccee2ad89c
+  source_sha256: b7c4c629553fb9f3346b439ccf6c690fca71585f6fd1224c07353cd5421a74dc
   source_commit: null
-  target_sha256: 21db245f418f728f127ea6e229e1c9e786bca9a9e01cb5858d932754cf2126c7
+  target_sha256: 979a7b37c9e4c1b69015bc772309fd379e778d84f640738ba372311984099264
   engine: gen_reg_views
   prompt_sha256: null
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
@@ -774,11 +774,11 @@ Strength “covers” or “supports evidence”. The form is the Manual's respo
 | AIA-21-2 | Article 21(2) | Supports evidence | `LOG-003`; `OPS-003` |
 | AIA-25-2 | Article 25(2) | Supports evidence | `DEP-012`; [Policy 33 §10.6](/sbd-toe/assets/policies/policy-contratacao-segura#106-conformidade-regulatória-declarada) |
 | AIA-26-6 | Article 26(6) | Covers | [Policy 18 §10.5](/sbd-toe/assets/policies/policy-gestao-segredos#105-telemetria-sob-controlo-do-deployer); [Policy 29 §7](/sbd-toe/assets/policies/policy-logging-estruturado#7-retenção-de-logs); `OPS-003` |
-| AIA-26-9 | Article 26(9) | Supports evidence | [Ch. 03 US-08](/sbd-toe/sbd-manual/threat-modeling/aplicacao-lifecycle#us-08---aplicação-linddun-quando-existir-tratamento-de-dados-pessoais--novo) |
+| AIA-26-9 | Article 26(9) | Supports evidence | [Ch. 03 US-08](/sbd-toe/sbd-manual/threat-modeling/aplicacao-lifecycle#us-08---aplicação-linddun-quando-existir-tratamento-de-dados-pessoais) |
 | AIA-26-11 | Article 26(11) | Covers | `CTX-AIA-RE-R03` |
-| AIA-27-1 | Article 27(1) | Supports evidence | `THR-008`; [Ch. 03 US-08](/sbd-toe/sbd-manual/threat-modeling/aplicacao-lifecycle#us-08---aplicação-linddun-quando-existir-tratamento-de-dados-pessoais--novo) |
+| AIA-27-1 | Article 27(1) | Supports evidence | `THR-008`; [Ch. 03 US-08](/sbd-toe/sbd-manual/threat-modeling/aplicacao-lifecycle#us-08---aplicação-linddun-quando-existir-tratamento-de-dados-pessoais) |
 | AIA-27-2 | Article 27(2) | Supports evidence | `THR-006` |
-| AIA-27-4 | Article 27(4) | Supports evidence | [Ch. 03 US-08](/sbd-toe/sbd-manual/threat-modeling/aplicacao-lifecycle#us-08---aplicação-linddun-quando-existir-tratamento-de-dados-pessoais--novo) |
+| AIA-27-4 | Article 27(4) | Supports evidence | [Ch. 03 US-08](/sbd-toe/sbd-manual/threat-modeling/aplicacao-lifecycle#us-08---aplicação-linddun-quando-existir-tratamento-de-dados-pessoais) |
 | AIA-42-3 | Article 42(3) | Supports evidence | `THR-008`; `ARC-014` |
 | AIA-43-4 | Article 43(4) | Covers | `ARC-009`; `CLA-006`; `DEP-013` |
 | AIA-AnxVI | Annex VI | Supports evidence | `GOV-010`; `GOV-009` |

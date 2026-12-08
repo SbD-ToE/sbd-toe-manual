@@ -760,11 +760,11 @@ Força «cobre» ou «apoia evidência». A forma é a resposta do Manual: requi
 | AIA-21-2 | Art. 21.º, n.º 2 | Apoia evidência | `LOG-003`; `OPS-003` |
 | AIA-25-2 | Art. 25.º, n.º 2 | Apoia evidência | `DEP-012`; [Política 33 §10.6](/sbd-toe/assets/policies/policy-contratacao-segura#106-conformidade-regulatória-declarada) |
 | AIA-26-6 | Art. 26.º, n.º 6 | Cobre | [Política 18 §10.5](/sbd-toe/assets/policies/policy-gestao-segredos#105-telemetria-sob-controlo-do-deployer); [Política 29 §7](/sbd-toe/assets/policies/policy-logging-estruturado#7-retenção-de-logs); `OPS-003` |
-| AIA-26-9 | Art. 26.º, n.º 9 | Apoia evidência | [Cap. 03 US-08](/sbd-toe/sbd-manual/threat-modeling/aplicacao-lifecycle#us-08---aplicação-linddun-quando-existir-tratamento-de-dados-pessoais--novo) |
+| AIA-26-9 | Art. 26.º, n.º 9 | Apoia evidência | [Cap. 03 US-08](/sbd-toe/sbd-manual/threat-modeling/aplicacao-lifecycle#us-08---aplicação-linddun-quando-existir-tratamento-de-dados-pessoais) |
 | AIA-26-11 | Art. 26.º, n.º 11 | Cobre | `CTX-AIA-RE-R03` |
-| AIA-27-1 | Art. 27.º, n.º 1 | Apoia evidência | `THR-008`; [Cap. 03 US-08](/sbd-toe/sbd-manual/threat-modeling/aplicacao-lifecycle#us-08---aplicação-linddun-quando-existir-tratamento-de-dados-pessoais--novo) |
+| AIA-27-1 | Art. 27.º, n.º 1 | Apoia evidência | `THR-008`; [Cap. 03 US-08](/sbd-toe/sbd-manual/threat-modeling/aplicacao-lifecycle#us-08---aplicação-linddun-quando-existir-tratamento-de-dados-pessoais) |
 | AIA-27-2 | Art. 27.º, n.º 2 | Apoia evidência | `THR-006` |
-| AIA-27-4 | Art. 27.º, n.º 4 | Apoia evidência | [Cap. 03 US-08](/sbd-toe/sbd-manual/threat-modeling/aplicacao-lifecycle#us-08---aplicação-linddun-quando-existir-tratamento-de-dados-pessoais--novo) |
+| AIA-27-4 | Art. 27.º, n.º 4 | Apoia evidência | [Cap. 03 US-08](/sbd-toe/sbd-manual/threat-modeling/aplicacao-lifecycle#us-08---aplicação-linddun-quando-existir-tratamento-de-dados-pessoais) |
 | AIA-42-3 | Art. 42.º, n.º 3 | Apoia evidência | `THR-008`; `ARC-014` |
 | AIA-43-4 | Art. 43.º, n.º 4 | Cobre | `ARC-009`; `CLA-006`; `DEP-013` |
 | AIA-AnxVI | Anexo VI | Apoia evidência | `GOV-010`; `GOV-009` |

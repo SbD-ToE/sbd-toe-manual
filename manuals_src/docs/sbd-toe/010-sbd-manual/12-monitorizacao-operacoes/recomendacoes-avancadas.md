@@ -8,8 +8,7 @@ tags: [avancado, deteccao, resposta, correlação, observabilidade, maturidade]
 
 # Recomendações Avançadas para Monitorização e Operações
 
-Este documento apresenta um conjunto de **recomendações avançadas** que vão para além dos requisitos mínimos definidos no Capítulo 12 - Monitorização e Operações.  
-As práticas aqui descritas visam **aumentar a cobertura, a precisão e a maturidade dos mecanismos de deteção, resposta e correlação**.
+Este documento reúne recomendações avançadas que vão além dos requisitos mínimos do Capítulo 12 e aumentam a cobertura e a precisão dos mecanismos de deteção, correlação e resposta.
 
 ---
 
@@ -74,7 +73,7 @@ As práticas aqui descritas visam **aumentar a cobertura, a precisão e a maturi
 * Assegurar persistência dos identificadores ao longo da cadeia (CI → CD → runtime → SIEM → IRP);
 * Usar estes identificadores para reconstrução de incidentes e análise de impacto retroativa.
 
-> 🎯 Esta prática facilita correlação avançada, investigação forense e análise comportamental cruzada entre sistemas heterogéneos.
+> Esta prática facilita a correlação avançada, a investigação forense e a análise comportamental entre sistemas heterogéneos.
 
 ---
 
@@ -85,9 +84,8 @@ As práticas aqui descritas visam **aumentar a cobertura, a precisão e a maturi
 * Avaliar tempo de deteção (MTTD) e cobertura com base em simulações controladas;
 * Integrar estas verificações na Definition of Done de segurança.
 
-> ✅ Estas práticas elevam a confiança na deteção runtime, aproximando a observabilidade da lógica de controlo e validação contínua.
+> Estes testes verificam, antes da produção, que os eventos esperados geram de facto os alertas esperados.
 
 ---
 
-> 📌 Estas recomendações visam atingir o **nível mais elevado de maturidade (L3)** nos domínios de deteção, correlação e resposta.  
-> Devem ser aplicadas **em contextos de risco elevado**, ambientes regulamentados, ou organizações com ambição de **resiliência e automatismo operacionais**.
+> Estas recomendações correspondem ao nível mais exigente (L3) nos domínios de deteção, correlação e resposta e aplicam-se em contextos de risco elevado, em ambientes regulados ou em organizações que querem automatizar a operação.

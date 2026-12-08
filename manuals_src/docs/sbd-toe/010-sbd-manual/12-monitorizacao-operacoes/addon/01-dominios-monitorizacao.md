@@ -8,7 +8,7 @@ tags: [monitorização, observabilidade, logging, segurança, runtime, infraestr
 
 # Domínios e Abrangência da Monitorização
 
-## 🌟 Objetivo {#-objetivo}
+## Objetivo {#-objetivo}
 
 Definir uma taxonomia prática dos **domínios de monitorização** aplicáveis a aplicações e sistemas, permitindo estruturar controlos de deteção, operação, rastreabilidade e segurança, com proporcionalidade ao nível de risco e aos fluxos críticos.
 
@@ -86,7 +86,3 @@ A seleção de domínios e profundidade de monitorização deve ser proporcional
 | `04-integracao-siem.md`            | Integração de eventos com plataformas de deteção |
 | `05-monitorizacao-operacoes.md`     | Resposta a eventos e alertas                     |
 | `06-correlacao-anomalias.md`       | Estratégias de correlação entre domínios         |
-
----
-
-> 🔍 A classificação clara dos domínios de monitorização é essencial para uma abordagem eficaz, auditável e proporcional à deteção de anomalias e à operação segura de sistemas modernos.

@@ -8,7 +8,7 @@ tags: [alertas, eventos críticos, deteção, thresholds, severidade]
 
 # Alertas baseados em Eventos Críticos
 
-## 🌟 Objetivo {#-objetivo}
+## Objetivo {#-objetivo}
 
 Prescrever práticas para a definição, ativação e validação de **alertas automáticos baseados em eventos críticos**, com foco em deteção atempada, redução de falsos positivos e integração eficaz com as equipas de resposta.
 
@@ -18,7 +18,7 @@ Prescrever práticas para a definição, ativação e validação de **alertas a
 
 Alertas críticos são **notificações geradas automaticamente** com base em padrões de eventos que indicam anomalias, falhas de segurança ou comportamentos indesejados - exigindo validação humana ou resposta imediata.
 
-> 🌟 Um bom alerta é oportuno, acionável, e baseado em eventos rastreáveis e estruturados.
+> Um alerta útil chega a tempo, indica uma ação e baseia-se em eventos estruturados e rastreáveis.
 
 ---
 
@@ -102,5 +102,3 @@ Alertas mal calibrados causam ruído e descredibilizam o sistema. Práticas reco
 * Priorizar alertas ligados a fluxos críticos ou dados sensíveis
 * Documentar todas as regras, parâmetros e validações
 * Integrar alertas em pipelines de observabilidade e resposta
-
-> 🔒 A capacidade de alerta eficaz é um dos pilares da maturidade operacional em segurança. Deve evoluir com base em feedback, deteção real e resposta a incidentes.

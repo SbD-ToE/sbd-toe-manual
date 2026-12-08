@@ -9,7 +9,7 @@ tags: [correlação, anomalias, eventos, deteção, multi-sistema]
 
 # Correlação e Deteção de Anomalias
 
-## 🌟 Objetivo {#-objetivo}
+## Objetivo {#-objetivo}
 
 Aplicar técnicas de correlação de eventos e deteção de anomalias para identificar padrões de comportamento que, embora inofensivos de forma isolada, possam indicar risco significativo quando analisados em conjunto.
 
@@ -102,5 +102,3 @@ Aplicar técnicas de correlação de eventos e deteção de anomalias para ident
 * Testar com dados reais, simulados e logs antigos
 * Acompanhar métricas de qualidade (sinal/ruído, tempo de triagem)
 * Evoluir para scoring, baseline dinâmico e detecção assistida
-
-> 🌟 A correlação eficaz reduz falsos positivos e revela padrões complexos que de outro modo passariam despercebidos.

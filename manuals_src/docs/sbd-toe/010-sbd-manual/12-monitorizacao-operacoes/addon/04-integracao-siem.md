@@ -9,7 +9,7 @@ tags: [siem, integração, parsing, dashboards, correlação]
 
 # Integração com Sistemas de Deteção (SIEM)
 
-## 🌟 Objetivo {#-objetivo}
+## Objetivo {#-objetivo}
 
 Garantir uma **integração fiável, segura e auditável** entre as fontes de eventos (aplicações, infraestruturas, pipelines) e o sistema de análise e correlação (SIEM), assegurando suporte a deteção eficaz, resposta e rastreabilidade.
 
@@ -112,5 +112,3 @@ Trata-se da cadeia de **coleta, transporte, transformação e ingestão** dos ev
 | `06-correlacao-anomalias.md`       | Utiliza os eventos para deteção e correlação   |
 | `09-ameacas-mitigadas.md`          | Mostra como a integração suporta resposta      |
 | `00-catalogo-requisitos.md` | Determina se a integração com SIEM é obrigatória (`OPS-004`) |
-
-> 🧠 A qualidade da integração com o SIEM determina diretamente a eficácia da resposta e rastreabilidade dos sistemas.

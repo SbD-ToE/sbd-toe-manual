@@ -9,7 +9,7 @@ tags: [logging, estruturação, centralização, ECS, transporte seguro]
 
 # Logging Estruturado e Centralizado
 
-## 🌟 Objetivo {#-objetivo}
+## Objetivo {#-objetivo}
 
 Garantir que todas as aplicações registam eventos de forma estruturada, segura, rastreável e auditável, permitindo a deteção de anomalias, correlação entre sistemas e suporte à resposta a incidentes.
 
@@ -100,7 +100,3 @@ O logging estruturado serve como **base para os mecanismos de deteção** defini
 | `03-alertas-eventos-criticos.md` | Geração de alertas a partir de eventos      |
 | `06-correlacao-anomalias.md`    | Correlação entre eventos para deteção       |
 | `00-catalogo-requisitos.md` | Requisitos de logging por nível L1–L3 (`OPS-001`, `OPS-003`, `OPS-004`)     |
-
----
-
-> 🔐 Um sistema de logging bem estruturado e centralizado é pré-requisito para deteção eficaz, resposta a incidentes, e conformidade com frameworks como SSDF, SLSA, ISO 27001.

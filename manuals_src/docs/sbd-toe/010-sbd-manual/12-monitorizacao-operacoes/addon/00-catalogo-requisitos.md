@@ -15,7 +15,7 @@ sidebar_position: 0
 
 Este catálogo cobre **requisitos do programa de monitorização e operações de segurança** - os controlos que garantem visibilidade contínua sobre o estado de segurança em produção, capacidade de deteção de eventos anómalos e integração com processos formais de resposta a incidentes.
 
-É importante distinguir este catálogo do domínio `LOG-` do Cap. 02: o `LOG-` define as **propriedades do logging como requisito do software** (o que a aplicação deve registar, como proteger a integridade dos logs); o `OPS-` define os **controlos do programa operacional** que recebe, processa, correlaciona e actua sobre esses logs - SIEM, alertas, IRP, métricas. Ambos são necessários e complementares.
+Este catálogo distingue-se do domínio `LOG-` do Cap. 02: o `LOG-` define as **propriedades do logging como requisito do software** (o que a aplicação deve registar, como proteger a integridade dos logs); o `OPS-` define os **controlos do programa operacional** que recebe, processa, correlaciona e actua sobre esses logs - SIEM, alertas, IRP, métricas. Ambos são necessários e complementares.
 
 Para o mapeamento completo de todos os catálogos de requisitos do SbD-ToE por domínio técnico, prefixo canónico e responsável, consultar [Cap. 02 - Mapeamento de Catálogos](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#mapeamento-de-catalogos).
 

@@ -8,20 +8,20 @@ tags: [policy, organizacional, monitorizacao, deteccao, resposta, operacoes]
 
 # Políticas Organizacionais - Monitorização e Operações
 
-A adoção eficaz do **Capítulo 12 - Monitorização e Operações** exige a existência de **políticas organizacionais formais** que regulem e sustentem a **deteção, correlação e resposta a eventos de segurança em tempo real**.
+A adoção do Capítulo 12 exige políticas organizacionais formais que regulem e sustentem a deteção, a correlação e a resposta a eventos de segurança em tempo real.
 
 ---
 
 ## 📌 Nota fundamental {#-nota-fundamental}
 
-> ⚠️ As práticas descritas neste capítulo - logging estruturado, regras de alerta, correlação de eventos, integração com IRP, medição de MTTD/MTTR - **devem ser sustentadas por políticas organizacionais claras, auditáveis e aplicáveis a todos os ambientes operacionais**.
+> ⚠️ As práticas descritas neste capítulo - logging estruturado, regras de alerta, correlação de eventos, integração com IRP, medição de MTTD/MTTR - devem ser sustentadas por políticas organizacionais claras, auditáveis e aplicáveis a todos os ambientes operacionais.
 
 Estas políticas:
 
-- Tornam **obrigatória e mensurável** a aplicação técnica das práticas de monitorização;
-- Estabelecem **responsabilidades de triagem, escalonamento e resposta a incidentes**;
-- Garantem que a **visibilidade operacional é coerente e eficaz em todos os sistemas e pipelines**;
-- Servem de referência para **auditorias, análises pós-incidente e melhoria contínua da maturidade operacional**.
+- tornam obrigatória e mensurável a aplicação técnica das práticas de monitorização;
+- estabelecem as responsabilidades de triagem, escalonamento e resposta a incidentes;
+- garantem uma visibilidade operacional coerente em todos os sistemas e pipelines;
+- servem de referência para auditorias, análises pós-incidente e melhoria contínua.
 
 ---
 
@@ -56,5 +56,3 @@ Cada política organizacional deve conter:
 - Devem estar **acessíveis e compreendidas por todas as equipas técnicas e operacionais**;
 - Devem ser **refletidas nas práticas de CI/CD, em ambientes de produção e nos requisitos de release**;
 - Devem ser **validadas por auditorias internas e suportadas por evidência contínua (dashboards, alertas testados, logs visíveis)**.
-
-> 📌 Políticas bem definidas são a base para **observabilidade e reação operacionais eficazes** - sem elas, mesmo os sistemas mais instrumentados ficam vulneráveis a falhas silenciosas.

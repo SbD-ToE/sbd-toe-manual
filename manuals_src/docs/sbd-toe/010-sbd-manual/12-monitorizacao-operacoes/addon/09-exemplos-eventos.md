@@ -9,7 +9,7 @@ tags: [eventos, logging, segurança, observabilidade, catálogo]
 
 # Ameaças Mitigadas por Monitorização e Operações
 
-## 🌟 Objetivo {#-objetivo}
+## Objetivo {#-objetivo}
 
 Mapear os vetores de ataque que podem ser **detetados, antecipados ou correlacionados** pelas práticas descritas neste capítulo, contribuindo para a capacidade de resposta e melhoria da postura de segurança.
 
@@ -61,5 +61,3 @@ Mapear os vetores de ataque que podem ser **detetados, antecipados ou correlacio
 * Utilizar este mapeamento como base para **justificação de controlos de monitorização**;
 * Relacionar diretamente com OSC\&R / MITRE ATT\&CK nos planos de cobertura e threat modeling;
 * Priorizar ameaças com **impacto elevado e baixa visibilidade sem logging ativo**.
-
-> 🧠 Monitorizar não é bloquear - é **detetar e reagir a tempo**. A visibilidade é o primeiro passo da resiliência.

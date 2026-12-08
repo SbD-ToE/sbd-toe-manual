@@ -10,10 +10,9 @@ genia: us-format-normalization
 
 ## 🧭 Quando aplicar {#-quando-aplicar}
 
-Monitorizar e operar em segurança não é uma atividade pontual: é um fio condutor que deve estar presente em todas as fases do ciclo de vida.  
-Desde a primeira linha de código até à revisão de auditoria, a aplicação precisa de gerar visibilidade, suportar deteção e permitir resposta coordenada.  
+A monitorização e a operação segura acompanham todas as fases do ciclo de vida: desde a primeira linha de código até à revisão de auditoria, a aplicação tem de gerar visibilidade, suportar a deteção e permitir uma resposta coordenada.  
 
-A tabela seguinte mostra **os momentos críticos em que cada controlo deve ser aplicado** e a forma como pode ser evidenciado:
+A tabela seguinte mostra os momentos em que cada controlo deve ser aplicado e a forma de o evidenciar:
 
 | Fase / Evento | Ação esperada | Evidência |
 |---------------|---------------|-----------|
@@ -28,8 +27,7 @@ A tabela seguinte mostra **os momentos críticos em que cada controlo deve ser a
 
 ## 👥 Quem executa cada ação {#-quem-executa-cada-ação}
 
-Monitorização e operações seguras exigem responsabilidades bem distribuídas.  
-Não basta que uma equipa “tenha logs”: cada papel deve assumir uma função clara na criação, validação e reação aos eventos.  
+A monitorização e as operações seguras exigem responsabilidades bem distribuídas: ter logs não chega se ninguém responde pela sua criação, pela sua validação e pela reação aos eventos, e por isso cada papel assume uma função clara.  
 
 | Papel | Responsabilidade |
 |-------|------------------|
@@ -44,15 +42,14 @@ Não basta que uma equipa “tenha logs”: cada papel deve assumir uma função
 
 ## 📖 User Stories Reutilizáveis {#-user-stories-reutilizáveis}
 
-As histórias de utilizador seguintes traduzem os princípios do capítulo em práticas concretas.  
-Cada uma reflete situações reais de risco e as medidas necessárias para garantir visibilidade, deteção e resposta.
+As histórias de utilizador seguintes traduzem os princípios do capítulo em práticas concretas, a partir de situações reais de risco e das medidas que garantem visibilidade, deteção e resposta.
 
 ### US-01 - Logging estruturado e centralizado {#us-01---logging-estruturado-e-centralizado}
 
 O primeiro passo para uma operação segura é **garantir visibilidade**.  
 Sem logs consistentes e centralizados, qualquer investigação começa às cegas.  
 
-**Contexto.** Logs dispersos e não normalizados dificultam a deteção de incidentes.  
+**Contexto.** Quando os logs estão dispersos e não seguem um formato comum, a deteção e a investigação de incidentes demoram mais e falham correlações.  
 
 :::userstory
 **História.**   
@@ -94,7 +91,7 @@ Como **Developer**, quero **gerar logs estruturados e centralizados**, para **as
 Visibilidade sem contexto gera apenas ruído.  
 É fundamental decidir **o que merece ser observado** e quais eventos devem acionar alertas.  
 
-**Contexto.** Sem definição clara, alertas não refletem riscos reais.  
+**Contexto.** Os alertas só refletem os riscos reais da aplicação se os eventos e as métricas críticas estiverem definidos à partida.  
 
 :::userstory
 **História.**   
@@ -140,7 +137,7 @@ Como **AppSec Engineer**, quero **definir eventos e métricas críticas de segur
 Um alerta sem prazo de resposta é apenas ruído.  
 Para que a monitorização tenha impacto, é preciso ligar cada alerta a um **compromisso temporal**.  
 
-**Contexto.** Sem SLAs, incidentes críticos não têm resposta garantida.  
+**Contexto.** Um alerta crítico sem SLA associado não tem prazo nem responsável pela resposta.  
 
 :::userstory
 **História.**   
@@ -183,7 +180,7 @@ Como **Ops**, quero **configurar alertas críticos com SLAs definidos**, para **
 A deteção só cria valor quando conduz a uma resposta.  
 Alertas isolados não resolvem nada: precisam de estar ligados a **playbooks claros e testados**.  
 
-**Contexto.** Alertas isolados sem IRP tornam-se inúteis.  
+**Contexto.** Um alerta que não está ligado ao processo de resposta a incidentes (IRP) não conduz a nenhuma ação coordenada.  
 
 :::userstory
 **História.**   
@@ -226,7 +223,7 @@ Como **Ops**, quero **integrar alertas com playbooks de resposta a incidentes**,
 Só é possível melhorar aquilo que se mede.  
 Sem métricas de eficácia, qualquer esforço de monitorização corre o risco de se tornar estático e complacente.  
 
-**Contexto.** Sem medir eficácia, não há melhoria contínua.  
+**Contexto.** A melhoria da deteção e da resposta só se demonstra medindo-a, com indicadores como o MTTD e o MTTR.  
 
 :::userstory
 **História.**   
@@ -266,7 +263,7 @@ Como **GRC / Compliance**, quero **medir MTTD e MTTR de incidentes**, para **ava
 
 Uma abordagem eficaz de monitorização não cobre tudo indiscriminadamente: deve ser **proporcional e focada nos domínios que mais importam** para a segurança e operação de cada aplicação.
 
-**Contexto.** Sem mapeamento claro de domínios, a cobertura fica lacunar e ineficiente.
+**Contexto.** Sem um mapeamento dos domínios a monitorizar, a cobertura fica com lacunas e o esforço concentra-se onde não é preciso.
 
 :::userstory
 **História.**  
@@ -284,7 +281,7 @@ Como **AppSec/DevOps**, quero **classificar e mapear domínios de monitorizaçã
 - [ ] Ferramentas selecionadas (logs app, métricas infra, eventos CI/CD, etc.)  
 - [ ] Proporcionalidade ao risco definida  
 - [ ] Sinais de saúde: em L1, monitorização básica de health e erros (Política 30 §2); em L2/L3, os componentes críticos expõem um sinal explícito de saúde, prontidão ou disponibilidade, monitorizado continuamente fora da instância, ligado a alerta acionável e coberto pelo inventário de serviços (OPS-015)  
-- [ ] Cobertura revisada anualmente  
+- [ ] Cobertura revista anualmente  
 
 :::
 
@@ -311,7 +308,7 @@ Como **AppSec/DevOps**, quero **classificar e mapear domínios de monitorizaçã
 Logs são evidência: se forem alteráveis, a evidência perde valor.  
 Garantir imutabilidade, acesso auditado e retenção apropriada transforma logs em ativos de segurança e conformidade.
 
-**Contexto.** Logs alteráveis ou perdidos comprometem investigações e auditorias.
+**Contexto.** Logs que podem ser alterados ou perdidos deixam de servir de evidência em investigações e auditorias.
 
 :::userstory
 **História.**  
@@ -361,7 +358,7 @@ Como **DevOps/GRC**, quero **garantir segurança e integridade de logs** (reten�
 Logs isolados têm valor limitado.  
 Um SIEM com eventos normalizados permite **correlação, busca rápida e deteção automatizada** que seria impossível em silos de dados.
 
-**Contexto.** Logs não integrados em SIEM tornam-se invisíveis operacionalmente.
+**Contexto.** Os logs que não chegam ao SIEM não entram na análise operacional nem na correlação.
 
 :::userstory
 **História.**  
@@ -406,7 +403,7 @@ Como **DevOps/AppSec**, quero **integrar logs com SIEM** (parsing, normalizaçã
 Eventos isolados podem ser inofensivos; padrões de eventos revelam intenções.  
 A correlação transforma dados em **inteligência** e permite antecipar ataques ou falhas encadeadas.
 
-**Contexto.** Sem correlação, ataques sofisticados (multi-etapa) permanecem invisíveis.
+**Contexto.** Os ataques em várias etapas só se tornam visíveis quando eventos de fontes diferentes são correlacionados.
 
 :::userstory
 **História.**  
@@ -452,7 +449,7 @@ Como **AppSec/IR**, quero **correlacionar eventos entre múltiplas fontes** (apl
 Um alerta mal calibrado é pior que nenhum alerta: causa ruído e descredibiliza o sistema.  
 Validar e afinar alertas é **trabalho contínuo**, não pontual.
 
-**Contexto.** Alertas não validados geram falsos positivos e fadiga de alertas.
+**Contexto.** Alertas que não são validados nem afinados geram falsos positivos e, com eles, fadiga de alertas.
 
 :::userstory
 **História.**  
@@ -500,7 +497,7 @@ Como **AppSec/IR**, quero **validar e afinar alertas** (teste de *trigger*, simu
 
 Nem todas as aplicações exigem o mesmo nível de monitorização. É fundamental que organizações apliquem controlos de forma proporcional ao risco, garantindo eficiência sem subestimar ameaças.
 
-**Contexto.** Controlos de monitorização devem ser proporcionais ao risco da aplicação, não aplicados indiscriminadamente.
+**Contexto.** Os controlos de monitorização devem ser proporcionais ao risco da aplicação e aos domínios que ela expõe.
 
 :::userstory
 **História.**  
@@ -547,7 +544,7 @@ Documento de classificação de risco, matriz de proporcionalidade com controlos
 
 A monitorização não é um exercício técnico isolado: é um requisito regulatório cada vez mais exigente. Deve existir rastreabilidade clara entre controlos técnicos e requisitos regulatórios, com evidência auditável.
 
-**Contexto.** Sem rastreabilidade regulatória, postura de segurança fica desalinhada com conformidade.
+**Contexto.** Sem rastreabilidade entre os controlos de monitorização e as obrigações regulatórias, a organização não consegue demonstrar conformidade.
 
 :::userstory
 **História.**  
@@ -661,7 +658,7 @@ Como **Ops / AppSec**, quero recolher telemetria dedicada de operação de agent
 
 Um log que captura uma password é uma fuga de credenciais à espera de acontecer.  
 
-**Contexto.** A centralização de logs (US-01, US-08) amplifica um risco silencioso: secrets, tokens e PII em claro nos próprios eventos transformam o SIEM num repositório de credenciais expostas. A proibição de dados sensíveis em claro nos logs é do [`ENC-005`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base) (Cap. 02, obrigatório desde L1) e da [Política 29 §5](/sbd-toe/assets/policies/policy-logging-estruturado#5-proibições-absolutas-nos-logs); o `OPS-001` exige que esses logs sejam estruturados e persistidos fora da instância. Quando um padrão legítimo aciona alertas indevidamente, a supressão tem de seguir um processo formal de exceção, não um silenciamento ad hoc.  
+**Contexto.** A centralização de logs (US-01, US-08) amplifica um risco silencioso: secrets, tokens e PII em claro nos próprios eventos transformam o SIEM num repositório de credenciais expostas. A proibição de dados sensíveis em claro nos logs é do [`ENC-005`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base) (Cap. 02, obrigatório desde L1) e da [Política 29 §5](/sbd-toe/assets/policies/policy-logging-estruturado#5-proibições-absolutas-nos-logs); o `OPS-001` exige que esses logs sejam estruturados e persistidos fora da instância. Quando um padrão legítimo aciona alertas indevidamente, a supressão segue um processo formal de exceção.  
 
 :::userstory
 **História.**   
@@ -846,7 +843,7 @@ Como **IR/AppSec**, quero **executar exercícios de resposta a incidentes end-to
 
 Uma automação que executa ações irreversíveis sem aprovação humana é, ela própria, um risco operacional, e por isso o irreversível de facto fica com aprovação humana em qualquer grau de apetite ([«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis)).  
 
-**Contexto.** A automação em SOAR combina decisões determinísticas (que podem operar sem aprovação) com decisões não-determinísticas (que exigem validação humana), e tem guardrails explícitos: ações irreversíveis — purga de logs, desativação de alertas, alteração de baselines — **nunca** são automáticas. Quando um alerta mal calibrado provoca uma *alert storm*, o kill-switch permite desativação temporária com limite temporal, notificação obrigatória e RCA antes de reativar.  
+**Contexto.** A automação em SOAR combina decisões determinísticas (que podem operar sem aprovação) com decisões não-determinísticas (que exigem validação humana), e tem guardrails explícitos: as ações irreversíveis (purga de logs, desativação de alertas, alteração de baselines) nunca são automáticas. Quando um alerta mal calibrado provoca uma *alert storm*, o kill-switch permite desativação temporária com limite temporal, notificação obrigatória e RCA antes de reativar.  
 
 :::userstory
 **História.**   
@@ -1112,8 +1109,7 @@ Como **DevOps/SRE**, com o **Developer**, quero migrar os dados guardados quando
 
 ## 📦 Artefactos esperados {#-artefactos-esperados}
 
-Cada prática deixa rastos verificáveis.  
-Estes artefactos constituem a evidência objetiva que sustenta auditorias e conformidade regulatória:  
+Cada prática deixa artefactos verificáveis, que são a evidência objetiva usada em auditorias e na demonstração de conformidade regulatória:  
 
 | Artefacto | Evidência |
 |-----------|-----------|
@@ -1137,8 +1133,7 @@ Estes artefactos constituem a evidência objetiva que sustenta auditorias e conf
 
 ## ⚖️ Matriz de proporcionalidade L1–L3 {#️-matriz-de-proporcionalidade-l1l3}
 
-Nem todas as aplicações têm o mesmo risco ou exigem o mesmo esforço.  
-A matriz seguinte traduz os controlos em níveis proporcionais (L1–L3), equilibrando custo e impacto:  
+A matriz seguinte gradua os controlos pelos níveis de risco (L1–L3), para que o esforço acompanhe o risco de cada aplicação:  
 
 | Prática | L1 | L2 | L3 |
 |---------|----|----|----|
@@ -1167,10 +1162,8 @@ A matriz seguinte traduz os controlos em níveis proporcionais (L1–L3), equili
 
 ---
 
-## 🏁 Recomendações finais {#-recomendações-finais}
+## Recomendações finais {#-recomendações-finais}
 
-- **Visibilidade é chave**: sem logging e métricas, não há segurança em produção.  
-- **Alertas devem ser acionáveis**: sem SLAs e playbooks, apenas geram ruído.  
-- **Proporcionalidade importa**: L1 foca no essencial, L3 exige automação e metas.  
-- **Integração com IRP**: deteção sem resposta não traz valor.  
-- **Medição contínua**: métricas MTTD/MTTR permitem aprender e evoluir.  
+- Cada alerta deve ter SLA e playbook associados; um alerta sem eles não leva a nenhuma ação.  
+- Em L1, o foco está no logging estruturado persistido fora da instância e no catálogo de eventos críticos; a automação e as metas pertencem a L3.  
+- O MTTD e o MTTR devem ser medidos de forma contínua e comparados entre ciclos, para que a melhoria se possa demonstrar.  

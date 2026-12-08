@@ -20,29 +20,28 @@ Os capítulos operacionais implementam o SbD-ToE em contextos técnicos específ
 
 # Monitorização & Operações
 
-Monitorizar é muito mais do que recolher dados técnicos.  
-É transformar sinais dispersos em **inteligência acionável** que permite às equipas antecipar riscos, detetar falhas e responder antes que um problema se transforme em incidente grave.  
+A monitorização transforma sinais técnicos dispersos em informação acionável, que permite às equipas antecipar riscos, detetar falhas e responder antes de um problema se tornar um incidente grave.  
 
 Em incidentes muito estudados, a falha esteve na resposta aos sinais e não na sua ausência. Na Target (2013), os alertas da intrusão foram gerados e não tiveram seguimento (Senado dos EUA, *A "Kill Chain" Analysis of the 2013 Target Data Breach*, 2014); na Equifax (2017), um certificado expirado num equipamento de inspeção de tráfego impediu durante meses a deteção da exfiltração (GAO-18-559, 2018).  
 
-É por isso que frameworks, como o **SSDF**, e regulamentos como a **NIS2** exigem controlos claros de monitorização e resposta. Não basta prevenir: é preciso **detetar e reagir**.  
+Por isso, frameworks como o SSDF e regulamentos como a NIS2 exigem controlos claros de deteção e resposta, além da prevenção.  
 
-👉 Este capítulo liga-se diretamente a:  
+Este capítulo liga-se diretamente a:  
 - **Cap. 11 - Deploy Seguro**, que garante a entrada em produção de versões observáveis.  
-- **Cap. 13 - Formação e Capacitação**, que assegura que as pessoas sabem interpretar alertas e executar playbooks.  
+- **Cap. 13 - Formação e Onboarding**, que assegura que as pessoas sabem interpretar alertas e executar playbooks.  
 
 ---
 
 ## 🧭 O que cobre tecnicamente {#-o-que-cobre-tecnicamente}
 
-Ao falar de monitorização e operações, referimo-nos a um ecossistema completo de controlos:  
+A monitorização e as operações abrangem um conjunto completo de controlos:  
 
 - **Logging estruturado e centralizado**, para que cada evento relevante esteja acessível e correlacionado.  
 - **Definição de eventos e métricas críticas**, para distinguir ruído do que importa.  
 - **Alertas com thresholds e SLAs**, que transformam deteção em obrigação de resposta.  
-- **Correlação em SIEM e automação em SOAR**, porque escala humana já não é suficiente.  
+- **Correlação em SIEM e automação em SOAR**, porque o volume de eventos ultrapassa a capacidade de análise manual.  
 - **Integração com processos de resposta a incidentes (IRP)**, garantindo que cada alerta tem um plano associado.  
-- **Medição de eficácia (MTTD/MTTR)**, para sabermos se estamos a melhorar.  
+- **Medição de eficácia (MTTD/MTTR)**, para saber se a deteção e a resposta estão a melhorar.  
 
 Estas práticas são complementares: só fazem sentido quando atuam em conjunto, formando um ciclo contínuo de observação, deteção e reação.
 
@@ -61,11 +60,11 @@ Quando critérios são **objetivos, reprodutíveis e isentos de contexto**, a au
 - **Correlação temporal simples**: 5 logins falhados em 60s → alerta automático
 - **Ingestão em SIEM**: Log válido → parse e indexação automáticos
 
-**Princípio**: Automação determinística **pode operar sem aprovação humana** se critérios estão formalmente definidos e versionados.
+**Princípio**: a automação determinística pode operar sem aprovação humana quando os critérios estão formalmente definidos e versionados.
 
 ### Decisões Não-Determinísticas (Governação Obrigatória) {#decisões-não-determinísticas-governação-obrigatória}
 
-⚠️ **CRÍTICO**: Automação não-determinística **NÃO PODE** operar sem governação humana.
+A automação não-determinística não deve operar sem governação humana.
 
 Quando decisões envolvem **contexto, heurísticas ou comportamento**, exigem validação humana:
 
@@ -74,7 +73,7 @@ Quando decisões envolvem **contexto, heurísticas ou comportamento**, exigem va
 - **Exceções a alertas**: Padrão legítimo mas suspeito → Exceção formal com validade temporal
 - **Ações de alto impacto**: Isolar subnet completa → IR + Gestão aprovam
 
-**Princípio**: Decisões não-determinísticas **NÃO PODEM** ser automatizadas sem validação, aprovação e rastreabilidade humanas. A automação pode **assistir**, mas nunca **decidir sozinha**.
+**Princípio**: as decisões não-determinísticas não devem ser automatizadas sem validação, aprovação e rastreabilidade humanas. A automação pode apoiar a decisão, mas não a toma sozinha.
 
 ### Guardrails de Automação em SOAR {#guardrails-de-automação-em-soar}
 
@@ -84,11 +83,11 @@ Mesmo playbooks automatizados têm **limites explícitos**:
 |-----------|--------|-------|
 | Bloqueio de IPs | Máx 100 IPs/hora | Prevenir DoS self-inflicted |
 | Isolamento de máquinas | Máx 10 hosts/hora | Prevenir cascata de isolamentos |
-| Purga de logs | **NUNCA automático** | Evidência é irreversível |
-| Desativação de alertas | **NUNCA automático** | Cria blind spots |
+| Purga de logs | Nunca automática | A perda de evidência é irreversível |
+| Desativação de alertas | Nunca automática | Cria blind spots |
 | Alteração de baselines | Sempre manual + aprovação | Impacto lateral em correlação |
 
-**Princípio**: Automação **NÃO PODE** executar ações irreversíveis ou com impacto operacional crítico sem intervenção humana. Mesmo em contextos determinísticos, ações de alto risco exigem aprovação.
+**Princípio**: a automação não deve executar ações irreversíveis ou com impacto operacional crítico sem intervenção humana. Mesmo em contextos determinísticos, as ações de alto risco exigem aprovação.
 
 A fronteira é a mesma das [classes sensíveis do apetite](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis) e do Cap. 11: o irreversível de facto e as acções que tocam classes sensíveis (identidades e permissões, rede, configuração de segurança) ficam sempre com intervenção humana, em qualquer grau de apetite.
 
@@ -147,9 +146,9 @@ Na prática, aplicar este capítulo significa responder a quatro perguntas funda
 1. **O que observar?** - Logs, métricas de integridade, falhas de autenticação, acessos privilegiados.  
 2. **Como observar?** - Pipelines de recolha, dashboards em tempo real, thresholds claros.  
 3. **Como reagir?** - Alertas com SLAs, playbooks pré-definidos, integração com SOAR.  
-4. **Estamos a melhorar?** - Medição contínua de MTTD e MTTR, relatórios para GRC.  
+4. **Há melhoria?** - Medição contínua de MTTD e MTTR, relatórios para GRC.  
 
-Cada organização deve começar pelo essencial - logging estruturado e centralização - e evoluir até automação completa de resposta. O caminho é proporcional ao risco, mas a lógica é sempre a mesma: **ver cedo, reagir rápido, aprender sempre**.
+Cada organização deve começar pelo essencial, o logging estruturado e a sua centralização, e evoluir para a automação da resposta ao ritmo que o risco da aplicação justifica.
 
 ---
 
@@ -177,8 +176,6 @@ Sem esta matriz de responsabilidades, os controlos técnicos tornam-se invisíve
 - **Falta de integração com IRP** → deteção que não conduz a resposta. **Relaciona.** Viola `OPS-007`; materializa `MT-205`.  
 - **Retenção insuficiente** → sem histórico, não há auditoria nem forense. **Relaciona.** Viola `OPS-003`; materializa `MT-198`.  
 
-Reconhecer estes riscos desde início ajuda a construir sistemas mais robustos.
-
 ---
 
 ## 📝 Exemplos práticos {#-exemplos-práticos}
@@ -202,7 +199,7 @@ A monitorização acompanha o software do primeiro commit até à auditoria:
 - **Incidente** → execução de playbooks com evidência rastreável.  
 - **Auditoria** → métricas MTTD e MTTR reportadas a GRC.  
 
-Assim, segurança em runtime deixa de ser reativa e passa a ser parte integrante do SDLC.
+Assim, a segurança em runtime fica integrada no SDLC.
 
 ---
 
@@ -216,15 +213,9 @@ A eficácia da monitorização mede-se em métricas.
 
 ---
 
-## 🏁 Conclusão {#-conclusão}
+## Conclusão {#-conclusão}
 
-A segurança não termina no deploy: prolonga-se em runtime através da visibilidade, da deteção e da resposta.  
-- Sem logs → não há visibilidade.  
-- Sem métricas → não há melhoria.  
-- Sem SLAs → não há compromisso de resposta.  
-- Sem IRP → não há ação coordenada.  
-
-Este capítulo é **operacional** porque traduz segurança em capacidade de **detetar, reagir e aprender**. É aqui que a teoria se transforma em prática viva, todos os dias, em produção.
+A segurança prolonga-se depois do deploy, em runtime, e cada componente deste capítulo cobre uma parte dessa continuidade: os logs dão visibilidade, as métricas permitem medir a melhoria, os SLAs fixam o compromisso de resposta e o IRP coordena a ação quando um alerta se confirma.
 
 ---
 

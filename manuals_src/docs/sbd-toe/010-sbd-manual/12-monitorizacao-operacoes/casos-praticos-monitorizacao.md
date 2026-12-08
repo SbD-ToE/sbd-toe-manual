@@ -7,7 +7,7 @@ tags: [caso de estudo, exemplos, logging, alertas, deteção, correlação, tele
 
 # Casos Práticos de Monitorização e Deteção
 
-Este anexo apresenta **exemplos práticos** de aplicação das recomendações de monitorização, logging, alertas e correlação. Os cenários aqui descritos ajudam a compreender como aplicar as prescrições deste capítulo a casos concretos.
+Este anexo apresenta exemplos de aplicação das recomendações de monitorização, logging, alertas e correlação, para mostrar como as prescrições do capítulo se aplicam a casos concretos.
 
 ---
 
@@ -15,7 +15,7 @@ Este anexo apresenta **exemplos práticos** de aplicação das recomendações d
 
 > 🛡️ **Classificação de risco: L3 - Aplicação com exposição pública e operações críticas**
 
-**Contexto:** Aplicativo exposto com API Gateway, autenticação via token, com endpoints críticos (checkout, transferências).
+**Contexto:** Aplicação exposta com API Gateway, autenticação via token, com endpoints críticos (checkout, transferências).
 
 **Controlos aplicados:**
 
@@ -73,7 +73,7 @@ Este anexo apresenta **exemplos práticos** de aplicação das recomendações d
 
 > 🛡️ **Classificação de risco: L3 - Aplicação multiuser com perfis sensíveis e risco de hijack**
 
-**Contexto:** Aplicativo com users internos e externos, com sessões longas. Foi reportado uso indevido.
+**Contexto:** Aplicação com utilizadores internos e externos, com sessões longas. Foi reportado uso indevido.
 
 **Controlos aplicados:**
 
@@ -82,7 +82,7 @@ Este anexo apresenta **exemplos práticos** de aplicação das recomendações d
 - Correlação:
   - Login via token antigo com origem IP/UA diferente
   - Refresh de token disparado sem uso normal da sessão
-- Triggera alerta por "sessão fantasma / hijacked"
+- Dispara um alerta de "sessão fantasma / hijacked"
 - Validação cruzada com logs do load balancer e WAF
 
 **Resultado:** Bloqueio de sessão e revogação em tempo real. Reforço de timeout e alerta antecipado.
@@ -121,6 +121,6 @@ Este anexo apresenta **exemplos práticos** de aplicação das recomendações d
 
 ---
 
-> Estes casos práticos demonstram como a aplicação integrada dos controlos de logging, alerta e correlação permite **detetar comportamentos que seriam invisíveis isoladamente**.
+> Os casos mostram como a combinação de logging, alertas e correlação deteta comportamentos que cada controlo, isolado, não veria.
 
-> ✅ Para aplicações de risco elevado (L3), recomenda-se manter um repositório validado de exemplos reais e simulados, com validação de trigger e resposta.
+> Para aplicações de risco elevado (L3), recomenda-se manter um repositório validado de exemplos reais e simulados, com validação de trigger e resposta.

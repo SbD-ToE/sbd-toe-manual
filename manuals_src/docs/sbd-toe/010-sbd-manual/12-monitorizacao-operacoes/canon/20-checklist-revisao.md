@@ -64,5 +64,3 @@ Serve como instrumento de verificação binária e auditável da **adoção prá
 - Este instrumento valida a **conformidade com o Capítulo 12 - Monitorização e Operações**;
 - Pode ser integrado em **ciclos de revisão regulares ou como KPI organizacional**;
 - A evolução das métricas (ex: % com alertas testados, cobertura de logs, MTTD médio) reflete a **maturidade da equipa**.
-
-> 📅 Este checklist é parte integrante do modelo canónico de controlo SbD-ToE, e suporta a governança por evidência.

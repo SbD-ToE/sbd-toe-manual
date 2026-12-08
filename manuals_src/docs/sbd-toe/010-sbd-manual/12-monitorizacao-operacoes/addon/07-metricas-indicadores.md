@@ -8,7 +8,7 @@ tags: [métricas, indicadores, mttd, mttr, dashboards, kpi]
 
 # Métricas, Indicadores e Cobertura
 
-## 🌟 Objetivo {#-objetivo}
+## Objetivo {#-objetivo}
 
 Definir métricas e indicadores para avaliar a **eficácia, cobertura e maturidade** dos controlos de monitorização, deteção e resposta, permitindo melhoria contínua com base em dados operacionais.
 
@@ -38,7 +38,7 @@ Definir métricas e indicadores para avaliar a **eficácia, cobertura e maturida
 | **Eventos por utilizador/dia** | Atividade média normal para perfil base          | baseline comparativo                 |
 | **Incidentes por categoria**   | Classificação de casos por tipo (acesso, fraude) | logs ou tickets IR                   |
 
-> 🌟 **MTTD e MTTR** são indicadores-chave de maturidade operacional.
+> O MTTD e o MTTR são os indicadores principais de maturidade operacional.
 
 ---
 
@@ -72,5 +72,3 @@ Definir métricas e indicadores para avaliar a **eficácia, cobertura e maturida
 * Estabelecer metas de melhoria, fixadas pela equipa a partir da sua própria base (por exemplo, uma redução do MTTD num prazo definido)
 * Correlacionar métricas com eventos reais e exercícios simulados
 * Priorizar visibilidade e cobertura sobre ativos críticos
-
-> 💡 *Sem medição, não há melhoria.* A visibilidade quantitativa é essencial à maturidade em segurança.

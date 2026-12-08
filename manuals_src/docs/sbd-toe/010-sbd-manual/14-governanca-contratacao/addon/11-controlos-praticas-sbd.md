@@ -77,4 +77,4 @@ Este modelo permite:
 - Consolidar informação de segurança de todas as aplicações num ponto único
 - Sustentar decisões, auditorias e evolução da maturidade com base em evidência
 
-> 📌 Este controlo é a base da **governação integral da segurança aplicacional**, e deve ser ativado por todas as equipas que adotem o SbD-ToE.
+> Este controlo deve ser ativado por todas as equipas que adotam o SbD-ToE.

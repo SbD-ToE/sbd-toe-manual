@@ -188,7 +188,7 @@ Os níveis são cumulativos: L3 inclui todos os itens L2+, que incluem todos os 
 | 7.06 | Findings em aberto acima do limiar do gate que os detetou bloqueiam a release, salvo excepção formal activa (em L1: altos ou críticos em SAST, SCA e IaC, críticos em imagens; em L2: altos ou críticos) | **L1+** | pol-20 |
 | 7.07 | A aprovação de release está formalmente registada: quem aprovou, quando, referência ao gate report | **L1+** | pol-26 |
 | 7.08 | Aplicações L3 têm pentest realizado antes da primeira colocação em produção | **L3** | pol-36 |
-| 7.09 | Aplicações L3 têm pentest anual com autorização formal assinada (escopo, período, regras de engajamento) | **L3** | pol-36 |
+| 7.09 | Aplicações L3 têm pentest anual com autorização formal assinada (âmbito, período, regras de intervenção) | **L3** | pol-36 |
 | 7.10 | Findings críticos de pentest bloqueiam a ida a produção e têm retest obrigatório após remediação | **L3** | pol-36 |
 | 7.11 | DAST cobre ≥ 80% dos endpoints em produção | **L3** | pol-01 |
 

@@ -16,7 +16,7 @@ Para uma representação visual da arquitectura de medição, ver [`kpis-arquite
 
 ## Propósito e arquitectura {#propósito-e-arquitectura}
 
-Este ficheiro define a **estrutura de medição transversal** do programa SbD-ToE em três camadas:
+Esta página define a estrutura de medição transversal do programa SbD-ToE, em três camadas:
 
 ```
 Fundação de portfólio (F-01..F-04)          ← denominador comum a todo o programa
@@ -124,7 +124,7 @@ Os thresholds das dimensões transversais são escolha do Manual; um regime apli
 
 **Definição:** estado qualitativo e quantitativo das excepções activas no programa - cobertura de cadeia de autoridade, validade temporal, e taxa de excepções em não conformidade (expiradas ou sem aprovação formal).
 
-**Interpretação:** T-02 responde à pergunta *"os desvios ao modelo estão controlados?"*. Um programa com muitas excepções não é necessariamente inseguro - é inseguro quando essas excepções estão incompletas, expiradas, ou sem compensação documentada. A saúde das excepções é um proxy da maturidade do processo de gestão de risco.
+**Interpretação:** T-02 responde à pergunta *"os desvios ao modelo estão controlados?"*. O risco de um programa com muitas excepções está nas que estão incompletas, expiradas ou sem compensação documentada. A saúde das excepções é um proxy da maturidade do processo de gestão de risco.
 
 | Indicador composto | Threshold |
 |-------------------|-----------|
@@ -234,7 +234,7 @@ Os thresholds das dimensões transversais são escolha do Manual; um regime apli
 
 **Definição:** nível de maturidade por domínio (escala 1–3, alinhada com L1/L2/L3), derivado de avaliação estruturada anual. A avaliação é obrigatória para a organização que tem aplicações L3 (`GOV-012`; [Política 35](/sbd-toe/assets/policies/policy-kpis-governacao)) e recomendada nas restantes; quando é feita, a evolução face ao ciclo anterior é componente obrigatória.
 
-**Interpretação:** T-06 responde à pergunta *"o programa está a evoluir?"*. Os níveis de maturidade não são objetivos finais - são estados de um continuum. Um domínio que permanece no mesmo nível durante dois ciclos consecutivos sem plano de evolução activo representa estagnação, não estabilidade.
+**Interpretação:** T-06 responde à pergunta *"o programa está a evoluir?"*. Os níveis de maturidade são estados de uma progressão contínua. Um domínio que permanece no mesmo nível durante dois ciclos consecutivos sem plano de evolução activo representa estagnação, não estabilidade.
 
 | Nível | Caracterização |
 |-------|---------------|

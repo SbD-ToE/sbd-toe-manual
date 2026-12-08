@@ -57,7 +57,7 @@ Para os indicadores de tempo (5 e 6): amarelo = até ao dobro do objectivo; verm
 
 ### 1 - Inventário e classificação do portfólio {#1---inventário-e-classificação-do-portfólio}
 
-**A pergunta:** sabemos quantas aplicações temos e qual o nível de risco de cada uma?
+**A pergunta:** a organização sabe quantas aplicações tem e qual o nível de risco de cada uma?
 
 Sem um inventário completo e com níveis de risco atribuídos, todos os outros indicadores perdem validade - não existe denominador confiável para calcular percentagens, nem forma de saber se os controlos certos estão nos lugares certos. Este é o indicador de base de todo o programa.
 
@@ -85,7 +85,7 @@ Sem um responsável identificado, não existe ponto de escalada quando algo corr
 
 ### 3 - Exposição a falhas críticas em produção {#3---exposição-a-falhas-críticas-em-produção}
 
-**A pergunta:** quantas das nossas aplicações em produção têm falhas de segurança graves conhecidas que ainda não foram corrigidas?
+**A pergunta:** quantas aplicações da organização em produção têm falhas de segurança graves conhecidas que ainda não foram corrigidas?
 
 Falhas críticas conhecidas - identificadas publicamente, com base de dados de vulnerabilidades publicada - são um vector de ataque conhecido, porque qualquer atacante pode consultar as mesmas bases de dados. Uma aplicação com uma falha crítica não corrigida está a operar com uma porta aberta cujo endereço é público. Este indicador agrega a exposição em dois vectores: as bibliotecas e componentes de software que as aplicações usam, e as imagens de sistema operativo e runtime em que correm.
 
@@ -116,7 +116,7 @@ Dois controlos cujo único valor aceitável é zero - não "poucos", não "em pr
 
 ### 5 - Velocidade de detecção {#5---velocidade-de-detecção}
 
-**A pergunta:** quando ocorre um incidente ou ataque, quanto tempo passa até sabermos?
+**A pergunta:** quando ocorre um incidente ou ataque, quanto tempo passa até a organização saber?
 
 O tempo que decorre entre um ataque e a sua detecção determina o tamanho do dano. Um ataque detectado em minutos pode ser contido; um ataque que passa semanas sem ser visto pode comprometer toda a infraestrutura. Este indicador mede a eficácia dos sistemas de monitorização e alerta - não a quantidade de alertas, mas a velocidade com que eventos reais são sinalizados.
 

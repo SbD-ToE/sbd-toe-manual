@@ -10,7 +10,7 @@ tags: [fornecedores, validacao, terceiros, contratacao]
 
 # Cláusulas Contratuais de Segurança
 
-## 🌟 Objetivo {#-objetivo}
+## Objetivo {#-objetivo}
 
 Fornecer um conjunto de **cláusulas contratuais reutilizáveis e proporcionais ao risco**, adaptáveis ao tipo de contratação, para garantir que os requisitos de segurança são **formalmente exigidos, rastreáveis e auditáveis**.
 
@@ -33,7 +33,7 @@ São disposições formais incorporadas nos contratos com fornecedores, parceiro
 - Gestão de vulnerabilidades e atualizações;
 - Responsabilização por falhas ou incumprimentos.
 
-> 📎 Estas cláusulas são essenciais para transferir obrigações de segurança e alinhar o fornecedor com os princípios do SbD-ToE.
+> 📎 Estas cláusulas transferem obrigações de segurança para o fornecedor e alinham-no com os princípios do SbD-ToE.
 
 A utilização de processos ou mecanismos técnicos automatizados para suportar o cumprimento destas cláusulas não altera nem reduz as responsabilidades contratuais do fornecedor.
 O fornecedor permanece integralmente responsável pela conformidade, evidência e resultados obtidos, independentemente do grau de automação utilizado.

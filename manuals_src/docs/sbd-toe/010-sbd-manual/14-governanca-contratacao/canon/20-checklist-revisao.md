@@ -34,7 +34,7 @@ Este checklist aplica-se a **projetos, aplicações ou contratos** com impacto t
 | Existem KPIs de governação definidos, recolhidos e reportados à gestão, com thresholds que despoletam ação corretiva? (`GOV-011`) | ☐           |
 | Existe avaliação de maturidade ativa (SAMM/DSOMM ou equivalente) há ≤12 meses, com plano de evolução (L3)? (`GOV-012`) | ☐           |
 | A aplicação consta da matriz de controlo das práticas SbD-ToE e as políticas organizacionais relevantes estão formalmente aprovadas e auditadas? | ☐           |
-| Os contratos com provedores de modelos de IA incluem data retention, training opt-out, localização RGPD (Art. 44–49), audit rights, SLA de notificação de mudanças e conformidade com o AI Act art. 53.º (e art. 55.º, se o modelo tiver risco sistémico) quando GPAI, constando o provedor da lista aprovada (`DEP-014`)? | ☐           |
+| Os contratos com fornecedores de modelos de IA incluem data retention, training opt-out, localização RGPD (Art. 44–49), audit rights, SLA de notificação de mudanças e conformidade com o AI Act art. 53.º (e art. 55.º, se o modelo tiver risco sistémico) quando GPAI, constando o provedor da lista aprovada (`DEP-014`)? | ☐           |
 | Existe processo formal de offboarding seguro (revogação de acesso, recuperação de ativos, rotação de segredos) e os decisores têm formação SbD válida nos últimos 12 meses (Cap. 13)? | ☐           |
 | Os terceiros completam onboarding técnico e formação obrigatória (por perfil, com quiz de 80% e sandbox de prática, que pode ser partilhado) com *sign-off* registado **antes** de acesso a sistemas, sendo o registo rastreável e retido conforme regulação (`GOV-013`, L2/L3; em L1 recomendado, com o termo de responsabilidade obrigatório)? | ☐           |
 | O acesso de contractors ativos é revisto periodicamente (semestral L1 / trimestral L2–L3) com validação de necessidade, remoção de acesso excessivo no próprio dia, revisão assinada e mudanças em *audit trail* (`GOV-014`)? | ☐           |
@@ -72,5 +72,3 @@ Este checklist aplica-se a **projetos, aplicações ou contratos** com impacto t
 - **Cap. 10** - Testes de segurança (validação prática de controlos)
 - **Cap. 13** - Formação (validação obrigatória de funções críticas)
 - **Cap. 14** `addon/11-controlos-praticas-sbd` - Controlo consolidado das práticas SbD-ToE
-
-> ✅ Este checklist é um mecanismo central de controlo contínuo, proporcional e rastreável da adoção do modelo SbD-ToE em contextos reais de governação e contratação.

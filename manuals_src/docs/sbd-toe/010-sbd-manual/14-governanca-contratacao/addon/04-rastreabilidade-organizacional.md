@@ -10,7 +10,7 @@ tags: [rastreabilidade, evidencias, compliance, auditoria]
 
 # Modelo de Rastreabilidade Organizacional
 
-## 🌟 Objetivo {#-objetivo}
+## Objetivo {#-objetivo}
 
 Garantir que existe uma **ligação clara, documentada e auditável** entre:
 
@@ -29,7 +29,7 @@ A existência de evidência técnica não substitui a necessidade de decisão co
 
 ## 📈 Estrutura de rastreabilidade recomendada {#-estrutura-de-rastreabilidade-recomendada}
 
-| Aplicativo / Projeto | Risco (L1-L3) | Requisitos aplicados | Exceções aprovadas  | Fornecedor / Serviço | Evidência existente | Owner de segurança  |
+| Aplicação / Projeto | Risco (L1-L3) | Requisitos aplicados | Exceções aprovadas  | Fornecedor / Serviço | Evidência existente | Owner de segurança  |
 | -------------------- | ------------- | -------------------- | ------------------- | -------------------- | ------------------- | ------------------- |
 | Ex: Portal RH        | L3            | REQ-001, REQ-002...  | EX-REQ-017 justificada | Fornecedor ABC       | Teste CI + cláusula | joao.silva\@empresa |
 

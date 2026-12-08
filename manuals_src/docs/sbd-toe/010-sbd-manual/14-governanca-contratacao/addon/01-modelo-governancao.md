@@ -10,14 +10,14 @@ tags: [governanca, ownership, excecoes, validacao]
 
 # Modelo de Governação para Security by Design
 
-## 🌟 Objetivo {#-objetivo}
+## Objetivo {#-objetivo}
 
 Estabelecer uma **estrutura formal de decisão, validação e responsabilização**, que permita aplicar de forma coerente e sustentada as práticas definidas no modelo SbD-ToE em toda a organização.
 
 Este modelo assegura que:
 
 - A classificação de risco orienta decisões formais;
-- A aplicação de requisitos é exigida, não opcional;
+- A aplicação dos requisitos é obrigatória;
 - A aceitação de risco, exceções e compensações é rastreável;
 - Existe uma cadeia clara de **responsabilização técnica, funcional e executiva**.
 

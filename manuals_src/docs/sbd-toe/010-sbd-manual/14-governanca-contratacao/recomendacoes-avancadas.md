@@ -9,7 +9,7 @@ tags: [avancado, governance, excecoes, contratos, auditoria, rastreabilidade]
 
 # Recomendações Avançadas - Governança e Contratação
 
-Este ficheiro inclui práticas que reforçam a governança da segurança aplicacional em contextos organizacionais com maior maturidade, complexidade contratual ou exigência regulatória.
+Esta página reúne práticas que reforçam a governação da segurança aplicacional em organizações com maior maturidade, complexidade contratual ou exigência regulatória.
 
 ---
 
@@ -54,11 +54,7 @@ Este ficheiro inclui práticas que reforçam a governança da segurança aplicac
 
 ---
 
-> ❗ Estas recomendações são aplicáveis a organizações com:
->
-> * Modelos DevSecOps maduros;
-> * Responsabilidade regulatória significativa (financeiro, saúde, administração pública);
-> * Necessidade de visibilidade contínua e governança auditável.
+> Estas recomendações aplicam-se a organizações com modelos DevSecOps maduros, com responsabilidade regulatória significativa (por exemplo, no setor financeiro, na saúde ou na administração pública) ou que precisam de visibilidade contínua e de uma governação auditável.
 
 ---
 

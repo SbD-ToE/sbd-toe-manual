@@ -23,15 +23,11 @@ perdendo a **consistência, autoridade e resiliência organizacional** necessár
 
 # Governança & Contratação
 
-Este capítulo assume um papel **excecional e fundacional** no SbD-ToE.
-Enquanto capítulos anteriores prescrevem *o que* deve ser feito a nível técnico,
-é aqui que se define **como essas práticas se tornam obrigatórias, visíveis,
-auditáveis e governadas** ao nível organizacional.
+Os capítulos anteriores prescrevem o que deve ser feito a nível técnico; este define como essas práticas se tornam obrigatórias, visíveis, auditáveis e governadas ao nível da organização.
 
-Este capítulo estabelece explicitamente o **modelo de governação e autoridade** que enquadra todas as práticas de segurança do SbD-ToE, definindo **quem decide**, **com que legitimidade**, **em que condições** e **com que evidência**.
+O capítulo estabelece o modelo de governação e autoridade que enquadra todas as práticas de segurança do SbD-ToE: quem decide, com que legitimidade, em que condições e com que evidência.
 
-Fornece a estrutura para **unificar esforços dispersos** de equipas técnicas, garantindo que a segurança é controlada como responsabilidade organizacional, e introduz mecanismos formais de **exceções**, **contratação**, **rastreabilidade**
-e **medição**, que transformam a segurança de um exercício local num **sistema de governação e responsabilização corporativa**, através de:
+Dá a estrutura para juntar os esforços dispersos das equipas técnicas, para que a segurança seja controlada como responsabilidade da organização, e introduz mecanismos formais de exceções, contratação, rastreabilidade e medição, através de:
 
 - Definição de **modelos formais de governação** para segurança.  
 - Processo explícito de **gestão de exceções e aceitação de risco**, com registo e aprovação.  
@@ -44,7 +40,7 @@ Em contextos de elevada automação, a organização deve definir explicitamente
 
 A delegação de execução a processos ou sistemas é sempre uma decisão organizacional consciente, documentada e revogável.
 
-👉 É este capítulo que permite responder, de forma objetiva e defensável, à pergunta crítica:  
+Com este capítulo, a organização consegue responder de forma objetiva e defensável a uma pergunta central:  
 *“A organização consegue demonstrar, com evidência, o que está a ser feito em segurança por todas as equipas e fornecedores?”*
 
 ---
@@ -87,8 +83,7 @@ A governação eficaz exige papéis claramente definidos, com autoridade proporc
 - **Jurídico + Procurement** → integra cláusulas de segurança em contratos.  
 - **GRC / Compliance** → recolhe evidências, gere métricas e auditorias.  
 
-👉 Cada papel exerce autoridade **derivada do modelo de governação definido**
-e tem **user stories associadas** no `aplicacao-lifecycle.md`.
+Cada papel exerce a autoridade que o modelo de governação lhe atribui e tem user stories associadas no `aplicacao-lifecycle.md`.
 
 ---
 
@@ -119,18 +114,9 @@ A governação eficaz exige rastreabilidade completa e consistente:
 
 ---
 
-## 🏁 Conclusão {#-conclusão}
+## Conclusão {#-conclusão}
 
-Este capítulo é o que **fecha e legitima o ciclo do SbD-ToE**:
-
-- Transforma práticas isoladas em **processo organizacional governado e auditável**.  
-- Dá **autoridade, visibilidade e transparência** à gestão.  
-- Permite **medir eficácia real** através de KPIs.  
-- Integra segurança de forma explícita em **fornecedores e contratos**.  
-
-👉 Sem este capítulo, o SbD-ToE fica limitado à prática técnica local.  
-👉 Com ele, torna-se um **sistema de governação organizacional explícito,
-defensável e sustentável**.
+Este capítulo fecha o ciclo do SbD-ToE ao nível da organização: as práticas das equipas passam a ser um processo governado e auditável, a gestão ganha visibilidade sobre o estado de adoção, a eficácia passa a medir-se por KPIs e a segurança entra explicitamente nos contratos com fornecedores. Sem ele, o SbD-ToE fica limitado à prática técnica de cada equipa.
 
 ---
 

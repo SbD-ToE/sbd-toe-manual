@@ -16,12 +16,7 @@ tags: [governanca, contractors, offboarding, rescisao, seguranca, auditoria]
 
 ## 📖 Objetivo {#-objetivo}
 
-Formalizar e executar processo de **offboarding seguro** para:
-- Contractors cujo contrato termina
-- Fornecedores críticos que são rescindidos
-- Membros de equipa (internos ou externos) que saem da organização
-
-**Benefício:** Revogação completa de acesso, recuperação de ativos, conformidade DORA/NIS2
+Este checklist formaliza o offboarding seguro de contractors cujo contrato termina, de fornecedores críticos cujo contrato é rescindido e de membros de equipa, internos ou externos, que saem da organização. Garante a revogação completa dos acessos e a recuperação dos ativos, e deixa a evidência que a DORA e a NIS2 pedem.
 
 ---
 
@@ -57,7 +52,7 @@ T+7 dias: Auditoria
 
 ---
 
-## 📋 PRÉ-OFFBOARDING (T-14 a T-1) {#-pré-offboarding-t-14-a-t-1}
+## 📋 Pré-offboarding (T-14 a T-1) {#-pré-offboarding-t-14-a-t-1}
 
 ### 1. Notificação Inicial e Planning {#1-notificação-inicial-e-planning}
 
@@ -66,7 +61,7 @@ T+7 dias: Auditoria
 | **HR notifica: CISO, Security Champion, Tech Lead, DevOps Lead, Manager** | HR | [ ] | ____ | Email com data de término |
 | **Meeting de planning 2 semanas antes** | Security Champion | [ ] | ____ | Checklist enviado, responsabilidades atribuídas |
 | **Aviso ao contractor (se conhecido com antecedência)** | Manager | [ ] | ____ | Verbal + escrito |
-| **Documentar motivo de saída** | HR | [ ] | ____ | Resignação, fim de contrato, rescisão, etc. |
+| **Documentar motivo de saída** | HR | [ ] | ____ | Demissão, fim de contrato, rescisão, etc. |
 
 ---
 
@@ -74,12 +69,12 @@ T+7 dias: Auditoria
 
 | Item | Owner | Executado | Verificado | Notas |
 |------|-------|-----------|-----------|-------|
-| **Identificar todos os repositórios/dados do contractor** | Tech Lead | [ ] | [ ] | Listar Git repos, Jira boards, compartilhados OneDrive |
+| **Identificar todos os repositórios/dados do contractor** | Tech Lead | [ ] | [ ] | Listar repositórios Git, quadros de issues e pastas partilhadas |
 | **Last commit identificado** | DevOps | [ ] | [ ] | Data, SHA, conteúdo |
 | **Backup full de repositórios privados** | DevOps | [ ] | [ ] | Ex.: `git clone --mirror` |
 | **Backup de código-fonte desenvolvido** | DevOps | [ ] | [ ] | Archive zip, versionado com timestamp |
 | **Backup de documentação criada** | Tech Lead | [ ] | [ ] | Wikis, README, specs, design docs |
-| **Backup de comunicação importante** | HR | [ ] | [ ] | Mails críticas, mensagens Slack (se compliance requer) |
+| **Backup de comunicação importante** | HR | [ ] | [ ] | Emails críticos e mensagens de chat (se a compliance o exigir) |
 | **Arquivo em storage seguro** | DevOps | [ ] | [ ] | Retenção: 5 anos (Política 33 §8), acesso restrito |
 
 **Armazenamento:**
@@ -104,7 +99,7 @@ Location: /archive/offboarded/{contractor-name}/{date}/
 
 ---
 
-## 🔐 OFFBOARDING EXECUTION (T+0 DATA DE TÉRMINO) {#-offboarding-execution-t0-data-de-término}
+## 🔐 Execução do offboarding (T+0, data de término) {#-offboarding-execution-t0-data-de-término}
 
 ### 4. Revogação de Acesso Técnico (no próprio dia de T+0) {#4-revogação-de-acesso-técnico-no-próprio-dia-de-t0}
 
@@ -165,7 +160,7 @@ git clone https://github.com/[org]/[private-repo]
 | **Revogar PostgreSQL roles** | DBA | `DROP ROLE contractor_name` | [ ] | psql connection rejected |
 | **Revogar MySQL users** | DBA | `DROP USER 'contractor'@'%'` | [ ] | MySQL login fails |
 | **Revogar MongoDB auth** | DBA | Remove user from database | [ ] | MongoDB auth fails |
-| **Revogar S3/Storage acces** | DevOps | Remove IAM policy, delete credentials | [ ] | AWS S3 upload/download fails |
+| **Revogar acesso a S3/storage** | DevOps | Remove IAM policy, delete credentials | [ ] | AWS S3 upload/download fails |
 | **Revogar Vault access** | DevOps | Remove AppRole, invalidate token | [ ] | Vault `auth` fails |
 
 ---
@@ -231,7 +226,7 @@ git clone https://github.com/[org]/[private-repo]
 
 ---
 
-## 📋 PÓS-OFFBOARDING (T+1 a T+7) {#-pós-offboarding-t1-a-t7}
+## 📋 Pós-offboarding (T+1 a T+7) {#-pós-offboarding-t1-a-t7}
 
 ### 7. Verificação de Conclusão {#7-verificação-de-conclusão}
 
@@ -254,10 +249,10 @@ Contractor: ________________
 Data de Término: ________________
 Data de Offboarding Completado: ________________
 
-Confirmamos que o seguinte foi completado:
+Confirma-se que foi concluído o seguinte:
   ✓ Acesso técnico revogado (Git, Cloud, VPN, Email, Jira, Slack)
   ✓ Ativos físicos recuperados (laptop, badge, chaves)
-  ✓ Secrets rotacionados (API keys, DB passwords, etc.)
+  ✓ Rotação de segredos feita (API keys, passwords de BD, etc.)
   ✓ Backup de dados arquivado
   ✓ Confidentiality agreement assinado e reforçado
   ✓ Nenhum acesso residual identificado
@@ -286,7 +281,7 @@ Contacto para follow-up: _________________
 |--------|---------|----------|-------|
 | **Segurança** | Como foram as políticas de segurança? Claras? Impedimento? | [_____] | [ ] Feedback para training |
 | **Incidentes** | Algum incidente/erro de segurança durante projeto? | [_____] | [ ] Incident ticket se sim |
-| **Access Control** | Acesso foi apropriado? Tiveste permissões excessivas? | [_____] | [ ] Adjustment para próximo |
+| **Access Control** | O acesso foi apropriado? Houve permissões excessivas? | [_____] | [ ] Adjustment para próximo |
 | **Tooling** | Ferramentas de segurança foram intuitivas? | [_____] | [ ] Tool review se feedback negativo |
 | **Formação** | Formação de onboarding foi suficiente? | [_____] | [ ] Trilho iterado se gaps |
 | **Recomendações** | Recomendações de melhoria? | [_____] | [ ] Backlog item criado |
@@ -297,7 +292,7 @@ Contacto para follow-up: _________________
 
 ### 9. Auditoria de Logs (T+3 a T+7) {#9-auditoria-de-logs-t3-a-t7}
 
-**AppSec Engineer revisão:**
+**Revisão pelo AppSec Engineer:**
 
 | Verificação | Query | Resultado esperado | Status |
 |-------------|-------|-------------------|--------|
@@ -311,7 +306,7 @@ Contacto para follow-up: _________________
 
 **Se anomalia encontrada:**
 - [ ] Alertar CISO imediatamente
-- [ ] Iniciar incidente investigation
+- [ ] Abrir a investigação do incidente
 - [ ] Rever logs de acesso residual
 - [ ] Escalação para Legal se necessário
 
@@ -338,19 +333,19 @@ Archive Location: /compliance/offboarding/{contractor-name}/{date}/
 
 ---
 
-## ⚠️ Red Flags & Escalation {#️-red-flags--escalation}
+## ⚠️ Sinais de alerta e escalonamento {#️-red-flags--escalation}
 
-Se qualquer uma das seguintes ocorrer, **ESCALATE IMEDIATAMENTE**:
+Qualquer uma das situações seguintes é escalada de imediato:
 
-| Red Flag | Ação | Owner |
+| Sinal de alerta | Ação | Owner |
 |----------|------|-------|
-| **Contractor tenta fazer login após T+0** | Escalate CISO, investigate login attempt | Security Monitoring |
-| **Dados faltam no backup** | Investigate theft/deletion, forensics | DevOps + CISO |
-| **Secrets não foram rotacionados a tempo** | Rotate AGORA, investigate why | AppSec + DevOps |
-| **Equipamento "desaparecido"** | Escalate HR + Legal, possibly theft | Facilities + HR |
-| **Contractor não devolveu equipamento** | Legal letter, escalate to management | HR + Legal |
-| **Comportamento suspeito nos logs** | Full forensics, preserve evidence | AppSec + CISO |
-| **Contractor em lista de sanções (após saída)** | Legal + CISO, compliance check | Compliance + Legal |
+| **Contractor tenta fazer login após T+0** | Escalar para o CISO e investigar a tentativa | Security Monitoring |
+| **Dados faltam no backup** | Investigar roubo ou remoção, com análise forense | DevOps + CISO |
+| **Rotação de segredos não feita a tempo** | Fazer a rotação de imediato e investigar a causa | AppSec + DevOps |
+| **Equipamento "desaparecido"** | Escalar para HR e Legal (possível roubo) | Facilities + HR |
+| **Contractor não devolveu equipamento** | Carta do jurídico e escalamento à gestão | HR + Legal |
+| **Comportamento suspeito nos logs** | Análise forense completa, com preservação de evidência | AppSec + CISO |
+| **Contractor em lista de sanções (após saída)** | Legal e CISO, verificação de compliance | Compliance + Legal |
 
 ---
 
@@ -399,17 +394,17 @@ Automático após data pré-definida
 
 ---
 
-## 🏁 Success Criteria {#-success-criteria}
+## Critérios de conclusão {#-success-criteria}
 
-Offboarding é considerado **COMPLETO** quando:
+O offboarding está concluído quando:
 
 - ✅ Todos os acessos técnicos revogados (0 acesso residual)
 - ✅ Todos os ativos físicos recuperados
-- ✅ Secrets rotacionados
+- ✅ Rotação de segredos feita
 - ✅ Backup arquivado com integridade confirmada
 - ✅ Sign-off form assinado por 4+ partes
-- ✅ Auditoria de logs show nenhuma atividade pós-termo
-- ✅ Confidentiality obligations reforçadas
+- ✅ A auditoria de logs não mostra atividade pós-termo
+- ✅ Obrigações de confidencialidade reforçadas
 - ✅ Arquivo completo em storage de compliance (5 anos)
 
 ---

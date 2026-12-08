@@ -10,7 +10,7 @@ tags: [fornecedores, validacao, terceiros, contratacao]
 
 # Modelo de Validação de Fornecedores e Terceiros
 
-## 🌟 Objetivo {#-objetivo}
+## Objetivo {#-objetivo}
 
 Estabelecer um processo formal, proporcional e auditável para:
 

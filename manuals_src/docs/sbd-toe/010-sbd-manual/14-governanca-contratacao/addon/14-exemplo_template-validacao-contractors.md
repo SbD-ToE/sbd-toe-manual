@@ -147,7 +147,7 @@ Este documento serve como **checklist estruturado de validação para novos cont
 | **Risco de acesso a dados sensíveis** | [ ] | [ ] | [ ] | [_________________] |
 | **Risco de modificação de código crítico** | [ ] | [ ] | [ ] | [_________________] |
 | **Risco de elevação de privilégios** | [ ] | [ ] | [ ] | [_________________] |
-| **Risco de vazamento de IP/confidenciais** | [ ] | [ ] | [ ] | [_________________] |
+| **Risco de fuga de IP/informação confidencial** | [ ] | [ ] | [ ] | [_________________] |
 
 **Risco Geral:** [ ] Baixo [ ] Médio [ ] Alto [ ] Muito Alto  
 **Aprovação:** [ ] ✅ Recomendado  [ ] ⚠️ Condicional [ ] ❌ Não recomendado
@@ -227,7 +227,7 @@ Após aprovação neste template, o contractor segue:
 
 ---
 
-## 🏁 Notas Finais {#-notas-finais}
+## Notas Finais {#-notas-finais}
 
 - **Este template é obrigatório para L2–L3** e recomendado para L1.
 - **Manter histórico de todas as validações** pela duração do contrato + 1 ano, conforme a [Política 33](/sbd-toe/assets/policies/policy-contratacao-segura#8-registo-e-rastreabilidade).

@@ -13,7 +13,7 @@ Este documento aborda a aplicação proporcional e adaptada do modelo SbD-ToE a 
 
 ---
 
-## 🌟 Objetivo {#-objetivo}
+## Objetivo {#-objetivo}
 
 * Permitir que projetos legados sejam enquadrados num modelo de governança estruturado;
 * Garantir visibilidade, rastreabilidade e compensações mesmo quando não é possível aplicar todos os requisitos;

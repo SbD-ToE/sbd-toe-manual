@@ -9,22 +9,22 @@ tags: [policy, organizacional, governance, excecoes, fornecedores, contratacao]
 
 # Políticas Organizacionais - Governança e Contratação
 
-A adoção eficaz do Capítulo 14 - Governança e Contratação - exige a existência de **políticas organizacionais formais** que **legitimem decisões de risco, exceções, onboarding de terceiros e exigências contratuais de segurança**.
+A adoção do Capítulo 14 exige políticas organizacionais formais que legitimem as decisões de risco, as exceções, o onboarding de terceiros e as exigências contratuais de segurança.
 
 ---
 
 ## 📌 Nota fundamental {#-nota-fundamental}
 
-> ✅ Governança não é uma camada administrativa: é um **controlo estruturante** que assegura a aplicação de todos os outros.
+> A governação é o controlo que assegura a aplicação de todos os outros.
 
 Estas políticas:
 
-* Estabelecem **responsabilidades claras** para aprovação de exceções e validações;
-* Garantem que as **decisões de risco são rastreáveis e justificadas**;
-* Impõem critérios contratuais para terceiros, alinhados com o modelo SbD;
-* Permitem a **integração formal com fluxos de formação, risco, ciclo de vida e auditoria**.
+* estabelecem responsabilidades claras pela aprovação de exceções e validações;
+* garantem que as decisões de risco são rastreáveis e justificadas;
+* impõem critérios contratuais para terceiros, alinhados com o modelo SbD;
+* ligam formalmente a governação aos fluxos de formação, risco, ciclo de vida e auditoria.
 
-> ⚡️ Sem estas políticas, não é possível assegurar nem auditar a aplicação consistente das práticas SbD.
+Sem estas políticas, a aplicação consistente das práticas SbD não pode ser assegurada nem auditada.
 
 ---
 
@@ -50,8 +50,6 @@ Cada política organizacional deve conter:
 * **Periodicidade de revisão formal da política**;
 * **Mecanismos de rastreabilidade operativa** (ex: exceção → owner → prazo → release afetada);
 
-> ✅ A aplicação destas políticas é essencial para que as práticas SbD-ToE sejam eficazes, auditáveis e sustentáveis.
-
 ---
 
 ## ✅ Recomendações finais {#-recomendações-finais}
@@ -59,6 +57,4 @@ Cada política organizacional deve conter:
 * As políticas devem ser **formuladas em conjunto pelas equipas de segurança, desenvolvimento e legal**;
 * Devem ser **comunicadas, versionadas e acessíveis** a todas as partes envolvidas;
 * A sua aplicação deve estar integrada em **ferramentas de validação, aprovação e auditoria**;
-* A existência destas políticas é um **pré-requisito para qualquer programa de segurança que se queira eficaz e responsável**.
-
-> 📁 Templates destas políticas poderão ser incluídos futuramente como anexos complementares (`60-*.md`).
+* Estas políticas são um pré-requisito de qualquer programa de segurança.

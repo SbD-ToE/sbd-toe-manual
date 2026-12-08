@@ -7,16 +7,16 @@ tags: [kpi, arquitectura, dashboard, metricas, governacao]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/14-governanca-contratacao/kpis-arquitetura-visao-geral.md
-  source_sha256: b55d1fd280d129ceddb6bfbc6664e829075c02c8eb51ed10905aa6b025b897c3
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
-  target_sha256: c7f58d96757712c50d4e25f546d789cbc920337c2e294e341091a28feab3bae5
+  source_sha256: 09f3cacf09f2487da0fc87f7e4460cffca5ef74152bde1d5f2c384d20c57a5e1
+  source_commit: 3ca2f17766a01f5bfa45052c0e7b615047f82375
+  target_sha256: 76a8f9fc3f2d0606be0c200122172070e5f3bed839ded4643adb88b95012ef9c
   engine: claude-opus-5-5
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [chapter_role, mapping, maturity, mcp_reading_programa, programme_line, sbdtoe_sbd, transversal]
   glossary_sha256: 9deb1ab5ce73d6a4aed8a7f71eeef2a390681ed93fb9c656dff836b7d1bde6eb
-  translated_at: 2026-09-26T12:00:25Z
-  stamped_at: 2026-09-26T18:36:27Z
+  translated_at: 2026-12-07T21:09:52Z
+  stamped_at: 2026-12-07T21:09:52Z
   reviewed_by: null
 ---
 
@@ -32,22 +32,14 @@ For definitions, thresholds and the full catalogue of indicators, see [`kpis-gov
 
 ```mermaid
 flowchart LR
-    F["**Fundação**\nF-01 · F-02 · F-03 · F-04\ndenominador comum"]
-    D["**Domínio**\n14 capítulos\nCLA-K → GOV-K"]
-    T["**Transversal**\n6 dimensões\nT-01 → T-06"]
-    E["**Dashboard**\nexecutivo"]
+    F["Foundation\nF-01 · F-02 · F-03 · F-04\ncommon denominator"]
+    D["Domain\n14 chapters\nCLA-K → GOV-K"]
+    T["Cross-cutting\n6 dimensions\nT-01 → T-06"]
+    E["Executive\ndashboard"]
 
-    F -->|"F-02 =\ndenominador"| D
-    D -->|"alimentam"| T
-    T -->|"resumem"| E
-
-    classDef layer fill:#dbeafe,stroke:#3b82f6,color:#1e3a5f
-    classDef dash fill:#f3e8ff,stroke:#9333ea,color:#3b0764
-    classDef found fill:#fef9c3,stroke:#ca8a04,color:#713f12
-
-    class F found
-    class D,T layer
-    class E dash
+    F -->|"F-02 =\ndenominator"| D
+    D -->|"feed"| T
+    T -->|"summarise"| E
 ```
 
 ---
@@ -79,18 +71,15 @@ flowchart LR
 ## D3 - Adoptability funnel {#d3---funil-de-adoptabilidade}
 
 ```mermaid
-flowchart LR
-    F1["**F-01**\nTotal de aplicações\nno portfólio"]
-    F2["**F-02**\nAplicações classificadas\nL1 / L2 / L3"]
-    F3["**F-03**\nRequisitos mapeados\n(Cap.02 → Cap.12)"]
-    F4["**F-04**\nControlos validados\npor evidência"]
+flowchart TB
+    F1["F-01\nTotal applications\nin the portfolio"]
+    F2["F-02\nClassified applications\nL1 / L2 / L3"]
+    F3["F-03\nMapped requirements\n(Ch.02 → Ch.12)"]
+    F4["F-04\nControls validated\nby evidence"]
 
     F1 -->|"CLA-K01 = 100%"| F2
     F2 -->|"RQS-K01"| F3
-    F3 -->|"KPIs de domínio\n≥ threshold"| F4
-
-    classDef funnel fill:#fef9c3,stroke:#ca8a04,color:#713f12
-    class F1,F2,F3,F4 funnel
+    F3 -->|"Domain KPIs\n≥ threshold"| F4
 ```
 
 | Observed gap | Diagnosis | Priority action |

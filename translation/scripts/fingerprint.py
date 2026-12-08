@@ -29,6 +29,7 @@ from typing import Dict, List, Optional, Tuple
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import common  # noqa: E402
+import mermaid_labels  # noqa: E402
 from protected_tokens import find_protected_tokens  # noqa: E402
 
 SCHEMA_VERSION = 1
@@ -102,7 +103,10 @@ def fingerprint_text(text: str, rel_path: str, *, slugger_mode: str = "runtime")
         "code_blocks": [
             {
                 "lang": c.lang,
-                "sha256": hashlib.sha256(common.normalise_text(c.content).encode("utf-8")).hexdigest(),
+                # mermaid: the skeleton (labels replaced by a placeholder), so that a translated
+                # diagram is equivalent when, and only when, it draws the same diagram.
+                "sha256": hashlib.sha256(common.normalise_text(mermaid_labels.skeleton(c.content) if c.lang == "mermaid" else c.content).encode("utf-8")).hexdigest(),
+                "labels": len(mermaid_labels.labels(c.content)) if c.lang == "mermaid" else 0,
                 "lines": (c.content.count("\n") + 1) if c.content else 0,
                 "line": c.line,
             }

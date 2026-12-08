@@ -32,13 +32,13 @@ Serviço de autenticação `auth-service` com as seguintes características:
 
 ```mermaid
 flowchart LR
-    U[Utilizador] --> L[POST /login]
-    L --> AS[Auth Service]
-    AS --> DB[(DB Utilizadores)]
-    AS --> JG[JWT Generator]
-    JG --> JWT[JWT Token]
-    JWT --> ME[GET /me]
-    JWT --> AD[GET /admin/audits]
+    U["Utilizador"] --> L["POST /login"]
+    L --> AS["Auth Service"]
+    AS --> DB[("DB Utilizadores")]
+    AS --> JG["JWT Generator"]
+    JG --> JWT["JWT Token"]
+    JWT --> ME["GET /me"]
+    JWT --> AD["GET /admin/audits"]
 ```
 
 ---

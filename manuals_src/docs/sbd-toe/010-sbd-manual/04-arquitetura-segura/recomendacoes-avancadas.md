@@ -6,6 +6,8 @@ tags: [avancado, arquitetura, maturidade, zero-trust, sbomm]
 sidebar_position: 30
 ---
 
+import FiguraPontoDeTroca from '@site/src/components/Figuras/PontoDeTroca';
+
 # Recomendações Avançadas - Arquitetura Segura
 
 Este documento complementa as práticas fundamentais do capítulo com recomendações orientadas a contextos de **elevada maturidade organizacional**, sistemas críticos ou ambientes regulamentados.
@@ -157,22 +159,15 @@ Esta secção complementa as [trust zones em arquitecturas AI/ML](#ai-ml) e os [
 O diagrama mostra a fronteira única: o pedido e as instruções entram no contexto pelo seu canal, e tudo o que vem das fontes de conhecimento passa pela mesma fronteira, com proveniência, integridade e autorização na recuperação, e entra como conteúdo não confiável. O próprio agente escreve na memória e recebe as respostas das ferramentas que invoca, e é por isso que essas fontes também passam pela fronteira.
 
 ```mermaid
-flowchart LR
+flowchart TB
   subgraph F["Fontes de conhecimento"]
-    direction TB
-    f1["Índice vectorial (RAG)"]
-    f2["Grafo de conhecimento"]
-    f3["Memória entre sessões"]
-    f4["Skills e ficheiros de instruções"]
-    f5["Respostas de ferramentas"]
+    direction LR
+    f1["Índice vectorial"] ~~~ f2["Grafo"] ~~~ f3["Memória"] ~~~ f4["Skills"] ~~~ f5["Ferramentas"]
   end
   F --> B{{"Fronteira única:<br/>proveniência, integridade,<br/>autorização na recuperação"}}
   B --> C["Contexto do modelo:<br/>conteúdo não confiável,<br/>separado das instruções"]
-  U["Pedido do utilizador"] --> C
-  S["System prompt e instruções"] --> C
+  U["Pedido do utilizador<br/>e instruções"] --> C
   C --> A["Agente"]
-  A -->|"escreve"| f3
-  A -->|"invoca ferramentas"| f5
 ```
 
 #### Os controlos comuns a todas as fontes {#fontes-conhecimento-controlos}
@@ -296,14 +291,7 @@ A troca tanto pode ser planeada (uma transição anunciada, como a pós-quântic
 
 Não é preciso construir uma camada própria. Muitas vezes a biblioteca ou a plataforma já são o ponto de troca, e uma camada caseira só acrescentaria código criptográfico a manter; o que se exige é que trocar o algoritmo não obrigue a procurá-lo por todo o código.
 
-```mermaid
-flowchart LR
-  A[Código da aplicação] -->|"operação: cifrar, assinar, verificar"| B{"Ponto de troca<br/>(configuração, módulo ou serviço)"}
-  B -->|algoritmo e chave actuais| C[Biblioteca ou serviço criptográfico]
-  C --> D[("Dados e mensagens<br/>com id do mecanismo")]
-  D -->|"leitura: o id escolhe o mecanismo"| B
-  E[Configuração / política] --> B
-```
+<FiguraPontoDeTroca />
 
 Os dados guardados, os *tokens* e as mensagens levam o identificador do mecanismo e da chave que os produziram, num formato versionado ([`ENC-002`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc) em L3). Durante uma troca, o sistema lê os dois formatos e escreve só o novo, e os dados migram por etapas, sem decifrar tudo de uma vez. O identificador serve para escolher o mecanismo de entre os permitidos, e nunca para deixar quem envia os dados escolher o algoritmo.
 

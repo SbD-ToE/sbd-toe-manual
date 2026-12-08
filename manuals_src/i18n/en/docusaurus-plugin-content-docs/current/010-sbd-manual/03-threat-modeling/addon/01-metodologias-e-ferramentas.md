@@ -6,16 +6,16 @@ tags: [stride, pasta, linddun, ferramentas, tooling, metodologias]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/03-threat-modeling/addon/01-metodologias-e-ferramentas.md
-  source_sha256: 927847d3917898616dd6b866deee544f625a6d226f7c58950521ca49318b4f42
-  source_commit: 4f2546416206eca7f725f6aa11413bd5cbd8e8b8
-  target_sha256: 5060ba5027cec45708c9f91d32f40304c8966b83d66bd1d21d1c4c84de54787b
+  source_sha256: 945a5ef07dc17be295b8cc40a5f1ec0cbaf63a68bca55b5c3fc937dcf2d791c2
+  source_commit: b1fdde955a9dd6b69fb09cb4eaaa4c452460b2ea
+  target_sha256: 031214a165ac3af6c5767246c81ad3950d1658e74f52bd4f81510a14a2e90629
   engine: claude-opus-5-5
-  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [atlas_defense_evasion, avaliacao, chapter_role, eu_ai_training_data, framework_source_corpus, llm, maturity, mcp, microsoft_threat_modeling_tool, owasp_threat_modeling_cheat_sheet, plain_rag, practitioner_manual, slug_threat_modeling, threat, traceability, validation_evaluation]
   glossary_sha256: 396bd172c31ec160bc4b803ed4a776cd8ab5f9837eee69897f1cf1ee0b8c58be
-  translated_at: 2026-12-07T13:20:34Z
-  stamped_at: 2026-12-07T13:20:34Z
+  translated_at: 2026-12-07T21:09:45Z
+  stamped_at: 2026-12-07T21:09:45Z
   reviewed_by: null
 ---
 
@@ -153,17 +153,17 @@ The previous subsection covers threat modelling of **AI/ML components in general
 In any architecture with agent + tool use, at least five distinct participants and four trust boundaries can be identified. The model below is deliberately minimal — detail is added as the case requires, without ever removing any of these pieces.
 
 ```mermaid
-flowchart LR
-    H["👤 Humano<br/>(operador)"] -->|"objectivo / prompt"| C["🖥️ Cliente AI<br/>(assistente de código, IDE)"]
-    C -->|"context + history"| M["🧠 Modelo LLM<br/>(provider externo)"]
-    M -->|"tool call request"| MS["🔌 MCP Server / Tool Runtime"]
-    MS -->|"executa"| T["🛠️ Tool<br/>(gh, kubectl, fs, db, …)"]
-    T -->|"side effect"| EXT["🌐 Sistema externo<br/>(repo, cluster, FS, API)"]
+flowchart TB
+    H["Human<br/>(operator)"] -->|"objective / prompt"| C["AI client<br/>(code assistant, IDE)"]
+    C -->|"context + history"| M["LLM model<br/>(external provider)"]
+    M -->|"tool call request"| MS["MCP Server / Tool Runtime"]
+    MS -->|"executes"| T["Tool<br/>(gh, kubectl, fs, db, …)"]
+    T -->|"side effect"| EXT["External system<br/>(repo, cluster, FS, API)"]
 
-    H -.input boundary.-> C
-    C -.inference boundary.-> M
-    M -.agentic boundary.-> MS
-    MS -.tool boundary.-> EXT
+    H -.->|"input boundary"| C
+    C -.->|"inference boundary"| M
+    M -.->|"agentic boundary"| MS
+    MS -.->|"tool boundary"| EXT
 ```
 
 | Boundary | Typical adversaries | What to control at this boundary |

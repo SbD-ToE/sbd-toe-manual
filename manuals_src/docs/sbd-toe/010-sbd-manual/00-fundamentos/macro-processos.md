@@ -141,7 +141,7 @@ Ameaças, decisões de arquitetura e testes fecham sobre o mesmo resultado decla
 ### Percurso de capítulos {#percurso-de-capítulos-1}
 
 ```mermaid
-flowchart LR
+flowchart TB
   C02["02 Requisitos de Segurança"] -->|"requisitos selecionados · REQ-003/005"| C03["03 Threat Modeling"]
   C03 -->|"ameaças com disposição · THR-004/005"| C04["04 Arquitetura Segura"]
   C04 -->|"controlos decididos (ADR) · ARC-005"| C10["10 Testes de Segurança"]
@@ -245,7 +245,7 @@ A evidência de dependências, *pipeline*, artefacto, *deployment* e *runtime* d
 ### Percurso de capítulos {#percurso-de-capítulos-2}
 
 ```mermaid
-flowchart LR
+flowchart TB
   C05["05 Dependências (SBOM, SCA)"] -->|"SBOM + verdict · DEP-001/002"| C07["07 CI/CD Seguro"]
   C06["06 Desenvolvimento Seguro"] -->|"código com proveniência · DEV-006"| C07
   C07 -->|"artefacto assinado · CIC-007"| C09["09 Containers e Imagens"]
@@ -361,7 +361,7 @@ Papéis, deveres de fornecedor, automatismos e exceções exigem autoridade expl
 ### Percurso de capítulos {#percurso-de-capítulos-3}
 
 ```mermaid
-flowchart LR
+flowchart TB
   C00["00 Fundamentos · Papéis"] -->|"papéis e ownership · GOV-002"| C13["13 Formação e Onboarding"]
   C13 -->|"competência validada · TRN-004"| C14["14 Governança e Contratação"]
   C14 -->|"alçadas e processo canónico · GOV-003/004"| ACT["Ação ou exceção registada"]
@@ -466,7 +466,7 @@ Cada capítulo precisa de população elegível, contrato de evidência, dono e 
 ### Percurso de capítulos {#percurso-de-capítulos-4}
 
 ```mermaid
-flowchart LR
+flowchart TB
   F["00/01 Fundação de portfólio<br/>F-01..F-04"] -->|"denominador comum"| K["01–14 KPIs de domínio<br/>por nível de risco"]
   K -->|"agregação"| T["Dimensões T-01..T-06<br/>painel executivo"]
   T -->|"desvio face ao threshold"| A["Ação corretiva<br/>owner e prazo · GOV-K08"]

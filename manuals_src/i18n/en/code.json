@@ -1249,5 +1249,313 @@
   "paineis.capitulo.nota": {
     "message": "An obligation can sit in several chapters. “Supports evidence” never counts as coverage. Out of scope is not included.",
     "description": "Intro de capítulo, bloco das obrigações regulatórias: a nota por baixo da tabela"
+  },
+  "figura.tresUsos.aria": {
+    "message": "The three uses of AI rest on the same elements of software",
+    "description": "Figura de referência (sprint visual): Os três usos da IA assentam nos mesmos elementos do software"
+  },
+  "figura.tresUsos.t01": {
+    "message": "Building AI",
+    "description": "Figura de referência (sprint visual): Construir IA"
+  },
+  "figura.tresUsos.t02": {
+    "message": "Training and fine-tuning, datasets,",
+    "description": "Figura de referência (sprint visual): Treino e fine-tuning, datasets,"
+  },
+  "figura.tresUsos.t03": {
+    "message": "weights, models served on",
+    "description": "Figura de referência (sprint visual): pesos, modelos servidos em"
+  },
+  "figura.tresUsos.t04": {
+    "message": "own infrastructure",
+    "description": "Figura de referência (sprint visual): infraestrutura própria"
+  },
+  "figura.tresUsos.t05": {
+    "message": "Chs. 03 · 05 · 09 · 10 · Pol. 39",
+    "description": "Figura de referência (sprint visual): Caps. 03 · 05 · 09 · 10 · Pol. 39"
+  },
+  "figura.tresUsos.t06": {
+    "message": "Using AI in the lifecycle",
+    "description": "Figura de referência (sprint visual): Usar IA no ciclo de vida"
+  },
+  "figura.tresUsos.t07": {
+    "message": "Assistants and agents that",
+    "description": "Figura de referência (sprint visual): Assistentes e agentes que"
+  },
+  "figura.tresUsos.t08": {
+    "message": "specify, write, review,",
+    "description": "Figura de referência (sprint visual): especificam, escrevem, revêem,"
+  },
+  "figura.tresUsos.t09": {
+    "message": "test and operate software",
+    "description": "Figura de referência (sprint visual): testam e operam software"
+  },
+  "figura.tresUsos.t10": {
+    "message": "Ch. 02 (AUT) · Pol. 16 · 38",
+    "description": "Figura de referência (sprint visual): Cap. 02 (AUT) · Pol. 16 · 38"
+  },
+  "figura.tresUsos.t11": {
+    "message": "AI as a product",
+    "description": "Figura de referência (sprint visual): A IA como produto"
+  },
+  "figura.tresUsos.t12": {
+    "message": "AI components, with or without",
+    "description": "Figura de referência (sprint visual): Componentes de IA, com ou sem"
+  },
+  "figura.tresUsos.t13": {
+    "message": "agents, in the product or in",
+    "description": "Figura de referência (sprint visual): agentes, no produto ou em"
+  },
+  "figura.tresUsos.t14": {
+    "message": "the organisation's processes",
+    "description": "Figura de referência (sprint visual): processos da organização"
+  },
+  "figura.tresUsos.t15": {
+    "message": "Chs. 03–05 · 11 · 12 · AI Act",
+    "description": "Figura de referência (sprint visual): Caps. 03–05 · 11 · 12 · AI Act"
+  },
+  "figura.tresUsos.t16": {
+    "message": "The same elements, secure by design",
+    "description": "Figura de referência (sprint visual): Os mesmos elementos, seguros por desenho"
+  },
+  "figura.tresUsos.t17": {
+    "message": "code · dependencies · containers · infrastructure · identities · data",
+    "description": "Figura de referência (sprint visual): código · dependências · containers · infraestrutura · identidades · dados"
+  },
+  "figura.tresUsos.t18": {
+    "message": "That is why AI has no separate manual and runs across the chapters",
+    "description": "Figura de referência (sprint visual): Por isso a IA não tem manual à parte e atravessa os capítulos"
+  },
+  "figura.apetite.aria": {
+    "message": "Where a person intervenes in the process under AP1, AP2 and AP3",
+    "description": "Figura de referência (sprint visual): Em que pontos do processo intervém uma pessoa em AP1, AP2 e AP3"
+  },
+  "figura.apetite.t01": {
+    "message": "Specification",
+    "description": "Figura de referência (sprint visual): Especificação"
+  },
+  "figura.apetite.t02": {
+    "message": "Agent writes",
+    "description": "Figura de referência (sprint visual): Agente escreve"
+  },
+  "figura.apetite.t03": {
+    "message": "Gates and verifier",
+    "description": "Figura de referência (sprint visual): Gates e verificador"
+  },
+  "figura.apetite.t04": {
+    "message": "Review / merge",
+    "description": "Figura de referência (sprint visual): Revisão / merge"
+  },
+  "figura.apetite.t05": {
+    "message": "Promotion",
+    "description": "Figura de referência (sprint visual): Promoção"
+  },
+  "figura.apetite.t06": {
+    "message": "After: sample",
+    "description": "Figura de referência (sprint visual): Depois: amostra"
+  },
+  "figura.apetite.t07": {
+    "message": "AP1",
+    "description": "Figura de referência (sprint visual): AP1"
+  },
+  "figura.apetite.t08": {
+    "message": "Human in every",
+    "description": "Figura de referência (sprint visual): Humano em cada"
+  },
+  "figura.apetite.t09": {
+    "message": "change (default)",
+    "description": "Figura de referência (sprint visual): alteração (omissão)"
+  },
+  "figura.apetite.t10": {
+    "message": "reads",
+    "description": "Figura de referência (sprint visual): lê"
+  },
+  "figura.apetite.t11": {
+    "message": "writes",
+    "description": "Figura de referência (sprint visual): escreve"
+  },
+  "figura.apetite.t12": {
+    "message": "verifies",
+    "description": "Figura de referência (sprint visual): verifica"
+  },
+  "figura.apetite.t13": {
+    "message": "reviews each",
+    "description": "Figura de referência (sprint visual): revê cada uma"
+  },
+  "figura.apetite.t14": {
+    "message": "approves",
+    "description": "Figura de referência (sprint visual): aprova"
+  },
+  "figura.apetite.t15": {
+    "message": "—",
+    "description": "Figura de referência (sprint visual): —"
+  },
+  "figura.apetite.t16": {
+    "message": "AP2",
+    "description": "Figura de referência (sprint visual): AP2"
+  },
+  "figura.apetite.t17": {
+    "message": "Human by sampling",
+    "description": "Figura de referência (sprint visual): Humano por amostra"
+  },
+  "figura.apetite.t18": {
+    "message": "and by exception",
+    "description": "Figura de referência (sprint visual): e por excepção"
+  },
+  "figura.apetite.t19": {
+    "message": "reads",
+    "description": "Figura de referência (sprint visual): lê"
+  },
+  "figura.apetite.t20": {
+    "message": "writes",
+    "description": "Figura de referência (sprint visual): escreve"
+  },
+  "figura.apetite.t21": {
+    "message": "verifies",
+    "description": "Figura de referência (sprint visual): verifica"
+  },
+  "figura.apetite.t22": {
+    "message": "reviews sample",
+    "description": "Figura de referência (sprint visual): revê a amostra"
+  },
+  "figura.apetite.t23": {
+    "message": "and exceptions",
+    "description": "Figura de referência (sprint visual): e as excepções"
+  },
+  "figura.apetite.t24": {
+    "message": "approves",
+    "description": "Figura de referência (sprint visual): aprova"
+  },
+  "figura.apetite.t25": {
+    "message": "—",
+    "description": "Figura de referência (sprint visual): —"
+  },
+  "figura.apetite.t26": {
+    "message": "AP3",
+    "description": "Figura de referência (sprint visual): AP3"
+  },
+  "figura.apetite.t27": {
+    "message": "Human in the criteria",
+    "description": "Figura de referência (sprint visual): Humano nos critérios"
+  },
+  "figura.apetite.t28": {
+    "message": "and the mandate",
+    "description": "Figura de referência (sprint visual): e no mandato"
+  },
+  "figura.apetite.t29": {
+    "message": "reviews, records",
+    "description": "Figura de referência (sprint visual): revê e regista"
+  },
+  "figura.apetite.t30": {
+    "message": "writes",
+    "description": "Figura de referência (sprint visual): escreve"
+  },
+  "figura.apetite.t31": {
+    "message": "verifies",
+    "description": "Figura de referência (sprint visual): verifica"
+  },
+  "figura.apetite.t32": {
+    "message": "merge by the",
+    "description": "Figura de referência (sprint visual): merge pelos"
+  },
+  "figura.apetite.t33": {
+    "message": "criteria",
+    "description": "Figura de referência (sprint visual): critérios"
+  },
+  "figura.apetite.t34": {
+    "message": "promotes by",
+    "description": "Figura de referência (sprint visual): promove pelos"
+  },
+  "figura.apetite.t35": {
+    "message": "the criteria",
+    "description": "Figura de referência (sprint visual): critérios"
+  },
+  "figura.apetite.t36": {
+    "message": "reviews sample",
+    "description": "Figura de referência (sprint visual): revê a amostra"
+  },
+  "figura.apetite.t37": {
+    "message": "afterwards",
+    "description": "Figura de referência (sprint visual): depois"
+  },
+  "figura.apetite.t38": {
+    "message": "before: approves the criteria and the mandate",
+    "description": "Figura de referência (sprint visual): antes: aprova os critérios e o mandato"
+  },
+  "figura.apetite.t39": {
+    "message": "Sensitive classes (authentication, cryptography, existing criteria and tests, …): always AP1, whatever the level",
+    "description": "Figura de referência (sprint visual): Classes sensíveis (autenticação, criptografia, critérios e testes existentes, …): sempre AP1, seja qual for o grau"
+  },
+  "figura.apetite.t40": {
+    "message": "a person decides here",
+    "description": "Figura de referência (sprint visual): uma pessoa decide aqui"
+  },
+  "figura.apetite.t41": {
+    "message": "automatic, by the approved criteria",
+    "description": "Figura de referência (sprint visual): automático, pelos critérios aprovados"
+  },
+  "figura.pontoTroca.aria": {
+    "message": "The code calls a swap point that chooses the mechanism; the data store the mechanism's identifier",
+    "description": "Figura de referência (sprint visual): O código chama um ponto de troca que escolhe o mecanismo; os dados guardam o identificador do mecanismo"
+  },
+  "figura.pontoTroca.t01": {
+    "message": "Application code",
+    "description": "Figura de referência (sprint visual): Código da aplicação"
+  },
+  "figura.pontoTroca.t02": {
+    "message": "encrypt · sign · verify",
+    "description": "Figura de referência (sprint visual): cifrar · assinar · verificar"
+  },
+  "figura.pontoTroca.t03": {
+    "message": "Configuration",
+    "description": "Figura de referência (sprint visual): Configuração"
+  },
+  "figura.pontoTroca.t04": {
+    "message": "which mechanism is active",
+    "description": "Figura de referência (sprint visual): qual mecanismo está activo"
+  },
+  "figura.pontoTroca.t05": {
+    "message": "Swap point",
+    "description": "Figura de referência (sprint visual): Ponto de troca"
+  },
+  "figura.pontoTroca.t06": {
+    "message": "a single place in the code",
+    "description": "Figura de referência (sprint visual): um só sítio no código"
+  },
+  "figura.pontoTroca.t07": {
+    "message": "Current mechanism",
+    "description": "Figura de referência (sprint visual): Mecanismo actual"
+  },
+  "figura.pontoTroca.t08": {
+    "message": "algorithm and key",
+    "description": "Figura de referência (sprint visual): algoritmo e chave"
+  },
+  "figura.pontoTroca.t09": {
+    "message": "New mechanism",
+    "description": "Figura de referência (sprint visual): Mecanismo novo"
+  },
+  "figura.pontoTroca.t10": {
+    "message": "swap, code unchanged",
+    "description": "Figura de referência (sprint visual): troca sem mudar o código"
+  },
+  "figura.pontoTroca.t11": {
+    "message": "Data",
+    "description": "Figura de referência (sprint visual): Dados"
+  },
+  "figura.pontoTroca.t12": {
+    "message": "and messages",
+    "description": "Figura de referência (sprint visual): e mensagens"
+  },
+  "figura.pontoTroca.t13": {
+    "message": "with the id of",
+    "description": "Figura de referência (sprint visual): com o id do"
+  },
+  "figura.pontoTroca.t14": {
+    "message": "the mechanism",
+    "description": "Figura de referência (sprint visual): mecanismo"
+  },
+  "figura.pontoTroca.t15": {
+    "message": "on reading, the id chooses the mechanism: old data remain readable",
+    "description": "Figura de referência (sprint visual): na leitura, o id escolhe o mecanismo: dados antigos continuam legíveis"
   }
 }

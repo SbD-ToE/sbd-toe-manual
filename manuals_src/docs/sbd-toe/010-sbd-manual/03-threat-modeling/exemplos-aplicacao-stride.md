@@ -32,20 +32,20 @@ Durante a fase de concepção de um novo serviço de autenticação (`auth-servi
 
 ```mermaid
 flowchart TD
-  subgraph Cliente
-    A[Browser / Mobile App]
+  subgraph CLIENTE ["Cliente"]
+    A["Browser / Mobile App"]
   end
 
-  subgraph AuthService
-    B[auth.exemplo.com \nAPI REST]
-    C[JWT Generator]
-    D[User Database]
-    E[Admin Config Endpoint]
-    F[Logging - SIEM / Local]
+  subgraph AUTH ["AuthService"]
+    B["auth.exemplo.com\nAPI REST"]
+    C["JWT Generator"]
+    D["User Database"]
+    E["Admin Config Endpoint"]
+    F["Logging - SIEM / Local"]
   end
 
-  subgraph Backend
-    G[Backend APIs]
+  subgraph BACKEND ["Backend"]
+    G["Backend APIs"]
   end
 
   %% Fluxos de dados
@@ -57,14 +57,6 @@ flowchart TD
   A -->|"5. Chamada autenticada com JWT"| G
   A -->|"6. Acesso a /admin/config com JWT"| E
   B -->|"7. Logging (opcional)"| F
-
-  style A fill:#e3f2fd,stroke:#2196f3,stroke-width:2px
-  style B fill:#fff3e0,stroke:#ff9800,stroke-width:2px
-  style C fill:#ede7f6,stroke:#673ab7,stroke-width:2px
-  style D fill:#f1f8e9,stroke:#8bc34a,stroke-width:2px
-  style E fill:#fce4ec,stroke:#e91e63,stroke-width:2px
-  style F fill:#f3e5f5,stroke:#9c27b0,stroke-width:2px
-  style G fill:#e8f5e9,stroke:#4caf50,stroke-width:2px
 ```
 
 ---

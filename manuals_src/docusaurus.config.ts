@@ -253,8 +253,14 @@ const config: Config = {
       ],
     },
 
+    // Sprint visual (fase B): tema `base` nos dois modos; as cores vêm das variáveis do site, em
+    // src/css/custom.css («Diagramas Mermaid»). Texto a 16 px, como o corpo.
     mermaid: {
-      theme: {light: 'default', dark: 'dark'},
+      theme: {light: 'base', dark: 'base'},
+      options: {
+        themeVariables: {fontSize: '16px', fontFamily: 'var(--ifm-font-family-base)'},
+        flowchart: {htmlLabels: true, curve: 'basis', nodeSpacing: 28, rankSpacing: 40},
+      },
     },
 
     metadata: [

@@ -17,12 +17,12 @@ Este anexo inclui diagramas que representam os principais fluxos de decisão, ra
 
 ```mermaid
 flowchart TD
-  A[Requisito não aplicável] --> B[Justificação técnica documentada]
-  B --> C[Proposta de compensação]
-  C --> D[Avaliação AppSec]
-  D --> E{Aprovação formal?}
-  E -->|Sim| F[Exceção registada com owner e validade]
-  E -->|Não| G[Controlo obrigatório aplica-se]
+  A["Requisito não aplicável"] --> B["Justificação técnica documentada"]
+  B --> C["Proposta de compensação"]
+  C --> D["Avaliação AppSec"]
+  D --> E{"Aprovação formal?"}
+  E -->|"Sim"| F["Exceção registada com owner e validade"]
+  E -->|"Não"| G["Controlo obrigatório aplica-se"]
 ```
 
 ---
@@ -31,26 +31,19 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-  A[Pedido de integração de fornecedor] --> B[Classificação de risco do sistema]
-  B --> C[Checklist e questionário de segurança]
-  C --> D[Análise AppSec + Procurement]
-  D --> E{Requisitos cumpridos?}
-  E -->|Sim| F[Aprovação de onboarding]
-  E -->|Não| G[Negociação / Compensação / Rejeição]
+  A["Pedido de integração de fornecedor"] --> B["Classificação de risco do sistema"]
+  B --> C["Checklist e questionário de segurança"]
+  C --> D["Análise AppSec + Procurement"]
+  D --> E{"Requisitos cumpridos?"}
+  E -->|"Sim"| F["Aprovação de onboarding"]
+  E -->|"Não"| G["Negociação / Compensação / Rejeição"]
 ```
 
 ---
 
 ## 🔗 3. Rastreabilidade organizacional {#-3-rastreabilidade-organizacional}
 
-```mermaid
-flowchart LR
-  R[Risco: L1/L2/L3] --> Q[Requisitos do Catálogo SbD-ToE]
-  Q --> C[Contrato com cláusulas]
-  C --> V[Validação: testes, auditoria, evidência]
-  V --> E[Registo de exceções se aplicável]
-  E --> O[Owner e prazo de revisão]
-```
+A sequência, do risco classificado ao owner e à revalidação, está na página da [rastreabilidade organizacional](./rastreabilidade-organizacional#-sugestão-de-visualização).
 
 ---
 
@@ -58,10 +51,10 @@ flowchart LR
 
 ```mermaid
 flowchart TD
-  A[Release / Evento crítico] --> B[Reavaliação do risco]
-  B --> C[Revisão dos requisitos aplicados]
-  C --> D[Validação de conformidade + evidência]
-  D --> E{Alterou-se o risco ou requisitos?}
-  E -->|Sim| F[Atualização do registo / exceção]
-  E -->|Não| G[Confirmação e encerramento do ciclo]
+  A["Release / Evento crítico"] --> B["Reavaliação do risco"]
+  B --> C["Revisão dos requisitos aplicados"]
+  C --> D["Validação de conformidade + evidência"]
+  D --> E{"Alterou-se o risco ou requisitos?"}
+  E -->|"Sim"| F["Atualização do registo / exceção"]
+  E -->|"Não"| G["Confirmação e encerramento do ciclo"]
 ```

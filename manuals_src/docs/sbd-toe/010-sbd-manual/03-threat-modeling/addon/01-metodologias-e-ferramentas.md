@@ -139,17 +139,17 @@ A subsecção anterior cobre threat modeling de **componentes AI/ML em geral**. 
 Em qualquer arquitectura com agente + tool-use, identifica-se pelo menos cinco participantes distintos e quatro fronteiras de confiança. O modelo abaixo é deliberadamente minimalista — adiciona-se detalhe consoante o caso, sem nunca remover destas peças.
 
 ```mermaid
-flowchart LR
-    H["👤 Humano<br/>(operador)"] -->|"objectivo / prompt"| C["🖥️ Cliente AI<br/>(assistente de código, IDE)"]
-    C -->|"context + history"| M["🧠 Modelo LLM<br/>(provider externo)"]
-    M -->|"tool call request"| MS["🔌 MCP Server / Tool Runtime"]
-    MS -->|"executa"| T["🛠️ Tool<br/>(gh, kubectl, fs, db, …)"]
-    T -->|"side effect"| EXT["🌐 Sistema externo<br/>(repo, cluster, FS, API)"]
+flowchart TB
+    H["Humano<br/>(operador)"] -->|"objectivo / prompt"| C["Cliente AI<br/>(assistente de código, IDE)"]
+    C -->|"context + history"| M["Modelo LLM<br/>(provider externo)"]
+    M -->|"tool call request"| MS["MCP Server / Tool Runtime"]
+    MS -->|"executa"| T["Tool<br/>(gh, kubectl, fs, db, …)"]
+    T -->|"side effect"| EXT["Sistema externo<br/>(repo, cluster, FS, API)"]
 
-    H -.input boundary.-> C
-    C -.inference boundary.-> M
-    M -.agentic boundary.-> MS
-    MS -.tool boundary.-> EXT
+    H -.->|"input boundary"| C
+    C -.->|"inference boundary"| M
+    M -.->|"agentic boundary"| MS
+    MS -.->|"tool boundary"| EXT
 ```
 
 | Fronteira | Adversários típicos | O que controlar nesta fronteira |

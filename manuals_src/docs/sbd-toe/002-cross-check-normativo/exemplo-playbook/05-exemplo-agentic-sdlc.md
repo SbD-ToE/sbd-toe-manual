@@ -22,23 +22,23 @@ O SbD-ToE **prescreve as paragens e a sua substância**; este exemplo demonstra 
 
 ```mermaid
 flowchart LR
-    subgraph " "
-        A[Decisão de adoptar agente]
-        B[Threat Model]
-        C[Arquitectura]
-        D[Mandate registado]
-        E[Identidade na pipeline]
-        F[Prompts/skills como código]
-        G[Eval suite]
-        H[Release gate]
-        I[Operação + Telemetria]
-        J[Revisão / Renovação]
+    subgraph FLUXO [" "]
+        A["Decisão de adoptar agente"]
+        B["Threat Model"]
+        C["Arquitectura"]
+        D["Mandate registado"]
+        E["Identidade na pipeline"]
+        F["Prompts/skills como código"]
+        G["Eval suite"]
+        H["Release gate"]
+        I["Operação + Telemetria"]
+        J["Revisão / Renovação"]
     end
 
     A --> B --> C --> D --> E
     E --> F --> G --> H --> I --> J
-    J -.revisão / subida nível.-> B
-    I -.kill-switch / off-policy.-> J
+    J -.->|"revisão / subida nível"| B
+    I -.->|"kill-switch / off-policy"| J
 ```
 
 Cada paragem do fluxo tem **substância normativa** num capítulo do SbD-ToE, e — quando aplicável — operacionalização em policy. A tabela seguinte é a tradução directa do fluxo em locais do manual.

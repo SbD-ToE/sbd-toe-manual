@@ -7,18 +7,20 @@ sidebar_position: 6
 translation:
   source_locale: pt
   source_path: 002-cross-check-normativo/exemplo-playbook/06-exemplo-sprint-com-agentes.md
-  source_sha256: fd7739130a804b82b0e2d78b7b0bd6301bb45d6923581954c5d40ad4ac0d7903
-  source_commit: 14899e5df5ddbe83363f01af121f3681403f8ba1
-  target_sha256: fca8bdd9f817756fadd53205628b996877dc804b26fe329fc54d25928ba0a12e
+  source_sha256: 87d639dc93e02197497b849673335162871365259160808523377f8b44b86472
+  source_commit: 3ca2f17766a01f5bfa45052c0e7b615047f82375
+  target_sha256: 8474d3e1ea05c91214d2c1ff22298e237fd616b89aea5bd6dd479916335b91ee
   engine: claude-opus-5-5
-  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [avaliacao, chapter_role, cycle_iteration, framework_source_corpus, lifecycle_phase, mcp, papel_suporte, practitioner_manual, requirement_runtime, role_tech_lead, sbdtoe_sbd, slug_threat_modeling, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 68f1d0be91cfea8176afb2bef23dc6f9d74944c603b28e698ab65e60138574d2
-  translated_at: 2026-12-07T14:42:19Z
-  stamped_at: 2026-12-07T14:42:19Z
+  translated_at: 2026-12-07T21:09:39Z
+  stamped_at: 2026-12-07T21:09:39Z
   reviewed_by: null
 ---
+
+import Passos from '@site/src/components/Passos';
 
 # Example: A sprint with agents
 
@@ -28,15 +30,18 @@ This example follows a single product story through a sprint, from refinement to
 
 The example shows the Manual's rules working together and refers to each one. It adds no obligations: what is required is in the [automation annex](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite) and in the stories cited at each moment. The moments use the names from the agile map of the lifecycle (Backlog refinement, Sprint Planning, Sprint, Definition of Done, Sprint Review, Retrospective and Operations), and follow this order:
 
-```mermaid
-flowchart LR
-  M1["1. Refinamento<br/>o PO escreve a história"] --> M2["2. Revisão da especificação"]
-  M2 --> M3["3. Sprint Planning<br/>o QA define o plano de testes"]
-  M3 --> M4["4. Sprint<br/>o agente implementa"]
-  M4 --> M5["5. Verificação e revisão"]
-  M5 --> M6["6. Definition of Done, release e operação"]
-  M6 -.->|"Sprint Review e Retrospetiva:<br/>amostra e critérios"| M1
-```
+<Passos>
+
+1. Refinement: the PO writes the story
+2. Specification review
+3. Sprint Planning: the QA defines the test plan
+4. Sprint: the agent implements
+5. Verification and review
+6. Definition of Done, release and operations
+
+</Passos>
+
+In the Sprint Review and the Retrospective, the reviewed sample and the criteria go back into the next refinement.
 
 Where the level changes something, a table compares AP1, AP2 and AP3: who reviews, when they review and what evidence is left.
 
@@ -135,12 +140,9 @@ In another story in the same sprint, the team simplifies the SIM replacement req
 The pipeline sees that the change touches the identity verification and card activation flow, which the code owners file marks as authentication, and classifies it in class 1. Whatever the declared appetite, the change goes to a person: the Tech Lead reviews it with the AppSec Engineer, using the checklist for changes to security components (`DEV-004`), and the PR is only merged with that approval. The agent cannot avoid this by declaring the change to be business logic, because the classification belongs to the pipeline and not to the agent ([automation annex, sensitive classes](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis)). Number portability has the same effect and is handled in the same way.
 
 ```mermaid
-flowchart TB
-  classDef pessoa fill:#fde68a,stroke:#b45309,color:#1f2937
-  subgraph A1["AP1, AP2 e AP3"]
-    direction LR
-    a1["Agente muda a verificação<br/>de identidade do SIM"] --> a2["Pipeline classifica: classe 1"] --> a3["Tech Lead e AppSec revêem<br/>com a checklist do DEV-004"]:::pessoa --> a4["Merge"]
-  end
+flowchart LR
+  classDef pessoa stroke-width:2px
+  a1["Agent changes the<br/>SIM verification"] --> a2["Pipeline:<br/>class 1"] --> a3["Tech Lead and AppSec<br/>review (DEV-004)"]:::pessoa --> a4["Merge"]
 ```
 
 | | AP1 | AP2 | AP3 |

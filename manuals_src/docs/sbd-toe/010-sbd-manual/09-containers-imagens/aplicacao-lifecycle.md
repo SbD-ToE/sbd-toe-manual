@@ -214,7 +214,7 @@ Como **AppSec Engineer**, quero que todas as imagens produzidas sejam assinadas 
 > **Padrão Comum:** Assinatura e verificação de proveniência ocorrem em **múltiplos contextos** 
 > (CI/CD, IaC, imagens container, deploy). Este US foca o contexto de **imagens container** com 
 > *Cosign* e *Rekor*; ver também [Cap 07-US-06: Assinatura e proveniência em artefactos CI/CD] 
-> e [Cap 08-US-09: Assinatura e proveniência de artefactos IaC]. Todos aplicam o **mesmo princípio** (sign → validate → use).
+> e [Cap 08-US-09: Assinatura e Proveniência de artefactos IaC](/sbd-toe/sbd-manual/iac-infraestrutura/aplicacao-lifecycle#us-09---assinatura-e-proveniência-de-artefactos-iac). Todos aplicam o **mesmo princípio** (sign → validate → use).
 
 ---
 
@@ -377,7 +377,7 @@ Como **DevOps / SRE**, quero gerar SBOM (Software Bill of Materials) automaticam
 **⚖️ Proporcionalidade.**  
 | Nível | Obrigatório? | Ajustes |
 |---|---:|---|
-| L1 | Recomendado | SBOM básico, formato Syft JSON |
+| L1 | Sim | SBOM básico por build, em CycloneDX ou SPDX (`DEP-001`); anexo à imagem a partir de L2 (`CNT-008`) |
 | L2 | Sim | SBOM completo em CycloneDX, retenção 1 ano |
 | L3 | Sim | SBOM em CycloneDX, integração com proveniência (assinado), retenção 2+ anos |
 
@@ -789,7 +789,7 @@ Como **DevOps/AppSec**, quero que o enforcement de políticas de segurança seja
 
 ---
 
-### US-14 - Sandboxing Avançado com gVisor/Kata para Workloads Críticas {#us-14---sandboxing-avançado-com-gvisorkata-para-workloads-críticas}
+### US-14 - Sandbox de kernel dedicada para workloads que executam código não confiável {#us-14---sandboxing-avançado-com-gvisorkata-para-workloads-críticas}
 
 **Contexto.**  
 Aplicações que processam dados críticos (por exemplo, pagamentos, dados de saúde ou outros dados pessoais) exigem isolamento reforçado para proteção contra escalada de privilégios ou acesso ao host.
@@ -830,7 +830,7 @@ Como **DevOps / SRE + AppSec Engineer + Arquitetos de Software**, quero configur
 |---|---:|---|
 | L1 | Não | Opcional, investigativo |
 | L2 | Recomendado | Para workloads que executam código não confiável |
-| L3 | Recomendado | Recomendado para workloads críticas (por exemplo, pagamentos, dados de saúde, outros dados pessoais); obrigatório para workloads que executam código não confiável, pelo custo operacional e porque é aí que o risco de escape se concentra |
+| L3 | Sim (código não confiável) | Obrigatório para workloads que executam código não confiável, onde o risco de escape se concentra; recomendado para os restantes workloads críticos (por exemplo, pagamentos, dados de saúde, outros dados pessoais), pelo custo operacional |
 
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
@@ -1005,7 +1005,7 @@ Especificidades: [Exceções em containers](/sbd-toe/sbd-manual/containers-image
 ### US-18 - Pesos de modelo AI self-hosted tratados como ativo crítico {#us-18---pesos-de-modelo-ai-self-hosted-tratados-como-ativo-crítico}
 
 **Contexto.**  
-Em inferência AI *self-hosted* (vLLM, TGI, Ollama, Triton, llama.cpp), os ficheiros de pesos (`.safetensors`, `.gguf`, `.onnx`, *checkpoints*) vivem *at-rest* na infraestrutura e recebem o mesmo tratamento que segredos em runtime. Sem encriptação, verificação de integridade e controlo de acesso, um modelo trocado no *storage* compromete a inferência silenciosamente (`AML.T0109` *Supply Chain Rug Pull* local).  
+Em inferência AI *self-hosted* (vLLM, TGI, Ollama, Triton, llama.cpp), os ficheiros de pesos (`.safetensors`, `.gguf`, `.onnx`, *checkpoints*) vivem *at-rest* na infraestrutura e recebem o mesmo tratamento que segredos em runtime. Sem encriptação, verificação de integridade e controlo de acesso, um modelo trocado no *storage* compromete a inferência silenciosamente (adulteração de artefactos da cadeia de fornecimento AI, `AML.T0010` *AI Supply Chain Compromise*).  
 
 :::userstory
 **História.**   
@@ -1282,7 +1282,7 @@ Os controlos ajustam-se ao risco de cada aplicação, e uma aplicação L1 não 
 | Assinatura & proveniência | Opcional | Obrigatório | Obrigatório |
 | Políticas de runtime | Non-root com enforcement activo | Restritivas | Completo + auditoria |
 | Monitorização runtime | Básico | Crítico | Total; resposta automática recomendada, com guardrails |
-| **SBOM por imagem** | Recomendado | Obrigatório | Obrigatório (+ com proveniência) |
+| **SBOM por imagem** | Obrigatório (básico, `DEP-001`) | Obrigatório | Obrigatório (+ com proveniência) |
 | **Allowlist de registries/digest-only** | Bloqueio por origem (imagens base) | Bloqueio por origem + digest obrigatório | Bloqueio + digest-only |
 | **Acesso autenticado e rastreado ao registry** | Obrigatório (CNT-011) | Obrigatório | Obrigatório |
 | **Segredos fora da imagem / OIDC** | Obrigatório (secret scanning; sem credenciais na imagem) | Obrigatório | Obrigatório + rotação automática |

@@ -64,7 +64,7 @@ A escolha do tipo de runner é uma decisão de risco, não apenas de conveniênc
 A execução segura exige que o runner não introduza confiança implícita nem amplifique erros a montante:
 
 1. Evitar runners partilhados em pipelines L2/L3 (`CIC-006`), e não os usar em projetos críticos ou regulados (L3);
-2. Executar containers em ambientes efémeros, destruídos após cada execução (obrigatório em L2/L3, recomendado em L1);
+2. Executar containers em ambientes isolados e sem estado persistente entre jobs (obrigatório em L2/L3, `CIC-006`); efémeros, destruídos após cada execução, em L3 (`CIC-010`), e recomendados em L1/L2;
 3. Proibir execução privilegiada (`--privileged`, `--cap-add`, acesso a `/var/run/docker.sock`);
 4. Aplicar limites explícitos de recursos (CPU, RAM, storage);
 5. Garantir que o utilizador de execução não tem permissões administrativas;
@@ -87,7 +87,7 @@ Estes controlos não substituem decisão humana, mas reduzem o impacto de decis�
 | Jenkins          | Execução em containers efémeros com filesystem read-only            |
 | Kubernetes       | Pods temporários com `securityContext`, PSA e quotas                |
 
-Independentemente da plataforma, em L2/L3 o runner não deve sobreviver à execução (`CIC-006`); em L1, a mesma regra é recomendada.
+Independentemente da plataforma, em L2/L3 o runner não deve partilhar estado persistente entre jobs (`CIC-006`), e em L3 não deve sobreviver à execução (`CIC-010`); nos restantes níveis, o runner efémero é recomendado.
 
 ---
 

@@ -167,6 +167,6 @@ As políticas formais sustentam estas práticas com regras coletivas e auditáve
 | [Política de Gestão de Segredos](/sbd-toe/assets/policies/policy-gestao-segredos)  | Sim         | DevOps / SRE, AppSec Engineer | OIDC/TTL curto, proibição de segredos na imagem, rotação |
 | [Política de Rastreabilidade e Auditoria](/sbd-toe/assets/policies/policy-rastreabilidade)     | Sim | GRC / Compliance | Logs commit→pipeline→deploy, retenção, export imutável |
 | [Política de Golden Base Images](/sbd-toe/assets/policies/policy-golden-base-images)  | Sim         | DevOps / SRE, AppSec Engineer | Catálogo, SLA de patching, depreciação |
-| [Política de CI/CD Seguro](/sbd-toe/assets/policies/policy-cicd-seguro)    | Sim (builders efémeros a partir de L2) | DevOps / SRE | Builders efémeros, mínimos e assinados, cache controlada |
+| [Política de CI/CD Seguro](/sbd-toe/assets/policies/policy-cicd-seguro)    | Sim | DevOps / SRE | Pipeline como código, gates de segurança, identidade dedicada do pipeline, assinatura de artefactos (L2/L3, §4.2), dependências do pipeline fixadas (§9); o isolamento dos runners segue o `CIC-006` (Cap. 07) |
 
 ---

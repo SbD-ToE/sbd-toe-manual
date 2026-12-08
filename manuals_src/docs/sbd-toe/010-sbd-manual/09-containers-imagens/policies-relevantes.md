@@ -26,7 +26,8 @@ Estas políticas asseguram que:
 | [**Política de Golden Base Images**](/sbd-toe/assets/policies/policy-golden-base-images) | ✅ Sim | Pipelines de build e catálogo de imagens base | Renovação periódica de imagens base em todos os níveis; catálogo formal de _golden base images_ a partir de L2, com aprovação, versionamento, SLA de _patching_, depreciação e revogação. |
 | [**Política de Gestão de Segredos**](/sbd-toe/assets/policies/policy-gestao-segredos) | ✅ Sim | Pipelines, imagens e runtime | Proibição de segredos na imagem, injeção em runtime, OIDC e TTL curto, rotação e revogação. |
 | [**Política de Rastreabilidade e Auditoria**](/sbd-toe/assets/policies/policy-rastreabilidade) | ✅ Sim | Artefactos de build e registos | SBOM por build, assinatura e proveniência a partir de L2, correlação commit → pipeline → digest → deploy, retenção de evidências. |
-| [**Política de CI/CD Seguro**](/sbd-toe/assets/policies/policy-cicd-seguro) | ✅ Sim (builders efémeros a partir de L2) | Builders e runners de imagens | Builders efémeros, mínimos e isolados, cache controlada, assinatura dos artefactos produzidos. |
+| [**Política de CI/CD Seguro**](/sbd-toe/assets/policies/policy-cicd-seguro) | ✅ Sim | Pipelines de build de imagens | Pipeline como código, gates de segurança, identidade dedicada do pipeline, assinatura de artefactos (L2/L3, §4.2) e dependências do pipeline fixadas (§9). O isolamento dos runners segue o `CIC-006` (Cap. 07). |
+
 ---
 
 ## 📃 Estrutura mínima de cada política {#-estrutura-mínima-de-cada-política}

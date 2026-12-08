@@ -32,7 +32,7 @@ O pipeline em causa compila, testa, assina e publica um microserviço Node.js, c
 |-------------------------------|-----------------------------------------------|-------------------------------------------|
 | Imagem base segura            | `FROM node:22-alpine@sha256:<digest>` + `USER node` | `01-imagens-base.md`                      |
 | Assinatura da imagem          | `cosign sign` keyless (OIDC) sobre o digest, depois do push | `03-assinatura-cadeia-trust.md`           |
-| Geração de SBOM               | `syft . -o cyclonedx-json > .sbom/container.json` | `06-inventario-sbom.md`               |
+| Geração de SBOM               | `syft docker:<imagem> -o cyclonedx-json > sbom.json`, anexado por `cosign attest` | `06-inventario-sbom.md`               |
 | Scanner de vulnerabilidades   | `trivy image` com bloqueio de High e Critical (L2, Política 23 §4) | `07-vulnerabilidades-imagens.md`          |
 | Runners isolados              | `runs-on: [self-hosted, ephemeral]`           | `02-runners-isolamento.md`                |
 | Execução com enforcement      | Kyverno `validate` para labels, UID, origem   | `05-policies-runtime-opa.md`              |
@@ -50,7 +50,7 @@ jobs:
       contents: read
       id-token: write   # identidade OIDC para a assinatura keyless, sem chave estática
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@<sha-do-commit>  # v4; em L2/L3, actions fixadas por hash (Política 17 §9)
       - name: Build Docker image
         run: docker build -t registry/project/app:1.0.0 .
       - name: Scan for CVEs
@@ -75,12 +75,14 @@ jobs:
 apiVersion: v1
 kind: Pod
 metadata:
+  name: microservico
   labels:
     app: microservico
     sbom: "true"
 spec:
   securityContext:
     runAsNonRoot: true
+    runAsUser: 1000   # UID do utilizador node; sem UID numérico o kubelet não consegue verificar o non-root
     seccompProfile:
       type: RuntimeDefault
   containers:

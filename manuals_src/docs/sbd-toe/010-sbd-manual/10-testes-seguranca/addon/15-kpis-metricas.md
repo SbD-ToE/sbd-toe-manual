@@ -86,7 +86,7 @@ Findings com excepção formal activa são excluídos do cálculo de TST-K03 mas
 
 ## Recolha e instrumentação {#recolha-e-instrumentação}
 
-| Indicador | Fonte primária | Ferramentas de referência | Automação |
+| Indicador | Fonte primária | Exemplos de ferramentas | Automação |
 |-----------|---------------|--------------------------|-----------|
 | TST-K01 | Configuração de pipeline + resultados SAST | SonarQube, Semgrep, CodeQL | Sim |
 | TST-K02 | Logs de pipeline + resultados DAST | OWASP ZAP, Burp Suite Enterprise, Nuclei | Parcial |

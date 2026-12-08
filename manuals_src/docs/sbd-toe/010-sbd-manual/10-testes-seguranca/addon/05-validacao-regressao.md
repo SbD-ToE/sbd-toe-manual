@@ -9,42 +9,42 @@ sidebar_position: 6
 
 # Validação de Regressões de Segurança
 
-## 🌟 Objetivo {#-objetivo}
+## Objetivo {#-objetivo}
 
-Assegurar que **vulnerabilidades previamente corrigidas não voltam a ser introduzidas** no código ao longo da evolução da aplicação, através de mecanismos sistemáticos de **validação regressiva de segurança**, incluindo:
+Assegurar que vulnerabilidades previamente corrigidas não voltam a ser introduzidas no código ao longo da evolução da aplicação, através de mecanismos sistemáticos de validação regressiva de segurança, incluindo:
 
 - Reexecução automatizada de testes sobre findings resolvidos;
 - Criação de casos de teste de segurança a partir de falhas reais;
 - Integração no ciclo de qualidade contínua (regressão funcional + segurança);
 - Rastreabilidade entre findings históricos e builds futuros.
 
-> ⚠️ Uma regressão de segurança representa um **retrocesso evitável** - normalmente por falta de memória organizacional ou automação.
+Uma regressão de segurança representa um retrocesso evitável - normalmente por falta de memória organizacional ou automação.
 
 ---
 
 ## 🔍 O que é validação de regressões {#-o-que-é-validação-de-regressões}
 
-Validação regressiva de segurança consiste em **detetar reintroduções acidentais de vulnerabilidades conhecidas**, previamente corrigidas, mas que retornam ao código por refatoração, fusão de branches ou repetição de erros.
+Validação regressiva de segurança consiste em detetar reintroduções acidentais de vulnerabilidades conhecidas, previamente corrigidas, mas que retornam ao código por refatoração, fusão de branches ou repetição de erros.
 
 Formas comuns:
 
-- **Reexecução de SAST com baseline de findings anteriores**;
-- **Casos de teste manuais ou automatizados com payloads de exploits anteriores**;
-- **Monitorização por hash/signature de trechos vulneráveis reintroduzidos**;
-- **Blocos de CI dedicados a validação de regressões críticas**.
+- Reexecução de SAST com baseline de findings anteriores;
+- Casos de teste manuais ou automatizados com payloads de exploits anteriores;
+- Monitorização por hash/signature de trechos vulneráveis reintroduzidos;
+- Blocos de CI dedicados a validação de regressões críticas.
 
 ---
 
 ## ⚙️ Como aplicar {#️-como-aplicar}
 
-1. **Manter histórico de findings resolvidos**, com detalhes técnicos e commit associado;
-2. **Automatizar verificação da sua ausência** em builds futuros (ex: via hash, regra SAST);
-3. **Criar testes específicos de segurança** para falhas relevantes (ex: payloads de bypass anteriores);
-4. **Integrar regressões de segurança na matriz de regressão funcional da equipa QA**;
-5. **Usar tags ou anotações nos testes** para identificar quais são regressivos e de segurança;
-6. **Reportar sempre que uma falha reaparece - com alerta explícito ao owner do módulo**.
+1. Manter histórico de findings resolvidos, com detalhes técnicos e commit associado;
+2. Automatizar verificação da sua ausência em builds futuros (ex: via hash, regra SAST);
+3. Criar testes específicos de segurança para falhas relevantes (ex: payloads de bypass anteriores);
+4. Integrar regressões de segurança na matriz de regressão funcional da equipa QA;
+5. Usar tags ou anotações nos testes para identificar quais são regressivos e de segurança;
+6. Reportar sempre que uma falha reaparece - com alerta explícito ao owner do módulo.
 
-> 💡 Sugestão: manter pasta `/tests/security-regression/` no repositório com casos de teste versionados.
+Manter pasta `/tests/security-regression/` no repositório com casos de teste versionados.
 
 ---
 
@@ -68,7 +68,3 @@ Formas comuns:
 | `08-gestao-findings.md`          | Mantém histórico e estado das vulnerabilidades |
 | `06-cobertura-e-priorizacao.md` | Ajuda a priorizar áreas com maior risco de regressão |
 | Capítulo 07 - CI/CD Seguro       | Integração de regressões como jobs do pipeline |
-
----
-
-> 📉 A validação regressiva protege o investimento feito na correção de falhas - e impede que vulnerabilidades antigas voltem a assombrar a segurança de novas versões.

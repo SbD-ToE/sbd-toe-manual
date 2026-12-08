@@ -10,13 +10,13 @@ sidebar_label: Checklist de Revisão
 
 # Checklist de Revisão Periódica - Testes de Segurança
 
-Este checklist aplica-se a todas as aplicações que exigem validação de segurança no seu ciclo de vida, e serve como instrumento de verificação **binária e auditável** da **adoção prática das prescrições do Capítulo 10 - Testes de Segurança** (`TST-001` a `TST-010`), permitindo:
+Este checklist aplica-se a todas as aplicações que exigem validação de segurança no seu ciclo de vida, e serve como instrumento de verificação binária e auditável da adoção prática das prescrições do Capítulo 10 - Testes de Segurança (`TST-001` a `TST-010`), permitindo:
 
 - Controlo da aplicação proporcional de testes (por nível L1–L3);
 - Verificação objetiva da presença, execução e tratamento dos testes;
 - Geração de indicadores operacionais agregáveis por projeto, equipa ou organização.
 
-> 🗓️ **Recomenda-se a sua revisão a cada release, mudança de arquitetura, ou regressão relevante**, conforme indicado na `aplicacao-lifecycle`.
+Recomenda-se a sua revisão a cada release, mudança de arquitetura ou regressão relevante, conforme indicado na `aplicacao-lifecycle`.
 
 ---
 
@@ -44,24 +44,22 @@ Este checklist aplica-se a todas as aplicações que exigem validação de segur
 
 ---
 
-> 📐 O **item de fronteira** acima é uma exceção deliberada e localizada à derivação top-down deste checklist: o capítulo de testes é a lente natural onde o auditor pergunta *"está tudo verificado?"*, mas a verificação de segurança real está distribuída por vários capítulos. O item confirma a sua execução sem reabrir os controlos, que permanecem na competência dos capítulos próprios. O mapa completo está na [matriz transversal de verificação](../addon/matriz-verificacao-transversal).
+> 📐 O item de fronteira acima é uma exceção deliberada e localizada à derivação top-down deste checklist: o capítulo de testes é a lente natural onde o auditor pergunta *"está tudo verificado?"*, mas a verificação de segurança real está distribuída por vários capítulos. O item confirma a sua execução sem reabrir os controlos, que permanecem na competência dos capítulos próprios. O mapa completo está na [matriz transversal de verificação](../addon/matriz-verificacao-transversal).
 
 ---
 
 ## 🔄 Integração Operacional {#-integração-operacional}
 
-- Este checklist pode ser integrado em **pipelines, revisões de release, auditorias internas ou gates de produção**;
-- Os resultados podem ser rastreados por **commit, release, aplicação ou equipa**;
-- Cada item deve ser validado com **evidência objetiva** (ex: logs de pipeline, relatórios de testes, issues, comentários em PRs, relatórios de PenTesting).
+- Este checklist pode ser integrado em pipelines, revisões de release, auditorias internas ou gates de produção;
+- Os resultados podem ser rastreados por commit, release, aplicação ou equipa;
+- Cada item deve ser validado com evidência objetiva (ex: logs de pipeline, relatórios de testes, issues, comentários em PRs, relatórios de PenTesting).
 
-> ⚠️ Em caso de resposta negativa, deve existir exceção formal aprovada e documentada.
+Em caso de resposta negativa, deve existir exceção formal aprovada e documentada.
 
 ---
 
 ## ✅ Conformidade e KPI {#-conformidade-e-kpi}
 
-- A validação deste checklist permite declarar **conformidade com o Capítulo 10 - Testes de Segurança**;
-- A contagem de respostas afirmativas pode ser usada para **medir o grau de adoção das práticas prescritas**;
-- Este resultado pode ser agregado por equipa ou projeto como **indicador de maturidade operacional**.
-
-> 📌 Este mecanismo está alinhado com o modelo de controlo contínuo, rastreabilidade e proporcionalidade definido no SbD-ToE.
+- A validação deste checklist permite declarar conformidade com o Capítulo 10 - Testes de Segurança;
+- A contagem de respostas afirmativas pode ser usada para medir o grau de adoção das práticas prescritas;
+- Este resultado pode ser agregado por equipa ou projeto como indicador de maturidade operacional.

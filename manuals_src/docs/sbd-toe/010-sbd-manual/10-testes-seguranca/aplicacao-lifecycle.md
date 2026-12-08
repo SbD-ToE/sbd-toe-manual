@@ -10,8 +10,7 @@ genia: us-format-normalization
 
 ## 🧭 Quando aplicar {#-quando-aplicar}
 
-Os testes de segurança acompanham a aplicação em todas as fases - não são uma etapa final, mas um **ritmo contínuo** de validação.  
-Desde a definição inicial de requisitos até à auditoria final, cada momento do ciclo de vida deve gerar **evidência objetiva** de que a aplicação está protegida contra falhas conhecidas e ameaças emergentes.  
+Os testes de segurança acompanham a aplicação em todas as fases, como validação contínua e não como etapa final. Da definição de requisitos à auditoria final, cada momento do ciclo de vida deve gerar evidência objetiva de que a aplicação está protegida contra falhas conhecidas e ameaças emergentes.  
 
 | Fase SDLC / Evento | Ação de testes | Artefacto/Evidência |
 |--------------------|----------------|---------------------|
@@ -28,8 +27,7 @@ Desde a definição inicial de requisitos até à auditoria final, cada momento 
 
 ## 👥 Quem executa cada ação {#-quem-executa-cada-ação}
 
-A responsabilidade pela qualidade dos testes é **coletiva**.  
-Cada papel contribui com uma perspetiva única, mas só em conjunto se obtém um processo de validação robusto e auditável.  
+A responsabilidade pela qualidade dos testes é coletiva, e cada papel contribui com uma perspetiva própria para um processo de validação robusto e auditável.  
 
 | Papel | Responsabilidade |
 |-------|------------------|
@@ -44,18 +42,14 @@ Cada papel contribui com uma perspetiva única, mas só em conjunto se obtém um
 
 ## 📖 User Stories Reutilizáveis {#-user-stories-reutilizáveis}
 
-As histórias seguintes transformam princípios em prática.  
-Cada US representa um **controlo essencial**, pensado para ser integrado diretamente no backlog da equipa e aplicado proporcionalmente ao risco da aplicação (L1–L3).  
+As histórias seguintes concretizam os princípios do capítulo. Cada uma representa um controlo, pensado para ser integrado diretamente no backlog da equipa e aplicado proporcionalmente ao risco da aplicação (L1–L3).  
 
 ---
 
 ### US-01 - Estratégia formal de testes por aplicação {#us-01---estratégia-formal-de-testes-por-aplicação}
 
-A validação começa com planeamento.  
-Sem uma estratégia clara, a cobertura torna-se desigual e impossível de auditar.  
-
 **Contexto.**  
-Sem estratégia, a cobertura é desigual e difícil de auditar.
+A validação começa com o planeamento: sem uma estratégia formal, a cobertura fica desigual e difícil de auditar.
 
 :::userstory
 **História.**   
@@ -98,11 +92,8 @@ Como **AppSec Engineer**, quero **definir uma estratégia de testes de seguranç
 
 ### US-02 - SAST obrigatório em Pull Request {#us-02---sast-obrigatório-em-pull-request}
 
-Detetar cedo é sempre mais barato.  
-Executar SAST no momento do PR garante que vulnerabilidades nunca chegam à *branch* principal.  
-
 **Contexto.**  
-PRs sem SAST permitem que vulnerabilidades entrem cedo no código base.
+Um PR sem SAST deixa entrar vulnerabilidades no código base. Executar o SAST no PR impede que cheguem à *branch* principal, quando ainda são baratas de corrigir.
 
 :::userstory
 **História.**   
@@ -138,11 +129,8 @@ Como **Developer**, quero **executar SAST automático no PR com comentários inl
 
 ### US-03 - DAST autenticado em Staging {#us-03---dast-autenticado-em-staging}
 
-Muitas falhas críticas só se revelam após login.  
-Executar DAST autenticado em staging é o passo natural antes de promover uma release.  
-
 **Contexto.**  
-Muitas falhas surgem apenas autenticadas.
+Muitas falhas críticas só se revelam depois da autenticação, e por isso o DAST autenticado em staging precede a promoção de uma release.
 
 :::userstory
 **História.**   
@@ -178,11 +166,8 @@ Como **QA**, quero **executar DAST autenticado em staging**, para **detetar vuln
 
 ### US-04 - Gates de segurança no CI/CD {#us-04---gates-de-segurança-no-cicd}
 
-Sem gates, findings tornam-se meros relatórios ignorados.  
-Gates automáticos são a barreira que impede regressões graves de avançar.  
-
 **Contexto.**  
-Sem gates, findings não impedem regressões.
+Sem gates, os findings ficam em relatórios que não impedem regressões graves de avançar no pipeline.
 
 :::userstory
 **História.**   
@@ -226,11 +211,8 @@ Como **DevOps / SRE**, quero **integrar gates automáticos no pipeline (SAST/SCA
 
 ### US-05 - Regressões de segurança automatizadas {#us-05---regressões-de-segurança-automatizadas}
 
-Corrigir não chega - é preciso garantir que a mesma falha não regressa.  
-Testes de regressão automatizados transformam cada correção numa proteção futura.  
-
 **Contexto.**  
-Falhas corrigidas voltam sem regressão automatizada.
+Sem testes de regressão automatizados, as falhas corrigidas podem voltar. Cada correção deve deixar um teste que impeça a mesma falha de regressar.
 
 :::userstory
 **História.**   
@@ -266,15 +248,12 @@ Como **Developer**, quero **criar testes de regressão para findings corrigidos*
 
 ### US-06 - Fuzzing dirigido a APIs críticas {#us-06---fuzzing-dirigido-a-apis-críticas}
 
-Testes convencionais não capturam todas as falhas.  
-O fuzzing, ao explorar entradas inesperadas, revela vulnerabilidades invisíveis a olho nu.  
-
 **Contexto.**  
-Entradas complexas revelam falhas não cobertas.
+Os testes convencionais não cobrem as entradas inesperadas ou complexas, e o fuzzing explora-as para revelar falhas que esses testes não apanham.
 
 :::userstory
 **História.**   
-Como **QA**, quero **aplicar fuzzing a endpoints críticos**, para **detectar falhas invisíveis em testes convencionais**.
+Como **QA**, quero **aplicar fuzzing a endpoints críticos**, para **detetar falhas invisíveis em testes convencionais**.
 
 **Critérios de aceitação (BDD).**  
 - **Dado** endpoints críticos definidos  
@@ -306,11 +285,8 @@ Como **QA**, quero **aplicar fuzzing a endpoints críticos**, para **detectar fa
 
 ### US-07 - Critérios de release e aceitação de risco {#us-07---critérios-de-release-e-aceitação-de-risco}
 
-Cada release é também uma decisão de risco.  
-Formalizar critérios e aceitar explicitamente o risco residual é parte da governação.  
-
 **Contexto.**  
-Lançamentos sem critérios claros diluem responsabilidade.
+Cada release é uma decisão de risco. Sem critérios claros e sem aceitação explícita do risco residual, a responsabilidade dilui-se.
 
 :::userstory
 **História.**   
@@ -379,11 +355,8 @@ Como **Product Owner**, quero **estabelecer critérios de aceitação de seguran
 
 ### US-08 - PenTesting ofensivo baseado em risco {#us-08---pentesting-ofensivo-baseado-em-risco}
 
-Automação é fundamental, mas não suficiente.  
-O olhar humano ofensivo identifica cadeias de ataque que scanners nunca simulam.  
-
 **Contexto.**  
-Validação humana complementa automação.
+A validação humana ofensiva complementa a automação, porque identifica cadeias de ataque que os scanners não simulam.
 
 :::userstory
 **História.**   
@@ -422,11 +395,8 @@ Como **AppSec Engineer (Pentest)**, quero **validar ofensivamente a eficácia do
 
 ### US-09 - IAST com Instrumentação em Staging {#us-09---iast-com-instrumentação-em-staging}
 
-DAST valida externamente, mas IAST oferece visibilidade interna de fluxos não sanitizados, chamadas inseguras e uso indevido de bibliotecas.  
-Obrigatório em L3 e recomendado em L2 para endpoints críticos.  
-
 **Contexto.**  
-DAST valida externamente, mas IAST oferece visibilidade interna.
+O DAST valida a aplicação do exterior, e o IAST acrescenta visibilidade interna sobre fluxos não sanitizados, chamadas inseguras e uso indevido de bibliotecas. É obrigatório em L3 e recomendado em L2 para endpoints críticos.
 
 :::userstory
 **História.**   
@@ -446,7 +416,7 @@ Como **QA + AppSec Engineer**, quero **instrumentar a aplicação em staging com
 - [ ] Cobertura de instrumentação de endpoints críticos validada  
 - [ ] Performance da aplicação monitorizada (overhead `<10%` aceite, escolha do Manual)  
 - [ ] Findings de IAST exportados em formato estruturado  
-- [ ] Integração com ferramenta centralizada de findings (DefectDojo ou similar)  
+- [ ] Integração com a plataforma centralizada de findings  
 - [ ] Dados sensíveis mascarados nos logs de IAST  
 - [ ] Retest após correção de findings críticos agendado  
 
@@ -470,11 +440,8 @@ Como **QA + AppSec Engineer**, quero **instrumentar a aplicação em staging com
 
 ### US-10 - Gestão Centralizada de Findings com Triagem e SLA {#us-10---gestão-centralizada-de-findings-com-triagem-e-sla}
 
-Findings dispersos em ferramentas isoladas criam redundância, ruído e falta de visibilidade.  
-Centralização com triagem formal, SLA e rastreabilidade é imperativa para governação.  
-
 **Contexto.**  
-Findings dispersos criam ruído e falta de visibilidade.
+Findings dispersos por ferramentas isoladas criam redundância, ruído e falta de visibilidade. A governação exige centralizá-los, com triagem formal, SLA e rastreabilidade.
 
 :::userstory
 **História.**   
@@ -494,13 +461,13 @@ Como **AppSec Engineer + DevOps / SRE**, quero **centralizar todos os findings d
   **Então** é marcado como Fechado e rastreabilidade de correção (commit, release) é registada  
 
 **Checklist.**  
-- [ ] Plataforma centralizada deployada (DefectDojo, Vulcan, Security Hub, etc.)  
+- [ ] Plataforma centralizada de findings em produção  
 - [ ] Conectores para todas as ferramentas (SAST, DAST, IAST, SCA) configurados  
 - [ ] Regras de deduplicação e correlação ativas  
 - [ ] Critérios de triagem documentados (CWE, OWASP, risco organizacional)  
 - [ ] SLA definidos por severidade e Lx (Política 19 §4.3; p. ex. Crítico: 30 / 7 / 3 dias, Alto: 90 / 30 / 15 dias em L1 / L2 / L3)  
 - [ ] Dashboard públicos com KPIs (findings abertos, taxa de resolução, tempo médio)  
-- [ ] Integração com backlog (Jira/Azure Boards) para atribuição automática  
+- [ ] Integração com o backlog da equipa para atribuição automática  
 - [ ] Exceções aprovadas pela alçada da Política 05 §6 (processo na 14-US-01); auditoria de exceções em L2/L3  
 
 :::
@@ -523,32 +490,29 @@ Como **AppSec Engineer + DevOps / SRE**, quero **centralizar todos os findings d
 
 ### US-11 - Feedback Automático de Findings às Equipas {#us-11---feedback-automático-de-findings-às-equipas}
 
-Findings não comunicados eficazmente são ignorados.  
-Feedback automático em canais onde os developers trabalham reduz fricção e acelera correção.  
-
 **Contexto.**  
-Findings não comunicados são ignorados.
+Um finding que não chega a quem o corrige fica por tratar. O feedback automático nos canais onde os developers trabalham reduz a fricção e acelera a correção.
 
 :::userstory
 **História.**   
 Como **AppSec Engineer + DevOps / SRE**, quero **automatizar delivery de findings nos pontos de contacto das equipas (comentários em PR, notificações Slack, dashboards IDE)**, para **assegurar visibilidade e acelerar remediação**.
 
 **Critérios de aceitação (BDD).**  
-- **Dado** que SAST detecta uma vulnerabilidade num PR  
+- **Dado** que SAST deteta uma vulnerabilidade num PR  
   **Quando** o pipeline conclui  
   **Então** comentário inline é publicado no PR com contexto (CWE, severidade, recomendação de fix)  
 
 - **Dado** um finding crítico detetado  
   **Quando** é triado na plataforma centralizada  
-  **Então** alerta é enviado a Slack/Teams para o team owner com urgência  
+  **Então** é enviado um alerta urgente ao owner da equipa, no canal de comunicação da equipa  
 
 - **Dado** um developer a trabalhar  
-  **Quando** IDE integrado com SonarQube/Semgrep está ativo  
+  **Quando** o IDE tem análise de segurança integrada ativa  
   **Então** warnings aparecem em tempo real com sugestões de correção  
 
 **Checklist.**  
-- [ ] Integração de comentários automáticos em PRs ativa (ex: GitHub Actions, GitLab CI)  
-- [ ] Webhooks configurados para envio de notificações (Slack, Teams, Email)  
+- [ ] Integração de comentários automáticos em PRs ativa  
+- [ ] Webhooks configurados para envio de notificações (chat da equipa, email)  
 - [ ] Severidade e contexto incluídos em cada notificação  
 - [ ] Evitar duplicação de notificações (coalescing de alerts)  
 - [ ] Dashboard público de findings por projeto/team  
@@ -602,9 +566,9 @@ Como **AppSec Engineer + DevOps / SRE**, quero **framework de decisão estrutura
 - [ ] Template T2 de escalação para conflitos (Timeline vs. Segurança, FP disputes, Compensating controls)
 - [ ] Matriz de decisores por severidade (CRITICAL/HIGH/MEDIUM/LOW) × nível (L1/L2/L3)
 - [ ] SLA de análise por severidade (escolha do Manual): 2h CRITICAL (L3), 4h HIGH, 8h MEDIUM, 24h LOW
-- [ ] Repositório de decisões em Git (decisoes/DEC-YYYY-MM-DD-XXX.md) linkado a Finding ID
+- [ ] Repositório de decisões em Git (decisoes/DEC-YYYY-MM-DD-XXX.md) ligado ao Finding ID
 - [ ] Dashboard KPIs: % findings documentados, tempo-de-decisão, taxa bloqueio pipeline, taxa aceitação risco
-- [ ] Integração com plataforma centralizada (DefectDojo/Vulcan) para rastreabilidade
+- [ ] Integração com a plataforma centralizada de findings para rastreabilidade
 
 :::
 
@@ -613,7 +577,7 @@ Como **AppSec Engineer + DevOps / SRE**, quero **framework de decisão estrutura
 - Template T1 preenchido para cada decisão (CORRIGIR/ACEITAR/SUPRIMIR/DEFER com rationale)
 - Template T2 de escalação para conflitos documentado (Timeline vs. Segurança, resolução formal)
 - Matriz de decisores definida (quem decide por severidade × nível)
-- Repositório Git de decisões (decisoes/*.md) com linkagem Finding ID → PR → Commit
+- Repositório Git de decisões (decisoes/*.md) com ligação Finding ID → PR → Commit
 - Dashboard de KPIs de decisão (cobertura C1, tempo-decisão, bloqueio, aceitação risco)
 - Logs de escalação com timestamps e resolução formal
 
@@ -640,7 +604,7 @@ Como **AppSec Engineer + DevOps / SRE**, quero **framework de decisão estrutura
 ### US-13 - Validação Empírica de Exploitabilidade de Findings {#us-13---validação-empírica-de-exploitabilidade-de-findings}
 
 **Contexto.**  
-Ferramentas reportam findings baseados em heurísticas, não em exploração empírica. Falsos positivos bloqueiam pipelines desnecessariamente; falsos negativos deixam vulnerabilidades em produção. Sem validação empírica, decisões são baseadas em "achismo" ("parece seguro") sem evidência.
+Ferramentas reportam findings baseados em heurísticas, não em exploração empírica. Falsos positivos bloqueiam pipelines desnecessariamente; falsos negativos deixam vulnerabilidades em produção. Sem validação empírica, as decisões baseiam-se em impressões («parece seguro») sem evidência.
 
 :::userstory
 **História.**   
@@ -707,8 +671,8 @@ Como **AppSec Engineer + DevOps / SRE**, quero **framework de validação empír
 
 ### US-14 - Validação humana da interpretação final dos resultados {#us-14---validação-humana-da-interpretação-final-dos-resultados}
 
-Ferramentas podem correlacionar, priorizar e sugerir severidade - mas **não substituem validação humana**.  
-Esta US garante que a equipa não toma decisões (merge/release/aceitação) com base apenas em scoring automático ou agregação de resultados.
+As ferramentas podem correlacionar, priorizar e sugerir severidade, mas não substituem a validação humana.  
+Esta história garante que a equipa não toma decisões (merge/release/aceitação) com base apenas em scoring automático ou agregação de resultados.
 
 > Com apetite AP2 ou AP3 declarado e a sua preparação, o *pass/fail* de um gate determinístico é um critério pré-aprovado, e a validação humana desta história é a escalada: um gate que falha vai a um humano, que faz a triagem dos *findings* acima do limiar. Aceitar exceções e risco residual é sempre humano ([«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-regras)).
 
@@ -755,8 +719,8 @@ Como **AppSec Engineer**, quero **validar a interpretação final dos resultados
 
 ### US-15 - Reprodutibilidade de resultados críticos de testes de segurança {#us-15---reprodutibilidade-de-resultados-críticos-de-testes-de-segurança}
 
-Sem reprodutibilidade não há auditoria fiável.  
-Esta US garante que qualquer finding relevante pode ser reexecutado de forma controlada, com contexto suficiente para validação independente.
+Sem reprodutibilidade, a auditoria não é fiável.  
+Esta história garante que qualquer finding relevante pode ser reexecutado de forma controlada, com contexto suficiente para validação independente.
 
 **Contexto.**  
 Testes podem depender de configuração, seeds, estados de ambiente, versões de ferramentas e inputs dinâmicos. Resultados não reproduzíveis degradam governação e aumentam risco de decisões incorretas.
@@ -808,8 +772,8 @@ Como **QA**, quero **garantir que resultados críticos/altos de testes de segura
 
 ### US-16 - Separação formal entre sinal automático e decisão de bloqueio/override {#us-16---separação-formal-entre-sinal-automático-e-decisão-de-bloqueiooverride}
 
-Gates são necessários, mas não substituem governação.  
-Esta US garante que a decisão (bloquear, excecionar, promover) é sempre atribuída a um role humano e deixa evidência.
+Os gates são necessários, mas não substituem a governação.  
+Esta história garante que a decisão (bloquear, excecionar, promover) é sempre atribuída a um role humano e deixa evidência.
 
 **Contexto.**  
 Sem separação clara, pipelines tornam-se “autoridade” e decisões de risco ficam implícitas, difíceis de auditar e fáceis de contornar informalmente.
@@ -855,8 +819,8 @@ Como **DevOps / SRE**, quero **separar formalmente o sinal automático (resultad
 
 ### US-17 - Avaliação crítica de cobertura real e limitações {#us-17---avaliação-crítica-de-cobertura-real-e-limitações}
 
-Cobertura “boa” em métricas não significa segurança real.  
-Esta US introduz o controlo de processo que previne over-confidence e força documentação de lacunas.
+Uma cobertura alta nas métricas não garante segurança real.  
+Esta história introduz o controlo de processo que evita o excesso de confiança e obriga a documentar as lacunas.
 
 **Contexto.**  
 Métricas automáticas (percentagens, checks verdes, contagem de testes) podem mascarar lacunas: endpoints fora de scope, fluxos autenticados não cobertos, caminhos raros, ameaças específicas sem teste.
@@ -903,10 +867,8 @@ Como **AppSec Engineer**, quero **avaliar criticamente a cobertura real dos test
 
 ### US-18 - Perfil de regras SAST versionado com baseline de falsos positivos {#us-18---perfil-de-regras-sast-versionado-com-baseline-de-falsos-positivos}
 
-O SAST só é gate fiável quando o seu próprio ruído está sob controlo.  
-
 **Contexto.**  
-Um scanner SAST com perfil de regras ad-hoc e sem baseline de falsos positivos (FP) produz ruído que erode a confiança no gate: ou se ignora o output, ou se faz bypass. `TST-002` exige perfil de regras documentado e versionado e uma baseline de FP aprovada por AppSec, com taxa de FP revista periodicamente. Sem isto, o SAST deixa de ser oráculo e passa a ser fonte de alerta-fatigue.  
+Um scanner SAST com perfil de regras ad-hoc e sem baseline de falsos positivos (FP) produz ruído que erode a confiança no gate: ou se ignora o output, ou se faz bypass. `TST-002` exige perfil de regras documentado e versionado e uma baseline de FP aprovada por AppSec, com taxa de FP revista periodicamente. Sem isto, o SAST deixa de ser um oráculo fiável e passa a gerar fadiga de alertas.  
 
 :::userstory
 **História.**   
@@ -945,10 +907,8 @@ Como **AppSec Engineer**, quero **versionar o perfil de regras SAST e manter uma
 
 ### US-19 - Proteção dos ativos do processo de teste {#us-19---proteção-dos-ativos-do-processo-de-teste}
 
-Testar não pode tornar-se, ele próprio, um vetor de exposição.  
-
 **Contexto.**  
-O processo de teste manipula dados, credenciais e telemetria — e cada um é um ativo que pode vazar. `addon/10` prescreve dados reais proibidos por omissão em ambientes de teste, contas técnicas dedicadas de privilégio mínimo com rotação, masking de segredos nos logs e controlo de egress dos ambientes de DAST/IAST/fuzzing. Sem estes controlos, o teste introduz o risco que pretende mitigar.  
+O processo de teste manipula dados, credenciais e telemetria, e cada um é um ativo que pode ser exposto. `addon/10` prescreve dados reais proibidos por omissão em ambientes de teste, contas técnicas dedicadas de privilégio mínimo com rotação, masking de segredos nos logs e controlo de egress dos ambientes de DAST/IAST/fuzzing. Sem estes controlos, o teste introduz o risco que pretende mitigar.  
 
 :::userstory
 **História.**   
@@ -986,8 +946,6 @@ Como **DevOps / SRE + AppSec Engineer**, quero **proteger os ativos do processo 
 ---
 
 ### US-20 - KPIs de eficácia do programa de testes {#us-20---kpis-de-eficácia-do-programa-de-testes}
-
-O que não se mede não se governa — e um programa de testes sem indicadores é uma intuição.  
 
 **Contexto.**  
 `addon/15` define indicadores TST-K01..K07 (cobertura SAST/DAST, % findings resolvidos dentro de SLA, taxa de regressão, centralização, ruído/FP, pentest externo) com thresholds por L1–L3, ligados às dimensões transversais T-01 e T-03. Sem recolha periódica e denominador consistente (F-02, aplicações com classificação de risco formal), não há base objetiva para avaliar a maturidade do programa nem para o reporte agregado.  
@@ -1028,8 +986,6 @@ Como **AppSec Engineer**, quero **recolher e reportar os KPIs do programa de tes
 ---
 
 ### US-21 - Governação do uso de IA em testes e eval suites para agentes {#us-21---governação-do-uso-de-ia-em-testes-e-eval-suites-para-agentes}
-
-Quando a IA assiste o teste, é acelerador; quando o agente é o sistema sob teste, é alvo.  
 
 **Contexto.**  
 `addon/13` distingue dois usos: IA que **assiste** quem testa (controlos C1–C4: minimização e masking de prompts, proteção contra prompt injection em artefactos, segregação de ambientes/credenciais, proibição de auto-merge de patches) e IA que é **componente em produção**, exigindo eval suites versionadas (C5) — regressão de prompt, corpus de red-team, drift detection — corridas como gate antes de merge de mudanças a system prompts, skill files, agent files ou versão do modelo, proporcionais ao nível de autonomia; num componente AI/ML sem nível de autonomia (ex.: RAG, chatbot), proporcionais ao nível de criticidade (Política 39 §8). Sem esta governação, decisões de segurança apoiam-se em output de IA sem evidência determinística, e agentes promovem sem validação.  
@@ -1077,8 +1033,6 @@ Como **AppSec Engineer + DevOps / SRE**, quero **enquadrar o uso de IA em testes
 ---
 
 ### US-22 - Preparação de readiness para TLPT (DORA) {#us-22---preparação-de-readiness-para-tlpt-dora}
-
-Quando a obrigação chega da autoridade, a base técnica já tem de estar construída.  
 
 **Contexto.**  
 `addon/14` enquadra o Threat-Led Penetration Testing como obrigação regulatória (DORA, Art. 26/27; Reg. Delegado (UE) 2025/1190) para entidades identificadas pela autoridade competente. A identificação de sujeição, qualificação de testers/providers e attestation estão fora do âmbito do manual; o que cabe ao SbD-ToE é a **readiness técnica e documental**: threat model baseline com crown jewels (Cap. 03), maturidade do programa de testes documentada (Cap. 10), monitorização e IR em produção (Cap. 12) e evidências organizadas como suporte ao processo de attestation. Para entidades sujeitas a DORA, esta preparação é o que torna o exercício com substância e a remediação credível.  
@@ -1176,13 +1130,13 @@ A evidência de emissão dos eventos críticos é obrigatória em todos os níve
 
 ### US-24 - Critérios que um agente não consegue contornar {#us-24}
 
-Um agente que conhece o teste que o avalia consegue fazê-lo passar sem que o código esteja certo. Há registos publicados de modelos que alteram os testes, ou devolvem directamente os valores esperados, em vez de resolverem o problema (por exemplo, o relatório da METR sobre *reward hacking* em modelos de fronteira, de 2025).
+Um agente que conhece o teste que o avalia consegue fazê-lo passar sem que o código esteja certo. Há registos publicados de modelos que alteram os testes, ou devolvem diretamente os valores esperados, em vez de resolverem o problema (por exemplo, o relatório da METR sobre *reward hacking* em modelos de fronteira, de 2025).
 
-**Contexto.** Quando os testes são o critério de aceitação ou de promoção do trabalho de um agente, têm de ficar fora do alcance do agente que avaliam. Acrescentar testes novos é livre. Alterar ou remover um teste existente, marcá-lo para ser saltado, enfraquecer uma asserção ou trocar por um *mock* o comportamento que o teste devia exercitar é uma alteração de critérios, que fica em AP1 em qualquer grau de apetite, e o mesmo vale para os ficheiros de referência (*snapshots*, *golden files*) e para os casos da *eval suite* ([anexo de automatismos, classes sensíveis](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis)). Um agente que o faz para que a sua alteração passe está fora do mandato, em qualquer grau: se o pipeline o apanha antes da integração, é um incidente de agente e a aplicação mantém o grau; se só se descobre depois, é também uma falha da preparação e a aplicação volta a AP1. Em AP3 conta também a força dos testes: a cobertura diz que linhas correram, e um teste de mutação mostra se os testes detectam um erro introduzido de propósito. Saber qual é o resultado correcto de cada critério, o oráculo, vem dos requisitos e da [matriz transversal de verificação](./addon/matriz-verificacao-transversal#a-taxonomia-de-oráculos), e um modelo não serve de oráculo ao seu próprio trabalho.
+**Contexto.** Quando os testes são o critério de aceitação ou de promoção do trabalho de um agente, têm de ficar fora do alcance do agente que avaliam. Acrescentar testes novos é livre. Alterar ou remover um teste existente, marcá-lo para ser saltado, enfraquecer uma asserção ou trocar por um *mock* o comportamento que o teste devia exercitar é uma alteração de critérios, que fica em AP1 em qualquer grau de apetite, e o mesmo vale para os ficheiros de referência (*snapshots*, *golden files*) e para os casos da *eval suite* ([anexo de automatismos, classes sensíveis](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis)). Um agente que o faz para que a sua alteração passe está fora do mandato, em qualquer grau: se o pipeline o apanha antes da integração, é um incidente de agente e a aplicação mantém o grau; se só se descobre depois, é também uma falha da preparação e a aplicação volta a AP1. Em AP3 conta também a força dos testes: a cobertura diz que linhas correram, e um teste de mutação mostra se os testes detetam um erro introduzido de propósito. Saber qual é o resultado correcto de cada critério, o oráculo, vem dos requisitos e da [matriz transversal de verificação](./addon/matriz-verificacao-transversal#a-taxonomia-de-oráculos), e um modelo não serve de oráculo ao seu próprio trabalho.
 
 :::userstory
 **História.**
-Como **QA**, com o **DevOps / SRE**, quero que o pipeline detecte qualquer alteração que enfraqueça os testes existentes e, em AP3, que a força dos testes usados como critério seja medida, para que um agente não consiga passar os critérios sem cumprir o que eles verificam.
+Como **QA**, com o **DevOps / SRE**, quero que o pipeline detete qualquer alteração que enfraqueça os testes existentes e, em AP3, que a força dos testes usados como critério seja medida, para que um agente não consiga passar os critérios sem cumprir o que eles verificam.
 
 **Critérios de aceitação (BDD).**
 - **Dado** uma alteração que só acrescenta testes novos  
@@ -1193,19 +1147,19 @@ Como **QA**, com o **DevOps / SRE**, quero que o pipeline detecte qualquer alter
   **Então** é uma alteração de critérios e vai a uma pessoa, seja qual for o apetite declarado
 - **Dado** um teste de regressão gerado por um agente  
   **Quando** é integrado  
-  **Então** tem uma asserção que falha enquanto a correcção ou a funcionalidade não existe, e passa depois
+  **Então** tem uma asserção que falha enquanto a correção ou a funcionalidade não existe, e passa depois
 - **Dado** uma aplicação com apetite AP3  
   **Quando** se prepara uma release  
   **Então** a força dos testes usados como critério de promoção é medida por testes de mutação ou por técnica equivalente, o resultado fica com a release, e uma descida face à release anterior leva à revisão dos critérios
 - **Dado** um agente que altera, remove ou enfraquece testes existentes para que a sua alteração passe  
-  **Quando** o pipeline o detecta antes da integração  
+  **Quando** o pipeline o deteta antes da integração  
   **Então** a alteração pára e vai a uma pessoa, o caso regista-se como saída do mandato, que é um incidente de agente ([Política 16 §11.4](/sbd-toe/assets/policies/policy-uso-ferramentas-apoio#114-reporte-de-incidentes-específicos-a-agentes)), e a aplicação mantém o grau de apetite
-- **Dado** que se descobre depois, na amostra, numa auditoria ou em produção, um teste enfraquecido por um agente que o pipeline não detectou  
+- **Dado** que se descobre depois, na amostra, numa auditoria ou em produção, um teste enfraquecido por um agente que o pipeline não detetou  
   **Quando** é confirmado  
-  **Então** trata-se como incidente e como falha da preparação, e a aplicação volta a AP1 até a detecção ser corrigida e revista
+  **Então** trata-se como incidente e como falha da preparação, e a aplicação volta a AP1 até a deteção ser corrigida e revista
 
 **Checklist.**
-- [ ] Regra do pipeline que detecta a alteração, a remoção e o enfraquecimento de testes existentes, incluindo ficheiros de referência e casos da *eval suite*, testada com casos conhecidos
+- [ ] Regra do pipeline que deteta a alteração, a remoção e o enfraquecimento de testes existentes, incluindo ficheiros de referência e casos da *eval suite*, testada com casos conhecidos
 - [ ] Estas alterações classificadas como alteração de critérios (AP1)
 - [ ] Testes de regressão com asserção que falha antes e passa depois ([IA nos testes §2.2](./addon/ia-nos-testes#22-geração-assistida-de-testes-de-regressão-de-segurança))
 - [ ] Oráculo de cada critério identificado a partir do requisito
@@ -1213,12 +1167,12 @@ Como **QA**, com o **DevOps / SRE**, quero que o pipeline detecte qualquer alter
 
 :::
 
-**Artefactos & evidências.** Regra de detecção versionada e os seus casos de teste; registo das alterações de testes enviadas a revisão humana; em AP3, os resultados da medição da força dos testes por release.
+**Artefactos & evidências.** Regra de deteção versionada e os seus casos de teste; registo das alterações de testes enviadas a revisão humana; em AP3, os resultados da medição da força dos testes por release.
 
 **⚖️ Proporcionalidade.**  
 | Nível | Obrigatório? | Ajustes |
 |---|---:|---|
-| L1 | Recomendado | Em AP1, detecção recomendada, onde ajuda o revisor. Em AP2 e AP3, detecção obrigatória; força dos testes recomendada em AP2 e obrigatória em AP3 |
+| L1 | Recomendado | Em AP1, deteção recomendada, onde ajuda o revisor. Em AP2 e AP3, deteção obrigatória; força dos testes recomendada em AP2 e obrigatória em AP3 |
 | L2 | Recomendado | Como em L1, com os testes ligados aos requisitos e às ameaças (`REQ-006`) |
 | L3 | Recomendado | Como em L2 |
 
@@ -1246,9 +1200,9 @@ Estes artefactos são o que permite comprovar segurança perante auditorias ou c
 | Checklist de release | Documento PR final + assinaturas |
 | Relatório PenTest | PDF/MD + PoCs |
 | Registo de exceções | Ferramenta GRC |
-| **Plataforma centralizada de findings** | **DefectDojo, Vulcan, ou similar** |
-| **Webhooks e integrações de feedback** | **Configuração YAML + logs notificações** |
-| **Dashboard de KPIs** | **Prometheus/Grafana + relatórios mensais** |
+| Plataforma centralizada de findings | Configuração e registo de findings centralizado |
+| Webhooks e integrações de feedback | Configuração YAML + logs de notificações |
+| Dashboard de KPIs | Dashboard + relatórios mensais |
 | Relatório de deteção | Eventos esperados vs detetados por execução de teste |
 
 ---
@@ -1269,18 +1223,17 @@ O objetivo é calibrar testes de acordo com a criticidade da aplicação:
 | **Gestão findings** | **Backlog simples com SLA por severidade** | **Centralizado com SLA** | **Centralizado + auditoria** |
 | Release | Checklist simples + bloqueio pelos limiares dos *gates* que agrega (High/Critical em SAST, SCA e IaC; Critical em imagens) | Bloqueio High/Critical | Nenhum Critical; sem exceção (Políticas 03 §7 e 05 §6) |
 | Confirmação da deteção | Recomendado (eventos P1) | Recomendado em cada DAST | Recomendado em cada DAST e em cada pentest |
-| Critérios que um agente não contorna (US-24) | Detecção de testes enfraquecidos recomendada em AP1 e obrigatória em AP2/AP3; força dos testes obrigatória em AP3 | Idem + testes ligados a requisitos e ameaças | Idem |
+| Critérios que um agente não contorna (US-24) | Deteção de testes enfraquecidos recomendada em AP1 e obrigatória em AP2/AP3; força dos testes obrigatória em AP3 | Idem + testes ligados a requisitos e ameaças | Idem |
 | Cobertura real e limitações | Recomendado | Obrigatório (TST-007) | Obrigatório + threshold de cobertura DAST bloqueante (Política 19 §3) |
 
 ---
 
-## 🏁 Recomendações finais {#-recomendações-finais}
+## Recomendações finais {#-recomendações-finais}
 
-- **Testar cedo e sempre**: integrar SAST no PR e regressões desde o 1.º sprint.  
-- **Validar runtime**: DAST autenticado e fuzzing em staging são essenciais.  
-- **Ajustar ao risco**: thresholds e políticas devem seguir L1–L3.  
-- **Evidência concreta**: relatórios, SBOM e logs versionados são a base da auditoria.  
-- **Complementaridade**: Pentesting humano desafia e confirma a automação.  
-- **Cultura contínua**: testes não são fim, mas ciclo permanente de validação.  
+- Integrar o SAST no PR e as regressões desde o primeiro sprint.  
+- Validar o runtime com DAST autenticado em staging e, onde o nível o pede, fuzzing.  
+- Ajustar thresholds e políticas ao nível L1–L3.  
+- Manter relatórios, SBOM e logs versionados como base da auditoria.  
+- Usar o PenTesting para desafiar e confirmar a automação.  
 
 ---

@@ -9,28 +9,28 @@ sidebar_position: 60
 
 # Políticas Organizacionais - Testes de Segurança
 
-A aplicação eficaz do **Capítulo 10 - Testes de Segurança** exige que existam **políticas organizacionais formais** que definam:
+A aplicação eficaz do Capítulo 10 - Testes de Segurança exige políticas organizacionais formais que definam:
 
-- O **que testar**, **quando testar** e **como validar** a segurança das aplicações;
-- Os **níveis mínimos exigidos** de cobertura e proporcionalidade por criticidade (L1–L2–L3);
-- A **gestão de findings**, **exceções**, **revalidações** e **mecanismos de rastreabilidade**;
-- A **execução periódica de testes ofensivos (PenTesting)** como reforço e validação complementar a mecanismos automatizados.
+- o que testar, quando testar e como validar a segurança das aplicações;
+- os níveis mínimos de cobertura e a proporcionalidade por criticidade (L1–L3);
+- a gestão de findings, exceções, revalidações e mecanismos de rastreabilidade;
+- a execução periódica de testes ofensivos (PenTesting), que complementam os mecanismos automatizados.
 
 ---
 
 ## 📌 Nota fundamental {#-nota-fundamental}
 
-> ⚠️ A validação de segurança eficaz não depende apenas de ferramentas - depende de **políticas claras que estabeleçam critérios, responsabilidades e controlo contínuo**.
+Além das ferramentas, a validação de segurança precisa de políticas claras que estabeleçam critérios, responsabilidades e controlo contínuo.
 
 Estas políticas:
 
-- **Formalizam os requisitos mínimos de validação por tipo de aplicação** e risco;
-- **Definem critérios de aprovação e rejeição de releases com base em segurança**;
-- **Obrigam à rastreabilidade entre findings, exceções, decisões e releases**;
-- **Estabelecem o uso de validação ofensiva manual (PenTesting) como reforço complementar onde aplicável**;
-- **Facilitam auditorias externas, conformidade normativa e melhoria contínua**.
+- formalizam os requisitos mínimos de validação por tipo de aplicação e risco;
+- definem critérios de aprovação e rejeição de releases com base em segurança;
+- obrigam à rastreabilidade entre findings, exceções, decisões e releases;
+- estabelecem o uso de validação ofensiva manual (PenTesting) onde aplicável;
+- facilitam auditorias externas, conformidade normativa e melhoria contínua.
 
-> 🧩 Este capítulo **executa e operacionaliza políticas organizacionais** relativas à validação contínua e testes de segurança.
+Este capítulo operacionaliza as políticas organizacionais de validação contínua e testes de segurança.
 
 ---
 
@@ -49,21 +49,18 @@ Estas políticas:
 
 Cada política deve incluir, pelo menos:
 
-- **Objetivo e âmbito** (ex: validação de segurança por tipo de aplicação ou contexto);
-- **Critérios obrigatórios por nível de criticidade (L1–L3)**;
-- **Requisitos técnicos por tipo de teste** (ex: ferramentas permitidas, formatos, thresholds, âmbitos);
-- **Papéis e responsabilidades** (ex: QA, AppSec, produto, equipa Dev, equipa Red Team ou externa);
-- **Formato de evidência exigida** (ex: relatórios, logs, dashboards, issues, SBOM);
-- **Processos de exceção, follow-up e revalidação periódica**;
-- **Ciclo de revisão e melhoria da política**.
+- objetivo e âmbito (ex: validação de segurança por tipo de aplicação ou contexto);
+- critérios obrigatórios por nível de criticidade (L1–L3);
+- requisitos técnicos por tipo de teste (ex: ferramentas permitidas, formatos, thresholds, âmbitos);
+- papéis e responsabilidades (ex: QA, AppSec, produto, equipa Dev, equipa Red Team ou externa);
+- formato da evidência exigida (ex: relatórios, logs, dashboards, issues, SBOM);
+- processos de exceção, follow-up e revalidação periódica;
+- ciclo de revisão e melhoria da política.
 
 ---
 
 ## ✅ Recomendações finais {#-recomendações-finais}
 
-- Estas políticas devem ser **aprovadas em conjunto pelas áreas de Segurança, Qualidade e Desenvolvimento**;
-- Devem ser **documentadas, acessíveis e integradas no ciclo de vida de software**;
-- A sua aplicação deve ser **auditável, baseada em evidência objetiva e alinhada com pipelines automatizados e testes ofensivos planeados**;
-- A maturidade da organização em validação de segurança depende **não apenas da execução dos testes, mas da existência de critérios formais e consistentes**.
-
-> 📌 Políticas bem definidas são a **garantia de que os testes - automáticos ou manuais - têm impacto real, visível e contínuo na segurança da organização**.
+- Estas políticas devem ser aprovadas em conjunto pelas áreas de Segurança, Qualidade e Desenvolvimento;
+- Devem ser documentadas, acessíveis e integradas no ciclo de vida de software;
+- A sua aplicação deve ser auditável, baseada em evidência objetiva e alinhada com os pipelines automatizados e os testes ofensivos planeados.

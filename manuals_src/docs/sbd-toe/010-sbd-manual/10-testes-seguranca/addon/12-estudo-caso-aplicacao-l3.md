@@ -6,10 +6,10 @@ tags: [estudo de caso, testes, segurança, integração, devsecops, aplicação 
 sidebar_position: 12
 ---
 
-# Aplicacao Prática das Prescrições SbD-ToE numa Aplicação L3
+# Aplicação Prática das Prescrições SbD-ToE numa Aplicação L3
 
 Este é um exemplo entre vários possíveis: um sistema de pagamento online para retalho e serviços públicos. O mesmo encadeamento aplica-se a outras aplicações L3, como sistemas de saúde ou de infraestrutura crítica. 
-A aplicação foi classificada como **nível L3** no Capítulo 01 - Classificação da Criticidade Aplicacional, devido à sua criticidade funcional e exposição a dados financeiros e pessoais. O processo de desenvolvimento e entrega segue integralmente o modelo prescrito no manual SbD-ToE, e aqui focamos como os processos de teste em particular, e outras areas do SbD-ToE são orquestradas.
+A aplicação foi classificada como nível L3 no Capítulo 01 - Classificação da Criticidade Aplicacional, devido à sua criticidade funcional e exposição a dados financeiros e pessoais. O processo de desenvolvimento e entrega segue integralmente o modelo prescrito no Manual, e este exemplo mostra como se orquestram os processos de teste e as outras áreas do SbD-ToE.
 
 ---
 
@@ -17,12 +17,12 @@ A aplicação foi classificada como **nível L3** no Capítulo 01 - Classificaç
 
 Durante o desenvolvimento, os programadores utilizaram:
 
-* **GenIA copilotos com regras personalizadas de segurança**;
-* **Linters e SAST locais (ex: Semgrep customizado)** diretamente integrados no IDE;
-* **Templates de stories e critérios de aceitação com segurança embutida** (ver Cap. 02 - Requisitos de Segurança);
-* **Ambiente isolado com DevContainers e scanners preventivos** (ver Cap. 09 - *containers* e Execução Isolada).
+* GenIA copilotos com regras personalizadas de segurança;
+* Linters e SAST locais (ex: Semgrep customizado) diretamente integrados no IDE;
+* Templates de stories e critérios de aceitação com segurança embutida (ver Cap. 02 - Requisitos de Segurança);
+* Ambiente isolado com DevContainers e scanners preventivos (ver Cap. 09 - *containers* e Execução Isolada).
 
-Resultado: ao submeter um Pull Request, a maior parte dos problemas triviais já tinha sido eliminada.
+Assim, quando um Pull Request é submetido, a maior parte dos problemas triviais já foi eliminada.
 
 ---
 
@@ -30,10 +30,10 @@ Resultado: ao submeter um Pull Request, a maior parte dos problemas triviais já
 
 No momento do PR, são ativados:
 
-* **SAST completo via Checkmarx**;
-* **Linters de conformidade (YAML, JSON, infra)**;
-* **Verificação de dependências com Xygeni e SBOMs geradas** (ver Cap. 05 - SBOM e SCA);
-* **Integração de feedback automático no PR** (via GitHub + comentários inline).
+* SAST completo via Checkmarx;
+* Linters de conformidade (YAML, JSON, infra);
+* Verificação de dependências com Xygeni e SBOMs geradas (ver Cap. 05 - SBOM e SCA);
+* Integração de feedback automático no PR (via GitHub + comentários inline).
 
 Critérios de bloqueio configurados (Cap. 10 `addon/01`, `addon/02`, `addon/04`):
 
@@ -45,7 +45,7 @@ Critérios de bloqueio configurados (Cap. 10 `addon/01`, `addon/02`, `addon/04`)
 
 ## 🗒️ Gestão de Findings (Cap. 10, Cap. 05) {#️-gestão-de-findings-cap-10-cap-05}
 
-Findings são automaticamente registados no **DefectDojo**, com:
+Findings são automaticamente registados no DefectDojo, com:
 
 * Metadata do commit, PR, branch;
 * Classificação por severidade, origem (SAST/DAST/Fuzzing), CVSS;
@@ -64,15 +64,15 @@ Exceções são submetidas com:
 
 Após merge:
 
-1. O código é deployed em **staging isolado**, com variáveis seguras (Cap. 07 e Cap. 09);
+1. O código é deployed em staging isolado, com variáveis seguras (Cap. 07 e Cap. 09);
 
 2. São executados testes combinados:
 
-   * **DAST com autenticação + spidering** (Burp Enterprise);
-   * **Fuzzing dirigido por cobertura** (RESTler + ZAP add-ons);
-   * **IAST por instrumentação passiva** (Contrast).
+   * DAST com autenticação + spidering (Burp Enterprise);
+   * Fuzzing dirigido por cobertura (RESTler + ZAP add-ons);
+   * IAST por instrumentação passiva (Contrast).
 
-3. Paralelamente, é agendado **PenTest Grey-box** por equipa interna, com acesso à documentação e endpoints sensíveis. Os vetores explorados incluem:
+3. Paralelamente, é agendado PenTest Grey-box por equipa interna, com acesso à documentação e endpoints sensíveis. Os vetores explorados incluem:
 
    * Manipulação de sessão;
    * Escalada de permissões;
@@ -87,20 +87,20 @@ Resultados do PenTest são integrados no mesmo processo de findings (Cap. 10 `ad
 
 Em produção:
 
-* A aplicação é instrumentada com **telemetria de segurança**, cobrindo falhas de autenticação, comportamentos suspeitos, erros HTTP anómalos;
+* A aplicação é instrumentada com telemetria de segurança, cobrindo falhas de autenticação, comportamentos suspeitos, erros HTTP anómalos;
 * Os artefactos em produção incluem SBOMs completas assinadas (ver Cap. 05);
-* A ferramenta **Xygeni monitora continuamente o SBOM e cadeia de fornecimento** (SSCS):
+* A ferramenta Xygeni monitora continuamente o SBOM e cadeia de fornecimento (SSCS):
 
-  * Identifica **malware em bibliotecas**;
-  * Deteta **novos CVEs com impacto direto**;
-  * Para pacotes com **atualização segura**, **abre automaticamente PRs** com correção;
-  * Para pacotes com impacto funcional, **cria issue crítica** com análise de risco automatizada e dependência bloqueada até revisão manual.
+  * Identifica malware em bibliotecas;
+  * Deteta novos CVEs com impacto direto;
+  * Para pacotes com atualização segura, abre automaticamente PRs com correção;
+  * Para pacotes com impacto funcional, cria issue crítica com análise de risco automatizada e dependência bloqueada até revisão manual.
 
 Este processo fecha o ciclo, pois:
 
 * Findings são associados a versões e SBOMs específicos;
 * As equipas são notificadas por canal (Slack + Jira + e-mail);
-* Todas as ações ficam **documentadas para auditoria futura** (Cap. 10 `addon/08` + `addon/09`).
+* Todas as ações ficam documentadas para auditoria futura (Cap. 10 `addon/08` + `addon/09`).
 
 ---
 
@@ -108,20 +108,20 @@ Este processo fecha o ciclo, pois:
 
 Antes da entrada em produção:
 
-* É gerado **checklist de segurança (Cap. 10 `20-checklist`)** com rastreabilidade completa;
-* Todas as **exceções devem estar aprovadas e documentadas**;
-* Os **resultados do PenTest devem estar resolvidos ou formalmente aceites**;
+* É gerado checklist de segurança (Cap. 10 `20-checklist`) com rastreabilidade completa;
+* Todas as exceções devem estar aprovadas e documentadas;
+* Os resultados do PenTest devem estar resolvidos ou formalmente aceites;
 * A release só é permitida se todos os testes obrigatórios tiverem cobertura positiva.
 
 ---
 
 ## 📈 Conclusão {#-conclusão}
 
-Esta narrativa demonstra a **aplicação prática do modelo SbD-ToE de forma integrada e realista**, com:
+Este exemplo mostra a aplicação integrada do modelo SbD-ToE, com:
 
 * Aplicação proporcional por nível de risco (L3);
 * Validações contínuas, ofensivas e regressivas;
-* Integração de ferramentas líderes (Checkmarx, Xygeni, DefectDojo);
-* Cultura de segurança sustentada por processos, políticas e automatização.
+* Ferramentas integradas no mesmo processo de findings;
+* Processos, políticas e automatização a sustentar a prática.
 
-> 📌 Cada passo da história corresponde a uma ou mais prescrições explícitas do manual, validando que o SbD-ToE é exequível, auditável e eficaz - mesmo em contextos de elevada exigência.
+Cada passo do exemplo corresponde a uma ou mais prescrições explícitas do Manual.

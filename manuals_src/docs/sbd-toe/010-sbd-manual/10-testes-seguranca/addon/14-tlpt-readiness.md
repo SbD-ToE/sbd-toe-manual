@@ -7,9 +7,9 @@ tags: [tlpt, dora, pentest, threat-intelligence, resiliência, regulatório, att
 
 # TLPT - Readiness e Enquadramento Regulatório (DORA)
 
-O **Threat-Led Penetration Testing (TLPT)** é o nível mais exigente de validação ofensiva previsto no quadro regulatório europeu. Ao contrário do PenTest convencional - descrito no [addon 11](./pen-testing) -, o TLPT não é uma prática opcional de maturidade: é uma **obrigação regulatória** para entidades identificadas pela autoridade competente, com requisitos específicos de âmbito, metodologia, qualificação de executores e attestation formal pela autoridade TLPT designada.
+O **Threat-Led Penetration Testing (TLPT)** é o nível mais exigente de validação ofensiva previsto no quadro regulatório europeu. Ao contrário do PenTest convencional, descrito no [addon 11](./pen-testing), o TLPT é uma obrigação regulatória para as entidades identificadas pela autoridade competente, com requisitos específicos de âmbito, metodologia, qualificação de executores e attestation formal pela autoridade TLPT designada.
 
-Este addon define o que é o TLPT, o que o SbD-ToE já cobre como base de preparação, e o que está **explicitamente fora do âmbito do manual** - sendo da responsabilidade das equipas jurídicas, de compliance e de relação com o supervisor.
+Este addon define o que é o TLPT, o que o SbD-ToE já cobre como base de preparação, e o que está explicitamente fora do âmbito do Manual, por ser da responsabilidade das equipas jurídicas, de compliance e de relação com o supervisor.
 
 > **Convenção usada neste documento:**
 > - 📜 **Regulatório** - requisito ou disposição directamente previsto no DORA ou nos RTS
@@ -34,7 +34,7 @@ As normas técnicas de regulamentação (RTS) que detalham a metodologia TLPT fo
 
 O TLPT previsto no DORA é compatível com o **framework TIBER-EU** (Threat Intelligence-Based Ethical Red Teaming), publicado pelo Banco Central Europeu (BCE, 2018). Vários bancos centrais nacionais publicaram variantes nacionais (ex: TIBER-PT, TIBER-NL, TIBER-DE).
 
-> O TIBER-EU não é substituído pelo DORA - é a referência metodológica de base que os RTS formalizam. Entidades que já tenham conduzido exercícios TIBER podem utilizar esses resultados como contributo para o processo DORA, **desde que os exercícios sejam reconhecidos como alinhados com o Reg. Delegado (UE) 2025/1190 e aceites pela autoridade TLPT designada**. Esta equivalência não é automática.
+> O DORA não substitui o TIBER-EU, que é a referência metodológica de base que os RTS formalizam. Entidades que já tenham conduzido exercícios TIBER podem utilizar esses resultados como contributo para o processo DORA, **desde que os exercícios sejam reconhecidos como alinhados com o Reg. Delegado (UE) 2025/1190 e aceites pela autoridade TLPT designada**. Esta equivalência não é automática.
 
 ### Quem está sujeito a TLPT {#quem-está-sujeito-a-tlpt}
 
@@ -163,8 +163,6 @@ Este addon articula-se com o restante Cap. 10 da seguinte forma:
 
 ## ✅ Conclusão {#-conclusão}
 
-O TLPT é a expressão mais exigente do princípio *"testar como o adversário ataca"*. A dimensão regulatória - identificação pela autoridade, qualificação de testers e providers, attestation - é estritamente da competência do supervisor e das equipas de compliance, e está fora do âmbito do SbD-ToE.
+O TLPT é a forma mais exigente de testar como o adversário ataca. A dimensão regulatória (identificação pela autoridade, qualificação de testers e providers, attestation) é estritamente da competência do supervisor e das equipas de compliance, e está fora do âmbito do SbD-ToE.
 
-O papel do SbD-ToE é diferente mas complementar: **construir e documentar a base técnica** que torna um exercício TLPT com substância - cenários mais realistas, cobertura mais dirigida, remediação mais fundamentada.
-
-> 📌 Os relatórios e evidências produzidos ao longo do ciclo SbD-ToE (threat model aprovado, findings rastreados, release gates, planos de remediação) são adequados para suportar a documentação de contexto no processo de attestation DORA. Manter rastreabilidade desde o início não é overhead - é o que torna o TLPT auditável e a remediação credível.
+O papel do SbD-ToE é complementar: construir e documentar a base técnica que dá substância a um exercício TLPT, com cenários mais realistas, cobertura mais dirigida e remediação mais fundamentada.

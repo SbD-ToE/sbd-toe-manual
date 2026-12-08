@@ -19,13 +19,12 @@ Os capítulos operacionais implementam o SbD-ToE em contextos técnicos específ
 
 # Testes de Segurança
 
-Os testes de segurança são o **ponto de viragem entre teoria e prática**.  
-Requisitos podem ser bem definidos e controlos bem desenhados, mas só através de **testes contínuos e verificáveis** é possível demonstrar que funcionam perante código real, integrações complexas e ameaças em evolução.
+Os testes de segurança verificam na prática o que os capítulos anteriores prescrevem. Requisitos bem definidos e controlos bem desenhados só se demonstram eficazes com testes contínuos e verificáveis, perante código real, integrações complexas e ameaças em evolução.
 
-Este capítulo distingue-se por fornecer **evidência objetiva e auditável**: confirma se as medidas prescritas nos capítulos anteriores são eficazes e se resistem à pressão do uso em produção.  
-Inclui técnicas automatizadas (SAST, DAST, fuzzing, IAST) e validações manuais/ofensivas (PenTesting), criando uma rede complementar de garantias.
+Este capítulo fornece evidência objetiva e auditável: confirma se as medidas prescritas nos capítulos anteriores são eficazes e se resistem à pressão do uso em produção.  
+Inclui técnicas automatizadas (SAST, DAST, fuzzing, IAST) e validações manuais e ofensivas (PenTesting), que se complementam.
 
-👉 Em síntese, os testes de segurança não são uma “fase” opcional - são o **mecanismo contínuo de validação** que sustenta decisões de *go/no-go* em cada commit, build e release.
+Os testes de segurança funcionam como mecanismo contínuo de validação, que sustenta as decisões de *go/no-go* em cada commit, build e release.
 
 ---
 
@@ -33,12 +32,11 @@ Inclui técnicas automatizadas (SAST, DAST, fuzzing, IAST) e validações manuai
 
 No contexto de testes de segurança, o SbD-ToE assume explicitamente que:
 
-- Ferramentas **podem detetar, priorizar e correlacionar**,  
-  mas **não tomam decisões finais**.
-- Resultados automáticos **não constituem evidência suficiente por si só**.
-- A decisão de *pass/fail*, aceitação de exceções ou risco residual é **sempre humana**, atribuída a um papel explícito. Com apetite AP2 ou AP3 declarado, o *pass/fail* de um gate determinístico é um critério pré-aprovado por esse papel, e um gate que falha vai a um humano; aceitar exceções e risco residual continua sempre humano ([«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-regras)).
-- Um teste só “conta” quando produz **evidência verificável, reproduzível e auditável**.
-- O próprio processo de teste introduz riscos (ex.: exposição de dados, credenciais, telemetria) que devem ser **explicitamente controlados**.
+- As ferramentas podem detetar, priorizar e correlacionar, mas as decisões finais não são delas.
+- Os resultados automáticos não constituem, por si só, evidência suficiente.
+- A decisão de *pass/fail*, de aceitação de exceções ou de risco residual é sempre humana, atribuída a um papel explícito. Com apetite AP2 ou AP3 declarado, o *pass/fail* de um gate determinístico é um critério pré-aprovado por esse papel, e um gate que falha vai a um humano; aceitar exceções e risco residual continua sempre humano ([«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-regras)).
+- Um teste só conta quando produz evidência verificável, reproduzível e auditável.
+- O próprio processo de teste introduz riscos (ex.: exposição de dados, credenciais, telemetria) que devem ser explicitamente controlados.
 
 As regras prescritivas que operacionalizam estes princípios estão definidas no ficheiro  
 `addon/10-evidencia-reprodutibilidade.md`.
@@ -47,7 +45,7 @@ As regras prescritivas que operacionalizam estes princípios estão definidas no
 
 ## 🧪 Prescrição prática {#-prescrição-prática}
 
-A aplicação prática deve ser entendida como um **ciclo contínuo**, não como uma lista isolada de ferramentas:
+A aplicação prática é um ciclo contínuo, organizado assim:
 
 - **O que fazer:**  
   Definir uma estratégia clara, automatizar o que for possível, testar em diferentes camadas (código, runtime, integrações) e completar com validação ofensiva em aplicações críticas.
@@ -66,8 +64,7 @@ A aplicação prática deve ser entendida como um **ciclo contínuo**, não como
   - Ciclos de auditoria e validação independente (PenTesting anual em L2/L3, mais os gatilhos da Política 36 §9).
 
 - **Porquê:**  
-  Porque a validação é a única forma de garantir que segurança não é promessa, mas **realidade comprovada**.  
-  Os testes sustentam decisões críticas e reduzem o tempo de exposição a vulnerabilidades.
+  Porque só a validação demonstra que os controlos de segurança funcionam. Os testes sustentam decisões críticas e reduzem o tempo de exposição a vulnerabilidades.
 
 :::note[Teste e análise — uma distinção que decide onde cada controlo vive]
 Nem toda a verificação de segurança é um *teste*. Um teste confronta comportamento observado com comportamento esperado: tem um **oráculo comportamental** — é o caso do SAST, DAST, IAST, fuzzing e PenTesting, que vivem neste capítulo. A *análise de composição* (SCA, Cap. 05), o *scanning* de secrets, IaC e imagens de container (Caps. 06 a 09) e a *validação funcional de requisitos de segurança* (Cap. 02) operam sobre um **oráculo de lookup ou de política**: confrontam um inventário com uma base de CVE, com uma regra ou com um critério de aceitação. A distinção não é académica — é o que justifica o SCA viver no capítulo de dependências, e não aqui. Este capítulo cobre o oráculo comportamental; a verificação completa do sistema distribui-se pelos capítulos próprios e consolida-se na [matriz transversal de verificação](./addon/matriz-verificacao-transversal).
@@ -77,7 +74,7 @@ Nem toda a verificação de segurança é um *teste*. Um teste confronta comport
 
 ## 👥 Papéis envolvidos {#-papéis-envolvidos}
 
-A responsabilidade pelos testes é **coletiva**, mas cada papel tem responsabilidades explícitas:
+A responsabilidade pelos testes é coletiva, e cada papel tem responsabilidades explícitas:
 
 - **Developer** → corrige findings e cria regressões automáticas verificáveis.  
 - **QA** → executa DAST, fuzzing e valida critérios de aceitação.  
@@ -86,7 +83,7 @@ A responsabilidade pelos testes é **coletiva**, mas cada papel tem responsabili
 - **Product Owner** → define os critérios de aceitação da release; o *go/no-go* é aprovado pelos papéis da Política 26 §4.1 e o risco residual pela alçada da Política 03 §7.  
 - **AppSec Engineer (Pentest)** → conduz validações ofensivas e fornece evidência técnica independente.
 
-👉 Estas responsabilidades são operacionalizadas através de histórias de utilizador no `aplicacao-lifecycle.md`.
+Estas responsabilidades são operacionalizadas pelas histórias de utilizador em `aplicacao-lifecycle.md`.
 
 ---
 
@@ -104,11 +101,8 @@ Na versão impressa, consultar o **Anexo de Políticas Organizacionais do manual
 
 ---
 
-## 🏁 Conclusão {#-conclusão}
+## Conclusão {#-conclusão}
 
-Testar é o que transforma intenções de segurança em **evidência real**.  
-É o mecanismo que confirma se requisitos foram implementados, se *gates* funcionam e se a aplicação resiste a ataques credíveis.
-
-No SbD-ToE, testes de segurança são um **processo contínuo de validação auditável**, essencial para manter confiança técnica, governança e responsabilidade ao longo de todo o ciclo de vida.
+Os testes confirmam se os requisitos foram implementados, se os *gates* funcionam e se a aplicação resiste a ataques credíveis. No SbD-ToE são um processo contínuo de validação auditável, ao longo de todo o ciclo de vida.
 
 ---

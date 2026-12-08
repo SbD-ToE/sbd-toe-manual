@@ -704,8 +704,8 @@ Como **Arquitetos de Software + AppSec Engineer**, quero identificar e controlar
 | Nível | Obrigatório? | Ajustes |
 |---|---|---|
 | L1 | Não | Opcional: análise manual pontual |
-| L2 | Sim | Deteção automática de *delta* |
-| L3 | Sim | *Gate* automático + aprovação formal |
+| L2 | Recomendado | Deteção automática de *delta*; o risco principal fica coberto pela aprovação de dependências novas (`DEP-006`) |
+| L3 | Sim | *Gate* automático + aprovação formal (`DEP-009`) |
 
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |

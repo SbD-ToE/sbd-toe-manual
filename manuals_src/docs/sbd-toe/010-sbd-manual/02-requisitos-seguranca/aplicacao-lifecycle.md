@@ -117,7 +117,7 @@ Requisitos aplicáveis devem ser revistos sempre que exista alteração material
 
 :::userstory
 **História.**  
-Como **Arquitetos de Software / Tech Lead** e Scrum Master / Team Lead, quero rever requisitos aplicáveis sempre que ocorra uma integração crítica ou mudança relevante, para garantir que os controlos e requisitos selecionados são atualizados, rastreados e validados.
+Como **Arquitetos de Software / Tech Lead** e **Scrum Master / Team Lead**, quero rever requisitos aplicáveis sempre que ocorra uma integração crítica ou mudança relevante, para garantir que os controlos e requisitos selecionados são atualizados, rastreados e validados.
 
 **Critérios de aceitação (BDD).**
 - **Dado** que ocorre uma alteração significativa (integração externa, mudança de dados, exposição, arquitetura)
@@ -483,7 +483,7 @@ Pipelines devem impor verificações automáticas alinhadas com requisitos aplic
 
 :::userstory
 **História.**  
-Como **DevOps/SRE** e Developer, quero que o pipeline CI/CD execute verificações de segurança e imponha *gates*, para que merges e releases só ocorram quando os requisitos de segurança forem satisfeitos.
+Como **DevOps/SRE** e **Developer**, quero que o pipeline CI/CD execute verificações de segurança e imponha *gates*, para que merges e releases só ocorram quando os requisitos de segurança forem satisfeitos.
 
 **Critérios de aceitação (BDD).**
 - **Dado** um PR/MR para a branch principal
@@ -529,7 +529,7 @@ SBOMs e assinaturas suportam proveniência e auditoria.
 
 :::userstory
 **História.**  
-Como **Developer** e DevOps/SRE, quero que a pipeline gere um SBOM e assine o artefacto final, para que possamos verificar origem, dependências e integridade no deployment.
+Como **Developer** e **DevOps/SRE**, quero que a pipeline gere um SBOM e assine o artefacto final, para que possamos verificar origem, dependências e integridade no deployment.
 
 **Critérios de aceitação (BDD).**
 - **Dado** que é construído um artefacto de release
@@ -572,7 +572,7 @@ Tags e referências devem estar presentes para garantir rastreabilidade.
 
 :::userstory
 **História.**  
-Como **Developer** e QA, quero que o pipeline valide a presença e conformidade de tags `SEC-Lx-*` e referências ao requisito do catálogo, para garantir rastreabilidade e acionamento correto de checks automáticas.
+Como **Developer** e **QA**, quero que o pipeline valide a presença e conformidade de tags `SEC-Lx-*` e referências ao requisito do catálogo, para garantir rastreabilidade e acionamento correto de checks automáticas.
 
 **Critérios de aceitação (BDD).**
 - **Dado** um PR com mudança funcional
@@ -611,7 +611,7 @@ Para consistência, a organização deve publicar políticas, responsabilidades 
 
 :::userstory
 **História.**  
-Como **Gestão Executiva/CISO** e GRC/Compliance, quero publicar a política de aplicação de requisitos e providenciar formação, para que as equipas conheçam procedimentos, SLAs e operação dos controlos.
+Como **Gestão Executiva/CISO** e **GRC/Compliance**, quero publicar a política de aplicação de requisitos e providenciar formação, para que as equipas conheçam procedimentos, SLAs e operação dos controlos.
 
 **Critérios de aceitação (BDD).**
 - **Dado** que existem práticas de pipeline e gestão de exceções
@@ -651,7 +651,7 @@ O uso de assistentes automatizados e ferramentas baseadas em IA pode acelerar o 
 
 :::userstory
 **História.**  
-Como **Developer** e Tech Lead, quero que qualquer código, configuração ou teste gerado com recurso a assistentes automatizados (incluindo IA) fique ligado no PR aos requisitos do catálogo aplicáveis, para assegurar que o cumprimento dos requisitos de segurança é verificável.
+Como **Developer** e **Tech Lead**, quero que qualquer código, configuração ou teste gerado com recurso a assistentes automatizados (incluindo IA) fique ligado no PR aos requisitos do catálogo aplicáveis, para assegurar que o cumprimento dos requisitos de segurança é verificável.
 
 **Critérios de aceitação (BDD).**
 - **Dado** que é utilizado um assistente automatizado para gerar código, configuração ou testes  
@@ -700,7 +700,7 @@ Quando se passa de assistentes que sugerem para agentes que executam (criar PRs,
 
 :::userstory
 **História.**
-Como **AppSec Engineer** e Tech Lead, quero classificar o nível de autonomia (A0–A4) de cada agente AI em uso operacional e registar o respectivo *mandate* versionado em VCS, para que cada agente opere sob autorização explícita, auditável, e proporcional ao risco do contexto.
+Como **AppSec Engineer** e **Tech Lead**, quero classificar o nível de autonomia (A0–A4) de cada agente AI em uso operacional e registar o respectivo *mandate* versionado em VCS, para que cada agente opere sob autorização explícita, auditável, e proporcional ao risco do contexto.
 
 **Critérios de aceitação (BDD).**
 - **Dado** que um agente AI vai operar no projecto em A1 ou superior
@@ -733,7 +733,7 @@ Como **AppSec Engineer** e Tech Lead, quero classificar o nível de autonomia (A
 **Proporcionalidade por risco.**
 | Nível | Obrigatório? | Ajustes |
 |---|---|---|
-| L1 | Sim | Com agentes A1+: *mandate* simples (âmbito, dono e revogação, `REQ-AGN-001`), aprovado pelo Tech Lead; A2+ só fora de produção, salvo apetite AP2 ou AP3 declarado com a preparação; A4 não permitido |
+| L1 | Sim | Com agentes A1+: *mandate* na forma curta da [Política 38 §4](/sbd-toe/assets/policies/policy-mandates-agentes#4-conteúdo-mínimo-de-um-mandate) (`REQ-AGN-001`), aprovado pelo Tech Lead; A2+ só fora de produção, salvo apetite AP2 ou AP3 declarado com a preparação; A4 não permitido |
 | L2 | Sim | Com agentes A1+: *mandate* completo, aprovado por nível de autonomia (Política 38 §5.3); *kill-switch* exercitado trimestralmente em A3 |
 | L3 | Sim | Com agentes A1+: *mandate* completo, aprovado por nível de autonomia (Política 38 §5.3), e revisão trimestral do registo organizacional de *mandates* (Política 38 §6); A4 exige assinatura formal do `CISO` |
 
@@ -800,7 +800,7 @@ Como **Arquitetos de Software / DevOps / SRE**, quero classificar cada controlo 
 
 :::userstory
 **História.**   
-Como **GRC/Compliance** e Arquitetura, quero incorporar as restrições legais, normativas e contratuais aplicáveis na seleção de requisitos, para garantir que o catálogo do projeto reflete obrigações externas e não apenas o risco técnico.  
+Como **GRC/Compliance** e **Arquitetura**, quero incorporar as restrições legais, normativas e contratuais aplicáveis na seleção de requisitos, para garantir que o catálogo do projeto reflete obrigações externas e não apenas o risco técnico.  
 
 **Critérios de aceitação (BDD).**  
 - **Dado** que o projeto tem obrigações legais, normativas ou contratuais identificadas  
@@ -838,7 +838,7 @@ Como **GRC/Compliance** e Arquitetura, quero incorporar as restrições legais, 
 
 :::userstory
 **História.**   
-Como **AppSec Engineer** e Tech Lead, quero que cada agente AI A2+ declare a intenção como *audit event* antes de cada *tool-call* destrutivo, para garantir que cada ação de risco é precedida de declaração auditável e reconciliável com a ação efetiva.  
+Como **AppSec Engineer** e **Tech Lead**, quero que cada agente AI A2+ declare a intenção como *audit event* antes de cada *tool-call* destrutivo, para garantir que cada ação de risco é precedida de declaração auditável e reconciliável com a ação efetiva.  
 
 **Critérios de aceitação (BDD).**  
 - **Dado** um agente AI A2+ a operar sob *mandate* ativo  
@@ -878,7 +878,7 @@ Como **AppSec Engineer** e Tech Lead, quero que cada agente AI A2+ declare a int
 
 :::userstory
 **História.**   
-Como **GRC/Compliance** e AppSec, quero recolher os indicadores RQS e compará-los aos thresholds do nível de risco, para tornar visível a cobertura, rastreabilidade e validação efetiva dos requisitos e acionar lacunas não governadas.  
+Como **GRC/Compliance** e **AppSec**, quero recolher os indicadores RQS e compará-los aos thresholds do nível de risco, para tornar visível a cobertura, rastreabilidade e validação efetiva dos requisitos e acionar lacunas não governadas.  
 
 **Critérios de aceitação (BDD).**  
 - **Dado** uma aplicação com requisitos mapeados e nível de risco definido  
@@ -916,7 +916,7 @@ Como **GRC/Compliance** e AppSec, quero recolher os indicadores RQS e compará-l
 
 :::userstory
 **História.**   
-Como **DevOps / SRE** e AppSec Engineer, quero remover prontamente a versão comprometida de um artefacto e notificar os utilizadores e dependentes, para que deixe de ser instalada e quem a usa saiba que a tem de substituir.  
+Como **DevOps / SRE** e **AppSec Engineer**, quero remover prontamente a versão comprometida de um artefacto e notificar os utilizadores e dependentes, para que deixe de ser instalada e quem a usa saiba que a tem de substituir.  
 
 **Critérios de aceitação (BDD).**  
 - **Dado** uma versão de artefacto publicada que se confirma estar comprometida  
@@ -960,7 +960,7 @@ Como **DevOps / SRE** e AppSec Engineer, quero remover prontamente a versão com
 
 :::userstory
 **História.**   
-Como **Tech Lead**, com o AppSec Engineer, quero que a equipa use só IDEs, ferramentas e extensões aprovadas, atualizadas e de fontes verificadas, para que o ambiente de desenvolvimento não seja uma porta de entrada no código e nas credenciais do projeto.  
+Como **Tech Lead**, com o **AppSec Engineer**, quero que a equipa use só IDEs, ferramentas e extensões aprovadas, atualizadas e de fontes verificadas, para que o ambiente de desenvolvimento não seja uma porta de entrada no código e nas credenciais do projeto.  
 
 **Critérios de aceitação (BDD).**  
 - **Dado** um membro novo na equipa ou um projeto novo  
@@ -1015,7 +1015,7 @@ Como **Tech Lead**, com o AppSec Engineer, quero que a equipa use só IDEs, ferr
 
 :::userstory
 **História.**
-Como **AppSec Engineer**, com o Software Architect, quero avaliar, com a informação da própria aplicação, se a criptografia que ela usa protege informação para lá do horizonte de planeamento e, se proteger, registar a avaliação e um plano de transição com dono e prazo, para que a migração comece a tempo.
+Como **AppSec Engineer**, com o **Software Architect**, quero avaliar, com a informação da própria aplicação, se a criptografia que ela usa protege informação para lá do horizonte de planeamento e, se proteger, registar a avaliação e um plano de transição com dono e prazo, para que a migração comece a tempo.
 
 **Critérios de aceitação (BDD).**
 - **Dado** a classificação da aplicação ou a sua revisão
@@ -1065,7 +1065,7 @@ Como **AppSec Engineer**, com o Software Architect, quero avaliar, com a informa
 
 :::userstory
 **História.**
-Como **Product Owner**, com o Tech Lead, quero que cada alteração entregue a um agente parta de uma especificação versionada, com os requisitos de segurança aplicáveis e critérios de aceitação verificáveis, para que o trabalho do agente seja verificado contra algo que uma pessoa aprovou.
+Como **Product Owner**, com o **Tech Lead**, quero que cada alteração entregue a um agente parta de uma especificação versionada, com os requisitos de segurança aplicáveis e critérios de aceitação verificáveis, para que o trabalho do agente seja verificado contra algo que uma pessoa aprovou.
 
 **Critérios de aceitação (BDD).**
 - **Dado** uma alteração a entregar a um agente

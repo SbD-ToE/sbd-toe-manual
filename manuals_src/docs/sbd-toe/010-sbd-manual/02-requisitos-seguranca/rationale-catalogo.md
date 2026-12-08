@@ -22,7 +22,7 @@ Contudo, a versão aqui apresentada:
 
 - **Incorpora e cruza requisitos** inspirados noutras frameworks de maturidade e segurança, nomeadamente:
   - **NIST SP 800-53 Rev. 5**
-  - **OWASP SAMM v2.1**
+  - **OWASP SAMM v2**
   - **BSIMM13** (por inferência a partir de fontes públicas)
   - **SLSA v1.0**
   - **CIS Controls v8**

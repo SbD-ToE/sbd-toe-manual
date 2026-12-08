@@ -167,7 +167,7 @@ Como **AppSec Engineer**, quero **definir *gates* automáticos e *thresholds* no
 |---|---:|---|
 | L1 | Sim | Bloqueio pelos limiares dos *gates* que agrega (High/Critical em SAST, SCA e IaC; Critical em imagens). Aprovação antes da promoção: Tech Lead (*go* e *deploy*) |
 | L2 | Sim | Bloqueio High/Critical. *Go*: Tech Lead + AppSec Engineer; *deploy*: Tech Lead + DevOps / SRE |
-| L3 | Sim | Bloqueio Medium+. *Go*: Tech Lead + AppSec Engineer + Security Officer (ou CISO delegado); *deploy*: Tech Lead + DevOps / SRE + AppSec Engineer |
+| L3 | Sim | Bloqueio Medium+. *Go*: Tech Lead + AppSec Engineer + CISO (ou Security Officer por delegação do CISO), em aprovação por três papéis (Política 26 §4.1); *deploy*: Tech Lead + DevOps / SRE + AppSec Engineer |
 
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
@@ -188,8 +188,8 @@ Como **DevOps / SRE**, quero **ter *rollback* rápido e testado periodicamente**
 
 **Critérios de aceitação (BDD).**  
 - **Dado** um incidente em produção  
-  **Quando** é accionado o *rollback*  
-  **Então** a versão anterioré restaurada de forma controlada e com evidência registada
+  **Quando** é acionado o *rollback*  
+  **Então** a versão anterior é restaurada de forma controlada e com evidência registada
 
 **Checklist.**  
 - [ ] Em L2/L3: *rollback* automatizado configurado; em L1, *rollback* manual documentado  
@@ -369,7 +369,7 @@ Como **DevOps/AppSec**, quero **garantir que segredos nunca são embebidos em ar
 - [ ] *Secret scanning* ativo em CI (ex.: trivy, gitleaks, truffleHog)  
 - [ ] Pipeline falha se credenciais forem detetadas  
 - [ ] Segredos injetados via mecanismo seguro (*secrets manager*, volumes, env restritas)  
-- [ ] OIDC / *workload identity* configurado (sem chaves persistentes): obrigatório em L3, e em L2 onde a plataforma o suporta; preferido em L1 (`DPL-006`)
+- [ ] OIDC / *workload identity* configurado (sem chaves persistentes): obrigatório em L3, e em L2 onde a plataforma o suporta; recomendado em L1 (`DPL-006`)
 - [ ] Rotação de segredos documentada (TTL, política de expiração)  
 - [ ] Auditoria de acesso a segredos centralizada
 :::
@@ -379,7 +379,7 @@ Como **DevOps/AppSec**, quero **garantir que segredos nunca são embebidos em ar
 **⚖️ Proporcionalidade.**  
 | Nível | Obrigatório? | Ajustes |
 |---|---:|---|
-| L1 | Sim | *Secret scanning* bloqueante, sem segredos embebidos; OIDC/*workload identity* preferido (`DPL-006`) |
+| L1 | Sim | *Secret scanning* bloqueante, sem segredos embebidos; OIDC/*workload identity* recomendado (`DPL-006`) |
 | L2 | Sim | L1 + OIDC/*workload identity* onde a plataforma o suporta; caso contrário, segredos de vida curta com rotação (`DPL-006`) |
 | L3 | Sim | L1 + OIDC/*workload identity* (`DPL-006`) + rotação automática |
 
@@ -469,7 +469,7 @@ Como **DevOps / SRE / Gestão Executiva**, quero **implementar *deploy* progress
 
 **Artefactos & evidências.** Configuração de *rollout*, métricas baseline vs *canary*, logs de eventos, *dashboard* com estado.
 
-> **Nota de IA:** Esta história aplica-se também à mudança de versão maior de um modelo AI: mudança de provider, novo fine-tune ou novo system prompt com impacto material. Uma mudança destas altera o comportamento do sistema sem que o binário aplicacional mude. A prática é o mesmo deploy progressivo: fração controlada de tráfego para a nova versão, durante uma janela observável, com critérios objetivos de promoção ou de rollback; em L2, o canary de modelo é obrigatório (DPL-011), ainda que as outras releases só exijam rollout gradual com health checks. A [US-18](#us-18) acrescenta os critérios próprios da IA, como os off-policy events, e remete para esta história.
+> **Nota de IA:** Esta história aplica-se também à mudança de versão maior de um modelo AI: mudança de provider, novo fine-tune ou novo system prompt com impacto material. Uma mudança destas altera o comportamento do sistema sem que o binário aplicacional mude. A prática é o mesmo deploy progressivo: fração controlada de tráfego para a nova versão, durante uma janela observável, com critérios objetivos de promoção ou de rollback; em L2, o canary de modelo é obrigatório (DPL-011), ainda que, nas outras releases, o rollout gradual com health checks seja apenas recomendado em L2. A [US-18](#us-18) acrescenta os critérios próprios da IA, como os off-policy events, e remete para esta história.
 
 **⚖️ Proporcionalidade.**  
 | Nível | Obrigatório? | Ajustes |
@@ -543,8 +543,8 @@ Como **DevOps / SRE**, quero **documentar e testar *rollback* para cada tipo de 
 
 **Critérios de aceitação (BDD).**  
 - **Dado** um incidente em produção  
-  **Quando** é accionado o *rollback*  
-  **Então** existe um procedimentoaplicável ao tipo de alteração e fica evidência registada (quem, quando, versão alvo)
+  **Quando** é acionado o *rollback*  
+  **Então** existe um procedimento aplicável ao tipo de alteração e fica evidência registada (quem, quando, versão alvo)
 
 - **Dado** uma alteração de BD ou infraestrutura  
   **Quando** ocorre reversão  
@@ -848,8 +848,8 @@ Como **DevOps / SRE** e **AppSec**, quero que o *release* de sistemas com agente
 | Nível | Obrigatório? | Ajustes |
 |---|---:|---|
 | L1 | Recomendado | *Eval gate* simples; *rollback* de modelo pode partilhar pipeline com aplicação |
-| L2 | Sim | Com agente A1+ ou modelo AI *load-bearing* (`DPL-010`): *eval gate* completo;*rollback* de modelo independente documentado e testado ([US-12](#us-12---rollback-estruturado-por-tipo-binário-configuração-bd-infra)); *canary* obrigatório em mudança de versão maior (DPL-011; [US-10](#us-10---deploy-progressivo-com-estratégias-canaryblue-green)) |
-| L3 | Sim | Com agente A1+ ou modelo AI *load-bearing* (`DPL-010`): igual a L2 + *gate* de demoçãoautomática de autonomia (DPL-011) + auditoria do `eval_run_id` |
+| L2 | Sim | Com agente A1+ ou modelo AI *load-bearing* (`DPL-010`): *eval gate* completo e *rollback* de modelo independente documentado e testado ([US-12](#us-12---rollback-estruturado-por-tipo-binário-configuração-bd-infra)). Com agentes AI (`DPL-011`): *canary* obrigatório em mudança de versão maior ([US-10](#us-10---deploy-progressivo-com-estratégias-canaryblue-green)) |
+| L3 | Sim | Igual a L2, com auditoria do `eval_run_id` (`DPL-010`). Com agentes AI (`DPL-011`): também *gate* de demoção automática de autonomia |
 
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
@@ -881,7 +881,7 @@ Como **DevOps / SRE**, quero **que cada aplicação use credenciais de *deploy* 
 **Critérios de aceitação (BDD).**  
 - **Dado** um pipeline de *deploy* de uma aplicação  
   **Quando** o pipeline se autentica para promover a produção  
-  **Então** usa uma identidade efémera por execução (OIDC / *workload identity*), sem chaves persistentes  
+  **Então** usa uma identidade efémera por execução (OIDC / *workload identity*), sem chaves persistentes: obrigatório em L3, em L2 onde a plataforma o suporta, recomendado em L1 (`DPL-006`)  
 - **Dado** o conjunto de credenciais de *deploy* do portfólio  
   **Quando** se audita o seu âmbito  
   **Então** nenhuma credencial de *deploy* é partilhada entre aplicações e cada uma tem apenas as permissões necessárias ao seu alvo  
@@ -890,7 +890,7 @@ Como **DevOps / SRE**, quero **que cada aplicação use credenciais de *deploy* 
   **Então** o uso fica registado (identidade, aplicação, timestamp, ambiente) e correlacionável com o *deploy*  
 
 **Checklist.**  
-- [ ] OIDC / *workload identity* configurado (sem chaves de longa duração no *deploy*)  
+- [ ] OIDC / *workload identity* configurado (sem chaves de longa duração no *deploy*): obrigatório em L3, em L2 onde a plataforma o suporta, recomendado em L1 (`DPL-006`)  
 - [ ] Credenciais de *deploy* distintas por aplicação (sem partilha entre apps)  
 - [ ] Âmbito mínimo por credencial (permissões limitadas ao alvo)  
 - [ ] Logs de uso de credenciais centralizados e correlacionáveis com o *deploy*  
@@ -902,7 +902,7 @@ Como **DevOps / SRE**, quero **que cada aplicação use credenciais de *deploy* 
 **⚖️ Proporcionalidade.**  
 | Nível | Obrigatório? | Ajustes |
 |---|---:|---|
-| L1 | Sim | Âmbito e duração mínimos documentados; sem partilha entre apps; logs de uso disponíveis; OIDC/*workload identity* preferido |
+| L1 | Sim | Âmbito e duração mínimos documentados; sem partilha entre apps; logs de uso disponíveis; OIDC/*workload identity* recomendado |
 | L2 | Sim | OIDC/*workload identity* onde a plataforma o suporta (caso contrário, segredo de vida curta com rotação); isolamento por app |
 | L3 | Sim | OIDC/*workload identity* + auditoria periódica de âmbito e logs de uso |
 
@@ -1002,7 +1002,7 @@ O rigor dos controlos acompanha o nível de risco da aplicação:
 | Rastreabilidade | Completa | Completa | Completa + auditoria |
 | Monitorização | Básica | Crítica + *rollback* automático na janela de observação | Completa + resposta automática |
 | Feature flags e toggles | Opcional | Recomendado | Recomendado (uma das formas de contenção do `DPL-009`) |
-| Gestão de segredos (OIDC/Workload Identity) | Obrigatório (sem segredos embebidos; OIDC preferido) |Obrigatório | Obrigatório + rotação automática |
+| Gestão de segredos (OIDC/Workload Identity) | Obrigatório (sem segredos embebidos; OIDC recomendado) | Obrigatório (sem segredos embebidos); OIDC onde a plataforma o suporta, senão credenciais de curta duração com rotação (`DPL-006`) | Obrigatório (OIDC) + rotação automática |
 | Versionamento semântico e changelog | Básico | Completo + segurança | Completo + segurança + compatibilidade |
 | Deploy progressivo (Canary/Blue-Green) | Recomendado (manual) | Recomendado: *rollout* gradual com *health checks* (*rolling update* serve); *canary*/*blue-green* |Progressivo automatizado com métricas + threshold-triggered rollback |
 | Validações técnicas pré-deploy | SAST + bloqueio High/Critical | SAST + DAST + bloqueio High/Critical | SAST + DAST + bloqueio Medium+ |
@@ -1012,7 +1012,7 @@ O rigor dos controlos acompanha o nível de risco da aplicação:
 | Reprodutibilidade de incidentes | Básica (atributos LOG-002; `trace.id` recomendado) | Documentada (`trace.id` obrigatório) | Completa e auditável |
 | Autorização de ações irreversíveis | Autorização humana explícita registada | Autorização formal | Dupla aprovação |
 | Evidência operacional | Retenção mínima definida em política | Retenção definida | Retenção + revisão periódica |
-| *Release gates* para agentes AI (US-18; com agente A1+ ou modelo AI *load-bearing*) | Recomendado | *Eval gate* + *rollback* de modelo independente + *canary* em versão maior | Igual a L2 + demoção automática de autonomia |
+| *Release gates* para agentes AI (US-18; *eval gate* e *rollback* com agente A1+ ou modelo AI *load-bearing*; *canary* e demoção com agentes AI) | Recomendado | *Eval gate* + *rollback* de modelo independente + *canary* em versão maior (com agentes AI) | Igual a L2 + demoção automática de autonomia (com agentes AI) |
 | Credenciais de *deploy* (US-19) | Âmbito e duração mínimos documentados; sem partilha entre apps | OIDC/*workload identity* onde a plataforma o suporta; isolamento por app | OIDC obrigatório + auditoria periódica |
 | *Feature flags* no *backend* (US-20) | *Backend* para *toggles* sensíveis | *Backend* para todos os *toggles* de lógica | *Backend* + autorização independente + logs auditáveis |
 

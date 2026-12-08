@@ -52,7 +52,7 @@ Release Management é o processo de preparação, aprovação, distribuição e 
 |----------------|---------------------------------------------------------------------------------|
 | **L1 (baixo)** | Aprovação formal antes de produção (`DPL-001`), checklists manuais, validação funcional básica |
 | **L2 (médio)** | Aprovação pelos papéis da Política 26 §4.1 (US-03), revisão AppSec, scan de dependências |
-| **L3 (elevado)**| Validação formal, fuzzing, análise de impacto, rollback validado em staging   |
+| **L3 (elevado)**| Aprovação pelos três papéis da Política 26 §4.1, validação formal, fuzzing, análise de impacto, rollback validado em staging |
 
 ---
 

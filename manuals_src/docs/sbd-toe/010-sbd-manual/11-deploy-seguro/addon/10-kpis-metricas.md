@@ -16,7 +16,7 @@ Os indicadores deste domínio avaliam a segurança do processo de deploy e de ge
 
 O deploy é o momento em que os controlos implementados se tornam efectivos ou falham. Os indicadores DPL medem a disciplina do processo: um deploy sem checklist de segurança validado não tem evidência de que a segurança foi verificada, e essa falta é auditável mesmo quando o deploy em si não é inseguro.
 
-Os indicadores DPL alimentam as dimensões transversais **T-01 (Cobertura de controlos)**, **T-02 (Saúde de excepções)** e, no caso do DPL-K04, **T-03 (Velocidade de Resolução)**.
+Os indicadores DPL alimentam as dimensões transversais **T-01 (Cobertura de controlos)**, **T-02 (Saúde de excepções)**, no caso do DPL-K04 **T-03 (Velocidade de Resolução)** e, pelo DPL-K01 e pelo DPL-K06, **T-06** ([indicadores de governação](/sbd-toe/sbd-manual/governanca-contratacao/kpis-governanca)).
 
 ---
 
@@ -99,4 +99,4 @@ Os thresholds são cumulativos: L3 inclui todas as obrigações de L1 e L2.
 | `addon/00-catalogo-requisitos.md` | Requisitos DPL-001..011 que fundamentam os indicadores |
 | `addon/09-excecoes-deploy.md` | Processo de break-glass: aprovação prévia e formalização a posteriori (DPL-K02/K03/K07) |
 | `addon/04-validacoes-pre-deploy.md` | Checklist de segurança pré-deploy (DPL-K01) |
-| Cap. 14 `kpis-governanca.md` | Dimensões transversais T-01, T-02, T-03 |
+| Cap. 14 `kpis-governanca.md` | Dimensões transversais T-01, T-02, T-03 e T-06 |

@@ -42,6 +42,7 @@ Estas políticas devem estar alinhadas com os processos definidos no capítulo e
 | [Política de Rollback](/sbd-toe/assets/policies/policy-rollback)           | ✅ Sim      | Todas as releases com impacto operacional        | Plano de rollback por tipo, teste periódico, execução documentada        |
 | [Política de Monitorização Pós-Deploy](/sbd-toe/assets/policies/policy-monitorizacao-pos-deploy) | ✅ Sim em L2/L3; recomendado em L1 | Deploys para produção | Janela de observação, alertas, critérios de rollback e validação humana |
 | [Política de Logging Estruturado](/sbd-toe/assets/policies/policy-logging-estruturado)            | ✅ Sim      | Todos os ambientes de produção e staging       | Eventos de segurança obrigatórios, formato estruturado, retenção e correlação com eventos de deploy           |
+
 ---
 
 ## 📄 Estrutura sugerida de cada política {#-estrutura-sugerida-de-cada-política}

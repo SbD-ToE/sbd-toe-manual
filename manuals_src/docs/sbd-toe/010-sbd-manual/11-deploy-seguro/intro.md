@@ -71,7 +71,7 @@ A automação não determinística não deve operar sem governação humana.
 Quando decisões envolvem **contexto, trade-offs ou heurísticas**, exigem validação humana e rastreabilidade:
 
 - **Exceções a findings**: CVE não-aplicável → AppSec aprova + justificação + validade temporal
-- **Aprovação de go/no-go**: Risco residual aceite → aprovadores da Política 26 §4.1 (Tech Lead; + AppSec Engineer em L2; + Security Officer em L3), com os critérios do Product Owner + evidência
+- **Aprovação de go/no-go**: Risco residual aceite → aprovadores da Política 26 §4.1 (Tech Lead; + AppSec Engineer em L2; + CISO, ou Security Officer por delegação do CISO, em L3, em aprovação por três papéis), com os critérios do Product Owner + evidência
 - **Rollback de BD**: Migração reversível mas com perda de dados → SRE + Gestão decidem
 
 **Princípio**: toda a decisão não determinística exige:
@@ -80,7 +80,7 @@ Quando decisões envolvem **contexto, trade-offs ou heurísticas**, exigem valid
 - **Porquê** (justificação técnica)
 - **Evidência** (documentação auditável)
 
-**Princípio**: no grau por omissão (AP1), as decisões não determinísticas não são automatizadas. A automação pode assistir, e a decisão fica com uma pessoa, com validação, aprovação e rastreabilidade. Com apetite AP2 ou AP3 declarado e a preparação que ele exige, decide-se por critérios pré-aprovados, com a pessoa onde o grau a põe: na amostragem e nas excepções em AP2, nos critérios e no mandato em AP3. As decisões de governação (classificar, aprovar excepções, aceitar risco) ficam sempre com uma pessoa ([«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite)).
+**Princípio**: no grau por omissão (AP1), as decisões não determinísticas não são automatizadas. A automação pode assistir, e a decisão fica com uma pessoa, com validação, aprovação e rastreabilidade. Com apetite AP2 ou AP3 declarado e a preparação que ele exige, decide-se por critérios pré-aprovados, com a pessoa onde o grau a põe: na amostragem e nas exceções em AP2, nos critérios e no mandato em AP3. As decisões de governação (classificar, aprovar exceções, aceitar risco) ficam sempre com uma pessoa ([«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite)).
 
 ### Guardrails de Automação {#guardrails-de-automação}
 
@@ -159,7 +159,7 @@ O *deploy* seguro exige coordenação entre vários papéis:
 
 | Política | Obrigatória? | Aplicação | Conteúdo mínimo |
 |----------|--------------|-----------|-----------------|
-| [Política de Deploy Seguro](/sbd-toe/assets/policies/policy-deploy-seguro) | Sim | DevOps / SRE + AppSec | Promoção apenas de artefactos assinados e rastreáveis; *gates* de segurança em todos os níveis; validação em staging em L2/L3; evidência |
+| [Política de Deploy Seguro](/sbd-toe/assets/policies/policy-deploy-seguro) | Sim | DevOps / SRE + AppSec | Promoção apenas de artefactos com proveniência verificada (hash em L1; assinatura em L2/L3) e rastreáveis; *gates* de segurança em todos os níveis; validação em staging em L2/L3; evidência |
 | [Política de Aprovação de Release](/sbd-toe/assets/policies/policy-aprovacao-release) | Sim | Tech Lead + AppSec (aprovação); Product Owner (critérios) | *Gates* formais; critérios por criticidade; exceções registadas e temporais |
 | [Política de Rollback](/sbd-toe/assets/policies/policy-rollback) | Sim | DevOps / SRE | *Rollback* definido por tipo, testado periodicamente, com evidência |
 | [Política de Monitorização Pós-Deploy](/sbd-toe/assets/policies/policy-monitorizacao-pos-deploy) | Sim em L2/L3; recomendado em L1 | DevOps / SRE | Métricas/alertas; correlação com eventos de *deploy*; processo de resposta |

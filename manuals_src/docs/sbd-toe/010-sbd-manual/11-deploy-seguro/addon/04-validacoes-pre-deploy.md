@@ -32,7 +32,7 @@ Aplica-se a ambientes de QA, staging e produção, e deve ser incorporado como *
 |----------------|--------------------------------------------------------------|
 | **L1 (baixo)** | Findings acima do limiar do gate que os detetou (altos ou críticos em SAST, SCA e IaC; críticos em imagens) OU sem SBOM OU testes falham |
 | **L2 (médio)** | Findings ≥ high abertos OU sem SBOM OU sem rollback definido |
-| **L3 (elevado)**| Findings ≥ medium abertos em SAST ou SCA OU findings ≥ high nos restantes *gates* OU sem revisão AppSec OU sem testes dinâmicos OU sem plano de rollback validado |
+| **L3 (elevado)**| Findings ≥ medium abertos em qualquer *gate* (SAST, SCA, IaC, imagens) OU sem revisão AppSec OU sem testes dinâmicos OU sem plano de rollback validado |
 
 Estes gates devem estar parametrizados no pipeline ou incluídos na checklist de validação manual.
 

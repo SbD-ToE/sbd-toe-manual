@@ -9,7 +9,7 @@ sidebar_position: 60
 
 # Políticas Organizacionais - Deploy Seguro
 
-A aplicação consistente e eficaz do Capítulo 11 - **Deploy Seguro** - exige a existência de **políticas organizacionais formais** que regulem as condições técnicas e operacionais para execução de código em produção, com foco em:
+A aplicação consistente e eficaz do Capítulo 11 - **Deploy Seguro** - exige políticas organizacionais formais que regulem as condições técnicas e operacionais para execução de código em produção, com foco em:
 
 - Validação pré-deploy (readiness);
 - Gating e aprovação formal;
@@ -20,7 +20,7 @@ A aplicação consistente e eficaz do Capítulo 11 - **Deploy Seguro** - exige a
 
 ## 📌 Nota fundamental {#-nota-fundamental}
 
-> ⚠️ A execução segura de software em produção **depende de critérios técnicos e operacionais bem definidos e formalizados**.
+A execução segura de software em produção depende de critérios técnicos e operacionais definidos e formalizados.
 
 Estas políticas devem:
 
@@ -29,7 +29,7 @@ Estas políticas devem:
 - Definir papéis e responsabilidades para autorização, validação e execução do deploy;
 - Estipular como garantir rastreabilidade e reversibilidade.
 
-> 📑 Estas políticas devem estar alinhadas com os processos definidos no capítulo e ser auditáveis.
+Estas políticas devem estar alinhadas com os processos definidos no capítulo e ser auditáveis.
 
 ---
 
@@ -59,8 +59,6 @@ Cada política organizacional deve conter:
 
 ## ✅ Recomendações finais {#-recomendações-finais}
 
-- Estas políticas devem ser aprovadas pelas áreas de **segurança, QA e produto**;
-- Devem estar **acessíveis, versionadas e conhecidas** por todas as equipas envolvidas em deploy;
-- Devem ser **implementadas via CI/CD sempre que possível**, com gates, validadores e logs integrados;
-- A sua existência é um requisito essencial para deploy seguro, auditável e reversível.
-
+- Estas políticas devem ser aprovadas pelas áreas de segurança, QA e produto;
+- Devem estar acessíveis, versionadas e ser conhecidas por todas as equipas envolvidas em deploy;
+- Devem ser implementadas via CI/CD sempre que possível, com gates, validadores e logs integrados.

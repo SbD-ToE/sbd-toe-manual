@@ -21,14 +21,13 @@ Os capítulos operacionais implementam o SbD-ToE em contextos técnicos específ
 
 ## Contexto e objetivo {#contexto-e-objetivo}
 
-O momento de *deploy* é, por natureza, um dos mais delicados de todo o ciclo de vida. Até ao último instante, a aplicação pode estar íntegra, testada e auditada; mas se a passagem a produção for feita de forma insegura, o investimento anterior perde valor.
+O *deploy* é um dos momentos mais delicados do ciclo de vida. A aplicação pode chegar íntegra, testada e auditada e, ainda assim, perder essas garantias se a passagem a produção for feita de forma insegura.
 
 Na fase de *release* e operação inicial, um compromisso pode nascer de falhas de rastreabilidade, ausência de *rollback*, permissões excessivas, gestão deficiente de segredos ou promoção de artefactos sem proveniência verificável.
 
-Este capítulo não se limita a “executar o pipeline”. Procura estabelecer práticas que tornem cada *deploy* **auditável, reversível e proporcional ao risco da aplicação**.  
-A segurança do *deploy* é também governação: traduz-se na capacidade de explicar, perante auditoria ou incidente, **quem decidiu**, **o que foi aprovado**, **que evidência suportou a decisão** e **como se garantiu a integridade do que chegou a produção**.
+Este capítulo estabelece as práticas que tornam cada *deploy* auditável, reversível e proporcional ao risco da aplicação. A segurança do *deploy* inclui também governação, ou seja, a capacidade de explicar, perante uma auditoria ou um incidente, quem decidiu, o que foi aprovado, que evidência suportou a decisão e como se garantiu a integridade do que chegou a produção.
 
-👉 Este capítulo complementa:
+Este capítulo complementa dois outros:
 - **CI/CD Seguro** - onde se garante integridade do *build*, rastreabilidade técnica e controlo do pipeline.  
 - **Monitorização e Operações** - onde se cobre a deteção de anomalias, resposta a incidentes e validação em *runtime*.
 
@@ -46,55 +45,55 @@ O âmbito técnico do *deploy* seguro inclui, pelo menos, os seguintes eixos:
 - Rastreabilidade *end-to-end*, permitindo traçar cada incidente até ao *commit* e artefacto original.  
 - Monitorização pós-*deploy*, para avaliar saúde e integridade em tempo útil e suportar decisões de contenção.
 
-Estes elementos devem ser aplicados como um **conjunto coerente de controlos**: a robustez do processo resulta da complementaridade entre prevenção (*gates* e proveniência), deteção (monitorização), contenção (*rollback* e *feature flags*) e auditoria (rastreabilidade e evidência).
+Estes elementos devem ser aplicados como um conjunto coerente de controlos, porque a robustez do processo resulta da complementaridade entre prevenção (*gates* e proveniência), deteção (monitorização), contenção (*rollback* e *feature flags*) e auditoria (rastreabilidade e evidência).
 
 ---
 
 ## Automação e Governação no Deploy {#-automação-e-governação-no-deploy}
 
-O deploy seguro combina **automação extensiva** com **governação explícita**, diferenciando:
+O *deploy* seguro combina automação extensiva com governação explícita, e distingue dois tipos de decisão.
 
 ### Decisões Determinísticas (Automação Soberana) {#decisões-determinísticas-automação-soberana}
 
 Quando critérios são **objetivos, reprodutíveis e isentos de contexto**, a automação pode operar sem intervenção humana:
 
-- **Gates técnicos**: SCA ou scanner de imagens detecta CVE crítico → bloqueio automático
+- **Gates técnicos**: SCA ou scanner de imagens deteta CVE crítico → bloqueio automático
 - **Proveniência**: Assinatura de artefacto inválida → rejeição automática
 - **Rollback automático**: Métrica de erro >threshold → reversão imediata
-- **Secret scanning**: Credencial detectada → build interrompido
+- **Secret scanning**: Credencial detetada → build interrompido
 
-**Princípio**: Automação determinística **pode operar sem aprovação humana** se critérios estão formalmente definidos e versionados.
+**Princípio**: a automação determinística pode operar sem aprovação humana quando os critérios estão formalmente definidos e versionados.
 
 ### Decisões Não-Determinísticas (Governação Obrigatória) {#decisões-não-determinísticas-governação-obrigatória}
 
-⚠️ **CRÍTICO**: Automação não-determinística **NÃO PODE** operar sem governação humana.
+A automação não determinística não deve operar sem governação humana.
 
 Quando decisões envolvem **contexto, trade-offs ou heurísticas**, exigem validação humana e rastreabilidade:
 
-- **Exceções a findings**: CVE não-aplicável → AppSec aprova + justificativa + validade temporal
+- **Exceções a findings**: CVE não-aplicável → AppSec aprova + justificação + validade temporal
 - **Aprovação de go/no-go**: Risco residual aceite → aprovadores da Política 26 §4.1 (Tech Lead; + AppSec Engineer em L2; + Security Officer em L3), com os critérios do Product Owner + evidência
 - **Rollback de BD**: Migração reversível mas com perda de dados → SRE + Gestão decidem
 
-**Princípio**: Toda decisão não-determinística exige:
+**Princípio**: toda a decisão não determinística exige:
 - **Quem** (papel responsável)
 - **Quando** (timestamp + validade)
 - **Porquê** (justificação técnica)
 - **Evidência** (documentação auditável)
 
-**Princípio**: Decisões não-determinísticas **NÃO PODEM** ser automatizadas sem validação, aprovação e rastreabilidade humanas. A automação pode **assistir**, mas nunca **decidir sozinha**.
+**Princípio**: as decisões não determinísticas não devem ser automatizadas sem validação, aprovação e rastreabilidade humanas. A automação pode assistir a decisão, que fica com uma pessoa.
 
 ### Guardrails de Automação {#guardrails-de-automação}
 
-Mesmo decisões automatizadas têm **limites explícitos** para ações irreversíveis:
+Mesmo as decisões automatizadas têm limites explícitos para ações irreversíveis:
 
 | Ação | Limite | Razão |
 |------|--------|-------|
 | Rollback automático | Até N-1 versão apenas (escolha do Manual) | Prevenir cascata de reversões |
 | Purga de dados | Sempre manual + aprovação | Irreversível |
 | Alteração de permissões | Sempre manual + revisão | Impacto lateral alto |
-| Injeção de segredos | Ambientes aprovados apenas | Prevenir vazamento |
+| Injeção de segredos | Ambientes aprovados apenas | Prevenir fuga de segredos |
 
-**Princípio**: Automação **NÃO PODE** executar ações irreversíveis ou com impacto lateral crítico sem intervenção humana. Mesmo em contextos determinísticos, ações de alto risco exigem aprovação.
+**Princípio**: a automação não deve executar ações irreversíveis ou com impacto lateral crítico sem intervenção humana. Mesmo em contextos determinísticos, as ações de alto risco exigem aprovação.
 
 A fronteira é a das [classes sensíveis do apetite](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis): irreversível de facto (purga, destruição, publicação pública), identidades e permissões, rede, configuração de segurança, que ficam sempre com intervenção humana em qualquer grau de apetite. Uma promoção ou um *deploy* que o *rollback* automático testado desfaz não é irreversível para este efeito: com apetite AP3 declarado e a sua preparação, segue os critérios pré-aprovados.
 
@@ -125,7 +124,7 @@ Exceções a gates automáticos (ex: CVE não-aplicável, falso positivo SAST) s
 
 ## 🧪 Prescrição prática {#-prescrição-prática}
 
-O que distingue organizações maduras não é apenas *o que* fazem no *deploy*, mas **como operacionalizam o processo como um mecanismo repetível de validação e contenção de risco**, com evidência objetiva.
+Numa organização madura, o *deploy* funciona como um mecanismo repetível de validação e contenção de risco, com evidência objetiva.
 
 - **O que fazer**  
   Garantir que todos os *deploys* ocorrem apenas a partir de artefactos confiáveis, passam por *gates* e validações em *staging*, e têm *rollback* operacional pronto.
@@ -143,7 +142,7 @@ O que distingue organizações maduras não é apenas *o que* fazem no *deploy*,
 
 ## 👥 Papéis envolvidos {#-papéis-envolvidos}
 
-Nenhum *deploy* seguro é responsabilidade de um só perfil. A prática exige coordenação transversal:
+O *deploy* seguro exige coordenação entre vários papéis:
 
 - **Dev** → garante que o artefacto está pronto, versionado e documentado.  
 - **QA/Testes** → executa validações funcionais e de segurança em *staging*.  
@@ -152,7 +151,7 @@ Nenhum *deploy* seguro é responsabilidade de um só perfil. A prática exige co
 - **Tech Lead** → aprova o *go/no-go* e o *deploy* em produção, com os outros aprovadores do nível (Políticas 26 §4.1 e 25 §4).  
 - **Product Owner** → define os critérios de aceitação da release; o risco residual é aceite pela alçada da Política 03 §7.
 
-Esta matriz não é opcional: é o que garante que cada *deploy* é simultaneamente **técnico e governado**, capaz de resistir a falhas operacionais e a escrutínio regulatório.
+É esta distribuição de responsabilidades que permite a cada *deploy* resistir a falhas operacionais e a escrutínio regulatório.
 
 ---
 

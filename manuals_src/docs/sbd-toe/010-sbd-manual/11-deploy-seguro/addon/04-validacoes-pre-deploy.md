@@ -7,9 +7,9 @@ tags: [tipo:anexo, grupo:execucao, tema:validacao, pre-deploy, segurança]
 
 # Validações de Segurança antes de Deploy
 
-Este documento define as **validações técnicas e de segurança obrigatórias antes da aprovação de um deploy**, com base no risco da aplicação, criticidade da release e contexto de execução.
+Este documento define as validações técnicas e de segurança obrigatórias antes da aprovação de um deploy, com base no risco da aplicação, criticidade da release e contexto de execução.
 
-Aplica-se a ambientes de **QA, staging e produção**, devendo ser incorporado como *gate* no pipeline ou validado manualmente em organizações com menor automação.
+Aplica-se a ambientes de QA, staging e produção, e deve ser incorporado como *gate* no pipeline ou validado manualmente em organizações com menor automação.
 
 ---
 
@@ -34,7 +34,7 @@ Aplica-se a ambientes de **QA, staging e produção**, devendo ser incorporado c
 | **L2 (médio)** | Findings ≥ high abertos OU sem SBOM OU sem rollback definido |
 | **L3 (elevado)**| Findings ≥ medium abertos em SAST ou SCA OU findings ≥ high nos restantes *gates* OU sem revisão AppSec OU sem testes dinâmicos OU sem plano de rollback validado |
 
-> 🔎 Estes gates devem estar parametrizados no pipeline ou incluídos na checklist de validação manual.
+Estes gates devem estar parametrizados no pipeline ou incluídos na checklist de validação manual.
 
 ---
 
@@ -59,7 +59,7 @@ Aplica-se a ambientes de **QA, staging e produção**, devendo ser incorporado c
 - Releases devem ser ligadas a um artefacto de validação:
   - Relatório de findings por risco
   - Assinatura da release (hash, metadados, data)
-  - Aprovadores e justificativos
+  - Aprovadores e justificações
 
 - Deve existir registo de:
   - Quem aprovou o deploy
@@ -77,4 +77,4 @@ Aplica-se a ambientes de **QA, staging e produção**, devendo ser incorporado c
 - [ ] A release foi aprovada por reviewer qualificado
 - [ ] Foram criados cartões/tarefas para findings pendentes (se aplicável)
 
-> 👍 Estes critérios devem ser **binários, verificáveis e rastreáveis**.
+Estes critérios devem ser binários, verificáveis e rastreáveis.

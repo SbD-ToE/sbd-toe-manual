@@ -10,8 +10,7 @@ genia: us-format-normalization
 
 ## 🧭 Quando aplicar {#-quando-aplicar}
 
-Um *deploy* seguro não acontece de repente: é o culminar de várias etapas críticas, desde a construção do artefacto até à auditoria pós-*release*.  
-Cada fase tem riscos específicos e, por isso, exige controlos próprios e evidências claras.
+Um *deploy* seguro resulta de várias etapas, desde a construção do artefacto até à auditoria pós-*release*, e cada fase tem riscos específicos que exigem controlos próprios e evidências claras.
 
 A tabela seguinte mostra onde cada prática deve ser aplicada e como comprovar a sua execução:
 
@@ -27,9 +26,7 @@ A tabela seguinte mostra onde cada prática deve ser aplicada e como comprovar a
 
 ## 👥 Quem executa cada ação {#-quem-executa-cada-ação}
 
-A responsabilidade por um *deploy* seguro é necessariamente partilhada.  
-Não existe um “dono único”: cada papel contribui com uma parte da garantia de integridade.  
-O quadro seguinte clarifica esta divisão:
+A responsabilidade por um *deploy* seguro é partilhada, e cada papel contribui com uma parte da garantia de integridade, como mostra o quadro seguinte:
 
 | Papel | Responsabilidade |
 |-------|------------------|
@@ -51,9 +48,7 @@ Ao formalizá-las em *backlog*, a organização consegue alinhar papéis, práti
 
 ### US-01 - Deploy apenas de artefactos assinados {#us-01---deploy-apenas-de-artefactos-assinados}
 
-A integridade começa pela proveniência: se não controlarmos a origem, todo o processo fica vulnerável.
-
-**Contexto.** *Deploys* de artefactos não confiáveis comprometem todo o sistema.
+**Contexto.** A integridade do *deploy* depende da proveniência do artefacto: um *deploy* de artefactos não confiáveis compromete todo o sistema, por mais rigorosas que tenham sido as etapas anteriores.
 
 :::userstory
 **História.**  
@@ -93,9 +88,7 @@ Como **DevOps / SRE**, quero **executar *deploy* apenas de artefactos assinados 
 
 ### US-02 - Validação em *staging* antes da promoção {#us-02---validação-em-staging-antes-da-promoção}
 
-*Staging* é o “ensaio geral”: sem ele, a produção torna-se campo de teste.
-
-**Contexto.** Promover diretamente à produção aumenta o risco de incidentes.
+**Contexto.** Promover diretamente à produção, sem validação em *staging*, aumenta o risco de incidentes, porque a produção passa a servir de ambiente de teste.
 
 :::userstory
 **História.**  
@@ -145,8 +138,6 @@ Como **QA**, quero **validar *releases* em *staging* com ambiente segregado, dad
 
 ### US-03 - *Gates* de aprovação no *deploy* {#us-03---gates-de-aprovação-no-deploy}
 
-Sem *gates*, a promoção a produção torna-se uma aposta - e a segurança não pode ser um jogo de sorte.
-
 **Contexto.** *Releases* sem *gates* podem promover código inseguro.
 
 :::userstory
@@ -189,9 +180,7 @@ Como **AppSec Engineer**, quero **definir *gates* automáticos e *thresholds* no
 
 ### US-04 - *Rollback* rápido e testado {#us-04---rollback-rápido-e-testado}
 
-Falhas acontecem. A diferença entre crise e resiliência está em quão rápido conseguimos voltar atrás.
-
-**Contexto.** Sem *rollback* seguro, falhas em produção ampliam o impacto.
+**Contexto.** Sem *rollback* seguro, as falhas em produção ampliam o impacto, e o tempo de recuperação passa a depender de correções feitas sob pressão.
 
 :::userstory
 **História.**  
@@ -229,9 +218,7 @@ Como **DevOps / SRE**, quero **ter *rollback* rápido e testado periodicamente**
 
 ### US-05 - Rastreabilidade *end-to-end* {#us-05---rastreabilidade-end-to-end}
 
-Se não for possível reconstituir o caminho desde o *commit* até ao *deploy*, não existe governação real.
-
-**Contexto.** Sem rastreabilidade, não é possível auditar incidentes com rigor.
+**Contexto.** Sem rastreabilidade desde o *commit* até ao *deploy*, não é possível auditar incidentes com rigor nem demonstrar governação.
 
 :::userstory
 **História.**  
@@ -268,9 +255,7 @@ Como **Product Owner**, quero **garantir rastreabilidade entre *commit* → buil
 
 ### US-06 - Monitorização pós-deploy {#us-06---monitorização-pós-deploy}
 
-Um *deploy* não termina no *merge*: só se considera concluído quando a versão está estável e visível em produção.
-
-**Contexto.** *Deploys* inseguros podem originar falhas não detetadas.
+**Contexto.** Um *deploy* só se considera concluído quando a versão está estável e visível em produção. Sem monitorização, um *deploy* inseguro pode originar falhas não detetadas.
 
 :::userstory
 **História.**  
@@ -313,9 +298,7 @@ Como **DevOps / SRE**, quero **ativar monitorização pós-deploy**, para **dete
 
 ### US-07 - Controlo de execução com *feature flags* {#us-07---controlo-de-execução-com-feature-flags}
 
-A capacidade de ativar ou desativar funcionalidades em produção sem novo *deploy* é essencial para mitigar riscos e responder rapidamente a incidentes.
-
-**Contexto.** Sem controlo dinâmico, cada problema exige novo *deploy* ou *rollback*, amplificando o impacto.
+**Contexto.** Ativar ou desativar funcionalidades em produção sem novo *deploy* permite mitigar riscos e responder rapidamente a incidentes. Sem esse controlo dinâmico, cada problema exige novo *deploy* ou *rollback*, o que amplifica o impacto.
 
 :::userstory
 **História.**  
@@ -363,9 +346,7 @@ Como **DevOps/AppSec**, quero **implementar *feature flags* com metadados, *owne
 
 ### US-08 - Gestão segura de segredos no *deploy* {#us-08---gestão-segura-de-segredos-no-deploy}
 
-Segredos embebidos em artefactos criam exposição difícil de revogar e amplificam risco de *supply chain*.
-
-**Contexto.** Credenciais em imagens/artefactos aumentam o impacto de um vazamento e complicam rotação.
+**Contexto.** Segredos embebidos em imagens ou artefactos criam uma exposição difícil de revogar e aumentam o risco de *supply chain*: o impacto de uma fuga é maior e a rotação complica-se.
 
 :::userstory
 **História.**  
@@ -413,9 +394,7 @@ Como **DevOps/AppSec**, quero **garantir que segredos nunca são embebidos em ar
 
 ### US-09 - Versionamento semântico e *changelog* técnico {#us-09---versionamento-semântico-e-changelog-técnico}
 
-A comunicação clara das alterações em cada *release* é essencial para decisões informadas sobre aceitação de risco e para auditorias pós-incidente.
-
-**Contexto.** Sem *changelog* estruturado, não há forma fiável de comunicar riscos de compatibilidade ou vulnerabilidades corrigidas.
+**Contexto.** A comunicação clara das alterações em cada *release* suporta as decisões de aceitação de risco e as auditorias pós-incidente. Sem *changelog* estruturado, não há forma fiável de comunicar riscos de compatibilidade ou vulnerabilidades corrigidas.
 
 :::userstory
 **História.**  
@@ -459,9 +438,7 @@ Como **Developer/Gestão Executiva**, quero **manter versionamento semântico co
 
 ### US-10 - *Deploy* progressivo com estratégias *canary*/*blue-green* {#us-10---deploy-progressivo-com-estratégias-canaryblue-green}
 
-Promover para 100% dos utilizadores simultaneamente amplifica o impacto de qualquer falha. Progressividade permite detetar regressões com risco controlado.
-
-**Contexto.** *Deploy* imediato para 100% aumenta a probabilidade de incidente generalizado.
+**Contexto.** Promover para 100% dos utilizadores em simultâneo amplifica o impacto de qualquer falha e aumenta a probabilidade de um incidente generalizado. Um *deploy* progressivo permite detetar regressões com risco controlado.
 
 :::userstory
 **História.**  
@@ -512,9 +489,7 @@ Como **DevOps / SRE / Gestão Executiva**, quero **implementar *deploy* progress
 
 ### US-11 - Validações técnicas pré-deploy com *gates* condicionais {#us-11---validações-técnicas-pré-deploy-com-gates-condicionais}
 
-Sem validações estruturadas antes do *deploy*, código inseguro ou não funcional pode chegar a produção.
-
-**Contexto.** Validações inadequadas comprometem a integridade e elevam o risco operacional.
+**Contexto.** Sem validações estruturadas antes do *deploy*, código inseguro ou não funcional pode chegar a produção, o que compromete a integridade e eleva o risco operacional.
 
 :::userstory
 **História.**  
@@ -560,9 +535,7 @@ Como **AppSec/QA**, quero **executar validações técnicas (SAST, DAST, SBOM, a
 
 ### US-12 - *Rollback* estruturado por tipo (binário, configuração, BD, infra) {#us-12---rollback-estruturado-por-tipo-binário-configuração-bd-infra}
 
-Nem todos os *rollbacks* são iguais. Sem plano específico por tipo, a reversão tende a ser manual, lenta e arriscada.
-
-**Contexto.** *Rollbacks* não planeados amplificam o tempo de recuperação e o risco de inconsistência.
+**Contexto.** Cada tipo de *rollback* (binário, configuração, base de dados, infraestrutura) pede um plano próprio. Sem ele, a reversão tende a ser manual, lenta e arriscada, o que aumenta o tempo de recuperação e o risco de inconsistência.
 
 :::userstory
 **História.**  
@@ -582,7 +555,7 @@ Como **DevOps / SRE**, quero **documentar e testar *rollback* para cada tipo de 
 - [ ] *Rollback* binário: *tag* Git anterior identificada + testada  
 - [ ] *Rollback* de configuração: *feature flags* / variáveis revertíveis  
 - [ ] *Rollback* de BD: migração reversa ou *snapshot* testado  
-- [ ] *Rollback* de infra: Terraform/Helm com estado conhecido e procedimento seguro  
+- [ ] *Rollback* de infra: ferramenta de IaC ou de *deploy* com estado conhecido e procedimento seguro  
 - [ ] *Rollback* de modelo e de *prompt*/*skill*, quando o sistema tem um modelo AI *load-bearing* ou agentes AI: versão anterior *pinned* identificada e testada, na cadência dos outros tipos (L2–L3, DPL-010)  
 - [ ] Testes de *rollback* executados anualmente em L1 e trimestralmente em L2/L3 (evidência; Política 27 §7)  
 - [ ] Data do último teste de *rollback* registada, com o tempo de *rollback* medido; comparado com o RTO da Política 27 §6 (em L1, com o tempo máximo definido pela equipa)  
@@ -746,7 +719,7 @@ Como **Ops/AppSec**, quero **garantir que incidentes em produção são reprodut
 **Contexto.**  
 Ferramentas podem agir, mas não decidir impactos irreversíveis.
 
-> Esta história trata do irreversível de facto (purga, destruição, publicação pública) e das acções que tocam classes sensíveis (identidades e permissões, rede, configuração de segurança), que ficam sempre em AP1, em qualquer grau de apetite. Uma promoção ou um *deploy* que o *rollback* automático testado desfaz não é irreversível para este efeito ([«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis)).
+> Esta história trata do irreversível de facto (purga, destruição, publicação pública) e das ações que tocam classes sensíveis (identidades e permissões, rede, configuração de segurança), que ficam sempre em AP1, em qualquer grau de apetite. Uma promoção ou um *deploy* que o *rollback* automático testado desfaz não é irreversível para este efeito ([«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis)).
 
 :::userstory
 **História.**  
@@ -767,7 +740,7 @@ Como **DevOps / SRE**, quero **separar execução automática de ações irrever
 
 **Artefactos & evidências.** Registo de autorização, logs de execução, identidade do decisor.
 
-> **Nota de IA:** O princípio desta história — separar a ação automática da autorização humana registada — vale também para as ações irreversíveis de agentes AI, isto é, para os tool-calls destrutivos ou com efeito externo de um agente A2+. Um agente nestes níveis executa ações com efeito real em sistemas externos, e um prompt injection no canal do agente não deve bastar para aprovar a ação; por isso a ARC-015 exige aprovação humana out-of-band para ações com efeito destrutivo ou em sistemas externos críticos. Num agente, a autorização segue o nível de autonomia do mandate, e não os níveis L1–L3 desta história: por ação destrutiva em A2, pós-facto e dentro do scope acordado em A3, e pelo mandate em A4 (Cap. 02, [níveis de autonomia](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#niveis-autonomia)). O mesmo princípio está na [07-US-18](/sbd-toe/sbd-manual/cicd-seguro/aplicacao-lifecycle#us-18---não-repúdio-e-ownership-de-promoções-ações-irreversíveis) (owner humano nominal em cada promoção) e na [12-US-18](/sbd-toe/sbd-manual/monitorizacao-operacoes/aplicacao-lifecycle#us-18---governação-de-automação-soar-e-kill-switch-de-alertas) (ações irreversíveis de SOAR nunca automáticas). A 02-US-18, a 04-US-16 e a 07-US-19 remetem para esta história. O nível de autonomia rege as ações do agente dentro do *mandate*; não substitui as aprovações de release e de deploy em produção das Políticas 26 §4.1 e 25 §4: um agente não aprova o *go* nem o *deploy* em produção.
+> **Nota de IA:** O princípio desta história, que separa a ação automática da autorização humana registada, vale também para as ações irreversíveis de agentes AI, isto é, para os tool-calls destrutivos ou com efeito externo de um agente A2+. Um agente nestes níveis executa ações com efeito real em sistemas externos, e um prompt injection no canal do agente não deve bastar para aprovar a ação; por isso a ARC-015 exige aprovação humana out-of-band para ações com efeito destrutivo ou em sistemas externos críticos. Num agente, a autorização segue o nível de autonomia do mandate, e não os níveis L1–L3 desta história: por ação destrutiva em A2, pós-facto e dentro do scope acordado em A3, e pelo mandate em A4 (Cap. 02, [níveis de autonomia](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#niveis-autonomia)). O mesmo princípio está na [07-US-18](/sbd-toe/sbd-manual/cicd-seguro/aplicacao-lifecycle#us-18---não-repúdio-e-ownership-de-promoções-ações-irreversíveis) (owner humano nominal em cada promoção) e na [12-US-18](/sbd-toe/sbd-manual/monitorizacao-operacoes/aplicacao-lifecycle#us-18---governação-de-automação-soar-e-kill-switch-de-alertas) (ações irreversíveis de SOAR nunca automáticas). A 02-US-18, a 04-US-16 e a 07-US-19 remetem para esta história. O nível de autonomia rege as ações do agente dentro do *mandate*; não substitui as aprovações de release e de deploy em produção das Políticas 26 §4.1 e 25 §4: um agente não aprova o *go* nem o *deploy* em produção.
 
 **⚖️ Proporcionalidade.**  
 | Nível | Obrigatório? | Ajustes |
@@ -832,7 +805,7 @@ Quando o sistema inclui **agentes AI** ou um **modelo AI como dependência *load
 
 :::userstory
 **História.**
-Como **DevOps / SRE** e **AppSec**, quero que o *release* de sistemas com agentes AI tenha *gates* específicos — *eval suite* como gate; *rollback* de modelo independente do *rollback* aplicacional; *canary release* de versão de modelo — para garantir que mudanças que afectam o comportamento agentic são tão controláveis e reversíveis quanto mudanças de código.
+Como **DevOps / SRE** e **AppSec**, quero que o *release* de sistemas com agentes AI tenha *gates* específicos (*eval suite* como gate, *rollback* de modelo independente do *rollback* aplicacional e *canary release* de versão de modelo), para garantir que mudanças que afetam o comportamento agentic são tão controláveis e reversíveis quanto mudanças de código.
 
 **Critérios de aceitação (BDD).**
 - **Dado** uma promoção para produção que altera modelo, *skill files* ou *system prompts*
@@ -843,7 +816,7 @@ Como **DevOps / SRE** e **AppSec**, quero que o *release* de sistemas com agente
   **Então** existe procedimento de *rollback* da versão do modelo **sem** reverter o binário aplicacional (e vice-versa)
 - **Dado** uma mudança de versão maior do modelo (provider muda, novo *fine-tune*, ou novo *system prompt* com impacto material), em L2/L3
   **Quando** se promove para produção
-  **Então** a estratégia é *canary* — fracção controlada de tráfego direccionada à nova versão durante janela observável, com critérios objectivos de promoção ou rollback
+  **Então** a estratégia é *canary*: uma fração controlada de tráfego direcionada à nova versão durante janela observável, com critérios objetivos de promoção ou rollback
 - **Dado** um *mandate* de agente (Política 38) com `autonomy_level` declarado, em L3
   **Quando** a *eval suite* falha ou não confirma o nível pretendido
   **Então** o agente desce automaticamente para o nível inferior (e.g. A3 → A2) até resolução; não opera no nível pedido
@@ -854,7 +827,7 @@ Como **DevOps / SRE** e **AppSec**, quero que o *release* de sistemas com agente
 - [ ] Procedimento de *rollback* de modelo independente documentado (revogar *deployment* do modelo no *artifact registry* / *model registry*, sem tocar no binário aplicacional)
 - [ ] Procedimento de *rollback* de *system prompt* / *skill file* independente (revert do *commit* dos *skill files* não obriga a redeploy aplicacional se o *runtime* lê dinamicamente do *registry*)
 - [ ] *System prompts* e *skill files* lidos em *runtime* têm versão (commit SHA, Política 39 §5) e *hash* fixados na *release*
-- [ ] Em L2/L3: estratégia *canary* configurada para promoções de modelo: fracção inicial definida (ex.: 5–10%, escolha do Manual), critérios de promoção e de *rollback* automático com os sinais que o nível produz: em L2, taxa de erro, latência, resultados da avaliação e *user satisfaction* quando disponível; em L3, também *off-policy events* (`OPS-014`, `DPL-011`)
+- [ ] Em L2/L3: estratégia *canary* configurada para promoções de modelo: fração inicial definida (ex.: 5–10%, escolha do Manual), critérios de promoção e de *rollback* automático com os sinais que o nível produz: em L2, taxa de erro, latência, resultados da avaliação e *user satisfaction* quando disponível; em L3, também *off-policy events* (`OPS-014`, `DPL-011`)
 - [ ] Em L3: *gate* automático que desce o `autonomy_level` quando a *eval suite* não confirma o nível pretendido (cross-link [Política 38](/sbd-toe/assets/policies/policy-mandates-agentes))
 - [ ] *Release notes* incluem versão de modelo, versão de *skill files*, *eval suite* version, `mandate_ref`
 
@@ -865,7 +838,7 @@ Como **DevOps / SRE** e **AppSec**, quero que o *release* de sistemas com agente
 - `eval_run_id` por *release* arquivado e correlacionado com `mandate_ref`
 - *Runbook* de *model rollback* (separado do *rollback* aplicacional)
 - *Runbook* de *prompt/skill rollback*
-- *Canary release plan* por mudança de versão maior de modelo, com critérios objectivos
+- *Canary release plan* por mudança de versão maior de modelo, com critérios objetivos
 - *Logs* de *autonomy demotion* automático quando *eval* falha
 - *Release notes* alargadas com versões agentic
 
@@ -898,8 +871,6 @@ Como **DevOps / SRE** e **AppSec**, quero que o *release* de sistemas com agente
 ---
 
 ### US-19 - Credenciais de *deploy* isoladas por aplicação e efémeras {#us-19---credenciais-de-deploy-isoladas-por-aplicação-e-efémeras}
-
-Uma credencial de *deploy* partilhada transforma o compromisso de um pipeline no compromisso de todos os que ela alcança.  
 
 **Contexto.** As credenciais usadas no momento do *deploy* combinam acesso privilegiado a ambientes de produção com automação não-supervisionada. Quando são permanentes ou partilhadas entre aplicações, um único *token* exfiltrado dá movimento lateral a todo o portfólio e torna impossível atribuir uso indevido a uma aplicação concreta. A US-08 cobre segredos *aplicacionais* injetados em *runtime*; esta US trata as credenciais *do pipeline de deploy* — âmbito mínimo, vida curta e isolamento por aplicação (`DPL-006`).  
 
@@ -946,8 +917,6 @@ Como **DevOps / SRE**, quero **que cada aplicação use credenciais de *deploy* 
 
 ### US-20 - *Feature flags* avaliadas no *backend* como fronteira de confiança {#us-20---feature-flags-avaliadas-no-backend-como-fronteira-de-confiança}
 
-Um *toggle* avaliado no cliente não controla nada: protege apenas o que o utilizador escolhe não contornar.  
-
 **Contexto.** *Feature flags* que decidem exposição de funcionalidades sensíveis têm de ser avaliadas no *backend*. A avaliação *client-side* é manipulável pela UI e permite *bypass* trivial; e um *toggle* nunca substitui controlo de acesso. A US-07 cobre o ciclo de vida da *flag* (metadata, *owner*, expiração, versionamento como código); esta US trata a propriedade de segurança da avaliação — onde a decisão é tomada e como o *fallback* é validado.  
 
 :::userstory
@@ -993,8 +962,7 @@ Como **Dev/AppSec**, quero **que toggles que controlam lógica sensível sejam a
 
 ## 📦 Artefactos esperados {#-artefactos-esperados}
 
-Cada prática deve deixar um rasto verificável.  
-Estes artefactos constituem a evidência objetiva necessária para auditorias e conformidade:
+Cada prática deve deixar um rasto verificável. Os artefactos seguintes constituem a evidência objetiva para auditorias e conformidade:
 
 | Artefacto | Evidência |
 |-----------|-----------|
@@ -1023,8 +991,7 @@ Estes artefactos constituem a evidência objetiva necessária para auditorias e 
 
 ## ⚖️ Matriz de proporcionalidade L1–L3 {#️-matriz-de-proporcionalidade-l1l3}
 
-Nem todas as aplicações exigem o mesmo nível de controlo.  
-A proporcionalidade permite adaptar rigor sem comprometer segurança:
+O rigor dos controlos acompanha o nível de risco da aplicação:
 
 | Prática | L1 | L2 | L3 |
 |---------|----|----|----|
@@ -1051,10 +1018,9 @@ A proporcionalidade permite adaptar rigor sem comprometer segurança:
 
 ---
 
-## 🏁 Recomendações finais {#-recomendações-finais}
+## Recomendações finais {#-recomendações-finais}
 
-- **Em L2/L3, nunca promover diretamente** para produção sem validação em staging (DPL-007, US-02); em L1, essa validação é opcional.  
-- **Automatizar deploys, rastrear e reverter** sempre que necessário.  
-- **Rollback testado regularmente** assegura resiliência.  
-- **Monitorização pós-deploy** deve estar integrada com resposta a incidentes (Cap. 12).  
-- **Aplicar proporcionalidade L1–L3** garante equilíbrio entre custo e risco.  
+- Em L2/L3, não se promove para produção sem validação em staging (DPL-007, US-02); em L1, essa validação é opcional.  
+- Os *deploys* devem ser automatizados, rastreados e reversíveis.  
+- O *rollback* deve ser testado com regularidade.  
+- A monitorização pós-deploy deve estar integrada com a resposta a incidentes (Cap. 12).

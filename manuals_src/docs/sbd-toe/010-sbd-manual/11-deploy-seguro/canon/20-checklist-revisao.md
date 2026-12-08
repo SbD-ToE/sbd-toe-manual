@@ -10,13 +10,13 @@ sidebar_position: 20
 # Checklist de Revisão Periódica - Deploy Seguro
 
 Este checklist aplica-se a todas as aplicações em vias de serem colocadas em produção, especialmente as classificadas como L2 ou L3.
-Serve como instrumento de verificação binária e auditável da **adoção prática das prescrições do Capítulo 11** (`DPL-001` a `DPL-011`), permitindo:
+Serve como instrumento de verificação binária e auditável da adoção prática das prescrições do Capítulo 11 (`DPL-001` a `DPL-011`), permitindo:
 
 - Controlo formal da execução segura
 - Verificação da existência de rollback testado
 - Confirmação da validação operacional antes do deploy
 
-> 🗓️ **Recomenda-se a sua revisão antes de qualquer release, rollback ou alteração de configuração relevante**, conforme indicado na `aplicacao-lifecycle`.
+Recomenda-se a sua revisão antes de qualquer release, rollback ou alteração de configuração relevante, conforme indicado na `aplicacao-lifecycle`.
 
 ---
 
@@ -49,18 +49,16 @@ Serve como instrumento de verificação binária e auditável da **adoção prá
 
 ## 🔄 Integração Operacional {#-integração-operacional}
 
-- Este checklist pode ser integrado em **pipelines, fluxos de aprovação de release, gates de produção ou auditorias técnicas**.
-- Cada item deve ser validado com **evidência objetiva** (ex: logs de aprovação, ficheiros SBOM, relatórios de rollback, prints do pipeline).
+- Este checklist pode ser integrado em pipelines, fluxos de aprovação de release, gates de produção ou auditorias técnicas.
+- Cada item deve ser validado com evidência objetiva (ex: logs de aprovação, ficheiros SBOM, relatórios de rollback, prints do pipeline).
 - Os resultados podem ser ligados ao ciclo de vida do artefacto, da aplicação ou do serviço.
 
-> ⚠️ Em caso de resposta negativa, deve existir exceção formal aprovada e documentada conforme o modelo do capítulo.
+Em caso de resposta negativa, deve existir exceção formal aprovada e documentada conforme o modelo do capítulo.
 
 ---
 
 ## ✅ Conformidade e KPI {#-conformidade-e-kpi}
 
-- A validação deste checklist permite declarar **conformidade com o Capítulo 11 - Deploy Seguro**.
-- A contagem de respostas afirmativas pode ser usada para **medir o grau de adoção das práticas prescritas**.
-- Este resultado pode ser agregado por equipa, domínio ou organização como **indicador de maturidade operacional**.
-
-> 📌 Este mecanismo de controlo está alinhado com o modelo de confiança rastreável e reversível defendido pelo SbD-ToE.
+- A validação deste checklist permite declarar conformidade com o Capítulo 11 - Deploy Seguro.
+- A contagem de respostas afirmativas pode ser usada para medir o grau de adoção das práticas prescritas.
+- Este resultado pode ser agregado por equipa, domínio ou organização como indicador de maturidade operacional.

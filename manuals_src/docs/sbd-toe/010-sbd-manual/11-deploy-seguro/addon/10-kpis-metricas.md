@@ -12,9 +12,9 @@ tags: [kpi, metricas, DPL, deploy, release, break-glass, rollback, L1, L2, L3]
 
 ## Âmbito e propósito {#âmbito-e-propósito}
 
-Os indicadores deste domínio avaliam a **segurança do processo de deploy e gestão de releases**: a cobertura das validações pré-deploy, o controlo e rastreabilidade de deploys de emergência (break-glass), a qualidade dos artefactos de evidência de deploy, e a separação efectiva de configuração entre ambientes.
+Os indicadores deste domínio avaliam a segurança do processo de deploy e de gestão de releases: a cobertura das validações pré-deploy, o controlo e rastreabilidade de deploys de emergência (break-glass), a qualidade dos artefactos de evidência de deploy, e a separação efectiva de configuração entre ambientes.
 
-O deploy é o momento em que os controlos implementados se tornam efectivos - ou falham. Os indicadores DPL focam-se na disciplina do processo: um deploy sem checklist de segurança validado não é necessariamente inseguro, mas é um deploy sem evidência de que a segurança foi verificada. Essa distinção é auditável e relevante.
+O deploy é o momento em que os controlos implementados se tornam efectivos ou falham. Os indicadores DPL medem a disciplina do processo: um deploy sem checklist de segurança validado não tem evidência de que a segurança foi verificada, e essa falta é auditável mesmo quando o deploy em si não é inseguro.
 
 Os indicadores DPL alimentam as dimensões transversais **T-01 (Cobertura de controlos)**, **T-02 (Saúde de excepções)** e, no caso do DPL-K04, **T-03 (Velocidade de Resolução)**.
 
@@ -66,7 +66,7 @@ Os thresholds são cumulativos: L3 inclui todas as obrigações de L1 e L2.
 
 **DPL-K01 - Checklist validado:** considera-se validado um checklist que: (a) foi preenchido pelo responsável técnico do deploy; (b) inclui verificação de security gates do pipeline; (c) está associado ao identificador do deploy (pipeline run ID, ticket, change record). Checklists genéricos sem associação ao deploy específico não satisfazem este critério.
 
-**DPL-K02 - Deploy de emergência (break-glass):** qualquer deploy que bypassa um ou mais security gates obrigatórios, ou que é realizado fora do processo de change management definido para sistemas L2/L3. A aprovação de emergência é obtida antes do deploy (Política 26 §7) e formalizada a posteriori; é uma excepção ao processo normal e não uma alternativa permanente. O prazo de 24h para a formalização é absoluto; não existe extensão.
+**DPL-K02 - Deploy de emergência (break-glass):** qualquer deploy que contorna um ou mais security gates obrigatórios, ou que é realizado fora do processo de change management definido para sistemas L2/L3. A aprovação de emergência é obtida antes do deploy (Política 26 §7) e formalizada a posteriori; é uma excepção ao processo normal e não uma alternativa permanente. O prazo de 24h para a formalização é absoluto; não existe extensão.
 
 **DPL-K03 - Notificação ao CISO:** em L2 e L3, a notificação é feita antes ou durante o deploy (`addon/09`). Em L1 é recomendada, e por isso o indicador não tem meta nesse nível. O canal de notificação (email, Slack, ticket) é livre; a evidência de notificação é obrigatória.
 
@@ -80,7 +80,7 @@ Os thresholds são cumulativos: L3 inclui todas as obrigações de L1 e L2.
 
 ## Recolha e instrumentação {#recolha-e-instrumentação}
 
-| Indicador | Fonte primária | Ferramentas de referência | Automação |
+| Indicador | Fonte primária | Exemplos de ferramentas | Automação |
 |-----------|---------------|--------------------------|-----------|
 | DPL-K01 | Sistema de change management + pipeline logs | Jira, ServiceNow + pipeline (GitHub Actions, GitLab) | Parcial |
 | DPL-K02 | Registo de deploys de emergência + sistema de aprovação | Change record + registo de excepções | Não |

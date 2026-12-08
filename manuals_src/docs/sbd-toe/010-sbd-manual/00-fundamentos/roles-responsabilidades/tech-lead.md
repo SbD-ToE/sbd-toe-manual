@@ -69,7 +69,7 @@ Garantir que os PRs escritos por agentes têm revisão independente do autor.
 - [US-18: Revisão independente de PR escrito por agente](/sbd-toe/sbd-manual/desenvolvimento-seguro/aplicacao-lifecycle#us-18) - Revisor independente do agente; ramo protegido contra aprovação e *merge* pelo agente
 
 ### Cap. 10 - Testes de Segurança {#cap-10---testes-de-segurança}
-Receber as escalações de conflito de triagem e co-aprovar overrides em L3 (dupla aprovação com AppSec Engineer).
+Receber as escalações de conflito de triagem. Em L3, os overrides seguem a alçada da [Política 05 §6](/sbd-toe/assets/policies/policy-gestao-excecoes).
 
 ### Cap. 11 - Deploy Seguro {#cap-11---deploy-seguro}
 Aprovar as exceções de severidade MEDIUM; HIGH sobe para AppSec Engineer e CRITICAL para AppSec Engineer com Gestão Executiva.

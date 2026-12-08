@@ -266,7 +266,7 @@ Como **Tech Lead**, quero **validar findings e exceções antes do go‑live**, 
 |---|---|---|
 | L1 | Sim | Decisão simples, registada pelo aprovador da Política 26 §4.1 |
 | L2 | Sim | Revisão formal, com o AppSec Engineer entre os aprovadores (Política 26 §4.1) |
-| L3 | Sim | Revisão formal + AppSec Engineer + Security Officer (ou CISO delegado) (Política 26 §4.1) |
+| L3 | Sim | Revisão formal + AppSec Engineer + CISO (ou Security Officer por delegação do CISO) (Política 26 §4.1) |
 
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |

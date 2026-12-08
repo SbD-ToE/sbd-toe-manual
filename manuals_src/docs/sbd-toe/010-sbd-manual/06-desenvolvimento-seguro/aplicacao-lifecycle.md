@@ -453,7 +453,7 @@ Como **DevOps / SRE**, quero executar um gate de segurança pré-release que agr
 - [ ] Relatório agregado anexado à *tag/release*  
 - [ ] Ligações a SAST, SBOM, exceções e checklist de PR  
 - [ ] Bloqueio automático em caso de falha  
-- [ ] Aprovação final pela alçada da Política 26 §4.1: **Tech Lead** em L1; **Tech Lead** + **AppSec Engineer** em L2; em L3, dupla aprovação com **Tech Lead**, **AppSec Engineer** e **Gestão Executiva / CISO** (Security Officer ou CISO delegado)
+- [ ] Aprovação final pela alçada da Política 26 §4.1: **Tech Lead** em L1; **Tech Lead** + **AppSec Engineer** em L2; em L3, aprovação por três papéis: **Tech Lead**, **AppSec Engineer** e **CISO** (ou Security Officer por delegação do CISO)
 :::
 
 **Artefactos & evidências.** `gate-relatorio.md`, anexos CI/CD, *tag/release* assinada

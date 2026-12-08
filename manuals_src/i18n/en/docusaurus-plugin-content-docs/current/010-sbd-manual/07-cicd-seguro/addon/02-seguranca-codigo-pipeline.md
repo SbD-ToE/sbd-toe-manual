@@ -7,23 +7,23 @@ tags: [cicd, pipeline, scripts, linters, validação, segurança]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/07-cicd-seguro/addon/02-seguranca-codigo-pipeline.md
-  source_sha256: 07c014fcfe4036f33e68a24ada8f3f0c42d4e2d5ee0fa260b58d7b352ddcc7d9
-  source_commit: 5c1e6ce0b18b152b962eda73d12db974f911df6e
-  target_sha256: 9701f9669868b1b5afc9b6066c514bda63f6434c9d045e81f1eed8d11725ef10
-  engine: claude-fable-5-2
-  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  source_sha256: 54c16853c7e19c3a09feed57e91fd57079e4b5bcacd8a166cf836bea908d94c4
+  source_commit: 7e2b1ec9109dd2e63c0d02942af5d107d73504b1
+  target_sha256: 7543357bad5acad0c53b1ceadaeddc3818b750437bd4d3aa76ac8472a7fafa62
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [chapter_role, risk_level, traceability, validation_evaluation]
   glossary_sha256: bf1167c6ea7a7473584504ac16943df52d7b2e8a850b0af01b2f398f5d5d0438
-  translated_at: 2026-12-06T11:30:31Z
-  stamped_at: 2026-12-06T11:30:31Z
+  translated_at: 2026-12-08T12:46:19Z
+  stamped_at: 2026-12-08T12:46:19Z
   reviewed_by: null
 ---
 
 
 # Code security within the pipeline
 
-The security of continuous delivery depends on the ability to **automatically detect insecure code, poor practices or known vulnerabilities** before the build or the deploy. This practice defines the **technical security validation controls to be applied directly within CI/CD pipelines**, in a traceable way and proportional to risk.
+The security of continuous delivery depends on the ability to automatically detect insecure code, poor practices or known vulnerabilities before the build or the deploy. This practice defines the technical security validation controls to be applied directly within CI/CD pipelines, in a traceable way and proportional to risk.
 
 > Code must never be promoted without automated security validations that are visible in the pipeline.
 
@@ -31,7 +31,7 @@ The security of continuous delivery depends on the ability to **automatically de
 
 ## 🎯 Objectives {#-objetivos}
 
-- Ensure that **all delivered code has passed automated and consistent security validations**;
+- Ensure that all delivered code has passed automated and consistent security validations;
 - Integrate security testing as a mandatory part of the CI/CD flow;
 - Prevent the inclusion of malicious or insecure code, or code with exposed secrets, in builds or releases.
 
@@ -72,7 +72,7 @@ The security of continuous delivery depends on the ability to **automatically de
 
 ---
 
-## 📌 Practical examples {#-exemplos-práticos}
+## 📝 Practical examples {#-exemplos-práticos}
 
 - **GitHub Actions**  
   - Integration with `CodeQL`, `TruffleHog`, IaC linters;

@@ -6,16 +6,16 @@ tags: [exemplo, aplicação, requisitos, rastreabilidade, validação]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/02-requisitos-seguranca/addon/15-exemplos-aplicacao.md
-  source_sha256: 233c05d691a4e060c3aba8f3c4f3c8ef1f5cd16cbe22ad6b667da315257e37e3
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
-  target_sha256: cb6c8f18970a488d73d7a8256a3e5acaff450830440baa8bd77e2d069ff734a4
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
-  glossary_keys: [chapter_role, cycle_iteration, lifecycle_phase, papel_suporte, prescriptive, requirement_runtime, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
-  glossary_sha256: 8baa563e081f295b80017e2f420f256f7c746466eb6aa29673cd4fc9d6be1b71
-  translated_at: 2026-09-25T20:20:13Z
-  stamped_at: 2026-09-26T18:33:06Z
+  source_sha256: 46f4d9f0493987284cb44225c0738883b8dcc8bb3b2bb70691df216583492c48
+  source_commit: 367eca29aa7bbc98e0ff4b7997ee53696da22eb9
+  target_sha256: f95b78779a57e8adf9e1031ba64f2e7d37e431717be1961f40cb4c70067a03c8
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
+  glossary_keys: [chapter_role, cycle_iteration, eu_startups, lifecycle_phase, papel_suporte, prescriptive, requirement_runtime, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
+  glossary_sha256: 14cad89177da6cf42047567322847cbc9da5ab0274a27d6f91e0c73e7c847af0
+  translated_at: 2026-12-08T12:45:10Z
+  stamped_at: 2026-12-08T12:45:10Z
   reviewed_by: null
 ---
 
@@ -60,7 +60,7 @@ Based on the catalogue themes (Ch. 2) and the domains affected by the feature (i
 
 | ID       | Description                                                                 | Theme                            |
 |----------|---------------------------------------------------------------------------|---------------------------------|
-| REQ-003  | Sessions with a 15-minute inactivity timeout                          | Sessions and State                |
+| EX-REQ-003  | Sessions with a 15-minute inactivity timeout                       | Sessions and State                |
 | EX-REQ-010  | Validation of type, extension and size on file upload             | Input and Output Validation     |
 | EX-REQ-011  | Malware analysis before file storage                   | Antivirus and Malware             |
 | EX-REQ-015  | Logging of upload attempts and associated errors                        | Logging and Auditing             |
@@ -76,7 +76,7 @@ Based on the catalogue themes (Ch. 2) and the domains affected by the feature (i
 |--------------------------------------------|-----------|----------------------------------------------|-------------------------------|
 | Upload of malicious files             | EX-REQ-011   | Antivirus integration in the pipeline         | CI/CD with automatic scan     |
 | Abuse of the endpoint with large files    | EX-REQ-010   | 10 MB limit + MIME type check   | Functional test + logs        |
-| Abusively long sessions                | REQ-003   | 15-minute timeout with re-authentication         | UI test + Selenium script |
+| Abusively long sessions                | EX-REQ-003   | 15-minute timeout with re-authentication         | UI test + Selenium script |
 | Lack of visibility over critical actions | EX-REQ-015   | Logging with alert level and centralisation  | Log review + alerts     |
 
 *Illustrative identifiers (`EX-…`); they do not correspond to the Requirements Catalogue of Ch. 02.*
@@ -96,7 +96,7 @@ Based on the catalogue themes (Ch. 2) and the domains affected by the feature (i
 
 ### 📆 6. Checkpoint in the lifecycle {#-6-ponto-de-verificação-no-ciclo-de-vida}
 
-- The requirements were included in the **user stories**
+- The requirements were included in the user stories
 - The acceptance criteria were defined in Gherkin
 - The tests were validated in the continuous integration (CI) phase
 - Traceability validation was carried out during the sprint review with support from security

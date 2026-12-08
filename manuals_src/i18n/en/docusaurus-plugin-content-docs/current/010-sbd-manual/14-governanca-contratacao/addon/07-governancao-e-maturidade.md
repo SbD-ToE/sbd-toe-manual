@@ -7,16 +7,16 @@ tags: [maturidade, governanca, compliance, evolucao]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/14-governanca-contratacao/addon/07-governancao-e-maturidade.md
-  source_sha256: d9f7f0465ba4e71e922cb52fd98116b455b90d53668932fd9c68de470d7be8c9
-  source_commit: 0866ff96fdef02aa75e70c17c9ea0a919e437310
-  target_sha256: 6340f15a6914b6ab37b39e0d06356a4c0f96ebb991e6cda3a5d4c19a4132d5cb
+  source_sha256: f5f1c22918e6fac79225805f150fbb45db1a78647303ad2d595973d4ec02fc23
+  source_commit: b70ce89b53fcc0fa12049ddcd87b4e7bb181bab4
+  target_sha256: 156edf7a9c973da6738cb45918a2e32f53f97e008788acebe33422e5eab178e5
   engine: claude-opus-5-5
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [chapter_role, cycle_iteration, maturity, mcp_reading_programa, programme_line, sbdtoe_sbd, traceability, transversal, validation_evaluation]
   glossary_sha256: 5d3ba1dcb9c2dc4b856627552ab31047eec8be818eb4252f7f9c5fa3b2128d0e
-  translated_at: 2026-09-26T12:49:07Z
-  stamped_at: 2026-09-26T18:36:16Z
+  translated_at: 2026-12-08T12:48:23Z
+  stamped_at: 2026-12-08T12:48:23Z
   reviewed_by: null
 ---
 
@@ -73,7 +73,6 @@ The evolution of the SbD-ToE model may be guided by:
 
 ## 🔗 Cross-links {#-ligações-cruzadas}
 
-* `achievable-maturity.md` of each chapter
 * `addon/01` to `addon/07` - components supporting maturity
 * `kpis-governanca.md` - Governance KPIs
 

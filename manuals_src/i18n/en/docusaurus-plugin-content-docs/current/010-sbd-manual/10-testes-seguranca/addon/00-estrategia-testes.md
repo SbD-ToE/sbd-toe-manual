@@ -7,32 +7,32 @@ sidebar_position: 0
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/10-testes-seguranca/addon/00-estrategia-testes.md
-  source_sha256: dc6f642249ec1cfd1880abda011794892d3218355703d812aa2ed1fb889ba5a9
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
-  target_sha256: fe26962514366823724466b5c37ab33d73897551f1d14dfa4b99e56bae8d0e06
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
-  glossary_keys: [avaliacao, chapter_role, cycle_iteration, framework_source_corpus, lifecycle_phase, mapping, maturity, practitioner_manual, risk_level, validation_evaluation, verificacao_check, verification_taxonomy]
-  glossary_sha256: b2898fc8653276fc758fef6dbb7841c12423a279c9a1ac8e7fa69fc266216323
-  translated_at: 2026-09-26T10:31:25Z
-  stamped_at: 2026-09-26T18:35:03Z
+  source_sha256: 2ca14646582de5ca1617b6ebd2ca4a76d5d121811653be79aa59029a8a81bce2
+  source_commit: 90fcfb3d9068dcd36ee0e1b9cb15c9c2baae5136
+  target_sha256: 5e15a232dc43186f5d55f32cc2dd8bc083d4da4ce52d62777d317272dd122953
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
+  glossary_keys: [avaliacao, chapter_role, cycle_iteration, eu_startups, framework_source_corpus, lifecycle_phase, mapping, maturity, practitioner_manual, risk_level, validation_evaluation, verificacao_check, verification_taxonomy]
+  glossary_sha256: bb7722e249f320ee8220241dd3b597916c5b4cabef7b6dd9e923feadcac6608c
+  translated_at: 2026-12-08T12:47:08Z
+  stamped_at: 2026-12-08T12:47:08Z
   reviewed_by: null
 ---
 
 
 # Security Testing Strategy across the Lifecycle
 
-## 🌟 Objective {#-objetivo}
+## Objective {#-objetivo}
 
-To establish an **integrated and proportional strategy** for applying security testing throughout the software development lifecycle (SDLC), ensuring that:
+To establish an integrated and proportional strategy for applying security testing throughout the software development lifecycle (SDLC), ensuring that:
 
 - The right tests are applied at the right time;
 - The depth and frequency of testing are aligned with the application's risk;
 - Teams understand the purpose and complementarity of each type of test;
 - The strategy can evolve with the organisation's maturity.
 
-> An effective strategy avoids both **false confidence** (an excess of tools without real coverage) and a **validation deficit** (untested assumptions).
+An effective strategy avoids both false confidence (many tools without real coverage) and a validation deficit (untested assumptions).
 
 ---
 
@@ -40,12 +40,12 @@ To establish an **integrated and proportional strategy** for applying security t
 
 A security testing strategy defines:
 
-- **When** to test (e.g. by SDLC phase: coding, build, staging, production);
-- **What** to test (e.g. source code, binaries, APIs, business flows);
-- **How** to test (e.g. static, dynamic, interactive, fuzzing, manual);
-- **Who** is responsible for interpreting results and responding;
-- **How often** (e.g. continuously, per release, by risk);
-- **Acceptance criteria** and minimum thresholds per type of test.
+- when to test (e.g. by SDLC phase: coding, build, staging, production);
+- what to test (e.g. source code, binaries, APIs, business flows);
+- how to test (e.g. static, dynamic, interactive, fuzzing, manual);
+- who is responsible for interpreting the results and responding;
+- how often (e.g. continuously, per release, by risk);
+- the acceptance criteria and minimum thresholds per type of test.
 
 ---
 
@@ -63,24 +63,24 @@ A security testing strategy defines:
 
 ## 🛠️ How to apply in practice {#️-como-aplicar-na-prática}
 
-1. **Classify the application's risk (L1–L2–L3)** according to Chapter 01;
-2. **Select the appropriate test types** for the risk level:
+1. The application's risk is classified (L1–L3) according to Chapter 01.
+2. The test types are selected according to the risk level:
    - L1: Linters + SAST + basic manual tests;
-   - L2: Addition of DAST, security regression, IAST;
-   - L3: Full pipeline with fuzzing, coverage per API type, differential tests;
-3. **Integrate tests in the pipeline** with gates, thresholds and traceable artefacts;
-4. **Document the testing strategy** in the repository/project (e.g. a `SECURITY-TESTS.md` file);
-5. **Regularly assess the effectiveness of the tests** based on real findings and incidents.
+   - L2: Addition of DAST, security regression and annual PenTesting; IAST recommended;
+   - L3: complete pipeline with fuzzing, IAST, coverage per API type, differential tests and PenTesting;
+3. The tests are integrated in the pipeline, with gates, thresholds and traceable artefacts.
+4. The testing strategy is documented in the repository or project (e.g. a `SECURITY-TESTS.md` file).
+5. The effectiveness of the tests is assessed regularly, based on real findings and incidents.
 
 ---
 
 ## ✅ Good practices {#-boas-práticas}
 
-- **Apply shift-left testing** whenever possible (e.g. SAST on the PR);
-- Define **clear approval criteria** (e.g. minimum coverage, 0 critical findings);
-- Adopt **risk vs test-type matrices** for each repository or product;
+- Apply shift-left testing whenever possible (e.g. SAST on the PR);
+- Define clear approval criteria (e.g. minimum coverage, 0 critical findings);
+- Adopt risk vs test-type matrices for each repository or product;
 - Review the strategy periodically with the AppSec team;
-- Include **feedback from the tests** in the backlog and in continuous improvement processes.
+- Include the feedback from the tests in the backlog and in continuous improvement processes.
 
 ---
 
@@ -92,12 +92,8 @@ A security testing strategy defines:
 | `02-dast.md`                     | Dynamic validation - depends on the context       |
 | `06-cobertura-e-priorizacao.md` | Defines the targets and depth of the tests         |
 | `07-integracao-pipeline.md`     | Where and how to connect the strategy to CI/CD        |
-| Chapter 01 - Risk Management   | Defines the application's criticality level     |
+| Chapter 01 - Application Criticality Classification   | Defines the application's criticality level     |
 | Chapter 02 - Requirements        | Defines what must be tested (REQs)           |
 | Chapter 06 - Development   | Defines the secure practices to be validated              |
 | Chapter 07 - Secure CI/CD      | Defines how the tests integrate into delivery   |
 | Chapter 12 - Monitoring and Operations     | Post-deploy observation and runtime validation  |
-
----
-
-> 🧠 A security testing strategy **is not a list of tools** - it is a decision about how, when and how deeply to validate the security of what is being built. It is the direct reflection of the risk the organisation accepts.

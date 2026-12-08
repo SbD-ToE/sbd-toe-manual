@@ -6,16 +6,16 @@ tags: [governanca, contractors, sandbox, formacao, onboarding, pratica]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/13-formacao-onboarding/addon/13-guia-preparacao-sandbox.md
-  source_sha256: 952bed0892f15019e4089b3636350760a9f15e49efad2d0e449a4c7c0be7ad28
-  source_commit: 50f5914ebc90e4135e6678b2278709d5082dd237
-  target_sha256: 6882dc34f2623b0c5a7487a4f90dac2df8ef5e596a3f379596a3b0e5dda9dde0
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
+  source_sha256: 743ff1490fe61db2d509f552c63e3c912b753162e25c78eac4e3c72a00f9e049
+  source_commit: fe2447ea8fa84456ab35d12f124cbe42d55a1d0a
+  target_sha256: c70e7f4233214862ec5a6b01175588e69434b07126cf0f456f2d9935dfafcf22
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [cycle_iteration, lifecycle_phase, practitioner_manual, threat, validation_evaluation]
   glossary_sha256: 6014d7b847404cbf1617297bddbc97ef01b3b72d355846ab682041beda1e42a4
-  translated_at: 2026-09-27T07:06:06Z
-  stamped_at: 2026-09-27T07:06:06Z
+  translated_at: 2026-12-08T12:55:45Z
+  stamped_at: 2026-12-08T12:55:45Z
   reviewed_by: null
 ---
 
@@ -26,16 +26,15 @@ translation:
 **Responsible:** DevOps + AppSec Engineer + Training Manager  
 **Lifecycle:** Creation at T-5 days, active during onboarding (1–2 weeks), destruction after completion
 
+> The deadlines in this guide (T-5, T+7, T+14) and the 70% threshold in the exercises are the Manual's choice. The quiz with a minimum score of 80% comes from [Policy 33 §5.1](/sbd-toe/assets/policies/policy-contratacao-segura#51-processo-de-onboarding).
+
 ---
 
 ## 📖 Objective {#-objetivo}
 
-Provide an **isolated, secure and controlled environment** in which contractors practise:
-- Use of corporate tools (Git, CI/CD, SCA, SAST, etc.)
-- Security procedures (secrets management, MFA, etc.)
-- Secure code workflows before real access to production
+The sandbox is an isolated and controlled environment where the contractor practises, before having real access, the use of the organisation's tools (Git, CI/CD, SCA, SAST), the security procedures (secrets management, MFA) and the secure code workflows.
 
-**Benefit:** Reduces the risk of error in production, increases the contractor's confidence, validates understanding of the policies.
+The sandbox reduces the risk of mistakes in production and makes it possible to check that the contractor has understood the policies before being given access.
 
 ---
 
@@ -119,7 +118,7 @@ jobs:
           echo "Scanning for hardcoded secrets..."
 ```
 
-**Objective:** The contractor sees the automatic workflow in action and understands the mandatory checks
+**Objective:** the contractor sees the automatic workflow in action and understands the mandatory checks.
 
 ---
 
@@ -133,13 +132,13 @@ Setup Sandbox:
 │   ├─ API_KEY_DEMO=sk_demo_xxx (fake)
 │   ├─ DB_PASSWORD=demo_password (fake)
 │   └─ JWT_SECRET=demo_secret (fake)
-└─ Instruções: Como aceder, rotacionar, reportar vazamento
+└─ Instruções: como aceder, fazer a rotação e reportar uma fuga
 ```
 
 **Exercise:** 
-- The contractor accesses the Vault and reveals a secret
-- Takes a screenshot of the process
-- Learns that secrets must never be hardcoded
+- The contractor accesses the secrets vault and reveals a demonstration secret.
+- Records the process with a screenshot.
+- Learns that secrets must never be hardcoded.
 
 ---
 
@@ -165,8 +164,8 @@ Setup:
 ```
 
 **Exercises:**
-1. Deploy a simple application (via YAML manifest)
-2. Compare security: "insecure vs. hardened" deployment
+1. Deploy a simple application (YAML manifest)
+2. Compare the security of the insecure and hardened deployments
 3. Identify 3 security issues
 4. Propose fixes (IaC)
 
@@ -187,7 +186,7 @@ Scenario:
 
 ### 3️⃣ Sandbox for QA/Testers {#3️⃣-sandbox-para-qatesters}
 
-**Scope:** Security testing, OWASP, scanning tools
+**Scope:** security testing, OWASP, scanning tools
 
 #### 3.1 Web App for Manual Testing (OWASP WebGoat / Juice Shop) {#31-web-app-para-teste-manual-owasp-webgoat--juice-shop}
 
@@ -319,10 +318,10 @@ Validation:
 
 ### Isolation {#isolamento}
 
-- **Network:** The sandbox connects to the sandbox network, with no direct access to production
-- **Storage:** Data in the sandbox is ephemeral (deleted after onboarding)
-- **Compute:** Resource limits applied (CPU, memory, disk)
-- **Logging:** All actions logged (read, write, delete)
+- **Network:** the sandbox connects to its own network, with no direct access to production.
+- **Storage:** data in the sandbox is ephemeral and deleted after onboarding.
+- **Compute:** resource limits applied (CPU, memory, disk).
+- **Logging:** all actions are logged (read, write, delete).
 
 ### Monitoring {#monitorização}
 
@@ -354,14 +353,14 @@ T+0: Backup de work realizado (se necessário)
 
 ## 📚 Documentation and Instructions {#-documentação-e-instruções}
 
-Each sandbox includes a **README.md with:**
+Each sandbox includes a `README.md` with:
 
 ````markdown
 # Sandbox Onboarding Guide
 
 ## Bem-vindo!
 
-Este é seu ambiente de prática seguro. Aqui pode aprender sem risco de impactar produção.
+Este é o seu ambiente de prática. Aqui pode aprender sem risco de afetar a produção.
 
 ### Quick Start
 
@@ -395,7 +394,7 @@ Comece com Exercício 1: [Link]
 
 ### Logs de Atividade
 
-A sua atividade está sendo monitorizada (logs auditados). Isto é normal e esperado.
+A sua atividade é monitorizada (logs auditados), como em qualquer ambiente da organização.
 
 ### Deadline
 
@@ -408,17 +407,17 @@ Exercícios devem ser completados até [data]. Quiz passa em [data + 1].
 
 ## 🎓 Integration with Ch. 13 (Training) {#-integration-com-cap-13-formação}
 
-The sandbox is the **practical component of US-16 (Training Track)**:
+The sandbox is the practical component of [US-20 (Isolated sandbox for contractor practice)](/sbd-toe/sbd-manual/formacao-onboarding/aplicacao-lifecycle#us-20---sandbox-isolado-para-prática-de-contractors):
 
-- Theoretical track: LMS + online courses
-- Practical track: sandbox exercises
-- Validation: quiz + exercise score
+- Theoretical track: LMS and online courses
+- Practical track: exercises in the sandbox
+- Validation: quiz and exercise score
 
 **Completion SLA:** T+7 days = onboarding complete
 
 ---
 
-## 🏁 End-of-Engagement Checklist {#-checklist-de-término}
+## End-of-Engagement Checklist {#-checklist-de-término}
 
 ```
 [ ] Contractor completou 70% exercícios
@@ -445,14 +444,14 @@ The sandbox is the **practical component of US-16 (Training Track)**:
 
 ## 🔄 Continuous Improvement {#-melhoria-contínua}
 
-**Feedback Loop:**
-1. The contractor completes the sandbox
-2. The AppSec Engineer reviews the logs
-3. Feedback captured (what worked, what was confusing)
-4. Exercises iterated quarterly
-5. New threat scenarios included
+**Feedback cycle:**
+1. The contractor completes the sandbox.
+2. The AppSec Engineer reviews the logs.
+3. Feedback is collected (what worked, what was confusing).
+4. The exercises are reviewed quarterly.
+5. New threat scenarios are included.
 
 **Ownership:** DevOps + AppSec Engineer  
-**Review:** Quarterly (minimum)
+**Review:** quarterly (at minimum)
 
 

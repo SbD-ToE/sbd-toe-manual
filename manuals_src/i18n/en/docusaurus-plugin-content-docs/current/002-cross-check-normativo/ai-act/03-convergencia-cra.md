@@ -7,16 +7,16 @@ tags: [ai-act, cra, convergencia, presuncao-conformidade, ciberseguranca]
 translation:
   source_locale: pt
   source_path: 002-cross-check-normativo/ai-act/03-convergencia-cra.md
-  source_sha256: ce180c498001c629480f312eefe08c1b6f4acb65111e003a1603a274e88a826d
-  source_commit: 5bc57a2de453d4a50f78edcfb2b9546615b20690
+  source_sha256: 32885635a7e966339ac4c448e277531546a632a349ad3553f13f24fce9a2b90d
+  source_commit: e3f4c09a936478942dae5016870d3b556dbde0b4
   target_sha256: bf378a3987862f7b54cd3751412f4bfa3211d72c753c0070d6cfdf989adbdffe
   engine: claude-opus-5-5
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [ai_service_vendor, appsec_core, avaliacao, chapter_role, cra_actively_exploited_vulnerability, cra_pde, cycle_iteration, eu_ai_deployer, eu_ai_high_risk_system, eu_ai_human_oversight, eu_ai_system, eu_ce_marking, eu_notified_body, framework_source_corpus, gap_family, layer, lifecycle_phase, piso_limiar, piso_relacao, practitioner_manual, requirement_runtime, role_juridico, sbdtoe_sbd, slug_threat_modeling, transversal]
   glossary_sha256: dafef816375b54cae20fa412e1b16c71b69722666cb9fa411835d44377d8b72e
-  translated_at: 2026-09-27T23:03:59Z
-  stamped_at: 2026-09-27T23:03:59Z
+  translated_at: 2026-12-08T12:44:06Z
+  stamped_at: 2026-12-08T12:44:06Z
   reviewed_by: null
 ---
 

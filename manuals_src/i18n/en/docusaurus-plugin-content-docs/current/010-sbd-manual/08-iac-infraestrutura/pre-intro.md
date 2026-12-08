@@ -7,34 +7,26 @@ sidebar_position: -1
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/08-iac-infraestrutura/pre-intro.md
-  source_sha256: 648f0c5ba6f94c242be0cac8c808a6d4f0a8eca6ca02425a39c8064dbaba291f
-  source_commit: de4c87781ec54cf49f7bdaca681857af955e36f8
-  target_sha256: d9570eab05fabb11d8be6350dc3d1965e16032075d138dca62bc6ce7e4639b84
+  source_sha256: be3f5ad804fc4004229a497ae4c30743513605c7ed6fd1bc4cf9fa6e945c986e
+  source_commit: 171167c28dc2ffd12b4ddeb24a7e389c440c64c1
+  target_sha256: d6d88dfbbbcdfcc69036de5596f48403204bbff9aef5c7be3bfeb06651b2dc00
   engine: claude-opus-5-5
-  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, chapter_role, cycle_iteration, discipline, lifecycle_phase, mapping, prescriptive, provenance, requirement_runtime, sbdtoe_sbd, traceability, transversal]
   glossary_sha256: 11a94fa7f1d14a393f9ce2490f2e10b5b49eba07cf5d4f53291071d7e847de1a
-  translated_at: 2026-12-07T10:02:10Z
-  stamped_at: 2026-12-07T10:02:10Z
+  translated_at: 2026-12-08T12:46:47Z
+  stamped_at: 2026-12-08T12:46:47Z
   reviewed_by: null
 ---
 
 # Rationale - IaC Requirements Catalogue
 
-## 🧠 Why this chapter is **exceptional** {#-porque-este-capítulo-é-excecional}
+## 🧠 Why this chapter is exceptional {#-porque-este-capítulo-é-excecional}
 
-This chapter is different from the others.  
-While **Ch. 02 - Security Requirements** defines a common base applicable to any software, a **specialised technical catalogue (IaC requirements`)** is presented here, covering risks and controls specific to **Infrastructure as Code (IaC)**.  
+This chapter is different from the others. Ch. 02 - Security Requirements defines a common base applicable to any software; here a specialised technical catalogue is presented (the IaC requirements), covering risks and controls specific to Infrastructure as Code (IaC): state integrity, automatic validations in *plan/apply*, the composition of environments, file→resource→environment traceability and enforcement in the pipeline.
 
-This covers aspects such as:  
-- state integrity,  
-- automatic validations in *plan/apply*,  
-- composition of environments,  
-- file→resource→environment traceability,  
-- enforcement in the pipeline.  
-
-👉 Each IaC requirement gives rise to its **own user story**, allowing exhaustive and auditable coverage, without gaps or ambiguities.
+Each IaC requirement gives rise to its own user story, so that coverage is complete and auditable.
 
 ---
 
@@ -42,18 +34,16 @@ This covers aspects such as:
 
 ### a) Different lifecycle and teams {#a-ciclo-de-vida-e-equipas-diferentes}
 
-**IaC projects have a lifecycle distinct** from application projects.  
-Normally:
+IaC projects have a lifecycle distinct from application projects. Normally:
 
 - **Architecture/Infra/Platform** maintain the IaC, defining clusters, network, permissions, storage, etc.  
 - **Application Development Teams** use that infrastructure to put software into production, but do not control its base configuration.
 
-👉 This separation means that the readers of this chapter may differ from those of others: here the focus is on those who build and govern the infrastructure, not only on those who develop applications.
+For this reason, this chapter is aimed above all at those who build and govern the infrastructure, as well as those who develop applications.
 
 ### b) IaC is also software {#b-iac-também-é-software}
 
-Although peculiar, an IaC project **is, at heart, a software project**.  
-It must therefore comply with the cross-cutting controls already defined in SbD-ToE:
+An IaC project is a software project, and must therefore comply with the cross-cutting controls already defined in SbD-ToE:
 
 - Risk classification (Ch. 01)  
 - Threat modelling (Ch. 03)  
@@ -62,15 +52,13 @@ It must therefore comply with the cross-cutting controls already defined in SbD-
 - Automatic validations (linters, SAST for IaC)  
 - Governance and audit (Ch. 14)
 
-⚠️ The difference is that an error in IaC **does not affect just one application**, but all the applications that depend on that infrastructure.  
-Hence the rigour: IaC must be treated with the same scientific discipline applied to the code it serves.
+⚠️ The difference is that an error in IaC affects all the applications that depend on that infrastructure, and not just one. For this reason, IaC must be treated with the same discipline applied to the code it serves.
 
 ---
 
 ## 📚 Technical sources underpinning the catalogue {#-fontes-técnicas-que-fundamentam-o-catálogo}
 
-The IaC requirements catalogue is not arbitrary: it results from the synthesis of **normative and market sources**.  
-Among them:
+The IaC requirements catalogue results from the synthesis of normative sources and market practices, among them:
 
 - **CIS Benchmarks** (AWS, Azure, GCP, Kubernetes, Docker, Terraform)  
 - **Kubernetes** (Pod Security Standards, Network Policies, Admission Control, Audit Logging)  
@@ -98,8 +86,7 @@ Among them:
 
 ## 🧱 How to adapt the organisational catalogue {#-como-adaptar-o-catálogo-organizacional}
 
-The catalogue published here (`IAC-001` to `IAC-010`) is a **prescriptive baseline**.  
-Each organisation must adapt it to its own reality, following a clear methodology:
+The catalogue published here (`IAC-001` to `IAC-010`) is a prescriptive baseline, which each organisation must adapt to its own reality following this methodology:
 
 1. Inventory the *stacks* and *providers* used  
 2. Classify risks (L1–L3)  
@@ -114,8 +101,7 @@ Each organisation must adapt it to its own reality, following a clear methodolog
 
 ## 🧾 Why user stories per requirement {#-porquê-user-stories-por-requisito}
 
-Unlike other chapters, the work here is not limited to macro practices.  
-Each IaC requirement becomes its **own user story**, because this:
+Unlike other chapters, this one works requirement by requirement, beyond the macro practices. Each IaC requirement becomes its own user story, because this:
 
 - Guarantees that no requirement is forgotten  
 - Allows direct integration into the backlog (reusable cards)  
@@ -128,11 +114,11 @@ Each IaC requirement becomes its **own user story**, because this:
 
 | Domain | L1 (low) | L2 (medium) | L3 (critical) |
 |---------|------------|------------|--------------|
-| Automatic validations | Block (failure blocks the `apply`) | Block High/Critical | Block Medium+ |
+| Automatic validations | Block High/Critical (Policy 21 §4.2) | Block High/Critical | Block Medium+ |
 | `plan` approval (appetite AP1; under AP2/AP3, [Policy 22 §2](/sbd-toe/assets/policies/policy-aprovacao-plan-iac#2-âmbito-e-obrigatoriedade), with a sample of plans and, in L3, rules approved by two people) | Mandatory in production; recommended in the other environments | Mandatory | Mandatory + dual approval |
 | Remote backend/state | Recommended | Remote with locking | Remote + monitoring and break-glass |
 | Module origin | Pinning mandatory (Policy 21 §6.1) | Pinning mandatory | Allowlist + formal review + SBOM |
-| Signing/provenance | Recommended | Mandatory | Mandatory + automatic rejection |
+| Integrity/provenance of the `plan` | Recommended | Mandatory (hash verified, `IAC-010`) | Mandatory: signature + attestation and automatic rejection |
 
 ---
 
@@ -151,8 +137,7 @@ Each IaC requirement becomes its **own user story**, because this:
 
 ## 🚫 Frequent anti-patterns in IaC {#-anti-padrões-frequentes-em-iac}
 
-Learning from recurring errors is essential.  
-Among the most dangerous anti-patterns, the following stand out:
+The most dangerous and recurring anti-patterns are:
 
 - **Terraform local state without locking** → concurrent corruption  
 - **Direct apply to production without an approved plan** → untraceable changes  
@@ -165,8 +150,7 @@ Among the most dangerous anti-patterns, the following stand out:
 
 ## 🏛️ Governance and metrics {#️-governação-e-métricas}
 
-A catalogue is only effective if it is governed and measured.  
-The following is recommended:
+The catalogue has to be governed and measured. The following is recommended:
 
 - **Ownership**: Architecture/Platform + AppSec  
 - **Periodic review**: quarterly, of the IaC requirements catalogue  
@@ -181,13 +165,12 @@ The following is recommended:
 
 ## 📌 How to read this chapter {#-como-ler-este-capítulo}
 
-1. Read this **Rationale** to understand the exceptionality and methodology.  
-2. Proceed to **intro.md** for the framing, roles and policies.  
-3. Use **aplicacao-lifecycle.md** for practical integration into the SDLC.  
-4. Consult **20-checklist-revisao.md** for operational control.  
+1. Read this Rationale to understand the exceptionality and methodology.  
+2. Proceed to `intro.md` for the framing, roles and policies.  
+3. Use `aplicacao-lifecycle.md` for practical integration into the SDLC.  
+4. Consult `20-checklist-revisao.md` for operational control.  
 5. Review examples and templates in the `addon/` directory.
 
-👉 In summary: **Requirements → User Stories → Evidence → Proportionality → Audit.**  
-It is this chain that ensures that IaC is treated with the same scientific rigour as any other critical software artefact.
+The chain is: requirements → user stories → evidence → proportionality → audit. It is this chain that gives IaC the same rigour as any other critical software artefact.
 
 ---

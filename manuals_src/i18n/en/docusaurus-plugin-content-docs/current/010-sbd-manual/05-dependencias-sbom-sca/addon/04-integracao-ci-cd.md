@@ -6,24 +6,24 @@ tags: [dependencias, sbom, sca, supply-chain, ci-cd]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/05-dependencias-sbom-sca/addon/04-integracao-ci-cd.md
-  source_sha256: caaaa87ca6e00f16949c851c11d3102f5acdfb270295f8a6b0d3e6746db01df0
-  source_commit: 16831f2c52c544ae8cdfcb2f95fa54bd315e280d
-  target_sha256: 49cf444b7d839650fe35264530f140adfc5a59306e5cf202a2c88696473065a0
-  engine: claude-fable-5-2
-  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  source_sha256: cbd38907620b73face9838a0184140d1427ddfe9a13cbe8aebfde60dbf7b300e
+  source_commit: faeb8a1a6b24265468ba8aaad1a93acf6565cd3d
+  target_sha256: 3645d4f615eb4ca1896429a64ce5dd1026abf65395c63ab3bbd639de362a892c
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
-  glossary_keys: [cycle_iteration, eu_startups, framework_source_corpus, lifecycle_phase, traceability, validation_evaluation]
-  glossary_sha256: 2d42f795a94942ba531615260816e9ff3bf8dbe39759b83f021cc05fae914b3f
-  translated_at: 2026-11-30T16:05:16Z
-  stamped_at: 2026-11-30T16:05:16Z
+  glossary_keys: [audit_trail, cycle_iteration, eu_startups, framework_source_corpus, lifecycle_phase, traceability, validation_evaluation]
+  glossary_sha256: 10dde323994a75af65aeee2fa25927e5d65d2a4d547596d8bb4fcbeda084586f
+  translated_at: 2026-12-08T12:45:47Z
+  stamped_at: 2026-12-08T12:45:47Z
   reviewed_by: null
 ---
 
 # Integration with CI/CD Pipelines
 
-## 🌟 Objective {#-objetivo}
+## Objective {#-objetivo}
 
-Guarantee that SBOM, SCA and dependency governance practices are applied in an **automated and traceable** way in the applications' build, test and release pipelines.
+Guarantee that SBOM, SCA and dependency governance practices are applied in an automated and traceable way in the applications' build, test and release pipelines.
 
 > 🚀 Automating these practices ensures consistent application, early detection of risks and controlled blocking of releases with serious findings.
 
@@ -62,9 +62,10 @@ steps:
 
 | Criterion                              | Action              |
 |----------------------------------------|----------------------|
-| CVSS >= 9.0 and not mitigated             | Blocks the pipeline    |
+| Critical or high severity (CVSS ≥ 7.0) not mitigated, at any level | Blocks the pipeline (`DEP-002`) |
+| Medium severity (CVSS 4.0–6.9) not mitigated, at L3 | Blocks the pipeline (`DEP-002`) |
 | Vulnerability with a known exploit | Requires formal approval |
-| "Medium" finding with a patch available | Generates a warning + task  |
+| "Medium" finding with a patch available, at L1/L2 | Generates a warning + task  |
 
 > The rules may be maintained in a versioned file (`policy.yaml`) or in a central system.
 
@@ -87,7 +88,7 @@ steps:
 |---------------------|-------------------------------------------------------------|
 | L1 (low)          | SBOM generation + lightweight SCA (e.g. `npm audit`), with blocking of High/Critical findings |
 | L2 (medium)          | Formal SCA + blocking of High/Critical findings            |
-| L3 (high)        | Complete SBOM, automated SCA, recording and approval of exceptions |
+| L3 (high)        | Complete SBOM, automated SCA blocking Medium/High/Critical findings, recording and approval of exceptions |
 
 ---
 
@@ -95,10 +96,10 @@ steps:
 
 | Document                   | Relationship with the pipeline                              |
 |-----------------------------|---------------------------------------------------------|
-| `01-inventario-sbom.md`     | Mandatory input source                            |
-| `02-analise-sca.md`         | Integrated scanner and validation                       |
-| `09-excecoes-e-aceitacao-risco.md` | Control of findings with documented justification |
+| [`01-inventario-sbom.md`](./inventario-sbom) | Mandatory input source                            |
+| [`02-analise-sca.md`](./analise-sca) | Integrated scanner and validation                       |
+| [`09-excecoes-e-aceitacao-risco.md`](./excecoes-e-aceitacao-risco) | Control of findings with documented justification |
 
 ---
 
-> 🚀 Integrating SBOM and SCA into pipelines is the bridge between theory and execution. It ensures that the policies defined by the security team are effectively applied, auditable and repeatable.
+> 🚀 With SBOM and SCA integrated into the pipelines, the policies defined by the security team are applied in a repeatable and auditable way.

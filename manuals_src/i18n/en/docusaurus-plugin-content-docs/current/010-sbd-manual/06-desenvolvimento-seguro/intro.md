@@ -7,16 +7,16 @@ sidebar_position: 0
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/06-desenvolvimento-seguro/intro.md
-  source_sha256: 1f24379c1875491670670b37689aec0e75cecad3c043a3b71a1cc0280d46c1fd
-  source_commit: 41e694f743ba76790374bbeb114bd85b8dbf540f
-  target_sha256: 3c8fa29cfb11ac368f64d0b76abba60f209bdf06f8a6679283cc89451791e8b4
-  engine: claude-fable-5-2
-  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  source_sha256: 67ff83dedcd59f6e1b4a375f3766438c37f672acd5566ddd9cbf6fcc678e7182
+  source_commit: e85d42be15ef0d0cdba7a2f557e7e72ce3fa28d6
+  target_sha256: 19c7c37f351b3ecc8f06f12c8ceed23de311ec6dfe97c3e812b31a638439af6f
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, basilar, chapter_role, cycle_iteration, discipline, eu_startups, lifecycle_phase, maturity, papel_suporte, practitioner_manual, provenance, risk_level, sbdtoe_sbd, traceability, validation_evaluation]
   glossary_sha256: dd5a296f52324ddf49289f0d463f71da2ebfd3c7a5aa8437410a35b83edf3ff1
-  translated_at: 2026-11-30T15:21:27Z
-  stamped_at: 2026-11-30T15:21:27Z
+  translated_at: 2026-12-08T12:46:14Z
+  stamped_at: 2026-12-08T12:46:14Z
   reviewed_by: null
 ---
 
@@ -33,27 +33,23 @@ The operational chapters translate the foundational prescriptions of SbD-ToE int
 
 # Secure Development
 
-Development is the **heart of the software lifecycle**.  
-It is at this point that business value materialises in executable code - and it is also here that apparently minor technical decisions can introduce vulnerabilities with lasting impact.
+Development is the phase of the lifecycle in which business value materialises in executable code, and it is also here that apparently minor technical decisions can introduce vulnerabilities with lasting impact.
 
-For this reason, this chapter takes on a **structural** role in the manual: without consistent secure development practices, all later controls (CI/CD, testing, IaC, containers or operations) come to act only in a corrective or palliative way.
+For this reason, this chapter has a structural role in the manual: without consistent secure development practices, later controls (CI/CD, testing, IaC, containers or operations) can only act in a corrective or palliative way.
 
-The empirical evidence is clear. Reports such as the **Verizon DBIR**, as well as multiple academic and industry studies, consistently show that a significant share of exploited flaws originates in **poor programming practices, insufficient validation or uncontrolled technical decisions** during development.
+A share of exploited flaws originates in poor programming practices, insufficient validation or uncontrolled technical decisions during development. These flaws are, to a large extent, preventable: systematic and auditable practices, such as clear guidelines, automated validations, formal reviews, governance of exceptions and the responsible use of development support tools, reduce the error surface introduced in this phase.
 
-The good news is that these flaws are, to a large extent, **preventable**.  
-Through systematic and auditable practices - such as clear guidelines, automated validations, formal reviews, governance of exceptions and the responsible use of development support tools - it is possible to drastically reduce the error surface introduced in this phase.
+The chapter also covers the discipline of secrets, sensitive parameters, cryptographic material and protected configuration whenever these elements are introduced, reviewed or validated in code, PRs, pipelines and build artefacts. This scope is limited to what is decided and evidenced in development and does not replace the chapters on architecture, IaC, deploy, monitoring or governance.
 
-Within this scope, the chapter also covers the discipline of **secrets, sensitive parameters, cryptographic material and protected configuration** whenever these elements are introduced, reviewed or validated in code, PRs, pipelines and build artefacts. This authority remains **bounded to what is decided and evidenced in development** and does not replace the chapters on architecture, IaC, deploy, monitoring or governance.
+As advanced development support tools are used more and more, this chapter applies the same acceptance criteria to code, whatever its origin, human or automated: adequate technical validation, verifiable evidence and clear accountability for the decisions to incorporate it. The origin neither waives nor tightens those criteria, but the production process brings its own risks, which are handled separately: the provenance of incorporated code, the information sent to the tools, the dependencies they propose and the execution permissions they are given (`DEV-006`, `DEV-007`). The Manual does not presume that AI-generated code is worse than code written by people.
 
-As advanced development-support tools are used more and more, this chapter applies **the same acceptance criteria to code, whatever its origin - human or automated**: adequate technical validation, verifiable evidence and clear accountability for the decision to incorporate it. The origin neither waives nor tightens those criteria, but the production process brings its own risks, which are handled separately: the provenance of incorporated code, the information sent to the tools, the dependencies they propose and the execution permissions they are given (`DEV-006`, `DEV-007`). The Manual does not presume that AI-generated code is worse than code written by people.
-
-The objective of this chapter is not to add bureaucracy but to **establish an environment where every development decision leaves objective evidence of applied security**, proportional to risk and traceable over time.
+The objective of the chapter is for every development decision to leave objective evidence of applied security, proportional to risk and traceable over time, without adding bureaucracy that serves no purpose.
 
 ---
 
 ## 🧭 What it covers technically {#-o-que-cobre-tecnicamente}
 
-This chapter covers all the practices that make development **secure, traceable and proportional to risk**, from the definition of rules to their continuous application:
+This chapter covers the practices that make development secure, traceable and proportional to risk, from the definition of rules to their continuous application:
 
 - Curation and selection of code *guidelines* per stack, with explicit organisational governance  
 - Writing secure code and systematically applying rules derived from linters and analysers  
@@ -62,11 +58,10 @@ This chapter covers all the practices that make development **secure, traceable 
 - Formal code reviews supported by security checklists  
 - Recording, justification and governance of technical exceptions  
 - Semantic annotations of security validations and decisions (`@sec:*`)  
-- Responsible use of advanced development support tools, **under explicit technical constraints**, always subject to technical validation, human review and formal accountability
+- Responsible use of advanced development support tools, under explicit technical constraints, always subject to technical validation, human review and formal accountability
 
-> ℹ️ **Controlled delegation to linters and analysers**  
-> Guidelines may be **derived, codified and applied through automatic linters** (e.g. ESLint, Semgrep, Sonar, PSScriptAnalyzer), provided the rules are **versioned**, the *tailoring* is explicitly documented and there is **formal approval by Software Architects and AppSec Engineer**.  
-> Automation reinforces consistency but does not replace responsibility.
+> ℹ️ Controlled delegation to linters and analysers  
+> Guidelines may be derived, codified and applied through automatic linters (e.g. ESLint, Semgrep, Sonar, PSScriptAnalyzer), provided the rules are versioned, the *tailoring* is explicitly documented and there is formal approval by Software Architects and AppSec Engineer. Automation reinforces consistency, and responsibility for the rules remains with whoever approves them.
 
 ---
 
@@ -74,19 +69,19 @@ This chapter covers all the practices that make development **secure, traceable 
 
 In practice, secure development requires teams to:
 
-1. **Create or select (*curate*) guidelines per stack**, publishing them in a versioned, accessible and auditable form  
-2. Use **organisational linters and *rulesets***, with controlled and approved *tailoring*  
-3. **Integrate code validation tools** (e.g. SAST) into the continuous integration pipelines  
-4. **Validate and record external dependencies**, ensuring traceability and formal justification  
-5. **Manage technical exceptions** with defined mitigation, explicit approval and an expiry date  
-6. **Trace security decisions** through standardised annotations in code and tests  
-7. **Apply security checklists in pull requests**, ensuring objective validation  
-8. **Use advanced development support tools only with technical review, licence validation and understanding of the incorporated code**
+1. Create or select (*curate*) guidelines per stack, publishing them in a versioned, accessible and auditable form  
+2. Use organisational linters and *rulesets*, with controlled and approved *tailoring*  
+3. Integrate code validation tools (e.g. SAST) into the continuous integration pipelines  
+4. Validate and record external dependencies, ensuring traceability and formal justification  
+5. Manage technical exceptions with defined mitigation, explicit approval and an expiry date  
+6. Trace security decisions through standardised annotations in code and tests  
+7. Apply security checklists in pull requests, ensuring objective validation  
+8. Use advanced development support tools only with technical review, licence validation and understanding of the incorporated code
 
-Whenever development support tools are used, teams must ensure that the code produced **respects the technical and security constraints defined for the project**, regardless of its origin.  
+Whenever development support tools are used, teams must ensure that the code produced respects the technical and security constraints defined for the project, regardless of its origin.  
 These constraints must be explicit, versioned and verifiable, forming an integral part of the secure development governance model.
 
-These practices are not optional. They constitute the **foundation of trust** that supports the entire SDLC.
+These practices are mandatory, with the intensity that the proportionality section sets for each level, and they are the foundation on which the rest of the SDLC rests.
 
 ---
 
@@ -104,27 +99,24 @@ These practices are not optional. They constitute the **foundation of trust** th
 
 ## ⏱️ When to apply {#️-quando-aplicar}
 
-Secure development is neither a one-off activity nor confined to the end of the process.  
-It applies continuously:
+Secure development applies continuously, and not only at the end of the process:
 
-- During **planning** (selection of stack, guidelines and dependencies)  
-- When **writing or refactoring code** (local validations and static analysis)  
-- In every **pull request** (formal reviews, checklists and validation of exceptions)  
-- In **continuous integration** (enforcement of rules and automated analysis)  
-- Before a **go-live or release** (final validation and review of exceptions)  
-- In **maintenance and operation** (patching, dependency updates and periodic review of guidelines)
+- During planning (selection of stack, guidelines and dependencies)  
+- When writing or refactoring code (local validations and static analysis)  
+- In every pull request (formal reviews, checklists and validation of exceptions)  
+- In continuous integration (enforcement of rules and automated analysis)  
+- Before a go-live or release (final validation and review of exceptions)  
+- In maintenance and operation (patching, dependency updates and periodic review of guidelines)
 
 ---
 
 ## 🎯 What for {#-para-quê}
 
 - Prevent vulnerabilities at the source  
-- Drastically reduce the cost of remediation through early detection  
+- Reduce the cost of remediation through early detection  
 - Ensure traceability of technical decisions and exceptions  
 - Demonstrate compliance in internal and external audits  
 - Sustain application security maturity metrics and KPIs  
-
-Ultimately, it is about turning **every line of code** into an opportunity to reinforce confidence in the product.
 
 ---
 
@@ -147,6 +139,6 @@ Ultimately, it is about turning **every line of code** into an opportunity to re
 | [**Exception Management Policy**](/sbd-toe/assets/policies/policy-gestao-excecoes)        | Yes         | All projects     | Justification, mitigation, deadline and approval proportional to risk |
 | [**Development Support Tools Usage Policy**](/sbd-toe/assets/policies/policy-uso-ferramentas-apoio) | Yes | Applicable projects | Usage rules, technical review, legal validation and responsibility |
 
-In the printed version, the relevant policies include: **Guidelines Curation**, **Code Review**, **Exception Management** and **Controlled use of development support tools**.
+In the printed version, the relevant policies include: Guidelines Curation, Code Review, Exception Management and Controlled use of development support tools.
 
 ---

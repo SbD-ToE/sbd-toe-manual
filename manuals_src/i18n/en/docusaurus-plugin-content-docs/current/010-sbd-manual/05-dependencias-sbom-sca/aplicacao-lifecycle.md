@@ -7,16 +7,16 @@ genia: us-format-normalization
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/05-dependencias-sbom-sca/aplicacao-lifecycle.md
-  source_sha256: e28f8bf86b975b6c604ef50b4c2db0ecbc7fcf9d522b71589d76b37dc4b8fb6b
-  source_commit: 81ac233344eb044723fc8f3b84dd0c47b4b3028e
-  target_sha256: f3e5998b83ed764fadf8c7ffcc65c9ab4c024762cc26c5353f04850eee75d359
+  source_sha256: 9b416758996cfa9be5d05c7f6fa7c96c8be55c6af097a6373e08b69bf4a94234
+  source_commit: 2fef345785c428df3246d2dae9b3658adddc4708
+  target_sha256: 7e98f2cfc7894755845967c2aea49202084dcf6a45ae255287bbc0cf70f4674c
   engine: claude-opus-5-5
-  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, avaliacao, chapter_role, como_fazer, cra_pde, cycle_iteration, eu_startups, framework_source_corpus, lifecycle_phase, mcp, papel_suporte, practitioner_manual, provenance, role_juridico, role_tech_lead, spdx_license_list, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: d5598748aa1cd99854b69ede4512d3a9da39947642fa65e01f378dd818897a77
-  translated_at: 2026-12-07T13:20:38Z
-  stamped_at: 2026-12-07T13:20:38Z
+  translated_at: 2026-12-08T12:45:53Z
+  stamped_at: 2026-12-08T12:45:53Z
   reviewed_by: null
 ---
 
@@ -69,8 +69,8 @@ External dependencies without validation introduce invisible risk (abandoned com
 As a **Developer**, I want to **use only approved dependencies**, so that **the risk of inherited vulnerabilities and licence conflicts is reduced**.
 
 **Acceptance criteria (BDD).**
-- **Given** that I intend to include a dependency
-  **When** I submit an approval request
+- **Given** that the team intends to include a dependency
+  **When** it submits the approval request
   **Then** the dependency is validated according to the policy (origin, licence, maintenance, CVEs)
 
 **Checklist.**
@@ -90,7 +90,7 @@ As a **Developer**, I want to **use only approved dependencies**, so that **the 
 |---|---|---|
 | L1 | Recommended | Simplified approval (Policy 10 §3.3) |
 | L2 | Yes | Formal validation + licence |
-| L3 | Yes | AppSec review + provenance
+| L3 | Yes | AppSec review + provenance |
 
 **Integration into the SDLC.**
 | Phase | Trigger | Responsible | SLA |
@@ -117,8 +117,8 @@ As **DevOps / SRE**, I want to **generate an SBOM in every build**, so that ther
   **Then** an SBOM is generated in CycloneDX or SPDX format
 
 - **Given** a generated SBOM
-- **When** it is associated with the release
-- **Then** it is stored and accessible for audit
+  **When** it is associated with the release
+  **Then** it is stored and accessible for audit
 
 **Checklist.**
 - [ ] SBOM in CycloneDX or SPDX format  
@@ -135,7 +135,7 @@ As **DevOps / SRE**, I want to **generate an SBOM in every build**, so that ther
 |---|---|---|
 | L1 | Yes | Basic SBOM |
 | L2 | Yes | Complete SBOM, signed (Policy 11 §5.1), included in the release |
-| L3 | Yes | Signed SBOM + integrity verification
+| L3 | Yes | Signed SBOM + integrity verification |
 
 **Integration into the SDLC.**
 | Phase | Trigger | Responsible | SLA |
@@ -174,11 +174,11 @@ As an **AppSec Engineer**, I want to **run automatic SCA in the pipelines**, so 
 - Pipeline logs with *gates*
 
 **Proportionality by risk.**
-| Level | Policy |
-|---|---|
-| L1 | Block High/Critical |
-| L2 | Block High/Critical |
-| L3 | Block Medium+
+| Level | Mandatory? | Adjustments |
+|---|---|---|
+| L1 | Yes | Block High/Critical |
+| L2 | Yes | Block High/Critical |
+| L3 | Yes | Block Medium+ |
 
 **Integration into the SDLC.**
 | Phase | Trigger | Responsible | SLA |
@@ -205,8 +205,8 @@ As an **AppSec Engineer**, I want to **formalise CVE exceptions**, so that **gov
   **Then** the exception is formalised in `excecoes.yaml` with technical and business justification, approver and deadline
 
 - **Given** an exception with a defined deadline
-- **When** the deadline passes
-- **Then** a periodic review with risk reassessment is triggered
+  **When** the deadline passes
+  **Then** a periodic review with risk reassessment is triggered
 
 **Checklist.**
 - [ ] `excecoes.yaml` with technical and business justification  
@@ -235,9 +235,9 @@ Specifics: [Exceptions and risk acceptance](/sbd-toe/sbd-manual/dependencias-sbo
 **Proportionality by risk.**
 | Level | Mandatory? | Adjustments |
 |---|---|---|
-| L1 | Yes | Formal record with justification, compensating control, approver and deadline |
+| L1 | Yes | Simple record ([Policy 05 §5.2](/sbd-toe/assets/policies/policy-gestao-excecoes#52-checklist-por-registo-de-exceção)): CVE and component, owner, justification, deadline ≤ 90 days and approver under Policy 05 §6; compensating control where technically feasible |
 | L2 | Yes | Revalidation at expiry |
-| L3 | Yes | Executive validation + risk metrics
+| L3 | Yes | Executive validation + risk metrics |
 
 **Integration into the SDLC.**
 | Phase | Trigger | Responsible | SLA |
@@ -260,8 +260,8 @@ As a **Tech Lead**, I want to **validate findings and exceptions before go‑liv
 
 **Acceptance criteria (BDD).**
 - **Given** a release candidate
-  **When** I check the security criteria and residual risk
-  **Then** I document the decision and any conditions (if they exist)
+  **When** the security criteria and residual risk are checked
+  **Then** the decision and any conditions, if they exist, are documented
 
 **Checklist.**
 - [ ] List of findings and status  
@@ -279,8 +279,8 @@ As a **Tech Lead**, I want to **validate findings and exceptions before go‑liv
 | Level | Mandatory? | Adjustments |
 |---|---|---|
 | L1 | Yes | Simple decision, recorded by the approver under Policy 26 §4.1 |
-| L2 | Yes | Formal review |
-| L3 | Yes | Formal review + AppSec involved
+| L2 | Yes | Formal review, with the AppSec Engineer among the approvers (Policy 26 §4.1) |
+| L3 | Yes | Formal review + AppSec Engineer + CISO (or Security Officer by delegation from the CISO) (Policy 26 §4.1) |
 
 **Integration into the SDLC.**
 | Phase | Trigger | Responsible | SLA |
@@ -300,7 +300,7 @@ Without internal repositories, dependencies may be resolved from uncontrolled so
 
 :::userstory
 **Story.**   
-As **DevOps / SRE**, I want to ***enforce* approved internal repositories**, so that **provenance and consistency are guaranteed**.
+As **DevOps / SRE**, I want to enforce the use of approved internal repositories, so that provenance and consistency are guaranteed.
 
 **Acceptance criteria (BDD).**
 - **Given** that the *package manager* resolves dependencies
@@ -321,9 +321,9 @@ As **DevOps / SRE**, I want to ***enforce* approved internal repositories**, so 
 **Proportionality by risk.**
 | Level | Mandatory? | Adjustments |
 |---|---|---|
-| L1 | Optional | Recommended |
-| L2 | Yes | Mandatory |
-| L3 | Yes | Mandatory + package signature/verification
+| L1 | Recommended | - |
+| L2 | Yes | Internal repository as the single source |
+| L3 | Yes | Internal repository + package signature/verification |
 
 **Integration into the SDLC.**
 | Phase | Trigger | Responsible | SLA |
@@ -345,8 +345,8 @@ JS, PHP, DLLs and JARs copied directly into the repo escape the SBOM and the SCA
 As a **Developer**, I want to **use only *package managers*/internal repositories**, **never** copying libraries into the repo.
 
 **Acceptance criteria (BDD).**
-- **Given** that I need an external library
-  **When** I add it to the project
+- **Given** that the project needs an external library
+  **When** it is added to the project
   **Then** it is managed via a *package manager* and **not** by manual copying
 
 **Checklist.**
@@ -365,7 +365,7 @@ As a **Developer**, I want to **use only *package managers*/internal repositorie
 |---|---|---|
 | L1 | Yes | Documented policy |
 | L2 | Yes | Periodic audits |
-| L3 | Yes | Automatic enforcement in CI/CD
+| L3 | Yes | Automatic enforcement in CI/CD |
 
 **Integration into the SDLC.**
 | Phase | Trigger | Responsible | SLA |
@@ -394,11 +394,14 @@ As **DevOps/Developer**, I want **update bots with impact assessment**, so that 
 
 **Acceptance criteria (BDD).**
 - **Given** that a new version is published
-  **When** the bot runs **impact analysis**
-- Then:
-  - If **no‑impact** and Policy 13 §4 allows it for the level and the appetite ⇒ PR with **auto‑merge** conditional on green CI and *gates* OK  
-  - If **major** ⇒ PR **requires‑human**, whatever the appetite  
-  - If **impact** ⇒ **requires‑human** PR with *diff*, *breaking notes*, *refactor hints*, or even *GenAI with the appropriate change*.
+  **When** the bot runs **impact analysis** and classifies the update as **no‑impact**
+  **Then** a PR is opened with **auto‑merge** conditional on green CI and *gates* OK, if Policy 13 §4 allows it for the level and the appetite
+- **Given** that the update is a **major**
+  **When** the bot opens the PR
+  **Then** the PR is marked **requires‑human**, whatever the appetite
+- **Given** that the update has **impact**
+  **When** the bot opens the PR
+  **Then** the PR is marked **requires‑human** with *diff*, *breaking notes*, *refactor hints*, or even *GenAI with the appropriate change*
 
 **Checklist.**
 - [ ] Bot active (Renovate/Dependabot/similar)  
@@ -417,11 +420,11 @@ As **DevOps/Developer**, I want **update bots with impact assessment**, so that 
 - CI/CD test and *gate* reports
 
 **Proportionality by risk.**
-| Level | Policy |
-|---|---|
-| L1 | Optional bots; *auto‑PR* for *patch/minor*, without *auto‑merge* (Policy 13 §2) |
-| L2 | Mandatory bots; *auto‑merge* only for *patch* or security updates, with all mandatory *gates* green, a traceable record and declared in the policy; *minor/major* requires human review |
-| L3 | Mandatory bots; *impact analysis* + *canary*; no *auto‑merge*: *patch* and security updates with human review (expedited for CVEs, Policy 13 §4.1); *minor/major* requires human approval and staged promotion |
+| Level | Mandatory? | Adjustments |
+|---|---|---|
+| L1 | Recommended | Bots with *auto‑PR* for *patch/minor*, without *auto‑merge* (Policy 13 §2) |
+| L2 | Yes | Mandatory bots; *auto‑merge* only for *patch* or security updates, with all mandatory *gates* green, a traceable record and declared in the policy; *minor/major* requires human review |
+| L3 | Yes | Mandatory bots; *impact analysis* + *canary*; no *auto‑merge*: *patch* and security updates with human review (expedited for CVEs, Policy 13 §4.1); *minor/major* requires human approval and staged promotion |
 
 The table applies under appetite AP1. With AP2 or AP3 appetite declared for dependency updates, human review of *patch* and *minor* reads as set out in [Policy 13 §4](/sbd-toe/assets/policies/policy-atualizacao-automatica#4-critérios-de-auto-merge), at any level. *Major* and a new dependency are always a sensitive class, with human review.
 
@@ -439,7 +442,7 @@ The table applies under appetite AP1. With AP2 or AP3 appetite declared for depe
 ### US-09 - Periodic Audit of Manually Copied Libraries {#us-09---auditoria-periódica-de-bibliotecas-copiadas-manualmente}
 
 **Context.**  
-Manually copied libraries escape the SBOM and the SCA. **Periodic automation** is needed to detect these hidden dependencies and ***enforce* replacement** via a package manager or blocking in CI/CD.
+Manually copied libraries escape the SBOM and the SCA. Periodic automation is needed to detect these hidden dependencies and enforce their replacement via a package manager, or blocking in CI/CD.
 
 :::userstory
 **Story.**   
@@ -504,7 +507,7 @@ As **DevOps / SRE**, I want to automatically generate an **SBOM per build**, sig
   **When** the service is deployed to `stage` or `prod`  
   **Then** the orchestrator maintains **provenance labels** (commit, build-id, image) that associate each instance with the correct SBOM. 
 
-- **Given** runtime telemetry  
+- **Given** runtime telemetry, at L2/L3  
   **When** a loaded component that does not exist in the SBOM is detected  
   **Then** a **drift incident** is opened with a required fix.  
 
@@ -520,8 +523,8 @@ As **DevOps / SRE**, I want to automatically generate an **SBOM per build**, sig
 - [ ] SBOM generated per build (SPDX or CycloneDX standard).  
 - [ ] Secure storage of the SBOM.  
 - [ ] At L2/L3: SBOM signed (Policy 11 §5.1).  
-- [ ] Deploy provenance (attestations and labels per environment).  
-- [ ] Runtime vs SBOM comparison and drift detection.  
+- [ ] Deploy provenance: labels per environment; at L3, attestations (Policy 11 §3.3), recommended at L2.  
+- [ ] At L2/L3: runtime vs SBOM comparison and drift detection (Policy 11 §7).  
 - [ ] At L2/L3: drift detection extended to the AI BOM components, with the model version recorded in production (OPS-011) compared with the *pinned* version (DEP-013) (recommended at L1).  
 - [ ] Export of the inventory to a CMDB or compliance data lake.  
 - [ ] Integration with vulnerability alerts and with Ch. 12 (Monitoring and Operations).
@@ -533,11 +536,11 @@ As **DevOps / SRE**, I want to automatically generate an **SBOM per build**, sig
 
 > **AI note:** This story also applies to the AI BOM components: models, datasets, MCP servers/tools and embedded prompts. These components escape the traditional package manager and can change behaviour without changing their visible version; a legitimate model can be replaced by a malicious variant through an update (`AML.T0109`). The practice is the same as for the SBOM, at L2 and L3 (at L1 it is recommended; the L1 declared list already provides the version to compare): drift detection compares the model version recorded in production (OPS-011) with the pinned version (DEP-013), and an upstream incident in a model, dataset or MCP server follows the same triage process as the other dependencies (DEP-007), with the SLAs of [US-11](#us-11---alertas-sobre-vulnerabilidades-em-componentes-usados) and the minimum actions per incident class of Policy 39 §7. [US-14](#us-14) refers to this story.
 
-**Proportionality.**
-| Level | Mandatory? | Coverage |
-|---|---:|---|
-| L1 | Yes | SBOM per build and basic association per image. |
-| L2 | Yes | SBOM signed (Policy 11 §5.1); attestations + labels per environment, basic drift detection. |
+**Proportionality by risk.**
+| Level | Mandatory? | Adjustments |
+|---|---|---|
+| L1 | Yes | SBOM per build and basic association per image and per environment; the SBOM of the artefact deployed in each environment is the runtime inventory (Policy 11 §7). No drift detection. |
+| L2 | Yes | SBOM signed (Policy 11 §5.1); labels per environment and basic drift detection; attestations recommended (mandatory at L3, Policy 11 §3.3). |
 | L3 | Yes | Continuous drift + blocking of non-attested executions. |
 
 **Integration into the SDLC.**
@@ -586,7 +589,7 @@ As **Application Manager** and **AppSec**, I want to **receive alerts correlated
   **Then** the sources are reviewed and the review is recorded.  
 
 **Checklist.**
-- [ ] Continuous inventory per service and environment with an associated SBOM.  
+- [ ] Inventory per service and environment with an associated SBOM: at L1, the SBOM of the artefact deployed in each environment; at L2/L3, continuous and with drift detection (Policy 11 §7).  
 - [ ] Correlation of CVEs and advisories to deployed versions.  
 - [ ] Risk enrichment (exploit available, exposure, sensitive data).  
 - [ ] Integration with Ch. 12 (SIEM/SOAR/alerting) and ITSM (incidents/tasks).  
@@ -600,21 +603,23 @@ As **Application Manager** and **AppSec**, I want to **receive alerts correlated
 **Artefacts & evidence.**  
 Signed `sbom-<build>.json`; `inventario-runtime-<servico>-<ambiente>.json`; feed of correlated CVEs; tickets/incidents; VEX decisions.
 
-> **AI note:** This story also applies to the AI BOM components: models, datasets, MCP servers/tools and embedded prompts. These components escape the traditional package manager and can change behaviour without changing their visible version; a legitimate model can be replaced by a malicious variant through an update (`AML.T0109`). The practice is the same as for the SBOM, at L2 and L3 (at L1 it is recommended; the L1 declared list already provides the version to compare): drift detection compares the model version recorded in production (OPS-011) with the pinned version (DEP-013), and an upstream incident in a model, dataset or MCP server follows the same triage process as the other dependencies (DEP-007), with the SLAs of this story and the minimum actions per incident class of Policy 39 §7. [US-14](#us-14) refers to this story.
+> **AI note:** This story also applies to the AI BOM components (models, datasets, MCP servers/tools and embedded prompts), under the terms of the note in [US-10](#us-10---inventário-e-sbom-por-build): an upstream advisory or incident in a model, dataset or MCP server follows the triage of DEP-007, with the SLAs of this story and the minimum actions per incident class of Policy 39 §7. [US-14](#us-14) refers to this story.
 
-**Proportionality.**
-| Level | Mandatory? | Triage SLA | Mitigation SLA | Adjustments |
-|---|---:|---:|---:|---|
-| L1 | Yes | Critical ≤ 24 h; High ≤ 48 h; Medium 5 working days; Low 10 working days | Critical 30 days; High 90 days | Alert only on deployed *high/critical* without compensating measures. |
-| L2 | Yes | Critical ≤ 24 h; High ≤ 48 h; Medium 5 working days; Low 10 working days | Critical 7 days; High 30 days | Include *medium* in exposed services; automatic escalation. |
-| L3 | Yes | Critical ≤ 24 h; High ≤ 48 h; Medium 5 working days; Low 10 working days | Critical 3 days; High 15 days | *Blockers* with auto-rollback/kill-switch where applicable. |
+**Proportionality by risk.**
+| Level | Mandatory? | Adjustments |
+|---|---|---|
+| L1 | Yes | Inventory = SBOM of the artefact deployed per environment, with CVE alerting by feed, without drift detection (Policy 11 §7). Alert only on deployed *high/critical* without compensating measures. Mitigation: Critical 30 days; High 90 days |
+| L2 | Yes | Inventory with drift detection. Include *medium* in exposed services; automatic escalation. Mitigation: Critical 7 days; High 30 days |
+| L3 | Yes | Continuous inventory with drift detection. *Blockers* with auto-rollback/kill-switch where applicable. Mitigation: Critical 3 days; High 15 days |
+
+Triage, the same at every level: Critical ≤ 24 h; High ≤ 48 h; Medium 5 working days; Low 10 working days.
 
 > These SLAs are the Manual's choice. A vulnerability with an indication of active exploitation in a product with digital elements that the organisation places on the market leaves this ladder: triage ≤4 h and, if confirmed, the CRA Article 14 track (early warning notification ≤24 h to the CSIRT designated as coordinator and to ENISA).
 
 **Integration into the SDLC.**
 | Phase | Trigger | Responsible | SLA |
 |---|---|---|---|
-| CVE publication | New public vulnerability | Automatic (feed) | Automatic detection (1–6h) |
+| CVE publication | New public vulnerability | Automatic (feed) | Automatic detection, at the feed's update cadence |
 | Triage | CVE correlated with a deployed version | AppSec + SecOps (triggering the patch) + DevOps | By severity, the same at L1–L3: Critical ≤ 24 h, High ≤ 48 h, Medium 5 working days, Low 10 working days (Policy 19 §4.3) |
 | Mitigation | Remediation plan or exception | DevOps (executing the patch) + AppSec | Critical: L1 30d, L2 7d, L3 3d; High: L1 90d, L2 30d, L3 15d (Policy 19 §4.3) |
 
@@ -641,13 +646,13 @@ As a **Developer**, I want to **automatically validate the licence compatibility
   **Then** a licence validator assesses compatibility against the organisational allowlist
 
 - **Given** that a licence is incompatible
-- **When** the build tries to resolve the dependency
-- **Then** the pipeline blocks with a clear message (L2–L3) or warns (L1)
+  **When** the build tries to resolve the dependency
+  **Then** the pipeline blocks with a clear message at L3, and at L2 when the licence is prohibited by the policy (e.g. GPL/AGPL in distributed software); in the other L2 cases it warns for review; at L1 the validation may be manual
 
 **Checklist.**
 - [ ] Allowlist of approved licences defined (e.g. MIT, Apache 2.0, BSD)
 - [ ] Automatic licence validator integrated into the CI/CD
-- [ ] Blocking for prohibited/incompatible licences (L2–L3)
+- [ ] Blocking for incompatible licences at L3, and for the licences prohibited by the policy at L2
 - [ ] Alert for unrecognised licences (for manual review)
 - [ ] Documentation of the approval criterion per licence
 
@@ -663,8 +668,8 @@ As a **Developer**, I want to **automatically validate the licence compatibility
 **Proportionality by risk.**
 | Level | Mandatory? | Adjustments |
 |---|---|---|
-| L1 | Optional | Manual, ad hoc validation |
-| L2 | Yes | Automatic with alert; blocking for GPL/AGPL |
+| L1 | No | Optional: manual, ad hoc validation |
+| L2 | Yes | Automatic with alert; blocking for licences prohibited by the policy (e.g. GPL/AGPL in distributed software) |
 | L3 | Yes | Automatic with blocking; exceptions require formal approval |
 
 **Integration into the SDLC.**
@@ -691,8 +696,8 @@ As **Software Architects + AppSec Engineer**, I want to identify and control eme
 
 **Acceptance criteria (BDD).**
 - **Given** that an SBOM is generated for the application or pipeline  
-  **When** I compare the current composition with the known baseline  
-  **Then** I can identify new, unexpected or out-of-boundary dependencies
+  **When** the current composition is compared with the known baseline  
+  **Then** new, unexpected or out-of-boundary dependencies are identified
 
 **Checklist.**
 - [ ] Inventory boundary (SBOM boundary) defined and documented
@@ -712,9 +717,9 @@ As **Software Architects + AppSec Engineer**, I want to identify and control eme
 **Proportionality by risk.**
 | Level | Mandatory? | Adjustments |
 |---|---|---|
-| L1 | Optional | Occasional manual analysis |
-| L2 | Yes | Automatic *delta* detection |
-| L3 | Yes | Automatic *gate* + formal approval |
+| L1 | No | Optional: occasional manual analysis |
+| L2 | Recommended | Automatic *delta* detection; the main risk is covered by the approval of new dependencies (`DEP-006`) |
+| L3 | Yes | Automatic *gate* + formal approval (`DEP-009`) |
 
 **Integration into the SDLC.**
 | Phase | Trigger | Responsible | SLA |
@@ -722,8 +727,8 @@ As **Software Architects + AppSec Engineer**, I want to identify and control eme
 | CI/CD | Build / Release | DevOps + AppSec | At each release |
 
 **Useful links.**
-- 🔗 Ch. 04 - Secure Architecture: `/sbd-manual/arquitetura-segura/intro`
-- 🔗 Ch. 07 - Secure CI/CD: `/sbd-manual/cicd-seguro/intro`
+- 🔗 [Ch. 04 - Secure Architecture](/sbd-toe/sbd-manual/arquitetura-segura/intro)
+- 🔗 [Ch. 07 - Secure CI/CD](/sbd-toe/sbd-manual/cicd-seguro/intro)
 
 ---
 
@@ -743,24 +748,24 @@ As **AppSec / DevOps**, I want each *release* of the system to generate an **AI 
 - **Given** an AI model in operational use
   **When** declared in the AI BOM
   **Then** it comes **with an explicit fixed version** (e.g. the model identifier with the version and the *digest*) — no `latest`, no ranges, no dynamic aliases
-- **Given** that an AI *provider* changes the model's major version
+- **Given** that an AI *provider* changes the model's major version, at any level
   **When** the *pinning* is updated
-  **Then** a new *eval suite* runs (Ch. 10 §C5) and the *threat model* is reviewed (Ch. 03 US-11) before the *cutover*
-- **Given** that an AI *provider* is **not** on the approved list
+  **Then** a new *eval suite* runs (Ch. 10 §C5), at L1 a small suite, and the *threat model* is reviewed where it exists (Ch. 03 US-11) before the *cutover* (`DEP-013`)
+- **Given** that an AI *provider* is **not** on the approved list, at L2 or L3
   **When** an attempt is made to use it in production code
-  **Then** the CI *gate* blocks (cross-link Ch. 07 US-19) or requires a formal exception, with the approval authority and TTL of [Policy 05](/sbd-toe/assets/policies/policy-gestao-excecoes) (§6–§7)
+  **Then** the CI *gate* blocks (gates by risk, [07-US-07](/sbd-toe/sbd-manual/cicd-seguro/aplicacao-lifecycle#us-07---gates-por-risco-separação-sinaldecisão)) or requires a formal exception, with the approval authority and TTL of [Policy 05](/sbd-toe/assets/policies/policy-gestao-excecoes) (§6–§7)
 
 **Checklist.**
 - [ ] At L1: declared list, versioned in the repository, of the models, the *providers* and the MCP servers, each with its version (`DEP-011`)
 - [ ] At L2/L3: AI BOM generated per *build* in a standardised format (preference: CycloneDX 1.6 `ml-bom`)
 - [ ] At L2/L3: models, datasets, MCP servers/tools, prompts with *pinned* version + hash + *provider*
-- [ ] List of approved AI *providers* versioned in VCS, with risk classification
+- [ ] At L2/L3: list of approved AI *providers* versioned in VCS, with risk classification (`DEP-014`; recommended at L1)
 - [ ] At L2/L3: each approved *provider* meets the minimum criteria of DEP-014: zero retention for sensitive data where applicable; location of processing in accordance with the GDPR (Art. 44–49); contracted audit; SLA for prior notification of version changes; declared conformity with AI Act Art. 53 (and Art. 55, if the model has systemic risk) when it supplies GPAI
-- [ ] List of *providers* reviewed at the cadence of Policy 39 §8 (annual at L1, half-yearly at L2, quarterly at L3), with a record of the review
+- [ ] List of *providers* reviewed at the cadence of Policy 39 §8 (annual at L1, when the list exists; half-yearly at L2; quarterly at L3), with a record of the review
 - [ ] Applicable contractual clauses recorded per *provider* (cross-link Ch. 14, Policy 33)
 - [ ] At L2/L3: CI *gate* that fails if: (a) the AI BOM was not generated, (b) a component uses `latest`/range, (c) the *provider* is not on the approved list
 - [ ] `DEP-007` triage process extended to incidents in models/datasets/MCP/prompts (`AML.T0010`, `AML.T0019`, `AML.T0109`, `AML.T0110`, LLM03-2025)
-- [ ] *Eval suite* + *threat model* run at each major version change
+- [ ] *Eval suite* run at each major version change, at every level (`DEP-013`), and *threat model* reviewed where it exists
 - [ ] At L2/L3: AI BOM signed like the SBOM to which it is linked (Policy 11 §5.1) and retained for the retention periods of the per-build SBOM (Policy 11 §8.2)
 
 :::
@@ -775,7 +780,7 @@ As **AppSec / DevOps**, I want each *release* of the system to generate an **AI 
 **Proportionality by risk.**
 | Level | Mandatory? | Adjustments |
 |---|---|---|
-| L1 | Yes, when there are AI components | Declared list of models, *providers* and MCP servers, with version, in a free format (`DEP-011`, `DEP-012`); no embedded prompts, *hash* or dataset curation; explicit *pinned* version for models (DEP-013, Policy 39 §8) |
+| L1 | Yes | When there are AI components: declared list of models, *providers* and MCP servers, with version, in a free format (`DEP-011`, `DEP-012`); no embedded prompts, *hash* or dataset curation; explicit *pinned* version for models and a new, small *eval suite* at each major version change (DEP-013, Policy 39 §8) |
 | L2 | Yes | AI BOM in a standard format, signed and retained like the SBOM; approved *providers*; CI *gate* |
 | L3 | Yes | Standard AI BOM, signed and retained like the SBOM, + GRC review of the *providers*; detailed contractual clauses (data retention, audit rights, location); cross-link with the AI Act cross-check |
 
@@ -792,18 +797,18 @@ As **AppSec / DevOps**, I want each *release* of the system to generate an **AI 
 - 🔗 [US-11 — Alerts and SLAs for upstream incidents in AI BOM components](#us-11---alertas-sobre-vulnerabilidades-em-componentes-usados)
 - 🔗 [US-12 — Validation of model and dataset licences](#us-12---validação-automática-de-compatibilidade-de-licenças)
 - 🔗 [Policy 39 — AI BOM and Supply Chain](/sbd-toe/assets/policies/policy-ai-bom-supply-chain)
-- 🔗 [Policy 10 — Dependencies (AI providers annex)](/sbd-toe/assets/policies/policy-dependencias)
+- 🔗 [Policy 10 — Dependencies (AI suppliers annex)](/sbd-toe/assets/policies/policy-dependencias)
 - 🔗 [Policy 11 — SBOM (AI BOM annex)](/sbd-toe/assets/policies/policy-sbom)
-- 🔗 [Ch. 14 — Contracting of AI providers](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle)
+- 🔗 [Ch. 14 — Contracting of AI model suppliers (14-US-21)](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-21)
 - 🔗 [AI Act cross-check](/sbd-toe/cross-check-normativo/ai-act/intro)
 
 ---
 
 ### US-15 - Version pinning and hash integrity {#us-15---pinning-de-versões-e-integridade-por-hash}
 
-A dependency without a fixed version and without a verifiable hash is an open door to silent substitution in the supply chain.  
+A dependency without a fixed version and without a verifiable hash can be substituted without warning in the supply chain.  
 
-**Context.** `DEP-003` requires a versioned *lockfile*, with no `latest`/`*` references or unbounded ranges, and integrity verifiable by hash (`integrity` in npm, `--hash` in pip). No US operationalises this control directly — US-01 addresses approval and US-13 addresses the inventory *delta*, but *pinning* and hash verification were left without a backlog of their own. Without a fixed version, the same manifest resolves different artefacts between builds; without a hash, an artefact tampered with *upstream* (typosquatting, compromised *registry*) goes unnoticed.  
+**Context.** `DEP-003` requires a versioned *lockfile*, with no `latest`/`*` references or unbounded ranges, and integrity verifiable by hash (`integrity` in npm, `--hash` in pip). US-01 addresses approval and US-13 the inventory *delta*; *pinning* and hash verification are operationalised in this story. Without a fixed version, the same manifest resolves different artefacts between builds; without a hash, an artefact tampered with *upstream* (typosquatting, compromised *registry*) goes unnoticed.  
 
 :::userstory
 **Story.**   
@@ -827,10 +832,12 @@ As a **Developer/Lead**, I want to **pin all dependencies to exact versions and 
 
 **Artefacts & evidence.** `package-lock.json`/`poetry.lock`/`Gemfile.lock`/`go.sum` (versioned); *pinning* *linter* report; CI logs with hash verification.  
 
-**Proportionality L1–L3.**  
-| L1 | L2 | L3 |
-|----|----|----|
-| *Lockfile* mandatory, no `latest`/`*`/unbounded ranges, + hash verification | Mandatory *lockfile* + hash verification | *Lockfile* + hash + verified provenance (*attestation*) and blocking *gate* |
+**Proportionality by risk.**
+| Level | Mandatory? | Adjustments |
+|---|---|---|
+| L1 | Yes | *Lockfile*, with no `latest`/`*`/unbounded ranges, + hash verification |
+| L2 | Yes | *Lockfile* + hash verification |
+| L3 | Yes | *Lockfile* + hash + verified provenance (*attestation*) and blocking *gate* |
 
 **Integration into the SDLC.**  
 | Phase | Trigger | Responsible | SLA |
@@ -846,7 +853,7 @@ As a **Developer/Lead**, I want to **pin all dependencies to exact versions and 
 
 Supply chain controls are only auditable when the rule that distinguishes blocking from alerting, the permitted origin and the record of who approved what are written down and versioned.  
 
-**Context.** Three prescriptions of the catalogue were only partially operationalised. `DEP-002` requires a **documented severity policy** that distinguishes findings that block from those that only alert (US-03 applies *gates* but does not require the written policy). `DEP-005` requires an enforced *allowlist* of *registries* **with a controlled and audited fallback to external sources** (US-06 enforces the *allowlist* but does not address the *fallback*). `DEP-006` requires a traceable approval record **with version, hash, owner and date** (US-01 approves but does not fix the fields of the record). They are consolidated because they are all documented governance artefacts that make the existing *gates* auditable.  
+**Context.** Three prescriptions of the catalogue need an operationalisation of their own. `DEP-002` requires a **documented severity policy** that distinguishes findings that block from those that only alert (US-03 applies *gates* but does not require the written policy). `DEP-005` requires an enforced *allowlist* of *registries* **with a controlled and audited fallback to external sources** (US-06 enforces the *allowlist* but does not address the *fallback*). `DEP-006` requires a traceable approval record **with version, hash, owner and date** (US-01 approves but does not fix the fields of the record). They are brought together in this story because they are all documented governance artefacts, which make the existing *gates* auditable.  
 
 :::userstory
 **Story.**   
@@ -873,10 +880,12 @@ As an **AppSec Engineer**, I want to **keep versioned the severity policy, the *
 
 **Artefacts & evidence.** `severity-policy.yaml`; `repo-config.yaml` with *fallback* rule; `dependencies-approval.md` with version/hash/owner/date fields; audited *fallback* logs.  
 
-**Proportionality L1–L3.**  
-| L1 | L2 | L3 |
-|----|----|----|
-| Minimum severity policy documented; recommended *registries*; simple approval | Versioned policy; *allowlist* enforced + audited *fallback*; record with mandatory fields | Same + AppSec/GRC review of the *fallback* and of the record; *fallback* requires formal approval per event |
+**Proportionality by risk.**
+| Level | Mandatory? | Adjustments |
+|---|---|---|
+| L1 | Yes | Minimum severity policy documented; *registries* recommended; simple approval |
+| L2 | Yes | Versioned policy; enforced *allowlist* + audited *fallback*; record with mandatory fields |
+| L3 | Yes | As at L2, plus AppSec/GRC review of the *fallback* and the record; *fallback* requires formal approval per event |
 
 **Integration into the SDLC.**  
 | Phase | Trigger | Responsible | SLA |
@@ -893,7 +902,7 @@ As an **AppSec Engineer**, I want to **keep versioned the severity policy, the *
 
 To migrate an algorithm, the team must first know where it is. The SBOM says that the cryptographic library is present; it does not say which algorithm the application uses, what for, or which external services it depends on.
 
-**Context.** The [`ENC-003`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc) requires, at L1, the cryptographic libraries and services identified, with what is unknown declared; at L2 and L3, the per-component inventory kept with the SBOM as a CBOM ([Policy 11 §12](/sbd-toe/assets/policies/policy-sbom#12-cbom-inventário-criptográfico)). Today's tools generate a good part of that inventory in some languages and almost nothing in others, and they do not see what exists only at *runtime*. For that reason the CBOM declares its boundary and is completed by hand where the tool does not reach.
+**Context.** [`ENC-003`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc) requires, at L1, the cryptographic libraries and services identified, with what is unknown declared; at L2 and L3, the per-component inventory kept with the SBOM as a CBOM ([Policy 11 §12](/sbd-toe/assets/policies/policy-sbom#12-cbom-inventário-criptográfico)). Current tools generate part of that inventory, with coverage that varies widely between languages, and they do not see what exists only at *runtime*. For that reason the CBOM declares its boundary and is completed by hand where the tool does not reach.
 
 :::userstory
 **Story.**
@@ -925,10 +934,12 @@ As **DevOps/SRE**, with the **Developer**, I want each version of the applicatio
 
 **Artefacts & evidence.** List of cryptographic dependencies (L1); `cbom.cdx.json` or equivalent per version, linked to the SBOM (L2/L3); report of the difference between versions (L3).
 
-**Proportionality L1–L3.**
-| L1 | L2 | L3 |
-|----|----|----|
-| Cryptographic libraries and services identified; CBOM recommended | CBOM per version with declared boundary | CBOM generated in the *pipeline*, compared between versions |
+**Proportionality by risk.**
+| Level | Mandatory? | Adjustments |
+|---|---|---|
+| L1 | Yes | Cryptographic libraries and services identified; CBOM recommended |
+| L2 | Yes | CBOM per version with a declared boundary |
+| L3 | Yes | CBOM generated in the *pipeline*, compared between versions |
 
 **Integration into the SDLC.**
 | Phase | Trigger | Responsible | SLA |
@@ -953,15 +964,14 @@ This complements the SCA in the pipeline by:
 **Recommended practice.**
 1. Generate the SBOM at build time and sign it.  
 2. Label per environment in the registry/orchestrator.  
-3. Continuous discovery at runtime (inventory per deploy) and comparison with the SBOM.  
+3. Inventory per deploy: at L1, the SBOM of the artefact deployed in each environment; at L2/L3, continuous discovery at runtime and comparison with the SBOM (Policy 11 §7).  
 4. Correlation of CVEs and alerts when: deployed version affected / active exploit / critical path.  
 5. Automatic opening of an incident/task with an SLA proportional to L1–L3.  
 6. Evidence: SBOM, inventory, alerts, VEX, patching history.
 
 **Integration with Ch. 12 - Monitoring and Operations.**
 
-User stories 10 and 11 are closely related to what is set out in **Ch. 12 - Monitoring and Operations.**, highlighting the critical aspect of monitoring beyond the execution of any build pipeline. It is easy to implement security measures during the build, but, once in production, an application may go a long period of time without returning to the development pipeline, so it is essential to review the SBOM of applications in production periodically, or spontaneously. A new vulnerability being found in an application in production is more serious than during the development process, especially without alarm or periodic detection measures.
-One of the fundamental aspects in **Ch. 12 - Monitoring and Operations.** is precisely that control, defining:
+US-10 and US-11 are closely linked to **Ch. 12 - Monitoring and Operations**, because monitoring has to continue after the build pipeline. An application may stay in production for a long time without returning to the development pipeline, and so the SBOM of applications in production must be reviewed periodically and also on an ad hoc basis, when justified. A new vulnerability found in an application in production is more serious than one found during development, especially when there are no alerts or periodic detection. Ch. 12 deals with this control and defines:
 
 - Events: alert creation/closure, change in exploitability, SLA breach, drift.  
 - Metrics: MTTA, MTTR, affected assets, % active exceptions, *patch latency*.  
@@ -997,22 +1007,22 @@ One of the fundamental aspects in **Ch. 12 - Monitoring and Operations.** is pre
 | Practice | L1 | L2 | L3 |
 |---------|----|----|----|
 | SBOM | Basic per build | Complete per release, signed (Policy 11 §5.1) | Signed + integrity + provenance |
-| Runtime inventory | Recommended | Mandatory | Continuous + *drift* detection |
+| Runtime inventory | Mandatory in the basic form: SBOM of the artefact deployed per environment (Policy 11 §7) | Mandatory + *drift* detection | Continuous + *drift* detection |
 | Cryptographic inventory | Libraries and services identified; CBOM recommended | CBOM per version, declared boundary | CBOM in the *pipeline* + difference reviewed |
 | SCA | Block High/Critical | Block High/Critical | Block Medium+ + active CVE feed |
-| Alerts for deployed CVEs | Manual, with triage within the SLA by severity | Automatic per environment | Automatic + correlation and escalation |
+| Alerts for deployed CVEs | CVE alerting by feed on the inventory, with triage within the SLA by severity | Automatic per environment | Automatic + correlation and escalation |
 | Version pinning | Mandatory (*lockfile* + hash) | Mandatory | Mandatory + provenance validation |
-| Exceptions / VEX | Formal (justification, compensating control, approver and deadline) | Formal + periodic review | Formal + automatic revalidation |
+| Exceptions / VEX | Simple record (owner, justification, deadline ≤ 90 days, approver under Policy 05 §6) | Formal + periodic review | Formal + automatic revalidation |
 | Internal repository | Recommended | Mandatory | Mandatory + signature and *provenance attestation* |
 | Copied libraries | Prohibited (policy) | Periodic audit + CI/CD blocking | CI/CD enforcement + blocking |
 | Audit of copied libs | Documented policy; monthly | Automatic scanner; fortnightly + CI/CD blocking | Automatic scanner; weekly + CI/CD blocking |
-| Licence validation | Manual, ad hoc | Automatic with alert | Automatic with blocking (except formal exceptions) |
-| Bots / patching automation | Optional | Active + *auto-merge* only for *patch*/security with green *gates*, a traceable record and declared in the policy; *minor/major* with human review | Active + *impact analysis*, *canary* and rollback |
+| Licence validation | Manual, ad hoc | Automatic with alert; blocking for licences prohibited by the policy | Automatic with blocking (except formal exceptions) |
+| Bots / patching automation | Recommended (minimum configuration, without *auto-merge*) | Active + *auto-merge* only for *patch*/security with green *gates*, a traceable record and declared in the policy; *minor/major* with human review | Active + *impact analysis*, *canary* and rollback; no *auto-merge* under AP1 (expedited human review of *patch* and security updates); with appetite AP2/AP3, Policy 13 §4 |
 | Integration with Ch. 12 | Optional | Basic SIEM alerts | Full: SOAR, MTTR/MTTA metrics and escalation |
 
 ---
 
-## 🏁 Final recommendations {#-recomendações-finais}
+## Final recommendations {#-recomendações-finais}
 
 - The **SBOM** must be treated as a living document, with signature and verifiable provenance per build and per environment.  
 - **Continuous inventory** in production is essential: it detects *drift* and vulnerabilities in versions actually deployed.  
@@ -1022,7 +1032,7 @@ One of the fundamental aspects in **Ch. 12 - Monitoring and Operations.** is pre
 - **Eliminate manually copied libraries** (US-07) with an **automated periodic audit** (US-09) and blocking in CI/CD for L2–L3.  
 - **Validate licence compatibility** (US-12) against an allowlist, blocking or alerting according to criticality.  
 - **Bots with impact assessment** (US-08):  
-  - PRs for *trivial patches* → *auto-merge*;  
+  - PRs for *trivial patches* → *auto-merge* at L2; at L3 with appetite AP1, expedited human review before the merge (`DEP-008`); with a declared appetite, *patch* and *minor* follow the appetite and *major* always stays in AP1;  
   - PRs with impact → human review, *canary* and staged promotion (especially in L3).  
 - **Integration with Ch. 12** must guarantee full visibility, real-time alerts and operational response metrics (MTTA/MTTR) per severity and environment.
 

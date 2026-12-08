@@ -7,60 +7,26 @@ tags: [proporcionalidade, risco, matriz, controles, L1, L2, L3]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/12-monitorizacao-operacoes/addon/08-matriz-controles-por-risco.md
-  source_sha256: 436df5318df5b381ff615bf7fba76c3c60f016ce9536904b8d3c1439f7869710
-  source_commit: 50f5914ebc90e4135e6678b2278709d5082dd237
-  target_sha256: b0ff0d0eb78891a5fc6f2949c264a6e3b0ca4e0307e9ccec42acba3b9977f708
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
-  glossary_keys: [avaliacao, chapter_role, cycle_iteration, lifecycle_phase, maturity, requirement_runtime, risk_level, traceability]
-  glossary_sha256: 9582a04bbd3949571c2f6f7403eac2f07af5d0a9f857b676a5d71878d224738d
-  translated_at: 2026-09-27T07:06:02Z
-  stamped_at: 2026-09-27T07:06:02Z
+  source_sha256: b805387d7f7650bb26aac0c64ca8cb3df6c838af070948df4c250d0451b47d6e
+  source_commit: ad1e3574412fd938afb218789195a1eb92dce51d
+  target_sha256: 02d16865692d1282e1abea0653a95e32c9eac7d9e28c0966d609958b02845f30
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
+  glossary_keys: [chapter_role, como_fazer, mapping, normative_empirical, piso_limiar, requirement_runtime, risk_level]
+  glossary_sha256: 233298b875795eec790d51979777fd09aad08382fe3f34f7e692af8f19267202
+  translated_at: 2026-12-08T12:55:43Z
+  stamped_at: 2026-12-08T12:55:43Z
   reviewed_by: null
 ---
 
 # Controls Matrix by Risk Level - Monitoring and Operations
 
-This matrix defines the **minimum mandatory monitoring requirements** for applications, according to their risk level (L1 to L3). It serves as the basis for compliance assessment and for the planning of controls throughout the lifecycle.
+The monitoring and operations controls that each application has to meet, depending on its risk level (L1 to L3, according to the model of [Chapter 01](/sbd-toe/sbd-manual/classificacao-aplicacoes/intro)), are in the requirements catalogues, which state, for each requirement, whether it applies at L1, L2 and L3 and with which acceptance criterion:
 
-> ⚠️ This matrix applies to **applications classified according to the risk model of Chapter 1**.
+- the [Monitoring and Operations Requirements Catalogue](./catalogo-requisitos-operacoes) (`OPS-001` to `OPS-017`);
+- the logging and monitoring requirements of the base catalogue (`LOG-*`, [Ch. 02](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#log)).
 
----
+The [Ch. 02 catalogue mapping](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#mapeamento-de-catalogos) lists the remaining catalogues by technical domain. How to apply each control, with what changes from level to level, is set out in the stories of this chapter's [How to Do It](/sbd-toe/sbd-manual/monitorizacao-operacoes/aplicacao-lifecycle).
 
-## 📊 Coverage matrix {#-matriz-de-cobertura}
-
-| Control / Requirement                           |  L1 |  L2 |  L3 |
-| ---------------------------------------------- | :-: | :-: | :-: |
-| Structured and persistent logging              |  ✔️ |  ✔️ |  ✔️ |
-| Critical events defined (login, error, etc.) |  ✔️ |  ✔️ |  ✔️ |
-| Minimum retention in line with Policy 29 (security logs: 90 days L1, 1 year L2, 2 years L3) |  ✔️ |  ✔️ |  ✔️ |
-| Logs sent to a centralised system (SIEM) |     |  ✔️ |  ✔️ |
-| Automatic alerts configured               |     |  ✔️ |  ✔️ |
-| Trigger simulations tested                 |     |  ✔️ |  ✔️ |
-| Correlation between sources                        |     |     |  ✔️ |
-| Behavioural detection / adaptive profiles    |     |     |  ✔️ |
-| Integration with incident response (IRP)     |     |  ✔️ |  ✔️ |
-| MTTD / MTTR metrics monitored          |     |     |  ✔️ |
-| Continuous operational health/readiness signal for critical services |     |  ✔️ |  ✔️ |
-
----
-
-## ✅ Interpretation {#-interpretação}
-
-* ✔️ = mandatory for that level
-* **L1**: local and basic logging for traceability
-* **L2**: centralisation of events, fundamental operational alerts and a continuous health signal for critical services
-* **L3**: contextual detection, correlation, integrated response and full coverage of operational health/readiness signals
-
-> 🥉 This matrix must be cross-referenced with the requirements catalogue (Ch. 2) and the maturity criteria (`addon/achievable-maturity`).
-
----
-
-## 📌 Additional recommendations {#-recomendações-adicionais}
-
-* Applications with external exposure and sensitive data must, even when L1, meet L2 or L3 requirements;
-* Use this matrix as the **basis for review in architecture, design and production readiness**;
-* Include these requirements in the definition of "Done" and in the acceptance criteria of releases.
-
-> 🔒 The matrix works as a reference for minimum control, not as a ceiling on ambition. Mature projects must go further.
+An L1 application with external exposure or sensitive data does not change requirements for that reason: what moves it up is its classification, reviewed through the axes model of Chapter 01. When a regulation applies, a regulatory floor from the [normative cross-check](/sbd-toe/cross-check-normativo/intro) may raise the minimum.

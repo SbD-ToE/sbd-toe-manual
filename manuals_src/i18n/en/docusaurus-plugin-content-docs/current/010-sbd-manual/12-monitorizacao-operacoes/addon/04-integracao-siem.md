@@ -7,23 +7,23 @@ tags: [siem, integração, parsing, dashboards, correlação]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/12-monitorizacao-operacoes/addon/04-integracao-siem.md
-  source_sha256: 9e0507859faa92d892dd29d44855588608060271759c26358e6c54f2d0138824
-  source_commit: 0866ff96fdef02aa75e70c17c9ea0a919e437310
-  target_sha256: f0db58fa6464c9c48242ba0cb6575dca92805e14aaf5bc0b23f0b304f0365980
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
+  source_sha256: ff7c9b5e5c99156f12f30340c6d375eac4893ee7f3e926a2a78db00f8b3122cb
+  source_commit: a644d0dbb11adb8e90a49f47e65c4ed87267e9c6
+  target_sha256: f373ea3a1375b4a88a68ac249f5763e31afd0a71b9438a8c7ac7d33066d9e448
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, layer, requirement_runtime, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 0c3935e8eaee69200f4962bf89d692020345cd0716d8eea334289adccaf0ce65
-  translated_at: 2026-09-26T12:48:56Z
-  stamped_at: 2026-09-26T18:35:40Z
+  translated_at: 2026-12-08T12:47:45Z
+  stamped_at: 2026-12-08T12:47:45Z
   reviewed_by: null
 ---
 
 
 # Integration with Detection Systems (SIEM)
 
-## 🌟 Objective {#-objetivo}
+## Objective {#-objetivo}
 
 Ensure a **reliable, secure and auditable integration** between the event sources (applications, infrastructure, pipelines) and the analysis and correlation system (SIEM), guaranteeing support for effective detection, response and traceability.
 
@@ -125,6 +125,4 @@ It is the chain of **collection, transport, transformation and ingestion** of th
 | `02-logging-centralizado.md`       | Defines the sources and formats of the events        |
 | `06-correlacao-anomalias.md`       | Uses the events for detection and correlation   |
 | `09-ameacas-mitigadas.md`          | Shows how the integration supports response      |
-| `08-matriz-controles-por-risco.md` | Determines whether SIEM integration is mandatory |
-
-> 🧠 The quality of the SIEM integration directly determines the effectiveness of the response and the traceability of the systems.
+| `00-catalogo-requisitos.md` | Determines whether SIEM integration is mandatory (`OPS-004`) |

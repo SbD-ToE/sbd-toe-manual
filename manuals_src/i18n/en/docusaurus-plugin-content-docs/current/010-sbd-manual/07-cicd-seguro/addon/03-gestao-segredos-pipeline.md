@@ -7,24 +7,25 @@ tags: [segredos, cicd, vault, pipelines, segurança, variáveis]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/07-cicd-seguro/addon/03-gestao-segredos-pipeline.md
-  source_sha256: a0bd1a82d2ac56d50a86d2eac4e2cc8a7e7dc3f3f59c28f9d0d837f793633b04
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
-  target_sha256: a01f2febb6cfba5e22f0faacbc17ba9a6700523d4601128ba8bf346e8f51cc6f
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: 056f81fc0221610254c3eefaa182065e249abe5f887f679635bef5554d85ef95
+  source_sha256: 70665acef4c1fba130f09ffa61fc80eb1bd775a3a472a095b6a1559566ef8f68
+  source_commit: 7e2b1ec9109dd2e63c0d02942af5d107d73504b1
+  target_sha256: 60ad90fe103efadfa1766a1ab154b72dc731883002f6dd3f689eb08d0afe87e4
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [framework_source_corpus, risk_level]
   glossary_sha256: 42eae61398e9357269172e245bbe273f76d4133f8a445ea86d8e814265727e23
-  translated_at: 2026-09-26T09:09:13Z
+  translated_at: 2026-12-08T12:46:20Z
+  stamped_at: 2026-12-08T12:46:20Z
   reviewed_by: null
 ---
 
 
 # Secure secrets management and injection
 
-Secrets management in CI/CD pipelines is one of the most critical attack vectors in the development chain. Access tokens, API keys, deploy credentials and other secrets are frequently exposed by accident in variables, logs or versioned files.
+Secrets management in CI/CD pipelines is a relevant attack vector in the development chain. Access tokens, API keys, deploy credentials and other secrets are frequently exposed by accident in variables, logs or versioned files.
 
-This practice defines the mandatory controls to ensure the **confidentiality, minimum scope and controlled injection** of secrets during pipeline execution.
+This practice defines the mandatory controls to ensure the confidentiality, minimum scope and controlled injection of secrets during pipeline execution.
 
 > The confidentiality of secrets must be preserved even in the event of a pipeline failure.
 
@@ -74,7 +75,7 @@ This practice defines the mandatory controls to ensure the **confidentiality, mi
 
 ---
 
-## 📌 Practical examples {#-exemplos-práticos}
+## 📝 Practical examples {#-exemplos-práticos}
 
 - **GitHub Actions**  
   - Use of `secrets.*` with minimum scope and `masked: true` protection;  

@@ -8,16 +8,16 @@ sidebar_label: Review Checklist
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/05-dependencias-sbom-sca/canon/20-checklist-revisao.md
-  source_sha256: 10b02534489e2b5edc96cdf46fc617b43f230699ac4ed8657750dc09078b5c1b
-  source_commit: 69dcc3578b0650f2d999604b2be62f387ef1c78d
-  target_sha256: 7f849c41426998115fc6c6c4b0fa8924b97d56052c5eccb01c78232b06f5a0b9
+  source_sha256: 8c8e4d2f7a9d6d24c189b3f622a3de10fa432d0d344c987b9b6d4b6f153b4aef
+  source_commit: 13d4cd178f2761170783f3feb75619e658a81355
+  target_sha256: 07b7c1962a20c928db079a2b38d5f91f23b00bcc5f19eed84faa9916bf9f398a
   engine: claude-opus-5-5
-  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, chapter_role, cycle_iteration, instrument, lifecycle_phase, maturity, mcp, sbdtoe_sbd, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 1e1c1592af6e9f665439287c1fc5c79a87df1b481e9caa9098e0a46b3fda3929
-  translated_at: 2026-12-06T16:36:34Z
-  stamped_at: 2026-12-06T16:36:34Z
+  translated_at: 2026-12-08T12:45:54Z
+  stamped_at: 2026-12-08T12:45:54Z
   reviewed_by: null
 ---
 
@@ -53,8 +53,8 @@ It serves as a binary, auditable verification instrument of the **practical adop
 | Is there an update policy with an SLA/TTL per CVE severity and an active bot that generates PRs with impact analysis, requiring human intervention for breaking changes? (`DEP-007`/`DEP-008`) | ☐           |
 | Is there traceability between findings, CVEs, exceptions and delivered artefacts (CVE → release)? (`DEP-010`) | ☐           |
 | Are vulnerability exceptions formalised (justification, context of use, deadline, approver, compensation) and expired ones reviewed? | ☐           |
-| Is the inventory boundary (SBOM boundary) defined and documented, with detection of emergent dependencies (unexpected delta) and an approval process? (`DEP-009`) | ☐           |
-| Is there detection of composition drift between the SBOM and the runtime, with an incident opened in the event of divergence (L3)? | ☐           |
+| Is the inventory boundary (SBOM boundary) defined and documented, with detection of emergent dependencies (unexpected delta) and an approval process? (L3; `DEP-009`) | ☐           |
+| Is there detection of composition drift between the SBOM and the runtime, with an incident opened in the event of divergence (L2/L3; Policy 11 §7)? | ☐           |
 | Do systems with AI/ML components have an inventory of AI dependencies (models, datasets, MCP servers/tools, prompts) and an AI BOM per build (CycloneDX 1.6 `ml-bom`) linked to the SBOM, or, at L1, a declared list of models, providers and MCP servers with version? (`DEP-011`/`DEP-012`) | ☐           |
 | Do the AI models have a pinned version (no `latest`/aliases), appear on a list of approved providers with a risk classification, and does a major version change trigger a new eval suite and a review of the threat model? (`DEP-013`/`DEP-014`) | ☐           |
 | Are the practices documented and traceable in the repository or pipeline? | ☐           |
@@ -67,7 +67,7 @@ It serves as a binary, auditable verification instrument of the **practical adop
 * The results can be tracked per commit, per release or per artefact.
 * Each item must be validated with **objective evidence** (e.g. `.sbom.json` files, reports, PR comments, issues).
 
-> ⚠️ In the event of a negative answer, an approved formal exception must exist and be documented according to the chapter's exception model.
+> ⚠️ In the event of a negative answer on an item that the application's level requires, an approved formal exception must exist and be documented according to the chapter's exception model.
 
 ---
 

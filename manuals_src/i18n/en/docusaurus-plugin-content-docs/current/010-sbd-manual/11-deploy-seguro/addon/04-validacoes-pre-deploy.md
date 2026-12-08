@@ -6,24 +6,24 @@ tags: [tipo:anexo, grupo:execucao, tema:validacao, pre-deploy, segurança]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/11-deploy-seguro/addon/04-validacoes-pre-deploy.md
-  source_sha256: 1bc4914a0379324e1f03eb84eaa80bd0cf9c25f91f8e65d65f04d39e2714f4d5
-  source_commit: 5c1e6ce0b18b152b962eda73d12db974f911df6e
-  target_sha256: 9cf41c50a93372755979ca692a81d3be5429dd0f43631ba8edf8b6213ca1bcc2
-  engine: claude-fable-5-2
-  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  source_sha256: c1e7ff91a5d233f77e0863adeecb88d6177af2872c554634aa29b9576e417747
+  source_commit: a2de38796b67661f6be927d90b10c956dfcd1227
+  target_sha256: f10798a6d1a43a736bb15f9c5b8b0d16d4c6987a7d87542fa05d35412120287e
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [practitioner_manual, risk_level, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 05aa589a4e1d2704d35700a445818a973c1b7600c43a90183e47eb88d1f476ed
-  translated_at: 2026-12-06T11:30:38Z
-  stamped_at: 2026-12-06T11:30:38Z
+  translated_at: 2026-12-08T12:47:32Z
+  stamped_at: 2026-12-08T12:47:32Z
   reviewed_by: null
 ---
 
 # Security Validations before Deployment
 
-This document defines the **technical and security validations that are mandatory before the approval of a deployment**, based on the application's risk, the criticality of the release and the execution context.
+This document defines the technical and security validations that are mandatory before the approval of a deployment, based on the application's risk, the criticality of the release and the execution context.
 
-It applies to **QA, staging and production** environments, and must be incorporated as a *gate* in the pipeline or validated manually in organisations with less automation.
+It applies to QA, staging and production environments, and must be incorporated as a *gate* in the pipeline or validated manually in organisations with less automation.
 
 ---
 
@@ -46,9 +46,9 @@ It applies to **QA, staging and production** environments, and must be incorpora
 |----------------|--------------------------------------------------------------|
 | **L1 (low)** | Findings above the threshold of the gate that detected them (high or critical in SAST, SCA and IaC; critical in images) OR no SBOM OR tests fail |
 | **L2 (medium)** | Open findings ≥ high OR no SBOM OR no rollback defined |
-| **L3 (high)**| No AppSec review OR no dynamic tests OR no validated rollback plan |
+| **L3 (high)**| Open findings ≥ medium in any *gate* (SAST, SCA, IaC, images) OR no AppSec review OR no dynamic tests OR no validated rollback plan |
 
-> 🔎 These gates must be parameterised in the pipeline or included in the manual validation checklist.
+These gates must be parameterised in the pipeline or included in the manual validation checklist.
 
 ---
 
@@ -91,4 +91,4 @@ It applies to **QA, staging and production** environments, and must be incorpora
 - [ ] The release was approved by a qualified reviewer
 - [ ] Cards/tasks were created for pending findings (if applicable)
 
-> 👍 These criteria must be **binary, verifiable and traceable**.
+These criteria must be binary, verifiable and traceable.

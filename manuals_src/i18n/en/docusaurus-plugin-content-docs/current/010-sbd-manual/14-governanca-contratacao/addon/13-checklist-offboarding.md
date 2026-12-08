@@ -6,16 +6,16 @@ tags: [governanca, contractors, offboarding, rescisao, seguranca, auditoria]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/14-governanca-contratacao/addon/13-checklist-offboarding.md
-  source_sha256: af3cfe45f4752aa63bf79f4271214deb7cfe0973a054f375e7c63355ae17b1e4
-  source_commit: 036d74010f423f247be988e4a417375c74edb9d9
-  target_sha256: b6b211abaec6da5d0a90413ad53deb416f62f09d724e3c8de933cfe75704a4b8
+  source_sha256: 5588ac339a9b5c65cd981b472c24e2f7aa778ab526c559e562e200c816877c41
+  source_commit: 6897d2f454a299174ff80e5de277486f63fbd0da
+  target_sha256: b4169c22f43787ef9a3857e399dcd98f930da04627fd5eb744b35931ccae9856
   engine: claude-opus-5-5
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: 740bf440657434f2680e8b3e2e5b7f069a9b07bceba4d9fc3fab698ab88c4a2f
-  glossary_keys: [cycle_iteration, framework_source_corpus, mirror_osf, practitioner_manual, role_tech_lead, validation_evaluation, verificacao_check, verification_taxonomy]
-  glossary_sha256: 61461bcc9bf3491e7ba4723a058e2f416e19ce1a2ec6d9bee6926491062f1e7e
-  translated_at: 2026-09-27T07:54:01Z
-  stamped_at: 2026-09-27T07:54:01Z
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
+  glossary_keys: [cycle_iteration, framework_source_corpus, mirror_osf, practitioner_manual, role_juridico, role_tech_lead, validation_evaluation, verificacao_check, verification_taxonomy]
+  glossary_sha256: e26a7af8b34b941581c663625054ac592d5a1be132de1b532ed724b408616de3
+  translated_at: 2026-12-08T12:48:26Z
+  stamped_at: 2026-12-08T12:48:26Z
   reviewed_by: null
 ---
 
@@ -30,12 +30,7 @@ translation:
 
 ## 📖 Objective {#-objetivo}
 
-Formalise and execute a **secure offboarding** process for:
-- Contractors whose contract ends
-- Critical suppliers that are terminated
-- Team members (internal or external) who leave the organisation
-
-**Benefit:** Complete revocation of access, recovery of assets, DORA/NIS2 compliance
+This checklist formalises the secure offboarding of contractors whose contract ends, of critical suppliers whose contract is terminated and of team members, internal or external, who leave the organisation. It ensures the complete revocation of access and the recovery of assets, and leaves the evidence that DORA and NIS2 ask for.
 
 ---
 
@@ -71,7 +66,7 @@ T+7 dias: Auditoria
 
 ---
 
-## 📋 PRE-OFFBOARDING (T-14 to T-1) {#-pré-offboarding-t-14-a-t-1}
+## 📋 Pre-offboarding (T-14 to T-1) {#-pré-offboarding-t-14-a-t-1}
 
 ### 1. Initial Notification and Planning {#1-notificação-inicial-e-planning}
 
@@ -88,12 +83,12 @@ T+7 dias: Auditoria
 
 | Item | Owner | Executed | Verified | Notes |
 |------|-------|-----------|-----------|-------|
-| **Identify all the contractor's repositories/data** | Tech Lead | [ ] | [ ] | List Git repos, Jira boards, OneDrive shares |
+| **Identify all the contractor's repositories/data** | Tech Lead | [ ] | [ ] | List Git repositories, issue boards and shared folders |
 | **Last commit identified** | DevOps | [ ] | [ ] | Date, SHA, content |
 | **Full backup of private repositories** | DevOps | [ ] | [ ] | E.g.: `git clone --mirror` |
 | **Backup of developed source code** | DevOps | [ ] | [ ] | Zip archive, versioned with a timestamp |
 | **Backup of created documentation** | Tech Lead | [ ] | [ ] | Wikis, README, specs, design docs |
-| **Backup of important communication** | HR | [ ] | [ ] | Critical emails, Slack messages (if compliance requires it) |
+| **Backup of important communication** | HR | [ ] | [ ] | Critical emails and chat messages (if compliance requires it) |
 | **Archive in secure storage** | DevOps | [ ] | [ ] | Retention: 5 years (Policy 33 §8), restricted access |
 
 **Storage:**
@@ -118,11 +113,11 @@ Location: /archive/offboarded/{contractor-name}/{date}/
 
 ---
 
-## 🔐 OFFBOARDING EXECUTION (T+0 END DATE) {#-offboarding-execution-t0-data-de-término}
+## 🔐 Offboarding execution (T+0, end date) {#-offboarding-execution-t0-data-de-término}
 
-### 4. Revocation of Technical Access (on the same day as T+0) {#4-revogação-de-acesso-técnico-24h-após-t0}
+### 4. Revocation of Technical Access (on the same day as T+0) {#4-revogação-de-acesso-técnico-no-próprio-dia-de-t0}
 
-**Timeline:** Start revocation between T+0 (end of the working day) and T+1 (morning)
+**Timeline:** revocation at T+0, at the end of the working day; verification by T+1 (morning).
 
 #### 4.1 Git & CI/CD Access {#41-git--cicd-access}
 
@@ -179,7 +174,7 @@ git clone https://github.com/[org]/[private-repo]
 | **Revoke PostgreSQL roles** | DBA | `DROP ROLE contractor_name` | [ ] | psql connection rejected |
 | **Revoke MySQL users** | DBA | `DROP USER 'contractor'@'%'` | [ ] | MySQL login fails |
 | **Revoke MongoDB auth** | DBA | Remove user from database | [ ] | MongoDB auth fails |
-| **Revoke S3/Storage access** | DevOps | Remove IAM policy, delete credentials | [ ] | AWS S3 upload/download fails |
+| **Revoke S3/storage access** | DevOps | Remove IAM policy, delete credentials | [ ] | AWS S3 upload/download fails |
 | **Revoke Vault access** | DevOps | Remove AppRole, invalidate token | [ ] | Vault `auth` fails |
 
 ---
@@ -245,7 +240,7 @@ git clone https://github.com/[org]/[private-repo]
 
 ---
 
-## 📋 POST-OFFBOARDING (T+1 to T+7) {#-pós-offboarding-t1-a-t7}
+## 📋 Post-offboarding (T+1 to T+7) {#-pós-offboarding-t1-a-t7}
 
 ### 7. Verification of Completion {#7-verificação-de-conclusão}
 
@@ -268,10 +263,10 @@ Contractor: ________________
 Data de Término: ________________
 Data de Offboarding Completado: ________________
 
-Confirmamos que o seguinte foi completado:
+Confirma-se que foi concluído o seguinte:
   ✓ Acesso técnico revogado (Git, Cloud, VPN, Email, Jira, Slack)
   ✓ Ativos físicos recuperados (laptop, badge, chaves)
-  ✓ Secrets rotacionados (API keys, DB passwords, etc.)
+  ✓ Rotação de segredos feita (API keys, passwords de BD, etc.)
   ✓ Backup de dados arquivado
   ✓ Confidentiality agreement assinado e reforçado
   ✓ Nenhum acesso residual identificado
@@ -300,7 +295,7 @@ Contacto para follow-up: _________________
 |--------|---------|----------|-------|
 | **Security** | How were the security policies? Clear? An impediment? | [_____] | [ ] Feedback for training |
 | **Incidents** | Any security incident/error during the project? | [_____] | [ ] Incident ticket if so |
-| **Access Control** | Was access appropriate? Did you have excessive permissions? | [_____] | [ ] Adjustment for the next one |
+| **Access Control** | Was the access appropriate? Were there excessive permissions? | [_____] | [ ] Adjustment for the next one |
 | **Tooling** | Were the security tools intuitive? | [_____] | [ ] Tool review if feedback is negative |
 | **Training** | Was the onboarding training sufficient? | [_____] | [ ] Track iterated if there are gaps |
 | **Recommendations** | Recommendations for improvement? | [_____] | [ ] Backlog item created |
@@ -311,7 +306,7 @@ Contacto para follow-up: _________________
 
 ### 9. Log Audit (T+3 to T+7) {#9-auditoria-de-logs-t3-a-t7}
 
-**AppSec Engineer review:**
+**Review by the AppSec Engineer:**
 
 | Verification | Query | Expected result | Status |
 |-------------|-------|-------------------|--------|
@@ -325,7 +320,7 @@ Contacto para follow-up: _________________
 
 **If an anomaly is found:**
 - [ ] Alert the CISO immediately
-- [ ] Start an incident investigation
+- [ ] Open the incident investigation
 - [ ] Review residual access logs
 - [ ] Escalation to Legal if necessary
 
@@ -352,19 +347,19 @@ Archive Location: /compliance/offboarding/{contractor-name}/{date}/
 
 ---
 
-## ⚠️ Red Flags & Escalation {#️-red-flags--escalation}
+## ⚠️ Warning signs and escalation {#️-red-flags--escalation}
 
-If any of the following occurs, **ESCALATE IMMEDIATELY**:
+Any of the following situations is escalated immediately:
 
-| Red Flag | Action | Owner |
+| Warning sign | Action | Owner |
 |----------|------|-------|
-| **Contractor tries to log in after T+0** | Escalate CISO, investigate login attempt | Security Monitoring |
-| **Data missing from the backup** | Investigate theft/deletion, forensics | DevOps + CISO |
-| **Secrets were not rotated in time** | Rotate NOW, investigate why | AppSec + DevOps |
-| **"Missing" equipment** | Escalate HR + Legal, possibly theft | Facilities + HR |
-| **Contractor has not returned equipment** | Legal letter, escalate to management | HR + Legal |
-| **Suspicious behaviour in the logs** | Full forensics, preserve evidence | AppSec + CISO |
-| **Contractor on a sanctions list (after leaving)** | Legal + CISO, compliance check | Compliance + Legal |
+| **Contractor tries to log in after T+0** | Escalate to the CISO and investigate the attempt | Security Monitoring |
+| **Data missing from the backup** | Investigate theft or deletion, with forensic analysis | DevOps + CISO |
+| **Secret rotation not done in time** | Rotate immediately and investigate the cause | AppSec + DevOps |
+| **"Missing" equipment** | Escalate to HR and Legal (possible theft) | Facilities + HR |
+| **Contractor has not returned equipment** | Letter from Legal and escalation to management | HR + Legal |
+| **Suspicious behaviour in the logs** | Full forensic analysis, with preservation of evidence | AppSec + CISO |
+| **Contractor on a sanctions list (after leaving)** | Legal and CISO, compliance check | Compliance + Legal |
 
 ---
 
@@ -373,7 +368,7 @@ If any of the following occurs, **ESCALATE IMMEDIATELY**:
 ### A. Immediate Termination (for Cause) {#a-rescisão-imediata-por-causa}
 
 ```
-Diferença: Sem avisos, revogação no mesmo dia
+Diferença: Sem avisos, revogação imediata, prioritária antes de qualquer outro procedimento (Política 33 §7.2)
 
 [ ] Security incident confirmado
 [ ] Violação de política de segurança
@@ -413,16 +408,16 @@ Automático após data pré-definida
 
 ---
 
-## 🏁 Success Criteria {#-success-criteria}
+## Completion criteria {#-success-criteria}
 
-Offboarding is considered **COMPLETE** when:
+Offboarding is complete when:
 
 - ✅ All technical access revoked (0 residual access)
 - ✅ All physical assets recovered
-- ✅ Secrets rotated
+- ✅ Secret rotation done
 - ✅ Backup archived with confirmed integrity
 - ✅ Sign-off form signed by 4+ parties
-- ✅ Log audit shows no post-termination activity
+- ✅ The log audit shows no post-termination activity
 - ✅ Confidentiality obligations reinforced
 - ✅ Complete archive in compliance storage (5 years)
 
@@ -434,7 +429,7 @@ Offboarding is considered **COMPLETE** when:
 - [Offboarding - US-17](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-17---offboarding-seguro-de-contractors-e-rescisão-de-fornecedores)
 - [Post-Project Feedback - US-20](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-20---feedback-pós-projeto-e-rating-de-contractors)
 - [Validation Template](./template-validacao-contractors)
-- [Post-Termination Confidentiality Policy] (internal link)
+- Post-termination confidentiality obligations: confidentiality clause of the contract ([Policy 33 §4.1](/sbd-toe/assets/policies/policy-contratacao-segura#41-cláusulas-universais-todos-os-níveis))
 
 ---
 

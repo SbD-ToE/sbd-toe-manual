@@ -7,16 +7,16 @@ sidebar_position: 1
 translation:
   source_locale: pt
   source_path: 002-cross-check-normativo/dora/01-intro.md
-  source_sha256: afdf41ee684f6b166fac67f528c81107c7360645850233753090990539538acb
-  source_commit: f2e7be9ecdd9179e9770d80bc6363f7da7f1d9aa
-  target_sha256: 8287fa5337c8dd7ce8e052a37cd3569affa446ffea71ee2243957fce6b1e382f
+  source_sha256: e0294d345cc822484db3fc82fb19f5ed7660351b19854c188347ddc7e8502bcc
+  source_commit: e3f4c09a936478942dae5016870d3b556dbde0b4
+  target_sha256: 56d10cfb468d8cfec3d0fd23324be89db643c01c6185cf96aa0b99ef1bd99947
   engine: claude-opus-5-5
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, avaliacao, chapter_role, cycle_iteration, dora_digital_operational_resilience, dora_financial_entity, dora_ict_risk, dora_ict_rmf, dora_ict_tpp, dora_major_ict_incident, dora_register_of_information, eu_management_body, gap_family, lifecycle_phase, mapping, maturity, mcp_reading_programa, normative_empirical, piso_limiar, piso_relacao, practitioner_manual, programme_line, provenance, requirement_runtime, role_tech_lead, sbdtoe_sbd, slug_threat_modeling, traceability, validation_evaluation]
   glossary_sha256: 37a767a0aaf3e6e727307302a88a116b162e46089f41049d18578083946eea4f
-  translated_at: 2026-09-28T09:11:47Z
-  stamped_at: 2026-09-28T09:11:47Z
+  translated_at: 2026-12-08T12:44:07Z
+  stamped_at: 2026-12-08T12:44:07Z
   reviewed_by: null
 ---
 
@@ -134,7 +134,7 @@ It requires an end-to-end process: detection, recording, classification, formal 
 - **[Ch. 12](/sbd-toe/sbd-manual/monitorizacao-operacoes/intro):** Incident detection and response processes
 - **[Ch. 14](/sbd-toe/sbd-manual/governanca-contratacao/intro):** Reporting and escalation responsibilities
 
-**Coverage, declared gap and out of scope:** The P1–P4 scale (Policy 31) defines internal severity, but not DORA incident classification (Delegated Regulation (EU) 2024/1772) nor DORA-specific templates: those come from the DORA context and Policy 32. The incident record collects the impact data (Policy 32 §4.3). In the DORA context, the incident management process is mandatory at any level (CTX-DORA-P01); incidents are classified using the criteria of Article 18(1) and the thresholds of Delegated Regulation (EU) 2024/1772, with a monthly assessment of recurring incidents (CTX-DORA-R02), and significant cyber threats are recorded (CTX-DORA-R03). Deadlines and content follow Policy 32 §6 and §6.1, with the templates of Implementing Regulation (EU) 2025/302. The relationship with the authority (channels, submission, procedures) stays out of scope. Reporting of major ICT-related incidents to the management body (Article 17(3)(e)) is a declared gap.
+**Coverage, declared gap and out of scope:** The P1–P4 scale (Policy 31) defines internal severity, but not DORA incident classification (Delegated Regulation (EU) 2024/1772) nor DORA-specific templates: those come from the DORA context and Policy 32. The incident record collects the impact data (Policy 32 §4.3). In the DORA context, the incident management process is mandatory at any level (CTX-DORA-P01); incidents are classified using the criteria of Article 18(1) and the thresholds of Delegated Regulation (EU) 2024/1772, with a monthly assessment of recurring incidents (CTX-DORA-R02), and significant cyber threats are recorded (CTX-DORA-R03). Deadlines and content follow Policy 32 §6 and §6.1, with the templates of Implementing Regulation (EU) 2025/302. The relationship with the authority (channels, submission, procedures) stays out of scope. Communicating major ICT-related incidents to the relevant senior management and to the management body (Article 17(3)(e)) is a declared gap.
 
 ---
 

@@ -7,16 +7,16 @@ sidebar_position: 12
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/12-monitorizacao-operacoes/addon/12-epss-kev-priorizacao.md
-  source_sha256: e4b719230fd49448bb4c39bf192728148eb9f2a82737b971c2ceeeb35b9d11cc
-  source_commit: 7374046ddbdd39c675f87192be9d72abc31356ae
-  target_sha256: 6939f453f1ea14351bfc30afbc188171697e3962e6e4899fe416dc54a1a0f646
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
+  source_sha256: 1db00d755419d8d0c64c5813f4c884bc2a897e9a6d1d0b818498f996a26f977c
+  source_commit: 7c7544c0f600e448b93eed7204f4a4e11a2a8ee5
+  target_sha256: 4bf186cdae7ab1a20e51620e17e7e04af91c41edf6ebd8ae926206c0f3ee8ad4
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [cra_pde, discipline, framework_source_corpus, layer, mcp_reading_programa, piso_limiar, piso_relacao, programme_line, regra_de_fecho]
   glossary_sha256: 58484546e2fdac49a108e4585f2f09e6ecac4a9df61823280a64cd9dd0dab792
-  translated_at: 2026-09-27T00:04:44Z
-  stamped_at: 2026-09-27T00:04:44Z
+  translated_at: 2026-12-08T12:47:51Z
+  stamped_at: 2026-12-08T12:47:51Z
   reviewed_by: null
 ---
 
@@ -35,7 +35,7 @@ This addon integrates two sources that add that missing dimension:
 
 EPSS and KEV come in as a **prioritisation layer on top of CVSS**, not as a replacement. The patching SLAs by severity defined in the programme remain as the **mandatory floor**: EPSS and KEV may **bring forward** the remediation of an item, never **postpone it** beyond the deadline that its severity already imposes.
 
-Applicability: **L2 and L3**. L1 systems keep prioritisation by severity; the EPSS/KEV layer is recommended where the volume of vulnerabilities exceeds the capacity for immediate remediation and requires careful ordering.
+Applicability: **KEV** applies at every level, because an indication of active exploitation turns the level's deadline into a ceiling ([Policy 19 §4.3](/sbd-toe/assets/policies/policy-estrategia-testes#43-slas-de-triagem-e-resolução)), and consulting a public catalogue is feasible at L1. **EPSS** applies at L2 and L3; at L1 it is recommended where the volume of vulnerabilities exceeds the capacity for immediate remediation and requires careful ordering.
 
 > This integration follows the principle of **anchored reference**: EPSS and KEV are instruments for ordering risk, not an authority that overrides CVSS, the contractual SLA or the formal risk acceptance decision. Neither of the two converts severity into priority automatically.
 

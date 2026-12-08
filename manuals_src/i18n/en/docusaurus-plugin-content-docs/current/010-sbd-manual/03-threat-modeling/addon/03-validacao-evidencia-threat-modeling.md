@@ -6,27 +6,22 @@ tags: [threat-modeling, validacao, evidencia, decisao]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/03-threat-modeling/addon/03-validacao-evidencia-threat-modeling.md
-  source_sha256: 3377b7642849840d4f077ba05f9c0d6a9f4c1bce3a4af86045cd32d03ba18eb8
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
-  target_sha256: cf3bce9d0ea472970827106278c6c6592845ffa77cbe4b78abac09bca7e18555
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
+  source_sha256: b3fae11b9b96616ec75bc822db2c4ca9332ddc5da5ff1aac7c10f55eafc98199
+  source_commit: e69edcf81cd074f557eeaaf85eae2d925bdbc058
+  target_sha256: e86d05d267b32ee5c6eb1d3a70716b5e10ebda2e5e19ea1455e6f27e3224b450
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, chapter_role, risk_level, role_tech_lead, threat, validation_evaluation]
   glossary_sha256: 2c86ba03a9e956247082f8844d8d6ef0b935a07ddc45929c43922f00572f30ae
-  translated_at: 2026-09-25T20:16:58Z
-  stamped_at: 2026-09-26T18:33:18Z
+  translated_at: 2026-12-08T12:45:21Z
+  stamped_at: 2026-12-08T12:45:21Z
   reviewed_by: null
 ---
 
 # Validation and Evidence in Threat Modelling
 
-A threat model is only operationally valid when:
-- it has been explicitly validated;
-- it has an identified person responsible for it;
-- it produces verifiable evidence.
-
-Without these elements, Threat Modelling remains an exploratory activity, not a security control.
+A threat model is only operationally valid when it has been explicitly validated, has an identified owner and produces verifiable evidence. Without these elements, Threat Modelling remains an exploratory activity and does not work as a security control.
 
 ---
 
@@ -47,11 +42,11 @@ A Threat Model is considered accepted when, at a minimum:
 - the system context is clearly defined;
 - the analysed architecture is identified and versioned;
 - the main threats have been identified and classified;
-- each threat has an associated decision:
+- each threat has an associated disposition, using the vocabulary of `THR-004`:
   - mitigated,
   - accepted,
   - transferred,
-  - or rejected with justification.
+  - or excluded (out of scope) with justification.
 
 ---
 

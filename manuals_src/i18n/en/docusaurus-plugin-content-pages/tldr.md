@@ -6,16 +6,16 @@ sidebar_position: 0
 translation:
   source_locale: pt
   source_path: tldr.md
-  source_sha256: 21e85cfa0cb4e03231caad9dbc94ecd3c88c01d73736b567e80a65d98024682e
-  source_commit: 45a73cea738c88707d07cd50686f305df9d7ee97
-  target_sha256: 8e9786a9c129230c50d69f8ca61d4b2f2077b1f867a62dac2baaef77c7106df5
+  source_sha256: ebddc50c2017298b5210d12c453e8e1d0e634ee825e732e6e3c1de7f99e1b200
+  source_commit: daac2a5b849b0a9226a946db919c63adda7cd843
+  target_sha256: 85705f7dd53fc03daaaadd3ad7565ffc0f720bc933def41ce4c79bb18537bd92
   engine: claude-opus-5-5
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, capacitacao, chapter_role, cycle_iteration, framework_source_corpus, layer, lifecycle_phase, mapping, maturity, normative_empirical, practitioner_manual, prescriptive, provenance, requirement_runtime, sbdtoe_sbd, slug_threat_modeling, traceability, transversal, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 0fe84ff204f92cbc7852b8ec1d4047b338f68cc162437696df902d0fc27e238e
-  translated_at: 2026-09-28T09:12:31Z
-  stamped_at: 2026-09-28T09:12:31Z
+  translated_at: 2026-12-08T12:50:08Z
+  stamped_at: 2026-12-08T12:50:08Z
   reviewed_by: null
 ---
 
@@ -128,7 +128,6 @@ SbD-ToE works as:
 - Evidence: diagrams, ADRs, control of secrets and flows.
 
 🔗 [Chapter introduction](/sbd-toe/sbd-manual/arquitetura-segura/intro)  
-🔗 [Threats mitigated](/sbd-toe/sbd-manual/arquitetura-segura/canon/ameacas-mitigadas)  
 
 ---
 
@@ -179,7 +178,6 @@ SbD-ToE works as:
 - Evidence: signature, SBOM, publication logs, security scans.
 
 🔗 [Chapter introduction](/sbd-toe/sbd-manual/containers-imagens/intro)  
-🔗 [Threats mitigated](/sbd-toe/sbd-manual/containers-imagens/canon/ameacas-mitigadas)  
 
 ---
 

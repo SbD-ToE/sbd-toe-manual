@@ -8,16 +8,16 @@ sidebar_position: 13
 translation:
   source_locale: pt
   source_path: 020-assets/policies/13_policy-atualizacao-automatica.md
-  source_sha256: 0e1e06a9c4eaa5a719b86d79b4eab2c345e154fda74afdf3395570ba75d80e21
-  source_commit: 1859b923f6fcd88feceb1d91d9e3b07fed66d6e5
-  target_sha256: dcebf26c55f0bca351ad31698c0dc8e8b7d963927aec602cf9a350d2211550e3
+  source_sha256: 3fd5f3767685fb6af17fbdbdf087b2d51db758bb3f0e4383f9237c3d4cddb350
+  source_commit: 37adfc9828a049bef2ed6ba6c3da02d82adfacb3
+  target_sha256: 324b3b270771154df792413b0b728ff9e9a3970190c3236a5035eb9a7e4f16fe
   engine: claude-opus-5-5
-  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [framework_source_corpus, mirror_osf, practitioner_manual, requirement_runtime, role_tech_lead, sbdtoe_sbd, verificacao_check, verification_taxonomy]
   glossary_sha256: e5a57e5832a474f39f6016e5861f6232a196e12ce2c7391f13b0de246fd9db11
-  translated_at: 2026-12-07T11:28:01Z
-  stamped_at: 2026-12-07T11:28:01Z
+  translated_at: 2026-12-08T12:48:51Z
+  stamped_at: 2026-12-08T12:48:51Z
   reviewed_by: null
 ---
 
@@ -27,7 +27,7 @@ translation:
 
 This policy defines the requirements for the **controlled operation of automatic dependency update bots** in software repositories classified as L2 or L3.
 
-Outdated dependencies accumulate vulnerabilities and drift from the approved secure state. Systematic manual updating is inefficient and prone to omissions. Automation tools such as Renovate or Dependabot make it possible to detect and propose updates continuously - but, without clear governance criteria, they can introduce breaking changes without adequate human review or, conversely, create noise that leads to the bots being deactivated out of operational frustration.
+Outdated dependencies accumulate vulnerabilities and drift from the approved secure state. Systematic manual updating is inefficient and prone to omissions. Automation tools such as Renovate or Dependabot make it possible to detect and propose updates continuously. Without clear governance criteria, however, they can introduce incompatible changes without adequate human review or, at the opposite extreme, generate so much noise that teams end up deactivating the bots.
 
 The objective of this policy is to ensure that:
 
@@ -50,19 +50,20 @@ The objective of this policy is to ensure that:
 
 ## 3. Accepted tools {#3-ferramentas-aceites}
 
-The organisation accepts the following tools for dependency update automation:
+The organisation accepts any dependency update bot (for example, Renovate or Dependabot) that meets these criteria:
 
-| Tool | Supported ecosystems | Notes |
-|---|---|---|
-| **Renovate** | npm, pip, Maven, Go, Docker, Terraform, Helm, etc. | Preferred; greater configuration granularity |
-| **Dependabot** | npm, pip, Maven, Go, Docker, GitHub Actions, etc. | Accepted; native integration with GitHub |
-| Equivalent alternatives | Variable | Must support impact analysis, grouping and auto-merge configuration |
+| Criterion | What is required |
+|---|---|
+| Ecosystem coverage | Supports the package managers and formats used by the application (libraries, base images, IaC modules, pipeline actions) |
+| *Impact analysis* | Indicates the type of change (*patch*, *minor*, *major*) of each update |
+| Grouping | Allows related updates to be grouped into a single PR |
+| *Auto-merge* configuration | Allows *auto-merge* to be limited by type of change and by dependency, in accordance with §4 |
 
 ---
 
 ## 4. Auto-merge criteria {#4-critérios-de-auto-merge}
 
-Automatic auto-merge of update PRs is only permitted at the levels and for the update types declared in section 4.1, when **all** of the following criteria are met and each automatic merge is recorded traceably (PR, previous and new version, gate results):
+Automatic auto-merge of update PRs is only permitted at the levels and for the update types declared in section 4.1, when all of the following criteria are met and each automatic merge is recorded traceably (PR, previous and new version, gate results):
 
 | Criterion | Requirement |
 |---|---|
@@ -70,7 +71,7 @@ Automatic auto-merge of update PRs is only permitted at the levels and for the u
 | Impact analysis | The bot confirms: no change to the public API, no semver major, no breaking change flags in the release notes |
 | CI pipeline | All mandatory jobs and gates pass (tests, SAST, SCA, linters) |
 | Security gates | No new CVE introduced by the update |
-| Licence | Licence of the new version identical or equivalent to the previous one; no new licence added that is not on the whitelist |
+| Licence | Licence of the new version identical or equivalent to the previous one; no new licence that is not on the list of approved licences |
 
 :::warning
 Minor and major updates always require human review, at any level, even if CI passes. At L3 there is no auto-merge: patches and *security patches* follow human review (expedited in the case of a CVE), as per section 4.1.
@@ -104,10 +105,10 @@ When the impact analysis determines that the update is not eligible for auto-mer
 
 The PR must not remain open without a response for more than:
 
-| Severity | L2 | L3 |
-|---|---|---|
-| Security patch (CVE) | 48 hours | 24 hours |
-| Minor / Major | 14 days | 7 days |
+| Severity | L1 (if the bot exists) | L2 | L3 |
+|---|---|---|---|
+| Security patch (CVE) | 48 hours | 48 hours | 24 hours |
+| Minor / Major | 14 days | 14 days | 7 days |
 
 Update PRs without a response within the deadline must generate an alert for the Tech Lead and the AppSec Engineer.
 
@@ -121,7 +122,7 @@ The bot configuration (e.g. `renovate.json`, `.github/dependabot.yml`) must incl
 
 - [ ] Grouping of related dependencies into single PRs (e.g. all `@types/*` dependencies grouped)
 - [ ] Defined update window (e.g. Monday to Friday, outside freeze periods)
-- [ ] Maximum number of simultaneously open PRs (recommended: ≤ 5 per repository)
+- [ ] Maximum number of simultaneously open PRs (recommended: ≤ 5 per repository, the Manual's choice)
 - [ ] Automatic labels by type of update (`patch`, `minor`, `major`, `security`)
 - [ ] Explicit auto-merge rules in the configuration file (not assumed by default)
 - [ ] Exclusion of dependencies marked as manually managed
@@ -142,7 +143,7 @@ Automatic updating does not waive SCA analysis:
 
 ---
 
-## 8. Freeze periods and exceptions {#8-freeze-periods-e-exceções}
+## 8. *Freeze* periods and exceptions {#8-freeze-periods-e-exceções}
 
 During release freeze periods (e.g. pre-release, regulated maintenance windows), the bots must:
 
@@ -179,7 +180,7 @@ The following indicators must be monitored to assess the health of the update pr
 
 ## 11. Review and audit of this policy {#11-revisão-e-auditoria-desta-política}
 
-This policy must be **reviewed annually** or after any of the following events:
+This policy must be reviewed annually or after any of the following events:
 
 - Incident caused by an automatic update that introduced a regression or vulnerability
 - Significant change in the capabilities of the automation tools used

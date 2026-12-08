@@ -7,22 +7,23 @@ tags: [correlação, anomalias, eventos, deteção, multi-sistema]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/12-monitorizacao-operacoes/addon/06-correlacao-anomalias.md
-  source_sha256: 9230a89fccf498052abbe471a8c57e749c90da1bc7cdccf389d278ae95adc1cc
-  source_commit: 0866ff96fdef02aa75e70c17c9ea0a919e437310
-  target_sha256: 0ca24a1378f18bd41eaa84c785ca24871f690328b05ebcfdf18b91ce2774de03
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: 58969e2d675e7d50a5a5dfa4be392be5d340a032c3290dc90c7ef1fe2101a3d2
+  source_sha256: 0fd377b5c9300f760e9fc83b420783d6e248c417df8c2c055de23490c5832197
+  source_commit: a644d0dbb11adb8e90a49f47e65c4ed87267e9c6
+  target_sha256: 4e5c9dc8b5cd72d2c032185c805a476b81748a2b716c0109781cbc06c5404588
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [atomic_composite, framework_source_corpus, threat]
   glossary_sha256: 0917066591d22dea423ceca2d7ba774c31433bed2344f53f6c816c6a209b8c5b
-  translated_at: 2026-09-26T12:48:56Z
+  translated_at: 2026-12-08T12:47:47Z
+  stamped_at: 2026-12-08T12:47:47Z
   reviewed_by: null
 ---
 
 
 # Correlation and Anomaly Detection
 
-## 🌟 Objective {#-objetivo}
+## Objective {#-objetivo}
 
 Apply event correlation and anomaly detection techniques to identify behaviour patterns which, although harmless in isolation, may indicate significant risk when analysed together.
 
@@ -115,5 +116,3 @@ Apply event correlation and anomaly detection techniques to identify behaviour p
 * Test with real data, simulated data and old logs
 * Track quality metrics (signal/noise, triage time)
 * Evolve towards scoring, dynamic baseline and assisted detection
-
-> 🌟 Effective correlation reduces false positives and reveals complex patterns that would otherwise go unnoticed.

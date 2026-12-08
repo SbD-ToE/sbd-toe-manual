@@ -6,38 +6,33 @@ tags: [formacao, manual, por capitulo, sbdtoe, referencia cruzada]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/13-formacao-onboarding/addon/06-manual-formação-por-capitulo.md
-  source_sha256: 714543f19a008770d4071e73ad3e6e6deb4241d156fcbbd827e6c8921edaf846
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
-  target_sha256: f4499779008eaa88e9b12c457368cd8f59be2253cf3eea9cee4726c3665b7468
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
+  source_sha256: 3076ff22861de5a02ef2738621deda0b5a2bbb6f8e0ada484e4e69aaee9eeb25
+  source_commit: fe2447ea8fa84456ab35d12f124cbe42d55a1d0a
+  target_sha256: 38f33bc4eda3727f1664c2e0f20509ea9236836582b38e92ce74dc7203f37c7c
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [chapter_role, mapping, maturity, practitioner_manual, risk_level, sbdtoe_sbd, traceability, trilho_formativo, validation_evaluation]
   glossary_sha256: bf4c48591608eff3589229e47913654a7df6688238b8fdc48ef7ed77805984be
-  translated_at: 2026-09-26T11:44:19Z
-  stamped_at: 2026-09-26T18:35:55Z
+  translated_at: 2026-12-08T12:48:03Z
+  stamped_at: 2026-12-08T12:48:03Z
   reviewed_by: null
 ---
 
 
-# Training Manual by Profile
+# SbD-ToE Training Manual by Chapter
 
-## 🌟 Objective {#-objetivo}
+## Objective {#-objetivo}
 
-To organise the training content suggested by the SbD-ToE manual by **technical functional profile**.  
-This document serves as the basis for:
+This page organises the training content suggested by the Manual by technical functional profile, as a basis for practical tracks by role, for structured technical onboarding and for knowledge retention and rotation plans.
 
-- Building **practical tracks by role**
-- **Structured technical onboarding**
-- Plans for **knowledge retention and rotation**
-
-> 📌 Aligned with Chapter 01 - Risk Management, proportional application by risk level must modulate the depth of the content.
+> 📌 In line with Chapter 01 - Application Criticality Classification, proportional application by risk level should modulate the depth of the content.
 
 ---
 
 ## 🧬 Suggested content by role {#-conteúdos-sugeridos-por-função}
 
-### 👤 Dev (Developers) {#-dev-desenvolvedores}
+### 👤 Dev (developers) {#-dev-desenvolvedores}
 
 | Topic                                    | Recommended format                   |
 |-------------------------------------------|----------------------------------------|
@@ -131,8 +126,3 @@ This document serves as the basis for:
 | `01-catalogo-formativo.md`         | Mapping by chapter and format      |
 | `03-programa-champions.md`         | Multipliers in dissemination        |
 | `90-indicadores-metricas.md`       | KPIs by profile and by content         |
-
----
-
-> 🎯 Training by profile is the practical basis of the proportional application of the SbD-ToE.  
-> Its effectiveness depends on **contextual relevance, practical repetition and peer validation**.

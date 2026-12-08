@@ -6,16 +6,16 @@ tags: [tipo:ciclo, tema:revisao, classificacao, eventos]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/01-classificacao-aplicacoes/addon/02-ciclo-vida-risco.md
-  source_sha256: 0faecf7cee41766e31acab40fa5c2cf979152b5bc08e02bce2ead89fa6ba3400
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
-  target_sha256: 2e804fa2be50f78922b7768384ed0dd8efde51593e7119fbb8ea0e7b9a4efaea
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
-  glossary_keys: [avaliacao, chapter_role, cycle_iteration, evidenciabilidade, lifecycle_phase, mapping, maturity, papel_suporte, sbdtoe_sbd, validation_evaluation, verificacao_check, verification_taxonomy]
-  glossary_sha256: fe05ef689fab5993e3fcaa8b5ad03ba0b0b71b47d2e793b594575a845af8c10a
-  translated_at: 2026-09-25T20:18:44Z
-  stamped_at: 2026-09-26T18:32:44Z
+  source_sha256: d0eb767442c4f0668ac69359b14217a5b761940b93097f1bdc8cc35dfaa99f79
+  source_commit: 256f441240c3cf9fd9940af614a2f6c31f68c120
+  target_sha256: eb800242c4ab42a922b78d56964f57dc2900ab0e9556f70d5ad815021291829e
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
+  glossary_keys: [avaliacao, chapter_role, cycle_iteration, eu_startups, evidenciabilidade, lifecycle_phase, mapping, maturity, papel_suporte, sbdtoe_sbd, validation_evaluation, verificacao_check, verification_taxonomy]
+  glossary_sha256: 5e0e80884c201a1c98c7d8a20b19b2c6b95f8b75d3e7c1f4d3aaec4b82d1a150
+  translated_at: 2026-12-08T12:44:43Z
+  stamped_at: 2026-12-08T12:44:43Z
   reviewed_by: null
 ---
 
@@ -23,12 +23,12 @@ translation:
 
 # Risk Classification Lifecycle
 
-Risk management in software should not be seen as a one-off event, but as an **iterative and evolving process** throughout the application lifecycle.
+Risk management in software is an iterative process that accompanies the whole application lifecycle.
 
-In SbD-ToE, risk is treated as a **single concept**, whose relevance and severity may vary over time as a result of technical, organisational or process changes.  
-The ability to **identify, reassess and treat risks contextually** is decisive in ensuring that the controls applied remain proportional, effective and justified.
+In SbD-ToE, risk is treated as a single concept, whose relevance and severity may vary over time as a result of technical, organisational or process changes.  
+Identifying, reassessing and treating risks in their context keeps the controls applied proportional and justified.
 
-This file describes the **minimum practices** for integrating risk classification and reassessment into the application lifecycle.
+This file describes the minimum practices for integrating risk classification and reassessment into the application lifecycle.
 
 ---
 
@@ -48,12 +48,12 @@ This file describes the **minimum practices** for integrating risk classificatio
 
 ## 📅 Triggers for Risk Reassessment {#-triggers-para-reavaliação-de-risco}
 
-Risk must be reassessed whenever any event occurs that changes its **profile or attributes**, namely:
+Risk must be reassessed whenever any event occurs that changes its profile or attributes, namely:
 
 - Introduction of new relevant functionality or flows;
 - Changes to the architecture (e.g. new API exposure, external integrations, change of trust boundaries);
 - Changes in the legal, regulatory or contractual context;
-- Introduction or modification of automation or decision-support mechanisms (including AI), **when these change validation, evidence or reproducibility assumptions**;
+- Introduction or modification of automation or decision-support mechanisms (including AI), when these change validation, evidence or reproducibility assumptions;
 - Detection of critical or recurring vulnerabilities;
 - Relevant results from audits, security tests or independent assessments.
 
@@ -85,11 +85,12 @@ Operationalising the risk lifecycle can be supported by:
 
 ## ⚖️ Link with the L1–L3 Thresholds {#️-ligação-com-os-limiares-l1l3}
 
-The risk classification lifecycle must be applied in proportion to the **criticality level of the application**:
+The risk classification lifecycle must be applied proportionally to the application's criticality level:
 
-- In **L3** applications, risk reassessment must be mandatory at every release or relevant change;
-- In **L2** applications, it must take place whenever there are significant changes in architecture, data or process;
-- In **L1** applications, it may be based on identified risk events or on a fixed calendar.
+- At all levels, reassessment is mandatory by event (significant change in architecture, data, exposure or process, or a relevant incident), completed within a maximum of 30 days (`CLA-006`; [Policy 04 §4](/sbd-toe/assets/policies/policy-revisao-periodica-risco#4-revisão-event-based---triggers-obrigatórios)), and by calendar, with the minimum cadence of [Policy 04 §3.1](/sbd-toe/assets/policies/policy-revisao-periodica-risco#31-cadências-mínimas-obrigatórias) (`CLA-005`);
+- For L1 applications, the minimum cadence is 12 months;
+- For L2 applications, it is 6 months;
+- For L3 applications, it is 3 months, and the occurrence of triggers is checked in the planning of each iteration (Policy 04 §7).
 
 This proportionality allows a balance between rigour, operational cost and effectiveness.
 
@@ -102,4 +103,3 @@ This proportionality allows a balance between rigour, operational cost and effec
 - Integrate risk decisions with the audit record (*audit trail*);
 - Involve non-technical decision-makers whenever the risk has legal, reputational or strategic impact.
 
-> Risk is not a static value: it is a **living process**, which must keep pace with the evolution of the application, the context and development practices.

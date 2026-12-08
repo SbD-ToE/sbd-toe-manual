@@ -8,16 +8,16 @@ sidebar_position: 31
 translation:
   source_locale: pt
   source_path: 020-assets/policies/31_policy-gestao-alertas.md
-  source_sha256: c3721cea7a150a460b7d0c7110df3729936542ae302d1b349ea8747c9a0bd5d8
-  source_commit: 41e694f743ba76790374bbeb114bd85b8dbf540f
-  target_sha256: c537f1cae3a76f750970daca5c669aa6cc81f7fb0c48c81cdf3566e97cd328f8
-  engine: claude-fable-5-2
-  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  source_sha256: ec25e4feccdf360c8adce102f72777996f2783379d821119a99d982dd3b40009
+  source_commit: 37adfc9828a049bef2ed6ba6c3da02d82adfacb3
+  target_sha256: 33e4d212e8a105cce6ada9c19cb75078abac51a9b39e8acdc404a83e833d8c3c
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
-  glossary_keys: [candidate, cycle_iteration, lifecycle_phase, role_tech_lead, sbdtoe_sbd, validation_evaluation]
-  glossary_sha256: 2a1aec2b8df0d113d9b78d4d74cfeadd3d3ce4d2e261f34113410568d18bca8e
-  translated_at: 2026-11-30T15:21:17Z
-  stamped_at: 2026-11-30T15:21:17Z
+  glossary_keys: [candidate, cycle_iteration, lifecycle_phase, practitioner_manual, requirement_runtime, role_tech_lead, sbdtoe_sbd, validation_evaluation]
+  glossary_sha256: c23ed54c1e5c3cac657fdf0a37b5523ed678fa4fbf43c550e45f9844f281bc56
+  translated_at: 2026-12-08T12:49:09Z
+  stamped_at: 2026-12-08T12:49:09Z
   reviewed_by: null
 ---
 
@@ -25,9 +25,9 @@ translation:
 
 ## 1. Objective {#1-objetivo}
 
-This policy defines the requirements for **managing the complete lifecycle of alerts** - from configuration and classification, through the response SLA and escalation, to the calibration and elimination of alerts that do not fulfil their purpose.
+This policy defines the requirements for **managing the complete lifecycle of alerts**, from configuration and classification, through the response SLA and escalation, to the calibration and elimination of alerts that do not fulfil their purpose.
 
-An alert without a response deadline is just noise. A system with hundreds of active alerts that nobody responds to is worse off than a system without alerts - it has created the illusion of monitoring without the substance. Alert fatigue is one of the most documented causes of undetected incidents: when everything alerts, nothing alerts. Effective alert management is a disciplined practice of signal/noise ratio, not of accumulating rules.
+An alert needs a response deadline to have any effect. A system with hundreds of active alerts that nobody responds to gives the appearance of monitoring without guaranteeing it. Alert fatigue contributes to incidents going undetected, because the relevant alerts get lost among the rest. Alert management seeks to keep the signal-to-noise ratio high, rather than accumulating rules.
 
 The objective of this policy is to ensure that:
 
@@ -43,6 +43,16 @@ The objective of this policy is to ensure that:
 
 This policy applies to all security and operational alerts configured in the organisation's monitoring systems, SIEM, APM and on-call platforms.
 
+| Requirement | L1 | L2 | L3 |
+|---|---|---|---|
+| Classification of each alert by severity (§3) | Mandatory | Mandatory | Mandatory |
+| First-response SLAs in §3 | Recommended (SLA defined by the team, during working hours) | Mandatory | Mandatory |
+| Runbook per alert (§4) | Recommended | Mandatory | Mandatory |
+| Automatic escalation on SLA breach (§5) | Not applicable | Mandatory | Mandatory |
+| Regulatory escalation to GRC and the DPO (§5) | Mandatory | Mandatory | Mandatory |
+| 24/7 on-call for P1 (§7) | Not applicable | Mandatory | Mandatory |
+| Periodic review of the alert inventory (§8) | Mandatory (annual) | Mandatory | Mandatory |
+
 ---
 
 ## 3. Alert classification {#3-classificação-de-alertas}
@@ -51,10 +61,14 @@ All alerts must be classified by severity, which determines the response SLA and
 
 | Severity | Criterion | First-response SLA | Channel |
 |---|---|---|---|
-| **P1 - Critical** | Immediate impact on production or confirmed security compromise | ≤ 5 minutes | PagerDuty/OpsGenie (phone call) + Slack |
-| **P2 - High** | Significant impact on production or high-severity security anomaly | ≤ 15 minutes | PagerDuty/OpsGenie + Slack |
-| **P3 - Medium** | Service degradation or anomaly that requires attention but does not cause immediate impact | ≤ 60 minutes | Slack + ticket |
+| **P1 - Critical** | Immediate impact on production or confirmed security compromise | ≤ 5 minutes | On-call tool (phone call) + chat channel |
+| **P2 - High** | Significant impact on production or high-severity security anomaly | ≤ 15 minutes | On-call tool + chat channel |
+| **P3 - Medium** | Service degradation or anomaly that requires attention but does not cause immediate impact | ≤ 60 minutes | Chat channel + ticket |
 | **P4 - Low** | Informational event with potential for degradation if ignored | ≤ 4 hours (working hours) | Ticket |
+
+Classification by severity is mandatory at every level. The SLAs in this table are mandatory at L2/L3, where there is on-call (§7). At L1, without on-call, the team defines its first-response SLA during working hours and records it.
+
+The SLAs in this table, the time limits in this policy (runbook review at 6 months, notification at 30 minutes, removal at 90 days) and the targets in §6 are the Manual's choice.
 
 ---
 
@@ -71,7 +85,7 @@ Each configured alert must have an associated **runbook** that guides the respon
 | Escalation | To whom to escalate and under what conditions |
 | Relevant links | Dashboard, logs, incident playbook if applicable |
 
-Runbooks without the minimum fields or not reviewed for more than 6 months are treated as out of date, and the alert is a candidate for review.
+At L2/L3, runbooks without the minimum fields or not reviewed for more than 6 months are treated as out of date, and the alert is a candidate for review.
 
 ---
 
@@ -100,9 +114,9 @@ The following metrics must be tracked monthly:
 | Metric | Description | Target |
 |---|---|---|
 | True positive rate (TPR) | % of P1/P2 alerts that correspond to real incidents | > 70% |
-| False positive rate (FPR) | % of P1/P2 alerts that are noise | &lt; 30% |
+| False positive rate (FPR) | % of alerts that are noise, out of all alerts | In line with the `OPS-K05` KPI by level (≤ 50% at L1, ≤ 30% at L2, ≤ 15% at L3) |
 | Mean response time | Mean time between the alert and the first recorded action | ≤ SLA per severity |
-| Alerts without action in 24h | Number of P3/P4 alerts without action in 24h | &lt; 10% |
+| Alerts without action in 24h | % of P3/P4 alerts without action in 24h | &lt; 10% |
 | Total alert volume per day | Indicator of systemic noise | Downward or stable trend |
 
 ### 6.2 Intervention criteria {#62-critérios-de-intervenção}
@@ -156,7 +170,7 @@ The review must result in:
 
 ## 10. Review and audit of this policy {#10-revisão-e-auditoria-desta-política}
 
-This policy must be **reviewed annually** or after any of the following events:
+This policy must be reviewed annually or after any of the following events:
 
 - An incident in which the alert was not responded to within the SLA
 - A period of documented alert fatigue (TPR < 50% for > 30 days)
@@ -171,6 +185,6 @@ This policy must be **reviewed annually** or after any of the following events:
 | SbD-ToE Ch. 12 - Monitoring and Operations | US-03, US-10: alerts with SLA, validation and tuning |
 | Security Monitoring Policy (`30_policy-monitorizacao-seguranca.md`) | Definition of critical events to alert on |
 | IRP Integration Policy (`32_policy-irp.md`) | Integration of alerts with incident response |
-| PagerDuty / OpsGenie | Reference on-call and alert management tools |
+| On-call and alert management platforms (for example, PagerDuty, OpsGenie) | Alert routing and escalation |
 | Site Reliability Engineering (Google SRE Book) | Alert Philosophy, SLO-based alerting |
 | NIST SP 800-61 | Computer Security Incident Handling - detection and analysis |

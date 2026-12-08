@@ -6,22 +6,22 @@ tags: [arquitetura, threat modeling, validação, revisão técnica, rastreabili
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/03-threat-modeling/addon/09-validacao-arquitetura.md
-  source_sha256: b6d23a0655662ef05381b07226b6bed35b1850fe43d30d5850a4c618a47f9541
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
-  target_sha256: 2eff6a37897e4e6740e9fc5ef72f41b72136bbede48402e957acc1c76b919c63
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
+  source_sha256: 8e2ecd7cc26ddfe60002cea7f456124354f6f579db099e7bc91fee02cbabea87
+  source_commit: e69edcf81cd074f557eeaaf85eae2d925bdbc058
+  target_sha256: 70b910d70ace9f244b696fda06bce594036fefd904ae98ad33920f2e197416b8
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [chapter_role, cycle_iteration, framework_source_corpus, lifecycle_phase, requirement_runtime, threat, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 45af1aacf13739f9b2935cf681851ac5eb76f97924f8d9b847f183f07eaa8397
-  translated_at: 2026-09-25T20:17:00Z
-  stamped_at: 2026-09-26T18:33:20Z
+  translated_at: 2026-12-08T12:45:23Z
+  stamped_at: 2026-12-08T12:45:23Z
   reviewed_by: null
 ---
 
 # Integrating Threat Modelling into Architecture Validation
 
-## 🌟 Objective {#-objetivo}
+## Objective {#-objetivo}
 
 To define how to incorporate *threat modelling* in a structured way into the **technical review and architecture validation** process, ensuring that:
 
@@ -74,18 +74,18 @@ This process must be articulated with **Chapter 6 - Secure Development**, ensuri
 - Architecture validation takes place before development starts (technical gate);
 - The threat model is available for review and included as a project deliverable;
 - Changes to the system require updating the model and revalidation (automatic trigger);
-- The validation status can be made visible in the backlog, ADO, GitHub or the management tool.
+- The validation status can be made visible in the backlog or in the project management tool.
 
 ---
 
 ## ✅ Good practices {#-boas-práticas}
 
 - Make the threat model a mandatory deliverable in critical projects;
-- Use tools that integrate threat modelling and technical documentation (e.g. IriusRisk, PlantUML, Draw.io);
+- Use tools that integrate threat modelling and technical documentation;
 - Ensure that exception decisions are formalised with a justification, an owner and a deadline;
 - Include security reviewers in the architecture stages (design review);
 - Automate artefact verification and minimum validation as part of CI/CD.
 
 ---
 
-> Integrating threat modelling into architecture is not optional in critical contexts - it is an integral part of informed technical decision-making and of security traceability.
+> In critical contexts, threat modelling is a mandatory part of architecture validation, because informed technical decision-making and security traceability depend on it.

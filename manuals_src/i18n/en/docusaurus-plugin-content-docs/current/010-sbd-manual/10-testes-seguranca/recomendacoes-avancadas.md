@@ -7,31 +7,31 @@ sidebar_position: 30
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/10-testes-seguranca/recomendacoes-avancadas.md
-  source_sha256: c307a2c0af0f0d7c294baf3d45575a4365e631514ee196af8a8e3ac7af3ed201
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
-  target_sha256: 8d7e6506fc8812f15549db650ec0136300547e96443378983356453fc67f63dc
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
+  source_sha256: d0d5e36de0bf252f7a3dc1ab62e5e984f22a2d7b781fa072efa6a1b819090c8a
+  source_commit: 90fcfb3d9068dcd36ee0e1b9cb15c9c2baae5136
+  target_sha256: 5a2736d622120c29ce865abd3b206db8ddeac0a6839174383691b72928463534
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [chapter_role, framework_source_corpus, maturity, traceability, validation_evaluation]
   glossary_sha256: 61003d16d06b184615c007a6150ea891fe094781d479423594afca8fd089e93c
-  translated_at: 2026-09-26T10:31:40Z
-  stamped_at: 2026-09-26T18:35:21Z
+  translated_at: 2026-12-08T12:47:28Z
+  stamped_at: 2026-12-08T12:47:28Z
   reviewed_by: null
 ---
 
 
 # Advanced Recommendations for Continuous Security Validation
 
-This document complements the practices prescribed in Chapter 10 with **advanced recommendations**, intended for contexts of **high maturity**, **critical environments (L3)** or with reinforced regulatory requirements (e.g. SSDF, ISO 27001, SLSA, NIS2).
+This document complements the practices prescribed in Chapter 10 with advanced recommendations for contexts of high maturity, critical environments (L3) or with reinforced regulatory requirements (e.g. SSDF, ISO 27001, SLSA, NIS2).
 
 ---
 
-## 🥪 1. Coverage-Guided Security Testing {#-1-testes-de-segurança-com-cobertura-guiada}
+## 1. Coverage-Guided Security Testing {#-1-testes-de-segurança-com-cobertura-guiada}
 
 **Description:** Use fuzzers instrumented with coverage metrics (e.g. *coverage-guided fuzzing*) to maximise the paths explored in the application, especially in complex APIs.
 
-**Tools:** libFuzzer, RESTler, Zest, jazzer
+**Example tools:** libFuzzer, RESTler, Zest, jazzer
 
 **Application:** critical services with complex parsers, sensitive libraries, non-trivial logic.
 
@@ -41,7 +41,7 @@ This document complements the practices prescribed in Chapter 10 with **advanced
 
 **Description:** Consolidate findings from SAST, DAST, IAST and SCA on a single platform, with automatic correlation by source code, CVE, function, endpoint or component.
 
-**Tools:** DefectDojo, Vulcan, Jira with integration plugins
+**Example tools:** vulnerability management platforms or the *issue tracker* with integration plugins
 
 **Benefit:** avoids duplication, speeds up triage, generates a unified history.
 
@@ -56,7 +56,7 @@ This document complements the practices prescribed in Chapter 10 with **advanced
 * Mean time to resolution
 * Frequency of regressions
 
-**Tools:** PowerBI, Grafana, Elastic, DefectDojo
+**Example tools:** BI or observability platforms already used by the organisation
 
 **Objective:** executive and technical visibility, prioritisation and *accountability*.
 
@@ -66,7 +66,7 @@ This document complements the practices prescribed in Chapter 10 with **advanced
 
 **Description:** Provide reusable pipelines or jobs with encapsulated security tests (e.g. containers with scanners and predefined thresholds).
 
-**Format:** pipeline templates, GitHub Actions, Azure DevOps tasks, *self-service* containers
+**Format:** pipeline templates, reusable tasks of the CI/CD platform, *self-service* containers
 
 **Application:** teams that do not master AppSec tools but need integrated validation.
 
@@ -116,7 +116,7 @@ then the system must reject the request and return 401
 
 **Objective:** detection of failures in the tests themselves (e.g. timeout, incomplete coverage), execution anomalies, correlation with problematic releases.
 
-**Tools:** Elastic, Loki, Prometheus, SIEM
+**Example tools:** the organisation's logs and metrics platform or the SIEM
 
 ---
 
@@ -137,11 +137,9 @@ then the system must reject the request and return 401
 
 ## ✅ Conclusion {#-conclusão}
 
-These advanced practices do not replace the essentials - **they reinforce them**. They should be prioritised when:
+These advanced practices reinforce the essentials without replacing them. They should be prioritised when:
 
-* The application is classified as **L3**;
-* There is a requirement for **external or regulatory audits**;
-* The organisation aims for **continuous maturity with metrics and operational feedback**;
+* The application is classified as L3;
+* There is a requirement for external or regulatory audits;
+* The organisation seeks continuous maturity, with metrics and operational feedback;
 * There are multiple teams working in parallel and in a distributed manner.
-
-> 🔁 Continuous and structured security validation is **the step after automation** - where the focus shifts from "testing" to **"controlling, improving and evolving with traceability"**.

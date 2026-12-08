@@ -7,16 +7,16 @@ tags: [rastreabilidade, evidencias, compliance, auditoria]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/14-governanca-contratacao/addon/04-rastreabilidade-organizacional.md
-  source_sha256: f44fa42acf693bb16a3a11ebdac7250a3299d36be928384abbe1c4bad7d966c6
-  source_commit: 3ca2f17766a01f5bfa45052c0e7b615047f82375
-  target_sha256: 16b27f9fbbb39b40701e3d396f3e6a98f7dd384cb16beb5286f77c847a001d29
+  source_sha256: fb8192031ca59832676f7d9c72130513e80e699204b3727f9484aaaf450c8b90
+  source_commit: 00e749901bf045184297c3009e0122b7a3958e27
+  target_sha256: 62252c0746ecc0e86705c2061aece9ec147a630485629103e3f4b1881ca76694
   engine: claude-opus-5-5
   prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, avaliacao, chapter_role, framework_source_corpus, maturity, sbdtoe_sbd, traceability, validation_evaluation]
   glossary_sha256: 54f9cf3fa610be317a0e15bb93714a3f09664865a8414bd095d952e7c2351a12
-  translated_at: 2026-12-07T21:09:50Z
-  stamped_at: 2026-12-07T21:09:50Z
+  translated_at: 2026-12-08T12:48:20Z
+  stamped_at: 2026-12-08T12:48:20Z
   reviewed_by: null
 ---
 
@@ -26,7 +26,7 @@ import Passos from '@site/src/components/Passos';
 
 # Organisational Traceability Model
 
-## 🌟 Objective {#-objetivo}
+## Objective {#-objetivo}
 
 To guarantee that there is a **clear, documented and auditable link** between:
 

@@ -6,16 +6,16 @@ tags: [threat-modeling, stride, linddun, requisitos, mitigacao, risco, arquitetu
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/03-threat-modeling/intro.md
-  source_sha256: 342445740e9cfa551ef20e9323880072ce8241c787882bca29ac536a189243c6
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
-  target_sha256: 05f923f6f0812ac7dfb1ad637fd51ab4444eca29f980cd8ce5f88a81de016259
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
+  source_sha256: fcc863010d6b04411dce04197253a96e605707d6ec956d07abdf90ba1a1f1200
+  source_commit: e69edcf81cd074f557eeaaf85eae2d925bdbc058
+  target_sha256: e7e7e6af4b6f826f57f77b8a0768976132162eed7b988920f6cb253136ebd2d0
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [basilar, chapter_role, cycle_iteration, framework_source_corpus, papel_suporte, plain_rag, practitioner_manual, requirement_runtime, risk_level, sbdtoe_sbd, slug_threat_modeling, threat, traceability, validation_evaluation]
   glossary_sha256: e8aae862a7e3c7af3e775d6a3081850f1a15c6b17db9df5ab37e72c69f270d62
-  translated_at: 2026-09-25T20:17:07Z
-  stamped_at: 2026-09-26T18:33:28Z
+  translated_at: 2026-12-08T12:45:31Z
+  stamped_at: 2026-12-08T12:45:31Z
   reviewed_by: null
 ---
 
@@ -24,7 +24,7 @@ import ChapterTypeCallout from '@site/src/components/ChapterTypeCallout';
 <ChapterTypeCallout kind="basilar" title="Capítulo Basilar">
 
 This chapter is considered **foundational** in the *Security by Design - Theory of Everything (SbD-ToE)* model.
-Its application is **mandatory** to guarantee the coherence, traceability and effectiveness of the remaining security practices.
+Its application is **mandatory** to guarantee the coherence, traceability and effectiveness of the remaining security practices: at L2 and L3 in its full form, and at L1 in the light LINDDUN analysis when the application processes personal data (`THR-003`).
 
 The absence or partial application of Threat Modelling compromises the **formal link between risk, architecture and requirements**, making a consistent adoption of SbD-ToE unfeasible.
 
@@ -34,8 +34,7 @@ The absence or partial application of Threat Modelling compromises the **formal 
 
 ## 1. 🧭 What it covers technically {#1--o-que-cobre-tecnicamente}
 
-**Threat Modelling** is the practice that makes it possible to **anticipate real threats** before implementation, on the basis of the application's **architecture, data flows and risk context**. It is treated as a **structured decision process**, subject to human validation and to the production of verifiable evidence.  
-The absence of a threat from a model is not proof that it does not exist; the risks of omission and bias must be explicitly assumed and mitigated.
+**Threat Modelling** is the practice that makes it possible to anticipate real threats before implementation, on the basis of the application's architecture, data flows and risk context. It is treated as a structured decision process, subject to human validation and with the production of verifiable evidence. The absence of a threat from a model does not prove that it does not exist, and for that reason the risks of omission and bias must be explicitly assumed and mitigated.
 
 In SbD-ToE, Threat Modelling is the **formal origin of the mitigation requirements**, directly linking:
 - the risk classification (Ch. 1),
@@ -59,8 +58,7 @@ This chapter covers:
 
 ### 🔐 Threat Modelling as the link between risk, architecture and control {#-threat-modeling-como-elo-entre-risco-arquitetura-e-controlo}
 
-> *Without Threat Modelling, security requirements lose their context  
-> and the controls applied no longer have a justified origin.*
+Threat modelling links risk classification, architecture and controls: it is from it that security requirements receive their context, and the controls applied the justification of their origin.
 
 ### 📌 What must be done {#-o-que-deve-ser-feito}
 
@@ -83,8 +81,7 @@ This chapter covers:
 - Align the derived requirements with the Requirements Catalogue (Ch. 2)
 - Reuse models only when the architecture and the context are equivalent
 
-> Specialised tools can **support** the process,  
-> but **do not replace human analysis or technical validation**.
+> Specialised tools support the process, without replacing human analysis or technical validation.
 
 ### 📆 When to apply {#-quando-aplicar}
 
@@ -106,10 +103,7 @@ This chapter covers:
 
 ## 3. ⚠️ Caveats and limitations {#3-️-caveats-e-limitações}
 
-- Models that are too abstract become useless
-- Unversioned documentation loses operational value
-- Automated tools do not capture business context
-- The absence of a link to requirements and the backlog nullifies the value of the exercise
+A model that is too abstract no longer serves for deciding, and documentation that is not versioned loses operational value. Automated tools do not capture the business context, and an exercise with no link to requirements and the backlog has no effect on what is built.
 
 ---
 
@@ -134,7 +128,7 @@ This chapter covers:
 
 | Chapter | Technical relationship |
 |---------|-----------------|
-| Ch. 1 – Risk Management | Determines when threat modelling is mandatory |
+| Ch. 1 – Application Criticality Classification | Determines when threat modelling is mandatory |
 | Ch. 2 – Security Requirements | Receives requirements derived from the threats |
 | Ch. 4 – Secure Architecture | Primary source of the modelled artefacts |
 | Ch. 7 – Secure CI/CD | Supports traceability and validation |
@@ -142,9 +136,7 @@ This chapter covers:
 
 ---
 
-> 📌 This chapter is **mandatory** for **L2 and L3** applications.  
-> It is the mechanism that guarantees that security requirements **respond to real threats**,  
-> and that the architecture is assessed **before** it is exploited in production.
+> 📌 This chapter is mandatory for L2 and L3 applications, and at L1 for the light LINDDUN analysis when there is personal data (`THR-003`). It is the mechanism that guarantees that security requirements respond to real threats and that the architecture is assessed before the application reaches production.
 
 ---
 
@@ -152,7 +144,7 @@ This chapter covers:
 
 | Policy | Mandatory? | Application | Minimum content |
 |----------|--------------|-----------|------------------|
-| [Threat Modelling Policy](/sbd-toe/assets/policies/policy-threat-modeling) | ✅ Yes (L2–L3) | AppSec, Architecture | Mandatory methodology, scope, minimum artefacts, traceability and cadence |
+| [Threat Modelling Policy](/sbd-toe/assets/policies/policy-threat-modeling) | ✅ Yes (L2–L3; at L1, light LINDDUN when there is personal data) | AppSec, Architecture | Mandatory methodology, scope, minimum artefacts, traceability and cadence |
 
 [📎 See the details of the policies recommended for this chapter](./policies-relevantes)  
 For the printed version, see the **manual's Organisational Policies Annex**.

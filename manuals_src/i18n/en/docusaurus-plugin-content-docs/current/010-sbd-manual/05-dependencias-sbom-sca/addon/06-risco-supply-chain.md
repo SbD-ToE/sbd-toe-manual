@@ -6,35 +6,35 @@ tags: [dependencias, sbom, sca, supply-chain, risks]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/05-dependencias-sbom-sca/addon/06-risco-supply-chain.md
-  source_sha256: f6189dd97f3211f747dc9b00191637392bf2ad676703ef3b0bed14b24678cad0
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
-  target_sha256: 1e2d5f3193a68f6dc1f1aac1e34426e6f8417b9dcec4b1f1c8ad12fa3759bee3
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
-  glossary_keys: [mirror_osf, threat, validation_evaluation, verificacao_check, verification_taxonomy]
-  glossary_sha256: 70c50183f862a2db7dfc554f885f28a1b7a0a0e1df94ef2bdc23b3833c110e4c
-  translated_at: 2026-09-26T08:45:25Z
-  stamped_at: 2026-09-26T18:33:49Z
+  source_sha256: 910d7fddf451e503d329ed047341e5dc1de3037a3e53afef19050d9985626daf
+  source_commit: 13d4cd178f2761170783f3feb75619e658a81355
+  target_sha256: 38f1397b1833ee83528721887d10863c776f460d5aa79c2ea8f431cbb9f8c906
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
+  glossary_keys: [mirror_osf, requirement_runtime, threat, validation_evaluation, verificacao_check, verification_taxonomy]
+  glossary_sha256: 4cce70b5cfc2e7f0b56487f604dd279b14deef71e52f5054b07b77c12fb42bce
+  translated_at: 2026-12-08T12:45:49Z
+  stamped_at: 2026-12-08T12:45:49Z
   reviewed_by: null
 ---
 
 # Supply Chain Threats
 
-## 🌟 Objective {#-objetivo}
+## Objective {#-objetivo}
 
 Identify the main attack vectors in the software supply chain, with an emphasis on external dependencies, and establish effective technical and organisational countermeasures.
 
-> ⚠️ Supply chain attacks are among the most critical today, because they exploit the **implicit trust in third-party packages** used at build time or runtime.
+> ⚠️ Supply chain attacks exploit the **implicit trust in third-party packages** used at build time or runtime.
 
 ---
 
 ## 🔧 Common types of attack {#-tipos-comuns-de-ataque}
 
-| Threat Type            | Description                                                        | Real example                    |
+| Threat Type            | Description                                                        | Example (illustrative or public case) |
 |----------------------------|------------------------------------------------------------------|---------------------------------|
-| **Typosquatting**          | Package with a name similar to that of a well-known one                        | `lodashs` instead of `lodash`    |
-| **Dependency Confusion**  | Resolving packages from the public registry instead of the private one            | `internal-lib` published externally |
+| **Typosquatting**          | Package with a name similar to that of a well-known one                        | `lodashs` instead of `lodash` (illustrative) |
+| **Dependency Confusion**  | Resolving packages from the public registry instead of the private one            | `internal-lib` published externally (illustrative) |
 | **Account hijack**        | Compromised dev account publishes a malicious update             | `ua-parser-js` (2021)           |
 | **Abandoned package**      | Unmaintained library used as a vector                     | `event-stream` (2018)           |
 | **Code Injection**         | Malicious payload in the `postinstall` or script                    | `node-ipc` (2022)               |
@@ -90,10 +90,10 @@ Identify the main attack vectors in the software supply chain, with an emphasis 
 
 | Practice                                   | Apply in               |
 |-------------------------------------------|---------------------------|
-| Internal proxy with an origin allowlist  | All projects        |
+| Internal proxy with an origin allowlist  | L2 and L3 (`DEP-005`); recommended at L1 |
 | Formal approval of new packages        | L2 and L3                  |
 | Scan for malicious scripts in packages     | L2 and L3                  |
-| TTL for dependencies that are not updated     | L2 and L3                  |
+| TTL for dependencies that are not updated     | Recommended (L2 and L3); no requirement in the catalogue |
 | Alerts for typosquatting and suspicious names| L3 (high)             |
 
 ---
@@ -102,10 +102,10 @@ Identify the main attack vectors in the software supply chain, with an emphasis 
 
 | Document                   | Link with the supply chain                           |
 |-----------------------------|---------------------------------------------------------|
-| `03-governanca-libs-terceiros.md` | Approval of suspicious or risky packages         |
-| `04-integracao-ci-cd.md`    | Execution of validators and blocking scripts         |
-| `07-controle-registos-origem.md` | Reinforcement of trusted origin and internal mirrors      |
+| [`03-governanca-libs-terceiros.md`](./governanca-libs-terceiros) | Approval of suspicious or risky packages         |
+| [`04-integracao-ci-cd.md`](./integracao-ci-cd) | Execution of validators and blocking scripts         |
+| [`07-controle-registos-origem.md`](./controle-registos-origem) | Reinforcement of trusted origin and internal mirrors      |
 
 ---
 
-> 🚫 Control of the supply chain is inseparable from modern security. Ignoring it means blindly trusting code executed outside the organisation's control.
+> 🚫 Ignoring the supply chain means trusting code executed outside the organisation's control.

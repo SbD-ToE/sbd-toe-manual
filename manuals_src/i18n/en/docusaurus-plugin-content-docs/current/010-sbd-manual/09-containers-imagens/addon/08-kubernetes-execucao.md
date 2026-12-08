@@ -7,32 +7,32 @@ tags: [kubernetes, containers, execucao-segura, isolamento, runtime, seguranca]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/09-containers-imagens/addon/08-kubernetes-execucao.md
-  source_sha256: 41866be4b7002e988c5083eb47c2f6a837c8cf833ac971800f8ff440443b1e45
-  source_commit: 4430e7c4ca4536589773f3f465bd05857a1e6c38
-  target_sha256: eae7d0259b70fc96a8e8c2bd7232705ae3d97b44fe4400df8b215835df2f35a7
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
+  source_sha256: dce335917e69c908a8d806fbf34e171930938de8a3e88fd169daeb086f0f4c8a
+  source_commit: 4c92d953839c57ebe1d33f1fb1e14fff92e0ca14
+  target_sha256: 02435d66aeb3910eedbc4ffcc7a7351714ec1319fd7adf92acd8a5d987909421
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [sbdtoe_sbd, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: d14d9e9ca72dbd8bb75594f51d6c09de77e0653f04f890656226cb4fa42e60de
-  translated_at: 2026-09-26T09:58:18Z
-  stamped_at: 2026-09-26T18:34:53Z
+  translated_at: 2026-12-08T12:46:55Z
+  stamped_at: 2026-12-08T12:46:55Z
   reviewed_by: null
 ---
 
 # ☸️ Secure Execution of Containers in Kubernetes Clusters
 
-## 🌟 Objective {#-objetivo}
+## Objective {#-objetivo}
 
-Ensure that the **execution of containers in Kubernetes environments** - applications, pipelines, sidecars or agents - takes place with **explicit restrictions, technical enforcement and verifiable evidence**, reducing risks such as:
+Ensure that the execution of containers in Kubernetes environments - applications, pipelines, sidecars or agents - takes place with explicit restrictions, technical enforcement and verifiable evidence, reducing risks such as:
 
 * Execution with excessive privileges;
 * Escalation of permissions at node level;
 * Undue access to secrets, volumes or the network;
 * Executions outside the organisational baseline.
 
-Kubernetes provides **mechanisms**, not guarantees.
-Execution security depends on **correct configuration, active enforcement and continuous verification**.
+Kubernetes provides mechanisms, not guarantees.
+Execution security depends on correct configuration, active enforcement and continuous verification.
 
 ---
 
@@ -40,12 +40,12 @@ Execution security depends on **correct configuration, active enforcement and co
 
 In the SbD-ToE model, running containers securely in Kubernetes implies:
 
-* **Declaring execution restrictions** (`securityContext`, PSA);
-* **Imposing those restrictions technically** (admission control);
-* **Verifying that the real state of the pod matches what is expected**;
-* **Maintaining traceability between decision, configuration and execution**.
+* Declaring execution restrictions (`securityContext`, PSA);
+* Imposing those restrictions technically (admission control);
+* Verifying that the real state of the pod matches what is expected;
+* Maintaining traceability between decision, configuration and execution.
 
-> ⚠️ A pod may be accepted by the cluster and still violate security expectations if the effective state is not verified.
+A pod may be accepted by the cluster and still violate security expectations if the effective state is not verified.
 
 ---
 
@@ -58,14 +58,14 @@ It is essential to avoid the implicit equivalence:
 
 There are three distinct levels:
 
-1. **Platform capability**
+1. Platform capability
    What Kubernetes allows to be configured.
-2. **Declared configuration**
+2. Declared configuration
    What is in the manifests.
-3. **Effective execution state**
+3. Effective execution state
    What the pod actually applies at runtime.
 
-This file explicitly addresses **all three levels**, not only the second.
+This file explicitly addresses all three levels, not only the second.
 
 ---
 
@@ -86,7 +86,7 @@ This file explicitly addresses **all three levels**, not only the second.
 
 ### 1️⃣ Declare mandatory minimum restrictions {#1️⃣-declarar-restrições-mínimas-obrigatórias}
 
-All pods must explicitly declare:
+All pods must explicitly declare execution as non-root (`CNT-004`, all levels). From L2, they also declare a read-only file system and `drop: ALL` (`CNT-005`, `CNT-006`); at L1, these two restrictions are recommended:
 
 ```yaml
 securityContext:
@@ -97,7 +97,7 @@ securityContext:
     drop: ["ALL"]
 ```
 
-These declarations are **necessary**, but not sufficient.
+These declarations are necessary, but not sufficient.
 
 ---
 
@@ -110,7 +110,7 @@ These declarations are **necessary**, but not sufficient.
   * block images from outside an authorised origin;
   * require traceability labels and metadata.
 
-Enforcement **reduces human error**; it does not replace governance.
+Enforcement reduces human error, but does not replace governance.
 
 ---
 
@@ -124,7 +124,7 @@ For critical workloads (L2/L3), it is necessary to:
 * Detect deviations (*drift*) after admission;
 * Record evidence for audit.
 
-Without this verification, security is merely **assumed**.
+Without this verification, security is merely assumed.
 
 ---
 
@@ -140,7 +140,7 @@ Without this verification, security is merely **assumed**.
 
 ## ✅ Good practices {#-boas-práticas}
 
-* Treat Kubernetes as an **execution platform**, not as an autonomous security barrier;
+* Treat Kubernetes as an execution platform, not as an autonomous security barrier;
 * Clearly separate:
 
   * configuration,
@@ -149,7 +149,7 @@ Without this verification, security is merely **assumed**.
 * Apply policies progressively (`audit` → `enforce`);
 * Review permissions after cluster upgrades;
 * Document exceptions as temporary and traceable decisions;
-* Assume that **configuration without observation is a hypothesis, not a fact**.
+* Assume that configuration without observation is a hypothesis, not a fact.
 
 ---
 
@@ -160,8 +160,5 @@ Without this verification, security is merely **assumed**.
 | `02-runners-isolamento.md`      | Runners as ephemeral pods             |
 | `04-hardening-containers.md`    | Restrictions applied to the runtime        |
 | `05-policies-runtime-opa.md`    | Technical enforcement at admission       |
-| `09-riscos-processo-imagens.md` | Separation between intention and real state |
-| `15-aplicacao-lifecycle.md`     | Integration into the SSDLC                    |
-
-> ☁️ Kubernetes executes what it is asked to.
-> Security exists only when **what is executed matches what was consciously decided**.
+| [`09-risco-processo-imagens.md`](/sbd-toe/sbd-manual/containers-imagens/addon/riscos-processo-imagens) | Separation between intention and real state |
+| [`aplicacao-lifecycle.md`](/sbd-toe/sbd-manual/containers-imagens/aplicacao-lifecycle) | Integration into the SSDLC                    |

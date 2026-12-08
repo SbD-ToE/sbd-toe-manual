@@ -5,104 +5,66 @@ description: Treating code as an artefact of controlled provenance in secure dev
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/06-desenvolvimento-seguro/addon/04-proveniencia-codigo.md
-  source_sha256: ed4d235136896e8ed78ec8c51a99138a76124676a8eb97f9e225b637b6a69dc6
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
-  target_sha256: e70994a786e1e6c7e0d5592b474f2e53d1eecbcb970cb10c3f1542636fffd3dd
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
+  source_sha256: 9f3d93a1d6c929fba78c24da67379d0d3c78e957b44dd840708708d886a1c100
+  source_commit: e85d42be15ef0d0cdba7a2f557e7e72ce3fa28d6
+  target_sha256: 6147443e48febe85b308fceeb598ee4964a27079987223b59bc2955383e97b8d
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [chapter_role, provenance, sbdtoe_sbd, validation_evaluation]
   glossary_sha256: f64f284e0cebb5212ad494fa3373ecadaa8b0ad7b3f70f0d72fdfe598073480b
-  translated_at: 2026-09-26T08:57:10Z
-  stamped_at: 2026-09-26T18:34:02Z
+  translated_at: 2026-12-08T12:46:05Z
+  stamped_at: 2026-12-08T12:46:05Z
   reviewed_by: null
 ---
 
 # Code Origin and Provenance
 
-For many years, secure development rested on an implicit assumption:  
-code was written mostly by the team itself, deliberately and with understanding.
-
-That assumption is no longer valid.
-
-Today, a typical codebase results from a combination of:
-- code written locally;
-- code reused across projects;
-- adapted examples;
-- automated transformations;
-- suggestions and acceleration from support tools.
-
-The result is that **code now has multiple provenance**, even when it resides in the same repository.
+For a long time, secure development started from the implicit assumption that code was written mostly by the team itself, deliberately and with understanding. A typical codebase today results from a combination of code written locally, code reused across projects, adapted examples, automated transformations and suggestions from support tools, and so it has multiple provenance, even when it resides in a single repository.
 
 ---
 
 ## Why provenance matters {#porque-a-proveniência-importa}
 
-Code provenance is not a philosophical question; it is a question of risk.
-
-Without a clear understanding of the origin and context of a code fragment, risks arise such as:
+Code provenance is a question of risk. Without a clear understanding of the origin and context of a code fragment, risks arise such as:
 - inadvertent use of insecure patterns;
 - introduction of implicit dependencies;
 - incompatibilities with architectural decisions;
 - conflicts with existing security requirements;
 - legal or licensing risks.
 
-Treating code of unknown provenance as “normal” is equivalent to accepting an external dependency without analysis - something that SbD-ToE explicitly rejects.
+Treating code of unknown provenance as “normal” is equivalent to accepting an external dependency without analysis, which SbD-ToE rejects.
 
 ---
 
 ## Internal code as an internal supply chain {#código-interno-como-supply-chain-interno}
 
-This addon introduces a key concept:
+Code produced internally must be treated as part of the internal supply chain. Like an external dependency, it has an origin, a context, a history and an associated risk; the perimeter of control changes, and the need for validation remains.
 
-> **Code produced internally must be treated as part of the internal supply chain.**
-
-Just like external dependencies:
-- code has an origin,
-- a context,
-- a history,
-- and associated risk.
-
-The difference is only the perimeter of control, not the need for validation.
-
-This perspective creates direct coherence with Chapter 05 - Dependencies and Supply Chain, without duplicating its mechanisms.
+This perspective is consistent with Chapter 05 - Dependencies and Supply Chain, without duplicating its mechanisms.
 
 ---
 
 ## Provenance is not authorship {#proveniência-não-é-autoria}
 
-It is important to distinguish:
-- **authorship**: who wrote the code;
-- **provenance**: in what context it arose, under what assumptions, and with what degree of understanding.
-
-A code fragment can be:
-- correctly written,
-- functional,
-- and still unsuitable for the context in which it is incorporated.
-
-Secure development is concerned with **suitability**, not only with syntactic correctness.
+**Authorship** says who wrote the code; **provenance** says in what context it arose, with what assumptions and with what degree of understanding. A code fragment may be correctly written and work, and still be unsuitable for the context into which it is incorporated. That is why secure development checks suitability for the context, as well as syntactic correctness.
 
 ---
 
 ## Practical implications for development {#implicações-práticas-no-desenvolvimento}
 
-Assuming provenance implies that:
-- incorporated code must be understood, not merely tested;
+Taking on provenance implies that:
+- incorporated code must be understood, as well as tested;
 - incorporation decisions must be explicit;
 - exceptions must be recorded when understanding is partial;
-- human review becomes a governance mechanism, not only a quality one.
+- human review works as a governance mechanism, as well as quality control.
 
-These implications are reflected directly:
-- in the validation rules,
-- in the lifecycle gates,
-- and in the evidence required for acceptance.
+These implications are reflected in the validation rules, in the lifecycle gates and in the evidence required for acceptance.
 
 ---
 
 ## Closing {#encerramento}
 
-By treating code as an artefact of controlled provenance, secure development no longer depends on the “average quality” of contributions and comes to depend on **robust and verifiable processes**.
-
-This is the only model that scales when development becomes fast, distributed and assisted by advanced tooling.
+When code is treated as an artefact of controlled provenance, development security rests on verifiable processes, regardless of the “average quality” of the contributions. The model remains applicable when development is fast, distributed and tool-assisted.
 
 ---

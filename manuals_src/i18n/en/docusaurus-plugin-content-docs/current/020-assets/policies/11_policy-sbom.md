@@ -8,16 +8,16 @@ sidebar_position: 11
 translation:
   source_locale: pt
   source_path: 020-assets/policies/11_policy-sbom.md
-  source_sha256: fdb74a83006c1a8f9dcfbf98f1a11867d0493c91259901968d74640d404bcc32
-  source_commit: 563e8625e74ce3a8d89aa9bb6da9c8d2464fdd9b
-  target_sha256: 488e12903742bd98b5a96d72c1be6b74f90b236fec4e78ceae5367c40e611cbb
+  source_sha256: 2e1496c1ec651499f56efaef1ab92a493b6eebcb19953e33fd2af2c7d920ddce
+  source_commit: e3f4c09a936478942dae5016870d3b556dbde0b4
+  target_sha256: 08a8fbf23a4afc434892bccbc50eff5a67995b8fb51a23a60ba0aa069667bcc8
   engine: claude-opus-5-5
-  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
-  glossary_keys: [ai_service_vendor, avaliacao, cra_pde, cra_support_period, discipline, eu_market_surveillance_authority, eu_placing_on_market, framework_source_corpus, layer, mcp, mcp_reading_programa, practitioner_manual, programme_line, provenance, requirement_runtime, sbdtoe_sbd, traceability, verificacao_check, verification_taxonomy]
-  glossary_sha256: e9f550ac6cf2bd08bf83b807f281373d3d0d5e4ecf4cc322e61e0f09322200b7
-  translated_at: 2026-12-07T11:28:00Z
-  stamped_at: 2026-12-07T11:28:00Z
+  glossary_keys: [ai_service_vendor, avaliacao, cra_pde, cra_support_period, discipline, esquema_regime, eu_market_surveillance_authority, eu_placing_on_market, framework_source_corpus, layer, mcp, mcp_reading_programa, practitioner_manual, programme_line, provenance, requirement_runtime, sbdtoe_sbd, schema, traceability, verificacao_check, verification_taxonomy]
+  glossary_sha256: 6c22dc148e2fe2dd5aa62f054591e0f418cfdcfe6a6e087361520e05d8550b93
+  translated_at: 2026-12-08T12:48:49Z
+  stamped_at: 2026-12-08T12:48:49Z
   reviewed_by: null
 ---
 
@@ -27,7 +27,7 @@ translation:
 
 This policy defines the requirements for the **generation, signing, archiving and retention of Software Bills of Materials (SBOM)** in all software builds produced or operated by the organisation.
 
-An SBOM is the complete and verifiable inventory of the components that make up a software artefact - direct and transitive dependencies, versions, licences and hashes. Without an SBOM, responding to a CVE requires manual research, supply chain auditing is speculative and demonstrating regulatory compliance becomes impossible.
+An SBOM is the complete and verifiable inventory of the components that make up a software artefact: direct and transitive dependencies, versions, licences and hashes. Without an SBOM, responding to a CVE requires manual research, supply chain auditing is speculative and the demonstration of regulatory compliance is left without evidence.
 
 The objective of this policy is to ensure that:
 
@@ -83,10 +83,10 @@ SBOMs must be produced in JSON or XML format. Proprietary formats are not accept
 | SBOM generated in every build | Mandatory (basic) | Mandatory (complete + signed) | Mandatory (complete + signed) |
 | SBOM includes transitive dependencies | Mandatory | Mandatory | Mandatory |
 | SBOM associated with the release artefact | Mandatory | Mandatory | Mandatory |
-| SBOM for container images | Recommended | Mandatory | Mandatory |
+| SBOM for container images | Mandatory (basic) when the delivered artefact is the image | Mandatory | Mandatory |
 | SBOM archived as a pipeline artefact | Mandatory | Mandatory | Mandatory |
 
-Generation of the SBOM must be automated in the pipeline - manual or ad hoc generation is not acceptable as a substitute for the build SBOM.
+Generation of the SBOM must be automated in the pipeline, and manual or ad hoc generation is not accepted as a substitute for the build SBOM.
 
 ---
 
@@ -106,7 +106,7 @@ At L2 and L3, the SBOM must be signed with a centrally managed key:
 At L2 and L3, the deploy pipeline must verify the signature of the SBOM and of the artefact before proceeding with promotion:
 
 - [ ] Signature verification job executed before the deploy
-- [ ] Deploy blocked if the signature is missing or invalid (L3: mandatory; L2: recommended)
+- [ ] Deploy blocked if the signature is missing or invalid (L2 and L3)
 - [ ] Verification result recorded in the pipeline log
 
 ---
@@ -134,6 +134,14 @@ The build SBOM is not sufficient to ensure complete visibility in production. An
 
 The runtime inventory is the basis for correlating post-deploy CVE alerts (see the Dependency Management Policy and the CVE Exceptions Policy).
 
+| Control | L1 | L2 | L3 |
+|---|---|---|---|
+| Runtime inventory per service and environment | Mandatory (basic form: the SBOM of the deployed artefact, recorded per environment at each deploy) | Mandatory | Mandatory |
+| Alert when a published CVE affects a component in the inventory | Mandatory (via vulnerability feed) | Mandatory | Mandatory |
+| Correlation of build SBOM × runtime inventory for drift detection | Recommended | Mandatory | Mandatory |
+
+At L1, the inventory reuses the SBOM that `DEP-001` and `DST-004` already require to be generated; what requires its own infrastructure is drift detection, which is left to L2/L3.
+
 ---
 
 ## 8. Archiving and retention {#8-arquivamento-e-retenção}
@@ -152,6 +160,8 @@ SBOMs must be archived as CI/CD pipeline artefacts or in a dedicated evidence re
 | SBOM per build | Per release | 1 year | 2 years |
 | SBOM of the version in production (active) | While in production | While in production | While in production |
 | Provenance attestation | Per release | 1 year | 2 years |
+
+At L1, "per release" means that the SBOM and the attestation of each release are retained while that release is in production or in support (the Manual's choice).
 
 :::note
 The periods in this table are the minimum recommended by the Manual (the Manual's choice); the most demanding applicable regime prevails — see the [precedence clause of Policy 29 §7](/sbd-toe/assets/policies/policy-logging-estruturado#7-retenção-de-logs). For products with digital elements within the scope of the CRA, the SBOM forms part of the technical documentation (Annex VII), which the manufacturer keeps at the disposal of the market surveillance authorities «for at least 10 years after the product with digital elements has been placed on the market or for the support period, whichever is longer» (CRA, Article 13(13)); that period prevails over the level. Where records contain personal data, they are kept for no longer than is necessary for the purpose (GDPR, Article 5(1), point (e)).
@@ -187,11 +197,11 @@ The organisation may adopt alternative tools provided they support the CycloneDX
 
 ## 11. Annex — AI BOM (Bill of Materials for AI components) {#11-anexo--ai-bom-bill-of-materials-para-componentes-ai}
 
-When the system includes AI components — models, datasets, MCP servers/tools, embedded prompts — an **AI BOM** is generated in a standardised format per *build*, linked to the main SBOM. It is not a separate inventory kept in parallel; it is an extension of the main SBOM with its own fields for the opaque components of the AI supply chain.
+When the system includes AI components (models, datasets, MCP servers/tools, embedded prompts), an **AI BOM** is generated per *build* in a standardised format, linked to the main SBOM. The AI BOM is an extension of the main SBOM, with its own fields for the opaque components of the AI supply chain.
 
 ### 11.1 Preferred format {#111-formato-preferido}
 
-**CycloneDX 1.6 with the `ml-bom` extension** (published in 2024 by OWASP). Recognised alternatives: SPDX 3.0 AI Profile; the AI service vendor's proprietary formats when they can be consumed by the organisation's governance *pipeline*.
+**CycloneDX v1.6 or later, with the ML-BOM components** (ML-BOM has been part of the CycloneDX schema since v1.5, in 2023). Recognised alternatives: SPDX 3.0 AI Profile; the AI service vendor's proprietary formats when they can be consumed by the organisation's governance *pipeline*.
 
 ### 11.2 Minimum content {#112-conteúdo-mínimo}
 
@@ -213,9 +223,9 @@ In addition to the fields common to all components:
 
 ### 11.4 Detailed operation {#114-operação-detalhada}
 
-The complete operation of the AI BOM — generation, *pinning*, list of approved AI service vendors, response to *upstream* incidents — lives in [Policy 39 — AI BOM and Supply Chain](./policy-ai-bom-supply-chain). This policy remains the reference for the SBOM discipline in general; Policy 39 specialises in the AI slice.
+The complete operation of the AI BOM (generation, *pinning*, list of approved AI service vendors and response to *upstream* incidents) is in [Policy 39 — AI BOM and Supply Chain](./policy-ai-bom-supply-chain). This policy is the reference for the SBOM discipline in general, and Policy 39 deals with the particular characteristics of AI components.
 
-> 📌 In short: the SBOM covers what comes from the *package manager*; the AI BOM covers what comes from *model registries*, *dataset hubs* and MCP servers. Equivalent discipline, compatible format, coherent process.
+> The SBOM covers what comes from the *package manager*, and the AI BOM what comes from *model registries*, *dataset hubs* and MCP servers, with equivalent discipline and a compatible format.
 
 ---
 
@@ -272,7 +282,7 @@ The CBOM and the `ENC-010` assessment are the application's contribution to the 
 
 ## 13. Review and audit of this policy {#13-revisão-e-auditoria-desta-política}
 
-This policy must be **reviewed annually** or after any of the following events:
+This policy must be reviewed annually or after any of the following events:
 
 - Publication of a new major version of the CycloneDX or SPDX format
 - Publication of a new version of the CycloneDX `ml-bom` specification or the SPDX AI Profile
@@ -293,7 +303,7 @@ This policy must be **reviewed annually** or after any of the following events:
 | Dependency Management Policy (`10_policy-dependencias.md`) | Approval and traceability of components; AI service vendors annex |
 | AI BOM Policy (`39_policy-ai-bom-supply-chain.md`) | Specific handling of models, datasets, MCP, prompts |
 | Traceability Policy (`06_policy-rastreabilidade.md`) | Archiving and retention of build artefacts |
-| CycloneDX 1.6 `ml-bom` (OWASP, 2024) | Preferred format for AI BOM |
+| CycloneDX v1.6 or later, with ML-BOM (introduced in v1.5, 2023) | Preferred format for AI BOM |
 | SPDX 3.0 AI Profile | Alternative format for AI BOM |
 | CycloneDX 1.6 or later, cryptographic assets (CBOM) | Preferred format for the CBOM |
 | NIS Cooperation Group, *A Coordinated Implementation Roadmap for the Transition to Post-Quantum Cryptography* (2025) | Cryptographic inventories and the CBOM as the first step of the transition |
@@ -302,4 +312,4 @@ This policy must be **reviewed annually** or after any of the following events:
 | SLSA Framework | Build provenance and integrity |
 | NIST SP 800-161 | Supply Chain Risk Management |
 | EU Cyber Resilience Act | SBOM requirements for products with digital elements |
-| SSDF PW.8 | Archive and protect each software release |
+| SSDF PS.3 | Archive and protect each software release |

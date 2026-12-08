@@ -8,16 +8,16 @@ sidebar_position: 4
 translation:
   source_locale: pt
   source_path: 020-assets/policies/04_policy-revisao-periodica-risco.md
-  source_sha256: 31152eee33b704a2b1187bed3b839f5175e0ef814d62e41c214a2ed971047330
-  source_commit: 16831f2c52c544ae8cdfcb2f95fa54bd315e280d
-  target_sha256: 060377c506cfae0613d58b24ac62248f65320c56c094b7361bf2eac71a032287
-  engine: claude-fable-5-2
-  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  source_sha256: 0ec59802ae8e6b6ad4cd9c6b877f12712061eafc4ebddfe8edebe2d95274137a
+  source_commit: 76b41b458ff18814915b56b482c37af2ae6465b7
+  target_sha256: 253c3b05705fc4cb6a55714a425f6479f8ed4edba33a4865f063494a8e4b5c09
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, avaliacao, cycle_iteration, lifecycle_phase, mcp_reading_programa, programme_line, risk_level, role_tech_lead, sbdtoe_sbd, verificacao_check, verification_taxonomy]
   glossary_sha256: 24dcf33bc58faa933548c4084bfc00d9a3f08faeabe0993196d4d80717b9def8
-  translated_at: 2026-11-30T16:05:03Z
-  stamped_at: 2026-11-30T16:05:03Z
+  translated_at: 2026-12-08T12:48:39Z
+  stamped_at: 2026-12-08T12:48:39Z
   reviewed_by: null
 ---
 
@@ -27,18 +27,18 @@ translation:
 
 This policy defines the mandatory mechanisms for reviewing the application risk classification and the associated security controls throughout the entire lifecycle of each application.
 
-Risk classification is not a one-off onboarding act - it is a dynamic state that must be kept up to date. Technical, business or regulatory changes may modify the exposure, the data processed or the potential impact of an incident, without this being immediately visible. Without structured review, the classification ages silently and the controls applied cease to be proportional to the real risk.
+Risk classification must be kept up to date throughout the application's entire lifecycle. Technical, business or regulatory changes may modify the exposure, the data processed or the potential impact of an incident, without this being immediately visible. Without structured review, the classification becomes outdated without anyone noticing, and the controls applied cease to be proportional to the real risk.
 
 This policy establishes two complementary review mechanisms:
 
-- **Time-based** - review at a fixed periodic cadence, independent of changes
-- **Event-based** - review triggered by relevant technical or business events
+- **Time-based:** review at a fixed periodic cadence, independent of changes
+- **Event-based:** review triggered by relevant technical or business events
 
 ---
 
 ## 2. Scope {#2-âmbito}
 
-This policy applies to **all applications with an active risk classification** (L1, L2 or L3), regardless of their development status (under construction, in production, in maintenance or being discontinued).
+This policy applies to all applications with an active risk classification (L1, L2 or L3), regardless of their development status (under construction, in production, in maintenance or being discontinued).
 
 Applications in the process of decommissioning retain the review obligation until their formal deactivation and the recording of their closure.
 
@@ -72,10 +72,10 @@ The date of the next review must be recorded in the classification document at t
 |---|---|
 | Level maintained | Record the reassessment with date, owner and justification; schedule the next review |
 | Level raised | Update the classification; review the mandatory controls; communicate to the teams; obtain approval |
-| Level lowered | Update the classification with detailed technical justification; obtain AppSec approval |
+| Level lowered | Update the classification with detailed technical justification; obtain approval from the approval authority of the starting level ([Policy 02 §6.2](/sbd-toe/assets/policies/policy-classificacao-risco)) |
 
 :::warning
-Lowering the criticality level requires rigorous technical justification and approval by an AppSec Engineer. It is not acceptable to lower the level solely for reasons of operational convenience or to reduce the compliance effort.
+Lowering the criticality level requires rigorous technical justification and the approval required for the starting level: lowering from L2 is approved by the AppSec Engineer, and lowering from L3 is validated by the AppSec Engineer and approved by the CISO. It is not acceptable to lower the level solely for reasons of operational convenience or to reduce the compliance effort.
 :::
 
 ---
@@ -84,7 +84,7 @@ Lowering the criticality level requires rigorous technical justification and app
 
 ### 4.1 Triggers that require an immediate review {#41-triggers-que-obrigam-a-revisão-imediata}
 
-The review of the classification must be triggered **immediately** — started within at most 5 working days and completed within 30 days — when any of the following events occurs:
+The review of the classification must be started within at most 5 working days and completed within 30 days when any of the following events occurs:
 
 | Trigger | Description |
 |---|---|
@@ -108,7 +108,7 @@ The following events do not require an immediate review, but must be assessed by
 
 ### 4.3 Event-based review process {#43-processo-de-revisão-event-based}
 
-1. **Identify the trigger** - document the event that gave rise to the review
+1. **Identify the trigger:** document the event that gave rise to the review
 2. **Assess the impact** on the E, D and I axes
 3. **Determine whether the level must be changed**
 4. **Document the decision** with clear technical justification
@@ -125,9 +125,9 @@ The organisation may use automated tools to detect events that may constitute re
 When a tool proposes reclassification or alerts to a potentially relevant change:
 
 - The alert must be assessed by an AppSec Engineer before any decision
-- Patch updates to dependencies **do not constitute**, in themselves, a review trigger
-- Minor/major changes to critical dependencies **must be assessed**
-- The final decision is always **human** - the tool signals, it does not decide
+- Patch updates to dependencies do not constitute, in themselves, a review trigger
+- Minor/major changes to critical dependencies must be assessed
+- The final decision is always human; the tool only signals
 
 ---
 
@@ -184,7 +184,7 @@ The absence of a review within the cadence defined for the level constitutes non
 
 ## 10. Review and audit of this policy {#10-revisão-e-auditoria-desta-política}
 
-This policy must be **reviewed annually** or after any of the following events:
+This policy must be reviewed annually or after any of the following events:
 
 - Change to the SbD-ToE classification model
 - Incident originating in an outdated classification

@@ -7,16 +7,16 @@ tags: [governanca, controlo, validacao, enforcement]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/14-governanca-contratacao/addon/11-controlos-praticas-sbd.md
-  source_sha256: fdebdb692f7e999f482455a9375d918f4f50bbb8c43f28d0112340ec8b002b9c
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
-  target_sha256: 8c43d735c1d33ffe28be7f0d625903d76decb9bffaec8742bf23fdbbc3f237ee
+  source_sha256: 4c18cae80fee0147bc279ebc2cbccfde69037741bd806ac364400177ab5804be
+  source_commit: 5ade7bf81ea87f1699b9b2780752b84bdded072d
+  target_sha256: 296897e608519d4d41858d2972769d95c3ab97e2f7bc1c7f3d6142ff2fefb17c
   engine: claude-opus-5-5
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
-  glossary_keys: [audit_trail, chapter_role, cycle_iteration, lifecycle_phase, maturity, practitioner_manual, sbdtoe_sbd, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
-  glossary_sha256: a12d6ab9dfdf3cf9a4ed3e07275ffc4d86cffd85bbf01418d32a31bf82e5df76
-  translated_at: 2026-09-26T12:00:18Z
-  stamped_at: 2026-09-26T18:36:18Z
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
+  glossary_keys: [audit_trail, chapter_role, cycle_iteration, eu_startups, lifecycle_phase, maturity, practitioner_manual, sbdtoe_sbd, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
+  glossary_sha256: 8cf2290a7584488191fd46079c162f87ec230d4d4f63339fb8300b487ddbf74a
+  translated_at: 2026-12-08T12:48:24Z
+  stamped_at: 2026-12-08T12:48:24Z
   reviewed_by: null
 ---
 
@@ -91,4 +91,4 @@ This model makes it possible to:
 - Consolidate security information from all applications in a single point
 - Support decisions, audits and the evolution of maturity based on evidence
 
-> 📌 This control is the basis of the **comprehensive governance of application security**, and must be activated by all the teams that adopt SbD-ToE.
+> This control must be activated by all the teams that adopt the SbD-ToE.

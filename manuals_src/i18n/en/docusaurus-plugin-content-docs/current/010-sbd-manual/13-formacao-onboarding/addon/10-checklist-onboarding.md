@@ -6,16 +6,16 @@ tags: [onboarding, checklist, permissao, rastreabilidade, controlo]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/13-formacao-onboarding/addon/10-checklist-onboarding.md
-  source_sha256: 915ad63187ee842ed0c452db8668fc47b4025a7f9b1cb37dfbfabe70dede7414
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
-  target_sha256: 822587b00048e91f8e98e57b87baf943c18bdd8da46dbabfce243339b025ad94
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
-  glossary_keys: [chapter_role, practitioner_manual, sbdtoe_sbd, traceability, trilho_formativo, validation_evaluation, verificacao_check, verification_taxonomy]
-  glossary_sha256: 6d4a84460d3e9999f3cdab4c2dfceeeeabf3e3c9cf16a73aaeef6c587ecaa61c
-  translated_at: 2026-09-26T11:44:21Z
-  stamped_at: 2026-09-26T18:35:58Z
+  source_sha256: 639b4029c00c9c8fe3c548b9056c75142597d04286da308b1bfb495c1677362b
+  source_commit: fe2447ea8fa84456ab35d12f124cbe42d55a1d0a
+  target_sha256: 511bae7fd1d9ec33f629830314addcd6b8664c7918d0c102416ab3dd5c9f72e1
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
+  glossary_keys: [capacitacao, chapter_role, practitioner_manual, risk_level, sbdtoe_sbd, traceability, trilho_formativo, validation_evaluation, verificacao_check, verification_taxonomy]
+  glossary_sha256: 364cecfbfe03c21b661cbc8596712671f6e7cb1cda3fa4d0bead0127f4493aaa
+  translated_at: 2026-12-08T12:48:05Z
+  stamped_at: 2026-12-08T12:48:05Z
   reviewed_by: null
 ---
 
@@ -59,11 +59,11 @@ This checklist makes it possible to verify whether the onboarding process of a m
 
 | Document                         | Role                                                   |
 |-----------------------------------|-----------------------------------------------------------|
-| `trilho-formativo.md`             | Matrix of tracks by profile and risk                      |
-| `90-catalogo-formativo.md`        | List of content to teach per chapter and role        |
-| `manual-formacao-por-perfil.md`   | Suggested training modules per role                   |
-| `02-formacao-onboarding.md`       | Description of the onboarding objectives and flow             |
+| [Training Track by Risk Level](/sbd-toe/sbd-manual/formacao-onboarding/addon/trilho-formativo) | Matrix of tracks by profile and risk |
+| [Training Catalogue by Technical Profile](/sbd-toe/sbd-manual/formacao-onboarding/addon/catalogo-formativo) | List of content to teach per chapter and role |
+| [SbD-ToE Training Manual by Chapter](/sbd-toe/sbd-manual/formacao-onboarding/addon/manual-formacao-capitulos) | Training modules suggested by chapter and role |
+| [Training and Upskilling (chapter introduction)](/sbd-toe/sbd-manual/formacao-onboarding/intro) | Description of the onboarding objectives and flow |
 
 ---
 
-> 🔐 Access to critical systems must be **conditional on the formal verification of this checklist**, ensuring that all members of staff have been adequately trained and prepared.
+> Access to critical systems must be conditional on the formal verification of this checklist.

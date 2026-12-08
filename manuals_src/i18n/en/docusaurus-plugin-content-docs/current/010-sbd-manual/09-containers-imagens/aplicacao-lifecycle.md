@@ -7,30 +7,29 @@ genia: us-format-normalization
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/09-containers-imagens/aplicacao-lifecycle.md
-  source_sha256: ce7a0f14ef8cdd9b8efc79f53fce142d4e0d2fd53f3039a57e38226803c9c27f
-  source_commit: 1859b923f6fcd88feceb1d91d9e3b07fed66d6e5
-  target_sha256: d61241947d013efe117e5828b8167a011508740b8d908da1ca497c33dc76b45a
+  source_sha256: 14c033be79e831a426d576b30556d1b81e79c6f0025c88a41fd6bcb7e6811c06
+  source_commit: 94f492f5fbb143d7d84cbfa5a80c47faf8e5bff0
+  target_sha256: 13a93d5019688bf3c780a243ed1b5a0a369a13076787b1e7fb81792738466914
   engine: claude-opus-5-5
-  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
-  glossary_keys: [alcada, audit_trail, chapter_role, como_fazer, cra_support_period, cycle_iteration, discipline, eu_startups, lifecycle_phase, papel_suporte, practitioner_manual, provenance, risk_level, traceability, transversal, validation_evaluation, verificacao_check, verification_taxonomy]
-  glossary_sha256: 6f58a5b13b1fa16e30c9585ef5c10997d48d86c180492ada94730efb98e74adb
-  translated_at: 2026-12-07T11:27:49Z
-  stamped_at: 2026-12-07T11:27:49Z
+  glossary_keys: [alcada, audit_trail, chapter_role, como_fazer, cra_support_period, cycle_iteration, eu_startups, lifecycle_phase, papel_suporte, practitioner_manual, provenance, risk_level, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
+  glossary_sha256: 8be76ad05fad2ba2259e3dc541b463b2405d3a95f30ed0af6fb34e352f287855
+  translated_at: 2026-12-08T12:47:02Z
+  stamped_at: 2026-12-08T12:47:02Z
   reviewed_by: null
 ---
 
 # Application to the Lifecycle - Containers and Isolated Execution
 
-Securing *containers* is not merely a runtime concern: it involves decisions from the selection of the base image to the way these images are run, monitored and audited.  
-This chapter shows, in a prescriptive and integrated way, how to apply technical and governance controls at each phase of the lifecycle.
+*Container* security involves decisions from the selection of the base image to the way images are run, monitored and audited. This page shows how to apply technical and governance controls at each phase of the lifecycle.
 
 ---
 
 ## 🧭 When to apply {#-quando-aplicar}
 
 The risks associated with containers arise at different moments: in the choice of the base image, in the way it is built, in the policies applied in production and even in the reaction to incidents.  
-The following table summarises **when each practice must be applied** and the justification that supports the need for it.
+The following table summarises when each practice must be applied and why.
 
 | SDLC Phase | Action | Justification |
 |-----------|------|--------------|
@@ -44,8 +43,7 @@ The following table summarises **when each practice must be applied** and the ju
 
 ## 👥 Who carries out each action {#-quem-executa-cada-ação}
 
-Container security requires a **shared responsibility**.  
-Each role contributes one part of the chain of trust, and only collaboration between teams ensures that the lifecycle remains intact.
+Container security is a shared responsibility, in which each role contributes one part of the chain of trust.
 
 | Role | Key responsibilities |
 |-------|-------------------------------|
@@ -58,8 +56,7 @@ Each role contributes one part of the chain of trust, and only collaboration bet
 
 ## ✅ Human decision gates and minimum evidence {#-gates-de-decisão-humana-e-evidência-mínima}
 
-In this chapter, the automatic mechanisms (scanners, linters, policies, signatures, SBOM) produce **technical signals**.  
-**Authorisation for use**, **promotion between environments** and the **granting of exceptions** are always explicit human decisions, traceable and time-bound.
+In this chapter, the automatic mechanisms (scanners, linters, policies, signatures, SBOM) produce technical signals. Authorisation for use, promotion between environments and the granting of exceptions are always explicit human decisions, traceable and time-bound.
 
 **Canonical rule:** no image should reach production, at any level, without auditable evidence of:
 - who decided (role and identity);
@@ -68,7 +65,7 @@ In this chapter, the automatic mechanisms (scanners, linters, policies, signatur
 - what the validity is (TTL / expiry condition);
 - which compensating measures were applied (if there is an exception).
 
-User stories US-15 to US-17 operationalise these gates.
+Stories US-15 to US-17 operationalise these gates.
 
 > With appetite AP3 declared and its preparation, «who decided» the promotion is whoever approved the criteria under which the pipeline promotes, and the record of each promotion identifies that person, the criterion and the evidence (`CIC-011`). Authorisation for use and the granting of exceptions remain human decisions, case by case ([«Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite)).
 
@@ -79,19 +76,19 @@ User stories US-15 to US-17 operationalise these gates.
 ### US-01 - Building images from secure, minimal bases pinned by digest {#us-01---construção-de-imagens-a-partir-de-bases-seguras-minimalistas-e-pinned-por-digest}
 
 **Context.**  
-Images built on untrusted bases or with floating versions inherit vulnerabilities. The starting point is critical for the whole chain of trust.
+Images built on untrusted bases or with floating versions inherit vulnerabilities, and the base image conditions the whole chain of trust that follows.
 
 :::userstory
 **Story.**   
 As the **Dev Team**, I want to build images from trusted bases, versioned by SHA256 digest and without unnecessary components, so as to reduce the attack surface and ensure traceability from the very first byte.
 
 **Acceptance criteria (BDD).**  
-- **Given** that I start building a container image  
-  **When** I select the base image  
+- **Given** that the building of a container image starts  
+  **When** the base image is selected  
   **Then** the referenced image has a trusted origin (official repository) and a fixed digest (`sha256:...`)
 - **Given** a new Dockerfile  
   **When** it is submitted  
-  **Then** the linter (Hadolint) reports no unnecessary packages (`curl`, `bash`, `wget`, `ping`) at runtime
+  **Then** the Dockerfile linter reports no unnecessary packages (`curl`, `bash`, `wget`, `ping`) at runtime
 - **Given** a built image  
   **When** it is published  
   **Then** it contains only the binaries and libraries needed for the application to work
@@ -102,7 +99,7 @@ As the **Dev Team**, I want to build images from trusted bases, versioned by SHA
 - [ ] No interactive tools installed (shells, debug tools)
 - [ ] Multi-stage build used to remove compilation residue
 - [ ] Non-root user defined in the image (`USER nobody` or equivalent)
-- [ ] Dockerfile validated by Hadolint
+- [ ] Dockerfile validated by a linter (e.g. Hadolint)
 
 :::
 
@@ -115,8 +112,8 @@ As the **Dev Team**, I want to build images from trusted bases, versioned by SHA
 | Level | Mandatory? | Adjustments |
 |---|---:|---|
 | L1 | Yes | Official images from an approved source with a version (not `latest`) + no unjustified interactive tools |
-| L2 | Yes | Fixed digest + Hadolint validation + no interactive tools |
-| L3 | Yes | Fixed digest + Hadolint + multi-stage + Distroless + scanner integrated into the build |
+| L2 | Yes | Fixed digest + validation by a Dockerfile linter + no interactive tools |
+| L3 | Yes | Fixed digest + Dockerfile linter + multi-stage + *distroless* image + scanner integrated into the build |
 
 **Integration into the SDLC.**  
 | Phase | Trigger | Responsible | SLA |
@@ -131,7 +128,7 @@ As the **Dev Team**, I want to build images from trusted bases, versioned by SHA
 ### US-02 - Automatic validation of image vulnerabilities in the CI/CD pipeline {#us-02---validação-automática-de-vulnerabilidades-em-imagens-no-pipeline-cicd}
 
 **Context.**  
-Vulnerabilities discovered late in the cycle have an exponential cost. Shift-left is imperative: identify CVEs during the build, not in production.
+Vulnerabilities discovered late in the cycle cost more to fix than those identified during the build, before the image reaches production.
 
 :::userstory
 **Story.**   
@@ -179,10 +176,10 @@ As **DevOps / SRE**, I want the pipeline to run vulnerability scanners (SCA) on 
 
 ---
 
-### US-03 - Signing and provenance verification of images with Cosign and Rekor {#us-03---assinatura-e-verificação-de-proveniência-de-imagens-com-cosign-e-rekor}
+### US-03 - Signing and provenance verification of images {#us-03---assinatura-e-verificação-de-proveniência-de-imagens-com-cosign-e-rekor}
 
 **Context.**  
-Without verifiable provenance, images can be tampered with or replaced. Signing is the second pillar of trust (after secure building).
+Without verifiable provenance, images can be tampered with or replaced. Signing complements secure building in the chain of trust.
 
 :::userstory
 **Story.**   
@@ -231,14 +228,14 @@ As an **AppSec Engineer**, I want all produced images to be digitally signed and
 > **Common Pattern:** Signing and provenance verification take place in **multiple contexts** 
 > (CI/CD, IaC, container images, deploy). This US focuses on the context of **container images** with 
 > *Cosign* and *Rekor*; see also [Ch. 07-US-06: Signing and provenance of CI/CD artefacts] 
-> and [Ch. 08-US-09: Signing of IaC modules]. All apply the **same principle** (sign → validate → use).
+> and [Ch. 08-US-09: Signing and Provenance of IaC artefacts](/sbd-toe/sbd-manual/iac-infraestrutura/aplicacao-lifecycle#us-09---assinatura-e-proveniência-de-artefactos-iac). All apply the **same principle** (sign → validate → use).
 
 ---
 
-### US-04 - Enforcing formal security policies at runtime with OPA/Kyverno {#us-04---aplicação-de-políticas-formais-de-segurança-no-runtime-com-opakyverno}
+### US-04 - Enforcing formal security policies at runtime through policy-as-code {#us-04---aplicação-de-políticas-formais-de-segurança-no-runtime-com-opakyverno}
 
 **Context.**  
-A container without execution restrictions expands the attack surface exponentially. Formal policies ensure automatic compliance with the security baseline.
+A container without execution restrictions widens the attack surface, and formal policies automatically verify compliance with the security baseline.
 
 :::userstory
 **Story.**   
@@ -297,7 +294,7 @@ As **DevOps / SRE**, I want every container execution in Kubernetes to be valida
 ### US-05 - Runtime Monitoring and Incident Response {#us-05---monitorização-e-resposta-a-incidentes-em-runtime}
 
 **Context.**  
-Runtime attacks are only detected with continuous active monitoring. The absence of alerts allows compromises to persist silently.
+Runtime attacks are only detected with active and continuous monitoring; without alerts, a compromise can persist unseen.
 
 :::userstory
 **Story.**   
@@ -338,14 +335,14 @@ As **SecOps (SOC) + AppSec Engineer**, I want to monitor the behaviour of runnin
 |---|---:|---|
 | L1 | Recommended | Basic monitoring, critical alerts |
 | L2 | Yes | Critical alerts configured, playbook documented |
-| L3 | Yes | Full coverage, automatic response, correlated investigation |
+| L3 | Yes | Full coverage and correlated investigation; automatic response recommended, with guardrails (actions that stop services or isolate workloads require human confirmation or defined limits) |
 
 **Integration into the SDLC.**  
 | Phase | Trigger | Responsible | SLA |
 |------|---------|-------------|-----|
 | Production | Container execution | SecOps + AppSec Engineer | Continuous, response within minutes |
 | Operations | Log retention and compliance of the runtime policies | GRC / Compliance | In line with Policies 29 and 23 §11 |
-| Incident | Indication of a regulatory trail | GRC / Compliance | Escalation ≤ 1 h (Policy 31 §5); notification in line with Policy 32 §9 |
+| Incident | Indication of a regulatory trail | GRC / Compliance | Escalation ≤ 1 h (Policy 31 §5); notification in line with Policy 32 §6 |
 
 **Useful links.**  
 [Monitoring and Operations](/sbd-toe/sbd-manual/monitorizacao-operacoes/intro)
@@ -355,7 +352,7 @@ As **SecOps (SOC) + AppSec Engineer**, I want to monitor the behaviour of runnin
 ### US-06 - Generation and Traceability of SBOM in Images {#us-06---geração-e-rastreabilidade-de-sbom-em-imagens}
 
 **Context.**  
-Without an SBOM, there is no visibility of the components present nor rapid analysis of the impact of CVEs. The SBOM is a prerequisite for supply chain integrity.
+Without an SBOM, there is no visibility of the components present nor rapid analysis of the impact of CVEs, and the integrity of the supply chain can no longer be demonstrated.
 
 :::userstory
 **Story.**   
@@ -394,7 +391,7 @@ As **DevOps / SRE**, I want to generate the SBOM (Software Bill of Materials) au
 **⚖️ Proportionality.**  
 | Level | Mandatory? | Adjustments |
 |---|---:|---|
-| L1 | Recommended | Basic SBOM, Syft JSON format |
+| L1 | Yes | Basic SBOM per build, in CycloneDX or SPDX (`DEP-001`); attached to the image from L2 (`CNT-008`) |
 | L2 | Yes | Complete SBOM in CycloneDX, 1-year retention |
 | L3 | Yes | SBOM in CycloneDX, integration with provenance (signed), retention of 2+ years |
 
@@ -411,7 +408,7 @@ As **DevOps / SRE**, I want to generate the SBOM (Software Bill of Materials) au
 ### US-07 - Registry Governance with Allowlist and Digest-Only {#us-07---governação-de-registries-com-allowlist-e-digest-only}
 
 **Context.**  
-Pulls from untrusted registries or with mutable tags expose the supply chain to typosquatting and image tampering attacks. Formal governance is imperative.
+Pulls from untrusted registries or with mutable tags expose the supply chain to typosquatting and image tampering attacks, which calls for formal governance of the registries.
 
 :::userstory
 **Story.**   
@@ -474,7 +471,7 @@ As **DevOps + AppSec**, I want to impose an allowlist of trusted registries and 
 ### US-08 - Management of Secrets Outside the Image with OIDC and Workload Identity {#us-08---gestão-de-segredos-fora-da-imagem-com-oidc-e-workload-identity}
 
 **Context.**  
-Secrets embedded in images create exposure that is hard to revoke. Long-lived credentials in pipelines are vulnerable to compromise. Ephemeral workload identity is the modern standard.
+Secrets embedded in images create exposure that is hard to revoke, and long-lived credentials in pipelines are vulnerable to compromise. Ephemeral workload identity avoids both problems.
 
 :::userstory
 **Story.**   
@@ -529,15 +526,15 @@ As **DevOps / SRE**, I want to prohibit static credentials in images and use eph
 ### US-09 - Minimal RBAC and Dedicated ServiceAccounts {#us-09---rbac-mínimo-e-serviceaccounts-dedicadas}
 
 **Context.**  
-Workloads with excessive permissions or using the default ServiceAccount widen the impact of a compromise. Minimal RBAC reduces the "blast radius" of security failures.
+Workloads with excessive permissions, or that use the default ServiceAccount, widen the impact of a compromise; minimal RBAC reduces the *blast radius*.
 
 :::userstory
 **Story.**   
 As **DevOps + AppSec**, I want to ***enforce* the use of dedicated ServiceAccounts with minimal RBAC per workload**, so as to reduce the impact of compromised credentials and isolate the blast radius.
 
 **Acceptance criteria (BDD).**  
-- **Given** that a workload is defined  
-  **When** I specify the ServiceAccount  
+- **Given** that an L2/L3 workload is defined  
+  **When** the ServiceAccount is specified  
   **Then** a dedicated SA is created (not the default) with the minimum permissions required
 - **Given** a workload at L2/L3  
   **When** it tries to use the default ServiceAccount  
@@ -566,9 +563,9 @@ As **DevOps + AppSec**, I want to ***enforce* the use of dedicated ServiceAccoun
 **⚖️ Proportionality.**  
 | Level | Mandatory? | Adjustments |
 |---|---:|---|
-| L1 | Yes | Dedicated SAs (not default), with no unnecessary permissions |
-| L2 | Yes | Dedicated SA mandatory, minimal RBAC validated |
-| L3 | Yes | Dedicated SA + minimal RBAC + periodic review + no wildcard permissions |
+| L1 | Recommended | Dedicated SA (not default) recommended; in any case, no unnecessary permissions (`ACC-002`) |
+| L2 | Yes | Dedicated SA per workload and minimal RBAC validated (`ACC-001`, `ACC-002`, `ACC-004`); default SA rejected by admission control |
+| L3 | Yes | L2 + periodic review of permissions (`ACC-010`) + no wildcard permissions |
 
 **Integration into the SDLC.**  
 | Phase | Trigger | Responsible | SLA |
@@ -583,19 +580,29 @@ As **DevOps + AppSec**, I want to ***enforce* the use of dedicated ServiceAccoun
 ### US-10 - Network Segmentation and NetworkPolicy {#us-10---segmentação-de-rede-e-networkpolicy}
 
 **Context.**  
-Without network segmentation, compromised workloads exfiltrate data and propagate attacks laterally. NetworkPolicy implements network zero-trust, blocking unauthorised flows.
+Without network segmentation, a compromised workload can exfiltrate data and propagate the attack laterally. NetworkPolicy blocks unauthorised flows.
 
 :::userstory
 **Story.**   
 As **DevOps / SRE + Software Architects**, I want to apply NetworkPolicy with explicit ingress/egress in every namespace, so as to limit communications to what is strictly necessary and detect anomalies.
 
 **Acceptance criteria (BDD).**  
-- **Given** that a workload tries to contact an unauthorised service **When** the flow is not in a NetworkPolicy **Then** the connection is blocked and recorded in audit logs
-- **Given** that a new namespace is created **When** there is no default NetworkPolicy **Then** deny-all is applied automatically (L2+)
-- **Given** that DNS traffic is observed **When** a name cannot be resolved **Then** the attempt is blocked and alerted in the SIEM
+- **Given** that a workload attempts to contact an unauthorised service  
+  **When** the flow is not in a NetworkPolicy  
+  **Then** the connection is blocked and recorded in audit logs
+- **Given** that a new namespace is created in an L2/L3 application  
+  **When** no NetworkPolicy exists by default  
+  **Then** deny-all is applied automatically and only the declared ingress is permitted (`CNT-012`)
+- **Given** a critical workload in an L3 application  
+  **When** it is deployed  
+  **Then** it runs in a dedicated namespace, with explicit network policies between workloads (micro-segmentation, `CNT-012`)
+- **Given** that DNS traffic is observed  
+  **When** a name cannot be resolved  
+  **Then** the attempt is blocked and alerted in the SIEM
 
 **Checklist.**  
-- [ ] Default deny-all NetworkPolicy per namespace (L2+)
+- [ ] Default deny-all NetworkPolicy per namespace, with explicit ingress (L2+, `CNT-012`)
+- [ ] Micro-segmentation between workloads and dedicated namespaces for critical workloads (L3, `CNT-012`)
 - [ ] Ingress whitelist per service/port (e.g. `from:\n  - podSelector: {app: payment}` port 443)
 - [ ] Controlled egress to external APIs (L3: digest-only registry, NTP, audit + SIEM)
 - [ ] Exceptions documented with expiry (e.g. maintenance, expiring in 30d)
@@ -605,19 +612,19 @@ As **DevOps / SRE + Software Architects**, I want to apply NetworkPolicy with ex
 
 :::
 
-**Artefacts & evidence.**  
+**🧾 Artefacts & evidence.**  
 - `networkpolicy/*.yaml` (organised by namespace and type: deny-default, ingress, egress)
 - Rejection logs in the SIEM (volume of blocked packets, top 10 unauthorised destinations)
 - Prometheus metrics: `calico_denied_packets`, `cilium_policy_drop`
 - Quarterly audit report: connectivity vs prescriptions
 - Exceptions documented with TTL and reviews
 
-**Proportionality L1–L3.**  
-| Level | Prescription | Examples | Validation SLA |
-|-------|-----------|----------|---------------|
-| **L1** | Documenting flows recommended | Manual; observed flows | Quarterly |
-| **L2** | Default deny-all + critical ingress | Namespace mandatory; egress to registry+DNS | Monthly; annual audit |
-| **L3** | Full egress + continuous audit | Per-service whitelist; no exceptions without GRC approval | Weekly; `<1h` alerts |
+**⚖️ Proportionality.**  
+| Level | Mandatory? | Adjustments |
+|---|---:|---|
+| L1 | Recommended | Flows documented from observed traffic; deny-all per namespace recommended (`CNT-012`); quarterly validation |
+| L2 | Yes | Deny-all by default in each namespace, with explicit ingress (`CNT-012`); egress controlled to the registry and DNS; monthly validation and annual audit |
+| L3 | Yes | L2 + micro-segmentation between workloads and dedicated namespaces for critical workloads (`CNT-012`); egress on a per-service allowlist; exceptions only with GRC approval; weekly validation and alerts in under 1 h |
 
 **Integration into the SDLC.**  
 | Phase | Trigger | Responsible | SLA |
@@ -635,7 +642,7 @@ As **DevOps / SRE + Software Architects**, I want to apply NetworkPolicy with ex
 ### US-11 - Golden Base Images with Automatic Patching {#us-11---golden-base-images-com-patching-automático}
 
 **Context.**  
-Heterogeneous bases increase operational cost and configuration risk. A patching SLA ensures that vulnerabilities do not propagate.
+Heterogeneous bases increase operational cost and configuration risk, and a patching SLA prevents vulnerabilities from propagating through derived images.
 
 :::userstory
 **Story.**   
@@ -657,19 +664,19 @@ As **DevOps + AppSec**, I want to maintain a catalogue of Golden Base Images wit
 
 :::
 
-**Artefacts & evidence.**  
+**🧾 Artefacts & evidence.**  
 - `golden-images-catalog.md` (table: base, latest tag, release date, EOL date, SBOM, signing status)
 - Security changelog (e.g. "ubuntu-22.04:v1.2.4 - patch CVE-2024-12345 expat")
 - SBOM of each golden image (CycloneDX format, stored in the registry via the `.sbom.json` tag or a custom attribute)
 - Patching logs: date/time, criticality, author, link to the upstream advisory
 - Adoption metrics (% of applications using latest, % using deprecated)
 
-**Proportionality L1–L3.**  
-| Level | Prescription | Patch SLA | Signing | Deprecation | Audit |
-|-------|-----------|----------|-----------|------------|-----------|
-| **L1** | Mandatory (periodic renewal); informal catalogue | Renewal policy defined (periodic rebuild or on base *trigger*) | No | Manual | Annual |
-| **L2** | Mandatory for prod; published catalogue | 7d critical | Cosign mandatory | Notice at deprecation; removal ≤ 60d | Half-yearly |
-| **L3** | Mandatory; strict SLA | 3d critical | Cosign + OIDC mandatory | Notice at deprecation; removal ≤ 60d + validation | Monthly |
+**⚖️ Proportionality.**  
+| Level | Mandatory? | Adjustments |
+|---|---:|---|
+| L1 | Yes | Periodic renewal (`CNT-010`), with a defined renewal policy (periodic rebuild or rebuild on a base *trigger*); informal catalogue; manual deprecation; annual catalogue review |
+| L2 | Yes | For production: published catalogue; critical patch in ≤ 7 days; signed images; notice on deprecation and tag removal in ≤ 60 days; half-yearly catalogue review |
+| L3 | Yes | Critical patch in ≤ 3 days; signing with OIDC identity; notice on deprecation and removal in ≤ 60 days, with validation; monthly catalogue review |
 
 **Integration into the SDLC.**  
 | Phase | Trigger | Responsible | SLA |
@@ -687,7 +694,7 @@ As **DevOps + AppSec**, I want to maintain a catalogue of Golden Base Images wit
 ### US-12 - Ephemeral, Signed and Audited Builders and Runners {#us-12---builders-e-runners-ephemerais-assinados-e-com-auditoria}
 
 **Context.**  
-Compromised builders compromise every release. Shared or persistent runners are critical points of attack in the supply chain. Traceability is essential for post-incident investigation.
+A compromised builder compromises every release it produces, and shared or persistent runners are critical points of attack in the supply chain. Traceability is what makes post-incident investigation possible.
 
 :::userstory
 **Story.**   
@@ -703,7 +710,7 @@ As **DevOps/AppSec**, I want builders and runners to be minimal, ephemeral (dest
 - [ ] Ephemeral runner: created per job, mandatorily destroyed on completion (max 24h TTL even in case of a bug)
 - [ ] Runner with a non-root user (e.g. `runAsUser: 1000`, `runAsNonRoot: true`)
 - [ ] Builder image signed with Cosign + OIDC, versioned and immutable (digest-only)
-- [ ] Minimised builder image (e.g. 50MB vs 500MB stock) with Dockerfile linting (Hadolint)
+- [ ] Minimised builder image, with only the necessary tools, with Dockerfile linting
 - [ ] Allowlist of approved tools (e.g. `curl`, `git`, `gcc` only if needed), blocking of interactive shells
 - [ ] No access to the Docker socket (`/var/run/docker.sock` blocked), no `privileged: true`, no `hostPath` mount
 - [ ] Signed builder logs (severity ≥DEBUG, consolidated in journald or stdout with JSON structuring)
@@ -712,7 +719,7 @@ As **DevOps/AppSec**, I want builders and runners to be minimal, ephemeral (dest
 
 :::
 
-**Artefacts & evidence.**  
+**🧾 Artefacts & evidence.**  
 - Runner configuration (YAML/HCL versioned in Git, signed tag for each release)
 - Builder image manifest with Cosign signature (e.g. `builder:v2.1.0@sha256:abc123...`)
 - Runner creation and destruction logs (retention of 1+ years, indexed in ELK/Splunk)
@@ -721,12 +728,12 @@ As **DevOps/AppSec**, I want builders and runners to be minimal, ephemeral (dest
 - Dashboard: build time, failures, log volume, cache hit rate
 - Quarterly audit: compliance vs policy, builder incidents, hardening recommendations
 
-**Proportionality L1–L3.**  
-| Level | Runners | Builder | Signing | Audit | Multi-platform Support |
-|-------|---------|---------|-----------|-----------|----------------------|
-| **L1** | Ephemeral recommended | Public image | No | Basic logs | No |
-| **L2** | Ephemeral mandatory, non-root | Minimised, versioned image | Cosign recommended | Centralised logs, half-yearly audit | Yes (Intel + ARM) |
-| **L3** | Ephemeral mandatory, max 24h TTL, segmented by team | Minimised image + strict allowlist | Cosign + OIDC mandatory | Structured JSON logs, monthly audit + `<1h` alerts | Yes (Intel, ARM, IBM Z) |
+**⚖️ Proportionality.**  
+| Level | Mandatory? | Adjustments |
+|---|---:|---|
+| L1 | Recommended | Ephemeral runners; public builder image; basic execution logs |
+| L2 | Yes | Ephemeral and non-root runners; minimised, versioned and signed builder image; centralised logs; half-yearly audit |
+| L3 | Yes | Ephemeral runners with a maximum TTL of 24 h, segmented by team; minimised builder image, with a strict allowlist and signed with OIDC identity; structured logs; monthly audit and alerts in under 1 h |
 
 **Integration into the SDLC.**  
 | Phase | Trigger | Responsible | SLA |
@@ -748,7 +755,7 @@ To ensure that policies are applied systematically and that violations are track
 
 :::userstory
 **Story.**  
-As **DevOps/AppSec**, I want the enforcement of security policies to be **central, auditable and periodic**, so as to ensure that no execution escapes the controls and that every violating attempt is recorded and reviewed.
+As **DevOps/AppSec**, I want the enforcement of security policies to be **central, auditable and periodic**, so as to ensure that no execution escapes the controls and that every violation attempt is recorded and reviewed.
 
 **Acceptance criteria (BDD).**  
 - **Given** that runtime policies are active  
@@ -796,19 +803,19 @@ As **DevOps/AppSec**, I want the enforcement of security policies to be **centra
 
 ---
 
-### US-14 - Advanced Sandboxing with gVisor/Kata for Critical Workloads {#us-14---sandboxing-avançado-com-gvisorkata-para-workloads-críticas}
+### US-14 - Dedicated kernel sandbox for workloads that execute untrusted code {#us-14---sandboxing-avançado-com-gvisorkata-para-workloads-críticas}
 
 **Context.**  
-Applications that process critical data (payments, personal data) require reinforced isolation for protection against privilege escalation or access to the host.
+Applications that process critical data (for example, payments, health data or other personal data) require reinforced isolation for protection against privilege escalation or access to the host.
 
 :::userstory
 **Story.**  
-As **DevOps / SRE + AppSec Engineer + Software Architects**, I want to configure advanced sandboxes (gVisor, Kata Containers, Firecracker) via RuntimeClass on sensitive workloads, so as to ensure reinforced syscall isolation and protection against privilege escalation.
+As **DevOps / SRE + AppSec Engineer + Software Architects**, I want to configure a dedicated kernel sandbox (e.g. gVisor, Kata Containers, Firecracker) via RuntimeClass on workloads that execute untrusted code, and where the risk justifies it, so as to ensure reinforced syscall isolation and protection against privilege escalation.
 
 **Acceptance criteria (BDD).**  
-- **Given** that a sensitive pod is created (e.g. with the label `sandbox=required`)  
+- **Given** that a pod is created that executes untrusted code (e.g. code submitted by users, third-party *plugins*, code generated by agents), marked with `sandbox=required`  
   **When** it is scheduled in the cluster  
-  **Then** it uses a RuntimeClass with an advanced sandbox (`gvisor` or `kata`)
+  **Then** it uses a RuntimeClass with a dedicated kernel sandbox
 - **Given** a sandboxed workload  
   **When** it tries to make a dangerous syscall (e.g. `ptrace`, `mount`)  
   **Then** it is blocked by the sandbox, not by the host
@@ -822,7 +829,7 @@ As **DevOps / SRE + AppSec Engineer + Software Architects**, I want to configure
 - [ ] Extra CPU/memory allocated for sandbox overhead
 - [ ] Audit of pods that use a sandbox
 - [ ] Performance tested and approved (acceptable overhead)
-- [ ] Documentation of workloads that require a sandbox (e.g. payment processing)
+- [ ] Documentation of workloads that require a sandbox (e.g. payment or health data processing)
 
 :::
 
@@ -836,8 +843,8 @@ As **DevOps / SRE + AppSec Engineer + Software Architects**, I want to configure
 | Level | Mandatory? | Adjustments |
 |---|---:|---|
 | L1 | No | Optional, exploratory |
-| L2 | Recommended | For sensitive workloads |
-| L3 | Mandatory | For critical workloads (payments, sensitive data, PII) |
+| L2 | Recommended | For workloads that execute untrusted code |
+| L3 | Yes (untrusted code) | Mandatory for workloads that execute untrusted code, where the risk of escape is concentrated; recommended for the remaining critical workloads (for example, payments, health data, other personal data), given the operational cost |
 
 **Integration into the SDLC.**  
 | Phase | Trigger | Responsible | SLA |
@@ -852,7 +859,7 @@ As **DevOps / SRE + AppSec Engineer + Software Architects**, I want to configure
 ### US-15 - Approval, deprecation and revocation of Golden Base Images (organisational catalogue) {#us-15---aprovação-depreciação-e-revogação-de-golden-base-images-catálogo-organizacional}
 
 **Context.**  
-Approved base images are **organisational trust assets**. Approval is not permanent: it requires criteria, a decision record, a review cadence and a rapid revocation mechanism.
+Approved base images are organisational trust assets. Approval has limited validity and requires criteria, a decision record, a review cadence and a rapid revocation mechanism.
 
 :::userstory
 **Story.**  
@@ -872,7 +879,7 @@ As **DevOps / SRE + AppSec Engineer**, I want to manage a catalogue of Golden Ba
 **Checklist.**  
 - [ ] Catalogue versioned in Git (image, digest/tag, owner, approval date, review, state: active/deprecated/revoked)
 - [ ] Minimum approval criteria documented (SBOM, scan, provenance where applicable, known EOL)
-- [ ] Review cadence defined (L2: quarterly; L3: monthly or upon an event)
+- [ ] Review cadence defined (L1: annual; L2: half-yearly; L3: monthly or upon an event), as in US-11
 - [ ] Revocation process with triggers and communication (includes a rollback/patch plan)
 - [ ] Automatic blocking at L2/L3 for revoked bases (admission/pipeline gate)
 
@@ -886,8 +893,8 @@ As **DevOps / SRE + AppSec Engineer**, I want to manage a catalogue of Golden Ba
 **⚖️ Proportionality.**  
 | Level | Mandatory? | Adjustments |
 |---|---:|---|
-| L1 | Yes | Simple catalogue of approved base images, maintained, with documented selection decision + ad hoc review |
-| L2 | Yes | Formal approval + quarterly review + deprecation with deadlines |
+| L1 | Yes | Simple catalogue of approved base images, maintained, with documented selection decision + annual review |
+| L2 | Yes | Formal approval + half-yearly review + deprecation with deadlines |
 | L3 | Yes | Formal approval + monthly/event-driven review + rapid blocking revocation |
 
 **Integration into the SDLC.**  
@@ -909,7 +916,7 @@ As **Release Manager/DevOps + AppSec**, I want the promotion of an image between
 
 **Acceptance criteria (BDD).**  
 - **Given** an image that is a candidate for promotion  
-  **When** I promote it to PROD (all levels) or, at L2/L3, between non-production environments outside the dispensation conditions of Policy 25 §4.1  
+  **When** it is promoted to PROD (all levels) or, at L2/L3, between non-production environments outside the dispensation conditions of Policy 25 §4.1  
   **Then** there is a recorded explicit approval, referencing the digest, signals and justification
 - **Given** the target environment (QA/PROD)  
   **When** the promotion is requested at L2/L3  
@@ -951,7 +958,7 @@ As **Release Manager/DevOps + AppSec**, I want the promotion of an image between
 ### US-17 - Temporary exceptions to findings/policies with TTL, compensations and revalidation {#us-17---exceções-temporárias-a-findingspolicies-com-ttl-compensações-e-revalidação}
 
 **Context.**  
-Exceptions are inevitable (false positives, operational constraints, patch window), but they are also one of the greatest vectors of governance failure. An exception without TTL and without evidence is implicit acceptance of risk.
+Exceptions are inevitable (false positives, operational constraints, patch window) and are also a frequent vector of governance failure: an exception without TTL and without evidence amounts to accepting the risk implicitly.
 
 :::userstory
 **Story.**  
@@ -1011,9 +1018,8 @@ Specifics: [Exceptions in containers](/sbd-toe/sbd-manual/containers-imagens/add
 
 ### US-18 - Self-hosted AI model weights treated as a critical asset {#us-18---pesos-de-modelo-ai-self-hosted-tratados-como-ativo-crítico}
 
-The weights of an internally served model are the core of the product materialised in bytes, not configuration.  
-
-**Context.** In *self-hosted* AI inference (vLLM, TGI, Ollama, Triton, llama.cpp), the weight files (`.safetensors`, `.gguf`, `.onnx`, *checkpoints*) live *at rest* in the infrastructure and receive the same treatment as secrets at runtime. Without encryption, integrity verification and access control, a model swapped in *storage* silently compromises inference (`AML.T0109` local *Supply Chain Rug Pull*).  
+**Context.**  
+In *self-hosted* AI inference (vLLM, TGI, Ollama, Triton, llama.cpp), the weight files (`.safetensors`, `.gguf`, `.onnx`, *checkpoints*) live *at rest* in the infrastructure and receive the same treatment as secrets at runtime. Without encryption, integrity verification and access control, a model swapped in *storage* silently compromises inference (tampering with AI supply chain artefacts, `AML.T0010` *AI Supply Chain Compromise*).  
 
 :::userstory
 **Story.**   
@@ -1042,14 +1048,16 @@ As **DevOps / SRE + AppSec Engineer**, I want the weights of *self-hosted* model
 
 :::
 
-**Artefacts & evidence.** AI BOM with *pinned* hash/provider/licence/version; integrity validation logs at *startup*; *artefact registry* access policy; audit trail of *downloads*.  
+**🧾 Artefacts & evidence.** AI BOM with *pinned* hash/provider/licence/version; integrity validation logs at *startup*; *artefact registry* access policy; audit trail of *downloads*.  
 
 > **Reference:** When the weights are promoted to production as an artefact of the *deploy* pipeline, verification at *deploy* follows [US-01 of Ch. 11](/sbd-toe/sbd-manual/deploy-seguro/aplicacao-lifecycle#us-01---deploy-apenas-de-artefactos-assinados) (at L1, *hash* verified; signature from L2; Policy 25 §3). This story covers verification at runtime *startup*.
 
-**Proportionality L1–L3.**  
-| L1 | L2 | L3 |
-|----|----|----|
-| Encryption and hash at *startup* recommended; basic restricted access | Encryption *at rest* + hash at *startup* mandatory; access by *service account* | All of L2 + mandatory *download* audit + rapid access revocation; signature or provenance of the weights verified (recommended) |
+**⚖️ Proportionality.**  
+| Level | Mandatory? | Adjustments |
+|---|---:|---|
+| L1 | Recommended | Encryption and hash at *startup* recommended; basic restricted access |
+| L2 | Yes | Encryption *at rest* and hash at *startup*; access by *service account* |
+| L3 | Yes | L2 + *download* auditing + rapid access revocation; verification of the signature or provenance of the weights recommended |
 
 **Integration into the SDLC.**  
 | Phase | Trigger | Responsible | SLA |
@@ -1063,9 +1071,8 @@ As **DevOps / SRE + AppSec Engineer**, I want the weights of *self-hosted* model
 
 ### US-19 - GPU isolation and separation of sensitive inference workloads {#us-19---isolamento-de-gpu-e-separação-de-workloads-de-inferência-sensíveis}
 
-A shared GPU without explicit isolation is a posture gap, not a neutral cost optimisation.  
-
-**Context.** Inference typically runs on GPUs, and shared GPUs have an isolation posture that is still maturing (*cross-tenant side-channels* have been an area of active research since 2023). Mixing sensitive inference with user workloads on the same node creates a co-located adversary; the absence of resource limits allows DoS through an extreme `max_tokens`.  
+**Context.**  
+Inference typically runs on a GPU, and shared GPUs have an isolation posture that is still maturing (*cross-tenant side-channels* are an area of active research). Mixing sensitive inference with user workloads on the same node creates a co-located adversary; the absence of resource limits allows DoS through an extreme `max_tokens`.  
 
 :::userstory
 **Story.**   
@@ -1090,12 +1097,14 @@ As **DevOps / SRE + AppSec Engineer + Software Architects**, I want to isolate t
 
 :::
 
-**Artefacts & evidence.** Manifests with `RuntimeClass`/GPU Operator and *resource limits*; MIG/MPS configuration; *node affinity*/*taints* policy that separates sensitive inference; documentation of the operational limits per model.  
+**🧾 Artefacts & evidence.** Manifests with `RuntimeClass`/GPU Operator and *resource limits*; MIG/MPS configuration; *node affinity*/*taints* policy separating sensitive inference; documentation of the operational limits per model.  
 
-**Proportionality L1–L3.**  
-| L1 | L2 | L3 |
-|----|----|----|
-| Isolation not required; resource limits recommended | *Hard* or *process-level isolation* recommended; node separation + limits mandatory | *Hard isolation* mandatory when sensitive workloads share hardware; full separation |
+**⚖️ Proportionality.**  
+| Level | Mandatory? | Adjustments |
+|---|---:|---|
+| L1 | Recommended | Isolation not required; resource limits recommended |
+| L2 | Yes | Node separation and resource limits; *hard* or *process-level isolation* recommended |
+| L3 | Yes | *Hard isolation* when sensitive workloads share hardware; full separation |
 
 **Integration into the SDLC.**  
 | Phase | Trigger | Responsible | SLA |
@@ -1109,13 +1118,12 @@ As **DevOps / SRE + AppSec Engineer + Software Architects**, I want to isolate t
 
 ### US-20 - Hardening of the AI inference API and container {#us-20---hardening-da-api-e-do-container-de-inferência-ai}
 
-The "internal network" includes too many *principals* to be the only line of defence of an *inference runtime*.  
-
-**Context.** Several runtimes (classic Ollama, *llama.cpp server*) start **without authentication** by default, and several *upstream* images run as root. Inference APIs expose new consumption semantics (*chat completions*, *embeddings*, SSE/WebSocket *streaming*) that conventional HTTP *rate limiting* does not cover — a `max_tokens` entrusted to the client alone is a ready-made DoS.  
+**Context.**  
+Several runtimes start without authentication by default, and several *upstream* images run as root. Inference APIs expose new consumption semantics (*chat completions*, *embeddings*, SSE/WebSocket *streaming*) that conventional HTTP *rate-limiting* does not cover, and a `max_tokens` entrusted only to the client leaves the service exposed to DoS.  
 
 :::userstory
 **Story.**   
-As **DevOps + AppSec**, I want the inference container and API to apply specific *hardening* — *non-root*, *read-only FS*, *drop capabilities*, restrictive *network policy*, mandatory authentication, consumption-based *rate limiting* and server-side `max_tokens`/prompt/timeout limits — so as to reduce the attack surface and prevent consumption abuse.  
+As **DevOps + AppSec**, I want the container and the inference API to apply specific *hardening* (*non-root*, *read-only FS*, *drop capabilities*, restrictive *network policy*, mandatory authentication, consumption-based *rate limiting* and server-side `max_tokens`, prompt and timeout limits), so as to reduce the attack surface and prevent consumption abuse.  
 
 **Acceptance criteria (BDD).**  
 - **Given** the runtime container  
@@ -1139,12 +1147,14 @@ As **DevOps + AppSec**, I want the inference container and API to apply specific
 
 :::
 
-**Artefacts & evidence.** Versioned `securityContext` and *network policy*; runtime auth and *rate limiting* configuration; consumption audit logs per *principal*; runtime manifest with the version *pinned* by digest and SCA report.  
+**🧾 Artefacts & evidence.** Versioned `securityContext` and *network policy*; runtime auth and *rate limiting* configuration; consumption audit logs per *principal*; runtime manifest with version *pinned* by digest and SCA report.  
 
-**Proportionality L1–L3.**  
-| L1 | L2 | L3 |
-|----|----|----|
-| Authentication **always** mandatory; *non-root*, *pinned* runtime version and SCA mandatory; remaining *hardening* and limits recommended | Container *hardening* + *network policy* + *rate limit*/`max_tokens` + *pinning*/SCA mandatory | All of L2 + reinforced audit per *principal* and periodic review |
+**⚖️ Proportionality.**  
+| Level | Mandatory? | Adjustments |
+|---|---:|---|
+| L1 | Yes | Authentication, *non-root*, *pinned* runtime version and SCA; the remaining *hardening* and the limits are recommended |
+| L2 | Yes | Container *hardening* + *network policy* + *rate limit*/`max_tokens` + *pinning* and SCA |
+| L3 | Yes | L2 + reinforced auditing per *principal* and periodic review |
 
 **Integration into the SDLC.**  
 | Phase | Trigger | Responsible | SLA |
@@ -1158,9 +1168,8 @@ As **DevOps + AppSec**, I want the inference container and API to apply specific
 
 ### US-21 - seccomp/AppArmor profiles and hardening drift verification {#us-21---perfis-seccompapparmor-e-verificação-de-drift-de-hardening}
 
-A hardening *baseline* that is declared but not verified in execution is implicit trust, not control.  
-
-**Context.** `CNT-006` requires `drop: ALL` plus an active seccomp/AppArmor profile and the blocking of `--privileged`/`hostPID`/`hostNetwork`. Without syscall confinement, minimal capabilities are insufficient against escape; and without *drift* verification, the effective runtime state may silently diverge from the declared one after manual changes or *upgrades*.  
+**Context.**  
+The `CNT-006` requires `drop: ALL` plus an active seccomp/AppArmor profile and the blocking of `--privileged`/`hostPID`/`hostNetwork`. Without syscall confinement, minimal capabilities are insufficient against escape; and without *drift* verification, the effective runtime state may silently diverge from the declared state after manual changes or *upgrades*.  
 
 :::userstory
 **Story.**   
@@ -1185,12 +1194,14 @@ As **DevOps + AppSec**, I want to impose seccomp/AppArmor profiles on all worklo
 
 :::
 
-**Artefacts & evidence.** Versioned seccomp/AppArmor profiles; admission policies that require the profile and block privilege; periodic *drift* report (effective vs. declared) with divergences and actions.  
+**🧾 Artefacts & evidence.** Versioned seccomp/AppArmor profiles; admission policies that require the profile and block privilege; periodic *drift* report (effective vs. declared) with divergences and actions.  
 
-**Proportionality L1–L3.**  
-| L1 | L2 | L3 |
-|----|----|----|
-| Default seccomp recommended; ad hoc *drift* verification | Mandatory seccomp + blocking of privilege + *drift* verification | All of L2 + custom profiles + continuous/automated *drift* verification |
+**⚖️ Proportionality.**  
+| Level | Mandatory? | Adjustments |
+|---|---:|---|
+| L1 | Recommended | Default seccomp; ad hoc *drift* verification |
+| L2 | Yes | Seccomp + privilege blocking + *drift* verification |
+| L3 | Yes | L2 + custom profiles + continuous and automated *drift* verification |
 
 **Integration into the SDLC.**  
 | Phase | Trigger | Responsible | SLA |
@@ -1204,9 +1215,8 @@ As **DevOps + AppSec**, I want to impose seccomp/AppArmor profiles on all worklo
 
 ### US-22 - Image retention and clean-up with periodic renewal by SLA {#us-22---retenção-e-limpeza-de-imagens-com-renovação-periódica-por-sla}
 
-Obsolete images accumulated in the registry are a latent attack surface and an audit cost.  
-
-**Context.** `CNT-010` requires periodic rebuilds (or a trigger on base update) to incorporate patches, with flagging of images not rebuilt for more than X days. Without a retention/clean-up policy, the registry accumulates reusable vulnerable tags and dilutes the traceability of the commit → pipeline → image → execution chain.  
+**Context.**  
+The `CNT-010` requires periodic rebuilds (or a trigger on base updates) to incorporate patches, with flagging of images not rebuilt for more than X days. Without a retention/clean-up policy, the registry accumulates reusable vulnerable tags and dilutes the traceability of the commit → pipeline → image → execution chain.  
 
 :::userstory
 **Story.**   
@@ -1231,12 +1241,14 @@ As **DevOps / SRE**, I want an image retention/clean-up policy with periodic ren
 
 :::
 
-**Artefacts & evidence.** Versioned retention/renewal policy; report of flagged stagnant images; registry clean-up/archive logs; traceability matrix preserved by digest.  
+**🧾 Artefacts & evidence.** Versioned retention/renewal policy; report of flagged stale images; registry clean-up/archive logs; traceability matrix preserved by digest.  
 
-**Proportionality L1–L3.**  
-| L1 | L2 | L3 |
-|----|----|----|
-| Periodic renewal mandatory (≤90 days or on base *trigger*) with flagging of outdated images; ad hoc clean-up | Mandatory renewal + flagging + defined retention | Renewal ≤30 days + automated clean-up + traceability preserved and audited |
+**⚖️ Proportionality.**  
+| Level | Mandatory? | Adjustments |
+|---|---:|---|
+| L1 | Yes | Periodic renewal (≤ 90 days or on a base *trigger*), with flagging of outdated images; ad hoc clean-up |
+| L2 | Yes | Renewal (≤ 60 days) + flagging + defined retention |
+| L3 | Yes | Renewal in ≤ 30 days + automated clean-up + traceability preserved and audited |
 
 **Integration into the SDLC.**  
 | Phase | Trigger | Responsible | SLA |
@@ -1249,9 +1261,7 @@ As **DevOps / SRE**, I want an image retention/clean-up policy with periodic ren
 ---
 ## 📦 Expected artefacts {#-artefactos-esperados}
 
-Each practice leaves a verifiable footprint - the artefacts.  
-Without them, there is no way to prove compliance or carry out effective audits.  
-The following table consolidates the main outputs that must be present in any containerised project.
+Each practice leaves verifiable artefacts, without which it is not possible to prove compliance or to audit. The following table consolidates the main ones, which must exist in any containerised project.
 
 | Artefact | Responsible | Evidence |
 |-----------|-------------|-----------|
@@ -1276,9 +1286,7 @@ The following table consolidates the main outputs that must be present in any co
 
 ## ⚖️ L1–L3 proportionality matrix {#️-matriz-de-proporcionalidade-l1l3}
 
-Proportionality ensures that controls are not uniform, but rather adjusted to the real risk of each application.  
-An L1 application does not require the same investment as a critical application (L3).  
-The following table shows how to scale each practice.
+Controls adjust to the risk of each application, and an L1 application does not require the same investment as an L3 application. The following table shows how each practice scales by level.
 
 | Practice | L1 | L2 | L3 |
 |---------|----|----|----|
@@ -1287,34 +1295,33 @@ The following table shows how to scale each practice.
 | Image scanning | Block Critical | Block High/Critical | Block Medium+ |
 | Signing & provenance | Optional | Mandatory | Mandatory |
 | Runtime policies | Non-root with active enforcement | Restrictive | Complete + audit |
-| Runtime monitoring | Basic | Critical | Full + automatic response |
-| **SBOM per image** | Recommended | Mandatory | Mandatory (+ with provenance) |
+| Runtime monitoring | Basic | Critical | Full; automatic response recommended, with guardrails |
+| **SBOM per image** | Mandatory (basic, `DEP-001`) | Mandatory | Mandatory (+ with provenance) |
 | **Registry allowlist/digest-only** | Block by source (base images) | Block by source + mandatory digest | Block + digest-only |
 | **Authenticated and traced access to the registry** | Mandatory (CNT-011) | Mandatory | Mandatory |
 | **Secrets outside the image / OIDC** | Mandatory (secret scanning; no credentials in the image) | Mandatory | Mandatory + automatic rotation |
-| **Minimal RBAC / dedicated SA** | Mandatory (dedicated SA, least privilege) | Mandatory | Mandatory + periodic review |
-| **NetworkPolicy (ingress/egress)** | Basic | Critical ingress+egress | Full ingress+egress + audit |
+| **Minimal RBAC / dedicated SA** | Recommended (dedicated SA); least privilege mandatory (`ACC-002`) | Mandatory | Mandatory + periodic review |
+| **NetworkPolicy (ingress/egress)** | Recommended | Mandatory: deny-all per namespace with explicit ingress (`CNT-012`) | Mandatory: L2 + micro-segmentation and dedicated namespaces + audit |
 | **Golden base + patch SLA** | Mandatory (periodic renewal) | Mandatory | Mandatory + accelerated rollout |
 | **Ephemeral/signed builders/runners** | Recommended | Mandatory | Mandatory + network segmentation |
 | **Centralised enforcement with audit** | Recommended | Yes (logging + alerts) | Yes (logging + alerts + dashboard + review) |
-| **Advanced sandboxing (gVisor/Kata)** | Optional | Recommended (sensitive workloads) | Mandatory (critical workloads) |
+| **Dedicated kernel sandbox (e.g. gVisor/Kata)** | Optional | Recommended (untrusted code) | Recommended; mandatory for workloads that execute untrusted code |
 
 ---
 
-## 🏁 Final recommendations {#-recomendações-finais}
+## Final recommendations {#-recomendações-finais}
 
-Container security must be understood as a **continuous cycle** and not as a list of isolated checks.  
-More important than applying scattered controls is ensuring that they are integrated with one another, from the selection of the base image to incident response in production.
+Container security is a continuous cycle, and the controls must be integrated with one another, from the selection of the base image to incident response in production.
 
-- **Containers are critical software artefacts**: they must be treated with SBOM, provenance, execution policies and audit like any business code.
-- **Shift-left is imperative**: integrating scanners, linters and policies into CI/CD reduces risk and cost exponentially.
-- **Signing and provenance (SLSA, Sigstore)** are practices in rapid adoption - they must already be included in new projects, especially at L2/L3.
+- **Containers as critical artefacts**: they must be treated with SBOM, provenance, execution policies and audit like any business code.
+- **Shift-left**: integrating scanners, linters and policies into CI/CD detects problems while they are still cheap to fix.
+- **Signing and provenance (SLSA, Sigstore)** are mandatory from L2 (`CNT-007`) and must be planned from the start in new projects.
 - **Formal enforcement with audit** ensures that no execution escapes the controls; centralised metrics enable periodic review and compliance reporting.
-- **Reinforced isolation** (gVisor/Kata sandboxes) is mandatory at L3 for critical workloads (payments, PII) - the complexity is justified by the risk.
-- **Prevention + detection coexist**: restrictive policies in the cluster are essential, but runtime monitoring is equally critical for rapid response.
-- **Governance must include clear metrics**: % of signed images, % of pipelines with active scanners, % of incidents detected/resolved, rate of compliance with policies.
-- **Golden base images + allowlist + ephemeral and signed builders** are the security tripod - standardisation reduces supply chain risk.
+- **Reinforced isolation** (a dedicated kernel sandbox, for example gVisor or Kata) is mandatory at L3 for workloads that execute untrusted code, and recommended for the remaining critical workloads (for example, payments, health data or other personal data), because the operational cost is high and the risk of escape is concentrated in that case.
+- **Prevention and detection**: restrictive policies in the cluster prevent, and runtime monitoring enables rapid response.
+- **Governance metrics**: % of signed images, % of pipelines with active scanners, % of incidents detected/resolved, rate of compliance with policies.
+- **Golden base images, allowlist and ephemeral, signed builders**: standardisation reduces supply chain risk.
 
-In short: **containers are enablers of agility and portability, but only when treated with the same scientific discipline applied to any other critical software artefact**. Container security is not just the responsibility of DevOps: it is a cross-cutting concern of the Dev Team, AppSec, Platform and GRC.
+Container security involves the Dev Team, AppSec, Platform and GRC, and not only DevOps.
 
 ---

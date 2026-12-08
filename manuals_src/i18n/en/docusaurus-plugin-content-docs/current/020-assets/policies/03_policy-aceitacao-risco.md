@@ -8,16 +8,16 @@ sidebar_position: 3
 translation:
   source_locale: pt
   source_path: 020-assets/policies/03_policy-aceitacao-risco.md
-  source_sha256: 2e34dd7f7264a3bdae82e0eac7897f0351a09f6671e5c6dc19b958bc968d117d
-  source_commit: 16831f2c52c544ae8cdfcb2f95fa54bd315e280d
-  target_sha256: 301921d644ca66d042a81906d58cc1ea65bd9601753490f755dc0f0c27b0eeb0
-  engine: claude-fable-5-2
-  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  source_sha256: abd0b32f16ba1755eab0d3a98bb5eb8619ea23e1f29bee4fce6eea7dc49dd398
+  source_commit: 76b41b458ff18814915b56b482c37af2ae6465b7
+  target_sha256: 0e86a82f3483c629de3905dd430343b05f43a38c91ab8e36642986be7a7101cf
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
-  glossary_keys: [alcada, cycle_iteration, mcp_reading_programa, programme_line, requirement_runtime, risk_level, role_tech_lead, sbdtoe_sbd, threat, traceability]
-  glossary_sha256: 034cc5d6d8d631cc594516f3ebe34bab806bce90df395766cab2e6dbdfddceb2
-  translated_at: 2026-11-30T16:04:59Z
-  stamped_at: 2026-11-30T16:04:59Z
+  glossary_keys: [alcada, avaliacao, cycle_iteration, mcp_reading_programa, programme_line, requirement_runtime, risk_level, role_tech_lead, sbdtoe_sbd, threat, traceability]
+  glossary_sha256: 524780fd4b9bf902c08d78577714ee16e0f771ca037cbaf80e0f37900e2635b2
+  translated_at: 2026-12-08T12:48:38Z
+  stamped_at: 2026-12-08T12:48:38Z
   reviewed_by: null
 ---
 
@@ -27,9 +27,9 @@ translation:
 
 This policy defines the formal process for **accepting residual risk** in applications developed or operated by the organisation.
 
-Residual risk is the risk that remains after the security controls defined for the application's criticality level have been applied. Accepting it is not, in itself, a failure - it is an informed management decision, provided that it is formalised, approved by the appropriate approval authority, time-bound and traceable.
+Residual risk is the risk that remains after the security controls defined for the application's criticality level have been applied. Accepting it is a legitimate management decision when it is formalised, approved by the appropriate approval authority, time-bound and traceable.
 
-The absence of a formal risk acceptance process leads to risk decisions being taken implicitly, without visibility, without assigned responsibility and without a review mechanism.
+The absence of a formal risk acceptance process leads to risk decisions being taken implicitly, without an assigned owner and without a review mechanism.
 
 ---
 
@@ -59,17 +59,17 @@ This policy applies to all situations in which there is identified and accepted 
 
 ## 4. Criteria for risk acceptance {#4-critérios-para-aceitação-de-risco}
 
-A residual risk may only be formally accepted if it meets **all** of the following criteria:
+A residual risk may only be formally accepted if it meets all of the following criteria:
 
-- [ ] The risk is **compatible with the criticality level** of the application (L1, L2 or L3)
-- [ ] The residual risk is **within the defined thresholds** for acceptance at the level concerned
-- [ ] There is **sufficient evidence of the controls applied** that reduce the risk to the residual level
-- [ ] A **compensating mitigation** has been identified and documented, where technically feasible
-- [ ] The acceptance decision is **time-bound** - with an expiry and reassessment date
-- [ ] The decision is **formally approved** by the approval authority appropriate to the risk level
+- [ ] The risk is compatible with the criticality level of the application (L1, L2 or L3)
+- [ ] The residual risk is within the defined thresholds for acceptance at the level concerned
+- [ ] There is sufficient evidence of the controls applied that reduce the risk to the residual level
+- [ ] A compensating mitigation has been identified and documented, where technically feasible
+- [ ] The acceptance decision is time-bound, with an expiry and reassessment date
+- [ ] The decision is formally approved by the approval authority appropriate to the risk level
 
 :::warning
-Risk acceptance does not replace remediation. It is a temporary, documented decision, not a permanent solution. All accepted risk must have an expiry date and a reassessment mechanism.
+Risk acceptance is temporary and documented and does not replace remediation: all accepted risk must have an expiry date and a reassessment mechanism.
 :::
 
 ---
@@ -79,11 +79,11 @@ Risk acceptance does not replace remediation. It is a temporary, documented deci
 | Level | Maximum severity acceptable without escalation | Maximum acceptance period |
 |---|---|---|
 | L1 | High (with justification and compensation) | 90 days |
-| L2 | Medium without escalation; High requires AppSec approval | 60 days (High: 30 days; Policy 05 §7) |
-| L3 | Medium requires AppSec; High requires CISO; Critical is not acceptable | 30 days (High: 14 days; Policy 05 §7) |
+| L2 | Medium without escalation; High by the approval authority in §7 | 60 days (High: 30 days; Policy 05 §7) |
+| L3 | Medium and High by the approval authority in §7; Critical is not acceptable | 30 days (High: 14 days; Policy 05 §7) |
 
 :::note
-Findings of **Critical** severity may not be accepted as residual risk at any level without an active remediation plan with a defined deadline. Accepting a Critical finding is a last-resort exception, subject to CISO approval and formal recording with a maximum period of 7 days.
+Findings of **Critical** severity may not be accepted as residual risk at any level without an active remediation plan with a defined deadline. At L1 and L2, accepting a Critical finding is a last-resort exception, subject to CISO approval and formal recording with a maximum period of 7 days; at L3 it is not acceptable.
 :::
 
 ---
@@ -92,13 +92,13 @@ Findings of **Critical** severity may not be accepted as residual risk at any le
 
 ### 6.1 Mandatory steps {#61-passos-obrigatórios}
 
-1. **Identify the residual risk** - origin, type, severity and technical context
-2. **Assess the impact** - the real consequence in the context of the application and the business
-3. **Define a compensating mitigation** - an alternative control active during the acceptance period
-4. **Document the technical justification** - why the control was not applied or the finding was not fixed
-5. **Define the validity period** - expiry date of the acceptance and reassessment date
-6. **Obtain formal approval** - by the approval authority appropriate to the risk level (see section 7)
-7. **Record** - in the application's exception repository or GRC platform
+1. **Identify the residual risk:** origin, type, severity and technical context
+2. **Assess the impact:** the real consequence in the context of the application and the business
+3. **Define a compensating mitigation:** an alternative control active during the acceptance period
+4. **Document the technical justification:** why the control was not applied or the finding was not fixed
+5. **Define the validity period:** expiry date of the acceptance and reassessment date
+6. **Obtain formal approval:** by the approval authority appropriate to the risk level (see section 7)
+7. **Record:** in the application's exception repository or GRC platform
 
 ### 6.2 Checklist per accepted-risk record {#62-checklist-por-registo-de-risco-aceite}
 
@@ -132,9 +132,9 @@ Findings of **Critical** severity may not be accepted as residual risk at any le
 
 Every accepted-risk record has an **expiry date**. On the expiry date, the team must:
 
-1. **Reassess the risk** - has the context changed? Is the compensating mitigation still effective?
+1. **Reassess the risk:** has the context changed? Is the compensating mitigation still effective?
 2. **Decide**: fix / renew the acceptance / escalate
-3. **Renew with new approval** if the acceptance is maintained - no automatic renewal
+3. **Renew with new approval** if the acceptance is maintained, with no automatic renewal
 4. **Record the decision** with a new expiry date and updated approval
 
 Expired records without a documented reassessment are treated as **unmanaged risk** and must be escalated to AppSec.
@@ -176,7 +176,7 @@ Expired records without a documented reassessment are treated as **unmanaged ris
 
 ## 12. Review and audit of this policy {#12-revisão-e-auditoria-desta-política}
 
-This policy must be **reviewed annually** or after any of the following events:
+This policy must be reviewed annually or after any of the following events:
 
 - Security incident originating in a previously accepted risk
 - Change to the organisation's risk tolerance thresholds
@@ -196,4 +196,4 @@ The register of accepted risks must be made available in full in internal and ex
 | SbD-ToE Ch. 14 - Governance and Contracting | Formal exception process with approval authorities |
 | ISO/IEC 27001 - Clause 6.1.3 | Information security risk treatment |
 | NIST SP 800-30 | Guide for Conducting Risk Assessments |
-| SSDF PW.4 | Software review for risk management |
+| SSDF RV.2 | Assess, prioritise and remediate vulnerabilities, including the response to risk |

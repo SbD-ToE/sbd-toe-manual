@@ -8,16 +8,16 @@ sidebar_position: 18
 translation:
   source_locale: pt
   source_path: 020-assets/policies/18_policy-gestao-segredos.md
-  source_sha256: 9d2e3d3fa21258a815ec99dcdb97046062f9452cfdcd89eb5ed3e0fc26f3746e
-  source_commit: 5e70deb97f4166ca1ecdad0754a3e65c264c5704
-  target_sha256: 062db2a4f94d386c880ce636996810a2606b94d9ef88c16357bb512e682630ec
+  source_sha256: bf815a211c1c6dec7c9fb0a0da8a4c4d5f63a8b65bfa5004269eaf2c7f30425b
+  source_commit: e3f4c09a936478942dae5016870d3b556dbde0b4
+  target_sha256: e5cc170d503f8545dff553d0815e4e34d7bdf489dcb5ad30116939bb1af5716b
   engine: claude-opus-5-5
-  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
-  glossary_keys: [ai_service_vendor, audit_trail, chapter_role, cycle_iteration, eu_ai_deployer, eu_ai_high_risk_system, eu_ai_system, eu_startups, framework_source_corpus, gdpr_pseudonymisation, lifecycle_phase, practitioner_manual, requirement_runtime, role_juridico, role_tech_lead, sbdtoe_sbd, traceability]
-  glossary_sha256: 308471ac19778dc8617e28966dbfe6ab54e7a6a755758ffd198265e70bf42aa6
-  translated_at: 2026-12-06T21:07:27Z
-  stamped_at: 2026-12-06T21:07:27Z
+  glossary_keys: [ai_service_vendor, audit_trail, cycle_iteration, eu_ai_deployer, eu_ai_high_risk_system, eu_ai_system, eu_startups, framework_source_corpus, gdpr_pseudonymisation, lifecycle_phase, practitioner_manual, requirement_runtime, role_juridico, role_tech_lead, sbdtoe_sbd, traceability]
+  glossary_sha256: 3e452a1bf8bcb32b32ac8d4a58ad3fe7c3693012f360ba00164e6089450ac9fc
+  translated_at: 2026-12-08T12:48:56Z
+  stamped_at: 2026-12-08T12:48:56Z
   reviewed_by: null
 ---
 
@@ -25,9 +25,9 @@ translation:
 
 ## 1. Objective {#1-objetivo}
 
-This policy defines the requirements for **managing the complete lifecycle of secrets** - API keys, access tokens, passwords, certificates, database credentials and any other values that, if exposed, allow unauthorised access to systems, data or infrastructure.
+This policy defines the requirements for **managing the complete lifecycle of secrets**: API keys, access tokens, passwords, certificates, database credentials and any other values that, if exposed, allow unauthorised access to systems, data or infrastructure.
 
-Secrets are one of the most frequent and most damaging compromise vectors: exposed in repositories, logs, container images or pipelines, they often persist for months without being rotated, turning a temporary exposure into a permanent risk. Effective secrets management is not merely a matter of technical hygiene - it is a fundamental security control whose failure can compromise the organisation's entire security posture.
+A secret exposed in a repository, a log, a container image or a pipeline gives direct access to the systems it protects and, until it is rotated, the exposure remains. For this reason, secrets management is treated as a security control whose failure can compromise the organisation's entire security posture.
 
 The objective of this policy is to ensure that:
 
@@ -55,7 +55,7 @@ This policy covers all secrets used in the development, pipeline, runtime and in
 
 ## 3. Absolute prohibitions {#3-proibições-absolutas}
 
-The following practices are **prohibited** regardless of criticality level or context:
+The following practices are prohibited, regardless of criticality level or context:
 
 | Prohibited practice | Justification |
 |---|---|
@@ -91,7 +91,7 @@ Reference tools: HashiCorp Vault, AWS Secrets Manager, Azure Key Vault, GCP Secr
 
 ## 5. Runtime injection {#5-injeção-em-runtime}
 
-Secrets must be injected into applications and pipelines exclusively at execution time - never persisted permanently in the file system or in environment variables:
+Secrets must be injected into applications and pipelines exclusively at execution time, and never persisted permanently in the file system or in environment variables:
 
 ### 5.1 Applications {#51-aplicações}
 
@@ -103,7 +103,7 @@ Secrets must be injected into applications and pipelines exclusively at executio
 
 - [ ] Secrets referenced via the CI system's native mechanism (`secrets.*`, `CI/CD Variables masked`, `Variable Groups`)
 - [ ] Output of commands that access secrets masked in the logs
-- [ ] Cloud credentials via OIDC/workload identity (ephemeral token, TTL ≤ 1h) - eliminates long-lived static keys. L1: recommended; L2: mandatory where the platform supports it (otherwise, short-lived secret with rotation); L3: mandatory
+- [ ] Cloud credentials via OIDC/workload identity (ephemeral token, TTL ≤ 1h), which eliminates long-lived static keys. L1: recommended; L2: mandatory where the platform supports it (otherwise, short-lived secret with rotation); L3: mandatory
 
 ### 5.3 Containers {#53-containers}
 
@@ -126,6 +126,8 @@ Secrets must be injected into applications and pipelines exclusively at executio
 | TLS certificates (application) | 1 year | 90 days |
 | Data encryption keys | 1 year (with envelope rotation) | 90 days |
 
+The values in the «Recommended maximum TTL» column apply to L1 and L2 as a recommendation, and are mandatory at L2 for the credentials used by pipelines (`CIC-009`); at L3 the right-hand column applies, and it is mandatory. The periods in this table are the Manual's choice. The 1-hour TTL of OIDC tokens and of agent identities (§9) applies at any level, whenever that mechanism is used.
+
 ### 6.2 Rotation {#62-rotação}
 
 - [ ] Automated rotation wherever the issuing system supports it (e.g. Vault dynamic secrets, AWS IAM roles, OIDC)
@@ -146,7 +148,7 @@ When what failed is not a secret but the cryptographic mechanism itself (broken 
 
 ### 6.4 Key lifecycle and certificate inventory {#64-ciclo-de-vida-das-chaves-e-inventário-de-certificados}
 
-The application's cryptographic keys (data encryption, signing, TLS) follow a lifecycle defined per key type (`ENC-007`):
+The application's cryptographic keys (data encryption, signing, TLS) follow a lifecycle defined per key type (`ENC-007`). This section is mandatory at L2 and L3 and recommended at L1:
 
 | Phase | What is required |
 |---|---|
@@ -160,7 +162,7 @@ The application's cryptographic keys (data encryption, signing, TLS) follow a li
 | Revocation | Immediate in case of exposure (§6.3) |
 | Destruction | When no data depend on the key any longer, with a record |
 
-**Certificate inventory.** The application keeps an inventory of all its certificates (TLS, signing, mTLS clients), with owner, issuer, validity and where the private key is kept (vault, HSM, device). There is an alert before expiry (at least 30 days; 90 days at L3) and automated renewal where the issuer allows it. The organisation's public key infrastructure is out of scope for this Manual.
+**Certificate inventory.** The application keeps an inventory of all its certificates (TLS, signing, mTLS clients), with owner, issuer, validity and where the private key is kept (vault, HSM, device). There is an alert before expiry (at least 30 days; 90 days at L3; the Manual's choice) and automated renewal where the issuer allows it. The organisation's public key infrastructure is out of scope for this Manual.
 
 ---
 
@@ -179,7 +181,7 @@ Secrets received from third parties (e.g. supplier API keys) must be:
 
 | Role | Responsibility |
 |---|---|
-| Developer | Never hardcode secrets; use approved injection mechanisms; report accidentally exposed secrets |
+| Developer | Never write secrets into the code (*hardcoded*); use approved injection mechanisms; report accidentally exposed secrets |
 | DevOps / SRE | Manage the secrets vault; configure rotation; implement OIDC/workload identity; monitor access |
 | AppSec Engineer | Define TTLs and the rotation policy; configure secret detection in the pipeline; audit vault access |
 | Tech Lead | Ensure the team knows and follows this policy; do not approve PRs with hardcoded secrets |
@@ -189,23 +191,23 @@ Secrets received from third parties (e.g. supplier API keys) must be:
 
 ## 9. AI agents as non-human *principals* {#9-agentes-ai-como-principals-não-humanos}
 
-The previous chapter describes secrets for traditional CI identities (*runners*, *workloads*). When an AI agent comes to operate the organisation's pipeline or resources — `Claude Code` executing *tool calls*, `Copilot Workspace` acting on PRs, in-house agents via SDK — that agent is **one more non-human *principal*** subject to the same principles as this policy, with three specialisations.
+The previous sections deal with the secrets of traditional CI identities (*runners*, *workloads*). When an AI agent operates the organisation's pipeline or resources (a code assistant executing *tool calls*, an agent acting on PRs, in-house agents via SDK), that agent is **one more non-human *principal*** subject to the same principles as this policy, with three specialisations.
 
 ### 9.1 Dedicated identity per agent and per environment {#91-identidade-dedicada-por-agente-e-por-ambiente}
 
-- Each AI agent has a distinct **ephemeral *workload* identity** (OIDC) — no reuse of human credentials, no reuse across environments (dev / staging / prod) or across agents.
+- Each AI agent has a distinct **ephemeral *workload* identity** (OIDC), with no reuse of human credentials, nor across environments (dev / staging / prod), nor across agents.
 - TTL ≤ 1h (the same rule as for the other *workload identities*).
 - The identity is declared in the agent's *mandate* (field `identity_ref` — see [Policy 38 — AI Agent Mandates](./policy-mandates-agentes)).
 
 ### 9.2 Per-tool *scoping* {#92-scoping-per-tool}
 
-The agent's identity receives **only the *scopes* needed for the *tools* declared in the `tools_allowlist`** of the *mandate* — not the maximum *scopes* supported by the runtime. Practical examples:
+The agent's identity receives **only the *scopes* needed for the *tools* declared in the `tools_allowlist`** of the *mandate*, and never the maximum *scopes* supported by the runtime. Practical examples:
 
-- Agent that opens PRs: `gh:pr:write`, `gh:repo:read`. **Not** `gh:repo:write` or `gh:repo:delete`.
-- Agent that applies Kubernetes manifests in *staging*: `k8s:deploy:staging:apply`. **Not** `cluster-admin`.
-- Agent that publishes packages: `npm:publish:scoped-package`. **Not** `npm:publish:*`.
+- Agent that opens PRs: `gh:pr:write`, `gh:repo:read`, and not `gh:repo:write` or `gh:repo:delete`.
+- Agent that applies Kubernetes manifests in *staging*: `k8s:deploy:staging:apply`, and not `cluster-admin`.
+- Agent that publishes packages: `npm:publish:scoped-package`, and not `npm:publish:*`.
 
-Changing the `tools_allowlist` or the *scopes* is a change structurally equivalent to changing an IAM policy — it requires a new *mandate* approval cycle (see Policy 38 §5).
+Changing the `tools_allowlist` or the *scopes* is a change structurally equivalent to changing an IAM policy and requires a new *mandate* approval cycle (see Policy 38 §5).
 
 ### 9.3 Operational *kill-switch* {#93-kill-switch-operacional}
 
@@ -221,29 +223,29 @@ The exercise measures the total time between triggering and effective revocation
 
 ### 9.4 Specific prohibitions {#94-proibições-específicas}
 
-- ❌ **Reusing human credentials** to authenticate the agent — violates the fundamental principle of this policy as applied to AI *principals*.
-- ❌ **A *long-lived* token (>1h)** in any AI agent identity — the same rule that applies to CI runners.
-- ❌ **A `scope` that exceeds the *mandate*'s `tools_allowlist`** — silent *over-privilege* is an operational incident.
-- ❌ **Sharing an identity** between two agents or between an agent and a human — breaks the *audit trail*.
-- ❌ **Operating at A3/A4 without a *kill-switch* exercised** within the required cadence — the *kill-switch* is decorative if it has never been measured.
+- ❌ **Reusing human credentials** to authenticate the agent, which violates the fundamental principle of this policy as applied to AI *principals*.
+- ❌ **A *long-lived* token (>1h)** in any AI agent identity, the same rule that applies to CI runners.
+- ❌ **A `scope` that exceeds the `tools_allowlist`** of the *mandate*: excess privilege is treated as an operational incident.
+- ❌ **Sharing an identity** between two agents or between an agent and a human, because it breaks the *audit trail*.
+- ❌ **Operating at A3/A4 without a *kill-switch* exercised** within the required cadence.
 
-> 📌 Everything else in this policy (absolute prohibitions §3, centralised storage §4, runtime injection §5, TTL/rotation §6) applies without rewording to the case of AI agents.
+> The rest of this policy (absolute prohibitions §3, centralised storage §4, runtime injection §5, TTL/rotation §6) applies without rewording to the case of AI agents.
 
 ---
 
 ## 10. PII and sensitive data in *prompts* (cross-link GDPR) {#10-pii-e-dados-sensíveis-em-prompts-cross-link-rgpd}
 
-The previous chapters cover classic secrets — *tokens*, keys, credentials. When an AI agent receives user input (chat, *document upload*, *form*), **personal data** enter the *prompt* and, by extension, may travel all the way to the model AI service vendor. The category of the problem is similar — sensitive information flowing through an uncontrolled channel — but the applicable legal regime is the **GDPR**, not this policy. This section explicitly links the two so that operational coherence is not lost at the boundary.
+The previous sections cover classic secrets (*tokens*, keys, credentials). When an AI agent receives user input (chat, *document upload*, *form*), **personal data** enter the *prompt* and, by extension, may travel all the way to the model AI service vendor. The problem is similar, because sensitive information is flowing through an uncontrolled channel, but the applicable legal regime is the **GDPR**. This section explicitly links the two so that operational coherence is not lost at the boundary.
 
 ### 10.1 Minimisation principle {#101-princípio-de-minimização}
 
 - The *prompt* sent to the model must contain **only the personal data strictly necessary** for the task. The GDPR minimisation principle of Art. 5(1)(c) applies directly.
-- **Redaction / pseudonymisation before sending** where feasible — replace names, e-mails and IDs with *placeholders* (`<USER_X>`, `<EMAIL_REDACTED>`) and remap them in the output.
+- **Redaction / pseudonymisation before sending**, where feasible: replace names, e-mails and IDs with *placeholders* (`<USER_X>`, `<EMAIL_REDACTED>`) and remap them in the output.
 - Where redaction is not feasible (e.g. tasks that require the literal content), the decision is recorded and reviewed at the *mandate*'s cadence (Policy 38).
 
 ### 10.2 Explicit legal basis {#102-base-legal-explícita}
 
-Each operational use in which the agent sees PII has a **declared GDPR legal basis** — Art. 6 (consent, contract, legal obligation, legitimate interest, etc.) and, for special categories (Art. 9), a reinforced legal basis. The legal basis is part of the agent's *mandate* (Policy 38 — add the field `legal_basis` where applicable) or of the project's processing record, and it is revisited in the periodic reviews.
+Each operational use in which the agent sees PII has a **declared GDPR legal basis**: Art. 6 (consent, contract, legal obligation, legitimate interest, etc.) and, for special categories (Art. 9), a reinforced legal basis. The legal basis is recorded in the project's processing record, to which the agent's *mandate* refers, and it is revisited in the periodic reviews.
 
 ### 10.3 Processors {#103-sub-processadores}
 
@@ -251,7 +253,7 @@ The model AI service vendor is a **processor** when it processes personal data o
 
 - Contract with the processor (GDPR, Article 28(3)) with explicit clauses (retention, *training opt-out*, audit rights).
 - Processing location documented; *Standard Contractual Clauses* (SCCs) or another valid mechanism for international transfers (GDPR Arts. 44–49) when the AI service vendor processes outside the EEA.
-- **No PII to AI service vendors outside the approved list** ([`DEP-014`](/sbd-toe/sbd-manual/dependencias-sbom-sca/addon/catalogo-requisitos-dependencias#dep-014)).
+- **No PII to AI service vendors outside the approved list** ([`DEP-014`](/sbd-toe/sbd-manual/dependencias-sbom-sca/addon/catalogo-requisitos-dependencias#dep-014)) at L2 and L3; at L1, no PII to tools other than those approved by the `IDE-001`.
 
 ### 10.4 Mandatory *training opt-out* for PII {#104-training-opt-out-obrigatório-para-pii}
 
@@ -266,7 +268,7 @@ Inference logs under the organisation's control (AI Act, Article 19(1), for the 
 When the user's interaction with the agent generates personal data, the GDPR rights apply (access Art. 15, rectification Art. 16, erasure Art. 17, objection Art. 21). In particular:
 
 - **Erasure of the *audit events*** under the *deployer*'s control when the data subject exercises the right to be forgotten (subject to competing legal retention obligations).
-- **Non-retention by the AI service vendor** — verified contractually. Where retention by the AI service vendor exists, the data subject must be able to exercise the right there too.
+- **Non-retention by the AI service vendor**, verified contractually. Where retention by the AI service vendor exists, the data subject must be able to exercise the right there too.
 
 ### 10.7 Proportionality {#107-proporcionalidade}
 
@@ -282,11 +284,11 @@ When the user's interaction with the agent generates personal data, the GDPR rig
 
 ### 10.8 Anti-patterns {#108-anti-padrões}
 
-- ❌ Sending PII to an AI service vendor outside the approved list — *shadow AI* with GDPR risk.
-- ❌ Logging *prompts* with PII without redaction in [`OPS-012`](/sbd-toe/sbd-manual/monitorizacao-operacoes/addon/catalogo-requisitos-operacoes#ops-012) — the `audit trail` itself becomes a repository of personal data with no specific legal basis.
-- ❌ Trusting that the AI service vendor "does not use it for training" without a contractual clause — operational statements do not replace Art. 28.
-- ❌ Ignoring special categories (Art. 9 GDPR) in the prompt — health, biometric data for the purpose of uniquely identifying a natural person, racial or ethnic origin, etc. — or children's data (Art. 8), which require reinforced conditions that many chatbot use cases do not meet.
-- ❌ Treating redaction as sufficient obfuscation — *pseudonymisation* (GDPR) is not anonymisation; pseudonymised PII remains personal data.
+- ❌ Sending PII to an AI service vendor outside the approved list, which constitutes *shadow AI* with GDPR risk.
+- ❌ Logging *prompts* with PII without redaction in [`OPS-012`](/sbd-toe/sbd-manual/monitorizacao-operacoes/addon/catalogo-requisitos-operacoes#ops-012), which makes the `audit trail` itself a repository of personal data with no specific legal basis.
+- ❌ Trusting that the AI service vendor "does not use it for training" without a contractual clause, because operational statements do not replace Art. 28.
+- ❌ Ignoring special categories (Art. 9 GDPR) in the prompt (health, biometric data for the purpose of uniquely identifying a natural person, racial or ethnic origin, etc.) or children's data (Art. 8), which require reinforced conditions that many chatbot use cases do not meet.
+- ❌ Treating redaction as sufficient obfuscation: under the GDPR definition, pseudonymised data remain personal data.
 
 ### 10.9 Crossover with the GDPR cross-check {#109-cruzamento-com-cross-check-rgpd}
 
@@ -296,7 +298,7 @@ For detailed alignment with the regulation, see the [GDPR cross-check](/sbd-toe/
 
 ## 11. Review and audit of this policy {#11-revisão-e-auditoria-desta-política}
 
-This policy must be **reviewed annually** or after any of the following events:
+This policy must be reviewed annually or after any of the following events:
 
 - An incident originating from an exposed or unrotated secret
 - Adoption of a new secrets vault or cloud platform
@@ -320,4 +322,4 @@ This policy must be **reviewed annually** or after any of the following events:
 | HashiCorp Vault Documentation | Reference vault; dynamic secrets; OIDC |
 | NIST SP 800-57 | Key Management Guidelines |
 | CIS Benchmark - Secrets Management | Reference controls |
-| SSDF PO.5.2 | Implement and maintain secure environments for software development |
+| SSDF PO.5 | Implement and maintain secure environments for software development |

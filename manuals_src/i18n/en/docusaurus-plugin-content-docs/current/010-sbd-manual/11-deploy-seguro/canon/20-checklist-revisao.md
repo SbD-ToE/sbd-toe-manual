@@ -8,29 +8,29 @@ sidebar_position: 20
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/11-deploy-seguro/canon/20-checklist-revisao.md
-  source_sha256: 4b20b697a54e5fb448d9ebdd0007a6add5dd4f9c11fd7a1f9c790531b42d2f32
-  source_commit: a3f8983ca887174c391f28ec3edb9a79cd239613
-  target_sha256: bdc9312d131cd8846e23344e53c04b4d79322ff579f35b9cd736b6b36bd6b9b7
+  source_sha256: d93fe00fcc4ef96e258f3f78c10e4e6be955002a8c65e91148a621f6d64eb720
+  source_commit: fa24962dcc95222de19014372a11fc4d0a11beeb
+  target_sha256: d2ae0a8935f275e0cb2dd45f3235016d5eebbcc0280f1f9eca22357dcba53112
   engine: claude-opus-5-5
-  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
-  glossary_keys: [audit_trail, chapter_role, cycle_iteration, instrument, lifecycle_phase, maturity, provenance, sbdtoe_sbd, validation_evaluation, verificacao_check, verification_taxonomy]
-  glossary_sha256: 51c3d06f65294a323ca963b5646b740dc82e58db90ddb5654e56d1a6d6b04566
-  translated_at: 2026-12-07T09:37:34Z
-  stamped_at: 2026-12-07T09:37:34Z
+  glossary_keys: [audit_trail, chapter_role, cycle_iteration, instrument, lifecycle_phase, maturity, provenance, validation_evaluation, verificacao_check, verification_taxonomy]
+  glossary_sha256: 2edc1b6079c67d6a72c5f28dd3c1f7639c9760dd22aa141ec41bda30468be83e
+  translated_at: 2026-12-08T12:47:38Z
+  stamped_at: 2026-12-08T12:47:38Z
   reviewed_by: null
 ---
 
 # Periodic Review Checklist - Secure Deployment
 
 This checklist applies to all applications about to be placed in production, especially those classified as L2 or L3.
-It serves as an instrument of binary and auditable verification of the **practical adoption of the prescriptions of Chapter 11** (`DPL-001` to `DPL-009`), enabling:
+It serves as an instrument of binary and auditable verification of the practical adoption of the prescriptions of Chapter 11 (`DPL-001` to `DPL-011`), enabling:
 
 - Formal control of secure execution
 - Verification of the existence of a tested rollback
 - Confirmation of operational validation before deployment
 
-> 🗓️ **Its review is recommended before any release, rollback or relevant configuration change**, as indicated in `aplicacao-lifecycle`.
+Its review is recommended before any release, rollback or relevant configuration change, as indicated in `aplicacao-lifecycle`.
 
 ---
 
@@ -44,13 +44,15 @@ It serves as an instrument of binary and auditable verification of the **practic
 | Are the validations integrated into conditional gates parameterised by criticality (L1–L3)?     | ☐           |
 | Is there an up-to-date SBOM linked to the artefact, and are all findings resolved or covered by a formally approved exception (approver and validity)? | ☐           |
 | Does each deployment have a unique ID and a record that associates who approved it, the artefact, commit SHA, time, environment and gates, making it possible to trace from incident to commit? (`DPL-004`) | ☐           |
-| Is there a documented rollback procedure, tested in the last release cycle or year, with the date and maximum time verified? (`DPL-005`) | ☐           |
-| Are there mechanisms for immediate reversibility (blue/green, toggles), with previous releases documented and reversible? (`DPL-009`) | ☐           |
-| Do the deployment credentials have minimum scope and a short life (OIDC/workload identity), not shared between applications, with usage logs? (`DPL-006`) | ☐           |
+| Is there a documented rollback procedure, tested at the cadence of Policy 27 §7 (annual at L1, quarterly at L2/L3), with the date and maximum time verified? (`DPL-005`) | ☐           |
+| Are there mechanisms for immediate reversibility (blue/green, toggles), with previous releases documented and reversible (L3)? (`DPL-009`) | ☐           |
+| Do the deployment credentials have minimum scope and a short life, not shared between applications, with usage logs, and do they use OIDC/workload identity at L3 (and at L2 where the platform supports it)? (`DPL-006`) | ☐           |
 | Was validation in a representative staging environment (same versions/configuration, non-real data) carried out before promotion (L2/L3)? (`DPL-007`) | ☐           |
 | Is the production pipeline segregated, with secrets in separate vaults and access via MFA and RBAC? | ☐           |
 | Is there monitoring during the deployment window and a post-deployment observation period by level, with thresholds for automatic rollback and a response playbook per incident? (`DPL-008`) | ☐           |
 | For critical components, is the deployment progressive (canary, blue-green or feature flags), with thresholds and rollback criteria per stage (L3)? (`DPL-009`) | ☐           |
+| When the system includes an AI agent or a *load-bearing* AI model (L2/L3), does the *eval suite* run as a gate on promotions that change the model, *skill files* or *system prompts*, with *rollback* of those versions independent of the application rollback? (`DPL-010`) | ☐ |
+| In systems with AI agents, is a major model version change promoted by canary (L2/L3), with an automatic autonomy demotion gate at L3? (`DPL-011`) | ☐ |
 | Do the feature flags have mandatory metadata (owner, scope, activation, expiry), are they versioned as code, auditable, evaluated in the backend and reviewed periodically? | ☐           |
 | Does the release follow semantic versioning with a technical and security changelog (fixed CVEs, breaking changes)? | ☐           |
 | Do exceptions to gates follow a versioned template (approver by severity, validity in line with Policy 05 §7), and do irreversible actions and go/no-go decisions require a human record (who, when, why, evidence)? | ☐           |
@@ -61,18 +63,16 @@ It serves as an instrument of binary and auditable verification of the **practic
 
 ## 🔄 Operational Integration {#-integração-operacional}
 
-- This checklist may be integrated into **pipelines, release approval flows, production gates or technical audits**.
-- Each item must be validated with **objective evidence** (e.g. approval logs, SBOM files, rollback reports, pipeline screenshots).
+- This checklist may be integrated into pipelines, release approval flows, production gates or technical audits.
+- Each item must be validated with objective evidence (e.g. approval logs, SBOM files, rollback reports, pipeline screenshots).
 - The results may be linked to the lifecycle of the artefact, the application or the service.
 
-> ⚠️ In the event of a negative answer, a formal, approved and documented exception must exist, in line with the chapter's model.
+In the event of a negative answer, a formal, approved and documented exception must exist, in line with the chapter's model.
 
 ---
 
 ## ✅ Compliance and KPI {#-conformidade-e-kpi}
 
-- Validation of this checklist makes it possible to declare **compliance with Chapter 11 - Secure Deployment**.
-- The count of affirmative answers may be used to **measure the degree of adoption of the prescribed practices**.
-- This result may be aggregated by team, domain or organisation as an **indicator of operational maturity**.
-
-> 📌 This control mechanism is aligned with the model of traceable and reversible trust advocated by the SbD-ToE.
+- Validation of this checklist makes it possible to declare compliance with Chapter 11 - Secure Deployment.
+- The count of affirmative answers may be used to measure the degree of adoption of the prescribed practices.
+- This result may be aggregated by team, domain or organisation as an indicator of operational maturity.

@@ -7,16 +7,16 @@ tags: [kpi, metricas, OPS, monitorizacao, SIEM, alertas, MTTD, MTTR, logging, L1
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/12-monitorizacao-operacoes/addon/11-kpis-metricas.md
-  source_sha256: 48cf994cd273d8e8e92fa683b4a783a816642115c9c1133a84366b576eb4bf70
-  source_commit: 232525e0dcc4d471dd8fd05dbda57c4dc55449f2
-  target_sha256: cafa92aecbe54330b2c4c057558d93db2572b6f4c890959682ac32428a7a1599
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: 740bf440657434f2680e8b3e2e5b7f069a9b07bceba4d9fc3fab698ab88c4a2f
+  source_sha256: 7c9f88468aee37624d4f389829a7d251e4c88f82829f1cbdf22b16d15a03ca46
+  source_commit: 7c7544c0f600e448b93eed7204f4a4e11a2a8ee5
+  target_sha256: 3ed1a6392bb624fa637b3f3023d7ef555fd7b92e9a6593a92282137b16154d08
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [avaliacao, dora_ict_risk, eu_critical_infrastructure, framework_source_corpus, mapping, mcp_reading_programa, practitioner_manual, programme_line, risk_level, sbdtoe_sbd, transversal]
   glossary_sha256: 84987d97f96872162f36a42eaf05563a2797e791d6bf50d8f4d1ba30b5d284e2
-  translated_at: 2026-09-27T07:30:04Z
-  stamped_at: 2026-09-27T07:30:04Z
+  translated_at: 2026-12-08T12:47:50Z
+  stamped_at: 2026-12-08T12:47:50Z
   reviewed_by: null
 ---
 
@@ -54,6 +54,8 @@ See `kpis-governanca.md` - section "Portfolio foundation" - for the SbD-ToE adop
 
 Thresholds are cumulative: L3 includes all the obligations of L1 and L2.
 
+The target values of the indicators and the MTTD and MTTR thresholds in this addon are the Manual's choice: they do not come from a standard, and an applicable regime or the organisation itself may set more demanding values.
+
 **Indicator types:**
 
 | Code | Meaning |
@@ -75,7 +77,7 @@ Thresholds are cumulative: L3 includes all the obligations of L1 and L2.
 | OPS-K05 | % of triggered alerts that result in a false positive (noise rate) | Q% ↓ | ≤ 50% | ≤ 30% | ≤ 15% | T-03 | Monthly |
 | OPS-K06 | % of critical security events with correlation coverage across at least two distinct sources | Q% | - | ≥ 70% | ≥ 95% | T-03 | Quarterly |
 | OPS-K07 | % of security incidents with a formal response process (IRP) activated and traceable | Q% | ≥ 80% | 100% | 100% | T-03 | Per incident |
-| OPS-K08 | % of L2/L3 system logs retained within the minimum period mandated by policy and applicable regulation | Q% | ≥ 80% | 100% | 100% | T-03 | Half-yearly |
+| OPS-K08 | % of L2/L3 system logs retained within the minimum period mandated by policy and applicable regulation | Q% | - | 100% | 100% | T-03 | Half-yearly |
 
 ---
 
@@ -106,7 +108,7 @@ Thresholds are cumulative: L3 includes all the obligations of L1 and L2.
 | MTTD (detection) | ≤ 24h | ≤ 4h | ≤ 30min |
 | MTTR (response) | ≤ 8h | ≤ 4h | ≤ 1h |
 
-These thresholds apply to security events of high/critical severity. For events of medium severity, the thresholds may be 3× higher. Regulated sectors (financial, health, critical infrastructure) may have more demanding requirements under sectoral rules.
+These thresholds apply to security events of high/critical severity. For events of medium severity, the thresholds may be 3× higher (the Manual's choice). Regulated sectors (financial, health, critical infrastructure) may have more demanding requirements under sectoral rules.
 
 ---
 

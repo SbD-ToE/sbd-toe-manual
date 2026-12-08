@@ -7,16 +7,16 @@ tags: [exceções, visibilidade, cicd, governação, auditoria, segurança]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/07-cicd-seguro/addon/12-case-study-anexo-tecnico.md
-  source_sha256: be89ee30f703350feb49cd055fe22f77e88c27e3642c5eb536f1dcb29ee0d196
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
-  target_sha256: 7e6d99548714dbbda1c68f05fecdadc87f948a19dcc23caf13cc6ad535b577e1
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
-  glossary_keys: [chapter_role, cycle_iteration, framework_source_corpus, lifecycle_phase, maturity, practitioner_manual, provenance, sbdtoe_sbd, traceability, validation_evaluation]
-  glossary_sha256: c5cffdaf18682625638385d3dde397a2b0d2e4ff5098327a7caa014c2621cf7c
-  translated_at: 2026-09-26T09:09:18Z
-  stamped_at: 2026-09-26T18:34:24Z
+  source_sha256: 6ae5b102444a7cb19c322c8c5f72f1deb19d0defe29a877e1c11a4e23eae22a2
+  source_commit: 7e2b1ec9109dd2e63c0d02942af5d107d73504b1
+  target_sha256: 2172ea3144fa3adf7188cf17452835eeed288f30bfab1218017d52a84b93411d
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
+  glossary_keys: [chapter_role, cycle_iteration, eu_startups, framework_source_corpus, lifecycle_phase, practitioner_manual, provenance, sbdtoe_sbd, traceability, validation_evaluation]
+  glossary_sha256: 5fbc119e72e36614e908750ba0b1bb600c8186b3b64b43591f624fd4cd6fcdae
+  translated_at: 2026-12-08T12:46:27Z
+  stamped_at: 2026-12-08T12:46:27Z
   reviewed_by: null
 ---
 
@@ -71,14 +71,16 @@ Para mitigar riscos de execução maliciosa ou persistência de agentes externos
 
 | ID         | Description                                                           | Applicable | Source       |
 | ---------- | ------------------------------------------------------------------- | --------- | ----------- |
-| REQ-L3-001 | The pipeline must have a versioned SBOM per build                       | ✔         | Ch. 05, 07 |
-| REQ-L3-014 | The runner used must be segregated by function                        | ✔         | Ch. 09     |
-| REQ-L3-019 | The pipeline tasks must be analysed for vulnerabilities | ✔         | Ch. 05, 07 |
-| REQ-L3-027 | Every change to the pipeline must go through review                  | ✔         | Ch. 06     |
-| REQ-L3-038 | The pipeline must be subject to explicit threat modelling             | ✔         | Ch. 03, 07 |
-| REQ-L3-045 | The pipeline must undergo automated security testing        | ✔         | Ch. 07, 10 |
-| REQ-L3-048 | There must be logging and traceability of runs                 | ✔         | Ch. 12     |
-| REQ-L3-052 | Training of teams on CI/CD security                        | ✔         | Ch. 13     |
+| EX-REQ-L3-001 | The pipeline must have a versioned SBOM per build                       | ✔         | Ch. 05, 07 |
+| EX-REQ-L3-014 | The runner used must be segregated by function                        | ✔         | Ch. 07     |
+| EX-REQ-L3-019 | The pipeline tasks must be analysed for vulnerabilities | ✔         | Ch. 05, 07 |
+| EX-REQ-L3-027 | Every change to the pipeline must go through review                  | ✔         | Ch. 07     |
+| EX-REQ-L3-038 | The pipeline must be subject to explicit threat modelling             | ✔         | Ch. 03, 07 |
+| EX-REQ-L3-045 | The pipeline must undergo automated security testing        | ✔         | Ch. 07, 10 |
+| EX-REQ-L3-048 | There must be logging and traceability of runs                 | ✔         | Ch. 12     |
+| EX-REQ-L3-052 | Training of teams on CI/CD security                        | ✔         | Ch. 13     |
+
+The `EX-REQ-L3-*` identifiers are illustrative of this case and do not correspond to requirements in the Manual's catalogues; the equivalent canonical requirements are, for example, `CIC-006` (runner segregation) and `CIC-001` (review of changes to the pipeline).
 
 ---
 
@@ -103,6 +105,6 @@ Para mitigar riscos de execução maliciosa ou persistência de agentes externos
 
 ## ✅ Final Considerations {#-considerações-finais}
 
-This annex translates the narrative prescription of the case study into concrete and auditable technical elements, promoting the **effective and traceable adoption** of SbD-ToE in the lifecycle of the pipelines themselves.
+This annex translates the case study into concrete and auditable technical elements, so that SbD-ToE is applied in a traceable way to the lifecycle of the pipelines themselves.
 
-> 📌 The pipeline is a critical asset. Treating its lifecycle like that of any other L3 product is a fundamental step towards maturity in supply chain security.
+> 📌 The pipeline is a critical asset, and its lifecycle must be managed like that of any other L3 product.

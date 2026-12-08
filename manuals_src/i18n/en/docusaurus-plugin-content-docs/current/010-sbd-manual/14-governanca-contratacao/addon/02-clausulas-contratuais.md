@@ -7,16 +7,16 @@ tags: [fornecedores, validacao, terceiros, contratacao]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/14-governanca-contratacao/addon/02-clausulas-contratuais.md
-  source_sha256: a98e9fa4b3b67d27f5013380f70e3109d0952df1349c1c8f8d0ab49610a39778
-  source_commit: 41e694f743ba76790374bbeb114bd85b8dbf540f
-  target_sha256: 771b279afd63f55d6f2e207d1b6dbcad9d9782371ccfea13fdbbd2d0b96079af
-  engine: claude-fable-5-2
-  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  source_sha256: a2ec92de63cbcb3b632ff55ba19d9f6c9290ad78d3d53cf8426b8311bf370be3
+  source_commit: 6897d2f454a299174ff80e5de277486f63fbd0da
+  target_sha256: 49c87e5a820146a2f2d816be704cb091eb22490d8b275f92d1fa43699edea72a
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [chapter_role, cycle_iteration, eu_startups, framework_source_corpus, lifecycle_phase, requirement_runtime, risk_level, role_juridico, role_procurement, sbdtoe_sbd, traceability, validation_evaluation]
   glossary_sha256: c8823534563ff627775a3950fc057f6695c0e4547ab8e81b613713d8f33d102b
-  translated_at: 2026-11-30T15:21:43Z
-  stamped_at: 2026-11-30T15:21:43Z
+  translated_at: 2026-12-08T12:48:19Z
+  stamped_at: 2026-12-08T12:48:19Z
   reviewed_by: null
 ---
 
@@ -24,7 +24,7 @@ translation:
 
 # Security Contractual Clauses
 
-## 🌟 Objective {#-objetivo}
+## Objective {#-objetivo}
 
 To provide a set of **reusable contractual clauses proportional to risk**, adaptable to the type of contracting, to ensure that security requirements are **formally demanded, traceable and auditable**.
 
@@ -47,7 +47,7 @@ They are formal provisions incorporated into contracts with suppliers, partners 
 - Vulnerability and update management;
 - Accountability for failures or breaches.
 
-> 📎 These clauses are essential to transfer security obligations and to align the supplier with the principles of the SbD-ToE.
+> 📎 These clauses transfer security obligations to the supplier and align it with the principles of the SbD-ToE.
 
 The use of automated technical processes or mechanisms to support compliance with these clauses neither alters nor reduces the supplier's contractual responsibilities.
 The supplier remains fully responsible for the compliance, evidence and results obtained, regardless of the degree of automation used.
@@ -100,13 +100,13 @@ The supplier remains fully responsible for the compliance, evidence and results 
 
 ## 📊 Additional clauses per risk level {#-cláusulas-adicionais-por-nível-de-risco}
 
-| Risk Level | Recommended additional clauses                                                                      |
+| Risk Level | Additional clauses (mandatory; [Policy 33 §4.2](/sbd-toe/assets/policies/policy-contratacao-segura#42-cláusulas-adicionais-por-nível-de-risco))                                                                      |
 |----------------|--------------------------------------------------------------------------------------------------------|
 | **L1 (low)** | Generic commitment to good practices; incident notification policy                         |
 | **L2 (medium)** | Application of the SbD-ToE Catalogue; provision of technical evidence on request; prior notification of material changes and of discontinuation recommended (SaaS and API suppliers) |
 | **L3 (high)** | Mandatory security tests; SBOM delivered; SLA for critical fixes; formal right to audit; prior notification of material changes and of discontinuation recommended (SaaS and API suppliers) |
 
-> 📘 Use the requirements application matrix (Ch. 1 - Annex 06) as the basis for deciding the contractual level required.
+> 📘 Use the [minimum controls by risk level of Ch. 01](/sbd-toe/sbd-manual/classificacao-aplicacoes/addon/matriz-controlos-por-risco) as the basis for deciding the contractual level required.
 
 ---
 
@@ -147,7 +147,7 @@ Each clause must include:
 
 | Document / Chapter                 | Relationship with contractual clauses                   |
 |--------------------------------------|-----------------------------------------------------|
-| Chapter 01 - Risk Management        | Defines proportionality per level L1–L3         |
+| Chapter 01 - Application Criticality Classification | Defines proportionality per level L1–L3         |
 | Chapter 02 - Security Requirements| Catalogue and applicable requirements by risk         |
 | addon/03-modelo-validacao-fornecedores.md | Contractual onboarding requirements               |
 | addon/00-catalogo-requisitos.md      | GOV-006/GOV-007: contractual acceptance criteria |

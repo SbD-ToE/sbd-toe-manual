@@ -7,38 +7,38 @@ sidebar_position: 3
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/10-testes-seguranca/addon/02-dast.md
-  source_sha256: 43d4682bf9d11f0d50123993fd14b0e8bcfc197028a839343099aff02573e168
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
-  target_sha256: dec3b25086c3bf00ce6aedd820b95c3ec818f5aa7952a7a722e7168ebc4519ca
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
+  source_sha256: 54748d547db55c60117926f67196c4ad8f67483b0d30ac37fb525cc29b2dcdc5
+  source_commit: 90fcfb3d9068dcd36ee0e1b9cb15c9c2baae5136
+  target_sha256: a11eefbcd06df612b51f6727a5e2e0a54952246e101414ce5cab35bd0cd834b7
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [chapter_role, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 488c921cc96c25155e8f1c796bbd314331e1ef05de4b1cc859fe3b7943148905
-  translated_at: 2026-09-26T10:31:26Z
-  stamped_at: 2026-09-26T18:35:05Z
+  translated_at: 2026-12-08T12:47:10Z
+  stamped_at: 2026-12-08T12:47:10Z
   reviewed_by: null
 ---
 
 
 # Dynamic Security Testing (DAST)
 
-## 🌟 Objective {#-objetivo}
+## Objective {#-objetivo}
 
-To detect vulnerabilities in applications **while they are running**, simulating the behaviour of a user or an attacker, with the aim of:
+To detect vulnerabilities in applications while they are running, simulating the behaviour of a user or an attacker, with the aim of:
 
 - Identifying flaws that are not visible in the code (e.g. injections, authentication bypass);
 - Validating the real configuration of the environment (e.g. headers, permissions, exposure of services);
 - Testing complete flows and interactions with the running application;
 - Complementing static testing (SAST) with runtime visibility.
 
-> DAST is essential for testing what is only revealed when the application is actually running.
+DAST tests what is only revealed when the application is actually running.
 
 ---
 
 ## 🔍 What DAST is {#-o-que-é-dast}
 
-DAST (Dynamic Application Security Testing) consists of running automated security tests **against a running application** (usually in staging or in controlled environments), simulating malicious or erroneous external behaviour.
+DAST (Dynamic Application Security Testing) consists of running automated security tests against a running application (usually in staging or in controlled environments), simulating malicious or erroneous external behaviour.
 
 It may include:
 
@@ -48,20 +48,20 @@ It may include:
 - Verification of security headers (e.g. CSP, HSTS, CORS);
 - Tests of multi-step workflows.
 
-> ⚠️ DAST requires a runnable environment and configured authentication to simulate real users.
+DAST requires a runnable environment and configured authentication to simulate real users.
 
 ---
 
 ## ⚙️ How to apply {#️-como-aplicar}
 
-1. **Prepare an isolated staging or pre-production environment**, with controlled data;
-2. **Select a DAST scanner suited to the application type** (web, API, mobile);
-3. **Configure authentication, scope and appropriate crawling**;
-4. **Run regular scans per version or per release**;
-5. **Review findings manually before triggering remediation actions**;
-6. **Integrate results in the backlog, with traceability by artefact or release**.
+1. Prepare an isolated staging or pre-production environment, with controlled data;
+2. Select a DAST scanner suited to the application type (web, API, mobile);
+3. Configure authentication, scope and crawling;
+4. Run regular scans per version or per release;
+5. Review findings manually before triggering remediation actions;
+6. Integrate the results in the backlog, with traceability by artefact or release.
 
-> 💡 Suggestion: define distinct scan profiles per application type (e.g. portal vs REST API).
+Defining distinct scan profiles per application type (e.g. portal vs REST API) is recommended.
 
 ---
 
@@ -88,7 +88,3 @@ It may include:
 | `09-feedback-equipa.md`        | Involvement of the QA and DevOps teams    |
 
 *Illustrative identifiers (`EX-…`); they do not correspond to the Ch. 02 Requirements Catalogue.*
-
----
-
-> 🔍 DAST sees what the code hides: integration flaws, unexpected responses and risks arising from the real execution environment. It is the external lens on application security.

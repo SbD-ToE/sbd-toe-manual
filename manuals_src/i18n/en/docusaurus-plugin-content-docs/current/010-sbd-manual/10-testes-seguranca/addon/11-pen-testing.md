@@ -7,27 +7,27 @@ sidebar_position: 12
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/10-testes-seguranca/addon/11-pen-testing.md
-  source_sha256: e930c6bafda525d0ac6c44742b81708366d55095d34531823d29e15fcc012aa0
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
-  target_sha256: 47cfaf720d351e795a18683572b0355d7b675e23821b2453f0b4ebe3836891e0
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
-  glossary_keys: [chapter_role, cycle_iteration, instrument, lifecycle_phase, maturity, practitioner_manual, sbdtoe_sbd, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
-  glossary_sha256: bcc9265d6da244347046958b28d591c4ebff239a296b8a8166bb0506881c28d7
-  translated_at: 2026-09-26T10:31:31Z
-  stamped_at: 2026-09-26T18:35:11Z
+  source_sha256: 8e35573ff61594173036be64e1ac9653d37d579078de7e1b6587f025d6c89b50
+  source_commit: 4389828ccf146ce79414025464b803f6a3e2212b
+  target_sha256: 913776285ec7c7445a7d3040e6119b803a7feef083da350718c4f1fbf899ef3f
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
+  glossary_keys: [chapter_role, cycle_iteration, instrument, lifecycle_phase, practitioner_manual, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
+  glossary_sha256: 2ecf22e8d6aef6694aa858a1827946d48f29e658312838369128f587533a8cca
+  translated_at: 2026-12-08T12:47:18Z
+  stamped_at: 2026-12-08T12:47:18Z
   reviewed_by: null
 ---
 
 
 # PenTesting - Offensive Security Validation
 
-This document establishes the technical and procedural framework for carrying out **penetration testing (PenTesting)**, as a practice complementary to the continuous validation described in Chapter 10.
+This document establishes the technical and procedural framework for carrying out penetration testing (PenTesting), as a practice complementary to the continuous validation described in Chapter 10.
 
 ---
 
-## 🌟 Objective {#-objetivo}
+## Objective {#-objetivo}
 
 To define:
 
@@ -41,13 +41,13 @@ To define:
 
 ## 🔍 What PenTesting is {#-o-que-é-pentesting}
 
-PenTesting is a **manual and exploratory offensive validation**, which simulates real attacks on a system with the objective of:
+PenTesting is a manual and exploratory offensive validation, which simulates real attacks on a system with the objective of:
 
 - Identifying vulnerabilities that escape automated validation;
 - Assessing the effectiveness of implemented controls;
 - Measuring the application's real exposure.
 
-> 🎯 Unlike SAST/DAST, which test systematically, the PenTest simulates adversarial reasoning, logic abuse and contextualised exploitation.
+> 🎯 Whereas SAST and DAST test systematically, the PenTest simulates an adversary's reasoning, logic abuse and contextualised exploitation.
 
 ---
 
@@ -89,7 +89,7 @@ There are two main ways of conducting a PenTest:
 
 ## 🔁 Integration with Chapter 10 {#-integração-com-o-capítulo-10}
 
-The PenTest **does not replace** continuous testing - it is a **strategic complement** to:
+The PenTest complements continuous testing, without replacing it, and serves to:
 
 - Validate the effectiveness of defences already applied;
 - Confirm the coverage of automated tests;
@@ -97,17 +97,17 @@ The PenTest **does not replace** continuous testing - it is a **strategic comple
 
 ### Suggested integration cycle: {#ciclo-de-integração-sugerido}
 
-1. **Before the PenTest**
+1. Before the PenTest
    - Consolidate findings from automated tests;
    - Map critical areas, recent changes, complex endpoints;
    - Share data with the PenTest team (grey-box preferred).
 
-2. **During execution**
+2. During execution
    - Follow a structured methodology (e.g. OWASP Testing Guide);
    - Document vectors, payloads, impact, bypasses and anomalies;
    - Respect the agreed rules of engagement (e.g. scope, limits, reporting).
 
-3. **After the PenTest**
+3. After the PenTest
    - Record all findings as issues;
    - Associate each finding with a component, risk and real impact;
    - Apply the process of treatment, correction and continuous revalidation.
@@ -122,7 +122,7 @@ The PenTest **does not replace** continuous testing - it is a **strategic comple
 | Endpoints, APIs and versions documented                     | ☐           |
 | Secure and isolated test environment available             | ☐           |
 | NDA and access agreements defined (if applicable)           | ☐           |
-| Rules of engagement and reporting agreed                  | ☐           |
+| Rules of engagement and reporting agreed                 | ☐           |
 | Previous results of continuous validation analysed     | ☐           |
 | PenTest findings recorded with full traceability| ☐           |
 | Revalidation scheduled after fixes                        | ☐           |
@@ -143,12 +143,10 @@ The PenTest **does not replace** continuous testing - it is a **strategic comple
 
 ## ✅ Conclusion {#-conclusão}
 
-PenTesting is an **instrument of external and independent validation**. Its effectiveness depends directly on its **integration with internal security mechanisms**.
+PenTesting is an instrument of external and independent validation, whose effectiveness depends on its integration with internal security mechanisms.
 
 To be useful, it must:
 
 - Rely on the data from continuous validation (Ch. 10);
 - Be traceable, documented and comparable with previous findings;
 - Feed improvements into the security lifecycle, architecture and requirements.
-
-> 📌 The PenTest validates the application **and also the organisation's maturity** in managing, fixing and learning from detected failures - being a fundamental part of the continuous improvement cycle of the SbD-ToE model.

@@ -6,39 +6,33 @@ tags: [champions, cultura, formacao, responsabilidade, apoio]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/13-formacao-onboarding/addon/03-programa-champions.md
-  source_sha256: 8000ddbaec3db2bc43b76d7a06ecec3b37b2742e3213eb4fd9acd0b99ac75ae8
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
-  target_sha256: b40d886c7918ed1191762f54170a87417a0da9d64344a47eeece59078fdba6d7
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: d743dfcba33f930c34618b93d1eaaa34f697328d45aaf3bb657c33b8b3c59c9a
-  glossary_keys: [chapter_role, maturity, papel_suporte, programme_line, trilho_formativo, verification_taxonomy]
-  glossary_sha256: 001aa76b1fd240be5f39edafc379b988f65138dd01a1688be2bd34e9c76ae2bd
-  translated_at: 2026-09-26T11:44:17Z
+  source_sha256: d4ac12bd3707a29bf7d285ae56a57d1ca88291ca763519b00a64ee99b8e344ae
+  source_commit: fe2447ea8fa84456ab35d12f124cbe42d55a1d0a
+  target_sha256: 715e472b2be8794496e16b10cd0b6642461de70a235898cdaeb29be099b86d2b
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
+  glossary_keys: [chapter_role, maturity, mcp_reading_programa, papel_suporte, practitioner_manual, programme_line, role_tech_lead, trilho_formativo, verificacao_check, verification_taxonomy]
+  glossary_sha256: 46f4553c141ffff5d743ccc01312c2041aefd859cc233fee94b0f0e246d66517
+  translated_at: 2026-12-08T12:48:00Z
+  stamped_at: 2026-12-08T12:48:00Z
   reviewed_by: null
 ---
 
 
 # Security Champions Programme
 
-## 🌟 Objective {#-objetivo}
+## Objective {#-objetivo}
 
-To establish a structured **Security Champions** programme in order to:
-
-- Promote secure practices within the technical teams;
-- Strengthen applied and continuous knowledge of security;
-- Create a two-way channel between AppSec and development;
-- Guarantee practical dissemination of security standards and culture.
+The Security Champions programme gives each technical team a person who promotes secure practices day to day, keeps security knowledge up to date and serves as a two-way channel between AppSec and development, so that the standards actually reach the teams' work.
 
 ---
 
 ## 🧬 What a Security Champion is {#-o-que-é-um-champion-de-segurança}
 
-A **Security Champion** is a technical member of the team who acts as a **local multiplier of security**, with allocated time and the support of leadership. They are a practical reference, a facilitator of good decisions and the link between the ideal and the real context.
+A Security Champion is a technical member of the team who spreads security locally, with allocated time and leadership support. They are the team's practical reference for security decisions and link the programme's principles to the real context of the project.
 
-> 🎯 They are the link between principles and practice - with visible technical and cultural impact.
-
-Champions play an active human role in the interpretation, application and dissemination of security practices, and are not replaced by automated mechanisms, even in contexts of high automation. 
+The role is human: the champion interprets, applies and spreads security practices, and automated mechanisms do not replace them, even in highly automated contexts.
 
 ---
 
@@ -48,7 +42,7 @@ Champions play an active human role in the interpretation, application and disse
 |------------------------|---------------------------------------------------------------------------|
 | Technical background     | Solid knowledge of the team's stack                                    |
 | Interest in security| Genuine motivation (curiosity, previous experience, proactivity)       |
-| Available time       | Typically 10–15% of the time (e.g. ½ day per week)                         |
+| Available time       | Formally reserved time; indicative value, the Manual's choice: 10–15% of the time (e.g. ½ day per week) |
 | Recognition         | Visibly appointed, with impact recognised and validated within the team        |
 
 ---
@@ -124,5 +118,4 @@ This person will support reviews, onboarding, threat modelling and the dissemina
 
 ---
 
-> 🔒 Security culture **is not born from a document; it is born from example.**  
-> Security Champions are **the bridge between the ideal and practice**, and must be supported with time, resources and institutional recognition.
+> Security Champions must be supported with time, resources and institutional recognition.

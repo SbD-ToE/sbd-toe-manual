@@ -6,22 +6,22 @@ tags: [caso de estudo, exemplos, logging, alertas, deteção, correlação, tele
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/12-monitorizacao-operacoes/casos-praticos-monitorizacao.md
-  source_sha256: 3a8850c7980cc42f5f35352b566ff3bd2b8baa3dc4a099354661938b27cdaa57
-  source_commit: 50f5914ebc90e4135e6678b2278709d5082dd237
-  target_sha256: 5df24da2e76ad590bcd9c3effa1ec49b0c82c1af0126f1646cb162c19723045b
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
+  source_sha256: c684e3795208db4cbc375291fbd9c2be10c63661532ac78bc31420513b7cf211
+  source_commit: a644d0dbb11adb8e90a49f47e65c4ed87267e9c6
+  target_sha256: d2a0a4f32c0ea6897f05b76dfb92d4011e8d65fea2bf1804e2b098913c8fcb35
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [chapter_role, practitioner_manual, traceability, validation_evaluation]
   glossary_sha256: a3e31eca02d3feda6771afa947c017741f236504da7e545162132f66d5ef9b77
-  translated_at: 2026-09-27T07:06:04Z
-  stamped_at: 2026-09-27T07:06:04Z
+  translated_at: 2026-12-08T12:47:54Z
+  stamped_at: 2026-12-08T12:47:54Z
   reviewed_by: null
 ---
 
 # Practical Cases of Monitoring and Detection
 
-This annex presents **practical examples** of the application of the monitoring, logging, alert and correlation recommendations. The scenarios described here help to understand how to apply the prescriptions of this chapter to concrete cases.
+This annex presents examples of the application of the monitoring, logging, alert and correlation recommendations, to show how the chapter's prescriptions apply to concrete cases.
 
 ---
 
@@ -103,7 +103,7 @@ This annex presents **practical examples** of the application of the monitoring,
 
 ---
 
-## 🧪 Case 5 - Low-criticality internal application with local logging and manual validation {#-caso-5---aplicação-interna-de-baixa-criticidade-com-logging-local-e-validação-manual}
+## 🧪 Case 5 - Low-criticality internal application with logging outside the instance and manual validation {#-caso-5---aplicação-interna-de-baixa-criticidade-com-logging-local-e-validação-manual}
 
 > 🛡️ **Risk classification: L1 - Technical support application, limited use**
 
@@ -111,9 +111,9 @@ This annex presents **practical examples** of the application of the monitoring,
 
 **Controls applied:**
 
-- Local logging to a rotating file in a structured format (JSON)
+- Structured logging (JSON) to a rotating file, shipped periodically to storage outside the instance (`OPS-001`)
 - Events recorded: `login`, `erro`, `config.change`
-- Retention of 30 days on local disk with weekly backups
+- Retention of 90 days for security events (`login`, `config.change`) and 30 days for operational events, as Policy 29 §7 recommends at L1
 - Manual validation of the logging operation in release reviews
 - No SIEM, no automatic correlation and no real-time alerts
 
@@ -131,10 +131,10 @@ This annex presents **practical examples** of the application of the monitoring,
 | 2    | L3    | Document management with risk of leakage      | Syslog, correlation, isolation, SOAR                |
 | 3    | L2    | CI/CD with anomalous execution               | Pipeline logs, correlation by command and branch   |
 | 4    | L3    | Multi-user with session hijacking             | trace.id, login/token/session correlation          |
-| 5    | L1    | Internal support application             | Local logging, no SIEM, manual review             |
+| 5    | L1    | Internal support application             | Logging outside the instance, no SIEM, manual review             |
 
 ---
 
-> These practical cases demonstrate how the integrated application of the logging, alert and correlation controls makes it possible to **detect behaviours that would be invisible in isolation**.
+> The cases show how combining logging, alerts and correlation detects behaviours that each control, on its own, would not see.
 
-> ✅ For high-risk applications (L3), it is recommended to keep a validated repository of real and simulated examples, with validation of trigger and response.
+> For high-risk applications (L3), it is recommended to keep a validated repository of real and simulated examples, with validation of trigger and response.

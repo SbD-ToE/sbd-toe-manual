@@ -7,22 +7,22 @@ tags: [exceções, visibilidade, cicd, governação, auditoria]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/07-cicd-seguro/addon/09-controle-excecoes-visibilidade.md
-  source_sha256: ee1b1b330b1f43e9f95177a7ed820a5a97a9b9243a5d701878730bdbe9cee28e
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
-  target_sha256: e0478ce4a6f4a000c0f3f7baf9e524ea13ff41808370491150ac7218c0800f18
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
+  source_sha256: a33f36957629389294969692f2a771cfac704143e3f9e4baaf798faf823cce8c
+  source_commit: 7e2b1ec9109dd2e63c0d02942af5d107d73504b1
+  target_sha256: 2ec1caa71477617efdddc8af2efde7650793932792a2f872977c65db36a0ad08
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, cycle_iteration, maturity, validation_evaluation]
   glossary_sha256: 0d2035d37ce2d8b2b77f6785af938c081aa0d7dbc56efc89f588dace95e27018
-  translated_at: 2026-09-26T09:09:17Z
-  stamped_at: 2026-09-26T18:34:22Z
+  translated_at: 2026-12-08T12:46:25Z
+  stamped_at: 2026-12-08T12:46:25Z
   reviewed_by: null
 ---
 
 # Exceptions and Visibility in CI/CD
 
-> The base process, approval authorities, mandatory fields, chain of authority and lifecycle are defined in **Ch. 14 - `addon/12-processo-excecoes.md`**. This file defines only the specifics of this domain.
+> The base process, approval authorities, mandatory fields, chain of authority and lifecycle are defined in Ch. 14 - `addon/12-processo-excecoes.md`. This file defines only the specifics of this domain.
 
 ---
 
@@ -43,7 +43,7 @@ Exceptions to security gates, pipeline policies and CI/CD controls - temporary b
 
 ## Mandatory visibility in the pipeline {#visibilidade-obrigatória-no-pipeline}
 
-Every active exception must be **explicitly flagged** in the logs, execution artefacts or pipeline metadata. An exception that is invisible in the pipeline is equivalent to an uncontrolled bypass.
+Every active exception must be explicitly flagged in the logs, execution artefacts or pipeline metadata. An exception that is invisible in the pipeline is equivalent to an uncontrolled bypass.
 
 Flagging mechanisms by tool:
 

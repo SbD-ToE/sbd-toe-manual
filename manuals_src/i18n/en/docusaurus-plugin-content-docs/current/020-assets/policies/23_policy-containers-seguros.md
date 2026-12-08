@@ -8,16 +8,16 @@ sidebar_position: 23
 translation:
   source_locale: pt
   source_path: 020-assets/policies/23_policy-containers-seguros.md
-  source_sha256: a4776b9a5cb85553d7e93deea19a83d64c577bf4edc9c521c0d04b8262dcb91b
-  source_commit: cbd591230357d219bf448478a75e874a7c0800fb
-  target_sha256: 87dc246189d684fae8bebc3bb9a842050b255800d1b9db5f8efd1407cb967965
+  source_sha256: c28ceedc710bd59a8ccb3519b5b12999723dc95220ddfc62f200579936fa67bb
+  source_commit: 49cc00e9ef1910f2a097a789898bb96ec7b30f99
+  target_sha256: 39358c40dd2ee1f6f5764c76d136faa71ced21f5045183ff9750167f2f12874a
   engine: claude-opus-5-5
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
-  glossary_keys: [cycle_iteration, framework_source_corpus, lifecycle_phase, provenance, requirement_runtime, sbdtoe_sbd, verificacao_check, verification_taxonomy]
-  glossary_sha256: f04fb69f8e9c35a5ac329866aae65eafd920a0a3fc072fcb6d13d877d05d3547
-  translated_at: 2026-11-27T19:37:14Z
-  stamped_at: 2026-11-27T19:37:14Z
+  glossary_keys: [cycle_iteration, framework_source_corpus, lifecycle_phase, practitioner_manual, provenance, requirement_runtime, sbdtoe_sbd, verificacao_check, verification_taxonomy]
+  glossary_sha256: a1af4d0c335e000a84c2065b4d0d828538c450a156ace5090ccdb1350be3591f
+  translated_at: 2026-12-08T12:49:01Z
+  stamped_at: 2026-12-08T12:49:01Z
   reviewed_by: null
 ---
 
@@ -27,7 +27,7 @@ translation:
 
 This policy defines the security requirements for the **full lifecycle of containers**: from the choice of base image, through building, scanning and signing, to runtime configuration and monitoring in production.
 
-Containers offer logical isolation - not security isolation by default. A container without execution restrictions (running as root, with excessive capabilities, without a read-only filesystem, without a NetworkPolicy) has a potential impact on the host node and on other workloads that undermines the isolation advantages the technology could offer. Security in containers is not automatic - it is the result of deliberate configuration and systematic verification.
+Containers offer logical isolation, which by default is not security isolation. A container without execution restrictions (running as root, with excessive capabilities, without a read-only filesystem, without a NetworkPolicy) can affect the host node and other workloads, which cancels out the isolation the technology could offer. Security in containers results from deliberate configuration and systematic verification.
 
 The objective of this policy is to ensure that:
 
@@ -53,8 +53,8 @@ This policy applies to all containers used in development, integration, staging 
 |---|---|---|---|
 | Base image from a verified origin (official repository or internal catalogue) | Mandatory | Mandatory | Mandatory |
 | Version pinned by SHA256 digest (not by floating tag) | Recommended | Mandatory | Mandatory |
-| Minimal base image (distroless, alpine, slim) | Recommended | Mandatory | Mandatory |
-| No unnecessary debug tools in the final image (curl, bash, wget) | Recommended | Mandatory | Mandatory |
+| Minimal base image (distroless, alpine, slim) wherever possible (`CNT-003`) | Mandatory | Mandatory | Mandatory |
+| No unnecessary debug tools in the final image (curl, bash, wget) | Mandatory | Mandatory | Mandatory |
 
 ### 3.2 Secure Dockerfile {#32-dockerfile-seguro}
 
@@ -62,18 +62,21 @@ The Dockerfile must follow these mandatory practices:
 
 - [ ] Multi-stage build where applicable: separation between build environment and runtime image
 - [ ] `USER` set to a non-root user in the final instruction before `CMD`/`ENTRYPOINT`
-- [ ] No `ADD` with remote URLs (use `COPY` from the local context)
+- [ ] No `ADD` with remote URLs (`COPY` from the local context is used)
 - [ ] No `--privileged` or `--cap-add` in build instructions
 - [ ] No secrets in `ARG`, `ENV` or `RUN` (including exported variables)
 - [ ] Dockerfile linter (`hadolint` or equivalent) with no blocking findings
 
 ### 3.3 Image registries {#33-registos-de-imagens}
 
+At every level:
+
+- [ ] Allowlist of authorised external registries (for base images), with rejection in the pipeline of images of unapproved origin (`CNT-001`)
+- [ ] Access to the registry controlled by authentication, with no anonymous access (`CNT-011`)
+
 At L2/L3, images must be produced and stored in controlled internal registries:
 
-- [ ] Internal registry as the source of images in production (no direct pulls from Docker Hub)
-- [ ] Allowlist of authorised external registries (for base images)
-- [ ] Access to the registry controlled by authentication - no anonymous access
+- [ ] Internal registry as the source of images in production (no direct pulls from public registries)
 
 ---
 
@@ -84,7 +87,7 @@ The pipeline must include vulnerability scanning of the image produced:
 | Gate | L1 | L2 | L3 |
 |---|---|---|---|
 | Image scanner (Trivy, Grype, Clair) | Blocks Critical | Blocks High/Critical | Blocks Medium+ |
-| SBOM generated per image | Recommended | Mandatory | Mandatory |
+| SBOM generated per image | Mandatory (basic) when the delivered artefact is the image | Mandatory | Mandatory |
 | Scan of Dockerfile configurations (hadolint) | Recommended | Mandatory | Mandatory |
 | Scan for secrets embedded in layers | Mandatory | Mandatory | Mandatory |
 
@@ -96,12 +99,12 @@ The scanning report must be archived as a pipeline artefact, associated with the
 
 | Requirement | L1 | L2 | L3 |
 |---|---|---|---|
-| Image signed after build (Cosign or equivalent) | Optional | Recommended | Mandatory |
-| Signature verified before deploy | Optional | Recommended | Mandatory |
+| Image signed after build (Cosign or equivalent) | Recommended | Mandatory | Mandatory |
+| Signature verified before deploy | Recommended | Mandatory | Mandatory |
 | Provenance attestation (SLSA-like) | Not applicable | Recommended | Mandatory |
-| Deploy blocked if the signature is missing or invalid | Not applicable | Recommended | Mandatory |
+| Deploy blocked if the signature is missing or invalid | Not applicable | Mandatory | Mandatory |
 
-At L3, only images signed by the organisation's pipeline must be admitted to production. Unsigned images or images with a signature of unknown origin must be rejected by the admission controller.
+At L2 and L3, only images signed by the organisation's pipeline must be admitted to production (`CNT-007`). Unsigned images, or images with a signature of unknown origin, must be rejected by the admission controller.
 
 ---
 
@@ -128,19 +131,27 @@ All running containers must have the following `securityContext` configured (Kub
 
 ### 6.3 Admission policies (Kubernetes) {#63-policies-de-admissão-kubernetes}
 
-At L2/L3 with Kubernetes, admission policies must be enforced by an admission controller (OPA/Gatekeeper, Kyverno, or PSA):
+At L1, the `runAsNonRoot` is verified in the pipeline or at admission, and the verification blocks the image or workload that violates it (`CNT-004`). At L2/L3 with Kubernetes, admission policies must be enforced by an admission controller (OPA/Gatekeeper, Kyverno, or PSA):
 
 - [ ] Policies that enforce a minimum `securityContext` in all production namespaces
 - [ ] Violations blocked and audited with timestamp, actor and pod details
 - [ ] Policies versioned and approved by the AppSec Engineer
 
+### 6.4 Dedicated kernel sandbox {#64-sandbox-de-kernel-dedicada}
+
+At L3, workloads that run untrusted code (for example, code submitted by users or generated by agents) run in a dedicated kernel sandbox (for example, gVisor or Kata Containers). At L2, the sandbox is recommended for those workloads, and it is also recommended for the remaining L3 workloads.
+
 ---
 
 ## 7. Network isolation {#7-isolamento-de-rede}
 
-- [ ] NetworkPolicy defined for each namespace/workload (deny-all by default, explicit permit)
-- [ ] No unrestricted communication between namespaces or between pods without an explicit policy
-- [ ] Egress controlled to the necessary external services (allowlist of destinations)
+| Control | L1 | L2 | L3 |
+|---|---|---|---|
+| Deny-all NetworkPolicy by default in each namespace, with explicit ingress ([`CNT-012`](/sbd-toe/sbd-manual/containers-imagens/addon/catalogo-requisitos-containers)) | Recommended | Mandatory | Mandatory |
+| Micro-segmentation by workload and dedicated namespaces per application | Recommended | Recommended | Mandatory |
+| Controlled egress to the required external services (list of permitted destinations) | Recommended | Recommended | Mandatory |
+
+In a shared cluster, lateral movement between workloads is the main risk, and a deny-all policy per namespace stops it at little cost. That is why it is mandatory from L2.
 
 ---
 
@@ -151,7 +162,7 @@ Secrets must not be included in container images under any circumstances:
 - [ ] No secrets in `ENV` variables in the Dockerfile
 - [ ] No secrets in build `ARG` (they persist in the image layers)
 - [ ] Secrets injected at runtime via Kubernetes Secrets (with encryption at rest) or an external vault (Vault, AWS Secrets Manager, etc.)
-- [ ] Preferred alternative at L3: workload identity (IRSA, GKE Workload Identity, Vault Agent) - no persisted secrets
+- [ ] Preferred alternative at L3: workload identity (for example, IRSA, GKE Workload Identity, Vault Agent), with no persisted secrets
 
 ---
 
@@ -159,10 +170,10 @@ Secrets must not be included in container images under any circumstances:
 
 | Requirement | L1 | L2 | L3 |
 |---|---|---|---|
-| Logging of runtime events (start, stop, errors) | Basic | Mandatory | Mandatory |
+| Logging of runtime events (start, stop, errors) | Mandatory (basic) | Mandatory | Mandatory |
 | Runtime anomaly detection (Falco, eBPF-based) | Not applicable | Recommended | Mandatory |
 | Alerts in the event of a runtime policy violation | Not applicable | Mandatory | Mandatory |
-| Automatic response to critical anomalies (kill container) | Not applicable | Recommended | Recommended |
+| Automatic response to critical anomalies (kill container) | Not applicable | Recommended | Recommended, with guardrails (limited scope, logging and manual reversal) |
 
 ---
 
@@ -191,7 +202,7 @@ Secrets must not be included in container images under any circumstances:
 
 ## 12. Review and audit of this policy {#12-revisão-e-auditoria-desta-política}
 
-This policy must be **reviewed annually** or after any of the following events:
+This policy must be reviewed annually or after any of the following events:
 
 - Incident originating in an image vulnerability or a runtime misconfiguration
 - Change of the container orchestrator or of the admission controller
@@ -207,7 +218,7 @@ This policy must be **reviewed annually** or after any of the following events:
 | Golden Base Images Policy (`24_policy-golden-base-images.md`) | Catalogue of approved base images |
 | SBOM Policy (`11_policy-sbom.md`) | SBOM per image |
 | Secrets Management Policy (`18_policy-gestao-segredos.md`) | Secrets in containers |
-| CIS Docker Benchmark v1.6 | Reference controls for Docker |
+| CIS Docker Benchmark (current version; v1.9.0 in November 2026) | Reference controls for Docker |
 | CIS Kubernetes Benchmark | Reference controls for Kubernetes |
 | NIST SP 800-190 | Application Container Security Guide |
 | ENISA Cloud Baseline | Security in containers - European baseline |

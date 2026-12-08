@@ -7,16 +7,16 @@ tags: [kpi, metricas, TST, testes, sast, dast, pentest, findings, regressao, L1,
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/10-testes-seguranca/addon/15-kpis-metricas.md
-  source_sha256: a3c4f88b6d48aa76de48509e629a9c002755f705471a38124cca011784c789e2
-  source_commit: 036d74010f423f247be988e4a417375c74edb9d9
-  target_sha256: b05c1094def0c721127777d9ae6cbcd81383c7f3aece860eff066cd7e0857080
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: 740bf440657434f2680e8b3e2e5b7f069a9b07bceba4d9fc3fab698ab88c4a2f
+  source_sha256: c148fad6996e3ecb913541609e5bffe89a94ea3d7681ed1ecb9891d5b0be85c3
+  source_commit: 90fcfb3d9068dcd36ee0e1b9cb15c9c2baae5136
+  target_sha256: 313f66159315da707d92c5d9f87e7940fa63bd97fbee73905f524a2ee0e2c72c
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [avaliacao, framework_source_corpus, mapping, maturity, mcp_reading_programa, practitioner_manual, programme_line, risk_level, sbdtoe_sbd, transversal]
   glossary_sha256: 2c92163b752775c634a63056ec96fa60207e7acd9504b68d32116da8f73463a7
-  translated_at: 2026-09-27T07:53:50Z
-  stamped_at: 2026-09-27T07:53:50Z
+  translated_at: 2026-12-08T12:47:22Z
+  stamped_at: 2026-12-08T12:47:22Z
   reviewed_by: null
 ---
 
@@ -100,7 +100,7 @@ Findings with an active formal exception are excluded from the TST-K03 calculati
 
 ## Collection and instrumentation {#recolha-e-instrumentação}
 
-| Indicator | Primary source | Reference tools | Automation |
+| Indicator | Primary source | Example tools | Automation |
 |-----------|---------------|--------------------------|-----------|
 | TST-K01 | Pipeline configuration + SAST results | SonarQube, Semgrep, CodeQL | Yes |
 | TST-K02 | Pipeline logs + DAST results | OWASP ZAP, Burp Suite Enterprise, Nuclei | Partial |

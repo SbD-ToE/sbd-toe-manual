@@ -7,16 +7,16 @@ sidebar_position: 0
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/12-monitorizacao-operacoes/intro.md
-  source_sha256: 5215381f46c9337695e03f8424231e6377b7236dc9d146ddd00d63519e76ab1f
-  source_commit: 4685b7618832853e421d81ac774f22d6ae1e4572
-  target_sha256: 551f706298d55f2deec4a63c1519e5789fbedfbb99b925f6981aa29d90e39bb7
+  source_sha256: 1063508cc506db1a701d77d5d7f9168e270b819c042d36e511004b7025b8caba
+  source_commit: 71377821fcb2fe961625ec14c4f9334f400ce8cf
+  target_sha256: 4c855e111dff5b1205c217795ecb0a4e2b134fce05c6a3deda3faee60925c9f3
   engine: claude-opus-5-5
-  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
-  glossary_keys: [basilar, capacitacao, chapter_role, cycle_iteration, lifecycle_phase, practitioner_manual, sbdtoe_sbd, traceability, validation_evaluation]
-  glossary_sha256: 4e4c8a329c7550f5284f312e7fe7b7b5197dee9c019258792f558e2fc096478c
-  translated_at: 2026-12-07T10:02:14Z
-  stamped_at: 2026-12-07T10:02:14Z
+  glossary_keys: [alcada, basilar, chapter_role, cycle_iteration, lifecycle_phase, practitioner_manual, sbdtoe_sbd, traceability, validation_evaluation]
+  glossary_sha256: 30c41a37874bde938ccd41d638a3e1363a9deda0f1c3c5ea0358d736b3d879a8
+  translated_at: 2026-12-08T12:47:55Z
+  stamped_at: 2026-12-08T12:47:55Z
   reviewed_by: null
 ---
 
@@ -34,14 +34,13 @@ The operational chapters implement the SbD-ToE in specific technical contexts. T
 
 # Monitoring and Operations
 
-Monitoring is much more than collecting technical data.  
-It is turning scattered signals into **actionable intelligence** that allows teams to anticipate risks, detect failures and respond before a problem turns into a serious incident.  
+Monitoring turns scattered technical signals into actionable information that allows teams to anticipate risks, detect failures and respond before a problem becomes a serious incident.  
 
-Experience shows that a large share of attacks are discovered not because of the adversary's sophistication, but because of a lack of visibility. Cases such as Equifax or Target proved that **the logs were there** - but they were incomplete, poorly structured or simply ignored.  
+In well-studied incidents, visibility failed. At Target (2013), the intrusion alerts were generated and not followed up (US Senate, *A "Kill Chain" Analysis of the 2013 Target Data Breach*, 2014); at Equifax (2017), an expired certificate on a traffic inspection device left traffic uninspected for months and prevented detection of the exfiltration (GAO-18-559, 2018).  
 
-That is why frameworks such as the **SSDF**, and regulations such as **NIS2** require clear monitoring and response controls. Preventing is not enough: it is necessary to **detect and react**.  
+That is why frameworks such as the SSDF and regulations such as NIS2 require clear detection and response controls, in addition to prevention.  
 
-👉 This chapter links directly to:  
+This chapter links directly to:  
 - **Ch. 11 - Secure Deployment**, which guarantees that observable versions enter production.  
 - **Ch. 13 - Training and Upskilling**, which ensures that people know how to interpret alerts and run playbooks.  
 
@@ -49,14 +48,14 @@ That is why frameworks such as the **SSDF**, and regulations such as **NIS2** re
 
 ## 🧭 What it covers technically {#-o-que-cobre-tecnicamente}
 
-Monitoring and operations, as used here, refers to a complete ecosystem of controls:  
+Monitoring and operations cover a complete set of controls:  
 
 - **Structured and centralised logging**, so that every relevant event is accessible and correlated.  
 - **Definition of critical events and metrics**, to distinguish noise from what matters.  
 - **Alerts with thresholds and SLAs**, which turn detection into an obligation to respond.  
-- **Correlation in SIEM and automation in SOAR**, because human scale is no longer enough.  
+- **Correlation in SIEM and automation in SOAR**, because the volume of events exceeds the capacity for manual analysis.  
 - **Integration with incident response processes (IRP)**, ensuring that every alert has an associated plan.  
-- **Effectiveness measurement (MTTD/MTTR)**, to know whether the organisation is improving.  
+- **Effectiveness measurement (MTTD/MTTR)**, to know whether detection and response are improving.  
 
 These practices are complementary: they only make sense when they act together, forming a continuous cycle of observation, detection and reaction.
 
@@ -75,11 +74,11 @@ When criteria are **objective, reproducible and context-free**, automation may o
 - **Simple temporal correlation**: 5 failed logins in 60s → automatic alert
 - **SIEM ingestion**: Valid log → automatic parsing and indexing
 
-**Principle**: Deterministic automation **may operate without human approval** if the criteria are formally defined and versioned.
+**Principle**: deterministic automation may operate without human approval when the criteria are formally defined and versioned.
 
 ### Non-Deterministic Decisions (Mandatory Governance) {#decisões-não-determinísticas-governação-obrigatória}
 
-⚠️ **CRITICAL**: Non-deterministic automation **MUST NOT** operate without human governance.
+Non-deterministic automation must not operate without human governance.
 
 When decisions involve **context, heuristics or behaviour**, they require human validation:
 
@@ -88,7 +87,7 @@ When decisions involve **context, heuristics or behaviour**, they require human 
 - **Alert exceptions**: Legitimate but suspicious pattern → Formal exception with time validity
 - **High-impact actions**: Isolating an entire subnet → IR + Management approve
 
-**Principle**: Non-deterministic decisions **MUST NOT** be automated without human validation, approval and traceability. Automation may **assist**, but never **decide alone**.
+**Principle**: non-deterministic decisions must not be automated without human validation, approval and traceability. Automation may support the decision, but does not take it alone.
 
 ### Automation Guardrails in SOAR {#guardrails-de-automação-em-soar}
 
@@ -98,11 +97,11 @@ Even automated playbooks have **explicit limits**:
 |-----------|--------|-------|
 | IP blocking | Max. 100 IPs/hour | Prevent self-inflicted DoS |
 | Machine isolation | Max. 10 hosts/hour | Prevent a cascade of isolations |
-| Log purge | **NEVER automatic** | Evidence is irreversible |
-| Alert deactivation | **NEVER automatic** | Creates blind spots |
+| Log purge | Never automatic | Loss of evidence is irreversible |
+| Alert deactivation | Never automatic | Creates blind spots |
 | Baseline changes | Always manual + approval | Lateral impact on correlation |
 
-**Principle**: Automation **MUST NOT** execute irreversible actions or actions with critical operational impact without human intervention. Even in deterministic contexts, high-risk actions require approval.
+**Principle**: automation must not execute irreversible actions or actions with critical operational impact without human intervention. Even in deterministic contexts, high-risk actions require approval.
 
 The boundary is the same as that of the [sensitive classes of the appetite](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis) and of Ch. 11: what is irreversible in fact and actions that touch sensitive classes (identities and permissions, network, security configuration) always keep human intervention, at any level of appetite.
 
@@ -124,10 +123,7 @@ Alert exceptions (e.g. a legitimate but suspicious pattern) follow a formal proc
    evidence: "link/to/ticket-JIRA-123"
    ```
 
-2. **Approver by alert severity**:
-   - CRITICAL: AppSec + IR Lead
-   - HIGH: AppSec Engineer
-   - MEDIUM: IR Analyst
+2. **Approver**: the one set by the approval authority of [Policy 05 §6](/sbd-toe/assets/policies/policy-gestao-excecoes#6-alçadas-de-aprovação-por-nível-e-severidade), by level and by severity of the risk introduced by the suppression (for example, Medium with the AppSec Engineer; High with the CISO at L3; Critical not acceptable at L3). The IR Lead is consulted on exceptions to critical alerts.
 
 3. **Time validity**: Exceptions expire automatically (ceilings of Policy 05 §7: L1 90 days; L2 60 days (Low/Medium) and 30 days (High); L3 30 days (Low/Medium) and 14 days (High); Critical 7 days with a remediation plan, not acceptable at L3)
 
@@ -166,7 +162,7 @@ In practice, applying this chapter means answering four fundamental questions:
 3. **How to react?** - Alerts with SLAs, predefined playbooks, integration with SOAR.  
 4. **Is there improvement?** - Continuous measurement of MTTD and MTTR, reports to GRC.  
 
-Each organisation must start with the essentials - structured logging and centralisation - and evolve towards full response automation. The path is proportional to the risk, but the logic is always the same: **see early, react fast, always learn**.
+Each organisation must start with the essentials, structured logging and its centralisation, and evolve towards response automation at the pace that the application's risk justifies.
 
 ---
 
@@ -194,8 +190,6 @@ It is common to fall into errors such as:
 - **Lack of integration with the IRP** → detection that does not lead to response. **Relates to.** Violates `OPS-007`; materialises `MT-205`.  
 - **Insufficient retention** → without history, there is neither audit nor forensics. **Relates to.** Violates `OPS-003`; materialises `MT-198`.  
 
-Recognising these risks from the outset helps to build more robust systems.
-
 ---
 
 ## 📝 Practical examples {#-exemplos-práticos}
@@ -205,7 +199,6 @@ Recognising these risks from the outset helps to build more robust systems.
 - SREs configure Prometheus/Grafana to alert on service degradation associated with DoS attacks.  
 - The SOC integrates SOAR to automatically block malicious IPs or rotate compromised credentials.  
 
-These examples illustrate that monitoring is not abstract: these are practices already applied in thousands of organisations and required by regulators.
 
 ---
 
@@ -220,7 +213,7 @@ Monitoring accompanies the software from the first commit to the audit:
 - **Incident** → execution of playbooks with traceable evidence.  
 - **Audit** → MTTD and MTTR metrics reported to GRC.  
 
-In this way, runtime security stops being reactive and becomes an integral part of the SDLC.
+In this way, runtime security becomes integrated into the SDLC.
 
 ---
 
@@ -234,15 +227,9 @@ The effectiveness of monitoring is measured in metrics.
 
 ---
 
-## 🏁 Conclusion {#-conclusão}
+## Conclusion {#-conclusão}
 
-Security does not end at deploy: it extends into runtime through visibility, detection and response.  
-- No logs → no visibility.  
-- No metrics → no improvement.  
-- No SLAs → no commitment to respond.  
-- No IRP → no coordinated action.  
-
-This chapter is **foundational** because it translates security into the capacity to **detect, react and learn**. It is here that theory becomes living practice, every day, in production.
+Security continues after the deploy, at runtime, and each component of this chapter covers a part of that continuity: logs provide visibility, metrics make it possible to measure improvement, SLAs set the response commitment and the IRP coordinates action when an alert is confirmed.
 
 ---
 
@@ -252,8 +239,8 @@ This chapter is **foundational** because it translates security into the capacit
 |----------|--------------|-----------|-----------------|
 | [Structured Logging Policy](/sbd-toe/assets/policies/policy-logging-estruturado) | Yes | Dev + DevOps | Normalised and centralised logs |
 | [Security Monitoring Policy](/sbd-toe/assets/policies/policy-monitorizacao-seguranca) | Yes | AppSec + SRE | Critical metrics, dashboards and thresholds |
-| [Alert Management Policy](/sbd-toe/assets/policies/policy-gestao-alertas) | Yes | Operations (Ops) + AppSec | Critical alerts with a defined SLA |
-| [IRP Integration Policy](/sbd-toe/assets/policies/policy-irp) | Yes | Operations (Ops) + GRC | Documented playbooks and traceability |
-| [Security Governance KPIs Policy](/sbd-toe/assets/policies/policy-kpis-governacao) | Recommended | GRC | Periodic review of MTTD and MTTR |
+| [Alert Management Policy](/sbd-toe/assets/policies/policy-gestao-alertas) | Yes | Operations (Ops) + AppSec | Alerts classified by severity at every level; §3 SLAs and on-call at L2/L3 |
+| [IRP Integration Policy](/sbd-toe/assets/policies/policy-irp) | Yes at L2/L3; recommended at L1 | Operations (Ops) + GRC | Documented playbooks and traceability |
+| [Security Governance KPIs Policy](/sbd-toe/assets/policies/policy-kpis-governacao) (Policy 35) | Yes (at L1, basic form: minimum KPIs and annual reporting, `GOV-011`) | GRC | Periodic review of MTTD and MTTR |
 
 In the printed version, consult the **Manual's Organisational Policies Annex**, where these policies are consolidated on a cross-cutting basis.

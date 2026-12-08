@@ -7,16 +7,16 @@ tags: [exemplo, linddun, threat-modeling, privacidade, capitulo2]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/03-threat-modeling/exemplo-privacidade.md
-  source_sha256: ec12c56e531c90df63802d1b9daefbf0ce3b3017dc63d789418ab9ad612f2128
-  source_commit: b1fdde955a9dd6b69fb09cb4eaaa4c452460b2ea
-  target_sha256: a9b11ab04418e583cfd7618d9275e75bac43e9fe5a14427e78cb6d8ff2c186bc
+  source_sha256: 250f0450a7ea3980e3955ce8af0a26a350ec57b95ea37127656620eed4913d29
+  source_commit: 00e749901bf045184297c3009e0122b7a3958e27
+  target_sha256: 6ec7f9c6d387347b4ec181eee3e36ad52fef3fa36de69a4d85b098e4e7583ea1
   engine: claude-opus-5-5
   prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, chapter_role, gdpr_pseudonymisation, requirement_runtime, role_tech_lead, threat, validation_evaluation]
   glossary_sha256: 9525a76c4baa0f9f3278672cd0b83d968a13c363492c0c3ed2275106f149c100
-  translated_at: 2026-12-07T21:09:46Z
-  stamped_at: 2026-12-07T21:09:46Z
+  translated_at: 2026-12-08T12:45:29Z
+  stamped_at: 2026-12-08T12:45:29Z
   reviewed_by: null
 ---
 
@@ -26,7 +26,7 @@ This example demonstrates how to apply the **LINDDUN** model to identify privacy
 
 The LINDDUN model makes it possible to identify specific threats associated with:
 
-* *Linkability*, *Identifiability*, *Non-repudiation*, *Detectability*, *Disclosure*, *Unawareness*, *Non-compliance*
+* *Linking*, *Identifying*, *Non-repudiation*, *Detecting*, *Data Disclosure*, *Unawareness*, *Non-compliance* (current nomenclature; see the [LINDDUN method](./addon/linddun-privacidade))
 
 ---
 
@@ -61,11 +61,11 @@ flowchart LR
 
 | Category       | Threat identified                                         | Impact | Associated requirement (Ch. 2)                             |
 | --------------- | ----------------------------------------------------------- | ------- | -------------------------------------------------------- |
-| Linkability     | JWT allows users to be tracked across sessions and apps      | High    | EX-DAT-008: JWT must not contain traceable IDs         |
-| Identifiability | Endpoint `/me` exposes `email` and `role` directly           | Medium   | EX-DAT-002: Minimise exposure of identifiable data |
+| Linking         | JWT allows users to be tracked across sessions and apps      | High    | EX-DAT-008: JWT must not contain traceable IDs         |
+| Identifying     | Endpoint `/me` exposes `email` and `role` directly           | Medium   | EX-DAT-002: Minimise exposure of identifiable data |
 | Unawareness     | User not informed about the use of their data                | High    | EX-PRI-001: Mandatory privacy policy         |
 | Non-compliance  | No record of consent or legal basis                  | High    | EX-PRI-004: Explicit and auditable consent         |
-| Disclosure      | Logs accessible via `/admin/audits` contain full email addresses | High    | EX-LOG-004: Pseudonymisation of data in logs            |
+| Data Disclosure | Logs accessible via `/admin/audits` contain full email addresses | High    | EX-LOG-004: Pseudonymisation of data in logs            |
 
 *Illustrative identifiers (`EX-…`); they do not correspond to the Requirements Catalogue of Ch. 02.*
 

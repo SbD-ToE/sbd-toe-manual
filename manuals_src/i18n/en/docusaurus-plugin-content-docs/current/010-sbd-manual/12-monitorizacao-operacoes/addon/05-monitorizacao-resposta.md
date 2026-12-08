@@ -7,24 +7,24 @@ tags: [resposta a incidentes, IRP, SOAR, integração, playbooks]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/12-monitorizacao-operacoes/addon/05-monitorizacao-resposta.md
-  source_sha256: 74d8b0a39cc83662eed5cded5700ec88e07adaba48f7935db1875d7c5fdccef0
-  source_commit: 50f5914ebc90e4135e6678b2278709d5082dd237
-  target_sha256: 66a3da48aef90b8ed958b88b3c1745bc49dd5dfc6618a2299c12aaa4536edd8d
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
+  source_sha256: 2d5a5fe8557297931fbf8874b8b67f66a7542b36ae9f2b24035afac622605aa0
+  source_commit: a644d0dbb11adb8e90a49f47e65c4ed87267e9c6
+  target_sha256: 0c1b651eadbd767bbeef4c9d138c072ab8ca8640929a90030e715edfa70d0bfb
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, cycle_iteration, requirement_runtime, validation_evaluation]
   glossary_sha256: f54d9bfabf1a57875d5f9fd1a792f0cf1058f991156ab7731da2c3405e013022
-  translated_at: 2026-09-27T07:06:01Z
-  stamped_at: 2026-09-27T07:06:01Z
+  translated_at: 2026-12-08T12:47:46Z
+  stamped_at: 2026-12-08T12:47:46Z
   reviewed_by: null
 ---
 
 # Monitoring as Support for Response
 
-## 🌟 Objective {#-objetivo}
+## Objective {#-objetivo}
 
-Demonstrate how monitoring - including logs, alerts and event correlation - constitutes an essential pillar for the **triage, containment, forensic analysis and continuous improvement** of the incident response capability.
+This page shows how monitoring (logs, alerts and event correlation) supports triage, containment, forensic analysis and continuous improvement of incident response.
 
 ---
 
@@ -104,5 +104,3 @@ Each incident or near-incident must generate:
 * Run **regular simulations** of detection and response;
 * Automate **context extraction** (user, IP, origin, request ID);
 * Monitor the **effectiveness of the response** with quantitative metrics.
-
-> 🌟 Effective monitoring **reduces detection time and accelerates response** - being an essential vector of operational resilience.

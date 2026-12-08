@@ -1,23 +1,23 @@
 ---
 id: catalogo-requisitos-threat-modeling
 title: Threat Modelling Requirements Catalogue
-description: Canonical catalogue of threat modelling requirements (THR-001 to THR-007), with applicability by risk level and acceptance criteria for threat identification, formal disposition, requirement derivation and methodological traceability.
+description: Canonical catalogue of threat modelling requirements (THR-001 to THR-008), with applicability by risk level and acceptance criteria for threat identification, formal disposition, requirement derivation and methodological traceability.
 requirement_class: dominio
 tags: [tipo:catalogo, classe:dominio, tema:threat-modeling, THR, STRIDE, LINDDUN, DFD, ameacas, requisitos, rastreabilidade, L1, L2, L3, auditoria]
 sidebar_position: 0
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/03-threat-modeling/addon/00-catalogo-requisitos.md
-  source_sha256: e00ad5060fd015733a607b9dc0cae299b93c3c3c3538119ae01684e20d8dadfe
-  source_commit: e942cb6d9bc50586a82a25264f7bb2a016652246
-  target_sha256: 80392f1ce40a288087cfc80f95e063ffcde38345757f2ca9a9e5a24b3effc7d5
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
+  source_sha256: 9dada8eda11fd4422e6be68420a8fcae50eb8b0b5878ed3af002e5e7026c8729
+  source_commit: d3af9de2c4fc36fc711ec1ea1dd5a07e04f0ded6
+  target_sha256: ab6d2e9a73f534dd3d69513dbd6be655912f2ee84bfbd7d148e579aed76c0258
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [cycle_iteration, eu_reasonably_foreseeable_misuse, framework_source_corpus, gap_family, mapping, plain_rag, practitioner_manual, requirement_runtime, risk_level, sbdtoe_sbd, slug_threat_modeling, threat, traceability, validation_evaluation]
   glossary_sha256: c6b37791095aec6c34b1e369e8a0f5e411b498498bd7b9b16fe3235438ad2c96
-  translated_at: 2026-09-27T18:45:46Z
-  stamped_at: 2026-09-27T18:45:46Z
+  translated_at: 2026-12-08T12:45:18Z
+  stamped_at: 2026-12-08T12:45:18Z
   reviewed_by: null
 ---
 
@@ -29,13 +29,13 @@ translation:
 
 This catalogue covers the **requirements of the threat modelling process** — the controls that ensure the threats relevant to a system are identified with methodological rigour, have a documented disposition and generate traceable security requirements.
 
-Threat modelling is not an academic activity: it is the mechanism by which a system's architecture translates abstract risks into concrete, verifiable controls. A superficial or outdated threat model gives false confidence — it is worse than the formal absence of the artefact, because it hides control gaps behind the appearance of compliance.
+Threat modelling is the mechanism by which a system's architecture translates abstract risks into concrete, verifiable controls. A superficial or outdated threat model gives false confidence, because it hides control gaps behind the appearance of compliance.
 
-The THR requirements are verifiable: the existence of a threat model with current DFDs, of a formal disposition per threat, of traceability to the backlog and of independent review before go-live are auditable facts. Absence of evidence is equivalent to absence of control.
+The THR requirements are verifiable: the existence of a threat model with current DFDs, of a formal disposition per threat, of traceability to the backlog and of independent review before go-live are auditable facts, and without the corresponding evidence the control is considered missing.
 
 For the complete mapping of all SbD-ToE requirements catalogues by technical domain, canonical prefix and owner, see [Ch. 02 - Mapping of Catalogues](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#mapeamento-de-catalogos).
 
-> **On curation:** Consolidated from NIST SSDF, NIST SP 800-30, ISO/IEC 27001, ISO/IEC 27005, OWASP SAMM v2.1, OWASP DSOMM, BSIMM13 and risk-oriented application governance practices. It must be adapted to the organisational risk model, but without losing traceability to L1, L2 and L3.
+> **On curation:** Consolidated from NIST SSDF, NIST SP 800-30, ISO/IEC 27001, ISO/IEC 27005, OWASP SAMM v2, OWASP DSOMM, BSIMM13 and risk-oriented application governance practices. It must be adapted to the organisational risk model, but without losing traceability to L1, L2 and L3.
 
 For project instantiation and operational naming (`SEC-Lx-THR-CODIGO`), see [Taxonomy and Traceability](/sbd-toe/sbd-manual/requisitos-seguranca/addon/taxonomia-rastreabilidade).
 
@@ -72,12 +72,12 @@ Requirements that ensure the threat modelling process is conducted with methodol
 ## Explanatory notes {#notas-explicativas}
 
 - **THR-001**: Applicability from L2 upwards is intentional — threat modelling is a control with an execution cost that must be proportional to the risk. For L1, informal risk analysis practices are sufficient and recommended, with one exception: where there is personal data, the lightweight LINDDUN analysis is mandatory (`THR-003`); for L2 and L3, formality is necessary because the complexity of the systems and the impact of compromise justify the investment.
-- **THR-002**: Outdated DFDs are the most common vector for invalidating threat models in production. A system that has evolved without its DFD being updated has wrong trust boundaries, unmapped flows and threats the threat model does not cover, simply because it is unaware of the current components.
+- **THR-002**: Outdated DFDs invalidate the threat model in production. A system that has evolved without its DFD being updated has wrong trust boundaries, unmapped flows and threats the threat model does not cover, simply because it is unaware of the current components.
 - **THR-003**: The distinction between STRIDE and LINDDUN matters operationally. STRIDE covers the classic security threat categories (Spoofing, Tampering, Repudiation, Information Disclosure, Denial of Service, Elevation of Privilege); LINDDUN is specific to personal data flows and privacy — using STRIDE alone is insufficient in systems that process personal data subject to the GDPR or equivalent. That is why LINDDUN is required at all levels when there is personal data: an internal application with personal data and low impact can be L1, and the harm to the data subject does not depend on the level. At L1, the lightweight form is enough.
-- **THR-004**: The "excluded" (out of scope) disposition is legitimate but requires rigorous justification — it is not a way of ignoring inconvenient threats. The absence of a documented disposition is the most common form of a threat model that formally exists but is operationally useless.
+- **THR-004**: The "excluded" (out of scope) disposition is legitimate, but it requires a rigorous justification showing why the threat does not apply to the system. Without a documented disposition, the threat model exists formally but guides no control.
 - **THR-005**: Bidirectional traceability (threat→requirement→backlog→validation and validation→backlog→requirement→threat) is what turns threat modelling into a verifiable control. Without it, the threat model is an isolated document that does not influence the system's real controls.
 - **THR-006**: The 30-day TTL after a trigger is conservative by design. In L3 contexts, the review trigger may be more granular (any PR affecting trust boundaries, for example). Integrating threat modelling into the CI cycle — even in lightweight review mode — is the recommended practice for L3.
-- **THR-007**: Independent review serves two purposes: covering the team's blind spots (a team may struggle to identify threats in systems it knows deeply) and acting as a formal governance gate before go-live. Independence can be ensured by a centralised AppSec team, by peer review from a senior architect or by specialised consultancy — the criterion is the absence of a conflict of interest with the delivery.
+- **THR-007**: Independent review serves two purposes: covering the team's blind spots (a team may struggle to identify threats in systems it knows deeply) and acting as a formal governance gate before go-live. Independence can be ensured by a centralised AppSec team, by peer review from a senior architect or by specialised consultancy; the criterion is the absence of a conflict of interest with the delivery.
 - **THR-008**: The extension to AI/ML systems is mandatory when the system integrates components that produce decisions, classifications or content based on trained models or on prompts to LLMs. Adversarial threats to these components are qualitatively distinct — they do not reduce to classic STRIDE because the targets (training data, model weights, prompt context) and the mechanisms (adversarial examples, prompt injection, data poisoning) have no direct equivalent among traditional threats. MITRE ATLAS provides a catalogue of tactics/techniques specific to AI systems (in a format analogous to MITRE ATT&CK); NIST AI 100-2 e2025 establishes the formal taxonomy of adversarial ML attacks; NIST AI RMF 1.0 provides the organisation-level AI risk management framework. For operational methodology, see [Methodologies and Tools — §AI/ML](./metodologias-e-ferramentas#ai-ml).
 
 ---

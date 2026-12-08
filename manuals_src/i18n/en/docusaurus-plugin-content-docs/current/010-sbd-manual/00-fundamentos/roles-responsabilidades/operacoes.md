@@ -8,16 +8,16 @@ sidebar_position: 7
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/00-fundamentos/roles-responsabilidades/operacoes.md
-  source_sha256: b8428fb605696b688cf91a718e99a0f012c767d3cd0c67b535cfc7eb7853820e
-  source_commit: 49b86a62ab5d34265f599d53073ccfd97ffd5d0e
-  target_sha256: 7d7e3b45d12f4f0fe922e32fea0d721372a154677fe5c729243cced63564b5ca
+  source_sha256: a7bbd3c7449b7b248f6a1d1db7f213e7e2df4b32c87accd6a5f6ad2e1a2876f6
+  source_commit: 36f7e8b138b448a52466485cd98a89ff1e128440
+  target_sha256: d4a0e38585d46c679dda0e5582b1d7b4e51a2be0661fd5b1a9821e6d925c8ac7
   engine: claude-opus-5-5
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [chapter_role, framework_source_corpus, nis2_early_warning, nis2_significant_incident, role_secops, sbdtoe_sbd, validation_evaluation]
   glossary_sha256: b6f19b5bb65f51bdb8650163da2e5f7a8e8b7c6ce1535b540aa811a8b4d96299
-  translated_at: 2026-11-27T19:36:47Z
-  stamped_at: 2026-11-27T19:36:47Z
+  translated_at: 2026-12-08T12:44:30Z
+  stamped_at: 2026-12-08T12:44:30Z
   reviewed_by: null
 ---
 
@@ -25,8 +25,8 @@ translation:
 
 ## Overview {#visão-geral}
 
-SecOps maintains **security at runtime**: detection, security alerts and coordinated incident response.  
-Responsible for **continuous security monitoring**, alert configuration and execution of response playbooks. General operations — availability, routine patching, rollback — belong to [DevOps / SRE](devops-sre).
+SecOps maintains security at runtime: detection, security alerts and coordinated incident response.  
+Responsible for continuous security monitoring, alert configuration and execution of response playbooks. General operations (availability, routine patching, rollback) belong to [DevOps / SRE](devops-sre).
 
 **Specialisations:** SecOps (IR), also called Incident Response; SecOps (SOC); SecOps (Incident Commander); and the security on-call. The availability on-call belongs to DevOps / SRE.
 
@@ -37,7 +37,7 @@ Responsible for **continuous security monitoring**, alert configuration and exec
 - Ensure incident notification within the regulatory deadlines
 
 ### Organisational Context {#contexto-organizacional}
-SecOps is the **front line in NIS2 compliance** (incident response; early warning within 24 h, incident notification within 72 h and final report 1 month after the notification, for significant incidents) and **DORA** (operational continuity and management of critical events).
+SecOps is the front line in complying with NIS2 (incident response; early warning within 24 h, incident notification within 72 h and final report 1 month after the notification, for significant incidents) and DORA (operational continuity and management of critical events).
 
 ## Regulatory Framework {#enquadramento-regulatório}
 
@@ -50,7 +50,7 @@ Front line in:
 ## Activities by Chapter {#atividades-por-capítulo}
 
 ### Ch. 09 - Containers and Images {#cap-09---containers-e-imagens}
-Track **vulnerabilities in running images** and trigger the security patch; maintaining the baseline belongs to DevOps / SRE.
+Track vulnerabilities in running images and trigger the security patch; maintaining the baseline belongs to DevOps / SRE.
 
 ### Ch. 10 - Security Testing {#cap-10---testes-de-segurança}
 Confirm, after DAST, fuzzing or a pentest, that the expected security events were detected, in a detection report separate from the pentest report.
@@ -59,10 +59,10 @@ Confirm, after DAST, fuzzing or a pentest, that the expected security events wer
 - [US-23: Confirming detection during security testing](/sbd-toe/sbd-manual/testes-seguranca/aplicacao-lifecycle#us-23---confirmar-a-deteção-durante-os-testes-de-segurança) - Detection report attached to the release (with AppSec Engineer)
 
 ### Ch. 11 - Secure Deployment {#cap-11---deploy-seguro}
-Trigger the **rollback when a deploy introduces a security incident**; executing the rollback belongs to DevOps / SRE.
+Trigger the rollback when a deploy introduces a security incident; executing the rollback belongs to DevOps / SRE.
 
 ### Ch. 12 - Monitoring and Operations {#cap-12---monitorização-e-operações}
-Configure **critical alerts with SLAs**, integrate alerts with incident response playbooks, correlate multi-source events, tune alerts to reduce false positives, coordinate incident response and work with detection and response metrics.
+Configure critical alerts with SLAs, integrate alerts with incident response playbooks, correlate multi-source events, tune alerts to reduce false positives, coordinate incident response and work with detection and response metrics.
 
 **User Stories:**
 - [US-03: Alerts with defined SLAs](/sbd-toe/sbd-manual/monitorizacao-operacoes/aplicacao-lifecycle#us-03---alertas-com-slas-definidos) - Timely incident response
@@ -72,10 +72,10 @@ Configure **critical alerts with SLAs**, integrate alerts with incident response
 - [US-21: Observability of non-agentic AI/ML components](/sbd-toe/sbd-manual/monitorizacao-operacoes/aplicacao-lifecycle#us-21---observabilidade-de-componentes-aiml-não-agentic) - Inputs, outputs, *drift* and model versions recorded (with AppSec Engineer)
 
 ### Ch. 13 - Training and Onboarding {#cap-13---formação-e-onboarding}
-Take part in **incident simulations** (war room, tabletop exercises) to validate response processes.
+Take part in incident simulations (war room, tabletop exercises) to validate response processes.
 
 ### Ch. 14 - Governance and Contracting {#cap-14---governança-e-contratação}
-Document **incidents and lessons learned**, ensuring continuous improvement of response processes.
+Document incidents and lessons learned, ensuring continuous improvement of response processes.
 
 ---
 

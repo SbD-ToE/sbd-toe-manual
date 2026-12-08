@@ -6,29 +6,28 @@ tags: [genai, ia, testes, seguranca, triagem, regressao, fuzzing, evidencias, go
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/10-testes-seguranca/addon/13-ia-nos-testes.md
-  source_sha256: 7025fb0a27d6b0ab61d88b91969a5fa73bf26c8c95291aee20931dfc6d4336c1
-  source_commit: 4f2546416206eca7f725f6aa11413bd5cbd8e8b8
-  target_sha256: 93cf2a95fb2b56d8e0110637ef55e089d0a6c33f9c34b38e468e050ace5c60b7
+  source_sha256: 088d06fe96cf2cb76575495c11606bc025d3e413b57b57438d346242636655ba
+  source_commit: 4389828ccf146ce79414025464b803f6a3e2212b
+  target_sha256: 4d338acb74e96967b200e13a4c341228b8e11d3878be10880e2ee761a3f1185f
   engine: claude-opus-5-5
-  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [avaliacao, chapter_role, como_fazer, deterministic, framework_source_corpus, llm, oracle, plain_rag, practitioner_manual, provenance, requirement_runtime, traceability, transversal, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: c83981e90c460e821c0004addaf4b641e082e51e5d41506cd57ff763194cf332
-  translated_at: 2026-12-07T13:20:41Z
-  stamped_at: 2026-12-07T13:20:41Z
+  translated_at: 2026-12-08T12:47:20Z
+  stamped_at: 2026-12-08T12:47:20Z
   reviewed_by: null
 ---
 
 # AI in the Security Testing Process (GenAI)
 
-The pervasive adoption of AI/GenAI in the SSDLC profoundly changes **how evidence is produced and interpreted**.  
-In the domain of security testing this is especially critical, because:
+The widespread adoption of AI/GenAI in the SSDLC changes the way evidence is produced and interpreted. In security testing this weighs particularly, because:
 
 - scanner output was already "noisy" (FP/FN), and AI can amplify that noise if it is used as an oracle;
-- tests depend on **context** (architecture, authenticated flows, sensitive data, compensating controls);
-- security requires a **traceable human decision**, not "automated decision" without a chain of accountability.
+- tests depend on context (architecture, authenticated flows, sensitive data, compensating controls);
+- security requires a traceable human decision, with a chain of accountability.
 
-This addon prescribes how to use AI to accelerate and increase coverage **without replacing empirical validation** or compromising confidentiality.
+This addon prescribes how to use AI to accelerate and increase coverage without replacing empirical validation or compromising confidentiality.
 
 ---
 
@@ -209,7 +208,7 @@ Human review applies under appetite AP1. With appetite AP2 or AP3 declared, with
 
 ### C5 - Continuous *eval suites* for agents in development and production {#c5-eval-suites}
 
-Controls C1–C4 cover the case in which **AI assists** whoever tests. When the system **includes an AI agent in production** (or when the agent is part of the testing process, e.g. an automated PR auditor), **the agent itself** needs to be tested — the same principle that applies to any other critical component. This class of tests is called *eval suites*; they do not replace SAST/DAST/SCA, they complement them for the agentic slice.
+Controls C1–C4 cover the case in which AI assists whoever tests. When the system includes an AI agent in production (or when the agent is part of the testing process, e.g. an automated PR auditor), the agent itself needs to be tested, by the same principle that applies to any other critical component. This class of tests is called *eval suites*; they do not replace SAST/DAST/SCA, they complement them for the agentic slice.
 
 The same applies to an **AI/ML component in production without an autonomy level** (e.g. RAG, chatbot): its behaviour changes with the model, the dataset or the *prompt* without the code changing. In that case, the following principles apply and proportionality is that of the application's criticality level, as set out in [Policy 39 §8](/sbd-toe/assets/policies/policy-ai-bom-supply-chain#8-proporcionalidade-por-nível-de-criticidade): the *eval suite* is recommended at L1 and mandatory at L2 and L3, as a *gate* on each major version change of the model, the dataset or the *prompt* (Policy 39 §5). The "Minimum composition by level" table, by autonomy level (A1–A4), applies to agents.
 
@@ -247,11 +246,11 @@ The same applies to an **AI/ML component in production without an autonomy level
 #### Where it lands in the rest of the Manual {#onde-aterra-no-resto-do-manual}
 
 - **Ch. 02** — [`REQ-AGN-002`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#req-agn) requires a justified autonomy level; the *eval suite* is the evidence that the level is defensible.
-- **Ch. 07** — mandatory *eval run* as a *gate* before the *merge* of skill/prompt changes (cross-link US-19).
+- **Ch. 07** — the *eval run* runs in the pipeline as a *gate* before the *merge* of skill/prompt changes, in line with [US-21 of this chapter](/sbd-toe/sbd-manual/testes-seguranca/aplicacao-lifecycle#us-21---governação-do-uso-de-ia-em-testes-e-eval-suites-para-agentes); the agent's identity in the pipeline is covered in [07-US-19](/sbd-toe/sbd-manual/cicd-seguro/aplicacao-lifecycle#us-19).
 - **Ch. 12** — agentic signals in production (real jailbreaks, off-policy actions) feed back into the offline *eval suite*.
-- **Policy 19 — Testing Strategy** adds the `eval suites` chapter to the scope of mandatory tests.
+- **Policy 19 — Testing Strategy** adds `eval suites` to the scope of mandatory tests.
 
-> 🧭 In short: testing the agent is testing a component of the system. The *eval suite* is not extra work — it is the normal testing work applied to the slice that operates through language. Without it, there is no way to sustain an A2+ classification over time.
+Without an *eval suite*, there is no way to sustain an A2+ classification over time.
 
 ---
 
@@ -282,10 +281,4 @@ This addon directly reinforces:
 
 ## 6) Final notes {#6-notas-finais}
 
-AI can be a brutal productivity multiplier in security testing - **if** it is used as an accelerator of analysis and artefact generation, and not as a substitute for evidence and accountability.
-
-The success criterion is not "less human work", but rather:
-- **more coverage**, 
-- **less time to confirmation**, 
-- **better traceability**, 
-- **fewer unfounded decisions**.
+AI increases the productivity of security testing when it accelerates analysis and artefact generation, without replacing evidence or accountability. Its success is measured by more coverage, less time to confirmation, better traceability and fewer unfounded decisions.

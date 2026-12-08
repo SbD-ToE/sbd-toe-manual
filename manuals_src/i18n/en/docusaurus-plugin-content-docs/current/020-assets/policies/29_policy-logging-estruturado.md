@@ -8,16 +8,16 @@ sidebar_position: 29
 translation:
   source_locale: pt
   source_path: 020-assets/policies/29_policy-logging-estruturado.md
-  source_sha256: a5c568fe2f61efa0de8b657741031cf71a401f89319ea312a0e7c5440995ca12
-  source_commit: 44d2d3451e163f3ad4ab710e3ee2ec8d02f9e02d
-  target_sha256: d38907739e9ca670544d53e32932450c9a77813cde37c94afa1fbbdbf6c6a8e9
+  source_sha256: 2767ee2217b63d954302f374bf05377df450af4221ea46096b7c2e233d47170e
+  source_commit: 76b41b458ff18814915b56b482c37af2ae6465b7
+  target_sha256: 61fbb689c9da45acce7b0e6784f3a6c4ee684cb160ced752539dff5cf72f18db
   engine: claude-opus-5-5
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
-  glossary_keys: [avaliacao, chapter_role, cra_pde, cra_support_period, dora_financial_entity, dora_ict_risk, eu_ai_high_risk_system, eu_ai_system, eu_placing_on_market, papel_suporte, practitioner_manual, requirement_runtime, sbdtoe_sbd]
-  glossary_sha256: 13eead8e525138156b7211211b2b0691110ae1f044a37b8f2f4049cea01e2c3b
-  translated_at: 2026-09-27T18:03:17Z
-  stamped_at: 2026-09-27T18:03:17Z
+  glossary_keys: [avaliacao, cra_pde, cra_support_period, dora_financial_entity, dora_ict_risk, eu_ai_high_risk_system, eu_ai_system, eu_placing_on_market, practitioner_manual, requirement_runtime, sbdtoe_sbd]
+  glossary_sha256: e405c5cf4bcaf9e0562257f8442048fa170b1b63549e7ae22c67d8deeb75bb78
+  translated_at: 2026-12-08T12:49:07Z
+  stamped_at: 2026-12-08T12:49:07Z
   reviewed_by: null
 ---
 
@@ -27,7 +27,7 @@ translation:
 
 This policy defines the requirements for the **production, formatting, centralisation, retention and protection of logs** in the organisation's applications and systems.
 
-Logs are the primary record of a system's behaviour - they are the basis of all incident investigation, compliance audit and detection of security anomalies. Decentralised, non-normalised logs, or logs without integrity guarantees, do not fulfil this role: they are noise, not evidence. The transition from ad-hoc logging to centralised structured logging is a paradigm shift - not a change of tool.
+Logs are the primary record of a system's behaviour and the basis of incident investigation, compliance audit and detection of security anomalies. Decentralised, non-normalised logs, or logs without integrity guarantees, do not serve as evidence. Moving from ad-hoc logging to structured, centralised logging changes the way the team works, and not just the tool.
 
 The objective of this policy is to ensure that:
 
@@ -55,7 +55,7 @@ This policy applies to all running systems that produce events relevant to secur
 
 ### 3.1 Mandatory format {#31-formato-obrigatório}
 
-At L2/L3, all logs must be produced in **JSON** format (or compatible with Elastic Common Schema - ECS), machine-readable and processable without custom parsing:
+At L2/L3, all logs must be produced in **JSON** format (or compatible with the Elastic Common Schema, ECS), machine-readable and processable without custom parsing:
 
 - No unstructured free-text logs in critical components
 - No multiple log formats in the same system without normalisation at ingestion
@@ -112,7 +112,7 @@ The following data must never appear in logs, regardless of level:
 | Secrets, private keys, certificates | Never |
 
 :::warning
-Recording sensitive data in debug or error logs is one of the most common sources of PII exposure in production systems. DEBUG-level logs must be disabled in production or filtered before centralised ingestion.
+Recording sensitive data in debug or error logs exposes PII in production systems. DEBUG-level logs must be disabled in production or filtered before centralised ingestion.
 :::
 
 ---
@@ -121,10 +121,10 @@ Recording sensitive data in debug or error logs is one of the most common source
 
 | Requirement | L1 | L2 | L3 |
 |---|---|---|---|
-| Logs centralised in a logging system (ELK, Loki, Splunk, etc.) | Recommended | Mandatory | Mandatory |
+| Logs centralised in a logging system | Recommended | Mandatory | Mandatory |
 | Ingestion pipeline with schema normalisation | Recommended | Mandatory | Mandatory |
 | Correlation possible by `trace.id` across services | Recommended | Mandatory | Mandatory |
-| SIEM integration | Not applicable | Recommended | Mandatory |
+| Integration with a SIEM or an equivalent central system (`OPS-004`) | Not applicable | Mandatory | Mandatory |
 | CI/CD pipeline logs centralised | Recommended | Mandatory | Mandatory |
 
 ---
@@ -163,6 +163,7 @@ The Manual does not reproduce the periods of regimes (b) to (d): the organisatio
 | Periodic hashing or signing of logs | Not applicable | Recommended | Mandatory |
 | Access to logs restricted and audited | Mandatory (restricted access); auditing of access recommended | Mandatory | Mandatory |
 | Alerts upon any attempt at alteration or deletion | Not applicable | Recommended | Mandatory |
+| Alert on ingestion failure or absence of logs (`LOG-008`) | Not applicable | Mandatory | Mandatory |
 
 ### 8.1 Immutability and deletion of personal data {#81-imutabilidade-e-apagamento-de-dados-pessoais}
 
@@ -191,7 +192,7 @@ Whether destroying the key counts legally as deletion is a matter for the DPO; t
 
 ## 10. Review and audit of this policy {#10-revisão-e-auditoria-desta-política}
 
-This policy must be **reviewed annually** or after any of the following events:
+This policy must be reviewed annually or after any of the following events:
 
 - An incident in which insufficient or missing logs hindered the investigation
 - Exposure of PII or sensitive data in logs
@@ -209,4 +210,4 @@ This policy must be **reviewed annually** or after any of the following events:
 | GDPR / RGPD - Art. 5(1)(e) | Storage limitation of personal data |
 | DORA (Art. 9) — Delegated Regulation (EU) 2024/1774, Art. 12 (simplified framework: Art. 34, point (f)) | Logging requirements for financial entities |
 | NIST SP 800-92 | Guide to Computer Security Log Management |
-| ISO/IEC 27001 - A.12.4 | Logging and monitoring |
+| ISO/IEC 27001:2022 - A.8.15, A.8.16 | Logging; monitoring activities |

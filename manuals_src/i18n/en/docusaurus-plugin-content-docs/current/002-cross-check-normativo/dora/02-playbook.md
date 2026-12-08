@@ -7,16 +7,16 @@ sidebar_position: 2
 translation:
   source_locale: pt
   source_path: 002-cross-check-normativo/dora/02-playbook.md
-  source_sha256: 63f95450da89cc2132f50c5244cacc2f0fc57d63bd655b21dff234687270c4e2
-  source_commit: cd59ce0074d2e282eb290ceeaea128a60266b266
+  source_sha256: d2c5779f81cd9736c94621611f14493d029d2b2a288ec8ef63b8dd97ca5fa44f
+  source_commit: 47b211d0a5ed1330b371511692bdd4c8a0803c12
   target_sha256: 76ea7e6f70e9ba5e5f6fefb8957cca3e64b516c3a4003e2b8da982a6ea996f25
   engine: claude-opus-5-5
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, avaliacao, capacitacao, chapter_role, cycle_iteration, dora_ict_risk, dora_register_of_information, eu_management_body, eu_startups, framework_source_corpus, gap_family, layer, lifecycle_phase, mapping, maturity, mcp_reading_programa, normative_empirical, piso_limiar, practitioner_manual, programme_line, provenance, requirement_runtime, risk_level, role_procurement, sbdtoe_sbd, slug_threat_modeling, threat, traceability, validation_evaluation]
   glossary_sha256: c51c2f1a1ecc39532b3a2fe0f02b7ce3acac2e29e4e5c248aacf415764c4e9e3
-  translated_at: 2026-09-28T09:11:48Z
-  stamped_at: 2026-09-28T09:11:48Z
+  translated_at: 2026-12-08T12:44:09Z
+  stamped_at: 2026-12-08T12:44:09Z
   reviewed_by: null
 ---
 

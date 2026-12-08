@@ -7,16 +7,16 @@ tags: [legado, governanca, excecoes, migração]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/14-governanca-contratacao/addon/10-governanca-legada.md
-  source_sha256: 3c75491d5635ba9f0a1bb28d92eb4242a66d3f0996d60d4c2bd5a366b5b30e4f
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
-  target_sha256: ba9b675eabdd5ba33cfa6f43686987227c644351e28b341b7157d52d0a772094
+  source_sha256: e5ad7d8a00c2a393851182b517b5c0486966151fd6fc8d6d787501715c0d0379
+  source_commit: 5ade7bf81ea87f1699b9b2780752b84bdded072d
+  target_sha256: 4968439618640783020a781dabfef413c1e2c7d25d8e11b982b9d60834b225d2
   engine: claude-opus-5-5
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [cycle_iteration, maturity, risk_level, sbdtoe_sbd, traceability, validation_evaluation]
   glossary_sha256: 6dd9db856b0e29a2fdf7f28064521de7fcea738f04c6692f6ecf0f5737c392df
-  translated_at: 2026-09-26T12:00:17Z
-  stamped_at: 2026-09-26T18:36:17Z
+  translated_at: 2026-12-08T12:48:24Z
+  stamped_at: 2026-12-08T12:48:24Z
   reviewed_by: null
 ---
 
@@ -27,7 +27,7 @@ This document addresses the proportional and adapted application of the SbD-ToE 
 
 ---
 
-## 🌟 Objective {#-objetivo}
+## Objective {#-objetivo}
 
 * To allow legacy projects to be framed within a structured governance model;
 * To guarantee visibility, traceability and compensations even when it is not possible to apply all the requirements;
@@ -69,7 +69,7 @@ This document addresses the proportional and adapted application of the SbD-ToE 
 | Justification             | Core system dependent on pre-existing architecture |
 | Compensations             | Monitoring by external SIEM + access control  |
 | Owner                    | joana.sousa\@empresa                                 |
-| Scheduled reassessment     | 6 months (future integration with a new project)         |
+| Scheduled reassessment     | 30 days (ceiling of Policy 05 §7 at L3, Low/Medium), renewed with a new approval until integration with the new project |
 
 *Illustrative identifiers (`EX-…`); they do not correspond to the Requirements Catalogue of Ch. 02.*
 

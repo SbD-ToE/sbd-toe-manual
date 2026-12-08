@@ -8,16 +8,16 @@ sidebar_position: 16
 translation:
   source_locale: pt
   source_path: 020-assets/policies/16_policy-uso-ferramentas-apoio.md
-  source_sha256: 309c033a144604434cf17d9fe456396990e1671e43bfb3882e2111e884c96fdf
-  source_commit: 4f2546416206eca7f725f6aa11413bd5cbd8e8b8
-  target_sha256: 434298a9109fabfb41db63b39b2ebcd8fcef9777910ebd44d2642ec558c4931f
+  source_sha256: fb9aae28437e43fcb6e33a268806bca04d47e1fdd6d2bd3271c559df71e707f5
+  source_commit: 76b41b458ff18814915b56b482c37af2ae6465b7
+  target_sha256: 8b4b0a40ae465f00e76974b52a500acda98b1e5646e34fc8a4cecb33ee1d9dae
   engine: claude-opus-5-5
-  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [avaliacao, cycle_iteration, eu_ai_human_oversight, eu_ai_system, framework_source_corpus, lifecycle_phase, llm, mcp, practitioner_manual, requirement_runtime, role_tech_lead, sbdtoe_sbd, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: baedfe8d400ae2bc1f139a383493bbc402a4683db470a877f9fee869c391c0e9
-  translated_at: 2026-12-07T13:20:47Z
-  stamped_at: 2026-12-07T13:20:47Z
+  translated_at: 2026-12-08T12:48:54Z
+  stamped_at: 2026-12-08T12:48:54Z
   reviewed_by: null
 ---
 
@@ -27,7 +27,7 @@ translation:
 
 This policy defines the requirements for the **controlled use of development support tools**, with particular emphasis on generative artificial intelligence (GenAI) assistants, code generation tools, assisted autocompletion and automatic suggestion systems.
 
-The adoption of GenAI tools in software development is a growing reality and, when well governed, can increase productivity without compromising security. The risk lies not in the tool itself, but in the absence of review and validation of the generated output - which may contain known vulnerabilities, licence violations, or misalignment with technical and security requirements of which the language model is unaware.
+When well governed, GenAI tools can increase productivity in software development without compromising security. The risk lies in the lack of review and validation of the generated output, which may contain known vulnerabilities, licence violations, or misalignment with technical and security requirements of which the language model is unaware.
 
 The objective of this policy is to ensure that:
 
@@ -58,7 +58,7 @@ The use of deterministic scaffolding tools or of internally curated templates (e
 
 ## 3. Fundamental principle: responsibility is always human {#3-princípio-fundamental-a-responsabilidade-é-sempre-humana}
 
-The use of GenAI tools neither transfers nor dilutes the developer's responsibility for the code produced. AI-generated code is treated as **unaudited third-party code** - it must be read, understood, validated and owned by the developer before being included in a codebase.
+The use of GenAI tools neither transfers nor dilutes the developer's responsibility for the code produced. AI-generated code is treated as **unaudited third-party code**: it must be read, understood, validated and owned by the developer before being included in a codebase.
 
 :::warning
 Accepting automatic suggestions without reading and understanding the generated code is equivalent to copying code from an unknown source without review. This practice is prohibited at any criticality level.
@@ -78,7 +78,7 @@ Accepting automatic suggestions without reading and understanding the generated 
 | Tools approved by the organisation | Recommended | Mandatory | Mandatory |
 | Prohibition on sending confidential code to external tools | Mandatory | Mandatory | Mandatory |
 
-Whoever submits always reviews what they submit, at any level of appetite; when the author is an agent, that review is the verification that runs before the agent submits (gates and a verifier distinct from the author). Code review focused on GenAI output applies under appetite AP1, the default level. With appetite AP2 or AP3 declared, together with its preparation, it is done by sampling and by exception (AP2) or by independent verification with a sample reviewed afterwards (AP3), outside the sensitive classes ([automation annex, «Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-regras)).
+The two reviews in the table are distinct. The human technical review before submission is the self-review by whoever submits, mandatory at all levels. Code review focused on GenAI output is carried out by another person, or by sampling, before production, and it is the review that `IDE-003` requires at L2/L3. Whoever submits always reviews what they submit, at any level of appetite; when the author is an agent, that review is the verification that runs before the agent submits (gates and a verifier distinct from the author). Code review focused on GenAI output applies under appetite AP1, the default level. With appetite AP2 or AP3 declared, together with its preparation, it is done by sampling and by exception (AP2) or by independent verification with a sample reviewed afterwards (AP3), outside the sensitive classes ([automation annex, «Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-regras)).
 
 ---
 
@@ -100,7 +100,7 @@ A local MCP server or a *skill* installed in a code assistant gives the agent in
 
 - [ ] Known origin: they are installed only from sources the organisation accepts, and the version is pinned (version or *hash*).
 - [ ] Review before installing: a third-party *skill* is reviewed as code, together with the *scripts* and files it brings; a MCP server is reviewed like any dependency that runs locally.
-- [ ] Minimum permissions: the tools and access that the server or the *skill* grants the agent are those needed for the task (`IDE-005`). Declaring the allowed tools in the *skill* file itself, where that exists, helps the review, but does not replace the permissions configured in the assistant.
+- [ ] Minimum permissions (L2/L3; recommended at L1): the tools and access that the server or the *skill* grants the agent are those needed for the task (`IDE-005`). Declaring the allowed tools in the *skill* file itself, where that exists, helps the review, but does not replace the permissions configured in the assistant.
 - [ ] The *skills* and rules written by the organisation have an owner, are reviewed as code ([Policy 15 §2](./policy-revisao-codigo#2-âmbito-e-obrigatoriedade)) and are kept in the per-project inventory ([Ch. 06, US-15](/sbd-toe/sbd-manual/desenvolvimento-seguro/aplicacao-lifecycle#us-15---prompts-e-outputs-de-genai-sob-disciplina-de-código)).
 - [ ] The memory the assistant keeps across sessions often contains project material, and follows the rules of §9 like any other submission to the tool.
 
@@ -133,7 +133,7 @@ At L2/L3, PRs that include code generated or significantly assisted by GenAI too
 - [ ] Constraints applied documented or referenced
 - [ ] Record in `uso-genia.md` (or equivalent) when applicable to the project
 
-The objective is not to create bureaucracy, but to ensure that reviewers know that the code was generated automatically and must pay heightened attention to its review.
+The objective is for reviewers to know that the code was generated automatically and to pay heightened attention to it in the review.
 
 ---
 
@@ -176,23 +176,24 @@ At L3, before any GenAI tool is used in the context of the project, it must be v
 
 ## 11. Autonomous agents (A2+) with tool-use {#11-agentes-autónomos-a2-com-tool-use}
 
-Sections 1–10 cover the general case: the tool **suggests** and the developer **decides**. When what the tool does becomes **executing actions with real effect** — opening PRs, reading secrets, performing deploys, writing to external systems — the territory is that of **autonomous agents**, with varying degrees of human oversight. The five-level autonomy model (A0–A4) is defined in [Ch. 02 — Autonomy level model](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#niveis-autonomia); it applies here without reformulation.
+Sections 1–10 cover the general case, in which the tool suggests and the developer decides. When the tool executes actions with real effect (opening PRs, reading secrets, performing deploys, writing to external systems), it is an **autonomous agent**, with varying degrees of human oversight. The five-level autonomy model (A0–A4) is defined in [Ch. 02 — Autonomy level model](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#niveis-autonomia); it applies here without reformulation.
 
 ### 11.1 Where this policy applies vs. Policy 38 {#111-onde-esta-política-se-aplica-vs-policy-38}
 
 | Scenario | Covered by |
 |---|---|
-| Assisted use (A0–A1) — the tool suggests, the developer decides | Sections 1–10 of this policy |
+| Assisted use (A0) — the tool suggests, the developer decides | Sections 1–10 of this policy |
+| A1 agent — prepares changes that a human approves (for example, opens PRs) | Sections 1–10 of this policy + *mandate* in the short form ([Policy 38 §4](./policy-mandates-agentes#4-conteúdo-mínimo-de-um-mandate)) |
 | Autonomous use (A2–A4) — the agent executes real actions | **This section 11** (operational rules) + [Policy 38 — AI Agent Mandates](./policy-mandates-agentes) (mandate, ownership, review) |
 
-> 📌 **The separation matters.** Sections 1–10 are sufficient for a code assistant in *suggest* mode. From the moment the agent executes (`gh pr create`, `kubectl apply`, `terraform apply`, `npm publish`, any action outside the IDE), Policy 38 applies *in addition to this one*.
+> Sections 1–10 are sufficient for a code assistant in *suggest* mode. When the agent executes (`gh pr create`, `kubectl apply`, `terraform apply`, `npm publish`, any action outside the IDE), Policy 38 also applies.
 
 ### 11.2 Operational rules for A2+ {#112-regras-operacionais-para-a2}
 
 | Rule | A2 | A3 | A4 |
 |---|:--:|:--:|:--:|
 | **Mandate recorded and versioned in VCS** (Policy 38) | ✔ | ✔ | ✔ |
-| **Dedicated identity** with ephemeral workload identity (OIDC, TTL ≤ 1h) — see [`ARC-015`](/sbd-toe/sbd-manual/arquitetura-segura/addon/catalogo-requisitos-arquitetura#arc-015) | ✔ | ✔ | ✔ |
+| **Dedicated identity** with ephemeral workload identity (OIDC, TTL ≤ 1h, in accordance with [Policy 18 §6.1](./policy-gestao-segredos#61-ttl-por-tipo-de-segredo)) — see [`ARC-015`](/sbd-toe/sbd-manual/arquitetura-segura/addon/catalogo-requisitos-arquitetura#arc-015) | ✔ | ✔ | ✔ |
 | **Minimum scope per tool** declared in the mandate | ✔ | ✔ | ✔ |
 | **Intent declaration** before a destructive tool call ([`REQ-AGN-004`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#req-agn)) | ✔ | ✔ | ✔ |
 | **Out-of-band human approval** per destructive action | ✔ | (replaced by auto revert + notification) | (periodic audit only) |
@@ -207,10 +208,10 @@ The *kill-switch* and the intent declaration (`REQ-AGN-003` and `REQ-AGN-004`) a
 ### 11.3 Specific prohibitions at A2+ {#113-proibições-específicas-em-a2}
 
 - ❌ **Reusing human credentials** to authenticate the agent. Each agent is a distinct *principal*.
-- ❌ **Approving destructive actions within the agent's channel** (e.g. asking for confirmation in the chat where the agent operates) — this violates the out-of-band principle; a response to prompt injection becomes trivially approvable.
+- ❌ **Approving destructive actions within the agent's channel** (e.g. asking for confirmation in the chat where the agent operates), which violates the out-of-band principle and makes it trivial to approve the response to a prompt injection.
 - ❌ **Raising the autonomy level (A1 → A2, A2 → A3, …) without review and update of the mandate.** Raising it requires operational evidence of the prior requirements.
-- ❌ **Operating in production at A3/A4 without automatic revert demonstrated in a test environment.** If it has not been exercised, it is decorative.
-- ❌ **A4 in any project without a mandate signed by the `CISO`.** No exceptions.
+- ❌ **Operating in production at A3/A4 without automatic revert demonstrated in a test environment.**
+- ❌ **A4 in any project without a mandate signed by the `CISO`**, without exception.
 
 ### 11.4 Reporting of agent-specific incidents {#114-reporte-de-incidentes-específicos-a-agentes}
 
@@ -226,7 +227,7 @@ The following constitute security incidents that must be reported through the IR
 
 ## 12. Review and audit of this policy {#12-revisão-e-auditoria-desta-política}
 
-This policy must be **reviewed half-yearly** given the rapid evolution of GenAI tools, or after any of the following events:
+This policy must be reviewed half-yearly, given the rapid evolution of GenAI tools, or after any of the following events:
 
 - Identification of a vulnerability originating in unreviewed GenAI output
 - Significant change in the capabilities or data model of an approved tool

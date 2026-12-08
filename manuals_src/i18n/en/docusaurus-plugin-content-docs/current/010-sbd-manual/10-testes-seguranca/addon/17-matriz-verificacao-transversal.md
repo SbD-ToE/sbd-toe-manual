@@ -7,16 +7,16 @@ tags: [verificacao, matriz, testes, sca, sast, dast, iac, oraculo, transversal, 
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/10-testes-seguranca/addon/17-matriz-verificacao-transversal.md
-  source_sha256: 3dae91f8ffd1d69c87538fb1118979030f92d18417d440d804293a83db7430b7
-  source_commit: 4f2546416206eca7f725f6aa11413bd5cbd8e8b8
+  source_sha256: 42374c0684d6d5899d57efe9b7fc396935cd671745ac18fbdc3835c5e9d064b1
+  source_commit: 90fcfb3d9068dcd36ee0e1b9cb15c9c2baae5136
   target_sha256: 213fb16fb2bb2eb664d5b5a4fbaeb70009671df0dee9d8b6d2657a4f0acc6ec2
   engine: claude-opus-5-5
-  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [avaliacao, chapter_role, cycle_iteration, framework_source_corpus, lifecycle_phase, oracle, provenance, requirement_runtime, risk_level, sbdtoe_sbd, slug_threat_modeling, threat, traceability, transversal, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 88f2db26bb2c68e540bfea1e104c9c626266493f7e26b7fefd57aaaffab745c3
-  translated_at: 2026-12-07T13:20:42Z
-  stamped_at: 2026-12-07T13:20:42Z
+  translated_at: 2026-12-08T12:47:23Z
+  stamped_at: 2026-12-08T12:47:23Z
   reviewed_by: null
 ---
 

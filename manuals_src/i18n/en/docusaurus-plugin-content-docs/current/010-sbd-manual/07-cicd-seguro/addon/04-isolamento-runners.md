@@ -7,16 +7,16 @@ tags: [cicd, runners, isolamento, segurança, execução, infraestrutura]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/07-cicd-seguro/addon/04-isolamento-runners.md
-  source_sha256: 1c81577460facbd269ce0ca4797085b527c4f3b7e1cfb526b8920e241538c7ea
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
-  target_sha256: 1a731deb551e9e616bd8ac89ef0a93dbf93577ab10791a0fe00f9e12705f7004
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
+  source_sha256: ab0fdc00fd8b2e4893ec71abe9c5d20b44169261211c8af821a336e28452926e
+  source_commit: 7e2b1ec9109dd2e63c0d02942af5d107d73504b1
+  target_sha256: 763393d851f5aeb13e41ad42865159421b2e90c374e6130b03ed8ce8cbf86758
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [risk_level, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 5f251afd6358e31e47ce90ea3103d7d434e7a1ebdaff23c1dca310bc3dc46bfd
-  translated_at: 2026-09-26T09:09:14Z
-  stamped_at: 2026-09-26T18:34:17Z
+  translated_at: 2026-12-08T12:46:21Z
+  stamped_at: 2026-12-08T12:46:21Z
   reviewed_by: null
 ---
 
@@ -24,13 +24,13 @@ translation:
 
 Runners (or execution agents) are the environments where CI/CD pipelines are actually processed. If a runner is compromised, the entire build and delivery chain can be manipulated - from the introduction of backdoors to the exfiltration of secrets or the sabotage of artefacts.
 
-> Runner security defines the trust boundaries of automated execution.
+> Runner security determines how far automated execution can be trusted.
 
 ---
 
 ## 🎯 Objectives {#-objetivos}
 
-- Ensure that pipelines are executed in **secure, controlled and ephemeral** environments;
+- Ensure that pipelines are executed in secure, controlled and ephemeral environments;
 - Prevent malicious code from compromising the runner or escaping the pipeline context;
 - Reduce the attack surface associated with shared, persistent or misconfigured runners.
 
@@ -64,13 +64,13 @@ Runners (or execution agents) are the environments where CI/CD pipelines are act
 
 | Level | Mandatory requirements                                   | Enhanced requirements                                       |
 |-------|------------------------------------------------------------|--------------------------------------------------------------|
-| **L1** | Up-to-date runners; basic isolation per job             | -                                                            |
+| **L1** | Up-to-date runners                                        | Basic isolation per job (`CIC-006` mandatory from L2) |
 | **L2** | Dedicated runners per project; hardened image             | Periodic integrity verification                         |
 | **L3** | Ephemeral runners, segregated by criticality; signed images | Formal hardening; no root; continuous auditing         |
 
 ---
 
-## 📌 Practical examples {#-exemplos-práticos}
+## 📝 Practical examples {#-exemplos-práticos}
 
 - **GitHub Actions**  
   - Use of dedicated `self-hosted runners` per project or critical application;  

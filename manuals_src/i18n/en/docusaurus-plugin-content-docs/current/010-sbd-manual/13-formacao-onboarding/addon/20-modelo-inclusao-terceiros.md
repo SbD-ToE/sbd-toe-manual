@@ -6,16 +6,16 @@ tags: [terceiros, onboarding, formacao, rastreabilidade, inclusao]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/13-formacao-onboarding/addon/20-modelo-inclusao-terceiros.md
-  source_sha256: a2c4a85b0b6282459ad6f2923febae2966a3e051c148557cdacddf42e64507ba
-  source_commit: 2508c65ecac8dee1ff3a084eedb9d7715b868a90
-  target_sha256: 761492fd6840fdd7065c53479fec197a3551d310e8b34a201d8c614ba68c84d6
+  source_sha256: 760bbadc8cbc6d8a24300a892714068f931b1b71b2843912b8909ed01a128a32
+  source_commit: fe2447ea8fa84456ab35d12f124cbe42d55a1d0a
+  target_sha256: 34486a1e51b8dd46ace21360fe685486fbe0184e02edf5bc514230418f49bb06
   engine: claude-opus-5-5
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
-  glossary_keys: [chapter_role, requirement_runtime, traceability, trilho_formativo, validation_evaluation]
-  glossary_sha256: 1ee88263ad58f33a6b38d765ab48828d1d9ba700c49866afb68ea10160a7e48f
-  translated_at: 2026-11-27T19:37:09Z
-  stamped_at: 2026-11-27T19:37:09Z
+  glossary_keys: [chapter_role, requirement_runtime, risk_level, traceability, trilho_formativo, validation_evaluation]
+  glossary_sha256: 4f5ba018f1fb916e9cf42621661349f61b2cb7de024b4244499cc47e1ee41954
+  translated_at: 2026-12-08T12:48:10Z
+  stamped_at: 2026-12-08T12:48:10Z
   reviewed_by: null
 ---
 
@@ -28,10 +28,10 @@ This document defines a practical and verifiable approach to ensure that **exter
 
 ## 🎯 Objective {#-objetivo}
 
-- **Standardise the training criteria** for external parties with a technical impact
+- Standardise the training criteria for external parties with a technical impact
 - Avoid security disparities between internal and external teams
-- **Ensure traceability and accountability** in audits and post-incident
-- Formalise training as a **precondition for technical access**
+- Ensure traceability and accountability in audits and after incidents
+- Formalise training as a precondition for technical access
 
 ---
 
@@ -41,11 +41,11 @@ Every third party (individual or organisation) must fulfil the following points 
 
 | Requirement                                                                                   | Mandatory? |
 |---------------------------------------------------------------------------------------------|--------------|
-| Signature of a statement of responsibility (may be digital)                                  | ✔️           |
-| Formal assignment of a training track according to the technical role                               | ✔️           |
-| Completion and validation of the training (e.g. quiz, validated PR)                                   | ✔️           |
-| Training record in a validated repository (project, LMS, GitHub, etc.)                   | ✔️           |
-| Integration session with an internal member (e.g. AppSec, PO, Champion)                        | ✔️           |
+| Signature of a statement of responsibility (may be digital)                                  | All levels |
+| Formal assignment of a training track according to the technical role                               | L2/L3 (recommended at L1) |
+| Completion and validation of the training (e.g. quiz with a score ≥ 80%, validated PR)                    | L2/L3 (recommended at L1) |
+| Training record in a validated repository (project, LMS, GitHub, etc.)                   | L2/L3 (recommended at L1) |
+| Integration session with an internal member (e.g. AppSec, PO, Champion)                        | Recommended |
 
 At L1, the assignment and completion of the training track are recommended, proportional to the access profile, and the statement of responsibility and confidentiality is mandatory ([Policy 33 §5.1](/sbd-toe/assets/policies/policy-contratacao-segura#51-processo-de-onboarding)).
 
@@ -75,12 +75,10 @@ At L1, the assignment and completion of the training track are recommended, prop
 
 | Document                         | Relevance                                   |
 |-----------------------------------|----------------------------------------------|
-| `03-checklist-onboarding.md`      | Also applicable to third parties with technical access |
-| `trilho-formativo.md`            | Defines the tracks to apply per role        |
-| `14-governanca-contratacao.md`   | Formalises the requirements via contractual clauses |
+| [Technical Onboarding Checklist](/sbd-toe/sbd-manual/formacao-onboarding/addon/checklist-onboarding) | Also applicable to third parties with technical access |
+| [Training Track by Risk Level](/sbd-toe/sbd-manual/formacao-onboarding/addon/trilho-formativo) | Defines the tracks to apply per role |
+| [Governance and Contracting - Chapter 14](/sbd-toe/sbd-manual/governanca-contratacao/intro) | Formalises the requirements via contractual clauses |
 
 ---
 
-> 🔐 Ensuring that third parties are trained **is not a courtesy - it is an organisational security obligation.**
->  
-> The application of this model contributes directly to reducing supply chain risks and exposure through poor external practice.
+> Training third parties is an organisational security obligation.

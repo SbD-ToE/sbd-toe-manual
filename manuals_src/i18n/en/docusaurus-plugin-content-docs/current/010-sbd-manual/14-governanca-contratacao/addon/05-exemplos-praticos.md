@@ -7,16 +7,16 @@ tags: [exemplos, excecoes, onboarding, governance]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/14-governanca-contratacao/addon/05-exemplos-praticos.md
-  source_sha256: 194699e6a5227d853480ed41f5f36cee7321cd07dd3dcbb9643fbf9a9cb80c22
-  source_commit: c4dc5e0ab3a1644a96f34a49ecae3686b35086ed
-  target_sha256: 93896b455a5822268454f58688393f99a4c289f225eb887446a9b0c07a59256e
+  source_sha256: 385e75ee59a06b50ea38bdf64edb17b8d894ab2ef99fd87072681ed2e23f6981
+  source_commit: b70ce89b53fcc0fa12049ddcd87b4e7bb181bab4
+  target_sha256: 0b91dc596e7dfc67c77fbcae595d0ec84a7b26a1fcbcab705610c670252904b5
   engine: claude-opus-5-5
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: 740bf440657434f2680e8b3e2e5b7f069a9b07bceba4d9fc3fab698ab88c4a2f
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [cycle_iteration, framework_source_corpus, requirement_runtime, risk_level, sbdtoe_sbd, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 99e5db07a804d01bb5f51b91db49d7723358aa258b6db13bbf3fe4112c80823b
-  translated_at: 2026-09-27T08:02:36Z
-  stamped_at: 2026-09-27T08:02:36Z
+  translated_at: 2026-12-08T12:48:21Z
+  stamped_at: 2026-12-08T12:48:21Z
   reviewed_by: null
 ---
 
@@ -70,6 +70,25 @@ The application uses a legacy framework without native support for automatic val
 
 ---
 
+## 📆 3. Risk decision record template {#-3-template-de-registo-de-decisão-de-risco}
+
+**Suggested format:** Jira / SharePoint / traceable Excel
+
+| Field                     | Value                                                          |
+|--------------------------|----------------------------------------------------------------|
+| Application name         | app-inventario                                                |
+| Risk level            | L2                                                             |
+| Requirements not applied  | LOG-005, EX-AUD-003                                            |
+| Technical justification      | No infrastructure for extended retention; compensated with snapshots  |
+| Compensation applied      | Alerts via SIEM + external backup                             |
+| Owner and approval         | nuno.ferreira@empresa + CISO                                  |
+| Validity of the decision       | 60 days (ceiling of Policy 05 §7 at L2, Low/Medium) + scheduled reassessment |
+| Mandatory training      | ✔️ Both with valid internal certification (`<`12 months)
+
+*Illustrative identifiers (`EX-…`); they do not correspond to the Requirements Catalogue of Ch. 02.*
+
+---
+
 ## 🔄 4. Example of a contract renewal with a review of requirements {#-4-exemplo-de-renovação-contratual-com-revisão-de-requisitos}
 
 **Title:** [REV] Review of clauses and requirements at the renewal of the contract with supplier “DataStore”
@@ -100,12 +119,13 @@ Licensing contract for cloud storage software, used by L2 systems.
 The tool used (BuilderX) does not support multi-factor authentication. The risk was compensated with IP restriction and continuous logging.
 
 **Risk level:** L3  
+**Severity:** High: the lack of multi-factor authentication on privileged access (the build management tool gives administration access to the pipeline) is classified as High.  
 
-**Missing requirement:** ACC-007
+**Missing requirement:** AUT-001 / GOV-016 (multi-factor authentication)
 **Compensation:** Access limited via VPN + daily analysis of the logs  
 
 **Approval:** AppSec team + DevSecOps + CISO  
-**Validity:** 3 months with reassessment scheduled in the security backlog  
+**Validity:** 14 days (ceiling of Policy 05 §7 for High at L3), with reassessment scheduled in the security backlog and renewal only with a new explicit approval  
 
 **Mandatory training validated:** ✔️ CISO and technical owner with training in exceptions (Ch. 13)
 
@@ -126,25 +146,6 @@ The tool used (BuilderX) does not support multi-factor authentication. The risk 
 
 **Owner:** miguel.pinto@empresa  
 **Notes:** viable alternative already identified (supplier “ParseVault”)
-
----
-
-## 📆 3. Risk decision record template {#-3-template-de-registo-de-decisão-de-risco}
-
-**Suggested format:** Jira / SharePoint / traceable Excel
-
-| Field                     | Value                                                          |
-|--------------------------|----------------------------------------------------------------|
-| Application name         | app-inventario                                                |
-| Risk level            | L2                                                             |
-| Requirements not applied  | LOG-005, EX-AUD-003                                            |
-| Technical justification      | No infrastructure for extended retention; compensated with snapshots  |
-| Compensation applied      | Alerts via SIEM + external backup                             |
-| Owner and approval         | nuno.ferreira@empresa + CISO                                  |
-| Validity of the decision       | 3 months + scheduled reassessment                              |
-| Mandatory training      | ✔️ Both with valid internal certification (`<`12 months)
-
-*Illustrative identifiers (`EX-…`); they do not correspond to the Requirements Catalogue of Ch. 02.*
 
 ---
 

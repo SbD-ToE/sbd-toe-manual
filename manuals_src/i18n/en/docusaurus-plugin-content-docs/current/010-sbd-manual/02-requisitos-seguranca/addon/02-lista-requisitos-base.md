@@ -32,16 +32,16 @@ sbdtoe_sources:
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/02-requisitos-seguranca/addon/02-lista-requisitos-base.md
-  source_sha256: 4e919b4872a2f90cc5897f1e474f5e5ec35b58f515c4b8895b4f2e404c45e4b5
-  source_commit: 69b545bf05499687ff04cb21eb4e2760af095055
-  target_sha256: bbba58ff4fc9ab9e880cc231d8666999aaa6a1164b9c0818eff1a7a04064ed21
+  source_sha256: c310d0a85c431e0d42ace9e82adf5718500966e3a491a855b7b70abf3beef843
+  source_commit: 27d18222b138d5a7d609f32184cf5ed8579dd853
+  target_sha256: 3ff6c5063aee7f26072f4fb06dd990b027809961b994c5dd3942253b24336e0b
   engine: claude-opus-5-5
-  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, avaliacao, capacitacao, chapter_role, cycle_iteration, esquema_regime, framework_source_corpus, lifecycle_phase, mapping, maturity, mcp, mcp_reading_programa, normative_empirical, practitioner_manual, programme_line, requirement_runtime, risk_level, role_tech_lead, sbdtoe_sbd, schema, threat, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: f31bc79f474cda005f7819a8227dc4d8b8b00ebfbe77b1efc783ee2ebec3ae11
-  translated_at: 2026-12-07T14:12:07Z
-  stamped_at: 2026-12-07T14:12:07Z
+  translated_at: 2026-12-08T12:45:03Z
+  stamped_at: 2026-12-08T12:45:03Z
   reviewed_by: null
 ---
 
@@ -279,9 +279,9 @@ Requirements that guarantee the protection of sensitive data in transit and at r
 | ENC-007 | Lifecycle of keys, secrets and certificates | - | ✔ | ✔ | Rotation policy defined per type of secret; rotation carried out within the defined deadlines; auditable evidence of rotation; no keys without an expiry date for critical material. Each cryptographic key has a defined lifecycle (generation, distribution, storage, backup, archiving, recovery, revocation and destruction), with usage rules per key type; retired keys are kept only to decrypt existing data. Certificates are listed in an inventory with owner, validity and where the key is kept, with an alert before expiry and automated renewal where possible ([Policy 18 §6.4](/sbd-toe/assets/policies/policy-gestao-segredos#64-ciclo-de-vida-das-chaves-e-inventário-de-certificados)). When the algorithm of a key that protects stored data changes, there is a plan for that data, with an owner and a deadline: re-encrypt it, re-wrap the data key with the new key, or keep it decryptable until the end of retention. |
 | ENC-008 | Prevention of client-side caching of sensitive data | - | ✔ | ✔ | Responses containing sensitive data include headers that inhibit caching (Cache-Control: no-store, etc.); configuration verifiable by header analysis in a test environment. |
 | ENC-009 | Verifiable integrity of critical data | - | - | ✔ | Critical data with an integrity verification mechanism (MACs, signatures, checksums); tampering detected and logged; coverage applied to data with business or regulatory impact. |
-| ENC-010 | Cryptographic exposure assessment and transition plan | ✔ | ✔ | ✔ | When the application uses quantum-vulnerable key exchange or public-key signatures (RSA, elliptic curves, Diffie-Hellman) to protect information whose confidentiality or authenticity must hold beyond the planning horizon declared by the organisation (if it has not declared one, the end of 2030, the date of the EU coordinated roadmap for high-risk cases): there is a record of the assessment with the cryptographic functions affected, the period during which the protection must hold, the estimated migration time, the external dependencies involved and their owners, and the decision taken (migrate, mitigate, or accept the risk under [Policy 05](/sbd-toe/assets/policies/policy-gestao-excecoes)); and there is a transition plan with an owner and a deadline, reviewed together with the list of primitives (`ENC-003`). The condition is decided with the application's own information: what data or signatures it protects, for how long they must hold, and with which mechanisms. The assessment is carried out at classification and repeated when the information handled or the cryptography used changes. Using RSA or elliptic curves does not, by itself, raise the application's level or trigger this requirement ([explanatory model](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-referencia-primitivas#exposição-temporal-e-horizonte-de-planeamento)). |
+| ENC-010 | Cryptographic exposure assessment and transition plan | ✔ | ✔ | ✔ | When the application uses quantum-vulnerable key exchange or public-key signatures (RSA, elliptic curves, Diffie-Hellman) to protect information whose confidentiality or authenticity must hold beyond the planning horizon declared by the organisation (if it has not declared one, the end of 2030, the date of the [EU coordinated roadmap](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-referencia-primitivas#exposição-temporal-e-horizonte-de-planeamento) (NIS Cooperation Group, June 2025) for high-risk cases): there is a record of the assessment with the cryptographic functions affected, the period during which the protection must hold, the estimated migration time, the external dependencies involved and their owners, and the decision taken (migrate, mitigate, or accept the risk under [Policy 05](/sbd-toe/assets/policies/policy-gestao-excecoes)); and there is a transition plan with an owner and a deadline, reviewed together with the list of primitives (`ENC-003`). The condition is decided with the application's own information: what data or signatures it protects, for how long they must hold, and with which mechanisms. The assessment is carried out at classification and repeated when the information handled or the cryptography used changes. Using RSA or elliptic curves does not, by itself, raise the application's level or trigger this requirement ([explanatory model](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-referencia-primitivas#exposição-temporal-e-horizonte-de-planeamento)). |
 
-> **Note to `ENC-010` — field equipment.** When the cryptography is in equipment installed in the field (meters, sensors, controllers), the migration time is the replacement cycle of the equipment, much longer than that of a release. If the mechanism that verifies signatures is burnt into the hardware, it only changes when the equipment is replaced, which can take 15 to 20 years, and the assessment counts that time. See the [smart meter fleet example](/sbd-toe/sbd-manual/arquitetura-segura/recomendacoes-avancadas#caso-pratico-contadores-inteligentes) and the [other situations with the same problem](/sbd-toe/sbd-manual/arquitetura-segura/recomendacoes-avancadas#outras-situacoes-mesmo-problema).
+> **Note to `ENC-010` — field equipment.** When the cryptography is in equipment installed in the field (meters, sensors, controllers), the migration time is the replacement cycle of the equipment, much longer than that of a release. If the mechanism that verifies signatures is burnt into the hardware, it only changes when the equipment is replaced, at the end of its service life, and the assessment counts that time. See the [smart meter fleet example](/sbd-toe/sbd-manual/arquitetura-segura/recomendacoes-avancadas#caso-pratico-contadores-inteligentes) and the [other situations with the same problem](/sbd-toe/sbd-manual/arquitetura-segura/recomendacoes-avancadas#outras-situacoes-mesmo-problema).
 
 ---
 
@@ -391,8 +391,10 @@ Requirements that control the development environment as a risk surface, prevent
 | IDE-005 | Control of extension permissions | - | ✔ | ✔ | Extension permissions reviewed; only the necessary ones granted; sandboxed execution. This includes the tools and the access that an MCP server or a *skill* gives the agent. |
 | IDE-006 | Limitation of uncontrolled local environments | - | ✔ | ✔ | Use of local environments controlled; network or proxy logs available where applicable. |
 
+> **Note to `IDE-003` — two distinct reviews.** Whoever submits code, configuration or tests generated by an assistant always reviews them, with the same criteria as the code they write, at every level: this is the rule of appetite AP1 ([automation annex, §3](./governanca-automatismos#3-revisão-humana-obrigatória); [Policy 16 §4](/sbd-toe/assets/policies/policy-uso-ferramentas-apoio#4-regras-de-uso-por-nível)). `IDE-003` is a different review: at L2 and L3, the generated code is reviewed by another person, or by sampling under appetites AP2 and AP3, before it reaches production.
+
 ---
 
 > For detailed validation per requirement, test methods and expected evidence, see [Requirements Validation](./validacao-requisitos).
 > For the traceability model and instantiation in a project, see [Taxonomy and Traceability](./taxonomia-rastreabilidade).
-> For the applicability matrix by domain and risk level, see [Controls Matrix by Risk](./matriz-controlos-por-risco).
+> To read the mandatory status by level and select an application's requirements, see [Application of Requirements by Risk Level](./matriz-controlos-por-risco).

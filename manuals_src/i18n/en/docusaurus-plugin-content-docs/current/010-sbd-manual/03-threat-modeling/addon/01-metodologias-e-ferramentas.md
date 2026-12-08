@@ -6,22 +6,22 @@ tags: [stride, pasta, linddun, ferramentas, tooling, metodologias]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/03-threat-modeling/addon/01-metodologias-e-ferramentas.md
-  source_sha256: 945a5ef07dc17be295b8cc40a5f1ec0cbaf63a68bca55b5c3fc937dcf2d791c2
-  source_commit: b1fdde955a9dd6b69fb09cb4eaaa4c452460b2ea
-  target_sha256: 031214a165ac3af6c5767246c81ad3950d1658e74f52bd4f81510a14a2e90629
+  source_sha256: 6434617892096068604f9278c620e676e9a76d19b149d6bfcac5b4c06e21d59d
+  source_commit: 49cc00e9ef1910f2a097a789898bb96ec7b30f99
+  target_sha256: 40441bb9c14fca2b811d33aa88854e033aa59a1843890649309abd9398d064f0
   engine: claude-opus-5-5
   prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [atlas_defense_evasion, avaliacao, chapter_role, eu_ai_training_data, framework_source_corpus, llm, maturity, mcp, microsoft_threat_modeling_tool, owasp_threat_modeling_cheat_sheet, plain_rag, practitioner_manual, slug_threat_modeling, threat, traceability, validation_evaluation]
   glossary_sha256: 396bd172c31ec160bc4b803ed4a776cd8ab5f9837eee69897f1cf1ee0b8c58be
-  translated_at: 2026-12-07T21:09:45Z
-  stamped_at: 2026-12-07T21:09:45Z
+  translated_at: 2026-12-08T12:45:19Z
+  stamped_at: 2026-12-08T12:45:19Z
   reviewed_by: null
 ---
 
 # Threat Modelling Methodologies and Tools
 
-## 🌟 Objective {#-objetivo}
+## Objective {#-objetivo}
 
 To provide a comparative, decision-oriented view of the main threat modelling **methodologies and tools**, helping teams to:
 
@@ -42,7 +42,7 @@ To provide a comparative, decision-oriented view of the main threat modelling **
 | **PASTA**       | Risk-based modelling  | Regulated, critical systems with formal requirements   | High         | Threats mapped to risk and control |
 | **MITRE ATLAS** | Adversarial threats to AI/ML | Systems with ML/LLM/agentic components         | Medium        | Mapping of AI-specific tactics/techniques |
 
-> 💡 STRIDE is versatile and the most widely used. LINDDUN complements it with a focus on privacy. PASTA suits mature teams or regulatory contexts. MITRE ATLAS is mandatory as a complement (not a substitute) in systems with AI/ML components — see [§AI/ML](#ai-ml).
+> 💡 STRIDE is versatile and in common use. LINDDUN complements it with a focus on privacy. PASTA suits mature teams or regulatory contexts. In systems with AI/ML components, MITRE ATLAS is mandatory as a complement to STRIDE from L2 (`THR-008`) and recommended at L1 — see [§AI/ML](#ai-ml).
 
 ---
 
@@ -110,7 +110,7 @@ Whenever possible, the requirements derived from threats should be traceable to 
 
 ## 🤖 Threat modelling for AI/ML systems {#ai-ml}
 
-Systems that incorporate artificial intelligence components — predictive models, LLMs behind a conversational interface, retrieval-augmented generation (RAG) systems, autonomous agents with tool invocation — introduce **attack surfaces that are qualitatively distinct** from those of traditional applications. Adversarial threats to these components do not reduce to classic STRIDE: targets such as training data, model weights and prompt context, and mechanisms such as adversarial examples, prompt injection (direct and indirect) or data poisoning, require dedicated framing.
+Systems that incorporate artificial intelligence components — predictive models, LLMs behind a conversational interface, retrieval-augmented generation (RAG) systems, autonomous agents with tool invocation — introduce **attack surfaces that are qualitatively distinct** from those of traditional applications. Adversarial threats to these components do not reduce to classic STRIDE: targets such as training data, model weights and prompt context, and mechanisms such as adversarial examples, prompt injection (direct and indirect) or data poisoning, require a framing of their own.
 
 ### Reference catalogues {#catálogos-de-referência}
 
@@ -133,20 +133,20 @@ MITRE ATLAS organises adversarial threats to AI systems into **tactics** (attack
 - **Supply Chain Compromise** (`AML.T0010`, with `AML.T0109` AI Supply Chain Rug Pull and `AML.T0110` AI Agent Tool Poisoning) — distributing malicious AI artefacts through legitimate channels (model registries, MCP tools, agent *skills*)
 - **Exfiltration via AI Agent Tool Invocation** (`AML.T0086`) — using the AI agent's write capabilities to exfiltrate data
 
-The ATLAS IDs (`AML.*`) referenced above are canonical, navigable identifiers for technical analysis; each corresponds to a traceable item in this chapter's [Chapter 25 — Traceability](../canon/25-rastreabilidade.md).
+The ATLAS IDs (`AML.*`) referenced above are canonical, navigable identifiers for technical analysis.
 
 ### Good practices for AI/ML threat modelling {#boas-práticas-para-threat-modeling-aiml}
 
-- **Apply STRIDE or LINDDUN as the baseline**; add ATLAS-driven analysis for the specific AI/ML components — complement, do not replace.
+- **Apply STRIDE or LINDDUN as the baseline**; ATLAS-driven analysis is added for the AI/ML components and complements that base, without replacing it.
 - **Identify additional trust boundaries**: training data → model (training-time boundary), prompt input → model (inference-time boundary), model → tool invocations (agentic boundary), model → output rendering (output boundary).
 - **Map adversary capabilities** via NIST AI 100-2 (model access: black-box / grey-box / white-box; query access; training data control) before selecting mitigations.
-- **Document AI-specific dependencies** in the SBOM (base model, datasets, MCP tools, embedded prompts) — see [Ch. 5 — Dependencies and SBOM](../../05-dependencias-sbom-sca/intro.md) for AI supply chain framing.
+- **Document AI-specific dependencies** in the SBOM (base model, datasets, MCP tools, embedded prompts) — see [Ch. 5 — Dependencies and SBOM](../../05-dependencias-sbom-sca/intro.md) for the framing of the AI supply chain.
 
-> The MITRE ATLAS extension does not replace STRIDE analysis — some adversaries combine AI-specific techniques with classic attacks (e.g. traditional exfiltration via prompt-injection-induced behaviour). The threat model must cover both surfaces coherently.
+> The MITRE ATLAS extension does not replace STRIDE analysis, because some adversaries combine AI-specific techniques with classic attacks (for example, a traditional exfiltration triggered by behaviour induced through prompt injection). The threat model must cover both surfaces coherently.
 
 ### Concrete playbook for agents with tool use {#playbook-agentic}
 
-The previous subsection covers threat modelling of **AI/ML components in general**. When the system under analysis includes **autonomous agents** — that is, models that invoke real *tools* (creating PRs, reading secrets, deploying, writing to external systems, calling APIs) — a dedicated step is added, because what defines the attack surface is no longer just the model: it now includes **the closed set of *tools* the agent can invoke and the boundaries between the agent and the external resources**.
+The previous subsection covers threat modelling of **AI/ML components in general**. When the system under analysis includes **autonomous agents** — that is, models that invoke real *tools* (creating PRs, reading secrets, deploying, writing to external systems, calling APIs) — a step of its own is added, because the attack surface includes, besides the model, **the closed set of *tools* the agent can invoke and the boundaries between the agent and the external resources**.
 
 #### Canonical DFD for an agentic flow {#dfd-canónico-para-um-flow-agentic}
 
@@ -168,16 +168,16 @@ flowchart TB
 
 | Boundary | Typical adversaries | What to control at this boundary |
 |---|---|---|
-| **Input** (human → client) | Legitimate operator deceived by a third party; prompt injection via chat channels or files opened in the IDE | Intent validation; operational awareness ("the agent is about to do X — confirm?") |
+| **Input** (human → client) | Legitimate operator deceived by a third party; prompt injection via chat channels or files opened in the IDE | Intent validation; operational awareness ("the agent is about to execute X: confirm?") |
 | **Inference** (client → model) | Compromised provider; channel hijacking; prompt *side-channels* | TLS, attestation, canonical `system`/`user`/`assistant` separation, PII redaction |
 | **Agentic** (model → tool runtime) | Tool poisoning; manipulated *function call*; *meta prompt extraction* | Schema validation of *tool calls*, *tool* allowlist, scoping; rate limits |
 | **Tool** (runtime → external system) | Abused credentials; *agent excessive agency*; exfiltration via a destructive tool | Ephemeral workload identity (OIDC), least privilege per *tool*, full audit per invocation |
 
-> The "agentic boundary" was already marked in the coverage of Ch. 04 (ARC-014). Here it is specialised with the **model → tool runtime → external system** separation, which is where the concrete effect materialises.
+> The "agentic boundary" is the boundary dealt with in Ch. 04 (`ARC-014`). Here it is specialised with the **model → tool runtime → external system** separation, which is where the concrete effect materialises.
 
 #### Agentic threat library — real IDs {#threat-library-agentic--ids-reais}
 
-The IDs used are MITRE ATLAS (`AML.*`) and OWASP LLM Top 10 2025 (`LLM*-2025`); no parallel codes are invented. The threats below are those most often found in flows with agents + tool use; each comes with its target boundary and with mitigations that point to chapters of the Manual.
+The library uses MITRE ATLAS IDs (`AML.*`) and OWASP LLM Top 10 2025 IDs (`LLM*-2025`), without parallel codes. The threats below are the usual ones in flows with agents and tool use, and each one comes with its target boundary and mitigations, with cross-references to the chapters of the Manual.
 
 | Threat | Canonical ID | Target boundary | Primary mitigations (cross-chapter) |
 |---|---|---|---|
@@ -188,12 +188,12 @@ The IDs used are MITRE ATLAS (`AML.*`) and OWASP LLM Top 10 2025 (`LLM*-2025`); 
 | Data destruction via AI agent | `AML.T0101` | Tool | Ch. 02 — [`REQ-AGN-003`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#req-agn) (kill-switch) and [`REQ-AGN-004`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#req-agn) (intent declaration); Ch. 04 — out-of-band approval at A2+ |
 | LLM meta-prompt extraction | `AML.T0061` · LLM07-2025 | Inference | Ch. 04 — output filtering against system prompt exfiltration; assume the system prompt is public |
 | LLM jailbreak (multi-turn social) | `AML.T0054` | Inference | Ch. 10 — regression eval suites; continuous red-teaming |
-| AI supply chain "rug pull" (model/tool changes silently) | `AML.T0109` | Agentic · (Tool) | Ch. 05 — provider pinning + AI BOM; Ch. 12 — drift detection |
+| AI supply chain *rug pull* (malicious version distributed after the model or tool has gained adoption) | `AML.T0109` | Agentic · (Tool) | Ch. 05 — provider pinning + AI BOM; Ch. 12 — drift detection |
 | Poisoning of the agent's memory or context (malicious content stored in memory across sessions or in a conversation, which comes back into the context later) | `AML.T0080` (`.000` Memory, `.001` Thread) · OWASP ASI06 | Inference · memory | Ch. 04 — [agent knowledge sources](/sbd-toe/sbd-manual/arquitetura-segura/recomendacoes-avancadas#rag-patterns); [`ARC-014`](/sbd-toe/sbd-manual/arquitetura-segura/addon/catalogo-requisitos-arquitetura#arc-014) (memory across sessions) |
 | Third-party *skill* or MCP server that is malicious or altered after approval | `AML.T0110` · `AML.T0115.002` · OWASP ASI04 | Agentic | Ch. 02 — `IDE-004`/`IDE-005` and [Policy 16 §5.1](/sbd-toe/assets/policies/policy-uso-ferramentas-apoio#51-servidores-mcp-e-skills-no-posto-do-programador) (developer workstation); Ch. 05 — `DEP-011` and Policy 39 (product agents) |
 | Poisoning of an index or a knowledge graph used in retrieval, including injected relations that change answers about untouched entities | `AML.T0070` · LLM04-2025 · LLM08-2025 | Inference (via retrieval) | Ch. 04 — [agent knowledge sources](/sbd-toe/sbd-manual/arquitetura-segura/recomendacoes-avancadas#rag-patterns) |
 
-> 💡 When the agent is part of the product shipped to the customer (and not merely an internal operator), the AI Act requirements additionally apply — see the [AI Act cross-check](/sbd-toe/cross-check-normativo/ai-act/intro) and the [convergence with the CRA](/sbd-toe/cross-check-normativo/ai-act/convergencia-cra).
+> 💡 When the agent is part of the product delivered to the customer (and not only of internal operations), the AI Act requirements also apply — see the [AI Act cross-check](/sbd-toe/cross-check-normativo/ai-act/intro) and the [convergence with the CRA](/sbd-toe/cross-check-normativo/ai-act/convergencia-cra).
 
 #### Steps of the agentic threat modelling exercise {#passos-do-exercício-de-threat-modeling-agentic}
 
@@ -202,9 +202,9 @@ The IDs used are MITRE ATLAS (`AML.*`) and OWASP LLM Top 10 2025 (`LLM*-2025`); 
 3. **Mark destructive actions**: which *tool calls* can delete, write externally, rotate secrets, *deploy*. These are the ones that require [`REQ-AGN-004`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#req-agn) (intent declaration) and out-of-band approval.
 4. **Apply the threat library**: for each boundary, go through the table above; eliminate those that do not apply, with a short justification.
 5. **Map to controls**: each *threat* not eliminated generates a control entry to land in Ch. 04 (architecture), Ch. 07 (CI/CD), Ch. 10 (testing) or Ch. 12 (monitoring).
-6. **Couple to the organisational register**: cross-check with the agent's *mandate* (Policy 38) — if a mitigation is not implemented, the agent does not operate at that level until it is.
+6. **Couple to the organisational register**: cross-check with the agent's *mandate* (Policy 38); while a mitigation is not implemented, the agent does not operate at that level.
 
-> 🧭 The exercise is repeated whenever the A level changes, whenever a *tool* is added to the allowlist, and whenever the model provider changes major version (see `REQ-DEP-AI-002` once v1.7.0 comes into force).
+> 🧭 The exercise is repeated whenever the A level changes, whenever a *tool* is added to the allowlist and whenever the model provider changes major version (see [`DEP-013`](/sbd-toe/sbd-manual/dependencias-sbom-sca/addon/catalogo-requisitos-dependencias#dep-013)).
 
 ---
 
@@ -221,9 +221,9 @@ The IDs used are MITRE ATLAS (`AML.*`) and OWASP LLM Top 10 2025 (`LLM*-2025`); 
 
 | Document                    | Relation to this file                         |
 |------------------------------|---------------------------------------------------|
-| `01-metodologia-base.md`     | General approach and objectives of threat modelling    |
-| `03-diagramas-ameacas.md`    | Support for creating DFDs and visual representation    |
-| `07-validacao-ameacas.md`    | Validation and coverage of the models used      |
+| [Chapter introduction](../intro) | General approach and objectives of threat modelling    |
+| [STRIDE application example](../exemplos-aplicacao-stride) | Support for creating DFDs and visual representation    |
+| [Validation and evidence](./validacao-evidencia-threat-modeling) | Validation and coverage of the models used      |
 
 ---
 

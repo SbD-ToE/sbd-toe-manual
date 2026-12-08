@@ -7,16 +7,16 @@ tags: [kpi, metricas, DEP, sbom, sca, dependencias, cve, supply-chain, L1, L2, L
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/05-dependencias-sbom-sca/addon/10-kpis-metricas.md
-  source_sha256: e37f2f710b1a19b4ccfb7a24ca8181517e50eb5601e660e2a98bffb3ab13532e
-  source_commit: 036d74010f423f247be988e4a417375c74edb9d9
-  target_sha256: 31b55c353c29fa0d564ead996aba90af9a79a083897a1e6b19dc41c02c6e1af1
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: 740bf440657434f2680e8b3e2e5b7f069a9b07bceba4d9fc3fab698ab88c4a2f
-  glossary_keys: [avaliacao, framework_source_corpus, mapping, practitioner_manual, risk_level, role_procurement, sbdtoe_sbd, snyk_license, traceability, transversal]
-  glossary_sha256: 73ae23406f6c14ac98b65ad2d04bac7577b35356412e7c95e2dc203fb788ad29
-  translated_at: 2026-09-27T07:53:42Z
-  stamped_at: 2026-09-27T07:53:42Z
+  source_sha256: 3b8a1b8e5ac511975d54479fe3fe7d986c1f7d608fef4e8fc3f09bbda9095a4b
+  source_commit: 13d4cd178f2761170783f3feb75619e658a81355
+  target_sha256: f6864512b4fa203d924f18eaf160a346143cc27671d90df0ddf423b7a02af3fe
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
+  glossary_keys: [avaliacao, framework_source_corpus, mapping, practitioner_manual, requirement_runtime, risk_level, role_procurement, sbdtoe_sbd, snyk_license, traceability, transversal]
+  glossary_sha256: 4da6f81db24f3877bff22ae2bb78cf7bea42ca126debab592ef96ddef0a058b4
+  translated_at: 2026-12-08T12:45:52Z
+  stamped_at: 2026-12-08T12:45:52Z
   reviewed_by: null
 ---
 
@@ -28,7 +28,7 @@ translation:
 
 The indicators of this domain assess the **capacity of an organisation to know, control and react to the risk introduced by software dependencies**. Dependency management is a highly quantifiable domain: the SBOM is a structured artefact, CVEs have normalised CVSS scores, and remediation deadlines are traceable with temporal precision.
 
-The absence of visibility over dependencies is not a neutral position - it is the implicit acceptance of unquantified risk. These indicators turn that risk into actionable data.
+Having no visibility over dependencies amounts to accepting, without saying so, a risk that is not quantified. These indicators turn that risk into actionable data.
 
 The DEP indicators feed the cross-cutting dimensions **T-01 (Control coverage)**, **T-03 (Resolution speed)** and **T-05 (Supply chain)**.
 
@@ -66,13 +66,15 @@ Thresholds are cumulative: L3 includes all the obligations of L1 and L2.
 
 | ID | Indicator | Type | L1 | L2 | L3 | Dim. T | Period |
 |----|-----------|:----:|:--:|:--:|:--:|:------:|---------|
-| DEP-K01 | % of applications with an SBOM generated automatically and updated at each release | Q% | ≥ 50% | ≥ 90% | 100% | T-01, T-05 | Per release |
-| DEP-K02 | % of critical CVEs (CVSS ≥ 9.0) in direct dependencies mitigated within SLA | Q% | ≥ 70% (SLA: 30d) | ≥ 90% (SLA: 7d) | 100% (SLA: 3d) | T-03 | Continuous |
-| DEP-K03 | % of high CVEs (CVSS 7.0–8.9) in direct dependencies mitigated within SLA | Q% | ≥ 60% (SLA: 90d) | ≥ 80% (SLA: 30d) | ≥ 95% (SLA: 15d) | T-03 | Monthly |
+| DEP-K01 | % of applications with an SBOM generated automatically and updated at each release | Q% | 100% | 100% | 100% | T-01, T-05 | Per release |
+| DEP-K02 | % of critical CVEs (CVSS ≥ 9.0) in direct dependencies mitigated within SLA | Q% | 100% (SLA: 30d) | 100% (SLA: 7d) | 100% (SLA: 3d) | T-03 | Continuous |
+| DEP-K03 | % of high CVEs (CVSS 7.0–8.9) in direct dependencies mitigated within SLA | Q% | 100% (SLA: 90d) | 100% (SLA: 30d) | 100% (SLA: 15d) | T-03 | Monthly |
 | DEP-K04 | # of direct dependencies without an active maintainer (EOL, abandoned ≥ 24 months) in production | Q# ↓ | ≤ 5 | ≤ 2 | = 0 | T-05 | Quarterly |
-| DEP-K05 | % of pipelines with automated SCA integrated with a blocking gate for critical CVEs | Q% | ≥ 60% | ≥ 90% | 100% | T-01 | Monthly |
+| DEP-K05 | % of pipelines with automated SCA integrated with a blocking gate by severity (critical and high; also medium at L3) | Q% | 100% | 100% | 100% | T-01 | Monthly |
 | DEP-K06 | % of dependencies with a licence incompatible with organisational policy active in production | Q% ↓ | - | = 0% | = 0% | T-05 | Quarterly |
-| DEP-K07 | % of L3 applications with an SBOM delivered to relevant stakeholders (GRC, procurement, customer) | Q% | - | - | ≥ 80% | T-05 | Per major release |
+| DEP-K07 | % of L3 applications with an SBOM delivered to relevant stakeholders (GRC, procurement, customer) | Q% | - | - | ≥ 80% (adoption target, the Manual's choice) | T-05 | Per major release |
+
+Indicators that measure a requirement that is mandatory at the level have a target of 100 %, that is, no deviation without a formal exception: `DEP-K01` (`DEP-001`), `DEP-K02` and `DEP-K03` (`DEP-007`) and `DEP-K05` (`DEP-002`). A lower target would read as a waiver of part of the obligation. Values below 100 % are for recommended practices and are adoption targets.
 
 ---
 
@@ -80,9 +82,9 @@ Thresholds are cumulative: L3 includes all the obligations of L1 and L2.
 
 **DEP-K02/K03 - Mitigation SLA:** the SLA counts from the date of publication of the CVE in NVD/OSV, or from the date of detection by the SCA scanner, whichever is later. Valid mitigation includes: update of the dependency, removal of the dependency, or a formal documented exception with compensation (which suspends the counter but does not close the indicator).
 
-**DEP-K04 - Abandoned dependency:** a dependency is considered to have no active maintainer when the repository has had no relevant commits for ≥ 24 months AND there is no active long-term support version. Dependencies with an active internal fork are excluded from this count if the fork has a documented patch policy.
+**DEP-K04 - Abandoned dependency:** the Manual uses two thresholds, which measure different things. Twelve months without maintenance is a signal to assess when the dependency is approved ([Policy 10](/sbd-toe/assets/policies/policy-dependencias)). For this indicator, a dependency is considered abandoned, with no active maintainer, when the repository has had no relevant commits for ≥ 24 months AND there is no active long-term support version. Dependencies with an active internal fork are excluded from this count if the fork has a documented patch policy.
 
-**DEP-K05 - Blocking gate:** the SCA only counts for this indicator if it blocks the pipeline in the event of a critical CVE without a formal exception. SCA in report-only mode does not satisfy this criterion.
+**DEP-K05 - Blocking gate:** the SCA only counts for this indicator if it blocks the pipeline in the event of a CVE of critical or high severity (and medium at L3) without a formal exception, as `DEP-002` requires. SCA in report-only mode does not satisfy this criterion.
 
 **DEP-K06 - Incompatible licence:** defined by the organisational licensing policy. In the absence of a formal policy, the reference used is incompatibility with strong copyleft licences (GPL v3, AGPL) in the context of proprietary software, or licences without OSI approval in an open-source context.
 
@@ -110,7 +112,7 @@ Thresholds are cumulative: L3 includes all the obligations of L1 and L2.
 | Medium (4.0–6.9) | 180 days | 90 days | 45 days |
 | Low (&lt; 4.0) | 365 days | 180 days | 90 days |
 
-These thresholds are a baseline reference. Sectoral regulation (DORA, NIS2) may impose shorter deadlines, which prevail.
+These thresholds are those of the single ladder in [Policy 19 §4.3](/sbd-toe/assets/policies/policy-estrategia-testes#43-slas-de-triagem-e-resolução), the Manual's choice. NIS2 and DORA require handling and remediation processes without setting a number of days; the most demanding deadline set by the law, supervisors, the sector or contracts prevails.
 
 ---
 
@@ -118,7 +120,7 @@ These thresholds are a baseline reference. Sectoral regulation (DORA, NIS2) may 
 
 | Document | Relation |
 |-----------|---------|
-| `addon/00-catalogo-requisitos.md` | Requirements DEP-001..010 that underpin the indicators |
-| `addon/08-rastreabilidade-vulnerabilidades.md` | CVE → application → resolution traceability model |
-| `addon/09-excecoes-e-aceitacao-risco.md` | CVEs without resolution within SLA require a formal exception |
+| [`00-catalogo-requisitos.md`](./catalogo-requisitos-dependencias) | Requirements DEP-001..014 that underpin the indicators |
+| [`08-rastreabilidade-vulnerabilidades.md`](./rastreabilidade-vulnerabilidades) | CVE → application → resolution traceability model |
+| [`09-excecoes-e-aceitacao-risco.md`](./excecoes-e-aceitacao-risco) | CVEs without resolution within SLA require a formal exception |
 | Ch. 14 `kpis-governanca.md` | Cross-cutting dimensions T-01, T-03, T-05 |

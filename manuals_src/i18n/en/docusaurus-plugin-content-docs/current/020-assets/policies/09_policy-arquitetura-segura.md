@@ -8,16 +8,16 @@ sidebar_position: 9
 translation:
   source_locale: pt
   source_path: 020-assets/policies/09_policy-arquitetura-segura.md
-  source_sha256: bd21fb04c658f561d6ac247617d884a30d760bb9f490b395938416fea4976fe0
-  source_commit: 45fc43c4547c3db5c6e91dfaaa442d3e14a78e89
-  target_sha256: 61c06ab3da1b722d8cfbf263cca8eb9563f224340bf7ccc22ccf8d01c29cca55
+  source_sha256: 0638362004626cdbc28b0b2748d4d12c401bb80d4802d50e1338b4dd037831d9
+  source_commit: 76b41b458ff18814915b56b482c37af2ae6465b7
+  target_sha256: a4967517bdb9856e914590c80fe5a5b6f64300e989ea571bebbd49307c3135f9
   engine: claude-opus-5-5
-  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
-  glossary_keys: [cycle_iteration, lifecycle_phase, requirement_runtime, role_tech_lead, sbdtoe_sbd, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
-  glossary_sha256: 78233c3946ccd27e8c8124db05e2c58f170d75b66e73da40e5de0359a56b532e
-  translated_at: 2026-12-07T09:37:42Z
-  stamped_at: 2026-12-07T09:37:42Z
+  glossary_keys: [cycle_iteration, lifecycle_phase, requirement_runtime, role_tech_lead, sbdtoe_sbd, validation_evaluation, verificacao_check, verification_taxonomy]
+  glossary_sha256: 08c5c6943322f0e96b4fbb3c8d6079074abae74e79032689dd349b901e69294e
+  translated_at: 2026-12-08T12:48:46Z
+  stamped_at: 2026-12-08T12:48:46Z
   reviewed_by: null
 ---
 
@@ -25,9 +25,9 @@ translation:
 
 ## 1. Objective {#1-objetivo}
 
-This policy defines the requirements for the systematic application of **secure architecture** throughout the lifecycle of applications classified as L2 or L3.
+This policy defines the requirements for the systematic application of **secure architecture** throughout the lifecycle of applications classified as L2 or L3, and the simplified baseline required at L1 (§2).
 
-Secure architecture is not a document - it is a set of deliberate technical decisions, documented, approved and kept up to date. Without an explicit architectural baseline, the controls applied lack a structural foundation, design risks go unnoticed, and traceability between threats, requirements and implementation becomes impossible.
+Secure architecture is a set of technical decisions that are documented, approved and kept up to date. Without an explicit architectural baseline, the controls applied have no structural foundation, design risks go unnoticed and it is no longer possible to trace the relationship between threats, requirements and implementation.
 
 The objective of this policy is to ensure that:
 
@@ -43,7 +43,7 @@ The objective of this policy is to ensure that:
 
 | Level | Applicability |
 |---|---|
-| L1 | Optional; recommended for systems with external exposure or critical logic |
+| L1 | Mandatory in simplified form: trust zones, exposure, boundaries and diagram, in a simplified solution sheet; the rest of the policy is recommended for systems with external exposure or critical logic |
 | L2 | Mandatory; baseline, ADRs and trust boundary review |
 | L3 | Mandatory; with independent review, formal approval and a gate in the pipeline |
 
@@ -70,21 +70,21 @@ The organisational secure architecture baseline must incorporate the following f
 
 ### 4.1 Start of a project or significant epic {#41-arranque-de-projeto-ou-épico-significativo}
 
-At the start of each L2/L3 project (or of a relevant structural epic), the following minimum set of artefacts must be produced and approved:
+At the start of each project (or of a relevant structural epic), the following minimum set of artefacts must be produced and approved; at L1, in the simplified form of §2:
 
 | Artefact | Minimum content | Applicability |
 |---|---|---|
 | `principios-arquitetura.md` | Applicable principles, justified deviations, version and approval | L2/L3 |
-| `solution-architecture.md` | Trust boundaries, data flows, external exposure, architectural controls, link to requirements and threats | L2/L3 |
-| `trust-boundaries.md` | Inventory of trust boundaries, flows between zones, controls per boundary | L2/L3 |
+| `solution-architecture.md` | Trust boundaries, data flows, external exposure, architectural controls, link to requirements and threats | L1 (simplified sheet), L2/L3 |
+| `trust-boundaries.md` | Inventory of trust boundaries, flows between zones, controls per boundary | L1, L2/L3 |
 
 ### 4.2 Minimum content of the solution sheet {#42-conteúdo-mínimo-da-ficha-de-solução}
 
 - [ ] Trust boundaries and data flows (including telemetry, logs and metrics) identified
 - [ ] External exposure justified and minimised
 - [ ] Explicit architectural controls per component or zone
-- [ ] Link to applicable security requirements (`REQ-*`)
-- [ ] Link to the threat model (`threat-model-*`) when available
+- [ ] Link to applicable security requirements (canonical catalogue IDs or `SEC-Lx-*` tags)
+- [ ] Link to the threat model (referenced version) when available
 - [ ] Version, date and person responsible for preparing it
 - [ ] Formal approval recorded
 
@@ -152,7 +152,7 @@ Whenever a new external integration or a new trust boundary is added, an `integr
 
 ## 7. Update upon architectural change {#7-atualização-por-alteração-arquitetural}
 
-The architecture document must be updated **before promotion to production** whenever a significant change occurs:
+The architecture document must be updated before promotion to production whenever a significant change occurs:
 
 - [ ] Significant change identified and documented in `architecture-update.md`
 - [ ] Affected artefacts (`solution-architecture.md`, `trust-boundaries.md`) updated
@@ -162,7 +162,7 @@ The architecture document must be updated **before promotion to production** whe
 - [ ] Link to the commit or PR that gave rise to the change
 
 :::warning
-Architectural changes not reflected in the documentation and in the threat model are treated as a deviation from this policy. The CI/CD pipeline must check consistency between relevant code changes and the update of the architecture artefacts at L2/L3.
+Architectural changes not reflected in the documentation and in the threat model are treated as a deviation from this policy. The CI/CD pipeline must check consistency between relevant code changes and the update of the architecture artefacts at L2/L3 (§11): at L2 the check raises an alert and a review obligation; at L3 it blocks.
 :::
 
 ---
@@ -215,7 +215,7 @@ Secure architecture and threat modelling are synchronised bidirectionally:
 |---|---|---|---|
 | Verification that `solution-architecture.md` exists | Not applicable | Recommended | Mandatory |
 | Verification of ADR for PRs with architectural impact | Not applicable | Recommended | Mandatory |
-| Block if the architecture is out of date without an approved justification | Not applicable | Recommended | Mandatory |
+| Architecture out of date without an approved justification | Not applicable | Alert and review obligation (does not block) | Block |
 
 The gate must be configured by DevOps/SRE, in coordination with the AppSec Engineer, and calibrated so as not to block changes that have no relevant architectural impact.
 
@@ -226,12 +226,12 @@ The gate must be configured by DevOps/SRE, in coordination with the AppSec Engin
 | Requirement | L1 | L2 | L3 |
 |---|---|---|---|
 | Documented architecture baseline | Mandatory | Mandatory | Mandatory |
-| `solution-architecture.md` approved | Recommended | Mandatory | Mandatory |
+| `solution-architecture.md` approved | Mandatory (simplified sheet) | Mandatory | Mandatory |
 | ADR for decisions with security impact | Optional | Mandatory | Mandatory |
 | Inventory of trust boundaries | Mandatory | Mandatory | Mandatory |
 | `integration-review.md` per new integration | Recommended | Mandatory | Mandatory |
 | Independent review | Not applicable | Recommended | Mandatory |
-| Consistency gate in the CI/CD pipeline | Not applicable | Recommended | Mandatory |
+| Consistency gate in the CI/CD pipeline | Not applicable | Mandatory (non-blocking: alert and review obligation) | Mandatory (blocking) |
 | Reusable pattern catalogue | Optional | Mandatory | Mandatory |
 
 ---
@@ -250,7 +250,7 @@ The gate must be configured by DevOps/SRE, in coordination with the AppSec Engin
 
 ## 14. Review and audit of this policy {#14-revisão-e-auditoria-desta-política}
 
-This policy must be **reviewed annually** or after any of the following events:
+This policy must be reviewed annually or after any of the following events:
 
 - Incident originating in an undocumented or unapproved architecture decision
 - Significant change to the organisation's reference principles
@@ -264,7 +264,7 @@ This policy must be **reviewed annually** or after any of the following events:
 |---|---|
 | SbD-ToE Ch. 04 - Secure Architecture | Principles, user stories, artefacts, application across the lifecycle |
 | SbD-ToE Ch. 03 - Threat Modelling | DFD ↔ trust boundaries ↔ threat model synchronisation |
-| SbD-ToE Ch. 02 - Security Requirements | ADR and solution → requirements link (`REQ-*`) |
+| SbD-ToE Ch. 02 - Security Requirements | ADR and solution → requirements link (canonical IDs or `SEC-Lx-*` tags) |
 | SbD-ToE Ch. 07 - Secure CI/CD | Architectural consistency gate in the pipeline |
 | NIST SP 800-160 | Systems Security Engineering - integration of security into design |
 | NIST SP 800-207 | Zero Trust Architecture |

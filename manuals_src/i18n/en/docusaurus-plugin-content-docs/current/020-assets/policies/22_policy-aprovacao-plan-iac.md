@@ -8,16 +8,16 @@ sidebar_position: 22
 translation:
   source_locale: pt
   source_path: 020-assets/policies/22_policy-aprovacao-plan-iac.md
-  source_sha256: 3f9f135fcab8b693515b428c0cd3abbe9042595d1bdfac1cc2c592f99fcf67e6
-  source_commit: 1859b923f6fcd88feceb1d91d9e3b07fed66d6e5
-  target_sha256: 35acb6bd1ef04616324137fdc4f1d16039c9ba0086633468c3982554fe05df7c
+  source_sha256: 65305f26bb4f8a0ac62bd2890fa82108a84f1931d905cb44174fc681d97408ec
+  source_commit: 76b41b458ff18814915b56b482c37af2ae6465b7
+  target_sha256: 53de9c4b58366ac70acea4da301c999053f073b9c07f9b292f497cab79388d76
   engine: claude-opus-5-5
-  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [chapter_role, framework_source_corpus, papel_suporte, practitioner_manual, provenance, role_tech_lead, sbdtoe_sbd, segregacao_de_funcoes, traceability, verificacao_check, verification_taxonomy]
   glossary_sha256: 8d3921c21f305df133bbb10121521a67bfb612041b1c7c606be11a854cf89d11
-  translated_at: 2026-12-07T11:28:05Z
-  stamped_at: 2026-12-07T11:28:05Z
+  translated_at: 2026-12-08T12:49:00Z
+  stamped_at: 2026-12-08T12:49:00Z
   reviewed_by: null
 ---
 
@@ -25,16 +25,16 @@ translation:
 
 ## 1. Objective {#1-objetivo}
 
-This policy defines the formal process for **reviewing and approving Infrastructure as Code (IaC) execution plans** - `terraform plan`, `pulumi preview`, `cdk diff` or equivalent - before any apply operation in staging or production environments.
+This policy defines the formal process for **reviewing and approving Infrastructure as Code (IaC) execution plans** (`terraform plan`, `pulumi preview`, `cdk diff` or equivalent) before any apply operation in staging or production environments.
 
-`apply` is the highest-impact operation in IaC: it creates, changes or destroys real infrastructure resources. An unreviewed apply can delete databases, expose resources to the internet, remove security groups or reconfigure access policies in a way that is irreversible in the short term. Formal plan approval is not bureaucracy - it is the control mechanism that separates efficient automation from uncontrolled automation.
+`apply` is the highest-impact operation in IaC: it creates, changes or destroys real infrastructure resources. An unreviewed apply can delete databases, expose resources to the internet, remove security groups or reconfigure access policies in a way that is irreversible in the short term. Formal plan approval is the control that keeps this automation under human decision.
 
 The objective of this policy is to ensure that:
 
 - No apply is executed in staging/production without the plan having been reviewed and approved
 - The plan is generated in the pipeline (not locally), ensuring reproducibility and traceability
 - Segregation of duties prevents the same individual from writing, reviewing and executing the apply
-- At L3, plans are signed to ensure that the apply uses exactly the approved plan
+- At L2, plan integrity is verified by hash before the apply, and at L3 plans are signed, to ensure that the apply uses exactly the approved plan
 
 ---
 
@@ -42,9 +42,8 @@ The objective of this policy is to ensure that:
 
 | Environment | L1 | L2 | L3 |
 |---|---|---|---|
-| Development | Recommended | Recommended | Mandatory (minimum record) |
 | Staging | Recommended | Mandatory | Mandatory + dual approval |
-| Production | Mandatory | Mandatory + formal approval | Mandatory + dual approval + signature |
+| Production | Mandatory | Mandatory + formal approval + plan integrity by hash | Mandatory + dual approval + signature |
 
 Human approval of each plan applies under appetite AP1, the default level. At AP2 and AP3, declared with the required preparation ([automation annex, «Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-regras)), a plan that only touches resources outside the sensitive classes, according to the deterministic classification done by the pipeline (and not the declaration of whoever wrote it), and passes the policy as code is applied without per-plan approval. Policy as code (as in `IAC-009`) then becomes a preparation condition at any level, and the recorded human approval is the approval of those rules. As for code, a person reviews a sample of the applied plans, with a defined rate and deadline: before the `apply` at AP2, afterwards at AP3. In L3, the rules are approved by the same two people who would approve the plan (dual approval). Plans that touch identities and permissions (IAM) or network, those that destroy resources (`destroy`) and the publication of shared module versions (Policy 21) always stay at AP1.
 
@@ -54,7 +53,7 @@ Human approval of each plan applies under appetite AP1, the default level. At AP
 
 ### 3.1 Origin of the plan {#31-origem-do-plan}
 
-The plan must be generated exclusively by the CI/CD pipeline - not by manual local execution:
+The plan must be generated exclusively by the CI/CD pipeline, and never by manual local execution:
 
 - [ ] Plan job run from the commit reviewed in the PR
 - [ ] Provider access credentials injected by the pipeline (OIDC/workload identity)
@@ -66,7 +65,7 @@ Local generation of plans for preliminary review is accepted during development,
 
 The plan output must be presented readably in the PR (automatic comment or link to the artefact), including:
 
-- [ ] Resources to be created, changed and destroyed - with count and identification
+- [ ] Resources to be created, changed and destroyed, with count and identification
 - [ ] Details of changes to security resources (security groups, IAM, policies, encryption)
 - [ ] Alerts for destructive changes (resources to be deleted or replaced)
 - [ ] Metadata: timestamp, PR author, commit SHA, target environment
@@ -79,7 +78,7 @@ The plan output must be presented readably in the PR (automatic comment or link 
 
 Before approving a plan, the reviewer must check:
 
-- [ ] The changes match the scope of the PR - no unplanned changes
+- [ ] The changes match the scope of the PR, with no unplanned changes
 - [ ] No critical resource is unexpectedly destroyed or replaced
 - [ ] No changes to security groups, IAM roles or policies not documented in the PR
 - [ ] No resources exposed externally without justification
@@ -105,22 +104,22 @@ At L2/L3, the apply process must implement segregation of duties:
 | Function | Responsible | Cannot be combined with |
 |---|---|---|
 | Writing and submitting the IaC (PR author) | Developer / DevOps | Approving their own plan |
-| Reviewing and approving the plan | Senior DevOps/SRE + AppSec | Being the PR author |
+| Reviewing and approving the plan | The reviewers in §4.2, by environment and level | Being the PR author |
 | Executing the apply in production | Pipeline (automated) | Being the same person who approved |
 
-At L3, no individual may have permission to unilaterally execute an apply in production - execution must be performed by the pipeline, conditional on the recorded approval of at least two distinct roles.
+At L3, no individual may have permission to unilaterally execute an apply in production: execution must be performed by the pipeline, conditional on the recorded approval of at least two distinct roles.
 
 Under appetite AP2 or AP3, the separation remains: whoever approves the policy rules under which the pipeline applies is neither the author of the IaC nor the executor, and an agent never takes the role of approver.
 
 ---
 
-## 6. Plan signing (L3) {#6-assinatura-do-plan-l3}
+## 6. Plan integrity (L2) and signing (L3) {#6-assinatura-do-plan-l3}
 
-At L3, the approved plan must be signed before it is used by the apply job:
+At L2, the approved plan is stored with a hash, its integrity is verified before the apply and the plan is not reused in another environment (`IAC-010`). At L3, the approved plan must, in addition, be signed before it is used by the apply job:
 
 - [ ] Plan serialised and signed with a key managed by the pipeline (e.g. Cosign, GPG)
 - [ ] Pipeline attestation associated with the plan (provenance: who generated it, when, from which commit)
-- [ ] The apply job verifies the signature before executing - it rejects plans without a valid signature or with the signature of a plan other than the approved one
+- [ ] The apply job verifies the signature before executing and rejects plans without a valid signature or with the signature of a plan other than the approved one
 - [ ] Signature verification logs archived as evidence
 
 ---
@@ -157,7 +156,7 @@ In incident situations with an impact on production, it may be necessary to exec
 - [ ] Post-mortem carried out after resolution, with analysis of the deviation from the process and corrective measures
 
 :::warning
-A direct manual apply to the provider (outside the pipeline) in production is prohibited at L2/L3, including in emergency situations. The exception must be documented and reported to the security owner.
+A direct manual apply to the provider (outside the pipeline) in production is prohibited at every level (`IAC-007`, 08-US-18), including in emergency situations. The exception must be documented and reported to the security owner.
 :::
 
 ---
@@ -175,7 +174,7 @@ A direct manual apply to the provider (outside the pipeline) in production is pr
 
 ## 11. Review and audit of this policy {#11-revisão-e-auditoria-desta-política}
 
-This policy must be **reviewed annually** or after any of the following events:
+This policy must be reviewed annually or after any of the following events:
 
 - An incident originating from an unreviewed or unapproved apply
 - A change to the IaC tools with an impact on the plan generation and signing process
@@ -187,7 +186,7 @@ This policy must be **reviewed annually** or after any of the following events:
 
 | Reference | Relevance |
 |---|---|
-| SbD-ToE Ch. 08 - IaC and Infrastructure | US-06 (formal plan review), US-09 (signing), US-15 (SoD) |
+| SbD-ToE Ch. 08 - IaC and Infrastructure | US-06 (formal plan review), US-09 (plan integrity and signing), US-13 (approvals by role and change window), US-15 (SoD), US-18 (apply only via pipeline) |
 | Secure IaC Policy (`21_policy-iac-seguro.md`) | General requirements for secure IaC |
 | Secrets Management Policy (`18_policy-gestao-segredos.md`) | Pipeline credentials for apply |
 | Traceability Policy (`06_policy-rastreabilidade.md`) | Archiving of apply logs |

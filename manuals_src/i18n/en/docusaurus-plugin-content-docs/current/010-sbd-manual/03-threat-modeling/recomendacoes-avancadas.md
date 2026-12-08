@@ -7,16 +7,16 @@ sidebar_position: 30
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/03-threat-modeling/recomendacoes-avancadas.md
-  source_sha256: 08ea0ba6a3dd54329dbe4117ea3efe9bec1bbd84ebe918af8fdb91280186417b
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
-  target_sha256: 4d7b92df4c7cbc85bb804b44a4da1f544ed281d707fbf090b0b781aac235e27b
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
-  glossary_keys: [audit_trail, basilar, chapter_role, discipline, framework_source_corpus, maturity, segregacao_de_funcoes, threat, traceability]
-  glossary_sha256: 33107224395756424a324b1feda5d49bb1f92dfdc9ac4766dafdb4eedeb81d32
-  translated_at: 2026-09-25T20:17:08Z
-  stamped_at: 2026-09-26T18:33:29Z
+  source_sha256: 597fa0c1ce8faddbb8498b874d7451a621e1c6d2160e52c7be38a2a51ff1a7db
+  source_commit: d3af9de2c4fc36fc711ec1ea1dd5a07e04f0ded6
+  target_sha256: 7fc9b217af34ddaf5ab1bd95232c6cded9e28beafd00ab50b9a54b709ce06c6a
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
+  glossary_keys: [audit_trail, basilar, chapter_role, cycle_iteration, discipline, framework_source_corpus, lifecycle_phase, maturity, segregacao_de_funcoes, threat, traceability, verificacao_check, verification_taxonomy]
+  glossary_sha256: 479b5116192025f31d11ce138b3008df813968308ee4e3663a92b3e2b2676bbd
+  translated_at: 2026-12-08T12:45:32Z
+  stamped_at: 2026-12-08T12:45:32Z
   reviewed_by: null
 ---
 
@@ -24,8 +24,7 @@ translation:
 
 This annex presents **optional** practices intended for organisations with greater maturity, demanding normative obligations (e.g. NIS2, DORA, ISO 27034, IEC 62443) or teams with already consolidated security engineering processes.
 
-> These practices **do not replace** the foundational prescriptions of Chapter 3.  
-> They are optional extensions that **reinforce governance, traceability and evidence**, contributing to higher maturity levels (e.g. OWASP SAMM / OWASP DSOMM), when adopted.
+> These practices complement the foundational prescriptions of Chapter 3, without replacing them. They are optional extensions that reinforce governance, traceability and evidence and, when adopted, contribute to higher maturity levels (e.g. OWASP SAMM / OWASP DSOMM).
 
 ---
 
@@ -84,10 +83,8 @@ Instead of rigid percentages, use **deterministic state-based criteria**:
 
 - **L2 (medium risk)**
   - **Approved** Threat Model (baseline + reviews) for the version/architecture to be released.
-  - All “High” threats:
-    - with an explicit decision (mitigate/accept/transfer/reject with justification),
-    - with an *owner*,
-    - with evidence of mitigation or formal acceptance.
+  - All identified threats with an explicit disposition (mitigated, accepted, transferred or excluded, with justification) and with an *owner*, as required by `THR-004`.
+  - "High" threats with evidence of mitigation or formal acceptance.
   - Exceptions with a *sunset* and compensating mitigation where applicable.
 
 - **L3 (high risk)**
@@ -111,8 +108,8 @@ The *gate* must produce verifiable evidence:
 **Relation to frameworks**
 | Reference | Domain | Benefit |
 |---|---|---|
-| SSDF (RV) | Risk Validation | Objective governance before production |
-| OWASP SAMM (Verification) | Quality & Release Gating | Evidence-based *go/no-go* criteria |
+| SSDF (PO.4) | Criteria for software security checks | Objective governance before production |
+| OWASP SAMM (Verification) | Evidence-based verification | Evidence-based *go/no-go* criteria |
 | OWASP DSOMM (Measurement/Metrics) | Continuous Improvement | Auditable and actionable metrics |
 
 ---
@@ -140,9 +137,6 @@ The *dashboards* must be:
 
 ## ✅ Final considerations {#-considerações-finais}
 
-These practices raise maturity and operational discipline when:
-- there is a regulatory/certification requirement;
-- there are multiple teams/projects and a need for standardisation;
-- systematic risk control with auditable evidence is intended.
+These practices are justified when there is a regulatory or certification requirement, when several teams and projects need a standardised process, or when the organisation seeks systematic control of risk with auditable evidence.
 
-> 📌 This annex complements the chapter's `15-aplicacao-lifecycle.md`, which defines the mandatory foundational practices and the integration into the SSDLC.
+> 📌 This annex complements the chapter's [application in the lifecycle](./aplicacao-lifecycle), which defines the mandatory foundational practices and the integration into the SSDLC.

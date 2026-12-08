@@ -6,30 +6,30 @@ tags: [tipo:exemplo, tema:classificacao, risco, aplicacao]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/01-classificacao-aplicacoes/addon/09-casos-praticos.md
-  source_sha256: bd9f6e8329056ae9167a9fe05fb7c2c8fa83f03c0e1d55c96f8778f8f6c1504c
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
-  target_sha256: e6f2643b8b40ac512eaec88cc9e0eeb76366e09bcb324188cc7aeaac4fca32de
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
+  source_sha256: b2e38d1ec148d44dbc667bd9e0fab679df5a1d7d8cbf6b4135d3ce00ae0f5eb4
+  source_commit: 256f441240c3cf9fd9940af614a2f6c31f68c120
+  target_sha256: f61b22535de2419d2857693bc1db746cd604a0bffdfeaeab32562ea89ae2d7bd
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [sbdtoe_sbd, validation_evaluation]
   glossary_sha256: aa9660cd34b7e5284bf74e41acd3af6ce8f366c12c19adb198082b2a2d2a24a7
-  translated_at: 2026-09-25T20:18:48Z
-  stamped_at: 2026-09-26T18:32:48Z
+  translated_at: 2026-12-08T12:44:49Z
+  stamped_at: 2026-12-08T12:44:49Z
   reviewed_by: null
 ---
 
 # Practical Cases of Risk Classification
 
-The following examples illustrate **different legitimate ways of classifying applications** in SbD-ToE, demonstrating:
+The following examples illustrate different legitimate ways of classifying applications in SbD-ToE, demonstrating:
 
-- direct application of the **E/D/I** model;
-- impact of **data and regulatory context**;
-- use of **conservative classification by operational criticality**;
-- influence of **advanced automation (incl. AI)** where relevant.
+- direct application of the E/D/I model;
+- impact of data and regulatory context;
+- use of conservative classification by operational criticality;
+- influence of advanced automation (incl. AI) where relevant.
 
 The objective is not to find the “perfect classification”,  
-but to **ensure the appropriate level of care and control**.
+but to ensure the appropriate level of care and control.
 
 ---
 
@@ -46,7 +46,7 @@ Online sales platform, with direct payments and integration with third parties.
 **E + D + I = 9 → L3 (High Risk)**
 
 **Rationale**  
-Even without considering past incidents, the combination of public exposure, sensitive data and direct business impact justifies **maximum rigour**.
+Even without considering past incidents, the combination of public exposure, sensitive data and direct business impact justifies maximum rigour.
 
 **Practical implications**:
 - Complete and traceable security requirements  
@@ -69,7 +69,7 @@ Internal application, accessible only on the hospital network, used for HR manag
 **E + D + I = 7 → L3 (High Risk)**
 
 **Rationale**  
-Low exposure **does not offset** the nature of the data or the legal impact.  
+Low exposure does not offset the nature of the data or the legal impact.  
 This is a classic example of a common error avoided by the SbD-ToE model.
 
 **Important note**  
@@ -84,7 +84,7 @@ This case demonstrates that:
 System used by authenticated business customers, with ERP integration.
 
 - **Exposure (E)**: Authenticated external access → **2**  
-- **Data Type (D)**: Financial and customer data → **2**  
+- **Data Type (D)**: Billing and contact data of business customers (personal and confidential, with no payment data or other regulated data) → **2**  
 - **Impact (I)**: Operational and financial → **2**
 
 **Classification:**  
@@ -95,7 +95,7 @@ Relevant system, but with manageable impact and no critical regulated data.
 
 **Practical implications**:
 - Formal but proportional security requirements  
-- Simplified threat modelling  
+- Formal threat model with DFD (`THR-001`, `THR-002`), proportional to the size of the system  
 - SCA with a severity policy  
 - Regular, not continuous, security testing  
 
@@ -126,7 +126,7 @@ Low exposure, low impact and the absence of sensitive data justify minimal contr
 ## 📝 Case 5 - Core Service with Critical DRP (Conservative Classification) {#-caso-5---serviço-core-com-drp-crítico-classificação-conservadora}
 
 **Context**  
-Central business service, classified as **Critical in the DRP**:
+Central business service, classified as Critical in the DRP:
 
 - RTO < 1h  
 - RPO ≈ 0  
@@ -164,7 +164,7 @@ Internal application that uses assistive automation to:
 **E + D + I = 7 → L3 (High Risk)**
 
 **Rationale**  
-The classification **is not high because of “using AI”**,  
+The classification is not high because of “using AI”,  
 but because there is:
 - delegation,
 - speed,
@@ -176,10 +176,10 @@ but because there is:
 
 These examples demonstrate that:
 
-- risk classification **is not mechanical**;
+- risk classification is not mechanical;
 - SbD-ToE accepts conservative and pragmatic decisions;
 - the ultimate objective is always:
   > **to apply the right level of care, control and validation**.
 
-The coherence of the model lies in **proportionality**,  
+The coherence of the model lies in proportionality,  
 not in an obsession with the perfect score.

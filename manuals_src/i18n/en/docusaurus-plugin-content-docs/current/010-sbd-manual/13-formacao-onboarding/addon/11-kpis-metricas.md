@@ -7,16 +7,16 @@ tags: [kpi, metricas, TRN, formacao, onboarding, champions, L1, L2, L3]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/13-formacao-onboarding/addon/11-kpis-metricas.md
-  source_sha256: fac9893196619040ff6204d922657e27b86faf67bcbffa1c9a2fd5160776aee7
-  source_commit: 036d74010f423f247be988e4a417375c74edb9d9
-  target_sha256: 2c4b927b4d2f9630a3a5bb7c062fb006e8105665afe92e594fe046144bad6589
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: 740bf440657434f2680e8b3e2e5b7f069a9b07bceba4d9fc3fab698ab88c4a2f
+  source_sha256: f6d48cb4ae17f25386d4d22e658adb6a5f8dbdc7c372828b6be8a194bbc3aa75
+  source_commit: 296e707a3d69db81b98bc11cc566fb62b3423d7a
+  target_sha256: 0b1c28645889d8b2814183e8f2c53b44acd9b04a23b3f2d96e14a3ec67f0fa7c
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [avaliacao, framework_source_corpus, gap_family, mapping, mcp_reading_programa, programme_line, requirement_runtime, risk_level, sbdtoe_sbd, transversal]
   glossary_sha256: 003b36c90a58f5ead594d43759f36018025633f3bf8db9de4bed72c270474e3c
-  translated_at: 2026-09-27T07:53:57Z
-  stamped_at: 2026-09-27T07:53:57Z
+  translated_at: 2026-12-08T12:48:06Z
+  stamped_at: 2026-12-08T12:48:06Z
   reviewed_by: null
 ---
 
@@ -75,7 +75,7 @@ Thresholds are cumulative: L3 includes all the obligations of L1 and L2.
 | TRN-K04 | % of training content updated after a significant change to the requirements catalogue or to the threat model | Q% | ≥ 80% | 100% | 100% | T-04 | Per change |
 | TRN-K05 | # of security incidents with a root cause attributed to an identified and unaddressed training gap | Q# ↓ | = 0 | = 0 | = 0 | T-04 | Per incident |
 | TRN-K06 | % of PRs/commits in L2/L3 systems that repeat security patterns identified in training (absorption proxy) | Q% | - | ≥ 75% | ≥ 90% | T-04 | Quarterly |
-| TRN-K07 | % of teams with at least one active Security Champion with valid training (≤ 12 months) | Q% | - | ≥ 80% | 100% | T-04 | Quarterly |
+| TRN-K07 | % of teams with at least one active Security Champion with valid training (≤ 12 months) | Q% | - | - | 100% | T-04 | Quarterly |
 
 ---
 
@@ -93,7 +93,7 @@ Thresholds are cumulative: L3 includes all the obligations of L1 and L2.
 
 **TRN-K06 - Absorption of patterns (proxy):** this indicator measures the proportion of PRs/commits that follow the secure-code patterns identified as priorities in training (e.g. not using deprecated cryptographic functions, not building queries by concatenation, not hardcoding secrets). Measurement requires the prior definition of the patterns measurable by a code scanner.
 
-**TRN-K07 - Active Security Champion:** a champion is considered active when they: (a) have valid training (≤ 12 months); (b) have taken part in at least one security review or awareness activity in the last 90 days; (c) are the point of contact known to the team for security questions. Formal designation without activity does not satisfy this criterion.
+**TRN-K07 - Active Security Champion:** a champion is considered active when they: (a) have valid training (≤ 12 months); (b) have taken part in at least one security review or awareness activity in the last 90 days; (c) are the point of contact known to the team for security questions. Formal designation without activity does not satisfy this criterion. The indicator has a target only in L3, where the programme is mandatory (`TRN-008`); in L2, where it is recommended, it may be tracked without a target.
 
 ---
 

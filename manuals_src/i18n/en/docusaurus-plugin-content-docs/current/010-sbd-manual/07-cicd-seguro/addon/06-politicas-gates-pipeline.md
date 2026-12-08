@@ -7,28 +7,28 @@ tags: [cicd, gates, políticas, risco, segurança, validações]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/07-cicd-seguro/addon/06-politicas-gates-pipeline.md
-  source_sha256: 733eec59a9123ab54b985d4c708ff0b29bfbcc46b2da4492f17333a90c29b07b
-  source_commit: 9b9e7d3efc165af0d8cfc1ae654e0635e39e8f44
-  target_sha256: 8d201fb9e44c5b6eb5fcd9ec6c9329f8459a93e049723ee77e16aa4f6e548a73
+  source_sha256: 3540320d7108a041e8ba0ae7bf3f2d2f9e90cf6744f118277be23ea50647f642
+  source_commit: 7e2b1ec9109dd2e63c0d02942af5d107d73504b1
+  target_sha256: 92f6cb80c06069ba55329f3fcc721a63600a61f417548e9eda727d76aef7dee5
   engine: claude-opus-5-5
-  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, provenance, risk_level, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 75429002251f7e051589f83b2f184b39c69e6564fd5732033e10448f2a9d644d
-  translated_at: 2026-12-07T09:36:57Z
-  stamped_at: 2026-12-07T09:36:57Z
+  translated_at: 2026-12-08T12:46:22Z
+  stamped_at: 2026-12-08T12:46:22Z
   reviewed_by: null
 ---
 
 
 # Policies and gates by application level
 
-Not all applications require the same level of security, but **all must comply with clear policies**, proportional to their risk. This practice defines the automated application of **policies, gates and controls by application level**, ensuring that:
+Not all applications require the same level of security, but all must comply with clear policies, proportional to their risk. This practice defines the automated application of policies, gates and controls by application level, ensuring that:
 
 - Criticality dictates the rigour of the control mechanisms;
 - Bypass is only possible upon formal and auditable justification.
 
-> The absence of a clear policy inevitably leads to inconsistent and permissive pipelines.
+> Without a clear policy, pipelines become inconsistent and permissive.
 
 ---
 
@@ -69,12 +69,12 @@ Not all applications require the same level of security, but **all must comply w
 | Level | Policy requirements                                     | Blocking criteria                                   |
 |-------|-------------------------------------------------------------|----------------------------------------------------------|
 | **L1** | Basic rules: clean build, SAST and SCA, basic SBOM per build, image scanning where containers exist | High/Critical findings from SAST and SCA block; image scanning blocks Critical |
-| **L2** | Validated findings; minimum coverage; secrets checked; full and signed SBOM | High-severity findings prevent promotion             |
-| **L3** | Complete gates: SAST, DAST, IaC, SBOM, provenance        | Advances only with formal security approval (under appetite AP3, that of the promotion criteria; [«Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-regras)) |
+| **L2** | Validated findings; minimum coverage; secrets checked; full and signed SBOM; DAST in staging | High/Critical findings (SAST, SCA, images, DAST in staging) prevent promotion |
+| **L3** | Complete gates: SAST, DAST, IaC, SBOM, provenance        | Medium+ findings from SAST, SCA and images block (Policy 17 §4.1); advances only with formal security approval (under appetite AP3, that of the promotion criteria; [«Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-regras)) |
 
 ---
 
-## 📌 Practical examples {#-exemplos-práticos}
+## 📝 Practical examples {#-exemplos-práticos}
 
 - **GitHub Actions**  
   - Conditional workflows with `.risk-level.yml`;  

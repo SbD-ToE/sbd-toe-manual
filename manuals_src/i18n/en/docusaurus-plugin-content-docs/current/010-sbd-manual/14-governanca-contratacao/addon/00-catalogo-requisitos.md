@@ -8,16 +8,16 @@ sidebar_position: 0
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/14-governanca-contratacao/addon/00-catalogo-requisitos.md
-  source_sha256: 9f1d5a3959512e881ab6052ce606e79b1c9b7eed6e9641acf0c09db5af7f68fb
-  source_commit: 23039fc3a6de752c4dd4fe83bd1e03261cfe9e58
-  target_sha256: e9c99456ebf61969cd0541fdc9b5350eff79a4628fc534baed39269c489a3699
+  source_sha256: 1bc6613a87cf83a1470d5de6de17ec07041b25d372a1d93752863af1af4a166d
+  source_commit: 6897d2f454a299174ff80e5de277486f63fbd0da
+  target_sha256: e8555c289256eb79c924a7f3f4631cd0f4de650b90185aef653e9a7ec80d4fc3
   engine: claude-opus-5-5
-  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, audit_trail, avaliacao, cycle_iteration, gap_family, layer, lifecycle_phase, mapping, maturity, practitioner_manual, requirement_runtime, risk_level, role_tech_lead, sbdtoe_sbd, traceability, validation_evaluation]
   glossary_sha256: 5f28ce3541d1479139075edbbb02d0cfffe0ce607541368d7b98aba8dd44cd7e
-  translated_at: 2026-12-06T21:07:26Z
-  stamped_at: 2026-12-06T21:07:26Z
+  translated_at: 2026-12-08T12:48:17Z
+  stamped_at: 2026-12-08T12:48:17Z
   reviewed_by: null
 ---
 
@@ -35,7 +35,7 @@ The GOV requirements are verifiable: the existence of an approved governance mod
 
 For the complete mapping of all SbD-ToE requirements catalogues by technical domain, canonical prefix and owner, see [Ch. 02 - Catalogue Mapping](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#mapeamento-de-catalogos).
 
-> **On curation:** Consolidated from OWASP SAMM v2.1 (Governance, Policy & Compliance), NIST SSDF (PO.1, PO.3, RV.1, RV.2), ISO/IEC 27001 (A.5, A.15, A.18), OWASP DSOMM (Governance, Third-Party, Metrics), BSIMM13 (SM, CP) and DORA (governance of ICT risk). It must be adapted to the regulatory context and reviewed with each organisational maturity cycle.
+> **On curation:** Consolidated from OWASP SAMM v2 (Governance, Policy & Compliance), NIST SSDF (PO.1, PO.3, RV.1, RV.2), ISO/IEC 27001 (A.5, A.15, A.18), OWASP DSOMM (Governance, Third-Party, Metrics), BSIMM13 (SM, CP) and DORA (governance of ICT risk). It must be adapted to the regulatory context and reviewed with each organisational maturity cycle.
 
 For instantiation in a project and operational naming (`SEC-Lx-GOV-CODIGO`), see [Taxonomy and Traceability](/sbd-toe/sbd-manual/requisitos-seguranca/addon/taxonomia-rastreabilidade).
 
@@ -63,7 +63,7 @@ Requirements ensuring that security is applied with formal authority, complete t
 | GOV-002 | Security ownership assigned per application or project | ✔ | ✔ | ✔ | Each application or project has a formally designated and registered security owner; the owner has the competence and authority to take security decisions within the scope of the project; the designation is updated on changes of team or responsibility. |
 | GOV-003 | Approval authorities defined and known per risk level | ✔ | ✔ | ✔ | Approval authorities for risk decisions, exceptions and compensations are documented per level (L1/L2/L3); the chain of authority is known to decision-makers; decisions outside the approval authority are escalated in a defined and traceable way. |
 | GOV-004 | Formal exception management process active | ✔ | ✔ | ✔ | A formal exception process exists, documented and in use; every non-application of a control is recorded with justification, compensation, approver and deadline; unrecorded exceptions are treated as active non-compliance; the process covers the complete chain of authority. |
-| GOV-005 | Exceptions with validity, monitoring and mandatory revalidation | - | ✔ | ✔ | All active exceptions have a defined expiry date; an alert mechanism exists before expiry; expired exceptions without renewal are treated as non-compliance; the list of active exceptions is reviewed in each audit cycle. |
+| GOV-005 | Exceptions with validity, monitoring and mandatory revalidation | ✔ | ✔ | ✔ | All active exceptions have a defined expiry date; an alert mechanism exists before expiry; expired exceptions without renewal are treated as non-compliance; the list of active exceptions is reviewed in each audit cycle. At L1 the simple form is enough: a one-line record per exception, with owner, a deadline of at most 90 days and the approver of [Policy 05 §6](/sbd-toe/assets/policies/policy-gestao-excecoes); expiry without renewal is treated as non-compliance. |
 | GOV-006 | Security clauses proportional to risk in contracts with third parties | ✔ | ✔ | ✔ | Contracts with suppliers, outsourcing and contractors include security clauses proportional to the risk level; clauses reviewed at renewals; evidence of the clauses applied available per active contract. |
 | GOV-007 | Formal supplier validation before onboarding | ✔ | ✔ | ✔ | Suppliers with access to data, code or pipelines are validated with a questionnaire or checklist before onboarding; validation proportional to risk (L3: SBOM, incident SLA, formal right to audit); validation record retained and traceable. At L3, the supplier also delivers the CBOM or a cryptographic declaration of what it supplies and, when it supports a function covered by the `ENC-010`, its migration plan. At L3, when purchasing long-lived equipment or components, the supplier also declares how the root-of-trust mechanism is swapped (for example, the one that verifies the *firmware* signature). |
 | GOV-008 | Organisational traceability of security decisions per application | - | ✔ | ✔ | A consolidated record per application exists that links: risk classification → requirements applied → approved exceptions → validated suppliers → security owner; record updated at each relevant release or change of risk; available for audit. |
@@ -83,8 +83,8 @@ Requirements ensuring that security is applied with formal authority, complete t
 
 - **GOV-001**: Formal approval by senior management is not formalism - it is the mechanism that gives the model its authority. A governance model not approved by senior management has no force to demand compliance or to sustain external audits.
 - **GOV-002**: The security owner is the point of accountability for each application. Without a defined owner, exceptions have no approver, deviations have no recipient, and audits have no counterpart. Team turnover is the main trigger of outdated ownership.
-- **GOV-003**: Approval authorities do not define who decides everything - they define who decides *what*, with what authority, and when to escalate. The table is that of Policy 05 §6, by level and severity: at L1 the Tech Lead decides exceptions of Low severity and the AppSec Engineer those of Medium and High; at L3, the CISO or equivalent is in the chain. The absence of formal approval authorities generates inconsistency and informal concentration of power.
-- **GOV-004 and GOV-005**: The distinction is intentional. GOV-004 verifies whether the process exists and is used; GOV-005 verifies whether active exceptions are controlled over time. It is possible to have a formal process (GOV-004 met) with chronically expired exceptions (GOV-005 not met).
+- **GOV-003**: Approval authorities do not define who decides everything - they define who decides *what*, with what authority, and when to escalate. The table is that of Policy 05 §6, by level and severity: at L1 the Tech Lead decides exceptions of Low severity and the AppSec Engineer those of Medium and High, and a Critical exception at L1 requires the AppSec Engineer and the CISO; at L3, the CISO or equivalent is in the chain. The absence of formal approval authorities generates inconsistency and informal concentration of power.
+- **GOV-004 and GOV-005**: The distinction is intentional. GOV-004 verifies whether the process exists and is used; GOV-005 verifies whether active exceptions are controlled over time. It is possible to have a formal process (GOV-004 met) with chronically expired exceptions (GOV-005 not met). At L1, control over time takes the simple form of the criterion: one line per exception, with owner, deadline and approver, which keeps the rule of Policy 05 that, without a record, there is no exception.
 - **GOV-006**: Proportionality to risk is decisive: demanding the same level of clauses from an L1 supplier and from an L3 one is inefficient; not demanding adequate clauses from an L3 supplier is a control gap. The reference is the risk classification of the integrated application or service.
 - **GOV-008**: Organisational traceability is not a static spreadsheet - it is a living record that reflects the security state of each application at a given moment. Its value for audit depends directly on how up to date it is.
 - **GOV-011**: KPIs without thresholds and without corrective action are merely decorative metrics. The criterion does not demand a sophisticated dashboard - it demands that the numbers produce decisions.

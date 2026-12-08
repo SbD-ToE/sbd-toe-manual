@@ -7,16 +7,16 @@ sidebar_position: 10
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/10-testes-seguranca/addon/10-evidencia-reprodutibilidade.md
-  source_sha256: 5a42b1325a5dadd348249aa17194b3ae6551e29580da5ff31126508faf010e18
-  source_commit: a3f8983ca887174c391f28ec3edb9a79cd239613
-  target_sha256: 56507decece0cb4adb57d04636901904f7064689d8926bf3fcdd137bba3b6ace
+  source_sha256: bf9d028793c64aad0a3ca62ab99346f020e6759e2293e4b3c69d41c85d0b6ae8
+  source_commit: 4389828ccf146ce79414025464b803f6a3e2212b
+  target_sha256: 3b2bb84f2b6abd0af45b1891eb042387b231ed825e6142ca8771b24b30866b28
   engine: claude-opus-5-5
-  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [cycle_iteration, framework_source_corpus, practitioner_manual, role_tech_lead, traceability, validation_evaluation]
   glossary_sha256: 66a0fb672785c885e4d4630480d9cafc87fe72699081721ad0cf7def69397b7e
-  translated_at: 2026-12-07T09:37:23Z
-  stamped_at: 2026-12-07T09:37:23Z
+  translated_at: 2026-12-08T12:47:18Z
+  stamped_at: 2026-12-08T12:47:18Z
   reviewed_by: null
 ---
 
@@ -121,10 +121,12 @@ Security tests frequently involve:
 - **Test credentials**:
   - must be segregated by environment,
   - minimal (least privilege),
-  - with rotation and expiry.
+  - with rotation and expiry,
+  - from L2 onwards, in dedicated technical accounts (US-19).
 - **Egress and telemetry**:
   - any sending of outputs outside the perimeter must be treated as a supply chain dependency;
-  - require explicit approval, data classification and contractual/technical control.
+  - require explicit approval, data classification and contractual/technical control;
+  - from L2 onwards, egress from the test environments is restricted to the scope of the test (US-19).
 - **Logs**:
   - apply masking rules;
   - ensure that preserved outputs do not expose secrets.

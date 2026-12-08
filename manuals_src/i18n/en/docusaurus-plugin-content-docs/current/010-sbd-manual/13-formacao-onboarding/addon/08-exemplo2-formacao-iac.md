@@ -7,16 +7,16 @@ tags: [formacao, iac, terraform, tfsec, checkov, pipelines, devops, validacao, r
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/13-formacao-onboarding/addon/08-exemplo2-formacao-iac.md
-  source_sha256: 0b076e64935a9e38b9a5172d0ef6e12a46ad48c25f4e97bfcb9786d8fe814dc9
-  source_commit: 0866ff96fdef02aa75e70c17c9ea0a919e437310
-  target_sha256: ccb77e4c26e08414c3c0ab3f07133bcb88a9ad8043f8b5c1a35e504e9a698bdc
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
-  glossary_keys: [capacitacao, chapter_role, cycle_iteration, framework_source_corpus, lifecycle_phase, maturity, requirement_runtime, sbdtoe_sbd, validation_evaluation]
-  glossary_sha256: a9f4d3eb48a2d12612f68734439a16a2dc6ad36704528bc148aba928f5e150d8
-  translated_at: 2026-09-26T12:49:00Z
-  stamped_at: 2026-09-26T18:35:57Z
+  source_sha256: ca89f1e6917555f57f88db8ccebfbf1267fc2e248b01af69df3b612e8ef82897
+  source_commit: fe2447ea8fa84456ab35d12f124cbe42d55a1d0a
+  target_sha256: ab82c237bdf922a31c75c5e5b80cb03090c61a66f48d5e42de81f3d1a80dfc10
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
+  glossary_keys: [capacitacao, chapter_role, cycle_iteration, framework_source_corpus, lifecycle_phase, requirement_runtime, sbdtoe_sbd, validation_evaluation]
+  glossary_sha256: c2aab5f1a83c2b3f815c51bab75a9a8349225fb1f7a075d44f1de6a131facbf4
+  translated_at: 2026-12-08T12:48:05Z
+  stamped_at: 2026-12-08T12:48:05Z
   reviewed_by: null
 ---
 
@@ -103,7 +103,3 @@ To equip the technical teams to:
 - Reinforce the use of PR Clinics focused on infrastructure
 - Maintain an internal repository of secure and insecure *IaC patterns*
 - Keep track of changes in tools and continuously adapt the content
-
----
-
-> 📌 This module is essential for any team that works on infrastructure as code - whether in the context of provisioning, pipelines or operations. Its application reduces systemic risks and increases the organisation's maturity in managing environments and permissions.

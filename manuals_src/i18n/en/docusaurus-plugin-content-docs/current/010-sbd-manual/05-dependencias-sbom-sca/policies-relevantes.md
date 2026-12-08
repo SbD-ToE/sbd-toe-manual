@@ -8,22 +8,22 @@ sidebar_position: 60
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/05-dependencias-sbom-sca/policies-relevantes.md
-  source_sha256: fdfa6ef1ddc71a066c6f3af978e52b07922e4b49ab8e589e7adfcd901d042f5d
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
-  target_sha256: ab0524fa10d9ac60e65b55e7f8cb40cb9e19897e3b189108cf94552febc2bc80
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
-  glossary_keys: [audit_trail, avaliacao, chapter_role, cycle_iteration, mirror_osf, traceability]
-  glossary_sha256: bb7758fb20669ca2c33644ed726014d9df0619ace1ac3aa55cb1bd6d8a9c59a3
-  translated_at: 2026-09-26T08:45:31Z
-  stamped_at: 2026-09-26T18:33:57Z
+  source_sha256: f800fc49d9639e6e908f924664ca65e04f0001068a455f9cbba92e038da7bea5
+  source_commit: faeb8a1a6b24265468ba8aaad1a93acf6565cd3d
+  target_sha256: 1c21419e27e8162f07bd02cff3767451d243cacc5c012e49ca2ac49b9ec3084d
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
+  glossary_keys: [alcada, audit_trail, chapter_role, mirror_osf, traceability]
+  glossary_sha256: 656930c9e8768eba46fb6513afb3e0d121748a3bec0cc6321347b3eca00477d1
+  translated_at: 2026-12-08T12:45:59Z
+  stamped_at: 2026-12-08T12:45:59Z
   reviewed_by: null
 ---
 
 # Organisational Policies - Dependencies, SBOM and SCA
 
-The effective adoption of Chapter 05 - Dependencies, SBOM and SCA - requires the existence of **formal organisational policies** that **regulate and support the secure management of third-party libraries, software composition analysis and the use of SBOMs**.
+The effective adoption of Chapter 05 - Dependencies, SBOM and SCA - requires the existence of **formal organisational policies** that regulate and support the secure management of third-party libraries, software composition analysis and the use of SBOMs.
 
 ---
 
@@ -31,15 +31,11 @@ The effective adoption of Chapter 05 - Dependencies, SBOM and SCA - requires the
 
 > ⚠️ The technical practices described in this chapter (inventory, SCA analysis, SBOM integration, origin registries, exception management) **must be legitimised by approved organisational policies**.
 
-These policies:
+These policies make the management of dependencies and external artefacts mandatory and auditable, ensure that decisions on updating, blocking or accepting risks follow defined and consistent criteria, and are the reference in build, CI/CD, vulnerability management and audit processes.
 
-- Make the management of dependencies and external artefacts **mandatory and auditable**;
-- Allow decisions on updating, blocking or accepting risks to **follow defined and consistent criteria**;
-- Are a **mandatory reference** in build, CI/CD, vulnerability management and audit processes.
+> 🧩 This chapter puts into practice the formal policies on dependencies and external components.
 
-> 🧩 This chapter **operationalises the formal policies** on dependencies and external components. The policy defines, the chapter executes.
-
-> 📎 The existence of these policies is **explicitly recommended** by frameworks such as **NIST SSDF**, **OWASP SAMM** and **SLSA** .
+> 📎 The existence of these policies is recommended by frameworks such as NIST SSDF, OWASP SAMM and SLSA.
 
 ---
 
@@ -47,12 +43,12 @@ These policies:
 
 | Policy Name                                      | Mandatory? | Application                                   | Summary of the required content |
 |-------------------------------------------------------|--------------|----------------------------------------------|-------------------------------|
-| [Dependency and Library Management Policy](/sbd-toe/assets/policies/policy-dependencias)      | ✅ Yes       | All projects with third-party code    | Rules for the use, approval, versioning, updating and blocking of dependencies. |
-| [SBOM Integration and Management Policy](/sbd-toe/assets/policies/policy-sbom)               | ✅ Yes       | Build, release and audit pipelines      | Required format (CycloneDX/SPDX), generation frequency, mandatory artefacts and retention. |
-| [Policy on Vulnerability Assessment in Third-Party Components (SCA)](/sbd-toe/assets/policies/policy-excecoes-cve) | ✅ Yes       | Projects delivering to production           | Mandatory SCA analysis, severity criteria, response cycle and exception register. |
-| [Repositories and Origin Registries Policy](/sbd-toe/assets/policies/policy-dependencias)         | ⚠️ Optional  | CI/CD, build agents, execution environments   | List of authorised registries, internal mirrors, fallback and caching policies. |
-| [Policy on the Justification of Accepted Vulnerabilities](/sbd-toe/assets/policies/policy-gestao-excecoes)  | ✅ Yes       | When a CVE is accepted without an immediate patch     | Requirements for justifying exceptions, formal approval, periodic revalidation. |
-| [Continuous Dependency Update Policy](/sbd-toe/assets/policies/policy-atualizacao-automatica)      | ⚠️ Optional  | Projects with short, continuous cycles       | Update frequency, use of automated tools, traceability of changes. |
+| [Dependency Management Policy](/sbd-toe/assets/policies/policy-dependencias)      | ✅ Yes       | All projects with third-party code    | Rules for the use, approval, versioning, updating and blocking of dependencies. |
+| [SBOM (Software Bill of Materials) Policy](/sbd-toe/assets/policies/policy-sbom)               | ✅ Yes       | Build, release and audit pipelines      | Required format (CycloneDX/SPDX), generation frequency, mandatory artefacts and retention. |
+| [CVE Exceptions Policy](/sbd-toe/assets/policies/policy-excecoes-cve) | ✅ Yes       | Projects delivering to production, with approval authority by level from L1 | CVE triage, acceptance authority by level, deadlines and re-assessment of exceptions. The SCA analysis in the pipeline is in the [Dependency Management Policy, §7](/sbd-toe/assets/policies/policy-dependencias#7-sca---análise-de-composição-de-software). |
+| [Dependency Management Policy, §6 — Blocking of direct external sources](/sbd-toe/assets/policies/policy-dependencias#6-bloqueio-de-fontes-externas-diretas)         | ✅ Yes (L2–L3, `DEP-005`); recommended at L1 | CI/CD, build agents, execution environments   | List of authorised registries, internal mirrors, fallback and caching policies. |
+| [Security Exception Management Policy](/sbd-toe/assets/policies/policy-gestao-excecoes)  | ✅ Yes       | When a CVE is accepted without an immediate patch     | Requirements for justifying exceptions, formal approval, periodic revalidation. |
+| [Automatic Dependency Update Policy](/sbd-toe/assets/policies/policy-atualizacao-automatica)      | ✅ Yes (L2–L3); recommended at L1 | All projects with dependencies managed by a *package manager* | Update frequency, use of automated tools, traceability of changes. |
 
 ---
 
@@ -72,9 +68,7 @@ Each organisational policy must contain, at a minimum:
 
 ## ✅ Final recommendations {#-recomendações-finais}
 
-- These policies must be **approved by the security and development areas**;
-- They must be **documented, disseminated and accessible** to all technical teams;
-- Their existence is an essential condition for guaranteeing **formal control of the dependency chain and the integrity of builds**;
-- Their application must be **automated** whenever possible, integrated into pipelines and release validations.
-
-> 📌 Examples of policy templates may be included in complementary `60-*.md` files in future versions.
+- These policies must be approved by the security and development areas;
+- They must be documented, communicated and accessible to all technical teams;
+- Without them, there is no formal control of the dependency chain or of build integrity;
+- Their application must be automated wherever possible, integrated into pipelines and release validations.

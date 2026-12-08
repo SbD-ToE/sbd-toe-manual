@@ -8,26 +8,26 @@ tags: [exemplos, boas práticas, iac, código seguro, repositórios]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/08-iac-infraestrutura/addon/05-exemplos-praticas-boas.md
-  source_sha256: c06f373263cab3c2f465040032d6391fa4fe39b7542b23e4c3720510e9e6d60c
-  source_commit: 4430e7c4ca4536589773f3f465bd05857a1e6c38
-  target_sha256: c1268f241613ae9df1249bedcb87d95ac71528e45cedf8c7769aea2c7cf8104a
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
+  source_sha256: 208f0a92549d7a4c8d8c6a1626b8ef2666c7964521411086784ba7c2e1f44ea2
+  source_commit: 171167c28dc2ffd12b4ddeb24a7e389c440c64c1
+  target_sha256: b4cc40efeb5a6a8d2e91ea371451e24e42bc03ca509abce5469311f3a02f946b
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, chapter_role, traceability, validation_evaluation]
   glossary_sha256: 9c7b5947e75e98242f407d95526ddbe46a8d217cdf459331467e6f932143bf1e
-  translated_at: 2026-09-26T09:45:04Z
-  stamped_at: 2026-09-26T18:34:35Z
+  translated_at: 2026-12-08T12:46:36Z
+  stamped_at: 2026-12-08T12:46:36Z
   reviewed_by: null
 ---
 
 # 🛠️ Examples of Secure Structure and Practices in IaC Projects
 
-## 🌟 Objective {#-objetivo}
+## 🎯 Objective {#-objetivo}
 
-Present **concrete, reusable and auditable examples** of how to structure and operate Infrastructure as Code (IaC) projects in a secure, coherent way aligned with the practices prescribed in this chapter.
+Present concrete, reusable and auditable examples of how to structure and operate Infrastructure as Code (IaC) projects in a secure, coherent way aligned with the practices prescribed in this chapter.
 
-This file is **illustrative and operational** in nature: it does not introduce new requirements, but demonstrates **how to apply the existing ones correctly**.
+This file is illustrative and operational in nature: it does not introduce new requirements and shows how to apply the existing ones correctly.
 
 ---
 
@@ -78,8 +78,8 @@ tags = {
 }
 ```
 
-* *Tags* are applied **by default** to all resources;
-* The absence of any mandatory *tag* must result in a **blocking failure** via OPA/Rego.
+* *Tags* are applied by default to all resources;
+* The absence of any mandatory *tag* must result in a blocking failure via OPA/Rego.
 
 ---
 
@@ -199,11 +199,11 @@ repos:
 
 | Applied example                 | Related requirements   |
 | -------------------------------- | ------------------------- |
-| Modular repository structure | IAC-002, IAC-005, REQ-004 |
-| Mandatory tagging              | IAC-002, IAC-008, REQ-006 |
-| Use of versioned modules       | IAC-004, REQ-007          |
-| CI workflow with scanners         | IAC-003, REQ-005, REQ-006 |
-| Pre-commit hooks                 | IAC-003, REQ-006          |
+| Modular repository structure | IAC-002, IAC-005          |
+| Mandatory tagging              | IAC-006, IAC-008          |
+| Use of versioned modules       | IAC-004                   |
+| CI workflow with scanners         | IAC-003                   |
+| Pre-commit hooks                 | IAC-003                   |
 
 ---
 
@@ -216,4 +216,4 @@ repos:
 
 ---
 
-> 🔗 These examples are aligned with the practices of **SSDF (PW.6)**, **SLSA (Build L2)** and **OWASP SAMM (AA2.1, CM1.1)**, serving as operational reference material for technical teams.
+> 🔗 These examples are aligned with the practices of SSDF (PW.6), SLSA (Build L2) and OWASP SAMM (*Implementation* function, *Secure Build* practice), serving as operational reference material for technical teams.

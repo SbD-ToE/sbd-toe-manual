@@ -7,27 +7,27 @@ tags: [rastreabilidade, cicd, execuções, deploy, logs, auditoria]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/07-cicd-seguro/addon/08-rastreabilidade-assinaturas.md
-  source_sha256: 78a5c652cf34d6dd554313278dd3986e38af8d8a0deb2cf32e831f59810b8404
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
-  target_sha256: 6b4df8afa4ed68fbe76c5994a8e39c4ce1dd65ad049228fca89774680162cee9
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
+  source_sha256: 132c3ffd5146790c5deb3b4a55a501b139cb4c89880b150bc12166703f25e07d
+  source_commit: 7e2b1ec9109dd2e63c0d02942af5d107d73504b1
+  target_sha256: 3db2567a35b78e4b7dfbf18cffceaa6e5da12aaa327cd2f28541429f39d973fa
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, practitioner_manual, provenance, risk_level, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 6ee61e3e3a42e54cc6f8da9c88bbfa29fc588f1fc0edbc912723270c31c5278b
-  translated_at: 2026-09-26T09:09:16Z
-  stamped_at: 2026-09-26T18:34:21Z
+  translated_at: 2026-12-08T12:46:24Z
+  stamped_at: 2026-12-08T12:46:24Z
   reviewed_by: null
 ---
 
 
 # Traceability of signatures and deploys
 
-Traceability is the ability to **prove what was done, by whom, with which artefacts and in what context**. In the context of CI/CD pipelines, this ability is essential to ensure accountability, support for audits and the possibility of safe rollback.
+Traceability is the ability to prove what was done, by whom, with which artefacts and in what context. In the context of CI/CD pipelines, this ability is essential to ensure accountability, support for audits and the possibility of safe rollback.
 
-This practice defines the mechanisms needed to ensure that **each critical execution, build, release or deploy is identifiable, verifiable and auditable at any time**.
+This practice defines the mechanisms needed to ensure that each critical execution, build, release or deploy is identifiable, verifiable and auditable at any time.
 
-> A CI/CD chain without traceability cannot be considered trustworthy.
+> A CI/CD chain without traceability is not trustworthy.
 
 ---
 
@@ -68,12 +68,12 @@ This practice defines the mechanisms needed to ensure that **each critical execu
 | Level | Mandatory records                                 | Enhanced requirements                                      |
 |-------|--------------------------------------------------------|-------------------------------------------------------------|
 | **L1** | Execution logs and build hash                      | -                                                           |
-| **L2** | Recording of pipeline, artefact and deploy               | Simple provenance; release signing                 |
+| **L2** | Recording of pipeline, artefact and deploy; release signing (Policy 17 §4.2) | Simple provenance                                        |
 | **L3** | Complete SLSA provenance; auditable deploy          | End-to-end chain; tamper-proof logs; periodic verification |
 
 ---
 
-## 📌 Practical examples {#-exemplos-práticos}
+## 📝 Practical examples {#-exemplos-práticos}
 
 - **GitHub Actions**  
   - Use of `github.run_id`, `github.sha`, `GITHUB_ACTOR` in artefacts and tags;  

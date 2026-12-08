@@ -7,23 +7,23 @@ tags: [cicd, pipelines, yaml, triggers, revisão, automação]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/07-cicd-seguro/addon/01-design-seguro-pipelines.md
-  source_sha256: 0765aa5c8fe05fd2b3371b65b7fd5825202906abd9ca3b59d5ad25c4f60c5197
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
-  target_sha256: 584db92257f63e2af2ecf596d9fb36a304964558b0ea6720a8f0845d4939c282
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
+  source_sha256: 2dd1b78878355352813b43fe662f45fcebb46e7bba4553c863341062be0788a6
+  source_commit: 7e2b1ec9109dd2e63c0d02942af5d107d73504b1
+  target_sha256: 232c561a1a0efcebaa180a9ede713b3524e25608bdf457ac69c38cb4be6a524f
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [framework_source_corpus, risk_level, traceability, validation_evaluation]
   glossary_sha256: 85f7842de51022e7f3ad114754bd482469d7ac6b0a99b7c89a9f2fb0471a0321
-  translated_at: 2026-09-26T09:09:12Z
-  stamped_at: 2026-09-26T18:34:15Z
+  translated_at: 2026-12-08T12:46:18Z
+  stamped_at: 2026-12-08T12:46:18Z
   reviewed_by: null
 ---
 
 
 # Secure pipeline design
 
-The secure design of CI/CD pipelines is a fundamental control to ensure that only **legitimate, authorised and traceable** changes are processed automatically. The pipeline must be treated as **sensitive infrastructure**, with the same security precautions that apply to source code, infrastructure scripts or privileged configurations.
+The secure design of CI/CD pipelines is a fundamental control to ensure that only legitimate, authorised and traceable changes are processed automatically. The pipeline must be treated as sensitive infrastructure, with the same security precautions that apply to source code, infrastructure scripts or privileged configurations.
 
 > The integrity of continuous delivery depends directly on the integrity of the pipelines themselves.
 
@@ -31,10 +31,10 @@ The secure design of CI/CD pipelines is a fundamental control to ensure that onl
 
 ## 🎯 Objectives {#-objetivos}
 
-- Ensure that **only authorised changes** trigger executions;
-- Ensure that the **execution flow is controlled and predictable**;
-- Protect against **malicious manipulation of the pipeline** (e.g. substitution of scripts, bypassing of stages);
-- Enable **traceability and independent review** of everything the pipeline does.
+- Ensure that only authorised changes trigger executions;
+- Ensure that the execution flow is controlled and predictable;
+- Protect against malicious manipulation of the pipeline (e.g. substitution of scripts, bypassing of stages);
+- Enable traceability and independent review of everything the pipeline does.
 
 ---
 
@@ -66,13 +66,13 @@ The secure design of CI/CD pipelines is a fundamental control to ensure that onl
 
 | Level | Mandatory requirements                         | Enhanced requirements                                 |
 |-------|--------------------------------------------------|--------------------------------------------------------|
-| **L1** | Versioned pipelines; controlled triggers      | -                                                      |
-| **L2** | Mandatory review; separate CI/CD             | Reusable templates; automated validation          |
-| **L3** | Security review; isolated pipelines        | Formal approval of changes to the pipeline             |
+| **L1** | Versioned pipelines; changes through a PR with review (`CIC-001`); controlled triggers | -                                                      |
+| **L2** | As L1; separate CI/CD                         | Reusable templates; automated validation          |
+| **L3** | Review with AppSec (Policy 15 §2); isolated pipelines | Formal approval of changes to the pipeline             |
 
 ---
 
-## 📌 Practical examples {#-exemplos-práticos}
+## 📝 Practical examples {#-exemplos-práticos}
 
 - **GitHub Actions**  
   - `required reviewers` for `.github/workflows`;

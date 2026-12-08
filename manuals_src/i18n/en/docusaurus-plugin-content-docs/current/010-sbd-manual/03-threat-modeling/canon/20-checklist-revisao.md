@@ -8,22 +8,22 @@ tags: [checklist, threat-modeling, validação, auditoria, rastreabilidade]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/03-threat-modeling/canon/20-checklist-revisao.md
-  source_sha256: 604fa5256daa2049db24c636f31a94fa869a580ea6f3f74aa6ee4b402f7c8669
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
-  target_sha256: 6267bf6d78b0b87ca3433b881106a952053b3fcc25272dda85ffb299056066ab
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
+  source_sha256: 6ea57ecef28a48d48499ac87ea1b52cf69047519c8e80614cb91d62ed8e37f5f
+  source_commit: 8c3c746919cddb4069cec0ea87e1ab0499ce16fa
+  target_sha256: 3da69e54a370219c4467b920eaab1311eec4116578dd16dcb0f13a88b3d7cabe
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, chapter_role, instrument, maturity, requirement_runtime, sbdtoe_sbd, threat, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 27953e85849dea2c3aa24ac31650e0833963f7ace68f68958556908745594aa9
-  translated_at: 2026-09-25T20:17:04Z
-  stamped_at: 2026-09-26T18:33:24Z
+  translated_at: 2026-12-08T12:45:28Z
+  stamped_at: 2026-12-08T12:45:28Z
   reviewed_by: null
 ---
 
 # Periodic Review Checklist - Threat Modelling
 
-This checklist applies to all applications with L2 or L3 criticality, or that involve sensitive flows, external exposures or relevant architecture changes.
+This checklist applies to all applications with L2 or L3 criticality, or that involve sensitive flows, external exposures or relevant architecture changes. At L1, when the application processes personal data, the question on LINDDUN applies, in its light form, over the personal-data flows (`THR-003`).
 
 It serves as a binary, auditable verification instrument of the **practical adoption of the prescriptions of Chapter 3 - Threat Modelling** (`THR-001` to `THR-008`), enabling:
 

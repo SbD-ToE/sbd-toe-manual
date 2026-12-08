@@ -7,16 +7,16 @@ sidebar_position: 3
 translation:
   source_locale: pt
   source_path: 002-cross-check-normativo/nis2/02-playbook.md
-  source_sha256: 34bf7dbf21994f3e01bc4241ea40aa26dbb235aeb903e9eb8d6a3d3ee3e7e83f
-  source_commit: 5c1e6ce0b18b152b962eda73d12db974f911df6e
+  source_sha256: 06b8a0f8872e2f0bd1763e6708a92665e394c55b5262e398726ae407c3aec46d
+  source_commit: 47b211d0a5ed1330b371511692bdd4c8a0803c12
   target_sha256: 0d277d1b6719fef5f7b6469724dd06764f25cd5481c4ab1818f7e887593095c4
-  engine: claude-fable-5-2
-  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, avaliacao, chapter_role, cycle_iteration, entity_type, eu_management_body, eu_startups, gap_family, lifecycle_phase, maturity, mcp_reading_programa, nis2_early_warning, nis2_significant_incident, piso_limiar, practitioner_manual, programme_line, requirement_runtime, risk_level, role_tech_lead, sbdtoe_sbd, slug_threat_modeling, validation_evaluation]
   glossary_sha256: 423e41a2c5ce34e44ebbfdc6855ce1cb1368a23fbd4f5c7cab8b3c5e45253913
-  translated_at: 2026-12-06T11:30:24Z
-  stamped_at: 2026-12-06T11:30:24Z
+  translated_at: 2026-12-08T12:44:11Z
+  stamped_at: 2026-12-08T12:44:11Z
   reviewed_by: null
 ---
 

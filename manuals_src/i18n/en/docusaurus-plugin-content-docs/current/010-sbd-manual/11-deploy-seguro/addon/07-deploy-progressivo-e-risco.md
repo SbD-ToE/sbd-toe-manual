@@ -6,23 +6,23 @@ tags: [tipo:anexo, grupo:execucao, tema:deploy-progressivo, risco, staging]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/11-deploy-seguro/addon/07-deploy-progressivo-e-risco.md
-  source_sha256: a968d52d14e41e0d9cfb4b8d867566128cbf0ffd87114623bb6cfc11c2814074
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
-  target_sha256: 11953b4d8692b5f82ab9dce8fb6cff67c6fd760040d2f7d232e6f18f79c9ea0b
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
-  glossary_keys: [avaliacao, chapter_role, lifecycle_phase, maturity, papel_suporte, validation_evaluation]
-  glossary_sha256: 2bee7ef8fc3888a0610c976206b7cbc90cfef451ab22c25b70d3e80f67947d6e
-  translated_at: 2026-09-26T11:00:50Z
-  stamped_at: 2026-09-26T18:35:28Z
+  source_sha256: 2632c30ef0d5769f5d5db715675aae4bdd51e00ef7f5929a4a2b7ca62b145c96
+  source_commit: fa24962dcc95222de19014372a11fc4d0a11beeb
+  target_sha256: 4789d005f8c96132d91976435191c780798cd43228738f405db80e9f69813eef
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
+  glossary_keys: [avaliacao, chapter_role, eu_startups, lifecycle_phase, maturity, papel_suporte, validation_evaluation]
+  glossary_sha256: 1709e7097c6a1557f3aa11f4d32f74bfb989642770a07e5d385e96d382db9a6a
+  translated_at: 2026-12-08T12:47:34Z
+  stamped_at: 2026-12-08T12:47:34Z
   reviewed_by: null
 ---
 
 
 # Progressive Deployment and Risk Assessment
 
-Progressive deployment is an essential practice for mitigating risks during the delivery of new software versions. It allows a **gradual and controlled exposure** of functionality, with the capacity to **measure impact, gather feedback and stop quickly** in case of error.
+Progressive deployment reduces risk in the delivery of new software versions. It exposes functionality in a gradual and controlled way, which makes it possible to measure impact, gather feedback and stop quickly in case of error.
 
 ---
 
@@ -39,7 +39,7 @@ Progressive deployment is an essential practice for mitigating risks during the 
 
 ## 🚨 Risk assessment in progressive releases {#-avaliação-de-risco-em-releases-progressivas}
 
-Before starting a progressive rollout, a **formal assessment of the release risk** must be carried out, based on:
+Before starting a progressive rollout, a formal assessment of the release risk must be carried out, based on:
 
 - Severity of the changes (breaking changes, new flows)
 - History of the component / team
@@ -47,7 +47,7 @@ Before starting a progressive rollout, a **formal assessment of the release risk
 - Maturity of the automated tests
 - Level of exposure and potential impact
 
-> 📊 High-risk releases must **start in canary + gated environments**.
+High-risk releases must start in canary environments with a gate.
 
 ---
 
@@ -93,5 +93,3 @@ Before starting a progressive rollout, a **formal assessment of the release risk
 - [ ] Is there documentation of the initial scope and the promotion criteria?
 - [ ] Are the toggles visible and controlled by an owner?
 - [ ] Are the responsible teams identified for each stage?
-
-> 🌟 A good rollout is a technical + organisational process, not just a configuration in the pipeline.

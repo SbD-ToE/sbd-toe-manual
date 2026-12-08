@@ -7,33 +7,33 @@ tags: [exceções, visibilidade, cicd, governação, auditoria, segurança]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/07-cicd-seguro/addon/11-case-study-inception-apply-sbd-to-cicd.md
-  source_sha256: 978bb4027a5f2c24b544eecf6b2dddfbad2255b290b294bcc22a103c521ee0e4
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
-  target_sha256: 55172fc30264a17f897904cda8c931b527eb8559e2d204bb73ea1d9a3904db5e
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
-  glossary_keys: [avaliacao, chapter_role, cycle_iteration, framework_source_corpus, lifecycle_phase, maturity, practitioner_manual, provenance, sbdtoe_sbd, traceability, transversal, validation_evaluation]
-  glossary_sha256: a95c72507582e7f664b9607870b85d1a05168812242f9e84b298563f068a2adf
-  translated_at: 2026-09-26T09:09:18Z
-  stamped_at: 2026-09-26T18:34:23Z
+  source_sha256: f828d299e3ecca6832e78443bebd751fbd151fc3d447e1805886a98b5efb46b7
+  source_commit: 7e2b1ec9109dd2e63c0d02942af5d107d73504b1
+  target_sha256: 536dea58fb3651515626f81762227162cb8ba427bfd0f878d5d4a5cf33c392c2
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
+  glossary_keys: [avaliacao, chapter_role, cycle_iteration, lifecycle_phase, maturity, practitioner_manual, provenance, sbdtoe_sbd, traceability, transversal, validation_evaluation]
+  glossary_sha256: da55752be81a5118c7cadac798fe0ec62dc0d93e580d263056c19be6f26328d2
+  translated_at: 2026-12-08T12:46:27Z
+  stamped_at: 2026-12-08T12:46:27Z
   reviewed_by: null
 ---
 
 
 # Case Study - Applying SbD-ToE to the CI/CD Pipeline Itself
 
-This case study describes the cross-cutting and rigorous application of the **Security by Design - Theory of Everything (SbD-ToE)** manual to an organisation's **own CI/CD pipeline system**. 
+This case study describes the cross-cutting application of the Security by Design - Theory of Everything (SbD-ToE) manual to an organisation's own CI/CD pipeline system. 
 
-> The objective was to treat the pipelines as **critical assets (level L3)**, with a lifecycle, risks and controls comparable to those of any sensitive software product.
+> The objective was to treat the pipelines as critical assets (level L3), with a lifecycle, risks and controls comparable to those of any sensitive software product.
 
-The approach followed all the lifecycle phases described in the manual - from risk to operation - with validations, traceability and automation as central pillars.
+The approach followed all the lifecycle phases described in the manual - from risk to operation - with validations, traceability and automation.
 
 ---
 
 ## 🧭 Context and decision {#-contexto-e-decisão}
 
-The organisation operates multiple applications in regulated environments. Following an assessment based on Chapter 01 - Risk Management, it was identified that:
+The organisation operates multiple applications in regulated environments. Following an assessment based on Chapter 01 - Application Criticality Classification, it was identified that:
 
 - The CI/CD pipeline has privileged access to code, artefacts, secrets and infrastructure;
 - It is the entry point for the whole software lifecycle;
@@ -74,7 +74,7 @@ Applying Ch. 06:
 
 - All pipeline code is versioned, with mandatory review;
 - Linters and scanners analyse `.yaml`, embedded scripts and reused modules;
-- Tasks, Actions and extensions are included in an **SBOM of its own**, with continuous validation (Ch. 05);
+- Tasks, Actions and extensions are included in an SBOM of its own, with continuous validation (Ch. 05);
 - Specific non-functional requirements were defined, e.g. `CI-CD-004`, `CI-CD-006`, `EX-REQ-014`, `EX-REQ-024` — illustrative identifiers; they do not correspond to the Requirements Catalogue of Ch. 02.
 
 ---
@@ -127,13 +127,4 @@ Based on Ch. 10:
 
 ## ✅ Conclusion {#-conclusão}
 
-This case demonstrates the **cross-cutting and coherent application of the SbD-ToE manual to a critical CI/CD system**. 
-
-> Treating the pipeline as a software product, with L3 risk, made it possible to:
-> - Drastically reduce supply chain risks;
-> - Gain end-to-end visibility and traceability;
-> - Automate security decisions across the development and operations lifecycle.
-
-The approach is scalable and replicable in other organisations.
-
-> 💡 **This is a complete example of the application of SbD-ToE as an operational framework.**
+The case applies SbD-ToE, in a cross-cutting way, to a critical CI/CD system. Treating the pipeline as a software product with L3 risk made it possible to reduce supply chain risks, gain end-to-end visibility and traceability, and automate security decisions in the development and operations lifecycle.

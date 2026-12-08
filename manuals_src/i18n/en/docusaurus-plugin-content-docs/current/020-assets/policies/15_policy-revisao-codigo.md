@@ -8,16 +8,16 @@ sidebar_position: 15
 translation:
   source_locale: pt
   source_path: 020-assets/policies/15_policy-revisao-codigo.md
-  source_sha256: 9cfd3d43ebdd0e896c5a5555715a7c574751489a9e542628a181c0b5b67cc5e9
-  source_commit: 81ac233344eb044723fc8f3b84dd0c47b4b3028e
-  target_sha256: 0858c709a8b4760195d9c0cc0dab55f53fe8d36314bd139bd13f0799cc757dc2
+  source_sha256: c0d104bedec360f4fc6d3d29b1fcc29cda7e8d125d3207dd1e2e34bd8c0b899e
+  source_commit: 76b41b458ff18814915b56b482c37af2ae6465b7
+  target_sha256: dbe97384d0a04b199b167691ee8ad56b579021de6e781d840e22544ef9e1e7d6
   engine: claude-opus-5-5
-  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, discipline, provenance, role_tech_lead, sbdtoe_sbd, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 1242300918c450ee45119d249cdb72a718ed02c0fb103efc0f0427408fc75e6a
-  translated_at: 2026-12-07T13:20:46Z
-  stamped_at: 2026-12-07T13:20:46Z
+  translated_at: 2026-12-08T12:48:53Z
+  stamped_at: 2026-12-08T12:48:53Z
   reviewed_by: null
 ---
 
@@ -34,7 +34,7 @@ The objective of this policy is to ensure that:
 - Every relevant PR is reviewed by at least one reviewer with adequate technical competence
 - The review includes security verification based on a standardised checklist
 - Approval is recorded in a traceable and auditable way
-- Human review is complemented - not replaced - by automated analysis
+- Human review is complemented by automated analysis, which does not replace it
 
 ---
 
@@ -48,10 +48,10 @@ The objective of this policy is to ensure that:
 | Security configuration (CORS, headers, TLS) | Mandatory | Mandatory + AppSec | Mandatory + AppSec |
 | IaC with a security impact | Recommended | Mandatory + DevOps | Mandatory + DevOps + AppSec |
 | New external integration | Recommended | Mandatory | Mandatory + AppSec |
-| Change to the CI/CD pipeline | Recommended | Mandatory | Mandatory + AppSec |
+| Change to the CI/CD pipeline | Mandatory (PR with 1 reviewer, `CIC-001`) | Mandatory | Mandatory + AppSec |
 | **Prompts, *skill files*, *agent files* and *rules*** (the assistants' instruction, *skill* and agent files; for example, `.claude/skills/*`, `.claude/agents/*`, `.cursorrules`, `.github/copilot-instructions.md`, `AGENTS.md`) | Recommended | Mandatory | Mandatory + AppSec |
 | **Change to the `tools_allowlist` or *scopes* of an AI agent** | Mandatory + AppSec | Mandatory + AppSec | Mandatory + AppSec + GRC |
-| **AI agent mandate** (Policy 38) | Tech Lead approval | Tech Lead + AppSec approval | Tech Lead + AppSec + GRC approval; A4 with `CISO` |
+| **AI agent mandate** (Policy 38) | Approval according to the autonomy level ([Policy 38 §5.3](/sbd-toe/assets/policies/policy-mandates-agentes#53-aprovação)) | Same | Same; A4 with `CISO` |
 
 This table and the following sections describe AP1 appetite, the default level, in which each change is reviewed by the reviewers in the table. The sensitive classes always stay under this rule and are defined in a single place, the [automation annex](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis). From this table, the following fall within them:
 - authentication, authorisation and sessions;
@@ -63,7 +63,7 @@ This table and the following sections describe AP1 appetite, the default level, 
 
 Business logic does not fall within them. When the application has declared AP2 or AP3 appetite for it, with the required preparation, the review of each PR is done as the annex says: a human reviews the sample and the exceptions (AP2), or independent verification decides with approved criteria and a human reviews the sample afterwards (AP3). The prohibition of self-review (§5.2) remains: whoever writes never verifies, whether a person or an agent.
 
-> 📌 **On prompts and *skill files* as code.** These artefacts decide what the assistant knows, which *tools* it can invoke and how it interacts with the organisation. They are treated with the same review discipline that applies to code — including *secret scanning* and heightened attention to changes to `tools_allowlist`/*scopes*. See the operational detail in [Ch. 06 — Prompts as code](/sbd-toe/sbd-manual/desenvolvimento-seguro/addon/genia-e-seguranca#prompts-como-codigo) and in [Policy 38 — AI Agent Mandates](./policy-mandates-agentes).
+> **On prompts and *skill files* as code.** These artefacts decide what the assistant knows, which *tools* it can invoke and how it interacts with the organisation. They are reviewed with the same discipline that applies to code, including *secret scanning* and heightened attention to changes to `tools_allowlist`/*scopes*. See the operational detail in [Ch. 06 — Prompts as code](/sbd-toe/sbd-manual/desenvolvimento-seguro/addon/genia-e-seguranca#prompts-como-codigo) and in [Policy 38 — AI Agent Mandates](./policy-mandates-agentes).
 
 ---
 
@@ -73,7 +73,7 @@ Each PR must be assessed against the following control points. The checklist mus
 
 ### 3.1 Authentication and authorisation {#31-autenticação-e-autorização}
 - [ ] Endpoints protected with authentication appropriate to the context
-- [ ] Authorisation logic verified - not just authentication
+- [ ] Authorisation logic verified, in addition to authentication
 - [ ] No horizontal or vertical privilege escalation
 - [ ] Tokens, sessions or credentials not exposed in logs or responses
 
@@ -89,7 +89,7 @@ Each PR must be assessed against the following control points. The checklist mus
 
 ### 3.4 Dependencies and imports {#34-dependências-e-imports}
 - [ ] New dependencies approved in accordance with the Dependency Management Policy
-- [ ] Library imports validated - no copying of external code without provenance
+- [ ] Library imports validated, with no copying of external code of unknown provenance
 
 ### 3.5 Error handling and logging {#35-tratamento-de-erros-e-logging}
 - [ ] Errors handled without exposing technical information to the user (stack traces, paths, versions)
@@ -104,7 +104,7 @@ Each PR must be assessed against the following control points. The checklist mus
 ### 3.7 Patterns and anti-patterns {#37-padrões-e-anti-patterns}
 - [ ] No dangerous patterns detected by SAST/linters
 - [ ] No unjustified inline suppressions (`# noqa`, `// nosec`, `// nolint`)
-- [ ] Concurrency or shared-state logic without obvious race conditions
+- [ ] Concurrency or shared-state logic without evident race conditions
 
 ---
 
@@ -118,7 +118,7 @@ A PR may only be approved and merged when:
 - [ ] No reviewer has approved their own code (self-approval prohibited)
 
 :::warning
-Approval of a PR is not confirmation that the code is free of vulnerabilities - it is confirmation that it has been subjected to competent and systematic review. Responsibility for security is shared between the author and the reviewers.
+Approval of a PR confirms that the code has been subjected to competent and systematic review; it does not guarantee that the code is free of vulnerabilities. Responsibility for security is shared between the author and the reviewers.
 :::
 
 ---
@@ -145,7 +145,7 @@ At L3, reviewer rotation is recommended to avoid systematic blind spots. The sam
 
 ## 6. Integration with automated tools {#6-integração-com-ferramentas-automáticas}
 
-Human review complements - it does not replace - automated analysis. The pipeline must run the following automated checks before or during the PR:
+Human review and automated analysis complement each other. The pipeline must run the following automated checks before or during the PR:
 
 | Verification | When it runs | Blocks the merge? |
 |---|---|---|
@@ -195,7 +195,7 @@ Recurring vulnerability patterns identified in PRs must be reported to the AppSe
 
 ## 10. Review and audit of this policy {#10-revisão-e-auditoria-desta-política}
 
-This policy must be **reviewed annually** or after any of the following events:
+This policy must be reviewed annually or after any of the following events:
 
 - Vulnerability introduced into production that should have been detected in code review
 - Change to the development guidelines that introduces new checklist items
@@ -212,5 +212,5 @@ This policy must be **reviewed annually** or after any of the following events:
 | Secure CI/CD Policy (`17_policy-cicd-seguro.md`) | Integration of SAST/linters into the PR pipeline |
 | OWASP Code Review Guide | Reference for secure code review good practices |
 | CWE Top 25 | Implementation weaknesses to check in review |
-| NIST SP 800-218 (SSDF) PW.2 | Review the software design to address security requirements |
+| NIST SP 800-218 (SSDF) PW.7 | Review and/or analyse human-readable code to identify vulnerabilities and verify compliance with security requirements |
 | SAFECode Fundamental Practices | Peer code review as a fundamental security practice |

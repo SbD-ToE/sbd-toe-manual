@@ -8,16 +8,16 @@ sidebar_position: 7
 translation:
   source_locale: pt
   source_path: 020-assets/policies/07_policy-requisitos-seguranca.md
-  source_sha256: b371665d6512c151f72ffe640386bf5f982813429af39e3088f2768f1a06529f
-  source_commit: 32978973a6e4e01d6abcfe36fb0e33a8192cb20d
-  target_sha256: 51560c5ee9e1e93ab082723fb4e2b5fe043495a2480d2ae397ebb87ae9e0a489
+  source_sha256: eaadc976c32514fb83728ebc7b0f698982bb8a52067213a5602f9ac70eefc169
+  source_commit: 76b41b458ff18814915b56b482c37af2ae6465b7
+  target_sha256: 45e65212368f5af751de7599fd48103fa295125c17dba2df2513c87c1c0e785d
   engine: claude-opus-5-5
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, cycle_iteration, eu_startups, gap_family, lifecycle_phase, mapping, requirement_runtime, risk_level, role_tech_lead, sbdtoe_sbd, traceability, validation_evaluation]
   glossary_sha256: e4219dcb2318ea65d9efb4015721052fea5e12551c2287d96f1be46cc6cfa02d
-  translated_at: 2026-09-27T15:08:13Z
-  stamped_at: 2026-09-27T15:08:13Z
+  translated_at: 2026-12-08T12:48:43Z
+  stamped_at: 2026-12-08T12:48:43Z
   reviewed_by: null
 ---
 
@@ -27,7 +27,7 @@ translation:
 
 This policy defines how **security requirements** must be selected, documented, traced, validated and maintained throughout the entire lifecycle of each application developed or operated by the organisation.
 
-Including security requirements in the development process is not optional - it is the foundation that ensures security is considered by design rather than corrected after the fact. Without formal requirements, the team develops without explicit security criteria, which makes validation impossible and compliance undemonstrable.
+Security requirements are a mandatory part of the development process, so that security is addressed from design onwards. Without formal requirements, the team develops without explicit security criteria, which makes validation impossible and compliance undemonstrable.
 
 ---
 
@@ -62,13 +62,13 @@ At the start of each project (or when an existing application is brought into th
 
 ## 4. Proportional selection of requirements {#4-seleção-proporcional-de-requisitos}
 
-The selection of requirements must be **proportional to the risk level** of the application:
+The selection of requirements must be proportional to the risk level of the application:
 
 | Practice | L1 | L2 | L3 |
 |---|---|---|---|
 | Essential subset of the catalogue | Mandatory | - | - |
 | Full catalogue applicable to the level | - | Mandatory | Mandatory |
-| Domain-specific requirements (auth, logging, API, etc.) | Recommended | Mandatory | Mandatory |
+| Domain-specific requirements (auth, logging, API, etc.) | Mandatory for the ✔ L1 requirements in the catalogue | Mandatory | Mandatory |
 | Independent review of the selection | Not applicable | Recommended | Mandatory |
 | Bidirectional traceability requirement → code | Recommended | Mandatory | Mandatory |
 
@@ -95,13 +95,15 @@ Security requirements must be applied at the following points of the SDLC:
 Security requirements in the backlog must be identified with a traceable taxonomy. The reference format is:
 
 ```
-SEC-Lx-Tyy-ZZZ
+SEC-Lx-DOMINIO-CODIGO
 ```
 
 Where:
-- `Lx` - criticality level (L1, L2, L3)
-- `Tyy` - domain category (e.g. AUT, LOG, VAL, API, CFG, ENC, INT...)
-- `ZZZ` - sequential number of the requirement
+- `Lx`: criticality level (L1, L2, L3)
+- `DOMINIO`: domain prefix in the catalogue (AUT, ACC, LOG, SES, VAL, FIL, ERR, CFG, ENC, PRI, API, INT, REQ, DST, IDE)
+- `CODIGO`: abbreviated semantic code of the requirement (e.g. `SEC-L2-AUT-MFA`)
+
+Each canonical requirement has a single code, and the correspondence between the catalogue ID and the tag is that of the [Ch. 02 traceability taxonomy](/sbd-toe/sbd-manual/requisitos-seguranca/addon/taxonomia-rastreabilidade).
 
 Automatic validation of the presence of `SEC-Lx-*` tags in relevant PRs must be configured in the CI/CD pipeline at L2 and L3.
 
@@ -109,7 +111,7 @@ Automatic validation of the presence of `SEC-Lx-*` tags in relevant PRs must be 
 
 ## 7. Validation criteria {#7-critérios-de-validação}
 
-Each selected requirement must have **explicit and verifiable acceptance criteria**, defined before development begins:
+Each selected requirement must have explicit and verifiable acceptance criteria, defined before development begins:
 
 - [ ] Formal acceptance criteria defined in the card or requirement document
 - [ ] Alignment with the project requirements catalogue
@@ -122,7 +124,7 @@ Requirements without defined validation criteria must not be considered implemen
 
 ## 8. Review upon relevant change {#8-revisão-por-alteração-relevante}
 
-The applicable requirements must be reviewed whenever one of the following changes occurs:
+At L2 and L3, the applicable requirements must be reviewed whenever one of the following changes occurs; at L1, the review takes place on request (see §10):
 
 | Trigger | Action |
 |---|---|
@@ -139,7 +141,7 @@ The review must be documented with reference to the trigger, the updated require
 
 ## 9. Management of exceptions to requirements {#9-gestão-de-exceções-a-requisitos}
 
-When a requirement mandatory for the level cannot be implemented, the process defined in the **Security Exception Management Policy** (`05_policy-gestao-excecoes`) applies:
+When a requirement mandatory for the level cannot be implemented, the process defined in the Security Exception Management Policy (`05_policy-gestao-excecoes`) applies:
 
 - Mandatory technical justification
 - Compensating mitigation defined
@@ -156,7 +158,7 @@ When a requirement mandatory for the level cannot be implemented, the process de
 | Project catalogue created and versioned | Mandatory | Mandatory | Mandatory |
 | `SEC-Lx-*` tags in the backlog | Mandatory | Mandatory | Mandatory |
 | Validation criteria per requirement | Mandatory | Mandatory | Mandatory |
-| Automatic validation of tags in the pipeline | Not applicable | Recommended | Mandatory |
+| Automatic validation of tags in the pipeline | Not applicable | Mandatory | Mandatory |
 | Independent review of the selection | Not applicable | Recommended | Mandatory |
 | Exportable traceability report | Optional | Recommended | Mandatory |
 | Reassessment upon relevant change | On request | Mandatory | Mandatory |
@@ -191,7 +193,7 @@ When a requirement mandatory for the level cannot be implemented, the process de
 
 ## 13. Review and audit of this policy {#13-revisão-e-auditoria-desta-política}
 
-This policy must be **reviewed annually** or after any of the following events:
+This policy must be reviewed annually or after any of the following events:
 
 - Update of the SbD-ToE Ch. 02 baseline catalogue
 - Incident revealing a gap in the requirements selection or validation process

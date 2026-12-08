@@ -7,16 +7,16 @@ tags: [kri, executivo, ciso, board, dashboard, risco, governacao]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/14-governanca-contratacao/kpis-kri-executivo.md
-  source_sha256: b9e29652f0ebd4eacb994720af0a4d3bf610be8505364db592d1b8794b032410
-  source_commit: 232525e0dcc4d471dd8fd05dbda57c4dc55449f2
-  target_sha256: 645c8affcb9ae88ce9461671da42602756a91b94815e4e584241712ad0c4b08c
+  source_sha256: 4931509f7145e3b68fe3123318c9581f9fd866e4fb56fcd26fbeb2521e524569
+  source_commit: 55bf92594d7de870c826a6afceefa34e7cfd6074
+  target_sha256: 1e897ceab06baf903370e146347364397e14f579f3f3f2226b320bd42ee17adc
   engine: claude-opus-5-5
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: 740bf440657434f2680e8b3e2e5b7f069a9b07bceba4d9fc3fab698ab88c4a2f
-  glossary_keys: [alcada, avaliacao, chapter_role, cycle_iteration, mcp_reading_programa, papel_suporte, programme_line, risk_level, sbdtoe_sbd, validation_evaluation]
-  glossary_sha256: 1373fc8c0608265b333d70ac68786a865da562a6d991b47855c3616e84b703bd
-  translated_at: 2026-09-27T07:30:10Z
-  stamped_at: 2026-09-27T07:30:10Z
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
+  glossary_keys: [alcada, avaliacao, chapter_role, cycle_iteration, mcp_reading_programa, papel_suporte, practitioner_manual, programme_line, risk_level, sbdtoe_sbd, validation_evaluation]
+  glossary_sha256: 45fb165bf7046045e9dba99ae41c782d3d128047fb934c756adb7bbcaf80914d
+  translated_at: 2026-12-08T12:48:34Z
+  stamped_at: 2026-12-08T12:48:34Z
   reviewed_by: null
 ---
 
@@ -28,7 +28,7 @@ translation:
 
 The SbD-ToE programme produces dozens of detailed technical indicators - one per domain, per chapter, per type of control. That detail is necessary for the operational teams, but it is not the right reading for senior management or the board.
 
-This document presents **eight risk indicators** that answer the questions management needs to see answered: does the organisation know what it has? are the critical applications protected? if something goes wrong, can we detect and react in time?
+This document presents eight risk indicators that answer the questions management needs to see answered: does the organisation know what it has? are the critical applications protected? if something goes wrong, does the organisation detect it and react in time?
 
 The eight indicators are a **curated subset** of the technical indicators - they create no new measurement, they synthesise what the domains already measure.
 
@@ -48,6 +48,8 @@ The eight indicators are a **curated subset** of the technical indicators - they
 | 6 | How long does it take to react after detecting the incident? | ≤ 8h | ≤ 4h | ≤ 1h | Monthly |
 | 7 | Do the teams have up-to-date security training? | ≥ 80% | ≥ 90% | 100% | Quarterly |
 | 8 | Have the critical applications been tested by an independent entity? | - | ≥ 80% | 100% | Half-yearly |
+
+The targets are the Manual's choice, derived from the technical indicators of each chapter; an applicable regime may require more demanding values.
 
 ---
 
@@ -69,7 +71,7 @@ For the time indicators (5 and 6): amber = up to twice the target; red = above t
 
 ### 1 - Portfolio inventory and classification {#1---inventário-e-classificação-do-portfólio}
 
-**The question:** do we know how many applications we have and the risk level of each one?
+**The question:** does the organisation know how many applications it has and the risk level of each one?
 
 Without a complete inventory with assigned risk levels, all the other indicators lose validity - there is no reliable denominator for calculating percentages, nor any way of knowing whether the right controls are in the right places. This is the base indicator of the whole programme.
 
@@ -97,9 +99,9 @@ Without an identified owner, there is no escalation point when something goes wr
 
 ### 3 - Exposure to critical flaws in production {#3---exposição-a-falhas-críticas-em-produção}
 
-**The question:** how many of our applications in production have known serious security flaws that have not yet been fixed?
+**The question:** how many of the organisation's applications in production have known serious security flaws that have not yet been fixed?
 
-Known critical flaws - publicly identified, with a published vulnerability database - are the most exploited vector in attacks. An application with an unfixed critical flaw is operating with an open door whose address is public. This indicator aggregates exposure across two vectors: the software libraries and components the applications use, and the operating system and runtime images on which they run.
+Known critical flaws - publicly identified, with a published vulnerability database - are a known attack vector, because any attacker can consult the same databases. An application with an unfixed critical flaw is operating with an open door whose address is public. This indicator aggregates exposure across two vectors: the software libraries and components the applications use, and the operating system and runtime images on which they run.
 
 **Target:** L1 ≥ 70%, L2 ≥ 90%, L3 = 100% of applications without unmitigated critical flaws. Formal documented exceptions with technical compensation are admissible - flaws without any record of treatment are not.
 
@@ -128,7 +130,7 @@ Two controls whose only acceptable value is zero - not "few", not "being resolve
 
 ### 5 - Detection speed {#5---velocidade-de-detecção}
 
-**The question:** when an incident or attack occurs, how much time passes before we know?
+**The question:** when an incident or attack occurs, how much time passes before the organisation knows?
 
 The time that elapses between an attack and its detection determines the size of the damage. An attack detected in minutes can be contained; an attack that goes unseen for weeks can compromise the entire infrastructure. This indicator measures the effectiveness of the monitoring and alerting systems - not the number of alerts, but the speed with which real events are flagged.
 
@@ -146,7 +148,7 @@ The time that elapses between an attack and its detection determines the size of
 
 Detecting an incident does not solve the problem - it is the response that limits the damage. This indicator measures the time between the alert and the first concrete containment action: isolation of systems, blocking of access, activation of a response plan. Detecting quickly and reacting late is as dangerous as not detecting.
 
-**Target:** L1 ≤ 48 hours, L2 ≤ 4 hours, L3 ≤ 1 hour - for high or critical severity events.
+**Target:** L1 ≤ 8 hours, L2 ≤ 4 hours, L3 ≤ 1 hour - for high or critical severity events.
 
 **Reading together with indicator 5:** high detection speed with low response speed points to a lack of operational capability or of response processes; the problem is not the monitoring technology, it is the incident response organisation.
 
@@ -158,7 +160,7 @@ Detecting an incident does not solve the problem - it is the response that limit
 
 **The question:** do the people who develop and operate the systems have up-to-date security knowledge?
 
-Most security incidents originate in human error - a wrong configuration, an insecure code pattern, a decision taken without knowledge of its implications. Security training is the lowest-cost, highest-impact investment in reducing this risk. "Up to date" means carried out or renewed in the last year - training from three years ago does not cover current threats.
+Many security incidents originate in human error - a wrong configuration, an insecure code pattern, a decision taken without knowledge of its implications. Security training is one of the ways of reducing this risk. "Up to date" means carried out or renewed in the last year - training from three years ago does not cover current threats.
 
 **Target:** L1 ≥ 80%, L2 ≥ 90%, L3 = 100% of teams with up-to-date training.
 

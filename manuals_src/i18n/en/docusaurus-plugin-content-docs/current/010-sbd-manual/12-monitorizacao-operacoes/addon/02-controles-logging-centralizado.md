@@ -7,23 +7,23 @@ tags: [logging, estruturação, centralização, ECS, transporte seguro]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/12-monitorizacao-operacoes/addon/02-controles-logging-centralizado.md
-  source_sha256: 445323bea13bbfe86cc82a7534672ff263dc966caea19c89bde5e21162980423
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
-  target_sha256: f02b605ec3f3a3497d70be3eaee21b46e241de908b0fd2d377974f8f44eb46b8
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
-  glossary_keys: [audit_trail, requirement_runtime, traceability, verificacao_check, verification_taxonomy]
-  glossary_sha256: 2d49f37fb1102de54798232d2e5a00f559c026bdd423f5683fe4f157472764f4
-  translated_at: 2026-09-26T11:17:26Z
-  stamped_at: 2026-09-26T18:35:39Z
+  source_sha256: c7714f9d975032dce93d72669e8225be0d5083246a06ade786b14b31231a17e2
+  source_commit: a644d0dbb11adb8e90a49f47e65c4ed87267e9c6
+  target_sha256: e590a5cf32d203836e141e271747fc4256b5c1690fb99854a76c08a0776e76d4
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
+  glossary_keys: [audit_trail, traceability, verificacao_check, verification_taxonomy]
+  glossary_sha256: 31737f770dfe70b2e3d0698ea4ebf05f407eaac1206ae7332018d3ded92500cb
+  translated_at: 2026-12-08T12:47:43Z
+  stamped_at: 2026-12-08T12:47:43Z
   reviewed_by: null
 ---
 
 
 # Structured and Centralised Logging
 
-## 🌟 Objective {#-objetivo}
+## Objective {#-objetivo}
 
 Ensure that all applications record events in a structured, secure, traceable and auditable manner, enabling anomaly detection, correlation between systems and support for incident response.
 
@@ -79,7 +79,7 @@ Adopt a convention such as the Elastic Common Schema (ECS) or an in-house JSON-b
 | **Signature or hash**            | Integrity verification per batch or file                  |
 | **Function isolation**          | Logging separated from the application (e.g. forwarder, sidecar, service)  |
 
-> ⚠️ Local-only logs are acceptable only for L1 applications - with periodic collection and documented justification.
+> ⚠️ Local-only logs do not satisfy `OPS-001` at any level: even at L1, logs persist outside the instance (for example, through periodic shipping to central storage), and retention follows [Policy 29 §7](/sbd-toe/assets/policies/policy-logging-estruturado#7-retenção-de-logs).
 
 ---
 
@@ -113,8 +113,4 @@ Structured logging serves as the **basis for the detection mechanisms** defined 
 |--------------------------------|----------------------------------------------|
 | `03-alertas-eventos-criticos.md` | Generation of alerts from events      |
 | `06-correlacao-anomalias.md`    | Correlation between events for detection       |
-| `08-matriz-controles-por-risco.md` | Logging requirements per level L1–L3     |
-
----
-
-> 🔐 A well-structured and centralised logging system is a prior requirement for effective detection, incident response, and compliance with frameworks such as SSDF, SLSA, ISO 27001.
+| `00-catalogo-requisitos.md` | Logging requirements per level L1–L3 (`OPS-001`, `OPS-003`, `OPS-004`)     |

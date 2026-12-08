@@ -7,25 +7,25 @@ sidebar_position: 30
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/11-deploy-seguro/recomendacoes-avancadas.md
-  source_sha256: 64a263ac029bdea2c940090b8c4ba7f9f34eb7c6458b32f1b61c337915c7df41
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
-  target_sha256: c93c72a2fb5a9aa5491becb8a02a993f691bc12f3e8da82c5f29fdb5271cbd5e
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
+  source_sha256: 07031f19c890da91460c2e60df892042e457e050b0cef479f63af9b28a87e2d8
+  source_commit: fa24962dcc95222de19014372a11fc4d0a11beeb
+  target_sha256: 945fe2bf7cf4b8512269310ba159fd18fe160d6624694281751b23f2e68efc39
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [chapter_role, cycle_iteration, maturity, provenance, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 1697342abc868ef456837d2f93b12f37484c318b593f69c008e8feb9599179ab
-  translated_at: 2026-09-26T11:00:58Z
-  stamped_at: 2026-09-26T18:35:36Z
+  translated_at: 2026-12-08T12:47:41Z
+  stamped_at: 2026-12-08T12:47:41Z
   reviewed_by: null
 ---
 
 
 # Advanced Recommendations for Secure Deployment
 
-This document complements the base practices of Chapter 11 - Secure Deployment with **technical and organisational recommendations for contexts of greater maturity**, increasing the resilience, traceability and auditability of deliveries to production.
+This document complements the base practices of Chapter 11 - Secure Deployment with technical and organisational recommendations for contexts of greater maturity, which increase the resilience, traceability and auditability of deliveries to production.
 
-The practices described here are not mandatory, but **highly recommended for applications classified as L3 or in regulated environments**.
+The practices described here are optional and recommended above all for applications classified as L3 or in regulated environments.
 
 ---
 
@@ -92,7 +92,7 @@ The practices described here are not mandatory, but **highly recommended for app
 ## 12. Secure Configuration Management in Deployment {#12-gestão-de-configuração-segura-no-deploy}
 
 - Validation of the integrity of `secrets`, feature toggles and `config maps`;
-- Policy enforcement via OPA/Rego or Kyverno;
+- Policy enforcement through *policy-as-code* in the cluster or in the pipeline;
 - Approval of sensitive changes via controlled PRs.
 
 ## 13. Automatic Lockdown after Critical Deployment {#13-lockdown-automático-após-deploy-crítico}
@@ -106,12 +106,10 @@ The practices described here are not mandatory, but **highly recommended for app
 
 ## ✅ Conclusion {#-conclusão}
 
-These advanced practices extend the chapter's base model, covering scenarios of **high operational demand**, including:
+These advanced practices extend the chapter's base model to scenarios of high operational demand, including:
 
 - Management of old artefacts and expiry of validations;
 - Security and traceability of configuration in real time;
 - Lockdown and proactive containment of risk in production.
 
-> 📌 Their application is especially relevant in contexts of **high availability, high reputational impact or regulatory requirements**.
-
-> 💡 Deployment maturity does not depend only on the tool used, but **on the ability to take secure, justified and auditable decisions about what goes into production.**
+Their application is especially relevant in contexts of high availability, high reputational impact or regulatory requirements.

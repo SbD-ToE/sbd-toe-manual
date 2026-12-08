@@ -8,16 +8,16 @@ sidebar_position: 10
 translation:
   source_locale: pt
   source_path: 020-assets/policies/10_policy-dependencias.md
-  source_sha256: dc5c6c1bad3d15ef0995f7fbaa4c2416fe14668979dbe90945b3405e24c93ba6
-  source_commit: 81ac233344eb044723fc8f3b84dd0c47b4b3028e
-  target_sha256: 7ab38b6fa424315f42a383642bf2472b44305f3327964e993f4f20ddb2ab624c
+  source_sha256: debe48b7deba046910cf553eb517c1b395a8c932849294f4001daaebbde1213b
+  source_commit: e3f4c09a936478942dae5016870d3b556dbde0b4
+  target_sha256: 2ceeba0b4faa51e5b9362ee4cd4be2496cfb7d3e6b8b1d3dc03095fa4240c014
   engine: claude-opus-5-5
-  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [ai_service_vendor, framework_source_corpus, llm, mcp, mirror_osf, provenance, requirement_runtime, risk_level, role_tech_lead, sbdtoe_sbd, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: c4a5dc988eb18558948a8787872ca650b4201a15571961c26cb014e9cbd7dc30
-  translated_at: 2026-12-07T13:20:45Z
-  stamped_at: 2026-12-07T13:20:45Z
+  translated_at: 2026-12-08T12:48:48Z
+  stamped_at: 2026-12-08T12:48:48Z
   reviewed_by: null
 ---
 
@@ -27,7 +27,7 @@ translation:
 
 This policy defines the requirements for the **secure management of external dependencies** in software projects developed or operated by the organisation.
 
-Every external dependency is an extension of the application's attack surface. Third-party components can introduce known vulnerabilities, incompatible licences, unverified origins or abandoned code. Without a formal management policy, dependencies accumulate without audit, CVEs spread silently and supply chain risk grows invisibly.
+Every external dependency is an extension of the application's attack surface. Third-party components can introduce known vulnerabilities, incompatible licences, unverified origins or abandoned code. Without a formal management policy, dependencies accumulate without audit and CVEs spread without the team noticing them.
 
 The objective of this policy is to ensure that:
 
@@ -59,7 +59,7 @@ Before any new dependency is included in an L2/L3 project, a formal validation m
 | Criterion | Description |
 |---|---|
 | **Origin and provenance** | Public reference repository (PyPI, npm, Maven Central, etc.) or approved internal repository |
-| **Active maintenance** | Project under active maintenance; no signs of abandonment in the last 12 months |
+| **Active maintenance** | Project under active maintenance. The absence of signs of maintenance in the last 12 months is a signal to assess at approval; after 24 months without maintenance, the dependency is considered abandoned (`DEP-K04`) |
 | **Compatible licence** | Licence compatible with the organisation's licence policy (`licenses-whitelist.yaml`) |
 | **Known CVEs** | No critical or high CVEs without mitigation; medium CVEs assessed in context |
 | **Popularity and reputation** | Signs of wide adoption and a track record of responding to vulnerabilities |
@@ -95,8 +95,8 @@ All dependencies must be fixed to specific versions (pinning) so as to ensure bu
 | Level | Pinning requirement |
 |---|---|
 | L1 | Mandatory; lock file generated and versioned, with integrity by hash (`DEP-003`) |
-| L2 | Mandatory; exact version in the manifest or lock file versioned in the repository |
-| L3 | Mandatory; exact version and integrity hash whenever the ecosystem supports it |
+| L2 | Mandatory; as at L1: lock file generated and versioned, with hash integrity verified at build |
+| L3 | Mandatory; as at L2, plus verified provenance (*attestation*) and a blocking gate |
 
 ### 4.2 Lock files {#42-lock-files}
 
@@ -107,7 +107,7 @@ All dependencies must be fixed to specific versions (pinning) so as to ensure bu
 
 ## 5. Prohibition of local libraries {#5-proibição-de-bibliotecas-locais}
 
-Copying libraries directly into the repository (outside a package manager) is **prohibited** without an approved formal exception. This includes:
+Copying libraries directly into the repository (outside a package manager) is prohibited without an approved formal exception. This includes:
 
 - `.js`, `.min.js` files copied into `vendor/`, `static/` or equivalent
 - `.jar`, `.dll`, `.so`, `.dylib` archives included directly in the repository
@@ -168,7 +168,9 @@ For systems in production, there must be a mechanism for correlating the SBOM of
 - [ ] Integration with a vulnerability feed (NVD, OSV, GitHub Advisory Database)
 - [ ] Sources of vulnerability information recorded (public databases, supplier advisories, CSIRTs) and reviewed at planned intervals, at least at the annual review of this policy
 - [ ] Alert generated when a CVE affects a deployed version, with component, version, environment and severity
-- [ ] Response SLA defined per severity (see CVE Exceptions Policy)
+- [ ] Response SLA defined by severity ([Policy 19 §4.3](/sbd-toe/assets/policies/policy-estrategia-testes#43-slas-de-triagem-e-resolução); triage and exceptions in Policy 12)
+
+Whether the runtime inventory, alerts and drift detection are mandatory at each level follows [Policy 11 §7](/sbd-toe/assets/policies/policy-sbom#7-inventário-em-produção).
 
 ---
 
@@ -182,12 +184,14 @@ Regardless of the build gates and of the automated review (SCA per build; scan m
 | L2 | Quarterly or with each major release |
 | L3 | Monthly or with each release |
 
+Local libraries copied into the repository outside the package manager do not follow this cadence: they are audited at the cadence of the scan above (monthly at L1, fortnightly at L2 and weekly at L3), as defined in [05-US-09](/sbd-toe/sbd-manual/dependencias-sbom-sca/aplicacao-lifecycle#us-09---auditoria-periódica-de-bibliotecas-copiadas-manualmente).
+
 The audit must cover:
 - [ ] Dependencies not in active use (may be removed)
 - [ ] Versions significantly out of date compared with the latest stable version
 - [ ] CVEs published since the last audit
 - [ ] Licences that changed in the most recent versions
-- [ ] Existing local libraries with exception status
+- [ ] Existing local libraries with exception status (detection of copied libs follows the cadence of 05-US-09)
 
 ---
 
@@ -197,7 +201,7 @@ The audit must cover:
 |---|---|---|
 | `dependencies-approval.md` | Dependency approval record | While the dependency is in use |
 | `sbom.json` / `sbom.xml` | Inventory per build (CycloneDX/SPDX) | See SBOM Policy |
-| `sca-report.html` / JSON | Vulnerability report per build | 90 days (L2), 1 year (L3) |
+| `sca-report.html` / JSON | Vulnerability report per build | 30 days (L1), 90 days (L2), 1 year (L3) |
 | `inventario-runtime-*.json` | Deployed components per service/environment | While the deploy is active |
 | `repo-config.yaml` | Internal repository configuration | Active version in the repository |
 | `.audit-libs.json` | Audit results for local libs | Per release |
@@ -217,22 +221,22 @@ The audit must cover:
 
 ---
 
-## 12. Annex — AI service vendors as a supply dependency {#12-anexo--provedores-ai-como-dependência-de-fornecimento}
+## 12. Annex — AI service vendors as a supply dependency {#12-anexo--fornecedores-de-serviços-de-ia-como-dependência-de-fornecimento}
 
-AI models consumed via an external AI service vendor (commercial model vendors) or *self-hosted* (models from public repositories served on an inference *runtime* of one's own) are **supply dependencies** with particular characteristics — the version can change behaviour without changing a visible tag, the artefact is opaque, and the typical attack has a name of its own (`AML.T0109` Supply Chain Rug Pull). The following apply here:
+AI models consumed via an external AI service vendor (commercial model vendors) or *self-hosted* (models from public repositories served on an inference *runtime* of one's own) are supply dependencies with particular characteristics: the version can change behaviour without changing the visible tag, the artefact is opaque and the typical attack has a name of its own (`AML.T0109` AI Supply Chain Rug Pull). The following apply here:
 
-- **Approval criteria** (section 3 extended): *data retention*, *training opt-out*, processing location (GDPR Art. 44–49 where applicable), AI Act Article 53 (and Article 55, if the model has systemic risk) when GPAI, the SLA for notification of version changes and contractually agreed *audit rights* are additionally assessed.
+- **Approval criteria** (section 3 extended): *data retention*, *training opt-out*, processing location (GDPR Art. 44–49 where applicable), AI Act Article 53 (and Article 55, if the model has systemic risk) when GPAI, the SLA for notification of version changes and contractually agreed *audit rights* are also assessed.
 - **Version pinning** (section 4 extended): `latest`/range/dynamic alias is prohibited for AI models; cross-link `DEP-013`.
-- **Extended SCA** (section 7 extended): for AI components an AI BOM (CycloneDX 1.6 `ml-bom`) generated per *build* is used — see [Policy 11 §AI BOM](./policy-sbom) and [Policy 39 — AI BOM and Supply Chain](./policy-ai-bom-supply-chain).
+- **Extended SCA** (section 7 extended): for AI components, an AI BOM (CycloneDX 1.6 `ml-bom`) generated per *build* is used (see [Policy 11 §11](./policy-sbom#11-anexo--ai-bom-bill-of-materials-para-componentes-ai) and [Policy 39 — AI BOM and Supply Chain](./policy-ai-bom-supply-chain)).
 - **Response to *upstream* incidents**: same triage as in section 8, extended with the classes `AML.T0010` / `AML.T0019` / `AML.T0109` / `AML.T0110` and LLM03-2025.
 
-The detailed operationalisation of these points lives in [Policy 39 — AI BOM and Supply Chain](./policy-ai-bom-supply-chain). This policy remains the reference for the general case; Policy 39 specialises in the AI slice.
+The detailed operationalisation of these points is in [Policy 39 — AI BOM and Supply Chain](./policy-ai-bom-supply-chain). This policy is the reference for the general case, and Policy 39 deals with the particular characteristics of AI components.
 
 ---
 
 ## 13. Review and audit of this policy {#13-revisão-e-auditoria-desta-política}
 
-This policy must be **reviewed annually** or after any of the following events:
+This policy must be reviewed annually or after any of the following events:
 
 - Incident originating in an undetected vulnerable dependency
 - Significant change in the package manager ecosystem used

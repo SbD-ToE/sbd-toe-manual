@@ -6,16 +6,16 @@ tags: [threat-modeling, risco-processo, decisao, validacao]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/03-threat-modeling/addon/02-riscos-processo-threat-modeling.md
-  source_sha256: 7f43aed46de256d40039f60920035e06b8d2b61e1e436a61a1541b67668602ad
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
-  target_sha256: 4acb6781e89ae5499a97f14d3eb11828dab567ba200f0abd089b20bc7805b049
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
+  source_sha256: 18b641e7a439daf929ce8722f25b423ea3a83bc38155c0a3a015acc1f2852956
+  source_commit: e69edcf81cd074f557eeaaf85eae2d925bdbc058
+  target_sha256: 73c8aecf11a3cea8f6b424b4621ebd32757f9bba86bb72682904a5772360cb44
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [chapter_role, requirement_runtime, sbdtoe_sbd, threat, validation_evaluation]
   glossary_sha256: 4e45e4a3856e347ddafee8ea81fcbbcb8a07fa6c89059b8ec8673aeeb43fa7a5
-  translated_at: 2026-09-25T20:16:58Z
-  stamped_at: 2026-09-26T18:33:17Z
+  translated_at: 2026-12-08T12:45:20Z
+  stamped_at: 2026-12-08T12:45:20Z
   reviewed_by: null
 ---
 
@@ -112,14 +112,7 @@ These artefacts are **high-value assets**, subject to confidentiality, access co
 
 ## 6. Plausible but incorrect results {#6-resultados-plausíveis-mas-incorretos}
 
-A threat model may appear:
-- coherent,
-- complete,
-- technically well articulated,
-
-and still be incorrect or incomplete.
-
-Plausibility is no substitute for validation, review and evidence.
+A threat model may look coherent, complete and technically well articulated and still be incorrect or incomplete. For that reason, the plausibility of a model does not dispense with validation, review and evidence.
 
 **Relates to.** Violates `THR-007`; materialises `MT-045`.
 
@@ -127,9 +120,6 @@ Plausibility is no substitute for validation, review and evidence.
 
 ## 7. Implications for the SbD-ToE {#7-implicações-para-o-sbd-toe}
 
-The SbD-ToE explicitly assumes that:
-- Threat Modelling is a fallible process;
-- process risks must be treated systematically;
-- mitigating these risks requires human validation, explicit decision and verifiable evidence.
+SbD-ToE treats Threat Modelling as a fallible process, whose process risks are handled systematically, with human validation, explicit decision and verifiable evidence.
 
 The controls associated with these demands are defined in this chapter's validation and evidence file.

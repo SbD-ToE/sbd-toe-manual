@@ -1,23 +1,23 @@
 ---
 id: policy-threat-modeling
 title: Threat Modelling Policy
-description: Organisational policy that defines the mandatory nature, methodology, execution triggers, formal approval requirements, traceability and management of threat modelling artefacts throughout the lifecycle of applications classified L2 and L3.
+description: Organisational policy that defines the mandatory nature, methodology, execution triggers, formal approval requirements, traceability and management of threat modelling artefacts throughout the lifecycle of applications classified L2 and L3, and the lightweight LINDDUN strand in L1 applications that process personal data.
 tags: [policy, threat modeling, STRIDE, LINDDUN, PASTA, ameaças, cap03, cap04, L2, L3, governance, arquitetura, rastreabilidade]
 grupo: design-analise
 sidebar_position: 8
 translation:
   source_locale: pt
   source_path: 020-assets/policies/08_policy-threat-modeling.md
-  source_sha256: c794ce952a47626eb99fe061ad2d96ad5fd6c31ba5ff64305341f12ea076612f
-  source_commit: 44d2d3451e163f3ad4ab710e3ee2ec8d02f9e02d
-  target_sha256: 73af12d0b8b41fe48c1b83e453a8a409c96d1597b492dba63920425e8fc5e3ed
+  source_sha256: 13edef9c9bc2724afac86f1ed354c614a72f56c5a03400864802f66247965390
+  source_commit: e3f4c09a936478942dae5016870d3b556dbde0b4
+  target_sha256: 034ec30e60c28d9e5e6d658ae1b90e7be9365a489f83cf0a0335ca7097550f70
   engine: claude-opus-5-5
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, cycle_iteration, gap_family, lifecycle_phase, nist_sp_800_154_title, owasp_threat_modeling_cheat_sheet, requirement_runtime, risk_level, role_tech_lead, sbdtoe_sbd, threat, traceability]
   glossary_sha256: 0ed186f3703cb74264ad6c652f0dbf6244477db2bc9c60212228da1676bd5da3
-  translated_at: 2026-09-27T18:03:16Z
-  stamped_at: 2026-09-27T18:03:16Z
+  translated_at: 2026-12-08T12:48:45Z
+  stamped_at: 2026-12-08T12:48:45Z
   reviewed_by: null
 ---
 
@@ -25,9 +25,9 @@ translation:
 
 ## 1. Objective {#1-objetivo}
 
-This policy defines the requirements for carrying out **threat modelling** - systematic modelling of threats - in applications classified as L2 or L3.
+This policy defines the requirements for carrying out **threat modelling** (systematic modelling of threats) in applications classified as L2 or L3. At L1, when the application processes personal data, the LINDDUN strand applies in lightweight form (§3).
 
-Threat modelling is the link between risk classification, security requirements and the controls applied. Without threat modelling, security requirements lose their context and the controls applied no longer have a justified origin: they are applied out of habit or convention, not through analysis of real risk.
+Threat modelling is the link between risk classification, security requirements and the controls applied. Without threat modelling, security requirements lose their context and the controls applied no longer have a justified origin, being applied out of habit or convention, with no risk analysis to support them.
 
 The objective of this policy is to ensure that:
 
@@ -42,8 +42,8 @@ The objective of this policy is to ensure that:
 
 | Level | Applicability |
 |---|---|
-| L1 | Optional; recommended for applications with critical logic or external exposure |
-| L2 | Mandatory |
+| L1 | Optional; recommended for applications with critical logic or external exposure. With personal data, lightweight LINDDUN mandatory (§3) |
+| L2 | Mandatory; review by AppSec independent of the team before go-live |
 | L3 | Mandatory; with independent review and formal approval |
 
 ---
@@ -58,7 +58,7 @@ The organisation adopts the following methodologies, selected proportionally to 
 | **LINDDUN** | Privacy threats | Systems with personal data, subject to the GDPR or consent obligations |
 | **PASTA** | Modelling based on business risk | Regulated or critical systems, or contexts with high formal demands |
 
-STRIDE is the base methodology at L2 and L3. Whenever personal data exists, LINDDUN is mandatory at all levels: at L1 in lightweight form (the seven categories worked through over the personal-data flows), at L2 and L3 as a formal analysis. PASTA must be considered in regulatory contexts.
+STRIDE is the base methodology at L2 and L3. Whenever personal data exists, LINDDUN is mandatory at all levels: at L1 in lightweight form (the seven categories worked through over the personal-data flows), at L2 and L3 as a formal analysis. At L3 and in regulated systems, PASTA or an equivalent risk-based methodology applies.
 
 ---
 
@@ -76,6 +76,8 @@ STRIDE is the base methodology at L2 and L3. Whenever personal data exists, LIND
 | Pentest result revealing a gap in the model | Mandatory |
 | Post-incident originating in an unmodelled threat | Mandatory |
 
+The model is updated at most 30 days after the trigger (`THR-006`) and always before the change that gave rise to it is promoted to production.
+
 ### 4.2 Periodic cadence {#42-cadência-periódica}
 
 In addition to the triggers, the threat model must be reviewed at a minimum cadence:
@@ -91,14 +93,14 @@ In addition to the triggers, the threat model must be reviewed at a minimum cade
 
 ### 5.1 Mandatory steps {#51-passos-obrigatórios}
 
-1. **Define scope and assumptions** - system boundaries, components included, trust assumptions, attacker profiles
-2. **Create or update the architecture diagram** - DFD (Data Flow Diagram) or equivalent, with explicit trust boundaries
-3. **Identify threats** - using the selected methodology (STRIDE, LINDDUN, PASTA)
-4. **Assess and prioritise** - impact, likelihood, severity per threat
-5. **Decide per threat** - mitigate / accept / transfer / reject - with documented justification
-6. **Map to requirements and controls** - link each mitigated threat to the corresponding requirement or control
-7. **Approve formally** - by the approval authority appropriate to the risk level
-8. **Archive** - approved version with traceability metadata
+1. **Define scope and assumptions:** system boundaries, components included, trust assumptions, attacker profiles
+2. **Create or update the architecture diagram:** DFD (Data Flow Diagram) or equivalent, with explicit trust boundaries
+3. **Identify threats:** using the selected methodology (STRIDE, LINDDUN, PASTA)
+4. **Assess and prioritise:** impact, likelihood, severity per threat
+5. **Decide per threat:** mitigate, accept, transfer or reject, with documented justification
+6. **Map to requirements and controls:** link each mitigated threat to the corresponding requirement or control
+7. **Approve formally:** by the approval authority appropriate to the risk level
+8. **Archive:** approved version with traceability metadata
 
 ### 5.2 Minimum model content checklist {#52-checklist-de-conteúdo-mínimo-do-modelo}
 
@@ -106,7 +108,7 @@ In addition to the triggers, the threat model must be reviewed at a minimum cade
 - [ ] Architecture diagram with trust boundaries
 - [ ] List of threats identified per component/flow
 - [ ] Documented decision per threat (mitigate / accept / transfer / reject)
-- [ ] Link to security requirements (`REQ-*`) or controls (`CTRL-*`) for mitigated threats
+- [ ] Link to security requirements (canonical catalogue IDs or `SEC-Lx-*` tags) for mitigated threats
 - [ ] Accepted risks with justification and reference to the risk acceptance process
 - [ ] Version, date and person responsible for preparing it
 - [ ] Formal approval recorded
@@ -115,11 +117,11 @@ In addition to the triggers, the threat model must be reviewed at a minimum cade
 
 ## 6. Formal approval {#6-aprovação-formal}
 
-The threat model is only valid as a security control when there is documented **formal approval**.
+The threat model is only valid as a security control when there is documented formal approval.
 
 | Level | Minimum approval required |
 |---|---|
-| L2 | AppSec Engineer + Tech Lead |
+| L2 | AppSec Engineer independent of the team + Tech Lead, before go-live |
 | L3 | AppSec Engineer + Software Architect + independent review |
 
 The approval must include:
@@ -131,7 +133,7 @@ The approval must include:
 
 ## 7. Update upon technical change {#7-atualização-por-alteração-técnica}
 
-Whenever a significant change occurs, the threat model must be updated **before promotion to production**:
+Whenever a significant change occurs, the threat model must be updated before promotion to production and at most 30 days after the trigger (`THR-006`):
 
 - [ ] Significant change identified and documented
 - [ ] New or changed threats recorded
@@ -139,7 +141,7 @@ Whenever a significant change occurs, the threat model must be updated **before 
 - [ ] New version formally approved
 - [ ] Link to the commit or PR that gave rise to the change
 
-The CI/CD pipeline must include a gate that checks whether the threat model is up to date with respect to relevant changes, blocking promotion at L2/L3 when the model is out of date without an approved justification.
+The CI/CD pipeline must include a gate that checks whether the threat model is up to date with respect to relevant changes. At L2, the gate does not block: it raises an alert and opens the obligation to review the model, within the deadline of `THR-006`. At L3, it blocks promotion when the model is out of date without an approved justification.
 
 ---
 
@@ -155,7 +157,7 @@ Threat modelling and secure architecture must be synchronised bidirectionally:
 
 ## 9. Protection and retention of artefacts {#9-proteção-e-retenção-dos-artefactos}
 
-Threat modelling artefacts (diagrams, models, decisions) are **sensitive assets** - they contain information about the internal architecture, data flows and identified vulnerabilities.
+Threat modelling artefacts (diagrams, models, decisions) are sensitive assets, because they contain information about the internal architecture, data flows and identified vulnerabilities.
 
 ### 9.1 Access control {#91-controlo-de-acesso}
 
@@ -190,7 +192,7 @@ Reusing a previous threat model as the basis for a new project or review is perm
 - [ ] Inherited critical decisions are explicitly revalidated
 - [ ] The reuse is recorded together with the person responsible for the review
 
-Reuse without explicit review is equivalent to having no threat modelling - the original model is not valid for a different context.
+A model reused without explicit review does not count as threat modelling, because the original model is not valid for a different context.
 
 ---
 
@@ -198,11 +200,11 @@ Reuse without explicit review is equivalent to having no threat modelling - the 
 
 | Requirement | L1 | L2 | L3 |
 |---|---|---|---|
-| Threat modelling mandatory | No | Yes | Yes |
+| Threat modelling mandatory | Not mandatory (recommended with critical logic or external exposure; lightweight LINDDUN mandatory with personal data) | Mandatory | Mandatory |
 | STRIDE as base methodology | Recommended | Mandatory | Mandatory |
 | LINDDUN (personal data) | Mandatory (lightweight form) | Mandatory | Mandatory |
-| Formal approval | Not applicable | AppSec + Tech Lead | AppSec + Architect + independent review |
-| Gate in the CI/CD pipeline | Not applicable | Recommended | Mandatory |
+| Formal approval | Not applicable | AppSec independent of the team + Tech Lead | AppSec + Architect + independent review |
+| Gate in the CI/CD pipeline | Not applicable | Mandatory (non-blocking: alert and review obligation) | Mandatory (blocking) |
 | Periodic review | On request | Annual / major release | Half-yearly / major release |
 | Artefacts with access control | Recommended | Mandatory | Mandatory |
 
@@ -222,7 +224,7 @@ Reuse without explicit review is equivalent to having no threat modelling - the 
 
 ## 13. Review and audit of this policy {#13-revisão-e-auditoria-desta-política}
 
-This policy must be **reviewed annually** or after any of the following events:
+This policy must be reviewed annually or after any of the following events:
 
 - Incident originating in an unmodelled threat
 - Update of the reference methodologies (STRIDE, LINDDUN, PASTA)

@@ -7,16 +7,16 @@ tags: [kpi, arquitectura, dashboard, metricas, governacao]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/14-governanca-contratacao/kpis-arquitetura-visao-geral.md
-  source_sha256: 09f3cacf09f2487da0fc87f7e4460cffca5ef74152bde1d5f2c384d20c57a5e1
-  source_commit: 3ca2f17766a01f5bfa45052c0e7b615047f82375
-  target_sha256: 76a8f9fc3f2d0606be0c200122172070e5f3bed839ded4643adb88b95012ef9c
+  source_sha256: 310a600ddfa1a323a0f3c70731415fdeb079d38450c37358fdbc77ea9a9f5c92
+  source_commit: 00e749901bf045184297c3009e0122b7a3958e27
+  target_sha256: 8031e81c100111f4b867477e6b54d0b1d1d247d1521d0b0708fcd9607ef7e45a
   engine: claude-opus-5-5
   prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
-  glossary_keys: [chapter_role, mapping, maturity, mcp_reading_programa, programme_line, sbdtoe_sbd, transversal]
-  glossary_sha256: 9deb1ab5ce73d6a4aed8a7f71eeef2a390681ed93fb9c656dff836b7d1bde6eb
-  translated_at: 2026-12-07T21:09:52Z
-  stamped_at: 2026-12-07T21:09:52Z
+  glossary_keys: [avaliacao, chapter_role, mapping, maturity, mcp_reading_programa, programme_line, sbdtoe_sbd, transversal]
+  glossary_sha256: 06b6c60857ac8afccc084b38d7ae7b0e2409f481666aa74a875b724617af8f09
+  translated_at: 2026-12-08T12:48:32Z
+  stamped_at: 2026-12-08T12:48:32Z
   reviewed_by: null
 ---
 
@@ -52,19 +52,19 @@ flowchart LR
 | Ch.02 · RQS-K | ✔ | - | - | - | - | ✔ |
 | Ch.03 · THR-K | ✔ | - | - | - | - | ✔ |
 | Ch.04 · ARC-K | ✔ | - | - | ✔ | - | ✔ |
-| Ch.05 · DEP-K | ✔ | - | ✔ | - | ✔ | - |
-| Ch.06 · DEV-K | ✔ | ✔ | ✔ | - | - | - |
-| Ch.07 · CIC-K | ✔ | ✔ | ✔ | - | - | - |
-| Ch.08 · IAC-K | ✔ | ✔ | - | - | - | - |
-| Ch.09 · CNT-K | ✔ | - | ✔ | - | ✔ | - |
-| Ch.10 · TST-K | ✔ | - | ✔ | - | - | - |
-| Ch.11 · DPL-K | ✔ | ✔ | - | - | - | - |
-| Ch.12 · OPS-K | - | - | ✔ | - | - | - |
-| Ch.13 · TRN-K | - | - | - | ✔ | - | - |
-| Ch.14 · GOV-K | - | ✔ | - | ✔ | ✔ | - |
-| **Contributors** | **12** | **5** | **7** | **3** | **3** | **4** |
+| Ch.05 · DEP-K | ✔ | - | ✔ | - | ✔ | ✔ |
+| Ch.06 · DEV-K | ✔ | ✔ | ✔ | - | - | ✔ |
+| Ch.07 · CIC-K | ✔ | ✔ | ✔ | - | - | ✔ |
+| Ch.08 · IAC-K | ✔ | ✔ | - | - | - | ✔ |
+| Ch.09 · CNT-K | ✔ | - | ✔ | - | ✔ | ✔ |
+| Ch.10 · TST-K | ✔ | - | ✔ | - | - | ✔ |
+| Ch.11 · DPL-K | ✔ | ✔ | - | - | - | ✔ |
+| Ch.12 · OPS-K | - | - | ✔ | - | - | ✔ |
+| Ch.13 · TRN-K | - | - | - | ✔ | - | ✔ |
+| Ch.14 · GOV-K | - | ✔ | - | ✔ | ✔ | ✔ |
+| **Contributors** | **12** | **5** | **7** | **3** | **3** | **14** |
 
-**Reading:** T-01 (Coverage) is the most cross-cutting dimension - present in 12 of the 14 chapters. T-04 (Ownership) and T-05 (Supply chain) have concentrated coverage, which is expected: only the chapters with direct responsibility for supply chain and ownership contribute.
+**Reading:** T-01 (Coverage) is present in 12 of the 14 chapters, and T-06 (Maturity) in all of them, because the maturity assessment covers the 14 domains. T-04 (Ownership) and T-05 (Supply chain) have concentrated coverage, which is expected: only the chapters with direct responsibility for supply chain and ownership contribute.
 
 ---
 

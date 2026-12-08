@@ -6,44 +6,43 @@ tags: [opa, kyverno, policies, enforcement, kubernetes, runtime, containers]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/09-containers-imagens/addon/05-policies-runtime-opa.md
-  source_sha256: f9c5235b889e7351d74ba316255ff1964f3c0221fdc2859acec7a12bafa3b7fa
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
-  target_sha256: 7c3889e69b6328404ddd017f37e5835755c7e61c3604aabaaa7ab28294ed2338
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
+  source_sha256: 151e03aff49f60d1395a50032e30019125cf87cf1b01d6c43120ae04567ba6d4
+  source_commit: 4c92d953839c57ebe1d33f1fb1e14fff92e0ca14
+  target_sha256: c5becd51f36fb002c2d3462c0fdf663dba841536b1e85b36f40d832ce8448a7d
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [avaliacao, chapter_role, cycle_iteration, lifecycle_phase, papel_suporte, requirement_runtime, sbdtoe_sbd, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 77f25fbd7507df5a9b2412df320d942d7fc4ec436de09ff10ab5c913ddae2f1d
-  translated_at: 2026-09-26T09:58:16Z
-  stamped_at: 2026-09-26T18:34:51Z
+  translated_at: 2026-12-08T12:46:53Z
+  stamped_at: 2026-12-08T12:46:53Z
   reviewed_by: null
 ---
 
 # Technical Enforcement of Runtime Policies with OPA and Kyverno
 
-## 🌟 Objective {#-objetivo}
+## Objective {#-objetivo}
 
-Ensure that *containers* **that do not meet the minimum security requirements defined by the organisation cannot be executed**, through formal and automatic enforcement mechanisms, namely in **Kubernetes and CI/CD pipelines**.
+Ensure that *containers* that do not meet the minimum security requirements defined by the organisation cannot be executed, through formal and automatic enforcement mechanisms, namely in Kubernetes and CI/CD pipelines.
 
-The policies described in this chapter **do not decide whether a container is acceptable**.  
-They **prevent manifestly non-compliant executions**, providing a **technical blocking mechanism** that supports - but does not replace - governance and human decision.
+The policies described in this chapter do not decide whether a container is acceptable. They prevent manifestly non-compliant executions and provide a technical blocking mechanism that supports governance and human decision, without replacing them.
 
-This file defines how to use OPA, Kyverno and equivalent mechanisms **as technical guardrails**, not as a risk authority.
+This file defines how to use *policy-as-code* engines (for example, OPA or Kyverno) as technical guardrails, without giving them authority over risk.
 
 ---
 
 ## 🧬 What execution policies are (in the SbD-ToE model) {#-o-que-são-políticas-de-execução-no-modelo-sbd-toe}
 
-**Execution policies** are formal rules evaluated automatically at the moment a workload is created. In the SbD-ToE model, they serve to:
+Execution policies are formal rules evaluated automatically at the moment a workload is created. In the SbD-ToE model, they serve to:
 
-- **Block known insecure configurations**;
-- **Impose non-negotiable minimum requirements**;
-- **Produce objective evidence of non-compliance**;
-- **Reduce the margin of operational error** in automated environments.
+- Block known insecure configurations;
+- Impose non-negotiable minimum requirements;
+- Produce objective evidence of non-compliance;
+- Reduce the margin of operational error in automated environments.
 
-> 🔒 A policy **never grants authorisation** - it only **refuses the absence of minimum requirements**.
+A policy refuses what does not meet the minimum requirements; it does not grant authorisation.
 
-Risk acceptance, the granting of exceptions and promotion between environments **are always explicit human decisions**, handled outside the policy mechanism.
+Risk acceptance, the granting of exceptions and promotion between environments are always explicit human decisions, handled outside the policy mechanism.
 
 ---
 
@@ -54,17 +53,17 @@ A common conceptual error is to assume that:
 - workload approved by policy = secure workload
 - execution allowed = risk accepted
 
-In SbD-ToE, this equivalence is **explicitly prohibited**.
+In SbD-ToE, this equivalence is explicitly prohibited.
 
 Policies:
-- validate **objective minimum conditions**;
+- validate objective minimum conditions;
 - do not assess context, impact or residual risk;
 - do not replace analysis or accountability.
 
 An execution may:
 - comply with all policies,
 - be technically correct,
-- and **still not be acceptable** for a given context (e.g. PROD, sensitive data, L3).
+- and still not be acceptable for a given context (e.g. PROD, sensitive data, L3).
 
 ---
 
@@ -77,7 +76,7 @@ An execution may:
 | **Admission Webhooks** | Custom validation                                  | Specific enforcement              |
 | **CI/CD validators**  | Early checks (e.g. OPA, Checkov, Semgrep)        | Reduction of failures before runtime  |
 
-These tools **produce binary technical decisions (allow / deny)** - not risk decisions.
+These tools produce binary technical decisions (allow / deny) - not risk decisions.
 
 ---
 
@@ -115,7 +114,7 @@ These requirements must be:
 - Communicate the rules to the teams;
 - Activate `enforce` only after validation.
 
-The aim is to **reduce error**, not to create opaque blockages.
+The aim is to reduce error, not to create opaque blockages.
 
 ---
 
@@ -127,7 +126,7 @@ The aim is to **reduce error**, not to create opaque blockages.
 - Immutable logs of rejections and compliant executions;
 - Formal process for temporary exceptions.
 
-Any exception **outside the policy** must be:
+Any exception outside the policy must be:
 - explicitly approved;
 - time-limited;
 - traceable.
@@ -138,8 +137,8 @@ Any exception **outside the policy** must be:
 
 In the SbD-ToE model:
 
-- **Policies** block what is objectively insecure;
-- **People** decide what is acceptable.
+- Policies block what is objectively insecure;
+- People decide what is acceptable.
 
 This separation ensures:
 - clear accountability;
@@ -170,8 +169,5 @@ Without this distinction, the policy becomes an undue substitute for governance.
 | `01-imagens-base.md`             | Blocking of unapproved images              |
 | `03-assinatura-cadeia-trust.md` | Integrity verification as evidence      |
 | `04-hardening-containers.md`    | Enforcement of minimum restrictions              |
-| `09-riscos-processo-imagens.md` | Separation between signal, blocking and decision      |
-| `15-aplicacao-lifecycle.md`     | Operational integration into the lifecycle        |
-
-> 🧩 Policies are **technical limits**, not trust decisions.  
-> When a policy decides on people's behalf, governance has already failed.
+| [`09-risco-processo-imagens.md`](/sbd-toe/sbd-manual/containers-imagens/addon/riscos-processo-imagens) | Separation between signal, blocking and decision      |
+| [`aplicacao-lifecycle.md`](/sbd-toe/sbd-manual/containers-imagens/aplicacao-lifecycle) | Operational integration into the lifecycle        |

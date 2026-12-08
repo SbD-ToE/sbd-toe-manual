@@ -6,22 +6,22 @@ tags: [ci, cd, devsecops, threat modeling, automação, validação, iriusrisk]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/03-threat-modeling/addon/06-threat-modeling-ci.md
-  source_sha256: e06fdc32a00904115d7086397454fc1be8e11291792e4b8e8af1f9bf5dd90016
-  source_commit: 036d74010f423f247be988e4a417375c74edb9d9
-  target_sha256: adc1b410aa9a24048c1996e144f71b23feb7de6993420c4fd09a49402a533465
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: 740bf440657434f2680e8b3e2e5b7f069a9b07bceba4d9fc3fab698ab88c4a2f
-  glossary_keys: [como_fazer, cycle_iteration, lifecycle_phase, mapping, practitioner_manual, requirement_runtime, sbdtoe_sbd, threat, traceability, validation_evaluation]
-  glossary_sha256: ab801d496384b679b03c1ad3c038b6b1d1ba3c5f559337976bbc75fad4a59ad1
-  translated_at: 2026-09-27T07:53:39Z
-  stamped_at: 2026-09-27T07:53:39Z
+  source_sha256: feaafc26caa9f7ec0eb80e375a108e5063368042e2e41a7d46e9729358e39fa5
+  source_commit: e69edcf81cd074f557eeaaf85eae2d925bdbc058
+  target_sha256: 65f80ff50dca287eb7036cb5bf3248a965b8888bc8d96573b6f0d83dae45d45d
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
+  glossary_keys: [como_fazer, cycle_iteration, lifecycle_phase, mapping, practitioner_manual, requirement_runtime, threat, traceability, validation_evaluation]
+  glossary_sha256: f1884d7a8eba0e504d49382ca4f0833588b8e77c4f67221ff6b7b950b9ce228a
+  translated_at: 2026-12-08T12:45:22Z
+  stamped_at: 2026-12-08T12:45:22Z
   reviewed_by: null
 ---
 
 # Threat Modelling in CI/CD
 
-## 🌟 Objective {#-objetivo}
+## Objective {#-objetivo}
 
 To define how to ensure - in a testable and automatable way - that the *threat modelling* activity:
 
@@ -29,21 +29,21 @@ To define how to ensure - in a testable and automatable way - that the *threat m
 - Has produced traceable artefacts that are useful to the project;
 - Has influenced real decisions and security controls;
 - Is integrated into the lifecycle via CI/CD;
-- Meets the requirements of frameworks such as NIST SSDF, SAMM or SLSA.
+- Meets the requirements of frameworks such as NIST SSDF or SAMM.
 
 ---
 
 ## 📌 Minimum requirements per project {#-requisitos-mínimos-por-projeto}
 
-The presence of threat modelling cannot be merely symbolic: it must result in **traceable artefacts, effective controls and measurable validations**.
+Threat modelling has to produce traceable artefacts, effective controls and measurable validations. The elements below are mandatory at L2 and L3, where the formal threat model is required (`THR-001`). At L1 there is no formal threat model; when the application processes personal data, the light LINDDUN analysis (`THR-003`) is kept in the same repository.
 
 | Mandatory element                           | Description                                                                 |
 | ---------------------------------------------- | ------------------------------------------------------------------------- |
 | Versioned threat model                    | DFD diagram (`dfd.drawio`, `dfd.mmd`), threat list (`threats.yaml`) |
 | Threat → requirement → control mapping       | `mitigations.md` file with status and cross-reference                 |
 | Documented justifications for accepted risks | `decisions.md` file with date, author and reason for acceptance               |
-| Traceability in the backlog or code           | Identifiers such as `TM-001` or `ACC-003` referenced in PRs/issues |
-| Date of last review                         | `last_reviewed` field in a `threat-model.yml` file                     |
+| Traceability in the backlog or code           | Identifiers such as `THREAT-001` or `ACC-003` referenced in PRs/issues |
+| Date of last review                         | `last_reviewed` and `last_trigger` fields in a `threat-model.yml` file   |
 
 ---
 
@@ -72,7 +72,7 @@ The CI/CD pipeline must verify not only that the files are present, but also whe
 | Main files exist (`dfd`, `threats.yaml`, `mitigations`) | ☑️         |
 | `mitigations.md` or `yaml` file has a defined state per threat  | ☑️         |
 | `decisions.md` documents accepted risks with date + justification     | ☑️         |
-| Commits or issues reference threats (`TM-001`, etc.)              | ☑️         |
+| Commits or issues reference threats (`THREAT-001`, etc.)          | ☑️         |
 | Model reviewed within the cadence of Policy 08 and ≤ 30 days after the latest architectural change | ☑️         |
 
 ---
@@ -103,7 +103,7 @@ The CI/CD pipeline must verify not only that the files are present, but also whe
 ### Cross-reference validation: {#validação-de-referências-cruzadas}
 
 ```bash
-grep -E 'TM-[0-9]{3}' threat-model/mitigations.md \
+grep -oE 'THREAT-[0-9]{3}' threat-model/mitigations.md | sort -u \
   | while read threat_id; do
     git log --oneline | grep "$threat_id" || echo "❌ Threat $threat_id sem commit associado"
   done
@@ -112,9 +112,13 @@ grep -E 'TM-[0-9]{3}' threat-model/mitigations.md \
 ### Checking the last review: {#verificar-última-revisão}
 
 ```bash
+# Datas em formato ISO (AAAA-MM-DD), que se comparam como texto.
 REVIEWED=$(yq '.last_reviewed' threat-model/threat-model.yml)
-if [ "$REVIEWED" < "$(date -d '30 days ago' +%F)" ]; then
-  echo "❌ Threat model desatualizado"; exit 1;
+TRIGGER=$(yq '.last_trigger' threat-model/threat-model.yml)   # último trigger de mudança (THR-006)
+LIMITE=$(date -d '30 days ago' +%F)
+# Falha se o último trigger tem mais de 30 dias e o modelo não foi revisto depois dele.
+if [[ "$REVIEWED" < "$TRIGGER" && "$TRIGGER" < "$LIMITE" ]]; then
+  echo "❌ Threat model não revisto nos 30 dias após o último trigger"; exit 1;
 fi
 ```
 
@@ -131,12 +135,12 @@ fi
 | Export data via API                  | JSON/YAML for integration with CI/CD                   |
 | Create tickets in Jira / ADO             | Integration with backlog flows                      |
 
-### 🧲 What still needs to be verified in CI/CD: {#-o-que-ainda-precisa-ser-verificado-no-cicd}
+### 🧲 What still has to be verified in CI/CD {#-o-que-ainda-precisa-ser-verificado-no-cicd}
 
 | Required validation                         | How to Do It                                                 |
 | -------------------------------------------- | ---------------------------------------------------------- |
 | Do the exported threats have a control applied? | Scripts cross-check IDs against code, PRs or tests               |
-| Are the justifications documented?        | `decisions.md` extracted from IriusRisk or maintained locally |
+| Are the justifications documented?         | `decisions.md` extracted from IriusRisk or maintained locally |
 | Was the review recent?                       | Check metadata or synchronisation via API               |
 
 ---
@@ -155,7 +159,7 @@ fi
 
 ## ✅ Good practices {#-boas-práticas}
 
-- Treat threat modelling as a **mandatory, verifiable artefact**;
+- Treat threat modelling, at L2 and L3, as a **mandatory, verifiable artefact**;
 - Ensure traceability between threat, control, requirement and backlog;
 - Automate freshness and coverage validations in the pipeline;
 - Integrate results with risk management tools (e.g. IriusRisk);
@@ -163,14 +167,6 @@ fi
 
 ---
 
-## 🛍️ Final considerations {#️-considerações-finais}
+## Final considerations {#️-considerações-finais}
 
-The objective of CI/CD is not merely to **detect the presence of the model**, but to **confirm its real impact on the project**.
-This impact manifests itself in:
-
-- Documented decisions;
-- Implemented mitigations;
-- Derived requirements;
-- Risks accepted with accountability.
-
-> This approach reinforces traceability and provides concrete evidence of compliance with *Security by Design* through threat modelling.
+Beyond detecting the presence of the model, the CI/CD checks the effect it had on the project: documented decisions, implemented mitigations, derived requirements and accepted risks with an identified owner.

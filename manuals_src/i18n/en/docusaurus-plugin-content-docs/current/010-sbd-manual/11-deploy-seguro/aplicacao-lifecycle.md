@@ -7,16 +7,16 @@ genia: us-format-normalization
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/11-deploy-seguro/aplicacao-lifecycle.md
-  source_sha256: 96cb44bdd482aa885b1b2d4cf41c2712c90b2e58845c9e403bc544a5f143d7c3
-  source_commit: 1859b923f6fcd88feceb1d91d9e3b07fed66d6e5
-  target_sha256: a1518008277b5d072f359aad6225d1baabc3ee8cb6a9fbb7060af1828d32eab8
+  source_sha256: e63f7fd07f87b61aeac3de95d474c128e5c940971726c4603c2f1f57ae40c6b0
+  source_commit: 49cc00e9ef1910f2a097a789898bb96ec7b30f99
+  target_sha256: e38a6c0a54f7a8985af049dba60003e38d5a86846cf8a5e0a77d213eee98903c
   engine: claude-opus-5-5
-  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
-  glossary_keys: [alcada, audit_trail, avaliacao, chapter_role, como_fazer, cycle_iteration, eu_startups, lifecycle_phase, papel_suporte, practitioner_manual, provenance, role_tech_lead, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
-  glossary_sha256: a9c3882af85c38eac7444b27f7ba08cc30e9b41ce5797ba25afb93244b503948
-  translated_at: 2026-12-07T11:27:54Z
-  stamped_at: 2026-12-07T11:27:54Z
+  glossary_keys: [alcada, audit_trail, avaliacao, chapter_role, como_fazer, cycle_iteration, eu_startups, lifecycle_phase, papel_suporte, practitioner_manual, provenance, risk_level, role_tech_lead, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
+  glossary_sha256: de953de3f116ceaed257ba325bbedf0d23dc02104d00098d5321c3529ffacf63
+  translated_at: 2026-12-08T12:47:37Z
+  stamped_at: 2026-12-08T12:47:37Z
   reviewed_by: null
 ---
 
@@ -24,8 +24,7 @@ translation:
 
 ## 🧭 When to apply {#-quando-aplicar}
 
-A secure *deployment* does not happen all at once: it is the culmination of several critical stages, from building the artefact to the post-*release* audit.  
-Each phase has specific risks and therefore requires its own controls and clear evidence.
+A secure *deployment* results from several stages, from building the artefact to the post-*release* audit, and each phase has specific risks that require their own controls and clear evidence.
 
 The following table shows where each practice must be applied and how to prove its execution:
 
@@ -41,9 +40,7 @@ The following table shows where each practice must be applied and how to prove i
 
 ## 👥 Who carries out each action {#-quem-executa-cada-ação}
 
-Responsibility for a secure *deployment* is necessarily shared.  
-There is no “single owner”: each role contributes a part of the integrity assurance.  
-The following table clarifies this division:
+Responsibility for a secure *deployment* is shared, and each role contributes a part of the integrity assurance, as the following table shows:
 
 | Role | Responsibility |
 |-------|------------------|
@@ -65,13 +62,11 @@ By formalising them in the *backlog*, the organisation is able to align roles, p
 
 ### US-01 - Deployment of signed artefacts only {#us-01---deploy-apenas-de-artefactos-assinados}
 
-Integrity begins with provenance: if the origin is not controlled, the whole process becomes vulnerable.
-
-**Context.** *Deployments* of untrusted artefacts compromise the whole system.
+**Context.** The integrity of the *deployment* depends on the provenance of the artefact: a *deployment* of untrusted artefacts compromises the whole system, however rigorous the previous stages have been.
 
 :::userstory
 **Story.**  
-As a **DevOps/SRE**, I want **to *deploy* only signed and versioned artefacts**, so that **integrity and traceability are assured**.
+As a **DevOps / SRE**, I want **to *deploy* only signed and versioned artefacts**, so that **integrity and traceability are assured**.
 
 **Acceptance criteria (BDD).**  
 - **Given** a *deployment* pipeline  
@@ -86,15 +81,17 @@ As a **DevOps/SRE**, I want **to *deploy* only signed and versioned artefacts**,
 
 **Artefacts & evidence.** Signed artefact + SBOM.
 
-**Proportionality L1–L3.**  
-| L1 | L2 | L3 |
-|----|----|----|
-| Mandatory (verified *hash*; signature recommended) + automatic rejection | Mandatory (signature) + automatic rejection | Mandatory (signature) + automatic rejection |
+**⚖️ Proportionality.**  
+| Level | Mandatory? | Adjustments |
+|---|---:|---|
+| L1 | Yes | *Hash* verified (signature recommended) + automatic rejection |
+| L2 | Yes | Signature + automatic rejection |
+| L3 | Yes | Signature + automatic rejection |
 
 **Integration into the SDLC.**  
 | Phase | Trigger | Responsible | SLA |
 |------|---------|-------------|-----|
-| Build/Release | Artefact production | DevOps/SRE | Every release |
+| Build/Release | Artefact production | DevOps / SRE | Every release |
 
 **Useful links.** [Secure CI/CD](/sbd-toe/sbd-manual/cicd-seguro/intro) ; [Secure Deployment](/sbd-toe/sbd-manual/deploy-seguro/intro)
 
@@ -105,9 +102,7 @@ As a **DevOps/SRE**, I want **to *deploy* only signed and versioned artefacts**,
 
 ### US-02 - Validation in *staging* before promotion {#us-02---validação-em-staging-antes-da-promoção}
 
-*Staging* is the “dress rehearsal”: without it, production becomes a testing ground.
-
-**Context.** Promoting directly to production increases the risk of incidents.
+**Context.** Promoting directly to production, without validation in *staging*, increases the risk of incidents, because production becomes the testing environment.
 
 :::userstory
 **Story.**  
@@ -115,15 +110,15 @@ As **QA**, I want **to validate *releases* in *staging* with a segregated enviro
 
 **Acceptance criteria (BDD).**  
 - **Given** a *staging* environment equivalent to production (same versions and configuration)  
-  **When** I run validations (functional + DAST + SBOM verification)  
+  **When** the validations are run (functional + DAST + SBOM verification)  
   **Then** only *releases* validated by QA and AppSec proceed to the promotion approval of US-03
 
 - **Given** that *staging* is used to validate *releases*  
-  **When** I prepare the environment and the data  
+  **When** the environment and the data are prepared  
   **Then** only fictitious/masked data are used (never real data)
 
 - **Given** that the *staging* environment contains test data and credentials  
-  **When** I grant access  
+  **When** access is granted  
   **Then** access is segregated (MFA + RBAC) and auditable
 
 **Checklist.**  
@@ -139,10 +134,12 @@ As **QA**, I want **to validate *releases* in *staging* with a segregated enviro
 
 **Artefacts & evidence.** *Staging* reports.
 
-**Proportionality L1–L3.**  
-| L1 | L2 | L3 |
-|----|----|----|
-| Optional | Mandatory | Mandatory |
+**⚖️ Proportionality.**  
+| Level | Mandatory? | Adjustments |
+|---|---:|---|
+| L1 | No | Optional; `DPL-007` applies from L2 onwards |
+| L2 | Yes | Validation in *staging* before promotion (`DPL-007`) |
+| L3 | Yes | Validation in *staging* before promotion (`DPL-007`) |
 
 **Integration into the SDLC.**  
 | Phase | Trigger | Responsible | SLA |
@@ -154,8 +151,6 @@ As **QA**, I want **to validate *releases* in *staging* with a segregated enviro
 ---
 
 ### US-03 - Approval *gates* in *deployment* {#us-03---gates-de-aprovação-no-deploy}
-
-Without *gates*, promotion to production becomes a gamble - and security cannot be a game of chance.
 
 **Context.** *Releases* without *gates* can promote insecure code.
 
@@ -181,11 +176,12 @@ As an **AppSec Engineer**, I want **to define automatic *gates* and *thresholds*
 
 **Artefacts & evidence.** Pipeline configuration + exception register.
 
-**Proportionality L1–L3.**  
-| L1 | L2 | L3 |
-|----|----|----|
-| Blocking by the thresholds of the *gates* it aggregates (High/Critical in SAST, SCA and IaC; Critical in images) | Blocking on High/Critical | Blocking on Medium+ |
-| Approval before promotion: Tech Lead (*go* and *deployment*) | *Go*: Tech Lead + AppSec Engineer; *deployment*: Tech Lead + DevOps / SRE | *Go*: Tech Lead + AppSec Engineer + Security Officer (or delegated CISO); *deployment*: Tech Lead + DevOps / SRE + AppSec Engineer |
+**⚖️ Proportionality.**  
+| Level | Mandatory? | Adjustments |
+|---|---:|---|
+| L1 | Yes | Blocking by the thresholds of the *gates* it aggregates (High/Critical in SAST, SCA and IaC; Critical in images). Approval before promotion: Tech Lead (*go* and *deployment*) |
+| L2 | Yes | Blocking on High/Critical. *Go*: Tech Lead + AppSec Engineer; *deployment*: Tech Lead + DevOps / SRE |
+| L3 | Yes | Blocking on Medium+. *Go*: Tech Lead + AppSec Engineer + CISO (or Security Officer by delegation from the CISO), in three-role approval (Policy 26 §4.1); *deployment*: Tech Lead + DevOps / SRE + AppSec Engineer |
 
 **Integration into the SDLC.**  
 | Phase | Trigger | Responsible | SLA |
@@ -198,17 +194,15 @@ As an **AppSec Engineer**, I want **to define automatic *gates* and *thresholds*
 
 ### US-04 - Fast and tested *rollback* {#us-04---rollback-rápido-e-testado}
 
-Failures happen. The difference between crisis and resilience lies in how quickly it is possible to go back.
-
-**Context.** Without safe *rollback*, failures in production amplify the impact.
+**Context.** Without safe *rollback*, failures in production amplify the impact, and recovery time comes to depend on fixes made under pressure.
 
 :::userstory
 **Story.**  
-As a **DevOps/SRE**, I want **to have fast and periodically tested *rollback***, so that **problematic *releases* can be reverted**.
+As a **DevOps / SRE**, I want **to have fast and periodically tested *rollback***, so that **problematic *releases* can be reverted**.
 
 **Acceptance criteria (BDD).**  
 - **Given** an incident in production  
-  **When** I trigger *rollback*  
+  **When** the *rollback* is triggered  
   **Then** the previous version is restored in a controlled way and with recorded evidence
 
 **Checklist.**  
@@ -220,15 +214,17 @@ As a **DevOps/SRE**, I want **to have fast and periodically tested *rollback***,
 
 **Artefacts & evidence.** *Rollback* logs + reports.
 
-**Proportionality L1–L3.**  
-| L1 | L2 | L3 |
-|----|----|----|
-| Documented manual + tested annually | Automated + tested quarterly | Automated + tested quarterly |
+**⚖️ Proportionality.**  
+| Level | Mandatory? | Adjustments |
+|---|---:|---|
+| L1 | Yes | Documented manual + tested annually |
+| L2 | Yes | Automated + tested quarterly |
+| L3 | Yes | Automated + tested quarterly |
 
 **Integration into the SDLC.**  
 | Phase | Trigger | Responsible | SLA |
 |------|---------|-------------|-----|
-| Production | Incident or failure | DevOps/SRE | Rollback RTO in line with Policy 27 §6 (≤ 30 min at L2, ≤ 15 min at L3; at L1, maximum time defined by the team and verified in the annual test) |
+| Production | Incident or failure | DevOps / SRE | Rollback RTO in line with Policy 27 §6 (≤ 30 min at L2, ≤ 15 min at L3; at L1, maximum time defined by the team and verified in the annual test) |
 
 **Useful links.** [Monitoring and Operations](/sbd-toe/sbd-manual/monitorizacao-operacoes/intro)
 
@@ -236,9 +232,7 @@ As a **DevOps/SRE**, I want **to have fast and periodically tested *rollback***,
 
 ### US-05 - *End-to-end* traceability {#us-05---rastreabilidade-end-to-end}
 
-If it is not possible to reconstruct the path from the *commit* to the *deployment*, there is no real governance.
-
-**Context.** Without traceability, it is not possible to audit incidents rigorously.
+**Context.** Without traceability from the *commit* to the *deployment*, it is not possible to audit incidents rigorously or to demonstrate governance.
 
 :::userstory
 **Story.**  
@@ -246,8 +240,8 @@ As a **Product Owner**, I want **to ensure traceability across *commit* → buil
 
 **Acceptance criteria (BDD).**  
 - **Given** a post-release incident  
-  **When** I audit the history  
-  **Then** I can trace the origin back to the initial *commit* and the artefacts produced
+  **When** the history is audited  
+  **Then** it is possible to trace the origin back to the initial *commit* and the artefacts produced
 
 **Checklist.**  
 - [ ] Logs preserved and correlatable (build/release/deploy)  
@@ -257,10 +251,12 @@ As a **Product Owner**, I want **to ensure traceability across *commit* → buil
 
 **Artefacts & evidence.** Traceability record, CI/CD logs.
 
-**Proportionality L1–L3.**  
-| L1 | L2 | L3 |
-|----|----|----|
-| Complete (who approved, artefact + *commit* SHA, when, environment, *gates*) | Complete | Complete + continuous audit |
+**⚖️ Proportionality.**  
+| Level | Mandatory? | Adjustments |
+|---|---:|---|
+| L1 | Yes | Complete (who approved, artefact + *commit* SHA, when, environment, *gates*) |
+| L2 | Yes | Complete |
+| L3 | Yes | Complete + continuous audit |
 
 **Integration into the SDLC.**  
 | Phase | Trigger | Responsible | SLA |
@@ -273,13 +269,11 @@ As a **Product Owner**, I want **to ensure traceability across *commit* → buil
 
 ### US-06 - Post-deployment monitoring {#us-06---monitorização-pós-deploy}
 
-A *deployment* does not end at the *merge*: it is only considered complete when the version is stable and visible in production.
-
-**Context.** Insecure *deployments* can give rise to undetected failures.
+**Context.** A *deployment* is only considered complete when the version is stable and visible in production. Without monitoring, an insecure *deployment* can give rise to undetected failures.
 
 :::userstory
 **Story.**  
-As a **DevOps/SRE**, I want **to activate post-deployment monitoring**, so that **anomalies and regressions are detected in real time**.
+As a **DevOps / SRE**, I want **to activate post-deployment monitoring**, so that **anomalies and regressions are detected in real time**.
 
 **Acceptance criteria (BDD).**  
 - **Given** a new version in production  
@@ -300,15 +294,17 @@ As a **DevOps/SRE**, I want **to activate post-deployment monitoring**, so that 
 
 **Artefacts & evidence.** Logs + health metrics.
 
-**Proportionality L1–L3.**  
-| L1 | L2 | L3 |
-|----|----|----|
-| Basic | Critical | Complete + automatic response |
+**⚖️ Proportionality.**  
+| Level | Mandatory? | Adjustments |
+|---|---:|---|
+| L1 | Recommended | Basic (`DPL-008` applies from L2 onwards) |
+| L2 | Yes | Critical + automatic *rollback* within the observation window (Policy 27 §5.1, Policy 28 §6) |
+| L3 | Yes | Complete + automatic response |
 
 **Integration into the SDLC.**  
 | Phase | Trigger | Responsible | SLA |
 |------|---------|-------------|-----|
-| Post-release | Entry into production | DevOps/SRE | ≤ 15 min |
+| Post-release | Entry into production | DevOps / SRE | Active monitoring ≤ 15 min after entry into production (the Manual's choice) |
 
 **Useful links.** [Monitoring and Operations](/sbd-toe/sbd-manual/monitorizacao-operacoes/intro)
 
@@ -316,9 +312,7 @@ As a **DevOps/SRE**, I want **to activate post-deployment monitoring**, so that 
 
 ### US-07 - Execution control with *feature flags* {#us-07---controlo-de-execução-com-feature-flags}
 
-The ability to enable or disable functionality in production without a new *deployment* is essential to mitigate risks and respond quickly to incidents.
-
-**Context.** Without dynamic control, every problem requires a new *deployment* or *rollback*, amplifying the impact.
+**Context.** Enabling or disabling functionality in production without a new *deployment* makes it possible to mitigate risks and respond quickly to incidents. Without this dynamic control, every problem requires a new *deployment* or *rollback*, which amplifies the impact.
 
 :::userstory
 **Story.**  
@@ -348,10 +342,12 @@ As **DevOps/AppSec**, I want **to implement *feature flags* with metadata, *owne
 
 **Artefacts & evidence.** *Flag* configuration (versioned), audit logs, report of expired *flags*.
 
-**Proportionality L1–L3.**  
-| L1 | L2 | L3 |
-|----|----|----|
-| Optional | Recommended | Mandatory |
+**⚖️ Proportionality.**  
+| Level | Mandatory? | Adjustments |
+|---|---:|---|
+| L1 | No | Optional |
+| L2 | Recommended | *Feature flags* for execution control |
+| L3 | Recommended | One of the forms of containment that `DPL-009` admits, along with *canary* and *blue-green* |
 
 **Integration into the SDLC.**  
 | Phase | Trigger | Responsible | SLA |
@@ -364,9 +360,7 @@ As **DevOps/AppSec**, I want **to implement *feature flags* with metadata, *owne
 
 ### US-08 - Secure secrets management in *deployment* {#us-08---gestão-segura-de-segredos-no-deploy}
 
-Secrets embedded in artefacts create exposure that is difficult to revoke and amplify *supply chain* risk.
-
-**Context.** Credentials in images/artefacts increase the impact of a leak and complicate rotation.
+**Context.** Secrets embedded in images or artefacts create an exposure that is hard to revoke and increase *supply chain* risk: the impact of a leak is greater and rotation becomes more complicated.
 
 :::userstory
 **Story.**  
@@ -382,24 +376,26 @@ As **DevOps/AppSec**, I want **to ensure that secrets are never embedded in *dep
   **Then** the credential is injected only at *runtime* via a secrets vault and with audit
 
 - **Given** that the platform supports short-lived identities  
-  **When** we authenticate to obtain secrets  
-  **Then** OIDC / *workload identity* is used (no long-lived keys)
+  **When** the application or the pipeline authenticates to obtain secrets  
+  **Then** OIDC / *workload identity* is used (no long-lived keys), mandatory at L3 and at L2 where the platform supports it (`DPL-006`)
 
 **Checklist.**  
 - [ ] *Secret scanning* active in CI (e.g. trivy, gitleaks, truffleHog)  
 - [ ] Pipeline fails if credentials are detected  
 - [ ] Secrets injected via a secure mechanism (*secrets manager*, volumes, restricted env)  
-- [ ] OIDC / *workload identity* configured (no persistent keys)  
+- [ ] OIDC / *workload identity* configured (no persistent keys): mandatory at L3, and at L2 where the platform supports it; recommended at L1 (`DPL-006`)
 - [ ] Secret rotation documented (TTL, expiry policy)  
 - [ ] Centralised audit of access to secrets
 :::
 
 **Artefacts & evidence.** *Secret scanning* logs, secret injection configuration, access audit report.
 
-**Proportionality L1–L3.**  
-| L1 | L2 | L3 |
-|----|----|----|
-| Mandatory (blocking *secret scanning*, no embedded secrets; OIDC recommended) | Mandatory | Mandatory + automatic rotation |
+**⚖️ Proportionality.**  
+| Level | Mandatory? | Adjustments |
+|---|---:|---|
+| L1 | Yes | Blocking *secret scanning*, no embedded secrets; OIDC/*workload identity* recommended (`DPL-006`) |
+| L2 | Yes | L1 + OIDC/*workload identity* where the platform supports it; otherwise, short-lived secrets with rotation (`DPL-006`) |
+| L3 | Yes | L1 + OIDC/*workload identity* (`DPL-006`) + automatic rotation |
 
 **Integration into the SDLC.**  
 | Phase | Trigger | Responsible | SLA |
@@ -412,9 +408,7 @@ As **DevOps/AppSec**, I want **to ensure that secrets are never embedded in *dep
 
 ### US-09 - Semantic versioning and technical *changelog* {#us-09---versionamento-semântico-e-changelog-técnico}
 
-Clear communication of the changes in each *release* is essential for informed decisions on risk acceptance and for post-incident audits.
-
-**Context.** Without a structured *changelog*, there is no reliable way to communicate compatibility risks or fixed vulnerabilities.
+**Context.** Clear communication of the changes in each *release* supports risk acceptance decisions and post-incident audits. Without a structured *changelog*, there is no reliable way to communicate compatibility risks or fixed vulnerabilities.
 
 :::userstory
 **Story.**  
@@ -426,7 +420,7 @@ As **Developer/Executive Management**, I want **to maintain semantic versioning 
   **Then** the version follows semantic versioning (MAJOR.MINOR.PATCH) and references the exact *commit*
 
 - **Given** the publication of the *release*  
-  **When** I update the *changelog*  
+  **When** the *changelog* is updated  
   **Then** technical changes (breaking changes, dependencies, fixed CVEs) and security notes are recorded
 
 **Checklist.**  
@@ -440,10 +434,12 @@ As **Developer/Executive Management**, I want **to maintain semantic versioning 
 
 **Artefacts & evidence.** Versioned `CHANGELOG.md`, Git *tags* with metadata, breaking changes report (where applicable).
 
-**Proportionality L1–L3.**  
-| L1 | L2 | L3 |
-|----|----|----|
-| Basic | Complete + security | Complete + security + compatibility |
+**⚖️ Proportionality.**  
+| Level | Mandatory? | Adjustments |
+|---|---:|---|
+| L1 | Yes | Basic |
+| L2 | Yes | Complete + security notes |
+| L3 | Yes | Complete + security notes + compatibility |
 
 **Integration into the SDLC.**  
 | Phase | Trigger | Responsible | SLA |
@@ -456,9 +452,7 @@ As **Developer/Executive Management**, I want **to maintain semantic versioning 
 
 ### US-10 - Progressive *deployment* with *canary*/*blue-green* strategies {#us-10---deploy-progressivo-com-estratégias-canaryblue-green}
 
-Promoting to 100% of users simultaneously amplifies the impact of any failure. Progressiveness makes it possible to detect regressions with controlled risk.
-
-**Context.** Immediate *deployment* to 100% increases the probability of a widespread incident.
+**Context.** Promoting to 100% of users at once amplifies the impact of any failure and increases the likelihood of a widespread incident. A progressive *deployment* makes it possible to detect regressions with controlled risk.
 
 :::userstory
 **Story.**  
@@ -466,11 +460,11 @@ As **DevOps / SRE / Executive Management**, I want **to implement progressive *d
 
 **Acceptance criteria (BDD).**  
 - **Given** a candidate *release* with a *rollout* plan  
-  **When** I start the *deployment*  
+  **When** the *deployment* is started  
   **Then** the version is promoted gradually (e.g. 1% → 5% → 20% → 100%)
 
-- **Given** that I am at a *rollout* stage  
-  **When** I assess the success metrics (errors, latency, security)  
+- **Given** that the *rollout* is at an intermediate stage  
+  **When** the success metrics (errors, latency, security) are assessed  
   **Then** promotion to the next stage only happens if the criteria are met; otherwise, it blocks or reverts
 
 - **Given** a triggered blocking criterion  
@@ -489,17 +483,19 @@ As **DevOps / SRE / Executive Management**, I want **to implement progressive *d
 
 **Artefacts & evidence.** *Rollout* configuration, baseline vs *canary* metrics, event logs, status *dashboard*.
 
-> **AI note:** This story also applies to a major version change of an AI model: a change of provider, a new fine-tune or a new system prompt with material impact. A change of this kind alters the behaviour of the system without the application binary changing. The practice is the same progressive deployment: a controlled fraction of traffic to the new version, during an observable window, with objective criteria for promotion or rollback; at L2, the model canary is mandatory (DPL-011), even though the other releases only require gradual rollout with health checks. [US-18](#us-18) adds the AI-specific criteria, such as off-policy events, and refers back to this story.
+> **AI note:** This story also applies to a major version change of an AI model: a change of provider, a new fine-tune or a new system prompt with material impact. A change of this kind alters the behaviour of the system without the application binary changing. The practice is the same progressive deployment: a controlled fraction of traffic to the new version, during an observable window, with objective criteria for promotion or rollback; in systems with AI agents, the model canary is mandatory from L2 (DPL-011), even though, for other releases, gradual rollout with health checks is only recommended at that level. [US-18](#us-18) adds the AI-specific criteria, such as off-policy events, and refers back to this story.
 
-**Proportionality L1–L3.**  
-| L1 | L2 | L3 |
-|----|----|----|
-| Recommended (manual by stages) | Gradual *rollout* with *health checks* mandatory (*rolling update* suffices); *canary*/*blue-green* recommended | Progressive, automated with metrics (*canary*/*blue-green*) + *rollback* by *threshold* |
+**⚖️ Proportionality.**  
+| Level | Mandatory? | Adjustments |
+|---|---:|---|
+| L1 | Recommended | Manual, in stages |
+| L2 | Recommended | Gradual *rollout* with *health checks* (a *rolling update* is sufficient); *canary*/*blue-green* recommended |
+| L3 | Yes | Automated progressive deployment with metrics (*canary*/*blue-green*) + *rollback* by *threshold* (`DPL-009`) |
 
 **Integration into the SDLC.**  
 | Phase | Trigger | Responsible | SLA |
 |------|---------|-------------|-----|
-| Deploy | Promotion to production | DevOps + QA | Per stage ≤ 30 min |
+| Deploy | Promotion to production | DevOps + QA | Per stage ≤ 30 min (the Manual's choice) |
 
 **Useful links.** [Monitoring and Operations](/sbd-toe/sbd-manual/monitorizacao-operacoes/intro)
 
@@ -507,9 +503,7 @@ As **DevOps / SRE / Executive Management**, I want **to implement progressive *d
 
 ### US-11 - Pre-deployment technical validations with conditional *gates* {#us-11---validações-técnicas-pré-deploy-com-gates-condicionais}
 
-Without structured validations before *deployment*, insecure or non-functional code can reach production.
-
-**Context.** Inadequate validations compromise integrity and raise operational risk.
+**Context.** Without structured validations before the *deployment*, insecure or non-functional code can reach production, which compromises integrity and raises operational risk.
 
 :::userstory
 **Story.**  
@@ -518,7 +512,7 @@ As **AppSec/QA**, I want **to run technical validations (SAST, DAST, SBOM, *find
 **Acceptance criteria (BDD).**  
 - **Given** a candidate *release*  
   **When** the *deployment* pipeline starts  
-  **Then** minimum validations are run (SAST, DAST in *staging*, SBOM/dependency verification) and a report is produced
+  **Then** minimum validations are run (SAST, SBOM/dependency verification and, at L2/L3, DAST in *staging*) and a report is produced
 
 - **Given** the result of the validations  
   **When** there are *findings* above the threshold defined for Lx  
@@ -526,7 +520,7 @@ As **AppSec/QA**, I want **to run technical validations (SAST, DAST, SBOM, *find
 
 **Checklist.**  
 - [ ] SAST configured (e.g. SonarQube, Semgrep or equivalent)  
-- [ ] Authenticated DAST in *staging*  
+- [ ] Authenticated DAST in *staging* (L2/L3)  
 - [ ] SBOM generated (CycloneDX/SPDX) and validated  
 - [ ] Dependency analysis (CVE/licensing/policies)  
 - [ ] *Findings* with a justified decision (accepted/mitigated/false positive)  
@@ -537,15 +531,17 @@ As **AppSec/QA**, I want **to run technical validations (SAST, DAST, SBOM, *find
 
 **Artefacts & evidence.** SAST/DAST reports, SBOM, list of *findings* with status, *gate* logs (blocks, approvals, exceptions), versioned pipeline configuration.
 
-**Proportionality L1–L3.**  
-| L1 | L2 | L3 |
-|----|----|----|
-| SAST + block on High/Critical | SAST + DAST + blocking on High/Critical | SAST + DAST + blocking on Medium+ |
+**⚖️ Proportionality.**  
+| Level | Mandatory? | Adjustments |
+|---|---:|---|
+| L1 | Yes | SAST + blocking on High/Critical |
+| L2 | Yes | SAST + DAST + blocking on High/Critical |
+| L3 | Yes | SAST + DAST + blocking on Medium+ |
 
 **Integration into the SDLC.**  
 | Phase | Trigger | Responsible | SLA |
 |------|---------|-------------|-----|
-| Pre-release | Validation before production | AppSec + DevOps | ≤ 30 min |
+| Pre-release | Validation before production | AppSec + DevOps | ≤ 30 min (the Manual's choice) |
 
 **Useful links.** [Security Testing](/sbd-toe/sbd-manual/testes-seguranca/intro)
 
@@ -553,17 +549,15 @@ As **AppSec/QA**, I want **to run technical validations (SAST, DAST, SBOM, *find
 
 ### US-12 - Structured *rollback* by type (binary, configuration, DB, infra) {#us-12---rollback-estruturado-por-tipo-binário-configuração-bd-infra}
 
-Not all *rollbacks* are alike. Without a specific plan per type, rollback tends to be manual, slow and risky.
-
-**Context.** Unplanned *rollbacks* amplify recovery time and the risk of inconsistency.
+**Context.** Each type of *rollback* (binary, configuration, database, infrastructure) calls for its own plan. Without one, reversal tends to be manual, slow and risky, which increases recovery time and the risk of inconsistency.
 
 :::userstory
 **Story.**  
-As a **DevOps/SRE**, I want **to document and test *rollback* for each type of change (binary, configuration, DB, infrastructure)**, so that **incidents can be reverted quickly and with confidence**.
+As a **DevOps / SRE**, I want **to document and test *rollback* for each type of change (binary, configuration, DB, infrastructure)**, so that **incidents can be reverted quickly and with confidence**.
 
 **Acceptance criteria (BDD).**  
 - **Given** an incident in production  
-  **When** I trigger *rollback*  
+  **When** the *rollback* is triggered  
   **Then** there is a procedure applicable to the type of change and evidence is recorded (who, when, target version)
 
 - **Given** a DB or infrastructure change  
@@ -575,7 +569,7 @@ As a **DevOps/SRE**, I want **to document and test *rollback* for each type of c
 - [ ] Binary *rollback*: previous Git *tag* identified + tested  
 - [ ] Configuration *rollback*: revertible *feature flags* / variables  
 - [ ] DB *rollback*: reverse migration or tested *snapshot*  
-- [ ] Infra *rollback*: Terraform/Helm with known state and safe procedure  
+- [ ] Infra *rollback*: IaC or *deployment* tool with known state and safe procedure  
 - [ ] *Rollback* of model and of *prompt*/*skill*, when the system has a *load-bearing* AI model or AI agents: previous *pinned* version identified and tested, at the cadence of the other types (L2–L3, DPL-010)  
 - [ ] *Rollback* tests executed annually at L1 and quarterly at L2/L3 (evidence; Policy 27 §7)  
 - [ ] Date of the last *rollback* test recorded, with the measured *rollback* time; compared with the RTO of Policy 27 §6 (at L1, with the maximum time defined by the team)  
@@ -587,15 +581,17 @@ As a **DevOps/SRE**, I want **to document and test *rollback* for each type of c
 
 > **AI note:** This story also applies to systems with an AI model as a load-bearing dependency or with AI agents. In those systems, the model version and the skill files / system prompts can change behaviour without the application binary changing, and a degraded model version in production (OPS-011, OPS-013, OPS-014) must be able to be rolled back. Model and prompt/skill rollback is one more type of rollback: previous pinned version identified and, at L2 and L3, tested with the same quarterly cadence as the other types (DPL-010). [US-18](#us-18) adds that this rollback is independent of the application rollback and refers back to this story.
 
-**Proportionality L1–L3.**  
-| L1 | L2 | L3 |
-|----|----|----|
-| Documented manual + tested annually | Automated (binary + config) + tested quarterly | Automated for all types + tested quarterly |
+**⚖️ Proportionality.**  
+| Level | Mandatory? | Adjustments |
+|---|---:|---|
+| L1 | Yes | Documented manual + tested annually |
+| L2 | Yes | Automated (binary + config) + tested quarterly |
+| L3 | Yes | Automated for all types + tested quarterly |
 
 **Integration into the SDLC.**  
 | Phase | Trigger | Responsible | SLA |
 |------|---------|-------------|-----|
-| Incident | Failure in production | DevOps/SRE | Rollback RTO in line with Policy 27 §6 (≤ 30 min at L2, ≤ 15 min at L3; at L1, maximum time defined by the team and verified in the annual test) |
+| Incident | Failure in production | DevOps / SRE | Rollback RTO in line with Policy 27 §6 (≤ 30 min at L2, ≤ 15 min at L3; at L1, maximum time defined by the team and verified in the annual test) |
 
 **Useful links.** [Monitoring and Operations](/sbd-toe/sbd-manual/monitorizacao-operacoes/intro)
 
@@ -603,10 +599,11 @@ As a **DevOps/SRE**, I want **to document and test *rollback* for each type of c
 
 ### US-13 - Mandatory human validation after automated deployment {#us-13---validação-humana-obrigatória-após-deploy-automatizado}
 
+**Context.**  
 A successful automated deployment is not synonymous with secure operation.
 This US complements the prior gate of US-03: after a deployment approved and executed by automation, a human owner validates the security state before the release is closed.
 
-> This human validation applies under appetite AP1. Under AP2 and AP3, declared with the required preparation, it is continuous observation with pre-approved health criteria during the window, and a human decides when a criterion fails ([Policy 28 §7](/sbd-toe/assets/policies/policy-monitorizacao-pos-deploy#7-validação-humana-pós-deploy); [«Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-regras)).
+> This human validation applies under appetite AP1. Under AP2 and AP3, declared with the required preparation, it is continuous observation with pre-approved health criteria during the window, and a human decides when a criterion fails ([Policy 28 §7](/sbd-toe/assets/policies/policy-monitorizacao-pos-deploy#7-validação-humana-pós-deploy); [«Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-regras)). At L3, these criteria are approved by the same two people as the dual approval.
 
 :::userstory
 **Story.**  
@@ -633,20 +630,25 @@ As a **DevOps / SRE** and **AppSec Engineer**, I want **to explicitly validate t
 
 > **Reference:** Promotion to production requires human approval before the deployment, at all levels (US-03, DPL-001, Policy 25 §4). This post-deployment validation does not replace it.
 
-**Proportionality L1–L3.**  
-| L1 | L2 | L3 |
-|----|----|----|
-| Sample-based validation (recommended) | Mandatory validation before the release is closed | Mandatory validation + dual approval |
+**⚖️ Proportionality.**  
+| Level | Mandatory? | Adjustments |
+|---|---:|---|
+| L1 | Recommended | Sample-based validation |
+| L2 | Yes | Validation before the release is closed |
+| L3 | Yes | Validation before the release is closed, with dual approval (Policy 28 §7) |
 
 **Integration into the SDLC.**  
 | Phase | Trigger | Responsible | SLA |
 |---|---|---|---|
 | Production | Post-deployment | DevOps / SRE + AppSec Engineer | `<`24h |
 
+**Useful links.** [Post-Deployment Monitoring Policy §7](/sbd-toe/assets/policies/policy-monitorizacao-pos-deploy#7-validação-humana-pós-deploy) · [Post-Deployment Monitoring and Response Actions](/sbd-toe/sbd-manual/deploy-seguro/addon/monitorizacao-e-reacao)
+
 ---
 
 ### US-14 - Operational drift control and validation {#us-14---controlo-e-validação-de-drift-operacional}
 
+**Context.**  
 Continuous automation introduces the risk of silent drift between the desired and the actual state.
 
 :::userstory
@@ -669,20 +671,25 @@ As a **DevOps / SRE**, I want **to detect and validate operational drift**, so t
 
 **Artefacts & evidence.** Drift reports, human decision, history of corrections.
 
-**Proportionality L1–L3.**  
-| L1 | L2 | L3 |
-|----|----|----|
-| Alert | Mandatory validation | Blocking until validation |
+**⚖️ Proportionality.**  
+| Level | Mandatory? | Adjustments |
+|---|---:|---|
+| L1 | Yes | Alert |
+| L2 | Yes | *Drift* validation |
+| L3 | Yes | Blocking until validation |
 
 **Integration into the SDLC.**  
 | Phase | Trigger | Responsible | SLA |
 |---|---|---|---|
 | Continuous operation | Drift detection | DevOps / SRE + SecOps (consulted when the drift has a security impact) | `<48h` |
 
+**Useful links.** [Operational Validation with Segregated Environments](/sbd-toe/sbd-manual/deploy-seguro/addon/08-segregacao-e-validacao-operacional)
+
 ---
 
 ### US-15 - Reproducibility of incidents at runtime {#us-15---reprodutibilidade-de-incidentes-em-runtime}
 
+**Context.**  
 Without reproducibility, there is neither audit nor improvement.
 
 :::userstory
@@ -697,17 +704,19 @@ As **Ops/AppSec**, I want **to ensure that incidents in production are reproduci
 **Checklist.**  
 - [ ] Logs with the minimum attributes of LOG-002 (who, when, what, where), at all levels  
 - [ ] At L2/L3: `trace.id` in the logs, for correlation across systems (Policy 29 §3.2); recommended at L1  
-- [ ] Minimum attributes in the logs of each new critical flow before the *merge*, and correlation IDs at L2/L3 (Policy 29 §3.2 and §9)  
+- [ ] Minimum attributes in the logs of each new critical flow before the *merge*, and correlation IDs at L2/L3 (minimum schema of Policy 29 §3.2)  
 - [ ] Versioned logs and configuration *snapshots* preserved  
 - [ ] RCA report with the context used to reproduce the observed behaviour  
 :::
 
 **Artefacts & evidence.** Versioned logs, configuration snapshots, RCA report.
 
-**Proportionality L1–L3.**  
-| L1 | L2 | L3 |
-|----|----|----|
-| Basic reproducibility (LOG-002 attributes; `trace.id` recommended) | Documented reproducibility (`trace.id` mandatory) | Complete and auditable reproducibility |
+**⚖️ Proportionality.**  
+| Level | Mandatory? | Adjustments |
+|---|---:|---|
+| L1 | Yes | Basic reproducibility (`LOG-002` attributes; `trace.id` recommended) |
+| L2 | Yes | Documented reproducibility (`trace.id` mandatory) |
+| L3 | Yes | Complete and auditable reproducibility |
 
 **Integration into the SDLC.**  
 | Phase | Trigger | Responsible | SLA |
@@ -715,10 +724,13 @@ As **Ops/AppSec**, I want **to ensure that incidents in production are reproduci
 | Development | New critical flow | Developer + DevOps / SRE | Minimum attributes in the logs before the *merge*; correlation IDs at L2/L3 |
 | Production | Incident | Ops/AppSec | Defined SLA |
 
+**Useful links.** [Structured Logging Policy](/sbd-toe/assets/policies/policy-logging-estruturado)
+
 ---
 
 ### US-16 - Separation between automatic action and irreversible authorisation {#us-16---separação-entre-ação-automática-e-autorização-irreversível}
 
+**Context.**  
 Tools can act, but not decide on irreversible impacts.
 
 > This story deals with what is irreversible in fact (purge, destruction, public release) and with actions that touch sensitive classes (identities and permissions, network, security configuration), which always stay at AP1, at any level of appetite. A promotion or a *deploy* that the tested automatic *rollback* undoes is not irreversible for this purpose ([«Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis)).
@@ -742,22 +754,27 @@ As **DevOps / SRE**, I want **to separate the automatic execution of irreversibl
 
 **Artefacts & evidence.** Authorisation record, execution logs, identity of the decision-maker.
 
-> **AI note:** The principle of this story — separating automatic action from recorded human authorisation — also holds for the irreversible actions of AI agents, that is, for the destructive tool-calls, or those with external effect, of an A2+ agent. An agent at these levels executes actions with real effect on external systems, and a prompt injection in the agent's channel must not be enough to approve the action; that is why ARC-015 requires out-of-band human approval for actions with a destructive effect or on critical external systems. In an agent, authorisation follows the autonomy level of the mandate, and not the L1–L3 levels of this story: per destructive action at A2, post-facto and within the agreed scope at A3, and by the mandate at A4 (Ch. 02, [autonomy levels](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#niveis-autonomia)). The same principle is found in [07-US-18](/sbd-toe/sbd-manual/cicd-seguro/aplicacao-lifecycle#us-18---não-repúdio-e-ownership-de-promoções-ações-irreversíveis) (a named human owner on each promotion) and in [12-US-18](/sbd-toe/sbd-manual/monitorizacao-operacoes/aplicacao-lifecycle#us-18---governação-de-automação-soar-e-kill-switch-de-alertas) (irreversible SOAR actions never automatic). 02-US-18, 04-US-16 and 07-US-19 refer to this story. The autonomy level governs the agent's actions within the *mandate*; it does not replace the release and production deploy approvals of Policies 26 §4.1 and 25 §4: an agent approves neither the *go* nor the *deploy* to production.
+> **AI note:** The principle of this story, which separates automatic action from recorded human authorisation, also holds for the irreversible actions of AI agents, that is, for the destructive tool-calls, or those with external effect, of an A2+ agent. An agent at these levels executes actions with real effect on external systems, and a prompt injection in the agent's channel must not be enough to approve the action; that is why ARC-015 requires out-of-band human approval for actions with a destructive effect or on critical external systems. In an agent, authorisation follows the autonomy level of the mandate, and not the L1–L3 levels of this story: per destructive action at A2, post-facto and within the agreed scope at A3, and by the mandate at A4 (Ch. 02, [autonomy levels](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#niveis-autonomia)). The same principle is found in [07-US-18](/sbd-toe/sbd-manual/cicd-seguro/aplicacao-lifecycle#us-18---não-repúdio-e-ownership-de-promoções-ações-irreversíveis) (a named human owner on each promotion) and in [12-US-18](/sbd-toe/sbd-manual/monitorizacao-operacoes/aplicacao-lifecycle#us-18---governação-de-automação-soar-e-kill-switch-de-alertas) (irreversible SOAR actions never automatic). 02-US-18, 04-US-16 and 07-US-19 refer to this story. The autonomy level governs the agent's actions within the *mandate*; it does not replace the release and production deploy approvals of Policies 26 §4.1 and 25 §4: an agent approves neither the *go* nor the *deploy* to production.
 
-**Proportionality L1–L3.**  
-| L1 | L2 | L3 |
-|----|----|----|
-| Explicit recorded human authorisation | Formal authorisation | Dual approval |
+**⚖️ Proportionality.**  
+| Level | Mandatory? | Adjustments |
+|---|---:|---|
+| L1 | Yes | Explicit recorded human authorisation |
+| L2 | Yes | Formal authorisation |
+| L3 | Yes | Dual approval |
 
 **Integration into the SDLC.**  
 | Phase | Trigger | Responsible | SLA |
 |---|---|---|---|
 | Production | Critical action | DevOps / SRE | Before execution |
 
+**Useful links.** [Automation annex, sensitive classes](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis) · [Execution Control Model](/sbd-toe/sbd-manual/deploy-seguro/addon/modelo-controle-execucao)
+
 ---
 
 ### US-17 - Auditable operational evidence {#us-17---evidência-operacional-auditável}
 
+**Context.**  
 Logs and metrics only have value when treated as evidence.
 
 :::userstory
@@ -779,15 +796,19 @@ As **GRC/AppSec**, I want **to treat operational evidence as an auditable artefa
 
 **Artefacts & evidence.** Immutable logs, defined retention, audit trails.
 
-**Proportionality L1–L3.**  
-| L1 | L2 | L3 |
-|----|----|----|
-| Minimum retention defined in policy | Defined retention | Retention + periodic review |
+**⚖️ Proportionality.**  
+| Level | Mandatory? | Adjustments |
+|---|---:|---|
+| L1 | Yes | Minimum retention defined in policy |
+| L2 | Yes | Defined retention |
+| L3 | Yes | Retention + periodic review |
 
 **Integration into the SDLC.**  
 | Phase | Trigger | Responsible | SLA |
 |---|---|---|---|
 | Continuous operation | Event | Ops/GRC | Immediate |
+
+**Useful links.** [Traceability and Audit Policy](/sbd-toe/assets/policies/policy-rastreabilidade)
 
 ---
 
@@ -798,7 +819,7 @@ When the system includes **AI agents** or an **AI model as a *load-bearing* depe
 
 :::userstory
 **Story.**
-As a **DevOps / SRE** and **AppSec**, I want the *release* of systems with AI agents to have specific *gates* — the *eval suite* as a gate; model *rollback* independent of application *rollback*; *canary release* of the model version — so that changes affecting agentic behaviour are as controllable and reversible as code changes.
+As a **DevOps / SRE** and **AppSec**, I want the *release* of systems with AI agents to have specific *gates* (the *eval suite* as a gate, model *rollback* independent of application *rollback* and *canary release* of the model version), so that changes affecting agentic behaviour are as controllable and reversible as code changes.
 
 **Acceptance criteria (BDD).**
 - **Given** a promotion to production that changes the model, *skill files* or *system prompts*
@@ -809,18 +830,18 @@ As a **DevOps / SRE** and **AppSec**, I want the *release* of systems with AI ag
   **Then** there is a *rollback* procedure for the model version **without** reverting the application binary (and vice versa)
 - **Given** a major version change of the model (provider changes, new *fine-tune*, or new *system prompt* with material impact), at L2/L3
   **When** it is promoted to production
-  **Then** the strategy is *canary* — a controlled fraction of traffic directed to the new version during an observable window, with objective criteria for promotion or rollback
+  **Then** the strategy is *canary*: a controlled fraction of traffic directed to the new version during an observable window, with objective criteria for promotion or rollback
 - **Given** an agent *mandate* (Policy 38) with a declared `autonomy_level`, at L3
   **When** the *eval suite* fails or does not confirm the intended level
   **Then** the agent is automatically demoted to the lower level (e.g. A3 → A2) until resolution; it does not operate at the requested level
 
-**Acceptance criteria (DoD).**
-- [ ] *Eval suite* registered as a mandatory *gate* in the pipeline (cross-link Ch. 07 [US-19](/sbd-toe/sbd-manual/cicd-seguro/aplicacao-lifecycle))
+**Checklist.**
+- [ ] *Eval suite* registered as a mandatory *gate* in the pipeline (cross-link Ch. 07 [US-19](/sbd-toe/sbd-manual/cicd-seguro/aplicacao-lifecycle#us-19))
 - [ ] `eval_run_id` linked to the *release* and archived as evidence
 - [ ] Independent model *rollback* procedure documented (revoke the model *deployment* in the *artefact registry* / *model registry*, without touching the application binary)
 - [ ] Independent *system prompt* / *skill file* *rollback* procedure (reverting the *commit* of the *skill files* does not require an application redeploy if the *runtime* reads dynamically from the *registry*)
 - [ ] *System prompts* and *skill files* read at *runtime* have their version (commit SHA, Policy 39 §5) and *hash* pinned in the *release*
-- [ ] At L2/L3: *canary* strategy configured for model promotions: initial fraction (typically 5–10%), promotion criteria (error rate, *off-policy events*, latency, *user satisfaction* when available), automatic *rollback* criteria
+- [ ] At L2/L3, in systems with AI agents (`DPL-011`): *canary* strategy configured for model promotions: initial fraction defined (e.g. 5–10%, the Manual's choice), promotion and automatic *rollback* criteria using the signals the level produces: at L2, error rate, latency, evaluation results and *user satisfaction* when available; at L3, also *off-policy events* (`OPS-014`, `DPL-011`)
 - [ ] At L3: automatic *gate* that lowers the `autonomy_level` when the *eval suite* does not confirm the intended level (cross-link [Policy 38](/sbd-toe/assets/policies/policy-mandates-agentes))
 - [ ] *Release notes* include model version, *skill files* version, *eval suite* version, `mandate_ref`
 
@@ -837,12 +858,12 @@ As a **DevOps / SRE** and **AppSec**, I want the *release* of systems with AI ag
 
 > **Reference:** The test of model and *prompt*/*skill* *rollback* is that of [US-12](#us-12---rollback-estruturado-por-tipo-binário-configuração-bd-infra), where it is one more type of *rollback*, with the same test cadence; the model *canary* is the progressive deployment of [US-10](#us-10---deploy-progressivo-com-estratégias-canaryblue-green). This story adds independence from the application *rollback* and the AI-specific criteria, such as *off-policy events*.
 
-**⚖️ Proportionality.**
+**⚖️ Proportionality.**  
 | Level | Mandatory? | Adjustments |
-|---|---|---|
+|---|---:|---|
 | L1 | Recommended | Simple *eval gate*; model *rollback* may share the pipeline with the application |
-| L2 | Yes for A1+ | Full *eval gate*; independent model *rollback* documented and tested ([US-12](#us-12---rollback-estruturado-por-tipo-binário-configuração-bd-infra)); *canary* mandatory on major version change (DPL-011; [US-10](#us-10---deploy-progressivo-com-estratégias-canaryblue-green)) |
-| L3 | Yes for A1+ | Same as L2 + automatic autonomy demotion *gate* (DPL-011) + audit of the `eval_run_id` |
+| L2 | Yes | With an A1+ agent or a *load-bearing* AI model (`DPL-010`): full *eval gate* and independent model *rollback* documented and tested ([US-12](#us-12---rollback-estruturado-por-tipo-binário-configuração-bd-infra)). With AI agents (`DPL-011`): *canary* mandatory on major version change ([US-10](#us-10---deploy-progressivo-com-estratégias-canaryblue-green)) |
+| L3 | Yes | Same as L2, with audit of the `eval_run_id` (`DPL-010`). With AI agents (`DPL-011`): also an automatic autonomy demotion *gate* |
 
 **Integration into the SDLC.**
 | Phase | Trigger | Responsible | SLA |
@@ -853,10 +874,10 @@ As a **DevOps / SRE** and **AppSec**, I want the *release* of systems with AI ag
 | Audit | `review_cadence` of the *mandate* | AppSec | According to cadence |
 
 **Useful links.**
-- 🔗 [Ch. 07 US-19 — Agents in the pipeline](/sbd-toe/sbd-manual/cicd-seguro/aplicacao-lifecycle)
+- 🔗 [Ch. 07 US-19 — Agents in the pipeline](/sbd-toe/sbd-manual/cicd-seguro/aplicacao-lifecycle#us-19)
 - 🔗 [Ch. 10 §C5 — Eval suites](/sbd-toe/sbd-manual/testes-seguranca/addon/ia-nos-testes#c5-eval-suites)
 - 🔗 [Ch. 12 — `OPS-011..014`](/sbd-toe/sbd-manual/monitorizacao-operacoes/addon/catalogo-requisitos-operacoes)
-- 🔗 [Ch. 12 US-13 — Agentic telemetry](/sbd-toe/sbd-manual/monitorizacao-operacoes/aplicacao-lifecycle)
+- 🔗 [Ch. 12 US-13 — Agentic telemetry](/sbd-toe/sbd-manual/monitorizacao-operacoes/aplicacao-lifecycle#us-13)
 - 🔗 [Policy 38 §5.4 — Mandate activation](/sbd-toe/assets/policies/policy-mandates-agentes)
 - 🔗 [Policy 39 §5 — Version pinning](/sbd-toe/assets/policies/policy-ai-bom-supply-chain)
 - 🔗 Canonical grounding: [`DPL-010` / `DPL-011`](./addon/catalogo-requisitos-deploy)
@@ -865,18 +886,16 @@ As a **DevOps / SRE** and **AppSec**, I want the *release* of systems with AI ag
 
 ### US-19 - Per-application, ephemeral *deployment* credentials {#us-19---credenciais-de-deploy-isoladas-por-aplicação-e-efémeras}
 
-A shared *deployment* credential turns the compromise of one pipeline into the compromise of everything it reaches.  
-
 **Context.** The credentials used at *deployment* time combine privileged access to production environments with unsupervised automation. When they are permanent or shared between applications, a single exfiltrated *token* gives lateral movement across the whole portfolio and makes it impossible to attribute misuse to a specific application. US-08 covers *application* secrets injected at *runtime*; this US addresses the credentials *of the deployment pipeline* — minimum scope, short life and isolation per application (`DPL-006`).  
 
 :::userstory
 **Story.**   
-As a **DevOps/SRE**, I want **each application to use its own *deployment* credentials, with minimum scope and short duration, never shared between applications**, so that **the blast radius of a compromised credential is contained and usage is attributable and auditable**.  
+As a **DevOps / SRE**, I want **each application to use its own *deployment* credentials, with minimum scope and short duration, never shared between applications**, so that **the blast radius of a compromised credential is contained and usage is attributable and auditable**.  
 
 **Acceptance criteria (BDD).**  
 - **Given** an application's *deployment* pipeline  
   **When** the pipeline authenticates to promote to production  
-  **Then** it uses an ephemeral identity per run (OIDC / *workload identity*), with no persistent keys  
+  **Then** it uses an ephemeral identity per run (OIDC / *workload identity*), with no persistent keys: mandatory at L3, at L2 where the platform supports it, recommended at L1 (`DPL-006`)  
 - **Given** the set of *deployment* credentials of the portfolio  
   **When** their scope is audited  
   **Then** no *deployment* credential is shared between applications and each one has only the permissions needed for its target  
@@ -885,7 +904,7 @@ As a **DevOps/SRE**, I want **each application to use its own *deployment* crede
   **Then** the usage is recorded (identity, application, timestamp, environment) and correlatable with the *deployment*  
 
 **Checklist.**  
-- [ ] OIDC / *workload identity* configured (no long-lived keys in *deployment*)  
+- [ ] OIDC / *workload identity* configured (no long-lived keys in *deployment*): mandatory at L3, at L2 where the platform supports it, recommended at L1 (`DPL-006`)  
 - [ ] Distinct *deployment* credentials per application (no sharing between apps)  
 - [ ] Minimum scope per credential (permissions limited to the target)  
 - [ ] Credential usage logs centralised and correlatable with the *deployment*  
@@ -894,23 +913,23 @@ As a **DevOps/SRE**, I want **each application to use its own *deployment* crede
 
 **Artefacts & evidence.** *Workload identity*/OIDC configuration per pipeline, inventory of *deployment* credentials per application, credential usage logs.  
 
-**Proportionality L1–L3.**  
-| L1 | L2 | L3 |
-|----|----|----|
-| Minimum scope and duration documented; no sharing between apps; usage logs available | OIDC/*workload identity* mandatory where the platform supports it (otherwise, short-lived secret with rotation); isolation per app | OIDC mandatory + periodic audit of scope and usage logs |
+**⚖️ Proportionality.**  
+| Level | Mandatory? | Adjustments |
+|---|---:|---|
+| L1 | Yes | Minimum scope and duration documented; no sharing between apps; usage logs available; OIDC/*workload identity* recommended |
+| L2 | Yes | OIDC/*workload identity* where the platform supports it (otherwise, a short-lived secret with rotation); isolation per app |
+| L3 | Yes | OIDC/*workload identity* + periodic audit of scope and usage logs |
 
 **Integration into the SDLC.**  
 | Phase | Trigger | Responsible | SLA |
 |------|---------|-------------|-----|
-| Build/Deploy | Pipeline authentication | DevOps/SRE | Every deployment |
+| Build/Deploy | Pipeline authentication | DevOps / SRE | Every deployment |
 
 **Useful links.** [DPL-006 catalogue](/sbd-toe/sbd-manual/deploy-seguro/addon/catalogo-requisitos-deploy) · [Secure CI/CD](/sbd-toe/sbd-manual/cicd-seguro/intro)
 
 ---
 
 ### US-20 - *Feature flags* evaluated in the *backend* as the trust boundary {#us-20---feature-flags-avaliadas-no-backend-como-fronteira-de-confiança}
-
-A *toggle* evaluated on the client controls nothing: it protects only what the user chooses not to bypass.  
 
 **Context.** *Feature flags* that decide the exposure of sensitive functionality have to be evaluated in the *backend*. *Client-side* evaluation can be manipulated through the UI and allows trivial *bypass*; and a *toggle* never replaces access control. US-07 covers the *flag* lifecycle (metadata, *owner*, expiry, versioning as code); this US addresses the security property of the evaluation — where the decision is taken and how the *fallback* is validated.  
 
@@ -939,10 +958,12 @@ As **Dev/AppSec**, I want **toggles that control sensitive logic to be evaluated
 
 **Artefacts & evidence.** Evidence of *server-side* evaluation (code/configuration), tests of the paths with and without the *toggle*, *toggle* evaluation logs.  
 
-**Proportionality L1–L3.**  
-| L1 | L2 | L3 |
-|----|----|----|
-| *Backend* for sensitive *toggles*; documented *fallback* | *Backend* for all logic *toggles*; both paths tested | *Backend* + independent authorisation + auditable evaluation logs |
+**⚖️ Proportionality.**  
+| Level | Mandatory? | Adjustments |
+|---|---:|---|
+| L1 | Yes | *Backend* for sensitive *toggles*; documented *fallback* |
+| L2 | Yes | *Backend* for all logic *toggles*; both paths tested |
+| L3 | Yes | *Backend* + independent authorisation + auditable evaluation logs |
 
 **Integration into the SDLC.**  
 | Phase | Trigger | Responsible | SLA |
@@ -955,8 +976,7 @@ As **Dev/AppSec**, I want **toggles that control sensitive logic to be evaluated
 
 ## 📦 Expected artefacts {#-artefactos-esperados}
 
-Every practice must leave a verifiable trail.  
-These artefacts constitute the objective evidence required for audits and compliance:
+Every practice must leave a verifiable trail. The following artefacts constitute the objective evidence for audits and compliance:
 
 | Artefact | Evidence |
 |-----------|-----------|
@@ -972,13 +992,20 @@ These artefacts constitute the objective evidence required for audits and compli
 | Progressive *rollout* configuration | Configuration + metrics per stage |
 | Pre-deployment technical validations | Reports + *findings* decisions + evidence |
 | *Rollback* procedures per type | Documents + periodic tests (annual at L1, quarterly at L2/L3) |
+| Post-deployment human validation | Validation record, observed metrics and final decision |
+| Operational *drift* control | *Drift* reports and validation decisions |
+| Incident reproducibility | Logs with minimum attributes, configuration *snapshots*, RCA report |
+| Authorisation of irreversible actions | Record of human authorisation per action |
+| Operational evidence | Evidence retained in line with policy, with periodic review |
+| *Release gates* for AI agents | `eval_run_id` per *release*, model and *prompt*/*skill* *rollback* *runbooks*, *canary* plan |
+| *Deployment* credentials | OIDC/*workload identity* configuration per application, usage logs |
+| *Feature flags* in the *backend* | Evaluation configuration in the *backend*, tests of both paths, evaluation logs |
 
 ---
 
 ## ⚖️ L1–L3 proportionality matrix {#️-matriz-de-proporcionalidade-l1l3}
 
-Not all applications require the same level of control.  
-Proportionality makes it possible to adapt rigour without compromising security:
+The rigour of the controls follows the risk level of the application:
 
 | Practice | L1 | L2 | L3 |
 |---------|----|----|----|
@@ -987,11 +1014,11 @@ Proportionality makes it possible to adapt rigour without compromising security:
 | Approval *gates* | Blocking by the thresholds of the *gates* it aggregates (High/Critical in SAST, SCA and IaC; Critical in images) | Blocking on High/Critical | Blocking on Medium+ |
 | *Rollback* | Manual + tested annually | Automated + tested quarterly | Automated + tested quarterly |
 | Traceability | Complete | Complete | Complete + audit |
-| Monitoring | Basic | Critical | Complete + automatic response |
-| Feature flags and toggles | Optional | Recommended | Mandatory |
-| Secrets management (OIDC/Workload Identity) | Mandatory (no embedded secrets; OIDC recommended) | Mandatory | Mandatory + automatic rotation |
+| Monitoring | Basic | Critical + automatic *rollback* within the observation window | Complete + automatic response |
+| Feature flags and toggles | Optional | Recommended | Recommended (one of the forms of containment of `DPL-009`) |
+| Secrets management (OIDC/Workload Identity) | Mandatory (no embedded secrets; OIDC recommended) | Mandatory (no embedded secrets); OIDC where the platform supports it, otherwise short-lived credentials with rotation (`DPL-006`) | Mandatory (OIDC) + automatic rotation |
 | Semantic versioning and changelog | Basic | Complete + security | Complete + security + compatibility |
-| Progressive deployment (Canary/Blue-Green) | Recommended (manual) | Gradual *rollout* with *health checks* mandatory (*rolling update* suffices); *canary*/*blue-green* recommended | Progressive, automated with metrics + threshold-triggered rollback |
+| Progressive deployment (Canary/Blue-Green) | Recommended (manual) | Recommended: gradual *rollout* with *health checks* (a *rolling update* is sufficient); *canary*/*blue-green* |Progressive, automated with metrics + threshold-triggered rollback |
 | Pre-deployment technical validations | SAST + block on High/Critical | SAST + DAST + blocking on High/Critical | SAST + DAST + blocking on Medium+ |
 | Rollback by type (binary, config, DB, infra; model and *prompt*/*skill* with AI) | Documented manual + tested annually | Automated (binary + config) + tested quarterly; model and *prompt*/*skill* tested (DPL-010) | Automated for all types + tested quarterly |
 | Post-deployment human validation (rule of appetite AP1; under AP2/AP3, pre-approved health criteria, Policy 28 §7, in L3 by dual approval) | Sample-based (recommended) | Mandatory before the release is closed | Mandatory + dual approval |
@@ -999,13 +1026,15 @@ Proportionality makes it possible to adapt rigour without compromising security:
 | Incident reproducibility | Basic (LOG-002 attributes; `trace.id` recommended) | Documented (`trace.id` mandatory) | Complete and auditable |
 | Authorisation of irreversible actions | Explicit recorded human authorisation | Formal authorisation | Dual approval |
 | Operational evidence | Minimum retention defined in policy | Defined retention | Retention + periodic review |
+| *Release gates* for AI agents (US-18; *eval gate* and *rollback* with an A1+ agent or a *load-bearing* AI model; *canary* and demotion with AI agents) | Recommended | *Eval gate* + independent model *rollback* + *canary* on major version (with AI agents) | Same as L2 + automatic autonomy demotion (with AI agents) |
+| *Deployment* credentials (US-19) | Minimum scope and duration documented; no sharing between apps | OIDC/*workload identity* where the platform supports it; isolation per app | OIDC mandatory + periodic audit |
+| *Feature flags* in the *backend* (US-20) | *Backend* for sensitive *toggles* | *Backend* for all logic *toggles* | *Backend* + independent authorisation + auditable logs |
 
 ---
 
-## 🏁 Final recommendations {#-recomendações-finais}
+## Final recommendations {#-recomendações-finais}
 
-- **At L2/L3, never promote directly** to production without validation in staging (DPL-007, US-02); at L1, that validation is optional.  
-- **Automate deployments, trace and roll back** whenever necessary.  
-- **Regularly tested rollback** ensures resilience.  
-- **Post-deployment monitoring** must be integrated with incident response (Ch. 12).  
-- **Applying L1–L3 proportionality** ensures a balance between cost and risk.  
+- At L2/L3, nothing is promoted to production without validation in staging (DPL-007, US-02); at L1, that validation is optional.  
+- *Deployments* must be automated, traced and reversible.  
+- *Rollback* must be tested regularly.  
+- Post-deployment monitoring must be integrated with incident response (Ch. 12).

@@ -6,24 +6,24 @@ tags: [dependencias, sbom, sca, supply-chain]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/05-dependencias-sbom-sca/addon/01-inventario-sbom.md
-  source_sha256: a64059f342fd8ba5b297c5dd8a3fd3ad3ba4bb17e0d4f4c24f4a8416d91f376b
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
-  target_sha256: 5de402fff90792805a43de788293692cf8adf2dbe2b054bffb550f80c4600722
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
-  glossary_keys: [cycle_iteration, lifecycle_phase, mapping, normative_empirical, requirement_runtime, sbdtoe_sbd, traceability, validation_evaluation]
-  glossary_sha256: 5dadf32f80686776e144f0b9a113917971e2d7ee2a743961314ac413606c6db8
-  translated_at: 2026-09-26T08:45:22Z
-  stamped_at: 2026-09-26T18:33:45Z
+  source_sha256: 1c6a75565cfa232a108a8d225c56dfc2e1fd2aa802bc03ad8179b90594e94d19
+  source_commit: faeb8a1a6b24265468ba8aaad1a93acf6565cd3d
+  target_sha256: e0d0f1dcb5874cc4fa042f3b22b16653c9077f3a67d7a492de91dc00f9a4ec66
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
+  glossary_keys: [cycle_iteration, lifecycle_phase, mapping, normative_empirical, sbdtoe_sbd, traceability, validation_evaluation]
+  glossary_sha256: 69a4b2def51b53eb08e6cacb137ab42d0c397aefa2b5973db83745a5fb755c0c
+  translated_at: 2026-12-08T12:45:45Z
+  stamped_at: 2026-12-08T12:45:45Z
   reviewed_by: null
 ---
 
 # Dependency Inventory and SBOM
 
-## 🌟 Objective {#-objetivo}
+## Objective {#-objetivo}
 
-Guarantee that all applications have a **complete, traceable and versioned inventory** of the libraries and components used - known as an **SBOM (Software Bill of Materials)** - as a fundamental measure to:
+Guarantee that all applications have a **complete, traceable and versioned inventory** of the libraries and components used - known as an **SBOM (Software Bill of Materials)**, as the basis for:
 
 - Mitigate third-party and supply chain risks;
 - Accelerate the response to public vulnerabilities (e.g. CVE);
@@ -43,7 +43,7 @@ An **SBOM** is a structured file that describes all the software components of a
 - Transitive dependencies
 - Relationships (e.g. runtime, dev, optional)
 
-> ⚠️ An SBOM **is not a lockfile** - it is a formal, standardised artefact that security tools can process.
+> ⚠️ An SBOM is a formal, standardised artefact that security tools can process, distinct from the lockfile.
 
 ---
 
@@ -53,9 +53,8 @@ An **SBOM** is a structured file that describes all the software components of a
 |-------------|-----------------------------------------------------|-------------------------------------------|
 | **CycloneDX** | Lightweight, extensible and widely supported format    | Syft, Trivy, OWASP tools, GitHub, Snyk    |
 | **SPDX**     | Normative format maintained by the Linux Foundation     | SPDX tools, FOSSology, Black Duck         |
-| **SWID**     | Used in regulated environments (e.g. fed. gov.)        | Requires specialised tooling              |
 
-> 🌟 Recommended by SbD-ToE: **CycloneDX**, in `JSON` or `XML` format, with support for multiple languages.
+> 📌 Recommended by SbD-ToE: **CycloneDX**, in `JSON` or `XML` format, with support for multiple languages. Only CycloneDX and SPDX are accepted as the SBOM format (`DEP-001`, Policy 11 §3.1); SWID tags may exist as a complement, but do not replace the SBOM.
 
 ---
 
@@ -107,7 +106,7 @@ An **SBOM** is a structured file that describes all the software components of a
 
 ## ✅ Good practices {#-boas-práticas}
 
-- Generate an SBOM **in every production build**
+- Generate an SBOM **in every build** (`DEP-001`)
 - Include **transitive** dependencies, not only direct ones
 - Version and retain each SBOM alongside the corresponding artefact
 - Automate the comparison of SBOMs between versions (detect the introduction of risk)
@@ -119,10 +118,7 @@ An **SBOM** is a structured file that describes all the software components of a
 
 | Document                   | Relationship with the SBOM                                 |
 |-----------------------------|--------------------------------------------------|
-| `02-analise-sca.md`         | Uses the SBOM as input for vulnerability analysis |
-| `04-integracao-ci-cd.md`    | Integration of SBOM generation into the pipeline        |
-| `08-rastreabilidade-vulnerabilidades.md` | Mapping between findings and SBOM components |
+| [`02-analise-sca.md`](./analise-sca) | Uses the SBOM as input for vulnerability analysis |
+| [`04-integracao-ci-cd.md`](./integracao-ci-cd) | Integration of SBOM generation into the pipeline        |
+| [`08-rastreabilidade-vulnerabilidades.md`](./rastreabilidade-vulnerabilidades) | Mapping between findings and SBOM components |
 
----
-
-> 🔒 The SBOM is a **technical and documentary prerequisite** for effective risk detection, compliance with frameworks (SSDF, SLSA) and a swift response to security incidents.

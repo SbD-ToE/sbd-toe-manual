@@ -2,20 +2,21 @@
 id: excecoes
 sidebar_position: 3
 title: Exceptions to Secure Architecture Requirements
-description: Specifics of exception management in the context of the secure architecture requirements (ARC-001..013)
+description: Specifics of exception management in the context of the secure architecture requirements (ARC-001..015)
 tags: [exceções, arquitectura, risco, rastreabilidade, adr]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/04-arquitetura-segura/addon/03-excecoes.md
-  source_sha256: 50d012daa1521db8e1731d0d56d63e6e8f2961991e745f6c8b473681d0e1505c
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
-  target_sha256: aee3be2cfb15e3e06960ca7f6f8c28b3670edda8e7ead4b3fa8afa61859ed123
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: 5536afdcc04f76a07c66e747133c73d68308884707c296abf945937a9630a312
+  source_sha256: 76358d6d4163fe60f5b49c682f2ec3eb3fc675ef0da91065b7ca8e40f5aa66b5
+  source_commit: 1e8eca477d725201eac56e38a7e5370c9e6f0999
+  target_sha256: 5ef1f9571f0218d2a32dbe826677db0015192684d51c05febbd7ed8e8110cff6
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, gap_family, normative_empirical, requirement_runtime, risk_level, threat, traceability]
   glossary_sha256: 71670370741a8945f1564c84034a8c0edc6565786841dba3b509606aa1f8d35a
-  translated_at: 2026-09-26T08:32:03Z
+  translated_at: 2026-12-08T12:45:35Z
+  stamped_at: 2026-12-08T12:45:35Z
   reviewed_by: null
 ---
 
@@ -27,7 +28,7 @@ translation:
 
 ## Scope {#âmbito}
 
-Exceptions to requirements of the architecture catalogue: `ARC-001` to `ARC-013`.
+Exceptions to requirements of the architecture catalogue: `ARC-001` to `ARC-015`.
 
 ---
 
@@ -62,8 +63,7 @@ Exceptions not recorded in the traceability matrix are treated as a coverage gap
 
 ## Normative alignment {#alinhamento-normativo}
 
-- ISO/IEC 27001 A.18.1.4 - formal acceptance of residual risks
-- SSDF GV.3 - approval of exceptions and deviations from security processes
+- ISO/IEC 27001:2022 §6.1.3 f) - approval by the risk owners and acceptance of the residual risks
 - OWASP SAMM Governance - recording and lifecycle of exceptional decisions
 
 ---
@@ -72,6 +72,6 @@ Exceptions not recorded in the traceability matrix are treated as a coverage gap
 
 | Document | Relation |
 |---|---|
-| `01-catalogo-requisitos.md` | Catalogue ARC-001..013 - requirements that may have exceptions |
+| `01-catalogo-requisitos.md` | Catalogue ARC-001..015 - requirements that may have exceptions |
 | `06-rastreabilidade.md` | Traceability matrix where the exception is recorded |
 | Ch. 14 - `addon/12-processo-excecoes.md` | Canonical exception management process |

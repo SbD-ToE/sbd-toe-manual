@@ -8,16 +8,16 @@ sidebar_position: 33
 translation:
   source_locale: pt
   source_path: 020-assets/policies/33_policy-contratacao-segura.md
-  source_sha256: 11ce83a2cc19488356d06d3e841640dbdd77fa4ec3ed3f97adc735f78b8fd1b4
-  source_commit: 81ac233344eb044723fc8f3b84dd0c47b4b3028e
-  target_sha256: 409ee8a89483ed614097758d4517a6fd61dda5604ec2f8b607aa7cb4f8812876
+  source_sha256: acb84f5d848bebdca68de5d44f7c7b726bb0e30d86534f7a5e67cff184e9fa35
+  source_commit: 76b41b458ff18814915b56b482c37af2ae6465b7
+  target_sha256: 72a0549fdca66432de9da24548a7e5e1109644b84f6959b7aaebef6323a3b11c
   engine: claude-opus-5-5
-  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
-  glossary_keys: [ai_service_vendor, audit_trail, avaliacao, cycle_iteration, discipline, dora_ict_tpp, eu_ai_deployer, eu_ai_gpai_model, lifecycle_phase, practitioner_manual, risk_level, role_juridico, role_procurement, sbdtoe_sbd, traceability, trilho_formativo, validation_evaluation, verificacao_check, verification_taxonomy]
-  glossary_sha256: fea0ad6b475dabee1f63ac359ec777b052598383abcc5ad20898c386125b0da9
-  translated_at: 2026-12-07T13:20:48Z
-  stamped_at: 2026-12-07T13:20:48Z
+  glossary_keys: [ai_service_vendor, audit_trail, avaliacao, cycle_iteration, dora_ict_tpp, eu_ai_deployer, eu_ai_gpai_model, lifecycle_phase, practitioner_manual, risk_level, role_juridico, role_procurement, sbdtoe_sbd, traceability, trilho_formativo, validation_evaluation, verificacao_check, verification_taxonomy]
+  glossary_sha256: 677abf24563c9a6cd52bef11fadd67aef945eee4f8f56b5882e50e1c7e0318bc
+  translated_at: 2026-12-08T12:49:10Z
+  stamped_at: 2026-12-08T12:49:10Z
   reviewed_by: null
 ---
 
@@ -27,7 +27,7 @@ translation:
 
 This policy defines the **security requirements applicable to the contractual lifecycle with suppliers, partners and contractors** that access the organisation's systems, data or infrastructure.
 
-Outsourcing technical competences and using third-party services are common operational practices. However, each supplier or contractor with technical access represents an additional risk vector: they may introduce vulnerabilities, have access to sensitive data without an adequate framework, or retain residual access after the end of the contract. Managing this risk cannot be relegated to a generic confidentiality clause - it requires a structured process that begins before the contract is signed and ends only with verified offboarding.
+Outsourcing technical competences and using third-party services are common operational practices. However, each supplier or contractor with technical access represents an additional risk vector: they may introduce vulnerabilities, have access to sensitive data without an adequate framework, or retain residual access after the end of the contract. Managing this risk requires more than a generic confidentiality clause: it requires a structured process, which begins before the contract is signed and only ends with verified offboarding.
 
 The objective of this policy is to ensure that:
 
@@ -61,6 +61,8 @@ This policy applies to all suppliers, partners and contractors that:
 Before establishing any contractual relationship with technical access, a security assessment proportional to the risk level must be carried out:
 
 ### 3.1 Assessment criteria {#31-critérios-de-avaliação}
+
+At L1, validation is done with a questionnaire or checklist before onboarding (`GOV-007`), with the record retained; the criteria in the table apply to L2 and L3.
 
 | Criterion | L2 | L3 |
 |---|---|---|
@@ -103,12 +105,12 @@ All contracts that involve technical access must include security clauses propor
 | Level | Additional clauses |
 |---|---|
 | **L1** | Generic commitment to good practices; incident notification policy |
-| **L2** | Application of the SbD-ToE Catalogue; provision of technical evidence on request; SLA for resolution of critical vulnerabilities; prior notification of material changes and of discontinuation recommended (SaaS and API suppliers) |
-| **L3** | Mandatory periodic security testing (with report delivered); SBOM delivered per release, with a CBOM or cryptographic declaration; for long-lived equipment or components, declaration of how the root-of-trust mechanism is swapped; SLA for critical fixes (≤ 72 hours); formal right of technical audit by the organisation; security training requirements for personnel with access; prior notification of material changes and of discontinuation recommended (SaaS and API suppliers) |
+| **L2** | Application of the SbD-ToE Catalogue; provision of technical evidence on request; SLA for resolution of critical vulnerabilities; (recommended) prior notification of material changes and of discontinuation (SaaS and API suppliers) |
+| **L3** | Mandatory periodic security testing (with report delivered); SBOM delivered per release, with a CBOM or cryptographic declaration; for long-lived equipment or components, declaration of how the root-of-trust mechanism is swapped; SLA for critical fixes (≤ 72 hours); formal right of technical audit by the organisation; security training requirements for personnel with access; (recommended) prior notification of material changes and of discontinuation (SaaS and API suppliers) |
 
 ### 4.3 Reference contract template {#43-modelo-contratual-de-referência}
 
-The organisation must maintain a standard contract template with legally validated security clauses, updated annually or after relevant regulatory changes. The template must be made available to Procurement and Legal as a negotiation reference - security clauses are minimum requirements, not negotiation points in L2/L3 contracts.
+The organisation must maintain a standard contract template with legally validated security clauses, updated annually or after relevant regulatory changes. The template must be made available to Procurement and Legal as a negotiation reference; in L2/L3 contracts, the security clauses are minimum requirements and are not negotiated.
 
 ### 4.4 Processors of personal data (GDPR, Article 28) {#44-subcontratantes-de-dados-pessoais-rgpd-art-28}
 
@@ -135,9 +137,9 @@ Contractors who access the organisation's systems or repositories must complete 
 | Step | Description | Applicability |
 |---|---|---|
 | Minimum training track | Training on security policies, credential management, data access, incident reporting | L2/L3 mandatory; L1 recommended |
-| Validation of understanding | Quiz or test with a minimum pass mark of 80% | L2/L3 mandatory |
+| Validation of understanding | Quiz or test with a minimum pass mark of 80% (the Manual's choice) | L2/L3 mandatory |
 | Signing of specific terms | Individual statement of responsibility and confidentiality | All levels |
-| Sandbox environment | Initial access to an isolated development environment before production | L3 mandatory |
+| Sandbox environment | Initial access to a practice environment isolated from production before real access; it may be an environment shared between contractors (`GOV-013`) | L2/L3 mandatory; L1 recommended |
 | Assignment of minimum permissions | Access under the principle of least privilege; no production access without explicit approval | L2/L3 mandatory |
 
 ### 5.2 Access blocking {#52-bloqueio-de-acesso}
@@ -148,7 +150,7 @@ Access to the organisation's systems is **blocked until all mandatory onboarding
 
 ## 6. Compliance monitoring of active suppliers {#6-monitorização-de-conformidade-de-fornecedores-activos}
 
-The contractual relationship does not end with the signature - active suppliers with technical access must be monitored continuously:
+After signature, active suppliers with technical access must be monitored continuously:
 
 ### 6.1 Compliance indicators to monitor {#61-indicadores-de-conformidade-a-monitorizar}
 
@@ -163,7 +165,7 @@ The contractual relationship does not end with the signature - active suppliers 
 
 | Level | Cadence | Scope |
 |---|---|---|
-| L1 | Annual | Review of clauses and basic compliance |
+| L1 | Per event (incident attributed to the supplier; change in the level of the application or of the contracted service); annual recommended | Review of clauses and basic compliance |
 | L2 | Annual | Updated due diligence; verification of SLAs; analysis of incidents |
 | L3 | Half-yearly | Complete technical due diligence; review of artefacts; verification of certifications; residual risk analysis |
 
@@ -197,7 +199,7 @@ The offboarding of a contractor or the termination of a contract with a supplier
 | Termination for security reasons | Immediate - priority revocation before any other procedure |
 
 :::warning
-Keeping access active after the end of the contract is one of the most common causes of unauthorised residual access. The offboarding process must be automated as far as possible to avoid dependence on manual action under pressure or with information gaps.
+Keeping access active after the end of the contract leaves unauthorised residual access. The offboarding process must be automated as far as possible to avoid dependence on manual action under pressure or with information gaps.
 :::
 
 ---
@@ -213,6 +215,8 @@ For each supplier and contractor, the organisation must maintain an up-to-date r
 | Onboarding record | Training track, quiz, initial permissions | Contract duration + 1 year |
 | Reassessment records | Results of each periodic assessment cycle | Contract duration + 3 years |
 | Offboarding record | Completed checklist, timestamp, person responsible | 5 years |
+
+These retention periods are the Manual's choice; the most demanding applicable regime prevails — see the [precedence clause of Policy 29 §7](/sbd-toe/assets/policies/policy-logging-estruturado#7-retenção-de-logs).
 
 ---
 
@@ -231,29 +235,29 @@ For each supplier and contractor, the organisation must maintain an up-to-date r
 
 ## 10. Annex — Specific clauses for AI service vendors {#anexo-ai-providers}
 
-When the supplier is an **AI service vendor** (a commercial model provider, a public model repository or the equivalent *self-hosted* option), the set of contractual clauses provided for in section 4 is extended with six specific clauses. They do not replace any of the preceding ones — they add discipline to the AI slice.
+When the supplier is an **AI service vendor**, that is, a provider of AI models (a commercial model provider, a public model repository or the equivalent *self-hosted* option), the contractual clauses of section 4 are extended with six specific clauses, which are added to the preceding ones.
 
 ### 10.1 *Data retention* and *training opt-out* {#101-data-retention-e-training-opt-out}
 
 - The AI service vendor's retention policy made explicit: for how long submitted data is retained; in which systems; with what access controls.
-- *Training opt-out* contractually agreed where applicable — preference for **zero retention** for sensitive data (PII, proprietary code, secrets potentially exposed in prompts).
+- *Training opt-out* contractually agreed where applicable, with a preference for **zero retention** for sensitive data (PII, proprietary code, secrets potentially exposed in prompts).
 - When the AI service vendor has *training* "opt-out by default", that guarantee is declared in the approval record (cross-link [`DEP-014`](/sbd-toe/sbd-manual/dependencias-sbom-sca/addon/catalogo-requisitos-dependencias#dep-014)).
 
 ### 10.2 Processing location {#102-localização-de-processamento}
 
 - Document where data is processed (region, data centre, jurisdiction).
-- Compliance with **GDPR Art. 44–49** when personal data is involved — *Standard Contractual Clauses* (SCCs), *Adequacy Decision*, or another valid mechanism.
+- Compliance with **GDPR Art. 44–49** when personal data is involved: *Standard Contractual Clauses* (SCCs), *Adequacy Decision*, or another valid mechanism.
 - Specific clauses for *international transfers* when data leaves the EEA.
 
 ### 10.3 *Audit rights* {#103-audit-rights}
 
-- Contractual right to access inference *logs* or equivalent where required (typical at L3 and in regulated systems — DORA Art. 30(3)(e), AI Act, Article 26(6)).
+- Contractual right to access inference *logs* or equivalent where required (typical at L3 and in regulated systems: DORA Art. 30(3)(e), AI Act, Article 26(6)).
 - Alternatively, periodic *audit reports* (SOC 2 Type II, ISO/IEC 42001 certification, EU declaration of conformity under Art. 47 when the system supplied is high-risk, or Art. 53/Annex XII documentation when GPAI).
 
 ### 10.4 Prior notification SLA {#104-sla-de-notificação-prévia}
 
 - Notification **before** changes that alter behaviour: major model version, data policy, discontinuation, change of location.
-- Minimum expected SLA: ≥ 30 days for non-emergency changes; whatever is technically possible for emergencies.
+- Minimum expected SLA (the Manual's choice): ≥ 30 days for non-emergency changes; whatever is technically possible for emergencies.
 - No adequate notification → triggers a proactive review and potential activation of the architectural *fallback* (Ch. 04 §AI/ML).
 
 ### 10.5 Availability SLA and *fallback* {#105-sla-de-disponibilidade-e-fallback}
@@ -271,7 +275,7 @@ When the supplier is an **AI service vendor** (a commercial model provider, a pu
 ### 10.7 Operationalisation {#107-operacionalização}
 
 - The AI service vendor enters the **approved list [`DEP-014`](/sbd-toe/sbd-manual/dependencias-sbom-sca/addon/catalogo-requisitos-dependencias#dep-014)** only after validation of clauses 10.1 to 10.6 (proportional to the risk level).
-- Critical clauses recorded in the AI service vendor record; scheduled review of the AI service vendor clauses — an object distinct from the general supplier reassessment (section 6) — according to the risk level (L1 annual; L2 half-yearly; L3 quarterly).
+- Critical clauses recorded in the AI service vendor record; scheduled review of the AI service vendor clauses (an object distinct from the general supplier reassessment, section 6), according to the risk level (L1 annual; L2 half-yearly; L3 quarterly).
 - Complete operational detail in [Policy 39 — AI BOM and Supply Chain](./policy-ai-bom-supply-chain) and in Ch. 14 US "AI provider contracting".
 
 | Clause | L1 | L2 | L3 |
@@ -287,7 +291,7 @@ When the supplier is an **AI service vendor** (a commercial model provider, a pu
 
 ## 11. Review and audit of this policy {#11-revisão-e-auditoria-desta-política}
 
-This policy must be **reviewed annually** or after any of the following events:
+This policy must be reviewed annually or after any of the following events:
 
 - A security incident involving a supplier or contractor
 - A regulatory change that modifies due diligence or notification obligations (e.g. DORA, NIS2, GDPR)
@@ -304,7 +308,7 @@ This policy must be **reviewed annually** or after any of the following events:
 | Secrets Management Policy (`18_policy-gestao-segredos.md`) | Contractor credentials and revocation |
 | AI BOM Policy (`39_policy-ai-bom-supply-chain.md`) | Operationalisation of the AI service vendor lifecycle |
 | AI Agent Mandates Policy (`38_policy-mandates-agentes.md`) | When the AI service vendor supplies agents / runtimes |
-| ISO/IEC 27001 - A.15 | Supplier relationships |
+| ISO/IEC 27001:2022 - A.5.19–A.5.23 | Information security in supplier relationships |
 | ISO/IEC 27036 | Information security for supplier relationships |
 | ISO/IEC 42001:2023 | AI Management System — relationships with AI suppliers |
 | NIST SP 800-161 | Cybersecurity Supply Chain Risk Management |

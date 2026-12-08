@@ -6,25 +6,25 @@ tags: [tipo:anexo, grupo:execucao, tema:feature-flags, toggles, deploy, rastreab
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/11-deploy-seguro/addon/03-feature-flags-e-toggle.md
-  source_sha256: de5a2bf212bf5f3ea1c1ee7926bcc8ccdd7b26739d31399881ea9d64eae8a67c
-  source_commit: 895786c4e9c09e4191e51a58b865c83ff4510ec7
-  target_sha256: fc9f192a9a4564a66b69f185604e5d8523b1e970c6ec46f48dc843dc0f508c2c
-  engine: claude-fable-5-1
-  prompt_sha256: 08d32de4a4f6d574fc1f0eafc6b83ac308535546bb6b11a18a339b25053005c0
-  terms_sha256: bee9c6ee01a569777d9cc1d02cb14939f64a74ce4571924f95ce9be1f7d53a10
-  glossary_keys: [avaliacao, chapter_role, discipline, traceability, validation_evaluation]
-  glossary_sha256: 4c352f0352ff64aa4eca008d4f8409f9204dc6d5bb1b886ce0b6c2d80e8843e9
-  translated_at: 2026-09-26T11:00:48Z
-  stamped_at: 2026-09-26T18:35:25Z
+  source_sha256: fecb07b22ae2134420ec71b968b163ec7177176dd66b46d74625c1d4feae2f7c
+  source_commit: fa24962dcc95222de19014372a11fc4d0a11beeb
+  target_sha256: 8ed82aef3f2c5fd1f380d65942b99199147f5f577df35435b8d4975ba85fe830
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
+  terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
+  glossary_keys: [avaliacao, chapter_role, traceability, validation_evaluation]
+  glossary_sha256: 791b3374202cc3ed2b0d68b998cd9c76f1fd67a2b25943ac66107af214830d65
+  translated_at: 2026-12-08T12:47:31Z
+  stamped_at: 2026-12-08T12:47:31Z
   reviewed_by: null
 ---
 
 
 # Secure Use of Feature Flags and Toggles
 
-## 🌟 Objective {#-objetivo}
+## Objective {#-objetivo}
 
-To establish good practices for the secure use of **feature flags** (or toggles), with a focus on:
+To establish good practices for the secure use of feature flags (or toggles), with a focus on:
 
 - Minimising the risk of failures in production;
 - Enabling progressive and reversible deliveries;
@@ -35,7 +35,7 @@ To establish good practices for the secure use of **feature flags** (or toggles)
 
 ## 🧬 What Feature Flags are {#-o-que-são-feature-flags}
 
-Feature flags are mechanisms that make it possible to activate or deactivate functionality **without a new deployment**, based on configuration rules. They are widely used for:
+Feature flags are mechanisms that make it possible to activate or deactivate functionality without a new deployment, based on configuration rules. They are used for:
 
 - Progressive delivery;
 - Canary releases;
@@ -60,8 +60,8 @@ Feature flags are mechanisms that make it possible to activate or deactivate fun
 ### 🔐 Security and isolation {#-segurança-e-isolamento}
 
 - Never use toggles as a substitute for access control;
-- Evaluate toggles in the **backend** - not only in the frontend;
-- Avoid **client-side toggles** for sensitive logic;
+- Evaluate toggles in the backend, and not only in the frontend;
+- Avoid client-side toggles for sensitive logic;
 - Ensure that all the associated logical paths are testable.
 
 ### 🛡️ Traceability and metadata {#️-rastreabilidade-e-metadata}
@@ -90,7 +90,7 @@ description: Ativa logging estendido para debugging
 owner: equipa-devsecops
 enabled_by_default: false
 scope: ["staging", "grupo-beta"]
-expires_after: 2025-12-01
+expires_after: 2027-03-01
 justification: Necessário para investigação de comportamento anómalo
 ```
 
@@ -110,7 +110,7 @@ justification: Necessário para investigação de comportamento anómalo
 
 ## ✅ Good practices {#-boas-práticas}
 
-- Define a **periodic review SLA** (e.g. all toggles reviewed monthly);
+- Define a periodic review SLA (e.g. all toggles reviewed monthly);
 - Alert on toggles active for more than 60 days;
 - Block merges of code with toggles without metadata;
 - Validate the alternative paths (with and without the toggle active);
@@ -120,7 +120,7 @@ justification: Necessário para investigação de comportamento anómalo
 
 ## 🧰 Supporting tools {#-ferramentas-de-suporte}
 
-| Tool         | Type                  | Notes                                     |
+| Example tool | Type               | Notes                                     |
 |--------------------|-----------------------|-------------------------------------------|
 | **LaunchDarkly**   | SaaS                  | Dashboards, multi-language SDKs          |
 | **Unleash**        | Open Source / SaaS    | Self-hosted, rollout strategy        |
@@ -133,7 +133,7 @@ justification: Necessário para investigação de comportamento anómalo
 
 | Document / Chapter              | Relation to this topic                             |
 |-----------------------------------|---------------------------------------------------|
-| Ch. 01 - Risk Management         | Risk assessment associated with toggles            |
+| Ch. 01 - Application Criticality Classification | Risk assessment associated with toggles            |
 | Ch. 06 - Secure Development  | Testability of conditional paths            |
 | Ch. 10 - Security Testing     | A/B tests, induced failures and fallback           |
 | Ch. 11 - Secure Deployment           | Toggles as an execution control mechanism    |
@@ -141,5 +141,4 @@ justification: Necessário para investigação de comportamento anómalo
 
 ---
 
-> 🌟 Toggles are powerful - but only when used with discipline, control and traceability.  
-> They must be treated as **critical runtime assets**, with direct implications for security and operational risk.
+Toggles must be treated as critical runtime assets, because they have direct implications for security and operational risk.

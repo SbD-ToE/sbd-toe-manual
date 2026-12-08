@@ -8,16 +8,16 @@ sidebar_position: 5
 translation:
   source_locale: pt
   source_path: 020-assets/policies/05_policy-gestao-excecoes.md
-  source_sha256: 57116fc7cbb08f552ecf12b3895f8fbe422c48706bfdffc581f3f0515dead15e
-  source_commit: 41e694f743ba76790374bbeb114bd85b8dbf540f
-  target_sha256: c86330faf6208e3ece4f829b2b0f07bbf0a93831cb6009a21d7bc58c87089d73
-  engine: claude-fable-5-2
-  prompt_sha256: 3134ea41757912b39019e6323ca738aa93d0050d50bf12599071f40bf45d50ba
+  source_sha256: 815b6c31bfca69c1b5b40b5dbfcd11a42c052da3cb4360b931b352db359e6077
+  source_commit: e3f4c09a936478942dae5016870d3b556dbde0b4
+  target_sha256: c34ca3cb6ca242361c93c83e1a7ffe9f19f4dcc99e1d1dc5e29b08a3600c1b6b
+  engine: claude-opus-5-5
+  prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, avaliacao, cycle_iteration, mcp_reading_programa, practitioner_manual, programme_line, requirement_runtime, risk_level, role_tech_lead, sbdtoe_sbd, transversal, validation_evaluation]
   glossary_sha256: a5302cbd5b98385fac17cd6ac1b703a0b26bf260a6ba51d8206b8655aee9bdad
-  translated_at: 2026-11-30T15:21:13Z
-  stamped_at: 2026-11-30T15:21:13Z
+  translated_at: 2026-12-08T12:48:41Z
+  stamped_at: 2026-12-08T12:48:41Z
   reviewed_by: null
 ---
 
@@ -27,11 +27,11 @@ translation:
 
 This policy defines the formal, cross-cutting process for managing **exceptions to mandatory security controls** defined in the SbD-ToE model.
 
-An exception occurs whenever a control that is mandatory for the application's criticality level **cannot be applied** within the expected timeframe, or when there is a deliberate and justified deviation from a security practice or requirement.
+An exception occurs whenever a control that is mandatory for the application's criticality level cannot be applied within the expected timeframe, or when there is a deliberate and justified deviation from a security practice or requirement.
 
-Exceptions are inevitable in any mature security programme. The problem is not the exception itself - it is the **informal, unrecorded exception, with no deadline and no mitigation**. Unmanaged exceptions become permanent risk debt and are frequently the vector for security incidents.
+Every security programme has exceptions, and the risk lies in those that remain informal: unrecorded, with no deadline and no mitigation. Unmanaged exceptions become permanent risk debt, with missing controls whose effect nobody follows up.
 
-This policy is **cross-cutting** - it applies to all domains and chapters of the SbD-ToE Manual in which there are controls with formal mandatory status.
+This policy is cross-cutting and applies to all domains and chapters of the SbD-ToE Manual in which there are controls with formal mandatory status.
 
 ---
 
@@ -44,7 +44,7 @@ This policy applies to the whole organisation and covers exceptions arising in a
 | Requirement controls not applied | Mandatory requirement for the level not implemented (Ch. 02) |
 | Dependencies with active CVEs | Vulnerability with no fix available or with an impact assessed as acceptable (Ch. 05) |
 | Insecure code patterns kept | Anti-pattern kept because of a technical constraint (Ch. 06) |
-| CI/CD gates bypassed | Override of a security gate without formal approval (Ch. 07) |
+| CI/CD gates bypassed | Override of a security gate (Ch. 07) |
 | Unfixed test findings | Vulnerability identified by SAST/DAST/fuzzing without remediation within the SLA (Ch. 10) |
 | Architectural exceptions | Insecure pattern kept by business or technical decision (Ch. 04) |
 | IaC or container exceptions | Configuration not compliant with the security baseline (Ch. 08, Ch. 09) |
@@ -54,11 +54,11 @@ This policy applies to the whole organisation and covers exceptions arising in a
 
 ## 3. Fundamental principles {#3-princípios-fundamentais}
 
-- **Every exception is temporary** - there is no permanent exception; every exception has an expiry date
-- **Every exception is documented** - without a formal record, there is no exception; there is non-compliance
-- **Every exception has an owner** - someone is explicitly responsible for follow-up
-- **Every exception has a mitigation** - where technically feasible, there is an active compensating control during the exception period
-- **Approval is proportional to risk** - the approval authority scales with the criticality level and the severity of the control under exception
+- **Every exception is temporary:** it always has an expiry date
+- **Every exception is documented:** a deviation without a formal record is treated as non-compliance
+- **Every exception has an owner:** someone is explicitly responsible for follow-up
+- **Every exception has a mitigation:** where technically feasible, there is an active compensating control during the exception period
+- **Approval is proportional to risk:** the approval authority scales with the criticality level and the severity of the control under exception
 
 ---
 
@@ -77,14 +77,14 @@ This policy applies to the whole organisation and covers exceptions arising in a
 
 ### 5.1 Mandatory steps {#51-passos-obrigatórios}
 
-1. **Identify the control under exception** - which requirement, control or practice is not being met
-2. **Justify technically** - why the control cannot be applied (technical constraint, external dependency, deadline, implementation cost)
-3. **Assess the impact** - what additional risk the exception introduces in the context of the application
-4. **Define a compensating mitigation** - which alternative control remains active during the exception period
-5. **Define the expiry deadline (TTL)** - the date until which the exception is valid; there is no automatic renewal
-6. **Submit for approval** - to the approval authority appropriate to the risk level (see section 6)
-7. **Record formally** - in the application's exception repository or GRC platform
-8. **Communicate** - to the Security Champion and the responsible team
+1. **Identify the control under exception:** which requirement, control or practice is not being met
+2. **Justify technically:** why the control cannot be applied (technical constraint, external dependency, deadline, implementation cost)
+3. **Assess the impact:** what additional risk the exception introduces in the context of the application
+4. **Define a compensating mitigation:** which alternative control remains active during the exception period
+5. **Define the expiry deadline (TTL):** the date until which the exception is valid; there is no automatic renewal
+6. **Submit for approval:** to the approval authority appropriate to the risk level (see section 6)
+7. **Record formally:** in the application's exception repository or GRC platform
+8. **Communicate:** to the Security Champion and the responsible team
 
 ### 5.2 Checklist per exception record {#52-checklist-por-registo-de-exceção}
 
@@ -101,19 +101,23 @@ This policy applies to the whole organisation and covers exceptions arising in a
 - [ ] Formal approval (name, role, date)
 - [ ] Scheduled reassessment date
 
+At L1, the record may take the simple form: one line with the control under exception, the owner, the justification, the expiry date (at most 90 days, §7) and the approver from §6. The simple form does not waive the record or the approval.
+
 ---
 
 ## 6. Approval authorities by level and severity {#6-alçadas-de-aprovação-por-nível-e-severidade}
+
+This table is the single reference for exception approval authorities in the Manual. Policies 01, 12, 14 and 26 and the chapters refer to it.
 
 | Severity of the risk introduced | L1 | L2 | L3 |
 |---|---|---|---|
 | Low | Tech Lead | AppSec Engineer | AppSec Engineer |
 | Medium | AppSec Engineer | AppSec Engineer | AppSec Engineer + GRC |
 | High | AppSec Engineer | AppSec Engineer + Product Owner | CISO |
-| Critical | Not recommended | CISO | Not acceptable as an exception |
+| Critical | AppSec Engineer + CISO | CISO | Not acceptable as an exception |
 
 :::warning
-Exceptions to controls with a **Critical** risk impact are not acceptable at L3. At L2, they require CISO approval and an active remediation plan with a maximum period of 7 days. Accepting Critical risk is always a last-resort measure.
+Exceptions to controls with a **Critical** risk impact are not acceptable at L3. At L1 they require approval by the AppSec Engineer and the CISO, and at L2 approval by the CISO; in both cases, with an active remediation plan and a maximum period of 7 days. Accepting Critical risk is always a last-resort measure.
 :::
 
 ---
@@ -131,9 +135,9 @@ Exceptions to controls with a **Critical** risk impact are not acceptable at L3.
 | L2 | Critical | 7 days (CISO approval and remediation plan mandatory) |
 | L3 | Critical | Not acceptable |
 
-This table is the master for exception validity periods: Policies 03 and 12 and the chapters refer to it, and 90 days is the absolute ceiling. Revalidation takes place on the expiry date, with an alert to the owner 15 days before (or at the midpoint of the TTL, if it is shorter than 30 days).
+This table is the single reference for exception validity periods: Policies 03 and 12 and the chapters refer to it, and 90 days is the absolute ceiling. Revalidation takes place on the expiry date, with an alert to the owner 15 days before (or at the midpoint of the TTL, if it is shorter than 30 days).
 
-Renewing an exception requires **new explicit approval** with a documented reassessment. Renewal by default or by timeout is not valid.
+Renewing an exception requires new explicit approval, with a documented reassessment. Renewal by default or by timeout is not valid.
 
 ---
 
@@ -141,19 +145,15 @@ Renewing an exception requires **new explicit approval** with a documented reass
 
 Each exception must be reassessed on its expiry date. The responsible team must:
 
-1. **Reassess the risk** - has the context changed? Is the compensating mitigation still effective?
-2. **Check whether the control can now be applied**
+1. **Reassess the risk:** has the context changed? Is the compensating mitigation still effective?
+2. **Check whether the control can already be applied**
 3. **Decide**: close (control applied) / renew (new approval) / escalate
 
 Expired exceptions without reassessment are treated as **active non-compliance** and must be escalated to an AppSec Engineer.
 
-The reassessment cycle follows the minimum cadence:
+Reassessment takes place on the expiry date. Since the TTLs in §7 are at most 90 days, each renewal is also the periodic reassessment of the exception. An exception renewed several times must be examined in the application's risk classification review (Policy 04).
 
-| Level | Reassessment cadence |
-|---|---|
-| L1 | On the expiry date |
-| L2 | Half-yearly or on the expiry date, whichever comes first |
-| L3 | Quarterly or on the expiry date, whichever comes first |
+In addition to the reassessment of each exception, the list of active exceptions is reviewed in each audit cycle (`GOV-005`).
 
 ---
 
@@ -208,7 +208,7 @@ The CI/CD pipeline and the release processes must, wherever possible, technicall
 
 ## 13. Review and audit of this policy {#13-revisão-e-auditoria-desta-política}
 
-This policy must be **reviewed annually** or after any of the following events:
+This policy must be reviewed annually or after any of the following events:
 
 - Security incident originating in a poorly managed or unrecorded exception
 - Change to the organisation's risk tolerance thresholds
@@ -230,4 +230,4 @@ The exception register must be made available in full in internal and external a
 | SbD-ToE Ch. 14 - Governance and Contracting | Formal exception process with approval authorities by level |
 | ISO/IEC 27001 - Clause 6.1.3 | Risk treatment - acceptance option |
 | NIST SP 800-53 - CA-7 | Continuous monitoring and management of deviations |
-| SSDF PW.4 | Software review for risk management |
+| SSDF RV.2 | Assess, prioritise and remediate vulnerabilities, including the response to risk |

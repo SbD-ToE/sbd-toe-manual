@@ -9,7 +9,7 @@ tags: [cicd, pipelines, yaml, triggers, revisão, automação]
 
 # Design seguro dos pipelines
 
-O design seguro dos pipelines CI/CD é um controlo fundamental para garantir que apenas alterações **legítimas, autorizadas e rastreáveis** são processadas automaticamente. O pipeline deve ser tratado como **infraestrutura sensível**, com as mesmas precauções de segurança aplicáveis a código fonte, scripts de infraestrutura ou configurações privilegiadas.
+O design seguro dos pipelines CI/CD é um controlo fundamental para garantir que apenas alterações legítimas, autorizadas e rastreáveis são processadas automaticamente. O pipeline deve ser tratado como infraestrutura sensível, com as mesmas precauções de segurança aplicáveis a código fonte, scripts de infraestrutura ou configurações privilegiadas.
 
 > A integridade da entrega contínua depende diretamente da integridade dos próprios pipelines.
 
@@ -17,10 +17,10 @@ O design seguro dos pipelines CI/CD é um controlo fundamental para garantir que
 
 ## 🎯 Objetivos {#-objetivos}
 
-- Garantir que **apenas alterações autorizadas** desencadeiam execuções;
-- Assegurar que o **fluxo de execução está controlado e é previsível**;
-- Proteger contra **manipulação maliciosa do pipeline** (ex: substituição de scripts, bypass de etapas);
-- Permitir **rastreabilidade e revisão independente** de tudo o que o pipeline faz.
+- Garantir que apenas alterações autorizadas desencadeiam execuções;
+- Assegurar que o fluxo de execução está controlado e é previsível;
+- Proteger contra manipulação maliciosa do pipeline (ex: substituição de scripts, bypass de etapas);
+- Permitir rastreabilidade e revisão independente de tudo o que o pipeline faz.
 
 ---
 
@@ -58,7 +58,7 @@ O design seguro dos pipelines CI/CD é um controlo fundamental para garantir que
 
 ---
 
-## 📌 Exemplos práticos {#-exemplos-práticos}
+## 📝 Exemplos práticos {#-exemplos-práticos}
 
 - **GitHub Actions**  
   - `required reviewers` para `.github/workflows`;

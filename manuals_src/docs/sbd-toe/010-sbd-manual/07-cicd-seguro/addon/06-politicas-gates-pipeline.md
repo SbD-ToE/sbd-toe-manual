@@ -9,12 +9,12 @@ tags: [cicd, gates, políticas, risco, segurança, validações]
 
 # Políticas e gates por nível de aplicação
 
-Nem todas as aplicações requerem o mesmo nível de segurança, mas **todas devem obedecer a políticas claras**, proporcionais ao seu risco. Esta prática define a aplicação automatizada de **políticas, gates e controlos por nível de aplicação**, garantindo que:
+Nem todas as aplicações requerem o mesmo nível de segurança, mas todas devem obedecer a políticas claras, proporcionais ao seu risco. Esta prática define a aplicação automatizada de políticas, gates e controlos por nível de aplicação, garantindo que:
 
 - A criticidade dita o rigor dos mecanismos de controlo;
 - O bypass só é possível mediante justificação formal e auditável.
 
-> A ausência de política clara leva inevitavelmente a pipelines inconsistentes e permissivos.
+> Sem política clara, os pipelines tornam-se inconsistentes e permissivos.
 
 ---
 
@@ -60,7 +60,7 @@ Nem todas as aplicações requerem o mesmo nível de segurança, mas **todas dev
 
 ---
 
-## 📌 Exemplos práticos {#-exemplos-práticos}
+## 📝 Exemplos práticos {#-exemplos-práticos}
 
 - **GitHub Actions**  
   - Workflows condicionais com `.risk-level.yml`;  

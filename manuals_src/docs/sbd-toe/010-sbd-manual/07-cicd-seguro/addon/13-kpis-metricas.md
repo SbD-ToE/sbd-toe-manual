@@ -12,17 +12,17 @@ tags: [kpi, metricas, CIC, cicd, pipeline, gates, artefactos, secrets, L1, L2, L
 
 ## Âmbito e propósito {#âmbito-e-propósito}
 
-Os indicadores deste domínio avaliam a **segurança estrutural dos pipelines de CI/CD**: a presença e eficácia dos security gates, a integridade e proveniência dos artefactos, a gestão de segredos em contexto de automação, e a visibilidade sobre bypasses e desvios ao processo definido.
+Os indicadores deste domínio avaliam a segurança estrutural dos pipelines de CI/CD: a presença e eficácia dos security gates, a integridade e proveniência dos artefactos, a gestão de segredos em contexto de automação, e a visibilidade sobre bypasses e desvios ao processo definido.
 
-O pipeline é simultaneamente um mecanismo de controlo e um vector de ataque. A sua segurança não é binária - é mensurável através da cobertura dos gates, da rastreabilidade dos artefactos e da velocidade com que vulnerabilidades detectadas são resolvidas. Um pipeline onde todos os gates existem mas podem ser bypassados sem registo não é um controlo: é uma ilusão de controlo.
+O pipeline é simultaneamente um mecanismo de controlo e um vector de ataque. A sua segurança mede-se pela cobertura dos gates, pela rastreabilidade dos artefactos e pela velocidade com que as vulnerabilidades detectadas são resolvidas. Um pipeline em que todos os gates existem mas podem ser contornados sem registo não funciona como controlo.
 
-Os indicadores CIC alimentam as dimensões transversais **T-01 (Cobertura de controlos)**, **T-02 (Saúde de excepções)** e **T-03 (Velocidade de resolução)**.
+Os indicadores CIC alimentam as dimensões transversais T-01 (Cobertura de controlos), T-02 (Saúde de excepções) e T-03 (Velocidade de resolução).
 
 ---
 
 ## Denominador e fundação de portfólio {#denominador-e-fundação-de-portfólio}
 
-Os indicadores deste domínio usam como denominador **F-02 - aplicações com classificação de risco formal** (Cap. 01, CLA-K01). As percentagens são interpretáveis apenas em relação ao conjunto de aplicações classificadas ao nível de risco relevante - não ao portfólio total ou a subconjuntos ad-hoc.
+Os indicadores deste domínio usam como denominador F-02 - aplicações com classificação de risco formal (Cap. 01, CLA-K01). As percentagens são interpretáveis apenas em relação ao conjunto de aplicações classificadas ao nível de risco relevante - não ao portfólio total ou a subconjuntos ad-hoc.
 
 Ver `kpis-governanca.md` - secção "Fundação de portfólio" - para o funil de adoptabilidade SbD-ToE e a relação entre denominadores.
 

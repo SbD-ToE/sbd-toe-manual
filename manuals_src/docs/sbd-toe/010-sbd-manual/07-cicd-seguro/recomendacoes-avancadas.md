@@ -8,22 +8,21 @@ sidebar_position: 30
 
 # Recomendações Avançadas para Segurança de CI/CD
 
-Este ficheiro complementa os controlos principais definidos neste capítulo com **práticas avançadas**, voltadas para organizações com maior maturidade, ambientes regulados ou necessidades críticas de rastreabilidade, auditabilidade e resistência a ataques sofisticados.
+Este ficheiro complementa os controlos principais definidos neste capítulo com práticas avançadas, voltadas para organizações com maior maturidade, ambientes regulados ou necessidades críticas de rastreabilidade, auditabilidade e resistência a ataques sofisticados.
 
-> Estas recomendações **não substituem** os controlos obrigatórios por nível de risco, nem delegam decisões operacionais a mecanismos automáticos.  
-> O seu objetivo é **reforçar deteção, validação e governação**, mantendo sempre **decisão humana explícita**, evidência empírica e não-repúdio.
+> Estas recomendações acrescentam-se aos controlos obrigatórios por nível de risco e não delegam decisões operacionais em mecanismos automáticos. Reforçam a deteção, a validação e a governação, mantendo a decisão humana explícita, a evidência empírica e o não-repúdio.
 
 ---
 
 ## 🔁 Integração contínua de findings no ciclo de desenvolvimento {#-integração-contínua-de-findings-no-ciclo-de-desenvolvimento}
 
-- Criação automática de issues para findings de segurança críticos ou bloqueantes (ex: GitHub Issues, Jira);
-- Ligação direta entre findings do pipeline e os backlog items dos times de produto;
+- Criação automática de issues para findings de segurança críticos ou bloqueantes, no sistema de tracking da equipa;
+- Ligação direta entre findings do pipeline e os itens de backlog das equipas de produto;
 - Tags e labels nos findings para facilitar triagem e ownership (ex: `team:frontend`, `risk:L3`);
-- Feedback em tempo real via Slack, Teams ou bots de CI/CD.
+- Feedback em tempo real pelos canais de comunicação da equipa ou por bots de CI/CD.
 
 > **Nota de governação:**  
-> A criação automática de findings acelera resposta, mas **não substitui triagem humana** nem decisão sobre aceitação, exceção ou bloqueio.
+> A criação automática de findings acelera a resposta; a triagem e a decisão sobre aceitação, exceção ou bloqueio continuam humanas.
 
 ---
 
@@ -34,11 +33,7 @@ Este ficheiro complementa os controlos principais definidos neste capítulo com 
 - **Execuções simuladas com tokens revogados, ambientes bloqueados ou artefactos alterados**;
 - **Ataques de man-in-the-pipeline** em ambientes de staging (verificação de reação).
 
-Estas práticas permitem validar não apenas controlos técnicos, mas também:
-- reação organizacional,
-- clareza de responsabilidades,
-- eficácia de alertas e bloqueios,
-- qualidade da evidência produzida durante incidentes simulados.
+Além dos controlos técnicos, estas práticas validam a reação organizacional, a clareza de responsabilidades, a eficácia de alertas e bloqueios e a qualidade da evidência produzida durante incidentes simulados.
 
 ---
 
@@ -49,22 +44,19 @@ Estas práticas permitem validar não apenas controlos técnicos, mas também:
 - Integração com serviços de autorização externa (ex: Rego/OPA, ZTA gateways).
 
 > **Princípio canónico:**  
-> Zero Trust no CI/CD não significa “automatizar confiança”, mas sim **automatizar verificação contínua**, mantendo decisões críticas fora do controlo implícito de mecanismos automáticos.
+> Zero Trust no CI/CD significa automatizar a verificação contínua, mantendo as decisões críticas fora do controlo implícito de mecanismos automáticos.
 
 ---
 
 ## 📦 Controlo de componentes externos utilizados no pipeline {#-controlo-de-componentes-externos-utilizados-no-pipeline}
 
-- Restrições a GitHub Actions ou scripts de terceiros:  
+- Restrições a actions ou scripts de terceiros:  
   - Permitir apenas actions internas ou com origem validada;
   - Uso obrigatório de `@sha` (digest) ou `@version` pinning;
 - Validação da integridade dos ficheiros remotos antes de execução;
 - Auditoria dos artefactos usados em ferramentas de scanner (ex: atualizações de bancos de CVE, linters).
 
-Estas práticas tratam componentes externos como **dependências de supply chain**, sujeitas a:
-- aprovação explícita,
-- rastreabilidade,
-- revisão periódica.
+Estas práticas tratam os componentes externos como dependências de supply chain, sujeitas a aprovação explícita, rastreabilidade e revisão periódica.
 
 ---
 
@@ -76,7 +68,7 @@ Estas práticas tratam componentes externos como **dependências de supply chain
   - Modificações em ficheiros de pipeline sem pull request aprovado;
   - Runners a executar jobs fora do seu âmbito definido.
 
-> Para além da deteção, estas capacidades devem produzir **evidência preservável**, com retenção adequada e correlação entre evento, pipeline, artefacto e decisão tomada.
+> Para além da deteção, estas capacidades devem produzir evidência preservável, com retenção adequada e correlação entre evento, pipeline, artefacto e decisão tomada.
 
 ---
 
@@ -89,13 +81,13 @@ Estas práticas tratam componentes externos como **dependências de supply chain
   - Os templates YAML e workflows estão atualizados e assinados;
 - Versionamento formal das políticas de segurança aplicadas em pipelines.
 
-A governação contínua assegura que **automação não degrada controlo**, e que desvios são detetados antes de se tornarem estruturais.
+A governação contínua impede que a automação degrade o controlo e deteta os desvios antes de se tornarem estruturais.
 
 ---
 
 ## 🧭 Riscos de processo reforçados por estas práticas {#-riscos-de-processo-reforçados-por-estas-práticas}
 
-Para além dos riscos técnicos, estas recomendações avançadas mitigam explicitamente riscos de **processo**, tais como:
+Para além dos riscos técnicos, estas recomendações avançadas mitigam riscos de processo, como:
 
 - Não-determinismo do pipeline e perda de reprodutibilidade;
 - Bypass implícito de gates por outputs ou recomendações;

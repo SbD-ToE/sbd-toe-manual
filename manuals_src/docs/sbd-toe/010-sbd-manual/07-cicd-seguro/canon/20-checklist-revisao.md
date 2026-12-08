@@ -9,17 +9,17 @@ sidebar_position: 20
 
 # Checklist de Revisão Periódica de CI/CD Seguro
 
-Este checklist aplica-se a todas as aplicações com pipelines de integração e entrega contínua, avaliadas segundo os critérios do **Capítulo 07 - CI/CD Seguro** (`CIC-001` a `CIC-010`).
-Serve como instrumento de verificação e auditoria da **conformidade com os controlos mínimos prescritos para segurança de pipelines, artefactos, segredos e ambientes de execução**.
+Este checklist aplica-se a todas as aplicações com pipelines de integração e entrega contínua, avaliadas segundo os critérios do Capítulo 07 - CI/CD Seguro (`CIC-001` a `CIC-010`).
+Serve como instrumento de verificação e auditoria da conformidade com os controlos mínimos prescritos para segurança de pipelines, artefactos, segredos e ambientes de execução.
 
 Este ficheiro funciona como:
 
-- Instrumento de **controlo binário** (sim / não) por projeto
+- Instrumento de controlo binário (sim / não) por projeto
 - **Mecanismo de auditoria** técnica e organizacional
 - **KPI operativo** de maturidade em DevSecOps
-- Critério objetivo para **promoção de aplicações** para produção
+- Critério objetivo para promoção de aplicações para produção
 
-> 🗓️ **Recomenda-se revisão no mínimo anual em L1/L2 e semestral em L3**, ou sempre que existam alterações relevantes ao pipeline, runners, segredos, políticas, integrações externas ou modelo de promoção.
+> 🗓️ Recomenda-se revisão no mínimo anual em L1/L2 e semestral em L3, ou sempre que existam alterações relevantes ao pipeline, runners, segredos, políticas, integrações externas ou modelo de promoção.
 
 ---
 
@@ -49,15 +49,15 @@ Este ficheiro funciona como:
 
 ## 🔄 Notas finais {#-notas-finais}
 
-- Este checklist deve ser aplicado **por pipeline e por aplicação**, não apenas de forma genérica.
+- Este checklist deve ser aplicado por pipeline e por aplicação, e não de forma genérica.
 - O resultado pode ser usado diretamente como:
   - tarefa técnica (`[SEC] Revisão CI/CD Seguro`);
   - evidência de auditoria;
   - input para dashboards de maturidade;
   - critério objetivo de aprovação de *release*.
-- Um item assinalado como **não conforme** implica:
+- Um item assinalado como não conforme implica:
   - correção técnica,
   - registo de exceção formal,
   - ou bloqueio de promoção, conforme o nível de risco da aplicação.
 
-A validação completa deste checklist permite afirmar **conformidade prática e auditável** com o Capítulo 07 do SbD-ToE.
+A validação completa deste checklist permite afirmar conformidade prática e auditável com o Capítulo 07 do SbD-ToE.

@@ -9,23 +9,23 @@ sidebar_position: 60
 
 # Políticas Organizacionais - Segurança em Pipelines CI/CD
 
-A adoção eficaz do Capítulo 07 - CI/CD Seguro - exige a existência de **políticas organizacionais formais** que **regulem, legitimem e sustentem as práticas de segurança aplicáveis à cadeia de integração e entrega contínua**.
+A adoção eficaz do Capítulo 07 - CI/CD Seguro - exige políticas organizacionais formais que regulem e legitimem as práticas de segurança aplicáveis à cadeia de integração e entrega contínua.
 
 ---
 
 ## 📌 Nota fundamental {#-nota-fundamental}
 
-> ⚠️ As práticas técnicas prescritas neste capítulo (ex: controlo de execução, injeção de segredos, validação de artefactos, segregação de pipelines) **devem ser legitimadas formalmente por políticas organizacionais aprovadas e auditáveis**.
+> ⚠️ As práticas técnicas prescritas neste capítulo (ex: controlo de execução, injeção de segredos, validação de artefactos, segregação de pipelines) devem ser legitimadas formalmente por políticas organizacionais aprovadas e auditáveis.
 
 Estas políticas:
 
-- Tornam **obrigatória a aplicação proporcional de controlos de segurança por nível de risco**;
-- Estabelecem **regras claras para a execução segura dos pipelines**, evitando decisões ad hoc;
-- Permitem auditoria da **proveniência de artefactos e validação das etapas críticas de build e deploy**.
+- Tornam obrigatória a aplicação proporcional de controlos de segurança por nível de risco;
+- Estabelecem regras claras para a execução segura dos pipelines, evitando decisões ad hoc;
+- Permitem auditoria da proveniência de artefactos e validação das etapas críticas de build e deploy.
 
-> 🧩 Este capítulo implementa as práticas; as políticas fornecem **a base normativa e vinculativa** para garantir que são corretamente aplicadas.
+> 🧩 Este capítulo implementa as práticas; as políticas dão a base normativa e vinculativa para que sejam corretamente aplicadas.
 
-> 📎 A existência de políticas sobre segurança CI/CD é uma **exigência explícita** ou **recomendação forte** em frameworks como **SLSA**, **SSDF**, **OWASP DSOMM** e guias da **ENISA**.
+> 📎 A existência de políticas sobre segurança CI/CD é uma exigência explícita ou recomendação forte em frameworks como SLSA, SSDF, OWASP DSOMM e guias da ENISA.
 
 ---
 
@@ -53,9 +53,9 @@ Cada política organizacional deve conter, no mínimo:
 
 ## ✅ Recomendações finais {#-recomendações-finais}
 
-- As políticas devem ser **oficialmente aprovadas pela gestão técnica e de segurança**;
-- Devem estar **acessíveis a todas as equipas envolvidas nos pipelines e entregas**;
-- A sua existência é **condição necessária para garantir maturidade e auditabilidade do ciclo CI/CD**;
-- A sua aplicação deve ser visível nas práticas definidas neste capítulo, com **ligação direta a controlos e validações no pipeline**.
+- As políticas devem ser oficialmente aprovadas pela gestão técnica e de segurança;
+- Devem estar acessíveis a todas as equipas envolvidas nos pipelines e entregas;
+- A sua existência é condição necessária para garantir maturidade e auditabilidade do ciclo CI/CD;
+- A sua aplicação deve ser visível nas práticas definidas neste capítulo, com ligação direta a controlos e validações no pipeline.
 
 > 📌 As políticas referidas estão publicadas na secção «Políticas Organizacionais» do Manual e servem de base à versão adaptada por cada organização.

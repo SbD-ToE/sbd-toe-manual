@@ -8,22 +8,17 @@ genia: us-format-normalization
 
 # Aplicação no Ciclo de Vida - CI/CD Seguro
 
-Enquanto o `intro.md` explica **porque os pipelines são críticos** e que práticas devem ser aplicadas, este documento mostra **como transformar essas prescrições em ações concretas** ao longo do ciclo de vida de desenvolvimento e entrega.
+Enquanto o `intro.md` explica porque os pipelines são críticos e que práticas devem ser aplicadas, este documento mostra como essas prescrições se traduzem em ações concretas ao longo do ciclo de vida de desenvolvimento e entrega.
 
-O princípio orientador é simples e não negociável:
+O princípio orientador é que o pipeline pode automatizar a execução e produzir sinais, e a segurança vem da decisão humana atribuída, da validação empírica e da evidência auditável.
 
-- o pipeline pode automatizar **execução** e produzir **sinais**;
-- mas a organização só ganha segurança quando existe **decisão humana atribuída**, **validação empírica** e **evidência auditável**.
-
-À medida que a automação se torna mais sofisticada, surgem riscos de processo adicionais: não-determinismo, “aprovação implícita” por outputs, evidência plausível sem execução real, fuga de contexto e diluição de responsabilidade.  
-Este documento operacionaliza essas preocupações sem “falar de tecnologia”: trata-as como **controlos de engenharia** e **governação do pipeline**.
+Com automação mais sofisticada surgem riscos de processo adicionais: não-determinismo, “aprovação implícita” por outputs, evidência plausível sem execução real, fuga de contexto e diluição de responsabilidade. Este documento trata-os como controlos de engenharia e de governação do pipeline, independentes da tecnologia usada.
 
 ---
 
 ## 🧭 Quando aplicar {#-quando-aplicar}
 
-A segurança em pipelines não acontece apenas quando algo corre mal - ela é parte do seu ADN desde o primeiro commit.  
-Sempre que se cria, altera, executa ou promove um pipeline, existem *triggers* que exigem controlos específicos:
+A segurança do pipeline aplica-se desde o primeiro commit, e não só quando algo corre mal. Sempre que se cria, altera, executa ou promove um pipeline, há *triggers* que exigem controlos específicos:
 
 | Momento *trigger*                                                   | Objetivo de segurança                                                                 | Papéis principais                               |
 |--------------------------------------------------------------------|----------------------------------------------------------------------------------------|------------------------------------------------|
@@ -40,8 +35,7 @@ Sempre que se cria, altera, executa ou promove um pipeline, existem *triggers* q
 
 ## 👥 Quem executa cada ação {#-quem-executa-cada-ação}
 
-A responsabilidade em CI/CD é **partilhada**.  
-Um pipeline seguro resulta da soma de esforços: do programador que submete código com validações ativas, ao DevOps que endurece runners e segredos, até ao GRC que controla exceções e evidencia governação.
+A responsabilidade em CI/CD é partilhada: o Developer submete código com validações ativas, o DevOps / SRE endurece runners e segredos, e o GRC / Compliance controla as exceções e evidencia a governação.
 
 | Ação operacional                                                                 | Responsável                 | Apoio                                  | Evidência/Artefactos |
 |----------------------------------------------------------------------------------|-----------------------------|----------------------------------------|----------------------|
@@ -60,10 +54,9 @@ Um pipeline seguro resulta da soma de esforços: do programador que submete cód
 
 ## 🧾 User Stories normalizadas {#-user-stories-normalizadas}
 
-Cada prática é expressa como **user story reutilizável**, com critérios verificáveis, artefactos concretos e proporcionalidade por nível de risco.
+Cada prática é expressa como user story reutilizável, com critérios verificáveis, artefactos concretos e proporcionalidade por nível de risco.
 
-> Nota editorial: estas user stories assumem explicitamente que **“output bonito” não é evidência** e que **sugestões nunca equivalem a decisão**.  
-> Sempre que existam sinais automáticos (scores, recomendações, flags), estes são tratados como *inputs* para uma decisão humana formal. Com apetite AP3 declarado, um sinal só decide quando é um critério determinístico pré-aprovado por uma pessoa identificada (`CIC-011`; [«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite)).
+> Nota editorial: nestas user stories, um output bem apresentado não conta como evidência, e uma sugestão não equivale a uma decisão. Sempre que existam sinais automáticos (scores, recomendações, flags), estes são tratados como *inputs* para uma decisão humana formal. Com apetite AP3 declarado, um sinal só decide quando é um critério determinístico pré-aprovado por uma pessoa identificada (`CIC-011`; [«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite)).
 
 ---
 
@@ -112,7 +105,7 @@ Políticas de branch protection; logs de revisão; histórico Git; auditoria de 
 ### US-02 - Design seguro dos pipelines (versionamento, determinismo e revisão) {#us-02---design-seguro-dos-pipelines-versionamento-determinismo-e-revisão}
 
 **Contexto.**  
-Pipelines inseguros são alvos privilegiados de ataque - e pipelines não reprodutíveis destroem auditoria.
+Um pipeline inseguro é um alvo privilegiado de ataque, e um pipeline não reprodutível impede a auditoria.
 
 :::userstory
 **História.**  
@@ -163,7 +156,7 @@ Histórico de commits; ficheiro `ci-pipeline.yml`; aprovação PR; logs de revis
 ### US-03 - Scanners integrados (validação empírica obrigatória) {#us-03---scanners-integrados-validação-empírica-obrigatória}
 
 **Contexto.**  
-Detetar cedo é mais barato e eficaz - mas só conta se houver execução real.
+Detetar cedo é mais barato e mais eficaz, desde que a validação tenha execução real.
 
 :::userstory
 **História.**  
@@ -210,7 +203,7 @@ Relatórios de scanners; logs CI/CD; *exit codes*; registos de bloqueio; dashboa
 ### US-04 - Gestão de segredos {#us-04---gestão-de-segredos}
 
 **Contexto.**  
-Segredos estáticos expõem a organização - e logs descuidados tornam-se um canal de fuga.
+Os segredos estáticos expõem a organização, e os logs descuidados tornam-se um canal de fuga.
 
 :::userstory
 **História.**  
@@ -296,7 +289,7 @@ Configuração de runners; logs de execução; registos de isolamento; scripts d
 ### US-06 - Assinatura e proveniência {#us-06---assinatura-e-proveniência}
 
 **Contexto.**  
-Artefactos não assinados perdem legitimidade - e artefactos sem proveniência enfraquecem auditoria e confiança.
+Sem assinatura, a legitimidade de um artefacto não se pode verificar, e sem proveniência a auditoria fica enfraquecida.
 
 :::userstory
 **História.**  
@@ -340,7 +333,7 @@ Assinaturas digitais; ficheiros de proveniência; logs de promoção; auditoria 
 ### US-07 - Gates por risco (separação sinal/decisão) {#us-07---gates-por-risco-separação-sinaldecisão}
 
 **Contexto.**  
-Nem todas as apps exigem o mesmo rigor - mas em nenhuma app um “sinal” substitui decisão.
+O rigor varia com o nível de risco da aplicação, e em nenhum nível um “sinal” substitui a decisão.
 
 :::userstory
 **História.**  
@@ -386,7 +379,7 @@ Políticas de gates; logs de bloqueio; registos de alteração de thresholds; ev
 ### US-08 - Cobertura ampliada (containers e SBOM) {#us-08---cobertura-ampliada-containers-e-sbom}
 
 **Contexto.**  
-Cobertura limitada cria pontos cegos e fragiliza supply chain.
+Uma cobertura limitada cria pontos cegos e fragiliza a supply chain.
 
 :::userstory
 **História.**  
@@ -428,7 +421,7 @@ Relatórios de scanning; SBOM; auditoria de imagens; logs de builds.
 ### US-09 - Rastreabilidade ponta-a-ponta (commit→pipeline→release) {#us-09---rastreabilidade-ponta-a-ponta-commitpipelinerelease}
 
 **Contexto.**  
-Sem rastreio, auditoria é impossível - e investigação de incidentes torna-se especulativa.
+Sem rastreio, a auditoria não é possível e a investigação de incidentes fica especulativa.
 
 :::userstory
 **História.**  
@@ -472,7 +465,7 @@ Logs de pipelines; dashboards; registos de auditoria; exports (imutáveis quando
 ### US-10 - Gestão de exceções (bypass controlado) {#us-10---gestão-de-exceções-bypass-controlado}
 
 **Contexto.**  
-Exceções mal geridas tornam-se risco estrutural e normalizam bypass.
+Exceções mal geridas tornam-se risco estrutural e normalizam o bypass.
 
 :::userstory
 **História.**  
@@ -611,7 +604,7 @@ Dashboard; logs centralizados; relatórios; alertas; evidência de retenção.
 ### US-13 - Validação de integridade de imagens base {#us-13---validação-de-integridade-de-imagens-base}
 
 **Contexto.**  
-Imagens base comprometidas propagam risco a todo o ecossistema.
+Uma imagem base comprometida propaga o risco a todas as imagens que dela derivam.
 
 :::userstory
 **História.**  
@@ -652,14 +645,14 @@ Registos de hashes/assinaturas; logs de validação; relatórios de drift; açõ
 
 ## 🆕 User Stories adicionais (riscos de processo do CI/CD moderno) {#-user-stories-adicionais-riscos-de-processo-do-cicd-moderno}
 
-As user stories seguintes tornam explícitas as preocupações de processo que, na prática, mais degradam a segurança quando a automação aumenta: **não-determinismo, confusão sinal/decisão, evidência fraca, fuga de contexto e diluição de responsabilidade**.
+As user stories seguintes tornam explícitas as preocupações de processo que mais degradam a segurança quando a automação aumenta: não-determinismo, confusão entre sinal e decisão, evidência fraca, fuga de contexto e diluição de responsabilidade.
 
 ---
 
 ### US-14 - Reprodutibilidade e determinismo do pipeline {#us-14---reprodutibilidade-e-determinismo-do-pipeline}
 
 **Contexto.**  
-Sem reprodutibilidade, não há auditoria nem investigação de incidentes.
+Sem reprodutibilidade, a auditoria e a investigação de incidentes ficam sem base.
 
 :::userstory
 **História.**  
@@ -701,7 +694,7 @@ Execução rastreável (logs + config efetiva); ligação a commit; registos de 
 ### US-15 - Separação formal entre sinal automático e decisão de promoção {#us-15---separação-formal-entre-sinal-automático-e-decisão-de-promoção}
 
 **Contexto.**  
-Um “score verde” não é uma decisão; uma decisão exige owner e evidência.
+Um “score verde” é um sinal; a decisão exige owner e evidência.
 
 :::userstory
 **História.**  
@@ -748,7 +741,7 @@ Registo de aprovação; evidência associada; logs de bloqueio; política public
 ### US-16 - Evidência empírica obrigatória (anti-“relatórios sem execução”) {#us-16---evidência-empírica-obrigatória-anti-relatórios-sem-execução}
 
 **Contexto.**  
-Resultados plausíveis não substituem execução real.
+Um resultado plausível só conta como evidência quando há execução real que o sustente.
 
 :::userstory
 **História.**  
@@ -790,7 +783,7 @@ Run IDs; logs; *exit codes*; artefactos; política de evidência.
 ### US-17 - Contenção de contexto e higiene de logs/outputs {#us-17---contenção-de-contexto-e-higiene-de-logsoutputs}
 
 **Contexto.**  
-O pipeline “vê” tudo - logo, é onde a fuga de contexto é mais provável.
+O pipeline tem acesso a quase tudo, e por isso é onde a fuga de contexto é mais provável.
 
 :::userstory
 **História.**  
@@ -832,7 +825,7 @@ Configuração de logging; evidência de masking; registos de ativação/desativ
 ### US-18 - Não-repúdio e ownership de promoções (ações irreversíveis) {#us-18---não-repúdio-e-ownership-de-promoções-ações-irreversíveis}
 
 **Contexto.**  
-Se ninguém “assina” a promoção, ninguém responde pelo incidente.
+Uma promoção sem responsável identificado deixa o incidente seguinte sem ninguém que responda por ele.
 
 :::userstory
 **História.**  
@@ -876,7 +869,7 @@ Registo de aprovação; logs do pipeline; evidência associada; trilho de audito
 ### US-19 - Agentes AI como *principals* na pipeline {#us-19}
 
 **Contexto.**
-A US-04 estabelece o padrão para segredos no pipeline: OIDC, TTL curto, sem credenciais *long-lived*. Quando o pipeline passa a ser **operado por agentes AI** — `Claude Code` a criar PRs e accionar *workflows*, `Copilot Workspace` a fazer *merges*, agentes próprios construídos sobre SDKs a executar *deploys* — esses agentes tornam-se **novos *principals* não-humanos** com acesso a recursos sensíveis. O princípio é o mesmo da US-04; o que muda é que o *principal* já não é um *runner* CI tradicional, e os requisitos de auditoria e *scoping* têm de ser ajustados à nova realidade.
+A US-04 estabelece o padrão para segredos no pipeline: OIDC, TTL curto, sem credenciais *long-lived*. Quando o pipeline é operado por agentes AI (assistentes de código a criar PRs e a accionar *workflows* ou a fazer *merges*, agentes próprios construídos sobre SDKs a executar *deploys*), esses agentes são *principals* não-humanos com acesso a recursos sensíveis. O princípio é o mesmo da US-04, mas o *principal* deixa de ser um *runner* CI tradicional, e os requisitos de auditoria e *scoping* ajustam-se a esse caso.
 
 :::userstory
 **História.**
@@ -943,7 +936,7 @@ A história aplica-se às aplicações com agentes AI em grau A1 ou superior na 
 
 ### US-20 - Identidade empresarial no SCM e assinatura de commits/tags {#us-20}
 
-**Contexto.** Quem escreve no repositório tem de ser identificável, autorizado e não-repudiável. O `CIC-001` exige pipelines como código sujeitos a revisão e o `CIC-002` restringe os *triggers* a fontes autorizadas (*branches* protegidas, *tags* assinadas, *merges* aprovados). Sem acesso de escrita granular ancorado em identidade empresarial (SSO/RBAC) e sem assinatura criptográfica de *commits*/*tags*, a proteção de *branch* da US-01 protege o fluxo mas não garante **quem** o originou — e a autorização de *trigger* por *tag* perde valor se a *tag* não for verificável.  
+**Contexto.** Quem escreve no repositório tem de ser identificável, autorizado e não-repudiável. O `CIC-001` exige pipelines como código sujeitos a revisão e o `CIC-002` restringe os *triggers* a fontes autorizadas (*branches* protegidas, *tags* assinadas, *merges* aprovados). Sem acesso de escrita granular ancorado em identidade empresarial (SSO/RBAC) e sem assinatura criptográfica de *commits*/*tags*, a proteção de *branch* da US-01 protege o fluxo mas não garante quem o originou — e a autorização de *trigger* por *tag* perde valor se a *tag* não for verificável.  
 
 :::userstory
 **História.**   
@@ -993,7 +986,7 @@ Como **DevOps / SRE** e **AppSec Engineer**, quero que o acesso de escrita ao SC
 
 ### US-21 - Separação CI/CD, build/test/deploy e templates versionados {#us-21}
 
-**Contexto.** Cada fase do pipeline tem privilégios próprios, e cruzá-los abre caminho ao escalonamento. O `CIC-008` exige *jobs* distintos para *build*, *test* e *deploy*, sem permissões cruzadas e com âmbito de credenciais por *stage*. O checklist acrescenta a separação funcional entre **CI** e **CD** e a reutilização de **templates de pipeline versionados**. A US-02 garante o pipeline como código versionado, mas não impõe a fronteira de privilégios entre fases — um *job* de *test* com credenciais de *deploy* anula a separação na prática.  
+**Contexto.** Cada fase do pipeline tem privilégios próprios, e cruzá-los abre caminho ao escalonamento. O `CIC-008` exige *jobs* distintos para *build*, *test* e *deploy*, sem permissões cruzadas e com âmbito de credenciais por *stage*. O checklist acrescenta a separação funcional entre CI e CD e a reutilização de templates de pipeline versionados. A US-02 garante o pipeline como código versionado, mas não impõe a fronteira de privilégios entre fases — um *job* de *test* com credenciais de *deploy* anula a separação na prática.  
 
 :::userstory
 **História.**   
@@ -1043,7 +1036,7 @@ Como **DevOps / SRE**, quero pipelines com CI e CD separados por função, fases
 
 ### US-22 - Proteção contra escalonamento de privilégios em runners {#us-22}
 
-**Contexto.** Um *job* com acesso ao Docker socket tem controlo efetivo do *host*. O `CIC-010` (L3) exige isolamento forte de *runners* — *containers* efémeros ou VMs descartáveis — **sem acesso ao Docker socket** por *jobs* não privilegiados, sem capacidades de escalonamento de privilégios e com logs de tentativas bloqueadas. A US-05 (isolamento de *runners*) cobre efemeridade e segmentação, mas não explicita a interdição de *privesc* nem a evidência de bloqueio, que o checklist trata como controlo próprio.  
+**Contexto.** Um *job* com acesso ao Docker socket tem controlo efetivo do *host*. O `CIC-010` (L3) exige isolamento forte de *runners* — *containers* efémeros ou VMs descartáveis — sem acesso ao Docker socket por *jobs* não privilegiados, sem capacidades de escalonamento de privilégios e com logs de tentativas bloqueadas. A US-05 (isolamento de *runners*) cobre efemeridade e segmentação, mas não explicita a interdição de *privesc* nem a evidência de bloqueio, que o checklist trata como controlo próprio.  
 
 :::userstory
 **História.**   
@@ -1093,7 +1086,7 @@ Como **DevOps / SRE**, quero que os *runners* não exponham o Docker socket a *j
 
 ### US-23 - Custódia de artefactos, visibilidade de exceção e integrações externas {#us-23}
 
-**Contexto.** Os artefactos guardados, os canais por onde transitam e os sistemas ligados ao pipeline fazem parte da superfície de ataque. Três prescrições convergem na fronteira do pipeline: o `CIC-007` exige armazenamento e transporte seguros de artefactos com proveniência verificável e deteção de manipulação; o checklist exige que as **exceções** a controlos sejam **sinalizadas visivelmente** no pipeline (não apenas registadas — US-10); e o `intro` trata qualquer sistema externo (scanners, *registries*, serviços) como **dependência de supply chain** e potencial canal de exfiltração. A US-06 cobre assinatura/proveniência, mas não a custódia segura nem a integração externa minimizada.  
+**Contexto.** Os artefactos guardados, os canais por onde transitam e os sistemas ligados ao pipeline fazem parte da superfície de ataque. Três prescrições convergem na fronteira do pipeline: o `CIC-007` exige armazenamento e transporte seguros de artefactos com proveniência verificável e deteção de manipulação; o checklist exige que as exceções a controlos sejam sinalizadas visivelmente no pipeline (não apenas registadas — US-10); e o `intro` trata qualquer sistema externo (scanners, *registries*, serviços) como dependência de supply chain e potencial canal de exfiltração. A US-06 cobre assinatura/proveniência, mas não a custódia segura nem a integração externa minimizada.  
 
 :::userstory
 **História.**   
@@ -1195,7 +1188,7 @@ Como **DevOps / SRE**, com o **AppSec Engineer**, quero que qualquer alteração
 
 ## 📦 Artefactos esperados {#-artefactos-esperados}
 
-Cada prática deixa pegadas técnicas. Sem elas, não há prova de conformidade:
+Cada prática deixa artefactos técnicos, que são a prova de conformidade:
 
 | Artefacto / Evidência                              | Dono                         | Observações |
 |---------------------------------------------------|------------------------------|------------|
@@ -1216,8 +1209,7 @@ Cada prática deixa pegadas técnicas. Sem elas, não há prova de conformidade:
 
 ## ⚖️ Matriz de proporcionalidade L1–L3 {#️-matriz-de-proporcionalidade-l1l3}
 
-Nem todas as apps exigem o mesmo nível de rigor.  
-A matriz assegura que o esforço é proporcional ao risco **sem nunca comprometer**: decisão humana, evidência empírica e rastreabilidade.
+A matriz ajusta o esforço ao risco de cada aplicação. Em todos os níveis mantêm-se a decisão humana, a evidência empírica e a rastreabilidade.
 
 | Categoria           | L1 (baixo)                        | L2 (médio)                                 | L3 (crítico) |
 |--------------------|-----------------------------------|--------------------------------------------|--------------|
@@ -1242,15 +1234,11 @@ A matriz assegura que o esforço é proporcional ao risco **sem nunca compromete
 
 ---
 
-## 🏁 Recomendações finais {#-recomendações-finais}
+## 📌 Recomendações finais {#-recomendações-finais}
 
-A segurança de pipelines não é opcional: é o **mecanismo de confiança** de toda a entrega contínua.
-
-- **Versiona e revê o pipeline como código** - e exige determinismo suficiente para auditoria.  
-- **Define gates binários e governáveis** - e nunca confundas sinais automáticos com decisões.  
-- **Exige evidência empírica** - logs, *exit codes* e artefactos, não apenas relatórios.  
-- **Protege segredos e minimiza contexto** - o pipeline é um ponto privilegiado de exfiltração.  
-- **Atribui ownership às ações irreversíveis** - promoções sem owner são um risco estrutural.  
-- **Controla exceções com TTL e compensações** - bypass só existe quando é governado.
-
-Um CI/CD seguro é o garante silencioso de que tudo o que chega a produção é **íntegro, verificável, rastreável e assumido por responsáveis reais**.
+- O pipeline deve ser versionado e revisto como código, com determinismo suficiente para auditoria.
+- Os gates devem ser binários e governáveis, e os sinais automáticos não substituem as decisões.
+- A evidência deve ser empírica: logs, *exit codes* e artefactos, além dos relatórios.
+- Os segredos devem ser protegidos e o contexto minimizado, porque o pipeline é um ponto privilegiado de exfiltração.
+- As ações irreversíveis devem ter owner atribuído; uma promoção sem owner é um risco estrutural.
+- As exceções devem ser controladas com TTL e compensações; um bypass só é aceitável quando é governado.

@@ -8,57 +8,28 @@ genia: process-risk-normalization
 
 # Riscos de Processo no CI/CD Moderno
 
-O pipeline de CI/CD é hoje um dos **ativos mais críticos** de qualquer organização que desenvolva software de forma contínua.  
-Tudo o que chega a produção - código, configuração, infraestrutura, artefactos - passa inevitavelmente por este mecanismo.
+O pipeline de CI/CD é um ativo crítico para qualquer organização que desenvolva software de forma contínua, porque tudo o que chega a produção (código, configuração, infraestrutura, artefactos) passa por ele.
 
-Durante muito tempo, o CI/CD foi visto apenas como uma **ferramenta de automação**: compilar, testar, empacotar, distribuir.  
-Essa visão já não é suficiente.
-
-No contexto atual, o CI/CD é um **sistema de decisão operacional**, onde se determina, de forma automática ou semi-automática:
+Além de ferramenta de automação para compilar, testar, empacotar e distribuir, o CI/CD é um sistema de decisão operacional, onde se determina, de forma automática ou semi-automática:
 
 - o que pode avançar;
 - o que deve ser bloqueado;
 - quando uma versão é considerada aceitável;
 - quem assume responsabilidade por uma promoção.
 
-A adoção pervasiva de automação avançada - independentemente da tecnologia concreta - **não altera esta realidade**, mas **acentua os riscos de processo** associados ao pipeline.
-
-Este documento identifica esses riscos e estabelece **prescrições claras de mitigação, validação e evidência**, assegurando que o CI/CD permanece:
-
-- determinístico,
-- auditável,
-- reprodutível,
-- governável,
-- e com responsabilidade humana explícita.
+A automação avançada, seja qual for a tecnologia, acentua os riscos de processo associados ao pipeline. Este documento identifica esses riscos e estabelece prescrições de mitigação, validação e evidência, para que o CI/CD continue determinístico, auditável, reprodutível e governável, com responsabilidade humana explícita.
 
 ---
 
 ## 🎯 Princípio fundamental {#-princípio-fundamental}
 
-O CI/CD **pode executar ações**,  
-**pode produzir sinais**,  
-**pode gerar recomendações**.
-
-Mas **não pode assumir responsabilidade**.
-
-A decisão final sobre qualquer ação irreversível - promoção, deploy, rollback, exposição a utilizadores - é sempre humana, atribuída a um papel explícito e sustentada por evidência verificável. Com apetite AP3 declarado, a promoção e o deploy que o *rollback* automático testado desfaz não são irreversíveis para este efeito: decide-os o critério pré-aprovado, e responde quem o aprovou ([«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis)).
+O CI/CD pode executar ações, produzir sinais e gerar recomendações, e a responsabilidade continua a ser de pessoas. A decisão final sobre qualquer ação irreversível - promoção, deploy, rollback, exposição a utilizadores - é sempre humana, atribuída a um papel explícito e sustentada por evidência verificável. Com apetite AP3 declarado, a promoção e o deploy que o *rollback* automático testado desfaz não são irreversíveis para este efeito: decide-os o critério pré-aprovado, e responde quem o aprovou ([«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis)).
 
 ---
 
 ## 🧭 CI/CD como sistema crítico de decisão {#-cicd-como-sistema-crítico-de-decisão}
 
-Tratar o CI/CD como simples automação conduz a erros sistémicos.
-
-Na prática, o pipeline:
-
-- substitui antigos comités de release;
-- codifica políticas organizacionais;
-- materializa requisitos de segurança;
-- cria ou destrói evidência de conformidade.
-
-Qualquer falha conceptual neste ponto **propaga-se para todo o ciclo de vida**.
-
-Por isso, os riscos associados à automação no CI/CD devem ser tratados **como riscos de processo**, e não como problemas técnicos isolados.
+Tratar o CI/CD como simples automação conduz a erros sistémicos. Na prática, o pipeline faz o papel dos antigos comités de release, codifica políticas organizacionais, materializa requisitos de segurança e cria (ou destrói) evidência de conformidade. Uma falha conceptual neste ponto propaga-se a todo o ciclo de vida, e por isso os riscos associados à automação no CI/CD tratam-se como riscos de processo, e não como problemas técnicos isolados.
 
 ---
 
@@ -66,14 +37,7 @@ Por isso, os riscos associados à automação no CI/CD devem ser tratados **como
 
 ### Descrição {#descrição}
 
-Um pipeline torna-se não determinístico quando **execuções idênticas não produzem resultados equivalentes**, sem alteração explícita do código ou da configuração versionada.
-
-Neste cenário, o resultado deixa de depender apenas de:
-
-- código fonte;
-- definição do pipeline;
-
-e passa a depender de **contexto implícito**, muitas vezes não versionado nem controlado.
+Um pipeline é não determinístico quando execuções idênticas não produzem resultados equivalentes, sem alteração explícita do código ou da configuração versionada. O resultado passa a depender, além do código fonte e da definição do pipeline, de contexto implícito, muitas vezes não versionado nem controlado.
 
 ### Como surge {#como-surge}
 
@@ -91,8 +55,8 @@ e passa a depender de **contexto implícito**, muitas vezes não versionado nem 
 
 ### Mitigações prescritas {#mitigações-prescritas}
 
-- O pipeline deve ser tratado como **artefacto versionado**;
-- A definição do pipeline deve ser **explícita e declarativa**;
+- O pipeline deve ser tratado como artefacto versionado;
+- A definição do pipeline deve ser explícita e declarativa;
 - Separação clara entre:
   - definição do pipeline;
   - execução do pipeline;
@@ -113,10 +77,7 @@ e passa a depender de **contexto implícito**, muitas vezes não versionado nem 
 
 ### Descrição {#descrição-1}
 
-Resultados apresentados como *scores*, *ratings*, *prioridades* ou *recomendações* são frequentemente interpretados, na prática, como **decisões finais**.
-
-Esta confusão é subtil, mas perigosa:  
-um *soft gate* mal definido transforma-se num *hard bypass*.
+Resultados apresentados como *scores*, *ratings*, *prioridades* ou *recomendações* são frequentemente interpretados, na prática, como decisões finais. É uma confusão subtil e perigosa, em que um *soft gate* mal definido funciona como *hard bypass*.
 
 ### Como surge {#como-surge-1}
 
@@ -132,8 +93,8 @@ um *soft gate* mal definido transforma-se num *hard bypass*.
 
 ### Mitigações prescritas {#mitigações-prescritas-1}
 
-- Gates devem ser **explícitos, binários e inequívocos**;
-- A decisão final deve exigir **aprovação humana nominal**; em AP3, a aprovação nominal é a dos critérios;
+- Gates devem ser explícitos, binários e inequívocos;
+- A decisão final deve exigir aprovação humana nominal; em AP3, a aprovação nominal é a dos critérios;
 - Deve existir distinção formal entre:
   - sinal automático;
   - decisão de promoção.
@@ -153,9 +114,7 @@ um *soft gate* mal definido transforma-se num *hard bypass*.
 
 ### Descrição {#descrição-2}
 
-Outputs bem estruturados, convincentes ou completos **não constituem evidência**, se não estiverem associados a execução real observável.
-
-No CI/CD moderno, a aparência de rigor pode mascarar a ausência de validação efetiva.
+Outputs bem estruturados, convincentes ou completos só constituem evidência quando estão associados a execução real observável, e a aparência de rigor pode mascarar a ausência de validação efetiva.
 
 ### Como surge {#como-surge-2}
 
@@ -167,11 +126,11 @@ No CI/CD moderno, a aparência de rigor pode mascarar a ausência de validação
 
 - Auditorias falhadas;
 - Falsa perceção de cobertura;
-- Decisões baseadas em aparência, não em factos.
+- Decisões baseadas na aparência dos resultados.
 
 ### Mitigações prescritas {#mitigações-prescritas-2}
 
-- Evidência deve derivar sempre de **execução observável**;
+- Evidência deve derivar sempre de execução observável;
 - Cada resultado relevante deve ser rastreável a:
   - teste;
   - scan;
@@ -193,15 +152,7 @@ No CI/CD moderno, a aparência de rigor pode mascarar a ausência de validação
 
 ### Descrição {#descrição-3}
 
-O pipeline manipula informação altamente sensível:
-
-- código proprietário;
-- segredos;
-- configuração;
-- artefactos intermédios;
-- logs ricos em contexto.
-
-Qualquer dependência externa ou mecanismo de exportação implícita constitui um vetor potencial de fuga.
+O pipeline manipula informação sensível: código proprietário, segredos, configuração, artefactos intermédios e logs ricos em contexto. Qualquer dependência externa ou mecanismo de exportação implícita é um vetor potencial de fuga.
 
 ### Como surge {#como-surge-3}
 
@@ -238,9 +189,7 @@ Qualquer dependência externa ou mecanismo de exportação implícita constitui 
 
 ### Descrição {#descrição-4}
 
-Quando o pipeline “decide”, ninguém decide.
-
-A ausência de um responsável humano explícito destrói a noção de não-repúdio e compromete a governação do processo.
+Quando a decisão fica implicitamente com o pipeline, não há ninguém que a tenha tomado. Sem um responsável humano explícito, perde-se o não-repúdio e a governação do processo fica comprometida.
 
 ### Como surge {#como-surge-4}
 
@@ -256,7 +205,7 @@ A ausência de um responsável humano explícito destrói a noção de não-rep�
 
 ### Mitigações prescritas {#mitigações-prescritas-4}
 
-- Cada promoção deve ter um **owner humano explícito**; em AP3, quem aprovou os critérios ao abrigo dos quais promove;
+- Cada promoção deve ter um owner humano explícito; em AP3, quem aprovou os critérios ao abrigo dos quais promove;
 - Responsabilidades devem estar associadas a papéis claros;
 - Ações irreversíveis exigem decisão nominativa.
 
@@ -284,15 +233,5 @@ A ausência de um responsável humano explícito destrói a noção de não-rep�
 
 ## 🧩 Conclusão {#-conclusão}
 
-A automação no CI/CD **não é o problema**.  
-O problema surge quando a automação **substitui implicitamente decisão, responsabilidade ou evidência**.
-
-Um pipeline bem desenhado:
-
-- acelera o processo;
-- reforça a segurança;
-- melhora a qualidade;
-- e **aumenta**, em vez de reduzir, a capacidade de governação.
-
-Este documento estabelece os invariantes necessários para que o CI/CD continue a ser um **instrumento de controlo confiável**, mesmo num contexto de automação pervasiva e crescente complexidade.
+O risco está na automação que substitui implicitamente a decisão, a responsabilidade ou a evidência. Os invariantes deste documento mantêm o CI/CD como instrumento de controlo confiável à medida que a automação e a complexidade crescem.
 

@@ -91,6 +91,6 @@ Os identificadores `EX-REQ-L3-*` são ilustrativos deste caso e não corresponde
 
 ## ✅ Considerações Finais {#-considerações-finais}
 
-Este anexo traduz a prescrição narrativa do estudo de caso em elementos técnicos concretos e auditáveis, promovendo a **adoção eficaz e rastreável** do SbD-ToE no ciclo de vida dos próprios pipelines.
+Este anexo traduz o estudo de caso em elementos técnicos concretos e auditáveis, para que o SbD-ToE se aplique de forma rastreável ao ciclo de vida dos próprios pipelines.
 
-> 📌 O pipeline é um ativo crítico. Tratar o seu ciclo de vida como o de qualquer outro produto L3 é um passo fundamental para a maturidade em segurança da supply chain.
+> 📌 O pipeline é um ativo crítico, e o seu ciclo de vida deve ser gerido como o de qualquer outro produto L3.

@@ -10,13 +10,13 @@ tags: [cicd, runners, isolamento, segurança, execução, infraestrutura]
 
 Os runners (ou agentes de execução) são os ambientes onde os pipelines CI/CD são realmente processados. Se um runner for comprometido, toda a cadeia de build e entrega pode ser manipulada - desde a introdução de backdoors, à exfiltração de segredos ou sabotagem de artefactos.
 
-> A segurança dos runners define os limites de confiança da execução automatizada.
+> A segurança dos runners determina até onde se pode confiar na execução automatizada.
 
 ---
 
 ## 🎯 Objetivos {#-objetivos}
 
-- Garantir que os pipelines são executados em ambientes **seguros, controlados e efémeros**;
+- Garantir que os pipelines são executados em ambientes seguros, controlados e efémeros;
 - Impedir que código malicioso comprometa o runner ou escape do contexto do pipeline;
 - Reduzir a superfície de ataque associada a runners partilhados, persistentes ou mal configurados.
 
@@ -56,7 +56,7 @@ Os runners (ou agentes de execução) são os ambientes onde os pipelines CI/CD 
 
 ---
 
-## 📌 Exemplos práticos {#-exemplos-práticos}
+## 📝 Exemplos práticos {#-exemplos-práticos}
 
 - **GitHub Actions**  
   - Uso de `self-hosted runners` dedicados por projeto ou aplicação crítica;  

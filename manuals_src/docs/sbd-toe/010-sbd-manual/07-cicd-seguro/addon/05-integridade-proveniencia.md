@@ -9,9 +9,9 @@ tags: [proveniência, artefactos, cicd, assinatura, rastreabilidade, build]
 
 # Integridade e proveniência de artefactos
 
-A segurança de uma aplicação depende da **confiança nos artefactos** que são produzidos e distribuídos. Se um artefacto (ex: binário, imagem, pacote) for manipulado em qualquer fase - build, armazenamento ou publicação - o software resultante deixa de ser fiável.
+A segurança de uma aplicação depende da confiança nos artefactos que são produzidos e distribuídos. Se um artefacto (ex: binário, imagem, pacote) for manipulado em qualquer fase - build, armazenamento ou publicação - o software resultante deixa de ser fiável.
 
-Esta prática define os controlos necessários para garantir a **integridade, autenticidade e proveniência verificável** dos artefactos gerados por pipelines CI/CD.
+Esta prática define os controlos necessários para garantir a integridade, autenticidade e proveniência verificável dos artefactos gerados por pipelines CI/CD.
 
 > Nenhum artefacto deve ser publicado ou promovido sem integridade comprovada e proveniência verificável.
 
@@ -59,7 +59,7 @@ Esta prática define os controlos necessários para garantir a **integridade, au
 
 ---
 
-## 📌 Exemplos práticos {#-exemplos-práticos}
+## 📝 Exemplos práticos {#-exemplos-práticos}
 
 - **GitHub Actions + Sigstore**  
   - Geração de `.intoto` provenance com `slsa-github-generator`;  

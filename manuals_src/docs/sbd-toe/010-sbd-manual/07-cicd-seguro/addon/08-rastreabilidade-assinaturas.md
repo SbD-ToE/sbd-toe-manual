@@ -9,11 +9,11 @@ tags: [rastreabilidade, cicd, execuções, deploy, logs, auditoria]
 
 # Rastreabilidade de assinaturas e deploys
 
-Rastreabilidade é a capacidade de **comprovar o que foi feito, por quem, com que artefactos e em que contexto**. No contexto de pipelines CI/CD, esta capacidade é essencial para garantir responsabilização, suporte a auditorias e possibilidade de reversão segura.
+Rastreabilidade é a capacidade de comprovar o que foi feito, por quem, com que artefactos e em que contexto. No contexto de pipelines CI/CD, esta capacidade é essencial para garantir responsabilização, suporte a auditorias e possibilidade de reversão segura.
 
-Esta prática define os mecanismos necessários para assegurar que **cada execução crítica, build, release ou deploy é identificável, verificável e auditável a qualquer momento**.
+Esta prática define os mecanismos necessários para assegurar que cada execução crítica, build, release ou deploy é identificável, verificável e auditável a qualquer momento.
 
-> Uma cadeia CI/CD sem rastreabilidade não pode ser considerada confiável.
+> Uma cadeia CI/CD sem rastreabilidade não é confiável.
 
 ---
 
@@ -59,7 +59,7 @@ Esta prática define os mecanismos necessários para assegurar que **cada execu�
 
 ---
 
-## 📌 Exemplos práticos {#-exemplos-práticos}
+## 📝 Exemplos práticos {#-exemplos-práticos}
 
 - **GitHub Actions**  
   - Uso de `github.run_id`, `github.sha`, `GITHUB_ACTOR` nos artefactos e tags;  

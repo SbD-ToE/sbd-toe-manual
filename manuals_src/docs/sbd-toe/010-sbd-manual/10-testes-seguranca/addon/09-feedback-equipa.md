@@ -32,8 +32,6 @@ Dar feedback à equipa envolve:
 - Estabelecer mecanismos de melhoria contínua e visibilidade;
 - Fomentar ownership e cultura construtiva.
 
-Feedback de segurança deve ser uma extensão do processo de qualidade, não um canal paralelo.
-
 ---
 
 ## ⚙️ Como aplicar {#️-como-aplicar}

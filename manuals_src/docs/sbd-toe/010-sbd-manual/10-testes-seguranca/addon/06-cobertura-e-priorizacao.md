@@ -18,8 +18,6 @@ Definir quais componentes, funcionalidades e interfaces devem ser testadas, com 
 - Histórico de falhas ou findings anteriores;
 - Dependências de segurança de outros sistemas.
 
-A cobertura sem priorização desperdiça esforço, e a priorização sem cobertura dá uma falsa sensação de segurança.
-
 ---
 
 ## 🔍 O que é cobertura e priorização em segurança {#-o-que-é-cobertura-e-priorização-em-segurança}
@@ -46,7 +44,7 @@ Uma matriz de risco x frequência de teste ajuda a operacionalizar a estratégia
 
 1. Mapear superfícies de ataque e interfaces expostas (ex: APIs públicas, painéis de gestão);
 2. Classificar áreas por criticidade funcional e impacto de segurança;
-3. Definir frequência mínima de testes por categoria de risco conforme a estratégia de testes (`TST-001`) e a matriz de obrigatoriedade da Política 19 §2.1;
+3. Definir frequência mínima de testes por categoria de risco conforme a estratégia de testes (`TST-001`), a Política 19 §2 (técnicas e quando correm) e a Política 36 §9 (cadência do pentest);
 4. Assinalar gaps de cobertura (ex: endpoints não testados, código não instrumentado);
 5. Ajustar profundidade de testes conforme o tipo (ex: fuzzing para parsers, DAST para interfaces externas);
 6. Rever mapa de cobertura periodicamente com equipas técnicas e segurança.

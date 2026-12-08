@@ -43,6 +43,7 @@ Este capítulo operacionaliza as políticas organizacionais de validação cont�
 | [Política de DAST e Fuzzing](/sbd-toe/assets/policies/policy-dast-fuzzing) | ✅ Sim (DAST a partir de L2; fuzzing obrigatório em L3, recomendado em L2) | Aplicações L2/L3, APIs públicas | DAST autenticado em staging, fuzzing em endpoints críticos, gestão de findings dinâmicos. |
 | [Política de PenTesting Ofensivo](/sbd-toe/assets/policies/policy-pentesting)            | ✅ Sim (L2 e L3)  | Aplicações L2/L3, APIs externas, produtos críticos | Periodicidade definida (anual em L2/L3, com os gatilhos da §9), âmbito, metodologia, objetivos (black-box/grey-box), reporte e follow-up obrigatório. |
 | [Política de Release Seguro](/sbd-toe/assets/policies/policy-release-seguro) | ✅ Sim | Todas as aplicações com entrega contínua | Checklist de release, go/no-go baseado em segurança, aceitação de risco documentada. |
+
 ---
 
 ## 📋 Estrutura sugerida de cada política {#-estrutura-sugerida-de-cada-política}

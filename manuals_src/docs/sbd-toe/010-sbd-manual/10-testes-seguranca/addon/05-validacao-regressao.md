@@ -44,7 +44,7 @@ Formas comuns:
 5. Usar tags ou anotações nos testes para identificar quais são regressivos e de segurança;
 6. Reportar sempre que uma falha reaparece - com alerta explícito ao owner do módulo.
 
-Manter pasta `/tests/security-regression/` no repositório com casos de teste versionados.
+Recomenda-se manter uma pasta `/tests/security-regression/` no repositório com casos de teste versionados.
 
 ---
 

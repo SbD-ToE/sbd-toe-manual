@@ -190,11 +190,11 @@ Qualquer patch gerado com IA:
 - requer testes (incluindo regressão de segurança),
 - nunca pode bypassar gates.
 
-A revisão humana aplica-se no apetite AP1. Com apetite AP2 ou AP3 declarado e a sua preparação, segue o apetite: amostra e excepções, ou verificação independente com amostra revista depois. Uma correção de segurança que toque uma classe sensível (autenticação, autorização, criptografia, configuração de segurança, entre outras) fica sempre em AP1 ([«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis)). Os testes e os gates mantêm-se em qualquer grau.
+A revisão humana aplica-se no apetite AP1. Com apetite AP2 ou AP3 declarado e a sua preparação, segue o apetite: amostra e exceções, ou verificação independente com amostra revista depois. Uma correção de segurança que toque uma classe sensível (autenticação, autorização, criptografia, configuração de segurança, entre outras) fica sempre em AP1 ([«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis)). Os testes e os gates mantêm-se em qualquer grau.
 
 ### C5 - *Eval suites* contínuas para agentes em desenvolvimento e produção {#c5-eval-suites}
 
-Os controlos C1–C4 cobrem o caso em que **a IA assiste** quem testa. Quando o sistema **inclui um agente AI em produção** (ou quando o agente é parte do processo de teste, e.g. um auditor de PR automatizado), é preciso testar o próprio agente, pelo mesmo princípio que se aplica a qualquer outro componente crítico. A esta classe de testes chama-se *eval suites*; não substituem SAST/DAST/SCA, complementam-nos para a fatia agentic.
+Os controlos C1–C4 cobrem o caso em que a IA assiste quem testa. Quando o sistema inclui um agente AI em produção (ou quando o agente é parte do processo de teste, e.g. um auditor de PR automatizado), é preciso testar o próprio agente, pelo mesmo princípio que se aplica a qualquer outro componente crítico. A esta classe de testes chama-se *eval suites*; não substituem SAST/DAST/SCA, complementam-nos para a fatia agentic.
 
 O mesmo vale para um **componente AI/ML em produção sem nível de autonomia** (ex.: RAG, chatbot): o seu comportamento muda com o modelo, o dataset ou o *prompt* sem mudar o código. Nesse caso, os princípios seguintes aplicam-se e a proporcionalidade é a do nível de criticidade da aplicação, conforme a [Política 39 §8](/sbd-toe/assets/policies/policy-ai-bom-supply-chain#8-proporcionalidade-por-nível-de-criticidade): a *eval suite* é recomendada em L1 e obrigatória em L2 e L3, como *gate* em cada mudança de versão maior do modelo, do dataset ou do *prompt* (Política 39 §5). A tabela «Composição mínima por nível», por nível de autonomia (A1–A4), aplica-se a agentes.
 

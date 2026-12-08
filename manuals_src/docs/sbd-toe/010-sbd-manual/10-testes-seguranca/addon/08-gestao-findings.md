@@ -19,8 +19,6 @@ Estabelecer um processo eficaz e contínuo para gerir findings de segurança - i
 - Tratamento validado por responsáveis com memória organizacional;
 - Redução de ruído e redundância entre ferramentas de validação.
 
-Findings ignorados ou dispersos enfraquecem a segurança. Findings centralizados e rastreados reforçam-na.
-
 ---
 
 ## 🔍 O que são findings de segurança {#-o-que-são-findings-de-segurança}

@@ -37,7 +37,7 @@ No momento do PR, são ativados:
 
 Critérios de bloqueio configurados (Cap. 10 `addon/01`, `addon/02`, `addon/04`):
 
-* Findings Critical e High bloqueiam o merge ou a promoção, e em SAST e SCA também os Medium, conforme os *gates* L3 da Política 19 §3, salvo exceção formal (Política 05);
+* Findings Critical e High bloqueiam o merge ou a promoção, e em SAST e SCA também os Medium, conforme os *gates* L3 da Política 19 §3, salvo exceção formal pela Política 05 para High e Medium; em L3, um Critical não admite exceção (Política 05 §6);
 * Cada finding é triado antes da decisão (Cap. 10 `addon/08`);
 * O plano de testes por risco (Cap. 10 `addon/00`) valida se a matriz L3 está a ser cumprida.
 

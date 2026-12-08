@@ -91,7 +91,7 @@ O PenTest complementa os testes contínuos, sem os substituir, e serve para:
 2. Durante a execução
    - Seguir metodologia estruturada (ex: OWASP Testing Guide);
    - Documentar vetores, payloads, impacto, bypasses e anomalias;
-   - Respeitar as regras de engajamento acordadas (ex: âmbito, limites, reporte).
+   - Respeitar as regras de empenhamento acordadas (ex: âmbito, limites, reporte).
 
 3. Após o PenTest
    - Registar todos os findings como issues;
@@ -108,7 +108,7 @@ O PenTest complementa os testes contínuos, sem os substituir, e serve para:
 | Endpoints, APIs e versões documentadas                     | ☐           |
 | Ambiente de testes seguro e isolado disponível             | ☐           |
 | NDA e acordos de acesso definidos (se aplicável)           | ☐           |
-| Regras de engajamento e reporte acordadas                  | ☐           |
+| Regras de empenhamento e reporte acordadas                 | ☐           |
 | Resultados anteriores da validação contínua analisados     | ☐           |
 | Findings do PenTest registados com rastreabilidade completa| ☐           |
 | Revalidação agendada após correções                        | ☐           |

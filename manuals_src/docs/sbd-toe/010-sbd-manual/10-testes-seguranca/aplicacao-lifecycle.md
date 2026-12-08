@@ -10,7 +10,7 @@ genia: us-format-normalization
 
 ## 🧭 Quando aplicar {#-quando-aplicar}
 
-Os testes de segurança acompanham a aplicação em todas as fases, como validação contínua e não como etapa final. Da definição de requisitos à auditoria final, cada momento do ciclo de vida deve gerar evidência objetiva de que a aplicação está protegida contra falhas conhecidas e ameaças emergentes.  
+Os testes de segurança acompanham a aplicação em todas as fases, como validação contínua ao longo do ciclo de vida. Da definição de requisitos à auditoria final, cada momento do ciclo de vida deve gerar evidência objetiva de que a aplicação está protegida contra falhas conhecidas e ameaças emergentes.  
 
 | Fase SDLC / Evento | Ação de testes | Artefacto/Evidência |
 |--------------------|----------------|---------------------|
@@ -153,7 +153,7 @@ Como **QA**, quero **executar DAST autenticado em staging**, para **detetar vuln
 **⚖️ Proporcionalidade.**  
 | Nível | Obrigatório? | Ajustes |
 |---|---:|---|
-| L1 | Não | DAST manual ou exploratório, opcional (Políticas 01 §2 e 19 §2.1) |
+| L1 | Recomendado | DAST manual ou exploratório (Políticas 01 §2 e 19 §2.1) |
 | L2 | Sim | Automático autenticado |
 | L3 | Sim | Automático + cobertura ampliada |
 
@@ -236,8 +236,8 @@ Como **Developer**, quero **criar testes de regressão para findings corrigidos*
 | Nível | Obrigatório? | Ajustes |
 |---|---:|---|
 | L1 | Recomendado | Para os casos críticos |
-| L2 | Sim | Por falha conhecida (`TST-006`) |
-| L3 | Sim | Cobertura de regressão para todas as vulnerabilidades corrigidas (`TST-006`) |
+| L2 | Sim | Um teste de regressão por vulnerabilidade corrigida (`TST-006`) |
+| L3 | Sim | Igual a L2, com evidência de cobertura no pipeline (`TST-006`) |
 
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
@@ -339,7 +339,7 @@ Como **Product Owner**, quero **estabelecer critérios de aceitação de seguran
 | **PenTest (se L3)** | ⚠️ Em curso | Relatório preliminar | Conclusão em +5d |
 | **SCA cobertura** | ✅ 100% | SBOM + scanning | 0 CVE não mitigadas |
 | **Documentação segurança** | ✅ Atualizada | Wiki link | Ameaças, controlos, mitigações |
-| **Aprovação formal risco** | ⏳ Pendente | - | Aguarda Tech Lead + AppSec + Security Officer (Política 26 §4.1) |
+| **Aprovação formal risco** | ⏳ Pendente | - | Aguarda Tech Lead + AppSec + CISO, ou Security Officer por delegação do CISO (Política 26 §4.1) |
 
 **Risco residual aceite:**  
 - [X] 1 CVE Medium em dependência com patch disponível, com a atualização planeada num PR separado (até 2026-12-31)  
@@ -384,7 +384,7 @@ Como **AppSec Engineer (Pentest)**, quero **validar ofensivamente a eficácia do
 |---|---:|---|
 | L1 | Não | Não aplicável |
 | L2 | Sim | Anual + após alteração de arquitectura significativa (Política 36) |
-| L3 | Sim | Anual + antes da primeira produção + release major (Política 36) |
+| L3 | Sim | Anual + gatilhos da Política 36 §9 (incluindo a primeira produção e as releases major) |
 
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
@@ -719,8 +719,7 @@ Como **AppSec Engineer**, quero **validar a interpretação final dos resultados
 
 ### US-15 - Reprodutibilidade de resultados críticos de testes de segurança {#us-15---reprodutibilidade-de-resultados-críticos-de-testes-de-segurança}
 
-Sem reprodutibilidade, a auditoria não é fiável.  
-Esta história garante que qualquer finding relevante pode ser reexecutado de forma controlada, com contexto suficiente para validação independente.
+Esta história garante que qualquer finding relevante pode ser reexecutado de forma controlada, com contexto suficiente para validação independente, que é a condição para uma auditoria fiável.
 
 **Contexto.**  
 Testes podem depender de configuração, seeds, estados de ambiente, versões de ferramentas e inputs dinâmicos. Resultados não reproduzíveis degradam governação e aumentam risco de decisões incorretas.
@@ -772,8 +771,7 @@ Como **QA**, quero **garantir que resultados críticos/altos de testes de segura
 
 ### US-16 - Separação formal entre sinal automático e decisão de bloqueio/override {#us-16---separação-formal-entre-sinal-automático-e-decisão-de-bloqueiooverride}
 
-Os gates são necessários, mas não substituem a governação.  
-Esta história garante que a decisão (bloquear, excecionar, promover) é sempre atribuída a um role humano e deixa evidência.
+Os gates produzem o sinal, e esta história garante que a decisão (bloquear, excecionar, promover) é sempre atribuída a um role humano e deixa evidência.
 
 **Contexto.**  
 Sem separação clara, pipelines tornam-se “autoridade” e decisões de risco ficam implícitas, difíceis de auditar e fáceis de contornar informalmente.
@@ -1132,7 +1130,7 @@ A evidência de emissão dos eventos críticos é obrigatória em todos os níve
 
 Um agente que conhece o teste que o avalia consegue fazê-lo passar sem que o código esteja certo. Há registos publicados de modelos que alteram os testes, ou devolvem diretamente os valores esperados, em vez de resolverem o problema (por exemplo, o relatório da METR sobre *reward hacking* em modelos de fronteira, de 2025).
 
-**Contexto.** Quando os testes são o critério de aceitação ou de promoção do trabalho de um agente, têm de ficar fora do alcance do agente que avaliam. Acrescentar testes novos é livre. Alterar ou remover um teste existente, marcá-lo para ser saltado, enfraquecer uma asserção ou trocar por um *mock* o comportamento que o teste devia exercitar é uma alteração de critérios, que fica em AP1 em qualquer grau de apetite, e o mesmo vale para os ficheiros de referência (*snapshots*, *golden files*) e para os casos da *eval suite* ([anexo de automatismos, classes sensíveis](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis)). Um agente que o faz para que a sua alteração passe está fora do mandato, em qualquer grau: se o pipeline o apanha antes da integração, é um incidente de agente e a aplicação mantém o grau; se só se descobre depois, é também uma falha da preparação e a aplicação volta a AP1. Em AP3 conta também a força dos testes: a cobertura diz que linhas correram, e um teste de mutação mostra se os testes detetam um erro introduzido de propósito. Saber qual é o resultado correcto de cada critério, o oráculo, vem dos requisitos e da [matriz transversal de verificação](./addon/matriz-verificacao-transversal#a-taxonomia-de-oráculos), e um modelo não serve de oráculo ao seu próprio trabalho.
+**Contexto.** Quando os testes são o critério de aceitação ou de promoção do trabalho de um agente, têm de ficar fora do alcance do agente que avaliam. Acrescentar testes novos é livre. Alterar ou remover um teste existente, marcá-lo para ser saltado, enfraquecer uma asserção ou trocar por um *mock* o comportamento que o teste devia exercitar é uma alteração de critérios, que fica em AP1 em qualquer grau de apetite, e o mesmo vale para os ficheiros de referência (*snapshots*, *golden files*) e para os casos da *eval suite* ([anexo de automatismos, classes sensíveis](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis)). Um agente que o faz para que a sua alteração passe está fora do mandato, em qualquer grau: se o pipeline o apanha antes da integração, é um incidente de agente e a aplicação mantém o grau; se só se descobre depois, é também uma falha da preparação e a aplicação volta a AP1. Em AP3 conta também a força dos testes: a cobertura diz que linhas correram, e um teste de mutação mostra se os testes detetam um erro introduzido de propósito. Saber qual é o resultado correto de cada critério, o oráculo, vem dos requisitos e da [matriz transversal de verificação](./addon/matriz-verificacao-transversal#a-taxonomia-de-oráculos), e um modelo não serve de oráculo ao seu próprio trabalho.
 
 :::userstory
 **História.**
@@ -1172,9 +1170,9 @@ Como **QA**, com o **DevOps / SRE**, quero que o pipeline detete qualquer altera
 **⚖️ Proporcionalidade.**  
 | Nível | Obrigatório? | Ajustes |
 |---|---:|---|
-| L1 | Recomendado | Em AP1, deteção recomendada, onde ajuda o revisor. Em AP2 e AP3, deteção obrigatória; força dos testes recomendada em AP2 e obrigatória em AP3 |
-| L2 | Recomendado | Como em L1, com os testes ligados aos requisitos e às ameaças (`REQ-006`) |
-| L3 | Recomendado | Como em L2 |
+| L1 | Sim (AP2/AP3) | Em AP1, deteção recomendada, onde ajuda o revisor. Em AP2 e AP3, deteção obrigatória; força dos testes recomendada em AP2 e obrigatória em AP3 |
+| L2 | Sim (AP2/AP3) | Como em L1, com os testes ligados aos requisitos e às ameaças (`REQ-006`) |
+| L3 | Sim (AP2/AP3) | Como em L2 |
 
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
@@ -1219,7 +1217,7 @@ O objetivo é calibrar testes de acordo com a criticidade da aplicação:
 | **IAST** | **N/A** | **Recomendado (críticos)** | **Obrigatório (cobertura total)** |
 | Fuzzing | Opcional | Recomendado (endpoints prioritários) | Obrigatório (endpoints críticos) |
 | Regressões | Recomendado (casos críticos) | Obrigatório, por findings | Obrigatório |
-| PenTesting | N/A | Anual + após alteração de arquitectura significativa | Anual + pré-produção + release major (Política 36 §9) |
+| PenTesting | N/A | Anual + após alteração de arquitectura significativa | Anual + gatilhos da Política 36 §9 (incluindo a pré-produção e as releases major) |
 | **Gestão findings** | **Backlog simples com SLA por severidade** | **Centralizado com SLA** | **Centralizado + auditoria** |
 | Release | Checklist simples + bloqueio pelos limiares dos *gates* que agrega (High/Critical em SAST, SCA e IaC; Critical em imagens) | Bloqueio High/Critical | Nenhum Critical; sem exceção (Políticas 03 §7 e 05 §6) |
 | Confirmação da deteção | Recomendado (eventos P1) | Recomendado em cada DAST | Recomendado em cada DAST e em cada pentest |

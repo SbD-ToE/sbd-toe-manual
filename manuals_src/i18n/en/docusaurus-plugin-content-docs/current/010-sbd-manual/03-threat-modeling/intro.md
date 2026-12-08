@@ -6,16 +6,16 @@ tags: [threat-modeling, stride, linddun, requisitos, mitigacao, risco, arquitetu
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/03-threat-modeling/intro.md
-  source_sha256: fcc863010d6b04411dce04197253a96e605707d6ec956d07abdf90ba1a1f1200
-  source_commit: e69edcf81cd074f557eeaaf85eae2d925bdbc058
-  target_sha256: e7e7e6af4b6f826f57f77b8a0768976132162eed7b988920f6cb253136ebd2d0
+  source_sha256: fdf0b1b1bc55b2cf08e7dbb963e2a79b8ef0e2542d22e3b788e7d20bf7f091df
+  source_commit: 493ea79cf8d2998ff84684af84a5cb225e9d4f6e
+  target_sha256: c9edbe6528aae045ab416caf2b1e1456d472e10d00e0a1176a1e11fe2b5898fe
   engine: claude-opus-5-5
   prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [basilar, chapter_role, cycle_iteration, framework_source_corpus, papel_suporte, plain_rag, practitioner_manual, requirement_runtime, risk_level, sbdtoe_sbd, slug_threat_modeling, threat, traceability, validation_evaluation]
   glossary_sha256: e8aae862a7e3c7af3e775d6a3081850f1a15c6b17db9df5ab37e72c69f270d62
-  translated_at: 2026-12-08T12:45:31Z
-  stamped_at: 2026-12-08T12:45:31Z
+  translated_at: 2026-12-08T16:50:50Z
+  stamped_at: 2026-12-08T16:50:50Z
   reviewed_by: null
 ---
 
@@ -51,6 +51,7 @@ This chapter covers:
 - Traceability between threat → requirement → mitigation → validation
 - Controlled reuse of models in standardised architectures
 - **Extension to AI/ML systems** — systems with artificial intelligence components (LLMs, predictive models, RAG, autonomous agents) require extended threat modelling with specific adversarial threats (model poisoning, prompt injection, data exfiltration, AI supply chain compromise) catalogued in MITRE ATLAS and NIST AI 100-2; see [Methodologies — §AI/ML](./addon/metodologias-e-ferramentas#ai-ml) and requirement [THR-008](./addon/catalogo-requisitos-threat-modeling)
+- **The development cycle with agents and the attacker who uses AI** — when agents build the software, the factory itself is modelled as a system ([factory model](./addon/metodologias-e-ferramentas#fabrica), US-16); AI used by attackers changes the assumptions of the exercise ([the attacker who uses AI](./addon/metodologias-e-ferramentas#atacante-com-ia))
 
 ---
 

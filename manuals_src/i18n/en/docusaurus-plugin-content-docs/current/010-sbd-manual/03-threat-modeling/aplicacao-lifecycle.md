@@ -7,16 +7,16 @@ genia: us-format-normalization
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/03-threat-modeling/aplicacao-lifecycle.md
-  source_sha256: e64df0a831aec89844a4ded572277cd8230b126329cbf83638561228bca3967a
-  source_commit: dbaccf6fe3efa1e60f5b249fa18bee06847c4eb5
-  target_sha256: a10daf4f87e80631647aa70b507f91cccdbc617115fb4ca1569953bdc6e23bc8
+  source_sha256: a91034b4c897b12445a125a8f9ad0d423446ca29521a039845add03d5573084d
+  source_commit: 413fba3106ec28e3ae5e44bcde75973307bea211
+  target_sha256: 7e39d444ec64dbe37ce2e89af596214a16e625be8789862fe9317a480d6fafea
   engine: claude-opus-5-5
   prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, audit_trail, avaliacao, chapter_role, como_fazer, cycle_iteration, deterministic, eu_reasonably_foreseeable_misuse, eu_startups, framework_source_corpus, gap_family, lifecycle_phase, llm, mapping, papel_suporte, plain_rag, practitioner_manual, requirement_runtime, risk_level, role_juridico, role_juridico_dpo, role_tech_lead, slug_threat_modeling, threat, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 6a1721932f7aa5389a64341743afad74960cbd1b24b02ee090f57ff3d2e5a3e8
-  translated_at: 2026-12-08T12:45:27Z
-  stamped_at: 2026-12-08T12:45:27Z
+  translated_at: 2026-12-08T17:02:08Z
+  stamped_at: 2026-12-08T17:02:08Z
   reviewed_by: null
 ---
 
@@ -80,6 +80,8 @@ As **Software Architects** and **Tech Lead**, I want to create an initial threat
 - [ ] Threats linked to mitigation requirements  
 - [ ] Evidence archived in the architecture repository
 - [ ] Scope, assumptions and limits of the model documented
+- [ ] Attacker profile assumed, including the use of AI, and the assumptions about difficulty of exploitation reviewed ([the attacker who uses AI](./addon/metodologias-e-ferramentas#atacante-com-ia))
+- [ ] With encrypted or signed data in the model, the [cryptographic threats table](./addon/mapeamento-threats-requisitos#-ameaças-criptográficas) worked through
 - [ ] Person responsible for approving the baseline identified
 
 :::
@@ -490,7 +492,7 @@ As **Software Architects** and **DevOps/SRE**, I want to control access to and r
 ### US-11 - Threat modelling for a system with an AI agent (tool-use) {#us-11}
 
 **Context.**
-When the system integrates **autonomous agents** with *tool-use* — models that invoke real *tools* to create PRs, read secrets, run *deploys* or contact APIs — the attack surface includes, besides the model, the closed set of invocable *tools*, the identity under which the agent operates and the `agentic → tool` boundary where the real effect materialises. The agentic playbook of Ch. 03 is applied before operation and at every rise in autonomy level, so that the applicable MITRE ATLAS threats are identified and anchored in citable controls.
+When the system integrates **autonomous agents** with *tool-use* — models that invoke real *tools* to create PRs, read secrets, run *deploys* or contact APIs — the attack surface includes, besides the model, the closed set of invocable *tools*, the identity under which the agent operates and the `agentic → tool` boundary where the real effect materialises. The agentic playbook of Ch. 03 is applied before operation and at every rise in autonomy level, so that the applicable MITRE ATLAS threats are identified and anchored in citable controls. The A level says what the agent can do; the point at which a person intervenes in the change process is the appetite (AP1 to AP3), and the relationship between the three scales is in the [automation annex](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-tres-escalas). When agents build the software itself, the development cycle is modelled separately ([US-16](#us-16)).
 
 :::userstory
 **Story.**
@@ -719,12 +721,17 @@ As an **AppSec Engineer** and **Software Architects**, I want to explicitly ackn
   **Then** it is treated as a starting hypothesis, with explicit revalidation of the context changes (cross-reference US-07)  
 - **Given** the finalised artefact  
   **Then** it is recorded that the absence of a threat is not proof that it does not exist, and the risks of omission/bias are assumed  
+- **Given** a model made with AI assistance  
+  **When** the artefact is finalised  
+  **Then** the assistance is declared, each threat is linked to an element or flow of the diagram, and the model has been validated by someone who knows the system ([process risks, 6.1](./addon/riscos-processo-threat-modeling#61-quando-o-modelo-é-feito-com-ajuda-de-ia))  
 
 **Checklist.**  
 - [ ] Supporting material distinguished from approved formal decision  
 - [ ] Reused models treated as hypotheses, with revalidation of context  
 - [ ] Risk of omission/bias explicitly assumed in the artefact  
 - [ ] Plausibility not treated as a substitute for validation and evidence  
+- [ ] With AI assistance: assistance declared in the artefact and tool from the approved list  
+- [ ] With AI assistance: each threat linked to an element or flow of the diagram; model validated by someone who knows the system  
 
 :::
 
@@ -749,6 +756,58 @@ As an **AppSec Engineer** and **Software Architects**, I want to explicitly ackn
 - 🔗 [Process Risks in Threat Modelling](./addon/riscos-processo-threat-modeling)
 - 🔗 [Validation and Evidence](./addon/validacao-evidencia-threat-modeling)
 
+
+---
+
+### US-16 - Threat model of the software factory {#us-16}
+
+When agents write, verify and promote the software, threats to the development cycle itself reach the product without passing through any flow of the application.
+
+**Context.** Appetite AP2 and AP3 rest on a factory: agents that implement from a specification, with their own knowledge sources, a pipeline that classifies changes, a verifier distinct from the author, and a sample reviewed by a person ([automation annex, «Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite)). The mitigations lie in the preparation conditions of the appetite and in the stories that apply them; the threat model of the factory is what links them to concrete threats and shows whether any is missing. It is done once per factory, that is, per shared platform and pipeline, and serves the applications that use it ([the factory model](./addon/metodologias-e-ferramentas#fabrica)).
+
+:::userstory
+**Story.**
+As an **AppSec Engineer**, with the **DevOps / SRE** responsible for the platform, I want to maintain a threat model of the software factory, with the diagram and the link from each threat to its mitigation, so that the declared appetite rests on mitigations that are verified and not merely declared.
+
+**Acceptance criteria (BDD).**
+- **Given** an application that declares appetite AP2 or AP3 in a factory
+  **When** the preparation for the appetite is verified
+  **Then** a threat model of that factory exists, approved and within its review period
+- **Given** the factory model
+  **When** the [threats table](./addon/metodologias-e-ferramentas#fabrica) is worked through
+  **Then** each applicable threat is linked to an implemented mitigation and to the preparation condition that addresses it, and those eliminated are justified
+- **Given** a change in the factory (a new agent, verifier, knowledge source or criterion)
+  **When** the change is proposed
+  **Then** the model is reviewed before the change comes into use
+- **Given** an applicable threat with no implemented mitigation
+  **When** the appetite is assessed
+  **Then** the appetite that depends on that mitigation is not admitted until it is implemented
+
+**Checklist.**
+- [ ] Diagram of the factory with the four boundaries (specification, knowledge sources, repository, production)
+- [ ] Inventory: agents, models, knowledge sources, verifiers and declared appetite per change class
+- [ ] Table threat → mitigation → preparation condition, with those eliminated justified
+- [ ] Verifier with at least part of the verification independent of the implementer's sources (recommended)
+- [ ] Review alongside the appetite register and at every change to the factory
+
+:::
+
+**Artefacts & evidence.** Diagram and threat model of the factory, versioned; record of the reviews; link from each application's appetite register to the version of the factory model.
+
+**Proportionality L1–L3.**
+| L1 | L2 | L3 |
+|----|----|----|
+| Required when the application declares AP2 or AP3; recommended under AP1 when there are A2+ agents in the cycle | Same | Same |
+
+**Integration into the SDLC.**
+| Phase | Trigger | Responsible | SLA |
+|------|---------|-------------|-----|
+| Planning | Declaration of appetite AP2 or AP3 | AppSec Engineer + DevOps / SRE | Before the appetite comes into force |
+| Change | New agent, verifier, knowledge source or criterion in the factory | AppSec Engineer | Before the change comes into use |
+| Periodic review | Review of the appetite register | AppSec Engineer | At the review |
+
+**Useful links.** [The factory model (playbook)](./addon/metodologias-e-ferramentas#fabrica) · [Automation annex, appetite preparation](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-preparacao) · [A sprint with agents (playbook)](/sbd-toe/cross-check-normativo/exemplo-playbook/exemplo-sprint-com-agentes)
+
 ---
 ## ⚖️ Proportional application by risk level (L1–L2–L3) {#️-aplicação-proporcional-por-nível-de-risco-l1l2l3}
 
@@ -760,6 +819,7 @@ As an **AppSec Engineer** and **Software Architects**, I want to explicitly ackn
 | Accepted risk                     | Simplified record, mandatory when there is accepted risk | Documented                                    | Formal, approved by the approval authority of Policy 03 §7 and with a defined sunset |
 | Automation / Reuse         | Not applicable                            | Recommended (tool or script)             | Recommended (centralised tool, continuous integration; note to THR-006) |
 | **LINDDUN analysis (privacy)**| Mandatory in lightweight form if there is personal data (THR-003) | Mandatory if there is personal data or a privacy context (THR-003) | Mandatory if there is personal data or a privacy context (THR-003), with review by the DPO |
+| Threat model of the factory (US-16) | Required with appetite AP2 or AP3; recommended under AP1 with A2+ agents in the cycle | Same | Same |
 
 ---
 

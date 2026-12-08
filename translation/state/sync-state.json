@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T12:57:54Z",
+  "generated_at": "2026-12-08T17:02:18Z",
   "source_locale": "pt",
   "target_locale": "en",
   "terms_sha256": "153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99",
@@ -196,12 +196,12 @@
     },
     "002-cross-check-normativo/exemplo-playbook/05-exemplo-agentic-sdlc.md": {
       "state": "synced",
-      "source_sha256": "07490e1584033248decc64bafb8ae127d3a9ee2f665be7058ecbf29d7addeeb1",
-      "translated_source_sha256": "07490e1584033248decc64bafb8ae127d3a9ee2f665be7058ecbf29d7addeeb1",
-      "target_sha256": "7848b79cf355152182c1551c329f66acee4270f44ddac88ec50441b5fccdda4e",
+      "source_sha256": "7450a8107e1b5bef600a2cc3f0ffcd44905a69af9367eef763061d80002f8f58",
+      "translated_source_sha256": "7450a8107e1b5bef600a2cc3f0ffcd44905a69af9367eef763061d80002f8f58",
+      "target_sha256": "361157034dcc776208fb1b6bc34ad982272ab51eff7dec435e3aaac6e13c4b6f",
       "terms_sha256_at_translation": "153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99",
       "glossary_sha256_at_translation": "3fc8c968827f01fa7d1bdcb0d9c4a3460ed01d910268154f9ac48ea27d2a2e2c",
-      "translated_at": "2026-12-08T12:44:10Z",
+      "translated_at": "2026-12-08T16:50:38Z",
       "pending_blocks": 0
     },
     "002-cross-check-normativo/exemplo-playbook/06-exemplo-sprint-com-agentes.md": {
@@ -336,12 +336,12 @@
     },
     "010-sbd-manual/00-fundamentos/intro.md": {
       "state": "synced",
-      "source_sha256": "ed47ccb46205290423f446e11899f95f7215d8825bb3376d5bcf1bb65594c4a1",
-      "translated_source_sha256": "ed47ccb46205290423f446e11899f95f7215d8825bb3376d5bcf1bb65594c4a1",
-      "target_sha256": "a04089f2ac6944570f282a06e8d65ebe1601c5e950eb82e4019caddd457875e9",
+      "source_sha256": "12688954a401ae47a61ece5eb85aaa9b1a86b63f7d3302841f39a66ee0cbdec4",
+      "translated_source_sha256": "12688954a401ae47a61ece5eb85aaa9b1a86b63f7d3302841f39a66ee0cbdec4",
+      "target_sha256": "0e90ca7073a2e9d5e5a92d3c37e73cf2acb00941fec0ae1fe90a8d9754f64b63",
       "terms_sha256_at_translation": "153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99",
       "glossary_sha256_at_translation": "1e53da3b2d1564d7a2e6bbe69e64a59e30a9c1868b4c934e24167912c31482da",
-      "translated_at": "2026-12-08T12:44:16Z",
+      "translated_at": "2026-12-08T16:50:39Z",
       "pending_blocks": 0
     },
     "010-sbd-manual/00-fundamentos/macro-processos.md": {
@@ -356,12 +356,12 @@
     },
     "010-sbd-manual/00-fundamentos/roles-responsabilidades/appsec-engineer.md": {
       "state": "synced",
-      "source_sha256": "dcec89cc02c6dd9dbee36e3ec48112d9b280281295831c0f94db93713172ba01",
-      "translated_source_sha256": "dcec89cc02c6dd9dbee36e3ec48112d9b280281295831c0f94db93713172ba01",
-      "target_sha256": "33a40beaa20a774728b94e9abe557638825f76ead4f047b0fb5c4b2d86d907aa",
+      "source_sha256": "c9ea75b79bff6a2a8b25d0aeade5a293f025e0fe8c3b5d4f90b3d3d24b6bea67",
+      "translated_source_sha256": "c9ea75b79bff6a2a8b25d0aeade5a293f025e0fe8c3b5d4f90b3d3d24b6bea67",
+      "target_sha256": "ae3791fe41f443a48f8b1d1fb010f484a41a66decafab626aecc3eb8f85cbd78",
       "terms_sha256_at_translation": "153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99",
       "glossary_sha256_at_translation": "abeb937c29bf97f98717dc68883846b85170bb5a4944c1d028c4af0accb5b180",
-      "translated_at": "2026-12-08T12:44:19Z",
+      "translated_at": "2026-12-08T16:50:40Z",
       "pending_blocks": 0
     },
     "010-sbd-manual/00-fundamentos/roles-responsabilidades/arquitetos-software.md": {
@@ -396,12 +396,12 @@
     },
     "010-sbd-manual/00-fundamentos/roles-responsabilidades/devops-sre.md": {
       "state": "synced",
-      "source_sha256": "6766e10c59ee460e5929037be04f7c9d7ef83bf311a31f037ee01a95c81af1dc",
-      "translated_source_sha256": "6766e10c59ee460e5929037be04f7c9d7ef83bf311a31f037ee01a95c81af1dc",
-      "target_sha256": "dbab2c734a4ed437ce69477ad3a016f9503ebd35a71dc57ea7e6aa1b873ddf2a",
+      "source_sha256": "90f25f675eb66adad23a179a1b191ef3d24b27d573dd4a4c35ae7220abdd9170",
+      "translated_source_sha256": "90f25f675eb66adad23a179a1b191ef3d24b27d573dd4a4c35ae7220abdd9170",
+      "target_sha256": "73688c2d4e604d43ff1f287267b486fad96714ee2be9e74b6532a153e641f5b7",
       "terms_sha256_at_translation": "153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99",
       "glossary_sha256_at_translation": "1ce65131643e0be4e56099c48d55ad06c2a0a39e64a8127677af165e69fa281b",
-      "translated_at": "2026-12-08T12:44:23Z",
+      "translated_at": "2026-12-08T16:50:41Z",
       "pending_blocks": 0
     },
     "010-sbd-manual/00-fundamentos/roles-responsabilidades/fornecedores-terceiros.md": {
@@ -836,12 +836,12 @@
     },
     "010-sbd-manual/02-requisitos-seguranca/addon/09-governaca-automatismos.md": {
       "state": "synced",
-      "source_sha256": "8bea8add27499978af16b99b22f62a63f9de1a33b0033c45cc0ec970cdf5b909",
-      "translated_source_sha256": "8bea8add27499978af16b99b22f62a63f9de1a33b0033c45cc0ec970cdf5b909",
-      "target_sha256": "4e810c95758accff7d6f27f96e233b58c0c4c9f2eff08ca082929bbfabbe7ef3",
+      "source_sha256": "0c1d8ff46965b8ad4c2772e1001f980cdee5fa934b139bbca90dc98deaa3e9d2",
+      "translated_source_sha256": "0c1d8ff46965b8ad4c2772e1001f980cdee5fa934b139bbca90dc98deaa3e9d2",
+      "target_sha256": "50ac7d8f27cdaf3301b263c8373eabf89a47a1a9d795d48a6f477897522bb4ed",
       "terms_sha256_at_translation": "153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99",
       "glossary_sha256_at_translation": "d491f88466504e4134a15b7f0150dcbbcea2bbc4eacc84de81978efeaef5f9dc",
-      "translated_at": "2026-12-08T12:45:08Z",
+      "translated_at": "2026-12-08T16:50:42Z",
       "pending_blocks": 0
     },
     "010-sbd-manual/02-requisitos-seguranca/addon/10-validacao-requisitos.md": {
@@ -896,12 +896,12 @@
     },
     "010-sbd-manual/02-requisitos-seguranca/aplicacao-lifecycle.md": {
       "state": "synced",
-      "source_sha256": "67bcae20800572a0b5d99a340415033924c575761a84f8f8b137d11250d49402",
-      "translated_source_sha256": "67bcae20800572a0b5d99a340415033924c575761a84f8f8b137d11250d49402",
-      "target_sha256": "db25bc36814662ab8e654a32037ba5b3795f1174139d78e04a28dbb6dae60583",
+      "source_sha256": "9e1326694a9c56059172b8a9815968901992e40bcce0ac2540249d612a144da2",
+      "translated_source_sha256": "9e1326694a9c56059172b8a9815968901992e40bcce0ac2540249d612a144da2",
+      "target_sha256": "1fbc4de690ead38cecf9be4c951fab66f2e924dae24bdbfd9fc8c554326bdc83",
       "terms_sha256_at_translation": "153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99",
       "glossary_sha256_at_translation": "7fd2ac976f3ea04d9347934ed72c4910684df5d1a3132d31e12c85b0e8eb6cca",
-      "translated_at": "2026-12-08T12:45:13Z",
+      "translated_at": "2026-12-08T16:50:43Z",
       "pending_blocks": 0
     },
     "010-sbd-manual/02-requisitos-seguranca/canon/20-checklist-revisao.md": {
@@ -986,32 +986,32 @@
     },
     "010-sbd-manual/03-threat-modeling/addon/00-catalogo-requisitos.md": {
       "state": "synced",
-      "source_sha256": "9dada8eda11fd4422e6be68420a8fcae50eb8b0b5878ed3af002e5e7026c8729",
-      "translated_source_sha256": "9dada8eda11fd4422e6be68420a8fcae50eb8b0b5878ed3af002e5e7026c8729",
-      "target_sha256": "ab6d2e9a73f534dd3d69513dbd6be655912f2ee84bfbd7d148e579aed76c0258",
+      "source_sha256": "ff34b3d3a9a4b3f85e527cec448c3007c35b964b48ae0d18d45092760afb33a7",
+      "translated_source_sha256": "ff34b3d3a9a4b3f85e527cec448c3007c35b964b48ae0d18d45092760afb33a7",
+      "target_sha256": "3db75668867cfc82e38a64cd01f831dea0081b174b7d495d41efe44812173950",
       "terms_sha256_at_translation": "153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99",
       "glossary_sha256_at_translation": "c6b37791095aec6c34b1e369e8a0f5e411b498498bd7b9b16fe3235438ad2c96",
-      "translated_at": "2026-12-08T12:45:18Z",
+      "translated_at": "2026-12-08T16:50:44Z",
       "pending_blocks": 0
     },
     "010-sbd-manual/03-threat-modeling/addon/01-metodologias-e-ferramentas.md": {
       "state": "synced",
-      "source_sha256": "6434617892096068604f9278c620e676e9a76d19b149d6bfcac5b4c06e21d59d",
-      "translated_source_sha256": "6434617892096068604f9278c620e676e9a76d19b149d6bfcac5b4c06e21d59d",
-      "target_sha256": "40441bb9c14fca2b811d33aa88854e033aa59a1843890649309abd9398d064f0",
+      "source_sha256": "a992a2f7df314192c1205aa040473a54bf09d2c5b3d5667d94dfe45ff2ac4363",
+      "translated_source_sha256": "a992a2f7df314192c1205aa040473a54bf09d2c5b3d5667d94dfe45ff2ac4363",
+      "target_sha256": "f858b0a89015d0c0b2b238438838b8c9796cb3feca6affdc870805fce88f5a69",
       "terms_sha256_at_translation": "153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99",
-      "glossary_sha256_at_translation": "396bd172c31ec160bc4b803ed4a776cd8ab5f9837eee69897f1cf1ee0b8c58be",
-      "translated_at": "2026-12-08T12:45:19Z",
+      "glossary_sha256_at_translation": "1836446f55f7e23a18aa7a9b1930d741eebdcd359e0abc12885cb41cd3e75b01",
+      "translated_at": "2026-12-08T16:50:45Z",
       "pending_blocks": 0
     },
     "010-sbd-manual/03-threat-modeling/addon/02-riscos-processo-threat-modeling.md": {
       "state": "synced",
-      "source_sha256": "18b641e7a439daf929ce8722f25b423ea3a83bc38155c0a3a015acc1f2852956",
-      "translated_source_sha256": "18b641e7a439daf929ce8722f25b423ea3a83bc38155c0a3a015acc1f2852956",
-      "target_sha256": "73c8aecf11a3cea8f6b424b4621ebd32757f9bba86bb72682904a5772360cb44",
+      "source_sha256": "dc92c2eccb084a5bae4ad68a45ffc8d83f19af0e264c2f0b22e1a926cdce17cb",
+      "translated_source_sha256": "dc92c2eccb084a5bae4ad68a45ffc8d83f19af0e264c2f0b22e1a926cdce17cb",
+      "target_sha256": "c1a98e81282f2fbef0025c1f0afa0ccb71b2f81494b804c828a3101c7a0f91d7",
       "terms_sha256_at_translation": "153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99",
-      "glossary_sha256_at_translation": "4e45e4a3856e347ddafee8ea81fcbbcb8a07fa6c89059b8ec8673aeeb43fa7a5",
-      "translated_at": "2026-12-08T12:45:20Z",
+      "glossary_sha256_at_translation": "557603a0a0b1c8a320dacf5398ec9b1ac938fe3976a91e93a0ad8cf43b0324e6",
+      "translated_at": "2026-12-08T16:50:46Z",
       "pending_blocks": 0
     },
     "010-sbd-manual/03-threat-modeling/addon/03-validacao-evidencia-threat-modeling.md": {
@@ -1026,12 +1026,12 @@
     },
     "010-sbd-manual/03-threat-modeling/addon/06-threat-modeling-ci.md": {
       "state": "synced",
-      "source_sha256": "feaafc26caa9f7ec0eb80e375a108e5063368042e2e41a7d46e9729358e39fa5",
-      "translated_source_sha256": "feaafc26caa9f7ec0eb80e375a108e5063368042e2e41a7d46e9729358e39fa5",
-      "target_sha256": "65f80ff50dca287eb7036cb5bf3248a965b8888bc8d96573b6f0d83dae45d45d",
+      "source_sha256": "35e496a4ed22ec0ee9dd834c9b44c0fff21f27ed358c91c2ff382dcdce9bbc1a",
+      "translated_source_sha256": "35e496a4ed22ec0ee9dd834c9b44c0fff21f27ed358c91c2ff382dcdce9bbc1a",
+      "target_sha256": "b5f49785af52b092c609ebeac5db9222a893a715143053c716e8c10cead76e01",
       "terms_sha256_at_translation": "153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99",
       "glossary_sha256_at_translation": "f1884d7a8eba0e504d49382ca4f0833588b8e77c4f67221ff6b7b950b9ce228a",
-      "translated_at": "2026-12-08T12:45:22Z",
+      "translated_at": "2026-12-08T16:50:47Z",
       "pending_blocks": 0
     },
     "010-sbd-manual/03-threat-modeling/addon/07-mapeamento-threats-requisitos.md": {
@@ -1056,12 +1056,12 @@
     },
     "010-sbd-manual/03-threat-modeling/addon/10-integracao-iriusrisk.md": {
       "state": "synced",
-      "source_sha256": "7fae28a25e0d8ad3ea4dd8889b14c37c07030b8845dc45c346d991467d3ac68d",
-      "translated_source_sha256": "7fae28a25e0d8ad3ea4dd8889b14c37c07030b8845dc45c346d991467d3ac68d",
-      "target_sha256": "211d97fba6ed864da03bea5798aede18da4cc7220fcdbece92a937221c0d907f",
+      "source_sha256": "9a8514f86878898094a6c46a1b50fee1a373e152b8e0e18d6aa6cac642f06244",
+      "translated_source_sha256": "9a8514f86878898094a6c46a1b50fee1a373e152b8e0e18d6aa6cac642f06244",
+      "target_sha256": "6f83bdea85a590bd7e670b4f6c527af7e0f3b48b826d5134a61e01ea66df1731",
       "terms_sha256_at_translation": "153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99",
       "glossary_sha256_at_translation": "56a493b25f3fb8fa5859175ddaedd2683fdfed3d454477f88ed3277477a73aba",
-      "translated_at": "2026-12-08T12:45:24Z",
+      "translated_at": "2026-12-08T16:50:48Z",
       "pending_blocks": 0
     },
     "010-sbd-manual/03-threat-modeling/addon/11-kpis-metricas.md": {
@@ -1096,12 +1096,12 @@
     },
     "010-sbd-manual/03-threat-modeling/aplicacao-lifecycle.md": {
       "state": "synced",
-      "source_sha256": "e64df0a831aec89844a4ded572277cd8230b126329cbf83638561228bca3967a",
-      "translated_source_sha256": "e64df0a831aec89844a4ded572277cd8230b126329cbf83638561228bca3967a",
-      "target_sha256": "a10daf4f87e80631647aa70b507f91cccdbc617115fb4ca1569953bdc6e23bc8",
+      "source_sha256": "a91034b4c897b12445a125a8f9ad0d423446ca29521a039845add03d5573084d",
+      "translated_source_sha256": "a91034b4c897b12445a125a8f9ad0d423446ca29521a039845add03d5573084d",
+      "target_sha256": "7e39d444ec64dbe37ce2e89af596214a16e625be8789862fe9317a480d6fafea",
       "terms_sha256_at_translation": "153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99",
       "glossary_sha256_at_translation": "6a1721932f7aa5389a64341743afad74960cbd1b24b02ee090f57ff3d2e5a3e8",
-      "translated_at": "2026-12-08T12:45:27Z",
+      "translated_at": "2026-12-08T17:02:08Z",
       "pending_blocks": 0
     },
     "010-sbd-manual/03-threat-modeling/canon/20-checklist-revisao.md": {
@@ -1146,22 +1146,22 @@
     },
     "010-sbd-manual/03-threat-modeling/exemplos-aplicacao-stride.md": {
       "state": "synced",
-      "source_sha256": "e23d2a75a943d81b348d950a296036b9a12d5055c88812a35e964f2cd3a65021",
-      "translated_source_sha256": "e23d2a75a943d81b348d950a296036b9a12d5055c88812a35e964f2cd3a65021",
-      "target_sha256": "66e3823e67fd460c434763b5555c72b2d8ebfd647f48abc2f916a1de89842d3b",
+      "source_sha256": "39eaddd2733b2b6a371f34a5177ba8ae5e37a465ab3d83a6b58b6032794e058f",
+      "translated_source_sha256": "39eaddd2733b2b6a371f34a5177ba8ae5e37a465ab3d83a6b58b6032794e058f",
+      "target_sha256": "08634bb21aa0f4ca5d2b63f92a77f6c65bfcc1436dbef05dc721efcb235725c4",
       "terms_sha256_at_translation": "153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99",
       "glossary_sha256_at_translation": "981a308c6692ef306c82a69dae5cd77c7f9920a7b358f94779970e5276ae1e03",
-      "translated_at": "2026-12-08T12:45:30Z",
+      "translated_at": "2026-12-08T16:50:49Z",
       "pending_blocks": 0
     },
     "010-sbd-manual/03-threat-modeling/intro.md": {
       "state": "synced",
-      "source_sha256": "fcc863010d6b04411dce04197253a96e605707d6ec956d07abdf90ba1a1f1200",
-      "translated_source_sha256": "fcc863010d6b04411dce04197253a96e605707d6ec956d07abdf90ba1a1f1200",
-      "target_sha256": "e7e7e6af4b6f826f57f77b8a0768976132162eed7b988920f6cb253136ebd2d0",
+      "source_sha256": "fdf0b1b1bc55b2cf08e7dbb963e2a79b8ef0e2542d22e3b788e7d20bf7f091df",
+      "translated_source_sha256": "fdf0b1b1bc55b2cf08e7dbb963e2a79b8ef0e2542d22e3b788e7d20bf7f091df",
+      "target_sha256": "c9edbe6528aae045ab416caf2b1e1456d472e10d00e0a1176a1e11fe2b5898fe",
       "terms_sha256_at_translation": "153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99",
       "glossary_sha256_at_translation": "e8aae862a7e3c7af3e775d6a3081850f1a15c6b17db9df5ab37e72c69f270d62",
-      "translated_at": "2026-12-08T12:45:31Z",
+      "translated_at": "2026-12-08T16:50:50Z",
       "pending_blocks": 0
     },
     "010-sbd-manual/03-threat-modeling/policies-relevantes.md": {
@@ -3936,12 +3936,12 @@
     },
     "020-assets/policies/08_policy-threat-modeling.md": {
       "state": "synced",
-      "source_sha256": "13edef9c9bc2724afac86f1ed354c614a72f56c5a03400864802f66247965390",
-      "translated_source_sha256": "13edef9c9bc2724afac86f1ed354c614a72f56c5a03400864802f66247965390",
-      "target_sha256": "034ec30e60c28d9e5e6d658ae1b90e7be9365a489f83cf0a0335ca7097550f70",
+      "source_sha256": "4f4219e44f415a4fc3cc30137f422486d196515f94b7caf89edf7c670640d0e5",
+      "translated_source_sha256": "4f4219e44f415a4fc3cc30137f422486d196515f94b7caf89edf7c670640d0e5",
+      "target_sha256": "02db3663b3c7f2c59e7a861db004169c9e59770682f4d6cfe496502daab468d4",
       "terms_sha256_at_translation": "153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99",
-      "glossary_sha256_at_translation": "0ed186f3703cb74264ad6c652f0dbf6244477db2bc9c60212228da1676bd5da3",
-      "translated_at": "2026-12-08T12:48:45Z",
+      "glossary_sha256_at_translation": "78e445fa2fbdd6f3c682cd56ba1f001e4ff0f8508ae242e9e394de4bd8b2b5e5",
+      "translated_at": "2026-12-08T16:50:51Z",
       "pending_blocks": 0
     },
     "020-assets/policies/09_policy-arquitetura-segura.md": {
@@ -4016,12 +4016,12 @@
     },
     "020-assets/policies/16_policy-uso-ferramentas-apoio.md": {
       "state": "synced",
-      "source_sha256": "fb9aae28437e43fcb6e33a268806bca04d47e1fdd6d2bd3271c559df71e707f5",
-      "translated_source_sha256": "fb9aae28437e43fcb6e33a268806bca04d47e1fdd6d2bd3271c559df71e707f5",
-      "target_sha256": "8b4b0a40ae465f00e76974b52a500acda98b1e5646e34fc8a4cecb33ee1d9dae",
+      "source_sha256": "c3a42777af558dcb4f4fdcb99cb0930f6b46a6a7da957f4008eefe3b68c9a291",
+      "translated_source_sha256": "c3a42777af558dcb4f4fdcb99cb0930f6b46a6a7da957f4008eefe3b68c9a291",
+      "target_sha256": "63fefea98ae4191474039e0ffe7f4ff74663b169148c5b69f77058aa309bc2e6",
       "terms_sha256_at_translation": "153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99",
       "glossary_sha256_at_translation": "baedfe8d400ae2bc1f139a383493bbc402a4683db470a877f9fee869c391c0e9",
-      "translated_at": "2026-12-08T12:48:54Z",
+      "translated_at": "2026-12-08T16:50:52Z",
       "pending_blocks": 0
     },
     "020-assets/policies/17_policy-cicd-seguro.md": {

@@ -102,6 +102,14 @@ Um modelo de ameaças pode parecer coerente, completo e tecnicamente bem articul
 
 **Relaciona.** Viola `THR-007`; materializa `MT-045`.
 
+### 6.1 Quando o modelo é feito com ajuda de IA {#61-quando-o-modelo-é-feito-com-ajuda-de-ia}
+
+Um assistente de IA ajuda a percorrer categorias de ameaças, a sugerir casos de abuso e a redigir o artefacto, e é um instrumento normal do exercício. O risco é o deste ponto, mais acentuado: o assistente produz depressa uma lista coerente e completa na aparência, mas que não conhece o sistema, os fluxos reais nem as decisões já tomadas. Por isso:
+- a ajuda declara-se no artefacto, com a ferramenta e as fontes usadas, como qualquer outra fonte do modelo;
+- os fluxos, as fronteiras e as assunções são confirmados por quem conhece o sistema, antes da revisão;
+- uma ameaça só entra no modelo quando está ligada a um elemento ou a um fluxo real do diagrama; as ameaças genéricas sem essa ligação ficam como material de apoio;
+- a ferramenta usada está na lista aprovada, porque os diagramas e as decisões de mitigação são informação sensível (ponto 5; [Política 16 §9](/sbd-toe/assets/policies/policy-uso-ferramentas-apoio#9-proibição-de-envio-de-informação-confidencial)).
+
 ---
 
 ## 7. Implicações para o SbD-ToE {#7-implicações-para-o-sbd-toe}

@@ -8,16 +8,16 @@ sidebar_position: 4
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/00-fundamentos/roles-responsabilidades/devops-sre.md
-  source_sha256: 6766e10c59ee460e5929037be04f7c9d7ef83bf311a31f037ee01a95c81af1dc
-  source_commit: 37adfc9828a049bef2ed6ba6c3da02d82adfacb3
-  target_sha256: dbab2c734a4ed437ce69477ad3a016f9503ebd35a71dc57ea7e6aa1b873ddf2a
+  source_sha256: 90f25f675eb66adad23a179a1b191ef3d24b27d573dd4a4c35ae7220abdd9170
+  source_commit: 493ea79cf8d2998ff84684af84a5cb225e9d4f6e
+  target_sha256: 73688c2d4e604d43ff1f287267b486fad96714ee2be9e74b6532a153e641f5b7
   engine: claude-opus-5-5
   prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [avaliacao, chapter_role, deterministic, dora_digital_operational_resilience, framework_source_corpus, provenance, sbdtoe_sbd, slug_threat_modeling, threat, traceability, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 1ce65131643e0be4e56099c48d55ad06c2a0a39e64a8127677af165e69fa281b
-  translated_at: 2026-12-08T12:44:23Z
-  stamped_at: 2026-12-08T12:44:23Z
+  translated_at: 2026-12-08T16:50:41Z
+  stamped_at: 2026-12-08T16:50:41Z
   reviewed_by: null
 ---
 
@@ -67,6 +67,7 @@ Update the threat model on significant changes and integrate validation into the
 - [US-03: Updating the model after a technical change](/sbd-toe/sbd-manual/threat-modeling/aplicacao-lifecycle#us-03---atualização-do-modelo-após-alteração-técnica) - Keep the model up to date
 - [US-05: Consistency control gate in CI/CD](/sbd-toe/sbd-manual/threat-modeling/aplicacao-lifecycle#us-05---gate-de-controlo-de-consistência-no-cicd) - Automatic validation
 - [US-07: Controlled reuse and review of previous models](/sbd-toe/sbd-manual/threat-modeling/aplicacao-lifecycle#us-07---reutilização-controlada-e-revisão-de-modelos-anteriores) - Tools for consistency
+- [US-16: Threat Model of the Software Factory](/sbd-toe/sbd-manual/threat-modeling/aplicacao-lifecycle#us-16) - Diagram and inventory of the platform for the threat model of the factory (with AppSec Engineer)
 
 ### Ch. 04 - Secure Architecture {#cap-04---arquitetura-segura}
 Validate architecture controls in the pipeline (topology, IaC, policies). Implement environment segregation (dev, QA, stage, prod) with logical and physical isolation.

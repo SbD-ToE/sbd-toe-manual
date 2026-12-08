@@ -8,16 +8,16 @@ sidebar_position: 8
 translation:
   source_locale: pt
   source_path: 020-assets/policies/08_policy-threat-modeling.md
-  source_sha256: 13edef9c9bc2724afac86f1ed354c614a72f56c5a03400864802f66247965390
-  source_commit: e3f4c09a936478942dae5016870d3b556dbde0b4
-  target_sha256: 034ec30e60c28d9e5e6d658ae1b90e7be9365a489f83cf0a0335ca7097550f70
+  source_sha256: 4f4219e44f415a4fc3cc30137f422486d196515f94b7caf89edf7c670640d0e5
+  source_commit: 493ea79cf8d2998ff84684af84a5cb225e9d4f6e
+  target_sha256: 02db3663b3c7f2c59e7a861db004169c9e59770682f4d6cfe496502daab468d4
   engine: claude-opus-5-5
   prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
-  glossary_keys: [alcada, cycle_iteration, gap_family, lifecycle_phase, nist_sp_800_154_title, owasp_threat_modeling_cheat_sheet, requirement_runtime, risk_level, role_tech_lead, sbdtoe_sbd, threat, traceability]
-  glossary_sha256: 0ed186f3703cb74264ad6c652f0dbf6244477db2bc9c60212228da1676bd5da3
-  translated_at: 2026-12-08T12:48:45Z
-  stamped_at: 2026-12-08T12:48:45Z
+  glossary_keys: [alcada, cycle_iteration, gap_family, lifecycle_phase, nist_sp_800_154_title, owasp_threat_modeling_cheat_sheet, requirement_runtime, risk_level, role_tech_lead, sbdtoe_sbd, slug_threat_modeling, threat, traceability]
+  glossary_sha256: 78e445fa2fbdd6f3c682cd56ba1f001e4ff0f8508ae242e9e394de4bd8b2b5e5
+  translated_at: 2026-12-08T16:50:51Z
+  stamped_at: 2026-12-08T16:50:51Z
   reviewed_by: null
 ---
 
@@ -93,7 +93,7 @@ In addition to the triggers, the threat model must be reviewed at a minimum cade
 
 ### 5.1 Mandatory steps {#51-passos-obrigatórios}
 
-1. **Define scope and assumptions:** system boundaries, components included, trust assumptions, attacker profiles
+1. **Define scope and assumptions:** system boundaries, components included, trust assumptions, attacker profiles (including the attacker's use of AI; see [Ch. 03](/sbd-toe/sbd-manual/threat-modeling/addon/metodologias-e-ferramentas#atacante-com-ia))
 2. **Create or update the architecture diagram:** DFD (Data Flow Diagram) or equivalent, with explicit trust boundaries
 3. **Identify threats:** using the selected methodology (STRIDE, LINDDUN, PASTA)
 4. **Assess and prioritise:** impact, likelihood, severity per threat
@@ -110,6 +110,7 @@ In addition to the triggers, the threat model must be reviewed at a minimum cade
 - [ ] Documented decision per threat (mitigate / accept / transfer / reject)
 - [ ] Link to security requirements (canonical catalogue IDs or `SEC-Lx-*` tags) for mitigated threats
 - [ ] Accepted risks with justification and reference to the risk acceptance process
+- [ ] With encrypted or signed data, the [cryptographic threats table](/sbd-toe/sbd-manual/threat-modeling/addon/mapeamento-threats-requisitos#-ameaças-criptográficas) worked through
 - [ ] Version, date and person responsible for preparing it
 - [ ] Formal approval recorded
 

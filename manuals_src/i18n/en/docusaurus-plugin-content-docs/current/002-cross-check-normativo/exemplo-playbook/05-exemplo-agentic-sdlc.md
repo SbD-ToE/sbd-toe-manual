@@ -7,16 +7,16 @@ sidebar_position: 5
 translation:
   source_locale: pt
   source_path: 002-cross-check-normativo/exemplo-playbook/05-exemplo-agentic-sdlc.md
-  source_sha256: 07490e1584033248decc64bafb8ae127d3a9ee2f665be7058ecbf29d7addeeb1
-  source_commit: e3f4c09a936478942dae5016870d3b556dbde0b4
-  target_sha256: 7848b79cf355152182c1551c329f66acee4270f44ddac88ec50441b5fccdda4e
+  source_sha256: 7450a8107e1b5bef600a2cc3f0ffcd44905a69af9367eef763061d80002f8f58
+  source_commit: 493ea79cf8d2998ff84684af84a5cb225e9d4f6e
+  target_sha256: 361157034dcc776208fb1b6bc34ad982272ab51eff7dec435e3aaac6e13c4b6f
   engine: claude-opus-5-5
   prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [avaliacao, chapter_role, cycle_iteration, eu_ai_deployer, eu_ai_high_risk_system, eu_ai_human_oversight, eu_ai_post_market_monitoring, eu_ai_system, eu_management_body, eu_startups, framework_source_corpus, layer, lifecycle_phase, llm, mapping, mcp, mcp_reading_programa, plain_rag, practitioner_manual, programme_line, requirement_runtime, sbdtoe_sbd, slug_threat_modeling, transversal, trilho_formativo, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: 3fc8c968827f01fa7d1bdcb0d9c4a3460ed01d910268154f9ac48ea27d2a2e2c
-  translated_at: 2026-12-08T12:44:10Z
-  stamped_at: 2026-12-08T12:44:10Z
+  translated_at: 2026-12-08T16:50:38Z
+  stamped_at: 2026-12-08T16:50:38Z
   reviewed_by: null
 ---
 
@@ -209,7 +209,7 @@ Up to degree (iv), appetite AP1 is enough, with a person in every change. Degree
 
 The Manual admits it under the conditions of this section: the responsible person approves and reviews the criteria and the mandate, instead of each change, and answers for them.
 
-To admit it, everything that [AP3 asks for](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-preparacao) must be in place. Whoever writes never verifies: there are deterministic gates (SAST, SCA, tests, policy as code) and a verifier distinct from the author, which may be a different model from the one that wrote or a tool of another kind; two agents on the same model do not count as independent verifiers. The verification and promotion criteria are deterministic, versioned and pre-approved, and a named person answers for them, for the mandates and for the appetite register. The blast radius is limited by tested automatic *rollback*, progressive *deploy*, no production data outside production and automatic lowering of autonomy when something fails. There is continuous observation (a record per action, intent declaration, drift detection), an exercised *kill-switch*, agent evaluation by *eval suite* with periodic review of the criteria, and a sample reviewed afterwards by a person, with a defined rate and deadline. The classification of changes into the sensitive classes is deterministic and done by the pipeline, never by the agent's own declaration, and when in doubt the change goes to a person ([«Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis)).
+To admit it, everything that [AP3 asks for](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-preparacao) must be in place. Whoever writes never verifies: there are deterministic gates (SAST, SCA, tests, policy as code) and a verifier distinct from the author, which may be a different model from the one that wrote or a tool of another kind; two agents on the same model do not count as independent verifiers. The verification and promotion criteria are deterministic, versioned and pre-approved, and a named person answers for them, for the mandates and for the appetite register. The blast radius is limited by tested automatic *rollback*, progressive *deploy*, no production data outside production and automatic lowering of autonomy when something fails. There is continuous observation (a record per action, intent declaration, drift detection), an exercised *kill-switch*, agent evaluation by *eval suite* with periodic review of the criteria, and a sample reviewed afterwards by a person, with a defined rate and deadline. The classification of changes into the sensitive classes is deterministic and done by the pipeline, never by the agent's own declaration, and when in doubt the change goes to a person ([«Appetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis)). The factory itself has a threat model, which links each of these mitigations to the threats it addresses ([Ch. 03](/sbd-toe/sbd-manual/threat-modeling/addon/metodologias-e-ferramentas#fabrica)).
 
 The criteria are approved by the application owner, with the AppSec Engineer, and at L3 by the CISO. They are reviewed with the appetite register (annually, or half-yearly at L3), at each incident caused by the factory and whenever the sample shows deviations. No agent approves its own criteria, gates, pipeline, mandate or *guardrails*, because they are a sensitive class and changes to them always stay at AP1.
 

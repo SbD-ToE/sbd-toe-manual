@@ -6,16 +6,16 @@ tags: [ci, cd, devsecops, threat modeling, automação, validação, iriusrisk]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/03-threat-modeling/addon/06-threat-modeling-ci.md
-  source_sha256: feaafc26caa9f7ec0eb80e375a108e5063368042e2e41a7d46e9729358e39fa5
-  source_commit: e69edcf81cd074f557eeaaf85eae2d925bdbc058
-  target_sha256: 65f80ff50dca287eb7036cb5bf3248a965b8888bc8d96573b6f0d83dae45d45d
+  source_sha256: 35e496a4ed22ec0ee9dd834c9b44c0fff21f27ed358c91c2ff382dcdce9bbc1a
+  source_commit: 493ea79cf8d2998ff84684af84a5cb225e9d4f6e
+  target_sha256: b5f49785af52b092c609ebeac5db9222a893a715143053c716e8c10cead76e01
   engine: claude-opus-5-5
   prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [como_fazer, cycle_iteration, lifecycle_phase, mapping, practitioner_manual, requirement_runtime, threat, traceability, validation_evaluation]
   glossary_sha256: f1884d7a8eba0e504d49382ca4f0833588b8e77c4f67221ff6b7b950b9ce228a
-  translated_at: 2026-12-08T12:45:22Z
-  stamped_at: 2026-12-08T12:45:22Z
+  translated_at: 2026-12-08T16:50:47Z
+  stamped_at: 2026-12-08T16:50:47Z
   reviewed_by: null
 ---
 
@@ -124,9 +124,9 @@ fi
 
 ---
 
-## 🔄 Integration with IriusRisk {#-integração-com-iriusrisk}
+## 🔄 Integration with threat modelling platforms {#-integração-com-plataformas}
 
-### 🧠 What IriusRisk can do automatically: {#-o-que-iriusrisk-pode-fazer-automaticamente}
+### 🧠 What a platform can do automatically (for example, IriusRisk): {#-o-que-uma-plataforma-pode-fazer-automaticamente}
 
 | Capability                              | Detail                                               |
 | --------------------------------------- | ----------------------------------------------------- |

@@ -6,16 +6,16 @@ tags: [exemplos, threat-modeling, stride, dfd, mitigação]
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/03-threat-modeling/exemplos-aplicacao-stride.md
-  source_sha256: e23d2a75a943d81b348d950a296036b9a12d5055c88812a35e964f2cd3a65021
-  source_commit: 00e749901bf045184297c3009e0122b7a3958e27
-  target_sha256: 66e3823e67fd460c434763b5555c72b2d8ebfd647f48abc2f916a1de89842d3b
+  source_sha256: 39eaddd2733b2b6a371f34a5177ba8ae5e37a465ab3d83a6b58b6032794e058f
+  source_commit: 493ea79cf8d2998ff84684af84a5cb225e9d4f6e
+  target_sha256: 08634bb21aa0f4ca5d2b63f92a77f6c65bfcc1436dbef05dc721efcb235725c4
   engine: claude-opus-5-5
   prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [cycle_iteration, eu_startups, framework_source_corpus, lifecycle_phase, threat, validation_evaluation]
   glossary_sha256: 981a308c6692ef306c82a69dae5cd77c7f9920a7b358f94779970e5276ae1e03
-  translated_at: 2026-12-08T12:45:30Z
-  stamped_at: 2026-12-08T12:45:30Z
+  translated_at: 2026-12-08T16:50:49Z
+  stamped_at: 2026-12-08T16:50:49Z
   reviewed_by: null
 ---
 
@@ -108,7 +108,8 @@ flowchart TD
 | Element               | STRIDE Category         | Threat Identified                                                                | Severity | Recommended Mitigation                                                               |
 |------------------------|--------------------------|------------------------------------------------------------------------------------|-----------|--------------------------------------------------------------------------------------|
 | `auth.exemplo.com`     | **Spoofing**             | Login with reused credentials or without MFA                                     | High      | MFA, rate limiting, context analysis (device/IP)                                |
-| `JWT Generator`        | **Tampering**            | Tamperable JWTs (`alg: none`)                                                    | High      | RS256 signature, header validation, reduced TTL                                |
+| `JWT Generator`        | **Tampering**            | Tamperable JWTs (`alg: none`)                                                    | High      | RS256 signature, algorithm pinned on the server (the token's `alg` is ignored), reduced TTL |
+| `Backend APIs`         | **Spoofing**             | Algorithm confusion: a token signed with HS256 using the RS256 public key as the secret is accepted if the validator follows the `alg` in the header | High      | The server pins the expected algorithm per key and rejects any other (`ENC-003`; [cryptographic threats](./addon/mapeamento-threats-requisitos#-ameaças-criptográficas)) |
 | `Admin Config`         | **Elevation of Privilege** | Any user can access administrative endpoints                        | High      | Claims-based RBAC, validation of `role` in the backend                             |
 | `auth.exemplo.com`     | **Repudiation**          | No record of logins or sensitive changes                                       | Medium     | Structured logging with `userId`, IP, action, result                             |
 | `JWT Generator`        | **Information Disclosure** | Excessive claims (`email`, `role`, `createdAt`) exposed to the client               | Medium     | Minimise claims in the JWT, context-based scoping                               |
@@ -121,7 +122,7 @@ flowchart TD
 | Threat                      | Recommended Control                                                                 |
 |----------------------------|----------------------------------------------------------------------------------------|
 | Spoofing                   | Mandatory MFA; context-aware login; device binding                                 |
-| Tampering                  | Signed JWT (RS256); validation of `alg`, `aud`, `iss`; TTL ≤ 15 min                 |
+| Tampering                  | Signed JWT (RS256); algorithm pinned on the server; validation of `aud`, `iss`; TTL ≤ 15 min |
 | Elevation of Privilege     | RBAC with explicit control of claims (e.g. `role: admin`)                            |
 | Repudiation                | Centralised logging; action tracking; integration with SIEM                    |
 | Information Disclosure     | Minimal JWT; segregation of claims per endpoint; scoping                          |

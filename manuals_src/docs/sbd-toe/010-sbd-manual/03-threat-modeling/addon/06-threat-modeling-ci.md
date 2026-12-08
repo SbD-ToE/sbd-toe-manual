@@ -110,9 +110,9 @@ fi
 
 ---
 
-## 🔄 Integração com IriusRisk {#-integração-com-iriusrisk}
+## 🔄 Integração com plataformas de threat modeling {#-integração-com-plataformas}
 
-### 🧠 O que IriusRisk pode fazer automaticamente: {#-o-que-iriusrisk-pode-fazer-automaticamente}
+### 🧠 O que uma plataforma pode fazer automaticamente (por exemplo, o IriusRisk): {#-o-que-uma-plataforma-pode-fazer-automaticamente}
 
 | Capacidade                              | Detalhe                                               |
 | --------------------------------------- | ----------------------------------------------------- |

@@ -1,15 +1,15 @@
 ---
 id: integracao-iriusrisk
-title: Integração com IriusRisk e Ferramentas Automatizadas
-description: Como substituir o mapeamento manual threat → requisito usando plataformas como IriusRisk, mantendo a rastreabilidade com o Capítulo 2
-tags: [iriusrisk, integração, ameaças, requisitos, rastreabilidade, capitulo2]
+title: Plataformas de Threat Modeling e Rastreabilidade com o Capítulo 2
+description: Como substituir o mapeamento manual ameaça → requisito por uma plataforma de threat modeling, mantendo a rastreabilidade com o Capítulo 2
+tags: [plataformas, integração, ameaças, requisitos, rastreabilidade, capitulo2]
 ---
 
-# Integração com IriusRisk e Ferramentas Automatizadas
+# Plataformas de Threat Modeling e Rastreabilidade com o Capítulo 2
 
 ## Objetivo {#-objetivo}
 
-Demonstrar como aplicar os princípios normativos deste capítulo utilizando **plataformas automatizadas de Threat Modeling**, como o **IriusRisk**, substituindo os ficheiros manuais e mantendo a rastreabilidade com os requisitos definidos no **Capítulo 2 - Requisitos de Segurança**.
+Demonstrar como aplicar os princípios normativos deste capítulo utilizando **plataformas automatizadas de Threat Modeling**, por exemplo o IriusRisk, substituindo os ficheiros manuais e mantendo a rastreabilidade com os requisitos definidos no **Capítulo 2 - Requisitos de Segurança**.
 
 Esta integração visa:
 

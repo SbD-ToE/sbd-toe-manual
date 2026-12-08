@@ -8,16 +8,16 @@ sidebar_position: 5
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/00-fundamentos/roles-responsabilidades/appsec-engineer.md
-  source_sha256: dcec89cc02c6dd9dbee36e3ec48112d9b280281295831c0f94db93713172ba01
-  source_commit: 37adfc9828a049bef2ed6ba6c3da02d82adfacb3
-  target_sha256: 33a40beaa20a774728b94e9abe557638825f76ead4f047b0fb5c4b2d86d907aa
+  source_sha256: c9ea75b79bff6a2a8b25d0aeade5a293f025e0fe8c3b5d4f90b3d3d24b6bea67
+  source_commit: 493ea79cf8d2998ff84684af84a5cb225e9d4f6e
+  target_sha256: ae3791fe41f443a48f8b1d1fb010f484a41a66decafab626aecc3eb8f85cbd78
   engine: claude-opus-5-5
   prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [alcada, audit_trail, avaliacao, chapter_role, cycle_iteration, framework_source_corpus, lifecycle_phase, mapping, provenance, risk_level, sbdtoe_sbd, slug_threat_modeling, traceability, trilho_formativo, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: abeb937c29bf97f98717dc68883846b85170bb5a4944c1d028c4af0accb5b180
-  translated_at: 2026-12-08T12:44:19Z
-  stamped_at: 2026-12-08T12:44:19Z
+  translated_at: 2026-12-08T16:50:40Z
+  stamped_at: 2026-12-08T16:50:40Z
   reviewed_by: null
 ---
 
@@ -67,6 +67,7 @@ Document and formally approve residual risks identified in threat modelling, ens
 
 **User Stories:**
 - [US-04: Formal justification of accepted risk](/sbd-toe/sbd-manual/threat-modeling/aplicacao-lifecycle#us-04---justificação-formal-de-risco-aceite) - Transparent decisions
+- [US-16: Threat Model of the Software Factory](/sbd-toe/sbd-manual/threat-modeling/aplicacao-lifecycle#us-16) - Threat model of the factory, condition for the AP2/AP3 appetite (with DevOps / SRE)
 
 ### Ch. 04 - Secure Architecture {#cap-04---arquitetura-segura}
 Review architecture designs to ensure compliance with established security patterns.

@@ -37,6 +37,7 @@ Este capítulo cobre:
 - Rastreabilidade entre ameaça → requisito → mitigação → validação
 - Reutilização controlada de modelos em arquiteturas padronizadas
 - **Extensão a sistemas AI/ML** — sistemas com componentes de inteligência artificial (LLMs, modelos preditivos, RAG, agentes autónomos) requerem threat modeling estendido com ameaças adversariais específicas (model poisoning, prompt injection, data exfiltration, AI supply chain compromise) catalogadas em MITRE ATLAS e NIST AI 100-2; ver [Metodologias — §AI/ML](./addon/metodologias-e-ferramentas#ai-ml) e requisito [THR-008](./addon/catalogo-requisitos-threat-modeling)
+- **O ciclo de desenvolvimento com agentes e o atacante que usa IA** — quando são agentes a construir o software, a própria fábrica modela-se como sistema ([modelo da fábrica](./addon/metodologias-e-ferramentas#fabrica), US-16); a IA usada pelos atacantes muda os pressupostos do exercício ([o atacante que usa IA](./addon/metodologias-e-ferramentas#atacante-com-ia))
 
 ---
 

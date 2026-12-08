@@ -6,16 +6,16 @@ tags: [governanca, automatizacao, ia, sdlc, requisitos, validacao, rastreabilida
 translation:
   source_locale: pt
   source_path: 010-sbd-manual/02-requisitos-seguranca/addon/09-governaca-automatismos.md
-  source_sha256: 8bea8add27499978af16b99b22f62a63f9de1a33b0033c45cc0ec970cdf5b909
-  source_commit: 00e749901bf045184297c3009e0122b7a3958e27
-  target_sha256: 4e810c95758accff7d6f27f96e233b58c0c4c9f2eff08ca082929bbfabbe7ef3
+  source_sha256: 0c1d8ff46965b8ad4c2772e1001f980cdee5fa934b139bbca90dc98deaa3e9d2
+  source_commit: 493ea79cf8d2998ff84684af84a5cb225e9d4f6e
+  target_sha256: 50ac7d8f27cdaf3301b263c8373eabf89a47a1a9d795d48a6f477897522bb4ed
   engine: claude-opus-5-5
   prompt_sha256: 987b643d2578acfcdb8d86c7868839f832a31c3bca4f4230b7040c9d0b897fd4
   terms_sha256: 153599a2c96a49fbaadae86b2e07971761ed2be92b9effb3351f1cbec07dcc99
   glossary_keys: [audit_trail, avaliacao, chapter_role, cycle_iteration, deterministic, dora_digital_operational_resilience, dora_financial_entity, dora_ict_risk, eu_ai_high_risk_system, eu_ai_human_oversight, eu_ai_system, eu_management_body, framework_source_corpus, instrument, layer, lifecycle_phase, mcp, mirror_osf, normative_empirical, oracle, piso_limiar, practitioner_manual, requirement_runtime, risk_level, sbdtoe_sbd, slug_threat_modeling, traceability, transversal, validation_evaluation, verificacao_check, verification_taxonomy]
   glossary_sha256: d491f88466504e4134a15b7f0150dcbbcea2bbc4eacc84de81978efeaef5f9dc
-  translated_at: 2026-12-08T12:45:08Z
-  stamped_at: 2026-12-08T12:45:08Z
+  translated_at: 2026-12-08T16:50:42Z
+  stamped_at: 2026-12-08T16:50:42Z
   reviewed_by: null
 ---
 
@@ -258,6 +258,7 @@ Declared appetite without the corresponding preparation does not count. The cond
 | **Protected existing tests.** The pipeline detects the change, removal or weakening of existing tests, also in the *eval suite*, and treats them as a criteria change ([above](#apetite-classes-sensiveis)) | ✔ | ✔ | [10-US-24](/sbd-toe/sbd-manual/testes-seguranca/aplicacao-lifecycle#us-24); [Policy 19 §7](/sbd-toe/assets/policies/policy-estrategia-testes#eval-suites-agentes) |
 | **Measured test strength.** The strength of the tests used as a promotion criterion is measured by mutation testing or an equivalent technique, with no fixed threshold, and the trend is tracked across releases | Recommended | ✔ | [10-US-24](/sbd-toe/sbd-manual/testes-seguranca/aplicacao-lifecycle#us-24); [cross-cutting verification matrix](/sbd-toe/sbd-manual/testes-seguranca/addon/matriz-verificacao-transversal#a-taxonomia-de-oráculos) |
 | ***Kill-switch*** documented and exercised | ✔, if any agent acts with no human in the step | ✔ | `REQ-AGN-003` |
+| **Threat model of the factory.** A threat model of the development lifecycle with agents, done once per factory (shared platform and pipeline) and reviewed with the appetite register and whenever the factory changes | ✔ | ✔ | [Ch. 03, US-16](/sbd-toe/sbd-manual/threat-modeling/aplicacao-lifecycle#us-16); [the factory model](/sbd-toe/sbd-manual/threat-modeling/addon/metodologias-e-ferramentas#fabrica) |
 | **Agent evaluation** (*eval suite*) and periodic review of the criteria | Recommended | ✔ | [10-US-21](/sbd-toe/sbd-manual/testes-seguranca/aplicacao-lifecycle#us-21---governação-do-uso-de-ia-em-testes-e-eval-suites-para-agentes) |
 
 When a condition fails, the application automatically returns to AP1 until the condition is restored. This happens, for example, when the *kill-switch* was not exercised within the deadline, sampling did not run, a criterion expired, a sensitive change went through outside AP1 because it was misclassified, an existing test was changed or weakened without the pipeline detecting it before integration, or AP1 human review exists in the process but is not effective. The return is recorded and handled as an exception ([Policy 05](/sbd-toe/assets/policies/policy-gestao-excecoes)).

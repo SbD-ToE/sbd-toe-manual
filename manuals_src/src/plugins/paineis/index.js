@@ -16,7 +16,8 @@
 //   #atividades-por-capítulo, cada H3 e o que se segue até ao H3 seguinte num <details> com o H3 no <summary> (P-11).
 // - Checklists (NN-…/canon/20-checklist-revisao.md; M7, P-12): a tabela «Item | Verificado?» passa a <ol class="sl-ckl">
 //   com o texto do item tal como está; a etiqueta de nível sai do parêntese «(L3)», «(L2–L3)», «(L2+)» do próprio item,
-//   e a do requisito do «(`DEP-001`)», com ligação à página de rastreabilidade do capítulo só quando ela tem esse id;
+//   e a do requisito do «(`DEP-001`)», com ligação à linha do requisito no catálogo onde está definido (#req-<id>, que
+//   este plugin põe nas linhas dos catálogos); um id que não esteja num catálogo de addon fica sem ligação;
 //   antes da lista, <ChecklistResumo> com as contagens e o botão de imprimir.
 // - Políticas (020-assets/policies/NN_policy-….md; M4): <FichaPolitica id="…" /> e <IndiceSeccoes> (P-10, com os H2)
 //   a seguir ao H1; na §2, a tabela «Nível | Obrigatoriedade» (EN «Level | Applicability») com as linhas L1, L2 e L3
@@ -54,6 +55,8 @@
 // Cache: como no plugin das secções, ao mudar este ficheiro sobe-se a opção `versao` em docusaurus.config.ts.
 
 import fs from 'node:fs';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
 
 const eElemento = (n, tag) => n.type === 'element' && n.tagName === tag;
 const eEspaco = (n) => n.type === 'text' && !n.value.trim();
@@ -90,7 +93,7 @@ function receita(caminho) {
   const pp = /\/00-fundamentos\/roles-responsabilidades\/([a-z0-9-]+)\.mdx?$/.exec(p);
   if (pp && pp[1] !== 'intro') return {tipo: 'papel', papel: pp[1]};
   const ck = /\/010-sbd-manual\/\d{2}-([^/]+)\/canon\/20-checklist-revisao\.mdx?$/.exec(p);
-  if (ck) return {tipo: 'checklist', capitulo: ck[1], rastreabilidade: p.replace(/20-checklist-revisao\.mdx?$/, '25-rastreabilidade.md')};
+  if (ck) return {tipo: 'checklist', capitulo: ck[1]};
   const po = /\/020-assets\/policies\/\d+_(policy-[a-z0-9-]+)\.mdx?$/.exec(p);
   if (po) return {tipo: 'politica', id: po[1]};
   const it = /\/010-sbd-manual\/(\d{2})-[^/]+\/intro\.mdx?$/.exec(p);
@@ -182,6 +185,38 @@ const RE_NIVEL = /\((L[1-3](?:\s*[–—-]\s*L[1-3]|\s*\/\s*L[1-3]|\+)?)\)/g;
 const RE_REQ = /^[A-Z]{2,4}(?:-[A-Z]{2,4})?-\d{3}$/;
 const eColunaVerificado = (t) => /^(verificado|verified)\??$/i.test(t.trim());
 
+// Onde cada requisito está definido: a tabela «ID | nome | L1 | L2 | L3 | …» de um catálogo de addon do cânone PT
+// (a mesma leitura de scripts/reg_context_lib.py, load_master). O URL segue o Docusaurus: sem os prefixos numéricos,
+// o último segmento é o id do front matter, e sem /en, que o <Link> põe. Lido uma vez por build.
+// A âncora #req-<id> está num <tr>, que o Docusaurus não regista como âncora (só títulos, <a id> e <li id>): a etiqueta
+// leva data-noBrokenLinkCheck, e a verificação das ligações e âncoras faz-se sobre o HTML compilado.
+let catalogosCache = null;
+function catalogosDeRequisitos() {
+  if (catalogosCache) return catalogosCache;
+  catalogosCache = new Map();
+  const raiz = fileURLToPath(new URL('../../../docs/sbd-toe/010-sbd-manual/', import.meta.url));
+  let caps = [];
+  try { caps = fs.readdirSync(raiz).filter((d) => /^\d\d-/.test(d)).sort(); } catch { return catalogosCache; }
+  for (const cap of caps) {
+    const pasta = path.join(raiz, cap, 'addon');
+    if (!fs.existsSync(pasta)) continue;
+    for (const f of fs.readdirSync(pasta).filter((x) => /\.mdx?$/.test(x)).sort()) {
+      const t = fs.readFileSync(path.join(pasta, f), 'utf8');
+      const id = /^id:\s*(\S+)\s*$/m.exec(t.split('\n---', 1)[0])?.[1];
+      const url = `/sbd-toe/sbd-manual/${cap.replace(/^\d+[-_]/, '')}/addon/${id || f.replace(/\.mdx?$/, '').replace(/^\d+[-_]/, '')}`;
+      let naTabela = false;
+      for (const linha of t.split('\n')) {
+        if (!linha.startsWith('|')) { naTabela = false; continue; }
+        const c = linha.trim().replace(/^\||\|$/g, '').split('|').map((x) => x.trim());
+        if (c.length >= 5 && c[0] === 'ID' && c[2] === 'L1' && c[3] === 'L2' && c[4] === 'L3') { naTabela = true; continue; }
+        const rid = naTabela && /^[*`]*([A-Z]{2,4}(?:-[A-Z]{2,4})?-\d{3})[*`]*$/.exec(c[0])?.[1];
+        if (rid && !catalogosCache.has(rid)) catalogosCache.set(rid, `${url}#req-${rid.toLowerCase()}`);
+      }
+    }
+  }
+  return catalogosCache;
+}
+
 function checklist(filhos, r, ficheiro) {
   const tabelas = [];
   const procurar = (lista) => lista.forEach((n, i) => {
@@ -196,9 +231,7 @@ function checklist(filhos, r, ficheiro) {
   if (!achada) { avisar(ficheiro, 'sem a tabela «Item | Verificado?», fica como está'); return; }
   const [lista, i] = achada;
 
-  let rastreio = '';
-  try { rastreio = fs.readFileSync(r.rastreabilidade, 'utf8'); } catch { /* sem página de rastreabilidade: as etiquetas ficam sem ligação */ }
-  const url = `/sbd-toe/sbd-manual/${r.capitulo}/canon/rastreabilidade`;
+  const catalogos = catalogosDeRequisitos();
 
   const linhas = (lista[i].children.find((c) => eElemento(c, 'tbody'))?.children || []).filter((c) => eElemento(c, 'tr'));
   let comNivel = 0;
@@ -217,8 +250,8 @@ function checklist(filhos, r, ficheiro) {
     const tags = [
       ...niveis.map((nv) => el('span', {className: ['sl-ck__nivel']}, [{type: 'text', value: nv}])),
       ...reqs.map((id) =>
-        rastreio.includes(id)
-          ? el('a', {className: ['sl-ck__req'], href: url}, [{type: 'text', value: id}])
+        catalogos.has(id)
+          ? el('a', {className: ['sl-ck__req'], href: catalogos.get(id), 'data-noBrokenLinkCheck': true}, [{type: 'text', value: id}])
           : el('span', {className: ['sl-ck__req']}, [{type: 'text', value: id}]),
       ),
     ];

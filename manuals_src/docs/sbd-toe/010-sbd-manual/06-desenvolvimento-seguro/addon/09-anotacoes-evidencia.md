@@ -8,9 +8,8 @@ tags: [evidência, anotação, validação, rastreabilidade, SDLC]
 
 # Anotações e Evidência de Validações
 
-> 💡 **Nota prática**:  
-> Ferramentas como **GitHub**, **GitLab**, **Xygeni**, **SonarQube**, **Semgrep**, ou até simples editores como **VSCode** permitem o uso de **comentários estruturados, etiquetas e marcações especiais** que indicam que uma validação de segurança foi feita - ou que uma exceção foi aceite.  
-> Estas anotações tornam a revisão mais eficaz, ajudam a construir rastreabilidade e servem como evidência auditável da aplicação prática das guidelines de segurança.
+> 💡 Nota prática:  
+> As plataformas de repositório, os scanners e os editores permitem usar comentários estruturados, etiquetas e marcações que indicam que uma validação de segurança foi feita, ou que uma exceção foi aceite. Estas anotações tornam a revisão mais eficaz, constroem rastreabilidade e servem como evidência auditável da aplicação das guidelines de segurança.
 
 ---
 
@@ -25,7 +24,7 @@ tags: [evidência, anotação, validação, rastreabilidade, SDLC]
 
 ## 👥 Quem deve aplicar {#-quem-deve-aplicar}
 
-- **Desenvolvedores**: ao escrever ou revisar código sensível.
+- **Developers**: ao escrever ou rever código sensível.
 - **Revisores técnicos**: ao aceitar PRs com impacto em segurança.
 - **Segurança / AppSec**: ao avaliar exceções, justificações e rastreabilidade.
 
@@ -54,7 +53,7 @@ tags: [evidência, anotação, validação, rastreabilidade, SDLC]
 4. **Reutilizar comentários nas revisões e reports**
    - As anotações servem de fonte para gerar evidência e relatórios.
 
-5. **Não abusar - apenas onde há decisão explícita**
+5. **Anotar só onde há decisão explícita**
    - Comentários inúteis reduzem o sinal:ruído e perdem valor técnico.
 
 ---
@@ -64,7 +63,7 @@ tags: [evidência, anotação, validação, rastreabilidade, SDLC]
 - Verificação automatizada por script (ex: `grep @sec:` ou verificação em CI).
 - Checklist de revisão técnica com marcação de presença de tags.
 - Confirmação manual por reviewer de que a anotação é justificada.
-- Integração com painéis de rastreabilidade (ex: Xygeni, dashboards internos).
+- Integração com painéis de rastreabilidade (ex.: dashboards internos).
 
 ---
 
@@ -88,5 +87,4 @@ tags: [evidência, anotação, validação, rastreabilidade, SDLC]
 
 ---
 
-> 📌 As anotações são um meio leve mas poderoso de **tornar validações auditáveis, rastreáveis e colaborativas**.  
-> Devem ser parte do processo técnico normal e respeitar convenções bem definidas por equipa ou organização.
+> 📌 As anotações são um meio leve de tornar as validações auditáveis e rastreáveis. Fazem parte do processo técnico normal e seguem convenções definidas pela equipa ou pela organização.

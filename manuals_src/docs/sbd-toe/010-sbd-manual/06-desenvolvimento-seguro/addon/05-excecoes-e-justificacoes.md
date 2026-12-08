@@ -8,7 +8,7 @@ tags: [exceções, validação, rastreabilidade, segurança, desenvolvimento, sa
 
 # Excepções em Desenvolvimento Seguro
 
-> Processo base, alçadas, campos obrigatórios, cadeia de autoridade e lifecycle estão definidos em **Cap. 14 - `addon/12-processo-excecoes.md`**. Este ficheiro define apenas as especificidades deste domínio.
+> Processo base, alçadas, campos obrigatórios, cadeia de autoridade e lifecycle estão definidos em Cap. 14 - `addon/12-processo-excecoes.md`. Este ficheiro define apenas as especificidades deste domínio.
 
 ---
 
@@ -29,9 +29,7 @@ Excepções a práticas e controlos identificados por ferramentas SAST, linters 
 
 ## Mecanismos de registo em ferramentas SAST {#mecanismos-de-registo-em-ferramentas-sast}
 
-As ferramentas SAST permitem marcar findings directamente no relatório - `mute`, `waive`, `false positive accepted`, anotação inline. Estas marcações são válidas como mecanismo de registo técnico, mas **não substituem a aprovação formal** nem a cadeia de autoridade exigida pelo processo canónico.
-
-Ferramentas de referência: Kiuwan, SonarQube, Xygeni, Checkmarx, Semgrep.
+As ferramentas SAST permitem marcar findings directamente no relatório - `mute`, `waive`, `false positive accepted`, anotação inline. Estas marcações são válidas como registo técnico; a aprovação formal e a cadeia de autoridade continuam a ser as do processo canónico.
 
 ---
 
@@ -43,7 +41,7 @@ Além do registo no sistema de tracking, a excepção deve ser visível no repos
 - **Anotação inline:** comentário `@sec:justificado: <ID-excepção>` no código afectado;
 - **PR / merge commit:** link explícito ao registo de excepção no corpo do PR ou na mensagem de commit.
 
-O registo no repositório complementa o registo no sistema de tracking e garante rastreabilidade directa ao código. Não o substitui.
+O registo no repositório complementa o registo no sistema de tracking e dá rastreabilidade directa ao código.
 
 ---
 

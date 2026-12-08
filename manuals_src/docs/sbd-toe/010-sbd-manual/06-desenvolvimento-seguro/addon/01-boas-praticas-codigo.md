@@ -9,14 +9,12 @@ tags: [desenvolvimento, boas práticas, secure coding, requisitos, segurança]
 
 # Boas Práticas de Escrita de Código Seguro
 
-> 💡 **Nota prática**:  
-> Muitas ferramentas de análise estática e linters modernos - como ESLint, Pylint, SonarQube, Checkmarx, Semgrep, entre outras - já incluem por omissão **regras de segurança essenciais** que cobrem várias das práticas aqui descritas.  
-> Essas regras podem (e devem) ser **customizadas, auditadas e alinhadas com o contexto técnico da organização**.  
-> A adoção destas ferramentas não dispensa a definição destas boas práticas, mas **facilita significativamente a sua verificação e operacionalização.**
+> 💡 Nota prática:  
+> Muitas ferramentas de análise estática e linters incluem por omissão regras de segurança que cobrem várias das práticas aqui descritas. Essas regras devem ser customizadas, auditadas e alinhadas com o contexto técnico da organização. As ferramentas facilitam a verificação destas boas práticas, que continuam a ter de estar definidas.
 
 ---
 
-Este documento estabelece o conjunto mínimo de boas práticas para a escrita de código seguro, que devem ser seguidas por todas as equipas de desenvolvimento e **validadas durante o processo de desenvolvimento, revisão e release**.
+Este documento estabelece o conjunto mínimo de boas práticas para a escrita de código seguro, que devem ser seguidas por todas as equipas de desenvolvimento e validadas durante o desenvolvimento, a revisão e a release.
 
 Estas práticas devem estar integradas nas guidelines técnicas da organização e nas rotinas de revisão de código.
 
@@ -33,7 +31,7 @@ Estas práticas devem estar integradas nas guidelines técnicas da organização
 
 ## 👥 Quem deve aplicar {#-quem-deve-aplicar}
 
-- **Desenvolvedores**: durante a escrita e refatoração do código.
+- **Developers**: durante a escrita e refatoração do código.
 - **Revisores técnicos** (peer reviewers, tech leads): durante a análise de PRs.
 - **Equipas de segurança / AppSec**: como critério de validação transversal.
 
@@ -70,10 +68,10 @@ Estas práticas devem estar integradas nas guidelines técnicas da organização
    - Aumenta compreensibilidade e reduz erros lógicos
 
 6. **Manter comentários úteis e atualizados**
-   - Comentários desatualizados induzem a erros críticos
+   - Comentários desatualizados induzem erros
 
 7. **Eliminar código morto ou comentado antes de commits finais**
-   - Código obsoleto é fonte frequente de falhas de segurança
+   - Código obsoleto é uma fonte de falhas de segurança
 
 ---
 
@@ -120,5 +118,4 @@ A evidência da aplicação destas práticas pode ser:
 
 ---
 
-> 📌 Esta prática é transversal e deve ser aplicada em todas as stacks técnicas e linguagens da organização.
-> A sua ausência compromete a eficácia das validações automáticas e torna a base de código vulnerável a falhas triviais.
+> 📌 Estas práticas são transversais e aplicam-se em todas as stacks técnicas e linguagens da organização. Sem elas, as validações automáticas perdem eficácia e a base de código fica exposta a falhas triviais.

@@ -9,7 +9,7 @@ sidebar_position: 60
 
 # Políticas Organizacionais - Desenvolvimento Seguro
 
-A aplicação eficaz do Capítulo 06 - Desenvolvimento Seguro - requer a existência de **políticas organizacionais formais** que enquadrem, reforcem e legitimem as práticas de codificação segura, revisão de código e validação.
+A aplicação eficaz do Capítulo 06 - Desenvolvimento Seguro - requer políticas organizacionais formais que enquadrem e legitimem as práticas de codificação segura, revisão de código e validação.
 
 Estas políticas garantem que:
 
@@ -46,10 +46,10 @@ Cada política organizacional deve conter, no mínimo:
 
 ## ✅ Recomendações finais {#-recomendações-finais}
 
-- As políticas devem ser **oficialmente aprovadas e publicadas** pela gestão de segurança e engenharia;
+- As políticas devem ser oficialmente aprovadas e publicadas pela gestão de segurança e engenharia;
 - Devem estar acessíveis, ser comunicadas de forma eficaz e integradas nos processos de onboarding e revisão técnica;
-- Devem existir **mecanismos de validação e auditoria da aplicação das políticas**;
-- A sua existência e aplicação são **critérios formais de maturidade em desenvolvimento seguro**;
+- Devem existir mecanismos de validação e auditoria da aplicação das políticas;
+- A sua existência e aplicação são critérios formais de maturidade em desenvolvimento seguro;
 - Recomenda-se que as políticas sejam acompanhadas de exemplos práticos, checklists e templates reutilizáveis.
 
 > 📁 As políticas referidas estão publicadas na secção «Políticas Organizacionais» do Manual e servem de base à versão adaptada por cada organização.

@@ -12,17 +12,17 @@ tags: [kpi, metricas, DEV, desenvolvimento, sast, secrets, code-review, L1, L2, 
 
 ## Âmbito e propósito {#âmbito-e-propósito}
 
-Os indicadores deste domínio avaliam a **integração de práticas de segurança no processo de desenvolvimento de software**: desde a qualidade das revisões de código até à velocidade de resolução de findings estáticos, passando pelo controlo de secrets e pela rastreabilidade das excepções declaradas no código.
+Os indicadores deste domínio avaliam a integração de práticas de segurança no processo de desenvolvimento de software, desde a qualidade das revisões de código até à velocidade de resolução de findings estáticos, passando pelo controlo de secrets e pela rastreabilidade das excepções declaradas no código.
 
-O desenvolvimento seguro é medido não apenas pelo que é bloqueado, mas pelo que é aprendido: a taxa de regressão - vulnerabilidades que reaparecem após resolução - é um indicador de qualidade do processo de remediação, não apenas da ferramenta de detecção.
+O desenvolvimento seguro mede-se também pelo que a equipa aprende: a taxa de regressão (vulnerabilidades que reaparecem depois de resolvidas) indica a qualidade do processo de remediação, além da qualidade da ferramenta de detecção.
 
-Os indicadores DEV alimentam as dimensões transversais **T-01 (Cobertura de controlos)**, **T-02 (Saúde de excepções)** e **T-03 (Velocidade de resolução)**.
+Os indicadores DEV alimentam as dimensões transversais T-01 (Cobertura de controlos), T-02 (Saúde de excepções) e T-03 (Velocidade de resolução).
 
 ---
 
 ## Denominador e fundação de portfólio {#denominador-e-fundação-de-portfólio}
 
-Os indicadores deste domínio usam como denominador **F-02 - aplicações com classificação de risco formal** (Cap. 01, CLA-K01). As percentagens são interpretáveis apenas em relação ao conjunto de aplicações classificadas ao nível de risco relevante - não ao portfólio total ou a subconjuntos ad-hoc.
+Os indicadores deste domínio usam como denominador F-02 - aplicações com classificação de risco formal (Cap. 01, CLA-K01). As percentagens são interpretáveis apenas em relação ao conjunto de aplicações classificadas ao nível de risco relevante - não ao portfólio total ou a subconjuntos ad-hoc.
 
 Ver `kpis-governanca.md` - secção "Fundação de portfólio" - para o funil de adoptabilidade SbD-ToE e a relação entre denominadores.
 
@@ -71,7 +71,7 @@ Os thresholds são cumulativos: L3 inclui todas as obrigações de L1 e L2.
 
 **DEV-K04 - Excepção de SAST rastreável:** uma excepção é considerada rastreável se incluir: ID do finding, justificação técnica, responsável pela aprovação, e prazo de validade. Anotações sem aprovador registado não satisfazem este critério.
 
-**Alvos de 100 %:** o DEV-K03, o DEV-K04 e o DEV-K06 medem requisitos obrigatórios no nível da coluna (`DEV-004` e Política 15 §2 em L2/L3; `DEV-005` e Política 05; `DEV-003`), e por isso o alvo é 100 %. Um valor abaixo disso é um desvio a tratar como excepção, não uma meta.
+**Alvos de 100 %:** o DEV-K03, o DEV-K04 e o DEV-K06 medem requisitos obrigatórios no nível da coluna (`DEV-004` e Política 15 §2 em L2/L3; `DEV-005` e Política 05; `DEV-003`), e por isso o alvo é 100 %. Um valor abaixo disso é um desvio, a tratar como excepção.
 
 **DEV-K05 - Regressão:** um finding é classificado como regressão se tiver sido marcado como resolvido e reaparecer na mesma localização (ficheiro + linha ± 10 linhas) dentro de 90 dias. Ferramentas como DefectDojo suportam rastreamento automático de regressões.
 

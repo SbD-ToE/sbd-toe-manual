@@ -8,9 +8,8 @@ tags: [dependências, segurança, sbom, gestão, validação]
 
 # Segurança de Dependências
 
-> 💡 **Nota prática**:  
-> Ferramentas como **Snyk**, **OWASP Dependency-Check**, **Sonatype**, **Xygeni**, entre outras, já permitem detetar **vulnerabilidades conhecidas (CVEs)** em bibliotecas e pacotes usados em tempo de build, execução ou testes.  
-> Estas ferramentas são úteis para aplicar uma política de validação contínua e enforcement automático, mas **não substituem a análise crítica da equipa técnica** quanto à legitimidade, necessidade e atualidade das dependências utilizadas.
+> 💡 Nota prática:  
+> As ferramentas de SCA detetam vulnerabilidades conhecidas (CVEs) em bibliotecas e pacotes usados no build, na execução ou nos testes. São úteis para aplicar uma política de validação contínua com enforcement automático; a legitimidade, a necessidade e a atualidade de cada dependência continuam a pedir a análise crítica da equipa técnica.
 
 ---
 
@@ -24,17 +23,13 @@ tags: [dependências, segurança, sbom, gestão, validação]
 
 ---
 
-Este documento define os critérios mínimos para a utilização segura de dependências externas (e internas reutilizadas), garantindo que são:
-
-- **Validadas quanto a vulnerabilidades conhecidas**
-- **Legitimadas tecnicamente pela equipa**
-- **Atualizadas e rastreáveis no tempo**
+Este documento define os critérios mínimos para a utilização segura de dependências externas (e internas reutilizadas), garantindo que são validadas quanto a vulnerabilidades conhecidas, legitimadas tecnicamente pela equipa e mantidas atualizadas e rastreáveis no tempo.
 
 ---
 
 ## 👥 Quem deve aplicar {#-quem-deve-aplicar}
 
-- **Desenvolvedores**: ao adicionar ou atualizar pacotes.
+- **Developers**: ao adicionar ou atualizar pacotes.
 - **Tech leads / revisores técnicos**: ao aprovar PRs com alterações a `package.json`, `pom.xml`, `requirements.txt`, etc.
 - **Equipa de segurança / AppSec**: ao definir listas permitidas ou regras de aprovação.
 
@@ -94,7 +89,7 @@ Este documento define os critérios mínimos para a utilização segura de depen
 
 - Logs de execução dos scanners de dependências.
 - Ficheiro `.approved-deps.yml` ou equivalente, versionado.
-- Comentário no PR com a validação e justificativa da nova dependência.
+- Comentário no PR com a validação e a justificação da nova dependência.
 - Histórico de atualização no repositório ou sistema de gestão de pacotes.
 
 ---
@@ -110,5 +105,4 @@ Este documento define os critérios mínimos para a utilização segura de depen
 
 ---
 
-> 📌 A inclusão de dependências inseguras é uma via conhecida de compromisso de aplicações.  
-> O processo de validação deve ser sistemático, rastreável e bloqueante nos casos críticos.
+> 📌 A inclusão de dependências inseguras é uma via conhecida de compromisso de aplicações, e por isso o processo de validação deve ser sistemático, rastreável e bloqueante nos casos críticos.

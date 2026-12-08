@@ -8,10 +8,8 @@ tags: [linters, validação, IDE, pre-commit, segurança, automação]
 
 # Linters e Validações Locais de Segurança
 
-> 💡 **Nota prática**:  
-> A maior parte das linguagens e frameworks modernas já possui **linters e validadores configuráveis** (como ESLint, Pylint, RuboCop, etc.), muitos dos quais incluem **regras básicas de segurança por omissão**.  
-> Ferramentas como **Semgrep**, **SonarLint** ou IDEs como VSCode e IntelliJ também permitem aplicar políticas personalizadas.  
-> A sua adoção permite reforçar a segurança ainda antes do commit e evita a propagação de más práticas para o repositório principal.
+> 💡 Nota prática:  
+> A maior parte das linguagens e frameworks tem linters e validadores configuráveis, muitos com regras básicas de segurança por omissão, e os IDE permitem aplicar regras personalizadas. Usados antes do commit, impedem que más práticas cheguem ao repositório principal.
 
 ---
 
@@ -24,15 +22,13 @@ tags: [linters, validação, IDE, pre-commit, segurança, automação]
 
 ---
 
-Este documento define os requisitos mínimos de **validação local e linting de segurança** que devem estar presentes em qualquer projeto ativo.
-
-A aplicação consistente destas validações **reduz a introdução de erros triviais de segurança** e melhora a rastreabilidade das correções.
+Este documento define os requisitos mínimos de validação local e linting de segurança que devem estar presentes em qualquer projeto ativo. A aplicação consistente destas validações reduz a introdução de erros triviais de segurança e melhora a rastreabilidade das correções.
 
 ---
 
 ## 👥 Quem deve aplicar {#-quem-deve-aplicar}
 
-- **Todos os programadores** durante a escrita de código.
+- **Developers**, durante a escrita de código.
 - **Responsáveis técnicos** ao configurar o repositório e pipelines.
 - **Revisores de PRs**, garantindo que os linters foram executados e aprovados.
 
@@ -104,5 +100,4 @@ A aplicação consistente destas validações **reduz a introdução de erros tr
 
 ---
 
-> 📌 A ausência de linting ou a sua execução opcional é um dos sinais mais claros de baixa maturidade técnica e de risco latente.  
-> Estas práticas devem ser **obrigatórias, verificadas e auditáveis por projeto**.
+> 📌 Linting ausente ou opcional é sinal de baixa maturidade técnica e de risco latente. Estas práticas devem ser obrigatórias, verificadas e auditáveis em cada projeto.

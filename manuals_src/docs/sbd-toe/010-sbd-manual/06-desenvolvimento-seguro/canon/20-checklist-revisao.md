@@ -10,13 +10,13 @@ sidebar_position: 20
 # Checklist de Revisão Periódica - Desenvolvimento Seguro
 
 Este checklist aplica-se a todas as aplicações sujeitas às práticas definidas no Capítulo 06 - Desenvolvimento Seguro.
-Serve como instrumento de verificação binária e auditável da **adoção prática das prescrições deste capítulo** (`DEV-001` a `DEV-009`), permitindo:
+Serve como instrumento de verificação binária e auditável da adoção prática das prescrições deste capítulo (`DEV-001` a `DEV-009`), permitindo:
 
 - Controlo contínuo da aplicação de práticas seguras de desenvolvimento
 - Verificação por projeto em momentos-chave do ciclo de vida
 - Geração de indicadores operacionais agregáveis por equipa
 
-> 🗓️ **Recomenda-se a sua aplicação a cada release significativa**, ou sempre que existirem alterações de stack, dependências ou zonas críticas de código.
+> 🗓️ Recomenda-se a sua aplicação a cada release significativa, ou sempre que existirem alterações de stack, dependências ou zonas críticas de código.
 
 ---
 
@@ -44,9 +44,8 @@ Serve como instrumento de verificação binária e auditável da **adoção prá
 
 ## 🔄 Notas de aplicação prática {#-notas-de-aplicação-prática}
 
-- Este checklist pode ser transformado em **formulário digital, step de CI/CD ou dashboard de conformidade técnica**.
+- Este checklist pode ser transformado em formulário digital, step de CI/CD ou dashboard de conformidade técnica.
 - Cada item pode ser convertido em KPI binário (sim/não) por projeto, equipa ou stack tecnológica.
-- A validação completa deste checklist permite afirmar **conformidade técnica com o Capítulo 06**, para efeitos de maturidade organizacional SbD-ToE.
+- A validação completa deste checklist permite afirmar conformidade técnica com o Capítulo 06, para efeitos de maturidade organizacional SbD-ToE.
 
-> ❗ Este capítulo é **essencial** para a aplicação coerente dos requisitos definidos no Capítulo 2.
-> A ausência destas práticas compromete a validação objetiva e auditável da segurança no desenvolvimento.
+> ❗ Sem estas práticas, os requisitos definidos no Capítulo 2 não têm aplicação coerente, e a segurança no desenvolvimento deixa de poder ser validada de forma objetiva e auditável.

@@ -8,26 +8,25 @@ sidebar_position: 30
 
 # Recomendações Avançadas - Desenvolvimento Seguro
 
-Este ficheiro apresenta um conjunto de práticas avançadas que **complementam e reforçam** as medidas prescritas neste capítulo.  
-São especialmente relevantes para organizações com pipelines maduros, cultura de DevSecOps, e equipas com elevada autonomia técnica.
+Este ficheiro apresenta práticas avançadas que complementam as medidas prescritas neste capítulo. São relevantes sobretudo para organizações com pipelines maduros, cultura de DevSecOps e equipas com elevada autonomia técnica.
 
-As recomendações aqui descritas **não substituem os controlos essenciais**, mas aumentam a profundidade, cobertura e automação das validações de segurança durante o desenvolvimento.
+Estas recomendações acrescentam-se aos controlos essenciais e aumentam a profundidade, a cobertura e a automação das validações de segurança durante o desenvolvimento.
 
 ---
 
-## 1. ✅ Regras Semgrep customizadas {#1--regras-semgrep-customizadas}
+## 1. ✅ Regras de análise estática customizadas {#1--regras-semgrep-customizadas}
 
-Adotar regras específicas da organização usando **Semgrep** permite:
+Adotar regras específicas da organização num motor de regras de análise estática (por exemplo, Semgrep) permite:
 
 - Detetar padrões perigosos contextuais à aplicação (ex: bypasses lógicos, endpoints sensíveis expostos).
-- Implementar **segurança baseada em domínio** (ex: regras aplicadas apenas a microserviços críticos).
+- Implementar segurança baseada em domínio (ex: regras aplicadas apenas a microserviços críticos).
 - Criar baseline de segurança específico por repositório ou stack.
 
 ---
 
 ## 2. ✅ Linters semânticos {#2--linters-semânticos}
 
-Para além da sintaxe, usar **linters semânticos** que verifiquem:
+Para além da sintaxe, usar linters semânticos que verifiquem:
 
 - Padrões perigosos de lógica de negócio.
 - Uso inadequado de APIs críticas (ex: criptografia, serialização).
@@ -37,7 +36,7 @@ Para além da sintaxe, usar **linters semânticos** que verifiquem:
 
 ## 3. ✅ Análise de fluxo de dados (Data Flow Analysis) {#3--análise-de-fluxo-de-dados-data-flow-analysis}
 
-Integrar ferramentas que analisam **como dados sensíveis percorrem a aplicação**, permitindo:
+Integrar ferramentas que analisam como os dados sensíveis percorrem a aplicação, permitindo:
 
 - Detetar caminhos de dados não validados.
 - Rastrear uso de input não sanitizado.
@@ -57,11 +56,11 @@ Implementar mecanismos de:
 
 ## 5. ✅ Análise assistida por AI (com validação humana) {#5--análise-assistida-por-ai-com-validação-humana}
 
-Utilizar ferramentas baseadas em **LLM (Large Language Models)** para:
+Utilizar ferramentas baseadas em LLM (Large Language Models) para:
 
 - Sugerir remediações a findings comuns.
 - Validar existência de controlos em funções críticas.
-- Detetar fragilidades não triviais - **sempre com revisão humana final**.
+- Detetar fragilidades não triviais, sempre com revisão humana final.
 
 ---
 
@@ -87,7 +86,7 @@ Automatizar a classificação de findings com base em:
 - Contexto de uso na aplicação.
 - Histórico de falsos positivos por projeto.
 
-Evita sobrecarga de findings e foca a atenção no que importa.
+A triagem reduz a sobrecarga de findings e concentra a atenção nos que têm impacto.
 
 ---
 
@@ -124,20 +123,20 @@ Usar os findings reais da equipa como base para:
 
 ## 11. ✅ Defesa contra prompt injection em aplicações LLM {#11--defesa-contra-prompt-injection-em-aplicações-llm}
 
-Aplicações que **integram LLMs** (interfaces conversacionais, RAG, agentes com tool invocation) têm uma superfície de ataque específica que não é coberta por validação de input tradicional. A secção 5 (Análise assistida por AI) trata de LLM como **ferramenta de análise estática**; esta secção trata do caso oposto — quando a **aplicação em produção usa LLMs** e processa input que pode conter prompts maliciosos.
+Aplicações que integram LLMs (interfaces conversacionais, RAG, agentes com tool invocation) têm uma superfície de ataque específica, que a validação de input tradicional não cobre. A secção 5 (Análise assistida por AI) trata do LLM como ferramenta de análise estática; esta secção trata do caso oposto, em que a aplicação em produção usa LLMs e processa input que pode conter prompts maliciosos.
 
 ### Princípios {#princípios}
 
-- **Tratar todo o input que chega ao contexto do modelo como untrusted** — inclui input directo do utilizador, conteúdo retrieval-augmented (RAG retrievals), ficheiros uploadados, web content fetchado pelo agente e outputs de tools chamadas pelo agente.
-- **Separar canalmente system prompt de user input** — usar APIs com mensagens estruturadas (`system` / `user` / `assistant` roles) em vez de string concatenation; em pipelines RAG, marcar explicitamente "início e fim de contexto retrieval" para o modelo poder distinguir.
+- **Tratar todo o input que chega ao contexto do modelo como untrusted** — inclui input directo do utilizador, conteúdo retrieval-augmented (RAG retrievals), ficheiros carregados, conteúdo web obtido pelo agente e outputs de tools chamadas pelo agente.
+- **Separar o canal do system prompt do input do utilizador** — usar APIs com mensagens estruturadas (`system` / `user` / `assistant` roles) em vez de string concatenation; em pipelines RAG, marcar explicitamente "início e fim de contexto retrieval" para o modelo poder distinguir.
 - **Output filtering** — detectar e bloquear padrões de exfiltração de system prompt (`AML.T0069.002`), padrões de comando que indicam jailbreak bem-sucedido, conteúdo que excede o scope da pergunta original.
 
 ### Práticas operacionais {#práticas-operacionais}
 
-- **Validação de input pré-modelo**: tamanho máximo do prompt, padrões conhecidos de jailbreak attempts (DAN, role-playing prompts maliciosos), encoding tricks (Base64, Unicode obfuscation) — útil mas insuficiente isoladamente, é defesa em profundidade não controlo único.
+- **Validação de input pré-modelo**: tamanho máximo do prompt, padrões conhecidos de jailbreak attempts (DAN, role-playing prompts maliciosos), encoding tricks (Base64, Unicode obfuscation). É útil como camada de defesa em profundidade, mas não basta como controlo único.
 - **Sanitização de output ao destino de renderização** — outputs LLM colocados em HTML são vector de XSS persistente; aplicar VAL-008 (codificação contextual; ver Cap. 02 §VAL) ao output do modelo como se fosse user input não confiável.
 - **Rate limiting agressivo por sessão** — prompt injection requer múltiplas iterações em muitos casos; thresholds devem distinguir uso normal de tentativas de exploração.
-- **Logging completo de inputs e outputs do modelo** — com sanitização de PII; ver Cap. 12 §OPS-011 para framing observability.
+- **Logging completo de inputs e outputs do modelo** — com sanitização de PII; ver Cap. 12 §OPS-011 para o enquadramento de observabilidade.
 - **Aprovação humana out-of-band para tool calls com impacto crítico** — em agentes autónomos, qualquer acção write/mutativa (delete, transfer, send, deploy) deve exigir confirmação explícita, segundo o grau de autonomia (em A3, *revert* automático e notificação; em A4, auditoria periódica; [Política 16 §11.2](/sbd-toe/assets/policies/policy-uso-ferramentas-apoio#112-regras-operacionais-para-a2)); arquitectura associada em Cap. 04 §AI/ML.
 
 ### Catálogos relevantes {#catálogos-relevantes}
@@ -145,7 +144,7 @@ Aplicações que **integram LLMs** (interfaces conversacionais, RAG, agentes com
 - **OWASP LLM Top 10 (2025)** — particularmente LLM01 (Prompt Injection) e LLM02 (Sensitive Information Disclosure); referenciados em Cap. 03 §AI/ML.
 - **MITRE ATLAS** techniques relevantes: `AML.T0051.001` Indirect Prompt Injection, `AML.T0086` Exfiltration via AI Agent Tool Invocation, `AML.T0069.002` System Prompt extraction.
 
-> Estas práticas complementam (não substituem) os requisitos VAL- do Cap. 02 (validação de input e codificação de output). Em particular, **VAL-008** (codificação de output em renderização anti-XSS) aplica-se a outputs LLM colocados em superfícies renderizadas (HTML, terminal, logs).
+> Estas práticas complementam os requisitos VAL- do Cap. 02 (validação de input e codificação de output). Em particular, o VAL-008 (codificação de output em renderização anti-XSS) aplica-se a outputs LLM colocados em superfícies renderizadas (HTML, terminal, logs).
 
 ## 12. ✅ Criptografia no código {#12--criptografia-no-código}
 
@@ -156,6 +155,4 @@ Aplicações que **integram LLMs** (interfaces conversacionais, RAG, agentes com
 
 ---
 
-> 💡 Muitas das práticas avançadas aqui descritas são suportadas nativamente por ferramentas comerciais consolidadas no mercado.  
-> Plataformas como **Checkmarx**, **Kiuwan**, **Xygeni**, **Snyk**, entre outras, integram funcionalidades que cobrem desde SAST, SCA, tagging semântico, enforcement de políticas, até feedback direto em pipelines e PRs.  
-> Assim, **não é necessário recorrer a um ecossistema disperso de ferramentas open source** para aplicar estas recomendações - o importante é garantir **a função de segurança**, independentemente da ferramenta escolhida.
+> 💡 Muitas destas práticas são suportadas por ferramentas existentes, comerciais ou open source, que cobrem SAST, SCA, tagging semântico, enforcement de políticas e feedback em pipelines e PRs. O que importa é garantir a função de segurança, seja qual for a ferramenta escolhida.

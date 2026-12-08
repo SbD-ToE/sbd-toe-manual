@@ -221,7 +221,7 @@ Especificidades: [Exceções e aceitação de risco](/sbd-toe/sbd-manual/depende
 **Proporcionalidade por risco.**
 | Nível | Obrigatório? | Ajustes |
 |---|---|---|
-| L1 | Sim | Registo formal com justificação, compensação, aprovador e prazo |
+| L1 | Sim | Registo simples ([Política 05 §5.2](/sbd-toe/assets/policies/policy-gestao-excecoes#52-checklist-por-registo-de-exceção)): CVE e componente, dono, justificação, prazo ≤ 90 dias e aprovador da Política 05 §6; controlo compensatório quando tecnicamente viável |
 | L2 | Sim | Revalidação na expiração |
 | L3 | Sim | Validação executiva + métricas de risco |
 
@@ -998,7 +998,7 @@ As US-10 e US-11 ligam-se de perto ao **Cap. 12 - Monitorização & Operação S
 | SCA | Bloqueio High/Critical | Bloqueio High/Critical | Bloqueio Medium+ + feed CVE ativo |
 | Alertas CVE implantadas | Alerta de CVE por feed sobre o inventário, com triagem dentro do SLA por severidade | Automático por ambiente | Automático + correlação e escalonamento |
 | Pinning de versões | Obrigatório (*lockfile* + hash) | Obrigatório | Obrigatório + validação de proveniência |
-| Exceções / VEX | Formais (justificação, compensação, aprovador e prazo) | Formais + revisão periódica | Formais + revalidação automática |
+| Exceções / VEX | Registo simples (dono, justificação, prazo ≤ 90 dias, aprovador da Política 05 §6) | Formais + revisão periódica | Formais + revalidação automática |
 | Repositório interno | Recomendado | Obrigatório | Obrigatório + assinatura e *provenance attestation* |
 | Bibliotecas copiadas | Proibidas (política) | Auditoria periódica + bloqueio CI/CD | Enforcement CI/CD + bloqueio |
 | Auditoria de libs copiadas | Política documentada; mensal | Scanner automático; quinzenal + bloqueio CI/CD | Scanner automático; semanal + bloqueio CI/CD |

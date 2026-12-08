@@ -11,7 +11,7 @@ sidebar_position: 30
 
 Este anexo apresenta práticas de segurança reforçadas aplicáveis a contextos com requisitos elevados de maturidade, conformidade regulatória exigente (ex: NIS2, CRA, ISO 27001) ou aplicações críticas (ex: finanças, infraestruturas, defesa).
 
-> 📌 Estas recomendações acrescentam aos controlos principais, sem os substituir, e aumentam a visibilidade, a fiabilidade e a resiliência da cadeia de fornecimento.
+> 📌 Estas recomendações complementam os controlos principais, sem os substituir, e aumentam a visibilidade, a fiabilidade e a resiliência da cadeia de fornecimento.
 
 ---
 

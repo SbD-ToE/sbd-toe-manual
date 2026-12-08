@@ -79,7 +79,7 @@ Identificar os principais vetores de ataque na cadeia de fornecimento de softwar
 | Proxy interno com lista branca de origem  | L2 e L3 (`DEP-005`); recomendado em L1 |
 | Aprovação formal de novos pacotes        | L2 e L3                  |
 | Scan de scripts maliciosos em pacotes     | L2 e L3                  |
-| TTL para dependências não atualizadas     | L2 e L3                  |
+| TTL para dependências não atualizadas     | Recomendado (L2 e L3); sem requisito no catálogo |
 | Alertas de typosquatting e nomes suspeitos| L3 (elevado)             |
 
 ---

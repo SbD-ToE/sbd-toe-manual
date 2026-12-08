@@ -42,15 +42,15 @@ Estabelecer regras claras e verificáveis para a **utilização, aprovação, su
 
 ## 🔎 Critérios de aceitação {#-critérios-de-aceitação}
 
-| Critério                         | Recomendado? | Justificação                                    |
+| Critério                         | Exigência    | Justificação                                    |
 |----------------------------------|--------------|--------------------------------------------------|
 | Licença compatível com a política da organização | Obrigatório em L2/L3 (`DEP-006`); recomendado em L1 | Ex.: licenças permissivas como MIT ou Apache 2.0 |
-| Mantido ativamente (>1 ano)     | Sim          | Commits recentes e versões atualizadas          |
-| Comunidade ativa (issues/PRs)   | Sim          | Evita bibliotecas abandonadas                   |
-| Utilização em outros projetos   | Sim          | Reforça confiança e estabilidade                |
-| Presença de testes ou CI         | Sim          | Indica maturidade do projeto                    |
-| Código obfuscado ou minificado   | Não          | Evitar dependências opacas                      |
-| Origem desconhecida ou suspeita  | Não          | Excluir fontes não verificadas                   |
+| Mantido ativamente (>1 ano)     | Recomendado  | Commits recentes e versões atualizadas          |
+| Comunidade ativa (issues/PRs)   | Recomendado  | Evita bibliotecas abandonadas                   |
+| Utilização em outros projetos   | Recomendado  | Reforça confiança e estabilidade                |
+| Presença de testes ou CI         | Recomendado  | Indica maturidade do projeto                    |
+| Código obfuscado ou minificado   | A evitar     | Evitar dependências opacas                      |
+| Origem desconhecida ou suspeita  | A evitar     | Excluir fontes não verificadas                   |
 
 ---
 

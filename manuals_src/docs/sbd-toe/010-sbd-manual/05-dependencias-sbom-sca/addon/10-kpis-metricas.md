@@ -60,7 +60,7 @@ Os thresholds são cumulativos: L3 inclui todas as obrigações de L1 e L2.
 | DEP-K06 | % dependências com licença incompatível com política organizacional activas em produção | Q% ↓ | - | = 0% | = 0% | T-05 | Trimestral |
 | DEP-K07 | % aplicações L3 com SBOM entregue a stakeholders relevantes (GRC, procurement, cliente) | Q% | - | - | ≥ 80% (meta de adopção, escolha do Manual) | T-05 | Por release major |
 
-Os indicadores que medem um requisito obrigatório no nível têm alvo de 100 %, isto é, nenhum desvio sem excepção formal: `DEP-K01` (`DEP-001`), `DEP-K02` e `DEP-K03` (`DEP-007`) e `DEP-K05` (`DEP-002`). Um alvo mais baixo leria-se como dispensa de parte da obrigação. Os valores abaixo de 100 % ficam para práticas recomendadas e são metas de adopção.
+Os indicadores que medem um requisito obrigatório no nível têm alvo de 100 %, isto é, nenhum desvio sem excepção formal: `DEP-K01` (`DEP-001`), `DEP-K02` e `DEP-K03` (`DEP-007`) e `DEP-K05` (`DEP-002`). Um alvo mais baixo ler-se-ia como dispensa de parte da obrigação. Os valores abaixo de 100 % ficam para práticas recomendadas e são metas de adopção.
 
 ---
 

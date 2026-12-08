@@ -8,10 +8,9 @@ tags: [containers, imagens, risco-processo, pipeline, decisao-humana, evidencias
 
 # 🛠️ Riscos de Processo na Construção, Validação e Promoção de Imagens
 
-A construção e execução de imagens de container é hoje, na maioria das organizações, um **processo fortemente automatizado**.
-Dockerfiles, manifests, pipelines, políticas e promoções entre ambientes são frequentemente **gerados, aplicados e executados sem intervenção humana direta**.
+A construção e a execução de imagens de container são, em muitas organizações, um processo fortemente automatizado, em que Dockerfiles, manifests, pipelines, políticas e promoções entre ambientes são gerados, aplicados e executados sem intervenção humana direta.
 
-Esta realidade introduz **riscos de processo específicos**, distintos dos riscos técnicos clássicos (vulnerabilidades, misconfigurações, CVEs), que devem ser tratados explicitamente.
+Esta automação introduz riscos de processo específicos, distintos dos riscos técnicos clássicos (vulnerabilidades, misconfigurações, CVEs), que devem ser tratados explicitamente.
 
 Este ficheiro estabelece o enquadramento canónico para esses riscos no SbD-ToE.
 
@@ -19,14 +18,11 @@ Este ficheiro estabelece o enquadramento canónico para esses riscos no SbD-ToE.
 
 ## 🎯 Âmbito e princípio fundamental {#-âmbito-e-princípio-fundamental}
 
-Este documento **não trata vulnerabilidades de imagens** - essas são cobertas noutros ficheiros do capítulo.
-Aqui tratamos exclusivamente do **risco introduzido pela forma como as imagens são produzidas, avaliadas e aceites**.
+As vulnerabilidades de imagens são tratadas noutros ficheiros do capítulo. Este documento trata só do risco introduzido pela forma como as imagens são produzidas, avaliadas e aceites.
 
-> **Princípio central:**
-> Ferramentas produzem **sinais**.
-> A aceitação de risco é sempre uma **decisão humana**, baseada em evidência verificável.
+> **Princípio central:** as ferramentas produzem sinais, e a aceitação de risco é sempre uma decisão humana, baseada em evidência verificável.
 
-Qualquer processo que viole esta separação é considerado **inseguro por desenho**, mesmo que tecnicamente “correto”.
+Um processo que viole esta separação é inseguro por desenho, mesmo que esteja tecnicamente correto.
 
 ---
 
@@ -40,7 +36,7 @@ Em ambientes modernos, a cadeia de eventos mais comum é:
 4. A imagem é promovida para outro ambiente.
 5. O workload é executado em produção.
 
-⚠️ Em muitos contextos, **nenhuma decisão humana explícita ocorre entre os passos 2 e 5**.
+Em muitos contextos, não há nenhuma decisão humana explícita entre os passos 2 e 5.
 
 Este ficheiro identifica onde esse modelo falha.
 
@@ -92,7 +88,7 @@ Este ficheiro identifica onde esse modelo falha.
 
 **Mitigação prescrita**
 
-* Tratar sinais automáticos como **inputs**, não conclusões.
+* Tratar os sinais automáticos como inputs da decisão, e não como conclusões.
 * Exigir análise humana para risco residual relevante.
 
 **Evidência esperada**
@@ -100,7 +96,7 @@ Este ficheiro identifica onde esse modelo falha.
 * Justificação documentada para aceitação ou mitigação.
 * Ligação a critérios de risco organizacionais.
 
-**Relaciona.** Sem requisito ligável no catálogo actual; materializa `MT-149`.
+**Relaciona.** Sem requisito ligável no catálogo atual; materializa `MT-149`.
 
 ---
 
@@ -127,7 +123,7 @@ Este ficheiro identifica onde esse modelo falha.
 * Registos de promoção com responsável identificado.
 * Evidência de validação por ambiente.
 
-**Relaciona.** Viola `CIC-004`; sem ameaça ligável no catálogo actual.
+**Relaciona.** Viola `CIC-004`; sem ameaça ligável no catálogo atual.
 
 ---
 
@@ -188,19 +184,19 @@ Este ficheiro identifica onde esse modelo falha.
 
 Este capítulo herda e concretiza os seguintes invariantes globais do SbD-ToE:
 
-* Separação entre **sugestão** e **decisão**
+* Separação entre sugestão e decisão
 * Evidência acima de plausibilidade
 * Reprodutibilidade e auditabilidade
 * Responsabilidade humana explícita
 * Rastreabilidade fim-a-fim
 
-Qualquer implementação que viole estes princípios deve ser considerada **não conforme**, independentemente da maturidade técnica aparente.
+Uma implementação que viole estes princípios é não conforme, independentemente da maturidade técnica aparente.
 
 ---
 
 ## 🔗 Ligação aos restantes ficheiros do capítulo {#-ligação-aos-restantes-ficheiros-do-capítulo}
 
-Este ficheiro é **transversal** e deve ser lido em conjunto com:
+Este ficheiro é transversal e deve ser lido em conjunto com:
 
 * `01-imagens-base.md` - seleção e validação inicial
 * `03-assinatura-cadeia-trust.md` - integridade e proveniência
@@ -208,7 +204,7 @@ Este ficheiro é **transversal** e deve ser lido em conjunto com:
 * `06-inventario-sbom.md` - rastreabilidade de componentes
 * `exemplo-pipeline-container.md` / lifecycle - operacionalização
 
-Ele fornece o **enquadramento semântico** que dá sentido prescritivo aos controlos técnicos descritos nesses documentos.
+Fornece o enquadramento que dá sentido prescritivo aos controlos técnicos descritos nesses documentos.
 
 ---
 
@@ -221,4 +217,4 @@ Uma organização só pode afirmar que aplica corretamente este capítulo se con
 3. Em que contexto de risco.
 4. Quando e por quanto tempo essa decisão é válida.
 
-Sem estas respostas, não existe confiança operacional - apenas automação.
+Sem estas respostas, a organização tem automação, mas não tem confiança operacional demonstrável.

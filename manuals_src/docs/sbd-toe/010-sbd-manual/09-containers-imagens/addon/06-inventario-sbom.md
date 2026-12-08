@@ -7,22 +7,22 @@ tags: [sbom, containers, rastreabilidade, supply-chain, assinatura]
 
 # SBOM de Containers e Rastreabilidade de Runtime
 
-## 🌟 Objetivo {#-objetivo}
+## Objetivo {#-objetivo}
 
-Garantir que as **imagens de container** possuem um **SBOM (Software Bill of Materials)** gerado a partir do artefacto real em cada build (`DEP-001`, todos os níveis), versionado e rastreável, e que a partir de L2 esse SBOM fica anexado a cada imagem publicada no registry (`CNT-008`), permitindo:
+Garantir que as imagens de container possuem um SBOM (Software Bill of Materials) gerado a partir do artefacto real em cada build (`DEP-001`, todos os níveis), versionado e rastreável, e que a partir de L2 esse SBOM fica anexado a cada imagem publicada no registry (`CNT-008`), permitindo:
 
 - Visibilidade objetiva sobre componentes, bibliotecas e camadas;
 - Análise de vulnerabilidades com base no conteúdo efetivo da imagem;
 - Comparação entre versões e deteção de alterações inesperadas;
 - Suporte a requisitos normativos (ex.: SLSA, SSDF, EO 14028).
 
-No modelo SbD-ToE, o SBOM é tratado como **evidência de composição**, não como garantia de segurança nem como substituto de análise de risco.
+No modelo SbD-ToE, o SBOM é tratado como evidência de composição, não como garantia de segurança nem como substituto de análise de risco.
 
 ---
 
 ## 🧬 O que é um SBOM de container {#-o-que-é-um-sbom-de-container}
 
-Um **SBOM de container** representa o **estado efetivo da imagem após o build**, incluindo:
+Um SBOM de container representa o estado efetivo da imagem após o build, incluindo:
 
 - Pacotes instalados (ex.: `apk`, `apt`, `npm`, `pip`);
 - Dependências transitivas;
@@ -30,18 +30,13 @@ Um **SBOM de container** representa o **estado efetivo da imagem após o build**
 - Hashes, localizações e metadados;
 - Ligações conhecidas a CVEs.
 
-> 🧱 Um SBOM **não é equivalente** a um `Dockerfile`, lockfile ou manifesto declarativo.  
-> Ele descreve **o que está realmente presente**, incluindo efeitos colaterais do processo de build.
+Ao contrário de um `Dockerfile`, de um lockfile ou de um manifesto declarativo, o SBOM descreve o que está realmente presente na imagem, incluindo os efeitos colaterais do processo de build.
 
 ---
 
-## ⚠️ SBOM completo ≠ ausência de risco {#️-sbom-completo--ausência-de-risco}
+## ⚠️ SBOM completo e risco {#️-sbom-completo--ausência-de-risco}
 
-Em ambientes automatizados, é essencial evitar interpretações incorretas:
-
-- ✔️ SBOM existente → composição visível  
-- ❌ SBOM existente ≠ imagem segura  
-- ❌ SBOM sem CVEs ≠ risco inexistente
+Um SBOM torna a composição visível, mas a sua existência não torna a imagem segura, e um SBOM sem CVEs não significa risco inexistente.
 
 Limitações típicas incluem:
 - dependências não detetadas;
@@ -49,19 +44,19 @@ Limitações típicas incluem:
 - componentes incorporados manualmente;
 - diferenças entre ambientes de build.
 
-Por isso, o SBOM deve ser usado como **input técnico para análise**, não como conclusão.
+Por isso, o SBOM deve ser usado como input técnico para análise, não como conclusão.
 
 ---
 
 ## 📘 Formatos e ferramentas recomendadas {#-formatos-e-ferramentas-recomendadas}
 
-| Formato         | Ferramentas suportadas                    | Observações técnicas                   |
+| Formato         | Exemplos de ferramentas                   | Observações técnicas                   |
 |-----------------|--------------------------------------------|----------------------------------------|
 | **CycloneDX**   | Syft, Trivy, Docker SBOM, GitHub          | Leve, extensível, adequado a pipelines |
 | **SPDX**        | SPDX tools, FOSSology                      | Frequente em auditorias formais        |
 | **Syft JSON**   | Syft (`syft image:tag -o json`)            | Útil para validações customizadas      |
 
-> 🌟 Recomendação SbD-ToE: **CycloneDX JSON** como formato base para SBOMs de imagens de container.
+O SbD-ToE recomenda CycloneDX JSON como formato base para SBOMs de imagens de container.
 
 ---
 
@@ -74,7 +69,7 @@ Por isso, o SBOM deve ser usado como **input técnico para análise**, não como
 | Integração CI/CD     | Step obrigatório após build                      | Execução automática                    |
 | Versionamento        | Artefacto associado ao digest da imagem          | Correlação inequívoca                  |
 
-A geração automática **não elimina** a necessidade de interpretação humana dos resultados.
+A geração automática não elimina a necessidade de interpretação humana dos resultados.
 
 ---
 
@@ -130,6 +125,3 @@ Não deve ser usado como:
 | `07-vulnerabilidades-imagens.md`| Análise SCA baseada no SBOM                 |
 | [`09-risco-processo-imagens.md`](/sbd-toe/sbd-manual/containers-imagens/addon/riscos-processo-imagens) | SBOM como evidência, não decisão            |
 | [`aplicacao-lifecycle.md`](/sbd-toe/sbd-manual/containers-imagens/aplicacao-lifecycle) | Integração operacional no ciclo de vida     |
-
-> 🔍 O SBOM responde à pergunta **“o que está aqui?”**.  
-> A pergunta **“isto é aceitável?”** continua a exigir análise e decisão humana.

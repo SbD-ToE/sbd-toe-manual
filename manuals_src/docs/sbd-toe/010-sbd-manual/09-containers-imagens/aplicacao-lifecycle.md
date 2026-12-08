@@ -8,15 +8,14 @@ genia: us-format-normalization
 
 # Aplicação ao Ciclo de Vida - Containers e Execução Isolada
 
-Garantir a segurança de *containers* não é apenas uma preocupação de runtime: envolve decisões desde a seleção da imagem base até ao modo como estas imagens são executadas, monitorizadas e auditadas.  
-Este capítulo mostra, de forma prescritiva e integrada, como aplicar controlos técnicos e de governação em cada fase do ciclo de vida.
+A segurança de *containers* envolve decisões desde a seleção da imagem base até ao modo como as imagens são executadas, monitorizadas e auditadas. Esta página mostra como aplicar controlos técnicos e de governação em cada fase do ciclo de vida.
 
 ---
 
 ## 🧭 Quando aplicar {#-quando-aplicar}
 
 Os riscos associados a containers surgem em diferentes momentos: na escolha da imagem base, na forma como é construída, nas políticas aplicadas em produção e até na reação a incidentes.  
-A tabela seguinte sintetiza **quando cada prática deve ser aplicada** e qual a justificação que suporta a sua necessidade.
+A tabela seguinte sintetiza quando cada prática deve ser aplicada e porquê.
 
 | Fase SDLC | Ação | Justificação |
 |-----------|------|--------------|
@@ -30,8 +29,7 @@ A tabela seguinte sintetiza **quando cada prática deve ser aplicada** e qual a 
 
 ## 👥 Quem executa cada ação {#-quem-executa-cada-ação}
 
-A segurança em containers exige uma **responsabilidade partilhada**.  
-Cada papel contribui com uma parte da cadeia de confiança, e apenas a colaboração entre equipas garante que o ciclo de vida se mantém íntegro.
+A segurança em containers é uma responsabilidade partilhada, em que cada papel contribui com uma parte da cadeia de confiança.
 
 | Papel | Responsabilidades principais |
 |-------|-------------------------------|
@@ -44,8 +42,7 @@ Cada papel contribui com uma parte da cadeia de confiança, e apenas a colabora�
 
 ## ✅ Gates de decisão humana e evidência mínima {#-gates-de-decisão-humana-e-evidência-mínima}
 
-Neste capítulo, os mecanismos automáticos (scanners, linters, policies, assinaturas, SBOM) produzem **sinais técnicos**.  
-A **autorização de uso**, a **promoção entre ambientes** e a **concessão de exceções** são sempre decisões humanas explícitas, rastreáveis e limitadas no tempo.
+Neste capítulo, os mecanismos automáticos (scanners, linters, policies, assinaturas, SBOM) produzem sinais técnicos. A autorização de uso, a promoção entre ambientes e a concessão de exceções são sempre decisões humanas explícitas, rastreáveis e limitadas no tempo.
 
 **Regra canónica:** nenhuma imagem deve chegar a produção, em qualquer nível, sem existir evidência auditável de:
 - quem decidiu (role e identidade);
@@ -54,7 +51,7 @@ A **autorização de uso**, a **promoção entre ambientes** e a **concessão de
 - qual a validade (TTL / condição de expiração);
 - que medidas compensatórias foram aplicadas (se existir exceção).
 
-Os user stories US-15 a US-17 operacionalizam estes gates.
+As histórias US-15 a US-17 operacionalizam estes gates.
 
 > Com apetite AP3 declarado e a sua preparação, «quem decidiu» a promoção é quem aprovou os critérios ao abrigo dos quais a pipeline promove, e o registo de cada promoção identifica essa pessoa, o critério e a evidência (`CIC-011`). A autorização de uso e a concessão de exceções continuam a ser decisões humanas caso a caso ([«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite)).
 
@@ -65,7 +62,7 @@ Os user stories US-15 a US-17 operacionalizam estes gates.
 ### US-01 - Construção de imagens a partir de bases seguras, minimalistas e pinned por digest {#us-01---construção-de-imagens-a-partir-de-bases-seguras-minimalistas-e-pinned-por-digest}
 
 **Contexto.**  
-Imagens construídas sobre bases não confiáveis ou com versões flutuantes herdam vulnerabilidades. O ponto de partida é crítico para toda a cadeia de confiança.
+Imagens construídas sobre bases não confiáveis ou com versões flutuantes herdam vulnerabilidades, e a imagem base condiciona toda a cadeia de confiança que se segue.
 
 :::userstory
 **História.**   
@@ -77,7 +74,7 @@ Como **Dev Team**, quero construir imagens a partir de bases confiáveis, versio
   **Então** a imagem referida tem origem confiável (repositório oficial) e digest fixo (`sha256:...`)
 - **Dado** um Dockerfile novo  
   **Quando** é submetido  
-  **Então** o linter (Hadolint) não reporta pacotes desnecessários (`curl`, `bash`, `wget`, `ping`) em runtime
+  **Então** o linter de Dockerfile não reporta pacotes desnecessários (`curl`, `bash`, `wget`, `ping`) em runtime
 - **Dado** uma imagem construída  
   **Quando** é publicada  
   **Então** contém apenas binários e bibliotecas necessários para a aplicação funcionar
@@ -88,7 +85,7 @@ Como **Dev Team**, quero construir imagens a partir de bases confiáveis, versio
 - [ ] Sem ferramentas interativas instaladas (shells, debug tools)
 - [ ] Multi-stage build utilizado para remover resíduos de compilação
 - [ ] Utilizador não-root definido na imagem (`USER nobody` ou equivalente)
-- [ ] Dockerfile validado por Hadolint
+- [ ] Dockerfile validado por um linter (ex.: Hadolint)
 
 :::
 
@@ -101,8 +98,8 @@ Como **Dev Team**, quero construir imagens a partir de bases confiáveis, versio
 | Nível | Obrigatório? | Ajustes |
 |---|---:|---|
 | L1 | Sim | Imagens oficiais de origem aprovada com versão (não `latest`) + sem ferramentas interativas não justificadas |
-| L2 | Sim | Digest fixo + validação Hadolint + sem ferramentas interativas |
-| L3 | Sim | Digest fixo + Hadolint + multi-stage + Distroless + scanner integrado na build |
+| L2 | Sim | Digest fixo + validação por linter de Dockerfile + sem ferramentas interativas |
+| L3 | Sim | Digest fixo + linter de Dockerfile + multi-stage + imagem *distroless* + scanner integrado na build |
 
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
@@ -168,7 +165,7 @@ Como **DevOps / SRE**, quero que o pipeline execute scanners de vulnerabilidades
 ### US-03 - Assinatura e verificação de proveniência de imagens com Cosign e Rekor {#us-03---assinatura-e-verificação-de-proveniência-de-imagens-com-cosign-e-rekor}
 
 **Contexto.**  
-Sem proveniência verificável, imagens podem ser adulteradas ou substituídas. A assinatura é o segundo pilar da confiança (após a construção segura).
+Sem proveniência verificável, as imagens podem ser adulteradas ou substituídas. A assinatura complementa a construção segura na cadeia de confiança.
 
 :::userstory
 **História.**   
@@ -224,7 +221,7 @@ Como **AppSec Engineer**, quero que todas as imagens produzidas sejam assinadas 
 ### US-04 - Aplicação de políticas formais de segurança no runtime com OPA/Kyverno {#us-04---aplicação-de-políticas-formais-de-segurança-no-runtime-com-opakyverno}
 
 **Contexto.**  
-Um container sem restrições de execução alarga a superfície de ataque. Políticas formais garantem conformidade automática com baseline de segurança.
+Um container sem restrições de execução alarga a superfície de ataque, e as políticas formais verificam automaticamente a conformidade com a baseline de segurança.
 
 :::userstory
 **História.**   
@@ -283,7 +280,7 @@ Como **DevOps / SRE**, quero que todas as execuções de containers em Kubernete
 ### US-05 - Monitorização e Resposta a Incidentes em Runtime {#us-05---monitorização-e-resposta-a-incidentes-em-runtime}
 
 **Contexto.**  
-Ataques de runtime só são detetados com monitorização ativa contínua. Ausência de alertas permite persistência silenciosa de comprometimentos.
+Os ataques em runtime só são detetados com monitorização ativa e contínua; sem alertas, um comprometimento pode persistir sem ser visto.
 
 :::userstory
 **História.**   
@@ -302,7 +299,7 @@ Como **SecOps (SOC) + AppSec Engineer**, quero monitorizar comportamento de cont
 
 **Checklist.**  
 - [ ] Tool de monitorização runtime (ex: Falco, Sysdig, AppArmor) instalada
-- [ ] Policies de detecção baseadas em comportamento anómalo
+- [ ] Policies de deteção baseadas em comportamento anómalo
 - [ ] Alertas para eventos críticos (escalada de privilégios, file modifications, network escape)
 - [ ] Integração com sistema de alertas (SIEM, Prometheus, webhooks)
 - [ ] Playbook de resposta a incidentes documentado e testado
@@ -324,7 +321,7 @@ Como **SecOps (SOC) + AppSec Engineer**, quero monitorizar comportamento de cont
 |---|---:|---|
 | L1 | Recomendado | Monitorização básica, alertas críticos |
 | L2 | Sim | Alertas críticos configurados, playbook documentado |
-| L3 | Sim | Cobertura total e investigação correlacionada; resposta automática recomendada, com guardrails (acções que param serviços ou isolam workloads exigem confirmação humana ou limites definidos) |
+| L3 | Sim | Cobertura total e investigação correlacionada; resposta automática recomendada, com guardrails (ações que param serviços ou isolam workloads exigem confirmação humana ou limites definidos) |
 
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
@@ -341,7 +338,7 @@ Como **SecOps (SOC) + AppSec Engineer**, quero monitorizar comportamento de cont
 ### US-06 - Geração e Rastreabilidade de SBOM em Imagens {#us-06---geração-e-rastreabilidade-de-sbom-em-imagens}
 
 **Contexto.**  
-Sem SBOM, não há visibilidade sobre componentes presentes nem análise rápida de impacto de CVEs. SBOM é prerequisito para supply chain integrity.
+Sem SBOM, não há visibilidade sobre os componentes presentes nem análise rápida do impacto de CVEs, e a integridade da cadeia de fornecimento deixa de ser demonstrável.
 
 :::userstory
 **História.**   
@@ -397,7 +394,7 @@ Como **DevOps / SRE**, quero gerar SBOM (Software Bill of Materials) automaticam
 ### US-07 - Governação de Registries com Allowlist e Digest-Only {#us-07---governação-de-registries-com-allowlist-e-digest-only}
 
 **Contexto.**  
-Pulls de registries não confiáveis ou com tags mutáveis expõem a cadeia de fornecimento a ataques de typosquatting e image tampering. Governance forma é imperativa.
+Pulls de registries não confiáveis ou com tags mutáveis expõem a cadeia de fornecimento a ataques de typosquatting e de adulteração de imagens, o que exige governação formal dos registries.
 
 :::userstory
 **História.**   
@@ -438,7 +435,7 @@ Como **DevOps + AppSec**, quero impor allowlist de registries confiáveis e ***e
 - `registry-allowlist.yaml` versionado no repositório
 - Policy OPA/Kyverno aplicada e auditada
 - Logs de Admission Controller com rejeições
-- Exceções registadas com justificativa e prazo
+- Exceções registadas com justificação e prazo
 
 **⚖️ Proporcionalidade.**  
 | Nível | Obrigatório? | Ajustes |
@@ -460,7 +457,7 @@ Como **DevOps + AppSec**, quero impor allowlist de registries confiáveis e ***e
 ### US-08 - Gestão de Segredos Fora da Imagem com OIDC e Workload Identity {#us-08---gestão-de-segredos-fora-da-imagem-com-oidc-e-workload-identity}
 
 **Contexto.**  
-Segredos embebidos em imagens criam exposição difícil de revogar. Credenciais long-lived em pipelines são vulneráveis a comprometimento. Workload identity efémera é o padrão moderno.
+Segredos embebidos em imagens criam uma exposição difícil de revogar, e as credenciais de longa duração em pipelines ficam vulneráveis a comprometimento. A workload identity efémera evita os dois problemas.
 
 :::userstory
 **História.**   
@@ -479,7 +476,7 @@ Como **DevOps / SRE**, quero proibir credenciais estáticas em imagens e usar id
 
 **Checklist.**  
 - [ ] Secret scanning em camadas (ex: TruffleHog, Gitleaks)
-- [ ] Falha automática do build se credencial for detectada
+- [ ] Falha automática do build se credencial for detetada
 - [ ] OIDC/Workload Identity configurado (ex: GitHub OIDC, Kubernetes SA OIDC)
 - [ ] TTL de token configurado para ≤ 1h
 - [ ] `imagePullSecrets` auditados (nenhum secret hardcoded)
@@ -515,7 +512,7 @@ Como **DevOps / SRE**, quero proibir credenciais estáticas em imagens e usar id
 ### US-09 - RBAC Mínimo e ServiceAccounts Dedicadas {#us-09---rbac-mínimo-e-serviceaccounts-dedicadas}
 
 **Contexto.**  
-Workloads com permissões excessivas ou usando default ServiceAccount ampliam impacto de compromisso. RBAC mínimo reduz "blast radius" de falhas de segurança.
+Workloads com permissões excessivas, ou que usam a ServiceAccount por omissão, ampliam o impacto de um compromisso; o RBAC mínimo reduz o *blast radius*.
 
 :::userstory
 **História.**   
@@ -569,7 +566,7 @@ Como **DevOps + AppSec**, quero ***enforce* uso de ServiceAccounts dedicadas com
 ### US-10 - Segmentação de Rede e NetworkPolicy {#us-10---segmentação-de-rede-e-networkpolicy}
 
 **Contexto.**  
-Sem segmentação de rede, workloads comprometidos exfiltram dados e propagam ataques lateralmente. NetworkPolicy implementa zero-trust de rede, bloqueando fluxos não-autorizados.
+Sem segmentação de rede, um workload comprometido pode exfiltrar dados e propagar o ataque lateralmente. A NetworkPolicy bloqueia os fluxos não autorizados.
 
 :::userstory
 **História.**   
@@ -631,7 +628,7 @@ Como **DevOps / SRE + Arquitetos de Software**, quero aplicar NetworkPolicy com 
 ### US-11 - Golden Base Images com Patching Automático {#us-11---golden-base-images-com-patching-automático}
 
 **Contexto.**  
-Bases heterogéneas aumentam custo operacional e risco de configuração. SLA de patching assegura que vulnerabilidades não se propagam.
+Bases heterogéneas aumentam o custo operacional e o risco de configuração, e um SLA de patching impede que as vulnerabilidades se propaguem pelas imagens derivadas.
 
 :::userstory
 **História.**   
@@ -683,7 +680,7 @@ Como **DevOps + AppSec**, quero manter catálogo de Golden Base Images com versi
 ### US-12 - Builders e Runners Ephemerais, Assinados e com Auditoria {#us-12---builders-e-runners-ephemerais-assinados-e-com-auditoria}
 
 **Contexto.**  
-Builders comprometidos comprometem todas as releases. Runners partilhados ou persistentes são pontos críticos de ataque na supply chain. Rastreabilidade é essencial para investigação pós-incidente.
+Um builder comprometido compromete todas as releases que produz, e os runners partilhados ou persistentes são pontos críticos de ataque na cadeia de fornecimento. A rastreabilidade é o que permite a investigação pós-incidente.
 
 :::userstory
 **História.**   
@@ -744,7 +741,7 @@ Para garantir que políticas são aplicadas de forma sistemática e que violaç�
 
 :::userstory
 **História.**  
-Como **DevOps/AppSec**, quero que o enforcement de políticas de segurança seja **central, auditável e periódico**, para garantir que nenhuma execução escapa aos controlos e que todas as tentativas violadas são registadas e revisadas.
+Como **DevOps/AppSec**, quero que o enforcement de políticas de segurança seja **central, auditável e periódico**, para garantir que nenhuma execução escapa aos controlos e que todas as tentativas de violação são registadas e revistas.
 
 **Critérios de aceitação (BDD).**  
 - **Dado** que políticas de runtime estão ativas  
@@ -848,7 +845,7 @@ Como **DevOps / SRE + AppSec Engineer + Arquitetos de Software**, quero configur
 ### US-15 - Aprovação, depreciação e revogação de Golden Base Images (catálogo organizacional) {#us-15---aprovação-depreciação-e-revogação-de-golden-base-images-catálogo-organizacional}
 
 **Contexto.**  
-Imagens base aprovadas são **ativos de confiança organizacional**. A aprovação não é permanente: exige critérios, registo de decisão, cadência de revisão e mecanismo de revogação rápida.
+As imagens base aprovadas são ativos de confiança organizacional. A aprovação tem validade limitada e exige critérios, registo de decisão, cadência de revisão e mecanismo de revogação rápida.
 
 :::userstory
 **História.**  
@@ -906,7 +903,7 @@ Como **Release Manager/DevOps + AppSec**, quero que a promoção de uma imagem e
 **Critérios de aceitação (BDD).**  
 - **Dado** uma imagem candidata a promoção  
   **Quando** promove para PROD (todos os níveis) ou, em L2/L3, entre ambientes não produtivos fora das condições de dispensa da Política 25 §4.1  
-  **Então** existe aprovação explícita registada, referenciando digest, sinais e justificativa
+  **Então** existe aprovação explícita registada, referenciando digest, sinais e justificação
 - **Dado** o ambiente destino (QA/PROD)  
   **Quando** a promoção é pedida em L2/L3  
   **Então** a pipeline reexecuta validações mínimas (policy compliance, assinatura/proveniência quando aplicável, thresholds de CVE definidos)
@@ -947,7 +944,7 @@ Como **Release Manager/DevOps + AppSec**, quero que a promoção de uma imagem e
 ### US-17 - Exceções temporárias a findings/policies com TTL, compensações e revalidação {#us-17---exceções-temporárias-a-findingspolicies-com-ttl-compensações-e-revalidação}
 
 **Contexto.**  
-Exceções são inevitáveis (false positives, constraints operacionais, janela de patch), mas são também um dos maiores vetores de falha de governação. Exceção sem TTL e sem evidência é aceitação implícita de risco.
+As exceções são inevitáveis (falsos positivos, restrições operacionais, janela de patch) e são também um vetor frequente de falha de governação: uma exceção sem TTL e sem evidência equivale a aceitar o risco de forma implícita.
 
 :::userstory
 **História.**  
@@ -1108,11 +1105,11 @@ Como **DevOps / SRE + AppSec Engineer + Arquitetos de Software**, quero isolar o
 ### US-20 - Hardening da API e do container de inferência AI {#us-20---hardening-da-api-e-do-container-de-inferência-ai}
 
 **Contexto.**  
-Vários runtimes (Ollama clássico, *llama.cpp server*) iniciam **sem autenticação** por defeito, e várias imagens *upstream* correm como root. As APIs de inferência expõem semântica de consumo nova (*chat completions*, *embeddings*, *streaming* SSE/WebSocket) que o *rate-limiting* HTTP convencional não cobre — um `max_tokens` confiado apenas ao cliente é DoS pronto a usar.  
+Vários runtimes iniciam sem autenticação por defeito, e várias imagens *upstream* correm como root. As APIs de inferência expõem semântica de consumo nova (*chat completions*, *embeddings*, *streaming* SSE/WebSocket) que o *rate-limiting* HTTP convencional não cobre, e um `max_tokens` confiado apenas ao cliente deixa o serviço exposto a DoS.  
 
 :::userstory
 **História.**   
-Como **DevOps + AppSec**, quero que o container e a API de inferência apliquem *hardening* específico — *non-root*, *read-only FS*, *drop capabilities*, *network policy* restritiva, autenticação obrigatória, *rate limiting* por consumo e limites servidor de `max_tokens`/prompt/timeout — para reduzir a superfície de ataque e impedir abuso de consumo.  
+Como **DevOps + AppSec**, quero que o container e a API de inferência apliquem *hardening* específico (*non-root*, *read-only FS*, *drop capabilities*, *network policy* restritiva, autenticação obrigatória, *rate limiting* por consumo e limites de `max_tokens`, prompt e timeout no servidor), para reduzir a superfície de ataque e impedir abuso de consumo.  
 
 **Critérios de aceitação (BDD).**  
 - **Dado** o container do runtime  
@@ -1250,9 +1247,7 @@ Como **DevOps / SRE**, quero uma política de retenção/limpeza de imagens com 
 ---
 ## 📦 Artefactos esperados {#-artefactos-esperados}
 
-Cada prática deixa uma pegada verificável - os artefactos.  
-Sem eles, não há como provar conformidade nem realizar auditorias eficazes.  
-A tabela seguinte consolida os principais outputs que devem estar presentes em qualquer projeto containerizado.
+Cada prática deixa artefactos verificáveis, sem os quais não é possível provar conformidade nem auditar. A tabela seguinte consolida os principais, que devem existir em qualquer projeto containerizado.
 
 | Artefacto | Responsável | Evidência |
 |-----------|-------------|-----------|
@@ -1277,9 +1272,7 @@ A tabela seguinte consolida os principais outputs que devem estar presentes em q
 
 ## ⚖️ Matriz de proporcionalidade L1–L3 {#️-matriz-de-proporcionalidade-l1l3}
 
-A proporcionalidade garante que os controlos não são uniformes, mas sim ajustados ao risco real de cada aplicação.  
-Uma aplicação L1 não exige o mesmo investimento que uma aplicação crítica (L3).  
-A tabela seguinte mostra como escalar cada prática.
+Os controlos ajustam-se ao risco de cada aplicação, e uma aplicação L1 não exige o mesmo investimento que uma aplicação L3. A tabela seguinte mostra como cada prática escala por nível.
 
 | Prática | L1 | L2 | L3 |
 |---------|----|----|----|
@@ -1302,20 +1295,19 @@ A tabela seguinte mostra como escalar cada prática.
 
 ---
 
-## 🏁 Recomendações finais {#-recomendações-finais}
+## Recomendações finais {#-recomendações-finais}
 
-A segurança de containers deve ser entendida como um **ciclo contínuo** e não como uma lista de verificações isoladas.  
-Mais importante do que aplicar controlos dispersos é garantir que estão integrados entre si, desde a seleção da imagem base até à resposta a incidentes em produção.
+A segurança de containers é um ciclo contínuo, e os controlos devem estar integrados entre si, desde a seleção da imagem base até à resposta a incidentes em produção.
 
-- **Containers são artefactos de software críticos**: devem ser tratados com SBOM, proveniência, políticas de execução e auditoria como qualquer código de negócio.
+- **Containers como artefactos críticos**: devem ser tratados com SBOM, proveniência, políticas de execução e auditoria como qualquer código de negócio.
 - **Shift-left**: a integração de scanners, linters e policies em CI/CD deteta problemas quando ainda são baratos de corrigir.
 - **Assinatura e proveniência (SLSA, Sigstore)** são obrigatórias a partir de L2 (`CNT-007`) e devem ser previstas desde o início em novos projetos.
 - **Enforcement formal com auditoria** garante que nenhuma execução escapa aos controlos; métricas centralizadas permitem revisão periódica e compliance reporting.
 - **Isolamento reforçado** (sandbox de kernel dedicada, por exemplo gVisor ou Kata) é obrigatório em L3 para os workloads que executam código não confiável, e recomendado para os restantes workloads críticos (por exemplo, pagamentos, dados de saúde ou outros dados pessoais), porque o custo operacional é alto e o risco de escape concentra-se nesse caso.
-- **Prevenção + deteção coexistem**: políticas restrictivas no cluster são essenciais, mas monitorização em runtime é igualmente crítica para resposta rápida.
-- **Governação deve incluir métricas claras**: % imagens assinadas, % pipelines com scanners ativos, % incidentes detetados/resolvidos, taxa de conformidade com policies.
-- **Golden base images + allowlist + builders ephemerais e assinados** são o tripé de segurança - padronização reduz risco de supply chain.
+- **Prevenção e deteção**: as políticas restritivas no cluster previnem, e a monitorização em runtime permite a resposta rápida.
+- **Métricas de governação**: % imagens assinadas, % pipelines com scanners ativos, % incidentes detetados/resolvidos, taxa de conformidade com policies.
+- **Golden base images, allowlist e builders efémeros e assinados**: a padronização reduz o risco de cadeia de fornecimento.
 
-Em síntese: **containers são facilitadores de agilidade e portabilidade, mas apenas quando tratados com a mesma disciplina científica aplicada a qualquer outro artefacto crítico de software**. Segurança de containers não é apenas responsabilidade de DevOps: é uma preocupação transversal de Dev Team, AppSec, Plataforma e GRC.
+A segurança de containers envolve Dev Team, AppSec, Plataforma e GRC, e não só DevOps.
 
 ---

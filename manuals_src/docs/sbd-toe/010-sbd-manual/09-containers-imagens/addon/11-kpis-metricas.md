@@ -12,7 +12,7 @@ tags: [kpi, metricas, CNT, containers, imagens, kubernetes, admission-controller
 
 ## Âmbito e propósito {#âmbito-e-propósito}
 
-Os indicadores deste domínio avaliam a **segurança do ciclo de vida de imagens de container**: desde a composição e ausência de vulnerabilidades conhecidas, até à assinatura e verificação de proveniência, à aplicação de políticas de admissão em runtime, e à velocidade de resposta a CVEs críticos em imagens de produção.
+Os indicadores deste domínio avaliam a segurança do ciclo de vida de imagens de container: desde a composição e ausência de vulnerabilidades conhecidas, até à assinatura e verificação de proveniência, à aplicação de políticas de admissão em runtime, e à velocidade de resposta a CVEs críticos em imagens de produção.
 
 Containers introduzem um desafio específico de medição: a imagem é imutável após build, mas o ecossistema de vulnerabilidades é dinâmico. Uma imagem que era segura no momento do build pode tornar-se vulnerável 48 horas depois. Os indicadores CNT devem reflectir este carácter contínuo, não apenas o estado no momento do deploy.
 
@@ -82,7 +82,7 @@ Um indicador que mede um requisito obrigatório nesse nível tem alvo de 100 % (
 
 ## Recolha e instrumentação {#recolha-e-instrumentação}
 
-| Indicador | Fonte primária | Ferramentas de referência | Automação |
+| Indicador | Fonte primária | Exemplos de ferramentas | Automação |
 |-----------|---------------|--------------------------|-----------|
 | CNT-K01 | Scanner de vulnerabilidades de imagens + registo de excepções | Trivy, Grype, Snyk Container + DefectDojo | Sim |
 | CNT-K02 | CVE feed + deploy log + scan histórico | NVD/OSV + pipeline timestamps | Parcial |

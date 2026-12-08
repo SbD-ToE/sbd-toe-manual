@@ -7,12 +7,12 @@ tags: [containers, hardening, permissoes, runtime, isolamento, seguranca]
 
 # Hardening e Restrições de Execução em Containers
 
-## 🌟 Objetivo {#-objetivo}
+## Objetivo {#-objetivo}
 
-Reforçar a segurança da execução em containers através da **redução da superfície de ataque**, **eliminação de componentes desnecessários** e **restrição explícita de permissões em runtime**, garantindo que cada container executa **apenas o necessário, com o mínimo de privilégios possível**.
+Reforçar a segurança da execução em containers através da redução da superfície de ataque, eliminação de componentes desnecessários e restrição explícita de permissões em runtime, garantindo que cada container executa apenas o necessário, com o mínimo de privilégios possível.
 
-No SSDLC moderno, o hardening **não pode ser tratado como intenção declarada**.  
-É necessário assegurar que as restrições definidas **são efetivamente aplicadas e verificáveis** no momento da execução.
+No SSDLC moderno, o hardening não pode ser tratado como intenção declarada.  
+É necessário assegurar que as restrições definidas são efetivamente aplicadas e verificáveis no momento da execução.
 
 Estas medidas complementam a escolha de imagens seguras e a validação da sua proveniência, reduzindo o impacto de vulnerabilidades exploráveis, erros de configuração e abusos em runtime.
 
@@ -20,20 +20,20 @@ Estas medidas complementam a escolha de imagens seguras e a validação da sua p
 
 ## 🧬 O que significa fazer hardening de containers {#-o-que-significa-fazer-hardening-de-containers}
 
-**Hardening de containers** consiste na aplicação sistemática de medidas que:
+Hardening de containers consiste na aplicação sistemática de medidas que:
 
-- **Eliminam binários e pacotes desnecessários** (ex.: `curl`, `bash`, `ping`);
-- **Impedem execução como `root`**;
-- **Restringem capacidades do kernel (`capabilities`)** ao estritamente necessário;
-- **Limitam syscalls e interações com o host** (seccomp, AppArmor, SELinux);
-- **Aplicam imutabilidade ao sistema de ficheiros**;
-- **Bloqueiam interfaces perigosas** como `/proc`, `/sys` ou o Docker socket.
+- Eliminam binários e pacotes desnecessários (ex.: `curl`, `bash`, `ping`);
+- Impedem execução como `root`;
+- Restringem capacidades do kernel (`capabilities`) ao estritamente necessário;
+- Limitam syscalls e interações com o host (seccomp, AppArmor, SELinux);
+- Aplicam imutabilidade ao sistema de ficheiros;
+- Bloqueiam interfaces perigosas como `/proc`, `/sys` ou o Docker socket.
 
-> 🧱 Um container só pode ser considerado hardened se **o estado efetivo em runtime** corresponder ao que foi definido no build e nos manifests.
+Um container só pode ser considerado hardened se o estado efetivo em runtime corresponder ao que foi definido no build e nos manifests.
 
 ---
 
-## ⚠️ Hardening configurado ≠ hardening efetivo {#️-hardening-configurado--hardening-efetivo}
+## ⚠️ Hardening configurado e hardening efetivo {#️-hardening-configurado--hardening-efetivo}
 
 Um dos erros mais comuns em ambientes automatizados é assumir que:
 
@@ -45,14 +45,14 @@ garantem automaticamente um runtime seguro.
 
 Na prática, existem três estados distintos:
 
-1. **Hardening declarado**  
+1. Hardening declarado  
    O que está definido em código ou configuração.
-2. **Hardening aplicado**  
+2. Hardening aplicado  
    O que a plataforma efetivamente tenta aplicar.
-3. **Hardening efetivo**  
+3. Hardening efetivo  
    O que pode ser empiricamente observado no container em execução.
 
-Este capítulo trata explicitamente o hardening como um **estado verificável**, não como uma propriedade assumida.
+Este capítulo trata explicitamente o hardening como um estado verificável, não como uma propriedade assumida.
 
 ---
 
@@ -79,7 +79,7 @@ Este capítulo trata explicitamente o hardening como um **estado verificável**,
 - Adicionar labels de segurança e contexto;
 - Validar Dockerfile com linters (ex.: Hadolint).
 
-> O build **define intenções**, não garante aplicação.
+O build declara a configuração pretendida, mas não garante que ela se aplica em runtime.
 
 ---
 
@@ -91,9 +91,9 @@ Este capítulo trata explicitamente o hardening como um **estado verificável**,
   - `allowPrivilegeEscalation: false`
   - `capabilities: drop: ["ALL"]`
 - Aplicar Pod Security Standards / PSA;
-- Enforce por OPA ou Kyverno (ver `05-policies-runtime-opa.md`).
+- Enforce por *policy-as-code* no admission controller (ver `05-policies-runtime-opa.md`).
 
-> O enforcement técnico **bloqueia configurações inseguras**, mas não valida o estado real.
+O enforcement técnico bloqueia configurações inseguras, mas não verifica o estado real em execução.
 
 ---
 
@@ -105,19 +105,19 @@ Este capítulo trata explicitamente o hardening como um **estado verificável**,
 - Detetar desvios (*drift*) face à configuração esperada;
 - Registar resultados para auditoria.
 
-Sem esta verificação, o hardening é apenas **assumido**, não demonstrado.
+Sem esta verificação, o hardening é apenas assumido, não demonstrado.
 
 ---
 
 ## 📂 Onde configurar e controlar {#-onde-configurar-e-controlar}
 
-- **Dockerfile**: baseline mínima e reproduzível;
-- **Manifests / Helm charts**: definição declarativa de restrições;
-- **CI/CD**: validação automática de configurações inseguras;
-- **Admission Controllers**: enforcement centralizado;
-- **Monitorização runtime**: confirmação empírica do estado.
+- Dockerfile: baseline mínima e reproduzível;
+- Manifests / Helm charts: definição declarativa de restrições;
+- CI/CD: validação automática de configurações inseguras;
+- Admission Controllers: enforcement centralizado;
+- Monitorização runtime: confirmação empírica do estado.
 
-Cada camada reduz a probabilidade de erro, mas **nenhuma é suficiente isoladamente**.
+Cada camada reduz a probabilidade de erro, mas nenhuma é suficiente isoladamente.
 
 ---
 
@@ -141,6 +141,3 @@ Cada camada reduz a probabilidade de erro, mas **nenhuma é suficiente isoladame
 | `05-policies-runtime-opa.md`     | Enforcement técnico de restrições              |
 | `08-kubernetes-execucao.md`      | Aplicação prática em clusters                  |
 | [`09-risco-processo-imagens.md`](/sbd-toe/sbd-manual/containers-imagens/addon/riscos-processo-imagens) | Diferença entre intenção e estado efetivo      |
-
-> 🔐 Hardening só existe quando pode ser **observado, reproduzido e auditado**.  
-> Configuração sem verificação é apenas suposição.

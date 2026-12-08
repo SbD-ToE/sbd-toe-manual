@@ -22,25 +22,22 @@ Os capítulos operacionais assumem explicitamente o uso extensivo de automação
 
 # Containers e Execução Isolada
 
-A execução em containers tornou-se a norma em pipelines de CI/CD e em produção.  
-Esta ubiquidade trouxe ganhos significativos de agilidade e portabilidade, mas introduziu **novos riscos de processo** quando a construção, validação e promoção de imagens passam a ser fortemente mediadas por pipelines automatizados.
+A execução em containers é a norma em pipelines de CI/CD e em produção. Trouxe ganhos de agilidade e portabilidade, mas também riscos de processo próprios, porque a construção, a validação e a promoção de imagens passam a ser mediadas por pipelines automatizados.
 
-Hoje, imagens são frequentemente **derivadas, geradas, recombinadas ou promovidas automaticamente**, muitas vezes sem intervenção humana direta.  
-Neste contexto, falhas de governação - e não apenas falhas técnicas - tornam-se o vetor dominante de compromisso.
+As imagens são muitas vezes derivadas, geradas, recombinadas ou promovidas automaticamente, sem intervenção humana direta. Neste contexto, as falhas de governação, a par das falhas técnicas, tornam-se o vetor dominante de compromisso.
 
-Casos reais ilustram este risco: ataques por *typosquatting* em registries públicos, credenciais de cloud expostas num cluster Kubernetes cuja consola de administração não exigia autenticação (caso Tesla, 2018), e incidentes de cadeia de fornecimento como o **SolarWinds** demonstram que **artefactos aparentemente válidos podem ser operacionalmente inseguros**.
+Casos reais ilustram este risco: ataques por *typosquatting* em registries públicos, credenciais de cloud expostas num cluster Kubernetes cuja consola de administração não exigia autenticação (caso Tesla, 2018), e incidentes de cadeia de fornecimento como o SolarWinds mostram que artefactos aparentemente válidos podem ser operacionalmente inseguros.
 
-Este capítulo estabelece, por isso, as bases para uma execução **confiável, rastreável e auditável**, tratando containers como **artefactos de software completos**, sujeitos a decisão humana explícita, validação independente e evidência verificável ao longo de todo o ciclo. Onde a aplicação declarou apetite AP2 ou AP3, a decisão humana de promoção pode ser a aprovação dos critérios ao abrigo dos quais a pipeline promove ([«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite)).
+Este capítulo estabelece, por isso, as bases para uma execução confiável, rastreável e auditável, e trata os containers como artefactos de software completos, sujeitos a decisão humana explícita, validação independente e evidência verificável ao longo de todo o ciclo. Onde a aplicação declarou apetite AP2 ou AP3, a decisão humana de promoção pode ser a aprovação dos critérios ao abrigo dos quais a pipeline promove ([«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite)).
 
-👉 O objetivo não é apenas garantir que “o container corre”, mas assegurar que **corre por decisão consciente, com risco conhecido e evidência suficiente**.
+O objetivo é que cada container corra por decisão consciente, com risco conhecido e evidência suficiente.
 
 
 Os requisitos aqui prescritos aplicam-se tanto a:
 - imagens de pipeline (*builders*, *runners*, jobs técnicos),
 - como a imagens aplicacionais executadas em runtime (serviços, workloads, batch jobs).
 
-Em ambos os casos, a automação **produz sinais**, não decisões.  
-A aceitação do risco, a promoção entre ambientes e a autorização de execução são **responsabilidades humanas não delegáveis**.
+Em ambos os casos, a automação produz sinais que apoiam a decisão. A aceitação do risco, a promoção entre ambientes e a autorização de execução são responsabilidades humanas não delegáveis.
 
 Este capítulo articula-se diretamente com:
 - **Cap. 05 - Dependências, SBOM e SCA**, tratando imagens como *supply chain artifacts* com proveniência verificável;
@@ -51,27 +48,25 @@ Este capítulo articula-se diretamente com:
 
 ## 🧭 O que cobre tecnicamente {#-o-que-cobre-tecnicamente}
 
-A segurança de containers depende de uma **cadeia contínua de controlos**, desde o desenho da pipeline até à execução em produção.  
-Qualquer quebra nesta cadeia compromete a confiança global.
+A segurança de containers depende de uma cadeia contínua de controlos, desde o desenho da pipeline até à execução em produção, e uma quebra em qualquer elo compromete a confiança no conjunto.
 
 Este capítulo cobre, de forma integrada:
 
-- Seleção, validação e **fixação determinística** de imagens base.
+- Seleção, validação e fixação determinística de imagens base.
 - Execução em ambientes controlados (builders, runners, clusters).
 - Assinatura e verificação de proveniência (ex.: SLSA, Sigstore).
 - Hardening de runtime (non-root, capacidades mínimas, FS read-only).
 - Políticas de execução e admissão (OPA, Kyverno).
 - Integração segura com Kubernetes (RBAC, ServiceAccounts dedicadas, NetworkPolicy).
-- Geração de SBOM e rastreabilidade **commit → pipeline → imagem → execução**.
+- Geração de SBOM e rastreabilidade commit → pipeline → imagem → execução.
 
-Estas práticas não substituem decisão humana; fornecem **evidência técnica** que suporta essa decisão.
+Estas práticas fornecem a evidência técnica que suporta a decisão humana, sem a substituir.
 
 ---
 
 ## 🧪 Pilares de governação {#-pilares-de-governação}
 
-Sem governação explícita, a automação degrada-se rapidamente em confiança implícita.  
-Este capítulo define pilares mínimos que garantem **disciplina operacional contínua**:
+Sem governação explícita, a automação degrada-se em confiança implícita. Este capítulo define os pilares mínimos de disciplina operacional:
 
 1. **Allowlist de registries e execução por digest**, prevenindo substituições silenciosas.
 2. **Gestão de segredos fora da imagem**, com credenciais efémeras e auditáveis.
@@ -86,20 +81,19 @@ Este capítulo define pilares mínimos que garantem **disciplina operacional con
 
 ## ⚙️ Como deve ser feito {#️-como-deve-ser-feito}
 
-A prática segura exige mecanismos **formais, repetíveis e auditáveis**.  
-Resultados “plausíveis” ou “verdes” não substituem validação empírica.
+A prática segura exige mecanismos formais, repetíveis e auditáveis, e um resultado «verde» num scanner não dispensa a validação empírica.
 
 De forma não exaustiva:
 
 - Usar imagens base minimalistas, mantidas e verificadas.
 - Assinar imagens e verificar proveniência antes da execução.
-- Integrar scanners no CI/CD como **sinal**, com gates definidos por política.
+- Integrar scanners no CI/CD como sinal, com gates definidos por política.
 - Executar containers com privilégios mínimos.
 - Aplicar políticas de admissão sobre origem, digest, identidade e contexto.
 - Gerar SBOM em cada build e ligar resultados ao pipeline.
 - Manter registos auditáveis da decisão de aceitação e promoção.
 
-Estes passos são obrigatórios porque **reduzem incerteza**, não porque eliminam risco.
+Estes passos são obrigatórios porque reduzem a incerteza, ainda que não eliminem o risco.
 
 ---
 
@@ -113,7 +107,7 @@ Os controlos devem existir desde o desenho da pipeline e manter-se ao longo do c
 - Antes de qualquer promoção ou deploy.
 - Após CVEs críticos ou alterações estruturais.
 
-A aplicação contínua evita acumulação silenciosa de risco.
+A aplicação contínua evita que o risco se acumule sem ser visto.
 
 ---
 
@@ -128,13 +122,11 @@ A segurança de containers é transversal:
 | **AppSec Engineer**  | Validar cadeia de confiança e analisar sinais técnicos |
 | **GRC / Compliance** | Manter evidência, rastreabilidade e políticas |
 
-A ausência de um destes papéis compromete toda a cadeia.
+Se faltar um destes papéis, a cadeia fica incompleta.
 
 ---
 
 ## 🎯 Para quê {#-para-quê}
-
-Containers inseguros comprometem diretamente a integridade organizacional.
 
 Este capítulo permite:
 - Evitar execução de código adulterado.
@@ -143,14 +135,11 @@ Este capítulo permite:
 - Cumprir requisitos como NIS2, SSDF e SLSA.
 - Responder rapidamente a incidentes em runtime.
 
-Agilidade só é vantagem quando acompanhada de **confiança operacional**.
-
 ---
 
 ## 🧮 Aplicação proporcional L1–L3 {#-aplicação-proporcional-l1l3}
 
-Nem todas as aplicações precisam do mesmo nível de controlo, mas todas precisam de algum.  
-A proporcionalidade permite balancear custo, risco e complexidade:
+O nível de controlo acompanha o risco da aplicação, e mesmo uma aplicação L1 tem controlos obrigatórios:
 
 | Prática                  | L1 (baixo) | L2 (médio) | L3 (alto/crit.) |
 |---------------------------|------------|------------|-----------------|
@@ -170,8 +159,7 @@ A proporcionalidade permite balancear custo, risco e complexidade:
 
 ## 📜 Políticas Organizacionais Relevantes {#-políticas-organizacionais-relevantes}
 
-Políticas formais dão sustentabilidade a estas práticas.  
-Elas garantem que não dependemos apenas da disciplina individual, mas de regras coletivas e auditáveis.
+As políticas formais sustentam estas práticas com regras coletivas e auditáveis, que não dependem só da disciplina individual.
 
 | Política organizacional         | Obrigatória | Aplicação | Conteúdo mínimo |
 |---------------------------------|-------------|-----------|-----------------|

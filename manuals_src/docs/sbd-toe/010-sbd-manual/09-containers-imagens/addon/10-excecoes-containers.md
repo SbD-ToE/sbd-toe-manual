@@ -21,9 +21,9 @@ Excepções a requisitos do catálogo de containers e imagens: `CNT-001` a `CNT-
 ## Triggers específicos deste domínio {#triggers-específicos-deste-domínio}
 
 - imagem base legacy sem substituto imediato que cumpra os requisitos de origem aprovada (CNT-001);
-- CVE crítico em imagem base sem patch disponível para a versão em uso - distinto das excepções SCA do Cap. 05 por actuar ao nível da imagem e ser verificado por admission controller (CNT-002);
-- infraestrutura de assinatura de imagens (Cosign/Sigstore/Notary) ainda não disponível - excepção de migração com prazo definido (CNT-007);
-- workload legado incompatível com políticas de admission controller activas - OPA/Gatekeeper, Kyverno - com plano de remediação (CNT-009);
+- CVE crítico em imagem base sem patch disponível para a versão em uso, distinto das excepções SCA do Cap. 05 porque actua ao nível da imagem e é verificado pelo admission controller (CNT-002);
+- infraestrutura de assinatura de imagens ainda não disponível, como excepção de migração com prazo definido (CNT-007);
+- workload legado incompatível com as políticas activas do admission controller, com plano de remediação (CNT-009);
 - capacidade kernel ou syscall necessária e justificada tecnicamente que conflitua com o perfil restritivo exigido (CNT-006).
 
 ---

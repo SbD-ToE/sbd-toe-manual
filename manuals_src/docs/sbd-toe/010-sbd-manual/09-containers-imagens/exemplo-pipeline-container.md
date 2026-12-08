@@ -9,7 +9,7 @@ tags: [exemplo, pipeline, containers, cicd, segurança, execucao]
 
 Este exemplo ilustra a aplicação prática das prescrições do Capítulo 09 - desde a construção segura da imagem base, até à sua execução controlada num pipeline CI/CD e em Kubernetes.
 
-O pipeline em causa é responsável por **compilar, testar, assinar e publicar um microserviço Node.js**, com execução **100% containerizada** e alinhada com as práticas do SbD-ToE.
+O pipeline em causa compila, testa, assina e publica um microserviço Node.js, com execução inteiramente containerizada e alinhada com as práticas do SbD-ToE.
 
 ---
 
@@ -100,8 +100,8 @@ spec:
 
 ## ✅ Resultados obtidos {#-resultados-obtidos}
 
-- Execução de pipeline **100% rastreável** e alinhada com políticas;
-- Imagem final com **SBOM, CVE scan e assinatura verificável**;
+- Execução de pipeline rastreável de ponta a ponta e alinhada com as políticas;
+- Imagem final com SBOM, CVE scan e assinatura verificável;
 - Deploy em Kubernetes com enforcement de segurança à entrada;
 - Processo auditável, versionado e reaplicável a outros projetos.
 
@@ -111,8 +111,8 @@ spec:
 
 - A utilização de *containers* exige disciplina e automatização contínua;
 - O enforcement no runtime é tão importante quanto o build seguro;
-- A validação da origem da imagem e do seu conteúdo deve ser feita *antes* da execução - não depois;
-- A separação clara entre build, validação e execução reduz significativamente a superfície de ataque.
+- A validação da origem da imagem e do seu conteúdo deve ser feita antes da execução;
+- A separação clara entre build, validação e execução reduz a superfície de ataque.
 
 ---
 
@@ -121,5 +121,3 @@ spec:
 - Capítulo 07 - [Isolamento de runners](/sbd-toe/sbd-manual/cicd-seguro/addon/isolamento-runners) e [Integridade e proveniência](/sbd-toe/sbd-manual/cicd-seguro/addon/integridade-proveniencia)
 - Capítulo 05 - [Integração SCA em CI/CD](/sbd-toe/sbd-manual/dependencias-sbom-sca/addon/integracao-ci-cd)
 - Capítulo 10 - `intro.md` (testes de execução containerizada)
-
-> ✅ Este exemplo mostra como aplicar, de forma integrada e realista, as práticas do SbD-ToE ao ciclo de vida completo de execução containerizada.

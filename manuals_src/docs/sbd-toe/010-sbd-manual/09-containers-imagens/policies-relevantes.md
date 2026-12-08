@@ -8,13 +8,13 @@ sidebar_position: 60
 
 # Políticas Organizacionais - Containers e Imagens
 
-A aplicação eficaz do **Capítulo 09 - Containers e Imagens** requer a existência de **políticas organizacionais formais** que enquadrem e reforcem as práticas de construção, validação, assinatura, governação e execução de containers e imagens.
+A aplicação eficaz do Capítulo 09 - Containers e Imagens requer políticas organizacionais formais que enquadrem e reforcem as práticas de construção, validação, assinatura, governação e execução de containers e imagens.
 
 Estas políticas asseguram que:
 
-- As imagens são construídas de forma **segura, rastreável e reprodutível**, com proveniência verificável;  
-- A execução de containers ocorre em ambientes **protegidos, auditáveis e controlados**;  
-- Existe **governação clara sobre os registos e pipelines** que manipulam artefactos de containerização.
+- As imagens são construídas de forma segura, rastreável e reprodutível, com proveniência verificável;  
+- A execução de containers ocorre em ambientes protegidos, auditáveis e controlados;  
+- Existe governação clara sobre os registos e pipelines que manipulam artefactos de containerização.
 
 ---
 
@@ -33,20 +33,19 @@ Estas políticas asseguram que:
 
 Cada política deve conter:
 
-- **Objetivo e âmbito** (artefactos, pipelines, ambientes abrangidos);  
-- **Papéis e responsabilidades** (DevOps, Cloud Ops, AppSec, Auditoria);  
-- **Controlos técnicos obrigatórios** (validações automáticas, gates, segregação de funções);  
-- **Integração CI/CD** (pontos de controlo e bloqueios automáticos);  
-- **Evidências e métricas** (relatórios de _scan_, logs, _attestations_, auditorias);  
-- **Frequência de revisão** e procedimento de atualização da política.
+- Objetivo e âmbito (artefactos, pipelines, ambientes abrangidos);  
+- Papéis e responsabilidades (DevOps, Cloud Ops, AppSec, Auditoria);  
+- Controlos técnicos obrigatórios (validações automáticas, gates, segregação de funções);  
+- Integração CI/CD (pontos de controlo e bloqueios automáticos);  
+- Evidências e métricas (relatórios de _scan_, logs, _attestations_, auditorias);  
+- Frequência de revisão e procedimento de atualização da política.
 
 ---
 
 ## ✅ Recomendações finais {#-recomendações-finais}
 
-- Todas as políticas devem ser **publicadas e aprovadas pela direção de segurança e engenharia**, e integradas nos processos de *DevSecOps*.  
-- A conformidade deve ser **validada periodicamente** através de _checklists_, auditorias técnicas e métricas de maturidade.  
-- As políticas devem alinhar-se com as práticas de **Gestão de Dependências** (Cap. 05) e **IaC** (Cap. 08) para garantir coerência da cadeia de fornecimento.  
-- Recomenda-se automatizar a verificação de conformidade via **_policy-as-code_**, integrando as regras nos _pipelines_ de build e deploy.  
+- Todas as políticas devem ser publicadas e aprovadas pela direção de segurança e engenharia, e integradas nos processos de *DevSecOps*.  
+- A conformidade deve ser validada periodicamente através de _checklists_, auditorias técnicas e métricas de maturidade.  
+- As políticas devem alinhar-se com as práticas de Gestão de Dependências (Cap. 05) e IaC (Cap. 08) para garantir coerência da cadeia de fornecimento.  
+- Recomenda-se automatizar a verificação de conformidade via _policy-as-code_, integrando as regras nos _pipelines_ de build e deploy.  
 - A aplicação destas políticas produz evidência que pode ser usada na demonstração de alinhamento com referenciais de _software supply chain security_ como o SSDF, o SLSA e os CIS Benchmarks.
-

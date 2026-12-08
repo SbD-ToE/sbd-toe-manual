@@ -13,7 +13,7 @@ sidebar_position: 0
 
 ## Âmbito: o container como artefacto de software sujeito a governação {#âmbito-o-container-como-artefacto-de-software-sujeito-a-governação}
 
-Este catálogo cobre **requisitos de segurança aplicáveis ao ciclo de vida de containers e imagens** - desde a selecção da imagem base, passando pelo hardening e scanning, até à assinatura, verificação de proveniência, políticas de runtime e acesso a registries.
+Este catálogo cobre os requisitos de segurança aplicáveis ao ciclo de vida de containers e imagens, desde a selecção da imagem base, passando pelo hardening e scanning, até à assinatura, verificação de proveniência, políticas de runtime e acesso a registries.
 
 Containers são artefactos de software completos que encapsulam código, dependências e configuração de runtime. A sua ubiquidade em pipelines e em produção introduz vectores de risco específicos: imagens base vulneráveis, configurações permissivas, falta de proveniência verificável e ausência de políticas de execução. Estes requisitos estabelecem os controlos mínimos para que containers sejam **construídos, promovidos e executados de forma confiável e auditável**.
 

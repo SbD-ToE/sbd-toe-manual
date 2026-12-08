@@ -39,15 +39,15 @@ A matriz define, por capítulo técnico do Manual:
 | 1. Classificação da Criticidade Aplicacional | Classificação de aplicações             | PO, Dev, QA         | L1 | Exercício prático + template       |
 |                            | Avaliação de risco técnico              | PO, AppSec          | L3 | Workshop + simulação               |
 | 2. Requisitos de Segurança | Especificação segura de user stories   | PO, QA              | L2 | Lab + revisão cruzada              |
-|                            | Uso de catálogo interno de requisitos  | Dev, PO             | L2 | Quiz + aplicação prática           |
+|                            | Uso de catálogo interno de requisitos  | Dev, PO             | L1 | Quiz + aplicação prática           |
 | 3. Threat Modeling         | Modelação por funcionalidade real      | Dev, QA, PO         | L2 | Sessão prática + rotação de lead   |
 |                            | Uso de checklists em design            | QA, AppSec          | L1 | Template + explicação peer-led     |
 | 4. Arquitetura Segura      | Padrões e antipadrões de arquitetura    | Dev, Tech Leads      | L3 | Oficina comparativa + pairing      |
-| 5. Controlo de Dependências| SBOM, lockfiles e controlo de SCA      | Dev, DevOps         | L2 | PR clinic + lab com scanner        |
+| 5. Controlo de Dependências| SBOM, lockfiles e controlo de SCA      | Dev, DevOps         | L1 | PR clinic + lab com scanner        |
 |                            | Triagem de alertas                     | AppSec, Dev          | L3 | Revisão rotativa + lab interno     |
 | 6. Desenvolvimento Seguro  | PR seguro e validação de código        | Dev, QA             | L2 | Revisão pública + guia comentado   |
 |                            | Common mistakes / top 5 falhas         | Dev                 | L1 | Quiz + exemplo de PR real          |
-| 7. CI/CD Seguro            | Pipelines com scanners                 | DevOps              | L2 | Oficina prática + checklist        |
+| 7. CI/CD Seguro            | Pipelines com scanners                 | DevOps              | L1 | Oficina prática + checklist        |
 |                            | âmbitos de permissões em tokens        | DevOps              | L3 | Lab + simulação de abuso           |
 | 8. IaC Seguro              | Uso de scanners (ex: TFSec)            | DevOps, CloudEng    | L2 | Lab com Terraform inseguro         |
 |                            | Boas práticas em pipelines IaC         | DevOps              | L2 | PR review + clinic                 |
@@ -58,7 +58,7 @@ A matriz define, por capítulo técnico do Manual:
 | 11. Deploy Seguro          | Configuração segura e rollback         | DevOps              | L2 | Simulação + pós-mortem educativo   |
 | 12. Monitorização          | Alertas relevantes e falsos positivos | DevOps, QA          | L2 | Jogo de deteção + dashboard        |
 | 13. Formação & Onboarding  | Labs rotativos, PR clinics, CTF        | Todos               | L1–L3 | Sessões regulares + rotação        |
-| 14. Governança & Contratação | Cláusulas de segurança em contratos | Gestão, Procurement | L3 | Estudo de caso + checklist legal   |
+| 14. Governança & Contratação | Cláusulas de segurança em contratos | Gestão, Procurement | L1 | Estudo de caso + checklist legal   |
 
 ---
 

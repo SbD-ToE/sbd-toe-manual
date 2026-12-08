@@ -84,7 +84,7 @@ Assim, a formação fica integrada no SDLC.
 
 ## Conclusão {#-conclusão}
 
-Cada componente do capítulo cobre uma falha concreta: o onboarding seguro evita que a organização acumule falhas básicas, a formação contínua mantém as práticas atualizadas, os champions dão às equipas uma referência de segurança próxima e as métricas permitem demonstrar a melhoria. Por isso, este capítulo é considerado organizacional: é aqui que as práticas do SbD-ToE passam do documento para o trabalho das equipas.
+Cada componente do capítulo cobre uma falha concreta: o onboarding seguro evita que a organização acumule falhas básicas, a formação contínua mantém as práticas atualizadas, os champions dão às equipas uma referência de segurança próxima e as métricas permitem demonstrar a melhoria. Este capítulo é organizacional: é aqui que as práticas do SbD-ToE passam do documento para o trabalho das equipas.
 
 ---
 
@@ -95,7 +95,7 @@ Cada componente do capítulo cobre uma falha concreta: o onboarding seguro evita
 | [Política de Formação e Capacitação em Segurança](/sbd-toe/assets/policies/policy-formacao-seguranca) (Política 37) | Sim | RH / PeopleOps + AppSec Engineer | Trilhos por perfil e nível, actualização de conteúdos, plano anual, revisão periódica |
 | [Política 37 §3 — Onboarding](/sbd-toe/assets/policies/policy-formacao-seguranca#3-onboarding-de-novos-colaboradores) | Sim | RH / PeopleOps + Gestão Executiva | Formação obrigatória no início, com validação antes do acesso |
 | [Política 37 §5 — Security Champions](/sbd-toe/assets/policies/policy-formacao-seguranca#5-programa-de-security-champions) | Obrigatório em L3; recomendado em L2 (`TRN-008`) | AppSec Engineer + Developer | Programa formal com papéis claros |
-| [Política de KPIs de Governação de Segurança](/sbd-toe/assets/policies/policy-kpis-governacao) (Política 35) | Sim em L2/L3 (`TRN-009`); recomendada em L1 | GRC / Compliance | KPIs, eficácia, relatórios de auditoria |
+| [Política de KPIs de Governação de Segurança](/sbd-toe/assets/policies/policy-kpis-governacao) (Política 35) | Sim (em L1, forma básica: KPIs mínimos e reporte anual, `GOV-011`); KPIs de formação obrigatórios em L2/L3 (`TRN-009`) | GRC / Compliance | KPIs, eficácia, relatórios de auditoria |
 | [Política 37 §6 — Exercícios práticos e simulações](/sbd-toe/assets/policies/policy-formacao-seguranca#6-exercícios-práticos-e-simulações) | Obrigatório em L3; recomendado em L2 | AppSec Engineer + QA + Developer | Labs, CTFs, simulações |
 
 Na versão impressa, consultar o **Anexo de Políticas Organizacionais do manual**, onde estas políticas estão consolidadas transversalmente.

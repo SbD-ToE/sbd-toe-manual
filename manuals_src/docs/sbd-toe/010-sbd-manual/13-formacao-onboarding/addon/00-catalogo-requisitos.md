@@ -21,7 +21,7 @@ Os requisitos TRN são verificáveis: a existência de trilhos formativos defini
 
 Para o mapeamento completo de todos os catálogos de requisitos do SbD-ToE por domínio técnico, prefixo canónico e responsável, consultar [Cap. 02 - Mapeamento de Catálogos](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#mapeamento-de-catalogos).
 
-> **Sobre a curadoria:** Consolidado a partir de NIST SSDF, ISO/IEC 27001, OWASP SAMM v2.1, OWASP DSOMM, BSIMM13 e práticas de governação aplicacional orientadas a risco. Deve ser adaptado ao modelo organizacional de risco, mas sem perder a rastreabilidade para L1, L2 e L3.
+> **Sobre a curadoria:** Consolidado a partir de NIST SSDF, ISO/IEC 27001, OWASP SAMM v2, OWASP DSOMM, BSIMM13 e práticas de governação aplicacional orientadas a risco. Deve ser adaptado ao modelo organizacional de risco, mas sem perder a rastreabilidade para L1, L2 e L3.
 
 Para instanciação em projecto e nomenclatura operacional (`SEC-Lx-TRN-CODIGO`), ver [Taxonomia e Rastreabilidade](/sbd-toe/sbd-manual/requisitos-seguranca/addon/taxonomia-rastreabilidade).
 

@@ -773,7 +773,7 @@ Como **AppSec Engineer**, com o **DevOps / SRE** responsável pela plataforma, q
 - [ ] Diagrama da fábrica com as quatro fronteiras (especificação, fontes de conhecimento, repositório, produção)
 - [ ] Inventário: agentes, modelos, fontes de conhecimento, verificadores e apetite declarado por classe de alteração
 - [ ] Tabela ameaça → mitigação → condição de preparação, com as eliminadas justificadas
-- [ ] Verificador com pelo menos uma parte da verificação independente das fontes do implementador
+- [ ] Verificador com pelo menos uma parte da verificação independente das fontes do implementador (recomendado)
 - [ ] Revisão com o registo de apetite e a cada mudança da fábrica
 
 :::

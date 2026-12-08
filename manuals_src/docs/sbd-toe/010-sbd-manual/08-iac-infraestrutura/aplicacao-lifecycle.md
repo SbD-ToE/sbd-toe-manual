@@ -148,7 +148,7 @@ Como **DevOps / SRE** e **Arquitetos de Software**, quero ambientes segregados c
 - [ ] Diretórios de ambiente segregados  
 - [ ] Tags obrigatórias em todos os recursos  
 - [ ] Permissões com princípio de privilégio mínimo  
-- [ ] Validação de tagging + permissões em policy-as-code  
+- [ ] Validação de tagging e permissões pelas regras dos scanners (em L3, também por políticas próprias, `IAC-009`)  
 :::
 
 **🧾 Artefactos & evidências.**  
@@ -453,7 +453,7 @@ Regras de política em repositório (as dos scanners; em L3, as políticas próp
 **⚖️ Proporcionalidade.**
 | Nível | Obrigatório? | Ajustes |
 |---|---:|---|
-| L1 | Recomendado | Validação básica em pipeline |
+| L1 | Sim | Regras dos scanners com bloqueio (`IAC-003`); políticas próprias não exigidas |
 | L2 | Sim | Regras dos scanners com bloqueio (`IAC-003`) e logs de bloqueios; políticas próprias versionadas recomendadas (`IAC-009` obrigatório em L3) |
 | L3 | Sim | Políticas próprias versionadas com enforcement (`IAC-009`) + exceções formais + métricas + revisão trimestral |
 
@@ -721,7 +721,7 @@ Especificidades: [Exceções em IaC](/sbd-toe/sbd-manual/iac-infraestrutura/addo
 **⚖️ Proporcionalidade.**
 | Nível | Obrigatório? | Ajustes |
 |---|---:|---|
-| L1 | Sim | Exceção por regra e por recurso, nunca desativando a regra; registo de uma linha com dono, prazo de no máximo 90 dias e o aprovador da alçada da Política 05 §6 |
+| L1 | Sim | Exceção por regra e por recurso, nunca desativando a regra; registo de uma linha com dono, justificação, prazo dentro do TTL da Política 05 §7 (no máximo 90 dias) e o aprovador da alçada da §6 |
 | L2 | Sim | Igual a L1 + aprovação dupla (AppSec + Product Owner) de Low a High |
 | L3 | Sim | Igual a L2 (aprovação AppSec + Product Owner) + GRC no mínimo (em High, CISO) + *review* por sprint |
 
@@ -1029,11 +1029,11 @@ O princípio de **fail securely** em IaC estabelece que recursos e permissões d
 **Implementação prática (US-02, US-08):**
 - Recursos criados **sem permissões**; permissões são adicionadas explicitamente após justificação
 - Exemplo: `aws_s3_bucket` com `block_public_acls = true` como default automático
-- Policy-as-code rejeita qualquer S3 bucket **sem** *server-side encryption* ativada
-- Regra Rego: `deny[msg] { input.resource == "aws_s3_bucket" }` com ausência de encriptação
+- As regras dos scanners rejeitam qualquer S3 bucket **sem** *server-side encryption* ativada; em L3, também as políticas próprias (`IAC-009`)
+- Exemplo de política própria (L3), em Rego: `deny[msg] { input.resource == "aws_s3_bucket" }` com ausência de encriptação
 
 **Checklist de validação (reforço em US-03, US-08):**
-- [ ] Validação de defaults seguros em **policy-as-code** (OPA/Sentinel)
+- [ ] Validação de defaults seguros pelas regras dos scanners; em L3, por políticas próprias (`IAC-009`)
 - [ ] Rejeição automática de recursos sem conformidade mínima
 - [ ] Documentação de exceções a defaults (rastreáveis e temporárias)
 
@@ -1124,7 +1124,7 @@ A proporcionalidade equilibra custo, risco e controlo de acordo com o nível de 
 A segurança de IaC é uma disciplina contínua, em que os controlos se reforçam uns aos outros:
 
 - Padronizar backends e providers para reduzir drift.  
-- Adotar policy-as-code, versionada e testada.  
+- Adotar policy-as-code, versionada e testada, em L3 (recomendada em L2).  
 - Assinar artefactos e aplicar proveniência como gates obrigatórios em ambientes críticos.  
 - Automatizar o ciclo plan→review→apply em pipelines com aprovação formal.  
 - Medir a conformidade com métricas (drift, bloqueios, exceções) e reportar por L1–L3.  

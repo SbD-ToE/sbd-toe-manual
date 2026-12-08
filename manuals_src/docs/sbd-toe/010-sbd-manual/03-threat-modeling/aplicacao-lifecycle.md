@@ -342,7 +342,7 @@ Como **Arquitetos de Software** e **AppSec Engineer**, quero reutilizar modelos 
 
 ---
 
-### US-08 - Aplicação LINDDUN quando existir tratamento de dados pessoais {#us-08---aplicação-linddun-quando-existir-tratamento-de-dados-pessoais--novo}
+### US-08 - Aplicação LINDDUN quando existir tratamento de dados pessoais {#us-08---aplicação-linddun-quando-existir-tratamento-de-dados-pessoais}
 
 **Contexto.**  
 Quando o sistema trata dados pessoais, a análise de privacidade deve complementar a análise de segurança.

@@ -47,7 +47,7 @@ Criar modelo de ameaça inicial com DFDs e STRIDE/LINDDUN, validar arquitetura i
 - [US-01: Criação do modelo de ameaça](/sbd-toe/sbd-manual/threat-modeling/aplicacao-lifecycle#us-01---criação-do-modelo-de-ameaça) - Riscos visíveis desde o início
 - [US-02: Validação de arquitetura com threat modeling](/sbd-toe/sbd-manual/threat-modeling/aplicacao-lifecycle#us-02---validação-de-arquitetura-com-threat-modeling) - Identificar ameaças antes do design
 - [US-03: Atualização do modelo após alteração técnica](/sbd-toe/sbd-manual/threat-modeling/aplicacao-lifecycle#us-03---atualização-do-modelo-após-alteração-técnica) - Manter modelo válido
-- [US-08: Aplicação LINDDUN quando existir tratamento de dados pessoais  (novo)](/sbd-toe/sbd-manual/threat-modeling/aplicacao-lifecycle#us-08---aplicação-linddun-quando-existir-tratamento-de-dados-pessoais--novo) - Cobertura de ameaças GDPR
+- [US-08: Aplicação LINDDUN quando existir tratamento de dados pessoais](/sbd-toe/sbd-manual/threat-modeling/aplicacao-lifecycle#us-08---aplicação-linddun-quando-existir-tratamento-de-dados-pessoais) - Cobertura de ameaças GDPR
 
 ### Cap. 04 - Arquitetura Segura {#cap-04---arquitetura-segura}
 Definir princípios de arquitetura segura, produzir ficha de arquitetura com controlos, registar decisões (ADR) com racional de segurança, rever trust boundaries e integrações, sincronizar modelo de ameaças com decisões, manter triggers de revisão, catálogo de padrões seguros, especificar controlos de isolamento, executar threat modeling no design inicial L2-L3.

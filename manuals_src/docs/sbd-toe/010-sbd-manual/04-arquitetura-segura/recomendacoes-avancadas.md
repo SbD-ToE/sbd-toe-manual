@@ -383,4 +383,4 @@ Em todas, a avaliação do [`ENC-010`](/sbd-toe/sbd-manual/requisitos-seguranca/
 
 ## 📌 Consideração Final {#-consideração-final}
 
-Estas práticas acrescentam aos requisitos normativos (ARC), sem os substituir, e são os passos seguintes para equipas que já aplicam a arquitetura segura de forma estruturada e consistente. Podem adotar-se de forma seletiva, pela ordem que o contexto da organização pedir.
+Estas práticas complementam os requisitos normativos (ARC), sem os substituir, e são os passos seguintes para equipas que já aplicam a arquitetura segura de forma estruturada e consistente. Podem adotar-se de forma seletiva, pela ordem que o contexto da organização pedir.

@@ -18,7 +18,7 @@ Nem todas as equipas que aplicam o SbD-ToE têm uma função formal de *Arquitet
 
 Qualquer decisão técnica que afete a segurança, a escalabilidade ou as dependências é, na prática, uma decisão arquitetural, mesmo quando é tomada por um developer. Um *Architecture Decision Record* (ADR), uma ficha de arquitetura ou uma *trust boundary* servem para guardar o porquê técnico das escolhas feitas, sem acrescentar burocracia.
 
-A formalidade cresce com o risco. O SbD-ToE não impõe um formato, mas define a proporcionalidade:
+A formalidade cresce com o risco. O SbD-ToE deixa o formato livre e define a proporcionalidade:
 - *L1*: registos simples em Markdown ou tickets.
 - *L2*: rastreabilidade completa (decisão ↔ requisito ↔ controlo).
 - *L3*: processo formal com revisão independente.

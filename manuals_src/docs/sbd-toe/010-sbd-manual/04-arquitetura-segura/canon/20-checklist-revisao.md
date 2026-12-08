@@ -39,7 +39,7 @@ Serve como instrumento de verificação binária e auditável da **adoção prá
 | Para aplicações L3, a topologia é validada automaticamente em CI/CD, com bloqueio de promoção em falha? (`ARC-013`)        | ☐           |
 | Em L2/L3, os sistemas com componentes AI/ML têm trust boundaries explícitas (training/inference/agentic), controlos anti-prompt-injection (input/output) e proveniência de modelos/datasets, figurando a IA como participante distinto? (`ARC-014`) | ☐           |
 | Em L2/L3, cada agente de IA com uso de tools opera com identidade dedicada efémera e scope mínimo por tool e ambiente, sem reuso de credenciais humanas? (`ARC-015`) | ☐           |
-| Em L2/L3, em autonomia A2+, existe intent declaration em audit antes de tool-call destrutivo, aprovação humana out-of-band (segundo o grau de autonomia, Política 16 §11.2), kill-switch exercitado e audit por tool invocation integrado com o Cap. 12? (`ARC-015`) | ☐           |
+| Em L2/L3, ou em L1 com agente A2+ em produção sob apetite AP2/AP3 declarado (US-16), em autonomia A2+, existe intent declaration em audit antes de tool-call destrutivo, aprovação humana out-of-band (segundo o grau de autonomia, Política 16 §11.2), kill-switch exercitado e audit por tool invocation integrado com o Cap. 12? (`ARC-015`) | ☐           |
 | Em L2/L3, existe rastreabilidade requisito ARC → ameaça → decisão/ADR → controlo → evidência, com exceções aprovadas (compensação, owner, sunset)? | ☐           |
 
 ---

@@ -96,7 +96,7 @@ itens:
     ficheiro: 020-assets/policies/37_policy-formacao-seguranca.md
     ancora: 11-formação-em-agentes-ai-e-tooling-pervasivo-módulo-obrigatório
     citacao:
-      pt: todos os *roles* directamente envolvidos passam a ter formação mínima obrigatória sobre o tema
+      pt: todos os papéis directamente envolvidos têm formação mínima obrigatória sobre o tema
       en: all directly involved *roles* are subject to mandatory minimum training on the subject
   - tipo: us
     alvo: 13-formacao-onboarding-us-19
@@ -106,7 +106,7 @@ itens:
     ficheiro: 010-sbd-manual/13-formacao-onboarding/aplicacao-lifecycle.md
     ancora: us-19---formação-em-uso-seguro-de-ia-e-tooling
     citacao:
-      pt: Ferramentas assistem; humanos decidem. A formação tem de ensinar a fronteira.
+      pt: As ferramentas apoiam e as pessoas decidem, e a formação tem de ensinar onde passa essa fronteira.
       en: Tools assist; humans decide. Training has to teach where the boundary lies.
   - tipo: requisito
     alvo: TRN-001
@@ -650,7 +650,7 @@ itens:
     ficheiro: 010-sbd-manual/10-testes-seguranca/addon/13-ia-nos-testes.md
     ancora: c5-eval-suites
     citacao:
-      pt: Modelos LLM não são determinísticos, mas em *eval* usa-se `temperature=0` ou parametrização equivalente, e medimos com tolerância explícita
+      pt: Modelos LLM não são determinísticos, mas em *eval* usa-se `temperature=0` ou parametrização equivalente, e a medição faz-se com tolerância explícita
       en: LLM models are not deterministic, but in *eval* `temperature=0` or equivalent parameterisation is used, and measurement is made with an explicit tolerance
   falta: null
   razao_fora_de_ambito: null
@@ -1012,7 +1012,7 @@ itens:
     ficheiro: 010-sbd-manual/10-testes-seguranca/addon/13-ia-nos-testes.md
     ancora: c5-eval-suites
     citacao:
-      pt: Modelos LLM não são determinísticos, mas em *eval* usa-se `temperature=0` ou parametrização equivalente, e medimos com tolerância explícita
+      pt: Modelos LLM não são determinísticos, mas em *eval* usa-se `temperature=0` ou parametrização equivalente, e a medição faz-se com tolerância explícita
       en: LLM models are not deterministic, but in *eval* `temperature=0` or equivalent parameterisation is used, and measurement is made with an explicit tolerance
   - tipo: us
     alvo: 10-testes-seguranca-us-21
@@ -2505,7 +2505,7 @@ itens:
     ficheiro: 010-sbd-manual/04-arquitetura-segura/recomendacoes-avancadas.md
     ancora: considerações-de-design
     citacao:
-      pt: design considera fallback para quando o modelo está indisponível, retorna outputs degradados, ou foi comprometido
+      pt: o desenho prevê um fallback para quando o modelo está indisponível, devolve resultados degradados ou foi comprometido
       en: the design considers a fallback for when the model is unavailable, returns degraded outputs, or has been compromised
   - tipo: politica
     rotulo:
@@ -2523,7 +2523,7 @@ itens:
     ficheiro: 010-sbd-manual/06-desenvolvimento-seguro/addon/10-genia-e-seguranca.md
     ancora: structured-outputs
     citacao:
-      pt: validamos o output no servidor antes de o consumir
+      pt: o output é validado no servidor antes de ser consumido
       en: '**the output is validated on the server before it is consumed**'
   falta:
     pt: Fallback, fail-secure e validação de output com falha fechada existem; faltam redundância/planos de segurança para desempenho e mitigação de enviesamento em circuitos de realimentação de sistemas que continuam a aprender.
@@ -3345,7 +3345,7 @@ itens:
     ficheiro: 020-assets/policies/39_policy-ai-bom-supply-chain.md
     ancora: 7-resposta-a-incidentes-upstream
     citacao:
-      pt: Os mesmos *runbooks* IR que usa-se para CVE em dependências aplicam-se a incidentes em supply chain AI
+      pt: Os *runbooks* de IR que se usam para CVE em dependências aplicam-se também a incidentes na supply chain AI
       en: The same IR *runbooks* used for CVEs in dependencies apply to incidents in the AI supply chain
   - tipo: requisito
     alvo: GOV-007
@@ -3624,7 +3624,7 @@ itens:
     ficheiro: 020-assets/policies/32_policy-irp.md
     ancora: 42-contenção-t1---início-imediato-após-confirmação
     citacao:
-      pt: Sem destruição de evidências durante contenção (preserve first, contain second quando possível)
+      pt: Sem destruição de evidências durante a contenção (preservar primeiro e conter depois, quando possível)
       en: No destruction of evidence during containment (preserve first, contain second when possible)
   - tipo: politica
     rotulo:
@@ -4122,7 +4122,7 @@ itens:
     ficheiro: 010-sbd-manual/14-governanca-contratacao/aplicacao-lifecycle.md
     ancora: us-21
     citacao:
-      pt: Contratação de provedores de modelos AI
+      pt: Contratação de fornecedores de modelos AI
       en: Contracting AI model providers
   falta:
     pt: Cláusulas contratuais específicas para fornecedores de serviços de IA (retenção, auditoria, notificação, conformidade declarada); não especificam a informação, capacidades, acesso técnico e assistência necessários para o prestador cumprir o regulamento.
@@ -4179,7 +4179,7 @@ itens:
     ficheiro: 010-sbd-manual/14-governanca-contratacao/aplicacao-lifecycle.md
     ancora: us-21
     citacao:
-      pt: Contratação de provedores de modelos AI
+      pt: Contratação de fornecedores de modelos AI
       en: Contracting AI model providers
   falta:
     pt: Para agentes, o mandate define como se usa o sistema; para sistemas de IA adquiridos não há procedimento para operar conforme as instruções de utilização do prestador.
@@ -4216,7 +4216,7 @@ itens:
     ficheiro: 020-assets/policies/37_policy-formacao-seguranca.md
     ancora: 11-formação-em-agentes-ai-e-tooling-pervasivo-módulo-obrigatório
     citacao:
-      pt: todos os *roles* directamente envolvidos passam a ter formação mínima obrigatória sobre o tema
+      pt: todos os papéis directamente envolvidos têm formação mínima obrigatória sobre o tema
       en: all directly involved *roles* are subject to mandatory minimum training on the subject
   falta:
     pt: Owner humano nomeado e formação obrigatória para agentes; nada para supervisores de sistemas de IA de risco elevado não agênticos (competência, autoridade, apoio).
@@ -5672,7 +5672,7 @@ itens:
     ficheiro: 010-sbd-manual/10-testes-seguranca/addon/13-ia-nos-testes.md
     ancora: c5-eval-suites
     citacao:
-      pt: Modelos LLM não são determinísticos, mas em *eval* usa-se `temperature=0` ou parametrização equivalente, e medimos com tolerância explícita
+      pt: Modelos LLM não são determinísticos, mas em *eval* usa-se `temperature=0` ou parametrização equivalente, e a medição faz-se com tolerância explícita
       en: LLM models are not deterministic, but in *eval* `temperature=0` or equivalent parameterisation is used, and measurement is made with an explicit tolerance
   falta:
     pt: Red-team corpus e eval suites (agentes A2+/A3+); faltam protocolos normalizados de avaliação de modelos e testagem antagónica documentada ao nível do modelo.
@@ -6365,7 +6365,7 @@ itens:
     ficheiro: 020-assets/policies/32_policy-irp.md
     ancora: 42-contenção-t1---início-imediato-após-confirmação
     citacao:
-      pt: Sem destruição de evidências durante contenção (preserve first, contain second quando possível)
+      pt: Sem destruição de evidências durante a contenção (preservar primeiro e conter depois, quando possível)
       en: No destruction of evidence during containment (preserve first, contain second when possible)
   - tipo: requisito
     alvo: LOG-009

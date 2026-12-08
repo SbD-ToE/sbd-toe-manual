@@ -1773,7 +1773,7 @@ itens:
     ficheiro: 020-assets/policies/05_policy-gestao-excecoes.md
     ancora: 3-princípios-fundamentais
     citacao:
-      pt: sem registo formal, não existe exceção; existe incumprimento
+      pt: um desvio sem registo formal é tratado como incumprimento
       en: without a formal record, there is no exception; there is non-compliance
   - tipo: requisito
     alvo: CLA-003
@@ -3809,7 +3809,7 @@ itens:
     ficheiro: 020-assets/policies/32_policy-irp.md
     ancora: 42-contenção-t1---início-imediato-após-confirmação
     citacao:
-      pt: Sem destruição de evidências durante contenção
+      pt: Sem destruição de evidências durante a contenção
       en: No destruction of evidence during containment
   - tipo: requisito
     alvo: DPL-004
@@ -5360,7 +5360,7 @@ itens:
     ficheiro: 020-assets/policies/26_policy-aprovacao-release.md
     ancora: 9-revisão-e-auditoria-desta-política
     citacao:
-      pt: Esta política deve ser **revista anualmente**
+      pt: Esta política deve ser revista anualmente
       en: This policy must be **reviewed annually**
   falta: null
   razao_fora_de_ambito: null
@@ -5525,7 +5525,7 @@ itens:
     ficheiro: 020-assets/policies/12_policy-excecoes-cve.md
     ancora: 4-tipos-de-exceção
     citacao:
-      pt: CVE exploitável mas risco mitigado por controlo compensatório
+      pt: CVE explorável, mas com risco mitigado por controlo compensatório
       en: Exploitable CVE but risk mitigated by a compensating control
   - tipo: politica
     rotulo:
@@ -5564,7 +5564,7 @@ itens:
     ficheiro: 020-assets/policies/12_policy-excecoes-cve.md
     ancora: 4-tipos-de-exceção
     citacao:
-      pt: CVE exploitável mas risco mitigado por controlo compensatório
+      pt: CVE explorável, mas com risco mitigado por controlo compensatório
       en: Exploitable CVE but risk mitigated by a compensating control
   - tipo: requisito
     alvo: GOV-004
@@ -6137,7 +6137,7 @@ itens:
     ficheiro: 020-assets/policies/12_policy-excecoes-cve.md
     ancora: 4-tipos-de-exceção
     citacao:
-      pt: CVE exploitável mas risco mitigado por controlo compensatório
+      pt: CVE explorável, mas com risco mitigado por controlo compensatório
       en: Exploitable CVE but risk mitigated by a compensating control
   - tipo: requisito
     alvo: DEP-010
@@ -6302,7 +6302,7 @@ itens:
     ficheiro: 020-assets/policies/35_policy-kpis-governacao.md
     ancora: 10-revisão-e-auditoria-desta-política
     citacao:
-      pt: Esta política deve ser **revista anualmente**
+      pt: Esta política deve ser revista anualmente
       en: This policy must be **reviewed annually**
   falta: null
   razao_fora_de_ambito: null
@@ -6779,7 +6779,7 @@ itens:
     ficheiro: 020-assets/policies/18_policy-gestao-segredos.md
     ancora: 11-revisão-e-auditoria-desta-política
     citacao:
-      pt: Esta política deve ser **revista anualmente**
+      pt: Esta política deve ser revista anualmente
       en: This policy must be **reviewed annually**
   falta: null
   razao_fora_de_ambito: null

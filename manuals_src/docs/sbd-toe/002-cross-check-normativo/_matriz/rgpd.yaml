@@ -2846,7 +2846,7 @@ itens:
     ficheiro: 020-assets/policies/32_policy-irp.md
     ancora: 7-comunicação-durante-o-incidente
     citacao:
-      pt: Comunicação a utilizadores afectados quando aplicável - honesta e sem comprometer a investigação
+      pt: Comunicação a utilizadores afectados quando aplicável, de forma honesta e sem comprometer a investigação
       en: Communication to affected users where applicable - honest and without compromising the investigation
   falta: null
   razao_fora_de_ambito: null
@@ -2872,7 +2872,7 @@ itens:
     ficheiro: 020-assets/policies/32_policy-irp.md
     ancora: 7-comunicação-durante-o-incidente
     citacao:
-      pt: Comunicação a utilizadores afectados quando aplicável - honesta e sem comprometer a investigação
+      pt: Comunicação a utilizadores afectados quando aplicável, de forma honesta e sem comprometer a investigação
       en: Communication to affected users where applicable - honest and without compromising the investigation
   falta:
     pt: Exige comunicação honesta, mas não o conteúdo mínimo (natureza da violação em linguagem clara, contacto do EPD, consequências, medidas).

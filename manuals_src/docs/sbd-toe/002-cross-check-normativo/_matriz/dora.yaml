@@ -747,7 +747,7 @@ itens:
     ficheiro: 010-sbd-manual/14-governanca-contratacao/kpis-kri-executivo.md
     ancora: para-que-serve-este-documento
     citacao:
-      pt: Este documento apresenta **oito indicadores de risco** que respondem às perguntas que a gestão precisa de ver respondidas
+      pt: Este documento apresenta oito indicadores de risco que respondem às perguntas que a gestão precisa de ver respondidas
       en: This document presents **eight risk indicators** that answer the questions management needs to see answered
   falta: null
   razao_fora_de_ambito: null
@@ -841,7 +841,7 @@ itens:
     ficheiro: 010-sbd-manual/14-governanca-contratacao/kpis-kri-executivo.md
     ancora: para-que-serve-este-documento
     citacao:
-      pt: Este documento apresenta **oito indicadores de risco** que respondem às perguntas que a gestão precisa de ver respondidas
+      pt: Este documento apresenta oito indicadores de risco que respondem às perguntas que a gestão precisa de ver respondidas
       en: This document presents **eight risk indicators** that answer the questions management needs to see answered
   falta:
     pt: Objetivos de segurança da informação da entidade inscritos na estratégia de resiliência.
@@ -1725,7 +1725,7 @@ itens:
     ficheiro: 020-assets/policies/32_policy-irp.md
     ancora: 42-contenção-t1---início-imediato-após-confirmação
     citacao:
-      pt: Sem destruição de evidências durante contenção
+      pt: Sem destruição de evidências durante a contenção
       en: No destruction of evidence during containment
   falta:
     pt: Configuração da interligação de redes para corte/segmentação instantâneos ao nível da entidade.
@@ -2179,7 +2179,7 @@ itens:
     ficheiro: 020-assets/policies/32_policy-irp.md
     ancora: 42-contenção-t1---início-imediato-após-confirmação
     citacao:
-      pt: Sem destruição de evidências durante contenção
+      pt: Sem destruição de evidências durante a contenção
       en: No destruction of evidence during containment
   - tipo: politica
     rotulo:
@@ -2433,7 +2433,7 @@ itens:
     ficheiro: 020-assets/policies/32_policy-irp.md
     ancora: 42-contenção-t1---início-imediato-após-confirmação
     citacao:
-      pt: Sem destruição de evidências durante contenção
+      pt: Sem destruição de evidências durante a contenção
       en: No destruction of evidence during containment
   - tipo: politica
     rotulo:
@@ -2980,7 +2980,7 @@ itens:
     ficheiro: 010-sbd-manual/14-governanca-contratacao/kpis-kri-executivo.md
     ancora: para-que-serve-este-documento
     citacao:
-      pt: Este documento apresenta **oito indicadores de risco** que respondem às perguntas que a gestão precisa de ver respondidas
+      pt: Este documento apresenta oito indicadores de risco que respondem às perguntas que a gestão precisa de ver respondidas
       en: This document presents **eight risk indicators** that answer the questions management needs to see answered
   falta: null
   razao_fora_de_ambito: null
@@ -3791,7 +3791,7 @@ itens:
     ficheiro: 020-assets/policies/32_policy-irp.md
     ancora: 42-contenção-t1---início-imediato-após-confirmação
     citacao:
-      pt: Sem destruição de evidências durante contenção
+      pt: Sem destruição de evidências durante a contenção
       en: No destruction of evidence during containment
   - tipo: politica
     rotulo:
@@ -8142,7 +8142,7 @@ itens:
     ficheiro: 020-assets/policies/05_policy-gestao-excecoes.md
     ancora: 3-princípios-fundamentais
     citacao:
-      pt: Toda a exceção é documentada** - sem registo formal, não existe exceção; existe incumprimento
+      pt: um desvio sem registo formal é tratado como incumprimento
       en: '**Every exception is documented** - without a formal record, there is no exception; there is non-compliance'
   falta: null
   razao_fora_de_ambito: null
@@ -9217,7 +9217,7 @@ itens:
     ficheiro: 020-assets/policies/05_policy-gestao-excecoes.md
     ancora: 3-princípios-fundamentais
     citacao:
-      pt: Toda a exceção é documentada** - sem registo formal, não existe exceção; existe incumprimento
+      pt: um desvio sem registo formal é tratado como incumprimento
       en: '**Every exception is documented** - without a formal record, there is no exception; there is non-compliance'
   falta: null
   razao_fora_de_ambito: null
@@ -11401,7 +11401,7 @@ itens:
     ficheiro: 020-assets/policies/32_policy-irp.md
     ancora: 42-contenção-t1---início-imediato-após-confirmação
     citacao:
-      pt: Sem destruição de evidências durante contenção
+      pt: Sem destruição de evidências durante a contenção
       en: No destruction of evidence during containment
   - tipo: politica
     rotulo:
@@ -13744,7 +13744,7 @@ itens:
     ficheiro: 020-assets/policies/32_policy-irp.md
     ancora: 42-contenção-t1---início-imediato-após-confirmação
     citacao:
-      pt: Sem destruição de evidências durante contenção
+      pt: Sem destruição de evidências durante a contenção
       en: No destruction of evidence during containment
   - tipo: politica
     rotulo:

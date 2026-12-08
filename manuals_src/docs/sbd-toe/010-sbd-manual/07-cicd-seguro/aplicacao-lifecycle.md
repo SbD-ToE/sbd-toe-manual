@@ -92,7 +92,7 @@ Políticas de branch protection; logs de revisão; histórico Git; auditoria de 
 |-------|---------------|----------|
 | L1 | Sim | Revisão simples e *build check* obrigatório |
 | L2 | Sim | Revisor técnico + validação de segurança ativa |
-| L3 | Sim | Revisão dupla (code owner + AppSec) e bloqueio em falhas Medium+ (Política 17 §4.1) |
+| L3 | Sim | Dois reviewers (code owner incluído); AppSec nas classes sensíveis e nas alterações ao pipeline (Política 15 §2); bloqueio em falhas Medium+ (Política 17 §4.1) |
 
 **Integração no SDLC.**
 | Fase | Trigger | Responsável | SLA |
@@ -505,7 +505,7 @@ Especificidades: [Exceções e visibilidade](/sbd-toe/sbd-manual/cicd-seguro/add
 **⚖️ Proporcionalidade.**
 | Nível | Obrigatório? | Ajustes |
 |---|---|---|
-| L1 | Sim | Exceção assinalada no pipeline (label ou ficheiro), com registo de uma linha (dono, prazo de no máximo 90 dias e aprovador da alçada da Política 05 §6) |
+| L1 | Sim | Exceção assinalada no pipeline (label ou ficheiro), com registo de uma linha (dono, justificação, prazo dentro do TTL da Política 05 §7, no máximo 90 dias, e aprovador da alçada da §6) |
 | L2 | Sim | Exceção assinalada no pipeline + reversão automática na expiração |
 | L3 | Sim | Igual a L2 + revisão frequente + auditoria obrigatória |
 
@@ -910,7 +910,7 @@ Como **DevOps / SRE** e **AppSec**, quero que os agentes AI que operam o pipelin
 **⚖️ Proporcionalidade.**
 | Nível | Obrigatório? | Ajustes |
 |---|---|---|
-| L1 | Sim | OIDC obrigatório; A2+ em produção não, salvo apetite AP2/AP3 declarado com a sua preparação (Política 38 §8) |
+| L1 | Sim | OIDC obrigatório; A2/A3 em produção não, salvo apetite AP2/AP3 declarado com a sua preparação; A4 não permitido (Política 38 §8) |
 | L2 | Sim | OIDC + audit completo + *intent events* em A2+; *kill-switch* exercitado trimestralmente em A3 |
 | L3 | Sim | OIDC + audit completo + *intent events* em A2+ + *kill-switch* exercitado mensalmente em A4; revisão independente do AppSec Engineer |
 
@@ -968,7 +968,7 @@ Como **DevOps / SRE** e **AppSec Engineer**, quero que o acesso de escrita ao SC
 |---|---|---|
 | L1 | Sim | Identidade empresarial no SCM; RBAC básico por projeto |
 | L2 | Sim | RBAC granular por *branch*; assinatura de *tags* recomendada |
-| L3 | Sim | RBAC granular + assinatura das *tags* de release obrigatória e verificada no pipeline; assinatura de *commits* recomendada (`07/addon/00`, gestão segura do código-fonte) |
+| L3 | Sim | RBAC granular + assinatura das *tags* de release obrigatória e verificada no pipeline; assinatura de *commits* recomendada ([Gestão Segura de Código-Fonte](/sbd-toe/sbd-manual/cicd-seguro/addon/gestao-codigo-fonte)) |
 
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
@@ -1225,7 +1225,7 @@ A matriz ajusta o esforço ao risco de cada aplicação. Em todos os níveis man
 | Rastreabilidade     | Logs 30 dias                       | Logs 90 dias + correlação commit-build        | ≥1 ano + export imutável + dashboards |
 | DAST                | Manual periódico                   | Em staging pré-release + bloqueio High/Critical | Contínuo + bloqueio automático |
 | Métricas            | Relatórios manuais                 | Dashboard diário                              | Quase tempo real + alertas |
-| Agentes como *principals* (US-19) | OIDC; A2+ em produção só com apetite AP2/AP3 declarado e preparado | + audit completo e *intent events* em A2+; *kill-switch* exercitado em A3 | + *kill-switch* exercitado em A4; revisão independente do AppSec Engineer |
+| Agentes como *principals* (US-19) | OIDC; A2/A3 em produção só com apetite AP2/AP3 declarado e preparado; A4 não permitido | + audit completo e *intent events* em A2+; *kill-switch* exercitado em A3 | + *kill-switch* exercitado em A4; revisão independente do AppSec Engineer |
 | Identidade e assinatura no SCM (US-20) | Identidade empresarial; RBAC básico | RBAC por *branch*; assinatura de *tags* recomendada | Assinatura das *tags* de release verificada no pipeline; *commits* assinados recomendados |
 | Separação de fases (US-21) | Fases distintas; *templates* versionados | CI/CD separados; credenciais por *stage* | Identidades dedicadas por *stage* |
 | Privilégios em runners (US-22) | *Hardening* base | *Runners* segregados; socket não exposto recomendado | Isolamento forte; interdição de *privesc* e Docker socket |

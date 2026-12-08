@@ -15,8 +15,8 @@ Serve como instrumento de verificação e auditoria da conformidade com os contr
 Este ficheiro funciona como:
 
 - Instrumento de controlo binário (sim / não) por projeto
-- **Mecanismo de auditoria** técnica e organizacional
-- **KPI operativo** de maturidade em DevSecOps
+- Mecanismo de auditoria técnica e organizacional
+- KPI operativo de maturidade em DevSecOps
 - Critério objetivo para promoção de aplicações para produção
 
 > 🗓️ Recomenda-se revisão no mínimo anual em L1/L2 e semestral em L3, ou sempre que existam alterações relevantes ao pipeline, runners, segredos, políticas, integrações externas ou modelo de promoção.

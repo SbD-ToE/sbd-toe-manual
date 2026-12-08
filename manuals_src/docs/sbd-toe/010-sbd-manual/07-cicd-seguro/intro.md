@@ -52,7 +52,7 @@ Para que os pipelines CI/CD sejam confiáveis e auditáveis, a organização dev
 
 1. **Endurecer e isolar runners** por projeto, aplicação ou nível de risco.  
 2. **Integrar scanners automáticos** em fases proporcionais ao impacto esperado, garantindo que os resultados correspondem a execução real e observável.  
-3. **Proibir segredos estáticos** no código e no pipeline, com injeção a partir de cofre e logs mascarados; OIDC e tokens de curta duração por nível, conforme a Política 18.  
+3. **Proibir segredos estáticos** no código e no pipeline, com injeção a partir de cofre ou de variáveis protegidas da plataforma (`CIC-003`) e logs mascarados; OIDC e tokens de curta duração por nível, conforme a Política 18.  
 4. **Verificar a integridade e registar a proveniência** dos artefactos e releases antes da promoção: hash verificado em L1, assinatura obrigatória a partir de L2 (Política 17 §4.2).  
 5. **Impor gates de promoção** configurados por classificação de risco (L1, L2, L3), mantendo separação explícita entre *sinal automático* e *decisão de promoção*.  
 6. **Registar exceções** de forma formal, temporária e auditável, com dono, prazo e compensações definidas.  

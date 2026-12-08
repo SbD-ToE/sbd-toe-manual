@@ -94,7 +94,8 @@ flowchart TD
 | Elemento               | Categoria STRIDE         | Ameaça Identificada                                                                | Gravidade | Mitigação Recomendada                                                               |
 |------------------------|--------------------------|------------------------------------------------------------------------------------|-----------|--------------------------------------------------------------------------------------|
 | `auth.exemplo.com`     | **Spoofing**             | Login com credenciais reutilizadas ou sem MFA                                     | Alta      | MFA, rate limiting, análise de contexto (device/IP)                                |
-| `JWT Generator`        | **Tampering**            | JWTs manipuláveis (`alg: none`)                                                    | Alta      | Assinatura RS256, validação do header, TTL reduzido                                |
+| `JWT Generator`        | **Tampering**            | JWTs manipuláveis (`alg: none`)                                                    | Alta      | Assinatura RS256, algoritmo fixado no servidor (o `alg` do token é ignorado), TTL reduzido |
+| `Backend APIs`         | **Spoofing**             | Confusão de algoritmo: um token assinado com HS256 usando a chave pública RS256 como segredo é aceite, se quem valida seguir o `alg` do cabeçalho | Alta      | O servidor fixa o algoritmo esperado por chave e rejeita qualquer outro (`ENC-003`; [ameaças criptográficas](./addon/mapeamento-threats-requisitos#-ameaças-criptográficas)) |
 | `Admin Config`         | **Elevation of Privilege** | Qualquer utilizador pode aceder a endpoints administrativos                        | Alta      | RBAC baseado em claims, validação de `role` no backend                             |
 | `auth.exemplo.com`     | **Repudiation**          | Sem registo de login ou alterações sensíveis                                       | Média     | Logging estruturado com `userId`, IP, acção, resultado                             |
 | `JWT Generator`        | **Information Disclosure** | Claims excessivos (`email`, `role`, `createdAt`) expostos ao cliente               | Média     | Minimizar claims no JWT, scoping baseado em contexto                               |
@@ -107,7 +108,7 @@ flowchart TD
 | Ameaça                      | Controlo Recomendado                                                                 |
 |----------------------------|----------------------------------------------------------------------------------------|
 | Spoofing                   | MFA obrigatório; login context-aware; device binding                                 |
-| Tampering                  | JWT assinado (RS256); validação de `alg`, `aud`, `iss`; TTL ≤ 15 min                 |
+| Tampering                  | JWT assinado (RS256); algoritmo fixado no servidor; validação de `aud`, `iss`; TTL ≤ 15 min |
 | Elevation of Privilege     | RBAC com controlo explícito de claims (ex: `role: admin`)                            |
 | Repudiation                | Logging centralizado; rastreamento de acções; integração com SIEM                    |
 | Information Disclosure     | JWT minimalista; segregação de claims por endpoint; scoping                          |

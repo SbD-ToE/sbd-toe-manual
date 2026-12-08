@@ -192,6 +192,53 @@ A biblioteca usa os IDs MITRE ATLAS (`AML.*`) e OWASP LLM Top 10 2025 (`LLM*-202
 
 > 🧭 O exercício repete-se sempre que o nível A muda, sempre que uma *tool* é adicionada à allowlist e sempre que o provider de modelo muda de versão maior (ver [`DEP-013`](/sbd-toe/sbd-manual/dependencias-sbom-sca/addon/catalogo-requisitos-dependencias#dep-013)).
 
+### O ciclo de desenvolvimento com agentes como sistema a modelar {#fabrica}
+
+O playbook anterior modela um agente e as ferramentas que ele usa. Quando são agentes a escrever, verificar e promover o software, o próprio ciclo de desenvolvimento é um sistema com fronteiras de confiança, e as ameaças a esse sistema chegam ao produto sem passarem por nenhum fluxo da aplicação. É o uso «usar IA no ciclo de vida» dos [três usos da IA](/sbd-toe/sbd-manual/fundamentos/intro#tres-usos-ia). O modelo faz-se uma vez por fábrica, isto é, por plataforma e pipeline partilhados, e serve as aplicações que a usam; é condição de preparação dos apetites AP2 e AP3 ([anexo de automatismos](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-preparacao)) e recomendado em AP1 quando há agentes A2+ no ciclo ([US-16](/sbd-toe/sbd-manual/threat-modeling/aplicacao-lifecycle#us-16)).
+
+O diagrama mostra os participantes e as quatro fronteiras: da especificação para o agente, das fontes de conhecimento para o agente, do agente para o repositório, e do pipeline para a produção.
+
+```mermaid
+flowchart TB
+  P["Pessoa que especifica e pessoa que revê"] --> S["Especificação versionada"]
+  S -->|"fronteira: especificação → agente"| A["Agente implementador"]
+  K["Fontes de conhecimento: skills, regras, memória, servidores MCP"] -->|"fronteira: fontes → agente"| A
+  A -->|"fronteira: agente → repositório"| R["Repositório e PR"]
+  R --> G["Pipeline: gates, classificação, verificador"]
+  G -->|"fronteira: pipeline → produção"| D["Promoção e produção"]
+  D --> M["Amostra revista por uma pessoa"]
+```
+
+| Ameaça | Fronteira | Mitigação no Manual | Condição de preparação (AP2/AP3) |
+|---|---|---|---|
+| Envenenamento das fontes do agente: uma *skill*, uma regra, a memória ou um servidor MCP adulterados ou desactualizados, incluindo o servidor que serve os requisitos do Manual | Fontes → agente | [Política 16 §5.1](/sbd-toe/assets/policies/policy-uso-ferramentas-apoio#51-servidores-mcp-e-skills-no-posto-do-programador) (origem, versão fixada, revisão); [fontes de conhecimento do agente](/sbd-toe/sbd-manual/arquitetura-segura/recomendacoes-avancadas#rag-patterns); `ARC-014` (memória); revisão da especificação contra o catálogo ([Cap. 02, US-23](/sbd-toe/sbd-manual/requisitos-seguranca/aplicacao-lifecycle#us-23)) | Especificação revista (AP3); verificação independente |
+| Especificação manipulada, por exemplo com instruções escondidas no texto de um ticket aberto por terceiros, ou aprovada sem ser lida | Especificação → agente | Cap. 02, US-23: o agente implementa a versão aprovada; a revisão humana tem de ser efectiva ([«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-registo)); mudar critérios de uma especificação aprovada é classe 9 | Especificação versionada; revista em AP3 |
+| O agente altera ou enfraquece testes para a sua alteração passar | Agente → repositório | Classe 9; [Cap. 10, US-24](/sbd-toe/sbd-manual/testes-seguranca/aplicacao-lifecycle#us-24) | Testes existentes protegidos; força dos testes (AP3) |
+| O verificador falha da mesma forma que o implementador, por usar o mesmo modelo ou as mesmas fontes | Pipeline | Verificação independente: modelo diferente ou ferramenta de outra natureza ([«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-preparacao)) | Verificação independente |
+| A classificação é contornada, por exemplo com código de autenticação movido para fora dos caminhos detectados | Pipeline | Regra de classificação testada com casos conhecidos; na dúvida, a alteração vai a uma pessoa; a própria regra é classe 9 ([classes sensíveis](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis)) | Classificação determinística |
+| Um *gate* é contornado, ou os critérios mudam sem revisão | Pipeline | Classe 9; invariante 7; [Cap. 07, US-24](/sbd-toe/sbd-manual/cicd-seguro/aplicacao-lifecycle#us-24) | Critérios versionados e pré-aprovados |
+| Credenciais ou âmbito excessivos do agente na pipeline | Agente → repositório; pipeline → produção | [Cap. 07, US-19](/sbd-toe/sbd-manual/cicd-seguro/aplicacao-lifecycle#us-19); [`ARC-015`](/sbd-toe/sbd-manual/arquitetura-segura/addon/catalogo-requisitos-arquitetura#arc-015); a identidade do agente não aprova nem faz *merge* ([Cap. 06, US-18](/sbd-toe/sbd-manual/desenvolvimento-seguro/aplicacao-lifecycle#us-18)) | Responsabilidade atribuível; raio de dano limitado |
+| A amostragem humana deixa de acontecer | Pipeline → produção | Condição de preparação com regresso automático a AP1 | Amostragem definida |
+| O modelo ou o fornecedor muda e o comportamento da fábrica muda com ele | Fontes → agente | [`DEP-013`](/sbd-toe/sbd-manual/dependencias-sbom-sca/addon/catalogo-requisitos-dependencias#dep-013); *eval suite* | Avaliação dos agentes (AP3) |
+| Segredos ou dados que saem pelo contexto do agente | Agente | [Política 16 §9](/sbd-toe/assets/policies/policy-uso-ferramentas-apoio#9-proibição-de-envio-de-informação-confidencial); `ARC-014` | — |
+
+Duas ameaças pedem cuidado que a tabela não resolve sozinha. A primeira é o verificador que lê as mesmas *skills*, as mesmas regras e o mesmo servidor MCP que o implementador: mesmo com outro modelo, herda os mesmos pontos cegos, por isso convém que pelo menos uma parte da verificação não dependa dessas fontes. A segunda é o texto que vem de fora, num ticket aberto por um cliente ou gerado por outro sistema: trata-se como dado, e não como instrução, e o agente implementa a versão da especificação que foi aprovada, e não os comentários que chegam depois.
+
+Os passos do exercício são os do playbook, aplicados à fábrica:
+1. **Inventário da fábrica:** que agentes escrevem, verificam e promovem, com que modelos, que fontes de conhecimento carregam, e que apetite está declarado para cada classe de alteração.
+2. **Desenhar o diagrama** acima com os componentes reais, e marcar as quatro fronteiras.
+3. **Percorrer a tabela**, eliminar as ameaças que não se aplicam com uma justificação curta, e acrescentar as que a fábrica concreta traz.
+4. **Ligar cada ameaça à mitigação e à condição de preparação** que a trata. Uma ameaça sem mitigação implementada impede o apetite que depende dela.
+5. **Rever o modelo** com o registo de apetite e sempre que a fábrica muda: um agente, um verificador, uma fonte de conhecimento ou um critério novos.
+
+### O atacante que usa IA {#atacante-com-ia}
+
+A IA usada por atacantes é uma mudança na capacidade do atacante e entra no passo do exercício em que se definem os perfis de atacante e se avalia a probabilidade de cada ameaça ([Política 08 §5.1](/sbd-toe/assets/policies/policy-threat-modeling#51-passos-obrigatórios)). Os controlos são os mesmos, mas alguns pressupostos habituais do exercício devem ser revistos:
+- **O tempo entre a divulgação de uma falha e a sua exploração encurta**, porque escrever um *exploit* a partir de um aviso ou de um *patch* ficou mais rápido. Isto pesa na priorização das ameaças; os prazos de correcção continuam a ser os da [Política 19 §4.3](/sbd-toe/assets/policies/policy-estrategia-testes#43-slas-de-triagem-e-resolução).
+- **«Difícil de explorar» pesa menos como justificação.** Um risco aceite porque a exploração exigia conhecimento raro deve ser revisto, porque esse conhecimento está hoje ao alcance de mais atacantes (`THR-006`).
+- **A imitação de pessoas ficou credível**, por escrito, por voz e por vídeo. As aprovações feitas por um canal de pessoa a pessoa, como a aprovação de emergência de um *deploy* ([Cap. 11](/sbd-toe/sbd-manual/deploy-seguro/addon/excecoes-deploy)) ou a de uma excepção, devem ser confirmadas por um segundo canal registado de antemão, e não pelo mesmo canal em que o pedido chegou.
+- **A procura de falhas em código, configuração e repositórios públicos é automática** e contínua, e o que está público deve ser modelado como já conhecido pelo atacante.
+
 ---
 
 ## ✅ Boas práticas {#-boas-práticas}

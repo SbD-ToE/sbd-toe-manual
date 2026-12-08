@@ -79,7 +79,7 @@ Em complemento aos triggers, o modelo de ameaças deve ser revisto com cadência
 
 ### 5.1 Passos obrigatórios {#51-passos-obrigatórios}
 
-1. **Definir âmbito e assunções:** fronteiras do sistema, componentes incluídos, assunções de confiança, perfis de atacante
+1. **Definir âmbito e assunções:** fronteiras do sistema, componentes incluídos, assunções de confiança, perfis de atacante (incluindo o uso de IA pelo atacante; ver [Cap. 03](/sbd-toe/sbd-manual/threat-modeling/addon/metodologias-e-ferramentas#atacante-com-ia))
 2. **Criar ou atualizar o diagrama de arquitetura:** DFD (Data Flow Diagram) ou equivalente, com trust boundaries explícitas
 3. **Identificar ameaças:** usando a metodologia selecionada (STRIDE, LINDDUN, PASTA)
 4. **Avaliar e priorizar:** impacto, probabilidade, severidade por ameaça
@@ -96,6 +96,7 @@ Em complemento aos triggers, o modelo de ameaças deve ser revisto com cadência
 - [ ] Decisão documentada por ameaça (mitigar / aceitar / transferir / rejeitar)
 - [ ] Ligação a requisitos de segurança (IDs canónicos do catálogo ou tags `SEC-Lx-*`) para ameaças mitigadas
 - [ ] Riscos aceites com justificação e referência ao processo de aceitação de risco
+- [ ] Com dados cifrados ou assinados, a [tabela das ameaças criptográficas](/sbd-toe/sbd-manual/threat-modeling/addon/mapeamento-threats-requisitos#-ameaças-criptográficas) percorrida
 - [ ] Versão, data e responsável pela elaboração
 - [ ] Aprovação formal registada
 

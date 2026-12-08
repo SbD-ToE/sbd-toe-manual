@@ -66,6 +66,8 @@ Como **Arquitetos de Software** e **Tech Lead**, quero criar um modelo de ameaç
 - [ ] Ameaças ligadas a requisitos de mitigação  
 - [ ] Evidência arquivada em repositório de arquitetura
 - [ ] Âmbito, assunções e limites do modelo documentados
+- [ ] Perfil do atacante assumido, incluindo o uso de IA, e revistos os pressupostos de dificuldade de exploração ([o atacante que usa IA](./addon/metodologias-e-ferramentas#atacante-com-ia))
+- [ ] Com dados cifrados ou assinados no modelo, percorrida a [tabela das ameaças criptográficas](./addon/mapeamento-threats-requisitos#-ameaças-criptográficas)
 - [ ] Responsável pela aprovação do baseline identificado
 
 :::
@@ -476,7 +478,7 @@ Como **Arquitetos de Software** e **DevOps/SRE**, quero controlar acesso e reten
 ### US-11 - Threat modeling para sistema com agente AI (tool-use) {#us-11}
 
 **Contexto.**
-Quando o sistema integra **agentes autónomos** com *tool-use* — modelos que invocam *tools* reais para criar PRs, ler segredos, executar *deploys* ou contactar APIs — a superfície de ataque inclui, além do modelo, o conjunto fechado de *tools* invocáveis, a identidade com que o agente opera e a fronteira `agentic → tool` em que o efeito real se materializa. Aplica-se o playbook agentic do Cap. 03 antes da operação e em cada subida de nível de autonomia, para que as ameaças MITRE ATLAS aplicáveis estejam identificadas e ancoradas em controlos citáveis.
+Quando o sistema integra **agentes autónomos** com *tool-use* — modelos que invocam *tools* reais para criar PRs, ler segredos, executar *deploys* ou contactar APIs — a superfície de ataque inclui, além do modelo, o conjunto fechado de *tools* invocáveis, a identidade com que o agente opera e a fronteira `agentic → tool` em que o efeito real se materializa. Aplica-se o playbook agentic do Cap. 03 antes da operação e em cada subida de nível de autonomia, para que as ameaças MITRE ATLAS aplicáveis estejam identificadas e ancoradas em controlos citáveis. O nível A diz o que o agente pode fazer; o ponto em que uma pessoa intervém no processo de alteração é o apetite (AP1 a AP3), e a relação entre as três escalas está no [anexo de automatismos](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-tres-escalas). Quando são agentes a construir o próprio software, o ciclo de desenvolvimento modela-se à parte ([US-16](#us-16)).
 
 :::userstory
 **História.**
@@ -705,12 +707,17 @@ Como **AppSec Engineer** e **Arquitetos de Software**, quero reconhecer e tratar
   **Então** é tratado como hipótese de partida, com revalidação explícita das mudanças de contexto (cruzar com US-07)  
 - **Dado** o artefacto finalizado  
   **Então** regista-se que a ausência de uma ameaça não é prova da sua inexistência, e os riscos de omissão/enviesamento ficam assumidos  
+- **Dado** um modelo feito com ajuda de IA  
+  **Quando** se finaliza o artefacto  
+  **Então** a ajuda está declarada, cada ameaça está ligada a um elemento ou fluxo do diagrama, e o modelo foi validado por quem conhece o sistema ([riscos de processo, 6.1](./addon/riscos-processo-threat-modeling#61-quando-o-modelo-é-feito-com-ajuda-de-ia))  
 
 **Checklist.**  
 - [ ] Material de apoio distinguido de decisão formal aprovada  
 - [ ] Modelos reutilizados tratados como hipótese, com revalidação de contexto  
 - [ ] Risco de omissão/enviesamento assumido explicitamente no artefacto  
 - [ ] Plausibilidade não tratada como substituto de validação e evidência  
+- [ ] Com ajuda de IA: ajuda declarada no artefacto e ferramenta da lista aprovada  
+- [ ] Com ajuda de IA: cada ameaça ligada a um elemento ou fluxo do diagrama; o modelo validado por quem conhece o sistema  
 
 :::
 
@@ -735,6 +742,58 @@ Como **AppSec Engineer** e **Arquitetos de Software**, quero reconhecer e tratar
 - 🔗 [Riscos de Processo no Threat Modeling](./addon/riscos-processo-threat-modeling)
 - 🔗 [Validação e Evidência](./addon/validacao-evidencia-threat-modeling)
 
+
+---
+
+### US-16 - Modelo de ameaças da fábrica de software {#us-16}
+
+Quando são agentes a escrever, verificar e promover o software, as ameaças ao próprio ciclo de desenvolvimento chegam ao produto sem passarem por nenhum fluxo da aplicação.
+
+**Contexto.** O apetite AP2 e o AP3 assentam numa fábrica: agentes que implementam a partir de uma especificação, com fontes de conhecimento próprias, um pipeline que classifica as alterações e um verificador distinto do autor, e uma amostra revista por uma pessoa ([anexo de automatismos, «Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite)). As mitigações estão nas condições de preparação do apetite e nas histórias que as aplicam; o modelo de ameaças da fábrica é o que as liga a ameaças concretas e mostra se falta alguma. Faz-se uma vez por fábrica, isto é, por plataforma e pipeline partilhados, e serve as aplicações que a usam ([o modelo da fábrica](./addon/metodologias-e-ferramentas#fabrica)).
+
+:::userstory
+**História.**
+Como **AppSec Engineer**, com o **DevOps / SRE** responsável pela plataforma, quero manter um modelo de ameaças da fábrica de software, com o diagrama e a ligação de cada ameaça à sua mitigação, para que o apetite declarado assente em mitigações verificadas e não apenas declaradas.
+
+**Critérios de aceitação (BDD).**
+- **Dado** uma aplicação que declara apetite AP2 ou AP3 numa fábrica
+  **Quando** a preparação do apetite é verificada
+  **Então** existe um modelo de ameaças dessa fábrica, aprovado e dentro do prazo de revisão
+- **Dado** o modelo da fábrica
+  **Quando** se percorre a [tabela de ameaças](./addon/metodologias-e-ferramentas#fabrica)
+  **Então** cada ameaça aplicável está ligada a uma mitigação implementada e à condição de preparação que a trata, e as eliminadas têm justificação
+- **Dado** uma mudança na fábrica (um agente, um verificador, uma fonte de conhecimento ou um critério novos)
+  **Quando** a mudança é proposta
+  **Então** o modelo é revisto antes de a mudança entrar em uso
+- **Dado** uma ameaça aplicável sem mitigação implementada
+  **Quando** se avalia o apetite
+  **Então** o apetite que depende dessa mitigação não é admitido até ela estar implementada
+
+**Checklist.**
+- [ ] Diagrama da fábrica com as quatro fronteiras (especificação, fontes de conhecimento, repositório, produção)
+- [ ] Inventário: agentes, modelos, fontes de conhecimento, verificadores e apetite declarado por classe de alteração
+- [ ] Tabela ameaça → mitigação → condição de preparação, com as eliminadas justificadas
+- [ ] Verificador com pelo menos uma parte da verificação independente das fontes do implementador
+- [ ] Revisão com o registo de apetite e a cada mudança da fábrica
+
+:::
+
+**Artefactos & evidências.** Diagrama e modelo de ameaças da fábrica, versionados; registo das revisões; ligação do registo de apetite de cada aplicação à versão do modelo da fábrica.
+
+**Proporcionalidade L1–L3.**
+| L1 | L2 | L3 |
+|----|----|----|
+| Exigido quando a aplicação declara AP2 ou AP3; recomendado em AP1 quando há agentes A2+ no ciclo | Idem | Idem |
+
+**Integração no SDLC.**
+| Fase | Trigger | Responsável | SLA |
+|------|---------|-------------|-----|
+| Planeamento | Declaração de apetite AP2 ou AP3 | AppSec Engineer + DevOps / SRE | Antes de o apetite entrar em vigor |
+| Alteração | Agente, verificador, fonte de conhecimento ou critério novos na fábrica | AppSec Engineer | Antes de a mudança entrar em uso |
+| Revisão periódica | Revisão do registo de apetite | AppSec Engineer | Na revisão |
+
+**Ligações úteis.** [O modelo da fábrica (playbook)](./addon/metodologias-e-ferramentas#fabrica) · [Anexo de automatismos, preparação do apetite](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-preparacao) · [Um sprint com agentes (playbook)](/sbd-toe/cross-check-normativo/exemplo-playbook/exemplo-sprint-com-agentes)
+
 ---
 ## ⚖️ Aplicação proporcional por nível de risco (L1–L2–L3) {#️-aplicação-proporcional-por-nível-de-risco-l1l2l3}
 
@@ -746,6 +805,7 @@ Como **AppSec Engineer** e **Arquitetos de Software**, quero reconhecer e tratar
 | Risco aceite                     | Registo simplificado, obrigatório quando exista risco aceite | Documentado                                    | Formal, aprovado pela alçada da Política 03 §7 e com sunset definido |
 | Automação / Reutilização         | Não aplicável                            | Recomendado (ferramenta ou script)             | Recomendado (ferramenta centralizada, integração contínua; nota ao THR-006) |
 | **Análise LINDDUN (privacidade)**| Obrigatória em forma leve se houver dados pessoais (THR-003) | Obrigatória se houver dados pessoais ou contexto de privacidade (THR-003) | Obrigatória se houver dados pessoais ou contexto de privacidade (THR-003), com revisão por DPO |
+| Modelo de ameaças da fábrica (US-16) | Exigido com apetite AP2 ou AP3; recomendado em AP1 com agentes A2+ no ciclo | Idem | Idem |
 
 ---
 

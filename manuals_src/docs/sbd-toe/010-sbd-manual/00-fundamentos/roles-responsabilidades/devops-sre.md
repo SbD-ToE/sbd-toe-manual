@@ -53,6 +53,7 @@ Atualizar modelo de ameaça em alterações significativas e integrar validaçõ
 - [US-03: Atualização do modelo após alteração técnica](/sbd-toe/sbd-manual/threat-modeling/aplicacao-lifecycle#us-03---atualização-do-modelo-após-alteração-técnica) - Manter modelo atualizado
 - [US-05: Gate de controlo de consistência no CI/CD](/sbd-toe/sbd-manual/threat-modeling/aplicacao-lifecycle#us-05---gate-de-controlo-de-consistência-no-cicd) - Validações automáticas
 - [US-07: Reutilização controlada e revisão de modelos anteriores](/sbd-toe/sbd-manual/threat-modeling/aplicacao-lifecycle#us-07---reutilização-controlada-e-revisão-de-modelos-anteriores) - Ferramentas para consistência
+- [US-16: Modelo de ameaças da fábrica de software](/sbd-toe/sbd-manual/threat-modeling/aplicacao-lifecycle#us-16) - Diagrama e inventário da plataforma para o modelo de ameaças da fábrica (com AppSec Engineer)
 
 ### Cap. 04 - Arquitetura Segura {#cap-04---arquitetura-segura}
 Validar controlos de arquitetura no pipeline (topologia, IaC, policies). Implementar segregação de ambientes (dev, QA, stage, prod) com isolamento lógico e físico.

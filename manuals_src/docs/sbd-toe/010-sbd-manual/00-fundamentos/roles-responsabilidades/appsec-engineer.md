@@ -53,6 +53,7 @@ Documentar e aprovar formalmente riscos residuais identificados no threat modeli
 
 **User Stories:**
 - [US-04: Justificação formal de risco aceite](/sbd-toe/sbd-manual/threat-modeling/aplicacao-lifecycle#us-04---justificação-formal-de-risco-aceite) - Decisões transparentes
+- [US-16: Modelo de ameaças da fábrica de software](/sbd-toe/sbd-manual/threat-modeling/aplicacao-lifecycle#us-16) - Modelo de ameaças da fábrica, condição do apetite AP2/AP3 (com DevOps / SRE)
 
 ### Cap. 04 - Arquitetura Segura {#cap-04---arquitetura-segura}
 Rever designs de arquitetura para garantir conformidade com padrões de segurança estabelecidos.

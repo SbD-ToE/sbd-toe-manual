@@ -40,11 +40,11 @@ Esta política aplica-se a toda a organização e cobre exceções originadas em
 
 ## 3. Princípios fundamentais {#3-princípios-fundamentais}
 
-- **Toda a exceção é temporária** - não existe exceção permanente; toda a exceção tem data de expiração
-- **Toda a exceção é documentada** - sem registo formal, não existe exceção; existe incumprimento
-- **Toda a exceção tem owner** - alguém é explicitamente responsável pelo acompanhamento
-- **Toda a exceção tem mitigação** - quando tecnicamente viável, existe um controlo compensatório ativo durante o período de exceção
-- **A aprovação é proporcional ao risco** - a alçada de aprovação escala com o nível de criticidade e a severidade do controlo excecionado
+- **Toda a exceção é temporária:** tem sempre data de expiração
+- **Toda a exceção é documentada:** um desvio sem registo formal é tratado como incumprimento
+- **Toda a exceção tem owner:** alguém é explicitamente responsável pelo acompanhamento
+- **Toda a exceção tem mitigação:** quando tecnicamente viável, existe um controlo compensatório ativo durante o período de exceção
+- **A aprovação é proporcional ao risco:** a alçada de aprovação escala com o nível de criticidade e a severidade do controlo excecionado
 
 ---
 

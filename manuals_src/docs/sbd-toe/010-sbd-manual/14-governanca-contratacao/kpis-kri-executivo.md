@@ -14,7 +14,7 @@ tags: [kri, executivo, ciso, board, dashboard, risco, governacao]
 
 O programa SbD-ToE produz dezenas de indicadores técnicos detalhados - um por domínio, por capítulo, por tipo de controlo. Esse detalhe é necessário para as equipas operacionais, mas não é a leitura certa para a direcção ou o board.
 
-Este documento apresenta **oito indicadores de risco** que respondem às perguntas que a gestão precisa de ver respondidas: a organização sabe o que tem? as aplicações críticas estão protegidas? se algo correr mal, conseguimos detectar e reagir a tempo?
+Este documento apresenta oito indicadores de risco que respondem às perguntas que a gestão precisa de ver respondidas: a organização sabe o que tem? as aplicações críticas estão protegidas? se algo correr mal, a organização deteta e reage a tempo?
 
 Os oito indicadores são um **subconjunto curado** dos indicadores técnicos - não criam nova medição, sintetizam o que os domínios já medem.
 

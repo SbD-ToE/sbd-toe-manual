@@ -78,7 +78,7 @@ Adicionar um fornecedor de serviços de IA exige avaliação técnica (`appsec`)
 
 ## 7. Resposta a incidentes *upstream* {#7-resposta-a-incidentes-upstream}
 
-Os mesmos *runbooks* IR que usa-se para CVE em dependências aplicam-se a incidentes em supply chain AI — com adaptações por classe:
+Os *runbooks* de IR que se usam para CVE em dependências aplicam-se também a incidentes na supply chain AI, com adaptações por classe:
 
 | Classe de incidente | Exemplos | Acção mínima |
 |---|---|---|

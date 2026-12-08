@@ -869,7 +869,7 @@ Como **GRC / Gestão Executiva**, quero **acionar uma ação corretiva sempre qu
 
 ### US-19 - Formação em Uso Seguro de IA e Tooling {#us-19---formação-em-uso-seguro-de-ia-e-tooling}
 
-Ferramentas assistem; humanos decidem. A formação tem de ensinar a fronteira.  
+As ferramentas apoiam e as pessoas decidem, e a formação tem de ensinar onde passa essa fronteira.  
 
 **Contexto.** Os assistentes de código, os geradores de código e de testes, o SAST/DAST/SCA e o SOAR estão presentes em todo o ciclo de vida, e por isso a formação tem de ensinar quando se pode confiar nos seus resultados e quando é preciso validá-los. O addon/12 define os conteúdos por capítulo técnico — antipadrões (aceitar código gerado sem ler, testes que apenas "provam" a implementação, confiança cega em alertas), os limites de automação (guardrails) e o princípio de que automação não-determinística requer sempre validação. Esta história torna essa formação obrigatória e verificável.  
 

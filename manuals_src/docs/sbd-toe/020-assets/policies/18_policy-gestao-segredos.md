@@ -273,7 +273,7 @@ Quando a interacção do utilizador com o agente gera dados pessoais, aplicam-se
 - ❌ Enviar PII a fornecedor de serviços de IA fora da lista aprovada, o que constitui *shadow AI* com risco RGPD.
 - ❌ Logar *prompts* com PII sem redacção em [`OPS-012`](/sbd-toe/sbd-manual/monitorizacao-operacoes/addon/catalogo-requisitos-operacoes#ops-012), o que torna o próprio `audit trail` um repositório de dados pessoais sem base legal específica.
 - ❌ Confiar que o fornecedor de serviços de IA "não usa para treino" sem cláusula contratual, porque as declarações operacionais não substituem o art. 28.º.
-- ❌ Ignorar categorias especiais (art. 9.º RGPD) no prompt — saúde, dados biométricos para identificação inequívoca, origem racial ou étnica, etc. — ou dados de crianças (art. 8.º), que exigem condições reforçadas que muitos casos de uso de chatbots não satisfazem.
+- ❌ Ignorar categorias especiais (art. 9.º RGPD) no prompt (saúde, dados biométricos para identificação inequívoca, origem racial ou étnica, etc.) ou dados de crianças (art. 8.º), que exigem condições reforçadas que muitos casos de uso de chatbots não satisfazem.
 - ❌ Tratar a redacção como ofuscação suficiente: pela definição do RGPD, dados pseudonimizados continuam a ser dados pessoais.
 
 ### 10.9 Cruzamento com cross-check RGPD {#109-cruzamento-com-cross-check-rgpd}
@@ -284,7 +284,7 @@ Para alinhamento detalhado com o regulamento, ver o [cross-check RGPD](/sbd-toe/
 
 ## 11. Revisão e auditoria desta política {#11-revisão-e-auditoria-desta-política}
 
-Esta política deve ser **revista anualmente** ou após qualquer um dos seguintes eventos:
+Esta política deve ser revista anualmente ou após qualquer um dos seguintes eventos:
 
 - Incidente com origem em segredo exposto ou não rotacionado
 - Adoção de novo cofre de segredos ou plataforma de cloud

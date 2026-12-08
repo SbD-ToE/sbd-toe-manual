@@ -86,7 +86,7 @@ Agentes AI com capacidade de invocar tools backend (APIs, file systems, database
 
 - **Componentes AI visíveis no desenho** — devem aparecer como participantes distintos em DFDs de arquitectura, e não como bibliotecas opacas, com inputs, outputs, dependências (modelos, datasets, prompts) e trust boundaries explicitamente modeladas
 - **Cross-zone propagation** — outputs de modelos AI podem propagar-se a zonas de confiança elevada (ex: model output usado para tomar decisões automáticas em sistemas críticos); aplicar-lhes a mesma análise de propagação que se aplica a inputs externos não confiáveis
-- **Resiliência a model degradation** — design considera fallback para quando o modelo está indisponível, retorna outputs degradados, ou foi comprometido (`AML.T0031` Erode AI Model Integrity)
+- **Resiliência a model degradation** — o desenho prevê um fallback para quando o modelo está indisponível, devolve resultados degradados ou foi comprometido (`AML.T0031` Erode AI Model Integrity)
 
 > A análise de threat modeling para arquitecturas AI/ML usa MITRE ATLAS como complemento a STRIDE — ver [Cap. 03 — Metodologias AI/ML](../threat-modeling/addon/metodologias-e-ferramentas#ai-ml).
 

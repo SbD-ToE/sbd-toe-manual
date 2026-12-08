@@ -44,7 +44,7 @@ Incluir cláusulas SbD-ToE nos contratos e as cláusulas mínimas de contratos c
 
 **User Stories:**
 - [US-02: Cláusulas contratuais de segurança](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-02---cláusulas-contratuais-de-segurança) - Conformidade de fornecedores (com Procurement)
-- [US-21: Contratação de provedores de modelos AI](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-21) - Uso sustentável jurídica e tecnicamente (com GRC / Compliance e Procurement)
+- [US-21: Contratação de fornecedores de modelos AI](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-21) - Uso sustentável jurídica e tecnicamente (com GRC / Compliance e Procurement)
 
 ---
 

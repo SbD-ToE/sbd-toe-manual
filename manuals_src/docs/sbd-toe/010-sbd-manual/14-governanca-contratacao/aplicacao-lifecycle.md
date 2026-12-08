@@ -961,7 +961,7 @@ Como **Security Champion + Tech Lead**, quero **recolher feedback estruturado p�
 
 ---
 
-### US-21 - Contratação de provedores de modelos AI {#us-21}
+### US-21 - Contratação de fornecedores de modelos AI {#us-21}
 
 **Contexto.**
 A US-14 cobre reavaliação contínua de fornecedores em geral. Quando se trata de um **fornecedor de modelos AI** (Anthropic, OpenAI, Google, Mistral, Cohere, HuggingFace, providers próprios *self-hosted*), surgem cláusulas que os contratos tradicionais não cobriam: *data retention*, *training opt-out*, localização de processamento (RGPD), audit rights sobre logs de inferência, SLA de notificação de mudanças de versão, conformidade declarada com AI Act Art. 53/55 quando o fornecedor fornece GPAI. Esta US operacionaliza esses requisitos contratuais antes de o fornecedor entrar na lista aprovada (cross-link [`DEP-014`](/sbd-toe/sbd-manual/dependencias-sbom-sca/addon/catalogo-requisitos-dependencias#dep-014)).
@@ -1261,7 +1261,7 @@ A tabela seguinte consolida as práticas de rastreabilidade aplicadas em cada ca
 | Revisão periódica de acesso (contractors, internas, privilegiadas) | Contractors semestral; internas anual; privilegiadas trimestral | Contractors e privilegiadas trimestral; internas semestral | Trimestral |
 | Feedback pós-projeto | Opcional | Recomendado | Obrigatório |
 | Divulgação coordenada de vulnerabilidades | Obrigatório | Obrigatório | Obrigatório |
-| Contratação de provedores de modelos AI (US-21) | Recomendado (cláusulas próprias de IA); cláusulas universais da US-02 obrigatórias | Cláusulas detalhadas; audit rights recomendados | Cláusulas detalhadas + audit rights operacionais + AI Act quando GPAI; revisão Legal |
+| Contratação de fornecedores de modelos AI (US-21) | Recomendado (cláusulas próprias de IA); cláusulas universais da US-02 obrigatórias | Cláusulas detalhadas; audit rights recomendados | Cláusulas detalhadas + audit rights operacionais + AI Act quando GPAI; revisão Legal |
 | Aprovação e auditoria das políticas organizacionais (US-22) | Políticas obrigatórias aprovadas; auditoria informal anual | Conjunto completo aprovado; auditoria formal anual | Conjunto completo; auditoria formal ≤ anual + revisão por mudança organizacional |
 
 ---

@@ -122,7 +122,7 @@ Estes ficheiros decidem o que o assistente sabe, que ferramentas pode invocar e 
 
 ## 🧱 *Structured outputs* — validação do que o modelo devolve {#structured-outputs}
 
-Quando o output do modelo alimenta lógica aplicacional — *tool call* com argumentos, registo numa BD, decisão automatizada — o seu *formato* importa tanto como o seu *conteúdo*. Muitos fornecedores de modelos oferecem mecanismos nativos para obrigar o modelo a devolver output que adere a um *schema* declarado (por exemplo, invocação de ferramentas com *schema*, *structured outputs* ou geração restringida). Adopta-se estes mecanismos sempre que viável e, em qualquer caso, validamos o output no servidor antes de o consumir.
+Quando o output do modelo alimenta lógica aplicacional — *tool call* com argumentos, registo numa BD, decisão automatizada — o seu *formato* importa tanto como o seu *conteúdo*. Muitos fornecedores de modelos oferecem mecanismos nativos para obrigar o modelo a devolver output que adere a um *schema* declarado (por exemplo, invocação de ferramentas com *schema*, *structured outputs* ou geração restringida). Estes mecanismos devem ser adotados sempre que viável e, em qualquer caso, o output é validado no servidor antes de ser consumido.
 
 ### 🧭 Princípios {#-princípios-1}
 

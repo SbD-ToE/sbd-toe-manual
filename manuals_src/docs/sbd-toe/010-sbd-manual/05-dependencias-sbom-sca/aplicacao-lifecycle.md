@@ -785,7 +785,7 @@ Como **AppSec / DevOps**, quero que cada *release* do sistema gere um **AI BOM e
 - 🔗 [Política 39 — AI BOM e Supply Chain](/sbd-toe/assets/policies/policy-ai-bom-supply-chain)
 - 🔗 [Política 10 — Dependências (anexo fornecedores AI)](/sbd-toe/assets/policies/policy-dependencias)
 - 🔗 [Política 11 — SBOM (anexo AI BOM)](/sbd-toe/assets/policies/policy-sbom)
-- 🔗 [Cap. 14 — Contratação de provedores de modelos AI (14-US-21)](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-21)
+- 🔗 [Cap. 14 — Contratação de fornecedores de modelos AI (14-US-21)](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-21)
 - 🔗 [Cross-check AI Act](/sbd-toe/cross-check-normativo/ai-act/intro)
 
 ---

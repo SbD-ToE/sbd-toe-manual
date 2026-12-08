@@ -403,7 +403,7 @@ Como **Developer/Gestão Executiva**, quero **manter versionamento semântico co
 **Critérios de aceitação (BDD).**  
 - **Dado** uma *release* nova  
   **Quando** é criada uma *tag* de versão  
-  **Então** a versão segue semântico (MAJOR.MINOR.PATCH) e referencia o *commit* exato
+  **Então** a versão segue o versionamento semântico (MAJOR.MINOR.PATCH) e referencia o *commit* exato
 
 - **Dado** a publicação da *release*  
   **Quando** o *changelog* é atualizado  

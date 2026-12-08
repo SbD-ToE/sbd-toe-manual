@@ -42,7 +42,7 @@ Executar a validação de fornecedores antes do onboarding, incluir cláusulas S
 - [US-02: Cláusulas contratuais de segurança](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-02---cláusulas-contratuais-de-segurança) - Conformidade de fornecedores (com Jurídico)
 - [US-06: Execução de fluxo formal de validação de fornecedores](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-06---execução-de-fluxo-formal-de-validação-de-fornecedores) - Requisitos mínimos antes do onboarding
 - [US-14: Reavaliação contínua e rotação de fornecedores pós-onboarding](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-14---reavaliação-contínua-e-rotação-de-fornecedores-pós-onboarding) - Reaprovação periódica (com AppSec Engineer)
-- [US-21: Contratação de provedores de modelos AI](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-21) - Cláusulas mínimas para provedores AI (com GRC / Compliance e Jurídico)
+- [US-21: Contratação de fornecedores de modelos AI](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-21) - Cláusulas mínimas para provedores AI (com GRC / Compliance e Jurídico)
 - [US-24: Dependências criptográficas de fornecedores e serviços externos](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-24) - Dono e interface de cada dependência externa; CBOM ou declaração criptográfica do fornecedor em L3
 
 ---

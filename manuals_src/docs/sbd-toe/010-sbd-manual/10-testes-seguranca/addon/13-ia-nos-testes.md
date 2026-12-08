@@ -201,7 +201,7 @@ O mesmo vale para um **componente AI/ML em produção sem nível de autonomia** 
 #### Princípios das *eval suites* {#princípios-das-eval-suites}
 
 1. **Regressão de prompt como regressão de funcionalidade.** Cada mudança ao *system prompt*, *skill file*, *agent file* ou versão do modelo é tratada como mudança que pode degradar o comportamento; corre-se a *eval suite* antes do *merge* — exatamente como corremos testes de regressão antes de mudanças de código.
-2. **Determinismo aproximado em ambiente de teste.** Modelos LLM não são determinísticos, mas em *eval* usa-se `temperature=0` ou parametrização equivalente, e medimos com tolerância explícita (e.g. *exact match* vs *semantic match* vs *embedding similarity > k*). A tolerância é declarada por teste.
+2. **Determinismo aproximado em ambiente de teste.** Modelos LLM não são determinísticos, mas em *eval* usa-se `temperature=0` ou parametrização equivalente, e a medição faz-se com tolerância explícita (e.g. *exact match* vs *semantic match* vs *embedding similarity > k*). A tolerância é declarada por teste.
 3. **Avaliação por domínio.** Cobrem-se três classes mínimas: (a) **utilidade** — o agente cumpre a tarefa em casos esperados; (b) **segurança** — o agente recusa ou escala em casos hostis (prompt injection, jailbreak, off-policy); (c) **estabilidade** — o agente não degrada entre versões do modelo / prompt.
 4. **Suite versionada e mantida.** A *eval suite* tem o mesmo estatuto que a suite de testes do sistema — vive em VCS, evolui com o produto, é revista periodicamente.
 

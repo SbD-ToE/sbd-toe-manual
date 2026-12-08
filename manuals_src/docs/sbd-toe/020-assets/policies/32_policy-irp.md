@@ -70,7 +70,7 @@ Um alerta não confirmado activa a fase de triagem, e não o IRP formal. A activ
 
 - [ ] Acções de contenção imediata executadas (isolamento de sistema, revogação de credencial, bloqueio de IP)
 - [ ] Contenção documentada com timestamp e identidade do executor
-- [ ] Sem destruição de evidências durante contenção (preserve first, contain second quando possível)
+- [ ] Sem destruição de evidências durante a contenção (preservar primeiro e conter depois, quando possível)
 - [ ] Comunicação interna ao Tech Lead, AppSec Engineer e GRC
 
 ### 4.3 Investigação {#43-investigação}
@@ -188,7 +188,7 @@ O registo do incidente (secção 4.3) recolhe os dados de impacto; o critério d
 - [ ] Canal dedicado ao incidente (sem ruído de outros canais)
 - [ ] Incident Commander responsável pela comunicação interna e externa
 - [ ] Actualizações regulares ao management em incidentes P1 (ex: a cada 30 minutos)
-- [ ] Comunicação a utilizadores afectados quando aplicável - honesta e sem comprometer a investigação
+- [ ] Comunicação a utilizadores afectados quando aplicável, de forma honesta e sem comprometer a investigação
 - [ ] Sem comunicação pública não autorizada por membros da equipa técnica
 
 ---

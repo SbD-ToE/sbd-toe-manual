@@ -185,7 +185,7 @@ A avaliação de maturidade e os KPIs operacionais são perspectivas complementa
 
 ## 10. Revisão e auditoria desta política {#10-revisão-e-auditoria-desta-política}
 
-Esta política deve ser **revista anualmente** ou após qualquer um dos seguintes eventos:
+Esta política deve ser revista anualmente ou após qualquer um dos seguintes eventos:
 
 - Alteração significativa do programa de segurança que torne os KPIs actuais inadequados
 - Resultado de avaliação de maturidade que identifique lacunas nos KPIs definidos

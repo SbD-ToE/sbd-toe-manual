@@ -136,7 +136,7 @@ Situações de incidente activo em produção podem requerer uma release de corr
 
 ## 9. Revisão e auditoria desta política {#9-revisão-e-auditoria-desta-política}
 
-Esta política deve ser **revista anualmente** ou após qualquer um dos seguintes eventos:
+Esta política deve ser revista anualmente ou após qualquer um dos seguintes eventos:
 
 - Incidente com origem em release aprovada com risco residual não documentado
 - Alteração das alçadas de governance da organização

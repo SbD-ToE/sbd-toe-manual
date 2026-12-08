@@ -191,7 +191,7 @@ Há também uma razão de eficiência: em muitos casos, aplicar certas práticas
 → Evita a discussão, biblioteca a biblioteca, sobre se cada uma é crítica.
 
 **Logging e monitorização por defeito**  
-→ Ativar collectors em todos os serviços facilita auditorias.  
+→ A partir de L2, ativar collectors em todos os serviços facilita auditorias.  
 → Dá a base para detectar incidentes; a rapidez da detecção depende da monitorização e da resposta.
 
 **Templates contratuais mínimos**  
@@ -211,7 +211,7 @@ Para cada aplicação, validar:
 - [ ] **Coding guidelines** distribuídas à equipa
 - [ ] **CI/CD gates** implementados (SAST, deps, secrets)
 - [ ] **Logging mínimo** implementado, estruturado e persistido fora da instância (centralizado a partir de L2)
-- [ ] **Monitorização essencial** ativa (alertas críticos; deteção de anomalias a partir de L2)
+- [ ] **Monitorização essencial** ativa a partir de L2 (alertas críticos e deteção de anomalias; `OPS-005`, `LOG-007`)
 - [ ] **Formação de segurança** completada por todos
 - [ ] **Cláusulas contratuais** em vigor com os fornecedores
 

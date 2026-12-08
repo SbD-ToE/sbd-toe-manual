@@ -25,7 +25,7 @@ Ajudam a operacionalizar a exigência de governação executiva sobre segurança
 ## Enquadramento Regulatório {#enquadramento-regulatório}
 
 Operacionaliza:
-- **NIS2** e DORA: Implementação de governação executiva sobre práticas de segurança
+- **NIS2** e **DORA**: Implementação de governação executiva sobre práticas de segurança
 - Traduz políticas organizacionais em ações concretas no sprint
 
 ---

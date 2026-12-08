@@ -25,7 +25,7 @@ Facilitam a criação de uma cultura de segurança - elemento previsto tanto em 
 ## Enquadramento Regulatório {#enquadramento-regulatório}
 
 Apoiam a criação de cultura de segurança exigida em:
-- **NIS2** e DORA: Awareness e capacitação técnica contínua
+- **NIS2** e **DORA**: Awareness e capacitação técnica contínua
 
 ---
 

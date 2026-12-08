@@ -8,14 +8,9 @@ tags: [formacao, manual, por capitulo, sbdtoe, referencia cruzada]
 
 # Manual de Formação por Capítulo do SbD-ToE
 
-## 🌟 Objetivo {#-objetivo}
+## Objetivo {#-objetivo}
 
-Organizar os conteúdos formativos sugeridos pelo manual SbD-ToE por **perfil funcional técnico**.  
-Este documento serve de base para:
-
-- Construção de **trilhos práticos por função**
-- **Onboarding técnico estruturado**
-- Planos de **retenção e rotação de conhecimento**
+Esta página organiza os conteúdos formativos sugeridos pelo Manual por perfil funcional técnico, como base para trilhos práticos por função, para um onboarding técnico estruturado e para planos de retenção e rotação de conhecimento.
 
 > 📌 Alinhado com o Capítulo 01 - Classificação da Criticidade Aplicacional, a aplicação proporcional por nível de risco deve modular a profundidade dos conteúdos.
 
@@ -23,7 +18,7 @@ Este documento serve de base para:
 
 ## 🧬 Conteúdos sugeridos por função {#-conteúdos-sugeridos-por-função}
 
-### 👤 Dev (Desenvolvedores) {#-dev-desenvolvedores}
+### 👤 Dev (developers) {#-dev-desenvolvedores}
 
 | Tópico                                    | Formato recomendado                   |
 |-------------------------------------------|----------------------------------------|
@@ -117,8 +112,3 @@ Este documento serve de base para:
 | `01-catalogo-formativo.md`         | Mapeamento por capítulo e formato      |
 | `03-programa-champions.md`         | Multiplicadores na disseminação        |
 | `90-indicadores-metricas.md`       | KPIs por perfil e por conteúdo         |
-
----
-
-> 🎯 A formação por perfil é a base prática da aplicação proporcional do SbD-ToE.  
-> A sua eficácia depende da **relevância contextual, repetição prática e validação por pares**.

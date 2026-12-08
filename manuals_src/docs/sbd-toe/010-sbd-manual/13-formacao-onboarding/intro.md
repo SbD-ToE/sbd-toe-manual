@@ -21,11 +21,9 @@ Sem estes elementos, a segurança por design torna-se pontual e dependente de in
 
 # Formação e Capacitação
 
-A **formação em segurança** é o elo que transforma prescrições técnicas em prática operacional, por exemplo:  
-- **Cap. 12 - Monitorização & Operações** garante visibilidade em runtime, mas depende de equipas treinadas para interpretar alertas e reagir.  
-- **Cap. 14 - Governança & Contratação** define compromissos organizacionais, mas só é eficaz se as equipas tiverem o conhecimento para os cumprir.  
+A formação em segurança é o que leva as prescrições técnicas à prática operacional. O Cap. 12 (Monitorização & Operações), por exemplo, dá visibilidade em runtime, mas depende de equipas formadas para interpretar os alertas e reagir; o Cap. 14 (Governança & Contratação) define compromissos organizacionais que só se cumprem se as equipas tiverem o conhecimento necessário.  
 
-Para assegurar que a "segurança se vive e respira" e é parte do DNA da organização, é essencial cultivar esse corpo. Este capitulo define como a Segurança passa a ser algo intrínseco à organização através de:
+Este capítulo define como a segurança se torna parte do trabalho corrente da organização, através de:
 
 - Programas de onboarding para novos elementos.  
 - Formação contínua para Dev, QA, DevOps, AppSec, Gestão.  
@@ -34,15 +32,9 @@ Para assegurar que a "segurança se vive e respira" e é parte do DNA da organiz
 - KPIs de eficácia formativa.  
 - Integração em backlog e planos individuais de desenvolvimento.  
 
-👉 A excecionalidade deste capítulo é que coloca as **pessoas** como vetor de resiliência: uma organização pode ter pipelines seguros e requisitos definidos, mas se os engenheiros, testers, DevOps ou gestores não tiverem formação, a segurança, na prática. degrada-se.
+Este capítulo trata as pessoas como fator de resiliência: uma organização pode ter pipelines seguros e requisitos definidos e, ainda assim, ver a segurança degradar-se na prática se os engenheiros, testers, DevOps ou gestores não tiverem formação.
 
-A utilização extensiva de ferramentas automatizadas ao longo do ciclo de vida
-não reduz a necessidade de compreensão humana dos processos,
-dos seus limites e das responsabilidades associadas.
-
-A formação definida neste capítulo assegura que todas as partes envolvidas
-compreendem o funcionamento real do modelo operativo adotado,
-independentemente do grau de automação existente.
+O uso extensivo de ferramentas automatizadas ao longo do ciclo de vida não dispensa a compreensão humana dos processos, dos seus limites e das responsabilidades associadas. A formação definida neste capítulo assegura que todas as partes envolvidas compreendem o funcionamento real do modelo operativo adotado, qualquer que seja o grau de automação.
 
 ---
 
@@ -77,7 +69,7 @@ A capacitação deve estar presente em todo o ciclo:
 - **Operações:** simulações de incidentes para treino de resposta.  
 - **Auditoria:** recolha de métricas de eficácia (KPIs, auditorias internas).  
 
-👉 Assim, a formação deixa de ser “extra” e passa a ser **parte intrínseca do SDLC**.
+Assim, a formação fica integrada no SDLC.
 
 ---
 
@@ -90,15 +82,9 @@ A capacitação deve estar presente em todo o ciclo:
 
 ---
 
-## 🏁 Conclusão {#-conclusão}
+## Conclusão {#-conclusão}
 
-A formação é o que **transforma processos em cultura**.  
-- Sem onboarding seguro, a organização acumula falhas básicas.  
-- Sem formação contínua, as práticas ficam obsoletas.  
-- Sem champions, as equipas ficam órfãs de liderança em segurança.  
-- Sem métricas, não há melhoria contínua.  
-
-👉 Por isso, este capítulo é considerado **organizacional**: é nele que se garante que o SbD-ToE não é apenas documentação, mas prática viva.
+Cada componente do capítulo cobre uma falha concreta: o onboarding seguro evita que a organização acumule falhas básicas, a formação contínua mantém as práticas atualizadas, os champions dão às equipas uma referência de segurança próxima e as métricas permitem demonstrar a melhoria. Por isso, este capítulo é considerado organizacional: é aqui que as práticas do SbD-ToE passam do documento para o trabalho das equipas.
 
 ---
 

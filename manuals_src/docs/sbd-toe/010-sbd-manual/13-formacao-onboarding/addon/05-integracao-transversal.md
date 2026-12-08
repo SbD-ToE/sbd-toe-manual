@@ -8,23 +8,20 @@ tags: [formacao, integracao, capitulos, cultura, aprendizagem continua]
 
 # Integração Transversal com os Capítulos Técnicos
 
-## 🌟 Objetivo {#-objetivo}
+## Objetivo {#-objetivo}
 
-Descrever como a **formação contínua e aplicada** pode ser integrada nas atividades práticas de cada capítulo técnico do manual SbD-ToE.  
-O objetivo é garantir que a aprendizagem **não é paralela à execução real**, mas sim incorporada nos rituais, decisões e processos do ciclo de desenvolvimento.
+Esta página descreve como integrar a formação contínua e aplicada nas atividades práticas de cada capítulo técnico do Manual, para que a aprendizagem aconteça dentro dos rituais, das decisões e dos processos do ciclo de desenvolvimento, e não ao lado deles. A formação mantém-se quando é ativa, rotativa, prática e visível.
 
-> A formação torna-se sustentável quando é **ativa, rotativa, prática e visível**.
-
-> A integração da formação com outros domínios do SbD-ToE não pressupõe delegação de responsabilidade a mecanismos automatizados, mas sim capacitação para a sua utilização correta e consciente.
+> Integrar a formação nos outros domínios do SbD-ToE serve para capacitar as pessoas a usar corretamente os mecanismos automatizados; a responsabilidade continua a ser delas.
 
 ---
 
 ## 🧬 Princípios da aprendizagem transversal {#-princípios-da-aprendizagem-transversal}
 
-- Cada prática de segurança deve ser **ensinável e replicável**
-- O conhecimento deve circular através de **rotação de papéis e liderança**
-- A aprendizagem deve estar **ligada a rituais reais** (ex: sprint, release, incidente)
-- A retenção deve ser medida com base na **aplicação prática**
+- Cada prática de segurança deve poder ser ensinada e replicada.
+- O conhecimento deve circular através da rotação de papéis e de liderança.
+- A aprendizagem deve estar ligada a rituais reais (ex: sprint, release, incidente).
+- A retenção deve ser medida pela aplicação prática.
 
 ---
 
@@ -32,9 +29,9 @@ O objetivo é garantir que a aprendizagem **não é paralela à execução real*
 
 ### 1. Classificação da Criticidade Aplicacional {#1-gestão-de-risco}
 
-- **Workshops periódicos** com equipas sobre classificação e impacto
+- Workshops periódicos com as equipas sobre classificação e impacto
 - Sessões de partilha entre equipas sobre decisões de risco (ex: exceções, racional)
-- **Formação prática** com exercícios de mapeamento de risco por aplicação
+- Formação prática com exercícios de mapeamento de risco por aplicação
 
 ---
 
@@ -48,7 +45,7 @@ O objetivo é garantir que a aprendizagem **não é paralela à execução real*
 
 ### 3. Threat Modeling {#3-threat-modeling}
 
-- **Rotação de liderança** entre devs, QA e Champions
+- Rotação da liderança das sessões entre devs, QA e Champions
 - Sessões práticas com base em features reais
 - Revisão de modelos antigos após bugs ou incidentes
 
@@ -65,7 +62,7 @@ O objetivo é garantir que a aprendizagem **não é paralela à execução real*
 ### 5. Controlo de Dependências {#5-controlo-de-dependências}
 
 - Labs com cenários reais de dependências vulneráveis
-- **PR Clinics** com foco em SBOM, SCA, lockfiles e pinning
+- PR Clinics com foco em SBOM, SCA, lockfiles e pinning
 - Rotação na responsabilidade de triagem e decisão de updates
 
 ---
@@ -94,7 +91,7 @@ O objetivo é garantir que a aprendizagem **não é paralela à execução real*
 
 ---
 
-### 9. *containers* e Imagens {#9-containers-e-imagens}
+### 9. Containers e Imagens {#9-containers-e-imagens}
 
 - Oficinas de hardening de Dockerfiles reais
 - Análise rotativa de vulnerabilidades com ferramentas como Trivy
@@ -144,11 +141,11 @@ O objetivo é garantir que a aprendizagem **não é paralela à execução real*
 
 ## ✅ Boas práticas {#-boas-práticas}
 
-- Planear **1 ação de aprendizagem por sprint ou release**
-- Promover **rotatividade e co-liderança** entre funções
-- Usar **materiais leves e reutilizáveis** (ex: 1 slide, ficheiro draw.io, PR comentado)
-- Ligar a formação a **eventos reais** (bugs, incidentes, releases)
-- Registar ações em **backlog ou repositório interno**
+- Planear uma ação de aprendizagem por sprint ou release
+- Promover a rotatividade e a co-liderança entre funções
+- Usar materiais leves e reutilizáveis (ex: 1 slide, ficheiro draw.io, PR comentado)
+- Ligar a formação a eventos reais (bugs, incidentes, releases)
+- Registar as ações em backlog ou num repositório interno
 
 ---
 
@@ -162,8 +159,4 @@ O objetivo é garantir que a aprendizagem **não é paralela à execução real*
 | [Aplicação no ciclo de vida](/sbd-toe/sbd-manual/formacao-onboarding/aplicacao-lifecycle) | Aplicação prática no ciclo de vida de desenvolvimento |
 | [Indicadores e Métricas de Formação em Segurança](/sbd-toe/sbd-manual/formacao-onboarding/addon/indicadores-metricas) | Medição da eficácia das ações formativas integradas |
 
----
 
-> 📚 A formação contínua **não é paralela ao trabalho - é parte do trabalho bem feito**.  
->  
-> O manual SbD-ToE funciona como uma **fonte estruturada de formação viva, prática e adaptável**, cobrindo todo o ciclo de desenvolvimento.

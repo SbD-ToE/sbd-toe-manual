@@ -52,4 +52,4 @@ Este checklist permite verificar se o processo de onboarding de um colaborador (
 
 ---
 
-> 🔐 O acesso a sistemas críticos deve ser **condicionado à verificação formal deste checklist**, garantindo que todos os colaboradores foram adequadamente formados e preparados.
+> O acesso a sistemas críticos deve ser condicionado à verificação formal deste checklist.

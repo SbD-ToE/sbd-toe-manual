@@ -75,4 +75,4 @@ Este questionário destina-se a validar se os terceiros (fornecedores, contracto
 - Recomenda-se manter o registo por projeto ou contrato, com data e responsável interno
 - A formação pode ser repetida em caso de falha ou após renovação contratual
 
-> 💡 Este quiz faz parte integrante do processo formal de onboarding de terceiros. Pode ser ajustado por função ou nível de acesso, mantendo sempre os princípios base de validação.
+> Este quiz faz parte do processo formal de onboarding de terceiros e pode ser ajustado por função ou nível de acesso, mantendo os princípios base de validação.

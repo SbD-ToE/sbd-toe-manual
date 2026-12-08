@@ -13,7 +13,7 @@ sidebar_position: 20
 Este checklist aplica-se a todos os **colaboradores técnicos, internos ou externos**, com impacto direto no desenvolvimento, operação ou manutenção de software.
 Permite avaliar de forma **binária, objetiva e rastreável** a adoção prática das prescrições do **Capítulo 13 - Formação e Onboarding Seguro** (`TRN-001` a `TRN-009`).
 
-> 🛠️ Este mecanismo de controlo é essencial para validar a **formação proporcional ao risco**, a **validação técnica antes de permissões**, a **gestão de terceiros** e a **existência de cultura ativa de segurança**.
+> 🛠️ Este checklist verifica a formação proporcional ao risco, a validação técnica antes da atribuição de permissões, a gestão de terceiros e a existência de práticas ativas de segurança nas equipas.
 
 ---
 
@@ -55,5 +55,3 @@ Permite avaliar de forma **binária, objetiva e rastreável** a adoção prátic
 - Este checklist permite declarar **conformidade com as práticas do Capítulo 13** de forma auditável e mensurável.
 - O número de respostas afirmativas pode ser utilizado como **indicador de maturidade da organização** em segurança baseada em capacitação.
 - Os dados gerados devem ser incluídos em **planos de melhoria contínua, auditorias de ciclo de vida e objetivos de qualidade técnica**.
-
-> 📌 Este mecanismo assegura que **a formação é aplicada, validada e rastreada**, sendo uma componente estruturante da segurança organizacional no modelo SbD-ToE.

@@ -40,7 +40,7 @@ genia: us-format-normalization
 ## 📖 User Stories normalizadas {#-user-stories-normalizadas}
 
 ### US-01 - Onboarding seguro obrigatório {#us-01---onboarding-seguro-obrigatório}
-**Contexto.** Novos elementos sem formação introduzem riscos básicos.  
+**Contexto.** Quem começa a trabalhar sem formação em segurança tende a repetir erros básicos que o onboarding previne.  
 
 :::userstory
 **História.**   
@@ -86,7 +86,7 @@ Como **RH / PeopleOps**, quero **garantir formação obrigatória de onboarding 
 ---
 
 ### US-02 - Formação contínua por perfil {#us-02---formação-contínua-por-perfil}
-**Contexto.** Sem atualização contínua, práticas ficam obsoletas.  
+**Contexto.** As práticas de segurança mudam com as ameaças e as tecnologias, e a formação que não é atualizada deixa de as refletir.  
 
 :::userstory
 **História.**   
@@ -130,7 +130,7 @@ Como **AppSec Engineer**, quero **fornecer formação contínua por perfil (Dev,
 ---
 
 ### US-03 - Programa de Security Champions {#us-03---programa-de-security-champions}
-**Contexto.** Sem champions, equipas carecem de liderança interna.  
+**Contexto.** Os Security Champions dão a cada equipa uma referência interna de segurança, próxima do trabalho do dia-a-dia.  
 
 :::userstory
 **História.**   
@@ -214,7 +214,7 @@ Como **QA**, quero **realizar exercícios práticos (labs, CTFs, simulações)**
 ---
 
 ### US-05 - Medição de eficácia da formação {#us-05---medição-de-eficácia-da-formação}
-**Contexto.** Sem medir eficácia, não há melhoria contínua.  
+**Contexto.** A eficácia da formação só se demonstra medindo-a, com indicadores definidos e recolhidos de forma regular.  
 
 :::userstory
 **História.**   
@@ -251,7 +251,7 @@ Como **GRC / Compliance**, quero **medir KPIs de capacitação (taxa de conclus�
 ---
 
 ### US-06 - Code Clinics Estruturadas e Recorrentes {#us-06---code-clinics-estruturadas-e-recorrentes}
-**Contexto.** Code clinics são sessões regulares de revisão pública de código real, educando sobre padrões seguros. Sem estrutura, tornam-se ad-hoc e perdem impacto.
+**Contexto.** Code clinics são sessões regulares de revisão pública de código real, educando sobre padrões seguros. Sem uma estrutura definida, ficam esporádicas e o seu efeito perde-se.
 
 :::userstory
 **História.**  
@@ -448,7 +448,7 @@ Como **AppSec Engineer / GRC**, quero **manter e atualizar trilhos formativos po
 ### US-10 - Trilhos Formativos Proporcionais por Risco (L1–L3) {#us-10---trilhos-formativos-proporcionais-por-risco-l1l3}
 
 **Contexto.**  
-Trilhos formativos precisam de ser explicitamente proporcionais ao risco da aplicação. Embora US-02 mencione "por perfil", falta clareza sobre a aplicação L1–L3 e sua integração com matriz de classificação de risco do cap 01.
+Os trilhos formativos devem ser proporcionais ao risco da aplicação, além de ajustados ao perfil (US-02): a profundidade de cada trilho segue o nível L1–L3 atribuído pela classificação do Cap. 01.
 
 :::userstory
 **História.**  
@@ -547,7 +547,7 @@ Como **RH / GRC**, quero **validar formalmente o onboarding de cada colaborador*
 ---
 
 ### US-12 - Validação de Conhecimento via Quizzes Estruturados {#us-12---validação-de-conhecimento-via-quizzes-estruturados}
-**Contexto.** Formação sem validação de retenção de conhecimento é ineficaz. Quizzes estruturados garantem compreensão real e funcionam como rastreabilidade objetiva.
+**Contexto.** Sem validar a retenção do conhecimento, não se sabe se a formação produziu efeito. Os quizzes estruturados verificam a compreensão e deixam um registo objetivo.
 
 :::userstory
 **História.**  
@@ -781,7 +781,7 @@ Como **AppSec Engineer / RH**, quero **definir e executar um caminho de remedia�
 
 O onboarding de um terceiro só fica completo quando a responsabilidade está formalmente aceite e registada.  
 
-**Contexto.** `TRN-007` exige que o onboarding de terceiros e contratados seja equivalente ao dos internos, com o mesmo processo de validação e registo, e que o termo de responsabilidade e confidencialidade exista em todos os níveis; os campos do registo (nome, entidade, data, validador) são os que esta história propõe. A formação por si só não vincula: sem aceitação explícita das obrigações de segurança e sem registo auditável, falta a evidência de que o terceiro assumiu o compromisso proporcional ao seu perfil de acesso. Este termo é a peça que torna o onboarding de terceiros equivalente — e não apenas semelhante — ao dos internos.  
+**Contexto.** `TRN-007` exige que o onboarding de terceiros e contratados seja equivalente ao dos internos, com o mesmo processo de validação e registo, e que o termo de responsabilidade e confidencialidade exista em todos os níveis; os campos do registo (nome, entidade, data, validador) são os que esta história propõe. A formação por si só não vincula: sem aceitação explícita das obrigações de segurança e sem registo auditável, falta a evidência de que o terceiro assumiu o compromisso proporcional ao seu perfil de acesso. Este termo é o que torna o onboarding de terceiros equivalente ao dos internos.  
 
 :::userstory
 **História.**   
@@ -871,7 +871,7 @@ Como **GRC / Gestão Executiva**, quero **acionar uma ação corretiva sempre qu
 
 Ferramentas assistem; humanos decidem. A formação tem de ensinar a fronteira.  
 
-**Contexto.** Com a adoção pervasiva de code assistants, geradores de código/testes, SAST/DAST/SCA e SOAR, é crítico que a formação cubra **quando confiar vs. quando validar** os outputs. O addon/12 define os conteúdos por capítulo técnico — antipadrões (aceitar código gerado sem ler, testes que apenas "provam" a implementação, confiança cega em alertas), os limites de automação (guardrails) e o princípio de que automação não-determinística requer sempre validação. Falta uma US que torne esta formação obrigatória e verificável.  
+**Contexto.** Os assistentes de código, os geradores de código e de testes, o SAST/DAST/SCA e o SOAR estão presentes em todo o ciclo de vida, e por isso a formação tem de ensinar quando se pode confiar nos seus resultados e quando é preciso validá-los. O addon/12 define os conteúdos por capítulo técnico — antipadrões (aceitar código gerado sem ler, testes que apenas "provam" a implementação, confiança cega em alertas), os limites de automação (guardrails) e o princípio de que automação não-determinística requer sempre validação. Esta história torna essa formação obrigatória e verificável.  
 
 :::userstory
 **História.**   
@@ -969,13 +969,13 @@ Como **DevOps / AppSec Engineer**, quero **provisionar e operar um sandbox isola
 | Registos de champions | Reuniões + feedback |
 | Logs de exercícios | Resultados e métricas |
 | Relatórios GRC | KPIs e eficácia |
-| **Repositório de PRs exemplares** | **Code clinics registadas** |
-| **Diagramas de threat modeling** | **Atas e matriz de riscos** |
-| **Cenários e logs de simulações** | **Relatórios de debrief e playbooks** |
-| **Documento de trilhos com changelog** | **Survey de Champions + feedback** |
-| **Checklist de onboarding validado** | **Registos formais por colaborador** |
-| **Registos de quizzes** | **Pontuações, datas e validadores** |
-| **Certificados de terceiros** | **Registos GRC de conformidade contratual** |
+| Repositório de PRs exemplares | Code clinics registadas |
+| Diagramas de threat modeling | Atas e matriz de riscos |
+| Cenários e logs de simulações | Relatórios de debrief e playbooks |
+| Documento de trilhos com changelog | Survey de Champions + feedback |
+| Checklist de onboarding validado | Registos formais por colaborador |
+| Registos de quizzes | Pontuações, datas e validadores |
+| Certificados de terceiros | Registos GRC de conformidade contratual |
 
 ---
 
@@ -1006,18 +1006,9 @@ Como **DevOps / AppSec Engineer**, quero **provisionar e operar um sandbox isola
 
 ---
 
-## 🏁 Recomendações finais {#-recomendações-finais}
+## Recomendações finais {#-recomendações-finais}
 
-- **Onboarding é crítico**: sem formação inicial, erros básicos propagam-se.  
-- **Validação formal via checklist** garante que todos os passos mínimos são cumpridos.  
-- **Quizzes estruturados** validam retenção de conhecimento de forma auditável.  
-- **Formação contínua** mantém práticas atualizadas.  
-- **Champions** criam cultura de segurança dentro das equipas.  
-- **Exercícios práticos** aumentam retenção e prontidão.  
-- **Code Clinics estruturadas** garantem aprendizagem visível e replicável.  
-- **Threat Modeling peer-led** distribui conhecimento de análise de risco.  
-- **Simulações de incidentes** treinam resposta sob pressão e validam processos.  
-- **Manutenção periódica de trilhos** garante relevância contínua da formação.  
-- **Trilhos proporcionais por risco** garantem adequação de formação a contexto.  
-- **Formação de terceiros** reduz risco de falhas por falta de conhecimento e cumpre obrigações regulatórias.  
-- **Medição de KPIs** garante melhoria contínua e ligação a objetivos organizacionais.
+- O onboarding com validação formal (checklist e quiz) é a primeira barreira contra erros básicos e deixa evidência auditável.  
+- A formação contínua, os trilhos proporcionais ao risco e a sua manutenção periódica mantêm as práticas atualizadas.  
+- Os champions, as code clinics, o threat modeling conduzido pelos pares e as simulações de incidentes levam a formação ao trabalho real das equipas.  
+- Os terceiros com acesso técnico recebem formação mínima, e os KPIs de formação ligam o programa aos objetivos da organização.

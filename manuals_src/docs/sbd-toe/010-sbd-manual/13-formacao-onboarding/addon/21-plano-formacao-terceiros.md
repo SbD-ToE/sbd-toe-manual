@@ -14,14 +14,14 @@ Este documento define os **conteúdos mínimos obrigatórios** de capacitação 
 
 ## 🎯 Objetivo {#-objetivo}
 
-- Assegurar que **terceiros cumprem os mesmos critérios mínimos** de segurança que os colaboradores internos
-- **Garantir validação formal do conhecimento aplicado**
-- **Reduzir o risco** de erro, exposição ou acesso indevido por desconhecimento
-- **Padronizar a exigência formativa** em processos contratuais e operacionais
+- Assegurar que os terceiros cumprem os mesmos critérios mínimos de segurança que os colaboradores internos
+- Garantir a validação formal do conhecimento aplicado
+- Reduzir o risco de erro, exposição ou acesso indevido por desconhecimento
+- Padronizar a exigência formativa nos processos contratuais e operacionais
 
 ---
 
-## 🧭 âmbito de aplicação {#-âmbito-de-aplicação}
+## 🧭 Âmbito de aplicação {#-âmbito-de-aplicação}
 
 Este modelo aplica-se a:
 
@@ -88,7 +88,4 @@ Em L2 e L3, todos os terceiros com acesso técnico devem cumprir os quatro ponto
 
 ---
 
-> 📌 A inclusão de terceiros exige o mesmo rigor aplicado à equipa interna:  
-> **formação, validação, rastreabilidade, responsabilização.**
->
-> Este modelo reduz riscos de supply chain e reforça a capacidade de governação da organização.
+> A inclusão de terceiros exige o mesmo rigor aplicado à equipa interna: formação, validação, rastreabilidade e responsabilização.

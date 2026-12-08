@@ -5,7 +5,7 @@ title: Policies
 
 # Políticas Organizacionais - Formação e Onboarding Seguro
 
-A aplicação eficaz do Capítulo 13 - Formação e Onboarding Seguro - depende da existência de **políticas formais organizacionais** que sustentem:
+A aplicação do Capítulo 13 depende de políticas organizacionais formais que sustentem:
 
 - A obrigatoriedade da formação mínima por função e por acesso;
 - A validação objetiva de conhecimento antes da atribuição de permissões;
@@ -16,7 +16,7 @@ A aplicação eficaz do Capítulo 13 - Formação e Onboarding Seguro - depende 
 
 ## 📌 Nota fundamental {#-nota-fundamental}
 
-> ✅ A formação deve ser tratada como um **controlo de segurança obrigatório**, não como uma opção ou formalidade.
+> A formação deve ser tratada como um controlo de segurança obrigatório.
 
 ---
 
@@ -34,8 +34,6 @@ A aplicação eficaz do Capítulo 13 - Formação e Onboarding Seguro - depende 
 
 ## ✅ Recomendações finais {#-recomendações-finais}
 
-- Estas políticas devem estar **formalmente aprovadas pela liderança de segurança** e comunicadas às áreas de onboarding, formação e contratação.
-- Devem ser incluídas como **referência em contratos, SLAs, planos de onboarding e ciclos de avaliação contínua**.
-- A adoção sistemática destas políticas torna a formação uma **medida auditável**, com impacto direto na maturidade e postura de segurança da organização.
-
-> 🛡️ Uma política clara, aplicada e auditada de formação é um dos pilares mais eficazes de prevenção de incidentes.
+- Estas políticas devem estar formalmente aprovadas pela liderança de segurança e comunicadas às áreas de onboarding, formação e contratação.
+- Devem ser incluídas como referência em contratos, SLAs, planos de onboarding e ciclos de avaliação contínua.
+- Aplicadas de forma sistemática, estas políticas tornam a formação auditável.

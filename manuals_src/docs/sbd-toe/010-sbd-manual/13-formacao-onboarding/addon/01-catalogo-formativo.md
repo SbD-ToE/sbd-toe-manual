@@ -8,15 +8,11 @@ tags: [formacao, perfis, conteudos, catalogo, onboarding]
 
 # Catálogo de Conteúdos Formativos SbD-ToE
 
-## 🌟 Objetivo {#-objetivo}
+## Objetivo {#-objetivo}
 
-Cruzar os **14 capítulos técnicos do manual SbD-ToE** com os **conteúdos de formação essenciais**, de forma a orientar:
+Este catálogo cruza os 14 capítulos técnicos do Manual com os conteúdos de formação essenciais. Serve para criar trilhos formativos por função e criticidade, atribuir conteúdos de forma proporcional aos níveis de risco (L1–L3) e escolher o formato pedagógico adequado a cada perfil e contexto.
 
-- A criação de **trilhos formativos** por função e criticidade;
-- A atribuição proporcional de conteúdos a **níveis de risco (L1–L3)**;
-- A escolha de **formatos pedagógicos adequados** por perfil e contexto.
-
-Este catálogo serve de base para programas de formação, onboarding, labs e CTFs internos - e pode ser instanciado como estrutura curricular num LMS.
+É a base para programas de formação, onboarding, labs e CTFs internos, e pode ser instanciado como estrutura curricular num LMS.
 
 
 > Os conteúdos formativos aqui descritos assumem um contexto de forte apoio por ferramentas automatizadas ao longo do ciclo de vida, sem que isso substitua a necessidade de compreensão humana dos processos, limites e responsabilidades associados.
@@ -25,12 +21,12 @@ Este catálogo serve de base para programas de formação, onboarding, labs e CT
 
 ## 🧬 O que contém {#-o-que-contém}
 
-A matriz define, por capítulo técnico do manual:
+A matriz define, por capítulo técnico do Manual:
 
-- Os **tópicos a ensinar**
-- O **público-alvo** (funções)
-- O **nível de risco mínimo** aplicável
-- O **formato de aprendizagem sugerido**
+- os tópicos a ensinar;
+- o público-alvo (funções);
+- o nível de risco mínimo aplicável;
+- o formato de aprendizagem sugerido.
 
 > 📌 Serve como referência para trilhos, formação por contexto (ex: incidente), e como base para o manual expandido de formação.
 
@@ -55,7 +51,7 @@ A matriz define, por capítulo técnico do manual:
 |                            | âmbitos de permissões em tokens        | DevOps              | L3 | Lab + simulação de abuso           |
 | 8. IaC Seguro              | Uso de scanners (ex: TFSec)            | DevOps, CloudEng    | L2 | Lab com Terraform inseguro         |
 |                            | Boas práticas em pipelines IaC         | DevOps              | L2 | PR review + clinic                 |
-| 9. *containers* & Imagens   | Dockerfiles seguros                    | Dev, DevOps         | L2 | Lab + análise de imagem real       |
+| 9. Containers e Imagens     | Dockerfiles seguros                    | Dev, DevOps         | L2 | Lab + análise de imagem real       |
 |                            | Imagens base e hardening               | DevOps              | L3 | Checklist de validação + pairing   |
 | 10. Testes de Segurança    | Uso de DAST em staging                 | QA, Testers         | L2 | Lab hands-on + template de bug     |
 |                            | Introdução ao fuzzing                  | QA, AppSec          | L3 | Demo + exercício dirigido          |
@@ -98,6 +94,4 @@ A matriz define, por capítulo técnico do manual:
 | `20-modelo-inclusao-terceiros.md`   | Aplicação adaptada a fornecedores externos  |
 | `90-indicadores-metricas.md`        | Medição da adoção e eficácia da formação    |
 
----
 
-> 📚 Este catálogo pode evoluir para o **Volume II - Manual de Formação SbD-ToE**, com conteúdos, exercícios e labs por capítulo, função e nível de risco.

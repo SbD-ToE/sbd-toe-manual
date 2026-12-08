@@ -9,7 +9,7 @@ sidebar_position: 30
 
 # Recomendações Avançadas - Formação e Onboarding Seguro
 
-Este documento apresenta recomendações avançadas que **complementam as práticas mínimas descritas no Capítulo 13**, aplicáveis a organizações com maior maturidade em segurança, cultura DevSecOps consolidada e foco na **escala, automação e melhoria contínua** da formação técnica em segurança.
+Este documento apresenta recomendações avançadas que complementam as práticas mínimas do Capítulo 13. Aplicam-se a organizações com maior maturidade em segurança e cultura DevSecOps consolidada, que procuram dar escala à formação técnica em segurança, automatizá-la e melhorá-la de forma contínua.
 
 > 🔍 Estas práticas permitem atingir níveis elevados de maturidade definidos por **SAMM EDU.3**, **SSDF PO.2** e **DSOMM Training & Awareness L4**.
 
@@ -88,10 +88,4 @@ Este documento apresenta recomendações avançadas que **complementam as práti
 
 ## ✅ Conclusão {#-conclusão}
 
-Estas práticas avançadas tornam a formação:
-
-- **Mais eficaz, contínua e mensurável**
-- **Integrada no ciclo de vida e nas permissões técnicas**
-- **Baseada em evidência, feedback e personalização**
-
-> 📈 A verdadeira maturidade em segurança reflete-se na capacidade de **formar, reter e capacitar equipas de forma contínua e adaptada ao risco e à função.**
+Com estas práticas, a formação fica ligada ao ciclo de vida e às permissões técnicas, e a sua eficácia passa a ser medida e ajustada com base em evidência e no feedback de cada pessoa.

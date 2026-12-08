@@ -35,4 +35,4 @@ Estes indicadores ajudam a avaliar se o programa de formação está a ser efica
 
 ---
 
-> 📌 Estas métricas devem ser monitorizadas com o apoio de RH, AppSec e gestão técnica.
+> Estas métricas devem ser monitorizadas com o apoio de RH, AppSec e gestão técnica.

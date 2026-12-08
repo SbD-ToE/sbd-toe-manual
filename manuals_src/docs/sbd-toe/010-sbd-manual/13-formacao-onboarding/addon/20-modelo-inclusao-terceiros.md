@@ -14,10 +14,10 @@ Este documento define uma abordagem prática e verificável para garantir que **
 
 ## 🎯 Objetivo {#-objetivo}
 
-- **Uniformizar critérios de formação** para elementos externos com impacto técnico
+- Uniformizar os critérios de formação para elementos externos com impacto técnico
 - Evitar disparidades de segurança entre equipas internas e externas
-- **Garantir rastreabilidade e responsabilização** em auditorias e pós-incidente
-- Formalizar a formação como **pré-condição para acesso técnico**
+- Garantir rastreabilidade e responsabilização em auditorias e depois de incidentes
+- Formalizar a formação como pré-condição para o acesso técnico
 
 ---
 
@@ -67,6 +67,4 @@ Em L1, a atribuição e a conclusão do trilho formativo são recomendadas, prop
 
 ---
 
-> 🔐 Garantir que terceiros estão formados **não é uma cortesia - é uma obrigação de segurança organizacional.**
->  
-> A aplicação deste modelo contribui diretamente para a redução de riscos de supply chain e exposição por má prática externa.
+> A formação de terceiros é uma obrigação de segurança organizacional.

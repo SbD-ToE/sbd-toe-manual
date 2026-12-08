@@ -162,8 +162,8 @@ Como **Ops**, quero **configurar alertas críticos com SLAs definidos**, para **
 | Nível | Obrigatório? | Ajustes |
 |-------|--------------|---------|
 | L1    | Sim | Alertas classificados por severidade (Política 31 §3); SLA definido pela equipa, em horário laboral |
-| L2    | Sim | SLAs da Política 31 §3 + on-call (`OPS-006`) |
-| L3    | Sim | SLAs da Política 31 §3 + on-call + automação do escalonamento |
+| L2    | Sim | SLAs da Política 31 §3 + on-call (`OPS-006`) + escalonamento automático por SLA excedido (Política 31 §5) |
+| L3    | Sim | Como em L2 |
 
 **Integração no SDLC.**  
 | Fase | Trigger | Responsável | SLA |
@@ -478,7 +478,7 @@ Como **AppSec/IR**, quero **validar e afinar alertas** (teste de *trigger*, simu
 **Proporcionalidade L1–L3.**  
 | Nível | Obrigatório? | Ajustes |
 |-------|--------------|---------|
-| L1    | Recomendado | Validação manual ocasional |
+| L1    | Sim | Revisão anual do inventário de alertas (Política 31 §8); validação manual ocasional |
 | L2    | Sim | Validação periódica; recomendado: unit test da regra e simulação em staging antes da ativação |
 | L3    | Sim | Validação contínua + automação; recomendado: unit test e simulação automáticos |
 
@@ -1139,14 +1139,14 @@ A matriz seguinte gradua os controlos pelos níveis de risco (L1–L3), para que
 |---------|----|----|----|
 | Logging | Estruturado, persistido fora da instância | Estruturado + SIEM (ou equivalente) | Estruturado + SIEM + correlação |
 | Eventos críticos | Catálogo definido, verificado e revisto por release | Catálogo definido e verificado, revisto por release | Completa + revisão trimestral |
-| Alertas | Classificação por severidade; SLA definido pela equipa (horário laboral) | SLAs da Política 31 §3 + on-call | SLAs + on-call + automação |
+| Alertas | Classificação por severidade; SLA definido pela equipa (horário laboral) | SLAs da Política 31 §3 + on-call + escalonamento automático (§5) | Como em L2 |
 | Integração IRP | Manual (recomendado) | Playbooks definidos | Playbooks definidos; automação recomendada (US-18) |
 | Métricas | Básico | Calculadas | Calculadas + metas |
 | Domínios de monitorização | Técnica (health e erros básicos) + segurança (eventos críticos) | Técnica + segurança + CI/CD (Política 30 §4); sinal contínuo de saúde dos componentes críticos (OPS-015) | Completo (técnica, segurança, negócio, conformidade, CI/CD); sinal contínuo de saúde dos componentes críticos (OPS-015) |
 | Segurança de logs | Persistidos fora da instância + proteção contra alteração | Proteção contra alteração (WORM recomendado) + acesso controlado | WORM + assinatura + isolamento de função |
-| Integração SIEM | Opcional | Obrigatória: forwarder para SIEM ou sistema central equivalente (OPS-004) | SIEM + parsing + dashboards |
+| Integração SIEM | Não aplicável (`OPS-004` a partir de L2) | Obrigatória: forwarder para SIEM ou sistema central equivalente (OPS-004) | SIEM + parsing + dashboards |
 | Correlação comportamental | Não aplicável | Recomendado | Obrigatório |
-| Validação de alertas | Manual ocasional | Periódica; recomendado: unit test + simulação em staging antes da ativação | Contínua + automação; recomendado: unit test + simulação automáticos |
+| Validação de alertas | Revisão anual do inventário (Política 31 §8) + validação manual ocasional | Periódica; recomendado: unit test + simulação em staging antes da ativação | Contínua + automação; recomendado: unit test + simulação automáticos |
 | Proporcionalidade por domínio | Logging estruturado fora da instância + catálogo de eventos críticos + mapeamento básico | Requisitos `OPS-*` de L2; SIEM e alertas implementados | Requisitos `OPS-*` de L3 + revisão contínua com métricas |
 | Rastreabilidade regulatória | Mapeamento básico (recomendado) | Mapeamento + evidência documentada | Mapeamento + evidência + métricas + auditoria contínua |
 | Telemetria de agentes AI (US-13) | Recomendada para A1+; obrigatória com apetite AP2 ou AP3 | Obrigatória para A1+ (`OPS-012`, `OPS-013`) | Obrigatória para A1+ (`OPS-012` a `OPS-014`) |
@@ -1164,6 +1164,6 @@ A matriz seguinte gradua os controlos pelos níveis de risco (L1–L3), para que
 
 ## Recomendações finais {#-recomendações-finais}
 
-- Cada alerta deve ter SLA e playbook associados; um alerta sem eles não leva a nenhuma ação.  
+- A partir de L2, cada alerta tem SLA e playbook associados, porque um alerta sem eles não leva a nenhuma ação; em L1, o playbook é recomendado.  
 - Em L1, o foco está no logging estruturado persistido fora da instância e no catálogo de eventos críticos; a automação e as metas pertencem a L3.  
-- O MTTD e o MTTR devem ser medidos de forma contínua e comparados entre ciclos, para que a melhoria se possa demonstrar.  
+- Em L3, o MTTD e o MTTR são medidos de forma contínua e comparados entre ciclos (`OPS-010`), para que a melhoria se possa demonstrar.  

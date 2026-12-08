@@ -22,7 +22,7 @@ Os capítulos operacionais implementam o SbD-ToE em contextos técnicos específ
 
 A monitorização transforma sinais técnicos dispersos em informação acionável, que permite às equipas antecipar riscos, detetar falhas e responder antes de um problema se tornar um incidente grave.  
 
-Em incidentes muito estudados, a falha esteve na resposta aos sinais e não na sua ausência. Na Target (2013), os alertas da intrusão foram gerados e não tiveram seguimento (Senado dos EUA, *A "Kill Chain" Analysis of the 2013 Target Data Breach*, 2014); na Equifax (2017), um certificado expirado num equipamento de inspeção de tráfego impediu durante meses a deteção da exfiltração (GAO-18-559, 2018).  
+Em incidentes muito estudados, a visibilidade falhou. Na Target (2013), os alertas da intrusão foram gerados e não tiveram seguimento (Senado dos EUA, *A "Kill Chain" Analysis of the 2013 Target Data Breach*, 2014); na Equifax (2017), um certificado expirado num equipamento de inspeção de tráfego deixou o tráfego sem inspeção durante meses e impediu a deteção da exfiltração (GAO-18-559, 2018).  
 
 Por isso, frameworks como o SSDF e regulamentos como a NIS2 exigem controlos claros de deteção e resposta, além da prevenção.  
 
@@ -227,6 +227,6 @@ A segurança prolonga-se depois do deploy, em runtime, e cada componente deste c
 | [Política de Monitorização de Segurança](/sbd-toe/assets/policies/policy-monitorizacao-seguranca) | Sim | AppSec + SRE | Métricas críticas, dashboards e thresholds |
 | [Política de Gestão de Alertas](/sbd-toe/assets/policies/policy-gestao-alertas) | Sim | Operações (Ops) + AppSec | Alertas classificados por severidade em todos os níveis; SLAs da §3 e on-call em L2/L3 |
 | [Política de Integração com IRP](/sbd-toe/assets/policies/policy-irp) | Sim em L2/L3; recomendada em L1 | Operações (Ops) + GRC | Playbooks documentados e rastreabilidade |
-| [Política de KPIs de Governação de Segurança](/sbd-toe/assets/policies/policy-kpis-governacao) | Recomendado | GRC | Revisão periódica de MTTD e MTTR |
+| [Política de KPIs de Governação de Segurança](/sbd-toe/assets/policies/policy-kpis-governacao) (Política 35) | Sim (em L1, forma básica: KPIs mínimos e reporte anual, `GOV-011`) | GRC | Revisão periódica de MTTD e MTTR |
 
 Na versão impressa, consultar o **Anexo de Políticas Organizacionais do manual**, onde estas políticas estão consolidadas transversalmente.
